@@ -225,19 +225,55 @@ def test_large_file_export_streams_bounded(client, tmp_path):
 
 # ---------- cancellation ----------
 
-def test_cancel_export_mid_run(client, tmp_path):
+def test_cancel_export_mid_run(client, tmp_path, monkeypatch):
+    """Cancelling a genuinely-running export yields the documented
+    'cancelling' admission and a durable cancelled terminal state. The
+    export is held mid-execution at a test-local seam so it cannot reach
+    a terminal state between the running observation and the request —
+    the real cancel path still processes cancellation, not a stub."""
+    from app.db.models import GenerationJob
+    from app.domain import backup as backup_mod
+
     proj = make_project(client, "CancelMe")
-    # Enough data that the export can't finish before we cancel.
     media = tmp_path / "chunky.bin"
     media.write_bytes(b"\x7F" * (48 * 1024 * 1024))
     _import_asset(client, proj["id"], media)
 
+    # Same worker-thread execution seam as the concurrency test: the
+    # export blocks inside backup_mod.export_package on the engine's
+    # to_thread worker, keeping the job durably 'running' while the real
+    # cancel request is admitted. Release then lets export_package's own
+    # chunk-loop cancel_check observe the set cancel_event — genuine
+    # production cancellation, nothing fabricated.
+    entered = threading.Event()
+    release = threading.Event()
+    real_export = backup_mod.export_package
+
+    def gated_export(*args, **kwargs):
+        entered.set()
+        # Backstop so a failed test can never orphan the worker thread.
+        if not release.wait(timeout=60.0):
+            raise TimeoutError("test hold was never released")
+        return real_export(*args, **kwargs)
+
+    monkeypatch.setattr(backup_mod, "export_package", gated_export)
     res = _export(client, proj["id"], "cxl-1")
     job_id = res["job_id"]
-    # Wait until the job is actually streaming, then cancel.
-    _poll_job(client, proj["id"], job_id, lambda j: j["status"] == "running")
-    r = client.post(f"/api/jobs/{job_id}/cancel")
-    assert r.status_code == 200, r.text
+    try:
+        # export_package runs only after the durable running transition,
+        # so entry implies genuinely in-flight execution.
+        assert entered.wait(timeout=30.0), "first export never entered"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, job_id).status == "running"
+        # Real cancellation request while execution is held — 200 with
+        # the documented 'cancelling' hint, never a terminal 409.
+        r = client.post(f"/api/jobs/{job_id}/cancel")
+        assert r.status_code == 200, r.text
+        assert r.json()["status"] == "cancelling"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, job_id).cancel_requested is True
+    finally:
+        release.set()
     job = wait_for_job(client, proj["id"], job_id)
     assert job["status"] == "cancelled", job
 
