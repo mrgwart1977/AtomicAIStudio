@@ -343,17 +343,59 @@ def test_interrupted_run_row_reconciled(client, settings):
 
 # ---------- concurrency ----------
 
-def test_second_backup_op_rejected_while_running(client, tmp_path):
+def test_second_backup_op_rejected_while_running(client, tmp_path, monkeypatch):
+    """A second backup-family op is rejected while the first is genuinely
+    running. The first export is held at an execution seam — inside
+    backup_mod.export_package on the job's to_thread worker — so its
+    durable status is still 'running' when the second commit is admitted;
+    no timing window between observation and admission is assumed."""
+    from sqlalchemy import select
+
+    from app.db.models import GenerationJob
+    from app.domain import backup as backup_mod
+
     proj = make_project(client, "Locked")
     media = tmp_path / "slow.bin"
     media.write_bytes(b"\x22" * (48 * 1024 * 1024))
     _import_asset(client, proj["id"], media)
 
+    # Execution gate: the real export runs on the engine's to_thread
+    # worker, so blocking here holds the job mid-execution without
+    # touching admission logic, locks or the portal event loop.
+    entered = threading.Event()
+    release = threading.Event()
+    real_export = backup_mod.export_package
+
+    def gated_export(*args, **kwargs):
+        entered.set()
+        # Backstop so a failed test can never orphan the worker thread.
+        if not release.wait(timeout=60.0):
+            raise TimeoutError("test hold was never released")
+        return real_export(*args, **kwargs)
+
+    monkeypatch.setattr(backup_mod, "export_package", gated_export)
     res = _export(client, proj["id"], "lock-1")
-    _poll_job(client, proj["id"], res["job_id"], lambda j: j["status"] == "running")
-    rev = _rev(client, proj["id"])
-    r = _commit(client, proj["id"], "backup.export", {"kind": "backup"}, rev, "lock-2", expect=409)
-    assert "already" in r.json()["detail"]
+    try:
+        # export_package is only reached after the durable running
+        # transition, so entry implies genuinely in-flight execution.
+        assert entered.wait(timeout=30.0), "first export never entered"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, res["job_id"]).status == "running"
+        rev = _rev(client, proj["id"])
+        r = _commit(client, proj["id"], "backup.export", {"kind": "backup"},
+                    rev, "lock-2", expect=409)
+        assert "already" in r.json()["detail"]
+        # The rejection committed nothing: exactly one backup job exists.
+        with client.app.state.session_factory() as s:
+            rows = s.execute(
+                select(GenerationJob).where(
+                    GenerationJob.project_id == proj["id"],
+                    GenerationJob.adapter_id == "ops.backup.export",
+                )
+            ).scalars().all()
+            assert len(rows) == 1
+    finally:
+        release.set()
     first = wait_for_job(client, proj["id"], res["job_id"], timeout=60)
     assert first["status"] == "succeeded"
 
