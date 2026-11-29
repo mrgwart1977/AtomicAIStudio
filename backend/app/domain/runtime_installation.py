@@ -116,6 +116,7 @@ import json
 import os
 import re
 import secrets
+import stat
 import threading
 from pathlib import Path
 
@@ -215,7 +216,8 @@ _TEST_SEAM = None
 _TEST_SEAM_POINTS = frozenset(
     {"staging_created", "member_written", "pre_revalidate",
      "pre_rename", "post_rename", "pre_record", "pre_record_link",
-     "pre_record_tmp_unlink", "post_record_link", "post_record"})
+     "pre_record_tmp_unlink", "post_record_link", "post_record",
+     "pre_association_read"})
 
 # Inert platform-policy test seam — None means the real os.name is
 # consulted. Never a simulated foreign platform execution claim: it
@@ -1169,9 +1171,29 @@ def _path_association(path: Path, written, raw) -> str | None:
         return "not_file"
     if (st.st_dev, st.st_ino) != written:
         return "replaced"
+    # R7-BR: the expected record is itself bounded by
+    # _MAX_METADATA_BYTES; a file whose size differs from it can never
+    # be byte-identical — refuse before opening or reading. The actual
+    # read below requests at most len(raw)+1 bytes (bounded by the
+    # EXPECTED record length, never the untrusted actual file size),
+    # so growth after this preliminary check cannot defeat the bound.
+    if len(raw) > _MAX_METADATA_BYTES or st.st_size != len(raw):
+        return "modified"
     try:
-        if path.read_bytes() != raw:
-            return "modified"
+        with open(path, "rb") as fh:
+            hst = os.fstat(fh.fileno())
+            # Type, identity and size are re-verified on the OPENED
+            # handle — a path swapped between the stat above and this
+            # open is detected here, never accepted on stale evidence.
+            if not stat.S_ISREG(hst.st_mode):
+                return "not_file"
+            if (hst.st_dev, hst.st_ino) != written:
+                return "replaced"
+            if hst.st_size != len(raw):
+                return "modified"
+            _seam("pre_association_read", path=str(path))
+            if fh.read(len(raw) + 1) != raw:
+                return "modified"
     except OSError:
         return "unreadable"
     return None

@@ -1591,7 +1591,7 @@ def test_g99_module_isolation_source_audit():
         elif isinstance(node, __import__("ast").ImportFrom):
             imports.add(node.module.split(".")[0])
     allowed = {"contextlib", "hashlib", "json", "os", "re", "secrets",
-               "threading", "pathlib", "msvcrt", "fcntl",
+               "stat", "threading", "pathlib", "msvcrt", "fcntl",
                "app.domain", "__future__"}
     for mod in imports:
         assert mod in allowed or mod == "app" \
@@ -2592,3 +2592,212 @@ def test_g152_writing_handle_identity_associated_on_success(
         / f"{gid}.published.json"
     st = os.stat(rec)
     assert (st.st_dev, st.st_ino) == captured["ident"]
+
+
+# ---------------------------------------------- R7-BR bounded association reads
+
+def _write_owned(path: Path, raw: bytes):
+    """Write via exclusive create and return the writing-handle
+    (st_dev, st_ino) — the N1 identity baseline _path_association
+    binds against."""
+    with open(path, "xb") as fh:
+        fh.write(raw)
+        ident = os.fstat(fh.fileno())
+    return (ident.st_dev, ident.st_ino)
+
+
+class _TrackedFH:
+    """File-object wrapper for bounded-read instrumentation: records
+    every requested read size, optionally injects read/close failure,
+    and records closure. Never a production path change — the wrapper
+    delegates to the real object."""
+
+    def __init__(self, fh, log, fail_read=False, fail_close=False):
+        self._f = fh
+        self._log = log
+        self._fail_read = fail_read
+        self._fail_close = fail_close
+
+    def read(self, n=-1):
+        self._log.setdefault("reads", []).append(n)
+        if self._fail_read:
+            raise OSError("injected read failure")
+        return self._f.read(n)
+
+    def fileno(self):
+        return self._f.fileno()
+
+    def close(self):
+        self._log.setdefault("closed", []).append(True)
+        if self._fail_close:
+            raise OSError("injected close failure")
+        return self._f.close()
+
+    def __enter__(self):
+        self._f.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
+
+    def __getattr__(self, name):
+        return getattr(self._f, name)
+
+
+def test_g153_oversized_tmp_record_refused_no_unbounded_read(
+        tmp_path, monkeypatch):
+    # RB1: an oversized temporary publication record is refused at
+    # preliminary size validation — never opened, never read at all.
+    scn = _single()
+    acq, src = _ok_acq(scn, tmp_path)
+    grown = {}
+    opens = []
+    real_open = open
+
+    def swap(point, **kw):
+        if point == "pre_record_link":
+            p = Path(kw["path"])
+            grown["tmp"] = p
+            with open(p, "ab") as fh:
+                fh.write(b"x" * 1024)
+
+    def tracked_open(path, mode="r", *a, **k):
+        opens.append((str(path), mode))
+        return real_open(path, mode, *a, **k)
+    rti._TEST_SEAM = swap
+    monkeypatch.setattr(rti, "open", tracked_open, raising=False)
+    res = _inst(scn, acq, tmp_path, src)
+    assert res["state"] == "uncertain"
+    pub = res["publication"]
+    assert pub["cause"] == "publication_record_identity_mismatch"
+    assert pub["association"] == "tmp_modified"
+    # Preliminary size refusal: the grown tmp was never read-opened.
+    assert not any(str(grown["tmp"]) == p and mode == "rb"
+                   for p, mode in opens)
+    # Still our owned inode — N1-D cleanup removed it.
+    assert not grown["tmp"].exists()
+
+
+def test_g154_oversized_record_association_no_unbounded_read(
+        tmp_path, monkeypatch):
+    # RB2: an oversized final-record candidate cannot produce a
+    # successful association — refused before any content read.
+    rec = tmp_path / "gen-x.published.json"
+    raw = b'{"contract":"rgen:v0"}'
+    written = _write_owned(rec, raw)
+    # Grow the object in place far past the expected record size.
+    with open(rec, "ab") as fh:
+        fh.write(b"y" * (rti._MAX_METADATA_BYTES + 4096))
+    log = {}
+    real_open = open
+
+    def tracked_open(path, mode="r", *a, **k):
+        fh = real_open(path, mode, *a, **k)
+        return _TrackedFH(fh, log) if mode == "rb" else fh
+    monkeypatch.setattr(rti, "open", tracked_open, raising=False)
+    assert rti._path_association(rec, written, raw) == "modified"
+    # Preliminary size gate: never opened, never read, never closed.
+    assert log == {}
+
+
+def test_g155_growth_after_size_check_bounded_read(tmp_path, monkeypatch):
+    # RB3: growth between preliminary size validation and the actual
+    # read cannot defeat the bound — the request stays at
+    # expected-length + 1 and the grown content is refused.
+    rec = tmp_path / "gen-x.published.json"
+    raw = b'{"contract":"rgen:v0"}'
+    written = _write_owned(rec, raw)
+    log = {}
+    real_open = open
+
+    def grow(point, **kw):
+        if point == "pre_association_read":
+            with open(Path(kw["path"]), "ab") as fh:
+                fh.write(b"g" * (1024 * 1024))   # +1 MiB — far over bound
+
+    def tracked_open(path, mode="r", *a, **k):
+        fh = real_open(path, mode, *a, **k)
+        return _TrackedFH(fh, log) if mode == "rb" else fh
+    rti._TEST_SEAM = grow
+    monkeypatch.setattr(rti, "open", tracked_open, raising=False)
+    try:
+        assert rti._path_association(rec, written, raw) == "modified"
+    finally:
+        rti._TEST_SEAM = None
+    # Exactly one bounded request: expected length + one detection byte,
+    # never the grown (~1 MiB) actual size.
+    assert log["reads"] == [len(raw) + 1]
+
+
+def test_g156_opened_handle_identity_mismatch_refused(tmp_path,
+                                                    monkeypatch):
+    # RB4: a path swapped between the path-level stat and the open is
+    # detected on the OPENED handle — byte-identical replacement
+    # content is never accepted as the written object.
+    rec = tmp_path / "gen-x.published.json"
+    raw = b'{"contract":"rgen:v0"}'
+    written = _write_owned(rec, raw)
+    swapped = {}
+    real_open = open
+
+    def swap_open(path, mode="r", *a, **k):
+        # Swap at the open boundary: every path-level check above saw
+        # the written object; the opened handle sees a different inode
+        # holding identical bytes.
+        if mode == "rb" and Path(path) == rec and "ident" not in swapped:
+            rec.unlink()
+            swapped["ident"] = _write_owned(rec, raw)
+        return real_open(path, mode, *a, **k)
+    monkeypatch.setattr(rti, "open", swap_open, raising=False)
+    assert rti._path_association(rec, written, raw) == "replaced"
+    # Injection actually produced a distinct identity — and the
+    # byte-identical foreign object is preserved, never adopted.
+    assert swapped["ident"] != written
+    assert rec.read_bytes() == raw
+
+
+def test_g157_metadata_boundary_accept_and_refuse(tmp_path):
+    # RB5: exact-boundary expected record still associates; oversized
+    # candidate and over-bound expectation both refuse.
+    rec = tmp_path / "gen-x.published.json"
+    raw = b"x" * rti._MAX_METADATA_BYTES   # exactly 65536 — at bound
+    written = _write_owned(rec, raw)
+    assert rti._path_association(rec, written, raw) is None
+    # One byte over: file can never equal the expected record.
+    rec2 = tmp_path / "gen-y.published.json"
+    w2 = _write_owned(rec2, raw + b"z")
+    assert rti._path_association(rec2, w2, raw) == "modified"
+    # Over-bound expectation refused before reading — even though the
+    # file bytes exactly equal it.
+    assert rti._path_association(rec2, w2, raw + b"z") == "modified"
+
+
+def test_g158_read_and_close_failure_no_false_association(
+        tmp_path, monkeypatch):
+    # RB6: injected read failure and close failure both refuse —
+    # deterministic handle cleanup, never a false success.
+    rec = tmp_path / "gen-x.published.json"
+    raw = b'{"contract":"rgen:v0"}'
+    written = _write_owned(rec, raw)
+    log = {}
+    real_open = open
+
+    def tracked_open(path, mode="r", *a, **k):
+        fh = real_open(path, mode, *a, **k)
+        return _TrackedFH(fh, log, fail_read=True) \
+            if mode == "rb" else fh
+    monkeypatch.setattr(rti, "open", tracked_open, raising=False)
+    assert rti._path_association(rec, written, raw) == "unreadable"
+    assert log["closed"] == [True]   # deterministic handle closure
+
+    monkeypatch.undo()
+    log2 = {}
+
+    def tracked_open2(path, mode="r", *a, **k):
+        fh = real_open(path, mode, *a, **k)
+        return _TrackedFH(fh, log2, fail_close=True) \
+            if mode == "rb" else fh
+    monkeypatch.setattr(rti, "open", tracked_open2, raising=False)
+    assert rti._path_association(rec, written, raw) == "unreadable"
+    assert log2["closed"] == [True]
