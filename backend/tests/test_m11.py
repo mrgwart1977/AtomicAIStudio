@@ -225,19 +225,55 @@ def test_large_file_export_streams_bounded(client, tmp_path):
 
 # ---------- cancellation ----------
 
-def test_cancel_export_mid_run(client, tmp_path):
+def test_cancel_export_mid_run(client, tmp_path, monkeypatch):
+    """Cancelling a genuinely-running export yields the documented
+    'cancelling' admission and a durable cancelled terminal state. The
+    export is held mid-execution at a test-local seam so it cannot reach
+    a terminal state between the running observation and the request —
+    the real cancel path still processes cancellation, not a stub."""
+    from app.db.models import GenerationJob
+    from app.domain import backup as backup_mod
+
     proj = make_project(client, "CancelMe")
-    # Enough data that the export can't finish before we cancel.
     media = tmp_path / "chunky.bin"
     media.write_bytes(b"\x7F" * (48 * 1024 * 1024))
     _import_asset(client, proj["id"], media)
 
+    # Same worker-thread execution seam as the concurrency test: the
+    # export blocks inside backup_mod.export_package on the engine's
+    # to_thread worker, keeping the job durably 'running' while the real
+    # cancel request is admitted. Release then lets export_package's own
+    # chunk-loop cancel_check observe the set cancel_event — genuine
+    # production cancellation, nothing fabricated.
+    entered = threading.Event()
+    release = threading.Event()
+    real_export = backup_mod.export_package
+
+    def gated_export(*args, **kwargs):
+        entered.set()
+        # Backstop so a failed test can never orphan the worker thread.
+        if not release.wait(timeout=60.0):
+            raise TimeoutError("test hold was never released")
+        return real_export(*args, **kwargs)
+
+    monkeypatch.setattr(backup_mod, "export_package", gated_export)
     res = _export(client, proj["id"], "cxl-1")
     job_id = res["job_id"]
-    # Wait until the job is actually streaming, then cancel.
-    _poll_job(client, proj["id"], job_id, lambda j: j["status"] == "running")
-    r = client.post(f"/api/jobs/{job_id}/cancel")
-    assert r.status_code == 200, r.text
+    try:
+        # export_package runs only after the durable running transition,
+        # so entry implies genuinely in-flight execution.
+        assert entered.wait(timeout=30.0), "first export never entered"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, job_id).status == "running"
+        # Real cancellation request while execution is held — 200 with
+        # the documented 'cancelling' hint, never a terminal 409.
+        r = client.post(f"/api/jobs/{job_id}/cancel")
+        assert r.status_code == 200, r.text
+        assert r.json()["status"] == "cancelling"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, job_id).cancel_requested is True
+    finally:
+        release.set()
     job = wait_for_job(client, proj["id"], job_id)
     assert job["status"] == "cancelled", job
 
@@ -254,28 +290,30 @@ def test_cancel_export_mid_run(client, tmp_path):
     assert job2["status"] == "succeeded"
 
 
-def test_cancel_queued_job(client):
-    """Queued jobs cancel at once (never start). The engine's runner is
-    woken on commit, so a queued-cancel is exercised directly through
-    request_cancel — the same path the API uses."""
+def test_cancel_queued_job(client, monkeypatch):
+    """Queued jobs cancel at once (never start). Dispatch is held
+    deterministically by patching the engine's claim seam, so the job
+    is guaranteed durable-queued when the API cancel lands — the same
+    request_cancel path the router uses."""
+    engine = client.app.state.job_engine
+    # _run_loop calls _claim_next() each wake; returning None means the
+    # job row can never leave "queued" while the patch is installed.
+    monkeypatch.setattr(engine, "_claim_next", lambda: None)
     proj = make_project(client, "QCancel")
     res = _export(client, proj["id"], "qc-1")
     job_id = res["job_id"]
-    engine = client.app.state.job_engine
     with client.app.state.session_factory() as s:
         from app.db.models import GenerationJob
+        assert s.get(GenerationJob, job_id).status == "queued"
+    r = client.post(f"/api/jobs/{job_id}/cancel")
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "cancelled"
+    with client.app.state.session_factory() as s:
         job = s.get(GenerationJob, job_id)
-        if job.status == "queued":
-            # Deterministic queued-cancel.
-            assert engine.request_cancel(job_id) == "cancelled"
-            s.expire_all()
-            assert s.get(GenerationJob, job_id).status == "cancelled"
-        else:
-            # Already claimed — running-cancel must still work.
-            r = client.post(f"/api/jobs/{job_id}/cancel")
-            assert r.status_code == 200
-            job = wait_for_job(client, proj["id"], job_id)
-            assert job["status"] in ("cancelled", "succeeded")
+        assert job.status == "cancelled"
+        assert job.cancel_requested is True
+        assert job.completed_at is not None
+        assert job.message == "cancelled before it started"
 
 
 def test_cancel_terminal_job_conflict(client):
@@ -341,17 +379,59 @@ def test_interrupted_run_row_reconciled(client, settings):
 
 # ---------- concurrency ----------
 
-def test_second_backup_op_rejected_while_running(client, tmp_path):
+def test_second_backup_op_rejected_while_running(client, tmp_path, monkeypatch):
+    """A second backup-family op is rejected while the first is genuinely
+    running. The first export is held at an execution seam — inside
+    backup_mod.export_package on the job's to_thread worker — so its
+    durable status is still 'running' when the second commit is admitted;
+    no timing window between observation and admission is assumed."""
+    from sqlalchemy import select
+
+    from app.db.models import GenerationJob
+    from app.domain import backup as backup_mod
+
     proj = make_project(client, "Locked")
     media = tmp_path / "slow.bin"
     media.write_bytes(b"\x22" * (48 * 1024 * 1024))
     _import_asset(client, proj["id"], media)
 
+    # Execution gate: the real export runs on the engine's to_thread
+    # worker, so blocking here holds the job mid-execution without
+    # touching admission logic, locks or the portal event loop.
+    entered = threading.Event()
+    release = threading.Event()
+    real_export = backup_mod.export_package
+
+    def gated_export(*args, **kwargs):
+        entered.set()
+        # Backstop so a failed test can never orphan the worker thread.
+        if not release.wait(timeout=60.0):
+            raise TimeoutError("test hold was never released")
+        return real_export(*args, **kwargs)
+
+    monkeypatch.setattr(backup_mod, "export_package", gated_export)
     res = _export(client, proj["id"], "lock-1")
-    _poll_job(client, proj["id"], res["job_id"], lambda j: j["status"] == "running")
-    rev = _rev(client, proj["id"])
-    r = _commit(client, proj["id"], "backup.export", {"kind": "backup"}, rev, "lock-2", expect=409)
-    assert "already" in r.json()["detail"]
+    try:
+        # export_package is only reached after the durable running
+        # transition, so entry implies genuinely in-flight execution.
+        assert entered.wait(timeout=30.0), "first export never entered"
+        with client.app.state.session_factory() as s:
+            assert s.get(GenerationJob, res["job_id"]).status == "running"
+        rev = _rev(client, proj["id"])
+        r = _commit(client, proj["id"], "backup.export", {"kind": "backup"},
+                    rev, "lock-2", expect=409)
+        assert "already" in r.json()["detail"]
+        # The rejection committed nothing: exactly one backup job exists.
+        with client.app.state.session_factory() as s:
+            rows = s.execute(
+                select(GenerationJob).where(
+                    GenerationJob.project_id == proj["id"],
+                    GenerationJob.adapter_id == "ops.backup.export",
+                )
+            ).scalars().all()
+            assert len(rows) == 1
+    finally:
+        release.set()
     first = wait_for_job(client, proj["id"], res["job_id"], timeout=60)
     assert first["status"] == "succeeded"
 

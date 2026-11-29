@@ -2216,20 +2216,29 @@ def test_c2_psutil_interceptor_is_pool_monitor(client, monkeypatch):
     captures the real calling stack + thread."""
     import inspect
     import threading
-    import time
 
     import app.domain.hardware as _hw
     calls: list[dict] = []
     orig = _hw.psutil.virtual_memory
+    observed = threading.Event()
 
     def spy():
+        stack = [f.function for f in inspect.stack()[1:8]]
         calls.append({
             "thread": threading.current_thread().name,
-            "stack": [f.function for f in inspect.stack()[1:8]]})
+            "stack": stack})
+        # Satisfy the wait only when the monitor's own call path is
+        # observed — an unrelated psutil invocation must not unblock it.
+        if "under_pressure" in stack or "_monitor_loop" in stack:
+            observed.set()
         return orig()
 
     monkeypatch.setattr(_hw.psutil, "virtual_memory", spy)
-    time.sleep(1.6)          # monitor interval is 1.0 s
+    # Monitor interval is 1.0 s, but the portal loop may be delayed under
+    # load — wait on the real observation instead of assuming a fixed
+    # window. Bounded: explicit failure, never an unbounded wait.
+    assert observed.wait(timeout=10.0), (
+        "no background virtual_memory tick observed within 10 s")
     assert calls, "no background virtual_memory tick observed"
     assert any(
         "under_pressure" in c["stack"] or "_monitor_loop" in c["stack"]
