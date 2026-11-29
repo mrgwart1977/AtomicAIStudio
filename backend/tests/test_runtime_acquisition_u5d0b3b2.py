@@ -1151,16 +1151,41 @@ def test_a86_no_runtime_execution_surface():
         assert banned not in src
 
 
-def test_a87_no_production_import_or_activation():
-    app_dir = Path(ra.__file__).resolve().parents[2]
+# Exact repository-relative paths authorized to mention the synthetic
+# acquisition foundation (β3-B3.4 explicit isolation transition —
+# IR1). The former filename-SUBSTRING exemption is replaced by an
+# exact-path registry: a decoy file merely NAMED after the foundation
+# is now flagged, never skipped. Dependency direction is
+# coordinator → synthetic foundations, never the reverse.
+_ACQ_CONSUMERS = frozenset({
+    "app/domain/runtime_acquisition.py",
+    "app/domain/runtime_integration.py",
+    "tests/test_runtime_acquisition_u5d0b3b2.py",
+    "tests/test_runtime_integration_u5d0b3b4.py",
+})
+
+
+def _acq_mention_hits(root: Path) -> list:
+    """Recursive backend scan helper (also used by the integration
+    suite's negative fixtures): relative paths OUTSIDE the exact
+    authorization registry that mention the acquisition foundation.
+    A source-audit tripwire — not a universal security sandbox."""
     hits = []
-    for f in app_dir.rglob("*.py"):
-        if "runtime_acquisition" in f.name:
+    for f in root.rglob("*.py"):
+        rel = f.relative_to(root).as_posix()
+        if rel in _ACQ_CONSUMERS:
             continue
         txt = f.read_text(encoding="utf-8", errors="replace")
         if "runtime_acquisition" in txt:
-            hits.append(f.name)
-    assert hits == []
+            hits.append(rel)
+    return hits
+
+
+def test_a87_no_production_import_or_activation():
+    root = Path(ra.__file__).resolve().parents[2]
+    assert _acq_mention_hits(root) == []
+    for rel in _ACQ_CONSUMERS:
+        assert (root / rel).is_file(), f"authorized path missing: {rel}"
 
 
 def test_a88_no_reference_approval_or_activation():
