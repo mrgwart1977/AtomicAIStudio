@@ -38,13 +38,13 @@ Owner-maintained stage sequence for the U-5d-0b runtime track. Each stage procee
 | β3-B3.1 | Architecture assessment — accepted |
 | β3-B3.2 | Verified acquisition and safe extraction (`racq:v0`) — formally closed (PR #197) — see docs/u5d0b-b3b3-2-closeout.md |
 | β3-B3.3 | Versioned synthetic installation and failure-safe publication (`rgen:v0`) — formally closed (PRs #199, #203) — effective protected regression baseline 1669 — see docs/u5d0b-b3b3-3-closeout.md |
-| β3-B3.4 | Controlled acquisition-to-installation integration — architecture readiness assessment accepted; implementation held pending owner authorization |
+| β3-B3.4 | Controlled acquisition-to-installation integration — technically complete, merged `0c63d1d` (PR #205) and merged-main verified (CI `46439727309`); consolidated formal closure documentation pending separate owner acceptance, conditional merge and merged-main verification — effective protected baseline remains 1669; proposed post-closure baseline 1770 — see docs/u5d0b-b3b3-4-consolidated-closeout.md |
 | β3-B4 | Explicit reference enrollment — held |
 | β3-C | Qualification harness — held |
 | β3-D | Actual qualification — held |
 | β3-E | Review and closure — held |
 
-Reliability interventions RR-01 and RR-02 are formally closed (see docs/rr01-protected-regression-reliability-closeout.md and the consolidated record in docs/u5d0b-b3b3-3-closeout.md). Governance: ruleset `26991619` active; G1 (repository protection review) and G3 (executable protected-baseline enforcement) remain held; contributor guidance is maintained here and in `AGENTS.md`.
+Reliability interventions RR-01 and RR-02 are formally closed (see docs/rr01-protected-regression-reliability-closeout.md and the consolidated record in docs/u5d0b-b3b3-3-closeout.md). RR-03 (deterministic model-import fixture, PR #206, merge `e787f105`) is technically complete, merged and verified; its formal closure is consolidated with β3-B3.4 in docs/u5d0b-b3b3-4-consolidated-closeout.md and remains pending the same conditional documentation merge and verification. Governance: ruleset `26991619` active; G1 (repository protection review) and G3 (executable protected-baseline enforcement) remain held; contributor guidance is maintained here and in `AGENTS.md`.
 
 ## In progress / next
 
