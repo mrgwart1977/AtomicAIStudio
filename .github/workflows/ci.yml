@@ -109,7 +109,7 @@ jobs:
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -p governance.reporter --governance-evidence ".governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml ".governance-evidence/junit-${{ github.job }}.xml"
+        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml "governance-evidence/junit-${{ github.job }}.xml"
       # DISCOVERY-ONLY governance verification: informational, never blocks
       # merges. Candidate manifest/policy are unratified; G3-1C enforcement
       # is not activated by this step.
@@ -117,13 +117,13 @@ jobs:
         if: always() && !cancelled()
         continue-on-error: true
         working-directory: backend
-        run: python -m governance.verify evidence --evidence ".governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
+        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
       - name: Upload governance discovery evidence
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/.governance-evidence/
+          path: backend/governance-evidence/
           retention-days: 90
 
   backend-314:
@@ -152,7 +152,7 @@ jobs:
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -p governance.reporter --governance-evidence ".governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml ".governance-evidence/junit-${{ github.job }}.xml"
+        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml "governance-evidence/junit-${{ github.job }}.xml"
       # DISCOVERY-ONLY governance verification: informational, never blocks
       # merges. Candidate manifest/policy are unratified; G3-1C enforcement
       # is not activated by this step.
@@ -160,13 +160,13 @@ jobs:
         if: always() && !cancelled()
         continue-on-error: true
         working-directory: backend
-        run: python -m governance.verify evidence --evidence ".governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
+        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
       - name: Upload governance discovery evidence
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/.governance-evidence/
+          path: backend/governance-evidence/
           retention-days: 90
 
   # Platform-independent: tsc + vite produce identical output on Linux,
