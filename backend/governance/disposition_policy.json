@@ -1,0 +1,8 @@
+{
+  "schema": "disposition-policy/v1",
+  "status": "candidate",
+  "ratified": false,
+  "default_disposition": "pass",
+  "approved_exceptions": [],
+  "discovery_proposals": []
+}

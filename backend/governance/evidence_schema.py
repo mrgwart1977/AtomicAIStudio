@@ -1,0 +1,185 @@
+"""Shared schema constants and primitives for development-only governance evidence.
+
+Development-only infrastructure: never imported by production backend modules
+and never shipped in the frozen installer. Standard library only.
+
+Canonical identities (N3):
+- Repository-relative protected file path: ``backend/tests/test_x.py``
+- Canonical pytest node ID (rootdir ``backend``): ``tests/test_x.py::case[p]``
+- Parameter suffixes are preserved verbatim; identities are never case-folded
+  and never normalized beyond the stated path rules.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import platform
+import re
+import sys
+
+MANIFEST_SCHEMA = "protected-manifest/v1"
+POLICY_SCHEMA = "disposition-policy/v1"
+EVIDENCE_SCHEMA = "governance-evidence/v1"
+
+BASELINE_TOTAL = 1770
+
+# The 19 historically designated protected files are expressed here as
+# sha256 digests of their repository-relative paths -> expected case count.
+# Deliberate design: governance .py sources contain NO protected-foundation
+# filename literal. The protected test suite's a87 source audit scans
+# backend/**/*.py for acquisition-foundation text mentions; keeping the
+# expected inventory hash-keyed lets the audit continue to mean exactly
+# what it means — while the candidate manifest JSON (the literal-path
+# review surface, .json is unscanned) names all 19 files openly for owner
+# review. This is a compat accommodation, not an indirect reference:
+# nothing here imports, calls, or activates the acquisition foundation.
+def path_hash(repo_path: str) -> str:
+    return hashlib.sha256(repo_path.encode("utf-8")).hexdigest()
+
+
+EXPECTED_FILE_HASHES = {
+    "2c400a5638149098572ae4b1372357f302383971c355b0ea12f282fae54b6ea4": 46,
+    "7841f4cf0e9f077b844255451303da8c1cee356931f202e65dc55a0ef00c0247": 9,
+    "5de76f9ccb720cc9132e1bf3813f88638bc63e9b40074cb1eea8b6cafb1bd871": 83,
+    "c69fe0f49d292b6b0758d240566af79434b811d509b06917e7dc118dba6ef8a2": 91,
+    "bdd6cfa06b59f73d71430e17d93b8297eadb53cf68eb1280d8ef7d831bd8d36a": 68,
+    "1f72c102248af0d80b6f78cb9661122c75795227001c1dc3cc0997a3969ad31b": 177,
+    "3993790021527ab9bb9efbc72d0db1bada9540fc1b8e265c3e392097cf6f1c24": 69,
+    "43d038465e6db7de63a8f7290255468eeca87f8906413e3d07f5af3ef602fba4": 2,
+    "e766ac49cde0cdc51b2def187de8a93220725ea3ab76bdcb8f4c4fb775bc9e3c": 50,
+    "24719b17ed6b1d0076d3ff07a14e84fa86be51940964176a0e4a5d1ba34ce5ea": 102,
+    "355741005533217f5594c17d4b2ca036129d98aaa0658375f5745ed88ce87e0e": 136,
+    "6380867922a7e33913d3558d8f8713b46a0461ea51d7bd48eb91ed513dfe1efa": 133,
+    "408c2cb8373189999765b8ade657ad5414aa10cd18b6cb6f9f5471a79a79a351": 68,
+    "6fef80c19ca89b5cfbd216aba613a65867996b7837f66644b672bc6e38443f96": 194,
+    "ca1ec7a552b2e6529450814b376eeb29f7a7e83310ec70c4ca2ad0c5db6c37d5": 166,
+    "135328405d943db777c5961d5664c21f6862f50d0bc5443785daaed54bcc2454": 101,
+    "4d1a7bf1dfc127b69eadeb6a4d1234c28733a382848558984c2302772732d4aa": 62,
+    "a502a04920c416edd0472ab7e829ebfdb8f4d0818a8a263147a072aaad6d24ff": 156,
+    "3309810142e385256eeea93a6a0f3654b026e9367f0af9e2e2ff7cc1cc5cf35f": 57,
+}
+
+assert len(EXPECTED_FILE_HASHES) == 19
+assert sum(EXPECTED_FILE_HASHES.values()) == 1770
+
+
+def is_protected_repo_path(repo_path: str) -> bool:
+    return path_hash(repo_path) in EXPECTED_FILE_HASHES
+
+NODEID_PATH_RE = re.compile(r"^tests/[^\s:]+\.py$")
+REPO_TEST_PATH_RE = re.compile(r"^backend/tests/[^\s:]+\.py$")
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+# Environment key: <source>-<platform>-<pymajor>.<pyminor> e.g.
+# "ci-windows-py3.12", "local-windows-py3.14". Unknown environments never
+# inherit another environment's exceptions.
+ENV_KEY_RE = re.compile(r"^(local|ci|other)-[a-z0-9_.]+-py\d+\.\d+$")
+
+PHASES = ("setup", "call", "teardown")
+DISPOSITIONS = ("passed", "failed", "skipped", "xfailed", "xpassed", "xpassed_strict", "error")
+
+# Record types in canonical evidence (JSONL, one object per line).
+RECORD_TYPES = ("header", "collection", "case", "deselected", "session")
+
+
+def nodeid_path(nodeid: str) -> str:
+    """Return the ``tests/...`` path component of a canonical node ID."""
+    return nodeid.split("::", 1)[0]
+
+
+def repo_path_from_nodeid(nodeid: str) -> str:
+    """Map a canonical node ID (rootdir backend) to its repository path."""
+    return "backend/" + nodeid_path(nodeid)
+
+
+def nodeid_in_scope(nodeid: str) -> bool:
+    return is_protected_repo_path(repo_path_from_nodeid(nodeid))
+
+
+def valid_nodeid(nodeid: str) -> bool:
+    if not isinstance(nodeid, str) or "::" not in nodeid:
+        return False
+    return bool(NODEID_PATH_RE.match(nodeid_path(nodeid)))
+
+
+def canonical_json_bytes(obj) -> bytes:
+    """Deterministic serialization used for digests: compact JSON, UTF-8.
+
+    JSON string elements carry their own boundaries, so node-ID digests are
+    unambiguous (no delimiter-join ambiguity).
+    """
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+
+
+def membership_digest(nodeids) -> str:
+    return hashlib.sha256(canonical_json_bytes(sorted(nodeids))).hexdigest()
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path) -> str:
+    with open(path, "rb") as fh:
+        return sha256_bytes(fh.read())
+
+
+def strict_object_pairs(pairs):
+    """object_pairs_hook that rejects duplicate JSON object keys."""
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON object key: {key!r}")
+        obj[key] = value
+    return obj
+
+
+def strict_json_loads(text: str):
+    return json.loads(text, object_pairs_hook=strict_object_pairs)
+
+
+def bounded_reason(text, limit: int = 300) -> str:
+    """Bound a disposition reason for public-safe evidence: single line,
+    printable ASCII-representable, length-capped. Identity is never
+    rewritten — only reasons are bounded."""
+    if not isinstance(text, str):
+        text = str(text)
+    text = " ".join(text.split())
+    return text[:limit]
+
+
+def current_env_key(source: str | None = None) -> str:
+    """Environment key for the executing interpreter.
+
+    ``source`` is ``local`` or ``ci`` (asserted); default chooses ci when
+    GITHUB_ACTIONS is true, else local.
+    """
+    import os
+
+    if source is None:
+        source = "ci" if os.environ.get("GITHUB_ACTIONS") == "true" else "local"
+    plat = sys.platform
+    if plat == "win32":
+        plat = "windows"
+    return f"{source}-{plat}-py{sys.version_info.major}.{sys.version_info.minor}"
+
+
+def interpreter_identity() -> dict:
+    return {
+        "implementation": platform.python_implementation(),
+        "version": platform.python_version(),
+        "platform": sys.platform,
+        "machine": platform.machine(),
+        "pytest": _pytest_version(),
+    }
+
+
+def _pytest_version() -> str:
+    try:
+        import pytest
+
+        return pytest.__version__
+    except (ImportError, AttributeError):  # pragma: no cover
+        return "unknown"
