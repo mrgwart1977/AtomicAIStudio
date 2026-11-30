@@ -445,7 +445,10 @@ def test_malformed_gguf(tmp_path):
 def test_unknown_format_refused(client, authed, tmp_path):
     """Random/unknown content gets NO registration — a structured job
     failure, never a successful row."""
-    src = _write(tmp_path, "blob.bin", os.urandom(64) + b"PK" + os.urandom(32))
+    # Deterministic unknown bytes: head[8] must not be b"{" (safetensors
+    # heuristic) and head[:4] must not be b"GGUF" — random bytes could
+    # accidentally satisfy either and change the refusal code.
+    src = _write(tmp_path, "blob.bin", b"\x00" * 64 + b"PK" + b"\x00" * 32)
     r = _import(client, authed, src)
     assert r.status_code == 202
     job = _wait_job(client, r.json()["job_id"])
