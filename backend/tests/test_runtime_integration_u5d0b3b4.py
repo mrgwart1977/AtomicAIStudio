@@ -2088,3 +2088,231 @@ def test_k15_n1_subclass_key_in_reference_refused(tmp_path):
     res = _integrate(scn, tmp_path, ref=ref)
     _assert_clean_refusal(res, tmp_path, "reference_unsupported")
     assert log == []
+
+
+# ----------------------------------------------------------- Group L
+# Q1: exact-identity type admission — a custom metaclass __eq__ must
+# never execute, and equality-admitted objects can never reach
+# traversal/copy dispatch. Q3: unpaired surrogates get a controlled
+# `*_unsupported` refusal instead of an escaping UnicodeEncodeError.
+
+def _eq_object(log, *, eq_raises=False, stateful_items=None):
+    """Arbitrary object (NOT a builtin subclass) admitted only through
+    equality: its custom metaclass defines __eq__/__hash__ matching
+    `list`, which the former `type(node) in (list, tuple)` membership
+    check would invoke — and which deepcopy's own dispatch table would
+    honour. Every overridable hook appends to `log`; construction is
+    completed before the caller resets the log, so an empty log after
+    integrate proves zero caller-hook execution."""
+    class Meta(type):
+        def __eq__(cls, other):
+            log.append("meta.__eq__")
+            if eq_raises:
+                raise RuntimeError("metaclass __eq__ executed")
+            return True
+
+        def __hash__(cls):
+            log.append("meta.__hash__")
+            return hash(list)
+
+    W = Meta("AdmittedByEquality", (), {})
+    W.__len__ = lambda s: (log.append("__len__"), 0)[1]
+    state = {"n": 0}
+
+    def _iter(s):
+        log.append("__iter__")
+        state["n"] += 1
+        if stateful_items is not None:
+            return iter(stateful_items[0 if state["n"] == 1 else 1])
+        return iter(())
+    W.__iter__ = _iter
+    W.__getitem__ = lambda s, k: (log.append("__getitem__"), 0)[1]
+    W.items = lambda s: (log.append("items"), iter(()))[1]
+    W.get = lambda s, *a: (log.append("get"), None)[1]
+    W.encode = lambda s, *a: (log.append("encode"), b"")[1]
+    W.__deepcopy__ = lambda s, memo: (log.append("__deepcopy__"), True)[1]
+    W.__reduce_ex__ = lambda s, p: (log.append("__reduce_ex__"),
+                                  (str, ("x",)))[1]
+    return W()
+
+
+def test_l01_q1_eq_admission_selection_refused(tmp_path):
+    """L01: a metaclass-equality object at the selection root is
+    refused as unsupported — meta.__eq__/__hash__ and every instance
+    hook stay unexecuted."""
+    scn = _single()
+    log = []
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([b""])
+    res = _integrate(scn, tmp_path,
+                     selection={"runtime": _eq_object(log)},
+                     authority=_auth(scn, ["runtime"]),
+                     transport=transport)
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+    assert log == []
+    assert calls == []
+
+
+def test_l02_q1_eq_admission_metadata_refused(tmp_path):
+    """L02: metaclass-equality object as the whole release-metadata
+    input is refused before any hook can run."""
+    scn = _single()
+    log = []
+    res = _integrate(scn, tmp_path, meta=_eq_object(log))
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_l03_q1_eq_admission_nested_metadata_refused(tmp_path):
+    """L03: metaclass-equality object nested inside valid metadata
+    assets is refused by the same identity dispatch."""
+    scn = _single()
+    log = []
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"] = [_eq_object(log)]
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_l04_q1_eq_admission_reference_root_refused(tmp_path):
+    """L04: metaclass-equality object at the reference root is refused
+    by the structural pre-walk before the reference foundation can
+    read it."""
+    scn = _single()
+    log = []
+    res = _integrate(scn, tmp_path, ref=_eq_object(log))
+    _assert_clean_refusal(res, tmp_path, "reference_unsupported")
+    assert log == []
+
+
+def test_l05_q1_eq_admission_nested_reference_refused(tmp_path):
+    """L05: metaclass-equality object nested inside a valid reference
+    release block is refused before normalization reaches it."""
+    scn = _single()
+    log = []
+    ref = copy.deepcopy(scn["ref"])
+    ref["release"]["tag"] = _eq_object(log)
+    res = _integrate(scn, tmp_path, ref=ref)
+    _assert_clean_refusal(res, tmp_path, "reference_unsupported")
+    assert log == []
+
+
+def test_l06_q1_raising_metaclass_eq_never_executes(tmp_path):
+    """L06: a metaclass __eq__ that RAISES must never run at all —
+    identity dispatch cannot invoke it, so refusal stays controlled."""
+    scn = _single()
+    log = []
+    res = _integrate(scn, tmp_path,
+                     selection={"runtime": _eq_object(log,
+                                                    eq_raises=True)},
+                     authority=_auth(scn, ["runtime"]))
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+    assert log == []
+
+
+def test_l07_q1_deepcopy_dispatch_substitution_prevented(tmp_path):
+    """L07: the demonstrated copy-dispatch hijack (metaclass __hash__/
+    __eq__ steering _deepcopy_dispatch toward _deepcopy_list) is
+    prevented — the object is refused at validating before copy
+    machinery is ever reached."""
+    scn = _single()
+    log = []
+    res = _integrate(scn, tmp_path,
+                     selection={"runtime": _eq_object(log)},
+                     authority=_auth(scn, ["runtime"]))
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+    assert log == []
+
+
+def test_l08_q1_stateful_traversal_substitution_prevented(tmp_path):
+    """L08: the demonstrated stateful-iteration mechanism (benign
+    content at validation, hostile content at copy) is refused at
+    validating — validation and snapshot can no longer diverge."""
+    scn = _single()
+    log = []
+    benign = dict(scn["meta"]["assets"][0])
+    hostile = dict(benign)
+    hostile["name"] = "SUBSTITUTED-asset.bin"
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"] = [_eq_object(log, stateful_items=[[benign],
+                                                    [hostile]])]
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_l09_q3_surrogate_reference_value_refused(tmp_path):
+    """L09: an unpaired surrogate in a reference string value is a
+    controlled refusal, not an escaping UnicodeEncodeError."""
+    scn = _single()
+    ref = copy.deepcopy(scn["ref"])
+    ref["release"]["tag"] = "v1\ud800"
+    res = _integrate(scn, tmp_path, ref=ref)
+    _assert_clean_refusal(res, tmp_path, "reference_unsupported")
+
+
+def test_l10_q3_surrogate_selection_value_refused(tmp_path):
+    """L10: unpaired surrogate in a selection value refused at
+    validating."""
+    scn = _single()
+    res = _integrate(scn, tmp_path,
+                     selection={"runtime": "r\ud800"},
+                     authority=_auth(scn, ["runtime"]))
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+
+
+def test_l11_q3_surrogate_metadata_value_refused(tmp_path):
+    """L11: unpaired surrogate in a release-metadata string value
+    refused at validating."""
+    scn = _single()
+    meta = copy.deepcopy(scn["meta"])
+    meta["tag_name"] = "v1\ud800"
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+
+
+def test_l12_q3_surrogate_dict_key_refused(tmp_path):
+    """L12: unpaired surrogate used as a dictionary key refused at
+    validating — keys flow through the same strict encode path."""
+    scn = _single()
+    res = _integrate(scn, tmp_path,
+                     selection={"run\ud800time": True},
+                     authority=_auth(scn, ["runtime"]))
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+
+
+def test_l13_q3_nested_surrogate_refused(tmp_path):
+    """L13: an unpaired surrogate nested inside a list-of-dicts
+    metadata field refused at validating."""
+    scn = _single()
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"][0]["name"] = "runtime\ud800.zip"
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+
+
+def test_l14_q3_valid_multibyte_unicode_accepted(tmp_path):
+    """L14: valid multibyte UTF-8 content remains fully supported —
+    a scenario built consistently with a multibyte member name flows
+    through the strict encode accounting, normalization, acquisition
+    and installation to committed publication."""
+    scn = _single(member_name="sd-🎮.exe")
+    res = _integrate(scn, tmp_path)
+    assert res["ok"] is True
+    assert res["state"] == "published"
+    assert res["synthetic_publication"] == "committed"
+
+
+def test_l15_genuine_integration_unchanged(tmp_path):
+    """L15: genuine acquisition-to-installation through the corrected
+    coordinator still succeeds end-to-end."""
+    scn = _single()
+    res = _integrate(scn, tmp_path)
+    assert res["ok"] is True
+    assert res["state"] == "published"
+    assert res["synthetic_publication"] == "committed"
+    assert _decls(res) == EXPECTED_DECLS

@@ -222,7 +222,12 @@ def _bounded_structure(obj, max_bytes=None) -> tuple:
         nodes += 1
         if nodes > _MAX_META_NODES or depth > _MAX_META_DEPTH:
             return "over_bound", total
-        if type(node) is dict:
+        # Identity-only dispatch: `type()`/is` invoke no caller code;
+        # equality-based membership (e.g. `in (list, tuple)`) would run
+        # a metaclass __eq__/__hash__ on custom classes and could admit
+        # them as containers — admission is by exact identity ONLY.
+        t = type(node)
+        if t is dict:
             if id(node) in active:
                 return "cyclic", total
             if len(node) > _MAX_META_NODES:
@@ -235,7 +240,7 @@ def _bounded_structure(obj, max_bytes=None) -> tuple:
                     return "unsupported", total
                 stack.append((k, depth + 1, True))
                 stack.append((v, depth + 1, True))
-        elif type(node) in (list, tuple):
+        elif t is list or t is tuple:
             if id(node) in active:
                 return "cyclic", total
             if len(node) > _MAX_META_NODES:
@@ -244,17 +249,23 @@ def _bounded_structure(obj, max_bytes=None) -> tuple:
             stack.append((node, depth, False))
             total += _CONTAINER_COST
             stack.extend((v, depth + 1, True) for v in node)
-        elif type(node) is str:
+        elif t is str:
             if len(node) > _MAX_META_STRING:
                 return "over_bound", total
-            total += len(node.encode("utf-8"))
-        elif node is None or type(node) is bool:
+            try:
+                total += len(node.encode("utf-8"))
+            except UnicodeEncodeError:
+                # An exact built-in str can still be unrepresentable in
+                # UTF-8 (unpaired surrogates): controlled refusal, not an
+                # escaping exception — and not an over-bound claim.
+                return "unsupported", total
+        elif node is None or t is bool:
             total += _SCALAR_COST
-        elif type(node) is int:
+        elif t is int:
             if not (-(1 << 63) <= node < (1 << 63)):
                 return "unsupported", total
             total += _SCALAR_COST
-        elif type(node) is float:
+        elif t is float:
             if not math.isfinite(node):
                 return "unsupported", total
             total += _SCALAR_COST
