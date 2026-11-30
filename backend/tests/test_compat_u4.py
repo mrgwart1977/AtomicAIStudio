@@ -968,10 +968,16 @@ def test_409_in_flight_different_inputs(client, authed, monkeypatch):
 def test_409_evaluate_all_in_flight(client, authed, monkeypatch):
     monkeypatch.setattr(hardware, "probe", lambda force=False: _hw())
     with _sess(client) as s:
+        # In-flight precondition must be deterministic: the job engine's
+        # runner claims only status="queued" rows, so a queued seed can be
+        # claimed and completed before the request is issued (observed as a
+        # flaky 202 on CI). A "running" seed is never claimed and remains
+        # in-flight for the duration of the request — the same convention
+        # already used by test_409_in_flight_different_inputs and _mkjob.
         s.add(GenerationJob(
             id="live2", project_id=None,
             adapter_id="ops.model.compat_eval", kind="model_compat_eval",
-            request_json={"scope": "all"}, status="queued",
+            request_json={"scope": "all"}, status="running",
             idempotency_key="compat_eval:all:x:y"))
         s.commit()
     r = client.post("/api/models/compat/evaluate-all", headers=authed)
