@@ -1717,3 +1717,374 @@ def test_j16_h5_reparse_staging_root_refused(tmp_path):
     # nothing was written through the reparse point
     assert list(target.iterdir()) == []
     assert calls == []
+
+
+# =============================================================== group K
+# F2 exact-type input custody — subclass refusal BEFORE any caller-
+# controlled traversal, conversion or copy hook can execute.
+
+
+def _spy_classes(log):
+    """Recording subclasses of every supported container/scalar type.
+    Any caller-overridable method invoked during the coordinator's
+    bounded traversal, validation or snapshot path is appended to the
+    shared `log` — an empty log after refusal proves non-execution."""
+    class HDict(dict):
+        def __len__(self):
+            log.append("dict.__len__")
+            return super().__len__()
+
+        def items(self):
+            log.append("dict.items")
+            return super().items()
+
+        def __iter__(self):
+            log.append("dict.__iter__")
+            return super().__iter__()
+
+        def __getitem__(self, k):
+            log.append("dict.__getitem__")
+            return super().__getitem__(k)
+
+        def get(self, *a):
+            log.append("dict.get")
+            return super().get(*a)
+
+        def __deepcopy__(self, memo):
+            log.append("dict.__deepcopy__")
+            return dict(self)
+
+        def __reduce_ex__(self, p):
+            log.append("dict.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    class HList(list):
+        def __len__(self):
+            log.append("list.__len__")
+            return super().__len__()
+
+        def __iter__(self):
+            log.append("list.__iter__")
+            return super().__iter__()
+
+        def __getitem__(self, k):
+            log.append("list.__getitem__")
+            return super().__getitem__(k)
+
+        def __deepcopy__(self, memo):
+            log.append("list.__deepcopy__")
+            return list(self)
+
+        def __reduce_ex__(self, p):
+            log.append("list.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    class HTuple(tuple):
+        def __len__(self):
+            log.append("tuple.__len__")
+            return super().__len__()
+
+        def __iter__(self):
+            log.append("tuple.__iter__")
+            return super().__iter__()
+
+        def __getitem__(self, k):
+            log.append("tuple.__getitem__")
+            return super().__getitem__(k)
+
+        def __deepcopy__(self, memo):
+            log.append("tuple.__deepcopy__")
+            return self
+
+        def __reduce_ex__(self, p):
+            log.append("tuple.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    class HStr(str):
+        def __len__(self):
+            log.append("str.__len__")
+            return super().__len__()
+
+        def encode(self, *a, **k):
+            log.append("str.encode")
+            return super().encode(*a, **k)
+
+        def strip(self, *a):
+            log.append("str.strip")
+            return super().strip(*a)
+
+        def __deepcopy__(self, memo):
+            log.append("str.__deepcopy__")
+            return self
+
+        def __reduce_ex__(self, p):
+            log.append("str.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    class HInt(int):
+        def __lt__(self, o):
+            log.append("int.__lt__")
+            return super().__lt__(o)
+
+        def __float__(self):
+            log.append("int.__float__")
+            return super().__float__()
+
+        def __deepcopy__(self, memo):
+            log.append("int.__deepcopy__")
+            return self
+
+        def __reduce_ex__(self, p):
+            log.append("int.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    class HFloat(float):
+        def __float__(self):
+            log.append("float.__float__")
+            return super().__float__()
+
+        def __deepcopy__(self, memo):
+            log.append("float.__deepcopy__")
+            return self
+
+        def __reduce_ex__(self, p):
+            log.append("float.__reduce_ex__")
+            return super().__reduce_ex__(p)
+
+    return HDict, HList, HTuple, HStr, HInt, HFloat
+
+
+def _assert_clean_refusal(res, tmp_path, code):
+    """Shared terminal-shape assertions for validating-stage refusals:
+    no acquisition, no installation, no managed writes anywhere under
+    the operation roots, and all five non-activation declarations."""
+    assert res["state"] == "refused"
+    assert res["stage"] == "validating"
+    assert res["refusals"] == [code]
+    assert res["acquisition"] is None
+    assert res["installation"] is None
+    assert _decls(res) == EXPECTED_DECLS
+    assert not (tmp_path / "staging").exists()
+    assert not (tmp_path / "gens").exists()
+
+
+def test_k01_n1_dict_subclass_selection_refused(tmp_path):
+    """N01: a dict subclass at the selection entry is refused before
+    any of its hooks can run — len/items/get/deepcopy never invoked."""
+    scn = _single()
+    log = []
+    HDict, _, _, _, _, _ = _spy_classes(log)
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([b""])
+    res = _integrate(scn, tmp_path,
+                     selection=HDict({"runtime": True}),
+                     authority=_auth(scn, ["runtime"]),
+                     transport=transport)
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+    assert log == []
+    assert calls == []
+
+
+def test_k02_n1_dict_subclass_metadata_refused(tmp_path):
+    """N02: a dict subclass at the release-metadata entry is refused
+    before its hooks can run."""
+    scn = _single()
+    log = []
+    HDict, _, _, _, _, _ = _spy_classes(log)
+    res = _integrate(scn, tmp_path,
+                     meta=HDict(copy.deepcopy(scn["meta"])))
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k03_n1_nested_dict_subclass_refused(tmp_path):
+    """N03: a dict subclass NESTED inside otherwise-valid metadata is
+    refused — exact-type enforcement traverses the whole structure."""
+    scn = _single()
+    log = []
+    HDict, _, _, _, _, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"] = [HDict(meta["assets"][0])]
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k04_n1_nested_list_subclass_refused(tmp_path):
+    """N04: a list subclass nested inside metadata is refused before
+    its __iter__/__getitem__ can run."""
+    scn = _single()
+    log = []
+    _, HList, _, _, _, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"] = HList(meta["assets"])
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k05_n1_nested_tuple_subclass_refused(tmp_path):
+    """N05: a tuple subclass nested inside metadata is refused."""
+    scn = _single()
+    log = []
+    _, _, HTuple, _, _, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["release_id"] = HTuple((1,))
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k06_n1_str_subclass_value_refused(tmp_path):
+    """N06: a str subclass used as a VALUE is refused before its
+    encode/len hooks can run."""
+    scn = _single()
+    log = []
+    _, _, _, HStr, _, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["tag_name"] = HStr(meta["tag_name"])
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k07_n1_str_subclass_dict_key_refused(tmp_path):
+    """N07: a str subclass used as a dictionary KEY is refused —
+    keys must be exact built-in strings."""
+    scn = _single()
+    log = []
+    _, _, _, HStr, _, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    key = HStr("tag_name")
+    meta[key] = meta.pop("tag_name")
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k08_n1_int_subclass_refused(tmp_path):
+    """N08: an int subclass used as a scalar value is refused before
+    comparison or conversion hooks can run."""
+    scn = _single()
+    log = []
+    _, _, _, _, HInt, _ = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["release_id"] = HInt(meta["release_id"])
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k09_n1_float_subclass_refused(tmp_path):
+    """N09: a float subclass used as a scalar value is refused."""
+    scn = _single()
+    log = []
+    _, _, _, _, _, HFloat = _spy_classes(log)
+    meta = copy.deepcopy(scn["meta"])
+    meta["assets"] = [HFloat(1.5)]
+    res = _integrate(scn, tmp_path, meta=meta)
+    _assert_clean_refusal(res, tmp_path, "release_metadata_unsupported")
+    assert log == []
+
+
+def test_k10_n1_original_copy_substitution_prevented(tmp_path):
+    """N10: the ORIGINAL end-to-end F2 mechanism — a caller selection
+    subclass whose __deepcopy__ substitutes runtime:False ->
+    runtime:True — is refused at validating through the public
+    integrate() entry point; the hook is never invoked."""
+    scn = _single()
+    calls = []
+
+    class Subst(dict):
+        def __deepcopy__(self, memo):
+            calls.append("copy_hook")
+            return {"runtime": True}
+
+    tcalls = []
+
+    def transport(url):
+        tcalls.append(url)
+        return iter([b""])
+    res = _integrate(scn, tmp_path, selection=Subst({"runtime": False}),
+                     authority=_auth(scn, ["runtime"]),
+                     transport=transport)
+    _assert_clean_refusal(res, tmp_path, "selection_unsupported")
+    assert calls == []               # copying hook never invoked
+    assert tcalls == []              # no transport callback
+    # no synthetic publication anywhere under the roots
+    assert not (tmp_path / "gens").exists()
+
+
+def test_k11_n1_supported_exact_builtins_accepted(tmp_path):
+    """N11: every supported exact built-in type passes the bounded
+    walk and the genuine operation completes."""
+    scn = _single()
+    structure = {"d": {"k": [1, ("t",)], "s": "x", "b": True,
+                         "i": -(1 << 63), "f": 1.5, "n": None},
+                 "empty": {}}
+    reason, _ = rint._bounded_structure(structure)
+    assert reason == "ok"
+    res = _integrate(scn, tmp_path)          # exact-built-in inputs
+    assert res["ok"], res["refusals"]
+
+
+def test_k12_n1_genuine_success_unchanged_context(tmp_path):
+    """N12: genuine acquisition-to-installation still completes with
+    the unchanged validated context after exact-type enforcement."""
+    scn = _single()
+    res = _integrate(scn, tmp_path)
+    assert res["ok"], res["refusals"]
+    assert res["acquisition"]["state"] == "completed"
+    assert res["installation"]["state"] == "published"
+    assert res["installation"]["publication"]["state"] == "committed"
+    assert res["synthetic_publication"] == "committed"
+    assert _decls(res) == EXPECTED_DECLS
+
+
+def test_k13_n1_dict_subclass_reference_refused(tmp_path):
+    """N2/ref-entry: a dict subclass reference is refused BEFORE the
+    reference foundation can invoke .get()/items()/strip() on it —
+    custody is established on the caller's input first."""
+    scn = _single()
+    log = []
+    HDict, _, _, _, _, _ = _spy_classes(log)
+    ref = HDict(copy.deepcopy(scn["ref"]))
+    res = _integrate(scn, tmp_path, ref=ref)
+    _assert_clean_refusal(res, tmp_path, "reference_unsupported")
+    assert log == []
+
+
+def test_k14_n1_nested_subclass_in_reference_refused(tmp_path):
+    """N2/nested: a dict or str subclass nested inside the reference
+    (release block or scalar field) is refused before foundation
+    normalization can reach it."""
+    scn = _single()
+    log = []
+    HDict, _, _, HStr, _, _ = _spy_classes(log)
+    ref = copy.deepcopy(scn["ref"])
+    ref["release"] = HDict(ref["release"])
+    res = _integrate(scn, tmp_path / "a", ref=ref)
+    _assert_clean_refusal(res, tmp_path / "a", "reference_unsupported")
+    ref2 = copy.deepcopy(scn["ref"])
+    ref2["runtime_key"] = HStr(ref2["runtime_key"])
+    res2 = _integrate(scn, tmp_path / "b", ref=ref2)
+    _assert_clean_refusal(res2, tmp_path / "b", "reference_unsupported")
+    assert log == []
+
+
+def test_k15_n1_subclass_key_in_reference_refused(tmp_path):
+    """N2/keys: a str subclass used as a key inside the reference is
+    refused before normalization reads it."""
+    scn = _single()
+    log = []
+    _, _, _, HStr, _, _ = _spy_classes(log)
+    ref = copy.deepcopy(scn["ref"])
+    rel = dict(ref["release"])
+    rel[HStr("tag")] = rel.pop("tag")
+    ref["release"] = rel
+    res = _integrate(scn, tmp_path, ref=ref)
+    _assert_clean_refusal(res, tmp_path, "reference_unsupported")
+    assert log == []

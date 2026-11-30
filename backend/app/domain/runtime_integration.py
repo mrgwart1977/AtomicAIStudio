@@ -105,18 +105,31 @@ _MAX_REFUSAL_LEN = 160
 _MAX_META_NODES = 65536          # structured input snapshot node bound
 _MAX_META_DEPTH = 48             # structured input nesting bound
 _MAX_META_STRING = 1 << 20       # per-string bound inside inputs
-_MAX_META_BYTES = 8 * 1024 * 1024
+_MAX_META_BYTES = 16 * 1024 * 1024
 # ^ aggregate representation budget for one structured input BEFORE
-#   snapshot copying. Derived from supported shapes: selection is
-#   {component: bool} over <=16 components (rref:v0 archive bound);
-#   release metadata holds <=8 releases x <=256 assets (racq:v0
-#   _MAX_RELEASES/_MAX_RELEASE_ASSETS), each asset a fixed six-field
-#   record whose strings are individually bound (name <=512 chars,
-#   url <=1024 chars, digest ~71 chars) -> ~3.7 MiB of worst-shape
-#   asset payload; 8 MiB leaves >2x headroom for keys, scalars and
-#   container accounting while still bounding the deepcopy. This is
-#   a representation-usage bound for snapshot custody, NOT a process
-#   RSS guarantee.
+#   snapshot copying. Derived from supported shapes under WORST-CASE
+#   UTF-8 expansion (4 bytes/char): selection is {component: bool}
+#   over <=16 components with <=128-char keys (rref:v0 bounds) ->
+#   ~10 KB. Release metadata holds <=8 releases x <=256 assets
+#   (racq:v0 _MAX_RELEASES/_MAX_RELEASE_ASSETS), each asset a fixed
+#   six-field record (name <=512 chars -> <=2048 B, url <=1024 chars
+#   -> <=4096 B, digest ~71 B, id/size scalars) -> ~6.3 KB worst per
+#   asset -> ~12.9 MB worst per full 8-release payload; 16 MiB
+#   leaves ~24% headroom so every contract-valid input remains
+#   accepted while still bounding the deepcopy. This is a
+#   representation-usage bound for snapshot custody, NOT a process
+#   RSS guarantee; char bounds and encoded-byte costs are distinct
+#   accounting units (UTF-8 worst-case 4x assumed).
+_MAX_REF_STRUCT_BYTES = 8 * 1024 * 1024
+# ^ pre-validation representation budget for the caller reference —
+#   exact-type custody must be established BEFORE the reference
+#   foundation reads caller objects (validate_reference invokes
+#   .get()/items()/strip() on supplied values, which would run
+#   subclass hooks). Worst-case contract-valid reference under
+#   worst-case UTF-8: <=2048 members x ~1.7 KB (name <=255,
+#   component <=128, sha256, size) ~3.4 MB + coverage skip_names
+#   <=2048 x ~1 KB ~2.1 MB + <=16 archives ~14 KB ~0.22 MB +
+#   release/scalars ~1 KB -> ~5.7 MB; 8 MiB leaves ~40% headroom.
 _SCALAR_COST = 32                # fixed units per scalar payload
 _CONTAINER_COST = 16             # fixed units per dict/list/tuple node
 _MAX_EVIDENCE_PAIRS = 64         # operation evidence fields
@@ -170,7 +183,7 @@ def _env(result: dict) -> dict:
             "phase": PHASE, **result}
 
 
-def _bounded_structure(obj) -> tuple:
+def _bounded_structure(obj, max_bytes=None) -> tuple:
     """Bounded structural pre-walk of a caller-supplied structured
     input BEFORE snapshotting — counts nodes/depth/strings and the
     aggregate representation budget, and stops early rather than
@@ -179,15 +192,24 @@ def _bounded_structure(obj) -> tuple:
     Returns ("ok", total_units) or ("cyclic"|"over_bound"|
     "unsupported", units_so_far).
 
-    Supported input types are exactly the JSON-shaped set: dict with
-    str keys, list, tuple, str, bool, int within signed-64 range,
-    finite float and None. Opaque objects are refused, never handed
-    to deepcopy — no caller-controlled conversion or copy hook can
-    run during validation or snapshotting. Repeated references are
-    accounted per occurrence (a snapshot/serialization pays them per
-    occurrence too); a container re-entered on its own DFS path is a
-    cycle and is rejected promptly via the active-path id set, not
-    by exhausting node/depth bounds."""
+    Supported input types are EXACT built-in JSON-shaped types:
+    exact dict with exact str keys, exact list, exact tuple, exact
+    str, exact bool, exact int within signed-64 range, exact finite
+    float and None. Type identity is checked with `type() is` —
+    subclasses of supported types are refused as unsupported BEFORE
+    any caller-overridable method (len/items/iter/getitem/encode/
+    conversion/copy hooks) could run on them: a node that fails the
+    exact-type checks reaches the unsupported branch without ever
+    being read. Exact builtins have fixed semantics — len/items/
+    encode on them and the later deepcopy snapshot can invoke no
+    caller-controlled hook, so the owned snapshot is always faithful
+    to the validated input. Repeated references are accounted per
+    occurrence (a snapshot/serialization pays them per occurrence
+    too); a container re-entered on its own DFS path is a cycle and
+    is rejected promptly via the active-path id set, not by
+    exhausting node/depth bounds."""
+    if max_bytes is None:
+        max_bytes = _MAX_META_BYTES
     nodes = 0
     total = 0
     stack = [(obj, 0, True)]
@@ -200,7 +222,7 @@ def _bounded_structure(obj) -> tuple:
         nodes += 1
         if nodes > _MAX_META_NODES or depth > _MAX_META_DEPTH:
             return "over_bound", total
-        if isinstance(node, dict):
+        if type(node) is dict:
             if id(node) in active:
                 return "cyclic", total
             if len(node) > _MAX_META_NODES:
@@ -209,11 +231,11 @@ def _bounded_structure(obj) -> tuple:
             stack.append((node, depth, False))
             total += _CONTAINER_COST
             for k, v in node.items():
-                if not isinstance(k, str):
+                if type(k) is not str:
                     return "unsupported", total
                 stack.append((k, depth + 1, True))
                 stack.append((v, depth + 1, True))
-        elif isinstance(node, (list, tuple)):
+        elif type(node) in (list, tuple):
             if id(node) in active:
                 return "cyclic", total
             if len(node) > _MAX_META_NODES:
@@ -222,23 +244,23 @@ def _bounded_structure(obj) -> tuple:
             stack.append((node, depth, False))
             total += _CONTAINER_COST
             stack.extend((v, depth + 1, True) for v in node)
-        elif isinstance(node, str):
+        elif type(node) is str:
             if len(node) > _MAX_META_STRING:
                 return "over_bound", total
             total += len(node.encode("utf-8"))
-        elif node is None or isinstance(node, bool):
+        elif node is None or type(node) is bool:
             total += _SCALAR_COST
-        elif isinstance(node, int):
+        elif type(node) is int:
             if not (-(1 << 63) <= node < (1 << 63)):
                 return "unsupported", total
             total += _SCALAR_COST
-        elif isinstance(node, float):
+        elif type(node) is float:
             if not math.isfinite(node):
                 return "unsupported", total
             total += _SCALAR_COST
         else:
             return "unsupported", total
-        if total > _MAX_META_BYTES:
+        if total > max_bytes:
             return "over_bound", total
     return "ok", total
 
@@ -304,6 +326,15 @@ def integrate(ref, *, authority, selection, release_metadata,
     try:
         # ---- I1: operation-owned input context BEFORE any caller-
         # controlled callback (transport / cancel_check) can run.
+        # Exact-type custody pre-walk on the caller reference — the
+        # reference foundation's normalize path invokes .get()/items()
+        # /strip() on supplied objects, so subclass instances must be
+        # refused here (before those reads) for the no-caller-hook and
+        # owned-equals-validated guarantees to hold on the ref path.
+        v = _bounded_structure(ref, _MAX_REF_STRUCT_BYTES)
+        if v[0] != "ok":
+            return out(S_REFUSED, "validating",
+                       [f"reference_{v[0]}"])
         vres = rr.validate_reference(ref)
         if not vres["ok"]:
             return out(S_REFUSED, "validating",
