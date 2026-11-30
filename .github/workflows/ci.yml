@@ -104,26 +104,42 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
+      - name: Governance manifest/policy verification (enforce)
+        working-directory: backend
+        run: |
+          python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+          python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+      # Protected-change inventory vs the PR base: structural protected
+      # changes fail closed; all governance-surface changes are surfaced
+      # for owner semantic review (H6 — classification, not authorization).
+      - name: Governance change inventory (enforce)
+        if: github.event_name == 'pull_request'
+        working-directory: backend
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          python -m governance.verify change-inventory --base FETCH_HEAD --head HEAD --enforce
       - name: Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)
         shell: pwsh
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml "governance-evidence/junit-${{ github.job }}.xml"
-      # DISCOVERY-ONLY governance verification: informational, never blocks
-      # merges. Candidate manifest/policy are unratified; G3-1C enforcement
-      # is not activated by this step.
-      - name: Verify governance evidence (discovery — informational)
+        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl"
+      # G3-1C ENFORCEMENT: ratified manifest/policy required; unapproved
+      # protected dispositions, evidence defects and identity mismatches
+      # fail this required job. No continue-on-error.
+      - name: Verify governance evidence (enforce)
         if: always() && !cancelled()
-        continue-on-error: true
         working-directory: backend
-        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
-      - name: Upload governance discovery evidence
+        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-env-key "ci-windows-py3.12"
+      # Required public-safe evidence: canonical JSONL only — raw JUnit and
+      # console logs are never uploaded (H4). Missing files fail the job.
+      - name: Upload governance evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/governance-evidence/
+          path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
+          if-no-files-found: error
           retention-days: 90
 
   backend-314:
@@ -147,26 +163,42 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
+      - name: Governance manifest/policy verification (enforce)
+        working-directory: backend
+        run: |
+          python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+          python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+      # Protected-change inventory vs the PR base: structural protected
+      # changes fail closed; all governance-surface changes are surfaced
+      # for owner semantic review (H6 — classification, not authorization).
+      - name: Governance change inventory (enforce)
+        if: github.event_name == 'pull_request'
+        working-directory: backend
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          python -m governance.verify change-inventory --base FETCH_HEAD --head HEAD --enforce
       - name: Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)
         shell: pwsh
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --junitxml "governance-evidence/junit-${{ github.job }}.xml"
-      # DISCOVERY-ONLY governance verification: informational, never blocks
-      # merges. Candidate manifest/policy are unratified; G3-1C enforcement
-      # is not activated by this step.
-      - name: Verify governance evidence (discovery — informational)
+        run: python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl"
+      # G3-1C ENFORCEMENT: ratified manifest/policy required; unapproved
+      # protected dispositions, evidence defects and identity mismatches
+      # fail this required job. No continue-on-error.
+      - name: Verify governance evidence (enforce)
         if: always() && !cancelled()
-        continue-on-error: true
         working-directory: backend
-        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode discovery --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}"
-      - name: Upload governance discovery evidence
+        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-env-key "ci-windows-py3.14"
+      # Required public-safe evidence: canonical JSONL only — raw JUnit and
+      # console logs are never uploaded (H4). Missing files fail the job.
+      - name: Upload governance evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/governance-evidence/
+          path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
+          if-no-files-found: error
           retention-days: 90
 
   # Platform-independent: tsc + vite produce identical output on Linux,

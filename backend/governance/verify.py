@@ -63,6 +63,7 @@ MANIFEST_KEYS = {
     "authorized_renames",
     "provenance",
     "qualifications",
+    "ratification",
 }
 
 
@@ -75,10 +76,16 @@ def in_manifest_scope(manifest, nodeid):
     return S.nodeid_path(nodeid) in manifest_scope_paths(manifest)
 
 
-def validate_manifest(obj, report, expected_files=None, expected_total=None):
+def validate_manifest(obj, report, expected_files=None, expected_total=None,
+                      require_ratified=False, expected_digest=None):
     """Validate a manifest. ``expected_files``/``expected_total`` pin the
     production inventory (defaults: the accepted 19-file / 1770 baseline);
-    tests pass synthetic expectations."""
+    tests pass synthetic expectations.
+
+    ``require_ratified``: refuse unratified candidates (enforcement gate).
+    ``expected_digest``: require membership_sha256 to equal this exact
+    owner-ratified digest — a self-consistent manifest that merely
+    recomputes its own digest does NOT satisfy this (H1)."""
     if expected_files is None:
         expected_files = sorted(S.EXPECTED_FILE_HASHES)  # hash-keyed production inventory
         hash_expected = True
@@ -101,8 +108,27 @@ def validate_manifest(obj, report, expected_files=None, expected_total=None):
 
     if obj["schema"] != S.MANIFEST_SCHEMA:
         _fail_report(report, "UNSUPPORTED_SCHEMA", f"schema={obj['schema']!r}")
-    if obj["status"] != "candidate" or obj["ratified"] is not False:
-        _fail_report(report, "NOT_CANDIDATE", "manifest must be unratified candidate")
+    status = obj["status"]
+    if status not in ("candidate", "ratified"):
+        _fail_report(report, "BAD_STATUS", f"status={status!r}")
+    elif obj["ratified"] is not (status == "ratified"):
+        _fail_report(report, "STATUS_INCONSISTENT",
+                     f"ratified={obj['ratified']!r} inconsistent with status={status!r}")
+    elif status == "candidate":
+        if obj["ratification"] is not None:
+            _fail_report(report, "STATUS_INCONSISTENT",
+                         "candidate manifest must carry ratification=null")
+    else:
+        ratif = obj["ratification"]
+        if (not isinstance(ratif, dict) or not ratif.get("gate")
+                or not ratif.get("authorization")):
+            _fail_report(report, "BAD_RATIFICATION",
+                         "ratified manifest requires ratification provenance (gate + authorization)")
+        elif ratif.get("applies_to_digest") is not None and ratif["applies_to_digest"] != obj["membership_sha256"]:
+            _fail_report(report, "BAD_RATIFICATION",
+                         "ratification.applies_to_digest != membership_sha256")
+    if require_ratified and status != "ratified":
+        _fail_report(report, "UNRATIFIED_MANIFEST", "enforcement requires a ratified manifest")
 
     src = obj["source"]
     if not isinstance(src, dict) or not S.HEX40_RE.match(str(src.get("commit", ""))) or not S.HEX40_RE.match(str(src.get("tree", ""))):
@@ -146,6 +172,9 @@ def validate_manifest(obj, report, expected_files=None, expected_total=None):
         _fail_report(report, "WRONG_BASELINE_TOTAL", f"membership size {len(membership)} != {expected_total}")
     if not S.HEX64_RE.match(str(obj["membership_sha256"])) or obj["membership_sha256"] != S.membership_digest(membership):
         _fail_report(report, "BAD_MEMBERSHIP_DIGEST", "membership_sha256 mismatch")
+    if expected_digest is not None and obj["membership_sha256"] != expected_digest:
+        _fail_report(report, "MEMBERSHIP_DIGEST_MISMATCH",
+                     "membership_sha256 does not equal the owner-ratified digest")
 
     fc = obj["file_counts"]
     if not isinstance(fc, dict) or set(fc) != set(pf):
@@ -179,7 +208,7 @@ EXCEPTION_KEYS = {"nodeid", "environments", "disposition", "reason", "authorizat
 PROPOSAL_KEYS = {"nodeid", "environments", "observed", "reason", "status", "evidence_ref"}
 
 
-def validate_policy(obj, report, in_scope=None):
+def validate_policy(obj, report, in_scope=None, require_ratified=False):
     if in_scope is None:
         in_scope = S.nodeid_in_scope
     if not isinstance(obj, dict):
@@ -195,8 +224,14 @@ def validate_policy(obj, report, in_scope=None):
         return None
     if obj["schema"] != S.POLICY_SCHEMA:
         _fail_report(report, "UNSUPPORTED_SCHEMA", f"schema={obj['schema']!r}")
-    if obj["status"] != "candidate" or obj["ratified"] is not False:
-        _fail_report(report, "UNRATIFIED_POLICY_REQUIRED", "policy must be unratified candidate at this stage")
+    status = obj["status"]
+    if status not in ("candidate", "ratified"):
+        _fail_report(report, "BAD_STATUS", f"status={status!r}")
+    elif obj["ratified"] is not (status == "ratified"):
+        _fail_report(report, "STATUS_INCONSISTENT",
+                     f"ratified={obj['ratified']!r} inconsistent with status={status!r}")
+    if require_ratified and status != "ratified":
+        _fail_report(report, "UNRATIFIED_POLICY", "enforcement requires a ratified policy")
     if obj["default_disposition"] != "pass":
         _fail_report(report, "BAD_DEFAULT", "default_disposition must be 'pass'")
     for i, exc in enumerate(obj["approved_exceptions"]):
@@ -207,8 +242,12 @@ def validate_policy(obj, report, in_scope=None):
             _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] nodeid invalid/out of scope")
         if not isinstance(exc["environments"], list) or not exc["environments"] or not all(S.ENV_KEY_RE.match(str(e)) for e in exc["environments"]):
             _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] bad environments")
-        if exc["disposition"] not in S.DISPOSITIONS:
-            _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] bad disposition")
+        # Approved exceptions may cover conditional skips ONLY — never
+        # failures, xfails, xpasses or missing execution.
+        if exc["disposition"] != "skipped":
+            _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] disposition must be 'skipped'")
+        if not isinstance(exc["reason"], str) or not exc["reason"]:
+            _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] requires an exact approved reason")
         if exc["ratified"] is not True or not isinstance(exc["authorization"], str) or not exc["authorization"]:
             _fail_report(report, "UNRATIFIED_EXCEPTION", f"approved_exceptions[{i}] lacks ratified authorization")
     for i, p in enumerate(obj["discovery_proposals"]):
@@ -294,6 +333,22 @@ def _case_disposition(phases):
     return (disp, call.get("reason"), None)
 
 
+def _normalize_reason(reason):
+    """Normalize a disposition reason for approved-exception comparison:
+    whitespace-collapsed with pytest's ``Skipped: `` longrepr prefix
+    stripped. Only the prefix is removed — no case-folding, no rewriting."""
+    if not isinstance(reason, str):
+        return ""
+    text = " ".join(reason.split())
+    if text.startswith("Skipped: "):
+        text = text[len("Skipped: "):].strip()
+    return text
+
+
+def _reason_matches(approved, observed):
+    return bool(approved) and _normalize_reason(approved) == _normalize_reason(observed)
+
+
 def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
     records = _load_evidence(evidence_path, report)
     if records is None:
@@ -316,12 +371,25 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
         _fail_report(report, "DUPLICATE_RECORD", f"{len(sessions)} session records")
     if len(collections) > 1:
         _fail_report(report, "DUPLICATE_RECORD", f"{len(collections)} collection records")
+    # Valid record order: header -> collection -> case/deselected -> session.
+    # No records may follow the terminal session record.
+    _RANK = {"header": 0, "collection": 1, "case": 2, "deselected": 2, "session": 3}
+    prev_rank = -1
+    for rec in records:
+        rank = _RANK.get(rec["type"], 9)
+        if rank < prev_rank:
+            _fail_report(report, "BAD_RECORD_ORDER", f"record order violated at {rec['type']}")
+            break
+        prev_rank = rank
     if not sessions or records[-1].get("type") != "session":
         _fail_report(report, "INCOMPLETE_SESSION", "no terminal session record")
         return
     session = sessions[0]
     if session.get("status") != "complete":
         _fail_report(report, "INCOMPLETE_SESSION", "session status not complete")
+    if mode == "enforce" and session.get("exitstatus") != 0:
+        _fail_report(report, "NONZERO_EXIT",
+                     f"enforcement requires pytest exitstatus 0, got {session.get('exitstatus')!r}")
     if not collections:
         _fail_report(report, "MISSING_COLLECTION_EVIDENCE", "no collection record")
         return
@@ -343,6 +411,14 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
     for field, want in checks:
         if want is not None and str(asserted.get(field)) != str(want):
             _fail_report(report, "IDENTITY_MISMATCH", f"{field}: asserted={asserted.get(field)!r} expected={want!r}")
+    # Environment identity (H2): enforcement requires an expected,
+    # well-formed env key — unknown environments never inherit exceptions.
+    env_key = str(asserted.get("env_key") or "")
+    if mode == "enforce":
+        if not expect.get("env_key"):
+            _fail_report(report, "MISSING_EXPECTATION", "enforce mode requires --expect-env-key")
+        if not S.ENV_KEY_RE.match(env_key):
+            _fail_report(report, "BAD_ENV_IDENTITY", f"unsupported/ambiguous env_key {env_key!r}")
 
     # Execution-session collection must cover the manifest exactly within
     # protected scope (manifest ⊆ session collection, equality in scope).
@@ -351,6 +427,7 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
         _fail_report(report, "DUPLICATE_COLLECTED_ID", "session collection has duplicates")
     protected_collected = sorted(n for n in collected if in_manifest_scope(manifest, n))
     verify_collection(manifest, protected_collected, report)
+    collected_set = set(collected)
     for nid in deselected:
         if in_manifest_scope(manifest, nid):
             _fail_report(report, "DESELECTED_PROTECTED", nid)
@@ -364,17 +441,19 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
         if not isinstance(nid, str) or when not in S.PHASES:
             _fail_report(report, "MALFORMED_EVIDENCE", f"bad case record: {rec!r}")
             continue
+        if nid not in collected_set:
+            _fail_report(report, "CASE_OUTSIDE_COLLECTION", f"{nid} has case records but was not collected")
         key = (nid, when)
         if key in seen:
             _fail_report(report, "DUPLICATE_PHASE", f"repeated {when} record for {nid}")
         seen.add(key)
         phases_by_case.setdefault(nid, {})[when] = rec
 
-    env_key = asserted.get("env_key", "")
     exceptions = {}
     if policy:
         for exc in policy["approved_exceptions"]:
-            exceptions[(exc["nodeid"], exc["disposition"])] = exc
+            if isinstance(exc, dict) and "nodeid" in exc and "disposition" in exc:
+                exceptions[(exc["nodeid"], exc["disposition"])] = exc
 
     dispositions = {"protected": {}, "unprotected": {}}
     for nid in sorted(phases_by_case):
@@ -388,11 +467,16 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
         if scope != "protected" or disp == "passed":
             continue
         exc = exceptions.get((nid, disp))
-        approved = exc is not None and env_key in exc["environments"]
+        approved = (exc is not None and env_key in exc["environments"]
+                    and _reason_matches(exc.get("reason"), reason))
         if approved:
             _note(report, "APPROVED_DISPOSITION", f"{nid}: {disp} ({reason or 'no reason'})")
         elif mode == "enforce":
-            _fail_report(report, "UNAPPROVED_DISPOSITION", f"{nid}: {disp} in {env_key}")
+            if exc is not None and env_key in exc["environments"]:
+                detail = f"{nid}: {disp} in {env_key} — reason does not match the approved exception"
+            else:
+                detail = f"{nid}: {disp} in {env_key}"
+            _fail_report(report, "UNAPPROVED_DISPOSITION", detail)
         else:
             _note(report, "OBSERVED_DISPOSITION", f"{nid}: {disp} in {env_key} ({reason or 'no reason'})")
 
@@ -438,11 +522,21 @@ def _worktree_hash(repo, path):
     return S.sha256_file(full) if os.path.isfile(full) else None
 
 
-def change_inventory(repo, base, head, report):
+def change_inventory(repo, base, head, report, enforce=False):
+    """Classified change inventory vs the accepted base.
+
+    Mechanical enforcement (``enforce``): protected-file structural
+    changes (add/remove/rename = membership-structure evolution) are
+    violations — ratified membership cannot evolve silently. Protected
+    *source* edits and all governance-surface changes are surfaced as
+    observations; owner semantic review remains the procedural gate
+    (H6 — no PR self-authorizes through a matching internal digest)."""
     if head == "WORKTREE":
-        diff_args = ["git", "diff", "--name-status", base]
+        diff_args = ["git", "diff", "--name-status", "-M", base]
     else:
-        diff_args = ["git", "diff", "--name-status", f"{base}...{head}"]
+        # Two-tree diff (base vs head trees): equivalent to the PR delta and
+        # does not require merge-base history — works under shallow fetches.
+        diff_args = ["git", "diff", "--name-status", "-M", base, head]
     diff = subprocess.run(
         diff_args, cwd=repo, capture_output=True, text=True, timeout=30,
         check=False,
@@ -483,6 +577,9 @@ def change_inventory(repo, base, head, report):
             )
             if cls.startswith("PROTECTED"):
                 _note(report, "PROTECTED_CHANGE", f"{status} {path}")
+                if enforce and cls != "PROTECTED_SOURCE_CHANGE":
+                    _fail_report(report, "PROTECTED_STRUCTURE_CHANGE",
+                                 f"{status} {path}: protected membership structure cannot evolve without ratified-digest evolution")
     report["changes"] = changes
     return changes
 
@@ -505,9 +602,11 @@ def main(argv=None):
 
     p = sub.add_parser("manifest")
     p.add_argument("--manifest", required=True)
+    p.add_argument("--require-ratified", action="store_true")
 
     p = sub.add_parser("policy")
     p.add_argument("--policy", required=True)
+    p.add_argument("--require-ratified", action="store_true")
 
     p = sub.add_parser("collection")
     p.add_argument("--manifest", required=True)
@@ -529,6 +628,7 @@ def main(argv=None):
     p.add_argument("--base", required=True)
     p.add_argument("--head", default="HEAD")
     p.add_argument("--repo", default=".")
+    p.add_argument("--enforce", action="store_true")
 
     args = ap.parse_args(argv)
     report = _new_report()
@@ -536,13 +636,13 @@ def main(argv=None):
     if args.cmd == "manifest":
         obj = _load_json_file(args.manifest, report, "manifest")
         if obj is not None:
-            validate_manifest(obj, report)
+            validate_manifest(obj, report, require_ratified=args.require_ratified)
         return _emit(report, "manifest")
 
     if args.cmd == "policy":
         obj = _load_json_file(args.policy, report, "policy")
         if obj is not None:
-            validate_policy(obj, report)
+            validate_policy(obj, report, require_ratified=args.require_ratified)
         return _emit(report, "policy")
 
     if args.cmd == "collection":
@@ -560,11 +660,16 @@ def main(argv=None):
         return _emit(report, "collection")
 
     if args.cmd == "evidence":
+        enforce = args.mode == "enforce"
         mobj = _load_json_file(args.manifest, report, "manifest")
         pobj = _load_json_file(args.policy, report, "policy")
-        manifest = validate_manifest(mobj, report) if mobj is not None else None
+        manifest = (
+            validate_manifest(mobj, report, require_ratified=enforce,
+                              expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST if enforce else None)
+            if mobj is not None else None
+        )
         scope = (lambda n: in_manifest_scope(manifest, n)) if manifest is not None else None
-        policy = validate_policy(pobj, report, in_scope=scope) if pobj is not None else None
+        policy = validate_policy(pobj, report, in_scope=scope, require_ratified=enforce) if pobj is not None else None
         expect = {
             "commit": args.expect_commit,
             "tree": args.expect_tree,
@@ -578,7 +683,7 @@ def main(argv=None):
         return _emit(report, args.mode)
 
     if args.cmd == "change-inventory":
-        change_inventory(args.repo, args.base, args.head, report)
+        change_inventory(args.repo, args.base, args.head, report, enforce=args.enforce)
         return _emit(report, "change-inventory")
 
     return 2

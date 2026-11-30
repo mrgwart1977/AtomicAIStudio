@@ -273,3 +273,76 @@ def test_bounded():
                and r["nodeid"].endswith("test_bounded"))
     assert len(rec["reason"]) <= 300
     assert "\n" not in rec["reason"]
+
+
+# ------------------------------------------------------- H4 public-safety
+ALLOWED_KEYS = {
+    "header": {"schema", "type", "asserted", "interpreter", "rootdir", "nodeid_prefix"},
+    "collection": {"schema", "type", "status", "count", "nodeids"},
+    "case": {"schema", "type", "nodeid", "when", "outcome", "wasxfail", "reason"},
+    "deselected": {"schema", "type", "count", "nodeids"},
+    "session": {"schema", "type", "status", "exitstatus"},
+}
+
+
+def test_evidence_no_exception_output_or_traceback_sentinels(tmp_path):
+    """H4 sentinel test: exception messages, captured stdout/stderr and
+    tracebacks are NEVER part of canonical evidence."""
+    exc = "SENTINEL-EXC-9f3a-donotpublish"
+    out = "SENTINEL-OUT-71bc-donotpublish"
+    write_suite(tmp_path, f"""import sys
+
+def test_fail_sentinel():
+    print("{out}")
+    sys.stderr.write("{out}\\n")
+    raise RuntimeError("{exc}")
+""")
+    proc, recs = run_pytest(tmp_path)
+    assert proc.returncode != 0
+    blob = "\n".join(json.dumps(r, ensure_ascii=False) for r in recs)
+    assert exc not in blob
+    assert out not in blob
+    assert "Traceback" not in blob
+
+
+def test_evidence_records_allowlisted_fields_only(tmp_path):
+    write_suite(tmp_path, """import pytest
+
+@pytest.mark.xfail(reason="SENTINEL-XF-22dd-donotpublish")
+def test_xf():
+    assert False
+
+def test_skip():
+    pytest.skip("SENTINEL-SKIP-33ee-donotpublish")
+
+def test_fail():
+    raise RuntimeError("SENTINEL-EXC-44ff-donotpublish")
+""")
+    proc, recs = run_pytest(tmp_path)
+    assert proc.returncode != 0
+    assert recs  # evidence produced
+    for r in recs:
+        assert set(r) <= ALLOWED_KEYS[r["type"]], f"{r['type']} carries non-allowlisted keys: {set(r) - ALLOWED_KEYS[r['type']]}"
+    # xfail marker-reason payloads are never emitted verbatim — the reason
+    # field carries only the bounded assertion-source line at most
+    xf = phases(recs, "test_scratch.py::test_xf")["call"]
+    assert "SENTINEL-XF-22dd" not in json.dumps(xf)
+    assert set(xf) <= ALLOWED_KEYS["case"]
+
+
+def test_skip_reason_is_bounded_allowlisted_channel(tmp_path):
+    """Skip reasons are an intentional bounded channel (approved
+    conditional-skip matching needs them) — present, bounded, single-line,
+    and the ONLY payload on the record."""
+    sentinel = "SENTINEL-SKIP-aa55-synthetic-not-a-secret " + "y" * 500
+    write_suite(tmp_path, f"""import pytest
+
+def test_sk():
+    pytest.skip({sentinel!r})
+""")
+    proc, recs = run_pytest(tmp_path)
+    assert proc.returncode == 0
+    rec = next(r for r in recs if r["type"] == "case" and r["when"] == "call")
+    assert rec["reason"].startswith("Skipped: SENTINEL-SKIP-aa55")
+    assert len(rec["reason"]) <= 300 and "\n" not in rec["reason"]
+    assert set(rec) <= ALLOWED_KEYS["case"]

@@ -63,6 +63,14 @@ EXPECTED_FILE_HASHES = {
 assert len(EXPECTED_FILE_HASHES) == 19
 assert sum(EXPECTED_FILE_HASHES.values()) == 1770
 
+# Owner-ratified initial executable membership (G3-1C conditional
+# ratification, authorization §6). Enforcement mode requires the manifest's
+# membership_sha256 to equal this exact digest — a self-consistent manifest
+# carrying its own recomputed digest is NOT sufficient. Membership evolution
+# requires an owner-authorized change to THIS constant, which is itself a
+# governance-infrastructure change surfaced by the change inventory.
+RATIFIED_MEMBERSHIP_DIGEST = "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753"
+
 
 def is_protected_repo_path(repo_path: str) -> bool:
     return path_hash(repo_path) in EXPECTED_FILE_HASHES

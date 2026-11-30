@@ -42,7 +42,19 @@ def make_manifest(**over):
         "authorized_renames": [],
         "provenance": {},
         "qualifications": [],
+        "ratification": None,
     }
+    m.update(over)
+    return m
+
+
+def ratified_manifest(**over):
+    ratif = {
+        "gate": "test-gate",
+        "authorization": "test-owner",
+        "applies_to_digest": S.membership_digest(MEMBERSHIP),
+    }
+    m = make_manifest(status="ratified", ratified=True, ratification=ratif)
     m.update(over)
     return m
 
@@ -413,16 +425,16 @@ def test_evidence_skip_discovery_vs_enforce():
     d = run_ev(_path(), mode="discovery", cases=cases)
     assert "UNAPPROVED_DISPOSITION" not in codes(d)
     assert "OBSERVED_DISPOSITION" in obs(d)
-    e = run_ev(_path(), mode="enforce", cases=cases)
+    e = run_ev(_path(), mode="enforce", cases=cases, expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" in codes(e)
 
 
 def test_evidence_authorized_skip_enforce():
     exc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
-           "reason": "no symlinks", "authorization": "owner-gate-2", "ratified": True}
+           "reason": "needs symlink", "authorization": "owner-gate-2", "ratified": True}
     pol = make_policy(approved_exceptions=[exc])
-    cases = [(MEMBERSHIP[0], "skipped", "needs symlink")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
-    report = run_ev(_path(), mode="enforce", policy=pol, cases=cases)
+    cases = [(MEMBERSHIP[0], "skipped", "Skipped: needs symlink")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    report = run_ev(_path(), mode="enforce", policy=pol, cases=cases, expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" not in codes(report)
     assert "APPROVED_DISPOSITION" in obs(report)
 
@@ -432,14 +444,14 @@ def test_evidence_exception_wrong_environment():
            "reason": "r", "authorization": "x", "ratified": True}
     pol = make_policy(approved_exceptions=[exc])
     cases = [(MEMBERSHIP[0], "skipped", "s")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
-    report = run_ev(_path(), mode="enforce", policy=pol, cases=cases)
+    report = run_ev(_path(), mode="enforce", policy=pol, cases=cases, expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" in codes(report)  # other env's approval never inherits
 
 
 def test_evidence_xfail_xpass_dispositions():
     cases = [(MEMBERSHIP[0], "xfailed", "known"), (MEMBERSHIP[1], "xpassed", None)] + \
             [(n, "passed", None) for n in MEMBERSHIP[2:]]
-    report = run_ev(_path(), mode="enforce", cases=cases)
+    report = run_ev(_path(), mode="enforce", cases=cases, expect={"env_key": ENV})
     ds = report["dispositions"]["protected"]
     assert ds[MEMBERSHIP[0]]["disposition"] == "xfailed"
     assert ds[MEMBERSHIP[1]]["disposition"] == "xpassed"
@@ -555,3 +567,296 @@ def test_change_inventory_protected_file_removed():
     report = _inv(repo)
     cls = {c["path"]: c["classification"] for c in report["changes"]}
     assert cls["backend/tests/test_a7_scheduling.py"] == "PROTECTED_FILE_REMOVED"
+
+
+# ---------------------------------------------------- G3-1C: ratification (H1/H2)
+def test_manifest_ratified_stage():
+    report = rep()
+    m = ratified_manifest()
+    assert V.validate_manifest(m, report, expected_files=sorted(FILES),
+                               expected_total=TOTAL, require_ratified=True)
+    assert report["violations"] == []
+
+
+def test_h2_unratified_manifest_refused_enforce():
+    report = rep()
+    V.validate_manifest(make_manifest(), report, expected_files=sorted(FILES),
+                        expected_total=TOTAL, require_ratified=True)
+    assert "UNRATIFIED_MANIFEST" in codes(report)
+
+
+def test_h2_bad_and_inconsistent_ratification():
+    report = rep()
+    V.validate_manifest(ratified_manifest(ratification={}), report,
+                        expected_files=sorted(FILES), expected_total=TOTAL,
+                        require_ratified=True)
+    assert "BAD_RATIFICATION" in codes(report)
+    report = rep()
+    m = ratified_manifest(ratification={"gate": "g", "authorization": "a",
+                                        "applies_to_digest": "0" * 64})
+    V.validate_manifest(m, report, expected_files=sorted(FILES), expected_total=TOTAL)
+    assert "BAD_RATIFICATION" in codes(report)  # applies_to_digest mismatch
+    report = rep()
+    m = make_manifest(status="ratified", ratified=False)
+    V.validate_manifest(m, report, expected_files=sorted(FILES), expected_total=TOTAL)
+    assert "STATUS_INCONSISTENT" in codes(report)
+    report = rep()
+    m = make_manifest(ratification={"gate": "g", "authorization": "a"})
+    V.validate_manifest(m, report, expected_files=sorted(FILES), expected_total=TOTAL)
+    assert "STATUS_INCONSISTENT" in codes(report)  # candidate + provenance
+
+
+def test_h1_same_count_replacement_fails_digest_gate():
+    # An unauthorized same-count replacement is schema-valid and carries a
+    # self-consistent recomputed digest — it still fails the ratified
+    # digest gate (H1: self-consistent membership is not authorization).
+    repl = sorted(n + "_replaced" for n in MEMBERSHIP)
+    m = ratified_manifest(
+        membership=repl,
+        membership_sha256=S.membership_digest(repl),
+        ratification={"gate": "g", "authorization": "a",
+                      "applies_to_digest": S.membership_digest(repl)})
+    report = rep()
+    V.validate_manifest(m, report, expected_files=sorted(FILES),
+                        expected_total=TOTAL, require_ratified=True,
+                        expected_digest=S.membership_digest(MEMBERSHIP))
+    assert "MEMBERSHIP_DIGEST_MISMATCH" in codes(report)
+    assert "BAD_MEMBERSHIP_DIGEST" not in codes(report)  # it IS self-consistent
+    # and without the digest gate it would pass — the gate is what stops it
+    report = rep()
+    V.validate_manifest(m, report, expected_files=sorted(FILES),
+                        expected_total=TOTAL, require_ratified=True)
+    assert "MEMBERSHIP_DIGEST_MISMATCH" not in codes(report)
+
+
+def test_h2_policy_enforce_requirements():
+    report = rep()
+    V.validate_policy(make_policy(), report, require_ratified=True)
+    assert "UNRATIFIED_POLICY" in codes(report)
+    report = rep()
+    p = make_policy(status="ratified", ratified=True)
+    assert V.validate_policy(p, report, require_ratified=True)
+    assert report["violations"] == []
+    # discovery proposal masquerading as an approved exception -> bad keys
+    report = rep()
+    proposal = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "observed": "skipped",
+                "reason": "r", "status": "proposed", "evidence_ref": "e"}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[proposal]), report,
+                      require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)
+    # exceptions may only cover conditional skips — never xfail/xpass/fail
+    report = rep()
+    xf = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "xfailed",
+          "reason": "r", "authorization": "a", "ratified": True}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[xf]), report, require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)
+    # wildcard / malformed environment refused
+    report = rep()
+    wild = {"nodeid": MEMBERSHIP[0], "environments": ["*"], "disposition": "skipped",
+            "reason": "r", "authorization": "a", "ratified": True}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[wild]), report, require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)
+    # missing/empty approved reason refused (exact reason matching needs it)
+    report = rep()
+    nor = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
+           "reason": "", "authorization": "a", "ratified": True}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[nor]), report, require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)
+    report = rep()
+    V.validate_policy(make_policy(schema="other/v9"), report)
+    assert "UNSUPPORTED_SCHEMA" in codes(report)
+
+
+# --------------------------------------------- G3-1C: conditional skips (H3)
+def _exc_policy(**over):
+    exc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
+           "reason": "needs symlinks", "authorization": "owner-x", "ratified": True}
+    exc.update(over)
+    return make_policy(status="ratified", ratified=True, approved_exceptions=[exc])
+
+
+def _passing_rest():
+    return [(n, "passed", None) for n in MEMBERSHIP[1:]]
+
+
+def test_h3_conditional_skip_matrix():
+    pol = _exc_policy()
+    skip = ("skipped", "Skipped: needs symlinks")
+    # positive: exact identity + environment + reason
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=[(MEMBERSHIP[0], *skip)] + _passing_rest(),
+               expect={"env_key": ENV})
+    assert "UNAPPROVED_DISPOSITION" not in codes(r)
+    assert "APPROVED_DISPOSITION" in obs(r)
+    # pass is always acceptable even where an exception exists
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=[(n, "passed", None) for n in MEMBERSHIP],
+               expect={"env_key": ENV})
+    assert not codes(r)
+    # negative: same node, unrelated reason
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=[(MEMBERSHIP[0], "skipped", "Skipped: unrelated reason")] + _passing_rest(),
+               expect={"env_key": ENV})
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # negative: same node skipped in either CI environment
+    for ci_env in ("ci-windows-py3.12", "ci-windows-py3.14"):
+        r = run_ev(_path(), mode="enforce", policy=pol,
+                   asserted={"env_key": ci_env},
+                   cases=[(MEMBERSHIP[0], *skip)] + _passing_rest(),
+                   expect={"env_key": ci_env})
+        assert "UNAPPROVED_DISPOSITION" in codes(r), ci_env
+    # negative: unsupported / ambiguous environment identity
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               asserted={"env_key": "not-an-env"},
+               cases=[(MEMBERSHIP[0], *skip)] + _passing_rest(),
+               expect={"env_key": "not-an-env"})
+    assert "BAD_ENV_IDENTITY" in codes(r)
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # negative: wrong node with matching reason — no exception for it
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=[(MEMBERSHIP[0], "passed", None),
+                      (MEMBERSHIP[1], *skip)] + _passing_rest()[1:],
+               expect={"env_key": ENV})
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # negative: failure/xfail/xpass/missing are never exception-able
+    for disp, reason in (("failed", None), ("xfailed", "needs symlinks"),
+                         ("xpassed", None), ("xpassed_strict", "x")):
+        r = run_ev(_path(), mode="enforce", policy=pol,
+                   cases=[(MEMBERSHIP[0], disp, reason)] + _passing_rest(),
+                   expect={"env_key": ENV})
+        assert "UNAPPROVED_DISPOSITION" in codes(r), disp
+    # missing execution despite an existing exception
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=_passing_rest(), expect={"env_key": ENV})
+    assert "MISSING_EXECUTION" in codes(r)
+
+
+# ------------------------------------------------- G3-1C: completeness (H5)
+def test_h5_records_after_terminal_session():
+    extra = ev_line({"schema": S.EVIDENCE_SCHEMA, "type": "case",
+                     "nodeid": MEMBERSHIP[0], "when": "call", "outcome": "passed"})
+    r = run_ev(_path(), cases=[(n, "passed", None) for n in MEMBERSHIP],
+               extra_lines=extra)
+    assert "INCOMPLETE_SESSION" in codes(r)
+    assert "BAD_RECORD_ORDER" in codes(r)
+
+
+def test_h5_record_order_violation():
+    ev = pathlib.Path(tempfile.mkdtemp()) / "ev.jsonl"
+    recs = [{"schema": S.EVIDENCE_SCHEMA, "type": "header",
+             "asserted": {"env_key": ENV}, "interpreter": {}, "rootdir": "b",
+             "nodeid_prefix": "tests"}]
+    recs.extend(phase_set(MEMBERSHIP[0], "passed"))
+    recs.append({"schema": S.EVIDENCE_SCHEMA, "type": "collection",
+                 "status": "complete", "count": len(MEMBERSHIP),
+                 "nodeids": list(MEMBERSHIP)})
+    recs.append({"schema": S.EVIDENCE_SCHEMA, "type": "session",
+                 "status": "complete", "exitstatus": 0})
+    ev.write_text("".join(ev_line(r) for r in recs), encoding="utf-8")
+    report = rep()
+    V.verify_evidence(str(ev), make_manifest(), make_policy(), "discovery", {}, report)
+    assert "BAD_RECORD_ORDER" in codes(report)
+
+
+def test_h5_case_outside_collection():
+    phantom = "tests/test_fx_a.py::test_phantom"
+    r = run_ev(_path(),
+               cases=[(n, "passed", None) for n in MEMBERSHIP] + [(phantom, "passed", None)])
+    assert "CASE_OUTSIDE_COLLECTION" in codes(r)
+
+
+def test_h5_enforce_requires_zero_exit_and_env_expectation():
+    kw = {"cases": [(n, "passed", None) for n in MEMBERSHIP]}
+    r = run_ev(_path(), mode="enforce", exitstatus=1, expect={"env_key": ENV}, **kw)
+    assert "NONZERO_EXIT" in codes(r)
+    r = run_ev(_path(), mode="enforce", **kw)  # no env expectation
+    assert "MISSING_EXPECTATION" in codes(r)
+    # discovery stays informational: nonzero exit is not a violation there
+    d = run_ev(_path(), mode="discovery", exitstatus=1, **kw)
+    assert "NONZERO_EXIT" not in codes(d)
+
+
+# --------------------------------- G3-1C: protected-structure enforce (H6)
+def test_change_inventory_enforce_structural_changes():
+    repo = _git_repo(pathlib.Path(tempfile.mkdtemp()),
+                     {"backend/tests/test_a7_scheduling.py": "x\n"})
+    (repo / "backend/tests/test_a7_scheduling.py").unlink()
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    report = rep()
+    V.change_inventory(str(repo), "HEAD", "WORKTREE", report, enforce=True)
+    assert "PROTECTED_STRUCTURE_CHANGE" in codes(report)
+    # default (observational) mode: same diff is an observation, no violation
+    report2 = _inv(repo)
+    assert "PROTECTED_STRUCTURE_CHANGE" not in codes(report2)
+    assert "PROTECTED_CHANGE" in obs(report2)
+
+
+def test_change_inventory_enforce_source_edit_observation_only():
+    repo = _git_repo(pathlib.Path(tempfile.mkdtemp()),
+                     {"backend/tests/test_a7_scheduling.py": "def t():\n    pass\n"})
+    (repo / "backend/tests/test_a7_scheduling.py").write_text(
+        "def t():\n    pass  # membership-preserving edit\n", encoding="utf-8")
+    report = rep()
+    V.change_inventory(str(repo), "HEAD", "WORKTREE", report, enforce=True)
+    assert "PROTECTED_STRUCTURE_CHANGE" not in codes(report)
+    assert "PROTECTED_CHANGE" in obs(report)  # surfaced for owner review
+
+
+# ------------------------------------------------- G3-1C: production files
+GOV = pathlib.Path(__file__).resolve().parents[1] / "governance"
+CI_YML = pathlib.Path(__file__).resolve().parents[2] / ".github" / "workflows" / "ci.yml"
+
+
+def test_ratified_production_manifest_and_policy_validate():
+    m = S.strict_json_loads((GOV / "protected_manifest.json").read_text(encoding="utf-8"))
+    report = rep()
+    assert V.validate_manifest(m, report, require_ratified=True,
+                               expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST)
+    assert report["violations"] == []
+    p = S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
+    report = rep()
+    assert V.validate_policy(p, report, require_ratified=True)
+    assert report["violations"] == []
+    # exactly the three owner-authorized local-only conditional skips
+    excs = p["approved_exceptions"]
+    assert len(excs) == 3
+    for e in excs:
+        assert e["environments"] == ["local-windows-py3.14"]
+        assert e["disposition"] == "skipped" and e["ratified"] is True
+        assert e["nodeid"].startswith("tests/")
+
+
+def test_h9_manifest_files_map_to_expected_hashes():
+    # Every literal protected path in the manifest maps onto the hash-keyed
+    # expected inventory — the a87-compat design is reviewable, not hidden.
+    m = S.strict_json_loads((GOV / "protected_manifest.json").read_text(encoding="utf-8"))
+    hashes = {S.path_hash(p) for p in m["protected_files"]}
+    assert hashes == set(S.EXPECTED_FILE_HASHES)
+    for path, count in m["file_counts"].items():
+        assert S.EXPECTED_FILE_HASHES[S.path_hash(path)] == count
+    # governance .py sources carry NO protected-path literal (a87 scan-safe)
+    for src in GOV.glob("*.py"):
+        text = src.read_text(encoding="utf-8")
+        for p in m["protected_files"]:
+            assert p not in text and p.split("/", 1)[1] not in text
+
+
+def test_h7_workflow_enforcement_statics():
+    text = CI_YML.read_text(encoding="utf-8")
+    assert text.count("--mode enforce") == 2  # both required backend legs
+    assert '--expect-env-key "ci-windows-py3.12"' in text
+    assert '--expect-env-key "ci-windows-py3.14"' in text
+    assert text.count("if-no-files-found: error") == 2
+    assert "--junitxml" not in text  # raw JUnit is never a public artifact
+    # the enforce verify step must not be informational
+    enforce_blocks = [b for b in text.split("- name: ") if "--mode enforce" in b]
+    assert enforce_blocks and all("continue-on-error" not in b for b in enforce_blocks)
+    # the upload step must be required (no continue-on-error masking)
+    upload_blocks = [b for b in text.split("- name: ") if "upload-artifact@" in b
+                     and "governance-evidence" in b]
+    assert len(upload_blocks) == 2
+    assert all("continue-on-error" not in b for b in upload_blocks)

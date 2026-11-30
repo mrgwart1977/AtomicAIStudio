@@ -1,7 +1,13 @@
 {
   "schema": "protected-manifest/v1",
-  "status": "candidate",
-  "ratified": false,
+  "status": "ratified",
+  "ratified": true,
+  "ratification": {
+    "gate": "G3-1C conditional initial membership ratification (owner authorization section 6)",
+    "authorization": "owner message: U-5d-0b G3-1A/1B acceptance and G3-1C bounded enforcement authorization",
+    "applies_to_digest": "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753",
+    "note": "procedural owner authorization recorded as reviewable provenance; not a digital signature and not repository-authenticated"
+  },
   "source": {
     "commit": "a7e1754c17ae76c579f521484b6d4f05a940184d",
     "tree": "f4bd9a5a184937ec0a9b162b439c33f633143d4a",
