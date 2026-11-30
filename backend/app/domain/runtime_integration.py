@@ -59,6 +59,7 @@ Result composition preserves foundation semantics verbatim:
 from __future__ import annotations
 
 import copy
+import math
 import secrets
 from pathlib import Path
 
@@ -104,6 +105,20 @@ _MAX_REFUSAL_LEN = 160
 _MAX_META_NODES = 65536          # structured input snapshot node bound
 _MAX_META_DEPTH = 48             # structured input nesting bound
 _MAX_META_STRING = 1 << 20       # per-string bound inside inputs
+_MAX_META_BYTES = 8 * 1024 * 1024
+# ^ aggregate representation budget for one structured input BEFORE
+#   snapshot copying. Derived from supported shapes: selection is
+#   {component: bool} over <=16 components (rref:v0 archive bound);
+#   release metadata holds <=8 releases x <=256 assets (racq:v0
+#   _MAX_RELEASES/_MAX_RELEASE_ASSETS), each asset a fixed six-field
+#   record whose strings are individually bound (name <=512 chars,
+#   url <=1024 chars, digest ~71 chars) -> ~3.7 MiB of worst-shape
+#   asset payload; 8 MiB leaves >2x headroom for keys, scalars and
+#   container accounting while still bounding the deepcopy. This is
+#   a representation-usage bound for snapshot custody, NOT a process
+#   RSS guarantee.
+_SCALAR_COST = 32                # fixed units per scalar payload
+_CONTAINER_COST = 16             # fixed units per dict/list/tuple node
 _MAX_EVIDENCE_PAIRS = 64         # operation evidence fields
 
 # Managed namespace segment inside an installation root — acquisition
@@ -155,36 +170,77 @@ def _env(result: dict) -> dict:
             "phase": PHASE, **result}
 
 
-def _bounded_structure(obj, *, max_nodes=_MAX_META_NODES,
-                       max_depth=_MAX_META_DEPTH) -> bool:
+def _bounded_structure(obj) -> tuple:
     """Bounded structural pre-walk of a caller-supplied structured
-    input BEFORE snapshotting — counts nodes/depth/strings and stops
-    early rather than materializing or copying unbounded content."""
+    input BEFORE snapshotting — counts nodes/depth/strings and the
+    aggregate representation budget, and stops early rather than
+    materializing or copying unbounded content.
+
+    Returns ("ok", total_units) or ("cyclic"|"over_bound"|
+    "unsupported", units_so_far).
+
+    Supported input types are exactly the JSON-shaped set: dict with
+    str keys, list, tuple, str, bool, int within signed-64 range,
+    finite float and None. Opaque objects are refused, never handed
+    to deepcopy — no caller-controlled conversion or copy hook can
+    run during validation or snapshotting. Repeated references are
+    accounted per occurrence (a snapshot/serialization pays them per
+    occurrence too); a container re-entered on its own DFS path is a
+    cycle and is rejected promptly via the active-path id set, not
+    by exhausting node/depth bounds."""
     nodes = 0
-    stack = [(obj, 0)]
+    total = 0
+    stack = [(obj, 0, True)]
+    active: set[int] = set()
     while stack:
-        node, depth = stack.pop()
+        node, depth, enter = stack.pop()
+        if not enter:
+            active.discard(id(node))
+            continue
         nodes += 1
-        if nodes > max_nodes or depth > max_depth:
-            return False
+        if nodes > _MAX_META_NODES or depth > _MAX_META_DEPTH:
+            return "over_bound", total
         if isinstance(node, dict):
-            if len(node) > max_nodes:
-                return False
-            stack.extend((k, depth + 1) for k in node)
-            stack.extend((v, depth + 1) for v in node.values())
+            if id(node) in active:
+                return "cyclic", total
+            if len(node) > _MAX_META_NODES:
+                return "over_bound", total
+            active.add(id(node))
+            stack.append((node, depth, False))
+            total += _CONTAINER_COST
+            for k, v in node.items():
+                if not isinstance(k, str):
+                    return "unsupported", total
+                stack.append((k, depth + 1, True))
+                stack.append((v, depth + 1, True))
         elif isinstance(node, (list, tuple)):
-            if len(node) > max_nodes:
-                return False
-            stack.extend((v, depth + 1) for v in node)
+            if id(node) in active:
+                return "cyclic", total
+            if len(node) > _MAX_META_NODES:
+                return "over_bound", total
+            active.add(id(node))
+            stack.append((node, depth, False))
+            total += _CONTAINER_COST
+            stack.extend((v, depth + 1, True) for v in node)
         elif isinstance(node, str):
             if len(node) > _MAX_META_STRING:
-                return False
-        elif node is not None and not isinstance(
-                node, (int, float, bool)):
-            # Structured inputs are JSON-shaped; opaque objects are
-            # never deep-copied by the coordinator.
-            return False
-    return True
+                return "over_bound", total
+            total += len(node.encode("utf-8"))
+        elif node is None or isinstance(node, bool):
+            total += _SCALAR_COST
+        elif isinstance(node, int):
+            if not (-(1 << 63) <= node < (1 << 63)):
+                return "unsupported", total
+            total += _SCALAR_COST
+        elif isinstance(node, float):
+            if not math.isfinite(node):
+                return "unsupported", total
+            total += _SCALAR_COST
+        else:
+            return "unsupported", total
+        if total > _MAX_META_BYTES:
+            return "over_bound", total
+    return "ok", total
 
 
 def _staging_overlaps(racq_dir: Path, install_root: Path) -> bool:
@@ -301,15 +357,22 @@ def integrate(ref, *, authority, selection, release_metadata,
         # Bounded operation-owned snapshots of mutable structured
         # inputs — aliases to caller-owned containers are never held.
         if isinstance(selection, dict):
-            if not _bounded_structure(selection):
+            v = _bounded_structure(selection)
+            if v[0] != "ok":
                 return out(S_REFUSED, "validating",
-                           ["selection_over_bound"])
-            sel_owned = dict(selection)
+                           [f"selection_{v[0]}"])
+            try:
+                sel_owned = copy.deepcopy(selection)
+            except Exception:  # noqa: BLE001 — fail closed rather
+                # than aliasing an un-copyable structured input
+                return out(S_REFUSED, "validating",
+                           ["selection_uncopyable"])
         else:
             sel_owned = selection  # acquire() refuses non-mappings
-        if not _bounded_structure(release_metadata):
+        v = _bounded_structure(release_metadata)
+        if v[0] != "ok":
             return out(S_REFUSED, "validating",
-                       ["release_metadata_over_bound"])
+                       [f"release_metadata_{v[0]}"])
         try:
             meta_owned = copy.deepcopy(release_metadata)
         except Exception:  # noqa: BLE001 — fail closed on
@@ -317,9 +380,50 @@ def integrate(ref, *, authority, selection, release_metadata,
             return out(S_REFUSED, "validating",
                        ["release_metadata_uncopyable"])
 
-        # ---- I2: genuine acquisition invocation.
+        comps = {a["component"] for a in ref_owned["archives"]}
+
+        # Ambiguous root arrangements determinable BEFORE acquisition:
+        # the operation's acquisition staging dir name is a pure
+        # function of the already-owned normalized context, so an
+        # overlap can be refused here — before any transport callback
+        # or managed write — instead of only at handoff.
+        if isinstance(sel_owned, dict):
+            early_selected = sorted(c for c in comps
+                                    if sel_owned.get(c) is True)
+            try:
+                early_res, early_rf = ra.resolve_assets(
+                    ref_owned, early_selected, meta_owned)
+            except Exception:  # noqa: BLE001 — the genuine
+                # acquisition performs the authoritative resolution
+                early_res, early_rf = None, ["resolver_fault"]
+            if early_res is not None and not early_rf:
+                early_assets = {
+                    c: {"asset_id": r["asset_id"], "name": r["name"],
+                        "size": r["size"], "sha256": r["sha256"],
+                        "source": r["source"]}
+                    for c, r in sorted(early_res.items())}
+                early_id = ra.acquisition_digest(
+                    {"contract": ra.RACQ_VERSION,
+                     "reference_digest": ref_digest,
+                     "runtime_key": ref_owned["runtime_key"],
+                     "flavor": ref_owned["flavor"],
+                     "selected": early_selected,
+                     "omitted": sorted(c for c in comps
+                                       if sel_owned.get(c)
+                                       is not True),
+                     "assets": early_assets})
+                if _staging_overlaps(
+                        sr / _expected_acq_dir_name(early_id), ir):
+                    return out(S_REFUSED, "validating",
+                               ["staging_install_overlap"])
+
+        # ---- I2: genuine acquisition invocation — the validated
+        # operation-owned normalized reference, never the caller's
+        # mutable input alias (the same ref_owned context feeds
+        # identity, resolution, permit reconstruction, the same-
+        # context requery, handoff validation and installation).
         try:
-            acq = ra.acquire(ref, authority=authority,
+            acq = ra.acquire(ref_owned, authority=authority,
                              selection=sel_owned,
                              release_metadata=meta_owned,
                              transport=transport,
@@ -379,7 +483,6 @@ def integrate(ref, *, authority, selection, release_metadata,
 
         # Operation-owned selection partition (acquire() already
         # enforced exactness on the owned snapshot).
-        comps = {a["component"] for a in ref_owned["archives"]}
         if isinstance(sel_owned, dict):
             selected = sorted(c for c in comps
                               if sel_owned.get(c) is True)

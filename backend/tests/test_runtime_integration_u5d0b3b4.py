@@ -13,7 +13,12 @@ deterministic _TEST_SEAM hooks — never a mock of the foundations.
 from __future__ import annotations
 
 import ast
+import copy
+import os
+import subprocess
+import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -93,6 +98,96 @@ def _seam_on(module, *points, fn):
         if point in points:
             fn(point=point, **kw)
     return seam
+
+
+# ----------------------------------------------------------- H3 audit
+# Coordinator source allowlist — EXACT module and symbol associations.
+# `import` statements may only name these full module paths:
+_COORD_IMPORT_MODULES = frozenset({"copy", "math", "secrets"})
+# `from ... import ...` statements may only use these modules, and
+# every imported symbol must appear in the module's permitted set:
+_COORD_FROM_IMPORTS = {
+    "__future__": frozenset({"annotations"}),
+    "pathlib": frozenset({"Path"}),
+    # permitted domain dependencies — default-deny all other
+    # app.domain modules (runtime_integrity is not needed and is not
+    # permitted)
+    "app.domain": frozenset({"runtime_acquisition",
+                             "runtime_installation",
+                             "runtime_reference"}),
+}
+# Banned identifier/dependency surface in the coordinator production
+# source — preserved verbatim from the original inline audit.
+_COORD_BANNED_TOKENS = (
+    "socket", "urllib", "requests", "httpx",
+    "subprocess", "os.system", "Popen", "os.exec",
+    "importlib", "__import__", "eval", "exec",
+    "RuntimeInstall", "runtime_installs", "Session",
+    "runtimes_root", "model_files", "install_runtime_zip",
+    "sqlalchemy", "alembic", "shutil", ".unlink",
+    "rmtree", "os.remove", "os.rmdir",
+    "ReferenceRegistry", "approve", "activate",
+    "enqueue", "job")
+
+
+def _audit_coordinator_source(src: str) -> list:
+    """Independently testable coordinator production-source audit —
+    returns a list of violation strings (empty = clean). Handles
+    `import`, `from ... import ...` (exact module AND symbol),
+    aliases, dotted names, relative imports, wildcards, async
+    surface and dynamic-import mechanisms; then applies the banned
+    token scan. A regression tripwire, NOT a security sandbox."""
+    import re
+    violations = []
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.AsyncFunctionDef, ast.AsyncFor,
+                             ast.AsyncWith, ast.Await)):
+            violations.append(
+                f"async_surface:{type(node).__name__}")
+        elif isinstance(node, ast.Import):
+            for a in node.names:
+                # dotted names must match the allowlist EXACTLY —
+                # root-prefix permission would admit e.g. os.path
+                if a.name not in _COORD_IMPORT_MODULES:
+                    violations.append(f"unauthorized_import:{a.name}")
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                violations.append(
+                    f"relative_import:level{node.level}:{node.module}")
+                continue
+            if node.module not in _COORD_FROM_IMPORTS:
+                violations.append(f"unauthorized_from:{node.module}")
+                continue
+            for a in node.names:
+                if a.name == "*":
+                    violations.append(
+                        f"wildcard_import:{node.module}")
+                elif a.name not in _COORD_FROM_IMPORTS[node.module]:
+                    violations.append(
+                        f"unauthorized_symbol:{node.module}.{a.name}")
+        elif isinstance(node, ast.Name) and node.id in (
+                "__import__", "eval", "exec"):
+            violations.append(f"dynamic_import:{node.id}")
+    for banned in _COORD_BANNED_TOKENS:
+        pat = (r"\b" if banned[0].isalnum() or banned[0] == "_"
+               else "") + re.escape(banned) + r"\b"
+        if re.search(pat, src) is not None:
+            violations.append(f"banned_token:{banned}")
+    return violations
+
+
+def _bounded_wait(cond, timeout: float) -> bool:
+    """Condition-driven bounded wait — polls the condition until it
+    holds or the deadline expires (synchronization mechanism is the
+    condition itself; the poll interval is not a correctness
+    dependency)."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if cond():
+            return True
+        time.sleep(0.05)
+    return cond()
 
 
 # =============================================================== group A
@@ -427,17 +522,23 @@ def test_i26_staging_inside_install_namespace_refused(tmp_path):
         {"contract": "racq:v0", "reference_digest": ref_d,
          "runtime_key": "sdcpp", "flavor": "cuda",
          "selected": ["runtime"], "omitted": [], "assets": assets})
-    # staging_root inside <install_root>/runtime-gens
+    # staging_root inside <install_root>/runtime-gens — determinable
+    # BEFORE acquisition: refused at validation, before any managed
+    # write (H5 strengthened: no transport, no racq-* dir at all)
     ir = tmp_path / "gens"
-    res = _integrate(scn, tmp_path,
-                     staging_root=ir / "runtime-gens" / "slot",
-                     install_root=ir)
+    slot = ir / "runtime-gens" / "slot"
+    slot.mkdir(parents=True)
+    (slot / "keep.me").write_bytes(b"caller-content")
+    res = _integrate(scn, tmp_path, staging_root=slot, install_root=ir)
     assert res["state"] == "refused"
+    assert res["stage"] == "validating"
     assert res["refusals"] == ["staging_install_overlap"]
+    assert res["acquisition"] is None
     assert res["installation"] is None
-    # caller-owned acquisition staging is preserved, never deleted
-    assert (ir / "runtime-gens" / "slot"
-            / f"racq-{acq_id[8:][:16]}").is_dir()
+    # no managed writes occurred for the refused arrangement, and the
+    # caller's pre-existing content is untouched (never deleted)
+    assert not (slot / f"racq-{acq_id[8:][:16]}").exists()
+    assert (slot / "keep.me").read_bytes() == b"caller-content"
 
 
 def test_i27_install_root_inside_acq_staging_refused(tmp_path):
@@ -461,7 +562,13 @@ def test_i27_install_root_inside_acq_staging_refused(tmp_path):
                      install_root=sr / f"racq-{acq_id[8:][:16]}"
                      / "nested-gens")
     assert res["state"] == "refused"
+    # determinable before acquisition: validating-stage refusal, no
+    # managed writes (H5 strengthened)
+    assert res["stage"] == "validating"
     assert res["refusals"] == ["staging_install_overlap"]
+    assert res["acquisition"] is None
+    assert res["installation"] is None
+    assert not sr.exists()
 
 
 # =============================================================== group D
@@ -975,45 +1082,12 @@ def test_i81_a87_negative_fixtures_detect_decoys(tmp_path):
 
 
 def test_i82_coordinator_ast_audit(tmp_path):
-    """Additive coordinator isolation audit — exact module allowlist,
-    banned imports/identifiers, no dynamic import surface."""
+    """Additive coordinator isolation audit — exact module AND symbol
+    allowlist, banned imports/identifiers, no dynamic import surface.
+    Exercises the independently testable audit helper on the actual
+    production source."""
     src = Path(rint.__file__).read_text(encoding="utf-8")
-    tree = ast.parse(src)
-    allowed_modules = {"__future__", "copy", "secrets", "pathlib"}
-    allowed_domain = {"runtime_acquisition", "runtime_installation",
-                      "runtime_reference"}
-    for node in ast.walk(tree):
-        assert not isinstance(node, (ast.AsyncFunctionDef,)), \
-            "no async surface"
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                root = a.name.split(".")[0]
-                assert root in allowed_modules, \
-                    f"unauthorized import: {a.name}"
-        elif isinstance(node, ast.ImportFrom):
-            if node.level:            # relative imports unauthorized
-                raise AssertionError("relative import detected")
-            if node.module == "app.domain":
-                names = {a.name.split(".")[0] for a in node.names}
-                assert names <= allowed_domain, \
-                    f"unauthorized domain deps: {names}"
-            else:
-                root = (node.module or "").split(".")[0]
-                assert root in allowed_modules, \
-                    f"unauthorized from-import: {node.module}"
-    import re
-    for banned in ("socket", "urllib", "requests", "httpx",
-                   "subprocess", "os.system", "Popen", "os.exec",
-                   "importlib", "__import__", "eval", "exec",
-                   "RuntimeInstall", "runtime_installs", "Session",
-                   "runtimes_root", "model_files", "install_runtime_zip",
-                   "sqlalchemy", "alembic", "shutil", ".unlink",
-                   "rmtree", "os.remove", "os.rmdir",
-                   "ReferenceRegistry", "approve", "activate",
-                   "enqueue", "job"):
-        pat = (r"\b" if banned[0].isalnum() or banned[0] == "_"
-               else "") + re.escape(banned) + r"\b"
-        assert re.search(pat, src) is None, banned
+    assert _audit_coordinator_source(src) == []
 
 
 def test_i83_coordinator_reference_isolation():
@@ -1061,8 +1135,10 @@ def test_i85_contract_identity_preservation():
 
 
 def test_i86_all_terminal_states_non_executable(tmp_path):
-    """Every applicable terminal state carries the five production
-    non-activation declarations."""
+    """Every composed terminal disposition — published, refused,
+    failed, cancelled, uncertain, idempotent and confirmed-
+    historical-commit-with-current-integrity-degradation — carries
+    the five production non-activation declarations."""
     scn = _single()
     states = {}
     states["published"] = _integrate(
@@ -1071,6 +1147,36 @@ def test_i86_all_terminal_states_non_executable(tmp_path):
         scn, tmp_path / "b", authority=None)
     states["cancelled"] = _integrate(
         scn, tmp_path / "c", cancel_check=lambda: True)
+
+    def bad_transport(url):
+        raise OSError("synthetic transport fault")
+    states["failed"] = _integrate(
+        scn, tmp_path / "d", staging_root=tmp_path / "d" / "s",
+        transport=bad_transport)
+
+    def boom(point, **kw):
+        raise OSError("post-rename fault")
+    rti._TEST_SEAM = _seam_on(rti, "post_rename", fn=boom)
+    states["uncertain"] = _integrate(
+        scn, tmp_path / "e", staging_root=tmp_path / "e" / "s")
+    rti._TEST_SEAM = None
+
+    states["idempotent"] = _integrate(
+        scn, tmp_path / "f", staging_root=tmp_path / "f" / "s",
+        install_root=tmp_path / "a" / "gens")
+    assert states["idempotent"]["installation"]["idempotent"] is True
+
+    # confirmed historical commit + current integrity degradation:
+    # the refusal disposition still carries the declarations
+    gen_id = states["published"]["installation"]["generation"]["id"]
+    gdir = (tmp_path / "a" / "gens" / "runtime-gens" / "sdcpp"
+            / "cuda" / ".generations" / gen_id)
+    (gdir / "members" / "sd.exe").write_bytes(b"corrupted")
+    states["degraded_refused"] = _integrate(
+        scn, tmp_path / "g", staging_root=tmp_path / "g" / "s",
+        install_root=tmp_path / "a" / "gens")
+    assert states["degraded_refused"]["state"] == "refused"
+
     for name, res in states.items():
         assert _decls(res) == EXPECTED_DECLS, name
     for res in states.values():
@@ -1091,3 +1197,523 @@ def test_i87_standalone_install_fabricability_unchanged(tmp_path):
     # standalone install still consumes a fabricated envelope — the
     # accepted limitation; the INTEGRATED api cannot (test_i50)
     assert res["state"] in ("published", "refused", "failed")
+
+
+# =============================================================== group J
+# H1-H5 acceptance hardening — permanent regression evidence
+
+
+def test_j01_h1_acquisition_receives_operation_owned_reference(
+        tmp_path, monkeypatch):
+    """H1: genuine acquisition receives the validated operation-owned
+    normalized reference — never the caller's mutable input alias —
+    and installation receives the IDENTICAL context object. A
+    recording wrapper delegates to the genuine acquire()/install();
+    nothing is fabricated."""
+    scn = _single()
+    caller_ref = copy.deepcopy(scn["ref"])
+    seen = {}
+    orig_acq = ra.acquire
+    orig_inst = rti.install
+
+    def rec_acq(ref, **kw):
+        seen["acq_obj"] = ref
+        seen["acq_snapshot"] = copy.deepcopy(ref)
+        return orig_acq(ref, **kw)
+
+    def rec_inst(ref, *a, **kw):
+        seen["inst_obj"] = ref
+        return orig_inst(ref, *a, **kw)
+    monkeypatch.setattr(ra, "acquire", rec_acq)
+    monkeypatch.setattr(rti, "install", rec_inst)
+    res = _integrate(scn, tmp_path, ref=caller_ref)
+    assert res["ok"], res["refusals"]
+    # actual acquisition argument identity: NOT the caller-owned dict
+    assert seen["acq_obj"] is not caller_ref
+    # ... and its content is exactly the validated normalized ref
+    expected = rr.validate_reference(caller_ref)["reference"]
+    assert seen["acq_snapshot"] == expected
+    # identical normalized context object across acquisition and
+    # installation (same supplied context, never a reconstruction)
+    assert seen["inst_obj"] is seen["acq_obj"]
+    assert res["operation"]["reference_digest"] == \
+        rr.reference_digest(expected)
+
+
+def test_j02_h1_caller_ref_mutation_cannot_substitute_context(
+        tmp_path, monkeypatch):
+    """H1: the caller mutates its own ref dict inside an authorized
+    callback (transport). The reference object handed to genuine
+    acquisition is unaffected operation-owned context — mutation
+    cannot silently substitute operation content."""
+    scn = _single()
+    caller_ref = copy.deepcopy(scn["ref"])
+    expected = rr.validate_reference(caller_ref)["reference"]
+    seen = {}
+    orig_acq = ra.acquire
+
+    def rec_acq(ref, **kw):
+        seen["obj"] = ref
+        return orig_acq(ref, **kw)
+    monkeypatch.setattr(ra, "acquire", rec_acq)
+    real = _transport(scn)
+
+    def transport(url):
+        caller_ref["flavor"] = "mutated"          # caller-side mutation
+        caller_ref["archives"].clear()
+        return real(url)
+    res = _integrate(scn, tmp_path, ref=caller_ref,
+                     transport=transport)
+    assert res["ok"], res["refusals"]
+    # the acquisition argument is the operation-owned context, and
+    # the caller's post-hoc mutation could not touch it
+    assert seen["obj"] is not caller_ref
+    assert seen["obj"] == expected
+    assert res["operation"]["reference_digest"] == \
+        rr.reference_digest(expected)
+
+
+def test_j03_h2_aggregate_budget_exact_boundary(tmp_path, monkeypatch):
+    """H2: an aggregate payload whose accounting lands EXACTLY at the
+    supported boundary is accepted — the operation completes
+    genuinely at the limit."""
+    scn = _single()
+    meta = copy.deepcopy(scn["meta"])
+    # a structurally valid, never-matching extra release entry carries
+    # the padding — the real entry still resolves genuinely
+    pad = {"release_id": 424242, "tag_name": "", "assets": []}
+    meta_list = [meta, pad]
+    _, base = rint._bounded_structure(meta_list)
+    assert base > 0
+    budget = base + 100
+    pad["tag_name"] = "t" * 100                    # exactly +100 bytes
+    reason, total = rint._bounded_structure(meta_list)
+    assert reason == "ok" and total == budget
+    monkeypatch.setattr(rint, "_MAX_META_BYTES", budget)
+    res = _integrate(scn, tmp_path, meta=meta_list)
+    assert res["ok"], res["refusals"]
+
+
+def test_j04_h2_aggregate_budget_exceeded(tmp_path, monkeypatch):
+    """H2: one byte over the aggregate boundary refuses BEFORE any
+    transport, acquisition or managed write."""
+    scn = _single()
+    meta = copy.deepcopy(scn["meta"])
+    pad = {"release_id": 424242, "tag_name": "", "assets": []}
+    meta_list = [meta, pad]
+    _, base = rint._bounded_structure(meta_list)
+    budget = base + 99
+    pad["tag_name"] = "t" * 100                    # total = budget + 1
+    monkeypatch.setattr(rint, "_MAX_META_BYTES", budget)
+    reason, total = rint._bounded_structure(meta_list)
+    assert reason == "over_bound" and total == budget + 1
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    res = _integrate(scn, tmp_path, meta=meta_list,
+                     transport=transport)
+    assert res["state"] == "refused"
+    assert res["stage"] == "validating"
+    assert res["refusals"] == ["release_metadata_over_bound"]
+    assert res["acquisition"] is None
+    assert calls == []
+    assert not (tmp_path / "staging").exists()
+
+
+def test_j05_h2_individually_valid_strings_aggregate_exceed(
+        tmp_path, monkeypatch):
+    """H2: every string individually under the per-string bound, but
+    the aggregate representation exceeds the budget — refused."""
+    scn = _single()
+    meta = copy.deepcopy(scn["meta"])
+    meta_list = [meta] + [
+        {"release_id": 500000 + i, "tag_name": "u" * 600,
+         "assets": []}
+        for i in range(5)]
+    reason, total = rint._bounded_structure(meta_list)
+    assert reason == "ok"               # under the default 8 MiB
+    monkeypatch.setattr(rint, "_MAX_META_BYTES", total - 1)
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    res = _integrate(scn, tmp_path, meta=meta_list,
+                     transport=transport)
+    assert res["state"] == "refused"
+    assert res["stage"] == "validating"
+    assert res["refusals"] == ["release_metadata_over_bound"]
+    assert res["acquisition"] is None
+    assert calls == []
+    assert not (tmp_path / "staging").exists()
+
+
+def test_j06_h2_excessive_nesting_refused(tmp_path):
+    """H2: nesting beyond the depth bound refuses — before transport
+    or any managed write."""
+    scn = _single()
+    deep = scn["meta"]
+    for _ in range(rint._MAX_META_DEPTH + 1):
+        deep = {"k": deep}
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    res = _integrate(scn, tmp_path, meta=deep, transport=transport)
+    assert res["state"] == "refused"
+    assert res["stage"] == "validating"
+    assert res["refusals"] == ["release_metadata_over_bound"]
+    assert res["acquisition"] is None
+    assert calls == []
+    assert not (tmp_path / "staging").exists()
+
+
+def test_j07_h2_cyclic_structures_refused_promptly(tmp_path):
+    """H2: cyclic structures are detected via the active-path id set
+    and rejected promptly — never by exhausting traversal bounds."""
+    scn = _single()
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    # self-referential release metadata
+    cyc = {"release_id": 1, "tag_name": "v1", "assets": []}
+    cyc["self"] = cyc
+    r1 = _integrate(scn, tmp_path / "a", meta=cyc,
+                    transport=transport)
+    assert r1["state"] == "refused"
+    assert r1["stage"] == "validating"
+    assert r1["refusals"] == ["release_metadata_cyclic"]
+    assert r1["acquisition"] is None
+    # mutual cycle inside selection
+    sel = _sel(scn)
+    other = {"sel": sel}
+    sel["other"] = other
+    r2 = _integrate(scn, tmp_path / "b", selection=sel,
+                    transport=transport)
+    assert r2["state"] == "refused"
+    assert r2["stage"] == "validating"
+    assert r2["refusals"] == ["selection_cyclic"]
+    assert r2["acquisition"] is None
+    assert calls == []
+
+
+def test_j08_h2_invalid_selection_values_not_coerced(tmp_path):
+    """H2: non-bool selection flags are refused by the existing
+    acquisition contract — never silently coerced by the
+    coordinator."""
+    scn = _single()
+    auth = _auth(scn, ["runtime"])      # valid permit regardless of flag
+    for flag in (1, "yes", [True]):
+        res = _integrate(scn, tmp_path / str(flag)[0],
+                         selection={"runtime": flag}, authority=auth)
+        assert res["state"] == "refused"
+        assert res["stage"] == "acquisition"
+        assert any(r.startswith("selection_flag_invalid")
+                   for r in res["acquisition"]["refusals"])
+        assert res["installation"] is None
+
+
+def test_j09_h2_unsupported_input_types_refused(tmp_path):
+    """H2: inputs outside the exact supported JSON-shaped type set —
+    opaque objects, non-string dict keys, non-finite floats and ints
+    beyond signed-64 — refuse before transport or writes."""
+    scn = _single()
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    metas = [
+        {"release_id": 1, "tag_name": "v1", "assets": [object()]},
+        {"release_id": 1, "tag_name": "v1", "assets": [],
+         "x": float("nan")},
+        {"release_id": 1, "tag_name": "v1", "assets": [],
+         "x": float("inf")},
+        {"release_id": 1, "tag_name": "v1", "assets": [],
+         "x": 10 ** 100},
+    ]
+    for i, m in enumerate(metas):
+        res = _integrate(scn, tmp_path / f"m{i}", meta=m,
+                         transport=transport)
+        assert res["state"] == "refused", i
+        assert res["stage"] == "validating", i
+        assert res["refusals"] == ["release_metadata_unsupported"], i
+        assert res["acquisition"] is None, i
+    sel = _sel(scn)
+    sel[1] = True                                # non-string dict key
+    res = _integrate(scn, tmp_path / "s", selection=sel,
+                     transport=transport)
+    assert res["state"] == "refused"
+    assert res["stage"] == "validating"
+    assert res["refusals"] == ["selection_unsupported"]
+    assert res["acquisition"] is None
+    assert calls == []
+
+
+def test_j10_h3_audit_negative_fixtures_detect():
+    """H3: permanent negative fixtures exercising the ACTUAL audit
+    helper — every snippet must produce at least one violation."""
+    bad = {
+        "stdlib_unauthorized": "import os\n",
+        "dotted_root_bypass":
+            "import app.domain.runtime_acquisition\n",
+        "dotted_from_bypass":
+            "from app.domain.runtime_acquisition import acquire\n",
+        "domain_unauthorized":
+            "from app.domain import runtime_integrity\n",
+        "similar_name_unauthorized":
+            "from app.domain import runtime_acquisition_evil\n",
+        "unauth_symbol_permitted_module":
+            "from pathlib import Path, PurePath\n",
+        "network_dependency": "import requests\n",
+        "execution_dependency": "import subprocess\n",
+        "db_dependency": "import sqlalchemy\n",
+        "registry_dependency":
+            "from app.domain import ReferenceRegistry\n",
+        "dynamic_import": "x = __import__('os')\n",
+        "importlib": "import importlib\n",
+        "relative_import": "from . import sibling\n",
+        "relative_parent":
+            "from ..domain import runtime_acquisition\n",
+        "wildcard_import": "from app.domain import *\n",
+        "aliased_unauthorized": "import os as o\n",
+        "aliased_domain_unauthorized":
+            "from app.domain import runtime_registry as rr\n",
+        "async_surface": "async def f():\n    pass\n",
+    }
+    for name, src in bad.items():
+        assert _audit_coordinator_source(src), \
+            f"{name} produced no violation"
+
+
+def test_j11_h3_audit_positive_fixtures_accept():
+    """H3: positive fixtures — the exact authorized imports must be
+    accepted by the audit helper, and the actual coordinator
+    production source is clean."""
+    good = [
+        "import copy\nimport math\nimport secrets\n",
+        "from pathlib import Path\n",
+        "from __future__ import annotations\n",
+        "from app.domain import runtime_acquisition as ra\n",
+        ("from app.domain import runtime_acquisition, "
+         "runtime_installation, runtime_reference\n"),
+        "import copy as _copy\nimport secrets as _s\n",
+    ]
+    for src in good:
+        assert _audit_coordinator_source(src) == [], src
+    real = Path(rint.__file__).read_text(encoding="utf-8")
+    assert _audit_coordinator_source(real) == []
+
+
+_LOCK_CHILD = """\
+import os, sys, time
+root, ready, release = sys.argv[1:4]
+os.makedirs(root, exist_ok=True)
+fh = open(os.path.join(root, ".gens.lock"), "a+b")
+try:
+    try:
+        import msvcrt
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+    except ImportError:
+        import fcntl
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError:
+    sys.exit(3)
+with open(ready, "w") as f:
+    f.write("held")
+deadline = time.monotonic() + 120
+while not os.path.exists(release) and time.monotonic() < deadline:
+    time.sleep(0.05)
+fh.close()
+"""
+
+
+def test_j12_h4_cross_process_install_root_contention(tmp_path):
+    """H4: GENUINE integrated cross-process verification — a child
+    process holds the real OS byte-range lock on the install root's
+    .gens.lock carrier; the integrated operation's acquisition
+    completes (staging really occurs), then installation refuses
+    install_root_locked — nothing committed, nothing published.
+    After explicit release a subsequent authorized operation
+    proceeds. Synchronization is explicit: readiness flag, lock-held
+    evidence (the refusal itself), bounded waits, explicit release,
+    guaranteed child termination."""
+    scn = _single()
+    gens = tmp_path / "gens"
+    ready = tmp_path / "child.ready"
+    release = tmp_path / "child.release"
+    proc = subprocess.Popen(
+        [sys.executable, "-c", _LOCK_CHILD,
+         str(gens), str(ready), str(release)],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        # explicit readiness: flag file or early child exit
+        assert _bounded_wait(
+            lambda: ready.exists() or proc.poll() is not None, 30)
+        assert ready.exists(), \
+            f"lock child failed early rc={proc.returncode}"
+        res = _integrate(scn, tmp_path,
+                         staging_root=tmp_path / "s1",
+                         install_root=gens)
+        assert res["state"] == "refused"
+        assert res["stage"] == "installation"
+        # acquisition genuinely completed — caller-owned racq-*
+        # staging persists (contention is install-root, not staging)
+        acq = res["acquisition"]
+        assert acq["state"] == "completed"
+        assert (tmp_path / "s1" / acq["staging"]["dir"]).is_dir()
+        inst = res["installation"]
+        assert inst["state"] == "refused"
+        assert "install_root_locked" in inst["refusals"]
+        # no unauthorized generation publication: nothing committed,
+        # no logical publication confirmation
+        assert inst["publication"]["state"] == "not_performed"
+        genroot = gens / "runtime-gens" / "sdcpp" / "cuda" \
+            / ".generations"
+        assert not genroot.exists() or not any(genroot.iterdir())
+        assert _decls(res) == EXPECTED_DECLS
+        for sub in (acq, inst):
+            assert all(sub[k] == v for k, v in EXPECTED_DECLS.items())
+    finally:
+        release.write_text("release")
+        try:
+            proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=30)
+        if proc.poll() is None:
+            proc.kill()
+    # subsequent authorized operation proceeds after release
+    r2 = _integrate(scn, tmp_path, staging_root=tmp_path / "s2",
+                    install_root=gens)
+    assert r2["ok"], r2["refusals"]
+    assert r2["installation"]["publication"]["state"] == "committed"
+
+
+def test_j13_h5_callback_cwd_mutation_preserves_roots(
+        tmp_path, monkeypatch):
+    """H5: relative roots are pinned against the entry-time working
+    directory — a caller transport callback that changes the process
+    cwd mid-operation cannot redirect acquisition or installation."""
+    scn = _single()
+    monkeypatch.chdir(tmp_path)
+    other = tmp_path / "other-cwd"
+    other.mkdir()
+    real = _transport(scn)
+    orig = os.getcwd()
+
+    def transport(url):
+        os.chdir(other)                     # caller callback mutates cwd
+        return real(url)
+    try:
+        res = _integrate(scn, tmp_path,
+                         staging_root=Path("rel-staging"),
+                         install_root="rel-gens",
+                         transport=transport)
+    finally:
+        os.chdir(orig)
+    assert res["ok"], res["refusals"]
+    sdir = res["acquisition"]["staging"]["dir"]
+    # writes landed in the entry-time operation context, never under
+    # the mutated callback cwd
+    assert (tmp_path / "rel-staging" / sdir).is_dir()
+    assert not (other / "rel-staging").exists()
+    assert not (other / "rel-gens").exists()
+    gen = tmp_path / "rel-gens" / "runtime-gens" / "sdcpp" / "cuda" \
+        / ".generations" / res["installation"]["generation"]["id"]
+    assert gen.is_dir()
+
+
+def test_j14_h5_supported_root_arrangements(tmp_path):
+    """H5: permanent evidence for supported root arrangements under
+    the existing namespace-isolation policy — equal roots and
+    non-namespace containment both complete genuinely."""
+    scn = _single()
+    # equal roots: racq-* staging and the runtime-gens namespace
+    # coexist as disjoint children of the same root
+    same = tmp_path / "same-root"
+    r1 = _integrate(scn, tmp_path, staging_root=same,
+                    install_root=same)
+    assert r1["ok"], r1["refusals"]
+    assert (same / r1["acquisition"]["staging"]["dir"]).is_dir()
+    assert (same / "runtime-gens" / "sdcpp" / "cuda"
+            / ".generations"
+            / r1["installation"]["generation"]["id"]).is_dir()
+    # install root nested inside the staging root, OFF the racq-*
+    # staging dir and off the managed namespace — non-ambiguous
+    r2 = _integrate(scn, tmp_path, staging_root=tmp_path / "c2" / "h",
+                    install_root=tmp_path / "c2" / "h" / "gens")
+    assert r2["ok"], r2["refusals"]
+    # staging root inside the install root at a non-namespace path —
+    # not inside runtime-gens, hence non-ambiguous
+    ir3 = tmp_path / "c3" / "gens"
+    r3 = _integrate(scn, tmp_path, staging_root=ir3 / "hold",
+                    install_root=ir3)
+    assert r3["ok"], r3["refusals"]
+    assert (ir3 / "hold" / r3["acquisition"]["staging"]["dir"]
+            ).is_dir()
+
+
+def test_j15_h5_lexical_alias_normalization(tmp_path, monkeypatch):
+    """H5: `..`/`.` segments and mixed separators resolve to the same
+    intended operation context — lexical aliases cannot redirect
+    managed writes."""
+    scn = _single()
+    monkeypatch.chdir(tmp_path)
+    res = _integrate(scn, tmp_path,
+                     staging_root="sub/../rel-staging",
+                     install_root="./rel-gens")
+    assert res["ok"], res["refusals"]
+    sdir = res["acquisition"]["staging"]["dir"]
+    assert (tmp_path / "rel-staging" / sdir).is_dir()
+    gen = tmp_path / "rel-gens" / "runtime-gens" / "sdcpp" / "cuda" \
+        / ".generations" / res["installation"]["generation"]["id"]
+    assert gen.is_dir()
+
+
+def _make_dir_link(link: Path, target: Path):
+    """Create a directory symlink or junction. Returns True when the
+    reparse point actually exists."""
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return True
+    except (OSError, NotImplementedError):
+        pass
+    cp = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(link), str(target)],
+        check=False, capture_output=True, text=True)
+    return cp.returncode == 0 and link.exists()
+
+
+def test_j16_h5_reparse_staging_root_refused(tmp_path):
+    """H5: under the existing supported policy a reparse point in the
+    staging root chain refuses acquisition BEFORE any write through
+    it — no managed content lands behind the link."""
+    target = tmp_path / "real-staging"
+    link = tmp_path / "link-staging"
+    target.mkdir()
+    if not _make_dir_link(link, target):
+        pytest.fail(
+            "directory reparse point could not be created in this "
+            "environment (symlink and junction both unavailable)")
+    scn = _single()
+    calls = []
+
+    def transport(url):
+        calls.append(url)
+        return iter([scn["urls"][url]])
+    res = _integrate(scn, tmp_path, staging_root=link,
+                     transport=transport)
+    assert res["state"] == "refused"
+    assert res["stage"] == "acquisition"
+    assert "staging_root_reparse" in res["acquisition"]["refusals"]
+    assert res["installation"] is None
+    # nothing was written through the reparse point
+    assert list(target.iterdir()) == []
+    assert calls == []
