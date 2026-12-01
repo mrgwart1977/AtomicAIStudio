@@ -99,11 +99,11 @@ def test_setup_skip(nosym):
     assert proc.returncode == 0, proc.stderr
     setup_skip = phases(recs, "test_scratch.py::test_setup_skip")
     assert setup_skip["setup"]["outcome"] == "skipped"
-    assert "symlinks not permitted" in setup_skip["setup"]["reason"]
+    assert setup_skip["setup"]["reason"] == "unclassified"  # F2: arbitrary text -> closed fallback
     assert "call" not in setup_skip  # setup skip legitimately omits call
     call_skip = phases(recs, "test_scratch.py::test_call_skip")
     assert call_skip["call"]["outcome"] == "skipped"
-    assert "call-level skip reason" in call_skip["call"]["reason"]
+    assert call_skip["call"]["reason"] == "unclassified"
 
 
 def test_xfail_xpass_and_strict(tmp_path):
@@ -271,8 +271,7 @@ def test_bounded():
     assert proc.returncode == 0
     rec = next(r for r in recs if r["type"] == "case" and r["when"] == "call"
                and r["nodeid"].endswith("test_bounded"))
-    assert len(rec["reason"]) <= 300
-    assert "\n" not in rec["reason"]
+    assert rec["reason"] == "unclassified"  # closed fallback — no text carried
 
 
 # ------------------------------------------------------- H4 public-safety
@@ -330,10 +329,12 @@ def test_fail():
     assert set(xf) <= ALLOWED_KEYS["case"]
 
 
-def test_skip_reason_is_bounded_allowlisted_channel(tmp_path):
-    """Skip reasons are an intentional bounded channel (approved
-    conditional-skip matching needs them) — present, bounded, single-line,
-    and the ONLY payload on the record."""
+def test_skip_reason_is_closed_classification_channel(tmp_path):
+    """F2: skip reasons are an intentional CLOSED classification channel
+    (approved conditional-skip matching needs them) — the record carries
+    only a reason class, never the observed text. Arbitrary payloads
+    (sentinels, secrets, multiline) classify to the fixed "unclassified"
+    fallback and cannot enter canonical evidence."""
     sentinel = "SENTINEL-SKIP-aa55-synthetic-not-a-secret " + "y" * 500
     write_suite(tmp_path, f"""import pytest
 
@@ -343,6 +344,31 @@ def test_sk():
     proc, recs = run_pytest(tmp_path)
     assert proc.returncode == 0
     rec = next(r for r in recs if r["type"] == "case" and r["when"] == "call")
-    assert rec["reason"].startswith("Skipped: SENTINEL-SKIP-aa55")
-    assert len(rec["reason"]) <= 300 and "\n" not in rec["reason"]
+    assert rec["reason"] == "unclassified"
+    blob = "\n".join(json.dumps(r, ensure_ascii=False) for r in recs)
+    assert "SENTINEL-SKIP-aa55" not in blob
     assert set(rec) <= ALLOWED_KEYS["case"]
+
+
+def test_f2_reviewed_reason_classified_deterministically(tmp_path):
+    """The reviewed condition texts classify to their closed IDs by exact
+    match after documented normalization; lookalikes stay unclassified."""
+    write_suite(tmp_path, """import pytest
+
+def test_reviewed():
+    pytest.skip("symlinks not permitted in this environment")
+
+def test_reviewed2():
+    pytest.skip("symlink privilege unavailable")
+
+def test_lookalike():
+    pytest.skip("symlinks not permitted in this environment!")
+""")
+    proc, recs = run_pytest(tmp_path)
+    assert proc.returncode == 0
+    r1 = phases(recs, "test_scratch.py::test_reviewed")["call"]
+    r2 = phases(recs, "test_scratch.py::test_reviewed2")["call"]
+    r3 = phases(recs, "test_scratch.py::test_lookalike")["call"]
+    assert r1["reason"] == "env.symlinks-not-permitted"
+    assert r2["reason"] == "env.symlink-privilege-unavailable"
+    assert r3["reason"] == "unclassified"

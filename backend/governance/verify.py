@@ -8,6 +8,8 @@ Subcommands (stdlib only):
     python -m governance.verify evidence --evidence PATH --manifest PATH \
         --policy PATH --mode {discovery,enforce} [--expect-* VALUE]
     python -m governance.verify change-inventory --base REF [--head REF]
+    python -m governance.verify tested-identity [--expect-checkout SHA] \
+        [--expect-parent1 SHA] [--expect-parent2 SHA]
 
 Modes:
 - discovery: structural evidence failures exit 1; unapproved observed
@@ -208,7 +210,14 @@ EXCEPTION_KEYS = {"nodeid", "environments", "disposition", "reason", "authorizat
 PROPOSAL_KEYS = {"nodeid", "environments", "observed", "reason", "status", "evidence_ref"}
 
 
-def validate_policy(obj, report, in_scope=None, require_ratified=False):
+def validate_policy(obj, report, in_scope=None, require_ratified=False,
+                    expected_digest=None):
+    """Validate a disposition policy.
+
+    ``expected_digest``: require the deterministic enforcement-relevant
+    policy fingerprint (``S.policy_digest``) to equal this exact
+    owner-ratified anchor — a self-consistent candidate policy that merely
+    recomputes its own digest does NOT satisfy this (F5)."""
     if in_scope is None:
         in_scope = S.nodeid_in_scope
     if not isinstance(obj, dict):
@@ -234,10 +243,16 @@ def validate_policy(obj, report, in_scope=None, require_ratified=False):
         _fail_report(report, "UNRATIFIED_POLICY", "enforcement requires a ratified policy")
     if obj["default_disposition"] != "pass":
         _fail_report(report, "BAD_DEFAULT", "default_disposition must be 'pass'")
+    seen_keys = set()
     for i, exc in enumerate(obj["approved_exceptions"]):
         if not isinstance(exc, dict) or set(exc) != EXCEPTION_KEYS:
             _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] bad keys")
             continue
+        key = (exc["nodeid"], exc["disposition"])
+        if key in seen_keys:
+            _fail_report(report, "DUPLICATE_EXCEPTION",
+                         f"duplicate approved exception for {key[0]}/{key[1]}")
+        seen_keys.add(key)
         if not S.valid_nodeid(exc["nodeid"]) or not in_scope(exc["nodeid"]):
             _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] nodeid invalid/out of scope")
         if not isinstance(exc["environments"], list) or not exc["environments"] or not all(S.ENV_KEY_RE.match(str(e)) for e in exc["environments"]):
@@ -246,10 +261,22 @@ def validate_policy(obj, report, in_scope=None, require_ratified=False):
         # failures, xfails, xpasses or missing execution.
         if exc["disposition"] != "skipped":
             _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] disposition must be 'skipped'")
-        if not isinstance(exc["reason"], str) or not exc["reason"]:
-            _fail_report(report, "BAD_EXCEPTION", f"approved_exceptions[{i}] requires an exact approved reason")
+        # F2: the approved reason must be one of the reviewed reason
+        # CLASSIFICATIONS — arbitrary text and "unclassified" can never
+        # be an approved reason.
+        if exc["reason"] not in S.APPROVED_REASON_CLASSES:
+            _fail_report(report, "BAD_EXCEPTION",
+                         f"approved_exceptions[{i}] reason is not a reviewed approved classification")
         if exc["ratified"] is not True or not isinstance(exc["authorization"], str) or not exc["authorization"]:
             _fail_report(report, "UNRATIFIED_EXCEPTION", f"approved_exceptions[{i}] lacks ratified authorization")
+    if expected_digest is not None:
+        try:
+            actual_digest = S.policy_digest(obj)
+        except (KeyError, TypeError, AttributeError):
+            actual_digest = None
+        if actual_digest != expected_digest:
+            _fail_report(report, "POLICY_DIGEST_MISMATCH",
+                         "enforcement-relevant policy fingerprint != owner-ratified anchor")
     for i, p in enumerate(obj["discovery_proposals"]):
         if not isinstance(p, dict) or set(p) != PROPOSAL_KEYS:
             _fail_report(report, "BAD_PROPOSAL", f"discovery_proposals[{i}] bad keys")
@@ -258,6 +285,11 @@ def validate_policy(obj, report, in_scope=None, require_ratified=False):
             _fail_report(report, "BAD_PROPOSAL", f"discovery_proposals[{i}] invalid nodeid")
         if p["status"] != "proposed":
             _fail_report(report, "BAD_PROPOSAL", f"discovery_proposals[{i}] status must be 'proposed'")
+        # F2: proposal reason payloads also carry classifications under
+        # disposition-policy/v2 (semantically equivalent representation).
+        if p.get("reason") not in S.REASON_CLASS_SET:
+            _fail_report(report, "BAD_PROPOSAL",
+                         f"discovery_proposals[{i}] reason is not a closed classification")
     return obj
 
 
@@ -293,6 +325,13 @@ def _load_evidence(path, report):
                     continue
                 if not isinstance(rec, dict) or rec.get("schema") != S.EVIDENCE_SCHEMA or rec.get("type") not in S.RECORD_TYPES:
                     _fail_report(report, "MALFORMED_EVIDENCE", f"line {lineno}: bad schema/type")
+                    continue
+                # F2: a case "reason" may only carry a closed reason
+                # classification — raw/attacker-controlled text is not a
+                # valid evidence representation.
+                if rec["type"] == "case" and "reason" in rec and not S.valid_reason_field(rec["reason"]):
+                    _fail_report(report, "MALFORMED_EVIDENCE",
+                                 f"line {lineno}: unsupported reason representation")
                     continue
                 records.append(rec)
     except OSError as exc:
@@ -333,20 +372,13 @@ def _case_disposition(phases):
     return (disp, call.get("reason"), None)
 
 
-def _normalize_reason(reason):
-    """Normalize a disposition reason for approved-exception comparison:
-    whitespace-collapsed with pytest's ``Skipped: `` longrepr prefix
-    stripped. Only the prefix is removed — no case-folding, no rewriting."""
-    if not isinstance(reason, str):
-        return ""
-    text = " ".join(reason.split())
-    if text.startswith("Skipped: "):
-        text = text[len("Skipped: "):].strip()
-    return text
-
-
 def _reason_matches(approved, observed):
-    return bool(approved) and _normalize_reason(approved) == _normalize_reason(observed)
+    """F2: reason comparison is exact equality on closed classifications.
+
+    Only a reviewed approved classification may satisfy an exception;
+    ``unclassified`` and any non-class value can never approve a protected
+    disposition. No substring or prefix matching."""
+    return approved in S.APPROVED_REASON_CLASSES and approved == observed
 
 
 def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
@@ -584,6 +616,53 @@ def change_inventory(repo, base, head, report, enforce=False):
     return changes
 
 
+# ---------------------------------------------------------- tested identity
+def _rev_parse(repo, ref):
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", ref],
+            cwd=repo, capture_output=True, text=True, timeout=15, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else None
+
+
+def verify_tested_identity(repo, report, expect_checkout=None,
+                           expect_parent1=None, expect_parent2=None):
+    """F4: verify the immutable identity of the tested checkout.
+
+    ``expect_checkout``: HEAD must equal it — pull_request: ``github.sha``
+    (the ephemeral tested-merge commit); push: the pushed commit.
+    ``expect_parent1``/``expect_parent2``: for a pull_request synthetic
+    merge, HEAD's first parent must equal the event's immutable
+    ``pull_request.base.sha`` and the second parent ``pull_request.head.sha``.
+    This anchors the tested merge to event identities — never to a mutable
+    ref like ``github.base_ref``, which resolves to whatever the base branch
+    currently points at. Parent expectations are mandatory when given: an
+    absent or mismatching parent is a violation, not a skipped check."""
+    head = _rev_parse(repo, "HEAD")
+    tree = _rev_parse(repo, "HEAD^{tree}")
+    parent1 = _rev_parse(repo, "HEAD^1")
+    parent2 = _rev_parse(repo, "HEAD^2")
+    report["tested_identity"] = {
+        "checkout": head, "tree": tree,
+        "parent1": parent1, "parent2": parent2,
+    }
+    if head is None:
+        _fail_report(report, "IDENTITY_UNAVAILABLE", "cannot resolve tested checkout HEAD")
+        return
+    if expect_checkout is not None and head != expect_checkout:
+        _fail_report(report, "IDENTITY_MISMATCH",
+                     f"checkout {head} != expected {expect_checkout}")
+    if expect_parent1 is not None and parent1 != expect_parent1:
+        _fail_report(report, "IDENTITY_MISMATCH",
+                     f"first parent {parent1} != event base {expect_parent1}")
+    if expect_parent2 is not None and parent2 != expect_parent2:
+        _fail_report(report, "IDENTITY_MISMATCH",
+                     f"second parent {parent2} != event head {expect_parent2}")
+
+
 # -------------------------------------------------------------------- main
 def _new_report():
     return {"violations": [], "observations": []}
@@ -630,6 +709,12 @@ def main(argv=None):
     p.add_argument("--repo", default=".")
     p.add_argument("--enforce", action="store_true")
 
+    p = sub.add_parser("tested-identity")
+    p.add_argument("--repo", default=".")
+    p.add_argument("--expect-checkout")
+    p.add_argument("--expect-parent1")
+    p.add_argument("--expect-parent2")
+
     args = ap.parse_args(argv)
     report = _new_report()
 
@@ -642,7 +727,8 @@ def main(argv=None):
     if args.cmd == "policy":
         obj = _load_json_file(args.policy, report, "policy")
         if obj is not None:
-            validate_policy(obj, report, require_ratified=args.require_ratified)
+            validate_policy(obj, report, require_ratified=args.require_ratified,
+                            expected_digest=S.RATIFIED_POLICY_DIGEST if args.require_ratified else None)
         return _emit(report, "policy")
 
     if args.cmd == "collection":
@@ -669,7 +755,8 @@ def main(argv=None):
             if mobj is not None else None
         )
         scope = (lambda n: in_manifest_scope(manifest, n)) if manifest is not None else None
-        policy = validate_policy(pobj, report, in_scope=scope, require_ratified=enforce) if pobj is not None else None
+        policy = validate_policy(pobj, report, in_scope=scope, require_ratified=enforce,
+                                 expected_digest=S.RATIFIED_POLICY_DIGEST if enforce else None) if pobj is not None else None
         expect = {
             "commit": args.expect_commit,
             "tree": args.expect_tree,
@@ -685,6 +772,13 @@ def main(argv=None):
     if args.cmd == "change-inventory":
         change_inventory(args.repo, args.base, args.head, report, enforce=args.enforce)
         return _emit(report, "change-inventory")
+
+    if args.cmd == "tested-identity":
+        verify_tested_identity(args.repo, report,
+                               expect_checkout=args.expect_checkout,
+                               expect_parent1=args.expect_parent1,
+                               expect_parent2=args.expect_parent2)
+        return _emit(report, "tested-identity")
 
     return 2
 

@@ -328,7 +328,7 @@ def test_evidence_valid_complete_pass():
 
 
 def test_evidence_setup_skip_without_call_is_legitimate():
-    cases = [(MEMBERSHIP[0], "skipped_setup", "no symlinks")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    cases = [(MEMBERSHIP[0], "skipped_setup", S.UNCLASSIFIED_REASON)] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
     report = run_ev(_path(), cases=cases)
     assert "MISSING_PHASE" not in codes(report)
     assert report["dispositions"]["protected"][MEMBERSHIP[0]]["disposition"] == "skipped"
@@ -421,7 +421,7 @@ def test_evidence_collection_mismatch_between_sessions():
 
 
 def test_evidence_skip_discovery_vs_enforce():
-    cases = [(MEMBERSHIP[0], "skipped", "needs symlink")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    cases = [(MEMBERSHIP[0], "skipped", S.UNCLASSIFIED_REASON)] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
     d = run_ev(_path(), mode="discovery", cases=cases)
     assert "UNAPPROVED_DISPOSITION" not in codes(d)
     assert "OBSERVED_DISPOSITION" in obs(d)
@@ -431,9 +431,9 @@ def test_evidence_skip_discovery_vs_enforce():
 
 def test_evidence_authorized_skip_enforce():
     exc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
-           "reason": "needs symlink", "authorization": "owner-gate-2", "ratified": True}
+           "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "owner-gate-2", "ratified": True}
     pol = make_policy(approved_exceptions=[exc])
-    cases = [(MEMBERSHIP[0], "skipped", "Skipped: needs symlink")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    cases = [(MEMBERSHIP[0], "skipped", S.REASON_CLASS_SYMLINKS_NOT_PERMITTED)] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
     report = run_ev(_path(), mode="enforce", policy=pol, cases=cases, expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" not in codes(report)
     assert "APPROVED_DISPOSITION" in obs(report)
@@ -441,15 +441,15 @@ def test_evidence_authorized_skip_enforce():
 
 def test_evidence_exception_wrong_environment():
     exc = {"nodeid": MEMBERSHIP[0], "environments": ["ci-windows-py3.12"], "disposition": "skipped",
-           "reason": "r", "authorization": "x", "ratified": True}
+           "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "x", "ratified": True}
     pol = make_policy(approved_exceptions=[exc])
-    cases = [(MEMBERSHIP[0], "skipped", "s")] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    cases = [(MEMBERSHIP[0], "skipped", S.REASON_CLASS_SYMLINKS_NOT_PERMITTED)] + [(n, "passed", None) for n in MEMBERSHIP[1:]]
     report = run_ev(_path(), mode="enforce", policy=pol, cases=cases, expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" in codes(report)  # other env's approval never inherits
 
 
 def test_evidence_xfail_xpass_dispositions():
-    cases = [(MEMBERSHIP[0], "xfailed", "known"), (MEMBERSHIP[1], "xpassed", None)] + \
+    cases = [(MEMBERSHIP[0], "xfailed", S.UNCLASSIFIED_REASON), (MEMBERSHIP[1], "xpassed", None)] + \
             [(n, "passed", None) for n in MEMBERSHIP[2:]]
     report = run_ev(_path(), mode="enforce", cases=cases, expect={"env_key": ENV})
     ds = report["dispositions"]["protected"]
@@ -473,12 +473,12 @@ def test_policy_validation():
     report = rep()
     assert V.validate_policy(make_policy(), report) is not None
     bad_exc = {"nodeid": MEMBERSHIP[0], "environments": [], "disposition": "skipped",
-               "reason": "r", "authorization": "a", "ratified": True}
+               "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "a", "ratified": True}
     report = rep()
     V.validate_policy(make_policy(approved_exceptions=[bad_exc]), report)
     assert "BAD_EXCEPTION" in codes(report)
     unrat = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
-             "reason": "r", "authorization": "a", "ratified": False}
+             "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "a", "ratified": False}
     report = rep()
     V.validate_policy(make_policy(approved_exceptions=[unrat]), report)
     assert "UNRATIFIED_EXCEPTION" in codes(report)
@@ -648,24 +648,37 @@ def test_h2_policy_enforce_requirements():
     # exceptions may only cover conditional skips — never xfail/xpass/fail
     report = rep()
     xf = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "xfailed",
-          "reason": "r", "authorization": "a", "ratified": True}
+          "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "a", "ratified": True}
     V.validate_policy(make_policy(status="ratified", ratified=True,
                                   approved_exceptions=[xf]), report, require_ratified=True)
     assert "BAD_EXCEPTION" in codes(report)
     # wildcard / malformed environment refused
     report = rep()
     wild = {"nodeid": MEMBERSHIP[0], "environments": ["*"], "disposition": "skipped",
-            "reason": "r", "authorization": "a", "ratified": True}
+            "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "a", "ratified": True}
     V.validate_policy(make_policy(status="ratified", ratified=True,
                                   approved_exceptions=[wild]), report, require_ratified=True)
     assert "BAD_EXCEPTION" in codes(report)
-    # missing/empty approved reason refused (exact reason matching needs it)
+    # missing/empty/non-classification approved reason refused (F2:
+    # only reviewed classifications may back an exception)
     report = rep()
     nor = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
            "reason": "", "authorization": "a", "ratified": True}
     V.validate_policy(make_policy(status="ratified", ratified=True,
                                   approved_exceptions=[nor]), report, require_ratified=True)
     assert "BAD_EXCEPTION" in codes(report)
+    report = rep()
+    raw = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
+           "reason": "arbitrary free text", "authorization": "a", "ratified": True}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[raw]), report, require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)
+    report = rep()
+    unc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
+           "reason": S.UNCLASSIFIED_REASON, "authorization": "a", "ratified": True}
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[unc]), report, require_ratified=True)
+    assert "BAD_EXCEPTION" in codes(report)  # "unclassified" can never approve
     report = rep()
     V.validate_policy(make_policy(schema="other/v9"), report)
     assert "UNSUPPORTED_SCHEMA" in codes(report)
@@ -674,7 +687,7 @@ def test_h2_policy_enforce_requirements():
 # --------------------------------------------- G3-1C: conditional skips (H3)
 def _exc_policy(**over):
     exc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
-           "reason": "needs symlinks", "authorization": "owner-x", "ratified": True}
+           "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED, "authorization": "owner-x", "ratified": True}
     exc.update(over)
     return make_policy(status="ratified", ratified=True, approved_exceptions=[exc])
 
@@ -685,7 +698,7 @@ def _passing_rest():
 
 def test_h3_conditional_skip_matrix():
     pol = _exc_policy()
-    skip = ("skipped", "Skipped: needs symlinks")
+    skip = ("skipped", S.REASON_CLASS_SYMLINKS_NOT_PERMITTED)
     # positive: exact identity + environment + reason
     r = run_ev(_path(), mode="enforce", policy=pol,
                cases=[(MEMBERSHIP[0], *skip)] + _passing_rest(),
@@ -697,9 +710,9 @@ def test_h3_conditional_skip_matrix():
                cases=[(n, "passed", None) for n in MEMBERSHIP],
                expect={"env_key": ENV})
     assert not codes(r)
-    # negative: same node, unrelated reason
+    # negative: same node, different (reviewed but unapproved) reason class
     r = run_ev(_path(), mode="enforce", policy=pol,
-               cases=[(MEMBERSHIP[0], "skipped", "Skipped: unrelated reason")] + _passing_rest(),
+               cases=[(MEMBERSHIP[0], "skipped", S.REASON_CLASS_SYMLINK_PRIVILEGE)] + _passing_rest(),
                expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" in codes(r)
     # negative: same node skipped in either CI environment
@@ -723,8 +736,8 @@ def test_h3_conditional_skip_matrix():
                expect={"env_key": ENV})
     assert "UNAPPROVED_DISPOSITION" in codes(r)
     # negative: failure/xfail/xpass/missing are never exception-able
-    for disp, reason in (("failed", None), ("xfailed", "needs symlinks"),
-                         ("xpassed", None), ("xpassed_strict", "x")):
+    for disp, reason in (("failed", None), ("xfailed", S.UNCLASSIFIED_REASON),
+                         ("xpassed", None), ("xpassed_strict", S.UNCLASSIFIED_REASON)):
         r = run_ev(_path(), mode="enforce", policy=pol,
                    cases=[(MEMBERSHIP[0], disp, reason)] + _passing_rest(),
                    expect={"env_key": ENV})
@@ -819,8 +832,10 @@ def test_ratified_production_manifest_and_policy_validate():
     assert report["violations"] == []
     p = S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
     report = rep()
-    assert V.validate_policy(p, report, require_ratified=True)
+    assert V.validate_policy(p, report, require_ratified=True,
+                             expected_digest=S.RATIFIED_POLICY_DIGEST)
     assert report["violations"] == []
+    assert S.policy_digest(p) == S.RATIFIED_POLICY_DIGEST
     # exactly the three owner-authorized local-only conditional skips
     excs = p["approved_exceptions"]
     assert len(excs) == 3
@@ -860,3 +875,193 @@ def test_h7_workflow_enforcement_statics():
                      and "governance-evidence" in b]
     assert len(upload_blocks) == 2
     assert all("continue-on-error" not in b for b in upload_blocks)
+
+
+# ------------------------------------------- G3-1C F2/F4/F5 corrections
+def test_f2_reason_classification_closed_set():
+    # Exact match after documented normalization only.
+    assert S.classify_reason("symlinks not permitted in this environment") == \
+        S.REASON_CLASS_SYMLINKS_NOT_PERMITTED
+    assert S.classify_reason("Skipped: symlinks not permitted in this environment") == \
+        S.REASON_CLASS_SYMLINKS_NOT_PERMITTED
+    assert S.classify_reason("symlink privilege unavailable") == \
+        S.REASON_CLASS_SYMLINK_PRIVILEGE
+    # Lookalikes, substrings, suffix/prefix variants, case variants -> unclassified.
+    for text in ("symlinks not permitted", "symlinks not permitted in this environment!",
+                 "symlinks not permitted in this environment extra",
+                 "SYMLINKS NOT PERMITTED IN THIS ENVIRONMENT",
+                 "a symlink privilege unavailable", "symlink privilege", ""):
+        assert S.classify_reason(text) == S.UNCLASSIFIED_REASON, text
+    # Unclassified output carries no fragment of attacker text.
+    sentinel = "SENTINEL-9f3a-do-not-publish"
+    assert S.classify_reason(sentinel) == S.UNCLASSIFIED_REASON
+    assert sentinel not in S.UNCLASSIFIED_REASON
+    assert S.classify_reason(None) == S.UNCLASSIFIED_REASON
+    assert S.classify_reason(12345) == S.UNCLASSIFIED_REASON
+
+
+def test_f2_reason_field_rejects_arbitrary_text():
+    # A v2 case record carrying a raw reason payload is malformed evidence.
+    cases = [(MEMBERSHIP[0], "skipped", "SENTINEL-RAW-PAYLOAD")] + \
+            [(n, "passed", None) for n in MEMBERSHIP[1:]]
+    report = run_ev(_path(), cases=cases)
+    assert "MALFORMED_EVIDENCE" in codes(report)
+    # Closed classes (incl. the fixed fallback) are accepted.
+    for cls in sorted(S.REASON_CLASS_SET):
+        report = run_ev(_path(), cases=[(MEMBERSHIP[0], "skipped", cls)] + _passing_rest())
+        assert "MALFORMED_EVIDENCE" not in codes(report), cls
+
+
+def test_f2_unclassified_protected_skip_never_approved():
+    # Unknown protected skip reason -> "unclassified" class -> enforcement
+    # failure even where an exception for another class exists.
+    pol = _exc_policy()
+    r = run_ev(_path(), mode="enforce", policy=pol,
+               cases=[(MEMBERSHIP[0], "skipped", S.UNCLASSIFIED_REASON)] + _passing_rest(),
+               expect={"env_key": ENV})
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+
+
+def test_f2_unprotected_unclassified_skip_observable():
+    # Unprotected unclassified skips stay observable in discovery mode and
+    # are never subject to protected-disposition enforcement.
+    phantom = "tests/test_fx_c.py::test_unprot"
+    r = run_ev(_path(), mode="discovery",
+               collected=list(MEMBERSHIP) + [phantom],
+               cases=[(n, "passed", None) for n in MEMBERSHIP] + [(phantom, "skipped", S.UNCLASSIFIED_REASON)])
+    assert "MALFORMED_EVIDENCE" not in codes(r)
+    assert r["dispositions"]["unprotected"][phantom] == \
+        {"disposition": "skipped", "reason": "unclassified"}
+
+
+def test_f2_legacy_v1_evidence_and_policy_rejected():
+    # v1 raw-reason evidence is NOT silently reinterpreted as v2 — it fails
+    # as malformed/unsupported under the current schemas.
+    ev = pathlib.Path(tempfile.mkdtemp()) / "ev.jsonl"
+    rec = {"schema": "governance-evidence/v1", "type": "header",
+           "asserted": {"env_key": ENV}, "interpreter": {}, "rootdir": "b", "nodeid_prefix": "t"}
+    ev.write_text(ev_line(rec), encoding="utf-8")
+    report = rep()
+    V.verify_evidence(str(ev), make_manifest(), make_policy(), "discovery", {}, report)
+    assert "MALFORMED_EVIDENCE" in codes(report)
+    # v1 policy schema likewise rejected, not reinterpreted.
+    p = S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
+    p["schema"] = "disposition-policy/v1"
+    report = rep()
+    V.validate_policy(p, report)
+    assert "UNSUPPORTED_SCHEMA" in codes(report)
+
+
+# ------------------------------------------------------------------- F5
+def test_f5_policy_digest_deterministic():
+    p = S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
+    import copy
+    # Environment ordering inside an exception and exception ordering must
+    # not change the fingerprint (canonical representation sorts both).
+    p2 = copy.deepcopy(p)
+    p2["approved_exceptions"] = list(reversed(p2["approved_exceptions"]))
+    assert S.policy_digest(p) == S.policy_digest(p2)
+
+
+def test_f5_ratified_anchor_rejects_policy_evolution():
+    p = S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
+    import copy
+    variants = []
+    # +1 arbitrary self-declared exception (the F5 probe case)
+    v = copy.deepcopy(p)
+    v["approved_exceptions"].append({
+        "nodeid": "tests/test_execbind_u5d0.py::test_injected",
+        "environments": ["local-windows-py3.14"], "disposition": "skipped",
+        "reason": "env.symlinks-not-permitted",
+        "authorization": "self-declared", "ratified": True})
+    variants.append(v)
+    # removed exception, changed reason class, changed env, changed default
+    v = copy.deepcopy(p); v["approved_exceptions"].pop(0); variants.append(v)
+    v = copy.deepcopy(p); v["approved_exceptions"][0]["reason"] = "env.symlink-privilege-unavailable"; variants.append(v)
+    v = copy.deepcopy(p); v["approved_exceptions"][0]["environments"] = ["ci-windows-py3.12"]; variants.append(v)
+    v = copy.deepcopy(p); v["default_disposition"] = "skip"; variants.append(v)
+    for v in variants:
+        report = rep()
+        V.validate_policy(v, report, require_ratified=True,
+                          expected_digest=S.RATIFIED_POLICY_DIGEST)
+        assert "POLICY_DIGEST_MISMATCH" in codes(report)
+    # the anchor check is absent without expected_digest (mechanical only)
+    report = rep()
+    V.validate_policy(variants[0], report, require_ratified=True)
+    assert "POLICY_DIGEST_MISMATCH" not in codes(report)
+
+
+def test_f5_duplicate_exception_rejected():
+    exc = {"nodeid": MEMBERSHIP[0], "environments": [ENV], "disposition": "skipped",
+           "reason": S.REASON_CLASS_SYMLINKS_NOT_PERMITTED,
+           "authorization": "a", "ratified": True}
+    report = rep()
+    V.validate_policy(make_policy(status="ratified", ratified=True,
+                                  approved_exceptions=[exc, dict(exc)]),
+                      report, require_ratified=True)
+    assert "DUPLICATE_EXCEPTION" in codes(report)
+
+
+# ------------------------------------------------------------------- F4
+def _git_merge_repo(tmp_path):
+    """Repo with a synthetic merge: base -> feature -> merge commit HEAD."""
+    repo = _git_repo(tmp_path, {"f.txt": "base\n"})
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+
+    def sh(*a):
+        out = subprocess.run(["git", *a], cwd=repo, env=env,
+                             capture_output=True, text=True, check=True)
+        return out.stdout.strip()
+
+    base = sh("rev-parse", "HEAD")
+    sh("checkout", "-qb", "feature")
+    (repo / "f.txt").write_text("feature\n", encoding="utf-8")
+    sh("add", "-A")
+    sh("commit", "-qm", "feature")
+    head = sh("rev-parse", "HEAD")
+    sh("checkout", "-q", "-")
+    sh("merge", "--no-ff", "-qm", "merge", "feature")
+    merge = sh("rev-parse", "HEAD")
+    return repo, base, head, merge
+
+
+def test_f4_tested_identity_positive_and_negative():
+    repo, base, head, merge = _git_merge_repo(pathlib.Path(tempfile.mkdtemp()))
+    report = rep()
+    V.verify_tested_identity(str(repo), report, expect_checkout=merge,
+                             expect_parent1=base, expect_parent2=head)
+    assert report["violations"] == []
+    assert report["tested_identity"]["parent1"] == base
+    assert report["tested_identity"]["parent2"] == head
+    # checkout mismatch
+    report = rep()
+    V.verify_tested_identity(str(repo), report, expect_checkout="0" * 40,
+                             expect_parent1=base, expect_parent2=head)
+    assert "IDENTITY_MISMATCH" in codes(report)
+    # wrong parent identities (e.g. drifted base ref vs event base.sha)
+    report = rep()
+    V.verify_tested_identity(str(repo), report, expect_checkout=merge,
+                             expect_parent1=head, expect_parent2=base)
+    assert "IDENTITY_MISMATCH" in codes(report)
+    # push-style: checkout-only expectation passes
+    report = rep()
+    V.verify_tested_identity(str(repo), report, expect_checkout=merge)
+    assert report["violations"] == []
+
+
+def test_f4_workflow_anchors_to_event_shas():
+    text = CI_YML.read_text(encoding="utf-8")
+    # immutable event-SHA anchors in both required backend legs
+    assert text.count("tested-identity --repo ..") == 4  # PR + push steps × 2 legs
+    assert text.count('--expect-parent1 "${{ github.event.pull_request.base.sha }}"') == 2
+    assert text.count('--expect-parent2 "${{ github.event.pull_request.head.sha }}"') == 2
+    assert text.count('--base "${{ github.event.pull_request.base.sha }}"') == 2
+    assert text.count('git fetch --depth=1 origin "${{ github.event.pull_request.base.sha }}"') == 2
+    # FETCH_HEAD-as-tested-base and base_ref-as-inventory-anchor are gone
+    assert "FETCH_HEAD" not in text
+    inv_blocks = [b for b in text.split("- name: ") if "verify change-inventory" in b]
+    assert len(inv_blocks) == 2
+    for b in inv_blocks:
+        assert "base_ref" not in b
+        assert "tested-identity" in b and "--enforce" in b

@@ -19,8 +19,8 @@ import re
 import sys
 
 MANIFEST_SCHEMA = "protected-manifest/v1"
-POLICY_SCHEMA = "disposition-policy/v1"
-EVIDENCE_SCHEMA = "governance-evidence/v1"
+POLICY_SCHEMA = "disposition-policy/v2"
+EVIDENCE_SCHEMA = "governance-evidence/v2"
 
 BASELINE_TOTAL = 1770
 
@@ -70,6 +70,112 @@ assert sum(EXPECTED_FILE_HASHES.values()) == 1770
 # requires an owner-authorized change to THIS constant, which is itself a
 # governance-infrastructure change surfaced by the change inventory.
 RATIFIED_MEMBERSHIP_DIGEST = "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753"
+
+# ---------------------------------------------------------------- F2/F5
+# Closed reason classification (F2). Canonical evidence carries a reason
+# CLASSIFICATION, never raw reason text. The mapping below is the complete
+# reviewed set: an observed reason is first normalized (whitespace collapsed,
+# pytest's "Skipped: " longrepr prefix stripped — same normalization the
+# verifier historically applied for exception matching), then compared by
+# EXACT equality against the reviewed reason texts. Anything else maps to
+# UNCLASSIFIED_REASON, which contains no fragment of the original text.
+#
+# The two classifications below correspond to the three owner-ratified
+# conditional local exceptions (G3-1C §7): two exceptions share the
+# "symlinks not permitted" condition, one carries the distinct
+# "symlink privilege unavailable" condition.
+UNCLASSIFIED_REASON = "unclassified"
+
+REASON_CLASS_SYMLINKS_NOT_PERMITTED = "env.symlinks-not-permitted"
+REASON_CLASS_SYMLINK_PRIVILEGE = "env.symlink-privilege-unavailable"
+
+REASON_TEXT_TO_CLASS = {
+    "symlinks not permitted in this environment": REASON_CLASS_SYMLINKS_NOT_PERMITTED,
+    "symlink privilege unavailable": REASON_CLASS_SYMLINK_PRIVILEGE,
+}
+
+# Values permitted in the canonical evidence "reason" field: reviewed
+# classifications plus the fixed unclassified fallback. A verifier must
+# reject any other representation — including attacker-controlled text.
+REASON_CLASS_SET = frozenset(list(REASON_TEXT_TO_CLASS.values()) + [UNCLASSIFIED_REASON])
+
+# Reason classifications that may back an approved conditional exception:
+# the reviewed classes only — "unclassified" can never approve a skip.
+APPROVED_REASON_CLASSES = frozenset(REASON_TEXT_TO_CLASS.values())
+
+
+def normalize_reason_text(text) -> str:
+    """Documented normalization for reason classification: whitespace
+    collapse plus pytest's ``Skipped: `` longrepr prefix stripped. No
+    case-folding, no rewriting — input to exact-match classification."""
+    if not isinstance(text, str):
+        text = str(text)
+    text = " ".join(text.split())
+    if text.startswith("Skipped: "):
+        text = text[len("Skipped: "):].strip()
+    return text
+
+
+def classify_reason(text) -> str:
+    """Classify an observed disposition reason into the closed set.
+
+    Exact match after documented normalization only — no substring or
+    pattern matching, so attacker-controlled lookalike text can never be
+    classified as an approved reason. Unknown/malformed input yields the
+    fixed UNCLASSIFIED_REASON value with no fragment of the original."""
+    return REASON_TEXT_TO_CLASS.get(normalize_reason_text(text), UNCLASSIFIED_REASON)
+
+
+def valid_reason_field(value) -> bool:
+    """Canonical reason field must be a member of the closed class set."""
+    return isinstance(value, str) and value in REASON_CLASS_SET
+
+
+def policy_canonical(policy) -> dict:
+    """Deterministic enforcement-relevant policy representation (F5).
+
+    Included: schema, default_disposition, and for each approved exception
+    the enforcement fields (nodeid, environments, disposition, reason
+    classification). Environments and exceptions are sorted so serialization
+    does not depend on author ordering.
+
+    Excluded (nonsemantic / procedural metadata, still schema-validated):
+    status, ratified, exception ratified/authorization strings,
+    discovery_proposals, ratification provenance. A self-declared
+    authorization string is NOT authenticated owner approval and is not
+    part of the anchor."""
+    excs = sorted(
+        (
+            {
+                "disposition": e["disposition"],
+                "environments": sorted(e["environments"]),
+                "nodeid": e["nodeid"],
+                "reason": e["reason"],
+            }
+            for e in policy["approved_exceptions"]
+        ),
+        key=lambda e: (e["nodeid"], e["disposition"]),
+    )
+    return {
+        "approved_exceptions": excs,
+        "default_disposition": policy["default_disposition"],
+        "schema": policy["schema"],
+    }
+
+
+def policy_digest(policy) -> str:
+    """SHA-256 over the deterministic canonical policy representation."""
+    return hashlib.sha256(canonical_json_bytes(policy_canonical(policy))).hexdigest()
+
+
+# Owner-ratified enforcement-relevant policy fingerprint (G3-1C F5
+# ratification): sha256 over policy_canonical() of the approved
+# disposition-policy/v2 document carrying exactly the three authorized
+# conditional local exceptions. A self-consistent candidate policy that
+# merely recomputes its own digest does NOT satisfy enforcement — this
+# constant is the anchor; evolving it is itself a governance-infrastructure
+# change surfaced by the change inventory.
+RATIFIED_POLICY_DIGEST = "1f2bc55c8d10797ce1aa9dccc6eebf4a7fe0e2e8e69fec43fd06583184f32350"
 
 
 def is_protected_repo_path(repo_path: str) -> bool:

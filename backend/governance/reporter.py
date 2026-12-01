@@ -151,28 +151,31 @@ class _Reporter:
         if wasxfail is not None or strict_xpass:
             rec["wasxfail"] = True
         if report.outcome == "skipped" or wasxfail is not None or strict_xpass:
-            reason = self._extract_reason(report)
-            if reason is not None:
-                rec["reason"] = reason
+            rec["reason"] = self._extract_reason_class(report)
         self._emit(rec)
 
     @staticmethod
-    def _extract_reason(report):
-        # longrepr for a skip is typically a tuple (file, line, reason) or a
-        # ReprFileLocation; bound whatever string we can extract. No
-        # tracebacks, no exception reprs, no captured output (N5).
+    def _extract_reason_class(report):
+        # F2: the evidence "reason" field carries a closed reason
+        # CLASSIFICATION, never raw reason text. The observed longrepr text
+        # is normalized then matched by exact equality against the reviewed
+        # reason texts; anything else yields the fixed "unclassified" value.
+        # No fragment of the original text is emitted — arbitrary payloads
+        # (sentinels, secrets) cannot enter canonical evidence through the
+        # reason channel. No tracebacks, no exception reprs, no captured
+        # output (N5).
         lr = report.longrepr
         try:
             if isinstance(lr, tuple) and len(lr) >= 3 and isinstance(lr[2], str):
-                return S.bounded_reason(lr[2])
+                return S.classify_reason(lr[2])
             if isinstance(lr, str) and "XPASS(strict)" in lr:
-                return S.bounded_reason(lr)
+                return S.classify_reason(lr)
             text = getattr(lr, "reprcrash", None)
             if text is not None and isinstance(getattr(text, "message", None), str):
-                return S.bounded_reason(text.message)
+                return S.classify_reason(text.message)
         except (AttributeError, TypeError, IndexError):
-            return None
-        return None
+            pass
+        return S.UNCLASSIFIED_REASON
 
     def pytest_sessionfinish(self, session, exitstatus):
         if self._fh is None:

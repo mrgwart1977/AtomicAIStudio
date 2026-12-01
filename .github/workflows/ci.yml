@@ -112,12 +112,23 @@ jobs:
       # Protected-change inventory vs the PR base: structural protected
       # changes fail closed; all governance-surface changes are surfaced
       # for owner semantic review (H6 — classification, not authorization).
-      - name: Governance change inventory (enforce)
+      # F4: the tested checkout's identity AND the change-inventory base are
+      # anchored to immutable event SHAs — github.sha (the tested merge),
+      # pull_request.base.sha (its first parent) and pull_request.head.sha
+      # (its second). github.base_ref is a mutable branch ref and is never
+      # used as an identity anchor.
+      - name: Governance tested identity + change inventory (enforce)
         if: github.event_name == 'pull_request'
         working-directory: backend
         run: |
-          git fetch --depth=1 origin "${{ github.base_ref }}"
-          python -m governance.verify change-inventory --base FETCH_HEAD --head HEAD --enforce
+          python -m governance.verify tested-identity --repo .. --expect-checkout "${{ github.sha }}" --expect-parent1 "${{ github.event.pull_request.base.sha }}" --expect-parent2 "${{ github.event.pull_request.head.sha }}"
+          git fetch --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+          python -m governance.verify change-inventory --repo .. --base "${{ github.event.pull_request.base.sha }}" --head HEAD --enforce
+      # Push events: tested checkout must be exactly the pushed commit.
+      - name: Governance tested identity (enforce)
+        if: github.event_name == 'push'
+        working-directory: backend
+        run: python -m governance.verify tested-identity --repo .. --expect-checkout "${{ github.sha }}"
       - name: Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)
         shell: pwsh
         run: scripts/fetch-ffmpeg.ps1
@@ -171,12 +182,23 @@ jobs:
       # Protected-change inventory vs the PR base: structural protected
       # changes fail closed; all governance-surface changes are surfaced
       # for owner semantic review (H6 — classification, not authorization).
-      - name: Governance change inventory (enforce)
+      # F4: the tested checkout's identity AND the change-inventory base are
+      # anchored to immutable event SHAs — github.sha (the tested merge),
+      # pull_request.base.sha (its first parent) and pull_request.head.sha
+      # (its second). github.base_ref is a mutable branch ref and is never
+      # used as an identity anchor.
+      - name: Governance tested identity + change inventory (enforce)
         if: github.event_name == 'pull_request'
         working-directory: backend
         run: |
-          git fetch --depth=1 origin "${{ github.base_ref }}"
-          python -m governance.verify change-inventory --base FETCH_HEAD --head HEAD --enforce
+          python -m governance.verify tested-identity --repo .. --expect-checkout "${{ github.sha }}" --expect-parent1 "${{ github.event.pull_request.base.sha }}" --expect-parent2 "${{ github.event.pull_request.head.sha }}"
+          git fetch --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+          python -m governance.verify change-inventory --repo .. --base "${{ github.event.pull_request.base.sha }}" --head HEAD --enforce
+      # Push events: tested checkout must be exactly the pushed commit.
+      - name: Governance tested identity (enforce)
+        if: github.event_name == 'push'
+        working-directory: backend
+        run: python -m governance.verify tested-identity --repo .. --expect-checkout "${{ github.sha }}"
       - name: Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)
         shell: pwsh
         run: scripts/fetch-ffmpeg.ps1
