@@ -1087,3 +1087,121 @@ def test_f4_workflow_anchors_to_event_shas():
     assert len(inv_blocks) == 2
     for b in inv_blocks:
         assert "base_ref" not in b and "--enforce" in b
+
+
+# ------------------------------------------------------------- G3-1C: H7a/H7b
+def _real_manifest():
+    return S.strict_json_loads((GOV / "protected_manifest.json").read_text(encoding="utf-8"))
+
+
+def _file_counts(nodes):
+    fc = {}
+    for n in nodes:
+        fc[S.repo_path_from_nodeid(n)] = fc.get(S.repo_path_from_nodeid(n), 0) + 1
+    return fc
+
+
+def _altered_real_manifest(kind):
+    """Production-shaped, fully ratified, self-consistent manifest whose
+    membership differs from the ratified set. Derived from the real
+    manifest so the ratified-digest anchor is the distinguishing gate."""
+    m = _real_manifest()
+    nodes = list(m["membership"])
+    if kind == "removed":
+        nodes = nodes[:-1]
+    elif kind == "added":
+        nodes = sorted(nodes + ["tests/test_compat_u4.py::test_injected_extra"])
+    elif kind == "renamed":
+        last = nodes[-1]
+        nodes = sorted(nodes[:-1] + [last.split("::")[0] + "::" + last.split("::")[1] + "_renamed"])
+    else:  # same-count substitution inside an existing protected file
+        last = nodes[-1]
+        nodes = sorted(nodes[:-1] + [last.split("::")[0] + "::test_substituted_node"])
+    m["membership"] = nodes
+    m["file_counts"] = _file_counts(nodes)
+    m["baseline"]["total"] = len(nodes)
+    m["membership_sha256"] = S.membership_digest(nodes)
+    m["ratification"] = {"gate": "self-declared-gate", "authorization": "self-declared",
+                         "applies_to_digest": m["membership_sha256"]}
+    return m
+
+
+def _write(tmp_path, name, obj):
+    d = tmp_path / name
+    d.mkdir()
+    p = d / "manifest.json"
+    p.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    return str(p)
+
+
+def test_h7a_dedicated_manifest_policy_steps():
+    """H7a: manifest and policy enforcement run as dedicated single-command
+    steps in both backend legs — neither verifier's exit status can be
+    masked by a later command in the same run block."""
+    text = CI_YML.read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if not line.lstrip().startswith("#"):
+            assert "continue-on-error" not in line
+    m_blocks = [b for b in text.split("- name: ") if "verify manifest" in b]
+    p_blocks = [b for b in text.split("- name: ") if "verify policy" in b]
+    assert len(m_blocks) == 2 and len(p_blocks) == 2
+    for b in m_blocks:
+        assert "verify policy" not in b          # no composite step
+        assert b.count("run:") == 1
+        assert b.count("python -m governance.verify") == 1
+        assert "--require-ratified" in b
+    for b in p_blocks:
+        assert "verify manifest" not in b
+        assert b.count("run:") == 1
+        assert b.count("python -m governance.verify") == 1
+        assert "--require-ratified" in b
+    # the original composite step name is gone
+    assert "Governance manifest/policy verification" not in text
+
+
+def test_h7b_manifest_enforce_digest_anchor(tmp_path):
+    """H7b: the standalone manifest command in enforce mode requires the
+    exact ratified membership digest — a self-consistent candidate with a
+    recomputed digest and self-declared ratification is not sufficient."""
+    real = GOV / "protected_manifest.json"
+    assert V.main(["manifest", "--manifest", str(real), "--require-ratified"]) == 0
+    # self-consistent, fully ratified, but membership != ratified membership
+    alt = _write(tmp_path, "alt", _altered_real_manifest("replaced"))
+    assert V.main(["manifest", "--manifest", alt, "--require-ratified"]) == 1
+    report = rep()
+    V.validate_manifest(_altered_real_manifest("replaced"), report,
+                        require_ratified=True,
+                        expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST)
+    assert "MEMBERSHIP_DIGEST_MISMATCH" in codes(report)
+    assert "BAD_MEMBERSHIP_DIGEST" not in codes(report)  # self-consistent
+
+
+def test_h7b_altered_membership_variants_rejected(tmp_path):
+    for kind in ("removed", "added", "renamed", "replaced"):
+        alt = _write(tmp_path, kind, _altered_real_manifest(kind))
+        assert V.main(["manifest", "--manifest", alt, "--require-ratified"]) == 1, kind
+
+
+def test_h7b_discovery_mode_open_to_candidate(tmp_path):
+    """Discovery must not silently become enforcement: a structurally valid
+    self-consistent candidate remains discoverable without matching the
+    ratified anchor (the anchor applies only with --require-ratified)."""
+    cand = _altered_real_manifest("replaced")
+    cand["status"] = "candidate"
+    cand["ratified"] = False
+    cand["ratification"] = None
+    assert V.main(["manifest", "--manifest", _write(tmp_path, "c1", cand)]) == 0
+    # the ratified production manifest is discoverable too
+    real = GOV / "protected_manifest.json"
+    assert V.main(["manifest", "--manifest", str(real)]) == 0
+
+
+def test_h7b_enforce_rejects_altered_manifest_in_evidence_path():
+    """Existing evidence enforcement still rejects altered membership: the
+    manifest is revalidated with the same ratified anchor downstream."""
+    report = rep()
+    V.validate_manifest(_altered_real_manifest("replaced"), report,
+                        require_ratified=True,
+                        expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST)
+    assert report["violations"]
+    assert "MEMBERSHIP_DIGEST_MISMATCH" in codes(report)
