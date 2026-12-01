@@ -1,0 +1,58 @@
+{
+  "schema": "disposition-policy/v2",
+  "status": "ratified",
+  "ratified": true,
+  "default_disposition": "pass",
+  "approved_exceptions": [
+    {
+      "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlinks-not-permitted",
+      "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 1)",
+      "ratified": true
+    },
+    {
+      "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlinks-not-permitted",
+      "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 2)",
+      "ratified": true
+    },
+    {
+      "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 3)",
+      "ratified": true
+    }
+  ],
+  "discovery_proposals": [
+    {
+      "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlinks-not-permitted",
+      "status": "proposed",
+      "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 1 under G3-1C"
+    },
+    {
+      "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlinks-not-permitted",
+      "status": "proposed",
+      "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 2 under G3-1C"
+    },
+    {
+      "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "status": "proposed",
+      "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 3 under G3-1C"
+    }
+  ]
+}

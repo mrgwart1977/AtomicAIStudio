@@ -69,6 +69,13 @@ Check "empty diff (fail-open)"  @()                                             
 Check "rename docs->backend"    @("docs/old.md", "backend/new.py")              $true  $false $false $false
 Check "rename backend->docs"    @("backend/old.py", "docs/new.md")              $true  $false $false $false
 Check "mixed code+docs"         @("backend/app/x.py", "docs/y.md")              $true  $false $false $false
+# Governance-sensitive paths: any change under backend/governance/ (candidate
+# manifest, disposition policy, reporter, verifier, schema) or the governance
+# tests must trigger the required backend legs.
+Check "governance manifest"      @("backend/governance/protected_manifest.json") $true  $false $false $false
+Check "governance policy"        @("backend/governance/disposition_policy.json") $true  $false $false $false
+Check "governance infra"         @("backend/governance/verify.py", "backend/governance/reporter.py") $true $false $false $false
+Check "governance tests"         @("backend/tests/test_governance_verifier.py") $true  $false $false $false
 
 # --- Required-check / matrix-skip guard -----------------------------------
 # A job gated on needs.changes may be skipped. A skipped MATRIX job emits
