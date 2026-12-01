@@ -1050,6 +1050,23 @@ def test_f4_tested_identity_positive_and_negative():
     assert report["violations"] == []
 
 
+def test_f4_shallow_checkout_parent_resolution():
+    """Parent identity is read from the commit header, so it works in a
+    depth-1 shallow checkout where the parent objects are absent — the
+    exact CI environment (actions/checkout fetch-depth:1)."""
+    src = _git_merge_repo(pathlib.Path(tempfile.mkdtemp()))
+    repo, base, head, merge = src
+    shallow = pathlib.Path(tempfile.mkdtemp()) / "shallow"
+    subprocess.run(["git", "clone", "--depth", "1", f"file:///{repo.as_posix()}",
+                    str(shallow)], check=True, capture_output=True)
+    report = rep()
+    V.verify_tested_identity(str(shallow), report, expect_checkout=merge,
+                             expect_parent1=base, expect_parent2=head)
+    assert report["violations"] == []
+    assert report["tested_identity"]["parent1"] == base
+    assert report["tested_identity"]["parent2"] == head
+
+
 def test_f4_workflow_anchors_to_event_shas():
     text = CI_YML.read_text(encoding="utf-8")
     # immutable event-SHA anchors in both required backend legs
@@ -1060,8 +1077,13 @@ def test_f4_workflow_anchors_to_event_shas():
     assert text.count('git fetch --depth=1 origin "${{ github.event.pull_request.base.sha }}"') == 2
     # FETCH_HEAD-as-tested-base and base_ref-as-inventory-anchor are gone
     assert "FETCH_HEAD" not in text
+    # the tested-identity check is a dedicated single-command step so its
+    # verifier exit status cannot be masked by later commands in a block
+    id_blocks = [b for b in text.split("- name: ") if "tested-identity" in b]
+    assert len(id_blocks) == 4
+    for b in id_blocks:
+        assert "git fetch" not in b and "change-inventory" not in b
     inv_blocks = [b for b in text.split("- name: ") if "verify change-inventory" in b]
     assert len(inv_blocks) == 2
     for b in inv_blocks:
-        assert "base_ref" not in b
-        assert "tested-identity" in b and "--enforce" in b
+        assert "base_ref" not in b and "--enforce" in b

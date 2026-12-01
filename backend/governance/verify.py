@@ -617,15 +617,39 @@ def change_inventory(repo, base, head, report, enforce=False):
 
 
 # ---------------------------------------------------------- tested identity
-def _rev_parse(repo, ref):
+def _head_identity(repo):
+    """HEAD commit identity read from the raw commit object.
+
+    Parent SHAs come from the object's ``parent`` header lines, so they are
+    available even in shallow checkouts (actions/checkout fetch-depth:1)
+    where parent objects are absent and revision machinery grafts them
+    away — ``cat-file`` dumps the object itself, bypassing grafting."""
     try:
         out = subprocess.run(
-            ["git", "rev-parse", "--verify", "--quiet", ref],
+            ["git", "cat-file", "commit", "HEAD"],
+            cwd=repo, capture_output=True, text=True, timeout=15, check=False,
+        )
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
             cwd=repo, capture_output=True, text=True, timeout=15, check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else None
+    if out.returncode != 0 or head.returncode != 0:
+        return None
+    tree = None
+    parents = []
+    for line in out.stdout.splitlines():
+        if line.startswith("tree "):
+            tree = line.split()[1]
+        elif line.startswith("parent "):
+            sha = line.split()[1]
+            if S.HEX40_RE.match(sha):
+                parents.append(sha)
+    checkout = head.stdout.strip()
+    if not S.HEX40_RE.match(checkout) or tree is None:
+        return None
+    return {"checkout": checkout, "tree": tree, "parents": parents}
 
 
 def verify_tested_identity(repo, report, expect_checkout=None,
@@ -641,10 +665,12 @@ def verify_tested_identity(repo, report, expect_checkout=None,
     ref like ``github.base_ref``, which resolves to whatever the base branch
     currently points at. Parent expectations are mandatory when given: an
     absent or mismatching parent is a violation, not a skipped check."""
-    head = _rev_parse(repo, "HEAD")
-    tree = _rev_parse(repo, "HEAD^{tree}")
-    parent1 = _rev_parse(repo, "HEAD^1")
-    parent2 = _rev_parse(repo, "HEAD^2")
+    ident = _head_identity(repo)
+    head = ident["checkout"] if ident else None
+    tree = ident["tree"] if ident else None
+    parents = ident["parents"] if ident else []
+    parent1 = parents[0] if len(parents) >= 1 else None
+    parent2 = parents[1] if len(parents) >= 2 else None
     report["tested_identity"] = {
         "checkout": head, "tree": tree,
         "parent1": parent1, "parent2": parent2,
