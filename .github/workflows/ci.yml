@@ -104,11 +104,16 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
-      - name: Governance manifest/policy verification (enforce)
+      # H7a: manifest and policy enforcement run as dedicated single-command
+      # steps — a verifier exit status can never be masked by a later
+      # command in the same run block. The downstream evidence-enforce step
+      # retains independent manifest/policy revalidation (defense in depth).
+      - name: Governance manifest verification (enforce)
         working-directory: backend
-        run: |
-          python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
-          python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+        run: python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+      - name: Governance policy verification (enforce)
+        working-directory: backend
+        run: python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
       # F4: tested checkout identity vs immutable event SHAs — github.sha
       # (the tested merge for PRs / pushed commit for pushes), and for a PR
       # the merge's recorded parents must equal pull_request.base.sha and
@@ -177,11 +182,16 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
-      - name: Governance manifest/policy verification (enforce)
+      # H7a: manifest and policy enforcement run as dedicated single-command
+      # steps — a verifier exit status can never be masked by a later
+      # command in the same run block. The downstream evidence-enforce step
+      # retains independent manifest/policy revalidation (defense in depth).
+      - name: Governance manifest verification (enforce)
         working-directory: backend
-        run: |
-          python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
-          python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+        run: python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+      - name: Governance policy verification (enforce)
+        working-directory: backend
+        run: python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
       # F4: tested checkout identity vs immutable event SHAs — github.sha
       # (the tested merge for PRs / pushed commit for pushes), and for a PR
       # the merge's recorded parents must equal pull_request.base.sha and

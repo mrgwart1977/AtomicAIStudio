@@ -747,7 +747,8 @@ def main(argv=None):
     if args.cmd == "manifest":
         obj = _load_json_file(args.manifest, report, "manifest")
         if obj is not None:
-            validate_manifest(obj, report, require_ratified=args.require_ratified)
+            validate_manifest(obj, report, require_ratified=args.require_ratified,
+                              expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST if args.require_ratified else None)
         return _emit(report, "manifest")
 
     if args.cmd == "policy":
