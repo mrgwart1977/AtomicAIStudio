@@ -192,11 +192,16 @@ def _check_cancel(cancel_check) -> None:
 
 def _bounded_structure(obj, max_bytes=None):
     """Exact-type dispatch + cycle rejection + representation cost.
-    Returns 'ok' | 'cyclic' | 'unsupported' | 'over_bound'."""
+    Every visited node counts once against _MAX_META_NODES before any
+    accumulation. Returns 'ok'|'cyclic'|'unsupported'|'over_bound'."""
     budget = [max_bytes] if max_bytes is not None else None
+    nodes = [0]
     active = set()
 
     def walk(node, depth):
+        nodes[0] += 1
+        if nodes[0] > _MAX_META_NODES:
+            return "over_bound"
         if depth > _MAX_META_DEPTH:
             return "over_bound"
         t = type(node)
@@ -566,12 +571,19 @@ def _lock_file_path(root: Path) -> Path:
     return root / _NAMESPACE / _LOCK_FILE
 
 
-def _root_lock_acquire(root: Path, op: dict):
-    """Cross-process OS byte-range lock. Returns handle or None."""
+def _root_lock_acquire(root: Path, op: dict, create: bool = True):
+    """Cross-process OS byte-range lock. Returns handle or None.
+    With create=False the existing lock file is required; no namespace
+    directory or lock file is ever created (observational callers)."""
     lf = _lock_file_path(root)
     try:
-        lf.parent.mkdir(parents=True, exist_ok=True)
-        fh = open(lf, "a+b")  # noqa: SIM115 — held open as the lock handle
+        if create:
+            lf.parent.mkdir(parents=True, exist_ok=True)
+            fh = open(lf, "a+b")  # noqa: SIM115 — held open as the lock handle
+        else:
+            fh = open(lf, "r+b")  # noqa: SIM115 — existing lock only
+    except FileNotFoundError:
+        return _refusal(op, "enrollment_lock_absent"), None
     except OSError:
         return _failed(op, "enrollment_lock_unavailable"), None
     try:
@@ -672,24 +684,30 @@ def _fold(root: Path, cancel_check=None):
         return st, None, st          # empty ledger is valid
     if _reparse(ed):
         return None, "events_dir_reparse", st
+    # Incremental bounded enumeration — every encountered entry counts
+    # (events, temporaries, foreign and malformed names, directories);
+    # enumeration aborts on the first entry beyond the ceiling instead
+    # of materializing an arbitrarily large directory listing.
+    cands = []
     try:
-        entries = list(ed.iterdir())
+        for count, e in enumerate(ed.iterdir(), start=1):
+            if count > _MAX_DIR_ENTRIES:
+                return None, "ledger_scan_bound_exceeded", st
+            name = e.name
+            m = _EV_NAME_RE.fullmatch(name)
+            if m:
+                cands.append((int(m.group(1)), m.group(2), e))
+            elif name.startswith("ev-") and name.endswith(_TMP_SUFFIX):
+                st["orphans"].append(name)
+            elif name.startswith("ev-"):
+                st["malformed"].append(name)
+            else:
+                st["foreign"].append(name)
     except OSError:
         return None, "events_dir_unreadable", st
-    if len(entries) > _MAX_DIR_ENTRIES:
-        return None, "ledger_scan_bound_exceeded", st
-    cands = []
-    for e in entries:
-        name = e.name
-        m = _EV_NAME_RE.fullmatch(name)
-        if m:
-            cands.append((int(m.group(1)), m.group(2), e))
-        elif name.startswith("ev-") and name.endswith(_TMP_SUFFIX):
-            st["orphans"].append(name)
-        elif name.startswith("ev-"):
-            st["malformed"].append(name)
-        else:
-            st["foreign"].append(name)
+    st["foreign"].sort()
+    st["orphans"].sort()
+    st["malformed"].sort()
     evs = []
     for seq_name, tail, path in cands:
         if not path.is_file() or _reparse(path):
@@ -729,6 +747,33 @@ def _fold(root: Path, cancel_check=None):
             return None, "event_instance_invalid", st
         if event_digest(obj) != obj["event_id"]:
             return None, "event_digest_mismatch", st
+        # semantic cross-field consistency — correct digests alone do
+        # not establish that the event's components agree with each
+        # other under the supported schema
+        _pv, pvw = _valid_policy(obj["policy"])
+        if pvw is not None:
+            return None, f"event_policy_semantics:{pvw}", st
+        _pmv, pmw = _valid_permit(obj["permit"])
+        if pmw is not None:
+            return None, f"event_permit_semantics:{pmw}", st
+        subj_v = obj["subject"]
+        if subj_v.get("contract") != RENROLL_VERSION or \
+                not _GEN_ID_RE.fullmatch(
+                    subj_v.get("generation_id") or "") or \
+                not _prefixed(subj_v.get("reference_digest"),
+                              "rref:v0:") or \
+                not _prefixed(subj_v.get("policy_digest"), POL_PREFIX) or \
+                not isinstance(subj_v.get("selected"), list) or \
+                not isinstance(subj_v.get("omitted"), list) or \
+                not all(_is_str(s) for s in subj_v["selected"]) or \
+                not all(_is_str(s) for s in subj_v["omitted"]):
+            return None, "event_subject_semantics", st
+        if subj_v["policy_digest"] != obj["policy_digest"]:
+            return None, "event_subject_policy_mismatch", st
+        if obj["permit"]["subject_digest"] != obj["subject_digest"]:
+            return None, "event_permit_subject_mismatch", st
+        if obj["permit"]["authority_id"] != obj["authority_id"]:
+            return None, "event_permit_authority_mismatch", st
         evs.append(obj)
         if len(evs) > _MAX_EVENTS:
             return None, "ledger_event_count_exceeded", st
@@ -843,11 +888,16 @@ def _commit_event(ed: Path, ev: dict, serialized: bytes, nonce: str,
             return {"state": "unconfirmed",
                     "cause": "post_commit_identity",
                     "cleanup": "tmp_retain"}
+        if st2.st_size != len(serialized):
+            return {"state": "unconfirmed",
+                    "cause": "post_commit_size",
+                    "cleanup": "tmp_retain"}
         with open(final, "rb") as rf:
-            if rf.read() != serialized:
-                return {"state": "unconfirmed",
-                        "cause": "post_commit_content",
-                        "cleanup": "tmp_retain"}
+            data = rf.read(len(serialized) + 1)
+        if len(data) != len(serialized) or data != serialized:
+            return {"state": "unconfirmed",
+                    "cause": "post_commit_content",
+                    "cleanup": "tmp_retain"}
     except OSError as exc:
         return {"state": "unconfirmed",
                 "cause": f"post_commit_{exc.__class__.__name__}",
@@ -882,6 +932,34 @@ def _local_drive(root: Path) -> bool:
         return t in (3, 6)     # DRIVE_FIXED | DRIVE_RAMDISK
     except (AttributeError, OSError):
         return False
+
+
+def _volume_fs_name(root: Path):
+    """Filesystem name of the volume containing root, or None when the
+    query cannot be satisfied.  Pure query — creates no artifacts."""
+    try:
+        import ctypes
+        volpath = ctypes.create_unicode_buffer(1024)
+        if not ctypes.windll.kernel32.GetVolumePathNameW(
+                str(root), volpath, 1024):
+            return None
+        fs = ctypes.create_unicode_buffer(1024)
+        if not ctypes.windll.kernel32.GetVolumeInformationW(
+                volpath.value, None, 0, None, None, None, fs, 1024):
+            return None
+        return fs.value or None
+    except (AttributeError, OSError):
+        return None
+
+
+def _fs_supported(root: Path) -> bool:
+    """B4-i publication policy: Windows-local NTFS only.  GetDriveTypeW
+    identifies locality, not filesystem semantics — the volume's actual
+    filesystem name is determined explicitly; FAT32/exFAT/ReFS and any
+    undetermined filesystem are unsupported."""
+    if os.name != "nt":
+        return True                     # unreachable past the platform gate
+    return _volume_fs_name(root) == "NTFS"
 
 
 def _prepare_roots(enroll_root, install_root, op):
@@ -991,6 +1069,8 @@ def enroll(ref, *, authority, permit, policy, install_root, enroll_root,
             return _refusal(op, "enrollment_platform_unsupported")
         if not _local_drive(er):
             return _refusal(op, "enrollment_root_remote")
+        if not _fs_supported(er):
+            return _refusal(op, "enrollment_filesystem_unsupported")
         # same-process global op mutex
         if not _OP_MUTEX.acquire(blocking=False):
             return _refusal(op, "enrollment_locked")
@@ -1160,7 +1240,10 @@ def _verify_generation(ir, ref_owned, subj, generation_id, op,
         for c in (res.get("refusals") or [])[:_MAX_REFUSALS]:
             _refusals(op["refusals"], c)
         return _op_env(op, S_REFUSED)
-    res.get("generation") or {}
+    gen_v = res.get("generation") or {}
+    if gen_v.get("id") != generation_id or \
+            not _is_str(gen_v.get("digest")):
+        return _refusal(op, "generation_identity_invalid")
     if res.get("publication", {}).get("state") != "committed":
         return _refusal(op, "publication_not_committed")
     gref = res.get("reference") or {}
@@ -1188,6 +1271,11 @@ def _verify_generation(ir, ref_owned, subj, generation_id, op,
     if rti.generation_digest(desc) != meta.get("descriptor_digest"):
         return _refusal(op, "generation_descriptor_invalid")
     if rti.generation_id(desc) != generation_id:
+        return _refusal(op, "generation_descriptor_invalid")
+    # the independently observed descriptor must be the same canonical
+    # identity the verification call revalidated — a structurally valid
+    # post-verification substitution cannot enter the basis
+    if meta.get("descriptor_digest") != gen_v["digest"]:
         return _refusal(op, "generation_descriptor_invalid")
     if desc.get("reference_digest") != subj["reference_digest"]:
         return _refusal(op, "generation_reference_mismatch")
@@ -1247,14 +1335,43 @@ def verify_enrollment(enroll_root, instance_id=None, *,
         er = _canonical_root(enroll_root)
         if er is None:
             return _refusal(op, "enrollment_root_invalid")
+        # Observational calls never initialize enrollment artifacts: a
+        # missing namespace is a non-mutating point-in-time observation;
+        # an existing namespace requires its existing lock file for a
+        # consistent snapshot — a missing or unusable lock is uncertain,
+        # never repaired or created.
+        ns = er / _NAMESPACE
+        try:
+            ns_exists = ns.exists()
+            ns_usable = ns.is_dir() and not _reparse(ns)
+        except OSError:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="namespace_unreadable")
+        if not ns_exists:
+            if instance_id:
+                return _op_env(op, S_INVALID,
+                               synthetic_enrollment=SYNTH_NOT,
+                               observation="instance_absent",
+                               ledger_events=0)
+            return _op_env(op, S_VALID, synthetic_enrollment=SYNTH_NOT,
+                           observation="ledger_empty_or_unspecified",
+                           ledger_events=0)
+        if not ns_usable:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="namespace_unsafe")
         if not _OP_MUTEX.acquire(blocking=False):
             return _op_env(op, S_UNCERTAIN,
                            uncertain_cause="ledger_busy")
         try:
-            lres, fh = _root_lock_acquire(er, op)
+            lres, fh = _root_lock_acquire(er, op, create=False)
             if lres is not None:
-                return _op_env(op, S_UNCERTAIN,
-                               uncertain_cause="ledger_busy")
+                refs = lres.get("refusals") or []
+                cause = (refs[-1] if refs else
+                         (lres.get("failure") or {}).get("code",
+                                                        "ledger_busy"))
+                if cause == "enrollment_locked":
+                    cause = "ledger_busy"
+                return _op_env(op, S_UNCERTAIN, uncertain_cause=cause)
             try:
                 state, why, _stats = _fold(er, cancel_check)
             finally:
@@ -1322,14 +1439,39 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
         er = _canonical_root(enroll_root)
         if er is None:
             return _refusal(op, "enrollment_root_invalid")
+        # Non-initializing observation — same contract as
+        # verify_enrollment: missing namespace reports ledger_empty
+        # without creating anything.
+        ns = er / _NAMESPACE
+        try:
+            ns_exists = ns.exists()
+            ns_usable = ns.is_dir() and not _reparse(ns)
+        except OSError:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="namespace_unreadable")
+        if not ns_exists:
+            return _op_env(op, S_RECONCILED,
+                           classifications=["ledger_empty"],
+                           ledger_events=0,
+                           destructive_actions=0,
+                           automatic_adoption=False,
+                           fold_error=None)
+        if not ns_usable:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="namespace_unsafe")
         if not _OP_MUTEX.acquire(blocking=False):
             return _op_env(op, S_UNCERTAIN,
                            uncertain_cause="ledger_busy")
         try:
-            lres, fh = _root_lock_acquire(er, op)
+            lres, fh = _root_lock_acquire(er, op, create=False)
             if lres is not None:
-                return _op_env(op, S_UNCERTAIN,
-                               uncertain_cause="ledger_busy")
+                refs = lres.get("refusals") or []
+                cause = (refs[-1] if refs else
+                         (lres.get("failure") or {}).get("code",
+                                                        "ledger_busy"))
+                if cause == "enrollment_locked":
+                    cause = "ledger_busy"
+                return _op_env(op, S_UNCERTAIN, uncertain_cause=cause)
             try:
                 _state, why, stats = _fold(er, cancel_check)
             finally:

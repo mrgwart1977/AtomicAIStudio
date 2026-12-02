@@ -147,6 +147,8 @@ def _fab(seq, pred, subj, permit, pol, aid=_AID, etype="enroll",
 def _write_ev(er, ev, seq=None, tail=None):
     ed = er / "runtime-enroll" / "events"
     ed.mkdir(parents=True, exist_ok=True)
+    # fabricated ledgers carry the lock file a real enrollment creates
+    (ed.parent / ".enroll.lock").touch(exist_ok=True)
     s = seq if seq is not None else ev["seq"]
     t = tail if tail is not None else ev["event_id"][-16:]
     (ed / f"ev-{s:08d}-{t}.json").write_text(_canon(ev))
@@ -829,7 +831,10 @@ def test_c04_post_link_content_mismatch_uncertain(tmp_path):
 
     def seam(p, **k):
         if p == "post_link":
-            Path(k["final"]).write_bytes(b"forged")
+            f = Path(k["final"])
+            data = bytearray(f.read_bytes())
+            data[0] = ord(" ") if data[0] != ord(" ") else ord("{")
+            f.write_bytes(bytes(data))
     ren._TEST_SEAM = seam
     try:
         res = _enroll(scn, gid, tmp_path)
@@ -1075,15 +1080,17 @@ def _child_entry(cfg_json: str) -> dict:
         ren._root_lock_release(er, fh)
         return {"held": True}
     # mode enroll
-    scn = _single()
-    ir = base / "gens"
-    gen_dir = ir / "runtime-gens" / "sdcpp" / "cuda" / ".generations"
+    scn = _multi() if cfg.get("scn") == "multi" else _single()
+    ir = base / cfg.get("install_dir", "gens")
+    gen_dir = ir / "runtime-gens" / scn["ref"]["runtime_key"] / \
+        scn["ref"]["flavor"] / ".generations"
+    sel_map = cfg.get("selection") or _sel(scn)
     existing = ([d.name for d in gen_dir.iterdir() if d.is_dir()]
                 if gen_dir.is_dir() else [])
     if existing:
         gid = existing[0]
     else:
-        env, src = _fake_acq(scn, base)
+        env, src = _fake_acq(scn, base, selection=sel_map)
         res = rti.install(scn["ref"], env, authority=_Authority(),
                           source_root=src, install_root=ir)
         if res["state"] != "published":
@@ -1092,15 +1099,17 @@ def _child_entry(cfg_json: str) -> dict:
         gid = res["generation"]["id"]
     subj = {"contract": "renroll:v0",
             "reference_digest": rr.reference_digest(scn["ref"]),
-            "generation_id": gid, "selected": ["runtime"],
-            "omitted": [],
+            "generation_id": gid,
+            "selected": sorted(c for c, v in sel_map.items() if v),
+            "omitted": sorted(c for c, v in sel_map.items() if not v),
             "policy_digest": ren.policy_digest(ren.default_policy())}
     sd = ren.subject_digest(subj)
-    p = _permit(sd, nonce=cfg.get("nonce", "child-pm"))
+    p = _permit(sd, nonce=cfg.get("nonce", "child-pm"),
+                not_after=cfg.get("not_after", _FAR))
     res = ren.enroll(scn["ref"], authority=_authority([p]),
                      permit=p, policy=ren.default_policy(),
                      install_root=ir, enroll_root=base / "enr",
-                     generation_id=gid, selection={"runtime": True})
+                     generation_id=gid, selection=sel_map)
     return {"state": res["state"], "refusals": res["refusals"],
             "instance_id": res.get("instance_id"),
             "idempotent": res.get("idempotent")}
@@ -1224,6 +1233,81 @@ def test_n13_active_operation_release_refused(tmp_path):
         ren._TEST_SEAM = None
         release.set()
     assert res["r"]["state"] == "enrolled"
+
+
+def test_n16_cross_process_different_subjects_same_reference(tmp_path):
+    """Two real processes enroll the same reference under different
+    selections (different subjects): the second is a decisive replay
+    cardinality refusal — never a conflicting effective enrollment."""
+    scn = _multi()
+    sel_in = _sel(scn)
+    sel_out = dict(sel_in, opt=False)
+    p1 = _spawn("enroll", tmp_path,
+                extra={"scn": "multi", "selection": sel_in,
+                       "install_dir": "gens_a", "nonce": "n16-a"})
+    r1, e1 = _collect(p1)
+    p2 = _spawn("enroll", tmp_path,
+                extra={"scn": "multi", "selection": sel_out,
+                       "install_dir": "gens_b", "nonce": "n16-b"})
+    r2, e2 = _collect(p2)
+    assert r1 and r2, (e1, e2)
+    if r2["state"] == "refused" and \
+            "enrollment_locked" in r2["refusals"]:
+        p2 = _spawn("enroll", tmp_path,
+                    extra={"scn": "multi", "selection": sel_out,
+                           "install_dir": "gens_b", "nonce": "n16-b"})
+        r2, e2 = _collect(p2)
+    assert r1["state"] == "enrolled", r1
+    assert r2["state"] == "refused", r2
+    assert "effective_enrollment_conflict" in r2["refusals"]
+    assert len(_events(tmp_path / "enr")) == 1
+    v = ren.verify_enrollment(tmp_path / "enr")
+    assert v["state"] == "valid" and v["ledger_events"] == 1
+
+
+def test_n17_cross_process_different_references_sequence(tmp_path):
+    """Different references share one ledger root — the global
+    sequence allocates uniquely across real processes and replays."""
+    p1 = _spawn("enroll", tmp_path,
+                extra={"install_dir": "gens_a", "nonce": "n17-a"})
+    r1, e1 = _collect(p1)
+    p2 = _spawn("enroll", tmp_path,
+                extra={"scn": "multi", "install_dir": "gens_b",
+                       "nonce": "n17-b"})
+    r2, e2 = _collect(p2)
+    assert r1 and r2, (e1, e2)
+    assert r1["state"] == "enrolled" and r2["state"] == "enrolled"
+    assert r1["instance_id"] != r2["instance_id"]
+    seqs = sorted(json.loads(f.read_text())["seq"]
+                  for f in _events(tmp_path / "enr"))
+    assert seqs == [1, 2]
+    v = ren.verify_enrollment(tmp_path / "enr")
+    assert v["state"] == "valid" and v["ledger_events"] == 2
+
+
+def test_n18_cross_process_consumed_permit(tmp_path):
+    """Cross-process permit replay: identical reuse reports the
+    committed idempotent result; a different permit on the enrolled
+    reference is refused by cardinality — never a second consumption."""
+    p1 = _spawn("enroll", tmp_path, nonce="n18-shared",
+                extra={"not_after": _FAR})
+    r1, e1 = _collect(p1)
+    p2 = _spawn("enroll", tmp_path, nonce="n18-shared",
+                extra={"not_after": _FAR})
+    r2, e2 = _collect(p2)
+    assert r1 and r2, (e1, e2)
+    assert r1["state"] == "enrolled" and r2["state"] == "enrolled"
+    assert r1["instance_id"] == r2["instance_id"]
+    assert r2["idempotent"] is True
+    assert len(_events(tmp_path / "enr")) == 1
+    p3 = _spawn("enroll", tmp_path, nonce="n18-other",
+                extra={"not_after": _FAR})
+    r3, _ = _collect(p3)
+    assert r3["state"] == "refused"
+    assert "effective_enrollment_conflict" in r3["refusals"]
+    assert len(_events(tmp_path / "enr")) == 1
+    v = ren.verify_enrollment(tmp_path / "enr")
+    assert v["state"] == "valid" and v["ledger_events"] == 1
 
 
 def test_n14_observational_read_during_op_uncertain(tmp_path):
@@ -1401,6 +1485,7 @@ def test_r10_malformed_event(tmp_path):
 def test_r11_event_over_bound(tmp_path):
     ed = tmp_path / "enr" / "runtime-enroll" / "events"
     ed.mkdir(parents=True)
+    (ed.parent / ".enroll.lock").touch()
     (ed / f"ev-00000001-{'a' * 16}.json").write_bytes(
         b" " * (64 * 1024 + 1))
     v = ren.verify_enrollment(tmp_path / "enr")
@@ -1533,17 +1618,19 @@ def test_r18b_event_over_bound_refusal(monkeypatch, tmp_path):
 
 
 def test_r18_effective_conflict_detected_on_replay(tmp_path):
-    """Two valid-digest enroll events for the same reference under
-    different policies fold to a conflict — never silently valid."""
+    """Two individually valid enroll events for the same reference
+    under distinct supported generation identities fold to a
+    reference-level conflict — never silently valid.  Each event is
+    internally consistent (real digests, real supported policy); the
+    only defect is the second effective enrollment."""
     scn = _single()
     gid, _, _ = _install(scn, tmp_path)
     pol_a = ren.default_policy()
-    pol_b = dict(ren.default_policy(), platform="windows_local")
     s1, sd1 = _subject(scn, gid, pol_a)
-    s2 = dict(s1, policy_digest="enr-pol:" + "1" * 64)
+    s2 = dict(s1, generation_id="gen-" + "2" * 64)
     e1 = _fab(1, None, s1, _permit(sd1, nonce="x1"), pol_a)
     e2 = _fab(2, None, s2, _permit(ren.subject_digest(s2),
-                                  nonce="x2"), pol_b)
+                                  nonce="x2"), pol_a)
     _write_ev(tmp_path / "enr", e1)
     _write_ev(tmp_path / "enr", e2)
     v = ren.verify_enrollment(tmp_path / "enr")
@@ -1687,3 +1774,290 @@ def test_x14_no_production_caller(tmp_path):
             if f.name != token + ".py" and
             token in f.read_text(errors="replace")]
     assert hits == []
+
+
+# ===================================================== H1 — bounded post-publication confirmation
+
+
+def test_c12_post_commit_size_mismatch_uncertain(tmp_path):
+    """Post-publication size mismatch — oversized or grown content —
+    yields unconfirmed; the authoritative event is preserved."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+
+    def seam(p, **k):
+        if p == "post_link":
+            with open(k["final"], "ab") as fh:
+                fh.write(b"x")
+    ren._TEST_SEAM = seam
+    try:
+        res = _enroll(scn, gid, tmp_path)
+    finally:
+        ren._TEST_SEAM = None
+    assert res["state"] == "uncertain"
+    assert res["uncertain_cause"] == "post_commit_size"
+    assert res["reconciliation_required"]
+    assert len(_events(tmp_path / "enr")) == 1   # never replaced
+
+
+def test_c13_post_commit_read_failure_unconfirmed(tmp_path):
+    """Publication occurred but confirmation cannot be established —
+    the post-publication read path fails and the result is honest
+    unconfirmed, never a false commit report."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+
+    def seam(p, **k):
+        if p == "post_link":
+            Path(k["final"]).unlink()
+    ren._TEST_SEAM = seam
+    try:
+        res = _enroll(scn, gid, tmp_path)
+    finally:
+        ren._TEST_SEAM = None
+    assert res["state"] == "uncertain"
+    assert res["uncertain_cause"].startswith("post_commit_")
+    assert res["reconciliation_required"]
+
+
+def test_c14_unconfirmed_publication_reconciliation(tmp_path):
+    """An unconfirmed publication leaves evidence for reconciliation:
+    the linked event remains and is classified by reconcile, and the
+    reported instance/event identities are returned for correlation."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+
+    def seam(p, **k):
+        if p == "post_link":
+            with open(k["final"], "ab") as fh:
+                fh.write(b"xx")
+    ren._TEST_SEAM = seam
+    try:
+        res = _enroll(scn, gid, tmp_path)
+    finally:
+        ren._TEST_SEAM = None
+    assert res["state"] == "uncertain"
+    assert res["reconciliation_required"]
+    assert res.get("instance_id") and res.get("event_id")
+    r = ren.reconcile_enrollments(tmp_path / "enr")
+    assert r["state"] == "reconciled"
+    assert r["destructive_actions"] == 0
+    # the linked event is preserved; its forged size now fails the
+    # read bound only if it grew — either way it is classified, not
+    # silently deleted
+    assert len(_events(tmp_path / "enr")) == 1
+
+
+# ===================================================== H2 — bounded directory enumeration
+
+
+def test_r19_enumeration_bound_instrumented(monkeypatch, tmp_path):
+    """Exact-capacity enumeration proceeds; capacity+1 refuses on the
+    first entry beyond the ceiling — the iterator is abandoned, never
+    exhausted.  Foreign and temporary entries count toward the bound."""
+    monkeypatch.setattr(ren, "_MAX_DIR_ENTRIES", 5)
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    er = tmp_path / "enr"
+    ed = er / "runtime-enroll" / "events"
+    ed.mkdir(parents=True)
+    (ed.parent / ".enroll.lock").touch()
+    for i in range(4):
+        (ed / f"foreign-{i}.txt").write_text("x")
+    (ed / "ev-junk.tmp").write_text("x")          # orphan entry (#5)
+    v = ren.verify_enrollment(er)                 # exactly at capacity
+    assert v["state"] == "valid", v
+    for i in range(5):
+        (ed / f"extra-{i}.txt").write_text("x")   # 10 total entries
+    seen = []
+    real_iterdir = Path.iterdir
+
+    def spy(self):
+        for e in real_iterdir(self):
+            if self.name == "events" and \
+                    self.parent.name == "runtime-enroll":
+                seen.append(e.name)
+            yield e
+    monkeypatch.setattr(Path, "iterdir", spy)
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert "scan_bound" in v["uncertain_cause"]
+    assert len(seen) == ren._MAX_DIR_ENTRIES + 1   # abandoned at +1
+    # no authoritative event may be published after capacity refusal
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "ledger_scan_bound_exceeded" in res["refusals"]
+    assert _events(er) == []
+
+
+# ===================================================== H3 — metadata node accounting
+
+
+def test_t14_metadata_node_bound():
+    """Exact node accounting — at-bound accepted, bound+1 refused.
+    Helper-level: public inputs are byte-bounded far below the node
+    ceiling, so the bound is exercised directly on the bounded
+    structure walk without weakening production limits."""
+    ok = [0] * (ren._MAX_META_NODES - 1)      # 1 root + N scalars = bound
+    assert ren._bounded_structure(ok) == "ok"
+    over = [0] * ren._MAX_META_NODES          # bound + 1
+    assert ren._bounded_structure(over) == "over_bound"
+    # nested containers each count as one node
+    nested = [[0, 0] for _ in range(ren._MAX_META_NODES - 1)]
+    assert ren._bounded_structure(nested) == "over_bound"
+
+
+# ===================================================== H4 — non-initializing observational APIs
+
+
+def _snap(root):
+    """Point-in-time filesystem snapshot: rel path -> (size, sha).
+    Files held open elsewhere (e.g. a sibling gens lock) are recorded
+    by size only — their existence, not their content, is asserted."""
+    base = Path(root)
+    if not base.exists():
+        return {}
+    out = {}
+    for p in base.rglob("*"):
+        rel = str(p.relative_to(base))
+        if not p.is_file():
+            out[rel] = (None, None)
+            continue
+        try:
+            out[rel] = (p.stat().st_size, _sha(p.read_bytes()))
+        except OSError:
+            out[rel] = (p.stat().st_size, "<locked>")
+    return out
+
+
+def test_x06_observation_creates_nothing(tmp_path):
+    """Missing namespace -> non-mutating point-in-time observation;
+    verify and reconcile create no directory, lock or event artifact."""
+    er = tmp_path / "enr"
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "valid" and v["ledger_events"] == 0
+    assert v["synthetic_enrollment"] == "not_enrolled"
+    assert r["state"] == "reconciled"
+    assert r["classifications"] == ["ledger_empty"]
+    assert _snap(tmp_path) == before
+    assert not er.exists()
+
+
+def test_x07_existing_ledger_missing_lock_uncertain(tmp_path):
+    """An existing ledger namespace without its lock file reports
+    uncertain for both observational APIs — never repaired."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    _enroll(scn, gid, tmp_path)
+    er = tmp_path / "enr"
+    ren.release_root(er)                        # drop held handle
+    (er / "runtime-enroll" / ".enroll.lock").unlink()
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_absent"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "enrollment_lock_absent"
+    assert _snap(tmp_path) == before            # nothing created
+
+
+def test_x08_incomplete_namespace_uncertain(tmp_path):
+    """Namespace directory present but empty (no lock) -> uncertain,
+    not an 'empty ledger' observation."""
+    ns = tmp_path / "enr" / "runtime-enroll"
+    ns.mkdir(parents=True)
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(tmp_path / "enr")
+    r = ren.reconcile_enrollments(tmp_path / "enr")
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_absent"
+    assert r["state"] == "uncertain"
+    assert _snap(tmp_path) == before
+
+
+def test_x09_malformed_namespace_uncertain(tmp_path):
+    """A namespace path that exists but is not a usable directory is
+    an unsafe observation -> uncertain."""
+    er = tmp_path / "enr"
+    er.mkdir()
+    (er / "runtime-enroll").write_text("x")     # file, not a dir
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert "namespace" in v["uncertain_cause"]
+    assert r["state"] == "uncertain"
+
+
+# ===================================================== H5 — supported filesystem policy
+
+
+def test_x16_real_filesystem_is_ntfs(tmp_path):
+    """Actual host determination: the temp volume must report NTFS —
+    the only B4-i publication filesystem."""
+    name = ren._volume_fs_name(tmp_path)
+    assert name == "NTFS", name
+
+
+def test_x17_unsupported_filesystem_refused(monkeypatch, tmp_path):
+    """Simulated non-NTFS filesystem -> refusal before any enrollment
+    artifact is created."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    monkeypatch.setattr(ren, "_volume_fs_name", lambda r: "exFAT")
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "enrollment_filesystem_unsupported" in res["refusals"]
+    assert not (tmp_path / "enr" / "runtime-enroll").exists()
+
+
+def test_x18_filesystem_query_failure_refused(monkeypatch, tmp_path):
+    """Capability-query failure is fail-closed -> refusal, and no
+    enrollment artifact is created."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    monkeypatch.setattr(ren, "_volume_fs_name", lambda r: None)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "enrollment_filesystem_unsupported" in res["refusals"]
+    assert not (tmp_path / "enr" / "runtime-enroll").exists()
+
+
+# ===================================================== H6 — generation evidence association
+
+
+def test_g16_stale_revalidation_digest_refused(monkeypatch, tmp_path):
+    """A post-verification descriptor substitution cannot enter the
+    basis: the independently read descriptor digest must equal the
+    digest the revalidation result verified."""
+    scn = _single()
+    gid, ir, _ = _install(scn, tmp_path)
+    real = rti.revalidate(ir, scn["ref"]["runtime_key"],
+                          scn["ref"]["flavor"], gid)
+    assert real["state"] == "revalidated"
+    stale = json.loads(json.dumps(real))
+    stale["generation"]["digest"] = "0" * 64
+    monkeypatch.setattr(rti, "revalidate", lambda *a, **k: stale)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "generation_descriptor_invalid" in res["refusals"]
+    assert _events(tmp_path / "enr") == []
+
+
+def test_g17_revalidation_identity_mismatch_refused(monkeypatch,
+                                                  tmp_path):
+    """A revalidation result whose generation identity does not match
+    the requested generation is refused before any metadata read."""
+    scn = _single()
+    gid, ir, _ = _install(scn, tmp_path)
+    real = rti.revalidate(ir, scn["ref"]["runtime_key"],
+                          scn["ref"]["flavor"], gid)
+    stale = json.loads(json.dumps(real))
+    stale["generation"]["id"] = "gen-" + "1" * 64
+    monkeypatch.setattr(rti, "revalidate", lambda *a, **k: stale)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "generation_identity_invalid" in res["refusals"]
+    assert _events(tmp_path / "enr") == []
