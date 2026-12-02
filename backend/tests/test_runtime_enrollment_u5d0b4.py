@@ -4276,3 +4276,304 @@ def test_l92_all_declarations_on_all_ops(tmp_path):
         obj = json.loads(f.read_text())
         for k, v in EXPECTED_DECLS.items():
             assert obj["declarations"][k] == v
+
+
+# ----------------------------------------------- J2 concurrency
+
+
+def test_l93_concurrent_enroll_supersede_legal(tmp_path):
+    """J2: an enroll racing a supersede on an unrelated reference —
+    every serial interleaving is legal: both commit under the root
+    lock; the ledger then carries one effective instance per
+    reference, an atomic supersession with correct predecessor
+    association, distinct permit consumption, contiguous global
+    ordering and consistent independent replay."""
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    _s2, sd2 = _subject(scn, gid2)
+    scn2 = _multi()
+    gid3, _ir3, _ = _install(scn2, tmp_path / "g3")
+    _s3, sd3 = _subject(scn2, gid3)
+    er = tmp_path / "enr"
+    pol = ren.default_policy()
+    barrier = threading.Barrier(2)
+    results = {}
+    started = {"sp": False, "en": False}
+
+    def do_supersede():
+        p = _lpermit(sd2, "supersede", iid, nonce="pm-es1")
+        a = _authority([p])
+        if not started["sp"]:
+            started["sp"] = True
+            barrier.wait()
+        results["sp"] = ren.supersede_enrollment(
+            scn["ref"], authority=a, permit=p, policy=pol,
+            install_root=tmp_path / "g2" / "gens",
+            enroll_root=er, generation_id=gid2,
+            selection=_sel(scn), target_instance_id=iid)
+
+    def do_enroll():
+        p2 = _permit(sd3, nonce="pm-es2")
+        a2 = _authority([p2])
+        if not started["en"]:
+            started["en"] = True
+            barrier.wait()
+        results["en"] = ren.enroll(
+            scn2["ref"], authority=a2, permit=p2, policy=pol,
+            install_root=tmp_path / "g3" / "gens",
+            enroll_root=er, generation_id=gid3,
+            selection=_sel(scn2))
+
+    ts = [threading.Thread(target=do_supersede),
+          threading.Thread(target=do_enroll)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    sp, en = results["sp"], results["en"]
+    # same-process lock is non-blocking: the contender either commits
+    # or refuses enrollment_locked with no authoritative write
+    for res, redo in ((sp, do_supersede), (en, do_enroll)):
+        if res["state"] == "refused":
+            assert "enrollment_locked" in res["refusals"]
+            redo()
+    sp, en = results["sp"], results["en"]
+    assert sp["state"] == "superseded"
+    assert en["state"] == "enrolled"
+    iid2, iid3 = sp["instance_id"], en["instance_id"]
+    v_old = ren.verify_enrollment(er, iid)
+    assert v_old["historical_disposition"] == "superseded"
+    assert v_old["lifecycle_links"]["superseded_by"] == iid2
+    v_new = ren.verify_enrollment(er, iid2)
+    assert v_new["historical_disposition"] == "enrolled"
+    assert v_new["ledger_effective"] is True
+    v_en = ren.verify_enrollment(er, iid3)
+    assert v_en["historical_disposition"] == "enrolled"
+    assert v_en["ledger_effective"] is True
+    objs = [json.loads(f.read_text()) for f in _events(er)]
+    assert [o["seq"] for o in objs] == [1, 2, 3]
+    assert len({o["permit_digest"] for o in objs}) == 3
+    rec = ren.reconcile_enrollments(er)
+    assert rec["state"] == "reconciled"
+    assert rec["dispositions"]["effective"] == 2
+    assert rec["dispositions"]["superseded"] == 1
+    assert rec["reservation"]["effective_instances"] == 2
+    assert rec["reservation"]["reserved_events"] == 2
+    assert rec["reservation"]["count_deficit"] == 0
+
+
+def test_l94_concurrent_enroll_supersede_same_reference(tmp_path):
+    """J2 competing-reference constraint: an enroll for a reference
+    whose instance is concurrently being superseded must refuse in
+    every serialization order — the reference always retains exactly
+    one effective instance and no authoritative write occurs for the
+    refused operation."""
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    _s2, sd2 = _subject(scn, gid2)
+    gid3, _ir3, _ = _install(scn, tmp_path / "g3")
+    _s3, sd3 = _subject(scn, gid3)
+    er = tmp_path / "enr"
+    pol = ren.default_policy()
+    barrier = threading.Barrier(2)
+    results = {}
+    started = {"sp": False, "en": False}
+
+    def do_supersede():
+        p = _lpermit(sd2, "supersede", iid, nonce="pm-er1")
+        a = _authority([p])
+        if not started["sp"]:
+            started["sp"] = True
+            barrier.wait()
+        results["sp"] = ren.supersede_enrollment(
+            scn["ref"], authority=a, permit=p, policy=pol,
+            install_root=tmp_path / "g2" / "gens",
+            enroll_root=er, generation_id=gid2,
+            selection=_sel(scn), target_instance_id=iid)
+
+    def do_enroll():
+        p3 = _permit(sd3, nonce="pm-er2")
+        a3 = _authority([p3])
+        if not started["en"]:
+            started["en"] = True
+            barrier.wait()
+        results["en"] = ren.enroll(
+            scn["ref"], authority=a3, permit=p3, policy=pol,
+            install_root=tmp_path / "g3" / "gens",
+            enroll_root=er, generation_id=gid3,
+            selection=_sel(scn))
+
+    ts = [threading.Thread(target=do_supersede),
+          threading.Thread(target=do_enroll)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    sp, en = results["sp"], results["en"]
+    # legal serial outcomes: the supersede either commits or refuses
+    # enrollment_locked; the enroll can never commit — it is refused
+    # on the effective-conflict check or on lock contention
+    if sp["state"] == "refused":
+        assert "enrollment_locked" in sp["refusals"]
+        do_supersede()
+        sp = results["sp"]
+    assert sp["state"] == "superseded"
+    iid2 = sp["instance_id"]
+    assert en["state"] == "refused"
+    if "enrollment_locked" in en["refusals"]:
+        do_enroll()
+        en = results["en"]
+    assert en["state"] == "refused"
+    assert "effective_enrollment_conflict" in en["refusals"]
+    objs = [json.loads(f.read_text()) for f in _events(er)]
+    assert [o["seq"] for o in objs] == [1, 2]
+    assert len({o["permit_digest"] for o in objs}) == 2
+    v_old = ren.verify_enrollment(er, iid)
+    assert v_old["historical_disposition"] == "superseded"
+    v_new = ren.verify_enrollment(er, iid2)
+    assert v_new["historical_disposition"] == "enrolled"
+    assert v_new["ledger_effective"] is True
+    rec = ren.reconcile_enrollments(er)
+    assert rec["dispositions"]["effective"] == 1
+    assert rec["dispositions"]["superseded"] == 1
+
+
+# ------------------------------------- J3 reconcile observation
+
+
+def test_l95_reconcile_authority_context_absent(tmp_path):
+    """J3: reconciliation without authority context reports the
+    absent context and never establishes eligibility; the ledger
+    classification is unchanged."""
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    r = ren.reconcile_enrollments(er)
+    assert r["state"] == "reconciled"
+    assert r["dispositions"]["effective"] == 1
+    ao = r["authority_observation"]
+    assert ao["context"] == "absent"
+    assert ao["current_eligibility"] == "not_established"
+
+
+def test_l96_reconcile_authority_associated_and_unrelated(tmp_path):
+    """J3: associated authority context yields bounded aggregate
+    association counts; an unrelated authority observes zero
+    associated instances without implying instance eligibility."""
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    ao = ren.reconcile_enrollments(
+        er, authority=_authority([]))["authority_observation"]
+    assert ao["context"] == "present"
+    assert ao["associated_instances"] == 1
+    assert ao["unassociated_instances"] == 0
+    assert ao["authority_revoked_in_snapshot"] is False
+    assert ao["current_eligibility"] == "eligible_in_snapshot"
+    ao2 = ren.reconcile_enrollments(
+        er, authority=_authority([], aid=_AID2))[
+        "authority_observation"]
+    assert ao2["associated_instances"] == 0
+    assert ao2["unassociated_instances"] == 1
+    assert ao2["current_eligibility"] == "eligible_in_snapshot"
+
+
+def test_l97_reconcile_authority_revocation_snapshot(tmp_path):
+    """J3: reference, permit and authority revocations are
+    observable through reconciliation; a revoked context reports
+    revoked eligibility — the historical instance is never
+    represented as currently effective."""
+    scn = _single()
+    _gid, _ir, iid, sd, ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    rd = rr.reference_digest(scn["ref"])
+    a = ren.SyntheticEnrollmentAuthority(
+        _AID, [], revoked_references=[rd],
+        revoked_permits=[ev["permit_digest"]],
+        revoked_authorities=[_AID])
+    r = ren.reconcile_enrollments(er, authority=a)
+    ao = r["authority_observation"]
+    assert ao["associated_instances"] == 1
+    assert ao["references_revoked_in_snapshot"] == 1
+    assert ao["permits_revoked_in_snapshot"] == 1
+    assert ao["authority_revoked_in_snapshot"] is True
+    assert ao["current_eligibility"] == "revoked"
+    # terminal historical disposition still classified, never
+    # represented as currently effective
+    _ri, _p = _revoke(er, iid, sd)
+    r2 = ren.reconcile_enrollments(er, authority=a)
+    assert r2["dispositions"]["effective"] == 0
+    assert r2["dispositions"]["revoked"] == 1
+    assert r2["authority_observation"]["associated_instances"] == 1
+
+
+def test_l98_reconcile_authority_malformed_fails_closed(tmp_path):
+    """J3: malformed authority context fails closed on every ledger
+    shape and is non-mutating; absent-namespace observation still
+    creates nothing."""
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+
+    class Sub(ren.SyntheticEnrollmentAuthority):
+        pass
+
+    for bad in (Sub(_AID, []), object(), _Authority(), "x"):
+        r = ren.reconcile_enrollments(er, authority=bad)
+        assert r["state"] == "uncertain"
+        assert r["uncertain_cause"] == "authority_context_invalid"
+        r2 = ren.reconcile_enrollments(tmp_path / "nope",
+                                     authority=bad)
+        assert r2["state"] == "uncertain"
+        assert r2["uncertain_cause"] == "authority_context_invalid"
+    r3 = ren.reconcile_enrollments(tmp_path / "nope",
+                                 authority=_authority([]))
+    assert r3["state"] == "reconciled"
+    assert "ledger_empty" in r3["classifications"]
+    assert r3["authority_observation"]["context"] == "present"
+    assert r3["authority_observation"]["associated_instances"] == 0
+    assert not (tmp_path / "nope").exists()
+
+
+# ----------------------------------------- J4-a physical bound
+
+
+def test_l99_dir_bound_reserves_temporary_and_event(
+        tmp_path, monkeypatch):
+    """J4-a: admission reserves space for BOTH the temporary and the
+    authoritative entry — at scanned+2+eff > bound the effective-
+    creating mutation refuses before any write."""
+    monkeypatch.setattr(ren, "_MAX_DIR_ENTRIES", 3)
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    scn2 = _multi()
+    gid3, _ir3, _ = _install(scn2, tmp_path / "g3")
+    _s3, sd3 = _subject(scn2, gid3)
+    p = _permit(sd3, nonce="pm-da1")
+    res = _enroll(scn2, gid3, tmp_path / "g3", permit=p,
+                  enroll_root=er)
+    # scanned(1) + tmp+final(2) + withdrawal reservation(1) = 4 > 3
+    assert res["state"] == "refused"
+    assert "ledger_reserved_capacity" in res["refusals"]
+    assert len(_events(er)) == 1
+
+
+def test_l100_dir_hard_bound_applies_to_withdrawal(
+        tmp_path, monkeypatch):
+    """J4-a: the physical directory bound applies to terminal
+    withdrawals too — at scanned+2 > bound a withdrawal refuses
+    before any write instead of pushing past the hard bound."""
+    monkeypatch.setattr(ren, "_MAX_DIR_ENTRIES", 3)
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    (er / "runtime-enroll" / "events" /
+     "foreign-1.txt").write_text("x")
+    # scanned(2) + tmp+final(2) = 4 > 3 — hard bound, not reservation
+    res, _p = _revoke(er, iid, sd)
+    assert res["state"] == "refused"
+    assert "ledger_capacity_exceeded" in res["refusals"]
+    assert len(_events(er)) == 1

@@ -944,6 +944,11 @@ def _capacity_check(state, serialized, new_eff, charged_sds,
     n_bytes = state["bytes_used"] + len(serialized)
     if n_events > _MAX_EVENTS or n_bytes > _MAX_REPLAY_BYTES:
         return "ledger_capacity_exceeded"
+    # J4-a: the physical directory bound applies to EVERY publication
+    # attempt — a commit coexists its temporary and authoritative
+    # entries (+2 worst case, retained temporary on genuine failure)
+    if state["entries_scanned"] + 2 > _MAX_DIR_ENTRIES:
+        return "ledger_capacity_exceeded"
     counts = state["subject_counts"]
     for sd in charged_sds:
         if counts.get(sd, 0) + 1 > _MAX_SUBJECT_EVENTS:
@@ -953,7 +958,7 @@ def _capacity_check(state, serialized, new_eff, charged_sds,
         if n_events + eff > _MAX_EVENTS or \
                 n_bytes + eff * _RESERVE_EVENT_BYTES > \
                 _MAX_REPLAY_BYTES or \
-                state["entries_scanned"] + 1 + eff > _MAX_DIR_ENTRIES:
+                state["entries_scanned"] + 2 + eff > _MAX_DIR_ENTRIES:
             return "ledger_reserved_capacity"
         if growth is not None and \
                 counts.get(growth[0], 0) + 1 + \
@@ -2238,16 +2243,50 @@ def verify_enrollment(enroll_root, instance_id=None, *,
         return _failed(op, type(exc).__name__)
 
 
-def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
+def reconcile_enrollments(enroll_root, *, authority=None,
+                        cancel_check=None) -> dict:
     """Foundational observational reconciliation — bounded scan
     classification only. destructive_actions is always 0; nothing is
-    adopted, repaired or deleted."""
+    adopted, repaired or deleted. ``authority`` is an optional
+    snapshot-scoped context: its observation is aggregate (bounded
+    counts) and never establishes eligibility by absence."""
     op = {"nonce": OP_PREFIX + secrets.token_hex(8),
           "authority_class": AUTHORITY_CLASS, "refusals": []}
     try:
         er = _canonical_root(enroll_root)
         if er is None:
             return _refusal(op, "enrollment_root_invalid")
+        # J3: malformed authority context fails closed — same
+        # exact-type contract as verify_enrollment's observation
+        if authority is not None and \
+                type(authority) is not SyntheticEnrollmentAuthority:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="authority_context_invalid")
+
+        def _auth_obs(state):
+            insts = list((state or {}).get("instances", {}).values())
+            if authority is None:
+                return {"context": "absent",
+                        "current_eligibility": "not_established"}
+            aid = authority.authority_id
+            assoc = sum(1 for i in insts
+                        if i["event"]["authority_id"] == aid)
+            refs_rev = sum(
+                1 for rd in {i["reference_digest"] for i in insts}
+                if authority.is_revoked_reference(rd))
+            pmts_rev = sum(
+                1 for pd in (state or {}).get("permits_used", {})
+                if authority.is_revoked_permit(pd))
+            revoked = authority.is_revoked_authority(aid)
+            return {"context": "present",
+                    "associated_instances": assoc,
+                    "unassociated_instances": len(insts) - assoc,
+                    "authority_revoked_in_snapshot": revoked,
+                    "references_revoked_in_snapshot": refs_rev,
+                    "permits_revoked_in_snapshot": pmts_rev,
+                    "current_eligibility": (
+                        "revoked" if revoked
+                        else "eligible_in_snapshot")}
         # Non-initializing observation — same contract as
         # verify_enrollment: missing namespace reports ledger_empty
         # without creating anything. Classification is non-following
@@ -2257,6 +2296,7 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
             return _op_env(op, S_RECONCILED,
                            classifications=["ledger_empty"],
                            ledger_events=0,
+                           authority_observation=_auth_obs(None),
                            destructive_actions=0,
                            automatic_adoption=False,
                            fold_error=None)
@@ -2305,6 +2345,7 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
                        classifications=classes[:64],
                        ledger_events=len(stats.get("events", [])),
                        dispositions=disp,
+                       authority_observation=_auth_obs(_state),
                        reservation=(stats.get("reservation")
                                   if why is None else None),
                        destructive_actions=0,
