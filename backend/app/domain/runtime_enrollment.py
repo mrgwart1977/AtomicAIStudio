@@ -914,15 +914,13 @@ def _mutation_gate(er, subj_d, op):
 
 
 def _publish_commit(ed, ev, serialized, op):
-    """S6 publication discipline: cancellation checked before the
-    create-only link may abort the mutation; once the authoritative
-    link exists, bounded confirmation completes — an interruption
-    observed during confirmation is reported as unconfirmed, never
-    as 'cancelled' on a published event and never as success."""
-    try:
-        return _commit_event(ed, ev, serialized, op["nonce"], op)
-    except _Cancelled:
-        return {"state": "unconfirmed", "cause": "post_commit_cancel"}
+    """S6/F1 publication discipline: cancellation before the
+    authoritative link may abort the mutation; once the link exists,
+    bounded identity/content confirmation completes independently of
+    any later cancellation — cancellation alone never establishes
+    failure or uncertainty on a published event. Only a genuine
+    confirmation failure reports unconfirmed."""
+    return _commit_event(ed, ev, serialized, op["nonce"], op)
 
 
 def _subject_effective(state, sd) -> int:
@@ -931,12 +929,15 @@ def _subject_effective(state, sd) -> int:
 
 
 def _capacity_check(state, serialized, new_eff, charged_sds,
-                    growth_sd=None):
-    """Projected post-publication accounting (S7/S8). Terminal
+                    growth=None):
+    """Projected post-publication accounting (S7/S8/F4/F5). Terminal
     withdrawals (new_eff < 0) are exempt from the reservation
     invariant — they consume their own reservation and only the hard
     ceilings apply. Effective-creating legs must leave the
-    per-effective-instance terminal-withdrawal reservation intact."""
+    per-effective-instance terminal-withdrawal reservation intact.
+    ``growth`` is (subject_digest, net_new_effective) — the subject
+    whose effective count grows; a same-subject supersession nets
+    zero (the old obligation transfers to the new instance)."""
     if len(serialized) > _MAX_EVENT_BYTES:
         return "event_over_bound"
     n_events = len(state["events"]) + 1
@@ -947,17 +948,17 @@ def _capacity_check(state, serialized, new_eff, charged_sds,
     for sd in charged_sds:
         if counts.get(sd, 0) + 1 > _MAX_SUBJECT_EVENTS:
             return "ledger_subject_capacity_exceeded"
-    if new_eff > 0 or growth_sd is not None:
+    if new_eff > 0 or growth is not None:
         eff = len(state["effective"]) + new_eff
         if n_events + eff > _MAX_EVENTS or \
                 n_bytes + eff * _RESERVE_EVENT_BYTES > \
                 _MAX_REPLAY_BYTES or \
                 state["entries_scanned"] + 1 + eff > _MAX_DIR_ENTRIES:
             return "ledger_reserved_capacity"
-        if growth_sd is not None and \
-                counts.get(growth_sd, 0) + 1 + \
-                _subject_effective(state, growth_sd) + 1 > \
-                _MAX_SUBJECT_EVENTS:
+        if growth is not None and \
+                counts.get(growth[0], 0) + 1 + \
+                _subject_effective(state, growth[0]) + \
+                growth[1] > _MAX_SUBJECT_EVENTS:
             return "ledger_subject_reserved_capacity"
     return None
 
@@ -1249,7 +1250,11 @@ def _commit_event(ed: Path, ev: dict, serialized: bytes, nonce: str,
                     "cause": f"link_{exc.__class__.__name__}"}
         ident = os.fstat(fh.fileno())
         fh.close()
-        _seam("post_link", tmp=str(tmp), final=str(final))
+        # F1: the authoritative link exists — a cancellation observed
+        # at or after this point must not interrupt the bounded
+        # identity/content confirmation below
+        with contextlib.suppress(_Cancelled):
+            _seam("post_link", tmp=str(tmp), final=str(final))
     finally:
         try:
             fh.close()
@@ -1479,9 +1484,12 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
                 existing_ev["instance_id"] == inst_id:
             op["synthetic_enrollment"] = SYNTH_EN
             ev = existing_ev
+            cur = (state["instances"].get(inst_id) or {}).get(
+                "disposition")
             return _op_env(op, S_ENROLLED, idempotent=True,
                            historical=True,
                            current_validity="not_established",
+                           current_disposition=cur,
                            instance_id=inst_id, event=ev)
         return _refusal(op, "permit_consumed")
     if inst_id in state["instances"]:
@@ -1516,7 +1524,7 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
     serialized = _canon(ev).encode()
     # ---- projected capacity + withdrawal-reservation prechecks
     cwhy = _capacity_check(state, serialized, 1, {subj_d},
-                           growth_sd=subj_d)
+                           growth=(subj_d, 1))
     if cwhy is not None:
         return _refusal(op, cwhy)
     # ---- final expiry check immediately before publication
@@ -1867,10 +1875,13 @@ def _supersede_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
         return _refusal(op, "permit_consumed")
     if ev0 is not None:
         old = state["instances"].get(target_instance_id)
+        new_iid0 = ev0["basis"]["superseding_instance_id"]
+        repl = state["instances"].get(new_iid0)
         return _op_env(
             op, S_SUPERSEDED, idempotent=True, historical=True,
             current_disposition=(old or {}).get("disposition"),
-            instance_id=ev0["basis"]["superseding_instance_id"],
+            superseding_disposition=(repl or {}).get("disposition"),
+            instance_id=new_iid0,
             terminated_instance_id=target_instance_id, event=ev0)
     old = state["instances"].get(target_instance_id)
     if old is None:
@@ -1931,10 +1942,12 @@ def _supersede_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
     # subject histories; effective count is net-unchanged globally
     # but grows by one on the new subject
     charged = {subj_d}
+    net_new = 0
     if old["subject_digest"] != subj_d:
         charged.add(old["subject_digest"])
+        net_new = 1
     cwhy = _capacity_check(state, serialized, 0, charged,
-                           growth_sd=subj_d)
+                           growth=(subj_d, net_new))
     if cwhy is not None:
         return _refusal(op, cwhy)
     if int(time.time()) >= pmt["not_after"]:

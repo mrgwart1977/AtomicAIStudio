@@ -1079,6 +1079,37 @@ def _child_entry(cfg_json: str) -> dict:
             time.sleep(0.1)
         ren._root_lock_release(er, fh)
         return {"held": True}
+    if cfg["mode"] == "revoke_target":
+        # competing terminal op on a parent-created instance —
+        # flag-synchronized, no sleep-as-synchronization
+        p = _lpermit(cfg["subject_digest"], "revoke",
+                     cfg["target_iid"], nonce=cfg["nonce"])
+        Path(cfg["hold_file"]).write_text("ready")
+        t0 = time.time()
+        while not Path(cfg["release_file"]).exists() and \
+                time.time() - t0 < 60:
+            time.sleep(0.05)
+        r = ren.revoke_enrollment(
+            base / "enr", authority=_authority([p]), permit=p,
+            target_instance_id=cfg["target_iid"])
+        return {"state": r["state"], "refusals": r["refusals"],
+                "idempotent": r.get("idempotent")}
+    if cfg["mode"] == "revoke_killable":
+        # publishes a revoke, signals at post_link, then waits — the
+        # parent kills it mid-confirmation (real forced termination)
+        p = _lpermit(cfg["subject_digest"], "revoke",
+                     cfg["target_iid"], nonce=cfg["nonce"])
+
+        def seam(point, **ctx):
+            if point == "post_link":
+                Path(cfg["hold_file"]).write_text("at-post-link")
+                while not Path(cfg["release_file"]).exists():
+                    time.sleep(0.05)
+        ren._TEST_SEAM = seam
+        r = ren.revoke_enrollment(
+            base / "enr", authority=_authority([p]), permit=p,
+            target_instance_id=cfg["target_iid"])
+        return {"state": r["state"], "refusals": r["refusals"]}
     # mode enroll
     scn = _multi() if cfg.get("scn") == "multi" else _single()
     ir = base / cfg.get("install_dir", "gens")
@@ -1591,7 +1622,7 @@ def test_r15_event_count_capacity(monkeypatch, tmp_path):
                     install_root=irc, enroll_root=er,
                     generation_id=gc, selection={"runtime": True})
     assert r3["state"] == "refused"
-    assert "capacity" in str(r3["refusals"])
+    assert "ledger_reserved_capacity" in r3["refusals"]
     # existing complete history remains readable at capacity
     v = ren.verify_enrollment(er, r1["instance_id"])
     assert v["state"] == "valid"
@@ -3115,7 +3146,10 @@ def test_l45_cancel_before_link(tmp_path):
     assert v["historical_disposition"] == "enrolled"
 
 
-def test_l46_cancel_during_confirmation_uncertain(tmp_path):
+def test_l46_cancel_during_confirmation_committed(tmp_path):
+    """F1: cancellation observed after the authoritative link must
+    NOT establish failure or uncertainty — bounded identity/content
+    confirmation completes and the established outcome is returned."""
     scn = _single()
     _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
 
@@ -3124,7 +3158,7 @@ def test_l46_cancel_during_confirmation_uncertain(tmp_path):
             raise ren._Cancelled
     ren._TEST_SEAM = seam
     res, _p = _revoke(tmp_path / "enr", iid, sd)
-    assert res["state"] == "uncertain"
+    assert res["state"] == "revoked"
     v = ren.verify_enrollment(tmp_path / "enr", iid)
     assert v["historical_disposition"] == "revoked"
 
@@ -3271,4 +3305,974 @@ def test_l54_supersede_atomic_no_partial(tmp_path):
     v = ren.verify_enrollment(er, iid)
     assert v["historical_disposition"] == "enrolled"
     assert v["ledger_effective"] is True
+
+
+# ------------------------------------------------------ F1..F9 block
+
+
+def test_l55_post_link_cancel_enroll_committed(tmp_path):
+    """F1: cancellation at post_link on enroll — the link already
+    exists, confirmation completes, established outcome returned."""
+    scn = _single()
+    gid, _ir, _ = _install(scn, tmp_path)
+    _s, sd = _subject(scn, gid)
+    p = _permit(sd, nonce="pm-f1e")
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            raise ren._Cancelled
+    ren._TEST_SEAM = seam
+    res = _enroll(scn, gid, tmp_path, permit=p)
+    assert res["state"] == "enrolled"
+    assert len(_events(tmp_path / "enr")) == 1
+
+
+def test_l56_post_link_cancel_invalidate_committed(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            raise ren._Cancelled
+    ren._TEST_SEAM = seam
+    res, _p = _invalidate(tmp_path / "enr", iid, sd)
+    assert res["state"] == "invalidated"
+    v = ren.verify_enrollment(tmp_path / "enr", iid)
+    assert v["historical_disposition"] == "invalidated"
+
+
+def test_l57_post_link_cancel_supersede_committed(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            raise ren._Cancelled
+    ren._TEST_SEAM = seam
+    res, _p = _supersede(scn, gid2, tmp_path, iid)
+    assert res["state"] == "superseded"
+    v = ren.verify_enrollment(tmp_path / "enr", iid)
+    assert v["historical_disposition"] == "superseded"
+
+
+def test_l58_cancel_requested_during_commit_still_committed(
+        tmp_path):
+    """F1: a cancellation REQUEST raised during the commit window is
+    not a confirmation failure — the confirmed event stands."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    flag = {"cancel": False}
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            flag["cancel"] = True      # request inside commit window
+    ren._TEST_SEAM = seam
+    res, _p = _revoke(tmp_path / "enr", iid, sd,
+                      cancel_check=lambda: flag["cancel"])
+    assert flag["cancel"] is True
+    assert res["state"] == "revoked"
+    v = ren.verify_enrollment(tmp_path / "enr", iid)
+    assert v["historical_disposition"] == "revoked"
+
+
+def test_l59_genuine_confirmation_failure_unconfirmed(tmp_path):
+    """F1: real confirmation failure WITHOUT cancellation —
+    unconfirmed, orphaned temporary observable, ledger consistent."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            # genuine content divergence on the authoritative name
+            Path(ctx["final"]).write_bytes(b"{}")
+    ren._TEST_SEAM = seam
+    res, _p = _revoke(er, iid, sd)
+    assert res["state"] == "uncertain"
+    assert res.get("uncertain_cause") in (
+        "post_commit_content", "post_commit_size")
+    r = ren.reconcile_enrollments(er)
+    assert "orphaned_temporary" in r["classifications"]
+    # the published name exists but fails identity/content
+    # revalidation — no rollback or adoption; replay is uncertain
+    v = ren.verify_enrollment(er, iid)
+    assert v["state"] == "uncertain"
+    assert "ledger_event" in str(v.get("uncertain_cause"))
+
+
+def test_l60_genuine_failure_with_cancel_not_cancelled(tmp_path):
+    """F1: cancellation requested on top of a genuine confirmation
+    failure still reports the genuine failure — never 'cancelled'
+    on a published event."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+
+    def seam(point, **ctx):
+        if point == "post_link":
+            Path(ctx["final"]).write_bytes(b"{}")
+            raise ren._Cancelled
+    ren._TEST_SEAM = seam
+    res, _p = _revoke(er, iid, sd)
+    assert res["state"] == "uncertain"
+    assert res.get("uncertain_cause") in (
+        "post_commit_content", "post_commit_size")
+
+
+# -------------------------------------------------- F2-b capacity
+
+
+def test_l61_hard_event_capacity_exact_refusal(
+        tmp_path, monkeypatch):
+    """Hard global event ceiling: an actual event-count overflow is
+    refused with the precise hard-capacity reason — no write."""
+    monkeypatch.setattr(ren, "_MAX_EVENTS", 3)
+    er = tmp_path / "enr"
+    pol = ren.default_policy()
+    for n in range(3):
+        subj = {"contract": ren.RENROLL_VERSION,
+                "reference_digest": "rref:v0:" + f"{n:064x}",
+                "generation_id": "gen-" + "0" * 64,
+                "selected": ["c"], "omitted": [],
+                "policy_digest": ren.policy_digest(pol)}
+        sd = ren.subject_digest(subj)
+        p = _permit(sd, nonce=f"pm-h{n}")
+        _write_ev(er, _fab(n + 1, None, subj, p, pol))
+    scn = _single()
+    gid, _ir, _ = _install(scn, tmp_path / "g")
+    _s, sd4 = _subject(scn, gid)
+    p4 = _permit(sd4, nonce="pm-h4")
+    res = _enroll(scn, gid, tmp_path / "g", permit=p4,
+                  enroll_root=er)
+    assert res["state"] == "refused"
+    assert "ledger_capacity_exceeded" in res["refusals"]
+    assert len(_events(er)) == 3          # no authoritative write
+
+
+def test_l62_withdrawal_consumes_reserved_slot(
+        tmp_path, monkeypatch):
+    """Terminal withdrawal consumes its own reservation: at
+    _MAX_EVENTS=2 the enroll + revoke pair fits exactly while a new
+    effective instance would not."""
+    monkeypatch.setattr(ren, "_MAX_EVENTS", 2)
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    res, _p = _revoke(er, iid, sd)
+    assert res["state"] == "revoked"
+    # ledger still readable at the boundary
+    v = ren.verify_enrollment(er, iid)
+    assert v["state"] == "valid"
+    assert v["historical_disposition"] == "revoked"
+
+
+def test_l63_reserved_capacity_exact_refusal_no_write(
+        tmp_path, monkeypatch):
+    monkeypatch.setattr(ren, "_MAX_EVENTS", 3)
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    scn2 = _multi()
+    gid2, _ir2, _ = _install(scn2, tmp_path / "g2")
+    _s2, sd2 = _subject(scn2, gid2)
+    p2 = _permit(sd2, nonce="pm-r2")
+    res = _enroll(scn2, gid2, tmp_path / "g2", permit=p2,
+                  enroll_root=er,
+                  install_root=tmp_path / "g2" / "gens")
+    assert res["state"] == "refused"
+    assert "ledger_reserved_capacity" in res["refusals"]
+    assert len(_events(er)) == 1          # no authoritative write
+
+
+# ------------------------------------------------------- F3 authority
+
+
+def test_l64_invalidate_cross_authority(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    res, _p = _invalidate(tmp_path / "enr", iid, sd, aid=_AID2)
+    assert res["state"] == "refused"
+    assert "authority_mismatch" in res["refusals"]
+
+
+def test_l65_retry_under_foreign_authority_refused(tmp_path):
+    """A permit issued by A replayed under a B authority context is a
+    binding mismatch — membership in B never delegates A's scope."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    _res, p = _revoke(er, iid, sd)
+    a2 = _authority([], aid=_AID2)      # foreign context, no membership
+    res2 = ren.revoke_enrollment(
+        er, authority=a2, permit=p, target_instance_id=iid)
+    assert res2["state"] == "refused"
+    assert "authority_binding_mismatch" in res2["refusals"]
+    v = ren.verify_enrollment(er, iid)
+    assert v["ledger_events"] == 2      # no second event
+
+
+def test_l66_replay_cross_authority_event_refused(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, ev1 = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    p = _lpermit(sd, "revoke", iid, aid=_AID2)
+    rev = _fab_lifecycle(2, ev1["event_id"], ev1["subject"], p,
+                         ev1["policy"], iid, ev1["event_id"],
+                         aid=_AID2)
+    _write_ev(er, rev)
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert "ledger_lifecycle_authority_mismatch" in str(
+        v.get("uncertain_cause"))
+
+
+# --------------------------------------------------- F4 obligations
+
+
+def test_l67_revoke_releases_reservation(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    rs0 = ren.verify_enrollment(er, iid)["reservation"]
+    assert rs0["effective_instances"] == 1
+    assert rs0["reserved_events"] == 1
+    _revoke(er, iid, sd)
+    r = ren.reconcile_enrollments(er)
+    assert r["reservation"]["effective_instances"] == 0
+    assert r["reservation"]["reserved_events"] == 0
+    assert r["reservation"]["reserved_bytes"] == 0
+    assert r["dispositions"]["revoked"] == 1
+
+
+def test_l68_invalidate_releases_reservation(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    _invalidate(er, iid, sd)
+    r = ren.reconcile_enrollments(er)
+    assert r["reservation"]["effective_instances"] == 0
+    assert r["dispositions"]["invalidated"] == 1
+
+
+def test_l69_supersede_transfers_reservation(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    er = tmp_path / "enr"
+    res, _p = _supersede(scn, gid2, tmp_path, iid)
+    assert res["state"] == "superseded"
+    r = ren.reconcile_enrollments(er)
+    # net-effective unchanged: the obligation moved to the new
+    # instance atomically inside the same event
+    assert r["reservation"]["effective_instances"] == 1
+    assert r["reservation"]["reserved_events"] == 1
+    assert r["dispositions"]["superseded"] == 1
+    assert r["dispositions"]["effective"] == 1
+
+
+def test_l70_deficit_cannot_be_bypassed(tmp_path, monkeypatch):
+    """A legacy deficit stays observable and new effective-creating
+    mutations cannot worsen it by bypassing the reservation."""
+    scn = _single()
+    _gid, _ir, _iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    monkeypatch.setattr(ren, "_RESERVE_EVENT_BYTES",
+                        33 * 1024 ** 2)
+    d0 = ren.reconcile_enrollments(er)["reservation"]["bytes_deficit"]
+    assert d0 > 0
+    scn2 = _multi()
+    gid2, _ir2, _ = _install(scn2, tmp_path / "g2")
+    _s2, sd2 = _subject(scn2, gid2)
+    p2 = _permit(sd2, nonce="pm-d2")
+    res = _enroll(scn2, gid2, tmp_path / "g2", permit=p2,
+                  enroll_root=er,
+                  install_root=tmp_path / "g2" / "gens")
+    assert res["state"] == "refused"
+    d1 = ren.reconcile_enrollments(er)["reservation"]["bytes_deficit"]
+    assert d1 == d0
     assert len(_events(er)) == 1
+
+
+# ------------------------------------------------ F5 dual subject
+
+
+def test_l71_supersede_charges_old_subject(
+        tmp_path, monkeypatch):
+    """Outgoing supersession charges the OLD subject once — an old
+    subject at its ceiling refuses a further outgoing supersession."""
+    monkeypatch.setattr(ren, "_MAX_SUBJECT_EVENTS", 2)
+    scn = _single()
+    _gid, _ir, iid, sd, ev1 = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    # fold-valid same-subject supersession brings sd to count 2 while
+    # remaining effective — then a cross-subject supersession must
+    # charge the old subject once more and refuse at the bound
+    p1 = _lpermit(sd, "supersede", iid, nonce="pm-o1")
+    new_iid = ren.instance_digest(sd, ren.permit_digest(p1))
+    prov = {"acquisition_digest": None,
+            "acquisition_authority": None, "association_class": None,
+            "terminated_event_id": ev1["event_id"]}
+    basis = dict(ev1["basis"],
+                 reason_code="supersession", reason=None,
+                 superseding_instance_id=new_iid,
+                 superseding_subject_digest=sd,
+                 terminated_instance_id=iid)
+    ev_s = _fab_lifecycle(
+        2, ev1["event_id"], ev1["subject"], p1, ev1["policy"],
+        iid, ev1["event_id"], etype="supersede",
+        extra_basis=basis, extra_prov=prov)
+    _write_ev(er, ev_s)
+    v0 = ren.verify_enrollment(er, new_iid)
+    assert v0["historical_disposition"] == "enrolled"
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    res, _p = _supersede(scn, gid2, tmp_path, new_iid)
+    assert res["state"] == "refused"
+    assert "ledger_subject_capacity_exceeded" in res["refusals"]
+    assert len(_events(er)) == 2
+
+
+def test_l72_same_subject_supersede_charged_once(
+        tmp_path, monkeypatch):
+    """Identical old/new subject is charged once per event and the
+    withdrawal obligation transfers (net zero) — the subject bound
+    still applies to the single charge."""
+    monkeypatch.setattr(ren, "_MAX_SUBJECT_EVENTS", 3)
+    scn = _single()
+    gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    sel = _sel(scn)
+    pol = ren.default_policy()
+    p = _lpermit(sd, "supersede", iid, nonce="pm-s1")
+    a = _authority([p])
+    r1 = ren.supersede_enrollment(
+        scn["ref"], authority=a, permit=p, policy=pol,
+        install_root=tmp_path / "gens",
+        enroll_root=er, generation_id=gid, selection=sel,
+        target_instance_id=iid)
+    assert r1["state"] == "superseded"
+    iid2 = r1["instance_id"]
+    p2 = _lpermit(sd, "supersede", iid2, nonce="pm-s2")
+    a2 = _authority([p2])
+    r2 = ren.supersede_enrollment(
+        scn["ref"], authority=a2, permit=p2, policy=pol,
+        install_root=tmp_path / "gens",
+        enroll_root=er, generation_id=gid, selection=sel,
+        target_instance_id=iid2)
+    assert r2["state"] == "refused"
+    assert "ledger_subject_reserved_capacity" in r2["refusals"]
+    assert len(_events(er)) == 2
+
+
+def test_l73_replay_charges_old_subject(tmp_path, monkeypatch):
+    """Replay independently charges the outgoing supersession to the
+    old subject — the bound holds in fold, not only at admission."""
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    res, _p = _supersede(scn, gid2, tmp_path, iid)
+    assert res["state"] == "superseded"
+    monkeypatch.setattr(ren, "_MAX_SUBJECT_EVENTS", 1)
+    v = ren.verify_enrollment(tmp_path / "enr")
+    assert v["state"] == "uncertain"
+    assert "ledger_subject_bound_exceeded" in str(
+        v.get("uncertain_cause"))
+
+
+# -------------------------------------------------- F6 observation
+
+
+def test_l74_authority_context_absent_and_revoked_ref(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    v = ren.verify_enrollment(er, iid)
+    ao = v["authority_observation"]
+    assert ao["context"] == "absent"
+    assert ao["current_eligibility"] == "not_established"
+    assert ao["reference_revocation"] == "unknown"
+    rd = rr.reference_digest(scn["ref"])
+    a = ren.SyntheticEnrollmentAuthority(
+        _AID, [], revoked_references=[rd])
+    v2 = ren.verify_enrollment(er, iid, authority=a)
+    assert v2["authority_observation"]["reference_revocation"] == \
+        "revoked"
+    assert v2["authority_observation"][
+        "reference_revoked_in_snapshot"] is True
+
+
+# ------------------------------------------------------- F7 retries
+
+
+def test_l75_enroll_retry_after_revocation(tmp_path):
+    """Historical retry returns the committed outcome AND the latest
+    observable disposition — an old success does not imply the
+    instance remains effective."""
+    scn = _single()
+    gid, _ir, _ = _install(scn, tmp_path)
+    _s, sd = _subject(scn, gid)
+    p = _permit(sd, nonce="pm-fr1")
+    er = tmp_path / "enr"
+    r1 = _enroll(scn, gid, tmp_path, permit=p)
+    iid = r1["instance_id"]
+    _revoke(er, iid, sd)
+    r2 = _enroll(scn, gid, tmp_path, permit=p)
+    assert r2["state"] == "enrolled"
+    assert r2["idempotent"] is True
+    assert r2["historical"] is True
+    assert r2["current_disposition"] == "revoked"
+    assert len(_events(er)) == 2
+
+
+def test_l76_supersede_retry_reports_replacement(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    res, p = _supersede(scn, gid2, tmp_path, iid)
+    assert res["state"] == "superseded"
+    iid2 = res["instance_id"]
+    _s2, sd2 = _subject(scn, gid2)
+    _revoke(tmp_path / "enr", iid2, sd2, nonce="pm-fr2")
+    r2, _p2 = _supersede(scn, gid2, tmp_path, iid, permits=[p])
+    assert r2["state"] == "superseded"
+    assert r2["idempotent"] is True
+    assert r2["current_disposition"] == "superseded"
+    assert r2["superseding_disposition"] == "revoked"
+    assert len(_events(tmp_path / "enr")) == 3
+
+
+def test_l77_retry_consumed_permit_after_expiry(
+        tmp_path, monkeypatch):
+    """Exact retry precedes expiry: a consumed permit retried after
+    its not_after still returns the established outcome."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    p = _lpermit(sd, "revoke", iid,
+                 not_after=int(time.time()) + 2)
+    a = _authority([p])
+    r1 = ren.revoke_enrollment(er, authority=a, permit=p,
+                               target_instance_id=iid)
+    assert r1["state"] == "revoked"
+    monkeypatch.setattr(time, "time", lambda: int(time.time()) + 300)
+    r2 = ren.revoke_enrollment(er, authority=a, permit=p,
+                               target_instance_id=iid)
+    assert r2["state"] == "revoked"
+    assert r2["idempotent"] is True
+    assert len(_events(er)) == 2
+
+
+def test_l78_supersede_retry_conflicting_reason(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    res, _p = _supersede(scn, gid2, tmp_path, iid, reason="first")
+    assert res["state"] == "superseded"
+    r2, _p2 = _supersede(scn, gid2, tmp_path, iid, reason="other")
+    assert r2["state"] == "refused"
+    assert "permit_consumed" in r2["refusals"]
+
+
+# ------------------------------------------------------- F8 vectors
+
+
+def _independent_event_digest(ev):
+    """Recompute the canonical event identity independently of the
+    module's digest helper (json canonicalization + sha256 only)."""
+    payload = {"policy_digest": ev["policy_digest"],
+               "authority_id": ev["authority_id"],
+               "basis_digest": hashlib.sha256(
+                   _canon(ev["basis"]).encode()).hexdigest(),
+               "provenance_digest": hashlib.sha256(
+                   _canon(ev["provenance"]).encode()).hexdigest()}
+    return "enr-ev:" + hashlib.sha256(_canon({
+        "contract": "renroll:v0", "record": "event",
+        "seq": ev["seq"], "event_type": ev["event_type"],
+        "predecessor": ev["predecessor"],
+        "subject_digest": ev["subject_digest"],
+        "instance_id": ev["instance_id"],
+        "permit_digest": ev["permit_digest"],
+        "payload": payload}).encode()).hexdigest()
+
+
+def test_l79_canonical_vectors_all_types(tmp_path):
+    """Full reproducible vectors for all four event types — canonical
+    input forms produce exact independent digests."""
+    pol = ren.default_policy()
+    subj = {"contract": ren.RENROLL_VERSION,
+            "reference_digest": "rref:v0:" + "a" * 64,
+            "generation_id": "gen-" + "b" * 64,
+            "selected": ["core"], "omitted": [],
+            "policy_digest": ren.policy_digest(pol)}
+    sd = ren.subject_digest(subj)
+    p_en = _permit(sd, nonce="pm-v1")
+    iid = ren.instance_digest(sd, ren.permit_digest(p_en))
+    basis_en = {"descriptor_digest": "rgen:v0:" + "0" * 64,
+                "publication_record_digest": "0" * 64,
+                "generation_id": subj["generation_id"],
+                "runtime_key": "k", "flavor": "f",
+                "member_count": 1, "revalidated_at": 0}
+    prov_en = {"acquisition_digest": None,
+               "acquisition_authority": None,
+               "association_class": None}
+    ev_en = {"contract": ren.RENROLL_VERSION, "seq": 1,
+             "event_id": None, "event_type": "enroll",
+             "predecessor": None, "subject": subj,
+             "subject_digest": sd, "instance_id": iid,
+             "permit": p_en, "permit_digest":
+             ren.permit_digest(p_en), "policy": pol,
+             "policy_digest": ren.policy_digest(pol),
+             "authority_id": _AID, "basis": basis_en,
+             "provenance": prov_en, "operation": "op-v",
+             "declarations": dict(EXPECTED_DECLS)}
+    ev_en["event_id"] = ren.event_digest(ev_en)
+    assert ev_en["event_id"] == _independent_event_digest(ev_en)
+    p_rv = _lpermit(sd, "revoke", iid, nonce="pm-v2")
+    ev_rv = _fab_lifecycle(2, ev_en["event_id"], subj, p_rv, pol,
+                           iid, ev_en["event_id"])
+    assert ev_rv["event_id"] == _independent_event_digest(ev_rv)
+    p_iv = _lpermit(sd, "invalidate", iid, nonce="pm-v3")
+    ev_iv = _fab_lifecycle(3, ev_rv["event_id"], subj, p_iv, pol,
+                           iid, ev_en["event_id"], etype="invalidate")
+    assert ev_iv["event_id"] == _independent_event_digest(ev_iv)
+    s2 = dict(subj, generation_id="gen-" + "c" * 64)
+    sd2 = ren.subject_digest(s2)
+    p_sp = _lpermit(sd2, "supersede", iid, nonce="pm-v4")
+    new_iid = ren.instance_digest(sd2, ren.permit_digest(p_sp))
+    ev_sp = _fab_lifecycle(
+        4, ev_iv["event_id"], s2, p_sp, pol, iid,
+        ev_en["event_id"], etype="supersede",
+        extra_basis={**basis_en,
+                     "reason_code": "supersession", "reason": None,
+                     "superseding_instance_id": new_iid,
+                     "superseding_subject_digest": sd2,
+                     "terminated_instance_id": iid},
+        extra_prov=prov_en)
+    assert ev_sp["event_id"] == _independent_event_digest(ev_sp)
+
+
+def test_l80_b4i_reader_fails_closed(tmp_path, monkeypatch):
+    """An older B4-i reader (enroll-only vocabulary) refuses the
+    lifecycle vocabulary closed — no silent adoption, and the
+    enroll-only prefix still verifies identically."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    _revoke(er, iid, sd)
+    monkeypatch.setattr(ren, "_SUPPORTED_EVENTS",
+                        frozenset({ren.EV_ENROLL}))
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert "event_type_unknown" in str(v.get("uncertain_cause"))
+    er2 = tmp_path / "enr2"
+    scn2 = _multi()
+    gid2, _ir2, _ = _install(scn2, tmp_path / "g2")
+    _s2, sd2 = _subject(scn2, gid2)
+    p2 = _permit(sd2, nonce="pm-b4i")
+    res = _enroll(scn2, gid2, tmp_path / "g2", permit=p2,
+                  enroll_root=er2,
+                  install_root=tmp_path / "g2" / "gens")
+    assert res["state"] == "enrolled"
+    v2 = ren.verify_enrollment(er2, res["instance_id"])
+    assert v2["state"] == "valid"
+    assert v2["historical_disposition"] == "enrolled"
+
+
+def test_l81_on_disk_canonical_bytes(tmp_path):
+    """The on-disk event is byte-identical canonical JSON of the
+    committed object whose recomputed digest equals event_id."""
+    scn = _single()
+    _gid, _ir, _iid, _sd, ev1 = _enrolled(scn, tmp_path)
+    f = _events(tmp_path / "enr")[0]
+    raw = f.read_bytes()
+    assert raw.decode() == _canon(ev1)
+    obj = json.loads(raw)
+    assert _independent_event_digest(obj) == obj["event_id"]
+    for k, v in EXPECTED_DECLS.items():
+        assert obj["declarations"][k] == v
+
+
+# ------------------------------------------------ F9 concurrency
+
+
+def test_l82_concurrent_invalidate_invalidate(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    barrier = threading.Barrier(2)
+    results = []
+
+    def go(n):
+        p = _lpermit(sd, "invalidate", iid, nonce=f"pm-ii{n}")
+        a = _authority([p])
+        barrier.wait()
+        results.append(ren.invalidate_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid))
+    ts = [threading.Thread(target=go, args=(n,)) for n in (1, 2)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert sorted(r["state"] for r in results) == \
+        ["invalidated", "refused"]
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] == "invalidated"
+    assert len(_events(er)) == 2
+
+
+def test_l83_concurrent_revoke_invalidate(tmp_path):
+    """Competing terminal transitions on one instance — exactly one
+    may commit, never a double terminal transition."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    barrier = threading.Barrier(2)
+    results = {}
+    p_rv = _lpermit(sd, "revoke", iid, nonce="pm-ri1")
+    p_iv = _lpermit(sd, "invalidate", iid, nonce="pm-ri2")
+
+    def do_revoke():
+        barrier.wait()
+        results["rv"] = ren.revoke_enrollment(
+            er, authority=_authority([p_rv]), permit=p_rv,
+            target_instance_id=iid)
+
+    def do_invalidate():
+        barrier.wait()
+        results["iv"] = ren.invalidate_enrollment(
+            er, authority=_authority([p_iv]), permit=p_iv,
+            target_instance_id=iid)
+    ts = [threading.Thread(target=do_revoke),
+          threading.Thread(target=do_invalidate)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    wins = [k for k, r in results.items()
+            if r["state"] in ("revoked", "invalidated")]
+    assert len(wins) == 1
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] in ("revoked", "invalidated")
+    assert len(_events(er)) == 2
+
+
+def test_l84_concurrent_revoke_supersede(tmp_path):
+    """Revoke vs supersede on one instance: at most one lifecycle
+    transition commits; no partial supersession is observable."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    _s2, sd2 = _subject(scn, gid2)
+    er = tmp_path / "enr"
+    sel = _sel(scn)
+    pol = ren.default_policy()
+    barrier = threading.Barrier(2)
+    results = {}
+    p_rv = _lpermit(sd, "revoke", iid, nonce="pm-rs1")
+    p_sp = _lpermit(sd2, "supersede", iid, nonce="pm-rs2")
+
+    def do_revoke():
+        barrier.wait()
+        results["rv"] = ren.revoke_enrollment(
+            er, authority=_authority([p_rv]), permit=p_rv,
+            target_instance_id=iid)
+
+    def do_supersede():
+        barrier.wait()
+        results["sp"] = ren.supersede_enrollment(
+            scn["ref"], authority=_authority([p_sp]), permit=p_sp,
+            policy=pol, install_root=tmp_path / "g2" / "gens",
+            enroll_root=er, generation_id=gid2, selection=sel,
+            target_instance_id=iid)
+    ts = [threading.Thread(target=do_revoke),
+          threading.Thread(target=do_supersede)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    wins = [k for k, r in results.items()
+            if r["state"] in ("revoked", "superseded")]
+    assert len(wins) <= 1
+    v = ren.verify_enrollment(er, iid)
+    if wins == ["rv"]:
+        assert v["historical_disposition"] == "revoked"
+    elif wins == ["sp"]:
+        assert v["historical_disposition"] == "superseded"
+        assert len(_events(er)) == 2
+    else:
+        assert v["historical_disposition"] == "enrolled"
+    assert len(_events(er)) <= 2
+
+
+def test_l85_concurrent_supersede_supersede(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, _sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    gid3, _ir3, _ = _install(scn, tmp_path / "g3")
+    er = tmp_path / "enr"
+    sel = _sel(scn)
+    pol = ren.default_policy()
+    _s2, sd2 = _subject(scn, gid2)
+    _s3, sd3 = _subject(scn, gid3)
+    barrier = threading.Barrier(2)
+    results = {}
+
+    def sup(gid_v, sd_v, ir_v, key, n):
+        p = _lpermit(sd_v, "supersede", iid, nonce=f"pm-ss{n}")
+        a = _authority([p])
+        barrier.wait()
+        results[key] = ren.supersede_enrollment(
+            scn["ref"], authority=a, permit=p, policy=pol,
+            install_root=ir_v, enroll_root=er,
+            generation_id=gid_v, selection=sel,
+            target_instance_id=iid)
+    ts = [threading.Thread(
+        target=sup, args=(gid2, sd2, tmp_path / "g2" / "gens", "a", 1)),
+        threading.Thread(
+            target=sup,
+            args=(gid3, sd3, tmp_path / "g3" / "gens", "b", 2))]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    wins = [r["state"] for r in results.values()
+            if r["state"] == "superseded"]
+    assert len(wins) <= 1
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] in ("enrolled", "superseded")
+    assert len(_events(er)) <= 2
+
+
+def test_l86_concurrent_invalidate_supersede(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn, tmp_path / "g2")
+    _s2, sd2 = _subject(scn, gid2)
+    er = tmp_path / "enr"
+    sel = _sel(scn)
+    pol = ren.default_policy()
+    barrier = threading.Barrier(2)
+    results = {}
+    p_iv = _lpermit(sd, "invalidate", iid, nonce="pm-is1")
+    p_sp = _lpermit(sd2, "supersede", iid, nonce="pm-is2")
+
+    def do_invalidate():
+        barrier.wait()
+        results["iv"] = ren.invalidate_enrollment(
+            er, authority=_authority([p_iv]), permit=p_iv,
+            target_instance_id=iid)
+
+    def do_supersede():
+        barrier.wait()
+        results["sp"] = ren.supersede_enrollment(
+            scn["ref"], authority=_authority([p_sp]), permit=p_sp,
+            policy=pol, install_root=tmp_path / "g2" / "gens",
+            enroll_root=er, generation_id=gid2, selection=sel,
+            target_instance_id=iid)
+    ts = [threading.Thread(target=do_invalidate),
+          threading.Thread(target=do_supersede)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    wins = [r["state"] for r in results.values()
+            if r["state"] in ("invalidated", "superseded")]
+    assert len(wins) <= 1
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] in (
+        "enrolled", "invalidated", "superseded")
+    assert len(_events(er)) <= 2
+
+
+def test_l87_concurrent_enroll_invalidate_legal(tmp_path):
+    scn = _single()
+    scn2 = _multi()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    gid2, _ir2, _ = _install(scn2, tmp_path / "g2")
+    _s2, sd2 = _subject(scn2, gid2)
+    er = tmp_path / "enr"
+    barrier = threading.Barrier(2)
+    results = {}
+
+    def do_invalidate():
+        p = _lpermit(sd, "invalidate", iid, nonce="pm-ei1")
+        a = _authority([p])
+        barrier.wait()
+        results["iv"] = ren.invalidate_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid)
+
+    def do_enroll():
+        p2 = _permit(sd2, nonce="pm-ei2")
+        a2 = _authority([p2])
+        barrier.wait()
+        results["en"] = ren.enroll(
+            scn2["ref"], authority=a2, permit=p2,
+            policy=ren.default_policy(),
+            install_root=tmp_path / "g2" / "gens",
+            enroll_root=er, generation_id=gid2,
+            selection=_sel(scn2))
+    ts = [threading.Thread(target=do_invalidate),
+          threading.Thread(target=do_enroll)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert results["iv"]["state"] in ("invalidated", "refused")
+    assert results["en"]["state"] in ("enrolled", "refused")
+    assert any(r["state"] in ("invalidated", "enrolled")
+               for r in results.values())
+
+
+def test_l88_reconcile_during_mutation(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    done = threading.Event()
+    holder = {}
+
+    def slow_revoke():
+        def seam(point, **ctx):
+            if point == "post_fold":
+                done.set()
+                time.sleep(0.4)
+        ren._TEST_SEAM = seam
+        p = _lpermit(sd, "revoke", iid, nonce="pm-rc1")
+        a = _authority([p])
+        holder["r"] = ren.revoke_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid)
+    t = threading.Thread(target=slow_revoke)
+    t.start()
+    done.wait(timeout=30)
+    r = ren.reconcile_enrollments(er)
+    assert r["state"] == "reconciled" or (
+        r["state"] == "uncertain" and
+        r.get("uncertain_cause") == "ledger_busy")
+    t.join()
+    assert holder["r"]["state"] == "revoked"
+
+
+def test_l89_retry_under_contention(tmp_path):
+    """Historical retry racing the live mutation is serialized by the
+    gate: locked refusal or the same established outcome — never a
+    second authoritative event."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    p = _lpermit(sd, "revoke", iid, nonce="pm-ct1")
+    a = _authority([p])
+    barrier = threading.Barrier(2)
+    started = threading.Event()
+    results = {}
+
+    def seam(point, **ctx):
+        if point == "post_fold":
+            started.set()
+            time.sleep(0.4)
+    ren._TEST_SEAM = seam
+
+    def do_first():
+        barrier.wait()
+        results["a"] = ren.revoke_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid)
+
+    def do_retry():
+        barrier.wait()
+        started.wait(timeout=30)
+        results["b"] = ren.revoke_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid)
+    ts = [threading.Thread(target=do_first),
+          threading.Thread(target=do_retry)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    b = results["b"]
+    assert (b["state"] == "revoked" and b.get("idempotent")) or \
+        (b["state"] == "refused" and
+         "enrollment_locked" in b["refusals"])
+    assert len(_events(er)) == 2
+
+
+def test_l90_cross_process_competing_revoke(tmp_path):
+    """Real processes racing the same terminal transition — exactly
+    one commits, the other refuses or reports idempotently."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    cp = _spawn("revoke_target", tmp_path, nonce="pm-xp1",
+                extra={"subject_digest": sd, "target_iid": iid})
+    ready = tmp_path / "holding.flag"
+    t0 = time.time()
+    while not ready.exists() and time.time() - t0 < 60:
+        time.sleep(0.1)
+    assert ready.exists()
+    p = _lpermit(sd, "revoke", iid, nonce="pm-xp2")
+    a = _authority([p])
+    results = {}
+
+    def parent_revoke():
+        results["p"] = ren.revoke_enrollment(
+            er, authority=a, permit=p, target_instance_id=iid)
+    t = threading.Thread(target=parent_revoke)
+    t.start()
+    (tmp_path / "release.flag").write_text("go")
+    t.join()
+    out, err = _collect(cp)
+    assert out is not None, err
+    wins = [r for r in (out, results["p"])
+            if r["state"] == "revoked" and not r.get("idempotent")]
+    assert len(wins) <= 1
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] == "revoked"
+    assert len(_events(er)) == 2
+
+
+def test_l91_forced_termination_during_publication(tmp_path):
+    """Real process death mid-confirmation: the authoritative link
+    already committed the event — the ledger is consistent and the
+    instance reports revoked; no partial transition exists."""
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    er = tmp_path / "enr"
+    cp = _spawn("revoke_killable", tmp_path, nonce="pm-k1",
+                extra={"subject_digest": sd, "target_iid": iid})
+    flag = tmp_path / "holding.flag"
+    t0 = time.time()
+    while not flag.exists() and time.time() - t0 < 60:
+        time.sleep(0.1)
+    assert flag.exists()
+    cp.kill()
+    cp.wait(timeout=30)
+    v = ren.verify_enrollment(er, iid)
+    assert v["historical_disposition"] == "revoked"
+    r = ren.reconcile_enrollments(er)
+    assert "orphaned_temporary" not in r["classifications"] or \
+        r["state"] == "reconciled"
+    assert len(_events(er)) == 2
+
+
+# ------------------------------------------------------- F12 decls
+
+
+def test_l92_all_declarations_on_all_ops(tmp_path):
+    scn = _single()
+    _gid, _ir, iid, sd, _ev = _enrolled(scn, tmp_path)
+    res_iv, _p1 = _invalidate(
+        tmp_path / "enr", iid, sd, nonce="pm-dc1")
+    for k, v in EXPECTED_DECLS.items():
+        assert res_iv[k] == v
+    scn2 = _multi()
+    _gid3, _ir3, iid3, _sd3, _ev3 = _enrolled(
+        scn2, tmp_path / "b", nonce="pm-e0002")
+    gid4, _ir4, _ = _install(scn2, tmp_path / "b" / "g4")
+    res_sp, _p2 = _supersede(
+        scn2, gid4, tmp_path / "b", iid3, nonce="pm-dc2",
+        install_root=tmp_path / "b" / "g4" / "gens")
+    assert res_sp["state"] == "superseded"
+    for k, v in EXPECTED_DECLS.items():
+        assert res_sp[k] == v
+    for f in _events(tmp_path / "enr") + _events(tmp_path / "b" /
+                                                 "enr"):
+        obj = json.loads(f.read_text())
+        for k, v in EXPECTED_DECLS.items():
+            assert obj["declarations"][k] == v
