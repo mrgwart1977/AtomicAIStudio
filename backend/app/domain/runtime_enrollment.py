@@ -54,6 +54,7 @@ import math
 import os
 import re
 import secrets
+import stat
 import threading
 import time
 from pathlib import Path
@@ -567,6 +568,64 @@ def _ancestor_reparse(path: Path) -> bool:
     return False
 
 
+_REPARSE_ATTR = 0x400                   # FILE_ATTRIBUTE_REPARSE_POINT
+
+
+def _reparse_stat(st) -> bool:
+    """True when a non-following stat result describes a reparse
+    object — symlink, junction or any other reparse tag."""
+    if stat.S_ISLNK(st.st_mode):
+        return True
+    return bool(getattr(st, "st_file_attributes", 0) & _REPARSE_ATTR)
+
+
+def _inspect_fs_object(path: Path) -> str:
+    """Non-following filesystem object classification — the object at
+    ``path`` itself is inspected, never resolved. Returns 'absent',
+    'dir', 'file', 'reparse' (live target), 'reparse_dangling',
+    'other' or 'inaccessible'. 'absent' is returned only when the
+    object genuinely does not exist; an access error is never
+    converted into absence."""
+    try:
+        st = path.lstat()
+    except FileNotFoundError:
+        return "absent"
+    except OSError:
+        return "inaccessible"
+    if _reparse_stat(st):
+        try:
+            return "reparse" if path.exists() else "reparse_dangling"
+        except OSError:
+            return "inaccessible"
+    if stat.S_ISDIR(st.st_mode):
+        return "dir"
+    if stat.S_ISREG(st.st_mode):
+        return "file"
+    return "other"
+
+
+def _observe_namespace(er: Path):
+    """Observational namespace classification — non-initializing and
+    non-following. Returns (ns|None, cause|None): a namespace Path
+    with cause None when safe to fold; cause 'absent' for a genuine
+    point-in-time empty observation; otherwise the conservative
+    uncertainty cause. The supplied root and its ancestors are
+    assessed before traversal — an unsafe ancestor or an
+    unclassifiable namespace is never silently reported as an
+    ordinary absent ledger."""
+    if _ancestor_reparse(er):
+        return None, "namespace_unsafe"
+    ns = er / _NAMESPACE
+    cls = _inspect_fs_object(ns)
+    if cls == "dir":
+        return ns, None
+    if cls == "absent":
+        return None, "absent"
+    if cls == "inaccessible":
+        return None, "namespace_unreadable"
+    return None, "namespace_unsafe"
+
+
 def _lock_file_path(root: Path) -> Path:
     return root / _NAMESPACE / _LOCK_FILE
 
@@ -574,17 +633,47 @@ def _lock_file_path(root: Path) -> Path:
 def _root_lock_acquire(root: Path, op: dict, create: bool = True):
     """Cross-process OS byte-range lock. Returns handle or None.
     With create=False the existing lock file is required; no namespace
-    directory or lock file is ever created (observational callers)."""
+    directory or lock file is ever created (observational callers).
+    Non-following inspection precedes the open so a live-target or
+    dangling reparse, directory substitution or unclassifiable object
+    is refused — never followed or created through. After the open the
+    handle is re-associated with the inspected path identity via
+    device/inode comparison; a mismatch refuses and closes."""
     lf = _lock_file_path(root)
+    if create:
+        try:
+            lf.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            return _failed(op, "enrollment_lock_unavailable"), None
+    cls = _inspect_fs_object(lf)
+    if cls == "absent":
+        if not create:
+            return _refusal(op, "enrollment_lock_absent"), None
+    elif cls != "file":
+        return _refusal(op, "enrollment_lock_unsafe"), None
     try:
         if create:
-            lf.parent.mkdir(parents=True, exist_ok=True)
             fh = open(lf, "a+b")  # noqa: SIM115 — held open as the lock handle
         else:
             fh = open(lf, "r+b")  # noqa: SIM115 — existing lock only
     except FileNotFoundError:
         return _refusal(op, "enrollment_lock_absent"), None
     except OSError:
+        return _failed(op, "enrollment_lock_unavailable"), None
+    try:
+        # opened-handle identity association — the handle must be a
+        # regular file and must equal the identity now at the intended
+        # path; this refuses check-to-open swaps and redirect-through
+        # objects without claiming protection against arbitrary
+        # external mutation after acquisition.
+        fst = os.fstat(fh.fileno())
+        post = lf.lstat()
+        if not stat.S_ISREG(fst.st_mode) or _reparse_stat(post) or \
+                (fst.st_dev, fst.st_ino) != (post.st_dev, post.st_ino):
+            fh.close()
+            return _refusal(op, "enrollment_lock_unsafe"), None
+    except OSError:
+        fh.close()
         return _failed(op, "enrollment_lock_unavailable"), None
     try:
         if os.name == "nt":
@@ -1339,15 +1428,11 @@ def verify_enrollment(enroll_root, instance_id=None, *,
         # missing namespace is a non-mutating point-in-time observation;
         # an existing namespace requires its existing lock file for a
         # consistent snapshot — a missing or unusable lock is uncertain,
-        # never repaired or created.
-        ns = er / _NAMESPACE
-        try:
-            ns_exists = ns.exists()
-            ns_usable = ns.is_dir() and not _reparse(ns)
-        except OSError:
-            return _op_env(op, S_UNCERTAIN,
-                           uncertain_cause="namespace_unreadable")
-        if not ns_exists:
+        # never repaired or created. Classification is non-following:
+        # an unsafe ancestor, reparse artifact or unclassifiable
+        # namespace is uncertainty, never an ordinary empty ledger.
+        _ns, obs = _observe_namespace(er)
+        if obs == "absent":
             if instance_id:
                 return _op_env(op, S_INVALID,
                                synthetic_enrollment=SYNTH_NOT,
@@ -1356,9 +1441,8 @@ def verify_enrollment(enroll_root, instance_id=None, *,
             return _op_env(op, S_VALID, synthetic_enrollment=SYNTH_NOT,
                            observation="ledger_empty_or_unspecified",
                            ledger_events=0)
-        if not ns_usable:
-            return _op_env(op, S_UNCERTAIN,
-                           uncertain_cause="namespace_unsafe")
+        if obs is not None:
+            return _op_env(op, S_UNCERTAIN, uncertain_cause=obs)
         if not _OP_MUTEX.acquire(blocking=False):
             return _op_env(op, S_UNCERTAIN,
                            uncertain_cause="ledger_busy")
@@ -1441,24 +1525,18 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
             return _refusal(op, "enrollment_root_invalid")
         # Non-initializing observation — same contract as
         # verify_enrollment: missing namespace reports ledger_empty
-        # without creating anything.
-        ns = er / _NAMESPACE
-        try:
-            ns_exists = ns.exists()
-            ns_usable = ns.is_dir() and not _reparse(ns)
-        except OSError:
-            return _op_env(op, S_UNCERTAIN,
-                           uncertain_cause="namespace_unreadable")
-        if not ns_exists:
+        # without creating anything. Classification is non-following
+        # and ancestor-safe, identical to verify_enrollment.
+        _ns, obs = _observe_namespace(er)
+        if obs == "absent":
             return _op_env(op, S_RECONCILED,
                            classifications=["ledger_empty"],
                            ledger_events=0,
                            destructive_actions=0,
                            automatic_adoption=False,
                            fold_error=None)
-        if not ns_usable:
-            return _op_env(op, S_UNCERTAIN,
-                           uncertain_cause="namespace_unsafe")
+        if obs is not None:
+            return _op_env(op, S_UNCERTAIN, uncertain_cause=obs)
         if not _OP_MUTEX.acquire(blocking=False):
             return _op_env(op, S_UNCERTAIN,
                            uncertain_cause="ledger_busy")

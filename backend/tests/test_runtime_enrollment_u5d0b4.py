@@ -2061,3 +2061,273 @@ def test_g17_revalidation_identity_mismatch_refused(monkeypatch,
     assert res["state"] == "refused"
     assert "generation_identity_invalid" in res["refusals"]
     assert _events(tmp_path / "enr") == []
+
+
+# ===================================================== J2 — observational filesystem safety
+
+
+def _junction(link: Path, target: Path):
+    """Create a genuine Windows directory junction — real filesystem
+    execution, no privilege required. ``target`` need not exist."""
+    r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link),
+                        str(target)], check=False,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, (r.stdout, r.stderr)
+
+
+def test_x19_namespace_live_junction_uncertain(tmp_path):
+    """A live-target junction at the namespace path is unsafe — the
+    resolved target is never silently folded as the ledger."""
+    er = tmp_path / "enr"
+    er.mkdir()
+    foreign = tmp_path / "foreign"
+    (foreign / "events").mkdir(parents=True)
+    _junction(er / "runtime-enroll", foreign)
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "namespace_unsafe"
+    assert _snap(tmp_path) == before
+
+
+def test_x20_namespace_dangling_junction_uncertain(tmp_path):
+    """A dangling junction at the namespace path is an unclassifiable
+    artifact — uncertain, never an ordinary empty ledger."""
+    er = tmp_path / "enr"
+    er.mkdir()
+    _junction(er / "runtime-enroll", tmp_path / "no-such-target")
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "namespace_unsafe"
+    assert _snap(tmp_path) == before
+
+
+def test_x21_ancestor_junction_refused(tmp_path):
+    """Observational ancestor parity: an enrolled ledger reached
+    through a junctioned root alias is uncertain — the resolved
+    target is not silently treated as the authorized root."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    _enroll(scn, gid, tmp_path)
+    ren.release_root(tmp_path / "enr")
+    real = tmp_path / "enr"
+    alias = tmp_path / "enr-alias"
+    _junction(alias, real)
+    assert (alias / "runtime-enroll" / ".enroll.lock").exists()
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(alias)
+    r = ren.reconcile_enrollments(alias)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "namespace_unsafe"
+    assert _snap(tmp_path) == before
+    # the genuine root remains observable through its real path
+    v2 = ren.verify_enrollment(real)
+    assert v2["state"] == "valid" and v2["ledger_events"] == 1
+
+
+def test_x22_missing_namespace_beneath_unsafe_ancestor(tmp_path):
+    """A missing namespace beneath an unsafe ancestor is not an
+    ordinary absent-ledger observation."""
+    carrier = tmp_path / "carrier"
+    carrier.mkdir()
+    alias_root = tmp_path / "alias-root"
+    _junction(alias_root, carrier)
+    missing = alias_root / "enr"             # does not exist anywhere
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(missing)
+    r = ren.reconcile_enrollments(missing)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "namespace_unsafe"
+    assert _snap(tmp_path) == before
+    assert not (carrier / "enr").exists()
+
+
+def test_x23_unclassifiable_namespace_simulated(monkeypatch, tmp_path):
+    """Simulated unclassifiable namespace classifications: 'other'
+    and 'inaccessible' never report an ordinary empty ledger."""
+    er = tmp_path / "enr"
+    er.mkdir()
+    monkeypatch.setattr(ren, "_inspect_fs_object", lambda p: "other")
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unsafe"
+    assert r["state"] == "uncertain"
+    monkeypatch.setattr(ren, "_inspect_fs_object",
+                        lambda p: "inaccessible")
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "namespace_unreadable"
+
+
+def test_x24_ordinary_lock_remains_usable(tmp_path):
+    """Regression check: an ordinary existing lock file keeps both
+    observational APIs consistent over a real enrolled ledger."""
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    _enroll(scn, gid, tmp_path)
+    er = tmp_path / "enr"
+    ren.release_root(er)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "valid" and v["ledger_events"] == 1
+    assert r["state"] == "reconciled"
+    assert "ledger_consistent" in r["classifications"]
+
+
+def test_x25_lock_dir_substitution_refused(tmp_path):
+    """A directory substituted at the lock path is an unsafe lock
+    object for observation and enrollment — never opened."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    (ns / ".enroll.lock").mkdir()
+    before = _snap(tmp_path)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert _snap(tmp_path) == before            # observation created nothing
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "enrollment_lock_unsafe" in res["refusals"]
+    assert (ns / ".enroll.lock").is_dir()       # untouched
+    assert not (ns / "events").exists()         # nothing published
+
+
+def test_x26_lock_dangling_junction_refused(tmp_path):
+    """A dangling junction at the lock path refuses; enrollment never
+    creates a target through the redirect."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    target = tmp_path / "no-such-lock-target"
+    _junction(ns / ".enroll.lock", target)
+    before = _snap(er)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "enrollment_lock_unsafe"
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "enrollment_lock_unsafe" in res["refusals"]
+    assert not target.exists()               # never created through
+    assert _snap(er) == before               # observation+refusal clean
+    assert (ns / ".enroll.lock").is_junction()
+
+
+def test_x27_lock_live_junction_refused(tmp_path):
+    """A live-target junction at the lock path refuses for both
+    observation and enrollment; the target file is untouched."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    foreign = tmp_path / "foreign-lock-dir"
+    foreign.mkdir()
+    (foreign / "inner").write_text("x")
+    _junction(ns / ".enroll.lock", foreign)
+    before = _snap(er)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert r["state"] == "uncertain"
+    scn = _single()
+    gid, _, _ = _install(scn, tmp_path)
+    res = _enroll(scn, gid, tmp_path)
+    assert res["state"] == "refused"
+    assert "enrollment_lock_unsafe" in res["refusals"]
+    assert _snap(er) == before               # nothing mutated under er
+    assert (foreign / "inner").read_text() == "x"   # target untouched
+
+
+def test_x28_lock_symlink_refused(tmp_path):
+    """Live-target and dangling lock-file symlinks refuse where the
+    host supports symlink creation; skipped elsewhere."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    real_lf = tmp_path / "real-lock"
+    real_lf.write_bytes(b"")
+    try:
+        os.symlink(real_lf, ns / ".enroll.lock")
+    except OSError:
+        pytest.skip("symlink privilege unavailable")
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    (ns / ".enroll.lock").unlink()
+    try:
+        os.symlink(tmp_path / "no-target", ns / ".enroll.lock")
+    except OSError:
+        pytest.skip("symlink privilege unavailable")
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert r["state"] == "uncertain"
+
+
+def test_x29_lock_handle_identity_mismatch_refused(monkeypatch,
+                                                 tmp_path):
+    """Simulated check-to-open swap: if the opened handle's device/
+    inode identity differs from the inspected path, acquisition
+    refuses and closes the handle."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    (ns / ".enroll.lock").write_bytes(b"")
+    real_fstat = os.fstat
+
+    def swapped(fd):
+        s = real_fstat(fd)
+        return os.stat_result((s.st_mode, s.st_ino + 1) +
+                              tuple(s)[2:])
+
+    monkeypatch.setattr(os, "fstat", swapped)
+    v = ren.verify_enrollment(er)
+    r = ren.reconcile_enrollments(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    assert r["state"] == "uncertain"
+    assert r["uncertain_cause"] == "enrollment_lock_unsafe"
+
+
+def test_x30_lock_unsafe_then_recovery(tmp_path):
+    """Failure cleanup: an unsafe-lock refusal closes its handle and
+    releases nothing it does not own; a subsequently ordinary lock
+    observes normally."""
+    er = tmp_path / "enr"
+    ns = er / "runtime-enroll"
+    ns.mkdir(parents=True)
+    _junction(ns / ".enroll.lock", tmp_path / "no-target")
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "uncertain"
+    assert v["uncertain_cause"] == "enrollment_lock_unsafe"
+    rel = ren.release_root(er)
+    assert rel["state"] == "released"
+    (ns / ".enroll.lock").unlink()
+    (ns / ".enroll.lock").write_bytes(b"")
+    v = ren.verify_enrollment(er)
+    assert v["state"] == "valid" and v["ledger_events"] == 0
+    r = ren.reconcile_enrollments(er)
+    assert r["state"] == "reconciled"
