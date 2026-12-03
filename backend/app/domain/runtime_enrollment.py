@@ -47,6 +47,7 @@ opaque supporting evidence and is never recomputed here.
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import json
@@ -76,14 +77,25 @@ S_UNCERTAIN = "uncertain"
 S_VALID = "valid"
 S_INVALID = "invalid"
 S_RECONCILED = "reconciled"
-# Event types — B4-i implements enroll only
+# Event types — B4-ii adds the lifecycle vocabulary
 EV_ENROLL = "enroll"
-_SUPPORTED_EVENTS = frozenset({EV_ENROLL})
+EV_REVOKE = "revoke"
+EV_INVALIDATE = "invalidate"
+EV_SUPERSEDE = "supersede"
+_SUPPORTED_EVENTS = frozenset(
+    {EV_ENROLL, EV_REVOKE, EV_INVALIDATE, EV_SUPERSEDE})
+_LIFECYCLE_EVENTS = frozenset({EV_REVOKE, EV_INVALIDATE, EV_SUPERSEDE})
 # Historical committed dispositions
 D_ENROLLED = "enrolled"
 D_SUPERSEDED = "superseded"
 D_REVOKED = "revoked"
 D_INVALIDATED = "invalidated"
+# Lifecycle mutation outcomes (distinct from observational S_* states)
+S_REVOKED = D_REVOKED
+S_INVALIDATED = D_INVALIDATED
+S_SUPERSEDED = D_SUPERSEDED
+_OK_STATES = frozenset({S_ENROLLED, S_VALID, S_RECONCILED,
+                        S_REVOKED, S_INVALIDATED, S_SUPERSEDED})
 # Segregated synthetic vocabulary (never folded into the preserved
 # trusted_enrollment declaration)
 SYNTH_NOT = "not_enrolled"
@@ -99,9 +111,26 @@ POL_PREFIX = "enr-pol:"
 PMT_PREFIX = "enr-pmt:"
 AUTH_PREFIX = "enr-auth:"
 OP_PREFIX = "op-"
-# Permit operations supported in B4-i
+# Permit operations — B4-ii adds the lifecycle vocabulary; a permit's
+# operation binds exactly one mutation class
 OP_ENROLL = "enroll"
-_SUPPORTED_OPS = frozenset({OP_ENROLL})
+OP_REVOKE = "revoke"
+OP_INVALIDATE = "invalidate"
+OP_SUPERSEDE = "supersede"
+_SUPPORTED_OPS = frozenset({OP_ENROLL, OP_REVOKE, OP_INVALIDATE,
+                            OP_SUPERSEDE})
+_TERMINAL_OPS = frozenset({OP_REVOKE, OP_INVALIDATE})
+# Caller-supplied reason metadata — descriptive only; the permit binds
+# the authorized scope, never the reason text
+_REASON_CODES = frozenset({"withdrawal", "supersession",
+                           "evidence_loss", "policy_change", "other"})
+_MAX_REASON_LEN = 256
+# Terminal-withdrawal capacity reservation (B4II-DEC06): every
+# effective instance reserves one hard-ceiling-sized event slot and
+# byte budget so a future authorized terminal withdrawal is not
+# crowded out by new effective-instance creation. Logical ledger
+# capacity only — not filesystem space.
+_RESERVE_EVENT_BYTES = 64 * 1024
 
 _NON_EXECUTABLE = {
     "production_trust": False,
@@ -157,6 +186,21 @@ _EVENT_FIELDS = frozenset({"contract", "seq", "event_id", "event_type",
                            "policy", "policy_digest", "authority_id",
                            "basis", "provenance", "operation",
                            "declarations"})
+# Per-type exact nested schemas (B4II-DEC02 / S5)
+_BASIS_ENROLL_FIELDS = frozenset(
+    {"descriptor_digest", "publication_record_digest",
+     "generation_id", "runtime_key", "flavor", "member_count",
+     "revalidated_at"})
+_PROV_ENROLL_FIELDS = frozenset(
+    {"acquisition_digest", "acquisition_authority",
+     "association_class"})
+_BASIS_LIFECYCLE_FIELDS = frozenset({"reason_code", "reason"})
+_PROV_LIFECYCLE_FIELDS = frozenset({"terminated_event_id"})
+_BASIS_SUPERSEDE_FIELDS = _BASIS_ENROLL_FIELDS | frozenset(
+    {"reason_code", "reason", "superseding_instance_id",
+     "superseding_subject_digest", "terminated_instance_id"})
+_PROV_SUPERSEDE_FIELDS = _PROV_ENROLL_FIELDS | frozenset(
+    {"terminated_event_id"})
 
 # Test seams — inert unless a test installs a callable
 _TEST_SEAM = None
@@ -332,6 +376,68 @@ def _read_bounded_json(path: Path, max_bytes: int):
     return obj, None
 
 
+def _is_reason_text(v) -> bool:
+    """Bounded descriptive reason text — printable scalar, never
+    canonical evidence of authorization (the permit alone binds the
+    authorized scope)."""
+    return type(v) is str and len(v) <= _MAX_REASON_LEN and \
+        all(0x20 <= ord(c) != 0x7F for c in v)
+
+
+def _valid_reason_call(reason_code, reason):
+    if reason_code not in _REASON_CODES:
+        return "reason_code_invalid"
+    if reason is not None and not _is_reason_text(reason):
+        return "reason_invalid"
+    return None
+
+
+def _event_reason_schema(basis):
+    if basis.get("reason_code") not in _REASON_CODES or \
+            (basis.get("reason") is not None and
+             not _is_reason_text(basis["reason"])):
+        return "event_reason_invalid"
+    return None
+
+
+def _event_nested_schema(ev, et):
+    """Exact per-type basis/provenance field sets — lifecycle data
+    placement is fixed; nothing may float between basis, provenance
+    and other fields."""
+    if et == EV_ENROLL:
+        if frozenset(ev["basis"]) != _BASIS_ENROLL_FIELDS or \
+                frozenset(ev["provenance"]) != _PROV_ENROLL_FIELDS:
+            return "event_schema_invalid"
+        return None
+    if et in _TERMINAL_OPS:
+        if frozenset(ev["basis"]) != _BASIS_LIFECYCLE_FIELDS or \
+                frozenset(ev["provenance"]) != _PROV_LIFECYCLE_FIELDS:
+            return "event_schema_invalid"
+        if _event_reason_schema(ev["basis"]) is not None:
+            return "event_reason_invalid"
+        if not _prefixed(ev["provenance"]["terminated_event_id"],
+                         EV_PREFIX):
+            return "event_terminated_invalid"
+        return None
+    if et == EV_SUPERSEDE:
+        if frozenset(ev["basis"]) != _BASIS_SUPERSEDE_FIELDS or \
+                frozenset(ev["provenance"]) != _PROV_SUPERSEDE_FIELDS:
+            return "event_schema_invalid"
+        if _event_reason_schema(ev["basis"]) is not None:
+            return "event_reason_invalid"
+        b, p = ev["basis"], ev["provenance"]
+        if not _prefixed(b["superseding_instance_id"], INST_PREFIX) or \
+                not _prefixed(b["superseding_subject_digest"],
+                              SUBJ_PREFIX) or \
+                b["terminated_instance_id"] != ev["instance_id"] or \
+                b["superseding_subject_digest"] != \
+                ev["subject_digest"] or \
+                not _prefixed(p["terminated_event_id"], EV_PREFIX):
+            return "event_lifecycle_binding_invalid"
+        return None
+    return "event_type_unknown"
+
+
 def _refusals(refusals: list, *codes) -> list:
     for c in codes:
         if len(refusals) < _MAX_REFUSALS:
@@ -347,7 +453,7 @@ def _env(result: dict) -> dict:
 
 
 def _op_env(op: dict, state: str, **extra) -> dict:
-    out = {"ok": state in (S_ENROLLED, S_VALID, S_RECONCILED),
+    out = {"ok": state in _OK_STATES,
            "state": state,
            "refusals": op.get("refusals", []),
            "operation": {k: op.get(k) for k in sorted(op)
@@ -482,7 +588,8 @@ class SyntheticEnrollmentAuthority:
     issuance and no in-process security boundary is claimed."""
 
     def __init__(self, authority_id, permits,
-                 revoked_references=None, revoked_permits=None):
+                 revoked_references=None, revoked_permits=None,
+                 revoked_authorities=None):
         if not _prefixed(authority_id, AUTH_PREFIX):
             raise ValueError("authority_id_invalid")
         self._authority_id = authority_id
@@ -510,8 +617,16 @@ class SyntheticEnrollmentAuthority:
             rp.add(d)
             if len(rp) > _MAX_REVOKED:
                 raise ValueError("revoked_over_bound")
+        ra = set()
+        for d in revoked_authorities or ():
+            if not _prefixed(d, AUTH_PREFIX):
+                raise ValueError("revoked_authority_invalid")
+            ra.add(d)
+            if len(ra) > _MAX_REVOKED:
+                raise ValueError("revoked_over_bound")
         self._revoked_references = frozenset(rf)
         self._revoked_permits = frozenset(rp)
+        self._revoked_authorities = frozenset(ra)
         self._snapshot_at = int(time.time())
 
     @property
@@ -533,6 +648,9 @@ class SyntheticEnrollmentAuthority:
 
     def is_revoked_permit(self, digest) -> bool:
         return digest in self._revoked_permits
+
+    def is_revoked_authority(self, digest) -> bool:
+        return digest in self._revoked_authorities
 
 
 # ------------------------------------------------------------ locking
@@ -753,6 +871,103 @@ def _subject_lock(subject_d: str):
 # ------------------------------------------------------------- ledger
 
 
+@contextlib.contextmanager
+def _mutation_gate(er, subj_d, op):
+    """Decisive mutation serialization: global op mutex, then the
+    single subject lock for the operation's permit subject, then the
+    cross-process root lock and the active-lease mark. Only ONE
+    subject lock is ever held — decisive ordering is owned by the
+    global mutex, so no multi-subject lock ordering exists. Yields
+    (early_envelope|None, lock_handle|None)."""
+    if not _OP_MUTEX.acquire(blocking=False):
+        yield _refusal(op, "enrollment_locked"), None
+        return
+    subj_lk = _subject_lock(subj_d)
+    acquired = False
+    try:
+        if not subj_lk.acquire(blocking=False):
+            yield _refusal(op, "enrollment_locked"), None
+            return
+        acquired = True
+        with _LOCKS_GUARD:
+            if er in _ACTIVE:
+                yield _refusal(op, "active_operation"), None
+                return
+        lres, fh = _root_lock_acquire(er, op)
+        if lres is not None:
+            yield lres, None
+            return
+        try:
+            with _LOCKS_GUARD:
+                _ACTIVE.add(er)
+            try:
+                yield None, fh
+            finally:
+                with _LOCKS_GUARD:
+                    _ACTIVE.discard(er)
+        finally:
+            _root_lock_release(er, fh)
+    finally:
+        if acquired:
+            subj_lk.release()
+        _OP_MUTEX.release()
+
+
+def _publish_commit(ed, ev, serialized, op):
+    """S6/F1 publication discipline: cancellation before the
+    authoritative link may abort the mutation; once the link exists,
+    bounded identity/content confirmation completes independently of
+    any later cancellation — cancellation alone never establishes
+    failure or uncertainty on a published event. Only a genuine
+    confirmation failure reports unconfirmed."""
+    return _commit_event(ed, ev, serialized, op["nonce"], op)
+
+
+def _subject_effective(state, sd) -> int:
+    return sum(1 for iid in state["effective"].values()
+               if state["instances"][iid]["subject_digest"] == sd)
+
+
+def _capacity_check(state, serialized, new_eff, charged_sds,
+                    growth=None):
+    """Projected post-publication accounting (S7/S8/F4/F5). Terminal
+    withdrawals (new_eff < 0) are exempt from the reservation
+    invariant — they consume their own reservation and only the hard
+    ceilings apply. Effective-creating legs must leave the
+    per-effective-instance terminal-withdrawal reservation intact.
+    ``growth`` is (subject_digest, net_new_effective) — the subject
+    whose effective count grows; a same-subject supersession nets
+    zero (the old obligation transfers to the new instance)."""
+    if len(serialized) > _MAX_EVENT_BYTES:
+        return "event_over_bound"
+    n_events = len(state["events"]) + 1
+    n_bytes = state["bytes_used"] + len(serialized)
+    if n_events > _MAX_EVENTS or n_bytes > _MAX_REPLAY_BYTES:
+        return "ledger_capacity_exceeded"
+    # J4-a: the physical directory bound applies to EVERY publication
+    # attempt — a commit coexists its temporary and authoritative
+    # entries (+2 worst case, retained temporary on genuine failure)
+    if state["entries_scanned"] + 2 > _MAX_DIR_ENTRIES:
+        return "ledger_capacity_exceeded"
+    counts = state["subject_counts"]
+    for sd in charged_sds:
+        if counts.get(sd, 0) + 1 > _MAX_SUBJECT_EVENTS:
+            return "ledger_subject_capacity_exceeded"
+    if new_eff > 0 or growth is not None:
+        eff = len(state["effective"]) + new_eff
+        if n_events + eff > _MAX_EVENTS or \
+                n_bytes + eff * _RESERVE_EVENT_BYTES > \
+                _MAX_REPLAY_BYTES or \
+                state["entries_scanned"] + 2 + eff > _MAX_DIR_ENTRIES:
+            return "ledger_reserved_capacity"
+        if growth is not None and \
+                counts.get(growth[0], 0) + 1 + \
+                _subject_effective(state, growth[0]) + \
+                growth[1] > _MAX_SUBJECT_EVENTS:
+            return "ledger_subject_reserved_capacity"
+    return None
+
+
 def _events_dir(root: Path) -> Path:
     return root / _NAMESPACE / _EVENTS_DIR
 
@@ -763,9 +978,9 @@ def _fold(root: Path, cancel_check=None):
     events (seq-sorted), instances, permits_used, effective,
     subjects, seq_max, bytes_used, foreign, orphans, malformed."""
     st = {"events": [], "instances": {}, "permits_used": {},
-          "effective": {}, "subjects": {}, "seq_max": 0,
-          "bytes_used": 0, "foreign": [], "orphans": [],
-          "malformed": []}
+          "effective": {}, "subjects": {}, "subject_counts": {},
+          "seq_max": 0, "bytes_used": 0, "entries_scanned": 0,
+          "foreign": [], "orphans": [], "malformed": []}
     ed = _events_dir(root)
     if not ed.is_dir():
         if ed.exists() or _reparse(ed):
@@ -794,6 +1009,8 @@ def _fold(root: Path, cancel_check=None):
                 st["foreign"].append(name)
     except OSError:
         return None, "events_dir_unreadable", st
+    st["entries_scanned"] = (len(cands) + len(st["foreign"]) +
+                             len(st["orphans"]) + len(st["malformed"]))
     st["foreign"].sort()
     st["orphans"].sort()
     st["malformed"].sort()
@@ -831,7 +1048,10 @@ def _fold(root: Path, cancel_check=None):
         if pd != obj["permit_digest"] or \
                 frozenset(obj["permit"]) != _PERMIT_FIELDS:
             return None, "event_permit_invalid", st
-        if obj["instance_id"] != instance_digest(
+        et = obj["event_type"]
+        if not _prefixed(obj["instance_id"], INST_PREFIX):
+            return None, "event_instance_invalid", st
+        if et == EV_ENROLL and obj["instance_id"] != instance_digest(
                 obj["subject_digest"], obj["permit_digest"]):
             return None, "event_instance_invalid", st
         if event_digest(obj) != obj["event_id"]:
@@ -863,6 +1083,14 @@ def _fold(root: Path, cancel_check=None):
             return None, "event_permit_subject_mismatch", st
         if obj["permit"]["authority_id"] != obj["authority_id"]:
             return None, "event_permit_authority_mismatch", st
+        if obj["permit"]["operation"] != et:
+            return None, "event_permit_operation_mismatch", st
+        if et in _LIFECYCLE_EVENTS and \
+                obj["permit"]["target_instance"] != obj["instance_id"]:
+            return None, "event_permit_target_mismatch", st
+        nwhy = _event_nested_schema(obj, et)
+        if nwhy is not None:
+            return None, nwhy, st
         evs.append(obj)
         if len(evs) > _MAX_EVENTS:
             return None, "ledger_event_count_exceeded", st
@@ -884,24 +1112,89 @@ def _fold(root: Path, cancel_check=None):
         pred = chain[-1] if chain else None
         if ev["predecessor"] != pred:
             return None, "ledger_predecessor_invalid", st
-        chain.append(ev["event_id"])
         if ev["permit_digest"] in st["permits_used"]:
             return None, "ledger_permit_conflict", st
-        if ev["instance_id"] in st["instances"]:
-            return None, "ledger_instance_conflict", st
+        et = ev["event_type"]
         rd = ev["subject"]["reference_digest"]
-        prev = st["effective"].get(rd)
-        if prev is not None:
-            return None, "ledger_effective_conflict", st
-        st["permits_used"][ev["permit_digest"]] = ev["instance_id"]
-        st["instances"][ev["instance_id"]] = {
-            "subject_digest": sd, "reference_digest": rd,
-            "generation_id": ev["subject"]["generation_id"],
-            "disposition": D_ENROLLED, "event_id": ev["event_id"],
-            "event": ev}
-        st["effective"][rd] = ev["instance_id"]
+        if et == EV_ENROLL:
+            if ev["instance_id"] in st["instances"]:
+                return None, "ledger_instance_conflict", st
+            if st["effective"].get(rd) is not None:
+                return None, "ledger_effective_conflict", st
+            st["instances"][ev["instance_id"]] = {
+                "subject_digest": sd, "reference_digest": rd,
+                "generation_id": ev["subject"]["generation_id"],
+                "disposition": D_ENROLLED, "event_id": ev["event_id"],
+                "event": ev}
+            st["effective"][rd] = ev["instance_id"]
+        elif et in (EV_REVOKE, EV_INVALIDATE):
+            tgt = st["instances"].get(ev["instance_id"])
+            if tgt is None:
+                return None, "ledger_lifecycle_target_absent", st
+            if tgt["disposition"] != D_ENROLLED:
+                return None, "ledger_lifecycle_terminal", st
+            if tgt["subject_digest"] != sd:
+                return None, "ledger_lifecycle_subject_mismatch", st
+            if ev["policy_digest"] != tgt["event"]["policy_digest"]:
+                return None, "ledger_lifecycle_policy_mismatch", st
+            if tgt["event"]["authority_id"] != ev["authority_id"]:
+                return None, "ledger_lifecycle_authority_mismatch", st
+            if ev["provenance"]["terminated_event_id"] != \
+                    tgt["event_id"]:
+                return None, "ledger_lifecycle_terminated_mismatch", st
+            tgt["disposition"] = (D_REVOKED if et == EV_REVOKE
+                                  else D_INVALIDATED)
+            tgt["terminated_by"] = ev["event_id"]
+            st["effective"].pop(rd, None)
+        elif et == EV_SUPERSEDE:
+            old = st["instances"].get(ev["instance_id"])
+            if old is None:
+                return None, "ledger_lifecycle_target_absent", st
+            if old["disposition"] != D_ENROLLED:
+                return None, "ledger_lifecycle_terminal", st
+            if old["event"]["authority_id"] != ev["authority_id"]:
+                return None, "ledger_lifecycle_authority_mismatch", st
+            rd = old["reference_digest"]
+            if ev["subject"]["reference_digest"] != rd:
+                return None, "ledger_lifecycle_reference_mismatch", st
+            new_iid = instance_digest(sd, ev["permit_digest"])
+            if ev["basis"]["superseding_instance_id"] != new_iid or \
+                    new_iid in st["instances"]:
+                return None, "ledger_lifecycle_superseding_invalid", st
+            if ev["provenance"]["terminated_event_id"] != \
+                    old["event_id"]:
+                return None, "ledger_lifecycle_terminated_mismatch", st
+            if st["effective"].get(rd) != ev["instance_id"]:
+                return None, "ledger_effective_conflict", st
+            old["disposition"] = D_SUPERSEDED
+            old["terminated_by"] = ev["event_id"]
+            old["superseded_by"] = new_iid
+            st["effective"][rd] = new_iid
+            st["instances"][new_iid] = {
+                "subject_digest": sd, "reference_digest": rd,
+                "generation_id": ev["subject"]["generation_id"],
+                "disposition": D_ENROLLED, "event_id": ev["event_id"],
+                "event": ev, "via": EV_SUPERSEDE}
+            if old["subject_digest"] != sd:
+                cnt = st["subject_counts"]
+                cnt[old["subject_digest"]] = \
+                    cnt.get(old["subject_digest"], 0) + 1
+                if cnt[old["subject_digest"]] > _MAX_SUBJECT_EVENTS:
+                    return None, "ledger_subject_bound_exceeded", st
+        st["permits_used"][ev["permit_digest"]] = ev
+        chain.append(ev["event_id"])
+        st["subject_counts"][sd] = len(chain)
         st["events"].append(ev)
     st["seq_max"] = len(evs)
+    eff_n = len(st["effective"])
+    st["reservation"] = {
+        "effective_instances": eff_n,
+        "reserved_events": eff_n,
+        "reserved_bytes": eff_n * _RESERVE_EVENT_BYTES,
+        "count_deficit": max(0, len(evs) + eff_n - _MAX_EVENTS),
+        "bytes_deficit": max(
+            0, st["bytes_used"] + eff_n * _RESERVE_EVENT_BYTES
+            - _MAX_REPLAY_BYTES)}
     return st, None, st
 
 
@@ -962,7 +1255,11 @@ def _commit_event(ed: Path, ev: dict, serialized: bytes, nonce: str,
                     "cause": f"link_{exc.__class__.__name__}"}
         ident = os.fstat(fh.fileno())
         fh.close()
-        _seam("post_link", tmp=str(tmp), final=str(final))
+        # F1: the authoritative link exists — a cancellation observed
+        # at or after this point must not interrupt the bounded
+        # identity/content confirmation below
+        with contextlib.suppress(_Cancelled):
+            _seam("post_link", tmp=str(tmp), final=str(final))
     finally:
         try:
             fh.close()
@@ -1160,38 +1457,15 @@ def enroll(ref, *, authority, permit, policy, install_root, enroll_root,
             return _refusal(op, "enrollment_root_remote")
         if not _fs_supported(er):
             return _refusal(op, "enrollment_filesystem_unsupported")
-        # same-process global op mutex
-        if not _OP_MUTEX.acquire(blocking=False):
-            return _refusal(op, "enrollment_locked")
-        subj_lk = _subject_lock(subj_d)
-        acquired = False
-        try:
-            if not subj_lk.acquire(blocking=False):
-                return _refusal(op, "enrollment_locked")
-            acquired = True
-            with _LOCKS_GUARD:
-                if er in _ACTIVE:
-                    return _refusal(op, "active_operation")
-            lres, fh = _root_lock_acquire(er, op)
-            if lres is not None:
-                return lres
-            try:
-                with _LOCKS_GUARD:
-                    _ACTIVE.add(er)
-                try:
-                    return _enroll_under_lock(
-                        op, ref_owned, subj, subj_d, pmt, pmt_d,
-                        pol, pol_d, authority, er, ir,
-                        generation_id, cancel_check)
-                finally:
-                    with _LOCKS_GUARD:
-                        _ACTIVE.discard(er)
-            finally:
-                _root_lock_release(er, fh)
-        finally:
-            if acquired:
-                subj_lk.release()
-            _OP_MUTEX.release()
+        # decisive serialization — global op mutex, single subject
+        # lock, cross-process root lock, active lease
+        with _mutation_gate(er, subj_d, op) as (early, _fh):
+            if early is not None:
+                return early
+            return _enroll_under_lock(
+                op, ref_owned, subj, subj_d, pmt, pmt_d,
+                pol, pol_d, authority, er, ir,
+                generation_id, cancel_check)
     except _Cancelled:
         return _cancelled(op)
     except Exception as exc:                       # noqa: BLE001
@@ -1208,15 +1482,19 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
     if why is not None:
         return _refusal(op, why)
     # ---- permit consumption / idempotent exact retry
-    existing_inst = state["permits_used"].get(pmt_d)
+    existing_ev = state["permits_used"].get(pmt_d)
     inst_id = instance_digest(subj_d, pmt_d)
-    if existing_inst is not None:
-        if existing_inst == inst_id:
+    if existing_ev is not None:
+        if existing_ev["event_type"] == EV_ENROLL and \
+                existing_ev["instance_id"] == inst_id:
             op["synthetic_enrollment"] = SYNTH_EN
-            ev = state["instances"][inst_id]["event"]
+            ev = existing_ev
+            cur = (state["instances"].get(inst_id) or {}).get(
+                "disposition")
             return _op_env(op, S_ENROLLED, idempotent=True,
                            historical=True,
                            current_validity="not_established",
+                           current_disposition=cur,
                            instance_id=inst_id, event=ev)
         return _refusal(op, "permit_consumed")
     if inst_id in state["instances"]:
@@ -1249,15 +1527,11 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
           "declarations": dict(_NON_EXECUTABLE)}
     ev["event_id"] = event_digest(ev)
     serialized = _canon(ev).encode()
-    # ---- projected capacity prechecks
-    if len(serialized) > _MAX_EVENT_BYTES:
-        return _refusal(op, "event_over_bound")
-    if state["bytes_used"] + len(serialized) > _MAX_REPLAY_BYTES:
-        return _refusal(op, "ledger_capacity_exceeded")
-    if len(state["events"]) + 1 > _MAX_EVENTS:
-        return _refusal(op, "ledger_capacity_exceeded")
-    if len(chain) + 1 > _MAX_SUBJECT_EVENTS:
-        return _refusal(op, "ledger_subject_capacity_exceeded")
+    # ---- projected capacity + withdrawal-reservation prechecks
+    cwhy = _capacity_check(state, serialized, 1, {subj_d},
+                           growth=(subj_d, 1))
+    if cwhy is not None:
+        return _refusal(op, cwhy)
     # ---- final expiry check immediately before publication
     if int(time.time()) >= pmt["not_after"]:
         return _refusal(op, "permit_expired")
@@ -1272,7 +1546,7 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
     _seam("pre_write", path=str(ed))
     _check_cancel(cancel_check)
     _seam("pre_link", path=str(ed))
-    rc = _commit_event(ed, ev, serialized, op["nonce"], op)
+    rc = _publish_commit(ed, ev, serialized, op)
     if rc["state"] == "collision":
         return _refusal(op, "event_collision")
     if rc["state"] != "committed":
@@ -1285,6 +1559,426 @@ def _enroll_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
     op["synthetic_enrollment"] = SYNTH_EN
     return _op_env(op, S_ENROLLED, idempotent=False,
                    instance_id=inst_id, event=ev)
+
+
+# ------------------------------------------------------- lifecycle API
+
+
+def _prepare_er_only(enroll_root, op):
+    """Enrollment-root-only safety for mutations that carry no
+    installation-generation evidence requirement."""
+    er = _canonical_root(enroll_root)
+    if er is None or str(er).startswith("\\\\") or \
+            _ancestor_reparse(er):
+        return _refusal(op, "enrollment_root_unsafe"), None
+    if er.exists() and not er.is_dir():
+        return _refusal(op, "enrollment_root_unsafe"), None
+    if not _platform_supported():
+        return _refusal(op, "enrollment_platform_unsupported"), None
+    if not _local_drive(er):
+        return _refusal(op, "enrollment_root_remote"), None
+    if not _fs_supported(er):
+        return _refusal(op, "enrollment_filesystem_unsupported"), None
+    return None, er
+
+
+def _lifecycle_common(authority, permit, kind, target_instance_id,
+                      reason_code, reason, op):
+    """Shared structural authorization for lifecycle mutations —
+    permit/operation/target/reason binding before any ledger work.
+    Returns (pmt_owned, pmt_d, refusal_envelope|None)."""
+    if authority is None:
+        return None, None, _refusal(op, "authority_context_absent")
+    if type(authority) is not SyntheticEnrollmentAuthority:
+        op["authority"] = "unsupported"
+        return None, None, _refusal(op, "authority_type_invalid")
+    pmt, why = _valid_permit(permit)
+    if why is not None:
+        return None, None, _refusal(op, why)
+    pmt = copy.deepcopy(pmt)
+    pmt_d = permit_digest(pmt)
+    op["permit_digest"] = pmt_d
+    if pmt["authority_id"] != authority.authority_id:
+        return None, None, _refusal(op, "authority_binding_mismatch")
+    if pmt["operation"] != kind:
+        return None, None, _refusal(op, "operation_not_permitted")
+    if not _prefixed(target_instance_id, INST_PREFIX):
+        return None, None, _refusal(op, "target_instance_invalid")
+    if pmt["target_instance"] != target_instance_id:
+        return None, None, _refusal(op, "target_binding_mismatch")
+    bad = _valid_reason_call(reason_code, reason)
+    if bad is not None:
+        return None, None, _refusal(op, bad)
+    if not authority.permits(pmt):
+        return None, None, _refusal(op, "permit_unmatched")
+    return pmt, pmt_d, None
+
+
+def _retry_check(op, state, pmt_d, kind, target_instance_id,
+                 reason_code, reason, new_sd=None):
+    """S1 historical exact-retry recognition — always evaluated
+    before any current-state, expiry or revocation check so a
+    committed outcome is never re-judged by a later terminal state.
+    Returns (matched_ev|None, conflicting|False)."""
+    ev = state["permits_used"].get(pmt_d)
+    if ev is None:
+        return None, False
+    same = ev["event_type"] == kind and \
+        ev["instance_id"] == target_instance_id and \
+        ev["basis"]["reason_code"] == reason_code and \
+        ev["basis"]["reason"] == reason
+    if same and kind == EV_SUPERSEDE:
+        same = ev["subject_digest"] == new_sd
+    return (ev, False) if same else (None, True)
+
+
+def _terminal_under_lock(op, kind, pmt, pmt_d, authority, er,
+                         target_instance_id, reason_code, reason,
+                         cancel_check):
+    """Revocation / invalidation — authorized terminal withdrawal.
+    No surviving generation evidence is required to withdraw."""
+    _seam("pre_fold", root=str(er))
+    state, why, _stats = _fold(er, cancel_check)
+    if why is not None:
+        return _refusal(op, why)
+    ev0, conflict = _retry_check(op, state, pmt_d, kind,
+                                 target_instance_id, reason_code,
+                                 reason)
+    if conflict:
+        return _refusal(op, "permit_consumed")
+    if ev0 is not None:
+        tgt = state["instances"].get(target_instance_id)
+        return _op_env(
+            op, S_REVOKED if kind == EV_REVOKE else S_INVALIDATED,
+            idempotent=True, historical=True,
+            current_disposition=(tgt or {}).get("disposition"),
+            instance_id=target_instance_id, event=ev0)
+    inst = state["instances"].get(target_instance_id)
+    if inst is None:
+        return _refusal(op, "instance_absent")
+    if inst["disposition"] != D_ENROLLED:
+        return _refusal(op, "instance_not_effective")
+    if inst["event"]["authority_id"] != authority.authority_id:
+        return _refusal(op, "authority_mismatch")
+    if pmt["subject_digest"] != inst["subject_digest"]:
+        return _refusal(op, "subject_binding_mismatch")
+    if authority.is_revoked_authority(authority.authority_id):
+        return _refusal(op, "authority_revoked")
+    if authority.is_revoked_permit(pmt_d):
+        return _refusal(op, "permit_revoked")
+    # S3: a revoked reference does NOT block authorized terminal
+    # withdrawal — the withdrawal exception is deliberate and all
+    # other checks above still apply
+    now = int(time.time())
+    if now >= pmt["not_after"]:
+        return _refusal(op, "permit_expired")
+    _seam("post_fold", events=len(state["events"]))
+    _check_cancel(cancel_check)
+    seq = state["seq_max"] + 1
+    sd = inst["subject_digest"]
+    chain = state["subjects"].get(sd, [])
+    ev = {"contract": RENROLL_VERSION, "seq": seq,
+          "event_id": None, "event_type": kind,
+          "predecessor": chain[-1] if chain else None,
+          "subject": inst["event"]["subject"],
+          "subject_digest": sd,
+          "instance_id": target_instance_id, "permit": pmt,
+          "permit_digest": pmt_d,
+          "policy": inst["event"]["policy"],
+          "policy_digest": inst["event"]["policy_digest"],
+          "authority_id": authority.authority_id,
+          "basis": {"reason_code": reason_code, "reason": reason},
+          "provenance": {"terminated_event_id": inst["event_id"]},
+          "operation": op["nonce"],
+          "declarations": dict(_NON_EXECUTABLE)}
+    ev["event_id"] = event_digest(ev)
+    serialized = _canon(ev).encode()
+    cwhy = _capacity_check(state, serialized, -1, {sd})
+    if cwhy is not None:
+        return _refusal(op, cwhy)
+    if int(time.time()) >= pmt["not_after"]:
+        return _refusal(op, "permit_expired")
+    ed = _events_dir(er)
+    if not ed.is_dir() or _reparse(ed):
+        return _refusal(op, "events_dir_unsafe")
+    _seam("pre_write", path=str(ed))
+    _check_cancel(cancel_check)
+    _seam("pre_link", path=str(ed))
+    rc = _publish_commit(ed, ev, serialized, op)
+    if rc["state"] == "collision":
+        return _refusal(op, "event_collision")
+    if rc["state"] != "committed":
+        op["uncertain_cause"] = rc["cause"]
+        op["synthetic_enrollment"] = SYNTH_NOT
+        return _op_env(op, S_UNCERTAIN, uncertain_cause=rc["cause"],
+                       reconciliation_required=True,
+                       instance_id=target_instance_id,
+                       event_id=ev["event_id"])
+    op["synthetic_enrollment"] = (SYNTH_REV if kind == EV_REVOKE
+                                  else SYNTH_INV)
+    return _op_env(op, S_REVOKED if kind == EV_REVOKE
+                   else S_INVALIDATED,
+                   idempotent=False, instance_id=target_instance_id,
+                   event=ev)
+
+
+def revoke_enrollment(enroll_root, *, authority, permit,
+                      target_instance_id, reason_code="withdrawal",
+                      reason=None, cancel_check=None) -> dict:
+    """Explicit authorized terminal withdrawal: one authoritative
+    create-only ``revoke`` event. Never deletes an installation,
+    never rewrites history. Establishes NO actual trusted
+    enrollment, qualification or execution eligibility."""
+    op = {"nonce": OP_PREFIX + secrets.token_hex(8),
+          "authority_class": AUTHORITY_CLASS,
+          "refusals": [], "synthetic_enrollment": SYNTH_NOT}
+    try:
+        pmt, pmt_d, bad = _lifecycle_common(
+            authority, permit, OP_REVOKE, target_instance_id,
+            reason_code, reason, op)
+        if bad is not None:
+            return bad
+        _check_cancel(cancel_check)
+        bad, er = _prepare_er_only(enroll_root, op)
+        if bad is not None:
+            return bad
+        with _mutation_gate(er, pmt["subject_digest"], op) as (e, _f):
+            if e is not None:
+                return e
+            return _terminal_under_lock(
+                op, EV_REVOKE, pmt, pmt_d, authority, er,
+                target_instance_id, reason_code, reason, cancel_check)
+    except _Cancelled:
+        return _cancelled(op)
+    except Exception as exc:                       # noqa: BLE001
+        return _failed(op, type(exc).__name__)
+
+
+def invalidate_enrollment(enroll_root, *, authority, permit,
+                          target_instance_id,
+                          reason_code="evidence_loss", reason=None,
+                          cancel_check=None) -> dict:
+    """Explicitly authorized durable invalidation: one authoritative
+    create-only ``invalidate`` event. Distinct from observational
+    evidence invalidity — observation alone never appends events.
+    Establishes NO actual trusted enrollment, qualification or
+    execution eligibility."""
+    op = {"nonce": OP_PREFIX + secrets.token_hex(8),
+          "authority_class": AUTHORITY_CLASS,
+          "refusals": [], "synthetic_enrollment": SYNTH_NOT}
+    try:
+        pmt, pmt_d, bad = _lifecycle_common(
+            authority, permit, OP_INVALIDATE, target_instance_id,
+            reason_code, reason, op)
+        if bad is not None:
+            return bad
+        _check_cancel(cancel_check)
+        bad, er = _prepare_er_only(enroll_root, op)
+        if bad is not None:
+            return bad
+        with _mutation_gate(er, pmt["subject_digest"], op) as (e, _f):
+            if e is not None:
+                return e
+            return _terminal_under_lock(
+                op, EV_INVALIDATE, pmt, pmt_d, authority, er,
+                target_instance_id, reason_code, reason, cancel_check)
+    except _Cancelled:
+        return _cancelled(op)
+    except Exception as exc:                       # noqa: BLE001
+        return _failed(op, type(exc).__name__)
+
+
+def supersede_enrollment(ref, *, authority, permit, policy,
+                         install_root, enroll_root, generation_id,
+                         selection, target_instance_id,
+                         reason_code="supersession", reason=None,
+                         cancel_check=None) -> dict:
+    """Atomic same-reference, same-authority supersession: ONE
+    authoritative event terminating the old effective instance and
+    establishing the new instance. Establishes NO actual trusted
+    enrollment, qualification or execution eligibility."""
+    op = {"nonce": OP_PREFIX + secrets.token_hex(8),
+          "authority_class": AUTHORITY_CLASS,
+          "refusals": [], "synthetic_enrollment": SYNTH_NOT}
+    try:
+        r = _bounded_structure(ref, _MAX_REF_STRUCT_BYTES)
+        if r != "ok":
+            return _refusal(op, f"reference_{r}")
+        vres = rr.validate_reference(ref)
+        if not vres.get("ok"):
+            for c in vres.get("refusals", [])[:_MAX_REFUSALS]:
+                _refusals(op["refusals"], f"reference_invalid:{c}")
+            return _op_env(op, S_REFUSED)
+        ref_owned = vres["reference"]
+        ref_d = rr.reference_digest(ref_owned)
+        op["reference_digest"] = ref_d
+        pol, why = _valid_policy(policy)
+        if why is not None:
+            return _refusal(op, why)
+        pol = copy.deepcopy(pol)
+        pol_d = policy_digest(pol)
+        op["policy_digest"] = pol_d
+        pmt, pmt_d, bad = _lifecycle_common(
+            authority, permit, OP_SUPERSEDE, target_instance_id,
+            reason_code, reason, op)
+        if bad is not None:
+            return bad
+        if not isinstance(generation_id, str) or \
+                not _GEN_ID_RE.fullmatch(generation_id):
+            return _refusal(op, "generation_id_invalid")
+        if _bounded_structure(selection) != "ok" or \
+                type(selection) is not dict:
+            return _refusal(op, "selection_invalid")
+        sel_owned = copy.deepcopy(selection)
+        sel, omit, swhy = _selection_partition(ref_owned, sel_owned)
+        if swhy is not None:
+            return _refusal(op, swhy)
+        subj = {"contract": RENROLL_VERSION, "reference_digest": ref_d,
+                "generation_id": generation_id, "selected": sel,
+                "omitted": omit, "policy_digest": pol_d}
+        subj_d = subject_digest(subj)
+        op["subject_digest"] = subj_d
+        if pmt["subject_digest"] != subj_d:
+            return _refusal(op, "subject_binding_mismatch")
+        _check_cancel(cancel_check)
+        bad, er, ir = _prepare_roots(enroll_root, install_root, op)
+        if bad is not None:
+            return bad
+        if not _platform_supported():
+            return _refusal(op, "enrollment_platform_unsupported")
+        if not _local_drive(er):
+            return _refusal(op, "enrollment_root_remote")
+        if not _fs_supported(er):
+            return _refusal(op, "enrollment_filesystem_unsupported")
+        with _mutation_gate(er, subj_d, op) as (e, _f):
+            if e is not None:
+                return e
+            return _supersede_under_lock(
+                op, ref_owned, subj, subj_d, pmt, pmt_d,
+                pol, pol_d, authority, er, ir, generation_id,
+                target_instance_id, reason_code, reason, cancel_check)
+    except _Cancelled:
+        return _cancelled(op)
+    except Exception as exc:                       # noqa: BLE001
+        return _failed(op, type(exc).__name__)
+
+
+def _supersede_under_lock(op, ref_owned, subj, subj_d, pmt, pmt_d,
+                          pol, pol_d, authority, er, ir,
+                          generation_id, target_instance_id,
+                          reason_code, reason, cancel_check):
+    """Atomic supersession — validated entirely inside the decisive
+    lock; both logical legs verified before either is published."""
+    _seam("pre_fold", root=str(er))
+    state, why, _stats = _fold(er, cancel_check)
+    if why is not None:
+        return _refusal(op, why)
+    ev0, conflict = _retry_check(op, state, pmt_d, EV_SUPERSEDE,
+                                 target_instance_id, reason_code,
+                                 reason, new_sd=subj_d)
+    if conflict:
+        return _refusal(op, "permit_consumed")
+    if ev0 is not None:
+        old = state["instances"].get(target_instance_id)
+        new_iid0 = ev0["basis"]["superseding_instance_id"]
+        repl = state["instances"].get(new_iid0)
+        return _op_env(
+            op, S_SUPERSEDED, idempotent=True, historical=True,
+            current_disposition=(old or {}).get("disposition"),
+            superseding_disposition=(repl or {}).get("disposition"),
+            instance_id=new_iid0,
+            terminated_instance_id=target_instance_id, event=ev0)
+    old = state["instances"].get(target_instance_id)
+    if old is None:
+        return _refusal(op, "instance_absent")
+    if old["disposition"] != D_ENROLLED:
+        return _refusal(op, "instance_not_effective")
+    if old["event"]["authority_id"] != authority.authority_id:
+        return _refusal(op, "authority_mismatch")
+    rd = old["reference_digest"]
+    if subj["reference_digest"] != rd:
+        return _refusal(op, "cross_reference_supersession")
+    if authority.is_revoked_authority(authority.authority_id):
+        return _refusal(op, "authority_revoked")
+    if authority.is_revoked_permit(pmt_d):
+        return _refusal(op, "permit_revoked")
+    # S3: supersession ESTABLISHES a new effective instance — the
+    # withdrawal exception does not apply to effective creation
+    if authority.is_revoked_reference(rd):
+        return _refusal(op, "reference_revoked")
+    now = int(time.time())
+    if now >= pmt["not_after"]:
+        return _refusal(op, "permit_expired")
+    _seam("post_fold", events=len(state["events"]))
+    _check_cancel(cancel_check)
+    # ---- decisive generation verification for the NEW leg only;
+    # the old generation need not survive for its leg to terminate
+    gres = _verify_generation(ir, ref_owned, subj, generation_id,
+                              op, cancel_check)
+    if gres is not None:
+        return gres
+    basis = op.pop("_basis")
+    prov = op.pop("_prov")
+    new_iid = instance_digest(subj_d, pmt_d)
+    if new_iid in state["instances"]:
+        return _refusal(op, "enrollment_instance_conflict")
+    seq = state["seq_max"] + 1
+    chain = state["subjects"].get(subj_d, [])
+    ev = {"contract": RENROLL_VERSION, "seq": seq,
+          "event_id": None, "event_type": EV_SUPERSEDE,
+          "predecessor": chain[-1] if chain else None,
+          "subject": subj, "subject_digest": subj_d,
+          "instance_id": target_instance_id, "permit": pmt,
+          "permit_digest": pmt_d, "policy": pol,
+          "policy_digest": pol_d,
+          "authority_id": authority.authority_id,
+          "basis": {**basis, "reason_code": reason_code,
+                    "reason": reason,
+                    "superseding_instance_id": new_iid,
+                    "superseding_subject_digest": subj_d,
+                    "terminated_instance_id": target_instance_id},
+          "provenance": {**prov,
+                         "terminated_event_id": old["event_id"]},
+          "operation": op["nonce"],
+          "declarations": dict(_NON_EXECUTABLE)}
+    ev["event_id"] = event_digest(ev)
+    serialized = _canon(ev).encode()
+    # atomic accounting: the event is charged to both affected
+    # subject histories; effective count is net-unchanged globally
+    # but grows by one on the new subject
+    charged = {subj_d}
+    net_new = 0
+    if old["subject_digest"] != subj_d:
+        charged.add(old["subject_digest"])
+        net_new = 1
+    cwhy = _capacity_check(state, serialized, 0, charged,
+                           growth=(subj_d, net_new))
+    if cwhy is not None:
+        return _refusal(op, cwhy)
+    if int(time.time()) >= pmt["not_after"]:
+        return _refusal(op, "permit_expired")
+    ed = _events_dir(er)
+    if not ed.is_dir() or _reparse(ed):
+        return _refusal(op, "events_dir_unsafe")
+    _seam("pre_write", path=str(ed))
+    _check_cancel(cancel_check)
+    _seam("pre_link", path=str(ed))
+    rc = _publish_commit(ed, ev, serialized, op)
+    if rc["state"] == "collision":
+        return _refusal(op, "event_collision")
+    if rc["state"] != "committed":
+        op["uncertain_cause"] = rc["cause"]
+        op["synthetic_enrollment"] = SYNTH_NOT
+        return _op_env(op, S_UNCERTAIN, uncertain_cause=rc["cause"],
+                       reconciliation_required=True,
+                       instance_id=new_iid,
+                       terminated_instance_id=target_instance_id,
+                       event_id=ev["event_id"])
+    op["synthetic_enrollment"] = SYNTH_EN
+    return _op_env(op, S_SUPERSEDED, idempotent=False,
+                   instance_id=new_iid,
+                   terminated_instance_id=target_instance_id,
+                   event=ev)
 
 
 def _selection_partition(ref_owned, selection) -> tuple:
@@ -1485,27 +2179,63 @@ def verify_enrollment(enroll_root, instance_id=None, *,
         if install_root is not None and target is not None:
             subj = target["event"]["subject"]
             basis = target["event"]["basis"]
-            res = rti.revalidate(
-                install_root, basis["runtime_key"], basis["flavor"],
-                subj["generation_id"], cancel_check=cancel_check)
-            validity = ("match"
-                        if isinstance(res, dict)
-                        and res.get("state") == "revalidated"
-                        else f"invalid:{res.get('state')}")
-        rev = ("revocation_status_unknown" if authority is None
-               else ("reference_revoked"
-                     if authority.is_revoked_reference(
-                         target["reference_digest"])
-                     else "reference_not_revoked_in_snapshot"))
+            if "runtime_key" in basis:
+                res = rti.revalidate(
+                    install_root, basis["runtime_key"],
+                    basis["flavor"], subj["generation_id"],
+                    cancel_check=cancel_check)
+                validity = (
+                    "match" if isinstance(res, dict)
+                    and res.get("state") == "revalidated"
+                    else f"invalid:{res.get('state')}")
+        # S4 — authority context is optional and narrowly scoped:
+        # exact-type required; an unusable or absent context reports
+        # unknown eligibility, never silently established
+        if authority is not None and \
+                type(authority) is not SyntheticEnrollmentAuthority:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="authority_context_invalid")
+        auth_obs = {"context": "absent",
+                    "association": "unknown",
+                    "current_eligibility": "not_established",
+                    "reference_revocation": "unknown"}
+        if authority is not None:
+            aid = authority.authority_id
+            assoc = (aid == target["event"]["authority_id"])
+            rev_ref = authority.is_revoked_reference(
+                target["reference_digest"])
+            auth_obs = {
+                "context": "present",
+                "association": ("associated" if assoc
+                                else "unassociated"),
+                "authority_revoked_in_snapshot":
+                    authority.is_revoked_authority(aid),
+                "reference_revoked_in_snapshot": rev_ref,
+                "reference_revocation": ("revoked" if rev_ref
+                                         else "not_revoked"),
+                "current_eligibility": (
+                    "revoked" if authority.is_revoked_authority(aid)
+                    else "eligible_in_snapshot")}
+        links = {}
+        if target.get("terminated_by") is not None:
+            links["terminated_by"] = target["terminated_by"]
+        if target.get("superseded_by") is not None:
+            links["superseded_by"] = target["superseded_by"]
         op["synthetic_enrollment"] = SYNTH_EN
         return _op_env(op, S_VALID,
                        synthetic_enrollment=target["disposition"],
                        instance_id=instance_id,
                        subject_digest=target["subject_digest"],
                        historical_disposition=target["disposition"],
+                       ledger_effective=(
+                           state["effective"].get(
+                               target["reference_digest"])
+                           == instance_id),
                        current_validity=validity,
-                       revocation_observation=rev,
+                       authority_observation=auth_obs,
                        committed_event=target["event"],
+                       lifecycle_links=links or None,
+                       reservation=state["reservation"],
                        ledger_events=len(state["events"]))
     except _Cancelled:
         return _cancelled(op)
@@ -1513,16 +2243,50 @@ def verify_enrollment(enroll_root, instance_id=None, *,
         return _failed(op, type(exc).__name__)
 
 
-def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
+def reconcile_enrollments(enroll_root, *, authority=None,
+                        cancel_check=None) -> dict:
     """Foundational observational reconciliation — bounded scan
     classification only. destructive_actions is always 0; nothing is
-    adopted, repaired or deleted."""
+    adopted, repaired or deleted. ``authority`` is an optional
+    snapshot-scoped context: its observation is aggregate (bounded
+    counts) and never establishes eligibility by absence."""
     op = {"nonce": OP_PREFIX + secrets.token_hex(8),
           "authority_class": AUTHORITY_CLASS, "refusals": []}
     try:
         er = _canonical_root(enroll_root)
         if er is None:
             return _refusal(op, "enrollment_root_invalid")
+        # J3: malformed authority context fails closed — same
+        # exact-type contract as verify_enrollment's observation
+        if authority is not None and \
+                type(authority) is not SyntheticEnrollmentAuthority:
+            return _op_env(op, S_UNCERTAIN,
+                           uncertain_cause="authority_context_invalid")
+
+        def _auth_obs(state):
+            insts = list((state or {}).get("instances", {}).values())
+            if authority is None:
+                return {"context": "absent",
+                        "current_eligibility": "not_established"}
+            aid = authority.authority_id
+            assoc = sum(1 for i in insts
+                        if i["event"]["authority_id"] == aid)
+            refs_rev = sum(
+                1 for rd in {i["reference_digest"] for i in insts}
+                if authority.is_revoked_reference(rd))
+            pmts_rev = sum(
+                1 for pd in (state or {}).get("permits_used", {})
+                if authority.is_revoked_permit(pd))
+            revoked = authority.is_revoked_authority(aid)
+            return {"context": "present",
+                    "associated_instances": assoc,
+                    "unassociated_instances": len(insts) - assoc,
+                    "authority_revoked_in_snapshot": revoked,
+                    "references_revoked_in_snapshot": refs_rev,
+                    "permits_revoked_in_snapshot": pmts_rev,
+                    "current_eligibility": (
+                        "revoked" if revoked
+                        else "eligible_in_snapshot")}
         # Non-initializing observation — same contract as
         # verify_enrollment: missing namespace reports ledger_empty
         # without creating anything. Classification is non-following
@@ -1532,6 +2296,7 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
             return _op_env(op, S_RECONCILED,
                            classifications=["ledger_empty"],
                            ledger_events=0,
+                           authority_observation=_auth_obs(None),
                            destructive_actions=0,
                            automatic_adoption=False,
                            fold_error=None)
@@ -1557,6 +2322,13 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
         finally:
             _OP_MUTEX.release()
         classes = []
+        disp = {"effective": 0, "revoked": 0, "superseded": 0,
+                "invalidated": 0}
+        if _state is not None:
+            for inst in _state["instances"].values():
+                d = inst["disposition"]
+                key = ("effective" if d == D_ENROLLED else d)
+                disp[key] = disp.get(key, 0) + 1
         if not _events_dir(er).exists():
             classes.append("ledger_empty")
         for n in stats.get("foreign", []):
@@ -1572,6 +2344,10 @@ def reconcile_enrollments(enroll_root, *, cancel_check=None) -> dict:
         return _op_env(op, S_RECONCILED,
                        classifications=classes[:64],
                        ledger_events=len(stats.get("events", [])),
+                       dispositions=disp,
+                       authority_observation=_auth_obs(_state),
+                       reservation=(stats.get("reservation")
+                                  if why is None else None),
                        destructive_actions=0,
                        automatic_adoption=False,
                        fold_error=why)
@@ -1590,10 +2366,16 @@ __all__ = [
     "D_REVOKED",
     "D_SUPERSEDED",
     "EV_ENROLL",
+    "EV_INVALIDATE",
     "EV_PREFIX",
+    "EV_REVOKE",
+    "EV_SUPERSEDE",
     "INST_PREFIX",
     "OP_ENROLL",
+    "OP_INVALIDATE",
     "OP_PREFIX",
+    "OP_REVOKE",
+    "OP_SUPERSEDE",
     "PMT_PREFIX",
     "POL_PREFIX",
     "RENROLL_VERSION",
@@ -1607,8 +2389,11 @@ __all__ = [
     "S_ENROLLED",
     "S_FAILED",
     "S_INVALID",
+    "S_INVALIDATED",
     "S_RECONCILED",
     "S_REFUSED",
+    "S_REVOKED",
+    "S_SUPERSEDED",
     "S_UNCERTAIN",
     "S_VALID",
     "SyntheticEnrollmentAuthority",
@@ -1617,11 +2402,14 @@ __all__ = [
     "enroll",
     "event_digest",
     "instance_digest",
+    "invalidate_enrollment",
     "permit_digest",
     "policy_digest",
     "reconcile_enrollments",
     "release_root",
     "reset_locks",
+    "revoke_enrollment",
     "subject_digest",
+    "supersede_enrollment",
     "verify_enrollment",
 ]
