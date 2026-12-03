@@ -27,6 +27,30 @@
       "reason": "env.symlink-privilege-unavailable",
       "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 3)",
       "ratified": true
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "authorization": "owner β3-B4-III conditional disposition ratification (B4-III-B authorization section 6, exception 4)",
+      "ratified": true
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "authorization": "owner β3-B4-III conditional disposition ratification (B4-III-B authorization section 6, exception 5)",
+      "ratified": true
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+      "environments": ["local-windows-py3.14"],
+      "disposition": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "authorization": "owner β3-B4-III conditional disposition ratification (B4-III-B authorization section 6, exception 6)",
+      "ratified": true
     }
   ],
   "discovery_proposals": [
@@ -53,6 +77,30 @@
       "reason": "env.symlink-privilege-unavailable",
       "status": "proposed",
       "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 3 under G3-1C"
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "status": "proposed",
+      "evidence_ref": "local evidence evidence-local-4868383 + III-A proposal; ratified as approved exception 4 under β3-B4-III"
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "status": "proposed",
+      "evidence_ref": "local evidence evidence-local-4868383 + III-A proposal; ratified as approved exception 5 under β3-B4-III"
+    },
+    {
+      "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+      "environments": ["local-windows-py3.14"],
+      "observed": "skipped",
+      "reason": "env.symlink-privilege-unavailable",
+      "status": "proposed",
+      "evidence_ref": "local evidence evidence-local-4868383 + III-A proposal; ratified as approved exception 6 under β3-B4-III"
     }
   ]
 }

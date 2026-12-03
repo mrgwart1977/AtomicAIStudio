@@ -22,9 +22,10 @@ MANIFEST_SCHEMA = "protected-manifest/v1"
 POLICY_SCHEMA = "disposition-policy/v2"
 EVIDENCE_SCHEMA = "governance-evidence/v2"
 
-BASELINE_TOTAL = 1770
+BASELINE_TOTAL = 1997
 
-# The 19 historically designated protected files are expressed here as
+# The 20 protected files (19 historically designated plus the β3-B4-III
+# owner-ratified enrollment regression file) are expressed here as
 # sha256 digests of their repository-relative paths -> expected case count.
 # Deliberate design: governance .py sources contain NO protected-foundation
 # filename literal. The protected test suite's a87 source audit scans
@@ -58,18 +59,21 @@ EXPECTED_FILE_HASHES = {
     "4d1a7bf1dfc127b69eadeb6a4d1234c28733a382848558984c2302772732d4aa": 62,
     "a502a04920c416edd0472ab7e829ebfdb8f4d0818a8a263147a072aaad6d24ff": 156,
     "3309810142e385256eeea93a6a0f3654b026e9367f0af9e2e2ff7cc1cc5cf35f": 57,
+    "423b63cc699681a0735800f776f2562a0fc989ef08ae23cf125d36ca7030ed71": 227,
 }
 
-assert len(EXPECTED_FILE_HASHES) == 19
-assert sum(EXPECTED_FILE_HASHES.values()) == 1770
+assert len(EXPECTED_FILE_HASHES) == 20
+assert sum(EXPECTED_FILE_HASHES.values()) == 1997
 
-# Owner-ratified initial executable membership (G3-1C conditional
-# ratification, authorization §6). Enforcement mode requires the manifest's
-# membership_sha256 to equal this exact digest — a self-consistent manifest
-# carrying its own recomputed digest is NOT sufficient. Membership evolution
-# requires an owner-authorized change to THIS constant, which is itself a
+# Owner-ratified executable membership (G3-1C conditional initial
+# ratification, authorization §6; evolved to the 1,997-node set under the
+# β3-B4-III owner membership ratification, B4-III-B authorization §3).
+# Enforcement mode requires the manifest's membership_sha256 to equal this
+# exact digest — a self-consistent manifest carrying its own recomputed
+# digest is NOT sufficient. Membership evolution requires an
+# owner-authorized change to THIS constant, which is itself a
 # governance-infrastructure change surfaced by the change inventory.
-RATIFIED_MEMBERSHIP_DIGEST = "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753"
+RATIFIED_MEMBERSHIP_DIGEST = "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5"
 
 # ---------------------------------------------------------------- F2/F5
 # Closed reason classification (F2). Canonical evidence carries a reason
@@ -80,9 +84,9 @@ RATIFIED_MEMBERSHIP_DIGEST = "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249
 # EXACT equality against the reviewed reason texts. Anything else maps to
 # UNCLASSIFIED_REASON, which contains no fragment of the original text.
 #
-# The two classifications below correspond to the three owner-ratified
-# conditional local exceptions (G3-1C §7): two exceptions share the
-# "symlinks not permitted" condition, one carries the distinct
+# The two classifications below correspond to the six owner-ratified
+# conditional local exceptions (G3-1C §7, β3-B4-III §6): two exceptions share
+# the "symlinks not permitted" condition, four carry the distinct
 # "symlink privilege unavailable" condition.
 UNCLASSIFIED_REASON = "unclassified"
 
@@ -169,13 +173,14 @@ def policy_digest(policy) -> str:
 
 
 # Owner-ratified enforcement-relevant policy fingerprint (G3-1C F5
-# ratification): sha256 over policy_canonical() of the approved
-# disposition-policy/v2 document carrying exactly the three authorized
-# conditional local exceptions. A self-consistent candidate policy that
-# merely recomputes its own digest does NOT satisfy enforcement — this
-# constant is the anchor; evolving it is itself a governance-infrastructure
-# change surfaced by the change inventory.
-RATIFIED_POLICY_DIGEST = "1f2bc55c8d10797ce1aa9dccc6eebf4a7fe0e2e8e69fec43fd06583184f32350"
+# ratification; evolved to the six-exception policy under the β3-B4-III
+# owner policy ratification, B4-III-B authorization §4): sha256 over
+# policy_canonical() of the approved disposition-policy/v2 document carrying
+# exactly the six authorized conditional local exceptions. A self-consistent
+# candidate policy that merely recomputes its own digest does NOT satisfy
+# enforcement — this constant is the anchor; evolving it is itself a
+# governance-infrastructure change surfaced by the change inventory.
+RATIFIED_POLICY_DIGEST = "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
 
 
 def is_protected_repo_path(repo_path: str) -> bool:

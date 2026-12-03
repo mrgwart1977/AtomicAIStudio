@@ -836,13 +836,21 @@ def test_ratified_production_manifest_and_policy_validate():
                              expected_digest=S.RATIFIED_POLICY_DIGEST)
     assert report["violations"] == []
     assert S.policy_digest(p) == S.RATIFIED_POLICY_DIGEST
-    # exactly the three owner-authorized local-only conditional skips
+    # exactly the six owner-authorized local-only conditional skips
     excs = p["approved_exceptions"]
-    assert len(excs) == 3
+    assert len(excs) == 6
     for e in excs:
         assert e["environments"] == ["local-windows-py3.14"]
         assert e["disposition"] == "skipped" and e["ratified"] is True
         assert e["nodeid"].startswith("tests/")
+    # the three β3-B4-III enrollment exceptions carry their ratified
+    # identities — node-exact, no wildcard or file-wide exception
+    enr = {e["nodeid"]: e for e in excs if "_u5d0b4.py" in e["nodeid"]}
+    assert len(enr) == 3
+    assert set(enr) <= set(m["membership"])
+    for e in enr.values():
+        assert e["reason"] == "env.symlink-privilege-unavailable"
+        assert "β3-B4-III" in e["authorization"]
 
 
 def test_h9_manifest_files_map_to_expected_hashes():
@@ -1205,3 +1213,116 @@ def test_h7b_enforce_rejects_altered_manifest_in_evidence_path():
                         expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST)
     assert report["violations"]
     assert "MEMBERSHIP_DIGEST_MISMATCH" in codes(report)
+
+
+# --------------------------------------------- β3-B4-III: enrollment admission
+# Enrollment node identities are derived from the governed .json artifacts —
+# the designated literal review surface — so this .py file carries no
+# protected-path literal and the enrollment x10 consumer registry (closed,
+# in a file outside the III-B boundary) stays untouched.
+def _real_policy():
+    return S.strict_json_loads((GOV / "disposition_policy.json").read_text(encoding="utf-8"))
+
+
+_PROD_MANIFEST = S.strict_json_loads(
+    (GOV / "protected_manifest.json").read_text(encoding="utf-8"))
+ENROLL_PATH = next(p for p in _PROD_MANIFEST["protected_files"] if "_u5d0b4.py" in p)
+ENROLL_EXC = sorted(
+    e["nodeid"] for e in _real_policy()["approved_exceptions"]
+    if S.repo_path_from_nodeid(e["nodeid"]) == ENROLL_PATH)
+ENROLL_OTHER = next(
+    n for n in _PROD_MANIFEST["membership"]
+    if S.repo_path_from_nodeid(n) == ENROLL_PATH and n not in ENROLL_EXC)
+ENROLL_NODES = sorted(ENROLL_EXC + [ENROLL_OTHER])
+
+
+def _enroll_manifest():
+    return make_manifest(
+        protected_files=[ENROLL_PATH],
+        file_counts={ENROLL_PATH: len(ENROLL_NODES)},
+        membership=ENROLL_NODES,
+        baseline={"total": len(ENROLL_NODES)},
+        membership_sha256=S.membership_digest(ENROLL_NODES))
+
+
+def test_b4iii_enrollment_exceptions_enforced(tmp_path):
+    """The three ratified enrollment exceptions approve their exact
+    local-only conditional skips — and nothing else."""
+    pol = _real_policy()
+    skip = ("skipped", S.REASON_CLASS_SYMLINK_PRIVILEGE)
+    kw = {"manifest": _enroll_manifest(), "collected": ENROLL_NODES}
+    # positive: each ratified node skipping locally with the approved reason
+    for exc_node in ENROLL_EXC:
+        cases = [(n, skip[0], skip[1]) if n == exc_node else (n, "passed", None)
+                 for n in ENROLL_NODES]
+        r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+                   cases=cases, **kw)
+        assert "UNAPPROVED_DISPOSITION" not in codes(r), exc_node
+        assert "APPROVED_DISPOSITION" in obs(r)
+    # negative: same reason on an enrollment node with no exception
+    cases = [(n, "passed", None) for n in ENROLL_NODES]
+    cases[ENROLL_NODES.index(ENROLL_OTHER)] = (ENROLL_OTHER, *skip)
+    r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+               cases=cases, **kw)
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # negative: ratified node skipping in either CI environment
+    for ci_env in ("ci-windows-py3.12", "ci-windows-py3.14"):
+        cases = [(n, "passed", None) for n in ENROLL_NODES]
+        cases[ENROLL_NODES.index(ENROLL_EXC[0])] = (ENROLL_EXC[0], *skip)
+        r = run_ev(tmp_path, mode="enforce", policy=pol,
+                   asserted={"env_key": ci_env}, expect={"env_key": ci_env},
+                   cases=cases, **kw)
+        assert "UNAPPROVED_DISPOSITION" in codes(r), ci_env
+    # negative: correct node, wrong (reviewed but unapproved) reason class
+    cases = [(n, "passed", None) for n in ENROLL_NODES]
+    cases[ENROLL_NODES.index(ENROLL_EXC[0])] = (
+        ENROLL_EXC[0], "skipped", S.REASON_CLASS_SYMLINKS_NOT_PERMITTED)
+    r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+               cases=cases, **kw)
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # negative: unclassified reason can never approve
+    cases = [(n, "passed", None) for n in ENROLL_NODES]
+    cases[ENROLL_NODES.index(ENROLL_EXC[0])] = (ENROLL_EXC[0], "skipped", S.UNCLASSIFIED_REASON)
+    r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+               cases=cases, **kw)
+    assert "UNAPPROVED_DISPOSITION" in codes(r)
+    # failure/xfail/xpass are never exception-able on these nodes either
+    for disp, reason in (("failed", None), ("xfailed", S.UNCLASSIFIED_REASON),
+                         ("xpassed", None), ("xpassed_strict", S.UNCLASSIFIED_REASON)):
+        cases = [(n, "passed", None) for n in ENROLL_NODES]
+        cases[ENROLL_NODES.index(ENROLL_EXC[0])] = (ENROLL_EXC[0], disp, reason)
+        r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+                   cases=cases, **kw)
+        assert "UNAPPROVED_DISPOSITION" in codes(r), disp
+    # missing execution is not excused by an existing exception
+    r = run_ev(tmp_path, mode="enforce", policy=pol, expect={"env_key": ENV},
+               cases=[(n, "passed", None) for n in ENROLL_NODES if n != ENROLL_EXC[0]],
+               **kw)
+    assert "MISSING_EXECUTION" in codes(r)
+
+
+def test_b4iii_enrollment_change_inventory(tmp_path):
+    """The newly protected enrollment path is classified by the existing
+    protected-path machinery: source edits are reviewable observations,
+    structural operations are enforce violations."""
+    assert S.is_protected_repo_path(ENROLL_PATH)
+    # ordinary source modification -> PROTECTED_SOURCE_CHANGE (observation only)
+    repo = _git_repo(tmp_path, {ENROLL_PATH: "def t():\n    pass\n"})
+    (repo / ENROLL_PATH).write_text("def t():\n    pass  # edited\n", encoding="utf-8")
+    report = rep()
+    V.change_inventory(str(repo), "HEAD", "WORKTREE", report, enforce=True)
+    cls = {c["path"]: c["classification"] for c in report["changes"]}
+    assert cls[ENROLL_PATH] == "PROTECTED_SOURCE_CHANGE"
+    assert "PROTECTED_STRUCTURE_CHANGE" not in codes(report)
+    assert "PROTECTED_CHANGE" in obs(report)
+    # unauthorized structural removal -> enforce violation
+    repo2 = _git_repo(pathlib.Path(tempfile.mkdtemp()), {ENROLL_PATH: "x\n"})
+    (repo2 / ENROLL_PATH).unlink()
+    subprocess.run(["git", "add", "-A"], cwd=repo2, check=True)
+    report = rep()
+    V.change_inventory(str(repo2), "HEAD", "WORKTREE", report, enforce=True)
+    assert "PROTECTED_STRUCTURE_CHANGE" in codes(report)
+    cls = {c["path"]: c["classification"] for c in report["changes"]}
+    assert cls[ENROLL_PATH] == "PROTECTED_FILE_REMOVED"
+    # existing protected path classification unchanged
+    assert S.is_protected_repo_path("backend/tests/test_a7_scheduling.py")
