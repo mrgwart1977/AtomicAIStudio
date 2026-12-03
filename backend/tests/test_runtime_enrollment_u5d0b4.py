@@ -4237,18 +4237,45 @@ def test_l91_forced_termination_during_publication(tmp_path):
     cp = _spawn("revoke_killable", tmp_path, nonce="pm-k1",
                 extra={"subject_digest": sd, "target_iid": iid})
     flag = tmp_path / "holding.flag"
-    t0 = time.time()
-    while not flag.exists() and time.time() - t0 < 60:
-        time.sleep(0.1)
-    assert flag.exists()
-    cp.kill()
-    cp.wait(timeout=30)
-    v = ren.verify_enrollment(er, iid)
-    assert v["historical_disposition"] == "revoked"
-    r = ren.reconcile_enrollments(er)
-    assert "orphaned_temporary" not in r["classifications"] or \
-        r["state"] == "reconciled"
-    assert len(_events(er)) == 2
+    try:
+        t0 = time.time()
+        while not flag.exists() and time.time() - t0 < 60:
+            time.sleep(0.1)
+        assert flag.exists()
+        cp.kill()
+        cp.wait(timeout=30)
+        # Confirmed process exit does not imply the child's byte-range
+        # root lock is already released — handle teardown lags process
+        # termination. ledger_busy is the observer's documented
+        # contention response; wait for it to clear with a monotonic
+        # deadline. Any other response fails immediately.
+        deadline = time.monotonic() + 10.0
+        while True:
+            v = ren.verify_enrollment(er, iid)
+            if v.get("state") == "uncertain" and \
+                    v.get("uncertain_cause") == "ledger_busy":
+                remaining = deadline - time.monotonic()
+                assert remaining > 0, (
+                    "enrollment lock still unavailable after confirmed "
+                    "child termination")
+                time.sleep(min(0.05, remaining))
+                continue
+            break
+        assert v["historical_disposition"] == "revoked"
+        r = ren.reconcile_enrollments(er)
+        assert "orphaned_temporary" not in r["classifications"] or \
+            r["state"] == "reconciled"
+        assert len(_events(er)) == 2
+    finally:
+        # Cleanup: unblock a surviving seam wait and confirm bounded
+        # termination; drain the pipes so no child resources linger.
+        (tmp_path / "release.flag").write_text("go")
+        try:
+            cp.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            cp.kill()
+            cp.wait(timeout=10)
+        cp.communicate()
 
 
 # ------------------------------------------------------- F12 decls
