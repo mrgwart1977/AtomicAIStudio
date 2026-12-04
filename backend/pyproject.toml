@@ -26,6 +26,12 @@ dependencies = [
     # uses the approved BtbN LGPL ffmpeg/ffprobe binaries (see
     # ffmpeg-manifest.json); PyAV is only a dev-environment fallback.
     "av>=13",
+    # Compatibility pin: fastapi 0.165.x telemetry (fastapi/telemetry/_asgi.py)
+    # calls opentelemetry._logs.get_logger positionally; opentelemetry-api
+    # 1.46.0 made those parameters keyword-only -> TypeError on every request
+    # (PR #220 CI run 47395381228; mechanism verified RR-07-B). Retire only
+    # after a verified upstream fix.
+    "opentelemetry-api==1.45.3",
 ]
 
 [project.optional-dependencies]
