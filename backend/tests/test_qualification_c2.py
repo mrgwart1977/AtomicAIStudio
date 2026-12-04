@@ -384,6 +384,8 @@ _APP_CONSUMERS = frozenset({
     "app/domain/qualification_applicability.py",
     "tests/test_qualification_c2.py",
     "tests/test_qualification_c1.py",
+    "app/domain/qualification_evidence.py",
+    "tests/test_qualification_c3.py",
 })
 
 
