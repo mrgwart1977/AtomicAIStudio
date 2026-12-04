@@ -337,6 +337,8 @@ class TestEvaluator:
 _QUAL_CONSUMERS = frozenset({
     "app/domain/qualification.py",
     "tests/test_qualification_c1.py",
+    "app/domain/qualification_applicability.py",
+    "tests/test_qualification_c2.py",
 })
 
 
