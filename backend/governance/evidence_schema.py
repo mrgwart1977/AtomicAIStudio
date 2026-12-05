@@ -22,10 +22,11 @@ MANIFEST_SCHEMA = "protected-manifest/v1"
 POLICY_SCHEMA = "disposition-policy/v2"
 EVIDENCE_SCHEMA = "governance-evidence/v2"
 
-BASELINE_TOTAL = 1997
+BASELINE_TOTAL = 2190
 
-# The 20 protected files (19 historically designated plus the β3-B4-III
-# owner-ratified enrollment regression file) are expressed here as
+# The 23 protected files (19 historically designated, plus the β3-B4-III
+# owner-ratified enrollment regression file, plus the three β3-C-IV-B
+# owner-ratified qualification test files) are expressed here as
 # sha256 digests of their repository-relative paths -> expected case count.
 # Deliberate design: governance .py sources contain NO protected-foundation
 # filename literal. The protected test suite's a87 source audit scans
@@ -60,20 +61,26 @@ EXPECTED_FILE_HASHES = {
     "a502a04920c416edd0472ab7e829ebfdb8f4d0818a8a263147a072aaad6d24ff": 156,
     "3309810142e385256eeea93a6a0f3654b026e9367f0af9e2e2ff7cc1cc5cf35f": 57,
     "423b63cc699681a0735800f776f2562a0fc989ef08ae23cf125d36ca7030ed71": 227,
+    "3c4dfd7ad5381d856cc41209a7f295e3f4e8533c62b64b736101cd550d3fb84a": 43,
+    "6d763493232e26f523d75eec3e637a5f126a0177d997eec5af88f8fa2cf4928f": 54,
+    "c69bc086a7c1702a1d6a0965f2fa8a3fb708edffae813753d750ea7fec8b0ebd": 96,
 }
 
-assert len(EXPECTED_FILE_HASHES) == 20
-assert sum(EXPECTED_FILE_HASHES.values()) == 1997
+assert len(EXPECTED_FILE_HASHES) == 23
+assert sum(EXPECTED_FILE_HASHES.values()) == 2190
 
 # Owner-ratified executable membership (G3-1C conditional initial
 # ratification, authorization §6; evolved to the 1,997-node set under the
-# β3-B4-III owner membership ratification, B4-III-B authorization §3).
+# β3-B4-III owner membership ratification, B4-III-B authorization §3;
+# evolved to the 2,190-node set under the β3-C-IV-B owner membership
+# ratification admitting all 193 qualification node identities,
+# DEC-C4B-02).
 # Enforcement mode requires the manifest's membership_sha256 to equal this
 # exact digest — a self-consistent manifest carrying its own recomputed
 # digest is NOT sufficient. Membership evolution requires an
 # owner-authorized change to THIS constant, which is itself a
 # governance-infrastructure change surfaced by the change inventory.
-RATIFIED_MEMBERSHIP_DIGEST = "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5"
+RATIFIED_MEMBERSHIP_DIGEST = "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a"
 
 # ---------------------------------------------------------------- F2/F5
 # Closed reason classification (F2). Canonical evidence carries a reason
