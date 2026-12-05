@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **U-5d-0b RR-07 — dependency compatibility recovery**: pinned
+  `opentelemetry-api==1.45.3` in `backend/pyproject.toml` to fix the
+  FastAPI `0.165.x` telemetry incompatibility with
+  `opentelemetry-api>=1.46.0` (an upstream `get_logger` signature change
+  that produced 1,771 identical backend CI failures on the frozen C-IV-B
+  candidate). Verified by controlled causal reproduction, the complete
+  local canonical regression, combined PR CI (including an authorized
+  targeted Python 3.14 recovery after a job-timeout cancellation), fresh
+  merged-main CI and frozen sidecar packaging — PR #221, merge `e7e5b71`.
+  The pin is a temporary compatibility constraint under an explicit
+  maintenance obligation.
 - **C3-D4 — visual image editor**: Cloud Studio's inpaint mode gains a
   canvas mask painter — brush/eraser strokes land in a source-resolution
   bitmap (zoom/pan never distort it), wheel zoom, shift/middle-drag pan,
