@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- **U-5d-0b β3-C — consolidated qualification governance (technical
+  acceptance; closeout prepared, not formally closed)**: the β3-C
+  qualification-governance harness is technically complete through C-IV-C —
+  C-I deterministic qualification evaluator (43 regression nodes, PR #217),
+  C-II qualification applicability (54 nodes, PR #218), C-III qualification
+  evidence custody (96 nodes, PR #219), C-IV-A owner-ratified governance
+  proposal, and C-IV-B controlled integration accepted via PR #223 (merge
+  `da6246a`, merged-main CI `47481249582` all six jobs green). The protected
+  regression membership is promoted from 1,997 to **2,190** canonical pytest
+  node IDs across **23** files (membership digest `5aeb48be…`; disposition
+  policy `d3b7d962…` unchanged; governance infrastructure 85→87; backend
+  collection 4,438→4,633). The original interrupted C-IV-B candidate `699e34c`
+  and its failed CI `47395381228` are preserved (PR #220 remains open pending
+  separately authorized supersession); the CEVIF engineering-verification
+  mechanism is formalized procedurally in
+  `docs/u5d0b-b3c-consolidated-closeout.md`. All five non-activation
+  declarations are preserved — synthetic qualification governance is not
+  actual operational qualification; consolidated β3-C formal closure requires
+  the separately authorized final procedure.
 - **U-5d-0b RR-07 — dependency compatibility recovery**: pinned
   `opentelemetry-api==1.45.3` in `backend/pyproject.toml` to fix the
   FastAPI `0.165.x` telemetry incompatibility with
