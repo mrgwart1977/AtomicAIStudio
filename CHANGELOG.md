@@ -2,25 +2,37 @@
 
 ## Unreleased
 
-- **U-5d-0b β3-C — consolidated qualification governance (technical
-  acceptance; closeout prepared, not formally closed)**: the β3-C
-  qualification-governance harness is technically complete through C-IV-C —
+- **U-5d-0b β3-C — consolidated qualification governance (formally closed
+  2026-12-05)**: the β3-C qualification-governance harness is complete —
   C-I deterministic qualification evaluator (43 regression nodes, PR #217),
   C-II qualification applicability (54 nodes, PR #218), C-III qualification
   evidence custody (96 nodes, PR #219), C-IV-A owner-ratified governance
-  proposal, and C-IV-B controlled integration accepted via PR #223 (merge
-  `da6246a`, merged-main CI `47481249582` all six jobs green). The protected
-  regression membership is promoted from 1,997 to **2,190** canonical pytest
-  node IDs across **23** files (membership digest `5aeb48be…`; disposition
-  policy `d3b7d962…` unchanged; governance infrastructure 85→87; backend
-  collection 4,438→4,633). The original interrupted C-IV-B candidate `699e34c`
-  and its failed CI `47395381228` are preserved (PR #220 remains open pending
-  separately authorized supersession); the CEVIF engineering-verification
+  proposal, C-IV-B controlled integration accepted via PR #223 (merge
+  `da6246a`, merged-main CI `47481249582` all six jobs green), and C-IV-D
+  consolidated closeout documentation merged `3c28959` via PR #224 (merge
+  `73aac41`, merged-main CI `47487901112` all six jobs green; promotion
+  07:23:20Z; formal closure 07:25:10Z). The protected regression membership
+  is promoted from 1,997 to **2,190** canonical pytest node IDs across
+  **23** files (membership digest `5aeb48be…`; disposition policy
+  `d3b7d962…` unchanged; governance infrastructure 85→87; backend
+  collection 4,438→4,633). The original interrupted C-IV-B candidate
+  `699e34c` and its failed CI `47395381228` are preserved — PR #220 was
+  **closed as superseded, not merged**; the CEVIF engineering-verification
   mechanism is formalized procedurally in
-  `docs/u5d0b-b3c-consolidated-closeout.md`. All five non-activation
-  declarations are preserved — synthetic qualification governance is not
-  actual operational qualification; consolidated β3-C formal closure requires
-  the separately authorized final procedure.
+  `docs/u5d0b-b3c-consolidated-closeout.md` and remains individually
+  authorized, not standing permission. All five non-activation declarations
+  are preserved — synthetic qualification governance is not actual
+  operational qualification.
+- **REHP-0 / REHP-1A — release-engineering hardening (assessment
+  accepted)**: the read-only Release Engineering Hardening Program
+  architecture assessment is finally accepted with explicitly ratified
+  permanent nonblocking limitations, and the REHP-1A architecture and
+  implementation-readiness assessment is accepted — execution custody
+  (ECG), acceptance evidence completeness (AEC), temporal evidence
+  integrity, source authority binding, programmatic manifest assembly and
+  finalized evidence immutability are specified as prospective
+  requirements. REHP implementation is separately gated; evidence under
+  `backend/governance-evidence/rehp{0,0-final,1a,s0}/`.
 - **U-5d-0b RR-07 — dependency compatibility recovery**: pinned
   `opentelemetry-api==1.45.3` in `backend/pyproject.toml` to fix the
   FastAPI `0.165.x` telemetry incompatibility with
