@@ -1326,3 +1326,99 @@ def test_b4iii_enrollment_change_inventory(tmp_path):
     assert cls[ENROLL_PATH] == "PROTECTED_FILE_REMOVED"
     # existing protected path classification unchanged
     assert S.is_protected_repo_path("backend/tests/test_a7_scheduling.py")
+
+
+# ------------------------------------------- beta3-C-IV-B: qualification admission
+QUAL_PATHS = {
+    "tests/test_qualification_c1.py": 43,
+    "tests/test_qualification_c2.py": 54,
+    "tests/test_qualification_c3.py": 96,
+}
+
+
+def _real_manifest():
+    return S.strict_json_loads(
+        (GOV / "protected_manifest.json").read_text(encoding="utf-8"))
+
+
+def _qual_members(manifest):
+    return [n for n in manifest["membership"]
+            if S.nodeid_path(n) in QUAL_PATHS]
+
+
+def test_gq1_qualification_membership_admission():
+    m = _real_manifest()
+    # Each qualification file is a protected file with the ratified count.
+    for path, count in QUAL_PATHS.items():
+        repo_path = "backend/" + path
+        assert repo_path in m["protected_files"]
+        assert m["file_counts"][repo_path] == count
+    # Hash-keyed inventory agrees independently of manifest literals.
+    for path, count in QUAL_PATHS.items():
+        assert S.EXPECTED_FILE_HASHES[S.path_hash("backend/" + path)] == count
+    # The admitted qualification subset is exactly 193 identities.
+    qual = _qual_members(m)
+    assert len(qual) == 193
+    per_file = {p: sum(1 for n in qual if n.startswith(p + "::"))
+                for p in QUAL_PATHS}
+    assert per_file == QUAL_PATHS
+    # Every pre-admission member is still present: 2190 total, no dupes.
+    assert len(m["membership"]) == 2190
+    assert len(set(m["membership"])) == 2190
+    # Ratified digest pins the exact admitted set, not self-consistency.
+    assert m["membership_sha256"] == S.membership_digest(m["membership"])
+    assert m["membership_sha256"] == S.RATIFIED_MEMBERSHIP_DIGEST
+    # A manifest that silently drops one admitted node fails the anchor.
+    tampered = dict(m, membership=[n for n in m["membership"] if n != qual[0]])
+    report = rep()
+    V.validate_manifest(tampered, report, require_ratified=True,
+                        expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST)
+    assert "BAD_MEMBERSHIP_DIGEST" in codes(report)
+    assert "WRONG_BASELINE_TOTAL" in codes(report)
+
+
+def test_gq2_qualification_negative_enforcement(tmp_path):
+    real = _real_manifest()
+    reps = {}
+    for path in QUAL_PATHS:
+        reps[path] = next(n for n in real["membership"]
+                          if S.nodeid_path(n) == path)
+    # A qual-scoped manifest: scope paths come from protected_files while
+    # membership drives MISSING_PROTECTED — enforcement treats the real
+    # qualification nodeids as protected without fx-fixture stand-ins.
+    qual_manifest = make_manifest(
+        protected_files=sorted("backend/" + p for p in QUAL_PATHS),
+        membership=sorted(reps.values()))
+    # a) missing C-I member -> MISSING_PROTECTED.
+    report = rep()
+    V.verify_collection(
+        qual_manifest,
+        [n for n in qual_manifest["membership"]
+         if n != reps["tests/test_qualification_c1.py"]],
+        report)
+    assert "MISSING_PROTECTED" in codes(report)
+    assert any(reps["tests/test_qualification_c1.py"] in v["detail"]
+               for v in report["violations"])
+    # b) renamed C-II member -> missing original + unauthorized addition.
+    report = rep()
+    renamed = "tests/test_qualification_c2.py::test_renamed_unauthorized"
+    V.verify_collection(
+        qual_manifest,
+        [n if n != reps["tests/test_qualification_c2.py"] else renamed
+         for n in qual_manifest["membership"]],
+        report)
+    assert {"MISSING_PROTECTED", "UNAUTHORIZED_ADDITION"} <= codes(report)
+    # c) unapproved skip/xfail/xpass on one node per family -> violations.
+    cases = [(reps["tests/test_qualification_c1.py"], "skipped",
+              S.UNCLASSIFIED_REASON),
+             (reps["tests/test_qualification_c2.py"], "xfailed",
+              S.UNCLASSIFIED_REASON),
+             (reps["tests/test_qualification_c3.py"], "xpassed", None)]
+    report = run_ev(tmp_path, manifest=qual_manifest, mode="enforce",
+                    collected=list(qual_manifest["membership"]),
+                    cases=cases, expect={"env_key": ENV})
+    unapproved = [v["detail"] for v in report["violations"]
+                  if v["code"] == "UNAPPROVED_DISPOSITION"]
+    assert len(unapproved) == 3
+    for nid in reps.values():
+        assert any(nid in d for d in unapproved), nid
