@@ -20,7 +20,9 @@ import subprocess
 import threading
 import time
 
-from . import budget_ledger, ecg_spec, publication
+from . import budget_ledger, ecg_spec, input_profile as _ip
+from . import lineage as _leng
+from . import publication
 
 _TERMINATE_GRACE = 5.0
 _KILL_GRACE = 5.0
@@ -214,25 +216,59 @@ def execute(spec: dict, lock_timeout: float | None = None) -> dict:
 
     # 5. Launch authorized child (direct argv, shell=False, explicit
     #    cwd + env allowlist only — ambient environment never inherited).
+    #    v2 lineage-bound specs launch inside the lineage-scoped fence:
+    #    shared-state recheck + consume + creation + launch record under
+    #    root->namespace lock order (ECG-R33). v1 keeps the legacy path.
     argv = [spec_n["executable"]] + list(spec_n["argv"])
     env = dict(spec_n.get("env", {}))
+
+    def _create() -> dict:
+        prof = spec_n.get("input_profile")
+        if prof is not None:
+            try:
+                obs = _ip.verify_observation_point(
+                    prof["input_path"], prof["input_sha256"]
+                )
+                result["observations"]["input_profile"] = obs
+            except _ip.ProfileRejected as e:
+                return {"proc": None, "pid": None, "error": str(e), "refused": True}
+        try:
+            p = subprocess.Popen(
+                argv,
+                shell=False,
+                cwd=spec_n["cwd"],
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            return {"proc": p, "pid": p.pid, "error": None}
+        except (OSError, subprocess.SubprocessError) as e:
+            return {"proc": None, "pid": None, "error": str(e)}
+
     try:
-        ownership.consume(nonce)
-    except budget_ledger.ReplayRefused as e:
-        result["errors"].append(str(e))
-        return result
-    try:
-        proc = subprocess.Popen(
-            argv,
-            shell=False,
-            cwd=spec_n["cwd"],
-            env=env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+        fenced = budget_ledger.launch_fence(
+            validated, ownership, _create, lock_timeout=lt
         )
-    except (OSError, subprocess.SubprocessError) as e:
+    except budget_ledger.LedgerError as e:
+        # Post-reservation refusal: the committed reservation is now a
+        # durable unresolved obligation (ECG-R38) — scope blocks until
+        # independently authorized reconciliation.
+        result["errors"].append(f"launch fence refused: {type(e).__name__}: {e}")
+        disp["execution"] = "REFUSED"
+        return result
+
+    created = fenced["created"]
+    if fenced.get("launch") is not None:
+        result["observations"]["launch_record"] = fenced["launch"]
+    proc = created.get("proc")
+    if created.get("refused"):
+        disp["execution"] = "REFUSED"
+        result["errors"].append(f"launch refused: {created['error']}")
+        _finalize(result, spec_n, ns_dir, root_real, None, None, disp)
+        return result
+    if proc is None:
         disp["execution"] = "FAILED_TO_LAUNCH"
-        result["errors"].append(f"launch failed: {e}")
+        result["errors"].append(f"launch failed: {created.get('error')}")
         # Reservation remains committed (consumed, no refund); publish
         # terminal recording the failure.
         _finalize(result, spec_n, ns_dir, root_real, None, None, disp)
@@ -299,7 +335,52 @@ def execute(spec: dict, lock_timeout: float | None = None) -> dict:
         result["observations"]["output_handles"] = "inherited retention; bounded wait exceeded"
 
     _finalize(result, spec_n, ns_dir, root_real, sinks, proc, disp)
+    _maybe_engage_stop(result, spec_n, root_real, disp)
     return result
+
+
+def _maybe_engage_stop(result, spec_n, root_real, disp) -> None:
+    """Declared stop trigger (v2): when the spec declares a trigger whose
+    condition matches the observed disposition, publish a committed stop
+    record. Detection != publication: the recorded disposition is the
+    detection event; the stop record is the engagement. Failure to publish
+    is recorded, never silently claimed."""
+    trig = spec_n.get("stop_trigger")
+    lin = spec_n.get("lineage")
+    if not trig or not lin:
+        return
+    fired = []
+    if "nonzero_exit" in trig["on"] and (result["exit_code"] or 0) != 0:
+        fired.append("nonzero_exit")
+    if "timeout" in trig["on"] and disp["execution"] == "TIMEOUT":
+        fired.append("timeout")
+    if "launch_failed" in trig["on"] and disp["execution"] in (
+        "FAILED_TO_LAUNCH",
+        "REFUSED",
+    ):
+        fired.append("launch_failed")
+    if not fired:
+        return
+    try:
+        rec = _leng.engage_stop(
+            root_real,
+            lin["root_id"],
+            stop_id=f"stop-{spec_n['exec_id']}",
+            scope=trig.get("scope", "lineage"),
+            reason=trig.get("reason") or ",".join(fired),
+            triggering_exec=spec_n["exec_id"],
+        )
+        result["observations"]["stop"] = {
+            "engaged": True,
+            "triggers": fired,
+            "path": rec.get("path"),
+        }
+    except _leng.LineageError as e:
+        result["observations"]["stop"] = {
+            "engaged": False,
+            "triggers": fired,
+            "error": f"stop publication failed: {e}",
+        }
 
 
 def _finalize(result, spec_n, ns_dir, root_real, sinks, proc, disp) -> None:
