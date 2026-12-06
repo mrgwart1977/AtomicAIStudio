@@ -20,7 +20,9 @@ Layout under evidence_root:
 from __future__ import annotations
 
 import json
+import msvcrt
 import os
+import threading
 import time
 
 from . import publication
@@ -46,6 +48,169 @@ class LineageConflict(LineageError):
 
 class LineageCorrupt(LineageError):
     """Missing, unreadable, oversized or malformed lineage state; fail closed."""
+
+
+class LockTimeout(LineageError):
+    """Bounded root-coordination acquisition timed out; not engaged."""
+
+
+class LockRefused(LineageError):
+    """Root-coordination lock path refused (reparse/substitution)."""
+
+
+# ---------------------------------------------------------------------------
+# Root coordination lock (ECG-R33-amend)
+#
+# Effective stop commitment and applicable revocation commitment serialize
+# with covered process creation through the lineage root coordination domain:
+# the same root.lock byte-range used by the launch fence. The machinery
+# mirrors the OS-backed lock semantics in budget_ledger and deliberately lives
+# in this leaf module so lineage acquires no dependency on budget_ledger
+# (which already imports this module). Mutual exclusion derives from the OS
+# byte-range lock itself: an overlapping byte-range lock on the same file
+# conflicts across handles, including handles within one process. The
+# per-path in-process guard only orders same-class acquisitions. Callers must
+# not hold the root lock or any namespace lock when invoking engage_stop or
+# revoke; a caller doing so receives a bounded LockTimeout, never silent
+# blocking. No universal deadlock freedom is claimed.
+# ---------------------------------------------------------------------------
+
+_thread_guards: dict[str, threading.Lock] = {}
+_thread_guards_meta = threading.Lock()
+_LOCK_POLL = 0.05
+LOCK_ACQUIRE_TIMEOUT_BOUND = 300.0
+
+
+def _reparse(path: str) -> bool:
+    try:
+        if os.path.islink(path):
+            return True
+        attrs = getattr(os.lstat(path), "st_file_attributes", 0) or 0
+        return bool(attrs & 0x400)
+    except OSError:
+        return False
+
+
+def _thread_lock_for(path: str) -> threading.Lock:
+    key = os.path.normcase(os.path.realpath(path))
+    with _thread_guards_meta:
+        lk = _thread_guards.get(key)
+        if lk is None:
+            lk = threading.Lock()
+            _thread_guards[key] = lk
+    return lk
+
+
+class _RootLock:
+    """Bounded OS byte-range lock on the lineage root.lock coordination file.
+
+    Same semantics as the launch fence's lock: LK_NBLCK with bounded retry,
+    post-acquire substitution check, release on close. The kernel releases
+    the byte-range lock when the owning process's handle closes (including
+    process termination); a dead holder self-recovers. Unsupported or
+    uncertain locking fails closed.
+    """
+
+    def __init__(self, lock_path: str, timeout_seconds: float = 30.0):
+        self._lock_path = lock_path
+        self.timeout = max(
+            0.1, min(LOCK_ACQUIRE_TIMEOUT_BOUND, float(timeout_seconds))
+        )
+        self._fh = None
+        self._tlock = None
+        self._held = False
+
+    def _open_lockfile(self):
+        """Open the lock file (create-only init of the lock file itself;
+        never deleted or truncated)."""
+        if _reparse(self._lock_path):
+            raise LockRefused("lock path is reparse/symlink")
+        try:
+            return os.open(self._lock_path, os.O_RDWR)
+        except FileNotFoundError:
+            try:
+                fd = os.open(self._lock_path, os.O_RDWR | os.O_CREAT | os.O_EXCL)
+                os.write(fd, b"\0")
+                os.lseek(fd, 0, os.SEEK_SET)
+                return fd
+            except FileExistsError:
+                if _reparse(self._lock_path):
+                    raise LockRefused("lock path became reparse") from None
+                return os.open(self._lock_path, os.O_RDWR)
+            except FileNotFoundError as e:
+                raise LockRefused(
+                    f"lineage root not initialized: {e}"
+                ) from e
+
+    def acquire(self) -> None:
+        if self._held:
+            raise LockRefused("lock already held by this object")
+        tlock = _thread_lock_for(self._lock_path)
+        deadline = time.monotonic() + self.timeout
+        if not tlock.acquire(timeout=self.timeout):
+            raise LockTimeout("in-process lock contention timeout")
+        self._tlock = tlock
+        try:
+            fd = self._open_lockfile()
+            try:
+                while True:
+                    try:
+                        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+                        break
+                    except OSError:
+                        if time.monotonic() >= deadline:
+                            raise LockTimeout(
+                                "cross-process lock contention timeout"
+                            )
+                        time.sleep(_LOCK_POLL)
+                try:
+                    held = os.fstat(fd)
+                    onpath = os.stat(self._lock_path)
+                except OSError as e:
+                    raise LockRefused(f"lock stat failed: {e}") from e
+                if (held.st_dev, held.st_ino) != (onpath.st_dev, onpath.st_ino):
+                    raise LockRefused(
+                        "lock file substituted during acquisition"
+                    )
+                if _reparse(self._lock_path):
+                    raise LockRefused("lock path became reparse")
+            except BaseException:
+                os.close(fd)
+                raise
+            self._fh = fd
+            self._held = True
+        except BaseException:
+            tlock.release()
+            self._tlock = None
+            raise
+
+    def release(self) -> None:
+        if not self._held:
+            return
+        try:
+            try:
+                os.lseek(self._fh, 0, os.SEEK_SET)
+                msvcrt.locking(self._fh, msvcrt.LK_UNLCK, 1)
+            except (OSError, AttributeError):
+                pass
+        finally:
+            try:
+                os.close(self._fh)
+            except (OSError, AttributeError):
+                pass
+            self._fh = None
+            self._held = False
+            tlock, self._tlock = self._tlock, None
+            if tlock is not None:
+                tlock.release()
+
+    def __enter__(self):
+        self.acquire()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.release()
+        return False
 
 
 def root_dir(root_real: str, root_id: str) -> str:
@@ -212,9 +377,16 @@ def engage_stop(
     reason: str,
     triggering_exec: str | None = None,
     issued_by: str | None = None,
+    lock_timeout: float = 30.0,
 ) -> dict:
     """Publish a committed stop record (create-only). scope is 'lineage'
-    or 'namespace:<ns_id>'. Engagement is permanent: no disengage exists."""
+    or 'namespace:<ns_id>'. Engagement is permanent: no disengage exists.
+
+    ECG-R33-amend: commitment serializes with covered process creation
+    through the root coordination domain (root.lock). The lock is acquired
+    only for the publication section, never for an execution lifetime;
+    bounded acquisition raises LockTimeout/LockRefused, which are not
+    engagement. Caller must not hold the root lock or any namespace lock."""
     if scope != "lineage" and not scope.startswith("namespace:"):
         raise LineageError(f"invalid stop scope {scope!r}")
     record = {
@@ -228,7 +400,8 @@ def engage_stop(
         "created": time.time(),
     }
     dest = os.path.join(_sub(root_real, root_id, "stops"), f"{stop_id}.json")
-    return _publish_record(dest, record, root_real)
+    with _RootLock(root_lock_path(root_real, root_id), lock_timeout):
+        return _publish_record(dest, record, root_real)
 
 
 def revoke(
@@ -237,9 +410,13 @@ def revoke(
     target: str,
     issued_by: str | None = None,
     reason: str | None = None,
+    lock_timeout: float = 30.0,
 ) -> dict:
     """Publish a non-retractable revocation record. target is an
-    authorization_id, 'root', or 'namespace:<ns_id>'."""
+    authorization_id, 'root', or 'namespace:<ns_id>'.
+
+    ECG-R33-amend: commitment serializes with covered process creation
+    through the root coordination domain, identical to engage_stop."""
     record = {
         "schema": "ecg-revocation/v1",
         "root_id": root_id,
@@ -250,7 +427,8 @@ def revoke(
     }
     safe = target.replace(":", "-").replace("/", "-")
     dest = os.path.join(_sub(root_real, root_id, "revocations"), f"{safe}.json")
-    return _publish_record(dest, record, root_real)
+    with _RootLock(root_lock_path(root_real, root_id), lock_timeout):
+        return _publish_record(dest, record, root_real)
 
 
 def grant_continuation(

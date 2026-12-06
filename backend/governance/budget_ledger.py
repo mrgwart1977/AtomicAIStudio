@@ -870,6 +870,12 @@ def launch_fence(
     section entry always wins; a launch committed first legitimately
     precedes the stop (no retroactive termination claim).
 
+    ECG-R33-amend: effective stop and applicable revocation commitment
+    serialize with covered process creation through this same root
+    coordination domain (engage_stop/revoke publish under root.lock), so a
+    durably committed stop can no longer be bypassed by a launch admitted
+    into the precheck-to-creation interval.
+
     `create` is a zero-arg callable performing process creation; it must
     return {"proc": <object|None>, "pid": <int|None>, "error": <str|None>}.
     """

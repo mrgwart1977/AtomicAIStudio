@@ -661,3 +661,160 @@ class TestEcgV2Hardening:
         assert not os.path.isdir(
             os.path.join(_root(tmp_path), "lineage")
         )
+
+
+# ---------------------------------------------------------------------------
+# REHP-1B-H12-H1 additions: stop/revocation commitment serializes with
+# covered process creation through the root coordination domain
+# (ECG-R33-amend). Deterministic coverage: commitment cannot complete while
+# the domain is held; a timeout/failed publication is not engagement; a
+# committed stop does not terminate a running child but latches all
+# subsequent ordinary launches. All existing identities preserved verbatim.
+# ---------------------------------------------------------------------------
+
+
+class TestStopRevocationLinearization:
+    def test_stop_serializes_under_held_root_lock(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        root = _root(tmp_path)
+        v = ecg_spec.validate_authorization(spec)
+        ownership = budget_ledger.reserve(v)
+        lock_path = _lineage.root_lock_path(root, "lin-ecg")
+        external = budget_ledger.NamespaceLock(
+            "", timeout_seconds=10, lock_path=lock_path
+        )
+        external.acquire()
+        result = {}
+        ready = threading.Event()
+
+        def engage():
+            ready.set()
+            try:
+                _lineage.engage_stop(
+                    root, "lin-ecg", "stop-h1", "lineage", "owner"
+                )
+                result["engaged"] = True
+            except Exception as e:  # noqa: BLE001 - observation only
+                result["error"] = e
+
+        t = threading.Thread(target=engage)
+        t.start()
+        ready.wait(5)
+        # While the coordination domain is held by another principal the
+        # commitment must not complete. Bounded observation window.
+        t.join(timeout=0.5)
+        assert t.is_alive()
+        assert result == {}
+        external.release()
+        t.join(timeout=10)
+        assert result.get("engaged") is True
+        stops = _lineage.load_stops(root, "lin-ecg")
+        assert len(stops) == 1
+        with pytest.raises(budget_ledger.StopEngaged):
+            budget_ledger.launch_fence(
+                v, ownership, lambda: {"proc": None, "pid": None}
+            )
+
+    def test_revocation_serializes_under_held_root_lock(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        root = _root(tmp_path)
+        v = ecg_spec.validate_authorization(spec)
+        ownership = budget_ledger.reserve(v)
+        lock_path = _lineage.root_lock_path(root, "lin-ecg")
+        external = budget_ledger.NamespaceLock(
+            "", timeout_seconds=10, lock_path=lock_path
+        )
+        external.acquire()
+        result = {}
+
+        def do_revoke():
+            try:
+                _lineage.revoke(root, "lin-ecg", "auth-v2")
+                result["done"] = True
+            except Exception as e:  # noqa: BLE001 - observation only
+                result["error"] = e
+
+        t = threading.Thread(target=do_revoke)
+        t.start()
+        t.join(timeout=0.5)
+        assert t.is_alive()
+        assert result == {}
+        external.release()
+        t.join(timeout=10)
+        assert result.get("done") is True
+        assert len(_lineage.load_revocations(root, "lin-ecg")) == 1
+        with pytest.raises(budget_ledger.AuthorityRevoked):
+            budget_ledger.launch_fence(
+                v, ownership, lambda: {"proc": None, "pid": None}
+            )
+
+    def test_stop_while_child_alive_no_termination_latch_persists(
+        self, tmp_path
+    ):
+        marker = str(tmp_path / "ready.marker")
+        release = str(tmp_path / "release.marker")
+        code = (
+            "import os,time\n"
+            f"open({marker!r},'w').write('ready')\n"
+            "d=time.monotonic()+25\n"
+            f"while not os.path.exists({release!r}) and time.monotonic()<d:"
+            " time.sleep(0.02)\n"
+        )
+        spec = _v2spec(tmp_path, argv=["-c", code])
+        _v2setup(tmp_path, spec)
+        out = {}
+
+        def run():
+            out["r"] = ecg_runner.execute(spec)
+
+        t = threading.Thread(target=run)
+        t.start()
+        deadline = time.monotonic() + 10
+        while not os.path.exists(marker) and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert os.path.exists(marker)
+        _lineage.engage_stop(
+            _root(tmp_path), "lin-ecg", "stop-alive", "lineage", "owner"
+        )
+        # Existing running process is not automatically terminated.
+        assert t.is_alive()
+        open(release, "w").write("go")
+        t.join(timeout=10)
+        r = out["r"]
+        assert r["exit_code"] == 0
+        # Latch persists: subsequent ordinary launch refuses. Same argv ->
+        # same authorization digest -> same namespace (exec_id is excluded).
+        spec2 = _v2spec(tmp_path, argv=["-c", code], exec_id="exec-2")
+        r2 = ecg_runner.execute(spec2)
+        assert r2["dispositions"]["reservation"] == "REFUSED"
+        assert "StopEngaged" in " ".join(r2["errors"])
+
+    def test_stop_publication_timeout_not_engaged(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        root = _root(tmp_path)
+        lock_path = _lineage.root_lock_path(root, "lin-ecg")
+        external = budget_ledger.NamespaceLock(
+            "", timeout_seconds=10, lock_path=lock_path
+        )
+        external.acquire()
+        try:
+            with pytest.raises(_lineage.LockTimeout):
+                _lineage.engage_stop(
+                    root,
+                    "lin-ecg",
+                    "stop-to",
+                    "lineage",
+                    "owner",
+                    lock_timeout=0.3,
+                )
+            # A timed-out/failed publication is not engagement.
+            assert _lineage.load_stops(root, "lin-ecg") == []
+        finally:
+            external.release()
+        _lineage.engage_stop(
+            root, "lin-ecg", "stop-to", "lineage", "owner"
+        )
+        assert len(_lineage.load_stops(root, "lin-ecg")) == 1
