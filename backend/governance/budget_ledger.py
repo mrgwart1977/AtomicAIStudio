@@ -29,10 +29,14 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from . import publication
+from . import lineage, publication
 
 NS_SCHEMA = "ecg-ledger/v1"
 _LOCK_POLL = 0.05
+
+# Protected mandatory-record headroom (DEC-296; derived: 4 x bounded-max
+# record size for launch + terminal + receipt + stop/recovery association).
+MANDATORY_HEADROOM_BYTES = 4 * 65536
 
 
 class LedgerError(Exception):
@@ -73,6 +77,26 @@ class CapacityExhausted(LedgerError):
 
 class ReplayRefused(LedgerError):
     """Attempt to launch from a stored record or a different operation."""
+
+
+class StopEngaged(LedgerError):
+    """A committed lineage/namespace stop covers this scope (ECG-R28)."""
+
+
+class UnresolvedBlocked(LedgerError):
+    """A durable unresolved execution obligation blocks the scope (ECG-R38)."""
+
+
+class AuthorityExpired(LedgerError):
+    """Authorization expired or inside the declared uncertainty window."""
+
+
+class AuthorityRevoked(LedgerError):
+    """A non-retractable revocation covers this authority scope."""
+
+
+class LineageViolation(LedgerError):
+    """Lineage binding, scope or record integrity failure."""
 
 
 def namespace_id(authorization_id: str, authorization_digest: str) -> str:
@@ -230,10 +254,17 @@ class NamespaceLock:
     - Unsupported or uncertain locking semantics fail closed.
     """
 
-    def __init__(self, ns_dir: str, timeout_seconds: float = 30.0):
+    def __init__(
+        self,
+        ns_dir: str,
+        timeout_seconds: float = 30.0,
+        lock_path: str | None = None,
+    ):
         self.ns_dir = ns_dir
         self.timeout = max(0.1, float(timeout_seconds))
-        self._lock_path = os.path.join(ns_dir, "lock")
+        self._lock_path = (
+            lock_path if lock_path is not None else os.path.join(ns_dir, "lock")
+        )
         self._fh = None
         self._tlock = None
         self._held = False
@@ -426,22 +457,307 @@ def inspect_execution(ns_dir: str, exec_id: str) -> dict:
     return found
 
 
+# ---------------------------------------------------------------------------
+# Shared lineage-scope coordination (v2): stops, revocations, expiry,
+# unresolved obligations, recovery/continuation bypass, nested authority.
+# ---------------------------------------------------------------------------
+
+
+def _scope_covers(scope: str, ns_id: str) -> bool:
+    return scope == "lineage" or scope == f"namespace:{ns_id}"
+
+
+def _unresolved_execs(ns_dir: str, reconciled_exempt: set) -> list:
+    """Committed reservations lacking both a terminal record and an
+    authorized reconciliation record. Absence of a stop record is not
+    permission while an obligation is unresolved."""
+    res_dir = os.path.join(ns_dir, "reservations")
+    if not os.path.isdir(res_dir):
+        return []
+    try:
+        names = sorted(os.listdir(res_dir))
+    except OSError as e:
+        raise CorruptState(f"unresolved enumeration failed: {e}") from e
+    out = []
+    for name in names:
+        rec = _bounded_read_json(os.path.join(res_dir, name))
+        if rec.get("schema") != "ecg-reservation/v1":
+            raise CorruptState(f"unrecognized reservation {name}")
+        rid = rec.get("exec_id")
+        if rid in reconciled_exempt:
+            continue
+        term = os.path.join(ns_dir, "terminal", f"{rid}.json")
+        recon = os.path.join(ns_dir, "reconciliations", f"{rid}.json")
+        if not os.path.lexists(term) and not os.path.lexists(recon):
+            out.append(rid)
+    return out
+
+
+def _check_expiry(spec: dict) -> None:
+    expiry = spec.get("expiry")
+    if expiry is None:
+        return
+    nva = expiry.get("not_valid_after")
+    unc = expiry.get("uncertainty_seconds", 0)
+    now = time.time()
+    if now > nva:
+        raise AuthorityExpired(f"authority expired at {nva}")
+    if now >= nva - unc:
+        raise AuthorityExpired("expiry inside declared uncertainty window")
+
+
+def _shared_prechecks(
+    root_real: str,
+    spec: dict,
+    digest: str,
+    exclude_exec: str | None = None,
+) -> dict:
+    """Evaluate lineage-scope obligations. MUST be called inside the root
+    lock. Returns the bypass context (empty when no stop covers scope)."""
+    lin = spec.get("lineage")
+    if lin is None:
+        return {}
+    root_id = lin["root_id"]
+    try:
+        lineage.load_root(root_real, root_id)
+    except lineage.LineageError as e:
+        raise LineageViolation(f"lineage root unavailable: {e}") from e
+
+    ns_dir = namespace_dir(root_real, spec["authorization_id"], digest)
+    ns_id = os.path.basename(ns_dir)
+    children = lineage.load_children(root_real, root_id)
+    bound = [c for c in children if c.get("ns_id") == ns_id]
+    if not bound:
+        raise LineageViolation("namespace not bound to lineage root")
+    if bound[0].get("authorization_digest") != digest:
+        raise LineageViolation("lineage child digest mismatch")
+
+    # Revocations: absolute refusal, no bypass.
+    for rev in lineage.load_revocations(root_real, root_id):
+        target = rev.get("target")
+        if target in (
+            "root",
+            spec["authorization_id"],
+            f"namespace:{ns_id}",
+        ):
+            raise AuthorityRevoked(f"authority revoked: {target}")
+
+    _check_expiry(spec)
+
+    # Stop coverage: refuse unless an exact recovery capability or
+    # continuation grant covers this scope and identity.
+    covering = [
+        s
+        for s in lineage.load_stops(root_real, root_id)
+        if _scope_covers(s.get("scope", ""), ns_id)
+    ]
+    bypass = None
+    if covering:
+        cap_id = (spec.get("recovery") or {}).get("recovery_capability")
+        for cap in lineage.load_recoveries(root_real, root_id):
+            if cap.get("schema") != "ecg-recovery/v1":
+                continue
+            if cap_id and cap.get("capability_id") == cap_id:
+                if spec["exec_id"] not in cap.get("allowed_exec_ids", []):
+                    continue
+                if not _scope_covers(cap.get("covers_scope", ""), ns_id):
+                    continue
+                nva = cap.get("not_valid_after")
+                if nva is not None and time.time() > nva:
+                    continue
+                uses = lineage.recovery_consumptions(
+                    root_real, root_id, cap_id
+                )
+                if uses:
+                    # Own-consumption: the reservation committed by THIS
+                    # operation already bound this capability (reserve ->
+                    # fence revalidation). Require the marker set to be
+                    # exactly this execution's AND the committed
+                    # reservation to bind the same capability; any other
+                    # or ambiguous consumption refuses (fail closed).
+                    own = [
+                        u
+                        for u in uses
+                        if u.get("schema") == "ecg-recovery-use/v1"
+                        and u.get("capability_id") == cap_id
+                        and u.get("exec_id") == spec["exec_id"]
+                        and u.get("ns_id") == ns_id
+                    ]
+                    if len(uses) != 1 or len(own) != 1:
+                        continue
+                    res = os.path.join(
+                        ns_dir, "reservations", f"{spec['exec_id']}.json"
+                    )
+                    if not os.path.lexists(res):
+                        continue
+                    bound = _bounded_read_json(res)
+                    if (
+                        bound.get("exec_id") != spec["exec_id"]
+                        or bound.get("recovery_capability") != cap_id
+                    ):
+                        continue
+                bypass = {"kind": "recovery", "capability": cap}
+                break
+        if bypass is None:
+            now = time.time()
+            for grant in lineage.load_continuations(root_real, root_id):
+                nva = grant.get("not_valid_after")
+                if nva is not None and now > nva:
+                    continue
+                if any(
+                    _scope_covers(grant.get("covers_scope", ""), ns_id)
+                    or grant.get("covers_scope") == s.get("scope")
+                    for s in covering
+                ):
+                    bypass = {"kind": "continuation", "grant": grant}
+                    break
+        if bypass is None:
+            raise StopEngaged(
+                f"stop latched over scope: {[s.get('stop_id') for s in covering]}"
+            )
+
+    # Unresolved obligations: own namespace always; siblings because
+    # shared_obligations is declared on the root. A recovery capability's
+    # reconciles list exempts the named executions for this operation only.
+    exempt = set()
+    if exclude_exec:
+        exempt.add(exclude_exec)
+    if bypass and bypass["kind"] == "recovery":
+        exempt.update(bypass["capability"].get("reconciles", []))
+    scope_dirs = [ns_dir]
+    for child in children:
+        cdir = os.path.join(root_real, "namespaces", child.get("ns_id", ""))
+        if cdir != ns_dir and os.path.isdir(cdir):
+            scope_dirs.append(cdir)
+    unresolved = []
+    for d in scope_dirs:
+        unresolved.extend(_unresolved_execs(d, exempt))
+    if unresolved:
+        raise UnresolvedBlocked(
+            f"unresolved execution obligations: {sorted(unresolved)}"
+        )
+    return bypass or {}
+
+
+def _check_nested(root_real: str, spec: dict, dir_bound: int) -> None:
+    """Nested governed-operation authority (ECG-R34): explicit parent
+    association + carved budget within the parent's declared allowance."""
+    nested = spec.get("nested")
+    if nested is None:
+        return
+    parent_exec = nested["parent_exec_id"]
+    parent_ns = nested.get("parent_ns_id")
+    parent_dir = None
+    if parent_ns:
+        cand = os.path.join(root_real, "namespaces", parent_ns)
+        if os.path.isdir(cand):
+            parent_dir = cand
+    else:
+        lin = spec.get("lineage")
+        if lin:
+            for child in lineage.load_children(root_real, lin["root_id"]):
+                cand = os.path.join(
+                    root_real, "namespaces", child.get("ns_id", "")
+                )
+                if os.path.lexists(
+                    os.path.join(cand, "reservations", f"{parent_exec}.json")
+                ):
+                    parent_dir = cand
+                    break
+    if parent_dir is None:
+        raise LineageViolation("nested parent namespace not found")
+    pres = os.path.join(parent_dir, "reservations", f"{parent_exec}.json")
+    if not os.path.lexists(pres):
+        raise LineageViolation("nested parent reservation absent")
+    prec = _bounded_read_json(pres)
+    allowance = int(prec.get("nested_allowance", 0) or 0)
+    carved_total = 0
+    lin = spec.get("lineage")
+    scan_dirs = [parent_dir]
+    if lin:
+        for child in lineage.load_children(root_real, lin["root_id"]):
+            cand = os.path.join(root_real, "namespaces", child.get("ns_id", ""))
+            if os.path.isdir(cand) and cand not in scan_dirs:
+                scan_dirs.append(cand)
+    for d in scan_dirs:
+        rdir = os.path.join(d, "reservations")
+        try:
+            names = sorted(os.listdir(rdir))
+        except OSError as e:
+            raise CorruptState(f"nested enumeration failed: {e}") from e
+        if len(names) > dir_bound:
+            raise CapacityExhausted("nested enumeration bound exceeded")
+        for name in names:
+            rec = _bounded_read_json(os.path.join(rdir, name))
+            n = rec.get("nested")
+            if (
+                isinstance(n, dict)
+                and n.get("parent_exec_id") == parent_exec
+                and rec.get("exec_id") != spec["exec_id"]
+            ):
+                carved_total += int(n.get("carved_budget", 0) or 0)
+    if carved_total + int(nested["carved_budget"]) > allowance:
+        raise BudgetExhausted(
+            f"nested carved {carved_total + int(nested['carved_budget'])} "
+            f"> parent allowance {allowance}"
+        )
+
+
+def _commit_reservation(
+    spec: dict, digest: str, ns_dir: str, extra: dict | None = None
+) -> dict:
+    """Publish + verify the create-only reservation record."""
+    desc = _bounded_read_json(os.path.join(ns_dir, "namespace.json"))
+    record = {
+        "schema": "ecg-reservation/v1",
+        "status": "committed",
+        "exec_id": spec["exec_id"],
+        "authorization_id": spec["authorization_id"],
+        "authorization_digest": digest,
+        "ns_id": desc["ns_id"],
+        "reserved_utc": time.time(),
+    }
+    if spec.get("nested_allowance") is not None:
+        record["nested_allowance"] = spec["nested_allowance"]
+    if spec.get("nested") is not None:
+        record["nested"] = spec["nested"]
+    if spec.get("lineage") is not None:
+        record["lineage_root_id"] = spec["lineage"]["root_id"]
+    if spec.get("operation_class") and spec["operation_class"] != "execution":
+        record["operation_class"] = spec["operation_class"]
+    if extra:
+        record.update(extra)
+    body = json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
+    dest = _reservation_path(ns_dir, spec["exec_id"])
+    tmp = publication.create_temp(
+        os.path.join(ns_dir, "reservations"), "res-", body, max_bytes=65536
+    )
+    try:
+        publication.publish_final(tmp, dest, os.path.realpath(spec["evidence_root"]))
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+    back = _bounded_read_json(dest)
+    if back != record:
+        raise CorruptState("committed reservation verification failed")
+    return record
+
+
 def reserve(
     validated: dict,
     limits: dict | None = None,
     needed_evidence_bytes: int = 0,
     lock_timeout: float = 30.0,
 ) -> LaunchOwnership:
-    """Atomic bounded reservation under the namespace lock.
+    """Atomic bounded reservation under coordination locks.
 
-    1. Resolve + revalidate the initialized namespace (inside the lock).
-    2. Enumerate committed reservations within bounds; corrupted or
-       uncertain state refuses (never silently absent).
-    3. Refuse exhausted budget, duplicate/conflicting exec identity.
-    4. Account physical evidence capacity; refuse if bound would be
-       exceeded (reservation + terminal + projected outputs counted).
-    5. Publish + verify the create-only reservation.
-    6. Return single-use LaunchOwnership for THIS operation only.
+    v1 (no lineage): namespace-lock path unchanged.
+    v2 (lineage): root lock -> shared prechecks (root validity, child
+    binding, revocations, expiry, stop+bypass, unresolved) -> namespace
+    lock -> revalidate, enumerate, budget, nested, capacity+headroom ->
+    reservation publish -> release reverse order.
     """
     spec = validated["spec"]
     digest = validated["digest"]
@@ -449,75 +765,180 @@ def reserve(
     limits = limits or spec.get("limits", {})
     dir_bound = limits.get("dir_entries", 10000)
     total_cap = limits.get("total_evidence_bytes", 104857600)
+    root_real = os.path.realpath(spec["evidence_root"])
+    lin = spec.get("lineage")
+    is_v2 = lin is not None
 
-    lock = NamespaceLock(ns_dir, timeout_seconds=lock_timeout)
-    lock.acquire()
+    root_lock = None
     try:
-        desc = _load_namespace(ns_dir, spec["authorization_id"], digest)
-        res_dir = os.path.join(ns_dir, "reservations")
-        try:
-            names = sorted(os.listdir(res_dir))
-        except OSError as e:
-            raise CorruptState(f"reservation enumeration failed: {e}") from e
-        if len(names) > dir_bound:
-            raise CapacityExhausted("reservation enumeration bound exceeded")
-        committed = 0
-        seen_ids = set()
-        for name in names:
-            rec = _bounded_read_json(os.path.join(res_dir, name))
-            if rec.get("schema") != "ecg-reservation/v1":
-                raise CorruptState(f"unrecognized reservation {name}")
-            if rec.get("status") != "committed":
-                raise CorruptState(f"uncommitted reservation {name}")
-            rid = rec.get("exec_id")
-            if rid in seen_ids:
-                raise CorruptState("conflicting reservation identity")
-            seen_ids.add(rid)
-            committed += 1
-            if rid == spec["exec_id"]:
-                raise DuplicateExecution(f"exec_id already reserved: {rid}")
-
-        budget = int(desc.get("budget", spec["budget"]))
-        if committed >= budget:
-            raise BudgetExhausted(
-                f"committed {committed} >= budget {budget}"
+        bypass = {}
+        if is_v2:
+            if not os.path.isdir(lineage.root_dir(root_real, lin["root_id"])):
+                raise LineageViolation(
+                    f"lineage root missing: {lin['root_id']}"
+                )
+            root_lock = NamespaceLock(
+                ns_dir,
+                timeout_seconds=lock_timeout,
+                lock_path=lineage.root_lock_path(root_real, lin["root_id"]),
             )
-
-        # Physical evidence accounting before committing (R14).
-        usage = account_namespace(ns_dir, dir_bound)
-        projected = (
-            usage["bytes"]
-            + needed_evidence_bytes
-            + 8192  # reservation + terminal + receipt records (bounded)
-        )
-        if projected > total_cap:
-            raise CapacityExhausted(
-                f"projected {projected} > cap {total_cap}"
-            )
-
-        record = {
-            "schema": "ecg-reservation/v1",
-            "status": "committed",
-            "exec_id": spec["exec_id"],
-            "authorization_id": spec["authorization_id"],
-            "authorization_digest": digest,
-            "ns_id": desc["ns_id"],
-            "reserved_utc": time.time(),
-        }
-        body = json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
-        dest = _reservation_path(ns_dir, spec["exec_id"])
-        tmp = publication.create_temp(res_dir, "res-", body, max_bytes=65536)
-        try:
-            pub = publication.publish_final(tmp, dest, os.path.realpath(spec["evidence_root"]))
-        finally:
+            root_lock.acquire()
             try:
-                os.unlink(tmp)
-            except OSError:
-                pass
-        # Verify the committed reservation bytes independently.
-        back = _bounded_read_json(dest)
-        if back != record:
-            raise CorruptState("committed reservation verification failed")
+                bypass = _shared_prechecks(root_real, spec, digest)
+                _check_nested(root_real, spec, dir_bound)
+            except BaseException:
+                root_lock.release()
+                root_lock = None
+                raise
+
+        lock = NamespaceLock(ns_dir, timeout_seconds=lock_timeout)
+        lock.acquire()
+        try:
+            desc = _load_namespace(ns_dir, spec["authorization_id"], digest)
+            res_dir = os.path.join(ns_dir, "reservations")
+            try:
+                names = sorted(os.listdir(res_dir))
+            except OSError as e:
+                raise CorruptState(f"reservation enumeration failed: {e}") from e
+            if len(names) > dir_bound:
+                raise CapacityExhausted("reservation enumeration bound exceeded")
+            committed = 0
+            seen_ids = set()
+            for name in names:
+                rec = _bounded_read_json(os.path.join(res_dir, name))
+                if rec.get("schema") != "ecg-reservation/v1":
+                    raise CorruptState(f"unrecognized reservation {name}")
+                if rec.get("status") != "committed":
+                    raise CorruptState(f"uncommitted reservation {name}")
+                rid = rec.get("exec_id")
+                if rid in seen_ids:
+                    raise CorruptState("conflicting reservation identity")
+                seen_ids.add(rid)
+                committed += 1
+                if rid == spec["exec_id"]:
+                    raise DuplicateExecution(f"exec_id already reserved: {rid}")
+
+            budget = int(desc.get("budget", spec["budget"]))
+            if committed >= budget:
+                raise BudgetExhausted(
+                    f"committed {committed} >= budget {budget}"
+                )
+
+            usage = account_namespace(ns_dir, dir_bound)
+            headroom = MANDATORY_HEADROOM_BYTES if is_v2 else 0
+            projected = (
+                usage["bytes"] + needed_evidence_bytes + 8192 + headroom
+            )
+            if projected > total_cap:
+                raise CapacityExhausted(
+                    f"projected {projected} > cap {total_cap}"
+                )
+
+            extra = None
+            if bypass.get("kind") == "recovery":
+                cap = bypass["capability"]
+                lineage.consume_recovery(
+                    root_real,
+                    lin["root_id"],
+                    cap["capability_id"],
+                    spec["exec_id"],
+                    os.path.basename(ns_dir),
+                )
+                extra = {"recovery_capability": cap["capability_id"]}
+            elif bypass.get("kind") == "continuation":
+                extra = {"continuation_grant": bypass["grant"]["grant_id"]}
+            _commit_reservation(spec, digest, ns_dir, extra)
+        finally:
+            lock.release()
     finally:
-        lock.release()
+        if root_lock is not None:
+            root_lock.release()
     return LaunchOwnership(ns_dir=ns_dir, exec_id=spec["exec_id"])
+
+
+def launch_fence(
+    validated: dict,
+    ownership: LaunchOwnership,
+    create,
+    lock_timeout: float = 30.0,
+) -> dict:
+    """Lineage-scoped launch fence (ECG-R33, mechanism A).
+
+    A single critical section spanning shared-state recheck + launch
+    ownership consume + process creation + launch-disposition record.
+    The fence is the linearization point: a committed stop engaged before
+    section entry always wins; a launch committed first legitimately
+    precedes the stop (no retroactive termination claim).
+
+    `create` is a zero-arg callable performing process creation; it must
+    return {"proc": <object|None>, "pid": <int|None>, "error": <str|None>}.
+    """
+    spec = validated["spec"]
+    digest = validated["digest"]
+    ns_dir = ownership.ns_dir
+    root_real = os.path.realpath(spec["evidence_root"])
+    lin = spec.get("lineage")
+    is_v2 = lin is not None
+
+    if not is_v2:
+        # Legacy path: identical to historical consume+create sequence.
+        ownership.consume(ownership.operation_nonce)
+        return {"launch": None, "created": create()}
+
+    if not os.path.isdir(lineage.root_dir(root_real, lin["root_id"])):
+        raise LineageViolation(
+            f"lineage root missing: {lin['root_id']}"
+        )
+    root_lock = NamespaceLock(
+        ns_dir,
+        timeout_seconds=lock_timeout,
+        lock_path=lineage.root_lock_path(root_real, lin["root_id"]),
+    )
+    ns_id = os.path.basename(ns_dir)
+    root_lock.acquire()
+    try:
+        bypass = _shared_prechecks(
+            root_real, spec, digest, exclude_exec=spec["exec_id"]
+        )
+        lock = NamespaceLock(ns_dir, timeout_seconds=lock_timeout)
+        lock.acquire()
+        try:
+            ownership.consume(ownership.operation_nonce)
+            outcome = None
+            try:
+                outcome = create()
+            except Exception as e:  # creation failure recorded
+                outcome = {"proc": None, "pid": None, "error": str(e)}
+            record = {
+                "schema": "ecg-launch/v1",
+                "exec_id": spec["exec_id"],
+                "ns_id": ns_id,
+                "pid": outcome.get("pid"),
+                "status": (
+                    "created"
+                    if outcome.get("proc")
+                    else ("refused" if outcome.get("refused") else "launch_failed")
+                ),
+                "error": outcome.get("error"),
+                "launched_utc": time.time(),
+            }
+            ldir = os.path.join(ns_dir, "launches")
+            os.makedirs(ldir, exist_ok=True)
+            dest = os.path.join(ldir, f"{spec['exec_id']}.json")
+            body = json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
+            tmp = publication.create_temp(ldir, "lau-", body, max_bytes=65536)
+            try:
+                publication.publish_final(tmp, dest, root_real)
+            finally:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+            back = _bounded_read_json(dest)
+            if back != record:
+                raise CorruptState("launch record verification failed")
+            return {"launch": record, "created": outcome}
+        finally:
+            lock.release()
+    finally:
+        root_lock.release()

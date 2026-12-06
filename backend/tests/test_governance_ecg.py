@@ -437,3 +437,227 @@ class TestEcgRunner:
         r = ecg_runner.execute(spec)
         assert r["dispositions"]["authorization"] == "REFUSED"
         assert "parent mismatch" in " ".join(r["errors"])
+
+
+# ---------------------------------------------------------------------------
+# REHP-1B-H12 v2 additions: lineage-scoped launch fence, persistent stop,
+# unresolved obligations, recovery/continuation, nested authority, input
+# observation point. All existing identities above are preserved verbatim.
+# ---------------------------------------------------------------------------
+
+from governance import lineage as _lineage
+
+
+def _v2spec(tmp_path, argv=None, exec_id="exec-1", root_id="lin-ecg", **over):
+    s = {
+        "schema": "ecg-spec/v2",
+        "authorization_id": "auth-v2",
+        "evidence_root": _root(tmp_path),
+        "executable": sys.executable,
+        "argv": argv if argv is not None else ["-c", "pass"],
+        "cwd": _cwd(tmp_path),
+        "exec_id": exec_id,
+        "env": {"SystemRoot": os.environ.get("SystemRoot", r"C:\Windows")},
+        "budget": 5,
+        "timeout_seconds": 30,
+        "lineage": {"root_id": root_id},
+    }
+    s.update(over)
+    return s
+
+
+def _v2setup(tmp_path, spec, root_id="lin-ecg"):
+    root = _root(tmp_path)
+    v = ecg_spec.validate_authorization(spec)
+    if not os.path.lexists(
+        os.path.join(_lineage.root_dir(root, root_id), "root.json")
+    ):
+        _lineage.init_root(
+            root, root_id, spec["authorization_id"], v["digest"]
+        )
+    ns_dir = budget_ledger.namespace_dir(
+        root, spec["authorization_id"], v["digest"]
+    )
+    ns_id = os.path.basename(ns_dir)
+    if not os.path.lexists(
+        os.path.join(
+            _lineage.root_dir(root, root_id), "children", f"{ns_id}.json"
+        )
+    ):
+        _lineage.register_child(
+            root, root_id, ns_id, spec["authorization_id"], v["digest"]
+        )
+    if not os.path.lexists(os.path.join(ns_dir, "namespace.json")):
+        budget_ledger.init_namespace(
+            root, spec["authorization_id"], v["digest"], budget=spec["budget"]
+        )
+    return v
+
+
+class TestEcgV2Hardening:
+    def test_v2_stop_latch_blocks_launch_after_restart(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        r1 = ecg_runner.execute(spec)
+        assert r1["exit_code"] == 0
+        _lineage.engage_stop(
+            _root(tmp_path), "lin-ecg", "stop-1", "lineage", "owner"
+        )
+        # Simulated restart: new objects, committed records persist.
+        spec2 = _v2spec(tmp_path, exec_id="exec-2")
+        r2 = ecg_runner.execute(spec2)
+        assert r2["dispositions"]["reservation"] == "REFUSED"
+        assert "StopEngaged" in " ".join(r2["errors"])
+
+    def test_v2_stop_after_reservation_blocks_fence(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        v = _v2setup(tmp_path, spec)
+        ownership = budget_ledger.reserve(v)
+        _lineage.engage_stop(
+            _root(tmp_path), "lin-ecg", "stop-1", "lineage", "owner"
+        )
+        with pytest.raises(budget_ledger.StopEngaged):
+            budget_ledger.launch_fence(v, ownership, lambda: {"proc": None})
+
+    def test_v2_concurrent_launch_and_stop_serialized(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        v = _v2setup(tmp_path, spec)
+        ownership = budget_ledger.reserve(v)
+        outcomes = {}
+
+        def engage():
+            _lineage.engage_stop(
+                _root(tmp_path), "lin-ecg", "stop-c", "lineage", "owner"
+            )
+
+        t = threading.Thread(target=engage)
+        t.start()
+        try:
+            budget_ledger.launch_fence(v, ownership, lambda: {"proc": None, "pid": None})
+            outcomes["fence"] = "launched"
+        except budget_ledger.StopEngaged:
+            outcomes["fence"] = "refused"
+        t.join()
+        # Exactly one ordering won; both outcomes are legitimate and the
+        # committed stop is durable either way.
+        assert outcomes["fence"] in ("launched", "refused")
+        stops = _lineage.load_stops(_root(tmp_path), "lin-ecg")
+        assert len(stops) == 1
+
+    def test_v2_launch_record_published(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        r = ecg_runner.execute(spec)
+        assert r["exit_code"] == 0
+        ns = _ns_dir(tmp_path, spec)
+        launch = json.loads(
+            open(os.path.join(ns, "launches", "exec-1.json"), encoding="utf-8").read()
+        )
+        assert launch["schema"] == "ecg-launch/v1"
+        assert launch["status"] == "created"
+        assert isinstance(launch["pid"], int)
+
+    def test_v2_unresolved_blocks_scope_until_reconciled(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        v = _v2setup(tmp_path, spec)
+        budget_ledger.reserve(v)  # committed, never launched
+        spec2 = _v2spec(tmp_path, exec_id="exec-2")
+        r = ecg_runner.execute(spec2)
+        assert r["dispositions"]["reservation"] == "REFUSED"
+        assert "UnresolvedBlocked" in " ".join(r["errors"])
+        ns = _ns_dir(tmp_path, spec)
+        _lineage.reconcile_execution(ns, "exec-1", _root(tmp_path))
+        v2 = ecg_spec.validate_authorization(spec2)
+        assert budget_ledger.reserve(v2).exec_id == "exec-2"
+
+    def test_v2_recovery_success_keeps_latch(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        assert ecg_runner.execute(spec)["exit_code"] == 0
+        _lineage.engage_stop(
+            _root(tmp_path), "lin-ecg", "stop-1", "lineage", "owner"
+        )
+        _lineage.grant_recovery(
+            _root(tmp_path), "lin-ecg", "cap-1", covers_scope="lineage",
+            permitted_operation="recovery", allowed_exec_ids=["exec-r1"],
+        )
+        spec_r = _v2spec(
+            tmp_path, exec_id="exec-r1",
+            recovery={"recovery_capability": "cap-1"},
+        )
+        _v2setup(tmp_path, spec_r)
+        rr = ecg_runner.execute(spec_r)
+        assert rr["exit_code"] == 0
+        # Latch remains: a normal exec still refuses.
+        spec3 = _v2spec(tmp_path, exec_id="exec-3")
+        r3 = ecg_runner.execute(spec3)
+        assert r3["dispositions"]["reservation"] == "REFUSED"
+        assert "StopEngaged" in " ".join(r3["errors"])
+        # Recovery capability is single-use: replay refused.
+        spec_r2 = _v2spec(
+            tmp_path, exec_id="exec-r2",
+            recovery={"recovery_capability": "cap-1"},
+        )
+        r4 = ecg_runner.execute(spec_r2)
+        assert r4["dispositions"]["reservation"] == "REFUSED"
+
+    def test_v2_revocation_during_execution_prospective(self, tmp_path):
+        spec = _v2spec(tmp_path)
+        _v2setup(tmp_path, spec)
+        assert ecg_runner.execute(spec)["exit_code"] == 0
+        _lineage.revoke(_root(tmp_path), "lin-ecg", "auth-v2")
+        spec2 = _v2spec(tmp_path, exec_id="exec-2")
+        r = ecg_runner.execute(spec2)
+        assert r["dispositions"]["reservation"] == "REFUSED"
+        assert "AuthorityRevoked" in " ".join(r["errors"])
+
+    def test_v2_nested_without_allowance_refused(self, tmp_path):
+        spec = _v2spec(tmp_path)  # no nested_allowance -> default 0
+        _v2setup(tmp_path, spec)
+        assert ecg_runner.execute(spec)["exit_code"] == 0
+        child = _v2spec(
+            tmp_path, exec_id="exec-child",
+            authorization_id="auth-v2-child",
+            nested={"parent_exec_id": "exec-1", "carved_budget": 1},
+        )
+        _v2setup(tmp_path, child)
+        r = ecg_runner.execute(child)
+        assert r["dispositions"]["reservation"] == "REFUSED"
+
+    def test_v2_input_mutation_refused_at_fence(self, tmp_path):
+        inp = tmp_path / "prepared-input.txt"
+        inp.write_bytes(b"expected-bytes")
+        import hashlib
+
+        digest = hashlib.sha256(b"expected-bytes").hexdigest()
+        spec = _v2spec(
+            tmp_path,
+            input_profile={
+                "profile_id": "p1",
+                "input_path": str(inp),
+                "input_sha256": digest,
+            },
+        )
+        _v2setup(tmp_path, spec)
+        inp.write_bytes(b"mutated-after-validation")
+        r = ecg_runner.execute(spec)
+        assert r["dispositions"]["execution"] == "REFUSED"
+        ns = _ns_dir(tmp_path, spec)
+        launch = json.loads(
+            open(
+                os.path.join(ns, "launches", "exec-1.json"),
+                encoding="utf-8",
+            ).read()
+        )
+        assert launch["status"] == "refused"
+
+    def test_v1_specs_unchanged_no_fence_no_lineage(self, tmp_path):
+        spec = _spec(tmp_path, ["-c", "pass"])
+        _init(tmp_path, spec)
+        r = ecg_runner.execute(spec)
+        assert r["exit_code"] == 0
+        ns = _ns_dir(tmp_path, spec)
+        assert not os.path.isdir(os.path.join(ns, "launches"))
+        assert not os.path.isdir(
+            os.path.join(_root(tmp_path), "lineage")
+        )

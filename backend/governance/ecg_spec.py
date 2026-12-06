@@ -16,6 +16,8 @@ import os
 import re
 
 SCHEMA_VERSION = "ecg-spec/v1"
+SCHEMA_VERSION_V2 = "ecg-spec/v2"
+_SCHEMA_VERSIONS = {SCHEMA_VERSION, SCHEMA_VERSION_V2}
 
 # Absolute architectural ceilings (DEC-REHP-75). Ceilings, not defaults;
 # each authorization must carry explicit limits within these bounds.
@@ -76,6 +78,26 @@ OPTIONAL_FIELDS = frozenset(
         "sensitivity",
         "recovery",
         "metadata",
+        # ecg-spec/v2 additive fields (valid only under schema v2)
+        "lineage",
+        "expiry",
+        "operation_class",
+        "nested",
+        "nested_allowance",
+        "input_profile",
+        "stop_trigger",
+    }
+)
+
+_V2_ONLY_FIELDS = frozenset(
+    {
+        "lineage",
+        "expiry",
+        "operation_class",
+        "nested",
+        "nested_allowance",
+        "input_profile",
+        "stop_trigger",
     }
 )
 
@@ -183,8 +205,10 @@ def validate_authorization(spec) -> dict:
         _reject(f"spec: missing required fields {sorted(missing)}")
     if len(canonical_encode(spec)) > CEILINGS["spec_size_bytes"]:
         _reject("spec: size bound exceeded")
-    if spec["schema"] != SCHEMA_VERSION:
+    if spec["schema"] not in _SCHEMA_VERSIONS:
         _reject(f"schema: unsupported version {spec['schema']!r}")
+    if spec["schema"] == SCHEMA_VERSION and (set(spec) & _V2_ONLY_FIELDS):
+        _reject("spec: v2 fields under ecg-spec/v1 schema")
 
     out = dict(spec)
 
@@ -309,8 +333,15 @@ def validate_authorization(spec) -> dict:
     rec = spec.get("recovery", {})
     if not isinstance(rec, dict):
         _reject("recovery: must be an object")
-    if set(rec) - {"allow_recovery", "recovery_authorization"}:
+    if set(rec) - {
+        "allow_recovery",
+        "recovery_authorization",
+        "recovery_capability",
+    }:
         _reject("recovery: unknown fields")
+    rc = rec.get("recovery_capability")
+    if rc is not None and (not _is_str(rc) or not _ID_RE.match(rc)):
+        _reject("recovery.recovery_capability: invalid identity")
     out["recovery"] = dict(rec)
 
     # Free-form metadata, bounded
@@ -318,5 +349,98 @@ def validate_authorization(spec) -> dict:
     if meta is not None:
         _count_metadata_nodes(meta, 0, [0])
         out["metadata"] = meta
+
+    # ecg-spec/v2 fields (validated only when present; all optional)
+    lineage = spec.get("lineage")
+    if lineage is not None:
+        if not isinstance(lineage, dict):
+            _reject("lineage: must be an object")
+        if set(lineage) - {"root_id", "parent_auth_id", "parent_digest"}:
+            _reject("lineage: unknown fields")
+        if not _is_str(lineage.get("root_id")) or not _ID_RE.match(
+            lineage["root_id"]
+        ):
+            _reject("lineage.root_id: invalid identity")
+        if "parent_auth_id" in lineage and (
+            not _is_str(lineage["parent_auth_id"])
+            or not _ID_RE.match(lineage["parent_auth_id"])
+        ):
+            _reject("lineage.parent_auth_id: invalid identity")
+        if "parent_digest" in lineage and (
+            not _is_str(lineage["parent_digest"])
+            or not _HEX64_RE.match(lineage["parent_digest"])
+        ):
+            _reject("lineage.parent_digest: malformed")
+        out["lineage"] = dict(lineage)
+
+    expiry = spec.get("expiry")
+    if expiry is not None:
+        if not isinstance(expiry, dict):
+            _reject("expiry: must be an object")
+        if set(expiry) - {"not_valid_after", "uncertainty_seconds"}:
+            _reject("expiry: unknown fields")
+        nva = expiry.get("not_valid_after")
+        _check_number(nva, "expiry.not_valid_after")
+        unc = expiry.get("uncertainty_seconds", 0)
+        if not _is_int(unc) or not 0 <= unc <= 3600:
+            _reject("expiry.uncertainty_seconds: out of bounds")
+        out["expiry"] = dict(expiry)
+
+    op_class = spec.get("operation_class", "execution")
+    if op_class not in ("execution", "preparation", "recovery"):
+        _reject("operation_class: unsupported value")
+    out["operation_class"] = op_class
+
+    nested = spec.get("nested")
+    if nested is not None:
+        if not isinstance(nested, dict):
+            _reject("nested: must be an object")
+        if set(nested) - {
+            "parent_exec_id",
+            "parent_ns_id",
+            "carved_budget",
+        }:
+            _reject("nested: unknown fields")
+        if not _is_str(nested.get("parent_exec_id")) or not _ID_RE.match(
+            nested["parent_exec_id"]
+        ):
+            _reject("nested.parent_exec_id: invalid identity")
+        if "parent_ns_id" in nested and (
+            not _is_str(nested["parent_ns_id"])
+            or not nested["parent_ns_id"].startswith("ns-")
+        ):
+            _reject("nested.parent_ns_id: malformed")
+        cb = nested.get("carved_budget")
+        if not _is_int(cb) or not 1 <= cb <= CEILINGS["exec_budget"]:
+            _reject("nested.carved_budget: out of bounds")
+        out["nested"] = dict(nested)
+
+    nallow = spec.get("nested_allowance")
+    if nallow is not None:
+        if not _is_int(nallow) or not 0 <= nallow <= CEILINGS["exec_budget"]:
+            _reject("nested_allowance: out of bounds")
+        out["nested_allowance"] = nallow
+
+    profile = spec.get("input_profile")
+    if profile is not None:
+        from . import input_profile as _ip
+
+        out["input_profile"] = _ip.validate_profile(profile)
+
+    trig = spec.get("stop_trigger")
+    if trig is not None:
+        if not isinstance(trig, dict):
+            _reject("stop_trigger: must be an object")
+        if set(trig) - {"on", "scope", "reason"}:
+            _reject("stop_trigger: unknown fields")
+        on = trig.get("on")
+        if not isinstance(on, list) or not on or not all(
+            x in ("nonzero_exit", "timeout", "launch_failed") for x in on
+        ):
+            _reject("stop_trigger.on: invalid trigger list")
+        scope = trig.get("scope", "lineage")
+        if scope != "lineage" and not scope.startswith("namespace:"):
+            _reject("stop_trigger.scope: invalid")
+        out["stop_trigger"] = dict(trig)
 
     return {"spec": out, "digest": out["authorization_digest"]}
