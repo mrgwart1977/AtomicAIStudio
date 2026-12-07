@@ -559,6 +559,70 @@ def recovery_consumptions(
     ]
 
 
+# ---------------------------------------------------------------------------
+# CI inherited-eligibility family (ECG-R52, H3-II additive)
+#
+# Inherited-eligibility evidence lives at lineage root scope:
+#     lineage/<root_id>/ci_eligibility/<eligibility_id>.json       grant
+#     lineage/<root_id>/ci_eligibility/<eid>.used/<binding_id>.json use
+# These helpers only resolve directories and enumerate committed records;
+# publication decisions (grant, consumption, single-use) belong to the
+# caller inside the root coordination domain.
+# ---------------------------------------------------------------------------
+
+
+def ci_eligibility_dir(root_real: str, root_id: str) -> str:
+    return _sub(root_real, root_id, "ci_eligibility")
+
+
+def ci_eligibility_path(root_real: str, root_id: str, eligibility_id: str) -> str:
+    return os.path.join(
+        ci_eligibility_dir(root_real, root_id), f"{eligibility_id}.json"
+    )
+
+
+def ci_eligibility_use_dir(root_real: str, root_id: str, eligibility_id: str) -> str:
+    return os.path.join(
+        ci_eligibility_dir(root_real, root_id), f"{eligibility_id}.used"
+    )
+
+
+def ci_eligibility_use_path(
+    root_real: str, root_id: str, eligibility_id: str, binding_id: str
+) -> str:
+    return os.path.join(
+        ci_eligibility_use_dir(root_real, root_id, eligibility_id),
+        f"{binding_id}.json",
+    )
+
+
+def load_ci_eligibility(root_real: str, root_id: str) -> list:
+    """Committed inherited-eligibility grants. Missing directory = none;
+    use-marker directories are name entries, not grants."""
+    return _enumerate_records(ci_eligibility_dir(root_real, root_id))
+
+
+def ci_eligibility_consumptions(
+    root_real: str, root_id: str, eligibility_id: str
+) -> list:
+    """All consumption markers for an eligibility grant. Callers must
+    apply ownership validation (own-consumption vs another operation's)."""
+    used_dir = ci_eligibility_use_dir(root_real, root_id, eligibility_id)
+    if not os.path.isdir(used_dir):
+        return []
+    try:
+        names = sorted(os.listdir(used_dir))
+    except OSError as e:
+        raise LineageCorrupt(
+            f"eligibility consumption enumeration failed: {e}"
+        ) from e
+    if len(names) > LINEAGE_RECORDS_BOUND:
+        raise LineageCorrupt("eligibility consumption bound exceeded")
+    return [
+        _read_record(os.path.join(used_dir, name)) for name in names
+    ]
+
+
 def reconcile_execution(
     ns_dir: str,
     exec_id: str,
