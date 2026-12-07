@@ -23,6 +23,7 @@ _SCHEMA_VERSIONS = {SCHEMA_VERSION, SCHEMA_VERSION_V2}
 # each authorization must carry explicit limits within these bounds.
 CEILINGS = {
     "spec_size_bytes": 65536,
+    "components_aggregate_bytes": 4096,
     "argv_count": 256,
     "arg_bytes": 8192,
     "env_entries": 256,
@@ -86,6 +87,7 @@ OPTIONAL_FIELDS = frozenset(
         "nested_allowance",
         "input_profile",
         "stop_trigger",
+        "components",
     }
 )
 
@@ -98,6 +100,7 @@ _V2_ONLY_FIELDS = frozenset(
         "nested_allowance",
         "input_profile",
         "stop_trigger",
+        "components",
     }
 )
 
@@ -442,5 +445,57 @@ def validate_authorization(spec) -> dict:
         if scope != "lineage" and not scope.startswith("namespace:"):
             _reject("stop_trigger.scope: invalid")
         out["stop_trigger"] = dict(trig)
+
+    comps = spec.get("components")
+    if comps is not None:
+        if not isinstance(comps, list) or len(comps) > 16:
+            _reject("components: must be a bounded list")
+        seen_ids = set()
+        norm = []
+        for comp in comps:
+            if not isinstance(comp, dict):
+                _reject("components: entries must be objects")
+            if set(comp) - {
+                "component_id",
+                "role",
+                "authority",
+                "operation_class",
+            }:
+                _reject("components: unknown fields")
+            cid = comp.get("component_id")
+            if not _is_str(cid) or not _ID_RE.match(cid):
+                _reject("components.component_id: invalid identity")
+            if cid in seen_ids:
+                _reject("components: duplicate component_id")
+            seen_ids.add(cid)
+            if comp.get("role") not in (
+                "reporting",
+                "authorized-component",
+            ):
+                _reject("components.role: unsupported value")
+            auth = comp.get("authority")
+            if comp["role"] == "authorized-component":
+                if not isinstance(auth, dict) or not all(
+                    _is_str(auth.get(k)) and _HEX64_RE.match(auth[k])
+                    for k in ("authorization_digest",)
+                ) or not _is_str(auth.get("authorization_id")):
+                    _reject("components.authority: incomplete authority")
+            elif auth is not None and not isinstance(auth, dict):
+                _reject("components.authority: malformed")
+            oc = comp.get("operation_class", "reporting")
+            if oc not in ("reporting", "execution", "preparation"):
+                _reject("components.operation_class: unsupported value")
+            norm.append(dict(comp))
+        out["components"] = norm
+        # ECG-R14-amend: canonical aggregate of the normalized components
+        # declaration must not exceed the bounded mandatory-headroom
+        # precondition. Encoded bytes are measured, never character
+        # count; refusal occurs before reservation, launch or any
+        # execution-associated evidence side effect.
+        if (
+            len(canonical_encode(norm))
+            > CEILINGS["components_aggregate_bytes"]
+        ):
+            _reject("components: canonical aggregate exceeds 4096 bytes")
 
     return {"spec": out, "digest": out["authorization_digest"]}

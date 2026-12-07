@@ -29,14 +29,15 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from . import lineage, publication
+from . import execution_custody, lineage, publication
 
 NS_SCHEMA = "ecg-ledger/v1"
 _LOCK_POLL = 0.05
 
-# Protected mandatory-record headroom (DEC-296; derived: 4 x bounded-max
-# record size for launch + terminal + receipt + stop/recovery association).
-MANDATORY_HEADROOM_BYTES = 4 * 65536
+# Protected mandatory-record headroom (DEC-296; evolved under
+# DEC-REHP-432: 6 x bounded-max record size for launch + invocation
+# occurrence + exit observation + output capture + terminal + receipt).
+MANDATORY_HEADROOM_BYTES = 6 * 65536
 
 
 class LedgerError(Exception):
@@ -848,6 +849,17 @@ def reserve(
             elif bypass.get("kind") == "continuation":
                 extra = {"continuation_grant": bypass["grant"]["grant_id"]}
             _commit_reservation(spec, digest, ns_dir, extra)
+            if is_v2:
+                execution_custody.publish_occurrence(
+                    ns_dir,
+                    spec,
+                    _reservation_path(ns_dir, spec["exec_id"]),
+                    root_real,
+                )
+                if spec.get("components"):
+                    execution_custody.publish_components(
+                        ns_dir, spec, root_real, first_sequence=2
+                    )
         finally:
             lock.release()
     finally:

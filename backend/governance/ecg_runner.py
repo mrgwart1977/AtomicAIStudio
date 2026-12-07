@@ -21,6 +21,7 @@ import threading
 import time
 
 from . import budget_ledger, ecg_spec, input_profile as _ip
+from . import execution_custody as _custody
 from . import lineage as _leng
 from . import publication
 
@@ -278,8 +279,8 @@ def execute(spec: dict, lock_timeout: float | None = None) -> dict:
     # 6. Bounded output collection with monotonic timeout.
     timeout = spec_n["timeout_seconds"]
     sinks = {
-        "stdout": {"data": b"", "truncated": False},
-        "stderr": {"data": b"", "truncated": False},
+        "stdout": {"data": b"", "truncated": False, "bound": out_bound},
+        "stderr": {"data": b"", "truncated": False, "bound": err_bound},
     }
     t_out = threading.Thread(
         target=_reader, args=(proc.stdout, sinks["stdout"], out_bound), daemon=True
@@ -333,6 +334,10 @@ def execute(spec: dict, lock_timeout: float | None = None) -> dict:
     if t_out.is_alive() or t_err.is_alive():
         disp["cleanup"] = "UNCERTAIN_ORPHAN_RISK"
         result["observations"]["output_handles"] = "inherited retention; bounded wait exceeded"
+        if t_out.is_alive():
+            sinks["stdout"]["join_exceeded"] = True
+        if t_err.is_alive():
+            sinks["stderr"]["join_exceeded"] = True
 
     _finalize(result, spec_n, ns_dir, root_real, sinks, proc, disp)
     _maybe_engage_stop(result, spec_n, root_real, disp)
@@ -383,12 +388,130 @@ def _maybe_engage_stop(result, spec_n, root_real, disp) -> None:
         }
 
 
+def _stream_custody(sink, pub, sensitivity_class: str) -> dict:
+    """Orthogonal per-stream custody dimensions (ECG-R11-amend).
+    Capture records carry metadata only; restricted streams never carry
+    raw bytes and low-entropy digests are withheld."""
+    if sink is None:
+        return {
+            "completeness": "not-observed",
+            "termination": "never-started",
+            "sensitivity": "unknown",
+            "representation": "none",
+            "availability": "unavailable",
+            "publication": "not-attempted",
+            "observed_bytes": 0,
+            "retained_bytes": 0,
+            "omitted_bytes": None,
+            "bound_bytes": 0,
+            "sha256": None,
+            "error": None,
+        }
+    data = sink["data"]
+    truncated = sink["truncated"]
+    published = pub is not None
+    entropy_ok = len(set(data)) >= 16
+    return {
+        "completeness": (
+            "bounded-truncated-declared" if truncated else "complete"
+        ),
+        "termination": (
+            "handle-retention" if sink.get("join_exceeded") else "eof-clean"
+        ),
+        "sensitivity": sensitivity_class,
+        "representation": (
+            "original-bytes" if published else "digest-only"
+            if entropy_ok else "metadata-only"
+        ),
+        "availability": "published" if published else "unavailable",
+        "publication": "committed" if published else "failed",
+        "observed_bytes": len(data),
+        "retained_bytes": len(data) if published else 0,
+        "omitted_bytes": None,
+        "bound_bytes": sink.get("bound", 0),
+        "sha256": (
+            hashlib.sha256(data).hexdigest()
+            if (published or entropy_ok) and len(data)
+            else None
+        ),
+        "error": None if published else "output publication failed",
+    }
+
+
+def _publish_terminal_custody(result, spec_n, ns_dir, root_real, sinks,
+                              proc, disp, sens, artifacts) -> dict | None:
+    """Custody records inside the terminal critical section (caller holds
+    the namespace lock): exit observation -> output capture. Returns the
+    custody reference block embedded in ecg-terminal/v2, or None when all
+    custody publications failed (partial custody is recorded, never
+    faked). Publication failures are recorded as errors; a conflicting
+    existing record is refused, never replaced."""
+    exec_id = spec_n["exec_id"]
+    try:
+        seq = _custody.next_sequence(ns_dir, exec_id)
+    except _custody.CustodyError as e:
+        result["errors"].append(f"custody sequence failed: {e}")
+        return None
+
+    # Actual process-exit observation (ECG-R45): method + value or
+    # first-class UNKNOWN; never inferred from output content.
+    if proc is None:
+        method, value, state = "creation-failed", None, "not-applicable"
+    elif proc.returncode is None:
+        method, value, state = "unavailable", None, "unknown"
+    elif disp["execution"] == "TIMEOUT":
+        method, value, state = "terminated", proc.returncode, "observed"
+    else:
+        method, value, state = "proc-returncode", proc.returncode, "observed"
+    exit_ref = None
+    try:
+        exit_pub = _custody.publish_exit_observation(
+            ns_dir, exec_id, method, value, state, seq, root_real
+        )
+        exit_ref = exit_pub.get("path")
+        seq += 1
+    except (_custody.CustodyError, publication.PublicationError,
+            OSError) as e:
+        result["errors"].append(f"exit-observation publication failed: {e}")
+
+    restricted = bool(sens.get("restricted_output", False))
+    sens_class = "restricted" if restricted else "public"
+    outputs = {o["path"].rsplit(os.sep, 1)[-1]: o for o in artifacts["outputs"]}
+    streams = {}
+    for name in ("stdout", "stderr"):
+        sink = sinks.get(name) if sinks is not None else None
+        streams[name] = _stream_custody(
+            sink, outputs.get(name), sens_class
+        )
+    capture_ref = None
+    try:
+        cap_pub = _custody.publish_capture(
+            ns_dir, exec_id, streams, seq, root_real
+        )
+        capture_ref = cap_pub.get("path")
+        seq += 1
+    except (_custody.CustodyError, publication.PublicationError,
+            OSError) as e:
+        result["errors"].append(f"output-capture publication failed: {e}")
+
+    if exit_ref is None and capture_ref is None:
+        return None
+    return {
+        "occurrence": os.path.join(ns_dir, "occurrences", f"{exec_id}.json"),
+        "exit_observation": exit_ref,
+        "capture": capture_ref,
+        "sequence": seq,
+        "terminal_scope": "evidence-preservation",
+    }
+
+
 def _finalize(result, spec_n, ns_dir, root_real, sinks, proc, disp) -> None:
     """Finalize outputs -> publish terminal -> verify -> receipt (ECG-R11).
     Preserves all successfully published artifacts; partial custody is
     recorded, never faked. No multi-file atomicity is claimed."""
     artifacts = result["artifacts"]
     custody_states = []
+    is_v2 = spec_n.get("lineage") is not None
 
     if sinks is not None:
         for name in ("stdout", "stderr"):
@@ -418,72 +541,94 @@ def _finalize(result, spec_n, ns_dir, root_real, sinks, proc, disp) -> None:
 
     sens = spec_n.get("sensitivity", {})
     argv_public = not sens.get("sensitive_args", False)
-    terminal = {
-        "schema": "ecg-terminal/v1",
-        "exec_id": spec_n["exec_id"],
-        "authorization_id": spec_n["authorization_id"],
-        "authorization_digest": spec_n["authorization_digest"],
-        "dispositions": dict(disp),
-        "exit_code": result["exit_code"],
-        "argv": spec_n["argv"] if argv_public else "<redacted>",
-        "argv_digest": None
-        if argv_public
-        else hashlib.sha256(
-            _json_bytes(spec_n["argv"])
-        ).hexdigest(),
-        "artifacts": {
-            "outputs": [
-                {"path": o["path"], "sha256": o["sha256"], "size": o["size"]}
-                for o in artifacts["outputs"]
-            ],
-        },
-        "errors": list(result["errors"]),
-        "terminal_utc": time.time(),
-    }
-    # A terminal record must associate verified finalized output identities;
-    # it is refused structurally when custody should exist but nothing was
-    # published AND execution was observed (the outputs are mandatory).
-    mandatory_missing = (
-        sinks is not None
-        and disp["output_custody"] in ("FAILED",)
-        and disp["execution"] in ("OBSERVED_EXIT", "TIMEOUT")
-    )
-    try:
-        artifacts["terminal"] = _publish_record(
-            ns_dir, "terminal", spec_n["exec_id"], terminal, root_real
-        )
-        # Verify the committed terminal record independently.
-        with open(artifacts["terminal"]["path"], "rb") as f:
-            back = json.loads(f.read().decode("utf-8"))
-        if back != terminal:
-            raise publication.PublicationRefused("terminal verify mismatch")
-        disp["publication"] = "COMMITTED" if not mandatory_missing else "PARTIAL"
-        if mandatory_missing:
-            result["errors"].append(
-                "terminal published with mandatory output associations missing"
-            )
-    except (publication.PublicationError, OSError, json.JSONDecodeError) as e:
-        disp["publication"] = "FAILED"
-        result["errors"].append(f"terminal publication failed: {e}")
 
-    # Receipt associates the verified terminal identity only.
-    if artifacts["terminal"] is not None:
-        receipt = {
-            "schema": "ecg-receipt/v1",
-            "exec_id": spec_n["exec_id"],
-            "terminal": {
-                "path": artifacts["terminal"]["path"],
-                "sha256": artifacts["terminal"]["sha256"],
-                "size": artifacts["terminal"]["size"],
-            },
-            "reservation": os.path.join(
-                ns_dir, "reservations", f"{spec_n['exec_id']}.json"
-            ),
-            "dispositions": dict(disp),
-        }
-        try:
-            artifacts["receipt"] = _publish_record(
-                ns_dir, "receipts", spec_n["exec_id"], receipt, root_real
+    # Terminal evidence coordination (ECG-R48): a single bounded
+    # namespace-lock critical section covering custody records, terminal
+    # and receipt for v2 executions. Namespace scope only — the root lock
+    # is never acquired here and no lock spans process lifetime.
+    term_lock = None
+    if is_v2:
+        term_lock = budget_ledger.NamespaceLock(ns_dir)
+        term_lock.acquire()
+    try:
+        custody_refs = None
+        if is_v2:
+            custody_refs = _publish_terminal_custody(
+                result, spec_n, ns_dir, root_real, sinks, proc, disp,
+                sens, artifacts
             )
-        except (publication.PublicationError, OSError) as e:
-            result["errors"].append(f"receipt publication failed: {e}")
+
+        terminal = {
+            "schema": "ecg-terminal/v2" if is_v2 else "ecg-terminal/v1",
+            "exec_id": spec_n["exec_id"],
+            "authorization_id": spec_n["authorization_id"],
+            "authorization_digest": spec_n["authorization_digest"],
+            "dispositions": dict(disp),
+            "exit_code": result["exit_code"],
+            "argv": spec_n["argv"] if argv_public else "<redacted>",
+            "argv_digest": None
+            if argv_public
+            else hashlib.sha256(
+                _json_bytes(spec_n["argv"])
+            ).hexdigest(),
+            "artifacts": {
+                "outputs": [
+                    {"path": o["path"], "sha256": o["sha256"], "size": o["size"]}
+                    for o in artifacts["outputs"]
+                ],
+            },
+            "errors": list(result["errors"]),
+            "terminal_utc": time.time(),
+        }
+        if custody_refs is not None:
+            terminal["custody"] = custody_refs
+        # A terminal record must associate verified finalized output identities;
+        # it is refused structurally when custody should exist but nothing was
+        # published AND execution was observed (the outputs are mandatory).
+        mandatory_missing = (
+            sinks is not None
+            and disp["output_custody"] in ("FAILED",)
+            and disp["execution"] in ("OBSERVED_EXIT", "TIMEOUT")
+        )
+        try:
+            artifacts["terminal"] = _publish_record(
+                ns_dir, "terminal", spec_n["exec_id"], terminal, root_real
+            )
+            # Verify the committed terminal record independently.
+            with open(artifacts["terminal"]["path"], "rb") as f:
+                back = json.loads(f.read().decode("utf-8"))
+            if back != terminal:
+                raise publication.PublicationRefused("terminal verify mismatch")
+            disp["publication"] = "COMMITTED" if not mandatory_missing else "PARTIAL"
+            if mandatory_missing:
+                result["errors"].append(
+                    "terminal published with mandatory output associations missing"
+                )
+        except (publication.PublicationError, OSError, json.JSONDecodeError) as e:
+            disp["publication"] = "FAILED"
+            result["errors"].append(f"terminal publication failed: {e}")
+
+        # Receipt associates the verified terminal identity only.
+        if artifacts["terminal"] is not None:
+            receipt = {
+                "schema": "ecg-receipt/v1",
+                "exec_id": spec_n["exec_id"],
+                "terminal": {
+                    "path": artifacts["terminal"]["path"],
+                    "sha256": artifacts["terminal"]["sha256"],
+                    "size": artifacts["terminal"]["size"],
+                },
+                "reservation": os.path.join(
+                    ns_dir, "reservations", f"{spec_n['exec_id']}.json"
+                ),
+                "dispositions": dict(disp),
+            }
+            try:
+                artifacts["receipt"] = _publish_record(
+                    ns_dir, "receipts", spec_n["exec_id"], receipt, root_real
+                )
+            except (publication.PublicationError, OSError) as e:
+                result["errors"].append(f"receipt publication failed: {e}")
+    finally:
+        if term_lock is not None:
+            term_lock.release()

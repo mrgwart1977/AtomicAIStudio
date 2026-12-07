@@ -818,3 +818,28 @@ class TestStopRevocationLinearization:
             root, "lin-ecg", "stop-to", "lineage", "owner"
         )
         assert len(_lineage.load_stops(root, "lin-ecg")) == 1
+
+
+class TestEcgV2CustodyIntegration:
+    def test_v2_execution_publishes_full_custody_set(self, tmp_path):
+        spec = _v2spec(
+            tmp_path,
+            ["-c", "import sys;sys.stdout.write('hi');sys.exit(0)"],
+        )
+        _v2setup(tmp_path, spec)
+        r = ecg_runner.execute(spec)
+        assert r["exit_code"] == 0
+        ns = _ns_dir(tmp_path, spec)
+        for sub in ("occurrences", "exit_observations", "captures",
+                    "terminal", "receipts"):
+            assert os.path.lexists(
+                os.path.join(ns, sub, "exec-1.json")
+            ), sub
+        t = json.loads(
+            open(
+                os.path.join(ns, "terminal", "exec-1.json"),
+                encoding="utf-8",
+            ).read()
+        )
+        assert t["schema"] == "ecg-terminal/v2"
+        assert t["custody"]["terminal_scope"] == "evidence-preservation"
