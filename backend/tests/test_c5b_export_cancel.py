@@ -147,12 +147,14 @@ class _GateStubAdapter:
     observation and the engine's authoritative terminal commit."""
 
     def __init__(self, started, gate, *, adapter_id="ops.r542stub",
-                 opt_in=True):
+                 opt_in=True, exc_factory=None, on_unblock=None):
         self.profile = CapabilityProfile(
             adapter_id=adapter_id, display_name="R5.4.2 stub",
             adapter_kind="local", tasks=("export",))
         self.cancel_preempts_at_commit = opt_in
         self._started, self._gate = started, gate
+        self._exc_factory = exc_factory
+        self._on_unblock = on_unblock
         self.saw_event = None
 
     async def validate(self, request):
@@ -164,6 +166,10 @@ class _GateStubAdapter:
         await asyncio.to_thread(self._gate.wait)
         self.saw_event = (handle.cancel_event is not None
                           and handle.cancel_event.is_set())
+        if self._on_unblock is not None:
+            self._on_unblock(handle)
+        if self._exc_factory is not None:
+            raise self._exc_factory()
         yield {"done": True, "output": {
             "path": str(Path(handle.work_dir) / "out.mp4"),
             "kind": "video", "name": "stub.mp4"}}
@@ -291,3 +297,177 @@ def test_er04_non_optin_precedence_unchanged(settings):
         assert job.status == "succeeded"  # legacy precedence kept
         assert job.cancel_requested is True  # acceptance still persisted
         assert job.output_asset_id is not None
+
+
+# ==================== R5.4.4 — failure-terminal arbitration =============
+# Ordinary failure now arbitrates atomically against persisted
+# cancellation acceptance for opted-in jobs; integrity and unknown-
+# materiality exceptions keep an explicit 'failed' disposition; work-dir
+# residue on a cancellation path is a material cleanup failure (CL2).
+
+from app.adapters.timeline_export import _integrity, _ordinary
+
+
+def test_fr01_atomic_ordinary_failure_arbitration(settings):
+    """FR-01: opted-in ordinary failures arbitrate against the persisted
+    acceptance flag in the same atomic UPDATE — cancellation committed
+    first wins with the underlying diagnostic retained; a committed
+    failure is immutable to a later cancel; and the persisted flag — not
+    the in-memory event — is the sole arbitration authority."""
+    started, gate = threading.Event(), threading.Event()
+    stub = _GateStubAdapter(
+        started, gate,
+        exc_factory=lambda: _ordinary("stub ordinary failure"))
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-f1a")
+    t = threading.Thread(target=lambda: asyncio.run(je._execute("j-f1a")),
+                         daemon=True)
+    t.start()
+    assert started.wait(30)
+    assert je.request_cancel("j-f1a") == "cancelling"
+    gate.set()
+    t.join(30)
+    assert not t.is_alive()
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f1a")
+        assert job.status == "cancelled"
+        assert job.cancel_requested is True
+        assert job.message == "cancelled"
+        assert job.error.startswith("cancelled; superseded failure:")
+        assert "stub ordinary failure" in job.error
+        assert job.output_asset_id is None
+    assert "j-f1a" not in je._cancel_events
+
+    # failure-first: committed 'failed' is immutable to a later cancel
+    started2, gate2 = threading.Event(), threading.Event()
+    stub2 = _GateStubAdapter(
+        started2, gate2,
+        exc_factory=lambda: _ordinary("plain ordinary failure"))
+    _mk_job(sf, jid="j-f1b", adapter_id="ops.r542stub")
+    gate2.set()
+    # re-registering under the same adapter id replaces the earlier stub
+    je._registry.register(stub2)
+    asyncio.run(je._execute("j-f1b"))
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f1b")
+        assert job.status == "failed"
+        assert "plain ordinary failure" in job.error
+        assert job.cancel_requested is False
+    assert je.request_cancel("j-f1b") == "terminal"
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f1b")
+        assert job.status == "failed"
+        assert job.cancel_requested is False
+
+    # persisted authority: cancel committed while the event registration
+    # is absent still wins the guarded failure transition
+    started3, gate3 = threading.Event(), threading.Event()
+    stub3 = _GateStubAdapter(
+        started3, gate3,
+        exc_factory=lambda: _ordinary("event-unset ordinary failure"))
+    _mk_job(sf, jid="j-f1c", adapter_id="ops.r542stub")
+    je._registry.register(stub3)
+    stub3._on_unblock = lambda h: je._cancel_events.pop("j-f1c", None)
+    t3 = threading.Thread(target=lambda: asyncio.run(je._execute("j-f1c")),
+                          daemon=True)
+    t3.start()
+    assert started3.wait(30)
+    assert je.request_cancel("j-f1c") == "cancelling"
+    gate3.set()
+    t3.join(30)
+    assert not t3.is_alive()
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f1c")
+        assert job.status == "cancelled"
+        assert job.cancel_requested is True
+        assert "event-unset ordinary failure" in job.error
+
+
+def test_fr02_integrity_unknown_and_cleanup_precedence(settings):
+    """FR-02: integrity-marked and unmarked (unknown-materiality)
+    exceptions keep an explicit 'failed' disposition even with a
+    persisted acceptance; unrecoverable work-dir residue on the
+    cancellation path is a material cleanup failure; non-opt-in jobs
+    ignore the markers entirely (legacy precedence preserved)."""
+    for jid, factory, needle in (
+        ("j-f2a", lambda: _integrity("stub integrity failure"),
+         "integrity failure keeps explicit 'failed'"),
+        ("j-f2b", lambda: RuntimeError("unmarked mystery"),
+         "unknown-materiality failure keeps explicit 'failed'"),
+    ):
+        started, gate = threading.Event(), threading.Event()
+        stub = _GateStubAdapter(started, gate, exc_factory=factory)
+        je, sf = _engine(settings, stub)
+        _mk_job(sf, jid=jid)
+        t = threading.Thread(
+            target=lambda je=je, jid=jid: asyncio.run(je._execute(jid)),
+            daemon=True)
+        t.start()
+        assert started.wait(30)
+        assert je.request_cancel(jid) == "cancelling"
+        gate.set()
+        t.join(30)
+        assert not t.is_alive()
+        with sf() as s:
+            job = s.get(GenerationJob, jid)
+            assert job.status == "failed"
+            assert job.cancel_requested is True
+            assert needle in job.error
+
+    # material cleanup failure: an un-unlinkable work-dir residue on the
+    # cancellation path lands 'failed' with a durable diagnostic (CL2) —
+    # Windows refuses unlink on an open file, deterministically.
+    started, gate = threading.Event(), threading.Event()
+    held = []
+
+    def _residue(h):
+        held.append(open(Path(h.work_dir)  # noqa: SIM115 — the open
+                         / f"{h.job_id}-residue.tmp", "wb"))  # handle is
+        # deliberately retained to block unlink deterministically.
+
+    stub = _GateStubAdapter(
+        started, gate,
+        exc_factory=lambda: JobCancelled(),
+        on_unblock=_residue)
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-f2c")
+    work = Path(settings.data_dir) / "jobs" / "p1"
+    work.mkdir(parents=True, exist_ok=True)
+    t = threading.Thread(target=lambda: asyncio.run(je._execute("j-f2c")),
+                         daemon=True)
+    t.start()
+    assert started.wait(30)
+    assert je.request_cancel("j-f2c") == "cancelling"
+    gate.set()
+    t.join(30)
+    assert not t.is_alive()
+    assert held, "residue file was not created by the stub"
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f2c")
+        assert job.status == "failed"
+        assert "material cleanup failure" in job.error
+        assert job.cancel_requested is True
+    held[0].close()
+    (work / "j-f2c-residue.tmp").unlink(missing_ok=True)
+
+    # non-opt-in: the ordinary marker is advisory only — the legacy
+    # unconditional failure write is preserved
+    started, gate = threading.Event(), threading.Event()
+    stub = _GateStubAdapter(
+        started, gate, adapter_id="ops.r544plain", opt_in=False,
+        exc_factory=lambda: _ordinary("non-opt-in ordinary"))
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-f2d", adapter_id="ops.r544plain")
+    t = threading.Thread(target=lambda: asyncio.run(je._execute("j-f2d")),
+                         daemon=True)
+    t.start()
+    assert started.wait(30)
+    assert je.request_cancel("j-f2d") == "cancelling"
+    gate.set()
+    t.join(30)
+    assert not t.is_alive()
+    with sf() as s:
+        job = s.get(GenerationJob, "j-f2d")
+        assert job.status == "failed"  # legacy precedence kept
+        assert job.cancel_requested is True
+        assert "non-opt-in ordinary" in job.error

@@ -24,6 +24,22 @@ from pathlib import Path
 from typing import Any, AsyncIterator
 
 from app.adapters.base import CapabilityProfile, JobCancelled, JobHandle
+
+
+def _ordinary(msg: str) -> ValueError:
+    """Known ordinary execution failure — an opted-in job engine may
+    arbitrate it against an accepted cancellation (R5.4.4)."""
+    exc = ValueError(msg)
+    exc.ordinary_failure = True
+    return exc
+
+
+def _integrity(msg: str) -> ValueError:
+    """Material integrity failure — always keeps an explicit 'failed'
+    disposition; never arbitrated into 'cancelled' (R5.4.4)."""
+    exc = ValueError(msg)
+    exc.integrity_failure = True
+    return exc
 from app.db.models import AssetFile
 from app.domain.media import binaries, engine, supervise
 from app.domain import timeline_export as tx
@@ -86,10 +102,10 @@ class TimelineExportAdapter:
     def _source_path(self, session, sha: str, clip_id: str) -> Path:
         af = session.get(AssetFile, sha)
         if af is None:
-            raise ValueError(f"source bytes for clip {clip_id} are missing")
+            raise _integrity(f"source bytes for clip {clip_id} are missing")
         p = self._storage.file_path(session, af)
         if not p.is_file():
-            raise ValueError(
+            raise _integrity(
                 f"source file for clip {clip_id} is unavailable ({p.name})")
         return p
 
@@ -102,7 +118,7 @@ class TimelineExportAdapter:
         from app.domain.storage import hash_file
         actual, _ = hash_file(p)
         if actual != sha:
-            raise ValueError(
+            raise _integrity(
                 f"source bytes for clip {clip_id} do not match the "
                 "pinned sha256 — refusing to render")
 
@@ -213,7 +229,7 @@ class TimelineExportAdapter:
             for c in plan["clips"]:
                 if not (probe_by_clip.get(c["clip_id"]) or {}) \
                         .get("codec"):
-                    raise ValueError(
+                    raise _ordinary(
                         f"clip {c['clip_id']} has no decodable video "
                         "stream — cannot composite")
             path_kind, reason = "composite", "ade-edl/2 multitrack"
@@ -229,7 +245,7 @@ class TimelineExportAdapter:
                   tx.est_output_bytes(edl, profile_name))
         free = shutil.disk_usage(work).free
         if free < est:
-            raise ValueError(
+            raise _ordinary(
                 f"insufficient disk: need ~{est // 1024 // 1024} MiB free, "
                 f"have {free // 1024 // 1024} MiB")
 
@@ -266,7 +282,7 @@ class TimelineExportAdapter:
         try:
             if is_v2:
                 if not plan["clips"] and not plan["audio_clips"]:
-                    raise ValueError(
+                    raise _ordinary(
                         "no visible lane holds clips — nothing to composite")
                 target = tx.composite_canvas(plan, profile_name,
                                              probe_by_clip)
@@ -285,7 +301,7 @@ class TimelineExportAdapter:
                         script_path=str(script_path))
                     argv_len = sum(len(a) + 1 for a in argv)
                     if argv_len > 30000:
-                        raise ValueError(
+                        raise _ordinary(
                             f"export argv is {argv_len} chars — "
                             "exceeds the single-pass composite bound "
                             "(~30,000 chars on Windows). Long source "
@@ -322,7 +338,7 @@ class TimelineExportAdapter:
                                 ipath.unlink(missing_ok=True)
                                 tail = (r["output_tail"] or
                                         "ffmpeg failed").strip()[-300:]
-                                raise ValueError(
+                                raise _ordinary(
                                     f"stage {si} render failed: {tail}")
                             interm.append(ipath)
                             yield {"progress":
@@ -373,7 +389,7 @@ class TimelineExportAdapter:
                 # to the staged path instead.
                 argv_len = sum(len(a) + 1 for a in argv)
                 if argv_len > 30000:
-                    raise ValueError(
+                    raise _ordinary(
                         f"export argv is {argv_len} chars with "
                         f"{len(segments)} input(s) — exceeds the "
                         "single-pass encode bound (~30,000 chars on "
@@ -399,13 +415,13 @@ class TimelineExportAdapter:
                                   missing_ok=True))
         if r["timed_out"]:
             out_path.unlink(missing_ok=True)
-            raise ValueError("export timed out")
+            raise _ordinary("export timed out")
         if r["exit"] != 0:
             out_path.unlink(missing_ok=True)
             tail = (r["output_tail"] or "ffmpeg failed").strip()[-300:]
-            raise ValueError(f"ffmpeg export failed: {tail}")
+            raise _ordinary(f"ffmpeg export failed: {tail}")
         if not out_path.is_file() or out_path.stat().st_size == 0:
-            raise ValueError("ffmpeg produced no output")
+            raise _ordinary("ffmpeg produced no output")
 
         yield {"progress": 0.9, "stage": "verifying output"}
         meta = await asyncio.to_thread(
@@ -415,7 +431,7 @@ class TimelineExportAdapter:
         handle.check_cancel()
         if not meta.get("ok"):
             out_path.unlink(missing_ok=True)
-            raise ValueError("export output failed verification")
+            raise _integrity("export output failed verification")
 
         # Last arbitration point before the engine commits the
         # successful terminal outcome + output registration.

@@ -429,6 +429,11 @@ class JobEngine:
                 request=request, work_dir=str(work_dir),
                 cancel_event=cancel_ev,
             )
+            # R5.4.4 — the opt-in terminal-arbitration policy applies to
+            # every terminal path below (success, ordinary failure,
+            # cancellation, cleanup materiality); compute it once.
+            preempt = getattr(
+                adapter, "cancel_preempts_at_commit", False)
             await self._publish(job)
 
             final_output: dict[str, Any] | None = None
@@ -459,24 +464,39 @@ class JobEngine:
                         s.commit()
                         await self._publish(job)
                 except JobCancelled as exc:
-                    attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "cancelled")
-                    job.status = "cancelled"
-                    job.message = "cancelled"
-                    # Optional adapter-supplied diagnostics: when an
-                    # accepted cancellation supersedes a concurrent natural
-                    # subprocess exit, the underlying result is preserved —
-                    # never concealed — in the existing error field.
-                    diag = getattr(exc, "diagnostics", None)
-                    if diag:
-                        exit_no = diag.get("superseded_natural_exit")
-                        tail = (diag.get("output_tail") or "").strip()[-240:]
+                    # R5.4.4 — for opt-in jobs the work-dir purge runs
+                    # BEFORE the terminal commit so unrecoverable residue
+                    # (CL2) lands as a material failure, never masked as
+                    # a clean cancellation. Non-opt-in order unchanged.
+                    residual = (self._purge_work_dir(work_dir, job.id)
+                                if preempt else [])
+                    if residual:
+                        attempts_mod.finish_attempt(
+                            s, job, attempt["attempt_id"], "failed")
+                        job.status = "failed"
                         job.error = (
-                            f"cancelled; superseded subprocess exit {exit_no}"
-                            + (f" — {tail}" if tail else ""))
+                            f"cancelled; material cleanup failure — "
+                            f"{len(residual)} work-dir file(s) retained")
+                    else:
+                        attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "cancelled")
+                        job.status = "cancelled"
+                        job.message = "cancelled"
+                        # Optional adapter-supplied diagnostics: when an
+                        # accepted cancellation supersedes a concurrent natural
+                        # subprocess exit, the underlying result is preserved —
+                        # never concealed — in the existing error field.
+                        diag = getattr(exc, "diagnostics", None)
+                        if diag:
+                            exit_no = diag.get("superseded_natural_exit")
+                            tail = (diag.get("output_tail") or "").strip()[-240:]
+                            job.error = (
+                                f"cancelled; superseded subprocess exit {exit_no}"
+                                + (f" — {tail}" if tail else ""))
                     job.completed_at = utcnow()
                     s.commit()
                     await self._publish(job)
-                    self._purge_work_dir(work_dir, job.id)
+                    if not preempt:
+                        self._purge_work_dir(work_dir, job.id)
                     return
                 except asyncio.CancelledError:
                     attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "interrupted")
@@ -486,9 +506,79 @@ class JobEngine:
                     raise
                 except Exception as exc:
                     from app.domain.workers.supervisor import WorkerDeadError
+                    infra = isinstance(exc, WorkerDeadError)
+                    integrity = bool(
+                        getattr(exc, "integrity_failure", False))
+                    # Opt-in purge runs before the terminal commit so
+                    # unresolved residue is material (CL2), not masked.
+                    residual = (self._purge_work_dir(work_dir, job.id)
+                                if preempt else [])
+                    ordinary = (
+                        bool(getattr(exc, "ordinary_failure", False))
+                        and not integrity and not infra and not residual)
+                    if preempt and ordinary:
+                        self._commit_failure_or_cancel(
+                            s, job, attempt, str(exc))
+                        await self._publish(job)
+                        return
+                    if preempt:
+                        # R5.4.4-R1 — the unconditional 'failed' write
+                        # must bind the durable cancel-acknowledgment to
+                        # the PERSISTED flag inside the same atomic
+                        # statement: the session-bound attribute is stale
+                        # under expire_on_commit=False, and any pre-commit
+                        # refresh or scalar read would leave a residual
+                        # ordering window. CASE selects the diagnostic
+                        # against cancel_requested at the committing
+                        # transition — the ratified arbitration point.
+                        from sqlalchemy import case as _case
+                        from sqlalchemy import update as _upd
+                        plain = (
+                            f"material cleanup failure — {len(residual)} "
+                            f"work-dir file(s) retained; {exc}"
+                            if residual else str(exc))[:400]
+                        kind = ("cleanup" if residual else
+                                "integrity" if integrity else
+                                "unknown-materiality")
+                        ack = (f"{plain} [cancellation had been "
+                               f"accepted; {kind} failure keeps "
+                               "explicit 'failed' disposition]")[:512]
+                        landed = s.execute(
+                            _upd(GenerationJob)
+                            .where(GenerationJob.id == job.id)
+                            .where(GenerationJob.status == "running")
+                            .values(
+                                status="failed", completed_at=utcnow(),
+                                error=_case(
+                                    (GenerationJob.cancel_requested
+                                     .is_(True), ack), else_=plain))
+                            .execution_options(synchronize_session="fetch")
+                        ).rowcount == 1
+                        if not landed:
+                            # Defensive only — the engine is the sole
+                            # terminal writer; honor persisted outcome.
+                            s.rollback()
+                            job = s.get(GenerationJob, job.id)
+                            log.warning(
+                                "job %s unconditional failure write lost "
+                                "but row is %s — honoring persisted "
+                                "outcome", job.id, job.status)
+                            attempts_mod.finish_attempt(
+                                s, job, attempt["attempt_id"],
+                                job.status if job.status in TERMINAL
+                                else "failed")
+                            s.commit()
+                            await self._publish(job)
+                            return
+                        attempts_mod.finish_attempt(
+                            s, job, attempt["attempt_id"],
+                            "worker_dead" if infra else "failed")
+                        s.commit()
+                        await self._publish(job)
+                        return
                     attempts_mod.finish_attempt(
                         s, job, attempt["attempt_id"],
-                        "worker_dead" if isinstance(exc, WorkerDeadError) else "failed")
+                        "worker_dead" if infra else "failed")
                     job.status = "failed"
                     job.error = str(exc)
                     job.completed_at = utcnow()
@@ -504,10 +594,29 @@ class JobEngine:
                 # internally, so for opt-in it must run AFTER the guarded
                 # transition wins — its commit then publishes the pending
                 # asset rows + terminal fields atomically.
-                preempt = getattr(
-                    adapter, "cancel_preempts_at_commit", False)
                 guarded_terminal = False
                 if final_output is None:
+                    if preempt:
+                        residual = self._purge_work_dir(
+                            work_dir, job.id)
+                        if residual:
+                            job.status = "failed"
+                            job.error = (
+                                f"material cleanup failure — "
+                                f"{len(residual)} work-dir file(s) "
+                                "retained; adapter finished without an "
+                                "output record")[:512]
+                            job.completed_at = utcnow()
+                            attempts_mod.finish_attempt(
+                                s, job, attempt["attempt_id"], "failed")
+                            s.commit()
+                        else:
+                            self._commit_failure_or_cancel(
+                                s, job, attempt,
+                                "adapter finished without an output "
+                                "record")
+                        await self._publish(job)
+                        return
                     attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "failed")
                     job.status = "failed"
                     job.error = "adapter finished without an output record"
@@ -582,11 +691,28 @@ class JobEngine:
                             # post-command effects stayed pending and were
                             # rolled back — no unauthorized output is
                             # published; the uncommitted render output is
-                            # purged like any cancelled job's.
-                            attempts_mod.finish_attempt(
-                                s, job, attempt["attempt_id"], "cancelled")
-                            job.status = "cancelled"
-                            job.message = "cancelled"
+                            # purged like any cancelled job's. R5.4.4 —
+                            # the purge runs BEFORE the terminal commit:
+                            # unrecoverable residue is material (CL2) and
+                            # lands as 'failed' with a durable diagnostic,
+                            # never masked as a clean cancellation.
+                            residual = self._purge_work_dir(
+                                work_dir, job.id)
+                            if residual:
+                                attempts_mod.finish_attempt(
+                                    s, job, attempt["attempt_id"],
+                                    "failed")
+                                job.status = "failed"
+                                job.error = (
+                                    f"cancelled; material cleanup "
+                                    f"failure — {len(residual)} "
+                                    "work-dir file(s) retained")
+                            else:
+                                attempts_mod.finish_attempt(
+                                    s, job, attempt["attempt_id"],
+                                    "cancelled")
+                                job.status = "cancelled"
+                                job.message = "cancelled"
                             job.completed_at = utcnow()
                             s.commit()
                             await self._publish(job)
@@ -601,8 +727,8 @@ class JobEngine:
                                 "row is %s (cancel_requested=%s) — "
                                 "honoring persisted outcome",
                                 job.id, job.status, job.cancel_requested)
-                        if job.status != "succeeded":
-                            self._purge_work_dir(work_dir, job.id)
+                            if job.status != "succeeded":
+                                self._purge_work_dir(work_dir, job.id)
                         return
                     # Guarded transition won — the row's terminal status is
                     # already written in this transaction; finish_attempt's
@@ -628,6 +754,58 @@ class JobEngine:
                 # exactly once, after whichever terminal path ran
                 # (including the exceptional early returns above).
                 self._cancel_events.pop(job.id, None)
+
+    def _commit_failure_or_cancel(self, s: Session, job: GenerationJob,
+                                  attempt: dict, exc_text: str) -> str:
+        """R5.4.4 — atomic ordinary-failure terminal arbitration
+        (opt-in adapters only).
+
+        A persisted-state read followed by an unprotected failure write
+        would let an ordinary failure mask an accepted cancellation
+        (FA-03/FA-04). The terminal status therefore lands through one
+        conditional UPDATE that selects 'cancelled' or 'failed' against
+        the persisted acceptance flag inside the same atomic statement —
+        serialized against request_cancel's own conditional transition
+        by the single-writer lock. finish_attempt's internal commit then
+        carries the attempt outcome and remaining fields atomically
+        after the transition lands (the R5.4.2 ordering lesson).
+        Returns the persisted terminal status."""
+        from sqlalchemy import case as _case
+        from sqlalchemy import update as _upd
+
+        from app.domain.workers import attempts as attempts_mod
+        landed = s.execute(
+            _upd(GenerationJob)
+            .where(GenerationJob.id == job.id)
+            .where(GenerationJob.status == "running")
+            .values(
+                status=_case(
+                    (GenerationJob.cancel_requested.is_(True), "cancelled"),
+                    else_="failed"),
+                completed_at=utcnow())
+            .execution_options(synchronize_session="fetch")
+        ).rowcount == 1
+        if not landed:
+            # Defensive only — this engine is the sole terminal writer
+            # for the job. Honor whatever persisted outcome exists.
+            s.rollback()
+            job = s.get(GenerationJob, job.id)
+            log.warning("job %s failure arbitration lost but row is %s — "
+                        "honoring persisted outcome", job.id, job.status)
+            attempts_mod.finish_attempt(
+                s, job, attempt["attempt_id"],
+                job.status if job.status in TERMINAL else "failed")
+            s.commit()
+            return job.status
+        attempts_mod.finish_attempt(
+            s, job, attempt["attempt_id"], job.status)
+        if job.status == "cancelled":
+            job.message = "cancelled"
+            job.error = f"cancelled; superseded failure: {exc_text}"[:512]
+        else:
+            job.error = str(exc_text)[:512]
+        s.commit()
+        return job.status
 
     def _apply_post_command(self, s: Session, job: GenerationJob,
                             output: dict[str, Any], asset: Asset) -> None:
@@ -739,21 +917,34 @@ class JobEngine:
         asset.current_version_id = version.id
         return asset
 
-    def _purge_work_dir(self, work_dir: Path, job_id: str) -> None:
+    def _purge_work_dir(self, work_dir: Path, job_id: str) -> list[Path]:
         """Failed/cancelled jobs must not leave orphan output files that
         could masquerade as results. Assets only materialize on success, so
-        anything left in the work dir at this point is a partial artifact."""
+        anything left in the work dir at this point is a partial artifact.
+
+        Returns the paths that could not be removed — the historical
+        warn-only behavior is preserved for non-opt-in callers, while
+        opted-in (cancel-arbitrating) paths inspect the residue and
+        apply the ratified cleanup-materiality contract."""
+        residual: list[Path] = []
         try:
             for f in work_dir.glob(f"{job_id}*"):
-                if f.is_file():
-                    f.unlink(missing_ok=True)
-                elif f.is_dir() and f.name == f"{job_id}-loras":
-                    # G2-B — orphaned LoRA staging (crash/interrupt):
-                    # removed on finalize and on startup reconcile.
-                    from app.domain import model_files
-                    model_files.force_rmtree(f)
+                try:
+                    if f.is_file():
+                        f.unlink(missing_ok=True)
+                    elif f.is_dir() and f.name == f"{job_id}-loras":
+                        # G2-B — orphaned LoRA staging (crash/interrupt):
+                        # removed on finalize and on startup reconcile.
+                        from app.domain import model_files
+                        model_files.force_rmtree(f)
+                except OSError:
+                    residual.append(f)
         except OSError:
-            log.warning("could not purge work-dir outputs for %s", job_id)
+            residual.append(work_dir)
+        if residual:
+            log.warning("could not purge work-dir outputs for %s: %s",
+                        job_id, [p.name for p in residual])
+        return residual
 
     def _finalize_crash(self, job_id: str) -> None:
         try:
