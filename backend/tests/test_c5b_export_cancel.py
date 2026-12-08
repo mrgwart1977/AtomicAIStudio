@@ -15,8 +15,16 @@ from pathlib import Path
 
 import pytest
 
-from app.adapters.base import JobCancelled, JobHandle
+from sqlalchemy import select as _select
+
+from app.adapters.base import CapabilityProfile, JobCancelled, JobHandle
+from app.adapters.registry import AdapterRegistry
 from app.adapters.timeline_export import TimelineExportAdapter
+from app.db.models import Asset, GenerationJob, Project
+from app.db.session import create_engine_for, session_factory
+from app.domain.events import EventBus
+from app.domain.jobs import JobEngine
+from app.main import run_migrations
 
 _adapter = TimelineExportAdapter(None, None, None)
 PY = sys.executable
@@ -123,3 +131,163 @@ def test_flag_unset_success_passthrough(tmp_path):
     handle = _handle(tmp_path)
     r = _run_supervised([PY, "-c", "import sys;sys.exit(0)"], handle)
     assert r["exit"] == 0 and r["cancelled"] is False
+
+
+# ==================== R5.4.2 — engine-level terminal arbitration ========
+# The identities below drive the REAL job engine (real WAL database,
+# real request_cancel, real _execute path) with a deterministic stub
+# adapter — threading.Event barriers place the cancellation exactly
+# inside the observation-to-commit window. No sleeps, no monkeypatching.
+
+
+class _GateStubAdapter:
+    """Yields progress, blocks on a test-owned gate (off the event
+    loop via to_thread), then yields done — letting the test deliver a
+    real request_cancel precisely between the adapter's last
+    observation and the engine's authoritative terminal commit."""
+
+    def __init__(self, started, gate, *, adapter_id="ops.r542stub",
+                 opt_in=True):
+        self.profile = CapabilityProfile(
+            adapter_id=adapter_id, display_name="R5.4.2 stub",
+            adapter_kind="local", tasks=("export",))
+        self.cancel_preempts_at_commit = opt_in
+        self._started, self._gate = started, gate
+        self.saw_event = None
+
+    async def validate(self, request):
+        return []
+
+    async def run(self, handle):
+        yield {"progress": 0.5, "stage": "stub-run"}
+        self._started.set()
+        await asyncio.to_thread(self._gate.wait)
+        self.saw_event = (handle.cancel_event is not None
+                          and handle.cancel_event.is_set())
+        yield {"done": True, "output": {
+            "path": str(Path(handle.work_dir) / "out.mp4"),
+            "kind": "video", "name": "stub.mp4"}}
+
+
+def _engine(settings, stub):
+    run_migrations(settings.db_url)
+    reg = AdapterRegistry()
+    reg.register(stub)
+    return (JobEngine(session_factory(create_engine_for(settings.db_url)),
+                      reg, EventBus(), settings.data_dir),
+            session_factory(create_engine_for(settings.db_url)))
+
+
+def _mk_job(sf, *, jid, adapter_id="ops.r542stub", status="running"):
+    with sf() as s:
+        if s.get(Project, "p1") is None:
+            s.add(Project(id="p1", name="P"))
+            s.flush()
+        s.add(GenerationJob(
+            id=jid, project_id="p1", adapter_id=adapter_id,
+            kind="export", request_json={}, status=status,
+            resumable=False, idempotency_key=f"k-{jid}"))
+        s.commit()
+
+
+def test_er01_cancel_accepted_in_commit_window_wins(settings):
+    """ER-01/EC-04+EC-05: request_cancel landing after the adapter's
+    final observation but before authoritative commitment -> the opt-in
+    guarded transition loses, job ends 'cancelled', no output asset is
+    published, the uncommitted output is purged, and the event
+    registration lived through the window then was removed."""
+    started, gate = threading.Event(), threading.Event()
+    stub = _GateStubAdapter(started, gate)
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-er")
+    work = Path(settings.data_dir) / "jobs" / "p1"
+    work.mkdir(parents=True, exist_ok=True)
+    orphan = work / "j-er-export.mp4"
+    orphan.write_bytes(b"partial")
+    t = threading.Thread(target=lambda: asyncio.run(je._execute("j-er")),
+                         daemon=True)
+    t.start()
+    assert started.wait(30)
+    assert je.request_cancel("j-er") == "cancelling"
+    gate.set()
+    t.join(30)
+    assert not t.is_alive()
+    with sf() as s:
+        job = s.get(GenerationJob, "j-er")
+        assert job.status == "cancelled"
+        assert job.cancel_requested is True
+        assert job.output_asset_id is None
+        assert s.execute(_select(Asset)).scalars().all() == []
+    assert stub.saw_event is True  # registration retained thru the window
+    assert "j-er" not in je._cancel_events  # removed after commitment
+    assert not orphan.exists()
+
+
+def test_er02_committed_success_beats_late_cancel(settings):
+    """ER-02/EC-08: authoritative 'succeeded' commit lands first ->
+    a later request_cancel returns 'terminal' and mutates nothing."""
+    started, gate = threading.Event(), threading.Event()
+    stub = _GateStubAdapter(started, gate)
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-er")
+    gate.set()
+    asyncio.run(je._execute("j-er"))
+    with sf() as s:
+        job = s.get(GenerationJob, "j-er")
+        assert job.status == "succeeded"
+        assert job.output_asset_id is not None
+    assert je.request_cancel("j-er") == "terminal"
+    with sf() as s:
+        job = s.get(GenerationJob, "j-er")
+        assert job.status == "succeeded"
+        assert job.output_asset_id is not None
+        assert job.cancel_requested is False
+
+
+def test_er03_atomic_acceptance_transitions(settings):
+    """ER-03: atomic conditional acceptance — running -> 'cancelling'
+    (persisted, idempotent), queued -> 'cancelled' row transition,
+    terminal -> 'terminal', unknown -> 'not_found'. Acceptance is
+    decided by the persisted row at UPDATE time, never a stale read."""
+    je, sf = _engine(
+        settings, _GateStubAdapter(threading.Event(), threading.Event()))
+    _mk_job(sf, jid="j-run", status="running")
+    _mk_job(sf, jid="j-q", status="queued")
+    _mk_job(sf, jid="j-done", status="succeeded")
+    assert je.request_cancel("j-run") == "cancelling"
+    with sf() as s:
+        assert s.get(GenerationJob, "j-run").cancel_requested is True
+        assert s.get(GenerationJob, "j-run").status == "running"
+    assert je.request_cancel("j-run") == "cancelling"  # idempotent
+    assert je.request_cancel("j-q") == "cancelled"
+    with sf() as s:
+        j = s.get(GenerationJob, "j-q")
+        assert j.status == "cancelled" and j.cancel_requested is True
+    assert je.request_cancel("j-done") == "terminal"
+    with sf() as s:
+        assert s.get(GenerationJob, "j-done").cancel_requested is False
+    assert je.request_cancel("j-nope") == "not_found"
+
+
+def test_er04_non_optin_precedence_unchanged(settings):
+    """ER-04: a non-opt-in adapter keeps the legacy unconditional
+    terminal write — acceptance persists but does not preempt the
+    commit (established shared-job semantics preserved)."""
+    started, gate = threading.Event(), threading.Event()
+    stub = _GateStubAdapter(started, gate, adapter_id="ops.r542plain",
+                            opt_in=False)
+    je, sf = _engine(settings, stub)
+    _mk_job(sf, jid="j-plain", adapter_id="ops.r542plain")
+    t = threading.Thread(
+        target=lambda: asyncio.run(je._execute("j-plain")), daemon=True)
+    t.start()
+    assert started.wait(30)
+    assert je.request_cancel("j-plain") == "cancelling"
+    gate.set()
+    t.join(30)
+    assert not t.is_alive()
+    with sf() as s:
+        job = s.get(GenerationJob, "j-plain")
+        assert job.status == "succeeded"  # legacy precedence kept
+        assert job.cancel_requested is True  # acceptance still persisted
+        assert job.output_asset_id is not None

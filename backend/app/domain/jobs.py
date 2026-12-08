@@ -192,13 +192,22 @@ class JobEngine:
             job = s.get(GenerationJob, job_id)
             if job is None:
                 return "not_found"
-            if job.status in TERMINAL:
-                return "terminal"
-            job.cancel_requested = True
-            if job.status == "queued":
-                job.status = "cancelled"
-                job.message = "cancelled before it started"
-                job.completed_at = utcnow()
+            # Atomic conditional acceptance (R5.4.2): the persisted row
+            # state at UPDATE time decides — a terminal commit that lands
+            # first makes these statements no-ops instead of reporting a
+            # stale 'cancelling'/'cancelled'. Single-writer serialization
+            # under WAL + busy_timeout makes the transition exclusive
+            # with the engine's terminal write.
+            from sqlalchemy import update as _upd
+            queued = s.execute(
+                _upd(GenerationJob)
+                .where(GenerationJob.id == job_id)
+                .where(GenerationJob.status == "queued")
+                .values(cancel_requested=True, status="cancelled",
+                        message="cancelled before it started",
+                        completed_at=utcnow())
+                .execution_options(synchronize_session="fetch"))
+            if queued.rowcount == 1:
                 # A queued job never dispatched — return the spend hold
                 # booked at commit instead of stranding an open
                 # reservation on budget forever (adapter-side release
@@ -208,8 +217,14 @@ class JobEngine:
                                reason="cancelled before dispatch")
                 s.commit()
                 return "cancelled"
+            running = s.execute(
+                _upd(GenerationJob)
+                .where(GenerationJob.id == job_id)
+                .where(GenerationJob.status == "running")
+                .values(cancel_requested=True)
+                .execution_options(synchronize_session="fetch"))
             s.commit()
-            return "cancelling"
+            return "cancelling" if running.rowcount == 1 else "terminal"
 
     # ---------- execution ----------
 
@@ -418,115 +433,201 @@ class JobEngine:
 
             final_output: dict[str, Any] | None = None
             try:
-                async for update in adapter.run(handle):
-                    job.progress = float(update.get("progress", job.progress))
-                    job.message = update.get("message", job.message)
-                    if patch := update.get("attempt"):
-                        attempts_mod.patch_attempt(s, job, attempt["attempt_id"], patch)
-                    detail = update.get("detail")
-                    if detail is not None:
-                        merged = dict(job.progress_json or {})
-                        # Attempt history is engine-owned — adapter detail
-                        # may never overwrite it.
-                        merged.update({k: v for k, v in detail.items()
-                                       if k != "attempts"})
-                        job.progress_json = merged
-                        # C2.0b — adapter spend markers settle/release/hold
-                        # the job's reservation in the same commit as the
-                        # progress update. Ambiguous outcomes hold the
-                        # reservation open; there is no silent release.
-                        if sa_action := detail.get("spend_action"):
-                            from app.domain import spend as _spend
-                            _spend.apply_action(s, job=job, action=sa_action)
-                    if update.get("done"):
-                        final_output = update.get("output")
+                try:
+                    async for update in adapter.run(handle):
+                        job.progress = float(update.get("progress", job.progress))
+                        job.message = update.get("message", job.message)
+                        if patch := update.get("attempt"):
+                            attempts_mod.patch_attempt(s, job, attempt["attempt_id"], patch)
+                        detail = update.get("detail")
+                        if detail is not None:
+                            merged = dict(job.progress_json or {})
+                            # Attempt history is engine-owned — adapter detail
+                            # may never overwrite it.
+                            merged.update({k: v for k, v in detail.items()
+                                           if k != "attempts"})
+                            job.progress_json = merged
+                            # C2.0b — adapter spend markers settle/release/hold
+                            # the job's reservation in the same commit as the
+                            # progress update. Ambiguous outcomes hold the
+                            # reservation open; there is no silent release.
+                            if sa_action := detail.get("spend_action"):
+                                from app.domain import spend as _spend
+                                _spend.apply_action(s, job=job, action=sa_action)
+                        if update.get("done"):
+                            final_output = update.get("output")
+                        s.commit()
+                        await self._publish(job)
+                except JobCancelled as exc:
+                    attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "cancelled")
+                    job.status = "cancelled"
+                    job.message = "cancelled"
+                    # Optional adapter-supplied diagnostics: when an
+                    # accepted cancellation supersedes a concurrent natural
+                    # subprocess exit, the underlying result is preserved —
+                    # never concealed — in the existing error field.
+                    diag = getattr(exc, "diagnostics", None)
+                    if diag:
+                        exit_no = diag.get("superseded_natural_exit")
+                        tail = (diag.get("output_tail") or "").strip()[-240:]
+                        job.error = (
+                            f"cancelled; superseded subprocess exit {exit_no}"
+                            + (f" — {tail}" if tail else ""))
+                    job.completed_at = utcnow()
                     s.commit()
                     await self._publish(job)
-            except JobCancelled as exc:
-                attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "cancelled")
-                job.status = "cancelled"
-                job.message = "cancelled"
-                # Optional adapter-supplied diagnostics: when an
-                # accepted cancellation supersedes a concurrent natural
-                # subprocess exit, the underlying result is preserved —
-                # never concealed — in the existing error field.
-                diag = getattr(exc, "diagnostics", None)
-                if diag:
-                    exit_no = diag.get("superseded_natural_exit")
-                    tail = (diag.get("output_tail") or "").strip()[-240:]
-                    job.error = (
-                        f"cancelled; superseded subprocess exit {exit_no}"
-                        + (f" — {tail}" if tail else ""))
-                job.completed_at = utcnow()
-                s.commit()
-                await self._publish(job)
-                self._purge_work_dir(work_dir, job.id)
-                return
-            except asyncio.CancelledError:
-                attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "interrupted")
-                job.status = "failed"
-                job.error = "cancelled by shutdown"
-                s.commit()
-                raise
-            except Exception as exc:
-                from app.domain.workers.supervisor import WorkerDeadError
-                attempts_mod.finish_attempt(
-                    s, job, attempt["attempt_id"],
-                    "worker_dead" if isinstance(exc, WorkerDeadError) else "failed")
-                job.status = "failed"
-                job.error = str(exc)
-                job.completed_at = utcnow()
-                s.commit()
-                await self._publish(job)
-                self._purge_work_dir(work_dir, job.id)
-                return
-            finally:
-                self._cancel_events.pop(job.id, None)
-
-            if final_output is None:
-                attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "failed")
-                job.status = "failed"
-                job.error = "adapter finished without an output record"
-                self._purge_work_dir(work_dir, job.id)
-            elif final_output.get("no_asset"):
-                job.result_json = final_output.get("result")
-                attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "succeeded")
-                job.status = "succeeded"
-                job.progress = 1.0
-            else:
-                try:
-                    asset = self._register_asset(s, job, final_output)
-                    job.output_asset_id = asset.id
-                    for extra in final_output.get("extra_assets") or []:
-                        self._register_asset(s, job, {
-                            "origin": final_output.get("origin", "generated"),
-                            "media": final_output.get("media"),
-                            **extra,
-                        })
-                except Exception as exc:
-                    # Artifact registration IS job success — a partial
-                    # CAS/asset failure must not produce a 'succeeded'
-                    # job with no artifact, nor strand the job in
-                    # 'running' until a restart sweep. Spend actions
-                    # already committed by adapter progress stay as
-                    # recorded (settled stays settled, held stays open)
-                    # — only the uncommitted asset rows roll back.
-                    s.rollback()
-                    job = s.get(GenerationJob, job_id)
-                    attempts_mod.finish_attempt(
-                        s, job, attempt["attempt_id"], "failed")
-                    job.status = "failed"
-                    job.error = f"asset registration failed: {exc}"
                     self._purge_work_dir(work_dir, job.id)
+                    return
+                except asyncio.CancelledError:
+                    attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "interrupted")
+                    job.status = "failed"
+                    job.error = "cancelled by shutdown"
+                    s.commit()
+                    raise
+                except Exception as exc:
+                    from app.domain.workers.supervisor import WorkerDeadError
+                    attempts_mod.finish_attempt(
+                        s, job, attempt["attempt_id"],
+                        "worker_dead" if isinstance(exc, WorkerDeadError) else "failed")
+                    job.status = "failed"
+                    job.error = str(exc)
+                    job.completed_at = utcnow()
+                    s.commit()
+                    await self._publish(job)
+                    self._purge_work_dir(work_dir, job.id)
+                    return
+
+                # R5.4.2 — opted-in adapters (C5b export) arbitrate the
+                # terminal outcome through a conditional transition
+                # guarded by the persisted cancellation state instead of
+                # an unconditional write. finish_attempt commits
+                # internally, so for opt-in it must run AFTER the guarded
+                # transition wins — its commit then publishes the pending
+                # asset rows + terminal fields atomically.
+                preempt = getattr(
+                    adapter, "cancel_preempts_at_commit", False)
+                guarded_terminal = False
+                if final_output is None:
+                    attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "failed")
+                    job.status = "failed"
+                    job.error = "adapter finished without an output record"
+                    self._purge_work_dir(work_dir, job.id)
+                elif final_output.get("no_asset"):
+                    job.result_json = final_output.get("result")
+                    job.progress = 1.0
+                    if preempt:
+                        guarded_terminal = True
+                    else:
+                        attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "succeeded")
+                        job.status = "succeeded"
                 else:
+                    try:
+                        asset = self._register_asset(s, job, final_output)
+                        job.output_asset_id = asset.id
+                        for extra in final_output.get("extra_assets") or []:
+                            self._register_asset(s, job, {
+                                "origin": final_output.get("origin", "generated"),
+                                "media": final_output.get("media"),
+                                **extra,
+                            })
+                    except Exception as exc:
+                        # Artifact registration IS job success — a partial
+                        # CAS/asset failure must not produce a 'succeeded'
+                        # job with no artifact, nor strand the job in
+                        # 'running' until a restart sweep. Spend actions
+                        # already committed by adapter progress stay as
+                        # recorded (settled stays settled, held stays open)
+                        # — only the uncommitted asset rows roll back.
+                        s.rollback()
+                        job = s.get(GenerationJob, job_id)
+                        attempts_mod.finish_attempt(
+                            s, job, attempt["attempt_id"], "failed")
+                        job.status = "failed"
+                        job.error = f"asset registration failed: {exc}"
+                        self._purge_work_dir(work_dir, job.id)
+                    else:
+                        job.progress = 1.0
+                        if preempt:
+                            guarded_terminal = True
+                        else:
+                            attempts_mod.finish_attempt(
+                                s, job, attempt["attempt_id"], "succeeded")
+                            job.status = "succeeded"
+                            self._apply_post_command(s, job, final_output,
+                                                     asset)
+                if guarded_terminal:
+                    # The terminal outcome lands ONLY if the persisted row
+                    # is still 'running' AND carries no committed
+                    # cancellation acceptance. request_cancel's acceptance
+                    # is itself an atomic conditional UPDATE on the same
+                    # row — the single-writer lock serializes the two
+                    # transitions, so a cancellation committed first always
+                    # wins here and a terminal committed first always reads
+                    # 'terminal' there. The persisted flag, not the
+                    # in-memory event, is the authority.
+                    from sqlalchemy import update as _upd
+                    won = s.execute(
+                        _upd(GenerationJob)
+                        .where(GenerationJob.id == job.id)
+                        .where(GenerationJob.status == "running")
+                        .where(GenerationJob.cancel_requested.is_(False))
+                        .values(status="succeeded", completed_at=utcnow())
+                        .execution_options(synchronize_session="fetch")
+                    ).rowcount == 1
+                    if not won:
+                        s.rollback()
+                        job = s.get(GenerationJob, job_id)
+                        if job.status == "running" and job.cancel_requested:
+                            # Committed cancellation wins: asset rows and
+                            # post-command effects stayed pending and were
+                            # rolled back — no unauthorized output is
+                            # published; the uncommitted render output is
+                            # purged like any cancelled job's.
+                            attempts_mod.finish_attempt(
+                                s, job, attempt["attempt_id"], "cancelled")
+                            job.status = "cancelled"
+                            job.message = "cancelled"
+                            job.completed_at = utcnow()
+                            s.commit()
+                            await self._publish(job)
+                        else:
+                            # Defensive only — this engine is the sole
+                            # terminal writer for the job. Honor whatever
+                            # persisted outcome exists without overwrite;
+                            # never purge output that someone else may
+                            # have committed.
+                            log.warning(
+                                "job %s guarded terminal commit lost but "
+                                "row is %s (cancel_requested=%s) — "
+                                "honoring persisted outcome",
+                                job.id, job.status, job.cancel_requested)
+                        if job.status != "succeeded":
+                            self._purge_work_dir(work_dir, job.id)
+                        return
+                    # Guarded transition won — the row's terminal status is
+                    # already written in this transaction; finish_attempt's
+                    # internal commit now publishes the pending asset
+                    # registration + progress + result atomically with it.
                     attempts_mod.finish_attempt(
                         s, job, attempt["attempt_id"], "succeeded")
-                    job.status = "succeeded"
-                    job.progress = 1.0
-                    self._apply_post_command(s, job, final_output, asset)
-            job.completed_at = utcnow()
-            s.commit()
-            await self._publish(job)
+                    if final_output is not None \
+                            and not final_output.get("no_asset"):
+                        self._apply_post_command(s, job, final_output,
+                                                 asset)
+                    job.completed_at = utcnow()
+                    s.commit()
+                    await self._publish(job)
+                    return
+                job.completed_at = utcnow()
+                s.commit()
+                await self._publish(job)
+            finally:
+                # R5.4.2 — the registration must outlive authoritative
+                # terminal commitment so request_cancel can still signal
+                # during the observation-to-commit window; it is removed
+                # exactly once, after whichever terminal path ran
+                # (including the exceptional early returns above).
+                self._cancel_events.pop(job.id, None)
 
     def _apply_post_command(self, s: Session, job: GenerationJob,
                             output: dict[str, Any], asset: Asset) -> None:

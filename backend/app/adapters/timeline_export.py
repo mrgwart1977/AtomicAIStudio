@@ -30,6 +30,12 @@ from app.domain import timeline_export as tx
 
 
 class TimelineExportAdapter:
+    # R5.4.2 — opt-in engine terminal arbitration: the engine lands this
+    # adapter's terminal outcome through a conditional transition guarded
+    # by the persisted cancellation state (jobs.py). Carried on the
+    # adapter, not the frozen CapabilityProfile; default off for every
+    # other job type.
+    cancel_preempts_at_commit = True
     profile = CapabilityProfile(
         adapter_id="ops.timeline.export",
         display_name="Export timeline",
