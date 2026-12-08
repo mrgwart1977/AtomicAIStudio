@@ -143,6 +143,8 @@ class TimelineExportAdapter:
         outcome is preserved as cancellation diagnostics, never
         concealed. An observed cancellation keeps the existing path."""
         if r["cancelled"]:
+            if cleanup is not None:
+                cleanup()
             raise JobCancelled()
         if handle.cancel_event is not None \
                 and handle.cancel_event.is_set():

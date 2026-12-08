@@ -428,6 +428,45 @@ def test_composite_cancel_during_render_cleans_output(client,
     monkeypatch.setattr(supervise, "run", real_run)
 
 
+def test_composite_masked_exit_cancel_cleans_output(client, tmp_path,
+                                                    monkeypatch):
+    """Cancel accepted mid-render + masked natural exit → JobCancelled
+    carrying superseded-exit diagnostics; partial output unlinked."""
+    import asyncio, threading
+    pid = make_project(client)["id"]
+    edl = _v2_edl_for(client, pid, tmp_path)
+    cancel = threading.Event()
+    ad = _adapter(client)
+
+    def fake_run(argv, timeout_s=0, cancel=None):
+        out = Path(argv[-1])
+        out.write_bytes(b"partial render")
+        cancel.set()
+        return {"cancelled": False, "timed_out": False, "exit": -9,
+                "output_tail": "killed by signal"}
+
+    monkeypatch.setattr(supervise, "run", fake_run)
+    # Pre-seed the encoder cache — h264_encoder() would otherwise call
+    # the fake runner and cache a bogus pick for later real renders.
+    ff = binaries.ffmpeg()
+    if ff:
+        monkeypatch.setitem(tx._ENCODER_CACHE, ff["path"],
+                            "libopenh264")
+    # Probes: real ffprobe on garbage bytes fails — fake probe instead.
+    monkeypatch.setattr(
+        "app.adapters.timeline_export.engine.probe",
+        lambda p, cancel=None: {"ok": True, "codec": "h264",
+                                "width": 320, "height": 240, "fps": 24,
+                                "audio": []})
+    from app.adapters.base import JobCancelled
+    h = _handle(client, edl, tmp_path, cancel=cancel)
+    with pytest.raises(JobCancelled) as ei:
+        asyncio.run(_drain(ad.run(h)))
+    out = tmp_path / "j1-export.mp4"
+    assert not out.exists()  # partial output removed — no phantom
+    assert ei.value.diagnostics["superseded_natural_exit"] == -9
+
+
 def test_composite_ffmpeg_exit_failure_cleans_output(client, tmp_path,
                                                      monkeypatch):
     """ffmpeg exit!=0 → job error, output removed, tail surfaces."""
