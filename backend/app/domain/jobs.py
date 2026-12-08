@@ -442,10 +442,21 @@ class JobEngine:
                         final_output = update.get("output")
                     s.commit()
                     await self._publish(job)
-            except JobCancelled:
+            except JobCancelled as exc:
                 attempts_mod.finish_attempt(s, job, attempt["attempt_id"], "cancelled")
                 job.status = "cancelled"
                 job.message = "cancelled"
+                # Optional adapter-supplied diagnostics: when an
+                # accepted cancellation supersedes a concurrent natural
+                # subprocess exit, the underlying result is preserved —
+                # never concealed — in the existing error field.
+                diag = getattr(exc, "diagnostics", None)
+                if diag:
+                    exit_no = diag.get("superseded_natural_exit")
+                    tail = (diag.get("output_tail") or "").strip()[-240:]
+                    job.error = (
+                        f"cancelled; superseded subprocess exit {exit_no}"
+                        + (f" — {tail}" if tail else ""))
                 job.completed_at = utcnow()
                 s.commit()
                 await self._publish(job)
