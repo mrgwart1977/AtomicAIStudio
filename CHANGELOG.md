@@ -2,6 +2,33 @@
 
 ## Unreleased
 
+- **REHP-1B-H — release-engineering hardening chain (technically complete;
+  consolidated closure pending)**: the REHP-1B Execution Custody Guard
+  core + shared publication foundation is implemented across five
+  individually authorized stages — H12 execution-safeguard hardening
+  (+36 identities, PR #230, merge `b6c84b28`, merged-main CI
+  `47690971399`), H12-H1 root-lock stop/revocation linearization (+4,
+  PR #231, `3628aa21`, `47727033137`), H3-I execution custody (+29,
+  PR #232, `6feb456d`, `47753651771`), H3-II CI recovery binding and
+  temporal association (+33, PR #233, `1d0647dd`, `47858711758`) and H4
+  integrated synthetic verification via ratified H4-IVS/v1 (+26, PR #234,
+  `9ca14949`, `47936776375`) — every stage exact-head merged and verified
+  on fresh merged-main CI with all six jobs executed and green. The
+  backend collection is promoted **4,777 → 4,905** (Tier-2 governance
+  infrastructure 359 nodes); protected membership remains **2,190 / 23
+  files** (digest `5aeb48be…`, policy `d3b7d962…`) unchanged and
+  mechanically enforced. The four focused inventories are classified —
+  historical 149, accepted H4 core 175, historical expanded 329 and
+  proposed comprehensive 341 — and all historical exceptions including
+  HX-01–HX-06, all findings through F176 and all permanent evidence
+  limitations are preserved. Consolidated H4 + REHP-1B-H formal closure
+  is prepared in `docs/u5d0b-rehp-1b-h-consolidated-closeout.md` and
+  becomes effective only after separate owner acceptance, authorized
+  exact-head documentation merge and fresh merged-main verification. All
+  five non-activation declarations are preserved — synthetic governance
+  verification is not operational adoption; REHP-1C-IV is the next
+  separately gated implementation milestone, with ECG-PCT, REHP-1D,
+  REHP-1E, CIPR and G1-R1 remaining held.
 - **U-5d-0b β3-C — consolidated qualification governance (formally closed
   2026-12-05)**: the β3-C qualification-governance harness is complete —
   C-I deterministic qualification evaluator (43 regression nodes, PR #217),
