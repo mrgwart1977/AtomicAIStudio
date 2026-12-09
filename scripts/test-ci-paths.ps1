@@ -11,12 +11,21 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $wf = Get-Content (Join-Path $root ".github/workflows/ci.yml") -Raw
 
+# Cross-platform scratch root: [IO.Path]::GetTempPath() resolves the
+# runtime's supported temporary directory (TEMP on Windows, TMPDIR or
+# /tmp on Linux) — it never depends on any single env var being set.
+# Each run allocates a uniquely named directory for isolation and
+# removes only that directory on completion.
+$script:Work = Join-Path ([IO.Path]::GetTempPath()) `
+    ("ci-cls-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $script:Work | Out-Null
+
 function Classify([string[]]$files) {
     $json = if ($files.Count -eq 0) { "[]" }
             elseif ($files.Count -eq 1) { "[$($files | ConvertTo-Json -Compress)]" }
             else { $files | ConvertTo-Json -Compress }
-    $tmp = Join-Path $env:TEMP "ci-cls-$PID.json"
-    $out = Join-Path $env:TEMP "ci-cls-out-$PID.json"
+    $tmp = Join-Path $script:Work ("in-" + [guid]::NewGuid().ToString("N") + ".json")
+    $out = Join-Path $script:Work ("out-" + [guid]::NewGuid().ToString("N") + ".json")
     [IO.File]::WriteAllText($tmp, $json)
     python (Join-Path $root "scripts/ci/classify.py") --event pull_request `
         --files-json $tmp --json-out $out | Out-Null
@@ -25,6 +34,7 @@ function Classify([string[]]$files) {
 }
 
 $fail = 0
+try {
 function Check([string]$name, [string[]]$files, [bool]$b, [bool]$f, [bool]$t, [bool]$p) {
     $r = Classify $files
     $exp = @{ backend = $b; frontend = $f; tauri = $t; package = $p }
@@ -93,6 +103,29 @@ if ($wf -notmatch "(?m)^  governance-accept:") {
     $script:fail++
 }
 Write-Host "PASS matrix-guard: no changes-gated matrix jobs; required leg names are literal; governance-accept present"
+
+# --- Temp-root portability guard (BR1 / F-CI11) -------------------------
+# The scratch mechanism must work with TEMP and TMPDIR both undefined —
+# the provider's changes job runs where $env:TEMP does not exist.
+$savedTemp = $env:TEMP
+$savedTmpdir = $env:TMPDIR
+try {
+    Remove-Item Env:TEMP -ErrorAction SilentlyContinue
+    Remove-Item Env:TMPDIR -ErrorAction SilentlyContinue
+    $probe = Join-Path ([IO.Path]::GetTempPath()) `
+        ("ci-cls-probe-" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $probe | Out-Null
+    [IO.File]::WriteAllText((Join-Path $probe "p.json"), "[]")
+    Remove-Item -LiteralPath $probe -Recurse -Force
+    Write-Host "PASS temp-portable : scratch root resolves with TEMP/TMPDIR unset"
+} finally {
+    if ($null -ne $savedTemp)   { $env:TEMP = $savedTemp }
+    if ($null -ne $savedTmpdir) { $env:TMPDIR = $savedTmpdir }
+}
+} finally {
+    Remove-Item -LiteralPath $script:Work -Recurse -Force `
+        -ErrorAction SilentlyContinue
+}
 
 if ($fail -gt 0) { Write-Host "`n$fail classification check(s) FAILED"; exit 1 }
 Write-Host "`nAll path classifications correct"

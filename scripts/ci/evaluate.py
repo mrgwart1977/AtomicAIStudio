@@ -9,6 +9,13 @@ Contract ci-accept/v2 adds mandatory run_id/run_attempt binding
 values in local tests — never confused with provider-bound evidence).
 
 Aggregate rules:
+  changes job         -> MANDATORY prerequisite; its actual result must
+                         be "success". A valid classification artifact
+                         or independent reclassification can never
+                         substitute for successful prerequisite
+                         execution. failed/cancelled/skipped/missing/
+                         malformed -> FAIL (conservative downstream
+                         execution does not rescue the aggregate)
   applicable job      -> result must be "success"
   non-applicable job  -> result may be "skipped" or "success"
   missing/unknown/failed/cancelled/timed-out required result -> FAIL
@@ -158,6 +165,21 @@ def evaluate(event_name, files, primary_outputs, needs,
         errors.append("invalid-run-identity")
     if not _valid_identity(run_attempt):
         errors.append("invalid-attempt-identity")
+
+    # --- mandatory changes-job prerequisite (F-CI13 / BR1) ---
+    # needs.changes.result is the provider's actual job conclusion —
+    # needs.changes.outputs (the artifact) is only meaningful once the
+    # producing job itself succeeded.
+    ch = needs.get("changes") if isinstance(needs, dict) else None
+    if ch is None:
+        errors.append("missing-changes-result")
+    elif not isinstance(ch, dict):
+        errors.append("malformed-changes-result")
+    elif ch.get("result") != "success":
+        errors.append(f"changes-not-success:{ch.get('result')}")
+    result["changes"] = {"result": ch.get("result")
+                         if isinstance(ch, dict) else None,
+                         "required": True}
 
     # --- classifier contract validation (CIH-06) ---
     if not isinstance(primary_outputs, dict):

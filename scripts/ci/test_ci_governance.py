@@ -26,8 +26,11 @@ def grp(result):
 
 
 def ne():
-    """needs dict where every expected job ran successfully."""
-    return {j: {"result": "success"} for j in evaluate.EXPECTED_JOBS}
+    """needs dict where every expected job ran successfully — including
+    the mandatory `changes` prerequisite (real provider shape)."""
+    n = {j: {"result": "success"} for j in evaluate.EXPECTED_JOBS}
+    n["changes"] = {"result": "success"}
+    return n
 
 
 def prim(**kw):
@@ -259,6 +262,113 @@ class TestAggregate(unittest.TestCase):
     def test_T44_workflow_change_full(self):
         r = cls(files_of(".github/workflows/ci.yml"))
         self.assertEqual(grp(r), {g: True for g in G})
+
+
+class TestChangesPrerequisite(unittest.TestCase):
+    """BR1-T01..T15 — the changes job's actual conclusion is a mandatory
+    aggregate prerequisite (F-CI13). Artifact validity and independent
+    reclassification can never substitute for it."""
+
+    def ev(self, files, primary, needs, rid="7000000010", att="1"):
+        return evaluate.evaluate("pull_request", files, primary, needs,
+                                 run_id=rid, run_attempt=att)
+
+    def ch(self, result="success"):
+        n = ne()
+        n["changes"]["result"] = result
+        return n
+
+    def test_BR1T01_all_success(self):
+        res, ok = self.ev(["backend/x.py"], prim(backend="true"), self.ch())
+        self.assertTrue(ok)
+        self.assertEqual(res["changes"]["result"], "success")
+
+    def test_BR1T02_failed_valid_artifact(self):
+        # exact run-48397299003 shape: changes failed AFTER writing a
+        # valid classification artifact, all legs green -> still FAIL
+        res, ok = self.ev(["backend/x.py"], prim(backend="true"),
+                          self.ch("failure"))
+        self.assertFalse(ok)
+        self.assertIn("changes-not-success:failure", res["failures"])
+
+    def test_BR1T03_failed_clean_reclassification(self):
+        res, ok = self.ev(["docs/x.md"], prim(), self.ch("failure"))
+        self.assertFalse(ok)
+        self.assertIn("changes-not-success:failure", res["failures"])
+
+    def test_BR1T04_cancelled(self):
+        res, ok = self.ev(["docs/x.md"], prim(), self.ch("cancelled"))
+        self.assertFalse(ok)
+        self.assertIn("changes-not-success:cancelled", res["failures"])
+
+    def test_BR1T05_skipped(self):
+        res, ok = self.ev(["docs/x.md"], prim(), self.ch("skipped"))
+        self.assertFalse(ok)
+        self.assertIn("changes-not-success:skipped", res["failures"])
+
+    def test_BR1T06_missing(self):
+        n = ne()
+        del n["changes"]
+        res, ok = self.ev(["docs/x.md"], prim(), n)
+        self.assertFalse(ok)
+        self.assertIn("missing-changes-result", res["failures"])
+
+    def test_BR1T07_malformed(self):
+        n = ne()
+        n["changes"] = "success"
+        res, ok = self.ev(["docs/x.md"], prim(), n)
+        self.assertFalse(ok)
+        self.assertIn("malformed-changes-result", res["failures"])
+
+    def test_BR1T08_leg312_failed(self):
+        n = self.ch()
+        n["backend-312"]["result"] = "failure"
+        _, ok = self.ev(["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_BR1T09_leg314_failed(self):
+        n = self.ch()
+        n["backend-314"]["result"] = "failure"
+        _, ok = self.ev(["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_BR1T10_applicable_skipped(self):
+        n = self.ch()
+        n["frontend"]["result"] = "skipped"
+        _, ok = self.ev(["apps/desktop/src/x.tsx"], prim(frontend="true"), n)
+        self.assertFalse(ok)
+
+    def test_BR1T11_docs_only_legitimate(self):
+        n = self.ch()
+        for j in evaluate.EXPECTED_JOBS:
+            n[j]["result"] = "skipped"
+        res, ok = self.ev(["docs/handoff/spec.md"], prim(), n)
+        self.assertTrue(ok)
+
+    def test_BR1T12_disagreement(self):
+        _, ok = self.ev(["backend/x.py"], prim(), self.ch())
+        self.assertFalse(ok)
+
+    def test_BR1T13_malformed_run_identity(self):
+        res, ok = self.ev(["backend/x.py"], prim(backend="true"),
+                          self.ch(), rid="", att="1")
+        self.assertFalse(ok)
+        self.assertIn("invalid-run-identity", res["failures"])
+
+    def test_BR1T14_conservative_legs_still_rejected(self):
+        # changes fails; every leg ran conservatively and succeeded —
+        # aggregate MUST still be rejected
+        res, ok = self.ev(["docs/x.md"], prim(), self.ch("failure"))
+        self.assertFalse(ok)
+        self.assertEqual(res["disposition"], "FAIL")
+
+    def test_BR1T15_full_applicability_preserved(self):
+        n = self.ch()
+        res, ok = self.ev([".github/workflows/ci.yml"],
+                          prim(backend="true", frontend="true",
+                               tauri="true", package="true"), n)
+        self.assertTrue(ok)
+        self.assertEqual(res["disposition"], "PASS")
 
 
 class TestWorkflowStatic(unittest.TestCase):
