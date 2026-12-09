@@ -1,0 +1,320 @@
+"""Deterministic regression matrix T01-T48 for CI classifier hardening and
+governance-accept. Runs under plain `python scripts/ci/test_ci_governance.py`
+(unittest). NOT part of backend pytest collection — zero baseline impact.
+"""
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classify  # noqa: E402
+import evaluate  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+WF = os.path.join(ROOT, ".github", "workflows", "ci.yml")
+
+G = classify.GROUPS
+
+
+def cls(records, event="pull_request"):
+    return classify.classify_files(records, event)
+
+
+def grp(result):
+    return result["groups"]
+
+
+def ne():
+    """needs dict where every expected job ran successfully."""
+    return {j: {"result": "success"} for j in evaluate.EXPECTED_JOBS}
+
+
+def prim(**kw):
+    base = {"backend": "false", "frontend": "false", "tauri": "false",
+            "package": "false", "status": "ok"}
+    base.update(kw)
+    return base
+
+
+def files_of(*ps):
+    return [(("M", [p])) for p in ps]
+
+
+class TestClassifier(unittest.TestCase):
+    def test_T01_docs_only(self):
+        r = cls(files_of("docs/handoff/spec.md", "README.md"))
+        self.assertEqual(r["status"], "ok")
+        self.assertEqual(grp(r), {g: False for g in G})
+
+    def test_T02_backend(self):
+        r = cls(files_of("backend/app/api/foo.py"))
+        self.assertTrue(grp(r)["backend"])
+        self.assertFalse(grp(r)["frontend"])
+        self.assertFalse(grp(r)["tauri"])
+        self.assertFalse(grp(r)["package"])
+
+    def test_T03_frontend(self):
+        r = cls(files_of("apps/desktop/src/App.tsx"))
+        self.assertEqual(grp(r), {"backend": False, "frontend": True,
+                                  "tauri": False, "package": False})
+
+    def test_T04_tauri(self):
+        r = cls(files_of("apps/desktop/src-tauri/tauri.conf.json"))
+        self.assertEqual(grp(r), {"backend": False, "frontend": True,
+                                  "tauri": True, "package": True})
+
+    def test_T05_package(self):
+        r = cls(files_of("backend/atomic-backend.spec"))
+        self.assertEqual(grp(r), {"backend": True, "frontend": False,
+                                  "tauri": False, "package": True})
+
+    def test_T06_dependency(self):
+        r = cls(files_of("backend/pyproject.toml"))
+        self.assertTrue(grp(r)["backend"])
+        self.assertTrue(grp(r)["package"])
+
+    def test_T07_workflow(self):
+        r = cls(files_of(".github/workflows/ci.yml"))
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T08_classifier_impl(self):
+        r = cls(files_of("scripts/ci/classify.py"))
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T09_unknown_path(self):
+        r = cls(files_of("newtopdir/something.xyz"))
+        self.assertEqual(r["status"], "fallback")
+        self.assertIn("unknown-paths", r["fallback_reasons"])
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T10_empty_inventory(self):
+        r = cls([])
+        self.assertEqual(r["status"], "fallback")
+        self.assertIn("empty-inventory", r["fallback_reasons"])
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T14_malformed_output(self):
+        _, ok = evaluate.evaluate("pull_request", ["docs/x.md"],
+                                  prim(backend="maybe"), ne())
+        self.assertFalse(ok)
+
+    def test_T15_missing_output(self):
+        _, ok = evaluate.evaluate("pull_request", ["docs/x.md"], {}, ne())
+        self.assertFalse(ok)
+
+    def test_T16_rename_into_critical(self):
+        r = cls([("R100", ["docs/old.md", "backend/new.py"])])
+        self.assertTrue(grp(r)["backend"])
+
+    def test_T17_rename_out_of_critical(self):
+        r = cls([("R100", ["backend/old.py", "docs/new.md"])])
+        self.assertTrue(grp(r)["backend"])  # old path still applies
+
+    def test_T18_deleted_critical(self):
+        r = cls([("D", ["backend/governance/verify.py"])])
+        self.assertTrue(grp(r)["backend"])
+
+    def test_T19_cross_rename(self):
+        r = cls([("R100", ["apps/desktop/src/a.tsx", "backend/a.py"])])
+        self.assertTrue(grp(r)["backend"])
+        self.assertTrue(grp(r)["frontend"])
+
+    def test_T20_unusual_chars(self):
+        r = cls(files_of("docs/weird name [x] +{y}.md"))
+        self.assertEqual(r["status"], "ok")
+
+    def test_T21_unsupported_event(self):
+        ind, notes = evaluate.independent_classify(["docs/x.md"], "schedule")
+        self.assertEqual(ind, {g: True for g in evaluate.GROUPS})
+        self.assertTrue(any("unsupported-event" in n for n in notes))
+        r = classify.classify_files([], "schedule")
+        self.assertEqual(r["status"], "fallback")  # empty inventory -> fallback
+
+    def test_unknown_status(self):
+        r = cls([("X99", ["backend/x.py"])])
+        self.assertEqual(r["status"], "fallback")
+
+    def test_dispatch(self):
+        ind, notes = evaluate.independent_classify([], "workflow_dispatch")
+        self.assertEqual(ind, {g: True for g in evaluate.GROUPS})
+        self.assertIn("manual-dispatch", notes)
+
+
+class TestAggregate(unittest.TestCase):
+    def ev(self, event, files, primary, needs):
+        return evaluate.evaluate(event, files, primary, needs)
+
+    def test_T22_disagreement(self):
+        # primary claims backend=false; evaluator finds backend file
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(), ne())
+        self.assertFalse(ok)
+
+    def test_T23_applicable_success(self):
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), ne())
+        self.assertTrue(ok)
+
+    def test_T24_applicable_skipped(self):
+        n = ne(); n["backend-312"]["result"] = "skipped"
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T25_applicable_failed(self):
+        n = ne(); n["frontend"]["result"] = "failure"
+        _, ok = self.ev("pull_request", ["apps/desktop/src/x.tsx"],
+                      prim(frontend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T26_applicable_cancelled(self):
+        n = ne(); n["tauri-check"]["result"] = "cancelled"
+        _, ok = self.ev("pull_request", ["apps/desktop/src-tauri/x.rs"],
+                      prim(tauri="true", frontend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T27_timed_out(self):
+        n = ne(); n["backend-314"]["result"] = "timed_out"
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T28_missing(self):
+        n = ne(); del n["package"]
+        _, ok = self.ev("pull_request", ["backend/atomic-backend.spec"],
+                      prim(backend="true", package="true"), n)
+        self.assertFalse(ok)
+
+    def test_T29_nonapplicable_skipped(self):
+        n = ne(); n["package"]["result"] = "skipped"
+        _, ok = self.ev("pull_request", ["backend/app/x.py"], prim(backend="true"), n)
+        self.assertTrue(ok)
+
+    def test_T30_nonapplicable_success(self):
+        _, ok = self.ev("pull_request", ["backend/app/x.py"], prim(backend="true"), ne())
+        self.assertTrue(ok)
+
+    def test_T31_nonapplicable_failed(self):
+        n = ne(); n["package"]["result"] = "failure"
+        _, ok = self.ev("pull_request", ["backend/app/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T32_leg312_missing(self):
+        n = ne(); del n["backend-312"]
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T33_leg314_missing(self):
+        n = ne(); del n["backend-314"]
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T34_one_leg_failed(self):
+        n = ne(); n["backend-314"]["result"] = "failure"
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T35_one_leg_cancelled(self):
+        n = ne(); n["backend-312"]["result"] = "cancelled"
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T36_both_legs(self):
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), ne())
+        self.assertTrue(ok)
+
+    def test_T38_empty_result(self):
+        n = ne(); n["frontend"]["result"] = None
+        _, ok = self.ev("pull_request", ["apps/desktop/src/x.tsx"],
+                      prim(frontend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T39_push_all_success(self):
+        _, ok = self.ev("push", ["docs/x.md"], prim(), ne())
+        self.assertTrue(ok)
+
+    def test_T40_push_one_skipped(self):
+        n = ne(); n["package"]["result"] = "skipped"
+        _, ok = self.ev("push", ["docs/x.md"], prim(), n)
+        self.assertFalse(ok)
+
+    def test_T41_push_one_missing(self):
+        n = ne(); del n["backend-312"]
+        _, ok = self.ev("push", ["docs/x.md"], prim(), n)
+        self.assertFalse(ok)
+
+    def test_T42_dependency_failure(self):
+        n = ne(); n["backend-312"]["result"] = "failure"
+        _, ok = self.ev("pull_request", ["backend/x.py"], prim(backend="true"), n)
+        self.assertFalse(ok)
+
+    def test_T43_fallback_runall(self):
+        n = ne(); n["package"]["result"] = "skipped"
+        _, ok = self.ev("pull_request", ["weird-dir/x.bin"],
+                        prim(backend="true", frontend="true", tauri="true",
+                             package="true", status="fallback"), n)
+        self.assertFalse(ok)  # fallback => all applicable => skipped package fails
+
+    def test_T44_workflow_change_full(self):
+        r = cls(files_of(".github/workflows/ci.yml"))
+        self.assertEqual(grp(r), {g: True for g in G})
+
+
+class TestWorkflowStatic(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.wf = open(WF, encoding="utf-8").read()
+
+    def test_T45_check_names(self):
+        for leg in ('name: "backend (3.12)"', 'name: "backend (3.14)"'):
+            self.assertIn(leg, self.wf)
+        self.assertIn("governance-accept:", self.wf)
+
+    def test_T46_sha_pinning(self):
+        import re
+        uses = re.findall(r"uses: (\S+)", self.wf)
+        self.assertTrue(uses)
+        for u in uses:
+            self.assertRegex(u, r"@[0-9a-f]{40}$")
+
+    def test_T47_permissions(self):
+        self.assertIn("contents: read", self.wf)
+        self.assertNotIn("pull_request_target", self.wf)
+
+    def test_aggregate_condition(self):
+        self.assertIn("if: always() && !cancelled()", self.wf)
+        self.assertIn("needs: [changes, backend-312, backend-314, frontend, tauri-check, package]",
+                      self.wf)
+
+    def test_status_output_declared(self):
+        # needs.changes.outputs.* exposes ONLY declared outputs; an
+        # undeclared status output -> evaluator sees malformed-status -> FAIL.
+        self.assertIn("status: ${{ steps.diff.outputs.status }}", self.wf)
+
+
+class TestContract(unittest.TestCase):
+    def test_T48_schema(self):
+        r = cls(files_of("docs/x.md"))
+        for k in ("schema", "event", "status", "fallback_reasons",
+                  "file_count", "files", "unknown_paths", "groups"):
+            self.assertIn(k, r)
+        self.assertEqual(r["schema"], "ci-classify/v1")
+        res, _ = evaluate.evaluate("push", ["docs/x.md"], prim(), ne())
+        for k in ("schema", "event", "disposition", "jobs", "failures"):
+            self.assertIn(k, res)
+        self.assertEqual(res["schema"], "ci-accept/v1")
+        self.assertEqual(res["disposition"], "PASS")
+
+
+# T11/T12/T13 (retrieval failure modes) exercised via retrieve_* error paths
+class TestRetrieval(unittest.TestCase):
+    def test_T11_unresolvable_base(self):
+        files, err = evaluate.retrieve_files(".", "0" * 40, "")
+        self.assertIsNone(files)
+        self.assertEqual(err, "unresolvable-base")
+
+    def test_T13_diff_failed(self):
+        files, err = evaluate.retrieve_files(".", "f" * 40, "e" * 40)
+        self.assertIsNone(files)
+        self.assertEqual(err, "diff-failed")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
