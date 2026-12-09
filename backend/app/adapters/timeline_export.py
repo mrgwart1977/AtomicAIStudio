@@ -24,12 +24,34 @@ from pathlib import Path
 from typing import Any, AsyncIterator
 
 from app.adapters.base import CapabilityProfile, JobCancelled, JobHandle
+
+
+def _ordinary(msg: str) -> ValueError:
+    """Known ordinary execution failure — an opted-in job engine may
+    arbitrate it against an accepted cancellation (R5.4.4)."""
+    exc = ValueError(msg)
+    exc.ordinary_failure = True
+    return exc
+
+
+def _integrity(msg: str) -> ValueError:
+    """Material integrity failure — always keeps an explicit 'failed'
+    disposition; never arbitrated into 'cancelled' (R5.4.4)."""
+    exc = ValueError(msg)
+    exc.integrity_failure = True
+    return exc
 from app.db.models import AssetFile
 from app.domain.media import binaries, engine, supervise
 from app.domain import timeline_export as tx
 
 
 class TimelineExportAdapter:
+    # R5.4.2 — opt-in engine terminal arbitration: the engine lands this
+    # adapter's terminal outcome through a conditional transition guarded
+    # by the persisted cancellation state (jobs.py). Carried on the
+    # adapter, not the frozen CapabilityProfile; default off for every
+    # other job type.
+    cancel_preempts_at_commit = True
     profile = CapabilityProfile(
         adapter_id="ops.timeline.export",
         display_name="Export timeline",
@@ -80,10 +102,10 @@ class TimelineExportAdapter:
     def _source_path(self, session, sha: str, clip_id: str) -> Path:
         af = session.get(AssetFile, sha)
         if af is None:
-            raise ValueError(f"source bytes for clip {clip_id} are missing")
+            raise _integrity(f"source bytes for clip {clip_id} are missing")
         p = self._storage.file_path(session, af)
         if not p.is_file():
-            raise ValueError(
+            raise _integrity(
                 f"source file for clip {clip_id} is unavailable ({p.name})")
         return p
 
@@ -96,7 +118,7 @@ class TimelineExportAdapter:
         from app.domain.storage import hash_file
         actual, _ = hash_file(p)
         if actual != sha:
-            raise ValueError(
+            raise _integrity(
                 f"source bytes for clip {clip_id} do not match the "
                 "pinned sha256 — refusing to render")
 
@@ -107,6 +129,42 @@ class TimelineExportAdapter:
         dur_s = float(Fraction(int(clip["out_frame"]) - int(clip["in_frame"]))
                       / fps)
         return in_s, dur_s
+
+    @staticmethod
+    def _cancel_preempts(r: dict[str, Any], handle: JobHandle,
+                         *, cleanup=None) -> None:
+        """Ratified C5b export cancellation contract (A+/C6-A).
+
+        The supervisor only consults the cancel event in its poll
+        branch — a natural subprocess exit before the next poll returns
+        `cancelled=False` even when cancellation was already accepted.
+        A validly accepted cancellation must take precedence over such
+        a masked natural exit before terminal commitment; the natural
+        outcome is preserved as cancellation diagnostics, never
+        concealed. An observed cancellation keeps the existing path."""
+        if r["cancelled"]:
+            if cleanup is not None:
+                cleanup()
+            raise JobCancelled()
+        if handle.cancel_event is not None \
+                and handle.cancel_event.is_set():
+            if cleanup is not None:
+                cleanup()
+            exc = JobCancelled()
+            exc.diagnostics = {
+                "superseded_natural_exit": r["exit"],
+                "timed_out": r["timed_out"],
+                "output_tail": (r["output_tail"] or "")[-300:],
+            }
+            raise exc
+
+    async def _run_supervised(self, argv, *, handle: JobHandle,
+                              timeout_s: float, cleanup=None) -> dict:
+        r = await asyncio.to_thread(
+            supervise.run, argv, timeout_s=timeout_s,
+            cancel=handle.cancel_event)
+        self._cancel_preempts(r, handle, cleanup=cleanup)
+        return r
 
     async def run(self, handle: JobHandle) -> AsyncIterator[dict[str, Any]]:
         req = handle.request
@@ -156,6 +214,10 @@ class TimelineExportAdapter:
 
         probes = await asyncio.gather(
             *[_probe_one(c, p) for c, p in zip(clips, paths)])
+        # An accepted cancel precedes any natural probe failure —
+        # including an observed-cancel probe result, which the generic
+        # not-ok check below would otherwise report as 'failed'.
+        handle.check_cancel()
         for c, p, meta in zip(clips, paths, probes):
             if not meta.get("ok"):
                 raise ValueError(
@@ -169,7 +231,7 @@ class TimelineExportAdapter:
             for c in plan["clips"]:
                 if not (probe_by_clip.get(c["clip_id"]) or {}) \
                         .get("codec"):
-                    raise ValueError(
+                    raise _ordinary(
                         f"clip {c['clip_id']} has no decodable video "
                         "stream — cannot composite")
             path_kind, reason = "composite", "ade-edl/2 multitrack"
@@ -185,7 +247,7 @@ class TimelineExportAdapter:
                   tx.est_output_bytes(edl, profile_name))
         free = shutil.disk_usage(work).free
         if free < est:
-            raise ValueError(
+            raise _ordinary(
                 f"insufficient disk: need ~{est // 1024 // 1024} MiB free, "
                 f"have {free // 1024 // 1024} MiB")
 
@@ -222,7 +284,7 @@ class TimelineExportAdapter:
         try:
             if is_v2:
                 if not plan["clips"] and not plan["audio_clips"]:
-                    raise ValueError(
+                    raise _ordinary(
                         "no visible lane holds clips — nothing to composite")
                 target = tx.composite_canvas(plan, profile_name,
                                              probe_by_clip)
@@ -241,7 +303,7 @@ class TimelineExportAdapter:
                         script_path=str(script_path))
                     argv_len = sum(len(a) + 1 for a in argv)
                     if argv_len > 30000:
-                        raise ValueError(
+                        raise _ordinary(
                             f"export argv is {argv_len} chars — "
                             "exceeds the single-pass composite bound "
                             "(~30,000 chars on Windows). Long source "
@@ -268,18 +330,17 @@ class TimelineExportAdapter:
                                 ffmpeg["path"], sub, clip_paths,
                                 target, str(ipath), str(gpath))
                             gpath.write_text(sgraph, encoding="utf-8")
-                            r = await asyncio.to_thread(
-                                supervise.run, sargv,
+                            r = await self._run_supervised(
+                                sargv, handle=handle,
                                 timeout_s=timeout_s,
-                                cancel=handle.cancel_event)
+                                cleanup=lambda: ipath.unlink(
+                                    missing_ok=True))
                             gpath.unlink(missing_ok=True)
-                            if r["cancelled"]:
-                                raise JobCancelled()
                             if r["exit"] != 0 or not ipath.is_file():
                                 ipath.unlink(missing_ok=True)
                                 tail = (r["output_tail"] or
                                         "ffmpeg failed").strip()[-300:]
-                                raise ValueError(
+                                raise _ordinary(
                                     f"stage {si} render failed: {tail}")
                             interm.append(ipath)
                             yield {"progress":
@@ -296,9 +357,10 @@ class TimelineExportAdapter:
                             ffmpeg["path"], str(list_path), dur_s,
                             str(out_path), enc, crf,
                             has_audio=bool(plan["audio_clips"]))
-                        r = await asyncio.to_thread(
-                            supervise.run, fargv, timeout_s=timeout_s,
-                            cancel=handle.cancel_event)
+                        r = await self._run_supervised(
+                            fargv, handle=handle, timeout_s=timeout_s,
+                            cleanup=lambda: out_path.unlink(
+                                missing_ok=True))
                     finally:
                         for p_ in interm:
                             p_.unlink(missing_ok=True)
@@ -329,7 +391,7 @@ class TimelineExportAdapter:
                 # to the staged path instead.
                 argv_len = sum(len(a) + 1 for a in argv)
                 if argv_len > 30000:
-                    raise ValueError(
+                    raise _ordinary(
                         f"export argv is {argv_len} chars with "
                         f"{len(segments)} input(s) — exceeds the "
                         "single-pass encode bound (~30,000 chars on "
@@ -339,9 +401,9 @@ class TimelineExportAdapter:
                         "applies.")
                 script_path.write_text(graph, encoding="utf-8")
             if r is None:
-                r = await asyncio.to_thread(
-                    supervise.run, argv, timeout_s=timeout_s,
-                    cancel=handle.cancel_event)
+                r = await self._run_supervised(
+                    argv, handle=handle, timeout_s=timeout_s,
+                    cleanup=lambda: out_path.unlink(missing_ok=True))
         finally:
             script_path.unlink(missing_ok=True)
             for orig, link in alias.items():
@@ -350,23 +412,32 @@ class TimelineExportAdapter:
         if r["cancelled"]:
             out_path.unlink(missing_ok=True)
             raise JobCancelled()
+        self._cancel_preempts(r, handle,
+                              cleanup=lambda: out_path.unlink(
+                                  missing_ok=True))
         if r["timed_out"]:
             out_path.unlink(missing_ok=True)
-            raise ValueError("export timed out")
+            raise _ordinary("export timed out")
         if r["exit"] != 0:
             out_path.unlink(missing_ok=True)
             tail = (r["output_tail"] or "ffmpeg failed").strip()[-300:]
-            raise ValueError(f"ffmpeg export failed: {tail}")
+            raise _ordinary(f"ffmpeg export failed: {tail}")
         if not out_path.is_file() or out_path.stat().st_size == 0:
-            raise ValueError("ffmpeg produced no output")
+            raise _ordinary("ffmpeg produced no output")
 
         yield {"progress": 0.9, "stage": "verifying output"}
         meta = await asyncio.to_thread(
             engine.probe, out_path, cancel=handle.cancel_event)
+        # Accepted cancellation precedes a natural or observed-cancel
+        # probe failure — and precedes output commitment.
+        handle.check_cancel()
         if not meta.get("ok"):
             out_path.unlink(missing_ok=True)
-            raise ValueError("export output failed verification")
+            raise _integrity("export output failed verification")
 
+        # Last arbitration point before the engine commits the
+        # successful terminal outcome + output registration.
+        handle.check_cancel()
         yield {"progress": 1.0, "done": True, "output": {
             "path": str(out_path),
             "kind": "video",
