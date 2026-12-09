@@ -142,8 +142,12 @@ class TestClassifier(unittest.TestCase):
 
 
 class TestAggregate(unittest.TestCase):
-    def ev(self, event, files, primary, needs):
-        return evaluate.evaluate(event, files, primary, needs)
+    def ev(self, event, files, primary, needs,
+           run_id="7000000001", run_attempt="1"):
+        # Explicit SYNTHETIC local identities — never mistaken for
+        # provider-bound evidence (R3-T19).
+        return evaluate.evaluate(event, files, primary, needs,
+                                 run_id=run_id, run_attempt=run_attempt)
 
     def test_T22_disagreement(self):
         # primary claims backend=false; evaluator finds backend file
@@ -296,10 +300,14 @@ class TestContract(unittest.TestCase):
                   "file_count", "files", "unknown_paths", "groups"):
             self.assertIn(k, r)
         self.assertEqual(r["schema"], "ci-classify/v1")
-        res, _ = evaluate.evaluate("push", ["docs/x.md"], prim(), ne())
-        for k in ("schema", "event", "disposition", "jobs", "failures"):
+        res, _ = evaluate.evaluate("push", ["docs/x.md"], prim(), ne(),
+                                   run_id="7000000002", run_attempt="3")
+        for k in ("schema", "event", "run_id", "run_attempt",
+                  "disposition", "jobs", "failures"):
             self.assertIn(k, res)
-        self.assertEqual(res["schema"], "ci-accept/v1")
+        self.assertEqual(res["schema"], "ci-accept/v2")
+        self.assertEqual(res["run_id"], "7000000002")
+        self.assertEqual(res["run_attempt"], "3")
         self.assertEqual(res["disposition"], "PASS")
 
 
@@ -314,6 +322,101 @@ class TestRetrieval(unittest.TestCase):
         files, err = evaluate.retrieve_files(".", "f" * 40, "e" * 40)
         self.assertIsNone(files)
         self.assertEqual(err, "diff-failed")
+
+
+class TestInventoryCompleteness(unittest.TestCase):
+    """T12 / R3-T01..T09 — malformed or incomplete records can never
+    silently vanish or produce an apparently valid classification."""
+
+    def test_T12_pathless_record(self):  # R3-T02
+        r = cls([("M", [])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("incomplete-record" in x for x in r["fallback_reasons"]))
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T12_empty_path_value(self):  # R3-T03
+        r = cls([("M", [""]), ("M", ["   "])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("incomplete-record" in x for x in r["fallback_reasons"]))
+
+    def test_T12_incomplete_rename(self):  # R3-T04
+        r = cls([("R100", ["backend/new.py"])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("incomplete-rename" in x for x in r["fallback_reasons"]))
+
+    def test_T12_incomplete_copy(self):  # R3-T05
+        r = cls([("C75", ["apps/desktop/x.ts"])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("incomplete-rename" in x for x in r["fallback_reasons"]))
+
+    def test_T12_invalid_arity(self):  # R3-T06
+        r = cls([("M", ["backend/a.py", "backend/b.py"])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("incomplete-record" in x for x in r["fallback_reasons"]))
+
+    def test_T12_truncated_boundary(self):  # R3-T07
+        r = cls([("R", ["a.py", "b.py"]), ("", ["x.py"])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertTrue(any("bad-score" in x or "missing-status" in x
+                            for x in r["fallback_reasons"]))
+
+    def test_T12_mixed_valid_malformed(self):  # R3-T08
+        r = cls(files_of("docs/x.md") + [("M", [])])
+        self.assertEqual(r["status"], "fallback")
+        self.assertEqual(grp(r), {g: True for g in G})
+
+    def test_T12_malformed_evaluator(self):  # R3-T11
+        files, err = evaluate.all_paths_from_records([("M", [])])
+        self.assertIsNone(files)
+        self.assertIn("malformed-record", err)
+        files, err = evaluate.all_paths_from_records([("R100", ["a.py"])])
+        self.assertIsNone(files)
+        self.assertIn("malformed-record", err)
+        files, err = evaluate.all_paths_from_records([("Z", ["x.py"])])
+        self.assertIsNone(files)
+        self.assertIn("unknown-status", err)
+
+
+class TestExecutionIdentity(unittest.TestCase):
+    """T37-arch / R3-T13..T19 — in-record run/attempt binding (ci-accept/v2)."""
+
+    def test_R3T13_valid_identities(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(),
+                           "123456", "2")
+        self.assertEqual(res["run_id"], "123456")
+        self.assertEqual(res["run_attempt"], "2")
+
+    def ev2(self, event, files, primary, needs, run_id, run_attempt):
+        return evaluate.evaluate(event, files, primary, needs,
+                                 run_id=run_id, run_attempt=run_attempt)
+
+    def test_R3T14_missing_run(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), "", "1")
+        self.assertFalse(ok)
+        self.assertIn("invalid-run-identity", res["failures"])
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), None, "1")
+        self.assertFalse(ok)
+
+    def test_R3T15_missing_attempt(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), "1", "")
+        self.assertFalse(ok)
+        self.assertIn("invalid-attempt-identity", res["failures"])
+
+    def test_R3T16_malformed_run(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), "abc", "1")
+        self.assertFalse(ok)
+        self.assertIn("invalid-run-identity", res["failures"])
+
+    def test_R3T17_malformed_attempt(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), "1", "x.y")
+        self.assertFalse(ok)
+        self.assertIn("invalid-attempt-identity", res["failures"])
+
+    def test_R3T18_nonpositive(self):
+        res, ok = self.ev2("pull_request", ["docs/x.md"], prim(), ne(), "0", "-2")
+        self.assertFalse(ok)
+        self.assertIn("invalid-run-identity", res["failures"])
+        self.assertIn("invalid-attempt-identity", res["failures"])
 
 
 if __name__ == "__main__":

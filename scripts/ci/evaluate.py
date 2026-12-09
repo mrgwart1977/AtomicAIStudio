@@ -4,6 +4,9 @@ Independently re-derives required-job applicability (segment-table logic —
 deliberately NOT the classifier's regex engine) from the raw changed-file
 inventory, cross-checks the primary classifier's outputs, then evaluates
 each required job's actual result. Fail-closed in every direction.
+Contract ci-accept/v2 adds mandatory run_id/run_attempt binding
+(provider env GITHUB_RUN_ID/GITHUB_RUN_ATTEMPT in CI; explicit synthetic
+values in local tests — never confused with provider-bound evidence).
 
 Aggregate rules:
   applicable job      -> result must be "success"
@@ -21,7 +24,7 @@ Usage (CI):
 import json
 import sys
 
-SCHEMA = "ci-accept/v1"
+SCHEMA = "ci-accept/v2"  # v2 adds mandatory run_id/run_attempt evidence fields
 EXPECTED_JOBS = ("backend-312", "backend-314", "frontend", "tauri-check", "package")
 GROUPS = ("backend", "frontend", "tauri", "package")
 
@@ -109,17 +112,52 @@ def _norm_path(p):
 
 
 def all_paths_from_records(records):
+    """Return (paths, error). A malformed record — missing status, empty
+    path list, wrong arity — invalidates the whole inventory contract:
+    it returns an error so the caller treats it as retrieval failure,
+    never a silently smaller valid inventory."""
     out = []
     for status, fields in records:
-        out.extend(_norm_path(f) for f in fields if f.strip())
-    return sorted({p for p in out if p})
+        status = status.strip()
+        paths = [_norm_path(f) for f in fields if f.strip()]
+        if not status:
+            return None, "missing-status"
+        if status.startswith(("R", "C")):
+            if not status[1:].isdigit() or len(paths) != 2:
+                return None, f"malformed-record:{status}"
+        elif status in ("A", "M", "D", "T"):
+            if len(paths) != 1:
+                return None, f"malformed-record:{status}"
+        else:
+            return None, f"unknown-status:{status}"
+        out.extend(paths)
+    return sorted({p for p in out if p}), None
 
 
-def evaluate(event_name, files, primary_outputs, needs):
+def _valid_identity(v):
+    """Provider/supplied run and attempt identities must be explicit
+    positive integers. Missing, empty, malformed or non-positive values
+    are rejected — never silently defaulted."""
+    try:
+        return isinstance(v, (str, int)) and int(v) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def evaluate(event_name, files, primary_outputs, needs,
+             run_id=None, run_attempt=None):
     """Return (result_dict, ok: bool). Pure decision function."""
     errors = []
-    result = {"schema": SCHEMA, "event": event_name, "disposition": "FAIL",
-              "jobs": {}, "failures": []}
+    result = {"schema": SCHEMA, "event": event_name,
+              "run_id": str(run_id) if run_id is not None else "",
+              "run_attempt": str(run_attempt) if run_attempt is not None else "",
+              "disposition": "FAIL", "jobs": {}, "failures": []}
+
+    # --- mandatory execution-identity binding (CIH-36/37) ---
+    if not _valid_identity(run_id):
+        errors.append("invalid-run-identity")
+    if not _valid_identity(run_attempt):
+        errors.append("invalid-attempt-identity")
 
     # --- classifier contract validation (CIH-06) ---
     if not isinstance(primary_outputs, dict):
@@ -193,7 +231,7 @@ def retrieve_files(repo, base, head):
             continue
         parts = line.split("\t")
         recs.append((parts[0], parts[1:]))
-    return all_paths_from_records(recs), None
+    return all_paths_from_records(recs)
 
 
 def main(argv=None):
@@ -205,6 +243,8 @@ def main(argv=None):
     ap.add_argument("--repo", default=".")
     ap.add_argument("--needs-json", required=True)
     ap.add_argument("--files", default="")
+    ap.add_argument("--run-id", default="")
+    ap.add_argument("--run-attempt", default="")
     ap.add_argument("--json-out", required=True)
     a = ap.parse_args(argv)
 
@@ -227,7 +267,8 @@ def main(argv=None):
         primary["status"] = primary.get("status", "fallback")
         files = []
 
-    result, ok = evaluate(a.event, files, primary, needs)
+    result, ok = evaluate(a.event, files, primary, needs,
+                          run_id=a.run_id, run_attempt=a.run_attempt)
     if retrieval_failed:
         result["failures"].append("evaluator-retrieval-failed")
         result["disposition"] = "FAIL"

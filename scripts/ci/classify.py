@@ -82,35 +82,48 @@ def expand_status(status, fields):
     Renames contribute BOTH old and new paths; deletions contribute the
     deleted path; unknown statuses contribute all listed paths and are
     flagged so the caller can force fallback.
+
+    Returns (paths, error_label_or_None). A record that is malformed —
+    missing status, empty path list, wrong arity for its status, or an
+    unrecognized status — can never silently vanish from the inventory:
+    it returns its paths PLUS an error label the caller must propagate
+    to a conservative fallback.
     """
     status = status.strip()
     paths = [normalize_path(x) for x in fields if x.strip()]
-    if not status or not paths:
-        return paths, True
+    if not status:
+        return paths, "missing-status"
     if status.startswith("R") or status.startswith("C"):
-        return paths, status[1:].isdigit()  # R100/C100 score suffix expected
+        # RNNN/CNNN <old> <new> — score suffix and exactly two paths required.
+        if not status[1:].isdigit():
+            return paths, f"bad-score:{status}"
+        if len(paths) != 2:
+            return paths, f"incomplete-rename:{status}"
+        return paths, None
     if status in ("A", "M", "D", "T"):
-        return paths, True
-    return paths, False  # unknown status -> suspicious
+        if len(paths) != 1:
+            return paths, f"incomplete-record:{status}"
+        return paths, None
+    return paths, f"unknown-status:{status}"
 
 
 def classify_files(records, event_name):
     """records: list of (status, [paths]). Returns the v1 result object."""
     paths = []
-    suspicious = []
+    malformed = []
     for status, fields in records:
-        ps, ok = expand_status(status, fields)
+        ps, err = expand_status(status, fields)
         paths.extend(ps)
-        if not ok:
-            suspicious.append(status or "(empty)")
+        if err:
+            malformed.append(err)
     paths = [p for p in paths if p]
     unique_paths = sorted(set(paths))
     unknown = [p for p in unique_paths
                if not _is_doc_safe(p)
                and not any(re.match(rx, p) for g in GROUPS for rx in RULES[g])]
     fallback_reasons = []
-    if suspicious:
-        fallback_reasons.append("unknown-status:" + ",".join(sorted(set(suspicious))))
+    if malformed:
+        fallback_reasons.extend(sorted(set(malformed)))
     if unknown:
         fallback_reasons.append("unknown-paths")
     if not unique_paths:
