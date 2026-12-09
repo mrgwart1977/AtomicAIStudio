@@ -185,9 +185,6 @@ class JobEngine:
         """Mark a job for cancellation. Queued jobs cancel at claim time;
         running jobs cancel at the adapter's next checkpoint. Returns the
         resulting status hint ('cancelling' | 'cancelled' | 'terminal')."""
-        ev = self._cancel_events.get(job_id)
-        if ev is not None:
-            ev.set()
         with self._sf() as s:
             job = s.get(GenerationJob, job_id)
             if job is None:
@@ -197,7 +194,10 @@ class JobEngine:
             # first makes these statements no-ops instead of reporting a
             # stale 'cancelling'/'cancelled'. Single-writer serialization
             # under WAL + busy_timeout makes the transition exclusive
-            # with the engine's terminal write.
+            # with the engine's terminal write. The live event is
+            # published only AFTER acceptance commits — a worker that
+            # terminates on the event inside this request's window cannot
+            # make the accepted request report 'terminal' (R4C).
             from sqlalchemy import update as _upd
             queued = s.execute(
                 _upd(GenerationJob)
@@ -224,7 +224,12 @@ class JobEngine:
                 .values(cancel_requested=True)
                 .execution_options(synchronize_session="fetch"))
             s.commit()
-            return "cancelling" if running.rowcount == 1 else "terminal"
+            if running.rowcount != 1:
+                return "terminal"
+        ev = self._cancel_events.get(job_id)
+        if ev is not None:
+            ev.set()
+        return "cancelling"
 
     # ---------- execution ----------
 

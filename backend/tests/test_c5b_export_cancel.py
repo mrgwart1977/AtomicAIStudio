@@ -471,3 +471,89 @@ def test_fr02_integrity_unknown_and_cleanup_precedence(settings):
         assert job.status == "failed"  # legacy precedence kept
         assert job.cancel_requested is True
         assert "non-opt-in ordinary" in job.error
+
+
+# ==================== R4C — request-side acceptance ordering ============
+# N2E recurrence (F-CI07): request_cancel published the live cancel event
+# BEFORE its conditional acceptance transition — a worker that reacts
+# instantly can commit terminal 'cancelled' inside the request window, so
+# the request's UPDATEs no-op and it is misreported 'terminal' (HTTP 409)
+# although the request itself caused the cancellation. The barrier below
+# is a real before_cursor_execute seam on the engine's own database — it
+# holds the acceptance UPDATE until the worker's terminal commit lands,
+# recreating the vulnerable ordering deterministically. No sleeps, no
+# monkeypatching of the state-transition mechanism.
+
+from sqlalchemy import event as _sa_event
+
+
+class _EventReactiveStub(_GateStubAdapter):
+    """Wakes the instant the job's real cancel event is published, then
+    raises JobCancelled through a test-owned gate — a worker that reaches
+    terminal 'cancelled' inside the request's acceptance window."""
+
+    def __init__(self, started, observed, release):
+        super().__init__(started, release)
+        self._observed = observed
+
+    async def run(self, handle):
+        yield {"progress": 0.5}
+        self._started.set()
+        await asyncio.to_thread(handle.cancel_event.wait)
+        self._observed.set()
+        await asyncio.to_thread(self._gate.wait)
+        handle.check_cancel()
+        yield {"done": True, "output": {}}
+
+
+def test_r4c01_accepted_cancel_survives_instant_worker_terminal(settings):
+    """R4C-01/R4C-02: a worker reacting instantly to the cancel event and
+    committing 'cancelled' before the request's acceptance UPDATE must
+    not turn that request into 'terminal' — acceptance commits first, the
+    event is published only after, and the request returns 'cancelling'
+    with cancel_requested persisted."""
+    started, observed = threading.Event(), threading.Event()
+    worker_release, cas_release, cas_hit = (
+        threading.Event() for _ in range(3))
+    stub = _EventReactiveStub(started, observed, worker_release)
+    run_migrations(settings.db_url)
+    eng = create_engine_for(settings.db_url)
+    reg = AdapterRegistry()
+    reg.register(stub)
+    je = JobEngine(session_factory(eng), reg, EventBus(), settings.data_dir)
+    sf = session_factory(create_engine_for(settings.db_url))
+    _mk_job(sf, jid="j-r4c")
+
+    @_sa_event.listens_for(eng, "before_cursor_execute")
+    def _hold_acceptance(conn, cursor, statement, parameters, ctx, many):
+        if statement.lstrip().upper().startswith("UPDATE") \
+                and "cancel_requested" in statement:
+            cas_hit.set()
+            cas_release.wait(30)
+
+    res: list[str] = []
+    t_w = threading.Thread(
+        target=lambda: asyncio.run(je._execute("j-r4c")), daemon=True)
+    t_w.start()
+    assert started.wait(30)
+    t_rc = threading.Thread(
+        target=lambda: res.append(je.request_cancel("j-r4c")), daemon=True)
+    t_rc.start()
+    assert cas_hit.wait(30)
+    if observed.wait(5):
+        # Vulnerable ordering — the event was published before acceptance
+        # committed: let the worker's terminal commit land inside the
+        # request's CAS window before releasing the held UPDATE.
+        worker_release.set()
+        t_w.join(30)
+    cas_release.set()
+    t_rc.join(30)
+    worker_release.set()
+    t_w.join(30)
+    assert res == ["cancelling"]
+    with sf() as s:
+        job = s.get(GenerationJob, "j-r4c")
+        assert job.cancel_requested is True
+        assert job.status == "cancelled"
+    # R4C-06: a repeated request on the terminal row stays 'terminal'.
+    assert je.request_cancel("j-r4c") == "terminal"
