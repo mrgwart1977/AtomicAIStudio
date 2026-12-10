@@ -381,10 +381,10 @@ jobs:
           retention-days: 14
 
   # Aggregate acceptance check — independent applicability re-derivation
-  # (scripts/ci/evaluate.py, contract ci-accept/v1) plus per-job result
+  # (scripts/ci/evaluate.py, contract ci-accept/v2) plus per-job result
   # enforcement. always() evaluates even on dependency failure/skip;
-  # !cancelled() still honors real cancellation. NOT a required check yet
-  # — transition is separately authorized under RGH-1C4.
+  # !cancelled() still honors real cancellation. Required native context
+  # @GitHub Actions (15368) under ruleset 26991619 since RGH-1C4.
   governance-accept:
     needs: [changes, backend-312, backend-314, frontend, tauri-check, package]
     if: always() && !cancelled()
