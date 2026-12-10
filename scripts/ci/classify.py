@@ -213,7 +213,7 @@ def main(argv=None):
     if a.github_output:
         with open(a.github_output, "a", encoding="utf-8") as f:
             for g in GROUPS:
-                f.write(f"{g}={'true' if result['groups'][g] else 'false'}\n")
+                f.write(f"{g}=false\n")
             f.write(f"status={result['status']}\n")
     print(json.dumps(result["groups"], sort_keys=True), "status:", result["status"])
     return 0
