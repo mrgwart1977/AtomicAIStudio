@@ -874,7 +874,8 @@ def test_h7_workflow_enforcement_statics():
     assert '--expect-env-key "ci-windows-py3.12"' in text
     assert '--expect-env-key "ci-windows-py3.14"' in text
     # 2 governance-evidence uploads + 3 required env-identity uploads (OD-1D-02)
-    assert text.count("if-no-files-found: error") == 5
+    # + 3 required dependency-enforcement uploads (REHP-2 dep-run evidence)
+    assert text.count("if-no-files-found: error") == 8
     assert "--junitxml" not in text  # raw JUnit is never a public artifact
     # the enforce verify step must not be informational
     enforce_blocks = [b for b in text.split("- name: ") if "--mode enforce" in b]
@@ -897,6 +898,30 @@ def test_h7_workflow_enforcement_statics():
     assert all("if-no-files-found: error" in b for b in env_upload_blocks)
     assert all("if: always() && !cancelled()" in b for b in env_upload_blocks)
     assert all("continue-on-error" not in b for b in env_upload_blocks)
+    # REHP-2 dependency enforcement (dep-lock/v1): each backend leg +
+    # packaging leg verifies resolver identity, acquires a verified
+    # wheelhouse, installs offline with --require-hashes, performs a
+    # controlled editable build, evaluates drift and D4 smoke; dep-run
+    # evidence uploads are required and fail closed.
+    for lock in ("ci-windows-py3.12", "ci-windows-py3.14",
+                 "ci-windows-package-py3.12"):
+        assert f"dep-locks/{lock}.json" in text
+    assert text.count("dep_lock verify-resolver --expect-name pip "
+                      "--expect-version 26.3") == 3
+    assert text.count("dep_lock acquire-wheelhouse") == 3
+    assert text.count("dep_lock verify-wheelhouse") == 3
+    assert text.count("--no-index --find-links dep-wheelhouse "
+                      "--require-hashes") == 3
+    assert text.count("--no-index --no-deps --no-build-isolation -e .") == 3
+    assert text.count("dep_lock evaluate-drift") == 3
+    assert text.count("dep_lock d4-smoke") == 2
+    assert text.count("dep_lock compare-packaging") == 1
+    dep_upload_blocks = [b for b in text.split("- name: ")
+                         if "upload-artifact@" in b and "dep-enforcement-" in b]
+    assert len(dep_upload_blocks) == 3
+    assert all("if-no-files-found: error" in b for b in dep_upload_blocks)
+    assert all("if: always() && !cancelled()" in b for b in dep_upload_blocks)
+    assert all("continue-on-error" not in b for b in dep_upload_blocks)
 
 
 # ------------------------------------------- G3-1C F2/F4/F5 corrections
