@@ -95,6 +95,13 @@ jobs:
         with:
           path: backend/vendor
           key: ffmpeg-${{ hashFiles('backend/ffmpeg-manifest.json') }}
+      # D-PUB-1 (OD90 failure): every generated evidence destination must be
+      # initialized by the workflow before first use - writers fail closed on
+      # absent parents, never silently auto-create them.
+      - name: Initialize dependency evidence workspace (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse | Out-Null
       # REHP-2 dep-lock enforcement (dep-lock/v1): resolver identity,
       # approved-source wheelhouse acquisition, expected-vs-observed digest
       # verification, offline hash-verified install, controlled editable
@@ -241,6 +248,13 @@ jobs:
         with:
           path: backend/vendor
           key: ffmpeg-${{ hashFiles('backend/ffmpeg-manifest.json') }}
+      # D-PUB-1 (OD90 failure): every generated evidence destination must be
+      # initialized by the workflow before first use - writers fail closed on
+      # absent parents, never silently auto-create them.
+      - name: Initialize dependency evidence workspace (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse | Out-Null
       # REHP-2 dep-lock enforcement (dep-lock/v1): resolver identity,
       # approved-source wheelhouse acquisition, expected-vs-observed digest
       # verification, offline hash-verified install, controlled editable
@@ -423,11 +437,21 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # D-PUB-1 (OD90 failure): every generated evidence destination must be
+      # initialized by the workflow before first use - writers fail closed on
+      # absent parents, never silently auto-create them.
+      - name: Initialize dependency evidence workspace (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null
+      # D-PUB-2 (OD90 failure): this step writes dep-run evidence and so must
+      # run after checkout + workspace initialization; no repository-dependent
+      # step may precede checkout.
       - name: Reference producer outcome (enforce)
         working-directory: backend
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dep-run | Out-Null
           $r = "${{ needs.backend-312.result }}"
           $rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_result = $r; run_id = "${{ github.run_id }}"; run_attempt = "${{ github.run_attempt }}"; commit = "${{ github.sha }}" }
           if ($r -eq "skipped") {
@@ -441,7 +465,6 @@ jobs:
           }
           $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-${{ github.job }}.json"
           if ($r -ne "success") { Write-Error "backend-312 reference producer outcome: '$r' - actual packaging reference unavailable"; exit 1 }
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -500,7 +523,6 @@ jobs:
         working-directory: backend
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force ref-env-identity | Out-Null
           $b64 = "${{ needs.backend-312.outputs.env_identity_b64 }}"
           if (-not $b64) { Write-Error "empty backend-312 reference output - stale or missing producer evidence"; exit 1 }
           [IO.File]::WriteAllBytes("ref-env-identity/reference-env-identity.json", [Convert]::FromBase64String($b64))

@@ -671,8 +671,8 @@ def test_r2_s88_acquire_wheelhouse_synthetic(tmp_path):
         def __init__(self, data):
             self._d = data
 
-        def read(self):
-            return self._d
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
 
     meta = json.dumps({"urls": [{"filename": fname,
                                  "url": "https://files.pythonhosted.org/x/" + fname,
@@ -754,13 +754,35 @@ def _reslock(entries, **res_kw):
     return _lock(entries, resolver=res)
 
 
-def _env_record(entries, *, commit="c" * 40, run="100", attempt="1",
-                job="backend-312", env_key="ci-windows-py3.12"):
-    return {"schema": "env-identity/v1", "env_key": env_key,
-            "binding": {"source": "ci", "commit": commit, "tree": "t" * 40,
-                        "ci_run_id": run, "ci_attempt": attempt,
-                        "ci_job": job},
-            "resolved_inventory": {"entries": list(entries)}}
+def _env_record(entries, *, commit="c" * 40, tree="0" * 40, run="100",
+                attempt="1", job="backend-312", env_key="ci-windows-py3.12"):
+    """Build a complete, strictly valid env-identity:v1 record around the
+    given inventory entries (canonical ordering, duplicate groups,
+    completeness, inventory digest and record digest all recomputed)."""
+    entries = sorted(entries, key=lambda e: (
+        e["name"], e["version"], e["name_reported"], e["status"]))
+    identical, conflicting = E._duplicate_groups(entries)
+    record = {
+        "schema": E.ENV_IDENTITY_SCHEMA,
+        "env_key": env_key,
+        "binding": {"source": "ci", "commit": commit, "tree": tree,
+                    "ci_run_id": run, "ci_attempt": attempt, "ci_job": job},
+        "classes": {"binding": "asserted", "interpreter": "observed",
+                    "platform": "observed", "resolved_inventory": "observed"},
+        "interpreter": {"implementation": "synthetic", "version": "3.12.0",
+                        "platform": "win", "machine": "x", "pytest": "9.0.3"},
+        "platform": {"system": "Windows", "release": "synthetic",
+                     "machine": "x"},
+        "resolved_inventory": {
+            "schema": E.INVENTORY_SCHEMA, "count": len(entries),
+            "entries": entries, "identical_duplicates": identical,
+            "conflicting_duplicates": conflicting,
+            "completeness": E._completeness(entries, conflicting),
+            "sha256": E.inventory_digest(entries)},
+        "limitations": [],
+    }
+    record["record_sha256"] = E.record_digest(record)
+    return record
 
 
 def test_r2_s91_build_bootstrap_orthogonal_role():
@@ -838,8 +860,8 @@ def test_r2_s95_acquire_resolver_synthetic(tmp_path):
         def __init__(self, data):
             self._d = data
 
-        def read(self):
-            return self._d
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
 
     meta = json.dumps({"urls": [{"filename": fname,
                                  "url": "https://files.pythonhosted.org/r/" + fname,
@@ -1066,7 +1088,7 @@ def test_r2_s109_interrupted_acquire_leaves_no_publish(tmp_path):
     lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
 
     class Resp:
-        def read(self):
+        def read(self, n=-1):
             raise ConnectionError("mid-flight abort")
 
     dest = tmp_path / "d"
@@ -1084,3 +1106,208 @@ def test_r2_s110_reference_malformed_record_refused(tmp_path):
         D.compare_packaging_actual({"binding": {}, "resolved_inventory":
                                     {"entries": []}},
                                    pkg, declared, expectations={})
+
+
+def test_r2_s111_output_parent_absent_refused(tmp_path):
+    lock = _lock(BASE)
+    lp = tmp_path / "lock.json"
+    lp.write_bytes(D.lock_bytes(lock))
+    out = tmp_path / "no-such-dir" / "o.json"
+    assert D.main(["verify-lock", "--lock", str(lp),
+                   "--out", str(out)]) == 3
+    assert not out.exists()
+
+
+def test_r2_s112_emit_requirements_parent_absent_refused(tmp_path):
+    wlock = _lock([_wheeled("pkg", "1.0", "a" * 64)])
+    lp = tmp_path / "lock.json"
+    lp.write_bytes(D.lock_bytes(wlock))
+    out = tmp_path / "no-such-dir" / "req.txt"
+    assert D.main(["emit-requirements", "--lock", str(lp),
+                   "--out", str(out)]) == 3
+    assert not out.exists()
+    ok = tmp_path / "req.txt"
+    assert D.main(["emit-requirements", "--lock", str(lp),
+                   "--out", str(ok)]) == 0
+
+
+def test_r2_s113_reference_inventory_digest_tamper_refused(tmp_path):
+    rec = _env_record([_obs("a", "1.0")])
+    rec["resolved_inventory"]["entries"] = [_obs("a", "9.9")]
+    p = tmp_path / "ref.json"
+    p.write_text(json.dumps(rec))
+    with pytest.raises(D.DepLockError):
+        D._env_identity_record(str(p))
+
+
+def test_r2_s114_record_digest_tamper_refused(tmp_path):
+    rec = _env_record([_obs("a", "1.0")])
+    rec["env_key"] = "ci-windows-py3.14"
+    p = tmp_path / "ref.json"
+    p.write_text(json.dumps(rec))
+    with pytest.raises(D.DepLockError):
+        D._env_identity_record(str(p))
+
+
+def test_r2_s115_binding_missing_tree_refused(tmp_path):
+    rec = _env_record([_obs("a", "1.0")])
+    del rec["binding"]["tree"]
+    rec["record_sha256"] = E.record_digest(rec)
+    p = tmp_path / "ref.json"
+    p.write_text(json.dumps(rec))
+    with pytest.raises(D.DepLockError):
+        D._env_identity_record(str(p))
+
+
+def test_r2_s116_inventory_count_mismatch_refused(tmp_path):
+    rec = _env_record([_obs("a", "1.0")])
+    rec["resolved_inventory"]["entries"].append(_obs("b", "2.0"))
+    rec["record_sha256"] = E.record_digest(rec)
+    p = tmp_path / "ref.json"
+    p.write_text(json.dumps(rec))
+    with pytest.raises(D.DepLockError):
+        D._env_identity_record(str(p))
+
+
+def test_r2_s117_acquire_resolver_oversize_refused(tmp_path):
+    blob = _fake_wheel("pip", "26.3")
+    sha = __import__("hashlib").sha256(blob).hexdigest()
+    fname = "pip-26.3-py3-none-any.whl"
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=4)
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
+
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/r/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return Resp(meta if url.endswith("/json") else blob)
+
+    dest = tmp_path / "res"
+    res = D.acquire_resolver(lock, str(dest), opener=opener)
+    assert res["verdict"] == "fail"
+    assert not (dest / fname).exists()
+    assert not (dest / (fname + ".part")).exists()
+
+
+def test_r2_s118_acquire_resolver_undersize_refused(tmp_path):
+    blob = _fake_wheel("pip", "26.3")
+    sha = __import__("hashlib").sha256(blob).hexdigest()
+    fname = "pip-26.3-py3-none-any.whl"
+    lock = _reslock(BASE, artifact_sha256=sha,
+                    artifact_bytes=len(blob) + 10)
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
+
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/r/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return Resp(meta if url.endswith("/json") else blob)
+
+    res = D.acquire_resolver(lock, str(tmp_path / "res"), opener=opener)
+    assert res["verdict"] == "fail"
+
+
+def test_r2_s119_wheelhouse_artifact_byte_ceiling(tmp_path, monkeypatch):
+    import hashlib as _h
+    blob = _fake_wheel("pkg", "1.0")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pkg-1.0-py3-none-any.whl"
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
+
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/x/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return Resp(meta if url.endswith("/json") else blob)
+
+    monkeypatch.setattr(D, "MAX_ARTIFACT_BYTES", len(blob) - 1)
+    res = D.acquire_wheelhouse(lock, str(tmp_path / "wh"), opener=opener)
+    assert res["verdict"] == "fail"
+    assert not (tmp_path / "wh" / fname).exists()
+    assert not (tmp_path / "wh" / (fname + ".part")).exists()
+
+
+def test_r2_s120_wheelhouse_metadata_byte_ceiling(tmp_path, monkeypatch):
+    import hashlib as _h
+    blob = _fake_wheel("pkg", "1.0")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pkg-1.0-py3-none-any.whl"
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
+
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/x/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return Resp(meta if url.endswith("/json") else blob)
+
+    monkeypatch.setattr(D, "MAX_METADATA_BYTES", len(meta) - 1)
+    res = D.acquire_wheelhouse(lock, str(tmp_path / "wh"), opener=opener)
+    assert res["verdict"] == "fail"
+
+
+def test_r2_s121_wheelhouse_aggregate_byte_ceiling(tmp_path, monkeypatch):
+    import hashlib as _h
+    b1 = _fake_wheel("p1", "1.0")
+    b2 = _fake_wheel("p2", "2.0")
+    f1, f2 = "p1-1.0-py3-none-any.whl", "p2-2.0-py3-none-any.whl"
+    lock = _lock([_wheeled("p1", "1.0", _h.sha256(b1).hexdigest()),
+                  _wheeled("p2", "2.0", _h.sha256(b2).hexdigest())])
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self, n=-1):
+            return self._d if n is None or n < 0 else self._d[:n]
+
+    metas = {}
+    for nm, ver, fn, blob in (("p1", "1.0", f1, b1), ("p2", "2.0", f2, b2)):
+        metas[(nm, ver)] = json.dumps(
+            {"urls": [{"filename": fn,
+                       "url": "https://files.pythonhosted.org/x/" + fn,
+                       "digests": {"sha256": _h.sha256(blob).hexdigest()}}]}
+        ).encode()
+    blobs = {f1: b1, f2: b2}
+
+    def opener(url):
+        if url.endswith("/json"):
+            for (nm, ver), m in metas.items():
+                if f"/{nm}/{ver}/" in url:
+                    return Resp(m)
+            raise AssertionError(url)
+        return Resp(blobs[url.rsplit("/", 1)[1]])
+
+    monkeypatch.setattr(D, "MAX_WHEELHOUSE_BYTES", len(b1) + len(b2) - 1)
+    res = D.acquire_wheelhouse(lock, str(tmp_path / "wh"), opener=opener)
+    assert res["verdict"] == "fail"
+    assert len(res["problems"]) == 1

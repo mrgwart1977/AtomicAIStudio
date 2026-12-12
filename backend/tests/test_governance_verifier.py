@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import subprocess
 import tempfile
 
@@ -942,6 +943,41 @@ def test_h7_workflow_enforcement_statics():
     assert all("if-no-files-found: error" in b for b in dep_upload_blocks)
     assert all("if: always() && !cancelled()" in b for b in dep_upload_blocks)
     assert all("continue-on-error" not in b for b in dep_upload_blocks)
+    # OD91 D-PUB-1 correction: a dedicated workspace-initialization step
+    # creates every generated evidence destination before first use on all
+    # three dependency-enforced legs.
+    assert text.count(
+        "Initialize dependency evidence workspace (enforce)") == 3
+    assert text.count(
+        "dep-run, env-identity, dep-resolver, dep-wheelhouse") == 3
+
+
+def test_r2_od91_workflow_lifecycle_prerequisites():
+    """D-PUB-1/D-PUB-2 lifecycle ordering (OD90 provider failure): on every
+    dependency-enforced leg, checkout precedes any repository-dependent
+    step, workspace initialization precedes the first dep_lock evidence
+    write, and the package-leg producer-outcome gate runs after both -
+    no working-directory step may precede checkout."""
+    text = CI_YML.read_text(encoding="utf-8")
+    legs = {}
+    for jname in ("backend-312", "backend-314", "package"):
+        m = re.search(rf"\n  {jname}:\n(.*?)(?=\n  [a-z][a-z0-9_-]*:\n|\Z)",
+                      text, re.DOTALL)
+        assert m, jname
+        legs[jname] = m.group(1)
+    for jname, body in legs.items():
+        chk = body.index("uses: actions/checkout@")
+        init = body.index(
+            "Initialize dependency evidence workspace (enforce)")
+        acq = body.index("dep_lock acquire-resolver")
+        assert chk < init < acq, jname
+        assert "working-directory:" not in body[:chk], jname
+    pkg = legs["package"]
+    assert (pkg.index("Initialize dependency evidence workspace (enforce)")
+            < pkg.index("Reference producer outcome (enforce)")
+            < pkg.index("uses: actions/setup-python@"))
+    assert "ref-env-identity" in pkg.split(
+        "Initialize dependency evidence workspace")[1].split("run:")[1]
 
 
 # ------------------------------------------- G3-1C F2/F4/F5 corrections

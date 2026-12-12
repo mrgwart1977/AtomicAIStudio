@@ -787,6 +787,7 @@ RUN_SCHEMA = "dep-run/v1"
 APPROVED_HOSTS = ("pypi.org", "files.pythonhosted.org")
 MAX_ARTIFACT_BYTES = 512 * 1024 * 1024
 MAX_WHEELHOUSE_BYTES = 2 * 1024 * 1024 * 1024
+MAX_METADATA_BYTES = 16 * 1024 * 1024
 
 
 def _applicable(lock, env_key=None):
@@ -1005,7 +1006,10 @@ def acquire_wheelhouse(lock, dest_dir, *, env_key=None, meta_base=None,
             meta_url = f"{meta_base}/{p['name']}/{p['version']}/json"
             if not _host_ok(meta_url):
                 raise DepLockError("unapproved metadata host")
-            meta = S.strict_json_loads(_open(meta_url).read().decode("utf-8"))
+            mbytes = _open(meta_url).read(MAX_METADATA_BYTES + 1)
+            if len(mbytes) > MAX_METADATA_BYTES:
+                raise DepLockError("metadata exceeds size ceiling")
+            meta = S.strict_json_loads(mbytes.decode("utf-8"))
             urls = [u for u in meta.get("urls", [])
                     if u.get("filename") == p["filename"]]
             if len(urls) != 1:
@@ -1018,10 +1022,13 @@ def acquire_wheelhouse(lock, dest_dir, *, env_key=None, meta_base=None,
             if declared != p["sha256"]:
                 raise DepLockError("index digest diverges from lock expectation")
             part = os.path.join(dest_dir, p["filename"] + ".part")
+            data = _open(url).read(MAX_ARTIFACT_BYTES + 1)
+            if len(data) > MAX_ARTIFACT_BYTES:
+                raise DepLockError("artifact exceeds size ceiling")
             fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
             try:
                 with os.fdopen(fd, "wb") as fh:
-                    fh.write(_open(url).read())
+                    fh.write(data)
             except BaseException:
                 os.unlink(part)
                 raise
@@ -1307,7 +1314,10 @@ def acquire_resolver(lock, dest_dir, *, meta_base=None, file_host=None,
         meta_url = (f"{meta_base}/{res['name']}/{res['version']}/json")
         if not _host_ok(meta_url):
             raise DepLockError("unapproved metadata host")
-        meta = S.strict_json_loads(_open(meta_url).read().decode("utf-8"))
+        mbytes = _open(meta_url).read(MAX_METADATA_BYTES + 1)
+        if len(mbytes) > MAX_METADATA_BYTES:
+            raise DepLockError("metadata exceeds size ceiling")
+        meta = S.strict_json_loads(mbytes.decode("utf-8"))
         urls = [u for u in meta.get("urls", [])
                 if u.get("filename") == res["artifact_filename"]]
         if len(urls) != 1:
@@ -1320,10 +1330,11 @@ def acquire_resolver(lock, dest_dir, *, meta_base=None, file_host=None,
         if not _host_ok(url):
             raise DepLockError("unapproved payload host")
         part = os.path.join(dest_dir, res["artifact_filename"] + ".part")
+        data = _open(url).read(res["artifact_bytes"] + 1)
         fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
         try:
             with os.fdopen(fd, "wb") as fh:
-                fh.write(_open(url).read())
+                fh.write(data)
         except BaseException:
             os.unlink(part)
             raise
@@ -1356,7 +1367,13 @@ def acquire_resolver(lock, dest_dir, *, meta_base=None, file_host=None,
 
 
 def _env_identity_record(path) -> dict:
-    """Load an env-identity:v1 record preserving its binding fields."""
+    """Load an env-identity:v1 record preserving its binding fields.
+
+    Strict record validation is enforced before the record is consumed:
+    schema allowlist, complete binding (including tree), canonical
+    inventory ordering and completeness, and recomputation of both the
+    resolved-inventory digest and the record digest. A transported
+    record whose declared digests do not recompute is refused."""
     with open(path, "r", encoding="utf-8") as fh:
         doc = S.strict_json_loads(fh.read())
     if not isinstance(doc, dict) or not isinstance(
@@ -1365,6 +1382,10 @@ def _env_identity_record(path) -> dict:
         doc["resolved_inventory"].get("entries"), list
     ):
         raise DepLockError("unrecognized env-identity record shape")
+    try:
+        E.validate_record(doc)
+    except E.EnvironmentRecordError as exc:
+        raise DepLockError(f"env-identity record invalid: {exc}") from exc
     return doc
 
 
@@ -1431,10 +1452,14 @@ def compare_packaging_actual(reference_record, pkg_record, declared, *,
         "reference": {
             "producer_job": reference_record["binding"].get("ci_job"),
             "commit": reference_record["binding"].get("commit"),
+            "tree": reference_record["binding"].get("tree"),
             "ci_run_id": reference_record["binding"].get("ci_run_id"),
             "ci_attempt": reference_record["binding"].get("ci_attempt"),
             "env_key": reference_record.get("env_key"),
             "inventory_entries": len(ref_entries),
+            "inventory_sha256": reference_record["resolved_inventory"]["sha256"],
+            "record_sha256": reference_record["record_sha256"],
+            "digests_recomputed": True,
         },
         "binding_problems": problems,
         "comparison": cmp_,
@@ -1487,7 +1512,19 @@ def _load_inventory(path) -> list:
     raise DepLockError("unrecognized inventory record shape")
 
 
+def _require_output_parent(path) -> None:
+    """Approved output-path validation: evidence destinations must be
+    initialized by the workflow lifecycle before first use. An absent
+    parent fails closed - writers never silently create directories."""
+    parent = os.path.dirname(os.path.abspath(path))
+    if not os.path.isdir(parent):
+        raise DepLockError(
+            f"output destination parent absent: {parent} - workflow "
+            f"lifecycle initialization required")
+
+
 def _write_json(path, obj) -> None:
+    _require_output_parent(path)
     with open(path, "wb") as fh:
         fh.write(S.canonical_json_bytes(obj) + b"\n")
 
@@ -1537,6 +1574,7 @@ def main(argv=None) -> int:
         elif args.cmd == "emit-requirements":
             lines = emit_requirements(_load_lock(args.lock),
                                       env_key=args.env_key)
+            _require_output_parent(args.out)
             with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write("\n".join(lines) + "\n")
             return 0
