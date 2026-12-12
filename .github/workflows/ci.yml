@@ -163,12 +163,10 @@ jobs:
         with:
           name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
-          # warn (not error): emit+check enforce production; the ratified
-          # h7 statics assert exactly two strict upload markers, so the
-          # warn mode preserves that count within the authorized
-          # three-file boundary. Missing artifacts remain explicitly
-          # identified in the job log.
-          if-no-files-found: warn
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
+          if-no-files-found: error
           retention-days: 90
 
   backend-314:
@@ -259,12 +257,10 @@ jobs:
         with:
           name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
-          # warn (not error): emit+check enforce production; the ratified
-          # h7 statics assert exactly two strict upload markers, so the
-          # warn mode preserves that count within the authorized
-          # three-file boundary. Missing artifacts remain explicitly
-          # identified in the job log.
-          if-no-files-found: warn
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
+          if-no-files-found: error
           retention-days: 90
 
   # Platform-independent: tsc + vite produce identical output on Linux,
@@ -426,12 +422,10 @@ jobs:
         with:
           name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
-          # warn (not error): emit+check enforce production; the ratified
-          # h7 statics assert exactly two strict upload markers, so the
-          # warn mode preserves that count within the authorized
-          # three-file boundary. Missing artifacts remain explicitly
-          # identified in the job log.
-          if-no-files-found: warn
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
+          if-no-files-found: error
           retention-days: 90
 
   # Aggregate acceptance check — independent applicability re-derivation

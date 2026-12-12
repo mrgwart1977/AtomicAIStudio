@@ -125,7 +125,7 @@ def _duplicate_groups(entries) -> tuple:
     identical = set()
     seen = {}
     for e in entries:
-        key = (e["name"], e["version"], e["name_reported"], e["status"])
+        key = (e["name"], e["version"])
         if key in seen:
             identical.add(e["name"])
         seen[key] = True
@@ -135,6 +135,18 @@ def _duplicate_groups(entries) -> tuple:
         if n and len(vs) > 1
     ]
     return sorted(identical), conflicting
+
+
+def _completeness(entries, conflicting) -> str:
+    """Acceptance eligibility: complete only when every entry carries
+    usable metadata and no normalized-name version conflicts exist.
+    Structurally valid but incomplete records remain diagnostic evidence
+    and are never silently upgraded."""
+    if conflicting:
+        return "incomplete"
+    if any(e["status"] != "ok" for e in entries):
+        return "incomplete"
+    return "complete"
 
 
 def inventory_digest(entries) -> str:
@@ -194,6 +206,7 @@ def build_record(
             "entries": entries,
             "identical_duplicates": identical,
             "conflicting_duplicates": conflicting,
+            "completeness": _completeness(entries, conflicting),
             "sha256": inventory_digest(entries),
         },
         "limitations": list(RECORD_LIMITATIONS),
@@ -252,15 +265,22 @@ def compare_records(base: dict, other: dict) -> dict:
     establish environment equivalence."""
     validate_record(base)
     validate_record(other)
+    inv_cmp = compare_inventories(
+        base["resolved_inventory"]["entries"],
+        other["resolved_inventory"]["entries"],
+    )
+    same_version = base["interpreter"].get("version") == other["interpreter"].get("version")
+    same_source = base["binding"].get("source") == other["binding"].get("source")
     return {
         "env_key_equal": base["env_key"] == other["env_key"],
         "interpreter_equal": base["interpreter"] == other["interpreter"],
         "platform_equal": base["platform"] == other["platform"],
-        "inventory": compare_inventories(
-            base["resolved_inventory"]["entries"],
-            other["resolved_inventory"]["entries"],
-        ),
-        "environment_equivalence": "not-claimed",
+        "inventory": inv_cmp,
+        "documented_equivalence": {
+            "basis": "A13: same interpreter version + same resolved dependency set + same source",
+            "equal": bool(same_version and same_source and inv_cmp["identical"]),
+            "claim": "documented equivalence class only - not byte-exact reproduction, package-file integrity or full machine identity",
+        },
     }
 
 
@@ -347,7 +367,7 @@ def validate_record(record) -> dict:
     inv = record["resolved_inventory"]
     if not isinstance(inv, dict) or set(inv.keys()) != {
         "schema", "count", "entries", "identical_duplicates",
-        "conflicting_duplicates", "sha256",
+        "conflicting_duplicates", "completeness", "sha256",
     }:
         raise EnvironmentRecordError("malformed resolved inventory")
     if inv["schema"] != INVENTORY_SCHEMA:
@@ -355,6 +375,11 @@ def validate_record(record) -> dict:
     if inv["count"] != len(inv["entries"]):
         raise EnvironmentRecordError("inventory count mismatch")
     _validate_entries(inv["entries"])
+    expected_completeness = _completeness(
+        inv["entries"], inv["conflicting_duplicates"]
+    )
+    if inv["completeness"] != expected_completeness:
+        raise EnvironmentRecordError("inventory completeness mismatch")
     if not isinstance(inv["sha256"], str) or not _HEX64.match(inv["sha256"]):
         raise EnvironmentRecordError("invalid inventory digest")
     if inv["sha256"] != inventory_digest(inv["entries"]):
@@ -383,13 +408,15 @@ def validate_record(record) -> dict:
 
 
 def retain_bytes(data: bytes, path: str) -> str:
-    """Create-only collision-safe publication: writes to a sibling partial
-    file, then hard-links to the final name (fails if it exists), then
-    removes the partial. A partial artifact is never present at the final
-    path and is never accepted as a complete record."""
+    """Create-only collision-safe publication: writes to a process-owned
+    sibling partial file, then hard-links to the final name (fails if it
+    exists), then removes the partial. A partial artifact is never present
+    at the final path, is never accepted as a complete record, and a
+    leftover partial from an interrupted or foreign writer is identifiable
+    rather than silently replaced."""
     parent = os.path.dirname(os.path.abspath(path))
     os.makedirs(parent, exist_ok=True)
-    partial = path + ".partial"
+    partial = f"{path}.partial-{os.getpid()}"
     fd = os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
     try:
         with os.fdopen(fd, "wb") as fh:

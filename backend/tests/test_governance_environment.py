@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from governance import environment as E
@@ -115,7 +117,7 @@ def test_t10_exact_inventory_comparison_identical():
     b = _rec()
     cmp = E.compare_records(a, b)
     assert cmp["inventory"]["identical"] is True
-    assert cmp["environment_equivalence"] == "not-claimed"
+    assert cmp["documented_equivalence"]["equal"] is True
 
 
 def test_t11_added_distribution():
@@ -192,7 +194,7 @@ def test_t19_interpreter_platform_differences_compared():
     cmp = E.compare_records(a, b)
     assert cmp["interpreter_equal"] is False
     assert cmp["inventory"]["identical"] is True
-    assert cmp["environment_equivalence"] == "not-claimed"
+    assert cmp["documented_equivalence"]["equal"] is False
 
 
 def test_t20_unknown_and_local_bindings_preserved_not_fabricated():
@@ -220,7 +222,7 @@ def test_t22_create_only_retention_collision_safe(tmp_path):
     assert dest.read_bytes() == data
     with pytest.raises(FileExistsError):
         E.retain_bytes(data, str(dest))
-    assert not (tmp_path / "env.json.partial").exists()
+    assert not list(tmp_path.glob("env.json.partial-*"))
     with open(dest, encoding="utf-8") as fh:
         E.validate_record(S.strict_json_loads(fh.read()))
 
@@ -283,3 +285,109 @@ def test_t27_compare_interpreter_platform_envkey_fields():
     cmp = E.compare_records(a, b)
     assert cmp["env_key_equal"] is False
     assert cmp["platform_equal"] is True
+
+
+# ------------------------- OD72 / ENV-R1 corrective coverage -----------------
+
+CI_YML = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "ci.yml"
+
+
+def test_r1_03_upload_retention_statics():
+    """ENV-R1-02/R1-03 static: required env uploads fail closed and are
+    retained on failure paths (static check - provider behavior pending)."""
+    text = CI_YML.read_text(encoding="utf-8")
+    blocks = [b for b in text.split("- name: ")
+              if "upload-artifact@" in b and "environment-identity-" in b]
+    assert len(blocks) == 3
+    assert all("if-no-files-found: error" in b for b in blocks)
+    assert all("if: always() && !cancelled()" in b for b in blocks)
+    emits = [b for b in text.split("- name: ") if "governance.environment emit" in b]
+    assert len(emits) == 3
+    assert all("governance.environment check" in b for b in emits)
+
+
+def test_r1_04_normalized_spelling_variants_in_inventory():
+    entries = E.resolved_inventory(_dists(("Foo_Bar.Baz", "1"), ("foo-bar-baz", "1")))
+    names = [e["name"] for e in entries]
+    assert names == ["foo-bar-baz", "foo-bar-baz"]
+    assert entries[0]["name_reported"] != entries[1]["name_reported"]
+    # same normalized name + same version -> identical duplicate group member
+    r = _rec(dists=_dists(("Foo_Bar.Baz", "1"), ("foo-bar-baz", "1")))
+    assert "foo-bar-baz" in r["resolved_inventory"]["identical_duplicates"]
+
+
+def test_r1_05_raw_metadata_in_record_digest_scope():
+    a = _rec(dists=_dists(("Foo_Bar", "1")))
+    b = _rec(dists=_dists(("foo-bar", "1")))
+    assert a["resolved_inventory"]["sha256"] != b["resolved_inventory"]["sha256"]
+    assert a["record_sha256"] != b["record_sha256"]
+
+
+def test_r1_06_conflicting_duplicates_not_acceptance_eligible():
+    r = _rec(dists=_dists(("conf", "1"), ("conf", "2")))
+    inv = r["resolved_inventory"]
+    assert inv["completeness"] == "incomplete"
+    assert E.validate_record(r)  # structurally valid diagnostic record
+
+
+def test_r1_07_missing_metadata_completeness():
+    r = _rec(dists=_dists((None, "1"), ("named", None)))
+    assert r["resolved_inventory"]["completeness"] == "incomplete"
+    assert E.validate_record(r)
+
+
+def test_r1_08_documented_equivalence_boundary():
+    a = _rec(commit=C40)
+    b = _rec(commit=C40B)  # same interpreter version, inventory, source
+    eq = E.compare_records(a, b)["documented_equivalence"]
+    assert eq["equal"] is True
+    assert "documented equivalence class only" in eq["claim"]
+    c = _rec(source="local", env_key="local-windows-py3.14")
+    eq2 = E.compare_records(a, c)["documented_equivalence"]
+    assert eq2["equal"] is False  # different source
+
+
+def test_r1_09_concurrent_retention_writers(tmp_path):
+    dest = tmp_path / "env.json"
+    E.retain_bytes(E.record_bytes(_rec(commit=C40)), str(dest))
+    with pytest.raises(FileExistsError):
+        E.retain_bytes(E.record_bytes(_rec(commit=C40B)), str(dest))
+    # first writer's bytes preserved; no partials left behind
+    assert dest.read_bytes() == E.record_bytes(_rec(commit=C40))
+    assert not list(tmp_path.glob("env.json.partial-*"))
+
+
+def test_r1_10_interrupted_partial_identifiable_not_blocking(tmp_path):
+    dest = tmp_path / "env.json"
+    (tmp_path / "env.json.partial-999999").write_bytes(b"interrupted")
+    E.retain_bytes(E.record_bytes(_rec()), str(dest))
+    assert dest.exists()
+    # foreign leftover partial is identifiable, not silently consumed
+    assert (tmp_path / "env.json.partial-999999").read_bytes() == b"interrupted"
+
+
+def test_r1_11_local_vs_ci_binding_semantics():
+    local = _rec(source="local", env_key="local-windows-py3.14", commit=C40, tree=C40B)
+    assert E.validate_record(local)
+    assert local["binding"]["commit"] == C40  # local provenance preserved
+    ci = _rec(commit=C40, tree=C40B)  # ci source, fields asserted-unavailable
+    assert E.validate_record(ci)
+
+
+def test_r1_12_independent_binding_rejection(tmp_path):
+    r = _rec(commit=C40, tree=C40B, ci_run_id="r", ci_attempt="1", ci_job="j")
+    dest = tmp_path / "r.json"
+    E.retain_bytes(E.record_bytes(r), str(dest))
+    assert E.check_record(str(dest), expect_commit=C40, expect_tree=C40B)
+    for bad in ("expect_commit", "expect_tree"):
+        kw = {bad: "f" * 40}
+        with pytest.raises(E.EnvironmentRecordError):
+            E.check_record(str(dest), **kw)
+
+
+def test_r1_13_incomplete_flag_validated_for_consistency():
+    r = _rec(dists=_dists(("conf", "1"), ("conf", "2")))
+    r["resolved_inventory"]["completeness"] = "complete"  # tamper
+    r["record_sha256"] = E.record_digest(r)
+    with pytest.raises(E.EnvironmentRecordError):
+        E.validate_record(r)
