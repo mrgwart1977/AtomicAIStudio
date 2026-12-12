@@ -96,6 +96,11 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
+      # env-identity:v1 (REHP-1D): resolved-inventory capture bound to this
+      # interpreter immediately post-install; no intervening dep mutation.
+      - name: Environment identity inventory (emit)
+        working-directory: backend
+        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.12"
       # H7a: manifest and policy enforcement run as dedicated single-command
       # steps — a verifier exit status can never be masked by a later
       # command in the same run block. The downstream evidence-enforce step
@@ -152,6 +157,17 @@ jobs:
           path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
           if-no-files-found: error
           retention-days: 90
+      - name: Upload environment identity (required)
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
+          if-no-files-found: error
+          retention-days: 90
 
   backend-314:
     name: "backend (3.14)"
@@ -174,6 +190,11 @@ jobs:
       - name: Install backend
         working-directory: backend
         run: pip install -e ".[dev]"
+      # env-identity:v1 (REHP-1D): resolved-inventory capture bound to this
+      # interpreter immediately post-install; no intervening dep mutation.
+      - name: Environment identity inventory (emit)
+        working-directory: backend
+        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.14"
       # H7a: manifest and policy enforcement run as dedicated single-command
       # steps — a verifier exit status can never be masked by a later
       # command in the same run block. The downstream evidence-enforce step
@@ -228,6 +249,17 @@ jobs:
         with:
           name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload environment identity (required)
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
           if-no-files-found: error
           retention-days: 90
 
@@ -311,6 +343,11 @@ jobs:
         run: |
           pip install -e . pyinstaller
           pyinstaller atomic-backend.spec --noconfirm
+      # env-identity:v1 (REHP-1D): resolved-inventory capture bound to this
+      # interpreter immediately post-install; no intervening dep mutation.
+      - name: Environment identity inventory (emit)
+        working-directory: backend
+        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.12"
       - name: Verify FFmpeg staged in frozen build (fail closed)
         shell: pwsh
         run: |
@@ -379,6 +416,17 @@ jobs:
           name: atomic-dream-engine-nsis
           path: apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
           retention-days: 14
+      - name: Upload environment identity (required)
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
+          # Required environment artifact: missing file fails closed
+          # (OD-1D-02). Retained under if:always() for failure-path
+          # evidence without masking the original outcome.
+          if-no-files-found: error
+          retention-days: 90
 
   # Aggregate acceptance check — independent applicability re-derivation
   # (scripts/ci/evaluate.py, contract ci-accept/v2) plus per-job result

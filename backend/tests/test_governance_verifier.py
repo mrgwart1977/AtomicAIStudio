@@ -873,7 +873,8 @@ def test_h7_workflow_enforcement_statics():
     assert text.count("--mode enforce") == 2  # both required backend legs
     assert '--expect-env-key "ci-windows-py3.12"' in text
     assert '--expect-env-key "ci-windows-py3.14"' in text
-    assert text.count("if-no-files-found: error") == 2
+    # 2 governance-evidence uploads + 3 required env-identity uploads (OD-1D-02)
+    assert text.count("if-no-files-found: error") == 5
     assert "--junitxml" not in text  # raw JUnit is never a public artifact
     # the enforce verify step must not be informational
     enforce_blocks = [b for b in text.split("- name: ") if "--mode enforce" in b]
@@ -883,6 +884,19 @@ def test_h7_workflow_enforcement_statics():
                      and "governance-evidence" in b]
     assert len(upload_blocks) == 2
     assert all("continue-on-error" not in b for b in upload_blocks)
+    # env-identity:v1 required artifacts (REHP-1D): exactly three emit+check
+    # steps (both backend legs + package) and three required uploads that
+    # fail closed on a missing artifact and are retained on failure paths.
+    env_emit_blocks = [b for b in text.split("- name: ")
+                       if "governance.environment emit" in b]
+    assert len(env_emit_blocks) == 3
+    assert all("governance.environment check" in b for b in env_emit_blocks)
+    env_upload_blocks = [b for b in text.split("- name: ")
+                         if "upload-artifact@" in b and "environment-identity-" in b]
+    assert len(env_upload_blocks) == 3
+    assert all("if-no-files-found: error" in b for b in env_upload_blocks)
+    assert all("if: always() && !cancelled()" in b for b in env_upload_blocks)
+    assert all("continue-on-error" not in b for b in env_upload_blocks)
 
 
 # ------------------------------------------- G3-1C F2/F4/F5 corrections
