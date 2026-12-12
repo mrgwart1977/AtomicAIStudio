@@ -1,0 +1,12 @@
+{
+ "schema": "dep-pin-registry/v1",
+ "pins": [
+  {
+   "name": "opentelemetry-api",
+   "version": "1.45.3",
+   "mechanism": "fastapi 0.165.x telemetry calls opentelemetry._logs.get_logger positionally; opentelemetry-api 1.46.0 made those parameters keyword-only -> TypeError on every request (PR #220 CI run 47395381228; mechanism verified RR-07-B)",
+   "authority": "existing pyproject.toml compatibility pin (backend/pyproject.toml dependencies) - recovered, not newly created",
+   "retirement_condition": "retire only after a verified upstream fix restores positional-parameter compatibility in fastapi telemetry"
+  }
+ ]
+}
