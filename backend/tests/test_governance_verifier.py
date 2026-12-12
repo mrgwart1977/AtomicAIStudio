@@ -899,13 +899,19 @@ def test_h7_workflow_enforcement_statics():
     assert all("if: always() && !cancelled()" in b for b in env_upload_blocks)
     assert all("continue-on-error" not in b for b in env_upload_blocks)
     # REHP-2 dependency enforcement (dep-lock/v1): each backend leg +
-    # packaging leg verifies resolver identity, acquires a verified
-    # wheelhouse, installs offline with --require-hashes, performs a
-    # controlled editable build, evaluates drift and D4 smoke; dep-run
-    # evidence uploads are required and fail closed.
+    # packaging leg acquires the qualified resolver artifact, verifies its
+    # expected digest before execution, bootstraps pip from that exact
+    # wheel, verifies resolver identity, acquires a verified wheelhouse,
+    # installs offline with --require-hashes, performs a controlled
+    # editable build, evaluates drift and D4 smoke; dep-run evidence
+    # uploads are required and fail closed.
     for lock in ("ci-windows-py3.12", "ci-windows-py3.14",
                  "ci-windows-package-py3.12"):
         assert f"dep-locks/{lock}.json" in text
+    assert text.count("dep_lock acquire-resolver") == 3
+    assert text.count("dep_lock verify-resolver-artifact") == 3
+    assert text.count("python -m pip install --no-index --no-deps "
+                      "dep-resolver/pip-26.3-py3-none-any.whl") == 3
     assert text.count("dep_lock verify-resolver --expect-name pip "
                       "--expect-version 26.3") == 3
     assert text.count("dep_lock acquire-wheelhouse") == 3
@@ -915,7 +921,21 @@ def test_h7_workflow_enforcement_statics():
     assert text.count("--no-index --no-deps --no-build-isolation -e .") == 3
     assert text.count("dep_lock evaluate-drift") == 3
     assert text.count("dep_lock d4-smoke") == 2
-    assert text.count("dep_lock compare-packaging") == 1
+    # OD89 actual provider reference transfer (F-2-96/97 correction): the
+    # packaging leg depends on backend-312, enforces producer outcome,
+    # materializes the producer's env-identity record carried via job
+    # outputs (no new action), and compares the actual installed
+    # inventory; the expected-lock comparison remains as an additional
+    # diagnostic. A skipped producer (inapplicable occurrence) is
+    # recorded explicitly, never a silent expected-lock fallback.
+    assert "needs: [changes, backend-312]" in text
+    assert "env_identity_b64" in text
+    assert "dep-ref-producer/v1" in text
+    assert "needs.backend-312.result" in text
+    assert text.count("dep_lock compare-packaging") == 2
+    assert text.count("--reference-inventory") == 1
+    assert text.count("--reference-lock") == 1
+    assert text.count("--producer-job backend-312") == 1
     dep_upload_blocks = [b for b in text.split("- name: ")
                          if "upload-artifact@" in b and "dep-enforcement-" in b]
     assert len(dep_upload_blocks) == 3

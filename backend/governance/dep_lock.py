@@ -28,7 +28,9 @@ from . import evidence_schema as S
 LOCK_SCHEMA = "dep-lock/v1"
 PIN_REGISTRY_SCHEMA = "dep-pin-registry/v1"
 SMOKE_SCHEMA = "dep-smoke/v1"
+SMOKE_SCHEMA_V2 = "dep-smoke/v2"
 DRIFT_SCHEMA = "dep-drift/v1"
+RESOLVER_ARTIFACT_SCHEMA = "dep-resolver-artifact/v1"
 
 MAX_LOCK_ENTRIES = 4096
 MAX_NAME_LEN = 200
@@ -116,7 +118,7 @@ _SOURCE_OPTIONAL = {"artifact_filename", "observed_sha256"}
 
 
 def _entry(name, version, role, markers, applies_to, source, integrity,
-           install_mode, observation_allowance) -> dict:
+           install_mode, observation_allowance, build_bootstrap=False) -> dict:
     if not isinstance(name, str) or not name:
         raise DepLockError("lock entry missing name")
     if not isinstance(version, str) or not version:
@@ -185,6 +187,8 @@ def _entry(name, version, role, markers, applies_to, source, integrity,
         raise DepLockError(
             f"lock entry {name!r} malformed observation_allowance"
         )
+    if not isinstance(build_bootstrap, bool):
+        raise DepLockError(f"lock entry {name!r} invalid build_bootstrap flag")
     out = {
         "name": normalize_name(name),
         "version": version,
@@ -197,20 +201,25 @@ def _entry(name, version, role, markers, applies_to, source, integrity,
     }
     if observation_allowance is not None:
         out["observation_allowance"] = dict(observation_allowance)
+    if build_bootstrap:
+        out["build_bootstrap"] = True
     return out
 
 
 def make_entry(name, version, *, role="transitive", markers=None, applies_to=None,
                source=None, integrity="unavailable", install_mode="standard",
-               observation_allowance=None) -> dict:
+               observation_allowance=None, build_bootstrap=False) -> dict:
     """Build one lock entry. Enforces the ratified integrity-state contract:
     verified requires matching expected+observed digests; declared requires an
     expected digest only; observed requires an actual digest; unavailable and
     not_applicable carry no artifact identity. An explicit
     ``observation_allowance`` {identical_duplicates_max: N} is the only way an
-    observed identical-duplicate inventory entry is legitimate."""
+    observed identical-duplicate inventory entry is legitimate.
+    ``build_bootstrap`` is an orthogonal role marker (DEC-OD89): an entry may
+    be a build requirement AND a direct/transitive dependency without
+    duplicating its expected installation identity."""
     return _entry(name, version, role, markers, applies_to, source, integrity,
-                  install_mode, observation_allowance)
+                  install_mode, observation_allowance, build_bootstrap)
 
 
 def _entry_sort_key(e):
@@ -236,7 +245,7 @@ def build_lock(
         raise DepLockError("lock exceeds bounded entry count")
     norm = [_entry(e["name"], e["version"], e["role"], e["markers"],
                    e["applies_to"], e["source"], e["integrity"], e["install_mode"],
-                   e.get("observation_allowance"))
+                   e.get("observation_allowance"), e.get("build_bootstrap", False))
             for e in entries]
     by_name = {}
     for e in norm:
@@ -303,10 +312,27 @@ def validate_lock(record) -> dict:
     if not _bounded(decl["path"]) or not _hex64_or_none(decl["sha256"]):
         raise DepLockError("invalid declaration identity fields")
     res = record["resolver"]
-    if not isinstance(res, dict) or set(res.keys()) != {"name", "version"}:
+    if not isinstance(res, dict) or not {"name", "version"} <= set(
+        res.keys()
+    ) or not set(res.keys()) <= {
+        "name", "version", "artifact_filename", "artifact_sha256",
+        "artifact_bytes",
+    }:
         raise DepLockError("malformed resolver identity")
     if not _bounded(res["name"], 64) or not _bounded_opt(res["version"], 64):
         raise DepLockError("invalid resolver identity fields")
+    if any(k in res for k in ("artifact_filename", "artifact_sha256",
+                            "artifact_bytes")):
+        artifact_ok = (
+            _bounded(res.get("artifact_filename"))
+            and _hex64_or_none(res.get("artifact_sha256"))
+            and res.get("artifact_sha256")
+            and isinstance(res.get("artifact_bytes"), int)
+            and res["artifact_bytes"] > 0)
+        if not artifact_ok:
+            raise DepLockError(
+                "resolver artifact identity requires filename, expected "
+                "sha256 and positive byte size together")
     prov = record["provenance"]
     if not isinstance(prov, dict) or set(prov.keys()) != {
         "class", "evidence_ref", "authority_ref"
@@ -331,11 +357,12 @@ def validate_lock(record) -> dict:
         } <= set(e.keys()) or not set(e.keys()) <= {
             "name", "version", "role", "markers", "applies_to",
             "source", "integrity", "install_mode", "observation_allowance",
+            "build_bootstrap",
         }:
             raise DepLockError("malformed lock entry")
         _entry(e["name"], e["version"], e["role"], e["markers"], e["applies_to"],
                e["source"], e["integrity"], e["install_mode"],
-               e.get("observation_allowance"))
+               e.get("observation_allowance"), e.get("build_bootstrap", False))
         if e["name"] != normalize_name(e["name"]):
             raise DepLockError("entry name not normalized")
         names.setdefault(e["name"], set()).add(e["version"])
@@ -651,15 +678,26 @@ def check_pins(lock, pins) -> list:
 
 def evaluate_smoke(outcome) -> dict:
     """D4 compatibility-smoke contract: evaluates a dep-smoke/v1 outcome
-    record {schema, job, executed, import_ok, telemetry_ok, error}. Smoke
+    record {schema, job, executed, import_ok, telemetry_ok, error} or a
+    dep-smoke/v2 record (adds integration_ok + integration detail). Smoke
     success never implies universal application or runtime compatibility;
-    failure, unknown or unexecuted smoke never yields pass."""
+    failure, unknown or unexecuted smoke never yields pass. v2 additionally
+    requires the actual FastAPI middleware integration path to have been
+    executed and reached."""
     if not isinstance(outcome, dict):
         raise DepLockError("smoke outcome is not an object")
-    if outcome.get("schema") != SMOKE_SCHEMA:
+    schema = outcome.get("schema")
+    if schema == SMOKE_SCHEMA:
+        required = {"schema", "job", "executed", "import_ok",
+                    "telemetry_ok", "error"}
+        need_integration = False
+    elif schema == SMOKE_SCHEMA_V2:
+        required = {"schema", "job", "executed", "import_ok",
+                    "telemetry_ok", "integration_ok", "integration", "error"}
+        need_integration = True
+    else:
         raise DepLockError("unrecognized smoke schema")
-    if set(outcome.keys()) != {"schema", "job", "executed", "import_ok",
-                               "telemetry_ok", "error"}:
+    if set(outcome.keys()) != required:
         raise DepLockError("malformed smoke outcome")
     if not _bounded(outcome["job"], 64):
         raise DepLockError("invalid smoke job identity")
@@ -671,14 +709,17 @@ def evaluate_smoke(outcome) -> dict:
                 "detail": "smoke not executed - inconclusive, never a pass"}
     if outcome["error"] is not None and not _bounded(outcome["error"]):
         raise DepLockError("invalid smoke error field")
+    if need_integration and not isinstance(outcome["integration_ok"], bool):
+        raise DepLockError("invalid smoke integration flag")
     ok = bool(outcome["import_ok"] and outcome["telemetry_ok"]
-              and outcome["error"] is None)
+              and outcome["error"] is None
+              and (outcome["integration_ok"] if need_integration else True))
     return {
         "schema": DRIFT_SCHEMA,
         "verdict": "pass" if ok else "fail",
         "surface": "compatibility-smoke",
-        "detail": ("import+telemetry smoke ok"
-                   if ok else f"smoke failure: {outcome.get('error')!r}"),
+        "detail": ("import+telemetry+integration smoke ok" if ok
+                   else f"smoke failure: {outcome.get('error')!r}"),
         "limitation": "smoke success does not imply universal application or "
                       "runtime compatibility",
     }
@@ -1047,17 +1088,74 @@ def verify_resolver(*, expect_name="pip", expect_version=None) -> dict:
     }
 
 
+class _D4ProbeLoggerProvider:
+    """Controlled provider probe for the D4 integration smoke: records the
+    exact arguments the real FastAPI telemetry middleware passes to
+    get_logger, proving the historical call site was reached."""
+
+    def __init__(self):
+        self.calls = []
+
+    def get_logger(self, name, version=None, schema_url=None):
+        self.calls.append(
+            {"name": name, "version": version, "schema_url": schema_url})
+        return object()
+
+
+def _d4_integration(probe) -> dict:
+    """Execute the actual FastAPI 0.168.0 ASGI telemetry middleware path:
+    NativeTelemetry.__call__ constructs request telemetry whose logger comes
+    from ``logger_provider.get_logger('fastapi', version=..., schema_url=...)``
+    (fastapi/telemetry/_asgi.py). The probe provider captures the call."""
+    import asyncio
+
+    from fastapi.telemetry._asgi import NativeTelemetry
+
+    config = {
+        "tracing": False, "metrics": False, "logs": True,
+        "tracer_provider": None, "meter_provider": None,
+        "logger_provider": probe, "exclude": None,
+        "operation_spans": False, "auto_configure": False,
+    }
+    mw = NativeTelemetry(config)
+    scope = {
+        "type": "http", "method": "GET", "scheme": "http", "path": "/",
+        "raw_path": b"/", "query_string": b"", "headers": [],
+        "server": ("127.0.0.1", 80), "client": ("127.0.0.1", 1),
+        "root_path": "",
+    }
+    reached = {"app": False}
+
+    async def app(scope, receive, send):
+        reached["app"] = True
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        return None
+
+    asyncio.run(mw(app=app, scope=scope, receive=receive, send=send))
+    return {"middleware_reached": reached["app"],
+            "provider_calls": list(probe.calls)}
+
+
 def d4_smoke(job) -> dict:
-    """D4 compatibility smoke: exercises the actual historically failing
-    OpenTelemetry compatibility path - fastapi's ASGI telemetry middleware
-    calls LoggerProvider.get_logger("fastapi", version=..., schema_url=...)
-    with a positional name argument; opentelemetry-api 1.46.0 made those
-    parameters keyword-only (PR #220 CI run 47395381228). The smoke binds the
-    exact call pattern against the INSTALLED opentelemetry-api and also
-    exercises the module-level opentelemetry._logs.get_logger positional
-    signature. A pass here never implies universal compatibility."""
-    out = {"schema": SMOKE_SCHEMA, "job": job, "executed": True,
-           "import_ok": False, "telemetry_ok": False, "error": None}
+    """D4 compatibility smoke (dep-smoke/v2, DEC-OD89): exercises the
+    historically affected OpenTelemetry compatibility path at two levels:
+    (a) the historical signature seam - module-level
+    opentelemetry._logs.get_logger with positional name+version+provider,
+    the call shape FastAPI 0.165.1 used when opentelemetry-api 1.46.0 made
+    those parameters keyword-only (PR #220 CI run 47395381228), plus the
+    provider.get_logger keyword call shape FastAPI 0.168.0 uses; (b) the
+    ACTUAL FastAPI telemetry middleware integration path - a real
+    NativeTelemetry ASGI dispatch against a controlled probe provider,
+    verifying the installed fastapi middleware reaches provider.get_logger
+    with the intended call. A pass here never implies universal
+    compatibility."""
+    out = {"schema": SMOKE_SCHEMA_V2, "job": job, "executed": True,
+           "import_ok": False, "telemetry_ok": False,
+           "integration_ok": False, "integration": None, "error": None}
     try:
         import fastapi
         from opentelemetry import _logs
@@ -1068,6 +1166,18 @@ def d4_smoke(job) -> dict:
             schema_url="https://opentelemetry.io/schemas/1.21.0")
         module_logger = _logs.get_logger("d4-smoke", "0", provider)
         out["telemetry_ok"] = logger is not None and module_logger is not None
+        probe = _D4ProbeLoggerProvider()
+        integration = _d4_integration(probe)
+        out["integration"] = {
+            "middleware_reached": integration["middleware_reached"],
+            "provider_call_count": len(integration["provider_calls"]),
+            "provider_calls": integration["provider_calls"][:4],
+        }
+        out["integration_ok"] = (
+            integration["middleware_reached"]
+            and any(c.get("name") == "fastapi" for c in
+                    integration["provider_calls"])
+        )
     except Exception as exc:  # noqa: BLE001 - smoke records the real failure
         out["error"] = f"{type(exc).__name__}: {exc}"[:MAX_BOUNDED_FIELD]
     return out
@@ -1095,6 +1205,243 @@ def load_declared_ambient(path) -> dict:
     ) or not _bounded(peq.get("reference_lock"), MAX_NAME_LEN):
         raise DepLockError("malformed packaging_equivalence")
     return doc
+
+
+def verify_resolver_artifact(lock, wheel_path) -> dict:
+    """Qualified-resolver artifact verification (DEC-OD89): a resolver wheel
+    file must equal the lock's expected resolver artifact identity byte-for-
+    byte (filename, size, sha256), carry authoritative METADATA name/version
+    matching the resolver identity, and pass archive-safety inspection.
+    Expected-vs-observed byte match; RECORD consistency inside an installed
+    tree is supplementary, never original-wheel authentication."""
+    validate_lock(lock)
+    res = lock["resolver"]
+    problems = []
+    expected = {
+        "filename": res.get("artifact_filename"),
+        "sha256": res.get("artifact_sha256"),
+        "bytes": res.get("artifact_bytes"),
+    }
+    if not all(expected.values()):
+        raise DepLockError(
+            "lock carries no qualified resolver artifact identity - "
+            "bootstrap must not proceed")
+    observed = {"filename": os.path.basename(wheel_path)}
+    if not os.path.isfile(wheel_path):
+        problems.append({"class": "missing", "detail": "wheel file absent"})
+        data = b""
+    else:
+        with open(wheel_path, "rb") as fh:
+            data = fh.read()
+        observed["bytes"] = len(data)
+        observed["sha256"] = hashlib.sha256(data).hexdigest()
+        if observed["filename"] != expected["filename"]:
+            problems.append({"class": "filename_mismatch",
+                             "detail": f"{observed['filename']} != "
+                                       f"{expected['filename']}"})
+        if observed["bytes"] != expected["bytes"]:
+            problems.append({"class": "size_mismatch",
+                             "detail": f"{observed['bytes']} != "
+                                       f"{expected['bytes']}"})
+        if observed["sha256"] != expected["sha256"]:
+            problems.append({"class": "digest_mismatch",
+                             "detail": "observed sha256 != expected"})
+    info = {}
+    if data and not problems:
+        wi = _wheel_info(data, observed["filename"])
+        problems.extend({"class": f"archive_{p['class']}",
+                         "detail": p.get("detail")} for p in wi["problems"])
+        info = wi["info"]
+        if info.get("name") and normalize_name(info["name"]) != normalize_name(
+            res["name"]
+        ):
+            problems.append({"class": "identity_mismatch",
+                             "detail": f"wheel Name {info['name']!r} != "
+                                       f"resolver {res['name']!r}"})
+        if res.get("version") and info.get("version") and (
+            info["version"] != res["version"]
+        ):
+            problems.append({"class": "identity_mismatch",
+                             "detail": f"wheel Version {info['version']!r} != "
+                                       f"resolver {res['version']!r}"})
+    return {
+        "schema": RESOLVER_ARTIFACT_SCHEMA,
+        "mode": "verify-resolver-artifact",
+        "expected": expected,
+        "observed": observed,
+        "wheel_metadata": info,
+        "problems": problems,
+        "verdict": "pass" if not problems else "fail",
+    }
+
+
+def acquire_resolver(lock, dest_dir, *, meta_base=None, file_host=None,
+                     opener=None) -> dict:
+    """Provider resolver-artifact acquisition (RATIFIED DESIGN, UNEXECUTED):
+    fetch the exact lock-approved resolver wheel through the same approved-
+    host policy as acquire_wheelhouse, verify expected digest before atomic
+    no-replace publication. Any deviation aborts."""
+    import urllib.request
+    validate_lock(lock)
+    res = lock["resolver"]
+    if not all(res.get(k) for k in
+               ("artifact_filename", "artifact_sha256", "artifact_bytes")):
+        raise DepLockError("lock carries no resolver artifact identity")
+    meta_base = (meta_base or "https://pypi.org/pypi").rstrip("/")
+    if os.path.exists(dest_dir) and os.listdir(dest_dir):
+        raise DepLockError("resolver destination must be absent or empty")
+    os.makedirs(dest_dir, exist_ok=True)
+
+    def _open(url):
+        if opener is not None:
+            return opener(url)
+        req = urllib.request.Request(url, headers={"User-Agent": "dep-lock/1"})
+        return urllib.request.urlopen(req, timeout=60)
+
+    def _host_ok(url):
+        from urllib.parse import urlparse
+        return urlparse(url).hostname in APPROVED_HOSTS
+
+    problems = []
+    try:
+        meta_url = (f"{meta_base}/{res['name']}/{res['version']}/json")
+        if not _host_ok(meta_url):
+            raise DepLockError("unapproved metadata host")
+        meta = S.strict_json_loads(_open(meta_url).read().decode("utf-8"))
+        urls = [u for u in meta.get("urls", [])
+                if u.get("filename") == res["artifact_filename"]]
+        if len(urls) != 1:
+            raise DepLockError(
+                f"index lists {len(urls)} matching resolver artifacts")
+        url = urls[0]["url"]
+        declared = (urls[0].get("digests") or {}).get("sha256")
+        if declared != res["artifact_sha256"]:
+            raise DepLockError("index digest diverges from lock expectation")
+        if not _host_ok(url):
+            raise DepLockError("unapproved payload host")
+        part = os.path.join(dest_dir, res["artifact_filename"] + ".part")
+        fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(_open(url).read())
+        except BaseException:
+            os.unlink(part)
+            raise
+        with open(part, "rb") as fh:
+            data = fh.read()
+        if len(data) != res["artifact_bytes"] or hashlib.sha256(
+            data
+        ).hexdigest() != res["artifact_sha256"]:
+            os.unlink(part)
+            raise DepLockError("resolver payload deviates from expectation")
+        wi = _wheel_info(data, res["artifact_filename"])
+        if wi["problems"]:
+            os.unlink(part)
+            raise DepLockError(f"archive inspection: {wi['problems']}")
+        _publish_atomic(part, os.path.join(dest_dir,
+                                           res["artifact_filename"]))
+    except Exception as exc:  # noqa: BLE001 - abort on any deviation
+        problems.append({"class": "acquisition", "detail":
+                         repr(exc)[:MAX_BOUNDED_FIELD]})
+    return {
+        "schema": RESOLVER_ARTIFACT_SCHEMA,
+        "mode": "acquire-resolver",
+        "dest": os.path.abspath(dest_dir),
+        "expected": {"filename": res["artifact_filename"],
+                     "sha256": res["artifact_sha256"],
+                     "bytes": res["artifact_bytes"]},
+        "problems": problems,
+        "verdict": "pass" if not problems else "fail",
+    }
+
+
+def _env_identity_record(path) -> dict:
+    """Load an env-identity:v1 record preserving its binding fields."""
+    with open(path, "r", encoding="utf-8") as fh:
+        doc = S.strict_json_loads(fh.read())
+    if not isinstance(doc, dict) or not isinstance(
+        doc.get("binding"), dict
+    ) or not isinstance(doc.get("resolved_inventory"), dict) or not isinstance(
+        doc["resolved_inventory"].get("entries"), list
+    ):
+        raise DepLockError("unrecognized env-identity record shape")
+    return doc
+
+
+def compare_packaging_actual(reference_record, pkg_record, declared, *,
+                             expectations, pkg_env_key=None) -> dict:
+    """Actual same-occurrence packaging equivalence (DEC-OD89 F-2-96/97
+    correction): the reference is the PRODUCER job's emitted env-identity
+    record - an actual installed inventory bound to the same candidate,
+    workflow run, attempt and producer job. Binding deviations fail closed;
+    an expected-lock-only comparison never satisfies actual equivalence."""
+    problems = []
+    exp = expectations or {}
+    required_binding = {"source", "commit", "ci_run_id", "ci_attempt",
+                        "ci_job"}
+    for label, record in (("reference", reference_record),
+                          ("package", pkg_record)):
+        b = record["binding"]
+        if not required_binding <= set(b.keys()):
+            raise DepLockError(
+                f"{label} env-identity record missing binding fields")
+        if exp.get("commit") and b.get("commit") != exp["commit"]:
+            problems.append({"class": "binding_mismatch", "side": label,
+                             "field": "commit",
+                             "detail": f"{b.get('commit')!r} != "
+                                       f"{exp['commit']!r}"})
+        if exp.get("run") and str(b.get("ci_run_id")) != str(exp["run"]):
+            problems.append({"class": "binding_mismatch", "side": label,
+                             "field": "ci_run_id",
+                             "detail": f"{b.get('ci_run_id')!r} != "
+                                       f"{exp['run']!r}"})
+        if exp.get("attempt") and str(b.get("ci_attempt")) != str(
+            exp["attempt"]
+        ):
+            problems.append({"class": "binding_mismatch", "side": label,
+                             "field": "ci_attempt",
+                             "detail": f"{b.get('ci_attempt')!r} != "
+                                       f"{exp['attempt']!r}"})
+    if exp.get("producer_job") and reference_record["binding"].get(
+        "ci_job"
+    ) != exp["producer_job"]:
+        problems.append({"class": "binding_mismatch", "side": "reference",
+                         "field": "ci_job",
+                         "detail": "reference is not from the expected "
+                                   "producer job"})
+    amb_key = pkg_env_key or pkg_record.get("env_key") or ""
+    amb = {normalize_name(n) for n in
+           declared["ambient_exclusions"].get(amb_key, [])}
+    ref_amb = {normalize_name(n) for n in
+               declared["ambient_exclusions"].get(
+                   reference_record.get("env_key") or "", [])}
+    peq = declared["packaging_equivalence"]
+    ref_entries = [e for e in
+                   reference_record["resolved_inventory"]["entries"]
+                   if normalize_name(e["name"]) not in ref_amb]
+    pkg_filtered = [e for e in pkg_record["resolved_inventory"]["entries"]
+                    if normalize_name(e["name"]) not in amb]
+    cmp_ = compare_packaging(
+        ref_entries, pkg_filtered,
+        declared_ci_only=set(peq["ci_only"]),
+        declared_pkg_only=set(peq["pkg_only"]) - amb)
+    return {
+        "schema": DRIFT_SCHEMA,
+        "surface": "packaging-vs-actual-reference",
+        "reference": {
+            "producer_job": reference_record["binding"].get("ci_job"),
+            "commit": reference_record["binding"].get("commit"),
+            "ci_run_id": reference_record["binding"].get("ci_run_id"),
+            "ci_attempt": reference_record["binding"].get("ci_attempt"),
+            "env_key": reference_record.get("env_key"),
+            "inventory_entries": len(ref_entries),
+        },
+        "binding_problems": problems,
+        "comparison": cmp_,
+        "verdict": "fail" if problems or cmp_["verdict"] != "pass" else "pass",
+        "note": "actual installed-inventory equivalence; not frozen "
+                "executable equality or SBOM completeness",
+    }
 
 
 def compare_packaging_lock(reference_lock, pkg_entries, declared, *,
@@ -1154,7 +1501,8 @@ def main(argv=None) -> int:
     for name in ("emit-requirements", "wheelhouse-plan", "verify-wheelhouse",
                  "stage-wheelhouse", "acquire-wheelhouse", "evaluate-drift",
                  "d4-smoke", "evaluate-smoke", "compare-packaging",
-                 "verify-resolver", "verify-lock"):
+                 "verify-resolver", "verify-lock", "verify-resolver-artifact",
+                 "acquire-resolver"):
         sp = sub.add_parser(name)
         sp.add_argument("--lock")
         sp.add_argument("--env-key")
@@ -1166,6 +1514,13 @@ def main(argv=None) -> int:
         sp.add_argument("--declared")
         sp.add_argument("--pkg-inventory")
         sp.add_argument("--reference-lock")
+        sp.add_argument("--reference-inventory")
+        sp.add_argument("--wheel")
+        sp.add_argument("--expect-commit")
+        sp.add_argument("--expect-run")
+        sp.add_argument("--expect-attempt")
+        sp.add_argument("--expect-job")
+        sp.add_argument("--producer-job")
         sp.add_argument("--resolver-name")
         sp.add_argument("--resolver-version")
         sp.add_argument("--resolver-from-inventory", action="store_true")
@@ -1228,10 +1583,25 @@ def main(argv=None) -> int:
                 obj = evaluate_smoke(S.strict_json_loads(fh.read()))
         elif args.cmd == "compare-packaging":
             declared = load_declared_ambient(args.declared)
-            obj = compare_packaging_lock(
-                _load_lock(args.reference_lock),
-                _load_inventory(args.pkg_inventory), declared,
-                pkg_env_key=args.env_key or "ci-windows-package-py3.12")
+            if args.reference_inventory:
+                obj = compare_packaging_actual(
+                    _env_identity_record(args.reference_inventory),
+                    _env_identity_record(args.pkg_inventory), declared,
+                    expectations={
+                        "commit": args.expect_commit,
+                        "run": args.expect_run,
+                        "attempt": args.expect_attempt,
+                        "producer_job": args.producer_job},
+                    pkg_env_key=args.env_key)
+            else:
+                obj = compare_packaging_lock(
+                    _load_lock(args.reference_lock),
+                    _load_inventory(args.pkg_inventory), declared,
+                    pkg_env_key=args.env_key or "ci-windows-package-py3.12")
+        elif args.cmd == "verify-resolver-artifact":
+            obj = verify_resolver_artifact(_load_lock(args.lock), args.wheel)
+        elif args.cmd == "acquire-resolver":
+            obj = acquire_resolver(_load_lock(args.lock), args.dest)
         elif args.cmd == "verify-resolver":
             obj = verify_resolver(expect_name=args.expect_name,
                                   expect_version=args.expect_version)

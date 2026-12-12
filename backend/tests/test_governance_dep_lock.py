@@ -615,7 +615,7 @@ def test_r2_s84_verify_resolver():
 
 def test_r2_s85_d4_smoke_outcome_contract():
     out = D.d4_smoke("backend-312")
-    assert out["schema"] == "dep-smoke/v1" and out["executed"] is True
+    assert out["schema"] == "dep-smoke/v2" and out["executed"] is True
     res = D.evaluate_smoke(out)
     assert res["verdict"] in ("pass", "fail")  # verdict binds to real outcome
 
@@ -744,3 +744,343 @@ def test_r2_s90_wheelhouse_collision_atomic(tmp_path):
     with pytest.raises(D.DepLockError):
         D.stage_wheelhouse(lock, str(arts), str(dest))
     assert existing.read_bytes() == b"pre-existing"
+
+
+def _reslock(entries, **res_kw):
+    res = {"name": "pip", "version": "26.3",
+           "artifact_filename": "pip-26.3-py3-none-any.whl",
+           "artifact_sha256": "f" * 64, "artifact_bytes": 1950951}
+    res.update(res_kw)
+    return _lock(entries, resolver=res)
+
+
+def _env_record(entries, *, commit="c" * 40, run="100", attempt="1",
+                job="backend-312", env_key="ci-windows-py3.12"):
+    return {"schema": "env-identity/v1", "env_key": env_key,
+            "binding": {"source": "ci", "commit": commit, "tree": "t" * 40,
+                        "ci_run_id": run, "ci_attempt": attempt,
+                        "ci_job": job},
+            "resolved_inventory": {"entries": list(entries)}}
+
+
+def test_r2_s91_build_bootstrap_orthogonal_role():
+    e = _e("setuptools", "84.2.1", role="direct", build_bootstrap=True,
+           integrity="verified",
+           source={"index": "pypi", "artifact_sha256": "a" * 64,
+                   "observed_sha256": "a" * 64,
+                   "artifact_filename": "setuptools-84.2.1-py3-none-any.whl"})
+    assert e["build_bootstrap"] is True and e["role"] == "direct"
+    lock = _reslock([e, _wheeled("pkg", "1.0", "b" * 64)])
+    st = next(x for x in lock["entries"] if x["name"] == "setuptools")
+    assert st["build_bootstrap"] is True
+    plain = _e("pkg2", "1.0")
+    assert "build_bootstrap" not in plain
+    with pytest.raises(D.DepLockError):
+        _e("bad", "1.0", build_bootstrap="yes")
+
+
+def test_r2_s92_resolver_artifact_identity_in_lock():
+    lock = _reslock(BASE)
+    assert lock["resolver"]["artifact_filename"] == (
+        "pip-26.3-py3-none-any.whl")
+    D.validate_lock(lock)
+    for bad in ({"artifact_sha256": "f" * 64},
+                {"artifact_filename": "x.whl", "artifact_sha256": "f" * 64},
+                {"artifact_filename": "x.whl", "artifact_sha256": "f" * 64,
+                 "artifact_bytes": 0}):
+        with pytest.raises(D.DepLockError):
+            _lock(BASE, resolver={"name": "pip", "version": "26.3", **bad})
+
+
+def test_r2_s93_verify_resolver_artifact(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pip", "26.3")
+    sha = _h.sha256(blob).hexdigest()
+    whl = tmp_path / "pip-26.3-py3-none-any.whl"
+    whl.write_bytes(blob)
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+    res = D.verify_resolver_artifact(lock, str(whl))
+    assert res["verdict"] == "pass"
+    assert res["observed"]["sha256"] == sha
+
+
+def test_r2_s94_verify_resolver_artifact_rejects(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pip", "26.3")
+    sha = _h.sha256(blob).hexdigest()
+    whl = tmp_path / "pip-26.3-py3-none-any.whl"
+    whl.write_bytes(blob)
+    lock = _reslock(BASE, artifact_sha256="0" * 64)
+    assert D.verify_resolver_artifact(lock, str(whl))["verdict"] == "fail"
+    lock2 = _reslock(BASE, artifact_sha256=sha, artifact_bytes=999)
+    assert D.verify_resolver_artifact(lock2, str(whl))["verdict"] == "fail"
+    wrong = tmp_path / "pip-26.2-py3-none-any.whl"
+    wrong.write_bytes(blob)
+    lock3 = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+    assert D.verify_resolver_artifact(lock3, str(wrong))["verdict"] == "fail"
+    lock4 = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+    badmeta = tmp_path / "pip-26.3-py3-none-any.whl"
+    badmeta.write_bytes(_fake_wheel("notpip", "26.3"))
+    assert D.verify_resolver_artifact(lock4, str(badmeta))["verdict"] == "fail"
+    no_art = _lock(BASE)
+    with pytest.raises(D.DepLockError):
+        D.verify_resolver_artifact(no_art, str(whl))
+
+
+def test_r2_s95_acquire_resolver_synthetic(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pip", "26.3")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pip-26.3-py3-none-any.whl"
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+
+    class Resp:
+        def __init__(self, data):
+            self._d = data
+
+        def read(self):
+            return self._d
+
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/r/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        if url.endswith("/json"):
+            return Resp(meta)
+        assert url.startswith("https://files.pythonhosted.org/")
+        return Resp(blob)
+
+    dest = tmp_path / "res"
+    res = D.acquire_resolver(lock, str(dest), opener=opener)
+    assert res["verdict"] == "pass"
+    assert (dest / fname).read_bytes() == blob
+
+    def opener_evil(url):
+        return Resp(meta if url.endswith("/json") else b"tampered")
+
+    res2 = D.acquire_resolver(lock, str(tmp_path / "r2"), opener=opener_evil)
+    assert res2["verdict"] == "fail"
+    assert not (tmp_path / "r2" / fname).exists()
+    assert not (tmp_path / "r2" / (fname + ".part")).exists()
+
+
+def test_r2_s96_actual_packaging_reference_pass():
+    shared = [_obs("fastapi", "0.168.0"), _obs("setuptools", "84.2.1")]
+    ref = _env_record(shared + [_obs("pytest", "9.0.3")], job="backend-312")
+    pkg = _env_record(shared + [_obs("pyinstaller", "6.19.0")],
+                      job="package", env_key="ci-windows-py3.12")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": ["pytest"],
+                                          "pkg_only": ["pyinstaller"],
+                                          "reference_lock": "ci-windows-py3.12"}}
+    res = D.compare_packaging_actual(
+        ref, pkg, declared,
+        expectations={"commit": "c" * 40, "run": "100", "attempt": "1",
+                      "producer_job": "backend-312"})
+    assert res["verdict"] == "pass"
+    assert res["reference"]["producer_job"] == "backend-312"
+
+
+def test_r2_s97_actual_reference_binding_rejects():
+    ref = _env_record([_obs("a", "1.0")], job="backend-312")
+    pkg = _env_record([_obs("a", "1.0")], job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    base = {"commit": "c" * 40, "run": "100", "attempt": "1",
+            "producer_job": "backend-312"}
+    for bad in ({**base, "attempt": "2"}, {**base, "run": "101"},
+                {**base, "commit": "d" * 40},
+                {**base, "producer_job": "backend-314"}):
+        res = D.compare_packaging_actual(ref, pkg, declared, expectations=bad)
+        assert res["verdict"] == "fail", bad
+        assert res["binding_problems"]
+    wrong_pkg = _env_record([_obs("a", "1.0")], job="package", run="101")
+    res = D.compare_packaging_actual(ref, wrong_pkg, declared,
+                                     expectations=base)
+    assert res["verdict"] == "fail"
+
+
+def test_r2_s98_actual_missing_shared_fails():
+    ref = _env_record([_obs("fastapi", "0.168.0"), _obs("sqlalchemy", "2.1.10")])
+    pkg = _env_record([_obs("fastapi", "0.168.0")], job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(ref, pkg, declared, expectations={})
+    assert res["verdict"] == "fail"
+    assert res["comparison"]["problems"]
+
+
+def test_r2_s99_actual_version_mismatch_and_unexpected():
+    ref = _env_record([_obs("fastapi", "0.168.0")])
+    pkg = _env_record([_obs("fastapi", "0.169.0"), _obs("surprise", "1.0")],
+                      job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(ref, pkg, declared, expectations={})
+    assert res["verdict"] == "fail"
+    classes = {p["class"] for p in res["comparison"]["problems"]}
+    assert "version_mismatch" in classes and "unexpected" in classes
+
+
+
+
+def test_r2_s100_actual_ambient_exclusion_applied():
+    ref = _env_record([_obs("fastapi", "0.168.0")])
+    pkg = _env_record([_obs("fastapi", "0.168.0"), _obs("pipx", "1.9.0")],
+                      job="package", env_key="ci-windows-package-py3.12")
+    declared = {"ambient_exclusions":
+                {"ci-windows-package-py3.12": ["pipx"]},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(
+        ref, pkg, declared, expectations={},
+        pkg_env_key="ci-windows-package-py3.12")
+    assert res["verdict"] == "pass"
+
+
+def test_r2_s101_lock_only_mode_remains_diagnostic():
+    lock = _lock([_wheeled("fastapi", "0.168.0", "a" * 64)])
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "ci-windows-py3.12"}}
+    res = D.compare_packaging_lock(lock, [_obs("fastapi", "0.168.0")],
+                                   declared)
+    assert res["verdict"] == "pass"
+    res2 = D.compare_packaging_lock(lock, [], declared)
+    assert res2["verdict"] == "fail"
+
+
+def test_r2_s102_smoke_v2_contract():
+    v2 = {"schema": D.SMOKE_SCHEMA_V2, "job": "backend-312",
+          "executed": True, "import_ok": True, "telemetry_ok": True,
+          "integration_ok": True,
+          "integration": {"middleware_reached": True,
+                          "provider_call_count": 1}, "error": None}
+    assert D.evaluate_smoke(v2)["verdict"] == "pass"
+    no_integ = {**v2, "integration_ok": False}
+    assert D.evaluate_smoke(no_integ)["verdict"] == "fail"
+    v1 = {"schema": D.SMOKE_SCHEMA, "job": "j", "executed": True,
+          "import_ok": True, "telemetry_ok": True, "error": None}
+    assert D.evaluate_smoke(v1)["verdict"] == "pass"
+    bad_shape = {**v2, "extra_field": 1}
+    with pytest.raises(D.DepLockError):
+        D.evaluate_smoke(bad_shape)
+    with pytest.raises(D.DepLockError):
+        D.evaluate_smoke({"schema": "dep-smoke/v9"})
+
+
+def test_r2_s103_cli_resolver_artifact_and_acquire(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pip", "26.3")
+    sha = _h.sha256(blob).hexdigest()
+    whl = tmp_path / "pip-26.3-py3-none-any.whl"
+    whl.write_bytes(blob)
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+    lp = tmp_path / "lock.json"
+    lp.write_bytes(D.lock_bytes(lock))
+    assert D.main(["verify-resolver-artifact", "--lock", str(lp),
+                   "--wheel", str(whl),
+                   "--out", str(tmp_path / "ra.json")]) == 0
+    whl.write_bytes(b"corrupt")
+    assert D.main(["verify-resolver-artifact", "--lock", str(lp),
+                   "--wheel", str(whl)]) == 2
+
+
+def test_r2_s104_cli_compare_packaging_actual(tmp_path):
+    ref = _env_record([_obs("fastapi", "0.168.0")])
+    pkg = _env_record([_obs("fastapi", "0.168.0")], job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    rp = tmp_path / "ref.json"
+    pp = tmp_path / "pkg.json"
+    dp = tmp_path / "amb.json"
+    rp.write_text(json.dumps(ref))
+    pp.write_text(json.dumps(pkg))
+    dp.write_text(json.dumps(
+        {"schema": "dep-declared-ambient/v1", **declared}))
+    assert D.main(["compare-packaging", "--reference-inventory", str(rp),
+                   "--pkg-inventory", str(pp), "--declared", str(dp),
+                   "--expect-commit", "c" * 40, "--expect-run", "100",
+                   "--expect-attempt", "1", "--producer-job", "backend-312",
+                   "--out", str(tmp_path / "o.json")]) == 0
+    assert D.main(["compare-packaging", "--reference-inventory", str(rp),
+                   "--pkg-inventory", str(pp), "--declared", str(dp),
+                   "--expect-commit", "e" * 40]) == 2
+
+
+def test_r2_s105_wrong_occurrence_reference_rejected():
+    ref = _env_record([_obs("a", "1.0")], commit="b" * 40, run="200")
+    pkg = _env_record([_obs("a", "1.0")])
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(
+        ref, pkg, declared,
+        expectations={"commit": "c" * 40, "run": "100"})
+    assert res["verdict"] == "fail"
+    sides = {p["side"] for p in res["binding_problems"]}
+    assert "reference" in sides
+
+
+def test_r2_s106_declared_ci_only_absent_is_reported_not_failing():
+    ref = _env_record([_obs("a", "1.0")])
+    pkg = _env_record([_obs("a", "1.0")], job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": ["ghost"],
+                                          "pkg_only": ["also-ghost"],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(ref, pkg, declared, expectations={})
+    assert res["verdict"] == "pass"
+    assert res["comparison"]["declared_but_absent"]["ci_only"] == ["ghost"]
+
+
+def test_r2_s107_resolver_verified_vs_observed_semantics():
+    lock = _reslock(BASE)
+    assert lock["resolver"]["artifact_sha256"] == "f" * 64
+    d = D.lock_digest(lock)
+    lock2 = _reslock(BASE, artifact_sha256="e" * 64)
+    assert D.lock_digest(lock2) != d
+
+
+def test_r2_s108_drift_still_enforced_with_bootstrap_role():
+    bb = _e("setuptools", "84.2.1", role="direct", build_bootstrap=True)
+    lock = _reslock([bb, _wheeled("pkg", "1.0", "a" * 64)])
+    res = D.evaluate_drift(lock, [_obs("pkg", "1.0")])
+    assert res["verdict"] == "fail"
+    assert any(d["class"] == "missing" and d["name"] == "setuptools"
+               for d in res["drift"])
+    res2 = D.evaluate_drift(
+        lock, [_obs("pkg", "1.0"), _obs("setuptools", "84.2.1")])
+    assert res2["verdict"] == "pass"
+
+
+def test_r2_s109_interrupted_acquire_leaves_no_publish(tmp_path):
+    blob = _fake_wheel("pip", "26.3")
+    import hashlib as _h
+    sha = _h.sha256(blob).hexdigest()
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+
+    class Resp:
+        def read(self):
+            raise ConnectionError("mid-flight abort")
+
+    dest = tmp_path / "d"
+    res = D.acquire_resolver(lock, str(dest), opener=lambda u: Resp())
+    assert res["verdict"] == "fail"
+    assert not any(dest.iterdir())
+
+
+def test_r2_s110_reference_malformed_record_refused(tmp_path):
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    pkg = _env_record([_obs("a", "1.0")], job="package")
+    with pytest.raises(D.DepLockError):
+        D.compare_packaging_actual({"binding": {}, "resolved_inventory":
+                                    {"entries": []}},
+                                   pkg, declared, expectations={})
