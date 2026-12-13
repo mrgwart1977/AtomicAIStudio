@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import subprocess
 import tempfile
 
@@ -874,7 +875,8 @@ def test_h7_workflow_enforcement_statics():
     assert '--expect-env-key "ci-windows-py3.12"' in text
     assert '--expect-env-key "ci-windows-py3.14"' in text
     # 2 governance-evidence uploads + 3 required env-identity uploads (OD-1D-02)
-    assert text.count("if-no-files-found: error") == 5
+    # + 3 required dependency-enforcement uploads (REHP-2 dep-run evidence)
+    assert text.count("if-no-files-found: error") == 8
     assert "--junitxml" not in text  # raw JUnit is never a public artifact
     # the enforce verify step must not be informational
     enforce_blocks = [b for b in text.split("- name: ") if "--mode enforce" in b]
@@ -897,6 +899,85 @@ def test_h7_workflow_enforcement_statics():
     assert all("if-no-files-found: error" in b for b in env_upload_blocks)
     assert all("if: always() && !cancelled()" in b for b in env_upload_blocks)
     assert all("continue-on-error" not in b for b in env_upload_blocks)
+    # REHP-2 dependency enforcement (dep-lock/v1): each backend leg +
+    # packaging leg acquires the qualified resolver artifact, verifies its
+    # expected digest before execution, bootstraps pip from that exact
+    # wheel, verifies resolver identity, acquires a verified wheelhouse,
+    # installs offline with --require-hashes, performs a controlled
+    # editable build, evaluates drift and D4 smoke; dep-run evidence
+    # uploads are required and fail closed.
+    for lock in ("ci-windows-py3.12", "ci-windows-py3.14",
+                 "ci-windows-package-py3.12"):
+        assert f"dep-locks/{lock}.json" in text
+    assert text.count("dep_lock acquire-resolver") == 3
+    assert text.count("dep_lock verify-resolver-artifact") == 3
+    assert text.count("python -m pip install --no-index --no-deps "
+                      "dep-resolver/pip-26.3-py3-none-any.whl") == 3
+    assert text.count("dep_lock verify-resolver --expect-name pip "
+                      "--expect-version 26.3") == 3
+    assert text.count("dep_lock acquire-wheelhouse") == 3
+    assert text.count("dep_lock verify-wheelhouse") == 3
+    assert text.count("--no-index --find-links dep-wheelhouse "
+                      "--require-hashes") == 3
+    assert text.count("--no-index --no-deps --no-build-isolation -e .") == 3
+    assert text.count("dep_lock evaluate-drift") == 3
+    assert text.count("dep_lock d4-smoke") == 2
+    # OD89 actual provider reference transfer (F-2-96/97 correction): the
+    # packaging leg depends on backend-312, enforces producer outcome,
+    # materializes the producer's env-identity record carried via job
+    # outputs (no new action), and compares the actual installed
+    # inventory; the expected-lock comparison remains as an additional
+    # diagnostic. A skipped producer (inapplicable occurrence) is
+    # recorded explicitly, never a silent expected-lock fallback.
+    assert "needs: [changes, backend-312]" in text
+    assert "env_identity_b64" in text
+    assert "dep-ref-producer/v1" in text
+    assert "needs.backend-312.result" in text
+    assert text.count("dep_lock compare-packaging") == 2
+    assert text.count("--reference-inventory") == 1
+    assert text.count("--reference-lock") == 1
+    assert text.count("--producer-job backend-312") == 1
+    dep_upload_blocks = [b for b in text.split("- name: ")
+                         if "upload-artifact@" in b and "dep-enforcement-" in b]
+    assert len(dep_upload_blocks) == 3
+    assert all("if-no-files-found: error" in b for b in dep_upload_blocks)
+    assert all("if: always() && !cancelled()" in b for b in dep_upload_blocks)
+    assert all("continue-on-error" not in b for b in dep_upload_blocks)
+    # OD91 D-PUB-1 correction: a dedicated workspace-initialization step
+    # creates every generated evidence destination before first use on all
+    # three dependency-enforced legs.
+    assert text.count(
+        "Initialize dependency evidence workspace (enforce)") == 3
+    assert text.count(
+        "dep-run, env-identity, dep-resolver, dep-wheelhouse") == 3
+
+
+def test_r2_od91_workflow_lifecycle_prerequisites():
+    """D-PUB-1/D-PUB-2 lifecycle ordering (OD90 provider failure): on every
+    dependency-enforced leg, checkout precedes any repository-dependent
+    step, workspace initialization precedes the first dep_lock evidence
+    write, and the package-leg producer-outcome gate runs after both -
+    no working-directory step may precede checkout."""
+    text = CI_YML.read_text(encoding="utf-8")
+    legs = {}
+    for jname in ("backend-312", "backend-314", "package"):
+        m = re.search(rf"\n  {jname}:\n(.*?)(?=\n  [a-z][a-z0-9_-]*:\n|\Z)",
+                      text, re.DOTALL)
+        assert m, jname
+        legs[jname] = m.group(1)
+    for jname, body in legs.items():
+        chk = body.index("uses: actions/checkout@")
+        init = body.index(
+            "Initialize dependency evidence workspace (enforce)")
+        acq = body.index("dep_lock acquire-resolver")
+        assert chk < init < acq, jname
+        assert "working-directory:" not in body[:chk], jname
+    pkg = legs["package"]
+    assert (pkg.index("Initialize dependency evidence workspace (enforce)")
+            < pkg.index("Reference producer outcome (enforce)")
+            < pkg.index("uses: actions/setup-python@"))
+    assert "ref-env-identity" in pkg.split(
+        "Initialize dependency evidence workspace")[1].split("run:")[1]
 
 
 # ------------------------------------------- G3-1C F2/F4/F5 corrections
@@ -1436,3 +1517,152 @@ def test_gq2_qualification_negative_enforcement(tmp_path):
     assert len(unapproved) == 3
     for nid in reps.values():
         assert any(nid in d for d in unapproved), nid
+
+
+# ---------------- OD93: D-PUB-4 workflow expression + contract verification
+# Run 49051317057: 26 single-brace '${ github.<ctx> }' occurrences rendered
+# empty under pwsh (generic evidence filenames; broken drift --inventory
+# path). R2-S136..S141.
+
+_GH_CONTEXTS = {
+    "github", "needs", "steps", "runner", "env", "matrix", "secrets",
+    "inputs", "vars", "job", "strategy",
+}
+_GH_FUNCTIONS = {
+    "always", "cancelled", "success", "failure", "contains", "format",
+    "fromJSON", "hashFiles", "join", "startsWith", "endsWith", "toJSON",
+}
+_SINGLE_BRACE_CONTEXT = re.compile(
+    r"\$\{ (github|env|needs|steps|matrix|runner|secrets|inputs|vars|job|"
+    r"strategy)\.")
+_EXPR = re.compile(r"\$\{\{\s*([a-zA-Z_]+)")
+
+
+def test_r2_s136_workflow_expression_syntax():
+    """Every GitHub context reference uses ${{ }} interpolation; no
+    single-brace context expression may appear anywhere in the workflow
+    (pwsh renders '${ github.job }' as an undefined variable = empty)."""
+    text = CI_YML.read_text(encoding="utf-8")
+    hits = _SINGLE_BRACE_CONTEXT.findall(text)
+    assert hits == [], f"malformed single-brace expressions: {hits}"
+    # every interpolated expression names a recognized context or function
+    for m in _EXPR.finditer(text):
+        root = m.group(1)
+        assert root in _GH_CONTEXTS or root in _GH_FUNCTIONS, root
+
+
+def _job_body(text, jname):
+    m = re.search(rf"\n  {jname}:\n(.*?)(?=\n  [a-z][a-z0-9_-]*:\n|\Z)",
+                  text, re.DOTALL)
+    assert m, jname
+    return m.group(1)
+
+
+def _render(s, job_id):
+    return (s.replace("${{ github.job }}", job_id)
+             .replace("${{ github.run_id }}", "<RUN>")
+             .replace("${{ github.run_attempt }}", "<ATTEMPT>"))
+
+
+def test_r2_s137_rendered_producer_consumer_path_equality():
+    """Producer and consumer of every occurrence-bound evidence path must
+    interpolate to the SAME filename - emit/write vs read paths paired."""
+    text = CI_YML.read_text(encoding="utf-8")
+    for jname, job_id in (("backend-312", "backend-312"),
+                          ("backend-314", "backend-314")):
+        body = _job_body(text, jname)
+        emit = re.search(
+            r'governance\.environment emit .*--out "([^"]+)"', body).group(1)
+        drift = re.search(
+            r'evaluate-drift .*--inventory "([^"]+)"', body).group(1)
+        assert _render(emit, job_id) == _render(drift, job_id), jname
+        req_out = re.search(
+            r'emit-requirements .*--out "([^"]+)"', body).group(1)
+        req_in = re.search(r'--require-hashes -r "([^"]+)"', body).group(1)
+        assert _render(req_out, job_id) == _render(req_in, job_id), jname
+        smoke = re.search(r'd4-smoke .*--out "([^"]+)"', body).group(1)
+        verdict = re.search(
+            r'evaluate-smoke --outcome "([^"]+)"', body).group(1)
+        assert _render(smoke, job_id) == _render(verdict, job_id), jname
+
+
+def test_r2_s138_workflow_output_parent_prerequisites():
+    """Every generated evidence destination used by a dep/env step on an
+    enforced leg is created by that leg's init step."""
+    text = CI_YML.read_text(encoding="utf-8")
+    expected = {
+        "backend-312": {"dep-run", "env-identity", "dep-resolver",
+                        "dep-wheelhouse"},
+        "backend-314": {"dep-run", "env-identity", "dep-resolver",
+                        "dep-wheelhouse"},
+        "package": {"dep-run", "env-identity", "dep-resolver",
+                    "dep-wheelhouse", "ref-env-identity"},
+    }
+    for jname, dirs in expected.items():
+        body = _job_body(text, jname)
+        init_run = body.split(
+            "Initialize dependency evidence workspace (enforce)")[1]
+        init_run = init_run.split("run:")[1].split("- name:")[0]
+        for d in dirs:
+            assert d in init_run, (jname, d)
+        # no --out/write into a generated dir may precede the init step
+        init_pos = body.index(
+            "Initialize dependency evidence workspace (enforce)")
+        head = body[:init_pos]
+        assert "dep_lock " not in head and "environment emit" not in head
+
+
+def test_r2_s139_workflow_cli_and_upload_contracts():
+    """Every governance/dep_lock subcommand referenced by the workflow is a
+    registered CLI command, and every required upload path names a produced
+    evidence directory."""
+    text = CI_YML.read_text(encoding="utf-8")
+    from governance import dep_lock as D
+    subs = set(re.findall(r"governance\.dep_lock ([a-z0-9-]+)", text))
+    # reconstruct the registry by parsing main()'s add_parser loop source
+    src = pathlib.Path(D.__file__).read_text(encoding="utf-8")
+    registered = set(re.search(
+        r'for name in \(([^)]+)\)', src).group(1).replace('"', " ")
+        .replace("'", " ").replace(",", " ").split())
+    assert subs <= registered, subs - registered
+    # required dep/env/governance uploads must name produced evidence dirs
+    for b in text.split("- name: "):
+        if "upload-artifact@" in b and (
+                "dep-enforcement" in b or "environment-identity" in b
+                or "governance-evidence" in b):
+            m = re.search(r"path:\s*([^\n]+)", b)
+            u = m.group(1).strip() if m else ""
+            assert any(u == d or u.startswith(d + "/") for d in (
+                "backend/dep-run", "backend/env-identity",
+                "backend/ref-env-identity", "backend/governance-evidence")), b
+
+
+def test_r2_s140_workflow_cross_job_binding():
+    """The package leg consumes the backend-312 env-identity record through
+    a declared job output carried by a step with id envid; the producer
+    outcome record binds the producer job identity."""
+    text = CI_YML.read_text(encoding="utf-8")
+    b312 = _job_body(text, "backend-312")
+    assert "id: envid" in b312
+    assert "env_identity_b64" in b312
+    assert re.search(r"outputs:\s*\n\s*env_identity_b64:", b312)
+    pkg = _job_body(text, "package")
+    assert "needs: [changes, backend-312]" in pkg
+    assert "needs.backend-312.outputs.env_identity_b64" in pkg
+    assert "needs.backend-312.result" in pkg
+    assert "dep-ref-producer/v1" in pkg
+
+
+def test_r2_s141_workflow_applicable_failure_handling():
+    """Required evidence uploads fail closed and are retained on failure;
+    no enforce step or required upload carries continue-on-error."""
+    text = CI_YML.read_text(encoding="utf-8")
+    blocks = text.split("- name: ")
+    for b in blocks:
+        if "(enforce)" in b.split("\n")[0]:
+            assert "continue-on-error" not in b
+        if "upload-artifact@" in b and (
+                "governance-evidence" in b or "dep-enforcement" in b
+                or "environment-identity" in b):
+            assert "if-no-files-found: error" in b
+            assert "if: always() && !cancelled()" in b
