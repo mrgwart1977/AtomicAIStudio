@@ -980,6 +980,70 @@ def test_r2_od91_workflow_lifecycle_prerequisites():
         "Initialize dependency evidence workspace")[1].split("run:")[1]
 
 
+# ----------------------------------- REHP-2-H3: timeout and diagnostics
+def _ci_job_bodies(text):
+    legs = {}
+    for jname in ("backend-312", "backend-314", "package"):
+        m = re.search(rf"\n  {jname}:\n(.*?)(?=\n  [a-z][a-z0-9_-]*:\n|\Z)",
+                      text, re.DOTALL)
+        assert m, jname
+        legs[jname] = m.group(1)
+    return legs
+
+
+def _h3_backend_statics_ok(text):
+    legs = _ci_job_bodies(text)
+    for jname in ("backend-312", "backend-314"):
+        body = legs[jname]
+        if body.count("timeout-minutes: 90") != 1:
+            return False
+        if "timeout-minutes: 75" in body:
+            return False
+        if ("python -m pytest tests -q -rs --durations=25 "
+                "-p governance.reporter") not in body:
+            return False
+    if legs["package"].count("timeout-minutes: 30") != 1:
+        return False
+    return True
+
+
+def test_rehp2h3_backend_timeout_and_diagnostics():
+    """REHP-2-H3: both required backend legs carry the 90-minute ceiling
+    and bounded pytest diagnostics; every other job timeout is
+    unchanged; negative controls prove the assertion mechanism rejects
+    an incorrect timeout or missing diagnostic flag."""
+    text = CI_YML.read_text(encoding="utf-8")
+    assert _h3_backend_statics_ok(text)
+    # exactly two backend pytest invocations carry the diagnostics; no
+    # other pytest invocation gained or lost flags
+    assert text.count("python -m pytest tests -q -rs --durations=25 "
+                      "-p governance.reporter") == 2
+    assert text.count("-p governance.reporter") == 2
+    assert "continue-on-error:" not in text
+    assert "timeout-minutes: 75" not in text
+    # every other job timeout remains at its established value
+    assert text.count("timeout-minutes: 5") == 2
+    assert text.count("timeout-minutes: 10") == 1
+    assert text.count("timeout-minutes: 15") == 1
+    assert text.count("timeout-minutes: 30") == 1
+    assert text.count("timeout-minutes: 90") == 2
+
+
+def test_rehp2h3_negative_controls_reject_wrong_values():
+    """The same statics check must reject an incorrect timeout or a
+    missing diagnostic argument (mechanism is not vacuous)."""
+    text = CI_YML.read_text(encoding="utf-8")
+    assert not _h3_backend_statics_ok(
+        text.replace("timeout-minutes: 90", "timeout-minutes: 75"))
+    assert not _h3_backend_statics_ok(
+        text.replace("timeout-minutes: 90", "timeout-minutes: 105"))
+    assert not _h3_backend_statics_ok(
+        text.replace("-q -rs --durations=25 -p governance.reporter",
+                     "-q -p governance.reporter"))
+    assert not _h3_backend_statics_ok(
+        text.replace("timeout-minutes: 30", "timeout-minutes: 90"))
+
+
 # ------------------------------------------- G3-1C F2/F4/F5 corrections
 def test_f2_reason_classification_closed_set():
     # Exact match after documented normalization only.
