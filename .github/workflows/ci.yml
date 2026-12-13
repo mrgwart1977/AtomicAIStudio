@@ -117,19 +117,19 @@ jobs:
         run: python -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl
       - name: Resolver identity verification (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${ github.job }.json"
+        run: python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${{ github.job }}.json"
       - name: Emit locked dependency requirements (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.12.json --out "dep-run/requirements-${ github.job }.txt"
+        run: python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.12.json --out "dep-run/requirements-${{ github.job }}.txt"
       - name: Acquire verified wheelhouse (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${ github.job }.json"
+        run: python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${{ github.job }}.json"
       - name: Verify wheelhouse integrity (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${ github.job }.json"
+        run: python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${{ github.job }}.json"
       - name: Install locked dependencies (offline, hash-verified)
         working-directory: backend
-        run: pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-${ github.job }.txt"
+        run: pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-${{ github.job }}.txt"
       - name: Install backend project (editable, no build isolation)
         working-directory: backend
         run: pip install --no-index --no-deps --no-build-isolation -e .
@@ -147,13 +147,13 @@ jobs:
           "env_identity_b64=$b64" >> $env:GITHUB_OUTPUT
       - name: Dependency drift verification (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.12.json --inventory "env-identity/env-${ github.job }-${ github.run_id }-${ github.run_attempt }.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${ github.job }.json"
+        run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.12.json --inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${{ github.job }}.json"
       - name: D4 compatibility smoke
         working-directory: backend
-        run: python -m governance.dep_lock d4-smoke --job "${ github.job }" --out "dep-run/d4-smoke-${ github.job }.json"
+        run: python -m governance.dep_lock d4-smoke --job "${{ github.job }}" --out "dep-run/d4-smoke-${{ github.job }}.json"
       - name: D4 smoke evaluation (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${ github.job }.json" --out "dep-run/d4-verdict-${ github.job }.json"
+        run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${{ github.job }}.json" --out "dep-run/d4-verdict-${{ github.job }}.json"
       # H7a: manifest and policy enforcement run as dedicated single-command
       # steps — a verifier exit status can never be masked by a later
       # command in the same run block. The downstream evidence-enforce step
@@ -270,19 +270,19 @@ jobs:
         run: python -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl
       - name: Resolver identity verification (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${ github.job }.json"
+        run: python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${{ github.job }}.json"
       - name: Emit locked dependency requirements (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.14.json --out "dep-run/requirements-${ github.job }.txt"
+        run: python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.14.json --out "dep-run/requirements-${{ github.job }}.txt"
       - name: Acquire verified wheelhouse (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${ github.job }.json"
+        run: python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${{ github.job }}.json"
       - name: Verify wheelhouse integrity (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${ github.job }.json"
+        run: python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${{ github.job }}.json"
       - name: Install locked dependencies (offline, hash-verified)
         working-directory: backend
-        run: pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-${ github.job }.txt"
+        run: pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-${{ github.job }}.txt"
       - name: Install backend project (editable, no build isolation)
         working-directory: backend
         run: pip install --no-index --no-deps --no-build-isolation -e .
@@ -293,13 +293,13 @@ jobs:
         run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.14"
       - name: Dependency drift verification (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.14.json --inventory "env-identity/env-${ github.job }-${ github.run_id }-${ github.run_attempt }.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${ github.job }.json"
+        run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.14.json --inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${{ github.job }}.json"
       - name: D4 compatibility smoke
         working-directory: backend
-        run: python -m governance.dep_lock d4-smoke --job "${ github.job }" --out "dep-run/d4-smoke-${ github.job }.json"
+        run: python -m governance.dep_lock d4-smoke --job "${{ github.job }}" --out "dep-run/d4-smoke-${{ github.job }}.json"
       - name: D4 smoke evaluation (enforce)
         working-directory: backend
-        run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${ github.job }.json" --out "dep-run/d4-verdict-${ github.job }.json"
+        run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${{ github.job }}.json" --out "dep-run/d4-verdict-${{ github.job }}.json"
       # H7a: manifest and policy enforcement run as dedicated single-command
       # steps — a verifier exit status can never be masked by a later
       # command in the same run block. The downstream evidence-enforce step

@@ -844,11 +844,22 @@ def _sha256_file(path) -> str:
     return h.hexdigest()
 
 
-def _publish_atomic(src, dst) -> None:
-    """Atomic no-replace publication via hard link: fails if dst exists."""
+def _publish_atomic(src, dst, *, cleanup_staging=False) -> None:
+    """Atomic no-replace publication via hard link: fails if dst exists.
+    ``cleanup_staging`` removes the process-owned staging file after a
+    successful link; a cleanup failure is an explicit incomplete-operation
+    error (artifact remains published, residue remains detectable) - never
+    silent. Only callers that own the staging path may request it."""
     if os.path.exists(dst):
         raise DepLockError(f"wheelhouse destination collision: {dst}")
     os.link(src, dst)
+    if cleanup_staging:
+        try:
+            os.unlink(src)
+        except OSError as exc:
+            raise DepLockError(
+                "publication cleanup incomplete: artifact published at "
+                f"{dst} but staging persists at {src}: {exc}")
 
 
 def stage_wheelhouse(lock, artifacts_dir, dest_dir, *, env_key=None) -> dict:
@@ -1050,7 +1061,8 @@ def acquire_wheelhouse(lock, dest_dir, *, env_key=None, meta_base=None,
             if total > MAX_WHEELHOUSE_BYTES:
                 os.unlink(part)
                 raise DepLockError("wheelhouse aggregate size ceiling")
-            _publish_atomic(part, os.path.join(dest_dir, p["filename"]))
+            _publish_atomic(part, os.path.join(dest_dir, p["filename"]),
+                            cleanup_staging=True)
             rec.update({"sha256": observed, "bytes": len(data),
                         "status": "acquired+verified"})
         except Exception as exc:  # noqa: BLE001 - abort on any deviation
@@ -1350,7 +1362,8 @@ def acquire_resolver(lock, dest_dir, *, meta_base=None, file_host=None,
             os.unlink(part)
             raise DepLockError(f"archive inspection: {wi['problems']}")
         _publish_atomic(part, os.path.join(dest_dir,
-                                           res["artifact_filename"]))
+                                           res["artifact_filename"]),
+                        cleanup_staging=True)
     except Exception as exc:  # noqa: BLE001 - abort on any deviation
         problems.append({"class": "acquisition", "detail":
                          repr(exc)[:MAX_BOUNDED_FIELD]})

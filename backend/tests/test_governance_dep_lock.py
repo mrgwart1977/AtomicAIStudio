@@ -1311,3 +1311,189 @@ def test_r2_s121_wheelhouse_aggregate_byte_ceiling(tmp_path, monkeypatch):
     res = D.acquire_wheelhouse(lock, str(tmp_path / "wh"), opener=opener)
     assert res["verdict"] == "fail"
     assert len(res["problems"]) == 1
+
+
+# ---------------------------- OD93: D-PUB-3 atomic publication cleanup
+# Run 49051317057 failed at verify-wheelhouse: _publish_atomic linked each
+# staged .part to its final name but never removed the staging file, so all
+# 39 .part residues were enumerated as unexpected. R2-S126..S135.
+
+
+def _resp(data):
+    class Resp:
+        def read(self, n=-1):
+            return data if n is None or n < 0 else data[:n]
+    return Resp()
+
+
+def _wheel_opener(fname, blob):
+    import hashlib as _h
+    sha = _h.sha256(blob).hexdigest()
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/x/"
+                                        + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return _resp(meta if url.endswith("/json") else blob)
+    return opener, sha
+
+
+def test_r2_s126_acquire_publish_leaves_zero_part_residue(tmp_path):
+    blob = _fake_wheel("pkg", "1.0")
+    fname = "pkg-1.0-py3-none-any.whl"
+    opener, sha = _wheel_opener(fname, blob)
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    dest = tmp_path / "wh"
+    res = D.acquire_wheelhouse(lock, str(dest), opener=opener)
+    assert res["verdict"] == "pass"
+    assert os.listdir(dest) == [fname]  # staging cleaned on success
+    assert (dest / fname).read_bytes() == blob
+    v = D.verify_wheelhouse(lock, str(dest))
+    assert v["verdict"] == "pass" and v["problems"] == []
+
+
+def test_r2_s127_stage_wheelhouse_retained_source_unconsumed(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pkg", "1.0")
+    sha = _h.sha256(blob).hexdigest()
+    arts = tmp_path / "retained"
+    arts.mkdir()
+    src = arts / "pkg-1.0-py3-none-any.whl"
+    src.write_bytes(blob)
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    res = D.stage_wheelhouse(lock, str(arts), str(tmp_path / "wh"))
+    assert res["verdict"] == "pass"
+    assert src.read_bytes() == blob  # retained artifact is never unlinked
+
+
+def test_r2_s128_acquire_resolver_leaves_zero_part_residue(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pip", "26.3")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pip-26.3-py3-none-any.whl"
+    lock = _reslock(BASE, artifact_sha256=sha, artifact_bytes=len(blob))
+    opener, _ = _wheel_opener(fname, blob)
+    dest = tmp_path / "r"
+    res = D.acquire_resolver(lock, str(dest), opener=opener)
+    assert res["verdict"] == "pass"
+    assert os.listdir(dest) == [fname]
+    assert (dest / fname).read_bytes() == blob
+
+
+def test_r2_s129_publish_atomic_collision_no_overwrite(tmp_path):
+    src = tmp_path / "x.whl.part"
+    src.write_bytes(b"new-bytes")
+    dst = tmp_path / "x.whl"
+    dst.write_bytes(b"old-bytes")
+    with pytest.raises(D.DepLockError):
+        D._publish_atomic(str(src), str(dst), cleanup_staging=True)
+    assert dst.read_bytes() == b"old-bytes"  # existing artifact untouched
+    assert src.read_bytes() == b"new-bytes"  # residue preserved as evidence
+
+
+def test_r2_s130_cleanup_failure_incomplete_operation(tmp_path, monkeypatch):
+    blob = _fake_wheel("pkg", "1.0")
+    fname = "pkg-1.0-py3-none-any.whl"
+    opener, sha = _wheel_opener(fname, blob)
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    dest = tmp_path / "wh"
+    real_unlink = os.unlink
+
+    def refusing_unlink(p):
+        if str(p).endswith(".part"):
+            raise OSError("simulated cleanup refusal")
+        return real_unlink(p)
+
+    monkeypatch.setattr(os, "unlink", refusing_unlink)
+    res = D.acquire_wheelhouse(lock, str(dest), opener=opener)
+    assert res["verdict"] == "fail"
+    assert len(res["problems"]) == 1
+    assert "cleanup incomplete" in res["problems"][0]["detail"]
+    assert (dest / fname).read_bytes() == blob  # publication completed
+    assert (dest / (fname + ".part")).exists()  # residue remains detectable
+
+
+def test_r2_s131_unexpected_part_residue_verify_rejects(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pkg", "1.0")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pkg-1.0-py3-none-any.whl"
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    dest = tmp_path / "wh"
+    dest.mkdir()
+    (dest / fname).write_bytes(blob)
+    (dest / (fname + ".part")).write_bytes(b"interrupted staging")
+    (dest / "other-1.0-py3-none-any.whl.part").write_bytes(b"foreign")
+    v = D.verify_wheelhouse(lock, str(dest))
+    assert v["verdict"] == "fail"
+    bad = {p["filename"] for p in v["problems"] if p["class"] == "unexpected"}
+    assert bad == {fname + ".part", "other-1.0-py3-none-any.whl.part"}
+    assert v["verified"]  # the real wheel still passes
+
+
+def test_r2_s132_digest_mismatch_no_publish_no_residue(tmp_path):
+    fname = "pkg-1.0-py3-none-any.whl"
+    _, sha = _wheel_opener(fname, _fake_wheel("pkg", "1.0"))
+    # transport serves corrupted payload bytes - observed digest diverges
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://files.pythonhosted.org/x/"
+                                        + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def bad(url):
+        return _resp(meta if url.endswith("/json")
+                     else _fake_wheel("pkg", "9.9"))
+
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    dest = tmp_path / "wh"
+    res = D.acquire_wheelhouse(lock, str(dest), opener=bad)
+    assert res["verdict"] == "fail"
+    assert not (dest / fname).exists()
+    assert not (dest / (fname + ".part")).exists()  # mismatch unlinks staging
+
+
+def test_r2_s133_unapproved_metadata_host_refused(tmp_path):
+    lock = _lock([_wheeled("pkg", "1.0", "a" * 64)])
+
+    def opener(url):  # must never be consulted
+        raise AssertionError("transport consulted for unapproved host")
+
+    res = D.acquire_wheelhouse(lock, str(tmp_path / "wh"),
+                               meta_base="https://evil.example/x",
+                               opener=opener)
+    assert res["verdict"] == "fail"
+    assert "unapproved metadata host" in res["problems"][0]["detail"]
+
+
+def test_r2_s134_index_redirect_to_unapproved_host_refused(tmp_path):
+    import hashlib as _h
+    blob = _fake_wheel("pkg", "1.0")
+    sha = _h.sha256(blob).hexdigest()
+    fname = "pkg-1.0-py3-none-any.whl"
+    meta = json.dumps({"urls": [{"filename": fname,
+                                 "url": "https://evil.example/" + fname,
+                                 "digests": {"sha256": sha}}]}).encode()
+
+    def opener(url):
+        return _resp(meta if url.endswith("/json") else blob)
+
+    lock = _lock([_wheeled("pkg", "1.0", sha)])
+    dest = tmp_path / "wh"
+    res = D.acquire_wheelhouse(lock, str(dest), opener=opener)
+    assert res["verdict"] == "fail"
+    assert "unapproved payload host" in res["problems"][0]["detail"]
+    assert not (dest / fname).exists()
+
+
+def test_r2_s135_preexisting_residue_blocks_fresh_acquire(tmp_path):
+    # A foreign staging file makes the destination non-empty: fresh
+    # acquisition refuses outright; the residue is never silently deleted.
+    foreign = tmp_path / "wh" / "foreign-1.0-py3-none-any.whl.part"
+    foreign.parent.mkdir()
+    foreign.write_bytes(b"foreign")
+    lock = _lock([_wheeled("pkg", "1.0", "a" * 64)])
+    with pytest.raises(D.DepLockError):
+        D.acquire_wheelhouse(lock, str(foreign.parent),
+                             opener=lambda u: _resp(b""))
+    assert foreign.read_bytes() == b"foreign"
