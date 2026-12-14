@@ -381,7 +381,8 @@ def _reason_matches(approved, observed):
     return approved in S.APPROVED_REASON_CLASSES and approved == observed
 
 
-def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
+def verify_evidence(evidence_path, manifest, policy, mode, expect, report,
+                    shard=False):
     records = _load_evidence(evidence_path, report)
     if records is None:
         return
@@ -429,6 +430,14 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
     if collection.get("status") != "complete":
         _fail_report(report, "INCOMPLETE_COLLECTION", "collection status not complete")
         return
+    if shard:
+        # CIPR shard evidence must carry its partition block and the fully
+        # observed canonical collection; completeness across shards is a
+        # union-level property verified by governance.partition_verify.
+        part = collection.get("partition")
+        if not isinstance(part, dict) or not isinstance(collection.get("canonical_nodeids"), list):
+            _fail_report(report, "MISSING_PARTITION",
+                         "shard evidence lacks partition block or canonical_nodeids")
 
     # Identity cross-check: asserted env vs expected (verified by caller).
     asserted = headers[0].get("asserted", {})
@@ -458,11 +467,19 @@ def verify_evidence(evidence_path, manifest, policy, mode, expect, report):
     if len(collected) != len(set(collected)):
         _fail_report(report, "DUPLICATE_COLLECTED_ID", "session collection has duplicates")
     protected_collected = sorted(n for n in collected if in_manifest_scope(manifest, n))
-    verify_collection(manifest, protected_collected, report)
+    if shard:
+        # Shard scope: protected coverage is a union property; deselected
+        # identities are the legitimate unassigned remainder, not
+        # violations. Per-member execution/disposition checks below still
+        # apply to everything this shard collected.
+        _note(report, "PARTITION_SCOPE",
+              "shard-scoped verification: manifest coverage deferred to union")
+    else:
+        verify_collection(manifest, protected_collected, report)
+        for nid in deselected:
+            if in_manifest_scope(manifest, nid):
+                _fail_report(report, "DESELECTED_PROTECTED", nid)
     collected_set = set(collected)
-    for nid in deselected:
-        if in_manifest_scope(manifest, nid):
-            _fail_report(report, "DESELECTED_PROTECTED", nid)
 
     # Phase records.
     seen = set()
@@ -533,6 +550,10 @@ GOVERNANCE_PATHS = {
     "backend/governance/evidence_schema.py": "GOVERNANCE_INFRA_CHANGE",
     "backend/tests/test_governance_verifier.py": "GOVERNANCE_TEST_CHANGE",
     "backend/tests/test_governance_reporter.py": "GOVERNANCE_TEST_CHANGE",
+    "backend/governance/partition.py": "GOVERNANCE_INFRA_CHANGE",
+    "backend/governance/partition_verify.py": "GOVERNANCE_INFRA_CHANGE",
+    "backend/tests/test_governance_partition.py": "GOVERNANCE_TEST_CHANGE",
+    "backend/tests/test_governance_partition_verify.py": "GOVERNANCE_TEST_CHANGE",
 }
 
 
@@ -728,6 +749,23 @@ def main(argv=None):
     p.add_argument("--expect-attempt")
     p.add_argument("--expect-job")
     p.add_argument("--expect-env-key")
+    p.add_argument("--shard", action="store_true",
+                   help="verify shard-scoped evidence (union coverage is partition_verify's job)")
+
+    p = sub.add_parser("partition-evidence")
+    p.add_argument("--evidence-dir", required=True)
+    p.add_argument("--manifest", required=True)
+    p.add_argument("--policy", required=True)
+    p.add_argument("--mode", choices=["discovery", "enforce"], default="discovery")
+    p.add_argument("--expect-commit")
+    p.add_argument("--expect-tree")
+    p.add_argument("--expect-run")
+    p.add_argument("--expect-attempt")
+    p.add_argument("--expect-job-prefix")
+    p.add_argument("--expect-env-key")
+    p.add_argument("--expect-n", type=int)
+    p.add_argument("--expect-set")
+    p.add_argument("--expect-order")
 
     p = sub.add_parser("change-inventory")
     p.add_argument("--base", required=True)
@@ -793,7 +831,37 @@ def main(argv=None):
             "env_key": args.expect_env_key,
         }
         if manifest is not None and policy is not None:
-            verify_evidence(args.evidence, manifest, policy, args.mode, expect, report)
+            verify_evidence(args.evidence, manifest, policy, args.mode, expect, report,
+                            shard=args.shard)
+        return _emit(report, args.mode)
+
+    if args.cmd == "partition-evidence":
+        enforce = args.mode == "enforce"
+        mobj = _load_json_file(args.manifest, report, "manifest")
+        pobj = _load_json_file(args.policy, report, "policy")
+        manifest = (
+            validate_manifest(mobj, report, require_ratified=enforce,
+                              expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST if enforce else None)
+            if mobj is not None else None
+        )
+        scope = (lambda n: in_manifest_scope(manifest, n)) if manifest is not None else None
+        policy = validate_policy(pobj, report, in_scope=scope, require_ratified=enforce,
+                                 expected_digest=S.RATIFIED_POLICY_DIGEST if enforce else None) if pobj is not None else None
+        expect = {
+            "commit": args.expect_commit,
+            "tree": args.expect_tree,
+            "run": args.expect_run,
+            "attempt": args.expect_attempt,
+            "job_prefix": args.expect_job_prefix,
+            "env_key": args.expect_env_key,
+            "n": args.expect_n,
+            "set_digest": args.expect_set,
+            "order_digest": args.expect_order,
+        }
+        if manifest is not None and policy is not None:
+            from . import partition_verify
+            partition_verify.verify_partition(args.evidence_dir, manifest, policy,
+                                              args.mode, expect, report)
         return _emit(report, args.mode)
 
     if args.cmd == "change-inventory":

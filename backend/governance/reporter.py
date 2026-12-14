@@ -23,6 +23,7 @@ import os
 import subprocess
 
 from . import evidence_schema as S
+from . import partition as _partition
 
 _OPTION = "--governance-evidence"
 
@@ -108,7 +109,11 @@ class _Reporter:
                     "source": "ci" if in_ci else "local",
                     "ci_run_id": os.environ.get("GITHUB_RUN_ID"),
                     "ci_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
-                    "ci_job": os.environ.get("GITHUB_JOB"),
+                    # CIPR: shard executions assert their distinct shard
+                    # identity via GOVERNANCE_CI_JOB; unsharded and legacy
+                    # runs keep the plain GITHUB_JOB value.
+                    "ci_job": os.environ.get("GOVERNANCE_CI_JOB")
+                    or os.environ.get("GITHUB_JOB"),
                     "ci_sha": os.environ.get("GITHUB_SHA"),
                 },
                 "interpreter": interp,
@@ -120,15 +125,26 @@ class _Reporter:
     def pytest_collection_finish(self, session):
         self._collection_seen = True
         nodeids = [item.nodeid for item in session.items]
-        self._emit(
-            {
-                "schema": S.EVIDENCE_SCHEMA,
-                "type": "collection",
-                "status": "complete",
-                "count": len(nodeids),
-                "nodeids": nodeids,
-            }
-        )
+        rec = {
+            "schema": S.EVIDENCE_SCHEMA,
+            "type": "collection",
+            "status": "complete",
+            "count": len(nodeids),
+            "nodeids": nodeids,
+        }
+        # CIPR: when governance.partition filtered the collection, emit the
+        # observed canonical collection and the exact partition binding as
+        # additive fields. The executed subset must equal the recorded
+        # assignment exactly — a mismatch is a hard error, never silent.
+        part = _partition.active_partition(session.config)
+        self._shard_active = part is not None
+        if part is not None:
+            if sorted(nodeids) != sorted(part["assigned_nodeids"]):
+                self._fail("executed subset != recorded partition assignment")
+            rec["canonical_count"] = len(part["canonical_nodeids"])
+            rec["canonical_nodeids"] = part["canonical_nodeids"]
+            rec["partition"] = part["partition"]
+        self._emit(rec)
 
     def pytest_deselected(self, items):
         for item in items:
@@ -142,6 +158,13 @@ class _Reporter:
             "when": report.when,
             "outcome": report.outcome,
         }
+        # CIPR: bounded per-phase duration telemetry on shard executions
+        # (descriptive only — never a PASS/FAIL input; unsharded evidence
+        # stays byte-identical). Missing timing is omitted, never zero.
+        if getattr(self, "_shard_active", False):
+            dur = getattr(report, "duration", None)
+            if isinstance(dur, (int, float)) and not isinstance(dur, bool) and dur == dur and dur >= 0:
+                rec["duration_s"] = float(dur)
         wasxfail = getattr(report, "wasxfail", None)
         strict_xpass = (
             report.outcome == "failed"
