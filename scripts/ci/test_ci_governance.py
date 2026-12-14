@@ -394,13 +394,53 @@ class TestWorkflowStatic(unittest.TestCase):
 
     def test_aggregate_condition(self):
         self.assertIn("if: always() && !cancelled()", self.wf)
-        self.assertIn("needs: [changes, backend-312, backend-314, frontend, tauri-check, package]",
-                      self.wf)
+        # REHP-3-A2 (F-2-627): aggregate acceptance depends on BOTH union
+        # jobs explicitly — an applicable union failure/cancellation/skip
+        # produces aggregate non-success.
+        self.assertIn(
+            "needs: [changes, backend-312, backend-312-union, backend-314, "
+            "backend-314-union, frontend, tauri-check, package]", self.wf)
+        self.assertIn("Union results (enforce)", self.wf)
+        self.assertIn("needs.backend-312-union.result", self.wf)
+        self.assertIn("needs.backend-314-union.result", self.wf)
 
     def test_status_output_declared(self):
         # needs.changes.outputs.* exposes ONLY declared outputs; an
         # undeclared status output -> evaluator sees malformed-status -> FAIL.
         self.assertIn("status: ${{ steps.diff.outputs.status }}", self.wf)
+
+    def test_union_gate_semantics(self):
+        # REHP-3-A2 (F-2-627): every applicable union result that is not
+        # "success" — failure, cancelled, timed_out, unexpected skip or a
+        # missing/contradictory result — reaches the enforced exit-1 branch;
+        # only the classifier-inapplicable case accepts skipped results.
+        acc = self.wf.split("governance-accept:")[1]
+        gate = acc.split("Union results (enforce)")[1].split("- name:")[0]
+        self.assertIn('if [ "${{ github.event_name }}" = "pull_request" ]',
+                      gate)
+        self.assertIn('"${{ needs.changes.outputs.backend }}" = "false"',
+                      gate)
+        self.assertIn('if $applicable; then', gate)
+        self.assertIn('[ "$u312" != "success" ]', gate)
+        self.assertIn('[ "$u314" != "success" ]', gate)
+        self.assertIn('"skipped"', gate)
+        self.assertGreaterEqual(gate.count("exit 1"), 2)
+        # applicability: union result other than skipped|success when
+        # backend is inapplicable is itself a violation
+        self.assertIn('"success"', gate.split("else")[1])
+        # packaging cannot qualify after an applicable union failure
+        import re
+        pkg = re.search(
+            r"\n  package:\n(.*?)(?=\n  [a-z][a-z0-9_-]*:\n|\Z)",
+            self.wf, re.DOTALL).group(1)
+        self.assertIn("needs: [changes, backend-312, backend-312-union]",
+                      pkg)
+        self.assertIn('if ($u -ne "success")', pkg)
+        self.assertIn("backend-312-union result:", pkg)
+        # package gates its reference steps on the union result, and a
+        # fully-skipped backend stays the legitimate inapplicable path
+        self.assertIn('if ($m -eq "skipped" -and $u -eq "skipped")', pkg)
+        self.assertIn("needs.backend-312-union.result == 'success'", pkg)
 
 
 class TestContract(unittest.TestCase):

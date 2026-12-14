@@ -766,6 +766,9 @@ def main(argv=None):
     p.add_argument("--expect-n", type=int)
     p.add_argument("--expect-set")
     p.add_argument("--expect-order")
+    p.add_argument("--env-dir")
+    p.add_argument("--designated-shard", type=int)
+    p.add_argument("--expect-producer-job")
 
     p = sub.add_parser("change-inventory")
     p.add_argument("--base", required=True)
@@ -857,11 +860,14 @@ def main(argv=None):
             "n": args.expect_n,
             "set_digest": args.expect_set,
             "order_digest": args.expect_order,
+            "producer_job": args.expect_producer_job,
         }
         if manifest is not None and policy is not None:
             from . import partition_verify
             partition_verify.verify_partition(args.evidence_dir, manifest, policy,
-                                              args.mode, expect, report)
+                                              args.mode, expect, report,
+                                              env_dir=args.env_dir,
+                                              designated_shard=args.designated_shard)
         return _emit(report, args.mode)
 
     if args.cmd == "change-inventory":

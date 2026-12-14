@@ -364,3 +364,215 @@ def test_workflow_context_names_preserved():
     # The union fan-ins verify the shard artifacts of their interpreter.
     for key in ("backend-312", "backend-314"):
         assert f'--expect-job-prefix "{key}-shard"' in text
+
+
+# ----------------- REHP-3-A2: explicit shard-identity env records + designated
+# producer (F-2-591/628 correction). Env records carry their shard binding in
+# the RECORD CONTENT; the verifier maps them by binding.shard.index, never by
+# artifact name or enumeration order.
+
+def _env_rec(index, count=N, job="backend-312", env_key=ENV, commit=COMMIT,
+             tree=TREE, run="111", attempt="1", shard=True):
+    from governance import environment as E
+    entries = [{"name": "pip", "name_reported": "pip", "status": "ok",
+                "version": "26.3"}]
+    binding = {"source": "ci", "commit": commit, "tree": tree,
+               "ci_run_id": run, "ci_attempt": attempt, "ci_job": job}
+    if shard:
+        binding["shard"] = {"index": index, "count": count}
+    rec = {"schema": E.ENV_IDENTITY_SCHEMA, "env_key": env_key,
+           "binding": binding,
+           "classes": {"binding": "asserted", "interpreter": "observed",
+                       "platform": "observed",
+                       "resolved_inventory": "observed"},
+           "interpreter": {"implementation": "synthetic", "version": "3.12.0",
+                           "platform": "win", "machine": "x",
+                           "pytest": "9.0.3"},
+           "platform": {"system": "Windows", "release": "synthetic",
+                        "machine": "x"},
+           "resolved_inventory": {
+               "schema": E.INVENTORY_SCHEMA, "count": len(entries),
+               "entries": entries, "identical_duplicates": [],
+               "conflicting_duplicates": [], "completeness": "complete",
+               "sha256": E.inventory_digest(entries)},
+           "limitations": []}
+    rec["record_sha256"] = E.record_digest(rec)
+    return rec
+
+
+def _env_artifact(d, index, rec=None, name=None, run="111", attempt="1",
+                  job="backend-312"):
+    sub = d / (name or f"environment-identity-{job}-shard-{index}-{run}-{attempt}")
+    sub.mkdir(parents=True, exist_ok=True)
+    p = sub / f"env-{job}-{run}-{attempt}.json"
+    p.write_text(json.dumps(rec if rec is not None else _env_rec(index)) + "\n",
+                 encoding="utf-8")
+    return p
+
+
+def _env_dir(tmp_path, indices=(0, 1), **kw):
+    d = tmp_path / "env"
+    for i in indices:
+        _env_artifact(d, i, **kw)
+    return str(d)
+
+
+_UNION_EXPECT = {"commit": COMMIT, "tree": TREE, "run": "111", "attempt": "1",
+                 "env_key": ENV, "job_prefix": "backend-312-shard", "n": N,
+                 "producer_job": "backend-312"}
+
+
+def _run_env(tmp_path, env_dir=None, designated=None, expect=None):
+    _full(tmp_path)
+    report = rep()
+    merged = dict(_UNION_EXPECT)
+    merged.update(expect or {})
+    PV.verify_partition(str(tmp_path), _manifest(), _policy(), "enforce",
+                        merged, report, env_dir=env_dir,
+                        designated_shard=designated)
+    return report
+
+
+def test_env_records_and_designated_reference_pass(tmp_path):
+    env_dir = _env_dir(tmp_path)
+    report = _run_env(tmp_path, env_dir=env_dir, designated=0)
+    assert report["violations"] == []
+    ref = report["designated_reference"]
+    assert ref["shard_index"] == 0 and ref["ci_job"] == "backend-312"
+    assert ref["transfer"] == "union-published job output (non-matrix authority)"
+    assert len(ref["record_sha256"]) == 64
+
+
+def test_env_records_validated_without_designated(tmp_path):
+    env_dir = _env_dir(tmp_path)
+    report = _run_env(tmp_path, env_dir=env_dir)
+    assert report["violations"] == []
+    assert "designated_reference" not in report
+
+
+def test_missing_designated_env_record_fails(tmp_path):
+    env_dir = _env_dir(tmp_path, indices=(1,))
+    report = _run_env(tmp_path, env_dir=env_dir, designated=0)
+    c = codes(report)
+    assert "MISSING_ENV_RECORD" in c
+    assert "MISSING_DESIGNATED_REFERENCE" in c
+
+
+def test_duplicate_env_record_fails(tmp_path):
+    env_dir = _env_dir(tmp_path)
+    _env_artifact(pathlib.Path(env_dir), 0,
+                  name="environment-identity-backend-312-zz-dup-111-1")
+    report = _run_env(tmp_path, env_dir=env_dir, designated=0)
+    assert "DUPLICATE_ENV_RECORD" in codes(report)
+
+
+def test_wrong_shard_env_record_fails(tmp_path):
+    # The shard-0 artifact carries a record self-identifying as shard 1:
+    # provenance is validated by record content, never by filename.
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_env_rec(1))
+    _env_artifact(d, 1)
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    c = codes(report)
+    assert "DUPLICATE_ENV_RECORD" in c or "MISSING_ENV_RECORD" in c
+    assert "MISSING_DESIGNATED_REFERENCE" in c
+
+
+def test_env_record_wrong_shard_count_fails(tmp_path):
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_env_rec(0, count=3))
+    _env_artifact(d, 1, rec=_env_rec(1, count=3))
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_env_record_wrong_producer_job_fails(tmp_path):
+    env_dir = _env_dir(tmp_path)
+    report = _run_env(tmp_path, env_dir=env_dir, designated=0,
+                      expect={"producer_job": "backend-314"})
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_env_record_wrong_commit_fails(tmp_path):
+    d = tmp_path / "env"
+    _env_artifact(d, 0)
+    _env_artifact(d, 1, rec=_env_rec(1, commit="f" * 40))
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_env_record_wrong_interpreter_env_fails(tmp_path):
+    d = tmp_path / "env"
+    _env_artifact(d, 0)
+    _env_artifact(d, 1, rec=_env_rec(1, env_key="ci-windows-py3.14"))
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_env_record_without_shard_binding_fails(tmp_path):
+    # A historical unsharded record cannot satisfy explicit shard identity.
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_env_rec(0, shard=False))
+    _env_artifact(d, 1)
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_malformed_env_record_fails(tmp_path):
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_env_rec(0))
+    sub = d / "environment-identity-backend-312-shard-1-111-1"
+    sub.mkdir(parents=True)
+    (sub / "env-backend-312-111-1.json").write_text("{not json",
+                                                  encoding="utf-8")
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert "MALFORMED_EVIDENCE" in codes(report)
+
+
+def test_empty_env_dir_fails(tmp_path):
+    (tmp_path / "env").mkdir()
+    report = _run_env(tmp_path, env_dir=str(tmp_path / "env"), designated=0)
+    c = codes(report)
+    assert "MISSING_ENV_RECORD" in c
+    assert "MISSING_DESIGNATED_REFERENCE" in c
+
+
+def test_designated_without_env_dir_fails(tmp_path):
+    report = _run_env(tmp_path, designated=0)
+    assert "MISSING_EXPECTATION" in codes(report)
+
+
+def test_designated_out_of_range_fails(tmp_path):
+    env_dir = _env_dir(tmp_path)
+    report = _run_env(tmp_path, env_dir=env_dir, designated=2)
+    assert "MISSING_DESIGNATED_REFERENCE" in codes(report)
+
+
+def test_dep_enforcement_siblings_ignored(tmp_path):
+    # The workflow downloads dep-enforcement artifacts into the SAME shard-env
+    # dir — only environment-identity-*/env-*.json paths are env records.
+    d = tmp_path / "env"
+    _env_artifact(d, 0)
+    _env_artifact(d, 1)
+    dep = d / "dep-enforcement-backend-312-shard-0-111-1"
+    dep.mkdir(parents=True)
+    (dep / "drift-backend-312.json").write_text('{"not": "an env record"}',
+                                              encoding="utf-8")
+    stray = d / "env-stray.json"  # outside an environment-identity-* dir
+    stray.write_text(json.dumps(_env_rec(0)), encoding="utf-8")
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert report["violations"] == []
+    assert report["designated_reference"]["shard_index"] == 0
+
+
+def test_reversed_artifact_order_still_designates(tmp_path):
+    # Completion/arrival order is irrelevant: record-content identity alone
+    # determines the designated observation (directory names sorted so the
+    # shard-1 artifact is encountered first).
+    d = tmp_path / "env"
+    _env_artifact(d, 1, name="environment-identity-aaa-shard-1-111-1")
+    _env_artifact(d, 0, name="environment-identity-zzz-shard-0-111-1")
+    report = _run_env(tmp_path, env_dir=str(d), designated=0)
+    assert report["violations"] == []
+    assert report["designated_reference"]["shard_index"] == 0
+    assert "zzz" in report["designated_reference"]["path"]

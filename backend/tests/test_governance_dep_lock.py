@@ -755,7 +755,8 @@ def _reslock(entries, **res_kw):
 
 
 def _env_record(entries, *, commit="c" * 40, tree="0" * 40, run="100",
-                attempt="1", job="backend-312", env_key="ci-windows-py3.12"):
+                attempt="1", job="backend-312", env_key="ci-windows-py3.12",
+                shard=None):
     """Build a complete, strictly valid env-identity:v1 record around the
     given inventory entries (canonical ordering, duplicate groups,
     completeness, inventory digest and record digest all recomputed)."""
@@ -766,7 +767,8 @@ def _env_record(entries, *, commit="c" * 40, tree="0" * 40, run="100",
         "schema": E.ENV_IDENTITY_SCHEMA,
         "env_key": env_key,
         "binding": {"source": "ci", "commit": commit, "tree": tree,
-                    "ci_run_id": run, "ci_attempt": attempt, "ci_job": job},
+                    "ci_run_id": run, "ci_attempt": attempt, "ci_job": job,
+                    **({"shard": shard} if shard is not None else {})},
         "classes": {"binding": "asserted", "interpreter": "observed",
                     "platform": "observed", "resolved_inventory": "observed"},
         "interpreter": {"implementation": "synthetic", "version": "3.12.0",
@@ -1497,3 +1499,81 @@ def test_r2_s135_preexisting_residue_blocks_fresh_acquire(tmp_path):
         D.acquire_wheelhouse(lock, str(foreign.parent),
                              opener=lambda u: _resp(b""))
     assert foreign.read_bytes() == b"foreign"
+
+
+# ----------------- REHP-3-A2: designated-producer shard binding (F-2-591/628)
+def test_rehp3a2_reference_shard_identity_enforced():
+    shared = [_obs("fastapi", "0.168.0")]
+    ref = _env_record(shared, shard={"index": 0, "count": 2})
+    pkg = _env_record(shared, job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    exp = {"commit": "c" * 40, "run": "100", "attempt": "1",
+           "producer_job": "backend-312", "shard_index": 0, "shard_count": 2}
+    res = D.compare_packaging_actual(ref, pkg, declared, expectations=exp)
+    assert res["verdict"] == "pass"
+
+
+def test_rehp3a2_reference_wrong_shard_rejected():
+    shared = [_obs("a", "1.0")]
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    exp = {"commit": "c" * 40, "run": "100", "attempt": "1",
+           "producer_job": "backend-312", "shard_index": 0, "shard_count": 2}
+    # wrong-shard observation: no fallback to shard 1
+    for shard in ({"index": 1, "count": 2}, {"index": 0, "count": 3}):
+        ref = _env_record(shared, shard=shard)
+        pkg = _env_record(shared, job="package")
+        res = D.compare_packaging_actual(ref, pkg, declared,
+                                         expectations=exp)
+        assert res["verdict"] == "fail", shard
+        assert any(p["field"].startswith("shard")
+                   for p in res["binding_problems"])
+    # historical unsharded record cannot satisfy a shard-bound expectation
+    ref = _env_record(shared)
+    pkg = _env_record(shared, job="package")
+    res = D.compare_packaging_actual(ref, pkg, declared, expectations=exp)
+    assert res["verdict"] == "fail"
+    assert any(p["field"] == "shard" for p in res["binding_problems"])
+
+
+def test_rehp3a2_shard_expectation_not_required_unless_given():
+    # Without shard expectations the historical contract is unchanged.
+    shared = [_obs("a", "1.0")]
+    ref = _env_record(shared, shard={"index": 1, "count": 2})
+    pkg = _env_record(shared, job="package")
+    declared = {"ambient_exclusions": {},
+                "packaging_equivalence": {"ci_only": [], "pkg_only": [],
+                                          "reference_lock": "x"}}
+    res = D.compare_packaging_actual(
+        ref, pkg, declared,
+        expectations={"commit": "c" * 40, "run": "100", "attempt": "1",
+                      "producer_job": "backend-312"})
+    assert res["verdict"] == "pass"
+
+
+def test_rehp3a2_cli_compare_packaging_shard_args(tmp_path):
+    shared = [_obs("a", "1.0")]
+    ref = _env_record(shared, shard={"index": 0, "count": 2})
+    pkg = _env_record(shared, job="package")
+    dp = tmp_path / "amb.json"
+    dp.write_text(json.dumps({"schema": "dep-declared-ambient/v1",
+                              "ambient_exclusions": {},
+                              "packaging_equivalence": {"ci_only": [],
+                                                        "pkg_only": [],
+                                                        "reference_lock": "x"}}))
+    rp, pp = tmp_path / "ref.json", tmp_path / "pkg.json"
+    rp.write_text(json.dumps(ref))
+    pp.write_text(json.dumps(pkg))
+    assert D.main(["compare-packaging", "--reference-inventory", str(rp),
+                   "--pkg-inventory", str(pp), "--declared", str(dp),
+                   "--expect-commit", "c" * 40, "--producer-job",
+                   "backend-312", "--expect-shard-index", "0",
+                   "--expect-shard-count", "2"]) == 0
+    assert D.main(["compare-packaging", "--reference-inventory", str(rp),
+                   "--pkg-inventory", str(pp), "--declared", str(dp),
+                   "--expect-commit", "c" * 40, "--producer-job",
+                   "backend-312", "--expect-shard-index", "1",
+                   "--expect-shard-count", "2"]) == 2

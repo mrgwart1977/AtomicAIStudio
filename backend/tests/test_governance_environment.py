@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -391,3 +392,89 @@ def test_r1_13_incomplete_flag_validated_for_consistency():
     r["record_sha256"] = E.record_digest(r)
     with pytest.raises(E.EnvironmentRecordError):
         E.validate_record(r)
+
+
+# ----------------- REHP-3-A2: explicit shard identity binding (F-2-628)
+
+def test_env_t25_shard_binding_roundtrip(tmp_path):
+    rec = _rec(commit=C40, tree=C40B, ci_run_id="1", ci_attempt="1",
+               ci_job="backend-312", shard_index=0, shard_count=2)
+    E.validate_record(rec)
+    assert rec["binding"]["shard"] == {"index": 0, "count": 2}
+    dest = tmp_path / "s.json"
+    E.retain_bytes(E.record_bytes(rec), str(dest))
+    checked = E.check_record(
+        str(dest), expect_commit=C40, expect_tree=C40B, expect_run="1",
+        expect_attempt="1", expect_job="backend-312",
+        expect_env_key="ci-windows-py3.12",
+        expect_shard_index=0, expect_shard_count=2)
+    assert checked["binding"]["shard"]["index"] == 0
+
+
+def test_env_t26_wrong_shard_identity_rejected(tmp_path):
+    rec = _rec(commit=C40, tree=C40B, shard_index=0, shard_count=2)
+    dest = tmp_path / "s.json"
+    E.retain_bytes(E.record_bytes(rec), str(dest))
+    for kw in ({"expect_shard_index": 1, "expect_shard_count": 2},
+               {"expect_shard_index": 0, "expect_shard_count": 3},
+               {"expect_shard_count": 4}):
+        with pytest.raises(E.EnvironmentRecordError):
+            E.check_record(str(dest), **kw)
+
+
+def test_env_t27_shard_expectation_requires_binding(tmp_path):
+    # Historical unsharded record + shard expectation = fail, not reinterpret.
+    rec = _rec(commit=C40, tree=C40B)
+    assert "shard" not in rec["binding"]
+    dest = tmp_path / "s.json"
+    E.retain_bytes(E.record_bytes(rec), str(dest))
+    with pytest.raises(E.EnvironmentRecordError, match="shard"):
+        E.check_record(str(dest), expect_shard_index=0)
+
+
+def test_env_t28_partial_shard_args_rejected():
+    with pytest.raises(E.EnvironmentRecordError):
+        _rec(shard_index=0)                    # index without count
+    with pytest.raises(E.EnvironmentRecordError):
+        _rec(shard_count=2)                    # count without index
+
+
+def test_env_t29_shard_bounds_enforced():
+    for kw in ({"shard_index": -1, "shard_count": 2},
+               {"shard_index": 2, "shard_count": 2},
+               {"shard_index": 0, "shard_count": 0},
+               {"shard_index": 0, "shard_count": 65},
+               {"shard_index": True, "shard_count": 2},
+               {"shard_index": "0", "shard_count": 2}):
+        with pytest.raises(E.EnvironmentRecordError):
+            _rec(**kw)
+
+
+def test_env_t30_malformed_shard_binding_rejected():
+    rec = _rec(commit=C40, tree=C40B, shard_index=1, shard_count=2)
+    for bad in ({"index": 1},                          # missing count
+                {"index": 1, "count": 2, "extra": 1},  # extra key
+                {"index": 5, "count": 2},              # index >= count
+                "not-a-dict"):
+        tampered = json.loads(json.dumps(rec))
+        tampered["binding"]["shard"] = bad
+        tampered["record_sha256"] = E.record_digest(tampered)
+        with pytest.raises(E.EnvironmentRecordError):
+            E.validate_record(tampered)
+
+
+def test_env_t31_historical_unsharded_record_preserved():
+    # Binding without a shard key remains schema-valid and unmodified.
+    rec = _rec(commit=C40, tree=C40B, ci_run_id="1", ci_attempt="1",
+               ci_job="backend-312")
+    assert E.validate_record(rec) is rec
+    assert set(rec["binding"].keys()) == {
+        "source", "commit", "tree", "ci_run_id", "ci_attempt", "ci_job"}
+
+
+def test_env_t32_record_digest_covers_shard():
+    a = _rec(commit=C40, tree=C40B, shard_index=0, shard_count=2)
+    b = _rec(commit=C40, tree=C40B, shard_index=1, shard_count=2)
+    c = _rec(commit=C40, tree=C40B)
+    assert len({a["record_sha256"], b["record_sha256"],
+                c["record_sha256"]}) == 3

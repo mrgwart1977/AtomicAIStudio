@@ -33,6 +33,7 @@ import os
 import sys
 
 from . import evidence_schema as S
+from . import environment as E
 from . import partition as P
 from . import verify as V
 
@@ -97,7 +98,71 @@ def _load_shard(path, report):
     }
 
 
-def verify_partition(evidence_dir, manifest, policy, mode, expect, report):
+def _load_env_records(env_dir, report):
+    """Load env-identity records under env_dir (artifact-layout dirs).
+    Only ``environment-identity-*/env-*.json`` paths are considered — sibling
+    dep-enforcement artifacts sharing the download dir are never env records.
+    Returns {path: record}; malformed entries report MALFORMED_EVIDENCE."""
+    out = {}
+    paths = sorted(
+        p for p in glob.glob(os.path.join(env_dir, "**", "*.json"), recursive=True)
+        if os.path.isfile(p)
+        and os.path.basename(os.path.dirname(p)).startswith("environment-identity-")
+        and os.path.basename(p).startswith("env-"))
+    for path in paths:
+        try:
+            rec = E.validate_record(
+                S.strict_json_loads(open(path, encoding="utf-8").read()))
+        except (OSError, ValueError, E.EnvironmentRecordError) as exc:
+            V._fail_report(report, "MALFORMED_EVIDENCE",
+                           f"{path}: env record invalid: {exc}")
+            continue
+        out[path] = rec
+    return out
+
+
+def _verify_env_records(env_dir, n, expect, report):
+    """REHP-3-A2 designated-producer validation: exactly one validated env
+    record per shard index, bound to job/shard/commit/tree/run/attempt/env_key
+    by record content (not artifact filenames). Returns {index: (path, rec)}."""
+    recs = _load_env_records(env_dir, report)
+    by_index = {}
+    for path, rec in sorted(recs.items()):
+        b = rec["binding"]
+        sh = b.get("shard")
+        if not isinstance(sh, dict):
+            V._fail_report(report, "ENV_BINDING_MISMATCH",
+                           f"{path}: no explicit shard binding in record")
+            continue
+        idx = sh["index"]
+        if idx in by_index:
+            V._fail_report(report, "DUPLICATE_ENV_RECORD",
+                           f"shard {idx} env records: {by_index[idx][0]} and {path}")
+            continue
+        by_index[idx] = (path, rec)
+        want = {"commit": expect.get("commit"), "tree": expect.get("tree"),
+                "ci_run_id": expect.get("run"), "ci_attempt": expect.get("attempt")}
+        for field, want_v in want.items():
+            if want_v is not None and str(b.get(field)) != str(want_v):
+                V._fail_report(report, "ENV_BINDING_MISMATCH",
+                               f"{path}: {field} {b.get(field)!r} != expected {want_v!r}")
+        if expect.get("env_key") is not None and rec["env_key"] != expect["env_key"]:
+            V._fail_report(report, "ENV_BINDING_MISMATCH",
+                           f"{path}: env_key {rec['env_key']!r} != expected {expect['env_key']!r}")
+        if expect.get("producer_job") is not None and b.get("ci_job") != expect["producer_job"]:
+            V._fail_report(report, "ENV_BINDING_MISMATCH",
+                           f"{path}: ci_job {b.get('ci_job')!r} != producer job {expect['producer_job']!r}")
+        if sh["count"] != n:
+            V._fail_report(report, "ENV_BINDING_MISMATCH",
+                           f"{path}: shard count {sh['count']} != evidence partition count {n}")
+    for i in range(n):
+        if i not in by_index:
+            V._fail_report(report, "MISSING_ENV_RECORD", f"no env record for shard {i}")
+    return by_index
+
+
+def verify_partition(evidence_dir, manifest, policy, mode, expect, report,
+                     env_dir=None, designated_shard=None):
     files = sorted(
         p for p in glob.glob(os.path.join(evidence_dir, "**", "*.jsonl"), recursive=True)
         if os.path.isfile(p))
@@ -227,6 +292,28 @@ def verify_partition(evidence_dir, manifest, policy, mode, expect, report):
         if nid not in union_set:
             V._fail_report(report, "MISSING_PROTECTED", nid)
 
+    # REHP-3-A2: explicit shard-identity env records + deterministic
+    # designated-producer validation (F-2-591/628 correction).
+    if env_dir is not None or designated_shard is not None:
+        if env_dir is None:
+            V._fail_report(report, "MISSING_EXPECTATION",
+                           "designated shard given without --env-dir")
+        else:
+            by_index = _verify_env_records(env_dir, n, expect, report)
+            if designated_shard is not None:
+                if designated_shard not in by_index:
+                    V._fail_report(report, "MISSING_DESIGNATED_REFERENCE",
+                                   f"no validated env record for designated shard {designated_shard}")
+                else:
+                    path, rec = by_index[designated_shard]
+                    report["designated_reference"] = {
+                        "path": path, "shard_index": designated_shard,
+                        "ci_job": rec["binding"]["ci_job"],
+                        "env_key": rec["env_key"],
+                        "record_sha256": rec["record_sha256"],
+                        "inventory_sha256": rec["resolved_inventory"]["sha256"],
+                        "transfer": "union-published job output (non-matrix authority)"}
+
     report["partition"] = {
         "recipe": P.RECIPE,
         "n": n,
@@ -260,6 +347,9 @@ def main(argv=None):
     ap.add_argument("--expect-n", type=int)
     ap.add_argument("--expect-set")
     ap.add_argument("--expect-order")
+    ap.add_argument("--env-dir")
+    ap.add_argument("--designated-shard", type=int)
+    ap.add_argument("--expect-producer-job")
     args = ap.parse_args(argv)
 
     report = {"violations": [], "observations": []}
@@ -275,9 +365,11 @@ def main(argv=None):
     expect = {"commit": args.expect_commit, "tree": args.expect_tree,
               "run": args.expect_run, "attempt": args.expect_attempt,
               "job_prefix": args.expect_job_prefix, "env_key": args.expect_env_key,
-              "n": args.expect_n, "set_digest": args.expect_set, "order_digest": args.expect_order}
+              "n": args.expect_n, "set_digest": args.expect_set, "order_digest": args.expect_order,
+              "producer_job": args.expect_producer_job}
     if manifest is not None and policy is not None:
-        verify_partition(args.evidence_dir, manifest, policy, args.mode, expect, report)
+        verify_partition(args.evidence_dir, manifest, policy, args.mode, expect, report,
+                         env_dir=args.env_dir, designated_shard=args.designated_shard)
     report["mode"] = args.mode
     report["result"] = "violations" if report["violations"] else "no-structural-failures"
     print(json.dumps(report, indent=2, sort_keys=True))

@@ -174,6 +174,8 @@ def build_record(
     ci_job=None,
     interpreter=None,
     distributions=None,
+    shard_index=None,
+    shard_count=None,
 ) -> dict:
     """Assemble an env-identity:v1 record. Unsupplied CI bindings remain
     null for local execution — they are never fabricated."""
@@ -181,17 +183,23 @@ def build_record(
     identical, conflicting = _duplicate_groups(entries)
     if source is None:
         source = "ci" if os.environ.get("GITHUB_ACTIONS") == "true" else "local"
+    binding = {
+        "source": source,
+        "commit": commit,
+        "tree": tree,
+        "ci_run_id": ci_run_id,
+        "ci_attempt": ci_attempt,
+        "ci_job": ci_job,
+    }
+    # CIPR (REHP-3-A2): explicit shard identity inside the asserted binding —
+    # verifiable from record content, not inferred from artifact names.
+    if shard_index is not None or shard_count is not None:
+        binding["shard"] = {"index": _validate_shard_index(shard_index, shard_count),
+                            "count": _validate_shard_count(shard_count)}
     record = {
         "schema": ENV_IDENTITY_SCHEMA,
         "env_key": env_key if env_key is not None else S.current_env_key(source),
-        "binding": {
-            "source": source,
-            "commit": commit,
-            "tree": tree,
-            "ci_run_id": ci_run_id,
-            "ci_attempt": ci_attempt,
-            "ci_job": ci_job,
-        },
+        "binding": binding,
         "classes": {
             "binding": "asserted",
             "interpreter": "observed",
@@ -284,6 +292,26 @@ def compare_records(base: dict, other: dict) -> dict:
     }
 
 
+MAX_SHARD_COUNT = 64
+
+
+def _validate_shard_count(count) -> int:
+    if isinstance(count, bool) or not isinstance(count, int):
+        raise EnvironmentRecordError(f"shard count must be an integer, got {count!r}")
+    if count < 1 or count > MAX_SHARD_COUNT:
+        raise EnvironmentRecordError(f"shard count {count} outside [1, {MAX_SHARD_COUNT}]")
+    return count
+
+
+def _validate_shard_index(index, count) -> int:
+    if isinstance(index, bool) or not isinstance(index, int):
+        raise EnvironmentRecordError(f"shard index must be an integer, got {index!r}")
+    c = int(count) if isinstance(count, int) and not isinstance(count, bool) else -1
+    if index < 0 or index >= c:
+        raise EnvironmentRecordError(f"shard index {index} outside [0, {count})")
+    return index
+
+
 def _bounded_str(v, lo=1, hi=MAX_BOUNDED_FIELD) -> bool:
     return isinstance(v, str) and lo <= len(v) <= hi
 
@@ -331,10 +359,16 @@ def validate_record(record) -> dict:
     if not isinstance(record["env_key"], str) or not _ENV_KEY.match(record["env_key"]):
         raise EnvironmentRecordError("invalid env_key")
     b = record["binding"]
-    if not isinstance(b, dict) or set(b.keys()) != {
+    if not isinstance(b, dict) or set(b.keys()) - {"shard"} != {
         "source", "commit", "tree", "ci_run_id", "ci_attempt", "ci_job"
     }:
         raise EnvironmentRecordError("malformed binding")
+    if "shard" in b:
+        sh = b["shard"]
+        if not isinstance(sh, dict) or set(sh.keys()) != {"index", "count"}:
+            raise EnvironmentRecordError("malformed shard binding")
+        _validate_shard_count(sh["count"])
+        _validate_shard_index(sh["index"], sh["count"])
     if b["source"] not in ("ci", "local"):
         raise EnvironmentRecordError("invalid binding source")
     if not _hex40_or_none(b["commit"]) or not _hex40_or_none(b["tree"]):
@@ -436,7 +470,8 @@ def retain_bytes(data: bytes, path: str) -> str:
 
 
 def emit_record(path: str, *, commit=None, tree=None, ci_run_id=None,
-                ci_attempt=None, ci_job=None, repo=None) -> dict:
+                ci_attempt=None, ci_job=None, shard_index=None,
+                shard_count=None, repo=None) -> dict:
     """Build an env-identity record and publish it create-only at path.
     Commit/tree are recovered from git when not supplied (asserted class
     preserved)."""
@@ -449,6 +484,7 @@ def emit_record(path: str, *, commit=None, tree=None, ci_run_id=None,
     record = build_record(
         commit=commit, tree=tree, ci_run_id=ci_run_id,
         ci_attempt=ci_attempt, ci_job=ci_job,
+        shard_index=shard_index, shard_count=shard_count,
     )
     retain_bytes(record_bytes(record), path)
     return record
@@ -463,7 +499,8 @@ def _git(repo, *args) -> str:
 
 def check_record(path: str, *, expect_commit=None, expect_tree=None,
                  expect_run=None, expect_attempt=None, expect_job=None,
-                 expect_env_key=None) -> dict:
+                 expect_env_key=None, expect_shard_index=None,
+                 expect_shard_count=None) -> dict:
     """Independent expected-binding validation: strict record validation
     plus equality against externally supplied expected identities."""
     with open(path, "r", encoding="utf-8") as fh:
@@ -485,6 +522,16 @@ def check_record(path: str, *, expect_commit=None, expect_tree=None,
         raise EnvironmentRecordError(
             f"binding mismatch env_key: expected {expect_env_key!r} got {record['env_key']!r}"
         )
+    if expect_shard_index is not None or expect_shard_count is not None:
+        sh = b.get("shard")
+        if not isinstance(sh, dict):
+            raise EnvironmentRecordError("shard binding absent in record")
+        for name, want, got in (("index", expect_shard_index, sh.get("index")),
+                                ("count", expect_shard_count, sh.get("count"))):
+            if want is not None and want != got:
+                raise EnvironmentRecordError(
+                    f"binding mismatch shard.{name}: expected {want!r} got {got!r}"
+                )
     return record
 
 
@@ -500,6 +547,8 @@ def main(argv=None) -> int:
     e.add_argument("--run", dest="ci_run_id")
     e.add_argument("--attempt", dest="ci_attempt")
     e.add_argument("--job", dest="ci_job")
+    e.add_argument("--shard-index", type=int, default=None)
+    e.add_argument("--shard-count", type=int, default=None)
     e.add_argument("--repo", default="..")
     c = sub.add_parser("check")
     c.add_argument("--record", required=True)
@@ -509,6 +558,8 @@ def main(argv=None) -> int:
     c.add_argument("--expect-attempt")
     c.add_argument("--expect-job")
     c.add_argument("--expect-env-key")
+    c.add_argument("--expect-shard-index", type=int, default=None)
+    c.add_argument("--expect-shard-count", type=int, default=None)
     v = sub.add_parser("compare")
     v.add_argument("base")
     v.add_argument("other")
@@ -516,7 +567,8 @@ def main(argv=None) -> int:
     if a.cmd == "emit":
         rec = emit_record(
             a.out, commit=a.commit, tree=a.tree, ci_run_id=a.ci_run_id,
-            ci_attempt=a.ci_attempt, ci_job=a.ci_job, repo=a.repo,
+            ci_attempt=a.ci_attempt, ci_job=a.ci_job,
+            shard_index=a.shard_index, shard_count=a.shard_count, repo=a.repo,
         )
         print(f"env-identity emitted: {a.out} inventory={rec['resolved_inventory']['sha256']}")
     elif a.cmd == "check":
@@ -524,6 +576,8 @@ def main(argv=None) -> int:
             a.record, expect_commit=a.expect_commit, expect_tree=a.expect_tree,
             expect_run=a.expect_run, expect_attempt=a.expect_attempt,
             expect_job=a.expect_job, expect_env_key=a.expect_env_key,
+            expect_shard_index=a.expect_shard_index,
+            expect_shard_count=a.expect_shard_count,
         )
         print(f"env-identity check PASS: {a.record}")
     else:
