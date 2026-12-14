@@ -272,11 +272,16 @@ jobs:
             gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-evidence
             if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
           }
+          # F-2-716: artifact-specific extraction dirs — distinct artifacts
+          # carry identically-named members (env-*/drift-*/resolver-*/... do
+          # not include the shard index); flat extraction into shard-env
+          # collided on the second artifact. Per-artifact dirs also match the
+          # layout _load_env_records and the refpub path already require.
           foreach ($n in @("environment-identity-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
                            "environment-identity-backend-312-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
                            "dep-enforcement-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
                            "dep-enforcement-backend-312-shard-1-${{ github.run_id }}-${{ github.run_attempt }}")) {
-            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-env
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D "shard-env/$n"
             if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
           }
       # Fail-closed union verification: complete disjoint partition, exact
@@ -509,11 +514,12 @@ jobs:
             gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-evidence
             if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
           }
+          # F-2-716: artifact-specific extraction dirs — see backend-312-union.
           foreach ($n in @("environment-identity-backend-314-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
                            "environment-identity-backend-314-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
                            "dep-enforcement-backend-314-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
                            "dep-enforcement-backend-314-shard-1-${{ github.run_id }}-${{ github.run_attempt }}")) {
-            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-env
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D "shard-env/$n"
             if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
           }
       # Shard environment provenance: the original observations are checked
