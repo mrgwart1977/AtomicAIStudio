@@ -544,15 +544,9 @@ def _gather_binding_values(norm: dict) -> dict:
     if coll.get("nodeids") is not None:
         put("collection_identity", canonical_set_sha256(coll["nodeids"]),
             "derived", "collection.nodeids#set")
-        put("collection_order_sha256",
-            collection_order_sha256(coll["nodeids"]),
-            "derived", "collection.nodeids#order")
     if coll.get("canonical_set_sha256") is not None:
         put("collection_identity", coll["canonical_set_sha256"],
             "asserted", "collection.canonical_set_sha256")
-    if coll.get("collection_order_sha256") is not None:
-        put("collection_order_sha256", coll["collection_order_sha256"],
-            "asserted", "collection.collection_order_sha256")
     cust = norm["custody"]
     if cust.get("manifest_sha256") is not None:
         put("custody_manifest_sha256", cust["manifest_sha256"],
@@ -574,6 +568,24 @@ def _gather_binding_values(norm: dict) -> dict:
 
 def _binding_report(norm: dict, findings: list) -> dict:
     vals = _gather_binding_values(norm)
+    # collection_order_sha256 is an evidence field, not a binding
+    # dimension: asserted order digests are consistency-checked against
+    # the derived digest here rather than entering the dimension report.
+    coll = norm["collection"]
+    if coll.get("collection_order_sha256") is not None:
+        if coll.get("nodeids") is not None:
+            if collection_order_sha256(coll["nodeids"]) != \
+                    coll["collection_order_sha256"]:
+                findings.append(_finding(
+                    "BINDING_MISMATCH", ["collection.collection_order_sha256"],
+                    "collection.collection_order_sha256: asserted order "
+                    "digest does not match the derived nodeid-order digest"))
+        else:
+            findings.append(_finding(
+                "UNSUPPORTED_INPUT", ["collection.collection_order_sha256"],
+                "collection.collection_order_sha256: order digest asserted "
+                "without node IDs; derivation unavailable, field "
+                "unverifiable"))
     exp = norm["expected_bindings"]
     required = set(norm["required_bindings"])
     report = {}
