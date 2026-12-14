@@ -222,22 +222,70 @@ class TestComparisonPathAndReconstruction:
         assert report["collection_identity"]["state"] == "mismatched"
         assert res["verdict"] == "FAIL"
 
-    def test_h2_derived_collection_path_defect_sentinel(self):
-        # DEFECT SENTINEL (registered finding): the production binding
-        # path currently raises KeyError for ANY collection input that
-        # carries nodeids or a collection_order_sha256 value, because
-        # that dimension is absent from BINDING_DIMENSIONS (latent
-        # crash upstream of the derived-vs-asserted comparison; the
-        # order-digest dimension has never been reachable).  Production
-        # source is outside this change's frozen boundary — this test
-        # documents the defect boundary and FAILS once it is fixed,
-        # forcing a reviewed correction instead of silent drift.
-        with pytest.raises(KeyError):
-            iv.verify_integrated(self._minimal_input(
-                {"nodeids": list(FX_EMITTED)}))
-        with pytest.raises(KeyError):
-            iv.verify_integrated(self._minimal_input(
-                {"collection_order_sha256": FX_ORDER_DIGEST}))
+    def test_h2_derived_order_digest_consistency(self):
+        # Successor to the OD110 defect sentinel
+        # (test_h2_derived_collection_path_defect_sentinel — renamed
+        # under authorized transition; old identity reconciled in
+        # rehp2ha2 custody).  F-2-396 corrected: order digests are now
+        # consistency-checked as evidence fields through the actual
+        # entry point — no unhandled KeyError, no false verification.
+        order_ref = ["collection.collection_order_sha256"]
+
+        # correct asserted order digest + nodeids -> consistent; no
+        # order finding; set identity verified when expected binding
+        # supplied
+        coll = {"nodeids": list(FX_EMITTED),
+                "canonical_set_sha256": FX_SET_DIGEST,
+                "collection_order_sha256": FX_ORDER_DIGEST}
+        res = iv.verify_integrated(self._minimal_input(
+            coll, expected_bindings={
+                "collection_identity": FX_SET_DIGEST}))
+        report = res["component_results"]["binding_report"]
+        assert report["collection_identity"]["state"] == "verified"
+        assert not any(f["refs"] == order_ref for f in res["findings"])
+
+        # incorrect asserted order digest -> structured mismatch + FAIL
+        bad = dict(coll)
+        bad["collection_order_sha256"] = "0" * 64
+        res = iv.verify_integrated(self._minimal_input(bad))
+        assert res["verdict"] == "FAIL"
+        assert any(f["code"] == "BINDING_MISMATCH"
+                   and f["refs"] == order_ref for f in res["findings"])
+
+        # equal-membership reorder + unchanged asserted order -> FAIL
+        reordered = {"nodeids": list(reversed(FX_EMITTED)),
+                     "collection_order_sha256": FX_ORDER_DIGEST}
+        res = iv.verify_integrated(self._minimal_input(reordered))
+        assert res["verdict"] == "FAIL"
+
+        # raw-file digest substitution as order digest -> FAIL
+        raw = {"nodeids": list(FX_EMITTED),
+               "collection_order_sha256": FX_SET_WITH_TRAILING_LF}
+        res = iv.verify_integrated(self._minimal_input(raw))
+        assert res["verdict"] == "FAIL"
+
+        # trailing-LF / CRLF convention digests as order -> FAIL
+        for sub in (FX_SET_WITH_TRAILING_LF, FX_SET_WITH_CRLF):
+            res = iv.verify_integrated(self._minimal_input(
+                {"nodeids": list(FX_EMITTED),
+                 "collection_order_sha256": sub}))
+            assert res["verdict"] == "FAIL", sub
+
+        # order asserted without node IDs -> explicitly unverifiable,
+        # never reported as verified, verdict not PASS
+        res = iv.verify_integrated(self._minimal_input(
+            {"collection_order_sha256": FX_ORDER_DIGEST}))
+        assert res["verdict"] != "PASS"
+        assert any(f["code"] == "UNSUPPORTED_INPUT"
+                   and f["refs"] == order_ref for f in res["findings"])
+
+        # node IDs without order assertion -> works; set identity
+        # derived; no order finding
+        res = iv.verify_integrated(self._minimal_input(
+            {"nodeids": list(FX_EMITTED)}))
+        assert not any(f["refs"] == order_ref for f in res["findings"])
+        assert res["component_results"]["binding_report"][
+            "collection_identity"]["state"] == "unverified"
 
     def test_h2_exact_membership_reconstruction(self):
         assert iv.canonical_set_sha256(RECON_ALL) == RECON_SET_DIGEST

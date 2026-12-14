@@ -26,7 +26,6 @@ from governance import publication as P
 _JOIN_BUDGET_S = 30            # bounded join per child (well under 60s cap)
 _QUEUE_BUDGET_S = 10           # bounded queue drain
 _TRIALS_PER_MODE = 4           # predetermined, bounded, all retained
-_OFFSET_NS = 150_000           # favored-winner offset inside publish window
 _GATE_DELAY_NS = 2_000_000_000  # park both children at the release gate
 _PAYLOAD_A = b"PAYLOAD-AAA-REHP2H1"
 _PAYLOAD_B = b"PAYLOAD-BBB-REHP2H1-different-length!!"
@@ -36,14 +35,19 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _dep_worker(go_ns, who, payload, part, dst, q):
+def _dep_worker(go_ns, who, payload, part, dst, q,
+                wait_event=None, signal_event=None):
     """Spawn child: stage its own caller-owned .part, wait on the release
-    gate, publish via the production primitive, then report.  The loser
-    performs caller-owned cleanup of its staging file itself."""
+    gate (and optionally on a completion event signaled by the other
+    publisher for deterministic ordered scenarios), publish via the
+    production primitive, then report.  The loser performs caller-owned
+    cleanup of its staging file itself."""
     with open(part, "xb") as fh:
         fh.write(payload)
     while time.perf_counter_ns() < go_ns:
         pass
+    if wait_event is not None:
+        wait_event.wait(timeout=_JOIN_BUDGET_S)
     t0 = time.perf_counter_ns()
     err = None
     try:
@@ -53,6 +57,8 @@ def _dep_worker(go_ns, who, payload, part, dst, q):
         result = "refused"
         err = f"{type(exc).__name__}: {exc}"
     t1 = time.perf_counter_ns()
+    if signal_event is not None:
+        signal_event.set()
     survived = os.path.exists(part)
     q.put({"who": who, "t_enter": t0, "t_exit": t1,
            "result": result, "error": err, "part_survives": survived})
@@ -115,7 +121,12 @@ def _pf_worker(go_ns, who, payload, staging_dir, dest, root, q):
 
 
 def _pair_trial(tmp_path, mode, trial_dir):
-    """One deterministic two-publisher trial against _publish_atomic.
+    """One two-publisher trial against _publish_atomic.  mode
+    "simultaneous" releases both children at the same gate instant
+    (genuine contention); mode "controlled-A"/"controlled-B" parks the
+    designated loser on a completion Event that the designated winner
+    signals after its publish call returns — deterministic publisher
+    order at the publication boundary, not a timing preference.
     Returns (records, dst, payloads)."""
     trial_dir.mkdir(parents=True)
     dst = str(trial_dir / "dest.bin")
@@ -123,18 +134,22 @@ def _pair_trial(tmp_path, mode, trial_dir):
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
     go = time.perf_counter_ns() + _GATE_DELAY_NS
-    go_a, go_b = go, go
-    if mode == "A-favored":
-        go_b = go + _OFFSET_NS
-    elif mode == "B-favored":
-        go_a = go + _OFFSET_NS
+    ev = ctx.Event() if mode.startswith("controlled") else None
+    wait_a = ev if mode == "controlled-B" else None
+    wait_b = ev if mode == "controlled-A" else None
+    sig_a = ev if mode == "controlled-A" else None
+    sig_b = ev if mode == "controlled-B" else None
     procs = [
         ctx.Process(target=_dep_worker,
-                    args=(go_a, "A", _PAYLOAD_A,
-                          str(trial_dir / "A.part"), dst, q)),
+                    args=(go, "A", _PAYLOAD_A,
+                          str(trial_dir / "A.part"), dst, q),
+                    kwargs={"wait_event": wait_a,
+                            "signal_event": sig_a}),
         ctx.Process(target=_dep_worker,
-                    args=(go_b, "B", _PAYLOAD_B,
-                          str(trial_dir / "B.part"), dst, q)),
+                    args=(go, "B", _PAYLOAD_B,
+                          str(trial_dir / "B.part"), dst, q),
+                    kwargs={"wait_event": wait_b,
+                            "signal_event": sig_b}),
     ]
     for p in procs:
         p.start()
@@ -218,26 +233,25 @@ class TestConcurrentPublication:
             v = _check_trial(recs, dst, payloads, require_overlap=True)
             assert v["pass"], f"trial {i} failed: {v}"
 
-    def test_h1_both_winner_orders(self, tmp_path):
-        """Deterministic release offsets exercise BOTH winner orders."""
+    @pytest.mark.parametrize("first", ["A", "B"])
+    def test_h1_controlled_winner_orders(self, tmp_path, first):
+        """Controlled ordered competing-publisher scenario: the
+        designated loser waits on the designated winner's completion
+        Event before attempting, so the publisher order is determined
+        by the synchronization protocol, not scheduler behavior.
+        A-first: A publishes, B refused.  B-first: B publishes,
+        A refused.  (Not a simultaneous-contention claim.)"""
         if not _hardlink_supported(tmp_path):
             pytest.skip("env.hardlink-unsupported")
-        winners = set()
+        mode = f"controlled-{first}"
         for i in range(_TRIALS_PER_MODE):
             recs, dst, payloads = _pair_trial(
-                tmp_path, "A-favored", tmp_path / f"favA-{i}")
+                tmp_path, mode, tmp_path / f"{mode}-{i}")
             v = _check_trial(recs, dst, payloads, require_overlap=False)
-            assert v["pass"], f"A-favored trial {i} failed: {v}"
-            winners.add([r for r in recs
-                         if r["result"] == "published"][0]["who"])
-        for i in range(_TRIALS_PER_MODE):
-            recs, dst, payloads = _pair_trial(
-                tmp_path, "B-favored", tmp_path / f"favB-{i}")
-            v = _check_trial(recs, dst, payloads, require_overlap=False)
-            assert v["pass"], f"B-favored trial {i} failed: {v}"
-            winners.add([r for r in recs
-                         if r["result"] == "published"][0]["who"])
-        assert winners == {"A", "B"}
+            assert v["pass"], f"{mode} trial {i} failed: {v}"
+            winner = [r for r in recs
+                      if r["result"] == "published"][0]["who"]
+            assert winner == first, (mode, i, recs)
 
     def test_h1_cleanup_failure_explicit_incomplete(self, tmp_path):
         """Injected post-publication cleanup failure: explicit incomplete

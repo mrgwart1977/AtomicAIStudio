@@ -480,3 +480,102 @@ class TestSyntheticBoundaryAndCompatibility:
         res = iv.verify_integrated(inp)
         assert res["component_results"]["binding_report"][
             "manifest_digest"]["state"] == "verified"
+
+
+class TestCollectionSectionBinding:
+    """REHP-2-HA2: collection-input coverage through the actual entry
+    point — the historically absent path that left F-2-396 latent."""
+
+    def test_collection_nodeids_and_digests_accepted(self, tmp_path):
+        _write_tree(tmp_path)
+        inp = _input(tmp_path)
+        ids = [f"tests/x.py::n{i}" for i in range(4)]
+        inp["collection"] = {
+            "nodeids": ids,
+            "canonical_set_sha256": iv.canonical_set_sha256(ids),
+            "collection_order_sha256": iv.collection_order_sha256(ids),
+        }
+        inp["expected_bindings"]["collection_identity"] = \
+            iv.canonical_set_sha256(ids)
+        res = iv.verify_integrated(inp)
+        report = res["component_results"]["binding_report"]
+        assert report["collection_identity"]["state"] == "verified"
+        assert not any(f["refs"] == ["collection.collection_order_sha256"]
+                       for f in res["findings"])
+
+    def test_collection_wrong_order_digest_fails(self, tmp_path):
+        _write_tree(tmp_path)
+        inp = _input(tmp_path)
+        ids = [f"tests/x.py::n{i}" for i in range(4)]
+        inp["collection"] = {"nodeids": ids,
+                             "collection_order_sha256": "0" * 64}
+        res = iv.verify_integrated(inp)
+        assert res["verdict"] == "FAIL"
+        assert any(f["code"] == "BINDING_MISMATCH"
+                   and f["refs"] == ["collection.collection_order_sha256"]
+                   for f in res["findings"])
+
+    def test_collection_order_without_nodeids_unverifiable(self, tmp_path):
+        _write_tree(tmp_path)
+        inp = _input(tmp_path)
+        ids = ["tests/x.py::a", "tests/x.py::b"]
+        inp["collection"] = {
+            "collection_order_sha256": iv.collection_order_sha256(ids)}
+        res = iv.verify_integrated(inp)
+        assert res["verdict"] != "PASS"
+        assert any(f["code"] == "UNSUPPORTED_INPUT"
+                   and f["refs"] == ["collection.collection_order_sha256"]
+                   for f in res["findings"])
+
+    def test_collection_nodeids_only_derives_set_identity(self, tmp_path):
+        _write_tree(tmp_path)
+        inp = _input(tmp_path)
+        ids = ["tests/x.py::a", "tests/x.py::b"]
+        inp["collection"] = {"nodeids": ids}
+        res = iv.verify_integrated(inp)
+        assert res["component_results"]["binding_report"][
+            "collection_identity"]["state"] == "unverified"
+
+    def test_collection_non_object_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["collection"] = "not-an-object"
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_collection_malformed_digest_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["collection"] = {"collection_order_sha256": "not-hex"}
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_collection_duplicate_nodeids_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["collection"] = {"nodeids": ["tests/x.py::a",
+                                       "tests/x.py::a"]}
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_collection_unknown_field_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["collection"] = {"surprise": "x"}
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_unknown_expected_binding_dimension_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["expected_bindings"]["collection_order_sha256"] = "0" * 64
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_unknown_required_binding_dimension_rejected(self, tmp_path):
+        inp = _input(tmp_path)
+        inp["required_bindings"] = ["collection_order_sha256"]
+        with pytest.raises(iv.IVRejected):
+            iv.verify_integrated(inp)
+
+    def test_no_collection_input_unaffected(self, tmp_path):
+        _write_tree(tmp_path)
+        inp = _input(tmp_path)
+        res = iv.verify_integrated(inp)
+        assert res["component_results"]["binding_report"][
+            "collection_identity"]["state"] == "not_supplied"
