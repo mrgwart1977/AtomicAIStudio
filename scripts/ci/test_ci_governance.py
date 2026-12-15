@@ -604,7 +604,7 @@ def _env_record(interp_job, env_key, shard_index, run, att):
     return _genv.build_record(
         env_key=env_key, commit="a" * 40, tree="b" * 40, source="ci",
         ci_run_id=run, ci_attempt=att, ci_job=interp_job,
-        shard_index=shard_index, shard_count=2, distributions=[])
+        shard_index=shard_index, shard_count=3, distributions=[])
 
 
 class TestUnionDownloadLayout(unittest.TestCase):
@@ -633,7 +633,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
         env_member = "env-backend-%s-%s.json" % (interp, suf)
         dep_member = "drift-backend-%s.json" % interp
         store = {}
-        for sh in (0, 1):
+        for sh in (0, 1, 2):
             rec = _env_record(job, env_key, sh, self.RUN, self.ATT)
             store["environment-identity-backend-%s-shard-%d-%s"
                   % (interp, sh, suf)] = {
@@ -673,9 +673,13 @@ class TestUnionDownloadLayout(unittest.TestCase):
                  "${{ github.run_id }}-${{ github.run_attempt }}" % interp,
                  "environment-identity-backend-%s-shard-1-"
                  "${{ github.run_id }}-${{ github.run_attempt }}" % interp,
+                 "environment-identity-backend-%s-shard-2-"
+                 "${{ github.run_id }}-${{ github.run_attempt }}" % interp,
                  "dep-enforcement-backend-%s-shard-0-"
                  "${{ github.run_id }}-${{ github.run_attempt }}" % interp,
                  "dep-enforcement-backend-%s-shard-1-"
+                 "${{ github.run_id }}-${{ github.run_attempt }}" % interp,
+                 "dep-enforcement-backend-%s-shard-2-"
                  "${{ github.run_id }}-${{ github.run_attempt }}" % interp])
         # error propagation preserved verbatim
         self.assertEqual(self.wf.count(
@@ -705,7 +709,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
             c = self.contracts["312"]
             ok = _run_download_loop(store, c, c["dest_template"], tmp)
             self.assertTrue(ok)
-            for sh in (0, 1):
+            for sh in (0, 1, 2):
                 d = os.path.join(
                     tmp, "shard-env",
                     "environment-identity-backend-312-shard-%d-%s-%s"
@@ -735,13 +739,13 @@ class TestUnionDownloadLayout(unittest.TestCase):
                                                c["dest_template"], tmp))
             recs = _gpv._load_env_records(os.path.join(tmp, "shard-env"),
                                           self._report())
-            self.assertEqual(len(recs), 2)
+            self.assertEqual(len(recs), 3)
             self.assertTrue(all("environment-identity-" in p for p in recs))
 
     def test_DL_T05_T06_download_order(self):
-        # T-05/T-06: shard-0-then-1 and shard-1-then-0 both succeed under
-        # the corrected contract (and both collided historically).
-        for order in ((0, 1), (1, 0)):
+        # T-05/T-06: ascending and descending shard orders both succeed
+        # under the corrected contract (and both collided historically).
+        for order in ((0, 1, 2), (2, 1, 0)):
             with tempfile.TemporaryDirectory() as tmp:
                 store = self._store("314")
                 c = self.contracts["314"]
@@ -766,7 +770,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
                 self.assertTrue(_run_download_loop(store, c,
                                                    c["dest_template"], tmp))
                 dirs = sorted(os.listdir(os.path.join(tmp, "shard-env")))
-                self.assertEqual(len(dirs), 4)
+                self.assertEqual(len(dirs), 6)
                 concrete = sorted(
                     n.replace("${{ github.run_id }}", self.RUN)
                      .replace("${{ github.run_attempt }}", self.ATT)
@@ -789,7 +793,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
         # T-10: selection is a literal expected inventory — no wildcard or
         # open-ended retrieval; an unexpected artifact is never fetched.
         for interp in ("312", "314"):
-            self.assertEqual(len(self.contracts[interp]["names"]), 4)
+            self.assertEqual(len(self.contracts[interp]["names"]), 6)
             self.assertNotIn("*", "".join(self.contracts[interp]["names"]))
             self.assertNotIn("union-verification",
                              "".join(self.contracts[interp]["names"]))
@@ -818,7 +822,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
                     fetched.append(n)
                 except _DownloadError:
                     break
-            self.assertEqual(fetched, c["names"][:3])
+            self.assertEqual(fetched, c["names"][:5])
 
     def test_DL_T12_partial_extraction_rejected(self):
         # T-12: only shard-0's env record present -> the REAL verifier fails
@@ -830,7 +834,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
                                order=c["names"][:1])
             report = self._report()
             by_index = _gpv._verify_env_records(
-                os.path.join(tmp, "shard-env"), 2, self._expect("312"), report)
+                os.path.join(tmp, "shard-env"), 3, self._expect("312"), report)
             self.assertEqual(sorted(by_index), [0])
             self.assertTrue(any(v["code"] == "MISSING_ENV_RECORD"
                                 for v in report["violations"]))
@@ -884,7 +888,7 @@ class TestUnionDownloadLayout(unittest.TestCase):
             c = self.contracts["312"]
             _run_download_loop(store, c, c["dest_template"], tmp)
             report = self._report()
-            _gpv._verify_env_records(os.path.join(tmp, "shard-env"), 2,
+            _gpv._verify_env_records(os.path.join(tmp, "shard-env"), 3,
                                      self._expect("312"), report)
             self.assertTrue(any(v["code"] == "DUPLICATE_ENV_RECORD"
                                 for v in report["violations"]))
@@ -899,8 +903,8 @@ class TestUnionDownloadLayout(unittest.TestCase):
             env_dir = os.path.join(tmp, "shard-env")
             report = self._report()
             by_index = _gpv._verify_env_records(
-                env_dir, 2, self._expect("312"), report)
-            self.assertEqual(sorted(by_index), [0, 1])
+                env_dir, 3, self._expect("312"), report)
+            self.assertEqual(sorted(by_index), [0, 1, 2])
             self.assertEqual(report["violations"], [])
             ref = os.path.join(
                 env_dir,
@@ -925,6 +929,64 @@ class TestUnionDownloadLayout(unittest.TestCase):
                 % (self.RUN, self.ATT),
                 "env-backend-312-%s-%s.json" % (self.RUN, self.ATT))
             self.assertFalse(os.path.exists(ref))
+
+    def test_DL_T17b_third_shard_env_missing_rejected(self):
+        # N=3: shard-2's env artifact absent -> MISSING_ENV_RECORD, index
+        # set incomplete; no acceptance can be established.
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self._store("312")
+            suf = "%s-%s" % (self.RUN, self.ATT)
+            missing = "environment-identity-backend-312-shard-2-%s" % suf
+            assert missing in store
+            names = [n for n in self.contracts["312"]["names"]
+                     if not n.startswith("dep-enforcement")]
+            # download only shard-0/1 env artifacts (skip shard-2)
+            names = [n for n in names if "-shard-2-" not in n]
+            _run_download_loop(store, self.contracts["312"],
+                               self.contracts["312"]["dest_template"], tmp,
+                               order=names)
+            report = self._report()
+            by_index = _gpv._verify_env_records(
+                os.path.join(tmp, "shard-env"), 3,
+                self._expect("312"), report)
+            self.assertEqual(sorted(by_index), [0, 1])
+            self.assertTrue(any(v["code"] == "MISSING_ENV_RECORD"
+                                for v in report["violations"]))
+
+    def test_DL_T17c_third_shard_dep_download_failure_aborts(self):
+        # N=3: the shard-2 dep-enforcement artifact fails mid-loop -> the
+        # loop aborts with exit-1 semantics; the designated ref is absent.
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self._store("312")
+            suf = "%s-%s" % (self.RUN, self.ATT)
+            gone = "dep-enforcement-backend-312-shard-2-%s" % suf
+            assert gone in store
+            del store[gone]
+            self.assertFalse(_run_download_loop(
+                store, self.contracts["312"],
+                self.contracts["312"]["dest_template"], tmp))
+
+    def test_DL_T17d_shard2_env_substitution_rejected(self):
+        # N=3: a shard-2 identity record substituted into the shard-0 dir
+        # cannot satisfy the designated shard-0 slot -> designated ref
+        # publication is impossible and DUPLICATE_ENV_RECORD fires.
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self._store("312")
+            job, env_key = self.INTERP["312"]
+            suf = "%s-%s" % (self.RUN, self.ATT)
+            store["environment-identity-backend-312-shard-0-%s" % suf] = {
+                "env-backend-312-%s.json" % suf: json.dumps(
+                    _env_record(job, env_key, 2, self.RUN, self.ATT),
+                    sort_keys=True).encode("utf-8")}
+            c = self.contracts["312"]
+            _run_download_loop(store, c, c["dest_template"], tmp)
+            report = self._report()
+            by_index = _gpv._verify_env_records(
+                os.path.join(tmp, "shard-env"), 3,
+                self._expect("312"), report)
+            self.assertNotIn(0, by_index)
+            self.assertTrue(any(v["code"] == "DUPLICATE_ENV_RECORD"
+                                for v in report["violations"]))
 
     def test_DL_T18_downstream_gates_preserved(self):
         # T-18: producer-gate and union-enforcement steps unchanged.
@@ -957,9 +1019,9 @@ class TestUnionDownloadLayout(unittest.TestCase):
                 r'"(governance-evidence-backend-%s-shard-\d'
                 r'-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\})"'
                 % interp, c["step"])
-            self.assertEqual(len(ev), 2)
-        members = ["evidence-backend-312-shard-%d.jsonl" % s for s in (0, 1)]
-        self.assertEqual(len(set(members)), 2)
+            self.assertEqual(len(ev), 3)
+        members = ["evidence-backend-312-shard-%d.jsonl" % s for s in (0, 1, 2)]
+        self.assertEqual(len(set(members)), 3)
 
 
 class TestExecutionIdentity(unittest.TestCase):

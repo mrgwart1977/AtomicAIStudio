@@ -357,9 +357,9 @@ def test_workflow_context_names_preserved():
     for key in ("backend-312:", "backend-314:", "backend-312-union:",
                 "backend-314-union:", "governance-accept:"):
         assert f"  {key}" in text, key
-    # N=2 shard matrix per interpreter.
-    assert text.count("shard: [0, 1]") == 2
-    assert text.count('GOVERNANCE_SHARD_COUNT: "2"') == 2
+    # N=3 shard matrix per interpreter.
+    assert text.count("shard: [0, 1, 2]") == 2
+    assert text.count('GOVERNANCE_SHARD_COUNT: "3"') == 2
     assert "continue-on-error:" not in text
     # The union fan-ins verify the shard artifacts of their interpreter.
     for key in ("backend-312", "backend-314"):
@@ -576,3 +576,246 @@ def test_reversed_artifact_order_still_designates(tmp_path):
     assert report["violations"] == []
     assert report["designated_reference"]["shard_index"] == 0
     assert "zzz" in report["designated_reference"]["path"]
+
+# ----------------- REHP-3-B-R4/R1: N=3 cardinality + bounded index validation
+# (OD129 expanded authority). The N=2 suite above is retained verbatim; this
+# section exercises the operational N=3 union and the out-of-range /
+# malformed shard-index rejection paths (T31-T40).
+
+N3 = 3
+
+
+def _full3(tmp_path, **kw):
+    for i in range(N3):
+        write_shard(tmp_path, i, n=N3, **kw)
+
+
+def _env_dir3(tmp_path, indices=(0, 1, 2), count=N3):
+    d = tmp_path / "env"
+    for i in indices:
+        _env_artifact(d, i, rec=_env_rec(i, count=count))
+    return str(d)
+
+
+def _run3(tmp_path, env_dir=None, designated=None, expect=None):
+    _full3(tmp_path)
+    report = rep()
+    merged = dict(_UNION_EXPECT, n=N3)
+    merged.update(expect or {})
+    PV.verify_partition(str(tmp_path), _manifest(), _policy(), "enforce",
+                        merged, report, env_dir=env_dir,
+                        designated_shard=designated)
+    return report
+
+
+def _mutate_partition(p, mutate):
+    lines = p.read_text(encoding="utf-8").splitlines()
+    data = json.loads(lines[1])
+    mutate(data["partition"])
+    lines[1] = json.dumps(data)
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# ---- N=3 union positives and negatives ------------------------------------
+def test_n3_union_verification_passes(tmp_path):
+    _full3(tmp_path)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert report["violations"] == []
+    assert report["partition"]["canonical_count"] == len(CANONICAL)
+    assert report["partition"]["canonical_set_sha256"] == P.canonical_set_sha256(CANONICAL)
+
+
+def test_n3_missing_shard_fails(tmp_path):
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "MISSING_PARTITION" in codes(report)
+
+
+def test_n3_duplicate_shard_fails(tmp_path):
+    _full3(tmp_path)
+    write_shard(tmp_path, 2, n=N3, name="dup3.jsonl")
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "DUPLICATE_SHARD" in codes(report)
+
+
+def test_n3_wrong_shard_assignment_fails(tmp_path):
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3, executed=P.assign(CANONICAL, N3)[0])
+    write_shard(tmp_path, 2, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert ("DUPLICATE_PARTITION_MEMBER" in codes(report)
+            or "ASSIGNMENT_MISMATCH" in codes(report))
+
+
+def test_n3_mixed_shard_count_fails(tmp_path):
+    # One shard claims a different cardinality: closed-vocabulary rejection.
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    write_shard(tmp_path, 2, n=N3, partition={"shard_count": 2})
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "PARTITION_MISMATCH" in codes(report)
+
+
+def test_n3_wrong_member_split_fails(tmp_path):
+    # Shard-0 executes a member that belongs to shard-2 under N=3.
+    extra = P.assign(CANONICAL, N3)[0] + [P.assign(CANONICAL, N3)[2][0]]
+    write_shard(tmp_path, 0, n=N3, executed=extra)
+    write_shard(tmp_path, 1, n=N3)
+    write_shard(tmp_path, 2, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    c = codes(report)
+    assert ("DUPLICATE_PARTITION_MEMBER" in c or "ASSIGNMENT_MISMATCH" in c
+            or "UNEXPECTED_IDENTITY" in c or "MISSING_PARTITION_MEMBER" in c)
+
+
+def test_n3_env_records_and_designated_reference_pass(tmp_path):
+    env_dir = _env_dir3(tmp_path)
+    report = _run3(tmp_path, env_dir=env_dir, designated=0)
+    assert report["violations"] == []
+    ref = report["designated_reference"]
+    assert ref["shard_index"] == 0 and ref["ci_job"] == "backend-312"
+    assert ref["transfer"] == "union-published job output (non-matrix authority)"
+    assert len(ref["record_sha256"]) == 64
+
+
+def test_n3_env_record_wrong_shard_count_fails(tmp_path):
+    # Historical N=2 env records are rejected against N=3 union evidence.
+    env_dir = _env_dir3(tmp_path, count=2)
+    report = _run3(tmp_path, env_dir=env_dir, designated=0)
+    assert "ENV_BINDING_MISMATCH" in codes(report)
+
+
+def test_n3_shard2_env_substitution_rejected(tmp_path):
+    # The shard-2 artifact carries a record self-identifying as shard 0:
+    # index set {0,0,1} -> duplicate + missing, no valid union possible.
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_env_rec(0, count=N3))
+    _env_artifact(d, 1, rec=_env_rec(1, count=N3))
+    _env_artifact(d, 2, rec=_env_rec(0, count=N3))
+    report = _run3(tmp_path, env_dir=str(d), designated=0)
+    c = codes(report)
+    assert "DUPLICATE_ENV_RECORD" in c
+    assert "MISSING_ENV_RECORD" in c
+
+
+# ---- T31-T36: malformed/out-of-range partition shard identities -----------
+def test_t31_negative_partition_shard_index_fails(tmp_path):
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", -1))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "PARTITION_MISMATCH" in codes(report)
+
+
+def test_t32_partition_shard_index_equal_count_fails(tmp_path):
+    # index == shard_count must be rejected through structured verification
+    # — previously this path reached expected_shards[3] -> IndexError.
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", 3))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "PARTITION_MISMATCH" in codes(report)
+
+
+def test_t33_partition_shard_index_greater_count_fails(tmp_path):
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", 4))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    assert "PARTITION_MISMATCH" in codes(report)
+
+
+def test_t34_boolean_partition_shard_index_fails(tmp_path):
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", True))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    c = codes(report)
+    assert "MALFORMED_PARTITION" in c
+    assert "MISSING_PARTITION" in c
+
+
+def test_t35_noninteger_partition_shard_index_fails(tmp_path):
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", "2"))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    c = codes(report)
+    assert "MALFORMED_PARTITION" in c
+    assert "MISSING_PARTITION" in c
+
+
+def test_t36_missing_partition_shard_index_fails(tmp_path):
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.pop("shard_index"))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    report = run_union(tmp_path, expect={"n": N3})
+    c = codes(report)
+    assert "MALFORMED_PARTITION" in c
+    assert "MISSING_PARTITION" in c
+
+
+# ---- T37-T38: environment-record shard identities rejected by the ---------
+# maintained record parser (environment.validate_record already enforces
+# 0 <= index < count and integer type — the existing rejection path is
+# exercised here, not duplicated in the union verifier).
+def _tampered_env_rec(index_field):
+    from governance import environment as E
+    rec = _env_rec(0, count=N3)
+    rec["binding"]["shard"]["index"] = index_field
+    rec["record_sha256"] = E.record_digest(rec)
+    return rec
+
+
+def test_t37_negative_env_record_shard_index_fails(tmp_path):
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_tampered_env_rec(-1))
+    _env_artifact(d, 1, rec=_env_rec(1, count=N3))
+    _env_artifact(d, 2, rec=_env_rec(2, count=N3))
+    report = _run3(tmp_path, env_dir=str(d), designated=0)
+    assert "MALFORMED_EVIDENCE" in codes(report)
+
+
+def test_t38_out_of_range_env_record_shard_index_fails(tmp_path):
+    # index 3 with count 3 fails record-level validation -> MALFORMED_EVIDENCE.
+    d = tmp_path / "env"
+    _env_artifact(d, 0, rec=_tampered_env_rec(3))
+    _env_artifact(d, 1, rec=_env_rec(1, count=N3))
+    _env_artifact(d, 2, rec=_env_rec(2, count=N3))
+    report = _run3(tmp_path, env_dir=str(d), designated=0)
+    assert "MALFORMED_EVIDENCE" in codes(report)
+
+
+# ---- T39-T40: publication gating + historical N=2 compatibility ------------
+def test_t39_invalid_shard_identity_blocks_designated_reference(tmp_path):
+    # An out-of-range partition index is a violation; with any violation the
+    # designated reference must not be published.
+    p = write_shard(tmp_path, 2, n=N3)
+    _mutate_partition(p, lambda part: part.__setitem__("shard_index", 3))
+    write_shard(tmp_path, 0, n=N3)
+    write_shard(tmp_path, 1, n=N3)
+    env_dir = _env_dir3(tmp_path)
+    report = rep()
+    merged = dict(_UNION_EXPECT, n=N3)
+    PV.verify_partition(str(tmp_path), _manifest(), _policy(), "enforce",
+                        merged, report, env_dir=env_dir, designated_shard=0)
+    assert report["violations"]
+    assert "designated_reference" not in report
+
+
+def test_t40_historical_n2_verification_remains_successful(tmp_path):
+    _full(tmp_path)
+    report = run_union(tmp_path, expect={"n": N})
+    assert report["violations"] == []
+    env_dir = _env_dir(tmp_path)
+    report2 = _run_env(tmp_path, env_dir=env_dir, designated=0)
+    assert report2["violations"] == []
+    assert report2["designated_reference"]["shard_index"] == 0
+

@@ -191,6 +191,9 @@ def verify_partition(evidence_dir, manifest, policy, mode, expect, report,
     missing = [i for i in range(n) if i not in shards]
     if missing:
         V._fail_report(report, "MISSING_PARTITION", f"missing shard evidence for indices {missing}")
+    for i in sorted(shards):
+        if not 0 <= i < n:
+            V._fail_report(report, "PARTITION_MISMATCH", f"unexpected shard index {i} outside [0, {n})")
     if report["violations"]:
         return
 
@@ -304,6 +307,8 @@ def verify_partition(evidence_dir, manifest, policy, mode, expect, report,
                 if designated_shard not in by_index:
                     V._fail_report(report, "MISSING_DESIGNATED_REFERENCE",
                                    f"no validated env record for designated shard {designated_shard}")
+                elif report["violations"]:
+                    pass  # no reference publication after rejection
                 else:
                     path, rec = by_index[designated_shard]
                     report["designated_reference"] = {

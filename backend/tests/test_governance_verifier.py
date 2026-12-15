@@ -945,7 +945,7 @@ def test_h7_workflow_enforcement_statics():
     assert text.count("--producer-job backend-312") == 1
     assert text.count(
         "--producer-job backend-312 --expect-shard-index 0 "
-        "--expect-shard-count 2") == 1
+        "--expect-shard-count 3") == 1
     dep_upload_blocks = [b for b in text.split("- name: ")
                          if "upload-artifact@" in b and "dep-enforcement-" in b]
     assert len(dep_upload_blocks) == 3
@@ -1791,11 +1791,11 @@ def test_rehp3a2_matrix_shard_identity_statics():
         emit = re.search(
             r'governance\.environment emit ([^\n]+)', body).group(1)
         assert '--shard-index "${{ matrix.shard }}"' in emit
-        assert '--shard-count "2"' in emit
+        assert '--shard-count "3"' in emit
         check = re.search(
             r'governance\.environment check ([^\n]+)', body).group(1)
         assert '--expect-shard-index "${{ matrix.shard }}"' in check
-        assert '--expect-shard-count "2"' in check
+        assert '--expect-shard-count "3"' in check
         # D4 designated-execution gating preserved
         assert body.count("if: matrix.shard == 0") == 2
         assert "GOVERNANCE_SHARD_INDEX" in body
@@ -1822,7 +1822,7 @@ def test_rehp3a2_package_union_gating_statics():
     assert pkg.count(
         "if: needs.backend-312-union.result == 'success'") == 2
     assert "needs.backend-312-union.outputs.reference_env_identity_b64" in pkg
-    assert "--expect-shard-index 0 --expect-shard-count 2" in pkg
+    assert "--expect-shard-index 0 --expect-shard-count 3" in pkg
     assert "--producer-job backend-312" in pkg
     # the matrix job is never the reference source
     assert "needs.backend-312.outputs" not in pkg

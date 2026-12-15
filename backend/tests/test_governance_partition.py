@@ -221,3 +221,41 @@ def test_plugin_deselects_unassigned(tmp_path):
     assert set(got[0]) == set(want[0])
     assert set(got[1]) == set(want[1])
     assert not set(got[0]) & set(got[1])
+
+# ----------------- REHP-3-B-R4/R1: N=3 operational cardinality (OD129) ------
+def test_n3_exact_membership_locked():
+    # Exact synthetic membership under the ratified recipe: KAT_N3 =
+    # [0,1,1,2,1,0,1,1,2,0] — complete disjoint three-way split.
+    want = [[NIDS[i] for i in (0, 5, 9)],
+            [NIDS[i] for i in (1, 2, 4, 6, 7)],
+            [NIDS[i] for i in (3, 8)]]
+    assert P.assign(NIDS, 3) == want
+    plan = P.plan_record(NIDS, 3)
+    assert [s["count"] for s in plan["shards"]] == [3, 5, 2]
+    assert plan["plan_sha256"] == P.plan_sha256(P.canonical_set_sha256(NIDS), 3)
+
+
+def test_plugin_n3_index_bounds_rejected(tmp_path):
+    _write_suite(tmp_path)
+    # shard_index must satisfy 0 <= index < count — index==count is invalid.
+    for env in ({"GOVERNANCE_SHARD_INDEX": "3", "GOVERNANCE_SHARD_COUNT": "3"},
+                {"GOVERNANCE_SHARD_INDEX": "-1", "GOVERNANCE_SHARD_COUNT": "3"}):
+        proc = _run(tmp_path, env)
+        assert proc.returncode != 0, env
+
+
+def test_plugin_deselects_unassigned_n3(tmp_path):
+    _write_suite(tmp_path)
+    want = P.assign(NIDS_SCRATCH, 3)
+    got = []
+    for i in (0, 1, 2):
+        proc = _run(tmp_path, {"GOVERNANCE_SHARD_INDEX": str(i),
+                               "GOVERNANCE_SHARD_COUNT": "3"})
+        assert proc.returncode in (0, 5), proc.stderr
+        got.append(sorted(_collected(proc)))
+    assert sorted(got[0] + got[1] + got[2]) == sorted(NIDS_SCRATCH)
+    for i in (0, 1, 2):
+        assert set(got[i]) == set(want[i])
+    assert not (set(got[0]) & set(got[1]) or set(got[0]) & set(got[2])
+                or set(got[1]) & set(got[2]))
+
