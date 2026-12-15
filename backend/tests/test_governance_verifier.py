@@ -876,7 +876,8 @@ def test_h7_workflow_enforcement_statics():
     assert '--expect-env-key "ci-windows-py3.14"' in text
     # 2 governance-evidence uploads + 3 required env-identity uploads (OD-1D-02)
     # + 3 required dependency-enforcement uploads (REHP-2 dep-run evidence)
-    assert text.count("if-no-files-found: error") == 8
+    # + 2 union-verification uploads (REHP-3-A2 retained union evidence)
+    assert text.count("if-no-files-found: error") == 10
     assert "--junitxml" not in text  # raw JUnit is never a public artifact
     # the enforce verify step must not be informational
     enforce_blocks = [b for b in text.split("- name: ") if "--mode enforce" in b]
@@ -922,21 +923,29 @@ def test_h7_workflow_enforcement_statics():
     assert text.count("--no-index --no-deps --no-build-isolation -e .") == 3
     assert text.count("dep_lock evaluate-drift") == 3
     assert text.count("dep_lock d4-smoke") == 2
-    # OD89 actual provider reference transfer (F-2-96/97 correction): the
-    # packaging leg depends on backend-312, enforces producer outcome,
-    # materializes the producer's env-identity record carried via job
-    # outputs (no new action), and compares the actual installed
-    # inventory; the expected-lock comparison remains as an additional
-    # diagnostic. A skipped producer (inapplicable occurrence) is
-    # recorded explicitly, never a silent expected-lock fallback.
-    assert "needs: [changes, backend-312]" in text
-    assert "env_identity_b64" in text
+    # OD89 actual provider reference transfer (F-2-96/97 correction), as
+    # corrected by REHP-3-A2 (F-2-591/627): the packaging leg depends on
+    # backend-312 AND its union fan-in, enforces producer + union outcomes,
+    # materializes the designated shard-0 env-identity record republished by
+    # the union transfer authority (no matrix output consumption), and
+    # compares the actual installed inventory; the expected-lock comparison
+    # remains as an additional diagnostic. A skipped producer/union pair
+    # (inapplicable occurrence) is recorded explicitly, never a silent
+    # expected-lock fallback.
+    assert "needs: [changes, backend-312]" in text  # union fan-in depends on matrix
+    assert "needs: [changes, backend-312, backend-312-union]" in text
+    assert "reference_env_identity_b64" in text
     assert "dep-ref-producer/v1" in text
+    assert "dep-ref-transfer/v1" in text
     assert "needs.backend-312.result" in text
+    assert "needs.backend-312-union.result" in text
     assert text.count("dep_lock compare-packaging") == 2
     assert text.count("--reference-inventory") == 1
     assert text.count("--reference-lock") == 1
     assert text.count("--producer-job backend-312") == 1
+    assert text.count(
+        "--producer-job backend-312 --expect-shard-index 0 "
+        "--expect-shard-count 3") == 1
     dep_upload_blocks = [b for b in text.split("- name: ")
                          if "upload-artifact@" in b and "dep-enforcement-" in b]
     assert len(dep_upload_blocks) == 3
@@ -1702,19 +1711,32 @@ def test_r2_s139_workflow_cli_and_upload_contracts():
 
 
 def test_r2_s140_workflow_cross_job_binding():
-    """The package leg consumes the backend-312 env-identity record through
-    a declared job output carried by a step with id envid; the producer
-    outcome record binds the producer job identity."""
+    """REHP-3-A2 (F-2-591/627/628 correction): the matrix producer no longer
+    carries the packaging reference. The backend-312-union job — a non-matrix
+    transfer authority — republishes the designated shard-0 env-identity
+    observation verbatim as its own declared job output ONLY after complete
+    union verification, and the package leg consumes that union output. The
+    producer outcome record binds the producer job identity AND the union
+    transfer authority."""
     text = CI_YML.read_text(encoding="utf-8")
+    union = _job_body(text, "backend-312-union")
+    assert "id: refpub" in union
+    assert "reference_env_identity_b64" in union
+    assert re.search(r"outputs:\s*\n\s*reference_env_identity_b64:", union)
+    # the published path is the designated shard-0 record only — no matrix
+    # output, no completion-order selection, no shard-1 fallback
+    assert "environment-identity-backend-312-shard-0-" in union
+    assert "dep-ref-transfer/v1" in union
+    assert "matrix.shard == 1" not in union
     b312 = _job_body(text, "backend-312")
-    assert "id: envid" in b312
-    assert "env_identity_b64" in b312
-    assert re.search(r"outputs:\s*\n\s*env_identity_b64:", b312)
+    assert "env_identity_b64" not in b312
+    assert "id: envid" not in b312
     pkg = _job_body(text, "package")
-    assert "needs: [changes, backend-312]" in pkg
-    assert "needs.backend-312.outputs.env_identity_b64" in pkg
-    assert "needs.backend-312.result" in pkg
+    assert "needs: [changes, backend-312, backend-312-union]" in pkg
+    assert "needs.backend-312-union.outputs.reference_env_identity_b64" in pkg
+    assert "needs.backend-312-union.result" in pkg
     assert "dep-ref-producer/v1" in pkg
+    assert "needs.backend-312.outputs.env_identity_b64" not in pkg
 
 
 def test_r2_s141_workflow_applicable_failure_handling():
@@ -1730,3 +1752,97 @@ def test_r2_s141_workflow_applicable_failure_handling():
                 or "environment-identity" in b):
             assert "if-no-files-found: error" in b
             assert "if: always() && !cancelled()" in b
+
+
+# ----------------- REHP-3-A2: union-gated acceptance + explicit shard identity
+def test_rehp3a2_union_job_statics():
+    """F-2-591/627/628 correction statics: each union job revalidates shard
+    env-identity records by content; the 3.12 union is the designated
+    shard-0 transfer authority; the 3.14 union has no designated producer;
+    matrix jobs self-identify their shard in every emitted record."""
+    text = CI_YML.read_text(encoding="utf-8")
+    u312 = _job_body(text, "backend-312-union")
+    u314 = _job_body(text, "backend-314-union")
+    for body in (u312, u314):
+        assert "--env-dir shard-env" in body
+        assert "--expect-producer-job" in body
+        assert "governance.verify partition-evidence" in body
+        assert "--mode enforce" in body
+        # same applicability guard as the matrix it fans in
+        assert ("needs.changes.outputs.backend != 'false'" in body)
+        assert "if: always() && !cancelled()" in body
+    # only the 3.12 union designates (and transfers) the producer observation
+    assert "--designated-shard 0" in u312
+    assert "--designated-shard" not in u314
+    assert "id: refpub" in u312 and "id: refpub" not in u314
+    assert "outputs:" in u312 and "reference_env_identity_b64" in u312
+    assert "outputs:" not in u314
+    # union verification evidence is retained on all paths
+    assert u312.count("union-verification-") >= 1
+    assert u314.count("union-verification-") >= 1
+
+
+def test_rehp3a2_matrix_shard_identity_statics():
+    """Every matrix backend job embeds its shard identity in the emitted
+    env-identity record and bounds D4 to the designated shard."""
+    text = CI_YML.read_text(encoding="utf-8")
+    for jname in ("backend-312", "backend-314"):
+        body = _job_body(text, jname)
+        emit = re.search(
+            r'governance\.environment emit ([^\n]+)', body).group(1)
+        assert '--shard-index "${{ matrix.shard }}"' in emit
+        assert '--shard-count "3"' in emit
+        check = re.search(
+            r'governance\.environment check ([^\n]+)', body).group(1)
+        assert '--expect-shard-index "${{ matrix.shard }}"' in check
+        assert '--expect-shard-count "3"' in check
+        # D4 designated-execution gating preserved
+        assert body.count("if: matrix.shard == 0") == 2
+        assert "GOVERNANCE_SHARD_INDEX" in body
+        assert "GOVERNANCE_SHARD_COUNT" in body
+
+
+def test_rehp3a2_package_union_gating_statics():
+    """Package qualifies only through the union: producer-outcome enforces
+    union success before matrix success (contradictory results fail), the
+    materialize/compare steps bind the union output and the designated
+    shard expectation, and the src-tauri-only inapplicable path remains."""
+    text = CI_YML.read_text(encoding="utf-8")
+    pkg = _job_body(text, "package")
+    gate = pkg.split("Reference producer outcome (enforce)")[1].split(
+        "- name:")[0]
+    # union evaluated before matrix; skipped+skipped stays inapplicable
+    assert gate.index('if ($u -ne "success")') < gate.index(
+        'if ($m -ne "success")')
+    assert 'if ($m -eq "skipped" -and $u -eq "skipped")' in gate
+    assert "contradictory" in gate
+    # a failed/cancelled/timed-out/surprising union always blocks packaging
+    assert 'if ($u -ne "success")' in gate
+    # consumer binding: union output, designated shard 0/2, producer job
+    assert pkg.count(
+        "if: needs.backend-312-union.result == 'success'") == 2
+    assert "needs.backend-312-union.outputs.reference_env_identity_b64" in pkg
+    assert "--expect-shard-index 0 --expect-shard-count 3" in pkg
+    assert "--producer-job backend-312" in pkg
+    # the matrix job is never the reference source
+    assert "needs.backend-312.outputs" not in pkg
+
+
+def test_rehp3a2_accept_union_gate_statics():
+    """Aggregate acceptance depends on both unions and enforces their
+    results for applicable occurrences while preserving legitimate
+    classifier inapplicability."""
+    text = CI_YML.read_text(encoding="utf-8")
+    acc = _job_body(text, "governance-accept")
+    assert ("needs: [changes, backend-312, backend-312-union, backend-314, "
+            "backend-314-union, frontend, tauri-check, package]") in acc
+    gate = acc.split("Union results (enforce)")[1].split("- name:")[0]
+    assert 'needs.changes.outputs.backend' in gate
+    assert '"$u312" != "success"' in gate or "$u312" in gate
+    assert "$u314" in gate
+    assert '"skipped"' in gate
+    assert "exit 1" in gate
+    # ordering: union gate precedes the evaluator
+    assert acc.index("Union results (enforce)") < acc.index(
+        "Aggregate acceptance (enforce)")
+    assert "continue-on-error" not in acc

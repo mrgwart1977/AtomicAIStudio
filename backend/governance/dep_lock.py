@@ -1443,6 +1443,31 @@ def compare_packaging_actual(reference_record, pkg_record, declared, *,
                          "field": "ci_job",
                          "detail": "reference is not from the expected "
                                    "producer job"})
+    # CIPR (REHP-3-A2): designated-producer shard identity is enforced on the
+    # reference record itself when expected — observation self-identification,
+    # never filename inference.
+    if exp.get("shard_index") is not None or exp.get("shard_count") is not None:
+        sh = reference_record["binding"].get("shard")
+        if not isinstance(sh, dict):
+            problems.append({"class": "binding_mismatch", "side": "reference",
+                             "field": "shard",
+                             "detail": "reference record lacks explicit shard "
+                                       "binding"})
+        else:
+            if exp.get("shard_index") is not None and sh.get("index") != exp[
+                "shard_index"
+            ]:
+                problems.append({"class": "binding_mismatch",
+                                 "side": "reference", "field": "shard.index",
+                                 "detail": f"{sh.get('index')!r} != "
+                                           f"{exp['shard_index']!r}"})
+            if exp.get("shard_count") is not None and sh.get("count") != exp[
+                "shard_count"
+            ]:
+                problems.append({"class": "binding_mismatch",
+                                 "side": "reference", "field": "shard.count",
+                                 "detail": f"{sh.get('count')!r} != "
+                                           f"{exp['shard_count']!r}"})
     amb_key = pkg_env_key or pkg_record.get("env_key") or ""
     amb = {normalize_name(n) for n in
            declared["ambient_exclusions"].get(amb_key, [])}
@@ -1571,6 +1596,8 @@ def main(argv=None) -> int:
         sp.add_argument("--expect-attempt")
         sp.add_argument("--expect-job")
         sp.add_argument("--producer-job")
+        sp.add_argument("--expect-shard-index", type=int, default=None)
+        sp.add_argument("--expect-shard-count", type=int, default=None)
         sp.add_argument("--resolver-name")
         sp.add_argument("--resolver-version")
         sp.add_argument("--resolver-from-inventory", action="store_true")
@@ -1642,7 +1669,9 @@ def main(argv=None) -> int:
                         "commit": args.expect_commit,
                         "run": args.expect_run,
                         "attempt": args.expect_attempt,
-                        "producer_job": args.producer_job},
+                        "producer_job": args.producer_job,
+                        "shard_index": args.expect_shard_index,
+                        "shard_count": args.expect_shard_count},
                     pkg_env_key=args.env_key)
             else:
                 obj = compare_packaging_lock(

@@ -70,16 +70,24 @@ jobs:
   # an unset output ("" != "false") runs the full suite -- a failed gate
   # can never turn required checks green. !cancelled() still honors
   # concurrency cancellation and manual aborts.
-  # Two literal jobs — NOT a matrix. A skipped matrix emits only its
-  # parent context ("backend"), so required checks "backend (3.12)"/
-  # "backend (3.14)" would never report on gated-off PRs (docs-only)
-  # and required checks would stall. Explicit job names emit their own
-  # context both when they run and when they are skipped.
+  # Fan-out/fan-in (CIPR, REHP-3-A): backend-312/backend-314 are matrix
+  # jobs (shard 0/1 per interpreter) — they keep the full locked pipeline
+  # and execute a deterministic partition subset each. The union jobs keep
+  # the exact required context names "backend (3.12)"/"backend (3.14)",
+  # enforce real shard results plus fail-closed union evidence, and emit
+  # the required context both when they run and when they are skipped.
+  # Shard matrix instances are not required ruleset contexts.
   backend-312:
-    name: "backend (3.12)"
+    name: "backend (3.12) shard ${{ matrix.shard }}"
     needs: changes
-    outputs:
-      env_identity_b64: ${{ steps.envid.outputs.env_identity_b64 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      GOVERNANCE_SHARD_INDEX: "${{ matrix.shard }}"
+      GOVERNANCE_SHARD_COUNT: "3"
+      GOVERNANCE_CI_JOB: "${{ github.job }}-shard-${{ matrix.shard }}"
     if: always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.backend != 'false')
     runs-on: windows-latest
     timeout-minutes: 90
@@ -137,21 +145,16 @@ jobs:
       # interpreter immediately post-install; no intervening dep mutation.
       - name: Environment identity inventory (emit)
         working-directory: backend
-        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.12"
-      - name: Publish environment identity reference (for packaging leg)
-        id: envid
-        working-directory: backend
-        shell: pwsh
-        run: |
-          $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("env-identity/env-backend-312-${{ github.run_id }}-${{ github.run_attempt }}.json"))
-          "env_identity_b64=$b64" >> $env:GITHUB_OUTPUT
+        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" --shard-index "${{ matrix.shard }}" --shard-count "3" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.12" --expect-shard-index "${{ matrix.shard }}" --expect-shard-count "3"
       - name: Dependency drift verification (enforce)
         working-directory: backend
         run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.12.json --inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${{ github.job }}.json"
       - name: D4 compatibility smoke
+        if: matrix.shard == 0
         working-directory: backend
         run: python -m governance.dep_lock d4-smoke --job "${{ github.job }}" --out "dep-run/d4-smoke-${{ github.job }}.json"
       - name: D4 smoke evaluation (enforce)
+        if: matrix.shard == 0
         working-directory: backend
         run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${{ github.job }}.json" --out "dep-run/d4-verdict-${{ github.job }}.json"
       # H7a: manifest and policy enforcement run as dedicated single-command
@@ -192,29 +195,22 @@ jobs:
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -rs --durations=25 -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl"
-      # G3-1C ENFORCEMENT: ratified manifest/policy required; unapproved
-      # protected dispositions, evidence defects and identity mismatches
-      # fail this required job. No continue-on-error.
-      - name: Verify governance evidence (enforce)
-        if: always() && !cancelled()
-        working-directory: backend
-        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-env-key "ci-windows-py3.12"
+        run: python -m pytest tests -q -rs --durations=25 -p governance.reporter -p governance.partition --governance-evidence "governance-evidence/evidence-${{ github.job }}-shard-${{ matrix.shard }}.jsonl"
       # Required public-safe evidence: canonical JSONL only — raw JUnit and
       # console logs are never uploaded (H4). Missing files fail the job.
       - name: Upload governance evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
+          name: governance-evidence-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/governance-evidence/evidence-${{ github.job }}-shard-${{ matrix.shard }}.jsonl
           if-no-files-found: error
           retention-days: 90
       - name: Upload dependency enforcement evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: dep-enforcement-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: dep-enforcement-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/dep-run/
           if-no-files-found: error
           retention-days: 90
@@ -222,7 +218,7 @@ jobs:
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: environment-identity-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
           # Required environment artifact: missing file fails closed
           # (OD-1D-02). Retained under if:always() for failure-path
@@ -230,9 +226,118 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  backend-312-union:
+    name: "backend (3.12)"
+    # CIPR fan-in (REHP-3-A/A2): retains the required context name and
+    # qualifies only on real shard-matrix success plus complete fail-closed
+    # union evidence (governance.partition_verify). It is also the SOLE
+    # deterministic packaging-producer transfer authority: only after full
+    # union verification does it publish the designated shard-0 env-identity
+    # observation as its own job output. A failed, cancelled or timed-out
+    # shard can never qualify; an uploaded artifact does not override a bad
+    # result; a partially qualified union never emits a producer reference.
+    needs: [changes, backend-312]
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reference_env_identity_b64: ${{ steps.refpub.outputs.reference_env_identity_b64 }}
+    if: always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.backend != 'false')
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Initialize shard evidence workspace (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force shard-evidence, shard-env | Out-Null
+      - name: Shard job results (enforce)
+        shell: pwsh
+        run: |
+          $r = "${{ needs.backend-312.result }}"
+          Write-Output "backend-312 (shard matrix): $r"
+          if ($r -ne "success") { Write-Error "backend-312 shard matrix result: $r - fan-in cannot qualify"; exit 1 }
+      # Same-occurrence artifact transfer: exact run_id + run_attempt names.
+      - name: Download shard evidence and environment records (required)
+        working-directory: backend
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          foreach ($n in @("governance-evidence-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "governance-evidence-backend-312-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "governance-evidence-backend-312-shard-2-${{ github.run_id }}-${{ github.run_attempt }}")) {
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-evidence
+            if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
+          }
+          # F-2-716: artifact-specific extraction dirs — distinct artifacts
+          # carry identically-named members (env-*/drift-*/resolver-*/... do
+          # not include the shard index); flat extraction into shard-env
+          # collided on the second artifact. Per-artifact dirs also match the
+          # layout _load_env_records and the refpub path already require.
+          foreach ($n in @("environment-identity-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "environment-identity-backend-312-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "environment-identity-backend-312-shard-2-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-312-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-312-shard-2-${{ github.run_id }}-${{ github.run_attempt }}")) {
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D "shard-env/$n"
+            if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
+          }
+      # Fail-closed union verification: complete disjoint partition, exact
+      # deterministic assignment, canonical digests, protected coverage and
+      # skip policy — plus per-shard env-identity records with EXPLICIT shard
+      # bindings and the designated shard-0 packaging observation, validated
+      # by record content, never artifact-name inference (REHP-3-A2).
+      - name: Verify partition evidence (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: |
+          $tree = git rev-parse "HEAD^{tree}"
+          python -m governance.verify partition-evidence --evidence-dir shard-evidence --env-dir shard-env --designated-shard 0 --expect-producer-job "backend-312" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-tree $tree --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job-prefix "backend-312-shard" --expect-env-key "ci-windows-py3.12" --expect-n 3 | Tee-Object -FilePath "shard-evidence/partition-verify-backend-312-union.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # Deterministic producer transfer (F-2-591/628 correction): ONLY the
+      # designated shard-0 observation — validated above by record content —
+      # is republished through this non-matrix union authority. The original
+      # producer record is carried verbatim; no relabeling, no matrix-output
+      # dependency, no completion-order selection.
+      - name: Publish designated reference (union transfer, enforce)
+        id: refpub
+        working-directory: backend
+        shell: pwsh
+        run: |
+          $ref = "shard-env/environment-identity-backend-312-shard-0-${{ github.run_id }}-${{ github.run_attempt }}/env-backend-312-${{ github.run_id }}-${{ github.run_attempt }}.json"
+          if (-not (Test-Path $ref)) { Write-Error "designated reference record missing: $ref"; exit 1 }
+          python -m governance.environment check --record $ref --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "backend-312" --expect-env-key "ci-windows-py3.12" --expect-shard-index 0 --expect-shard-count 3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bytes = [IO.File]::ReadAllBytes($ref)
+          $rec = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+          $tr = @{ schema = "dep-ref-transfer/v1"; producer_job = "backend-312"; producer_shard_index = 0; producer_shard_count = 3; transfer_job = "${{ github.job }}"; record_sha256 = $rec.record_sha256; run_id = "${{ github.run_id }}"; run_attempt = "${{ github.run_attempt }}"; commit = "${{ github.sha }}" }
+          $tr | ConvertTo-Json | Out-File -Encoding utf8 "shard-evidence/reference-transfer-${{ github.job }}.json"
+          "reference_env_identity_b64=$([Convert]::ToBase64String($bytes))" >> $env:GITHUB_OUTPUT
+      - name: Upload union verification evidence (required)
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: union-verification-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/shard-evidence/
+          if-no-files-found: error
+          retention-days: 90
+
   backend-314:
-    name: "backend (3.14)"
+    name: "backend (3.14) shard ${{ matrix.shard }}"
     needs: changes
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      GOVERNANCE_SHARD_INDEX: "${{ matrix.shard }}"
+      GOVERNANCE_SHARD_COUNT: "3"
+      GOVERNANCE_CI_JOB: "${{ github.job }}-shard-${{ matrix.shard }}"
     if: always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.backend != 'false')
     runs-on: windows-latest
     timeout-minutes: 90
@@ -290,14 +395,16 @@ jobs:
       # interpreter immediately post-install; no intervening dep mutation.
       - name: Environment identity inventory (emit)
         working-directory: backend
-        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.14"
+        run: python -m governance.environment emit --out "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --commit "${{ github.sha }}" --run "${{ github.run_id }}" --attempt "${{ github.run_attempt }}" --job "${{ github.job }}" --shard-index "${{ matrix.shard }}" --shard-count "3" && python -m governance.environment check --record "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job "${{ github.job }}" --expect-env-key "ci-windows-py3.14" --expect-shard-index "${{ matrix.shard }}" --expect-shard-count "3"
       - name: Dependency drift verification (enforce)
         working-directory: backend
         run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-py3.14.json --inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${{ github.job }}.json"
       - name: D4 compatibility smoke
+        if: matrix.shard == 0
         working-directory: backend
         run: python -m governance.dep_lock d4-smoke --job "${{ github.job }}" --out "dep-run/d4-smoke-${{ github.job }}.json"
       - name: D4 smoke evaluation (enforce)
+        if: matrix.shard == 0
         working-directory: backend
         run: python -m governance.dep_lock evaluate-smoke --outcome "dep-run/d4-smoke-${{ github.job }}.json" --out "dep-run/d4-verdict-${{ github.job }}.json"
       # H7a: manifest and policy enforcement run as dedicated single-command
@@ -338,29 +445,22 @@ jobs:
         run: scripts/fetch-ffmpeg.ps1
       - name: Tests
         working-directory: backend
-        run: python -m pytest tests -q -rs --durations=25 -p governance.reporter --governance-evidence "governance-evidence/evidence-${{ github.job }}.jsonl"
-      # G3-1C ENFORCEMENT: ratified manifest/policy required; unapproved
-      # protected dispositions, evidence defects and identity mismatches
-      # fail this required job. No continue-on-error.
-      - name: Verify governance evidence (enforce)
-        if: always() && !cancelled()
-        working-directory: backend
-        run: python -m governance.verify evidence --evidence "governance-evidence/evidence-${{ github.job }}.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-job "${{ github.job }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-env-key "ci-windows-py3.14"
+        run: python -m pytest tests -q -rs --durations=25 -p governance.reporter -p governance.partition --governance-evidence "governance-evidence/evidence-${{ github.job }}-shard-${{ matrix.shard }}.jsonl"
       # Required public-safe evidence: canonical JSONL only — raw JUnit and
       # console logs are never uploaded (H4). Missing files fail the job.
       - name: Upload governance evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: governance-evidence-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: backend/governance-evidence/evidence-${{ github.job }}.jsonl
+          name: governance-evidence-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/governance-evidence/evidence-${{ github.job }}-shard-${{ matrix.shard }}.jsonl
           if-no-files-found: error
           retention-days: 90
       - name: Upload dependency enforcement evidence (required)
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: dep-enforcement-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: dep-enforcement-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/dep-run/
           if-no-files-found: error
           retention-days: 90
@@ -368,11 +468,85 @@ jobs:
         if: always() && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: environment-identity-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: environment-identity-${{ github.job }}-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: backend/env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json
           # Required environment artifact: missing file fails closed
           # (OD-1D-02). Retained under if:always() for failure-path
           # evidence without masking the original outcome.
+          if-no-files-found: error
+          retention-days: 90
+
+  backend-314-union:
+    name: "backend (3.14)"
+    # CIPR fan-in (REHP-3-A): retains the required context name and qualifies
+    # only on real shard-matrix success plus complete fail-closed union
+    # evidence (governance.partition_verify). A failed, cancelled or
+    # timed-out shard can never qualify; an uploaded artifact does not
+    # override a bad result.
+    needs: [changes, backend-314]
+    permissions:
+      contents: read
+      actions: read
+    if: always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.backend != 'false')
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+      - name: Initialize shard evidence workspace (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force shard-evidence, shard-env | Out-Null
+      - name: Shard job results (enforce)
+        shell: pwsh
+        run: |
+          $r = "${{ needs.backend-314.result }}"
+          Write-Output "backend-314 (shard matrix): $r"
+          if ($r -ne "success") { Write-Error "backend-314 shard matrix result: $r - fan-in cannot qualify"; exit 1 }
+      # Same-occurrence artifact transfer: exact run_id + run_attempt names.
+      - name: Download shard evidence and environment records (required)
+        working-directory: backend
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          foreach ($n in @("governance-evidence-backend-314-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "governance-evidence-backend-314-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "governance-evidence-backend-314-shard-2-${{ github.run_id }}-${{ github.run_attempt }}")) {
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D shard-evidence
+            if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
+          }
+          # F-2-716: artifact-specific extraction dirs — see backend-312-union.
+          foreach ($n in @("environment-identity-backend-314-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "environment-identity-backend-314-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "environment-identity-backend-314-shard-2-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-314-shard-0-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-314-shard-1-${{ github.run_id }}-${{ github.run_attempt }}",
+                           "dep-enforcement-backend-314-shard-2-${{ github.run_id }}-${{ github.run_attempt }}")) {
+            gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -n "$n" -D "shard-env/$n"
+            if ($LASTEXITCODE -ne 0) { Write-Error "artifact download failed: $n"; exit 1 }
+          }
+      # Shard environment provenance: the original observations are checked
+      # under the producing job identity — never relabeled.
+      # Fail-closed union verification: complete disjoint partition, exact
+      # deterministic assignment, canonical digests, protected coverage and
+      # skip policy — plus per-shard env-identity records with EXPLICIT shard
+      # bindings validated by record content (REHP-3-A2).
+      - name: Verify partition evidence (enforce)
+        working-directory: backend
+        shell: pwsh
+        run: |
+          $tree = git rev-parse "HEAD^{tree}"
+          python -m governance.verify partition-evidence --evidence-dir shard-evidence --env-dir shard-env --expect-producer-job "backend-314" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "${{ github.sha }}" --expect-tree $tree --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --expect-job-prefix "backend-314-shard" --expect-env-key "ci-windows-py3.14" --expect-n 3 | Tee-Object -FilePath "shard-evidence/partition-verify-backend-314-union.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload union verification evidence (required)
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: union-verification-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/shard-evidence/
           if-no-files-found: error
           retention-days: 90
 
@@ -432,7 +606,10 @@ jobs:
   # validation), plus PRs that touch packaging-sensitive paths. Ordinary
   # PRs skip it -- post-merge main runs still catch freeze/bundle issues.
   package:
-    needs: [changes, backend-312]
+    # REHP-3-A2: depends on the union-verified backend-312 fan-in (not the
+    # matrix job alone) — successful matrix execution can never substitute
+    # for union success, and an unsuccessful union always blocks packaging.
+    needs: [changes, backend-312, backend-312-union]
     if: always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.package != 'false')
     runs-on: windows-latest
     timeout-minutes: 30
@@ -452,19 +629,21 @@ jobs:
         working-directory: backend
         shell: pwsh
         run: |
-          $r = "${{ needs.backend-312.result }}"
-          $rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_result = $r; run_id = "${{ github.run_id }}"; run_attempt = "${{ github.run_attempt }}"; commit = "${{ github.sha }}" }
-          if ($r -eq "skipped") {
+          $m = "${{ needs.backend-312.result }}"
+          $u = "${{ needs.backend-312-union.result }}"
+          $rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_shard_index = 0; transfer_job = "backend-312-union"; producer_result = $m; union_result = $u; run_id = "${{ github.run_id }}"; run_attempt = "${{ github.run_attempt }}"; commit = "${{ github.sha }}" }
+          if ($m -eq "skipped" -and $u -eq "skipped") {
             # backend-312 not applicable this occurrence (e.g. a src-tauri-only
             # PR): no producer inventory exists, so the actual-reference check
             # is conditionally inapplicable and the expected-lock diagnostic
             # remains enforced. Recorded explicitly - never a silent fallback.
-            $rec.note = "producer skipped; actual-reference check inapplicable"
+            $rec.note = "producer and union skipped; actual-reference check inapplicable"
             $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-${{ github.job }}.json"
             exit 0
           }
           $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-${{ github.job }}.json"
-          if ($r -ne "success") { Write-Error "backend-312 reference producer outcome: '$r' - actual packaging reference unavailable"; exit 1 }
+          if ($u -ne "success") { Write-Error "backend-312-union result: '$u' - union-verified reference unavailable (matrix: $m)"; exit 1 }
+          if ($m -ne "success") { Write-Error "backend-312 matrix result: '$m' while union reported success - contradictory occurrence"; exit 1 }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -519,17 +698,17 @@ jobs:
         working-directory: backend
         run: python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-package-py3.12.json --env-key ci-windows-package-py3.12 --inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-${{ github.job }}.json"
       - name: Materialize reference environment identity (required)
-        if: needs.backend-312.result == 'success'
+        if: needs.backend-312-union.result == 'success'
         working-directory: backend
         shell: pwsh
         run: |
-          $b64 = "${{ needs.backend-312.outputs.env_identity_b64 }}"
-          if (-not $b64) { Write-Error "empty backend-312 reference output - stale or missing producer evidence"; exit 1 }
+          $b64 = "${{ needs.backend-312-union.outputs.reference_env_identity_b64 }}"
+          if (-not $b64) { Write-Error "empty backend-312-union reference output - union-verified producer evidence unavailable"; exit 1 }
           [IO.File]::WriteAllBytes("ref-env-identity/reference-env-identity.json", [Convert]::FromBase64String($b64))
       - name: Packaging equivalence verification (actual reference, enforce)
-        if: needs.backend-312.result == 'success'
+        if: needs.backend-312-union.result == 'success'
         working-directory: backend
-        run: python -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --producer-job backend-312 --out "dep-run/packaging-${{ github.job }}.json"
+        run: python -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "${{ github.sha }}" --expect-run "${{ github.run_id }}" --expect-attempt "${{ github.run_attempt }}" --producer-job backend-312 --expect-shard-index 0 --expect-shard-count 3 --out "dep-run/packaging-${{ github.job }}.json"
       - name: Packaging equivalence verification (expected-lock diagnostic, enforce)
         working-directory: backend
         run: python -m governance.dep_lock compare-packaging --reference-lock dep-locks/ci-windows-py3.12.json --pkg-inventory "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --out "dep-run/packaging-lock-${{ github.job }}.json"
@@ -627,7 +806,11 @@ jobs:
   # !cancelled() still honors real cancellation. Required native context
   # @GitHub Actions (15368) under ruleset 26991619 since RGH-1C4.
   governance-accept:
-    needs: [changes, backend-312, backend-314, frontend, tauri-check, package]
+    # REHP-3-A2: depends on both union jobs explicitly — an applicable union
+    # failure, cancellation, timeout, unexpected skip or missing result must
+    # produce aggregate non-success; legitimate classifier inapplicability
+    # (skipped unions on backend-inapplicable occurrences) stays valid.
+    needs: [changes, backend-312, backend-312-union, backend-314, backend-314-union, frontend, tauri-check, package]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -635,6 +818,27 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+      - name: Union results (enforce)
+        shell: bash
+        run: |
+          u312="${{ needs.backend-312-union.result }}"
+          u314="${{ needs.backend-314-union.result }}"
+          echo "backend-312-union: $u312 / backend-314-union: $u314"
+          applicable=true
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ "${{ needs.changes.outputs.backend }}" = "false" ]; then
+            applicable=false
+          fi
+          if $applicable; then
+            if [ "$u312" != "success" ] || [ "$u314" != "success" ]; then
+              echo "applicable union qualification unsuccessful" >&2; exit 1
+            fi
+          else
+            for u in "$u312" "$u314"; do
+              if [ "$u" != "skipped" ] && [ "$u" != "success" ]; then
+                echo "non-applicable union result invalid: $u" >&2; exit 1
+              fi
+            done
+          fi
       - name: Aggregate acceptance (enforce)
         shell: bash
         env:
