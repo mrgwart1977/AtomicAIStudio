@@ -648,6 +648,16 @@ class ModelInstallRequest(BaseModel):
     runtime_flavor: str | None = None
 
 
+class ModelAdoptRequest(BaseModel):
+    """OD221 — offline adoption of an already-on-disk catalog copy.
+    mode "managed" verifies files already under models_root/<key>/;
+    mode "path" verifies + copies ONE user-pointed file (single-file
+    specs only). The path lives only in job.request_json, never in
+    serialized responses."""
+    mode: str = "managed"  # managed | path
+    path: str | None = None
+
+
 class RuntimeOut(BaseModel):
     key: str
     display_name: str

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sys
 
+from app.adapters.adopt_adapter import ModelAdoptAdapter
 from app.adapters.base import ProviderAdapter
 from app.adapters.import_adapter import ModelImportAdapter
 from app.adapters.inference import (
@@ -111,6 +112,9 @@ class AdapterRegistry:
             self.register(SdCppAdapter(session_factory, settings))
             self.register(SdCppVideoAdapter(session_factory, settings))
             self.register(ModelDownloadAdapter(session_factory, settings))
+            # OD221 — offline sibling of model.download: verified on-disk
+            # catalog files are adopted into managed storage, no network.
+            self.register(ModelAdoptAdapter(session_factory, settings))
             self.register(ModelBenchmarkAdapter(session_factory, settings))
             self.register(ModelImportAdapter(session_factory, settings))
             # U-3 — read-only discovery enumeration (user-approved roots

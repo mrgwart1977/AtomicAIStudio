@@ -143,6 +143,8 @@ vi.mock("../api/commands", () => ({
 // U-2b-2b — mutable probe response; default is MALFORMED so the managed
 // option fails closed unless a test opts in with a well-formed payload.
 let capsResponse: unknown = {};
+// OD221 — mutable local-detect probe; default "nothing there".
+let detectResponse: unknown = { all_present: false, files: [] };
 
 function mockApi() {
   apiFetch.mockImplementation((path: string) => {
@@ -153,6 +155,8 @@ function mockApi() {
     if (path.endsWith("/preflight")) return Promise.resolve(PREFLIGHT);
     if (path.endsWith("/validation")) return Promise.resolve(VALIDATION);
     if (path.endsWith("/benchmark")) return Promise.resolve({ job_id: "j1" });
+    if (path.endsWith("/local-detect")) return Promise.resolve(detectResponse);
+    if (path.endsWith("/adopt")) return Promise.resolve({ job_id: "adoptj1", status: "queued" });
     return Promise.resolve({});
   });
 }
@@ -715,5 +719,63 @@ describe("ModelManagerPage — U-2b-2b managed-copy artifacts", () => {
     await waitFor(() => screen.getByText("not present on disk"));
     expect(detailCalls).toBe(2);
     expect(screen.getByText("managed copy missing")).toBeTruthy();
+  });
+});
+
+// OD221 — adopt affordance: uninstalled eligible models offer "Use
+// existing copy…"; the dialog drives verified offline registration via
+// POST /api/models/{key}/adopt. Managed mode is gated on the presence
+// probe; path mode keeps a dialog-local path field.
+describe("ModelManagerPage — OD221 adopt surface", () => {
+  beforeEach(() => {
+    cleanup(); apiFetch.mockReset(); mockApi();
+    mockState.models = MODELS;
+    detectResponse = { all_present: false, files: [] };
+  });
+
+  it("adopt button appears only for installable, not-installed models", async () => {
+    render(<ModelManagerPage />);
+    await waitFor(() => screen.getByText("Can be installed"));
+    // Exactly one: sd15.fp16 (uninstalled+eligible). The installed
+    // sd15.q8 and the planned Wan model never get it.
+    expect(screen.getAllByText("Use existing copy…").length).toBe(1);
+  });
+
+  it("managed adopt posts the job after a positive presence probe", async () => {
+    detectResponse = {
+      model_key: "sd15.fp16", all_present: true,
+      files: [{ name: "w.st", role: "diffusion", present: true,
+                size_bytes: 4e9, expected_bytes: 4e9, size_match: true }],
+    };
+    render(<ModelManagerPage />);
+    await waitFor(() => screen.getByText("local copy detected"));
+    fireEvent.click(screen.getByText("Use existing copy…"));
+    await waitFor(() => screen.getByText(/Use an existing copy —/));
+    await waitFor(() => screen.getByText("Verify & register this copy"));
+    fireEvent.click(screen.getByText("Verify & register this copy"));
+    await waitFor(() =>
+      expect(apiFetch).toHaveBeenCalledWith(
+        "/api/models/sd15.fp16/adopt",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({ mode: "managed" }),
+        })));
+  });
+
+  it("without a detected copy the dialog offers the file-path option", async () => {
+    render(<ModelManagerPage />);
+    await waitFor(() => screen.getByText("Use existing copy…"));
+    fireEvent.click(screen.getByText("Use existing copy…"));
+    await waitFor(() => screen.getByText(/No complete copy found/));
+    const input = screen.getByLabelText("model file path");
+    fireEvent.change(input, { target: { value: "D:\models\w.st" } });
+    fireEvent.click(screen.getByText("Verify & copy this file"));
+    await waitFor(() =>
+      expect(apiFetch).toHaveBeenCalledWith(
+        "/api/models/sd15.fp16/adopt",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({ mode: "path", path: "D:\models\w.st" }),
+        })));
   });
 });
