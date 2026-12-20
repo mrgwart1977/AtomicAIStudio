@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r27",
+ "doc": "03-findings",
+ "schema": "findings/v1",
+ "new_findings": [
+  {
+   "id": "F-2-824",
+   "status": "REGISTERED",
+   "desc": "OD165 r1 added unauthorized time.sleep(0.3) settle before O8 - authority deviation; removed in r2; superseded by bounded WFSO(2000) post-termination observation"
+  },
+  {
+   "id": "F-2-825",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 classified on a single (last) observation; no O3/O5 bracketing; transition semantics mishandled"
+  },
+  {
+   "id": "F-2-826",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 mapped signaled+exit259 to PROCESS_TRANSITION; contract requires signaled establishes termination; 259 is the actual exit code"
+  },
+  {
+   "id": "F-2-827",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 reserved IDENTITY_MISMATCH without implementation (no GetProcessId/handle-pid assessment)"
+  },
+  {
+   "id": "F-2-828",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 evidence used non-exclusive open(w); no fsync; no size bound; no schema/source/occurrence binding"
+  },
+  {
+   "id": "F-2-829",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 had no create-only final record; O7-O9 and cleanup outcome were in-memory only"
+  },
+  {
+   "id": "F-2-830",
+   "status": "CORRECTED-IN-R2",
+   "desc": "r1 propagated evidence failures only as an additive field; no gate prevented successful diagnostic acceptance"
+  }
+ ],
+ "preserved": {
+  "F-2-812": "OPEN",
+  "F-2-823": "OPEN",
+  "M9": "REFUTED",
+  "M10": "ESTABLISHED",
+  "F-2-822": "preserved deviation",
+  "environmental_containment": "withdrawn"
+ },
+ "recorded": "2026-12-17T04:05:21.923236+00:00"
+}

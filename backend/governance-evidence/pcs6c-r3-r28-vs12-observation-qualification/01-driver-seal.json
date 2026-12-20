@@ -1,0 +1,34 @@
+{
+ "stage": "pcs6c-r3-r28",
+ "doc": "01-driver-seal",
+ "schema": "seal/v1",
+ "driver": {
+  "file": "oq_vs12_qualification.py",
+  "path": ".od167-sup/oq_vs12_qualification.py",
+  "sha256": "71d359c7b5dae5486dc521a3e3fcea78324b758afaefadf739b8a9a02c736c00",
+  "bytes": 14840,
+  "admission": "non-entry-point import of staged r2 copy; AST static parse OK; never executed"
+ },
+ "staged_r2_copy": {
+  "file": "harness2_vs12_observe_r2.py",
+  "path": ".od167-sup/harness2_vs12_observe_r2.py",
+  "sha256": "29b616f620cbaf07398a1d3581c09fdadd9afbe42a2cad0ab4f4ec71dbb06107",
+  "bytes": 55590,
+  "relation": "verified byte-identical copy of OD166 seal"
+ },
+ "launcher_config": {
+  "file": "oq_cfg.json",
+  "sha256": "16f50fda7657ab4ba580288dff78642520e092f947a60e95d2d53f248372e756",
+  "cmdline": "python.exe -B driver -> D:\\pcs6-verify\\run\\od167\\qual-env",
+  "deadline_s": 600,
+  "immutable": true,
+  "launcher": "ab473dd7... (unchanged, 10481 B)"
+ },
+ "run_script": {
+  "file": "od167_run.ps1",
+  "sha256": "f0788c077cc0f8689bd0ecc4d3b810eebe3edab05486b16c7902e67f4ed0cef3",
+  "mode": "one sign-in as pcs6verify; pre/post staged+runtime digest dumps + launcher + poller"
+ },
+ "execution": "NOT ADMITTED - zero behavioral executions; F-2-831/F-2-832 stop",
+ "recorded": "2026-12-17T12:23:10.260541+00:00"
+}

@@ -1,0 +1,15 @@
+R50 STAGE-A — CUSTODY + RECONCILIATIONS
+authority 21c84a6c / 7eeaff37; custody R48 e9d06baf 12/12 + R49 87a3d5aa 7/7
+re-verified (189/3045). OD189 registration verified once.
+R49 ledger: 30/30 unique PASS (30 records, one classification each).
+R48 preserved: 4 PASS + VS-20 FAIL(post-check override) + abort + 32 NE;
+fresh VS-18 preserved; no upgrade, no R50 substitution.
+F-2-845 CLOSED-RECONCILED — closure verified: R44 exceedance permanent
+(7 permitted / 8 actual, +1); cumulative accounting applied R47 5/5,
+R48 ~13/80 single-interval; no resets; R48 combined count approximate-only.
+F-2-846 OPEN STATICALLY CORRECTED.
+r6 identity re-verified: be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515 48061B.
+STAGING .od190-stage: harness=be144644 (r6 verbatim); launcher=ab473dd7
+10481B; supervisor=25cb7a97; sequencer=e6f7b4a0; workloads
+71f5a391/8e19fda9/3ef269f8/20b030bc/948a3258/cd77bd25/1aa06743 (10/10).
+cfg-vs20-r50.json: CASES_ONLY="VS-20", deadline 120s, hb 10s — parsed OK.

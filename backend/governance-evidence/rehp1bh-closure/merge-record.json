@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh-closure-merge-record",
+ "schema": "rehp1bh-closure-merge/v1",
+ "created_utc_observed": "2026-12-08T01:20:00Z",
+ "timestamp_provenance": "mergedAt + commit author timestamp GitHub-authoritative; observed labels machine-approximate",
+ "dec": "DEC-REHP-1123..1125 (Stage M)",
+ "m1_ready": {
+  "command": "gh pr ready 235",
+  "exit": 0,
+  "result": "PR OPEN, isDraft=false, base main, head 754ea47e4ce542534d247a448da3d66fc3a7904e unchanged, mergeStateStatus CLEAN",
+  "unexpected_ci": "NONE - newest run list unchanged (47953257702 still newest)",
+  "remote_main_at_ready": "9ca149498185522a21293b1df08e408f896c5565 unchanged"
+ },
+ "m2_merge": {
+  "command": "gh pr merge 235 --merge --match-head-commit 754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "exit": 0,
+  "method": "merge-commit only; no admin/squash/rebase/force/branch-deletion; no retry"
+ },
+ "m3_actual_identity": {
+  "merge_commit": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+  "merged_at_github": "2026-12-08T00:33:12Z",
+  "ordered_parents": ["9ca149498185522a21293b1df08e408f896c5565", "754ea47e4ce542534d247a448da3d66fc3a7904e"],
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6 == candidate tree EXACT",
+  "pr_state": "MERGED",
+  "remote_main": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 (fresh ls-remote post-merge)",
+  "branch_preserved": "impl/u5d0b-rehp-1b-h-closeout @ 754ea47e",
+  "worktrees": "all 9 preserved; no local main synchronization performed"
+ },
+ "result": "ALL M1-M3 CONDITIONS PASS"
+}

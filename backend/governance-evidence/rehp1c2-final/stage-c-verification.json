@@ -1,0 +1,78 @@
+{
+  "artifact": "rehp1c2final-stage-c-verification",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [30, 31, 32, 33, 34],
+  "created_utc_observed": "2026-12-06T02:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "fresh_merged_main_ci": {
+    "run_id": 47592706242,
+    "event": "push",
+    "branch": "main",
+    "attempt": 1,
+    "head_commit": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "status": "completed",
+    "conclusion": "success",
+    "contexts": {
+      "changes": {"job": 145902517174, "status": "executed", "conclusion": "success", "duration": "11s"},
+      "frontend": {"job": 145902579202, "status": "executed", "conclusion": "success", "duration": "22s"},
+      "tauri-check": {"job": 145902579168, "status": "executed", "conclusion": "success", "duration": "3m51s"},
+      "package": {"job": 145902579217, "status": "executed", "conclusion": "success", "duration": "8m49s"},
+      "backend (3.12)": {"job": 145902579192, "status": "executed", "conclusion": "success", "duration": "57m10s"},
+      "backend (3.14)": {"job": 145902579255, "status": "executed", "conclusion": "success", "duration": "43m13s"}
+    },
+    "all_six_executed_and_successful": true,
+    "push_variant_notes": "PR-variant tested-identity step and change-inventory step correctly skipped on push event (dedicated steps, not masked); push-variant tested identity bound pushed commit 309b25c and passed"
+  },
+  "backend_canonical_evidence": {
+    "backend_312": {
+      "artifact": "governance-evidence-backend-312-47592706242-1",
+      "file": "evidence-backend-312.jsonl",
+      "sha256": "33da710b1c74ba135d1a77ba7c5d84aa7fe124d513bc519b57bb55ecfe4bc67e",
+      "bytes": 2904139,
+      "asserted": {"commit": "309b25cb7808c613726931366121c270dc5b7f7c", "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f", "env_key": "ci-windows-py3.12", "run": "47592706242", "attempt": "1"},
+      "collected": 4724, "passed": 4714, "skipped": 10, "failed": 0,
+      "groups": {"TEI": 32, "UEM": 12, "ECG": 33, "publication": 14, "verifier_reporter": 87, "qualification": 193, "enrollment": 227, "protected": 2190, "all_passed": true},
+      "skips_exact": ["test_c15_cli_detect.py::test_symlink_rejected", "test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "test_m3.py::test_release_resolution_real_github", "test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness", "test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "test_m4_2a.py::TestRealSdServer::test_real_graceful_stop", "test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails", "test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"],
+      "skips_all_unprotected": true,
+      "l91_x10_a87": "passed",
+      "structural_failures": 0,
+      "governance_violations": 0
+    },
+    "backend_314": {
+      "artifact": "governance-evidence-backend-314-47592706242-1",
+      "file": "evidence-backend-314.jsonl",
+      "sha256": "66c92e78b27791e85efab6c73c23ecce69d4c2c69acd2e67ed830db7bd4397c7",
+      "bytes": 2904139,
+      "asserted": {"commit": "309b25cb7808c613726931366121c270dc5b7f7c", "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f", "env_key": "ci-windows-py3.14", "run": "47592706242", "attempt": "1"},
+      "collected": 4724, "passed": 4714, "skipped": 10, "failed": 0,
+      "groups": {"TEI": 32, "UEM": 12, "ECG": 33, "publication": 14, "verifier_reporter": 87, "qualification": 193, "enrollment": 227, "protected": 2190, "all_passed": true},
+      "skips_exact": "same ten established unprotected skips as backend_312",
+      "skips_all_unprotected": true,
+      "l91_x10_a87": "passed",
+      "structural_failures": 0,
+      "governance_violations": 0
+    }
+  },
+  "packaging": {
+    "job": 145902579217,
+    "steps": ["Build frozen backend sidecar", "Verify FFmpeg staged (fail closed)", "Smoke frozen backend (fail closed)", "Stage sidecar", "Build installer", "Upload NSIS installer"],
+    "installer": {
+      "artifact": "atomic-dream-engine-nsis",
+      "filename": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+      "bytes": 76729625,
+      "sha256": "8e0e3d6efebdc172b067545a6c54f9b7dd19233406d2c3ba1602168dee28391b",
+      "run": 47592706242,
+      "job": 145902579217
+    },
+    "no_installation_claim": true,
+    "no_release_publication": true
+  },
+  "dependencies_and_timing": {
+    "opentelemetry_api_pin": "1.45.3 preserved (resolved 1.45.3 both legs)",
+    "resolved_set_314": "Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 av-19.0.2 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 fastapi-0.165.2 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.21 iniconfig-2.3.1 opentelemetry-api-1.45.3 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 python-dotenv-1.2.4 pyyaml-6.0.4 ruff-0.17.6 sqlalchemy-2.1.10 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0 watchfiles-1.3.0 websockets-17.4",
+    "observation_vs_pr_legs": "resolved versions identical to PR #228 legs 145878223050/145878223120 - observed equivalence, not complete reproducibility",
+    "durations": {"backend_312": "57m10s", "backend_314": "43m13s", "timeout_75m_headroom": "17m50s / 31m47s"},
+    "cipr_diagnostics": "none"
+  },
+  "stage_c_disposition": "PASS"
+}

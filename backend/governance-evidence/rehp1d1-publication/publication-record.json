@@ -1,0 +1,25 @@
+{
+ "schema": "rehp1d1-publication/v1",
+ "authority": "DEC-REHP1D1-P-OD73",
+ "predecessor": "DEC-REHP1D1-R1-OD72",
+ "created_utc_observed": "2026-12-12T02:50:00Z",
+ "candidate": {"commit": "e60e9ce5631fce7538398d714a452c140e63b37e", "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff", "parent": "9b2f481a8e4411ce036f4e2eba104207d8c132c4", "branch": "impl/rehp1d-environment-identity", "remote_main": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b"},
+ "preflight": {"od72_manifest_sha256": "1a9226bb099befec867684fac951ca30d37c295c1293ecec59f57822c7c5dd0b", "od72_receipt_byte_verification": "PASS", "remote_branch_before_push": "absent", "open_prs_before": [], "cumulative_boundary": "4 files +997/-1 vs e4dc7d6b", "local_tip": "e60e9ce5631fce7538398d714a452c140e63b37e"},
+ "publication": {
+  "push": {"argv": "git push origin impl/rehp1d-environment-identity", "cwd": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1d", "result": "new branch; remote resolves to e60e9ce5631fce7538398d714a452c140e63b37e"},
+  "pr": {"argv": "gh pr create --repo mrgwart1977/AtomicAIStudio --base main --head impl/rehp1d-environment-identity --title \"REHP-1D: environment identity and resolved dependency inventory\" --body-file /tmp/rehp1d-prbody/body.md", "number": 247, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/247", "body_sha256": "feaa823ec9b6da9ba02d72194580ae420df5eef9c96d6549778a2a4b423fb311", "state_after": "OPEN unmerged"}
+ },
+ "provider_occurrence": {"run_id": 48915284345, "run_number": 626, "attempt": 1, "event": "pull_request", "workflow_id": 411668112, "check_suite_id": 132237602869, "synthetic_merge": {"sha": "721148bbed33d30cb9b0cc256fb1e239cf926f51", "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff", "parents": ["e4dc7d6b5c48e73fe82c0b909517fd733aefb35b", "e60e9ce5631fce7538398d714a452c140e63b37e"]}, "conclusion": "success"},
+ "applicability_correction": "OD72/OD73 predeclaration asserted 'frontend legitimate skip'; actual ratified classifier (scripts/ci/classify.py ci-classify/v1) maps ^.github/workflows/ to ALL FOUR groups — classification artifact groups all-true; frontend EXECUTED and passed (26s). Actual occurrence strictly stronger than predeclared plan; reported as executed, not skipped.",
+ "seven_contexts": {"changes": "success", "frontend": "success (executed, not skipped — see applicability_correction)", "backend-312": "success", "backend-314": "success", "tauri-check": "success", "package": "success", "governance-accept": "success (7s)"},
+ "aggregate": {"disposition": "PASS", "failures": [], "independent_groups": "all true", "changes_result": "success"},
+ "backend_outcomes": {"leg_312": {"interpreter": "3.12.10", "pytest": "9.2.0", "collected": 5010, "passed": 5000, "skipped": 10, "failed": 0, "exitstatus": 0, "env_nodes": "42/42 passed"}, "leg_314": {"interpreter": "3.14.10", "pytest": "9.2.0", "collected": 5010, "passed": 5000, "skipped": 10, "failed": 0, "exitstatus": 0, "env_nodes": "42/42 passed"}, "cross_leg_node_set_equal": true, "outcome_diffs": [], "provider_skips_frozen": "identical 10-node set both legs (test_c15 symlink x2, test_c2b2a x2, test_m3, test_m4_2a x5)"},
+ "environment_artifacts": {
+  "backend-312": {"artifact_id": 16593490311, "name": "environment-identity-backend-312-48915284345-1", "member": "env-backend-312-48915284345-1.json", "member_sha256": "3bf0c04ac2afa6883b8e04a81ee81bd868efa4151e7f58c081dd11c4bcabbd1c", "check_independent": "PASS", "inventory_sha256_prefix": "fbc0f98cc6ce", "count": 46, "completeness": "complete"},
+  "backend-314": {"artifact_id": 16592614094, "name": "environment-identity-backend-314-48915284345-1", "member": "env-backend-314-48915284345-1.json", "member_sha256": "778af5fb10ecc4752309276391f1961440c5dd243f38b9315c32d40be9f389a4", "check_independent": "PASS", "inventory_sha256_prefix": "9a692ec45e31", "count": 41, "completeness": "complete"},
+  "package": {"artifact_id": 16591036519, "name": "environment-identity-package-48915284345-1", "member": "env-package-48915284345-1.json", "member_sha256": "6c4230eb0fc0c6e4824d401dc0a310d7f5adda557be74954e749f504c5df6b73", "check_independent": "PASS", "inventory_sha256_prefix": "d8842422f9e8", "count": 46, "completeness": "complete"},
+  "independent_bindings_verified": "commit=721148bb (synthetic merge), tree=a9491c38, run=48915284345, attempt=1, job/env-key per leg via governance.environment check — PASS x3",
+  "comparisons": "312 vs 314: interpreter/env_key differ, platform equal, inventory differs (5 dists); 312 vs package: env_key equal, interpreter differs (pytest field), inventory differs (packaging env); documented_equivalence equal=false everywhere — no forced equality"
+ },
+ "preservation": {"od71_od72_untouched": true, "substantive_checkpoint": "0f73761c", "baseline": 4968, "no_merge_no_promotion_no_closure": true}
+}

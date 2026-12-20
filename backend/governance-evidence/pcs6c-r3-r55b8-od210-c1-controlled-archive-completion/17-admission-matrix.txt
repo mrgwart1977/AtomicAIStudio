@@ -1,0 +1,43 @@
+=== OD210-C1 ADMISSION MATRIX (§108) ===
+
+OD210-C1 requirement → evidence → status
+§1-5 registration/decisions/conditional interpretation → 00 → SAT
+§6-8 R55B8 manifest + chain + repo authority → 01 → SAT
+§9-10 workspace/status preservation → 01,15 → SAT
+§11-15 custody checkpoint +15 + 9 variances + v3 preservation
+  + attribution → 02 → SAT
+§16-19 findings, i7, references, tooling trust → 01,02 → SAT
+§20-24 corrected population, occ 1-3 assessed, occ 4-9
+  supported, retry classification → 03,04 → SAT
+§25-26 C1-C5 binding + i11 CLOSED-RECONCILED-HISTORICAL →
+  04 → SAT (effective locally)
+§27-30 envelope/split corrections + i12 registration +
+  mechanical derivation → 05 → SAT
+§31-37 plaintext authority, confidentiality limits, bounded
+  binary disposition, final admission PASS-bounded → 06 → SAT
+§38-43 inventory 3,926/3,182/744/exact bytes, disjoint
+  populations, gen-1 frozen → 07 → SAT
+§44-48 post-seal: 16 files accounted, acyclic boundary, future
+  procedure → 08 → SAT
+§49-58 envelope approved vs admitted (12,739/6,368/3,600s),
+  773,463 attribution, op-class table, copy-time identity,
+  temp+final mechanism, capacity, duration → 09,10 → SAT
+§59-65 corrected destinations, device identity, containment,
+  create-only, same-volume temp, path effects → 11 → SAT
+§66-70 execution seal contents, driver identity, no-overwrite
+  mechanism, Gate-5 PASS → 12 → SAT
+§71-79 gates 0-8 → 16 → SAT
+§80-85 primary occurrence → 13 → SAT
+§86-90 backup occurrence, primary-sourced, byte identity →
+  14 → SAT
+§91-95 failure containment → no trigger; procedures armed and
+  recorded 12,13,14 → SAT-0
+§96-103 accounting, preservation, zero counters, history
+  separation → 15 → SAT
+§104-110 completion package + manifest + custody → this
+  package + manifest.txt + 02 → SAT
+§111 Outcome A → all conditions met → SAT
+§118-122 R55C/R56/R57/R58/REHP-4 → separate gates, none
+  discharged → NA DECLINED (with authority)
+Rows: 25 | SAT 23 | SAT-0 1 | NA-DECLINED 1 | BLOCKED/FAILED/
+OWNER-REQ 0

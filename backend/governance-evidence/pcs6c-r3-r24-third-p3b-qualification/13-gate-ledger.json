@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r24",
+ "doc": "13-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR24-01": "PASS",
+  "RR24-02": "PASS",
+  "RR24-03": "PASS",
+  "RR24-04": "PASS",
+  "RR24-05": "PASS",
+  "RR24-06": "PASS",
+  "RR24-07": "PASS",
+  "RR24-08": "PASS",
+  "RR24-09": "PASS",
+  "RR24-10": "PASS",
+  "RR24-11": "PASS",
+  "RR24-12": "PASS",
+  "RR24-13": "PASS",
+  "RR24-14": "PASS",
+  "RR24-15": "PASS",
+  "RR24-16": "PASS",
+  "RR24-17": "PASS",
+  "RR24-18": "PASS",
+  "RR24-19": "PASS",
+  "RR24-20": "PASS",
+  "RR24-21": "PASS",
+  "RR24-22": "PASS",
+  "RR24-23": "PASS",
+  "RR24-24": "PASS",
+  "RR24-25": "FAIL",
+  "RR24-26": "PASS",
+  "RR24-27": "PASS",
+  "RR24-28": "PASS",
+  "RR24-29": "PASS",
+  "RR24-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 28,
+  "ASSESSED": 1,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR24-25": "roster incomplete - VS-12 unexpected failure at 11/37, abort enforced",
+  "RR24-26": "PASS - mandatory-stop machinery executed flawlessly (abort latch, 25 NOT-EXECUTED w/reasons, zero post-abort launches)",
+  "RR24-30": "Outcome C"
+ },
+ "recorded": "2026-12-17T02:52:46.817197+00:00"
+}

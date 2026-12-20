@@ -1,0 +1,92 @@
+{
+  "artifact": "b3c-c2-l1-l8-reconciliation",
+  "status": "ALL PASSED — L1 PASS WITH RATIFIED PROCEDURAL DEVIATION; no material blockers",
+  "L1_candidate_amendment": {
+    "disposition": "PASS WITH RATIFIED PROCEDURAL DEVIATION",
+    "original_commit": "631836209f1a7c5076d72c8bb2092068fdfca237",
+    "original_tree": "2b1f219de27364742ed7a5420ed59825718bf8dd",
+    "original_parent": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a",
+    "original_source_blobs": {"module": "b454434b3e9015a6aa809b4c545307db1af12b0c", "c1": "6c164c8b6eaa6ee9f6f65ec23c26990e4dc83bd8", "c2": "3378c24468d030d0a7f2e12e7f2ae11e3ce95366"},
+    "chronology": "freeze(commit) -> preliminary focused run (B/C combined) -> 1 failure (c2 own registry flagged c1's new registry-literal strings) -> amend -> final candidate -> formal matrix",
+    "discovering_execution": "pytest tests/test_qualification_c2.py tests/test_qualification_c1.py -q ; 96 passed + 1 failed (test_qualification_c2.py::TestIsolation::test_exact_consumer_registry hit 'tests/test_qualification_c1.py')",
+    "amendment_command": "git add test_qualification_c2.py && git commit --amend --no-edit",
+    "original_to_final_diff": "exactly +1 line: 'tests/test_qualification_c1.py' admitted to _APP_CONSUMERS frozenset (c2 blob 3378c24 -> eaae726); nothing else",
+    "pushed": "no — ls-remote count for 6318362 = 0; first push carried only 9f60ab8",
+    "ratification_conditions": "no unauthorized source path (c2 is an authorized NEW file), no unrelated change, no push of original, no unauthorized PR/CI, no destroyed evidence, executions accurately classified, final candidate received complete formal A-G, no material defect — ALL MET",
+    "honest_qualification": "the amendment was NOT previously authorized; B8 compliance is recorded as qualified/ratified, not unconditional"
+  },
+  "L2_reciprocal_registry": {
+    "QUAL_CONSUMERS_final": ["app/domain/qualification.py", "tests/test_qualification_c1.py", "app/domain/qualification_applicability.py", "tests/test_qualification_c2.py"],
+    "APP_CONSUMERS_final": ["app/domain/qualification_applicability.py", "tests/test_qualification_c2.py", "tests/test_qualification_c1.py"],
+    "scanner_tokens_qual": ["app.domain.qualification", "app/domain/qualification", "import qualification"],
+    "scanner_tokens_app": ["app.domain.qualification_applicability", "app/domain/qualification_applicability", "import qualification_applicability", "from app.domain.qualification_applicability"],
+    "scope_normalization_matching": "backend/ rglob *.py, rel-path membership skip, substring tokens on full text, hits==[] assertion — unchanged in both",
+    "c1_module_does_not_import_c2": "verified — qualification.py contains no qualification_applicability reference; dependency direction C-II->C-I only",
+    "c1_test_diff": "solely the two-path _QUAL_CONSUMERS extension",
+    "reciprocity_note": "c1's presence in _APP_CONSUMERS is recognition of the registry-literal conflict, NOT a reverse production dependency",
+    "file_level_qualification": "allowlists are file-level: they do not mechanically restrict every individual import within an allowed file — documented limitation",
+    "limitations": "substring-prefix sensitivity in all *_CONSUMERS scanners (documented maintenance limitation); no wildcards/directory exemptions; no dynamic import bypass"
+  },
+  "L3_shared_helper_custody": {
+    "imported_symbols": [
+      {"symbol": "EVALUATOR_VERSION", "type": "str", "mutable": false, "purpose": "controlled C-I version expectation", "exposed_in_results": "compared, not embedded"},
+      {"symbol": "NON_ACTIVATION", "type": "dict", "mutable": true, "ownership": "C-I module-level constant", "handling": "results embed dict(NON_ACTIVATION) owned copies — no shared mutable state escapes to callers; _verify_result_integrity compares by equality, never mutates"},
+      {"symbol": "MAX_INPUT_BYTES/MAX_INT/MAX_REASONS/MAX_RESULT_BYTES", "type": "int", "mutable": false},
+      {"symbol": "Refusal/_refuse", "type": "exception class + raiser", "mutable": false, "note": "shared refusal classification — deterministic"},
+      {"symbol": "_ABSENT", "type": "str sentinel 'unbound'", "mutable": false, "purpose": "required-association derivation matches C-I's absent marker byte-exactly"},
+      {"symbol": "_canon/_digest", "type": "pure function", "mutable": false, "io": "none"},
+      {"symbol": "_norm", "type": "pure function", "mutable": false, "note": "mutates only the caller-owned budget dict"},
+      {"symbol": "_subject_key", "type": "pure function", "mutable": false, "note": "single canonical subject-identity source — eliminates key-divergence risk"},
+      {"symbol": "_result_key (as _c1_result_key)", "type": "pure function", "mutable": false}
+    ],
+    "not_imported": ["_SYNTHETIC_POLICY", "_control_profile", "evaluate_profile", "pure_evaluate", "normalize_inputs", "_crit", "_aggregate", "_CRITERION_KINDS"],
+    "adapter": {"_result_key": "reconstructs (subject_key, inputs_digest, evidence_digest, profile={profile_digest,profile_id}, policy_id, per_criterion, dims={4 fields}, reasons) from the flattened embedded result — exactly the C-I call signature and canonical field set; verified against real C-I vector"},
+    "verification": "no C-I state mutation, no circular import (qualification.py imports nothing of C-II), no I/O, no limit divergence, canonical vectors identical",
+    "residual": "thin-adapter reconstruction is a documented internal dependency; a KeyError inside the adapter is a process-control exception (not a soft Refusal) — unreachable in practice because required-field presence is verified before recomputation, and pinned tests lock the field set"
+  },
+  "L4_historical_result_validation": {
+    "schema": "qual-result/v0; required: contract, evaluator, subject_key, result_key, evaluation_status, evidence_validity, criteria_outcome, current_applicability, per_criterion, reasons, evidence_digest, inputs_digest, profile_digest, policy_id, non_activation",
+    "integrity_levels": ["canonical content consistency (recomputed result_key)", "structural+semantic validity (enums, field presence, version expectation)", "historical provenance — NOT established by digest; requires C-III/G1-R1 issuance", "synthetic association", "current applicability", "actual qualification — never", "production trust — never"],
+    "behavior": "missing required field/unsupported version/invalid dims/nonactivation mismatch/malformed subject_key/recomputed-identity mismatch -> deterministic RESULT_INVALID refusal; refused or incomplete historical results fail integrity (refused results lack required fields); self-consistent fabricated results pass consistency (documented as NOT authenticated provenance); caller profile/policy substitution is checked against embedded result identities, not caller assertions",
+    "no_mutation": "result object is read-only in assessment; subject_key comparison + recompute use copied fields only"
+  },
+  "L5_applicability_semantics": {
+    "decision_table": [
+      {"conditions": "enrollment=superseded", "verdict": "superseded", "precedence": 1},
+      {"conditions": "any dimension=block (subject/enrollment-terminal/integrity-mismatch/hw-mismatch/cfg-mismatch/policy-mismatch/profile-mismatch)", "verdict": "not_applicable", "precedence": 2},
+      {"conditions": "historical criteria_outcome != satisfied (after no block)", "verdict": "not_applicable + CRITERIA_NOT_SATISFIED finding", "precedence": 3},
+      {"conditions": "any dimension=uncertain (missing/stale/incoherent/unknown/busy/malformed observations)", "verdict": "uncertain", "precedence": 4},
+      {"conditions": "all ok", "verdict": "applicable", "precedence": 5}
+    ],
+    "orthogonal_dimensions": "evaluation_status / evidence_validity / criteria_outcome / observation association / applicability / structural-refusal — kept distinct",
+    "unsuccessful_historical": "associated-but-unsatisfied historical result -> not_applicable (CRITERIA_NOT_SATISFIED finding), preserving historical meaning without implying current applicability",
+    "simultaneous": "all substantive findings retained in sorted findings; superseded enrollment dominates even uncertain integrity; definitive blocks never hidden by incomplete observations; refused is structural (not a verdict)",
+    "supersession": "only explicit 'superseded' observation status yields superseded — generation mismatch alone is SUBJECT_MISMATCH (block)",
+    "not_observed": "remains the C-I deferred marker on the historical result; C-II verdict vocabulary is applicable/not_applicable/uncertain/superseded"
+  },
+  "L6_controlled_requirement_derivation": {
+    "model": "requirement necessity is derived FROM THE SUBJECT/RESULT binding, not caller assertions: hw/config required iff subject carries a bound (non-_ABSENT) hwid_context/lcfg_context; the historical result's embedded profile_digest/policy_id pin controlled identity",
+    "independent_basis": "enrollment+integrity+freshness always mandatory observations (missing -> uncertain, never applicable); policy/profile association checked against result-embedded digests — caller-provided status alone cannot bypass (profile mismatch vs embedded digest -> PROFILE_MISMATCH block)",
+    "bypass_blocked": "caller not_required on a required association is downgraded to missing -> uncertain (test_hw_not_required_bypass_blocked); weakened/unknown policy contexts -> deterministic POLICY_MISMATCH/UNCERTAIN",
+    "not_imported": "_SYNTHETIC_POLICY/_control_profile/evaluate_profile never imported — requirement set is a controlled static mapping inside C-II's decision table; no production policy authority; G1-R1 open"
+  },
+  "L7_inventory_and_interop": {
+    "final_inventory_N": 54,
+    "node_identities": ["test_absent_vs_missing_distinct","test_applicable_not_qualification","test_busy_ledger_uncertain","test_cfg_mismatch_not_applicable","test_coherent_context_accepted","test_contradictory_chronology_uncertain","test_cyclic_refused","test_deterministic","test_different_observations_different_key","test_exact_association_applicable","test_failed_historical_not_applicable","test_findings_stable_order","test_future_timestamp_uncertain","test_hw_match_applicable","test_hw_mismatch_not_applicable","test_hw_missing_when_required_uncertain","test_hw_not_required_bypass_blocked","test_integrity_mismatch_not_applicable","test_invalidated_enrollment_not_applicable","test_malformed_enrollment_uncertain","test_malformed_result_refused","test_missing_chronology_uncertain","test_missing_enrollment_obs_uncertain","test_missing_integrity_obs_uncertain","test_mixed_context_incoherent","test_multi_device_distinct_subject","test_non_activation_on_refused","test_non_dict_input_refused","test_policy_mismatch_not_applicable","test_policy_unknown_uncertain","test_profile_mismatch_not_applicable","test_revoked_enrollment_not_applicable","test_same_verdict_different_inputs_distinct_key","test_simultaneous_block_and_uncertain","test_snapshot_count_bound","test_stale_freshness_uncertain","test_stale_integrity_uncertain","test_superseded_beats_uncertain","test_superseded_enrollment_superseded","test_tampered_result_field_invalidates_identity","test_tampered_result_refused","test_unknown_enrollment_status_refused","test_unrelated_enrollment_uncertain","test_unrelated_integrity_uncertain","test_wrong_enrollment_instance","test_wrong_generation_not_applicable","test_wrong_profile_in_subject","test_wrong_rref","TestInterop::test_result_key_vector","TestInterop::test_subject_key_hw_vector","TestInterop::test_subject_key_vector","TestIsolation::test_decoys_detected","TestIsolation::test_exact_consumer_registry","TestIsolation::test_no_forbidden_domain_imports"],
+    "preliminary_43_vs_final_54": "the '43' figure was an assumed/estimated count carried in early reporting; actual collection is 54 — the authorization required verifying actual identities; exact preliminary identity list unavailable in retained evidence (not reconstructed)",
+    "mapping": "A1 subject assoc: wrong_*+multi_device; A2 integrity: tampered_*/malformed_result; A3 enrollment: revoked/invalidated/superseded/absent_vs_missing/busy/unrelated/malformed/missing_obs/unknown_status; A4 integrity obs: mismatch/stale/unrelated/missing; A5 hw+cfg: hw_*/cfg_*/multi_device; A6 policy/profile: policy_*/profile_mismatch; A7 freshness: stale/future/contradictory/missing_chronology; A8 semantics: superseded_beats/simultaneous/failed_historical/findings_order/coherent+mixed context; A9 coherence: context_id tests; A10 custody: cyclic/non_dict/snapshot_count (+C-I shared _norm bounds); A11 findings: stable order, dimension codes; A12: applicable_not_qualification/non_activation_on_refused; B1-B3/B5: TestIsolation; B4: TestInterop vectors; canonical interop: 3 pinned vectors",
+    "interop_caveat": "pinned vectors were generated once from the REAL C-I implementation and embedded as constants — they are independently fixed expected values, not same-implementation outputs; HOWEVER result-fixture construction otherwise uses the shared implementation under test — common-mode limitation documented, no claim of independent end-to-end provenance",
+    "numerical_enforcement_table": "MAX_SNAPSHOT_GROUPS=8 (obs-groups, _snap_norm, BOUND_EVIDENCE_ITEMS, test_snapshot_count_bound); MAX_META_DEPTH=8/MAX_META_NODES=512/MAX_STRING_CHARS=4096/MAX_STRING_BYTES=16384/MAX_INT=2^53-1/WORK_BUDGET=4194304 (shared _norm, inherited C-I coverage + cyclic/non_dict tests); MAX_INPUT_BYTES=262144 (post-canon size, _snap_norm); MAX_REASONS=512 (findings, _refuse BOUND_REASONS); MAX_RESULT_BYTES=65536 (output canon size); cyclic detection (active-set, test_cyclic_refused)"
+  },
+  "L8_evidence_custody": {
+    "local_canonical": {"file": "evidence-c2-9f60ab8.jsonl", "sha256": "bfbe5cdbeb243156666cc589cd20b810e1d0d2705f9c81f9e0cd9584fd0d3429", "size": 2784036, "asserted": "commit 9f60ab8, tree 1d11ff29, env local-windows-py3.14, exitstatus 0"},
+    "local_console": {"file": "console-c2-9f60ab8.txt", "sha256": "066c07aac4cfdb9462ab0bb09cf05bbee5cda41843e6d1f4d9de421b65da294d", "size": 9276},
+    "pr312": {"file": "ci-artifacts-pr218-9f60ab8/backend-312/evidence-backend-312.jsonl", "sha256": "8a11a2ee1841d8fecd75f0eca7da8ed2cc08fdce548620975719d1b385cd5b81", "size": 2782914, "artifact_id": 15812630670},
+    "pr314": {"file": "ci-artifacts-pr218-9f60ab8/backend-314/evidence-backend-314.jsonl", "sha256": "e9a2ad815e142d48f166f4892dd4cda6ceb5a956e3b70ed4ade122d8f18ea93c", "size": 2782914, "artifact_id": 15812730941},
+    "custody": {"file": "ci-artifacts-pr218-9f60ab8/custody.json", "sha256": "513f8121e41fa40f31ff600043472a3efc95adc51aef41e1d4cab26e98d79da1", "size": 2956},
+    "line_endings": "git blobs are LF-normalized; working-tree sha256 values recorded on CRLF content — both recorded where separately established",
+    "execution_classification": "formal matrix: focused B/C (97 pass), D (85), E verifies, F local canonical, G PR CI — each once on the final candidate; pre-freeze runs classified preliminary/diagnostic"
+  },
+  "material_blocker_determination": "NONE — all acceptance-gate conditions satisfied",
+  "ratified_limitations_carried": ["candidate-amendment procedural deviation (L1)", "substring-prefix scanner sensitivity", "file-level allowlist granularity", "fixture/provenance caveat", "KeyError-surface adapter brittleness", "prior C-I parent-variance + push-reporting correction from K1-K2"]
+}

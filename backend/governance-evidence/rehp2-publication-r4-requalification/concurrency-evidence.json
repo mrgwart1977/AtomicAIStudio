@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "concurrency_analysis": "no literal multi-process racing test exists; os.link is OS-atomic \u2014 every concurrent interleaving serializes to one of the tested post-states (loser observes existing dst -> EEXIST refusal == S129; loser observes staged .part -> O_EXCL refusal == S131); sequential post-state coverage is outcome-complete for this primitive",
+ "evidence": {
+  "existing-destination-collision": "R2-S129 (no-overwrite refusal, bytes preserved)",
+  "interrupted-acquisition": "R2-S109 .part enumeration",
+  "post-publication-cleanup-failure": "R2-S130 injected unlink failure -> explicit incomplete-operation DepLockError",
+  "publication-failure": "R2-S130/S88 digest-mismatch no-publish",
+  "retained-source-preservation": "R2-S128 (stage_wheelhouse sources unconsumed)",
+  "successful-publication-cleanup": "R2-S126/S127 (zero .part residue, both acquire paths)",
+  "unexpected-residue": "R2-S131 flagged by verify-wheelhouse"
+ },
+ "finding": "F-2-175",
+ "kind": "concurrency/v1",
+ "limitation": "literal concurrent-execution evidence absent \u2014 flagged honestly"
+}

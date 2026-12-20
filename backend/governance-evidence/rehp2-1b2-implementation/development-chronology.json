@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp2-1b2-dev-chronology",
+ "schema": "rehp2-1b2-devlog/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "events": [
+  "1. gates IM-R2-01..30 evaluated; live main 1e300e38 verified",
+  "2. interpreters inventoried: Astral CPython 3.12.16 + C:\\Python314; ensurepip bundles pip 26.2.x (not 26.3)",
+  "3. pip-26.3 wheel recovered from local pip http cache (1,950,951B f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13) - locally retained artifact, no external acquisition",
+  "4. dep_lock.py corrections implemented (S34, integrity states incl. observed, unique identities, observation_allowance, ambient channel, artifact discrimination, resolver exclusion, wheelhouse/resolver/d4/cli)",
+  "5. existing 30 dep-lock tests updated for tightened contract; 20 supplementary tests S71..S90 added (incl. synthetic acquire_wheelhouse opener seams + negative controls)",
+  "6. three locks generated from sealed OD85 lock-inputs + setuptools role expansion; declared-ambient recomputed (pkg_only 6->5, shared 33->34)",
+  "7. ci.yml: 4 modified legs worth of enforced dep-lock steps; test_governance_verifier structural assertions updated",
+  "8. disposable envs created --without-pip; pip 26.3 bootstrapped from retained wheel via zip-import; identity verified",
+  "9. wheelhouses staged from OD85 retained artifacts; offline --require-hashes installs; editable --no-build-isolation installs; inventories emitted; drift/d4/packaging evaluated (development pass)",
+  "10. lint fixes; all 50 dep-lock + 72 verifier tests pass; successor commit c27ca005 created; environments frozen",
+  "11. canonical V1..V8 executed per sealed verification-plan.json"
+ ]
+}

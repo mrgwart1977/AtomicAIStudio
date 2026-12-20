@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1bh3-ii-0-r1-f94-corrective-association",
+ "schema": "rehp1bh3ii0r1-f94-corrective/v1",
+ "created_utc_observed": "2026-12-07T08:08:00Z",
+ "subject": {"family": "assessment-record", "id": "rehp1bh3-ii-0/stage-a-assessment.json:A29", "note": "statement 'engage_stop/revoke ... publish lock-free' propagated from rehp1bh3-0-r1 R1 finding"},
+ "correction": {
+  "claimed": "stop/revocation publish lock-free (via _publish_record directly, no lock acquisition)",
+  "actual_accepted": "engage_stop (lineage.py:372-404) and revoke (lineage.py:407-431) each acquire _RootLock on lineage root.lock around _publish_record; ECG-R33-amend docstrings at :385-389 and :418-419 state commitment serializes with covered process creation through the root coordination domain; launch_fence (budget_ledger.py:871-962) holds root.lock across _shared_prechecks + consume + create() + launch-record publication; reserve (budget_ledger.py:749-868) holds root.lock through prechecks + ns commit incl. consume_recovery + occurrence publication",
+  "generation_analysis": "the H3-0-R1 R1 finding (lineage.py:207-405 lock-free) describes a PRE-H12-H1 source generation; H12-H1 introduced _RootLock (lineage.py:104-213) and wrapped engage_stop/revoke under ECG-R33-amend; H3-I preserved it verbatim; the H3-II-0 assessment cited the stale generation claim without re-verifying the accepted commit",
+  "unaffected": "grant_continuation (434), grant_recovery (460), consume_recovery (501), reconcile_execution (562), recovery_consumed/consumptions (525/537) genuinely publish lock-free (prospective records/markers; consumption itself is invoked under reserve()'s held root+ns locks at budget_ledger.py:841)",
+  "disposition": "B - incorrect source-generation association; accepted implementation remains correct; original H3-II-0 report preserved unmodified (create-only evidence); this corrective record is the association",
+  "impact_on_stage_a": "A29 lock-design conclusion remains valid in intent (no lock across external ops; root->ns ordering; qualified deadlock-freedom) but must be read with corrected stop/revocation semantics: stops serialize under root.lock today; CI publication sections must not hold ns or root locks across submission/wait"
+ }
+}

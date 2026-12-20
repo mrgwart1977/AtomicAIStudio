@@ -1,0 +1,16 @@
+{
+  "artifact": "rehp0-preservation-and-custody",
+  "schema": "rehp0-preserve/v1",
+  "created_utc": "2026-12-05T15:10:00Z",
+  "historical_preservation": {
+    "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+    "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+    "recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sorted hash column; pathbound=binary-format hash-*path lines path-sorted; trailing newline",
+    "recomputed": "MATCH at 2026-12-05T14:17Z",
+    "preserved": ["all 14 historical artifacts", "g3f245 evidence+custody twin", "all historical branches+worktrees", "all failed+successful candidate evidence", "B4+RR-06 closure", "RR-07 closure", "consolidated b3-C closure", "original PR #220 + failed CI 47395381228", "PR #223 acceptance", "PR #224 closeout", "RR-05 held"],
+    "no_destructive_cleanup": true
+  },
+  "contract_preservation": {"ten_units": "hw:v2, hwid:v1+hwid:nv(one unit), fpv1, dep:v1, pipe:v1, pipectx:v1, pipeplan:v1, piperesult:v1, plan:v2, planresult:v1 — all verified on main", "eight_families": "rref/racq/rgen/renroll:v0, rtq/lcfg:v1, hwid:nv/v1, execbind:v1", "cached": "identity_cached+evidence_cached", "migration_head": "0030_u4"},
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed", "no_qualification": true, "no_trusted_enrollment": true, "no_activation": true},
+  "boundary_honored": {"tracked_edits": 0, "commits": 0, "branches": 0, "prs": 0, "merges": 0, "pytest": 0, "enumerations": 0, "diagnostics": 0, "benchmarks": 0, "dep_installs": 0, "venvs": 0, "dep_resolution": 0, "lockfiles": 0, "ci_execs": 0, "workflow_changes": 0, "timeout_changes": 0, "pkg_builds": 0, "credential_changes": 0, "permission_changes": 0, "ruleset_changes": 0, "evidence_deletions": 0, "artifact_modifications": 0, "inventory_evolution": 0, "promotion": 0, "reopening": 0, "provider_calls": 0, "qualification": 0, "activation": 0}
+}

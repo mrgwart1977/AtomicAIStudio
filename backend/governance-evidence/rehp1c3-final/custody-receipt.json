@@ -1,0 +1,13 @@
+{
+  "schema": "rehp1c3-final/custody-receipt-v1",
+  "recorded_at": "2026-12-06T16:06:00Z",
+  "custody_dir": "backend/governance-evidence/rehp1c3-final/",
+  "manifest": {
+    "file": "custody-manifest.json",
+    "sha256": "cf7b8c00ec839ca5f8612dd93ecb8beefbe372de1cb02e016bba865837aff962",
+    "bytes": 3416,
+    "entries": 10
+  },
+  "statement": "All final-acceptance records (Gate 0A checkpoint, Stage A J1-J20 reconciliation + disposition, Stage B/C merge and merged-main verification, promotion, technical completion, readiness) plus the merged-main job logs, both canonical backend evidence files and the byte-verified installer are preserved create-only above. Manifest binds exact sha256 identities and byte sizes; self-digest excluded.",
+  "program_state": "REHP-1C-III technically complete within synthetic pure-evaluation scope. Checkpoint promoted to merged-main d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7. All holds preserved; awaiting separate owner authorization for subsequent work."
+}

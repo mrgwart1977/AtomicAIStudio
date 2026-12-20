@@ -1,0 +1,245 @@
+{
+ "schema": "qo-r38/v1",
+ "t": 1797598315.0636134,
+ "harness": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od176-prep\\harness2_owned_observation_r3.py",
+  "sha256": "9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a"
+ },
+ "driver": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od177-prep\\qo_owned_observation_qualification.py",
+  "sha256": "cd5425e3cb580682fb0b203cf14e36681162db553aaf768061cdc96a7d5f6f0a"
+ },
+ "runtime": {
+  "exe": "D:\\pcs6-verify\\runtime\\python312\\pythonw.exe",
+  "version": "3.12.16",
+  "exe_sha256": "da3619599a88ea75e15ae743bb8a544f432035a717b46dd3533605eca65bdee1"
+ },
+ "account": "gwart",
+ "creations": [
+  {
+   "kind": "driver-host",
+   "ok": true,
+   "pid": 50828,
+   "note": "pythonw.exe driver process",
+   "t_mono": 0.0
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 15908,
+   "note": "QO-01/QO-03/QO-10",
+   "t_mono": 0.016
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 14004,
+   "note": "QO-02",
+   "t_mono": 0.344
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 45556,
+   "note": "QO-08",
+   "t_mono": 0.36
+  }
+ ],
+ "controls": {
+  "QO-01": {
+   "state": "PASS",
+   "expect": "(True,'running')",
+   "observed": [
+    true,
+    "running"
+   ],
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-02": {
+   "state": "PASS",
+   "expect": "(False,'terminated')",
+   "observed": [
+    false,
+    "terminated"
+   ],
+   "origin": "REAL",
+   "detail": [
+    "pre-observation wait result recorded; exit poll=3"
+   ]
+  },
+  "QO-03": {
+   "state": "PASS",
+   "expect": "WFSO=WAIT_TIMEOUT(0x102) and poll()=None after observation",
+   "observed": {
+    "post_obs_wfso": 258,
+    "poll": null
+   },
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-04": {
+   "state": "PASS",
+   "expect": "(False,'identity-mismatch')",
+   "observed": [
+    false,
+    "identity-mismatch"
+   ],
+   "origin": "INJECTED",
+   "detail": [
+    "injected GetProcessId->pid+1; actual helper decision invoked"
+   ]
+  },
+  "QO-05": {
+   "state": "PASS",
+   "expect": "0-return rejects; applicable GLE captured; unavailable->gle-0",
+   "observed": {
+    "gle6": [
+     false,
+     "observation-failed-getprocessid-gle-6"
+    ],
+    "gle0": [
+     false,
+     "observation-failed-getprocessid-gle-0"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-06": {
+   "state": "PASS",
+   "expect": "-1 and 0xFFFFFFFF -> waitfailed-gle-*; 0x102->running; 0->terminated",
+   "observed": {
+    "signed_-1_gle6": [
+     false,
+     "observation-failed-waitfailed-gle-6"
+    ],
+    "unsigned_ffffffff_gle0": [
+     false,
+     "observation-failed-waitfailed-gle-0"
+    ],
+    "timeout": [
+     true,
+     "running"
+    ],
+    "object_0": [
+     false,
+     "terminated"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": [
+    "injected values are NOT native observations \u2014 conversion contract covered, native representation recorded separately"
+   ]
+  },
+  "QO-07": {
+   "state": "PASS",
+   "expect": "unexpected raw -> waitresult-<raw>, never WAIT_FAILED",
+   "observed": {
+    "r_0x1234": [
+     false,
+     "observation-failed-waitresult-4660"
+    ],
+    "r_2": [
+     false,
+     "observation-failed-waitresult-2"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-08": {
+   "state": "PASS",
+   "expect": "(False,'terminated')",
+   "observed": [
+    false,
+    "terminated"
+   ],
+   "origin": "REAL",
+   "detail": [
+    "exit code 259 must not read as running; signaled handle is authoritative termination evidence"
+   ]
+  },
+  "QO-09": {
+   "state": "PASS",
+   "expect": "invalid/contradictory evidence -> OBSERVATION_FAILED, fail-closed",
+   "observed": {
+    "bad_handle": [
+     false,
+     "observation-failed-ValueError"
+    ],
+    "wait_raises": [
+     false,
+     "observation-failed-RuntimeError"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-10": {
+   "state": "PASS",
+   "expect": "bounded cleanup completes; zero owned processes remain",
+   "observed": {
+    "wait": 0,
+    "leftovers": []
+   },
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-11": {
+   "state": "FAIL",
+   "expect": "real check(): STOP+RUNNING->PASS; non-STOP->FAIL+abort",
+   "observed": {
+    "pos": {
+     "result": "FAIL",
+     "state": [
+      {
+       "case": "VS-35",
+       "from": "QUEUED",
+       "to": "NOT-EXECUTED",
+       "reason": "roster aborted after unexpected failure in VS-12",
+       "t_mono": 0.438
+      },
+      {
+       "case": "VS-36",
+       "from": "QUEUED",
+       "to": "NOT-EXECUTED",
+       "reason": "roster aborted after unexpected failure in VS-12",
+       "t_mono": 0.438
+      }
+     ]
+    },
+    "neg": {
+     "result": "FAIL",
+     "abort": true,
+     "origin": "VS-12"
+    }
+   },
+   "origin": "INTEGRATION",
+   "detail": [
+    "result expression is contract-replicated (verified statically in QO-12); check()/L/begin_case are actual"
+   ]
+  },
+  "QO-12": {
+   "state": "NOT-EXECUTED",
+   "expect": null,
+   "observed": null,
+   "origin": null,
+   "detail": [
+    "unperformed \u2014 abort latch or ordering"
+   ]
+  }
+ },
+ "abort": {
+  "reason": "QO-11 unexpected failure: {'pos': {'result': 'FAIL', 'state': [{'case': 'VS-35', 'from': 'QUEUED', 'to': 'NOT-EXECUTED', 'reason': 'roster aborted after unexpected failure in VS-12', 't_mono': 0.438}, {'case': 'VS-36', 'from': 'QUEUED', 'to': 'NOT-EXECUTED', 'reason': 'roster aborted after unexpected failure in VS-12', 't_mono': 0.438}]}, 'neg': {'result': 'FAIL', 'abort': True, 'origin': 'VS-12'}} != 'real check(): STOP+RUNNING->PASS; non-STOP->FAIL+abort'",
+  "t_mono": 0.438
+ },
+ "summary": {
+  "executed": 11,
+  "passed": 10,
+  "failed": 1,
+  "creations_total": 4,
+  "creations_ok": 4,
+  "aborted": true
+ }
+}

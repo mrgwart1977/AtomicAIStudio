@@ -1,0 +1,17 @@
+=== OD211 / R55C REGISTRATION ===
+Registered once. Bound to sealed OD210-C1 completion package
+(manifest f8c337526162f0dce329400934c6abd60918d9f20a4c320b23b2e44662a680e0)
+and controlling OD210/R55B8 authority. All OD201–OD210-C1
+safeguards preserved; no retrospective authorization inferred.
+
+Owner selections (§3): conditional Outcome-A acceptance TRUE;
+focused accounting reconciliation TRUE; method = FULL UNSAMPLED
+STREAMING; primary acceptance 1 occurrence CONDITIONAL; backup
+1 occurrence SEPARATELY CONDITIONAL; physical materialization
+NOT AUTHORIZED; supplemental inventory + envelope prep
+AUTHORIZED; proposed destinations READ-ONLY prep AUTHORIZED;
+supplemental creation/transfer NOT AUTHORIZED; canonical 0,
+crypto 0, behavioral 0, publication/integration/promotion 0.
+
+OD210-C1 execution authority CONSUMED — no headroom reuse.
+This package = authorized governance-evidence writes.

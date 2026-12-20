@@ -1,0 +1,37 @@
+=== PREDECESSOR + REPOSITORY + DEVICE VERIFICATION (GATE 0,
+§6-§12) ===
+
+OD211-C1 PREP PACKAGE (this stage re-verified):
+manifest sha256
+2c3e9e79c64372097fff622e1b8b6f6215a7923b9e9e1b0bc399080620ecb238
+— 18/18 members OK, 19 physical, 0 unexpected files.
+R55C: manifest ef58e7e30caee98f64c59138c5b57ce2c72566d11fd658f6acbd9aae8d046616
+— 22/22 re-verified this stage, 23 physical.
+OD210-C1: f8c337526162f0dce329400934c6abd60918d9f20a4c320b23b2e44662a680e0
+— 19/19 re-verified, 20 physical (post-i13 population
+confirmed exact).
+R55B8: 1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808
+— 15/15 re-verified, 16 physical.
+Earlier: R55B7 470bef79…/16 | R55B6 165a7232…/13 |
+R55B5 b7906567…/15 | R55B4 0ec01fc6…/16 — preserved.
+
+REPOSITORY: origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564
+(re-fetched this stage, NO DRIFT); tree fd4280cb; PR #253;
+CI artifact authority 49464062375/1. Substantive: 7eeaff37 /
+d6e9db73 / PR #252 / 49453834993/1; baseline 5,285; 394 /
+2,190+12; policy d3b7d962; 2026-12-15T04:11:37Z.
+WORKSPACE: HEAD b6c84b28bbce53150eaa381ad47bf2139411a7ee;
+4 modified + established untracked set — preserved.
+
+DEVICE/CONTAINMENT (re-verified):
+D: vol serial 5E903D13, Volume{39433d21-c59e-415d-9f04-
+d6c07f3ec9ab}, Disk 0 WD10EZEX-75WN4A1, ~91.1 GB free.
+E: vol serial B656AADA, Volume{cc860181-…-100000000000},
+Disk 2 TOSHIBA External USB 3.0, ~836.6 GB free.
+C: Disk 1 NVMe — NOT a destination. Distinct physical
+devices confirmed by disk-number + bus-type + serial, not
+letters alone.
+Parents D:\AtomicAIStudio\EvidenceArchive and
+E:\AtomicAIStudio\EvidenceBackup exist, Attributes=Directory,
+no reparse/link; each contains ONLY its base generation.
+Both approved roots ABSENT → create-only admission clean.

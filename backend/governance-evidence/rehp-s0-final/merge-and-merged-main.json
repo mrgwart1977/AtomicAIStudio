@@ -1,0 +1,26 @@
+{
+  "artifact": "rehp-s0-final-merge-merged-main",
+  "schema": "rehps0f-d456/v1",
+  "created_utc_observed": "2026-12-05T14:56:00Z",
+  "deliverables": [4, 5],
+  "merge_execution": {
+    "command": "gh pr merge 225 --merge --match-head-commit 6e9da61c1c66dbfca158f8238ca85745f57fb8d3",
+    "actual_exit_status": 0,
+    "output": "(gh merge — no output; verified via post-merge state)",
+    "no_pipeline_masking": true, "no_admin_bypass": true, "no_branch_deletion": true, "no_retry": true,
+    "executed_observed": "2026-12-05T14:52:43Z (mergedAt)"
+  },
+  "merged_main": {
+    "pr225": {"state": "MERGED", "mergedAt": "2026-12-05T14:52:43Z", "merge_commit": "c66274ad88661d9a0b448e79fbf9ac30d24ac997"},
+    "merge_commit": "c66274ad88661d9a0b448e79fbf9ac30d24ac997",
+    "ordered_parents": ["73aac41d5933d8cec96979aba284a55be461d6f1", "6e9da61c1c66dbfca158f8238ca85745f57fb8d3"],
+    "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2",
+    "tree_equals_candidate": true,
+    "delta_vs_prior_main": "exactly AGENTS.md, CHANGELOG.md, ROADMAP.md (+38/-21)",
+    "candidate_blobs_preserved": true,
+    "branch_retained": "docs/u5d0b-rehp-s0-sync",
+    "pr220_remains_closed_not_merged": true,
+    "no_unrelated_changes": true
+  },
+  "not_promoted_yet": "checkpoint promotion awaits fresh merged-main verification (Stage C)"
+}

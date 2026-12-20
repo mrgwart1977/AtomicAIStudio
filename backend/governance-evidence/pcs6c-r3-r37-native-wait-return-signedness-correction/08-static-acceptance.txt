@@ -1,0 +1,45 @@
+OD176 / PCS-6C-R3-R37 — STATIC ACCEPTANCE RECORD (RR37-27)
+=========================================================
+Method: non-executing line-level review + triple diff verification.
+Zero compilation, py_compile, imports, execution, staging.
+
+SUCCESSOR: .od174-lineage — .od176-prep/harness2_owned_observation_r3.py
+  sha256 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a
+  size 47,750 B (r2 47,744 B; delta +6 B — the expression only)
+
+IMMEDIATE DIFF r2->r3 (entry 06): EXACTLY ONE line :495
+  `if r == 0xFFFFFFFF:` -> `if r in (-1, 0xFFFFFFFF):`
+CUMULATIVE r1->r3: helper body regions only (docstring + identity split +
+  set_last_error/GLE + dual-sentinel waitfailed + waitresult fallback).
+CUMULATIVE cf725a71->r3: helper def + VS-12 call site (:592-594) — all
+  other lines byte-identical.
+
+VERIFICATION:
+  F-2-840 corrected: signed -1 (actual c_int marshalling) AND unsigned
+    0xFFFFFFFF both recognized as WAIT_FAILED -> waitfailed-gle-<gle>. PASS
+  Unexpected-result preservation: any other r -> waitresult-<r> unchanged;
+    no unrelated normalization. PASS
+  F-2-838 correction preserved (:483-486). PASS
+  Native error capture preserved: set_last_error(0) at :482/:488;
+    get_last_error() immediate at :485/:490; gle feeds both failure tags.
+    PASS
+  State contract preserved: RUNNING(TIMEOUT+identity)/TERMINATED(OBJECT_0+
+    identity)/OBSERVATION_FAILED(getprocessid-gle|waitfailed-gle|
+    waitresult|ExcType)/IDENTITY_MISMATCH(nonzero foreign)/INDETERMINATE
+    (reserved). Only RUNNING->True. PASS
+  Non-interference: GetProcessId+WFSO(h,0) only; borrowed handle unclosed;
+    no signaling/termination/mutation/fresh-query/sleeps/retries. PASS
+  Original acceptance (STOP_OK+RUNNING), propagation (check() +
+    unrelated_observation tag), cleanup (sp.terminate()), timing preserved.
+    PASS
+  Boundary: no binding/argtypes/restype/imports/call-site/case changes;
+    :162 TerminateProcess is pre-existing supervisor-path byte-identical
+    code outside the helper. PASS
+
+SEALED: 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a /
+47,750 B — STATICALLY ACCEPTED. No behavioral acceptance claimed.
+
+REPORTING-CONTROL INVARIANTS (§8): authoritative structured ledger
+(entry 07) — 30 records / 30 unique ids / 1 classification each /
+mechanically counted PASS=29 + ASSESSED=1 = 30 — table and summary derived
+from the same ledger; verified before publication.

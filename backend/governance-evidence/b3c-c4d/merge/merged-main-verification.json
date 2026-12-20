@@ -1,0 +1,32 @@
+{
+  "artifact": "c4d-merge-merged-main-verification",
+  "schema": "b3c-c4d-mmv/v1",
+  "created_utc": "2026-12-05T07:16:00Z",
+  "merge_invocation": {"command": "gh pr merge 224 --merge --match-head-commit 3c2895968095d00d4412bba37ebd8f317921af81", "exit_status": 0, "output": "(silent success, no stdout)", "invoked_utc": "~2026-12-05T06:14:35Z"},
+  "merged_main_identity": {"commit": "73aac41d5933d8cec96979aba284a55be461d6f1", "ordered_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"], "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "tree_eq_expected": true, "delta": "exactly 4 doc paths +396/-10 (candidate blob equivalence)", "pr224": "MERGED 2026-12-05T06:14:36Z", "pr220": "OPEN 699e34c unchanged", "branch_retained": "local + remote docs/u5d0b-b3c-consolidated-closeout at 3c28959"},
+  "merged_main_ci": {
+    "run": 47487901112, "event": "push", "branch": "main", "head": "73aac41d5933d8cec96979aba284a55be461d6f1", "attempt": 1, "conclusion": "success",
+    "contexts": {
+      "changes": "executed success (06:14:42-06:14:50Z, 8s)",
+      "frontend": "executed success (06:14:53-06:15:13Z, 20s)",
+      "tauri-check": "executed success (06:14:53-06:17:33Z, 2m40s)",
+      "package": "executed success (06:14:54-06:24:24Z, 9m30s)",
+      "backend (3.12)": "executed success (06:14:53-07:13:09Z, 58m16s wall)",
+      "backend (3.14)": "executed success (06:14:53-07:04:16Z, 49m23s wall)"
+    },
+    "all_six_executed": true, "no_skips": true, "no_rerun": true
+  },
+  "canonical_sessions": {
+    "backend_312": {"job_id": 145573759941, "env_key": "ci-windows-py3.12", "interpreter": "CPython 3.12.10 win32 AMD64", "pytest": "9.2.0", "asserted": {"commit": "73aac41", "tree": "e453b1f8", "run": "47487901112", "attempt": "1", "job": "backend-312"}, "collection": "4633 complete", "per_node": "4623 passed + 10 skipped + 0 failed", "exitstatus": 0, "session": "complete", "internal_duration": "3432.27s", "jsonl": {"path": "ci-artifacts-merged-main-73aac41/governance-evidence-backend-312-47487901112-1/evidence-backend-312.jsonl", "size": 2845560, "sha256_prefix": "e331b3e0c72aefe7"}},
+    "backend_314": {"job_id": 145573759915, "env_key": "ci-windows-py3.14", "interpreter": "CPython 3.14.10 win32 AMD64", "pytest": "9.2.0", "asserted": {"commit": "73aac41", "tree": "e453b1f8", "run": "47487901112", "attempt": "1", "job": "backend-314"}, "collection": "4633 complete", "per_node": "4623 passed + 10 skipped + 0 failed", "exitstatus": 0, "session": "complete", "internal_duration": "2898.41s", "jsonl": {"path": "ci-artifacts-merged-main-73aac41/governance-evidence-backend-314-47487901112-1/evidence-backend-314.jsonl", "size": 2845560, "sha256_prefix": "f41cd5caede38efa"}},
+    "inventories": "all 193 qualification / 227 enrollment / 2190 protected / 87 gov-infra nodes PASSED on both legs; l91+x10+a87+GQ1+GQ2 passed; zero xfail/xpass; zero protected skips",
+    "exact_skips_both_envs": ["test_c15_cli_detect.py::test_symlink_rejected", "test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "test_m3.py::test_release_resolution_real_github", "test_m4_2a.py::TestRealSdServer x5"],
+    "deepseek_conditional_skip": "test_arm_only_deepseek_no_generic_switch — exact established skip present",
+    "identical_node_identities": "both legs' accepted node sets + skip sets identical (set-verified)"
+  },
+  "governance_enforcement": "full chain on both backend legs: manifest enforce no-structural-failures/violations[] -> policy enforce same -> tested-identity same (commit/run/attempt/job/env bound) -> canonical regression -> evidence enforce same revalidating anchors+identity+collection+dispositions; artifact upload required; zero governance violations",
+  "dependency_reconciliation": {"otel": "opentelemetry-api==1.45.3 RESOLVED+PINNED both legs and in packaging env", "fastapi": "0.165.1", "sqlalchemy": "2.1.10", "pytest": "9.2.0", "starlette": "1.10.0", "pydantic": "2.14.4", "uvicorn": "0.55.0", "alembic": "1.20.1", "drift_vs_accepted": "NONE — identical to accepted C-IV-C/RR-07-E CI inventory (local sqlalchemy 2.1.9 remains the ratified local-vs-CI difference)"},
+  "packaging": {"chain": "FFmpeg sha256-verified fetch (cache hit ffmpeg-15d30f2b) -> fail-closed staged verify -> frozen sidecar pyinstaller build (otel-api 1.45.3 resolved) -> fail-closed smoke -> tauri build -> makensis", "installer": {"name": "Atomic Dream Engine_0.1.0_x64-setup.exe", "size": 76730944, "sha256_prefix": "9435559fa806a4e5", "uploaded": true}, "log_sha256_prefix": "e8ffb23ba9392f8a", "job_id": 145573759935, "no_install": true, "no_publication": true},
+  "performance_reconciliation": {"job_wall": {"changes": "8s", "frontend": "20s", "tauri_check": "2m40s", "package": "9m30s", "backend_312": "58m16s", "backend_314": "49m23s"}, "internal_pytest": {"312": "3432.27s", "314": "2898.41s"}, "timeout_configured": "75 min", "headroom": {"312": "~16.7min", "314": "~25.6min"}, "vs_accepted_47481249582": "312: 3432.27s vs 3731.68s; 314: 2898.41s vs 3048.87s — within established variability; slowdown mechanism remains unestablished; no causation inferred; CIPR stays high-priority", "no_fail_cancel_timeout": true},
+  "stage_c_disposition": "PASS — all acceptance conditions satisfied"
+}

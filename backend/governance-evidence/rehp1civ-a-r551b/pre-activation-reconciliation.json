@@ -1,0 +1,123 @@
+{
+ "artifact": "rehp1civ-a-r551b-pre-activation-reconciliation",
+ "schema": "rehp1civ-a-r551b-par/v1",
+ "created_utc_observed": "2026-12-08T22:56:05Z",
+ "gate0_checkpoint": {
+  "successor_commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "successor_tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "successor_parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "ancestry": "7f88cbbc -> 10951e33 -> 0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a -> 075b2e943b078441140cea835d3f11c6eb159e32 -> 15367c35",
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "worktree": "clean (0 porcelain entries, incl. untracked)",
+  "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f (ls-remote, unmoved)",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 (preserved, not reconciled)",
+  "protected_baseline": 4905,
+  "result": "PASS"
+ },
+ "evidence_custody": {
+  "rehp1civ-a-r551": {"manifest_sha256": "cd6b02ebd673d951a2125301c89d5aa0c0d9c251b2049b872653225f9d60f3f6", "entries": 14, "manifest_match": true, "entry_sha256_all_match": true},
+  "rehp1civ-a-r551a": {"manifest_sha256": "99549242cb4ac976cb1641f16544457d5d30f911cd50b9e04c37605c2a7c9bbd", "entries": 11, "manifest_match": true, "entry_sha256_all_match": true},
+  "v5_r551_preserved": "1 failed / 4,913 passed / 17 skipped / exit 1 / 1973.55s; failure tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output",
+  "r5_ci_preserved": "run 48058253844, test_export_cancel_terminates_and_preserves_sources; partially-overlapping classification unchanged",
+  "result": "PASS"
+ },
+ "P1_SV01_change_inventory": {
+  "immediate_delta_10951e33_to_7f88cbbc": {
+   "files": ["backend/app/adapters/timeline_export.py", "backend/tests/test_n1d_composite.py"],
+   "numstat": {"timeline_export.py": "+2/-0", "test_n1d_composite.py": "+39/-0"},
+   "note": "RECONCILIATION — the R5.5-1A report and successor-freeze-proposal narrated '+47/-0' for the test file; measured authoritative numstat is +39/-0 (total 41 insertions, additive-only). Prior narrative overstated the count (residual from an earlier draft revision before function-local imports were removed). Committed content verified additive-only; both files inside authorized scope. custody correction-and-coverage.json retains its original bytes (immutable evidence); this record is the corrective reconciliation artifact.",
+   "unauthorized_files": "none"
+  },
+  "cumulative_delta_15367c35_to_7f88cbbc": {
+   "files": {
+    "backend/app/adapters/timeline_export.py": {"status": "M", "delta": "+119/-130 region", "authorization": "R5.4/R5.4.2/R5.4.4-R1 chain + R5.5-1A corrective"},
+    "backend/app/domain/jobs.py": {"status": "M", "delta": "+515/-… region", "authorization": "R5.4/R5.4.2/R5.4.4-R1 chain"},
+    "backend/tests/test_c5b_export_cancel.py": {"status": "A", "authorization": "R5.4.4-R1 (FR01/FR02+ER/CR additions)"},
+    "backend/tests/test_n1d_composite.py": {"status": "M", "delta": "+39/-0", "authorization": "R5.5-1A additive regression"}
+   },
+   "unauthorized_files": "none"
+  },
+  "evidence_custody_inventory": "governance-evidence/ resides in MAIN worktree only, untracked, separately governed — not part of candidate delta",
+  "result": "PASS"
+ },
+ "P2_SV02_successor_identity": {
+  "commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "blob_before_after": {
+   "backend/app/adapters/timeline_export.py": {"before": "5c7a94a3ea2f975e7adaf2ad32b83b99a7a3334e", "after": "d58fd578e15c0b62f875023d6fb2d94bb0f3227e"},
+   "backend/tests/test_n1d_composite.py": {"before": "e1eb8ff5535d20a4874985df79ff2fdab6e8c9f4", "after": "bf3e377e5a362dda7f83cdd1e88d2f51d4dd765a"}
+  },
+  "lf_normalized_binding": "loaded module bytes (CRLF->LF) == HEAD blob d58fd578 — executable source is committed source",
+  "result": "PASS"
+ },
+ "P3_SV03_coverage_traceability": {
+  "matrix": [
+   {"req": "observed cancel + partial output -> cleanup", "evidence": "tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output", "deterministic": true, "mode": "execution"},
+   {"req": "cleanup before JobCancelled propagation", "evidence": "same test — assertion runs after propagation; passes only if cleanup ran inside _cancel_preempts", "deterministic": true, "mode": "execution"},
+   {"req": "cleanup invocation count", "evidence": "one lambda per call site, invoked once per branch; tests/test_c5b_export_cancel.py::test_masked_cancel_invokes_cleanup", "deterministic": true, "mode": "execution+inspection"},
+   {"req": "observed cancel without existing output", "evidence": "inspection — cleanup lambda Path.unlink(missing_ok=True) idempotent; no dedicated execution case", "deterministic": true, "mode": "inspection", "limitation": "no dedicated execution test; behavior guaranteed by missing_ok=True"},
+   {"req": "masked-exit cancellation", "evidence": "tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output (NEW) + test_masked_natural_success_yields_cancel + test_masked_natural_failure_yields_cancel_with_diagnostics + test_masked_timeout_yields_cancel", "deterministic": true, "mode": "execution"},
+   {"req": "successful export preservation", "evidence": "n1d success-path tests (27 non-cancel identities) + test_flag_unset_success_passthrough", "deterministic": true, "mode": "execution"},
+   {"req": "non-cancel failure semantics", "evidence": "test_composite_ffmpeg_exit_failure_cleans_output + test_composite_missing_source_file_fails_closed + test_composite_probe_failure_is_clear", "deterministic": true, "mode": "execution"},
+   {"req": "source-media preservation", "evidence": "tests/test_c5b_export.py::test_export_cancel_terminates_and_preserves_sources + inspection (cleanup lambdas target work-dir outputs only)", "deterministic": true, "mode": "execution+inspection"},
+   {"req": "unrelated-output preservation", "evidence": "inspection — cleanup lambdas unlink only the per-call out_path/stage intermediates", "deterministic": true, "mode": "inspection"},
+   {"req": "cleanup-error semantics", "evidence": "inspection — cleanup invoked bare; exception propagates instead of JobCancelled, matching masked-exit branch precedent (no suppression added)", "deterministic": true, "mode": "inspection"},
+   {"req": "cancellation precedence near completion", "evidence": "test_er02_committed_success_beats_late_cancel + masked-exit test asserts superseded_natural_exit==-9 diagnostics", "deterministic": true, "mode": "execution"},
+   {"req": "five audited call-site contracts", "evidence": "inspection inventory from R5.5-1A causation-confirmation.json — 4 via _run_supervised cleanup lambdas + 1 direct masked-only site (no leak possible)", "deterministic": true, "mode": "inspection"}
+  ],
+  "distinction": "observed-cancel regression test (existing, was failing) vs new masked-exit test (added) — masked-exit coverage does NOT substitute for observed-cancel ordering evidence",
+  "result": "PASS"
+ },
+ "P4_SV04_freeze_validation": {
+  "freeze_proposal": "rehp1civ-a-r551a/successor-freeze-proposal.json — custody-verified (manifest 99549242)",
+  "op_id_reconciliation": "authorization section-7 categories mapped to published freeze: V2-1B = freeze.V2 ∪ freeze.V3 (union command tests/test_n1d_composite.py + test_c5b_export_cancel.py + test_c5b_export.py = 70 distinct ids — no double execution); V3-1B = freeze.V4 governance tests (87); V4-1B = freeze.V4 verifier invocations (3); V1/V5 unchanged. Same test-id set, same order, same expectations — supplemental detail only, no scope/acceptance change",
+  "result": "PASS"
+ },
+ "P5_SV05_baseline_reconciliation": {
+  "historical_collection": 4931,
+  "additive_identity": "tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output",
+  "expected_successor_collection": 4932,
+  "expected_v5": "4,932 collected / 4,915 passed / 0 failed / 17 skipped / exit 0",
+  "protected_manifest": "governance.verify manifest --require-ratified exit 0 (V4-R551a E4) — membership digest mechanically enforced",
+  "fr01": "tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration",
+  "fr02": "tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence",
+  "expected_skips_17": [
+   "tests/test_c15_bridge.py::TestWatchScan::test_symlinked_folder_and_symlinked_files_rejected — symlink creation unavailable",
+   "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_replaced_by_symlink_rejected — symlink creation unavailable",
+   "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_symlink_to_inside_also_rejected — symlink creation unavailable",
+   "tests/test_c15_cli_detect.py::test_no_recursive_scan — posix symlink check covered on CI linux",
+   "tests/test_c15_cli_detect.py::test_windows_extensionless_file_not_a_candidate — posix ancestor symlink covered on CI linux",
+   "tests/test_c15_watch_polling.py::test_symlink_candidate_rejected_via_poll — symlinks unavailable on this host",
+   "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_symlink_arm_approval_refused — symlinks unavailable (WinError 1314)",
+   "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_directory_as_approval_refused — POSIX mode-bit check only",
+   "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch — xai model not grantable in this catalog",
+   "tests/test_execbind_u5d0.py::test_gate_containment_escape_refused — symlinks not permitted (protected-approved)",
+   "tests/test_execbind_u5d0.py::test_symlink_escape_refused — symlinks not permitted (protected-approved)",
+   "tests/test_m3.py::test_pinned_release_resolution — real-network integration (ATOMIC_TEST_NETWORK unset)",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused — symlink privilege unavailable (protected-approved)",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused — symlink privilege unavailable (protected-approved)",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused — symlink privilege unavailable (protected-approved)",
+   "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused — symlink privilege unavailable (protected-approved)",
+   "tests/test_s2_upload_staging.py::test_symlinks_never_deleted_or_followed — symlink creation not permitted"
+  ],
+  "result": "PASS"
+ },
+ "readiness_R1_R30": {
+  "python": "3.14.7", "pytest": "9.2.0", "sqlalchemy": "2.1.10", "fastapi": "0.165.2", "opentelemetry_api": "1.45.3",
+  "ffmpeg_fixture": "vendor/ffmpeg/bin/ffmpeg.exe sha256 prefix fcdcbcb2496582fc (matches ratified fcdcbcb2)",
+  "editable_finder": "app -> C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r544\\backend (venv-wide MetaPathFinder)",
+  "no_dependency_changes": true,
+  "result": "PASS"
+ },
+ "SV06_source_provenance": {
+  "interpreter": "backend/.venv-r544/Scripts/python (3.14.7)",
+  "loaded_module": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r544\\backend\\app\\adapters\\timeline_export.py",
+  "loaded_equals_head_blob": "d58fd578e15c0b62f875023d6fb2d94bb0f3227e (LF-normalized byte equality)",
+  "subprocess_resolution": "identical path",
+  "stale_substitution": "none — loaded source contains the successor fix",
+  "result": "PASS"
+ },
+ "SV07_immutability_pre": "HEAD=7f88cbbc, tree=30ef95d4, worktree clean at gate and pre-activation",
+ "overall": "ALL PRE-ACTIVATION REQUIREMENTS PASS"
+}

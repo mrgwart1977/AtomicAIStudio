@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1a-spec",
+ "schema": "rehp1civ-a-rgh1c1a/v1",
+ "created_utc_observed": "2026-12-09T12:45:00Z",
+ "decision_identity": "DEC-RGH1C1-OD19 — RGH-1C1 Stage A evidence-durability implementation preparation (namespace verified; bound to DEC-R554-OD13 → DEC-RGH1B-OD18)",
+ "od_decisions": {"OD-A": "3-2-1 accepted; destinations PENDING owner selection", "OD-B": "zero-approval retained; dormant CODEOWNERS retained; actor-separation investigation deferred to 1C5", "OD-C": "strict=true accepted target — implementation 1C2", "OD-D": "sha_pinning=true accepted target — implementation 1C2", "OD-E": "aggregate architecture accepted — implementation 1C3", "OD-F": "allowed_actions=all retained", "OD-G": "retention/recovery architecture accepted — execution separately gated", "OD-H": "sequence 1C1→1C2→1C3→1C4→1C5→1D accepted"},
+ "gate0": "PASS — remote main 715d2cac, custody 17pkgs/99entries zero-mismatch, original worktree preserved (b6c84b28, 4 unstaged), local main 3fecfeda, ruleset 26991619 active unchanged, closures preserved",
+ "ED03_classification": {
+  "E1_governed": "17 packages incl. manifests+receipts+entries — 133 files / 19,373,043 B",
+  "E2_premanifest": "record-level files at evidence-dir roots (rehp1bh*/rehp1c*/rr07*/local-regression*/early rehp1civ dirs) — 698 files / 126,153,763 B — prospective inventory only, NO retroactive governed status",
+  "E3_supporting": "nested raw artifacts incl. downloaded CI artifact zips + NSIS installer binaries — 340 files / 1,106,872,324 B",
+  "E4_excluded": "0 files — nothing classified as unrelated/junk; exclusion rules retained (.py/.tmp/.bak/dotfiles would be excluded; none present)"
+ },
+ "ED04_inventory": {
+  "file": "source-inventory.jsonl — deterministic, one record per file: path, class, role, bytes, sha256, package, disposition",
+  "totals": "1,171 files / 1,252,399,130 B included",
+  "anomalies": "ZERO — no symlinks, no hardlinks (st_nlink>1), no case-collisions, no unreadable files (full read of every file completed), no path-traversal",
+  "largest": "NSIS installer binaries ~76.7MB each (several copies across runs) + artifact zips",
+  "capacity": "raw ~1.25GB; compressed estimate ~1.0-1.1GB (installers incompressible, JSONL compresses well); staging requires ~2.5GB free for archive+verify headroom; restore requires ~1.25GB + archive"
+ },
+ "ED05_destinations": "PENDING owner selection — required info enumerated: exact path, physical-device identity, capacity, filesystem, failure-domain independence for secondary; provider category, account control, versioning/immutability, encryption, transfer authorization, cost for off-site. No inference from available drives/mounts.",
+ "ED06_ED07_independence": "verification method specified: physical device identity via Get-Disk/serial (or mount-point → physical volume mapping); same-device partition INSUFFICIENT; capacity ≥ archive + restore working set; interrupted-write → artifact quarantined-incomplete, never counted",
+ "ED08_ED09_crypto": {
+  "sensitivity": "no secrets found in governed packages (contents are records/logs/artifacts); raw artifacts may embed env paths/run metadata — classify internal-confidential",
+  "mechanism": "AES-256 via 7-Zip archive encryption (-p via stdin/secure prompt, -mhe=on header encryption) — established tool, availability check required before Stage B (no installation authorized now); alternative: age/minisign — owner choice",
+  "key_control": "owner-generated passphrase delivered out-of-band at execution time; NEVER in command-line args visible in process list beyond child-spawn, never in files/logs/manifests/git; recovery procedure = owner-held sealed copy in password manager (owner decision)",
+  "fallback": "if secure owner-controlled encryption cannot be established at Stage B -> MANDATORY STOP before archive creation"
+ },
+ "ED10_archive_spec": {
+  "format": "single encrypted archive per backup epoch, create-only identity: evidence-backup-YYYYMMDD-<shortid>.7z; internal layout preserves package dirs + relative paths + original manifests/receipts byte-exact",
+  "integrity": "archive-side index manifest (path+sha256+bytes per file, from source-inventory) stored INSIDE archive + separate cleartext archive-index manifest + sha256 of archive file itself",
+  "incomplete": "temp suffix during write; renamed only after self-test (7z t) passes; failed artifact quarantined .incomplete — deletion needs cleanup authorization",
+  "no_overwrite": "unique identity per epoch; historical manifests never modified"
+ },
+ "ED11_ED13_verify": "full independent restore sequence specified: source-custody re-check → archive integrity → destination publish → INDEPENDENT retrieval → decrypt → isolated restore → recompute sha256 per file → compare vs frozen inventory (zero omissions/additions/modifications) → manifest+receipt verification → destination-specific restore-verification evidence record. Copy-success/sync-indicator NOT sufficient.",
+ "ED14_containment": "stop conditions enumerated (drift, unreadable, unclassified-sensitive, unauthorized dest, capacity, fs limits, collision, crypto failure, interrupted transfer, digest/manifest/receipt mismatch, unexpected cost, evidence modification); no auto-retry, no auto-overwrite, preserve evidence + report boundary",
+ "ED15_onboarding": "incremental spec: new package detected → verify manifest+receipt → append to next epoch archive (create-only) → publish → restore-verify → backup receipt; durability-as-acceptance-gate proposed for post-1D ratification — NOT applied to current mechanical policy",
+ "stages_bcd": "B (encrypted archive creation at approved staging dest), C (independent secondary write+retrieve+restore+verify), D (off-site transfer+retrieve+restore+verify) — ALL require explicit per-stage owner authorization with exact destinations",
+ "disposition": "PREPARATION COMPLETE — inventory frozen, spec frozen, execution unperformed",
+ "ED_matrix": "ED-01..ED-16 prepared/frozen where applicable; ED-05/06/09 owner-gated pending; nothing executed marked as execution-PASS",
+ "self_inclusion": "this package joins the source set of the NEXT archive epoch (onboarding rule); the frozen archive input set = 1,171 files as inventoried"
+}

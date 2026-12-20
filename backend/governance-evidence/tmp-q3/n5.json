@@ -1,0 +1,11 @@
+{
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "violations",
+  "violations": [
+    {
+      "code": "DIFF_FAILED",
+      "detail": "fatal: bad object 0000000000000000000000000000000000000000"
+    }
+  ]
+}

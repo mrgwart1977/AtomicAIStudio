@@ -1,0 +1,22 @@
+{
+ "artifact": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od149-sup\\supervisor2.py",
+  "sha256": "33181b2d7491171eef79d830364a6c1960b651b16579d56d4f8ec657bc8a1d20"
+ },
+ "status": "NOT QUALIFIED — mandatory qualification failed at VS-01 (observer resource defect OD149-F1)",
+ "root_cause": "overlapped ReadDirectoryChangesW pending-read reissue on WAIT_TIMEOUT -> accumulation -> ERROR_NO_SYSTEM_RESOURCES 1450",
+ "required_correction": "keep the pending read; check inject/stop flags on each wait timeout WITHOUT reissuing; reissue only after consume(); optionally bound non-paged buffer",
+ "secondary_defect": "harness2 post-checks unguarded on NOT-EXECUTED (F-2-796)",
+ "not_authorized_uses": "no governed diagnostic use until corrected + fully re-qualified 28/28 under separate authorization",
+ "what_is_proven": [
+  "Job Object containment incl. descendants (dev)",
+  "stdhandle redirection correct (dev)",
+  "runtime binding (dev+mandatory)",
+  "fail-closed mandatory sequencing (mandatory abort)",
+  "observer-failure precedence (mandatory VS-01)"
+ ],
+ "what_is_unproven": [
+  "30-min sustained observation (died at 29s)",
+  "all remaining mandatory case paths in this iteration"
+ ]
+}

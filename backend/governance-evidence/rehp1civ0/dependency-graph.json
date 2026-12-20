@@ -1,0 +1,37 @@
+{
+ "artifact": "rehp1civ0-dependency-graph",
+ "schema": "rehp1civ0-depgraph/v1",
+ "created_utc_observed": "2026-12-08T02:45:00Z",
+ "timestamp_provenance": "machine-observed; extracted from actual `from .` imports at 5ef7a9ca",
+ "deliverables": [22],
+ "nodes_actual_edges": {
+  "evidence_schema.py": {"imports": ["stdlib only"], "role": "shared schema constants, canonical encodings, digests - LEAF"},
+  "uem.py": {"imports": ["evidence_schema"], "role": "L2 representation layer - LEAF-1"},
+  "tei.py": {"imports": ["evidence_schema", "uem"], "role": "L2 pure temporal evaluator"},
+  "aec.py": {"imports": ["evidence_schema", "uem"], "role": "L2 pure acceptance-completeness evaluator"},
+  "publication.py": {"imports": ["stdlib only"], "role": "create-only publication primitives - LEAF"},
+  "lineage.py": {"imports": ["publication"], "role": "authorization lineage records"},
+  "execution_custody.py": {"imports": ["publication"], "role": "invocation occurrence custody"},
+  "temporal.py": {"imports": ["stdlib only"], "role": "temporal envelope helpers - LEAF"},
+  "budget_ledger.py": {"imports": ["execution_custody", "lineage", "publication"], "role": "budget namespaces/reservation/stop authority"},
+  "ci_association.py": {"imports": ["budget_ledger", "lineage", "publication", "temporal"], "role": "CI recovery custody"},
+  "ecg_spec.py": {"imports": ["stdlib only"], "role": "authorization validation - LEAF"},
+  "input_profile.py": {"imports": ["stdlib only"], "role": "semantic input profiles - LEAF"},
+  "ecg_runner.py": {"imports": ["budget_ledger", "ecg_spec", "input_profile", "execution_custody", "lineage", "publication"], "role": "EXECUTION AUTHORITY - only module that spawns processes"},
+  "verify.py": {"imports": ["evidence_schema"], "role": "CI verification engine"},
+  "reporter.py": {"imports": ["evidence_schema"], "role": "canonical evidence reporter"}
+ },
+ "planned_additions": {
+  "evidence_observe.py": {"imports_allowed": ["publication (sha256_file/verify_identity)", "uem"], "role": "L1 bounded fs observation - ONLY fs-touching layer; must NOT import budget_ledger/ecg_runner/execution_custody/lineage (execution authority)"},
+  "aec_eval.py": {"imports_allowed": ["evidence_observe", "aec", "tei", "uem"], "role": "L3 orchestration - never imports execution authority or publication-write for self-acceptance"}
+ },
+ "authority_boundaries": {
+  "execution_authority": "ecg_runner + budget_ledger + lineage (reservation/launch/stop/revoke) - evaluators MUST NOT depend on these",
+  "observation": "planned evidence_observe.py only; bounded reads via publication primitives",
+  "representation": "uem + evidence_schema",
+  "evaluation": "aec + tei pure; future aec_eval orchestration over supplied+observed records",
+  "publication": "publication.py + execution_custody.py families; evaluator emits results to caller, never self-publishes authoritative acceptance",
+  "acceptance_authority": "owner process only (a22 bootstrap); owner_acceptance=NOT_EVALUATED hard-coded"
+ },
+ "invariant_preserved": "L2 evaluators' only internal deps: evidence_schema + uem - exactly matches retained 'L2 pure evaluators depend on uem only' architecture"
+}

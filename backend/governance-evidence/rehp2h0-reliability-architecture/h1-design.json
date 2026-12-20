@@ -1,0 +1,15 @@
+{
+ "approach": "maintained translation of the OD96-proven harness against the actual production _publish_atomic (+ publish_final parity coverage)",
+ "authority": "DEC-REHP2H0-OD109",
+ "file": "backend/tests/test_governance_publication_concurrency.py (NEW Tier-2)",
+ "kind": "h1-regression-design/v1",
+ "mechanics": {
+  "assertions": "exactly-one published + exactly-one refused; dest bytes == winner payload (independent digest); winner staging consumed; loser staging preserved for caller-owned cleanup; no cross-publisher deletion; overlap interval intersection measured",
+  "cleanup_failure": "monkeypatch os.unlink inside child worker -> explicit incomplete-operation error, dest still published, residue detectable",
+  "lifetime": "bounded join timeouts + explicit child termination on failure path; per-trial unique tmp dirs",
+  "ordering": "A-favored/B-favored via bounded ns offsets INSIDE the publish window; simultaneous via identical release; retry-bounded trials to deterministically exercise BOTH winner orders per group",
+  "processes": "multiprocessing spawn-context (Windows-safe; OD96-proven)",
+  "safety": "tmp_path isolation; no shared mutable globals; no network; no dependency-cache touch; no persistent residue",
+  "synchronization": "mp.Barrier or perf_counter_ns release gate per trial - NO arbitrary sleeps as primary sync; readiness + release barriers"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "exact_discrepancy": {
+  "authorized_proposed": {
+   "order": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9",
+   "set": "2b0e8b0d06f442fc34257ecd90e9ffeb1d8901703d39d5248b11f2775ef3737e"
+  },
+  "nature": "convention defect: recorded values are sha256 of raw/sorted collection FILE bytes (trailing LF); ratified recipes specify LF-joined identities with NO trailing newline",
+  "origin": "first at OD91 canonical-digests.json (5122), propagated OD93/OD96/OD97 and into this authorization",
+  "ratified_recipe_actual": {
+   "order": "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+   "set": "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527"
+  }
+ },
+ "kind": "transaction-disposition/v1",
+ "promotion": "NOT ATTEMPTED - create-only promotion transaction was authorized ONLY conditional on all 30 final acceptance gates PASS; FC-R2-20 failed on digest identity discrepancy; mandatory stop observed before activation",
+ "required_next_authority": "owner decision naming the corrected digests dd02126e.../30c7991a... (or a corrected-digest convention ruling) to authorize the create-only promotion",
+ "schema_note": "this record replaces promotion-and-closure-record because the promotion precondition was NOT met",
+ "state_preserved": "baseline remains 5040 (8147b18e/30641d3f, active, ratified-recipe-correct); checkpoint a67bafbc remains merged head of main; all acceptance evidence qualified; no rollback, no repair, no repeated activation attempted",
+ "why_not_corrected_inline": "the authorization binds exact digest values; substituting recomputed values is outside the literal authority; recording the authorized values would falsify the promotion record; either path is an unauthorized promotion"
+}

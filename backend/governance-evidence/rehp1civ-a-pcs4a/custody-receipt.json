@@ -1,0 +1,8 @@
+{
+ "artifact": "rehp1civ-a-pcs4a-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-10T15:01:00Z",
+ "manifest_sha256": "1d9b7fecd09e019fedf31b47a443389c3b50d2e0ae5e2bb30e2eafc873ccbb86",
+ "entry_count": 1,
+ "byte_verification": "PASS"
+}

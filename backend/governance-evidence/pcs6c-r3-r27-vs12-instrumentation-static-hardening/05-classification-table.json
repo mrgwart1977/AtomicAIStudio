@@ -1,0 +1,76 @@
+{
+ "stage": "pcs6c-r3-r27",
+ "doc": "05-classification",
+ "schema": "class-table/v1",
+ "bracket": {
+  "pre": "O3-pre-assertion",
+  "post": "O5-post-assertion",
+  "query": "O4 governing os.kill(pid,0)"
+ },
+ "rows": [
+  {
+   "alive": true,
+   "o3": "running",
+   "o5": "running",
+   "cls": "CONSISTENT_POSITIVE"
+  },
+  {
+   "alive": true,
+   "o3": "signaled",
+   "o5": "signaled",
+   "cls": "FALSE_POSITIVE_OBSERVATION"
+  },
+  {
+   "alive": true,
+   "o3": "running",
+   "o5": "signaled",
+   "cls": "PROCESS_TRANSITION"
+  },
+  {
+   "alive": false,
+   "o3": "running",
+   "o5": "running",
+   "cls": "FALSE_NEGATIVE_OBSERVATION"
+  },
+  {
+   "alive": false,
+   "o3": "signaled",
+   "o5": "signaled",
+   "cls": "CONFIRMED_TERMINATION"
+  },
+  {
+   "alive": false,
+   "o3": "running",
+   "o5": "signaled",
+   "cls": "PROCESS_TRANSITION"
+  },
+  {
+   "alive": "any",
+   "o3": "api-fail",
+   "o5": "any",
+   "cls": "API_FAILURE"
+  },
+  {
+   "alive": "any",
+   "o3": "any",
+   "o5": "api-fail",
+   "cls": "API_FAILURE"
+  },
+  {
+   "alive": "any",
+   "pid_match": false,
+   "cls": "IDENTITY_MISMATCH"
+  },
+  {
+   "alive": "any",
+   "missing_bracket": true,
+   "cls": "INDETERMINATE"
+  }
+ ],
+ "exit_259": {
+  "signaled+259": "terminated-with-actual-259",
+  "timeout+259": "running-STILL_ACTIVE",
+  "no_override": "259 never overrides a signaled wait state"
+ },
+ "recorded": "2026-12-17T04:05:21.923236+00:00"
+}

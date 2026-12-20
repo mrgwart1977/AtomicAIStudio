@@ -1,0 +1,66 @@
+{
+  "artifact": "rehp1c3-architecture-reconciliation",
+  "schema": "rehp1c3-verif/v1",
+  "deliverables": [3, 4, 5, 6, 12],
+  "created_utc_observed": "2026-12-06T03:05:00Z",
+  "timestamp_provenance": "machine-observed",
+  "retained_architecture": {
+    "source": "backend/governance-evidence/rehp1c0/ (a3-a16, a7-a9, a13-a15, a17-a18, a19-a22, gate0a-checkpoint)",
+    "dependency_shape": "C shared representation + D staged implementation; L2 pure evaluators depend on uem only",
+    "a19_allocated_paths_for_1C_III": [
+      "backend/governance/evidence_observe.py",
+      "backend/governance/aec.py",
+      "backend/tests/test_governance_aec.py"
+    ],
+    "boundary_reconciliation": "DEC-192 authorizes EXACTLY TWO new tracked files. The retained allocation names three: the L1 bounded-observation module plus the pure evaluator plus the test file. Resolution: implement backend/governance/aec.py + backend/tests/test_governance_aec.py THIS stage; evidence_observe.py remains allocated-but-unimplemented and is DEFERRED to REHP-1C-IV orchestration (aec_eval.py), the only retained consumer of the observation layer. Rationale: DEC-188/189/section-7 restrict this milestone to a PURE evaluator over SUPPLIED records; nothing in sections 7-12 requires filesystem measurement; implementing the fs-measurement module would exceed 'exactly two new tracked files' (section 36). This is an architecture-compatible deferral, NOT an invented boundary change; foregrounded as a remaining owner decision.",
+    "interfaces": {
+      "uem": "record schemas, closed enums, canonical_bytes, record_identity, manifest_digest, CEILINGS (a13/a14)",
+      "tei": "evaluation-result conventions: dimensions object, findings list, REFUSED semantics, owner_acceptance=NOT_EVALUATED",
+      "ecg_publication": "evidence classes and association fields as SUPPLIED inputs only; evaluator never touches publication primitives",
+      "evidence_schema": "canonical_json_bytes, bounded_reason, strict validation precedents"
+    }
+  },
+  "aec_r1_r23_dispositions": [
+    {"id": "AEC-R1", "text": "requirements independent input; never derived from evidence", "status": "IMPLEMENT", "mechanism": "requirements object validated as independent authority record (authority_digest supplied); evidence records carrying embedded requirement definitions rejected", "scenarios": ["a38"]},
+    {"id": "AEC-R2", "text": "exact expected-vs-observed on closed enumerations", "status": "IMPLEMENT", "mechanism": "set-equality comparisons over opaque identities; no substring matching", "scenarios": ["a06","a07","a14"]},
+    {"id": "AEC-R3", "text": "required/conditional-required/optional classification; missing required -> finding", "status": "IMPLEMENT", "mechanism": "deliverable requirements with applicability predicates; REQUIRED_MISSING / CONDITIONAL_MISSING findings", "scenarios": ["a06","a11","a12","a13"]},
+    {"id": "AEC-R4", "text": "artifact identity verification; recorded-identity-only never satisfies byte verification", "status": "IMPLEMENT", "mechanism": "integrity dimension over supplied artifact-measurement records; IDENTITY_ONLY/MISMATCH/UNVERIFIABLE", "scenarios": ["a34","a35","a36","a44"]},
+    {"id": "AEC-R5", "text": "complete association chain; dangling refs are findings", "status": "IMPLEMENT", "mechanism": "reference resolution over supplied identities; DANGLING_REFERENCE findings", "scenarios": ["a09","a26","a37"]},
+    {"id": "AEC-R6", "text": "unauthorized execution detection vs expected_execution_identities/budgets, independent of exit", "status": "IMPLEMENT", "mechanism": "execution records vs declared expected_identities + budgets; UNAUTHORIZED_EXECUTION", "scenarios": ["a15","a19","a20","a40"]},
+    {"id": "AEC-R7", "text": "budget deviation; input error does not replenish; later success does not erase", "status": "IMPLEMENT", "mechanism": "per-tool invocation counts vs budgets; BUDGET_DEVIATION findings preserved alongside compliance", "scenarios": ["a19","a20","a40"]},
+    {"id": "AEC-R8", "text": "failed/cancelled/incomplete attempts first-class; absence is a completeness gap", "status": "IMPLEMENT", "mechanism": "attempt records with disposition classes; MISSING_ATTEMPT_EVIDENCE finding", "scenarios": ["a10","a31"]},
+    {"id": "AEC-R9", "text": "owner exception + limitation association; unassociated deviation = UNRATIFIED_DEVIATION", "status": "IMPLEMENT", "mechanism": "exception records (a9 model) resolved against findings; NONCOMPLIANT_RATIFIED / DEVIATION_UNRATIFIED / INVALID_EXCEPTION / UNCERTAIN_ASSOCIATION", "scenarios": ["a05","a24","a25","a27"]},
+    {"id": "AEC-R10", "text": "independent dimensions emitted separately, never collapsed", "status": "IMPLEMENT", "mechanism": "14-dimension result object; findings list never collapses dimensions", "scenarios": ["a01","a46"]},
+    {"id": "AEC-R11", "text": "deterministic bounded fail-closed; same inputs -> byte-identical result", "status": "IMPLEMENT", "mechanism": "canonical encoding + BOUNDS + _LimitHit REFUSED", "scenarios": ["a02","a42","a46"]},
+    {"id": "AEC-R12", "text": "no self-acceptance/auto-promotion; acceptance=NOT_EVALUATED always", "status": "IMPLEMENT", "mechanism": "hard-coded dimension; acceptance/promotion fields in input refused", "scenarios": ["a38","a39"]},
+    {"id": "AEC-R13", "text": "registered identity; NO retained definition text in-repo (registered alongside TEI-R11/R12 observation-deferred class)", "status": "DEFERRED - retained semantics absent; not invented. Nearest retained coverage: supplied-observation-record classification (R4/R20 dims). Requires owner-supplied definition or explicit derivation authorization.", "scenarios": []},
+    {"id": "AEC-R14", "text": "registered identity; NO retained definition text in-repo", "status": "DEFERRED - same basis as R13", "scenarios": []},
+    {"id": "AEC-R15", "text": "registered identity; NO retained definition text in-repo", "status": "DEFERRED - same basis as R13", "scenarios": []},
+    {"id": "AEC-R16", "text": "verification input completeness and identity - expected vs observed input membership/identity/source", "status": "IMPLEMENT", "mechanism": "verification_input records: declared expected scope vs supplied observed derivation evidence; INPUT_SCOPE_MISMATCH / DERIVATION_UNSUPPORTED findings", "scenarios": ["a16","a17","a18"]},
+    {"id": "AEC-R17", "text": "unauthorized invocation detection independent of eventual success", "status": "IMPLEMENT", "mechanism": "execution_compliance dimension independent of technical_result", "scenarios": ["a15","a20","a40"]},
+    {"id": "AEC-R18", "text": "prerequisite and stop-condition enforcement per invocation", "status": "IMPLEMENT", "mechanism": "invocation prerequisite declarations vs represented prerequisites; PREREQUISITE_MISSING; stop-trigger vs invocation chronology", "scenarios": ["a23","a39"]},
+    {"id": "AEC-R19", "text": "post-stop execution classification", "status": "IMPLEMENT", "mechanism": "stop records + invocation chronology -> POST_STOP_EXECUTION findings; covered-invocation class", "scenarios": ["a23"]},
+    {"id": "AEC-R20", "text": "independent verification-input derivation; expected membership != observed membership", "status": "IMPLEMENT", "mechanism": "input records carry observed_source + expected_scope identities; derived-from-expected-only or wrong-scope inputs flagged", "scenarios": ["a16","a17","a18"]},
+    {"id": "AEC-R21", "text": "complete invocation inventory reconciliation vs budgets; incomplete-observation limitation preserved", "status": "IMPLEMENT", "mechanism": "inventory dimension COMPLETE/INCOMPLETE/UNOBSERVABLE; absent-from-evidence executions yield INVENTORY_INCOMPLETE never fabricated completeness", "scenarios": ["a14","a44"]},
+    {"id": "AEC-R22", "text": "independent dispositions: technical success vs evidence completeness vs authorization compliance vs owner admissibility", "status": "IMPLEMENT", "mechanism": "separate dimensions; owner_admissibility dimension records represented admissibility without laundering violation findings", "scenarios": ["a05","a40"]},
+    {"id": "AEC-R23", "text": "recurring deviation detection without inventing shared root cause", "status": "IMPLEMENT", "mechanism": "deviation records carry incident_association refs; recurrence pattern emitted as ASSOCIATED_RECURRENCE informational finding", "scenarios": ["a05"]}
+  ],
+  "aec_r24_r33_dispositions": [
+    {"id": "AEC-R24", "overlap": "extends R1: explicit authority binding", "status": "IMPLEMENT", "mechanism": "requirements carry authority identity; evidence-embedded requirement fields refused", "scenarios": ["a38"]},
+    {"id": "AEC-R25", "overlap": "extends R2/R3 cardinality", "status": "IMPLEMENT", "mechanism": "logical deliverable identities; duplicate/missing/reuse-with-association checks", "scenarios": ["a03","a06","a07","a08"]},
+    {"id": "AEC-R26", "overlap": "extends R3 conditional class", "status": "IMPLEMENT", "mechanism": "not_applicable requires declared predicate + authority; missing evidence never auto-NA", "scenarios": ["a12","a13"]},
+    {"id": "AEC-R27", "overlap": "new: limitation preservation", "status": "IMPLEMENT", "mechanism": "limitation records; upgrading UNKNOWN/incomplete/recorded-only/simulated/unobservable to verified -> LIMITATION_ESCALATION", "scenarios": ["a32","a33","a34"]},
+    {"id": "AEC-R28", "overlap": "extends R5/R8 attempts", "status": "IMPLEMENT", "mechanism": "attempt identities + inheritance/recovery edges; cross-attempt aggregation requires explicit authorized edge", "scenarios": ["a04","a28","a29","a30"]},
+    {"id": "AEC-R29", "overlap": "extends R18", "status": "IMPLEMENT", "mechanism": "acceptance prerequisite list evaluated; success never masks missing mandatory conditions", "scenarios": ["a39"]},
+    {"id": "AEC-R30", "overlap": "extends R12/R22", "status": "IMPLEMENT", "mechanism": "technical/evaluation/admissibility/owner-authority separation; self-asserted acceptance refused", "scenarios": ["a38","a39","a40"]},
+    {"id": "AEC-R31", "overlap": "extends R8", "status": "IMPLEMENT", "mechanism": "negative evidence classes preserved; replacement success cannot erase original disposition", "scenarios": ["a10","a20","a31"]},
+    {"id": "AEC-R32", "overlap": "new: finding precedence", "status": "IMPLEMENT", "mechanism": "findings sorted by (severity_rank, code, refs); favorable findings never suppress deficiencies", "scenarios": ["a46"]},
+    {"id": "AEC-R33", "overlap": "new: coverage disclosure", "status": "IMPLEMENT", "mechanism": "result carries evaluated/deferred/inapplicable/unobservable requirement disclosure list", "scenarios": ["a01","a44"]}
+  ],
+  "deferred_responsibilities": [
+    "evidence_observe.py (L1 bounded observation) -> 1C-IV with aec_eval orchestrator",
+    "AEC-R13/R14/R15 semantics (not retained; not invented)",
+    "integrated orchestration (aec_eval.py), ECG safeguard implementation, operational adoption",
+    "GOV-R1/G1-R1"
+  ]
+}

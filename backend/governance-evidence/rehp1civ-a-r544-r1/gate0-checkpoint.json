@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ-a-r544r1-gate0",
+ "schema": "rehp1civ-a-r544r1-g0/v1",
+ "created_utc_observed": "2026-12-09T02:40:00Z",
+ "result": "PASS",
+ "worktree": "AtomicAIStudio-r544",
+ "branch": "fix/rehp1civa-r544-failure-arbitration",
+ "head": {
+  "commit": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "tree": "ac737f79838f97c967cd24ee6e6c3758af101cfc",
+  "parent": "075b2e943b078441140cea835d3f11c6eb159e32"
+ },
+ "frozen_uncommitted": {
+  "backend/app/domain/jobs.py": "65e9f5071245851c09d85879eca970cf949af560c96821d3c496a8e291b98c2a",
+  "backend/app/adapters/timeline_export.py": "2278283d1670cf04494fcd5af7aa9d8158a0520d981bfe76ad128a6e916d1fc9",
+  "backend/tests/test_c5b_export_cancel.py": "a0adf41062e5c913780d70199ac03acac0175b5ad276782a1b0a5ae4d2eb7226"
+ },
+ "original_evidence": {
+  "design-readiness.json": "3fc4c8a911256da521d448494df2edda370b73c48dffb9780610a713d508e108",
+  "mandatory-stop-v2.json": "d9aa9358e63d6b3c35426675119f103857b9fe9fdac1f911de1a72a089149065",
+  "owner-disposition.json": "83734e892429c9f7139c3b98361336d66771b1239f08f4934de07e9700c96e10",
+  "source-freeze.json": "ccb5b49156b9c6a14ec432d539ff823bd2f3967fe636c3a922635d5ee65406df"
+ },
+ "failed_v2": {
+  "invocation": "pytest tests/test_c5b_export_cancel.py -k 'fr01 or fr02' -x -q",
+  "result": "1 failed, 1 passed, 12 deselected, exit 1",
+  "failed": "test_fr02_integrity_unknown_and_cleanup_precedence",
+  "passed": "test_fr01_atomic_ordinary_failure_arbitration",
+  "credit": "no successful-verification credit granted"
+ },
+ "v3_v6": "not executed",
+ "candidate": "none",
+ "baseline": 4905,
+ "rcu": "preserved",
+ "r5_stop": "effective"
+}

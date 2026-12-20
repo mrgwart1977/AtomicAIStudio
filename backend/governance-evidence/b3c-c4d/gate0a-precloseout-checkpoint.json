@@ -1,0 +1,48 @@
+{
+  "artifact": "c4d-gate0a-precloseout-checkpoint",
+  "schema": "b3c-c4d-gate0a/v1",
+  "created_utc": "2026-12-05T05:55:27Z",
+  "owner_authorization": "U-5d-0b β3-C-IV-C TECHNICAL ACCEPTANCE RATIFICATION, C-IV-D CONSOLIDATED QUALIFICATION GOVERNANCE CLOSEOUT RECONCILIATION, DOCUMENTATION IMPLEMENTATION AND FORMAL CLOSURE READINESS AUTHORIZATION",
+  "decisions": {
+    "DEC-C4D-01": "ratify reported checkpoint + promoted membership",
+    "DEC-C4D-02": "J2-B deviation ratified as permanent historical limitation; not retroactively authorized",
+    "DEC-C4D-03": "bounded temporal-precision reconciliation; mtimes corroborating not authoritative",
+    "DEC-C4D-04": "explicit verification of all ten contract fingerprints",
+    "DEC-C4D-05": "authorize consolidated read-only reconciliation + bounded docs-only closeout implementation",
+    "DEC-C4D-06": "CEVIF documentation-only formalization; no mechanical enforcement",
+    "DEC-C4D-07": "PR #220 closure approved in principle only; actual supersession separately gated",
+    "DEC-C4D-08": "D2-D8/ECG/AEC/CIPR/REHP preserved; Temporal Evidence Integrity added to AEC",
+    "DEC-C4D-09": "one immutable docs candidate + one closeout PR + one exact-head PR-CI",
+    "DEC-C4D-10": "merge/merged-main verification/promotion/PR220 supersession/formal closure all separately gated"
+  },
+  "accepted_checkpoint": {
+    "commit": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+    "pr": 223, "ci_run": 47481249582, "attempt": 1,
+    "promotion_artifact": "b3c-c4c/checkpoint-and-membership-promotion.json sha256=f9ffa33c239a337e835a7f6757bcd043b32a695c8e60fa5641683a4f63fe736f (2512B)",
+    "promotion_utc": "2026-12-05T05:51:30Z"
+  },
+  "accepted_inventories": {"collection": 4633, "qual": "43/54/96=193", "enrollment": 227, "protected": 2190, "files": 23, "gov_infra": 87, "conditional_exceptions": 6, "migration_head": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "closure_scope": "R1-R15 consolidated reconciliation + docs-only closeout candidate + closeout PR + exact-head CI + closure readiness (NO formal closure, NO merge, NO PR220 modification)",
+  "r1_r15": ["R1 C-IV-C acceptance", "R2 temporal precision", "R3 ten fingerprints", "R4 C-I", "R5 C-II", "R6 C-III", "R7 C-IV-A", "R8 original C-IV-B", "R9 RR-07", "R10 C-IV-B integration", "R11 promotion", "R12 limitation register", "R13 CEVIF", "R14 PR220 supersession", "R15 closure readiness"],
+  "doc_boundary": "at most 4 paths: dedicated closeout doc + ROADMAP.md + CHANGELOG.md + AGENTS.md; fewer if sufficient; no 5th tracked path; no source/test/dep/gov/workflow/migration change",
+  "cevif_boundary": "docs-only formalization per §26 CEVIF-01..12; no enforcement implementation; no retroactive authorization",
+  "pr220_preservation": "OPEN head 699e34c; no close/comment/relabel/edit/merge/rebase/branch-deletion",
+  "execution_budget": "one read-only R1-R15; one pre-source spec; <=4 doc paths; one docs commit; one push; one PR; one PR-CI; zero pytest/diagnostics/reruns/corrections",
+  "stop_conditions": "material discrepancy -> bounded stop report; unexpected CI -> preserve + stop",
+  "chronology_utc": {"gate0": "2026-12-05T05:53Z-05:55Z", "gate0a": "2026-12-05T05:55:27Z"},
+  "gate0_results": {
+    "origin_main": "da6246a tree 1d78e560 MATCH accepted",
+    "local": "HEAD e2bdfa0 on feat/u5d0b-b3c4b-controlled-integration; tracked tree clean",
+    "prs": "220 OPEN/699e34c; 221+222 MERGED; 223 MERGED 04:56:36Z",
+    "anchors_main": "membership 5aeb48be @evidence_schema.py:83; policy d3b7d962 @:190",
+    "otel_pin": "1.45.3 @pyproject:34",
+    "ruleset": "26991619 active; required contexts = exactly the six",
+    "timeouts": "75-min backend x2",
+    "migration_head": "0030_u4",
+    "inventories": "members 2190/files 23/exceptions 6 verified on main",
+    "closures": "B4+RR-06 closeout merge d159496 in history; RR-07 closure records in governance-evidence/rr07e/",
+    "fingerprints": "multiset 586785c5 MATCH; pathbound 314212c7 MATCH",
+    "custody": "b3c-c4c 8 artifacts + rr07a-e + ci-artifacts-{pr220-699e34c,pr223-e2bdfa0,merged-main-da6246a} present"
+  }
+}

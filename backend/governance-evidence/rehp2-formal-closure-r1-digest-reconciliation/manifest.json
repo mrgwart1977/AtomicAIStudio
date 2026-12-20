@@ -1,0 +1,89 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "entries": [
+  {
+   "bytes": 707,
+   "path": "baseline-retention-and-additions.json",
+   "sha256": "02b3d18d263cb91288b2ddc16e1c2517b441a77309d9e36c50558bc3c23a8da6"
+  },
+  {
+   "bytes": 889,
+   "path": "enforcement-impact-assessment.json",
+   "sha256": "ca0b0090ad30713728fc793feceb6f8d37c0842d9e7a5b4caae02adb149e247a"
+  },
+  {
+   "bytes": 433,
+   "path": "final-activation-verification.json",
+   "sha256": "d3b07b0f8b26e56d5252a99655592fda038f6f9c2047edee1ed7f673c989b6a7"
+  },
+  {
+   "bytes": 6925,
+   "path": "gate-ledger.json",
+   "sha256": "a04d8f198879cc2f0be49e9b665e6f3ff3c14c4cb34cc87de39dd2d51b92c056"
+  },
+  {
+   "bytes": 602,
+   "path": "independent-recomputation/inputs-path-a.txt",
+   "sha256": "018946f6830a3a688045ba55ec8df5420e3593bf1a8862e4709f0aa94838fa80"
+  },
+  {
+   "bytes": 588,
+   "path": "independent-recomputation/inputs-path-b.txt",
+   "sha256": "a2abbfe54a96720f4666601fa28d564f1e2e147eedf17963b3e78627175fab89"
+  },
+  {
+   "bytes": 1377,
+   "path": "independent-recomputation/out-path-a.json",
+   "sha256": "6d30ae8b57e78f904e35caa325389cd399db2100f4e730903da14c978b4b6d76"
+  },
+  {
+   "bytes": 1437,
+   "path": "independent-recomputation/out-path-b.json",
+   "sha256": "191f28054fee5bb263d52f6333d5d1bd05123b019d76ac444d4db8d1d2a08977"
+  },
+  {
+   "bytes": 1459,
+   "path": "independent-recomputation/path-a-collection-txt.py",
+   "sha256": "3722b650ab05ffaecb667647bb412d57220d6d7fdb5d7dc79a4f916e70c2cc6c"
+  },
+  {
+   "bytes": 1619,
+   "path": "independent-recomputation/path-b-evidence-jsonl.py",
+   "sha256": "6400cdadaa54f761b213c9818b39bb0534228021cf7f83cd59bcb0f35eba086c"
+  },
+  {
+   "bytes": 982,
+   "path": "od91-corrected-digests.json",
+   "sha256": "661c54366e9a4e76079456597ab84f95708c3aea1786bd6904a9e79a1a2c874b"
+  },
+  {
+   "bytes": 734,
+   "path": "od98-transaction-and-gate-reconciliation.json",
+   "sha256": "aeb4e17981995da445ac38d6e4ca1adf8750fad7ac49352a3b68f9ee13cfea54"
+  },
+  {
+   "bytes": 4169,
+   "path": "promotion-and-closure-record.json",
+   "sha256": "6801a139334ddb012a5db096b196d78a16d0695fec20bbff186cc81ea2469756"
+  },
+  {
+   "bytes": 2742,
+   "path": "propagation-and-authorization-inventory.json",
+   "sha256": "96e368507167d69c26e282d1cf56573edb8460210ab9c4210cf6187cfefced35"
+  },
+  {
+   "bytes": 961,
+   "path": "prospective-acceptance-record.json",
+   "sha256": "fa8f15aa1bd4ebf33f5eca0f409caeecb6405433d55079b05577dbd4bed30b0d"
+  },
+  {
+   "bytes": 477,
+   "path": "ratified-governance-preservation.json",
+   "sha256": "a8efdf5c10c97fb33502b94e1f538ce9e6a423f7fd18e488d7a9fbcf2b66d32b"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - corrected-digest acceptance, 5138 baseline activated, REHP-2 formally closed",
+ "package": "rehp2-formal-closure-r1-digest-reconciliation",
+ "seal": "2026-12-13T17:41:54Z"
+}

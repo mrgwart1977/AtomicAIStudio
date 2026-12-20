@@ -1,0 +1,25 @@
+{
+  "event": "push",
+  "fallback_reasons": [],
+  "file_count": 9,
+  "files": [
+    ".github/workflows/ci.yml",
+    "backend/dep-locks/ci-windows-package-py3.12.json",
+    "backend/dep-locks/ci-windows-py3.12.json",
+    "backend/dep-locks/ci-windows-py3.14.json",
+    "backend/dep-locks/declared-ambient.json",
+    "backend/governance/dep_lock.py",
+    "backend/governance/dep_pins.json",
+    "backend/tests/test_governance_dep_lock.py",
+    "backend/tests/test_governance_verifier.py"
+  ],
+  "groups": {
+    "backend": true,
+    "frontend": true,
+    "package": true,
+    "tauri": true
+  },
+  "schema": "ci-classify/v1",
+  "status": "ok",
+  "unknown_paths": []
+}

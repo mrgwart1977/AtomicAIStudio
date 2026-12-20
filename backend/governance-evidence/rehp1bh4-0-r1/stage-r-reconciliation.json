@@ -1,0 +1,165 @@
+{
+ "artifact": "rehp1bh4-0-r1-stage-r",
+ "schema": "rehp1bh4-0-r1-stage-r/v1",
+ "created_utc_observed": "2026-12-08T00:45:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-866..895 - read-only; no executable verification performed or claimed",
+
+ "dispositions": {
+  "R1": "PASS - main 1d0647d, tree 6ca6de62, parents [6feb456,40863037] fresh-verified; PR233 merged; CI 47858711758/1; baseline 4879",
+  "R2": "PASS - all worktrees + fingerprints + manifests re-verified (gate0a)",
+  "R3": "PASS - H4-0 manifest e717c5f2 @9174B, 26/26 entries + receipt re-verified byte-exact",
+  "R4": "PASS (F132 RESOLVED) - exact census at 1d0647d: 15 governance modules + 13 composition-relevant test files = 28 files. Original H4-0 retained 24 snapshots = 15 modules + 9 test files (aec,ci_association,ecg,execution_custody,lineage,publication,tei,temporal,uem). The 'ten test files' phrasing overstated: 4 test files were enumerated in the inventory listing but NOT snapshot-retained: test_governance_input_profile.py (blob 7746de00), test_governance_reporter.py (09210228), test_governance_verifier.py (39090078), test_execbind_u5d0.py (081c6415). Classification: reporting/inventory discrepancy, NOT a source defect; gap closed now - all 4 captured as inert snapshots under supplement-snapshots/ (byte-identical git-show outputs, see source-inventory.json). 24+4=28 complete",
+  "R5": "PASS - H4 scope recovered verbatim (rehp1bh0/a17-a20 + DEC-428): integrated synthetic verification; H1-H3 integration; no new source beyond H1-H3; NEW file test_governance_ecg_hardening.py; ~8-12 composite identities provisional; full formal sequence",
+  "R6": "PASS - bounded search performed; searched sources: all backend/governance-evidence JSONs (grep 'H4-V'), rehp1bh0/a17-a20 + a4-a9 + evolution + r21-r22, rehp1bh12*/ acceptance JSONs, rehp1bh3-0*/ matrix/assessment/evolution, docs/*.md, ROADMAP.md, 4 retained session-history files (fa80a681, 5a2f51c7, 604f1b0b, 16db8b88 - the only files containing 'H4-V' references). Result: set registration + 3 labels recoverable; per-item text for 7 members unavailable. Search inventory recorded in historical_search.json",
+  "R7": "DISPOSITIONED (F131) - see v1_v10_dispositions: V4/V8/V10 label-recovered with source associations; V1,V2,V3,V5,V6,V7,V9 UNAVAILABLE",
+  "R8": "PASS - 4 static-only scenarios recovered verbatim (H12-acceptance J16): (1) same-exec duplicate launch, (2) corrupt/conflicting markers, (3) interrupted transition, (4) concurrent consumption. No V-numbers assigned to them (unsupported)",
+  "R9": "DONE - corrective-association.json published create-only; original report bytes untouched",
+  "R10": "DONE - prospective spec proposed as H4-IVS/v1 (separate identifier family; NOT represented as recovered history) - see prospective_spec.json",
+  "R11": "DONE - mapping: historical V-refs preserved as references; prospective IVS items carry the verification obligation; unknown member->scenario mappings remain UNKNOWN (mapping inside prospective_spec.json)",
+  "R12": "PASS (F138) - all 51 H4-0 deliverables mapped to physical artifacts (see deliverables_map): gate0a=1-6, stage-a-assessment=7-50, manifest+receipt=51; all A1-A40 dispositions retained verbatim; no material missing deliverable",
+  "R13": "PASS - retained H4-S01..S20 returned verbatim (see scenario_inventory.retained)",
+  "R14": "DONE - scenario reconciliation: inventory is sound; proposed changes recorded SEPARATELY as additions S21-S26 (never modified originals)",
+  "R15": "DONE - 25 invariants reconciled: 21 satisfied-by-source, 1 satisfied-with-observation (16), 1 open-gap (23 env-readiness -> characterization-only proposal), 2 program-level (25) - see invariant_reconciliation",
+  "R16": "DONE (F135) - dynamic-confirmation list: S01-S26 all require executable verification under separate authorization; NO static conclusion carries verification credit",
+  "R17": "PASS - coverage confirmed: duplicate execution (S13), duplicate recovery consumption (S02 + S16-adjacent), concurrent consumption (S02,S09 + new S21), corrupt/conflicting markers (S16,S17), eligibility-without-authority (S02,S22), consumption-without-terminal (S03 + unresolved-block check), recovery-without-replenishment (budget check + S23)",
+  "R18": "PASS - stop ordering covered: pre-launch (S01 analog for exec - new S24), during execution (S12), before CI binding (S01), post-marker (S04); scoped exceptions preserved; no external-cancellation claim",
+  "R19": "PASS - interruption coverage: missing records (S06,S17), missing receipt (new S25), conflicting records (S16), unresolved exec states (S03 + new S26 mid-terminal-section interruption)",
+  "R20": "PASS (F136) - capacities re-verified in source: 393,216 / 4,096 / 4 / 1,835,008 / 7,405,568 / 8 / 16 / 7,143,425; safe synthetic proposals: tmp-dir-only pressure tests using bounded record fills + controlled dir-entry exhaustion - NEVER real disk exhaustion",
+  "R21": "PASS - temporal coverage: null-uncertainty comparability (S18), overflow preservation (new), causal association ordering (S19 + sequence-slot scenario), occurrence-vs-content identity (S20-adjacent + artifact occurrence scenario); heterogeneous schemas preserved",
+  "R22": "PASS - acceptance boundary covered: S19 (accepted/promoted refusal w/o source) + positive case with valid independent source; execution-success-never-acceptance assertion",
+  "R23": "DONE (F137) - limitation characterized: env_key is caller-asserted (canonical header); mechanical binding absent; proposal = characterization scenario asserting the record honestly carries asserted identity (NOT a fix); no CER/REHP-1D dependency",
+  "R24": "PASS - reuse mapping: module-level behaviors covered by existing identities (dup-exec reservation, capacity refuse, stop precedence, conflict refusal per-family); genuinely new = cross-layer compositions only (mapping in regression_reuse)",
+  "R25": "DONE (F134) - exact N=26 proposed (20 retained + 6 new): H4-S01..S20 + S21..S26; node identities in regression_inventory; historical 8-12 provisional was floor estimate before cross-layer decomposition; arithmetic: 4879+26=4905 collection, 4869+26=4895 CI passes, 4862+26=4888 local, 149+26=175 focused, 333+26=359 tier2",
+  "R26": "DONE - deterministic fixtures proposed (fixture_design): threading.Barrier parties=2 for lock-order races; Event signals for interruption windows; monkeypatched NamespaceLock.acquire wrappers for deterministic interleaving; tmp_path roots; bounded timeout 30s/test default; zero sleep-only ordering",
+  "R27": "PASS - boundary retained: single new file backend/tests/test_governance_ecg_hardening.py; zero production/test/schema/policy/workflow/migration/lock changes; S11 physical-disk gap is characterization-only (no exhaustion) - within boundary",
+  "R28": "DONE - verification plan + arithmetic (verification_plan): stages engineering -> formal A-G -> PR -> merge -> merged-main -> promotion; N=26 pending ratification",
+  "R29": "DONE - 16-item blocking readiness checklist returned (readiness_checklist)",
+  "R30": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS - D1 prospective-spec ratification, D2 scenario+inventory freeze, D3 implementation authorization; historical V-text remains explicitly unavailable"
+ },
+
+ "v1_v10_dispositions": {
+  "V1": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V2": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V3": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V4": {"class": "label-recovered", "label": "interrupted transition", "sources": ["rehp1bh3-0/architecture-assessment-a1-a28.json A27", "rehp1bh3-0/h3-requirement-matrix.json ('crash after exit'->H4-V4)"], "origin_scenario": "interrupted transition (H12 static-only #3)"},
+  "V5": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V6": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V7": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V8": {"class": "label-recovered", "label": "terminal publication under pressure", "sources": ["rehp1bh3-0/architecture-assessment-a1-a28.json A27", "rehp1bh3-0/h3-requirement-matrix.json ('terminal-publication failure'->H4-V8)"], "origin_scenario": "corrupt/conflicting markers or interrupted transition (derivation ambiguous - UNKNOWN)"},
+  "V9": {"class": "unavailable", "note": "member of registered set; no recoverable text"},
+  "V10": {"class": "label-recovered", "label": "integrated budget accounting", "sources": ["rehp1bh3-0/architecture-assessment-a1-a28.json A27"], "origin_scenario": "concurrent consumption (H12 static-only #4) - plausible not proven; UNKNOWN"},
+  "set_authority": "rehp1bh12-acceptance/final-reconciliation.json J16/J17/F5 - registered set of 10 deferred dynamic obligations from 4 static-only scenarios; no redundant identifiers created",
+  "static_only_scenarios": ["same-exec duplicate launch", "corrupt/conflicting markers", "interrupted transition", "concurrent consumption"]
+ },
+
+ "scenario_reconciliation": {
+  "retained": "H4-S01..S20 verbatim from stage-a-assessment.json adversarial_inventory - unmodified",
+  "proposed_additions": [
+   {"id": "H4-S21", "scenario": "Deterministic concurrent recovery consumption: two threads race consume_recovery for same capability under explicit barrier", "expected": "exactly one marker commits; loser gets PublicationConflict/LineageViolation; no double-use", "req": "recovery single-use + ordering"},
+   {"id": "H4-S22", "scenario": "Eligibility grant consumed by binding where binding publish then fails (injected capacity exhaustion at ns.lock stage)", "expected": "eligibility stays consumed (fail-closed); no binding; no refund path exists", "req": "interrupted consumption ordering"},
+   {"id": "H4-S23", "scenario": "Post-recovery-execution budget audit: successful recovery-run does not increase committed budget or re-enable original consumed allowance", "expected": "committed count unchanged vs budget; second launch still BudgetExhausted/ownership-refused", "req": "non-replenishment"},
+   {"id": "H4-S24", "scenario": "Stop committed during pre-launch fence window (deterministic barrier between precheck and create)", "expected": "creation refused at fence re-evaluation or launch record absent + reservation unresolved; stop always wins ordering", "req": "ECG-R33-amend linearization"},
+   {"id": "H4-S25", "scenario": "Terminal section publishes terminal record but receipt publish fails (injected conflict)", "expected": "terminal committed + receipt absent recorded; disposition honest; reservation still unresolved until reconcile", "req": "missing-receipt honesty"},
+   {"id": "H4-S26", "scenario": "Temporal envelope abuse: forced uncertainty >300s + cross-domain ordering attempt in one composite record", "expected": "overflow flag preserved exactly; comparable()=False; record still publishes (envelope legal)", "req": "temporal integrity"}
+  ],
+  "gaps_closed": "concurrent consumption (V-origin #4), eligibility-vs-binding interruption, post-recovery budget audit, exec-path stop linearization, missing-receipt, overflow+cross-domain composite"
+ },
+
+ "invariant_reconciliation": "1-15,17-22,24: satisfied by accepted source (static). 16: satisfied + heterogeneity preserved (DEC-881). 23: open-gap -> characterization scenario only (F137). 25: program-level procedural (DEC pattern). ALL remain static conclusions - dynamic confirmation via H4-S inventory under separate authorization (F135)",
+
+ "regression_reuse": {
+  "existing_cover": "per-module: duplicate exec reservation, budget exhaustion, stop precedence, lock ordering, record conflict, corrupt refusal, capacity refuse, outcome classification, envelope validation - already covered by test_governance_{ecg,execution_custody,lineage,publication,ci_association,temporal} identities",
+  "new_required": "cross-layer compositions only: stop-vs-launch/stop-vs-marker/stop-vs-binding races, eligibility+binding interruption, concurrent consumption, post-recovery non-replenishment audit, missing-receipt honesty, physical-limitation characterization",
+  "no_modification": "existing 4,879 identities untouched"
+ },
+
+ "regression_inventory": {
+  "N": 26,
+  "file": "backend/tests/test_governance_ecg_hardening.py",
+  "identities": [
+   "tests/test_governance_ecg_hardening.py::TestH4StopCIAuthority::test_stop_wins_over_binding_publish",
+   "tests/test_governance_ecg_hardening.py::TestH4StopCIAuthority::test_eligibility_single_use_double_binding_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4StopCIAuthority::test_stop_between_binding_and_marker_refuses_marker",
+   "tests/test_governance_ecg_hardening.py::TestH4StopCIAuthority::test_marker_precedes_later_stop_no_retroactive_prevention",
+   "tests/test_governance_ecg_hardening.py::TestH4OutcomeIntegrity::test_claimed_matched_contradicts_computed_mismatched",
+   "tests/test_governance_ecg_hardening.py::TestH4OutcomeIntegrity::test_outcome_for_absent_binding_fails_closed",
+   "tests/test_governance_ecg_hardening.py::TestH4BoundedMultiplicity::test_ninth_artifact_occurrence_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4BoundedMultiplicity::test_seventeenth_late_association_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4BoundedMultiplicity::test_fifth_open_binding_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4BoundedMultiplicity::test_projection_exceeding_domain_cap_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4ResourceCharacterization::test_combined_logical_domains_admit_but_physical_failure_closes",
+   "tests/test_governance_ecg_hardening.py::TestH4ExecCustodyComposition::test_stop_during_terminal_section_preserves_evidence_blocks_next",
+   "tests/test_governance_ecg_hardening.py::TestH4ExecCustodyComposition::test_duplicate_exec_id_reservation_in_composite_flow",
+   "tests/test_governance_ecg_hardening.py::TestH4ExecCustodyComposition::test_stored_reservation_never_relaunches",
+   "tests/test_governance_ecg_hardening.py::TestH4ExecCustodyComposition::test_unknown_exit_with_complete_capture_stays_distinct",
+   "tests/test_governance_ecg_hardening.py::TestH4RecordIntegrity::test_conflicting_record_republish_refused_all_families",
+   "tests/test_governance_ecg_hardening.py::TestH4RecordIntegrity::test_corrupted_committed_record_fails_closed_all_families",
+   "tests/test_governance_ecg_hardening.py::TestH4TemporalIntegrity::test_cross_domain_or_null_uncertainty_not_comparable",
+   "tests/test_governance_ecg_hardening.py::TestH4AcceptanceBoundary::test_accepted_and_promoted_without_independent_source_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4AcceptanceBoundary::test_nested_carved_budget_beyond_allowance_refused",
+   "tests/test_governance_ecg_hardening.py::TestH4ConcurrencyDeterminism::test_concurrent_recovery_consumption_exactly_one_wins",
+   "tests/test_governance_ecg_hardening.py::TestH4Interruption::test_eligibility_consumed_then_binding_publish_fails_stays_consumed",
+   "tests/test_governance_ecg_hardening.py::TestH4Interruption::test_recovery_execution_does_not_replenish_budget",
+   "tests/test_governance_ecg_hardening.py::TestH4StopLinearization::test_stop_inside_fence_prectl_window_wins_over_creation",
+   "tests/test_governance_ecg_hardening.py::TestH4Interruption::test_terminal_committed_receipt_failed_honest_unresolved",
+   "tests/test_governance_ecg_hardening.py::TestH4TemporalIntegrity::test_uncertainty_overflow_and_cross_domain_composite"
+  ],
+  "arithmetic": {"collection": "4879+26=4905", "ci_passes": "4869+26=4895", "local_passes": "4862+26=4888", "focused": "149+26=175", "tier2": "333+26=359", "skips": "10 CI + 17 local unchanged", "protected": "2190 unchanged"},
+  "status": "PROPOSED - requires owner ratification; not frozen"
+ },
+
+ "fixture_design": {
+  "synchronization": "threading.Barrier(2) for two-party lock races; threading.Event readiness signals (acquired/before-create/published); monkeypatched lock acquire wrappers inserting deterministic interleaving points - never sleep-only ordering",
+  "interruption": "exception injection at exact publish seams (create_temp/publish_final wrappers raising controlled PublicationError); deterministic, not process-kill",
+  "resource_pressure": "bounded record fills within tmp_path dirs; dir-entry exhaustion via controlled file counts; NO real disk exhaustion; optional fake-full via monkeypatched publish failure",
+  "isolation": "tmp_path fixture roots per test; unique root_id/ns_id/binding_id per test; no shared evidence dirs",
+  "cleanup": "pytest tmp_path auto-clean; no subprocess in proposed scenarios except optional bounded child for exit-observation composition (bounded timeout+terminate/kill, matching existing ecg_runner fixtures)",
+  "bounded_timeout": "30s per test default via lock_timeout=0.5-2s parameters; no unbounded joins",
+  "prohibited": "real provider calls, real CI submission, production runtime, credential access, real disk exhaustion, installer execution, historical evidence mutation"
+ },
+
+ "readiness_checklist": [
+  "1 accepted checkpoint re-verified (main/tree/parents)",
+  "2 owner-ratified prospective spec (H4-IVS/v1) OR recovered V-enumeration",
+  "3 frozen scenario inventory (ratified S01..S26 set)",
+  "4 frozen regression identities + N",
+  "5 tests-only source boundary authorized",
+  "6 isolated worktree plan (new worktree or reuse pattern; owner direction)",
+  "7 historical worktree preservation gate",
+  "8 environment+dependency identity confirmation (otel pin vs bounded exception)",
+  "9 FFmpeg prerequisite availability check",
+  "10 exact invocation path validation",
+  "11 static import+fixture prerequisite review",
+  "12 unique create-only evidence destinations",
+  "13 direct process-exit custody for any child fixtures",
+  "14 bounded verification+correction allowances frozen",
+  "15 mandatory-stop enforcement declared",
+  "16 canonical evidence completeness requirements (P1-P10)"
+ ],
+
+ "verification_plan": "stages: ratification(D1-D3) -> bounded test-authoring candidate -> engineering verification (bounded invocations) -> Formal A-G -> exact-head PR -> merge -> merged-main verification -> conditional promotion; zero execution performed under this DEC",
+
+ "historical_search": {
+  "sources": ["all governance-evidence JSONs ('H4-V' grep)", "rehp1bh0/a17-a20,a4-a9,evolution,r21-r22", "rehp1bh12*/acceptance JSONs", "rehp1bh3-0*/matrix,assessment,evolution", "docs/*.md+ROADMAP.md", "4 session-history files containing 'H4-V'"],
+  "result": "set+3 labels recoverable; 7 member texts unavailable; original enumerating owner text not present in retained artifacts"
+ },
+
+ "findings": {
+  "F131": "classified - historical requirement limitation; 3 labels + set-registration recoverable; 7 texts unavailable; NO invention",
+  "F132": "resolved - exact 28-file census; 4 missing snapshots now retained; original 'ten test files' phrasing was loose enumeration, not concealed omission",
+  "F133": "corrected - create-only association published; original preserved",
+  "F134": "reconciled - provisional 8-12 (pre-decomposition floor) vs exact proposed N=26 post cross-layer decomposition; evidence-supported, no arbitrary target",
+  "F135": "enforced - all conclusions static-only; zero dynamic credit",
+  "F136": "preserved - logical vs physical distinction; safe synthetic proposals only",
+  "F137": "preserved - asserted-vs-mechanical limitation characterized; no CER/REHP-1D dependency",
+  "F138": "resolved - 51 deliverables mapped; no material gap"
+ },
+
+ "owner_decisions": {
+  "mandatory": ["D1 ratify H4-IVS/v1 prospective spec or supply recovered V-enumeration", "D2 ratify scenario inventory S01..S26 + freeze N=26", "D3 authorize tests-only implementation stage with exact boundary"],
+  "optional": ["O1 worktree arrangement for implementation", "O2 env-readiness characterization inclusion"],
+  "blocking": "none beyond unratified proposals"
+ },
+ "final_readiness": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS"
+}

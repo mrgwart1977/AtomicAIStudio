@@ -1,0 +1,222 @@
+{
+ "artifact": "b3c-c3-h1-h7-recovery-reconciliation",
+ "H1_preservation": "original artifacts retained at backend/governance-evidence/b3c-c3/: gate0a-b3c-c3.json, stage-a-spec.json, formal-verification-failure-bdf0e3f.json; overflow console captures (devin temp overflow dir: 97681160=B-run console, 5baf6320=c3 collection); original candidate bdf0e3f + branch retained unpushed",
+ "H2_reconciliation": {
+  "A": {
+   "invocation": "python -m pytest tests --collect-only -q",
+   "env": "backend/.venv python 3.14, Windows",
+   "result": "4608 = 4535+73",
+   "exit": 0
+  },
+  "B": {
+   "invocation": "python -m pytest tests/test_qualification_c3.py -q",
+   "env": "backend/.venv python 3.14, Windows",
+   "result": "54 failed / 19 passed, 6.04s",
+   "exit": 1
+  },
+  "failed_nodes": [
+   "tests/test_qualification_c3.py::TestAttempt::test_attempt_bool_seq_refused",
+   "tests/test_qualification_c3.py::TestAttempt::test_attempt_label_non_str_refused",
+   "tests/test_qualification_c3.py::TestAttempt::test_attempt_seq_non_int_refused",
+   "tests/test_qualification_c3.py::TestAttempt::test_attempt_seq_zero_refused",
+   "tests/test_qualification_c3.py::TestAttempt::test_attempt_unknown_field_refused",
+   "tests/test_qualification_c3.py::TestBounds::test_cyclic_input_refused",
+   "tests/test_qualification_c3.py::TestBounds::test_malformed_json_corrupt",
+   "tests/test_qualification_c3.py::TestBounds::test_observation_context_bound",
+   "tests/test_qualification_c3.py::TestBounds::test_oversized_read_corrupt",
+   "tests/test_qualification_c3.py::TestBounds::test_unsupported_type_refused",
+   "tests/test_qualification_c3.py::TestCancel::test_after_commit_committed_stands",
+   "tests/test_qualification_c3.py::TestCancel::test_before_commit_removes_temp",
+   "tests/test_qualification_c3.py::TestCancel::test_before_temp_writes_nothing",
+   "tests/test_qualification_c3.py::TestCancel::test_invalid_stage_refused",
+   "tests/test_qualification_c3.py::TestCapacity::test_foreign_bytes_counted",
+   "tests/test_qualification_c3.py::TestConcurrency::test_distinct_attempts",
+   "tests/test_qualification_c3.py::TestConcurrency::test_lock_serializes_outcomes_legal",
+   "tests/test_qualification_c3.py::TestConcurrency::test_same_attempt_conflicting",
+   "tests/test_qualification_c3.py::TestConcurrency::test_same_attempt_same_content",
+   "tests/test_qualification_c3.py::TestContainment::test_missing_root_refused",
+   "tests/test_qualification_c3.py::TestContainment::test_non_directory_root_refused",
+   "tests/test_qualification_c3.py::TestContainment::test_real_dir_namespace_created_once",
+   "tests/test_qualification_c3.py::TestNonActivation::test_published_declarations",
+   "tests/test_qualification_c3.py::TestNonActivation::test_refused_declarations",
+   "tests/test_qualification_c3.py::TestPublish::test_attempt_key_mismatch_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_distinct_attempts_coexist",
+   "tests/test_qualification_c3.py::TestPublish::test_divergent_attempts_coexist",
+   "tests/test_qualification_c3.py::TestPublish::test_existing_conflicting_bytes_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_fabricated_consistent_result_stored_as_synthetic",
+   "tests/test_qualification_c3.py::TestPublish::test_lock_held_contention_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_missing_required_field_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_oversized_record_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_published_outcome_and_bytes",
+   "tests/test_qualification_c3.py::TestPublish::test_record_key_format_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_record_key_mismatch_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_same_attempt_conflicting_record_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_subject_key_mismatch_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_tampered_result_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_unknown_field_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_verified_existing_idempotent",
+   "tests/test_qualification_c3.py::TestPublish::test_wrong_contract_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_wrong_evidence_class_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_wrong_non_activation_refused",
+   "tests/test_qualification_c3.py::TestPublish::test_wrong_schema_version_refused",
+   "tests/test_qualification_c3.py::TestReconcile::test_clean_committed_inventory",
+   "tests/test_qualification_c3.py::TestReconcile::test_corrupt_committed_classified",
+   "tests/test_qualification_c3.py::TestReconcile::test_foreign_and_orphan_classification",
+   "tests/test_qualification_c3.py::TestRetrieval::test_corrupt_bytes",
+   "tests/test_qualification_c3.py::TestRetrieval::test_corrupt_embedded_result",
+   "tests/test_qualification_c3.py::TestRetrieval::test_filename_attempt_mismatch_corrupt",
+   "tests/test_qualification_c3.py::TestRetrieval::test_unsupported_version",
+   "tests/test_qualification_c3.py::TestRetrieval::test_verified_round_trip",
+   "tests/test_qualification_c3.py::TestVectors::test_record_key_and_filename_vectors",
+   "tests/test_qualification_c3.py::TestVectors::test_result_key_vector"
+  ],
+  "passed_nodes": [
+   "tests/test_qualification_c3.py::TestCapacity::test_aggregate_boundary_ok",
+   "tests/test_qualification_c3.py::TestCapacity::test_aggregate_projection_refused",
+   "tests/test_qualification_c3.py::TestCapacity::test_dir_entries_bound",
+   "tests/test_qualification_c3.py::TestContainment::test_junction_ns_refused_simulated",
+   "tests/test_qualification_c3.py::TestContainment::test_reparse_flag_table",
+   "tests/test_qualification_c3.py::TestContainment::test_unsafe_component_table",
+   "tests/test_qualification_c3.py::TestIsolation::test_authorized_import_surface",
+   "tests/test_qualification_c3.py::TestIsolation::test_decoys_detected",
+   "tests/test_qualification_c3.py::TestIsolation::test_exact_consumer_registry",
+   "tests/test_qualification_c3.py::TestIsolation::test_no_forbidden_domain_imports",
+   "tests/test_qualification_c3.py::TestPublish::test_input_not_mapping_refused",
+   "tests/test_qualification_c3.py::TestReconcile::test_absent_namespace_evaluated",
+   "tests/test_qualification_c3.py::TestReconcile::test_lock_present_observed_only",
+   "tests/test_qualification_c3.py::TestRetrieval::test_absent",
+   "tests/test_qualification_c3.py::TestRetrieval::test_absent_namespace",
+   "tests/test_qualification_c3.py::TestRetrieval::test_malformed_key_refused",
+   "tests/test_qualification_c3.py::TestVectors::test_attempt_key_vector",
+   "tests/test_qualification_c3.py::TestVectors::test_attempt_label_vector",
+   "tests/test_qualification_c3.py::TestVectors::test_subject_key_vector"
+  ],
+  "mechanism_uniform": "all 54 = KeyError 'profile_id' at qualification_applicability.py:107 during _result fixture construction (108 KeyError mentions = 54 in error lines); no independent second mechanism",
+  "classification": "fixture-construction failures \u2014 the 54 intended behavioral assertions were never executed; only fixture-building was exercised"
+ },
+ "H3_fixture_schema_comparison": {
+  "accepted_c2_fixture_fields": [
+   "contract",
+   "evaluator",
+   "subject_key",
+   "evaluation_status",
+   "evidence_validity",
+   "criteria_outcome",
+   "current_applicability",
+   "per_criterion",
+   "reasons",
+   "evidence_digest",
+   "inputs_digest",
+   "profile_digest",
+   "profile_id",
+   "policy_id",
+   "non_activation",
+   "result_key"
+  ],
+  "original_c3_fixture_missing": [
+   "profile_id"
+  ],
+  "correct_value": "'prof-synth-1' \u2014 the existing synthetic profile identity already used in subject.profile_id and the result profile association; NOT a placeholder",
+  "adapter_required": [
+   "subject_key",
+   "inputs_digest",
+   "evidence_digest",
+   "profile_digest",
+   "profile_id",
+   "policy_id",
+   "per_criterion",
+   "evaluation_status",
+   "evidence_validity",
+   "criteria_outcome",
+   "current_applicability",
+   "reasons"
+  ],
+  "note": "_REQUIRED_RESULT_FIELDS omits profile_id but adapter _result_key requires it \u2014 implicit requirement inherited from accepted C-II semantics; C-II callers conventionally supply results carrying profile_id (c2 fixture convention); C-III adopts the same convention"
+ },
+ "F1_plan": "insert 'profile_id': 'prof-synth-1' into _result fixture dict \u2014 one line, mirrors test_qualification_c2.py:78 exactly",
+ "F2_plan": {
+  "site": "_validate_record in app/domain/qualification_evidence.py, around the single _verify_result_integrity(rec['result']) call",
+  "form": "try: _verify_result_integrity(rec['result']) except (KeyError, TypeError): _refuse('RESULT_INVALID')",
+  "scope": "narrow \u2014 only the C-II verifier call; Refusal behavior unchanged; no blanket handler; no process-control catches; valid results unchanged; canonical identity semantics unchanged",
+  "justification": "post-_norm inputs are exact JSON-native types so only missing-key KeyError or exotic TypeError can escape; converting to RESULT_INVALID satisfies the ratified controlled-refusal contract on malformed input in publish AND read/reconcile paths"
+ },
+ "H5_plan": {
+  "new_tests": [
+   "missing profile_id result -> refused RESULT_INVALID + no file",
+   "missing adapter field 'reasons' -> refused",
+   "adapter-required field wrong type (profile_id list) -> refused",
+   "result non-dict container -> refused RESULT_INVALID",
+   "result.subject_key contradicts record.subject_key -> SUBJECT_MISMATCH",
+   "malformed result -> refused + namespace empty (no committed publication)",
+   "committed record with profile_id-missing result -> retrieval corrupt",
+   "committed record with profile_id-missing result -> reconcile corrupt",
+   "valid result still publishes (preservation guard)",
+   "refused envelope carries non_activation on malformed path",
+   "read-only observation leaves malformed committed bytes byte-identical (no repair/adoption/deletion)",
+   "monkeypatched verifier raising KeyError -> refused RESULT_INVALID (guard coverage)",
+   "monkeypatched verifier raising ValueError -> propagates uncaught (no indiscriminate translation)"
+  ],
+  "increase": "+13 nodes -> expected N=86 (actual via fresh collection)"
+ },
+ "H6_smoke_disposition": {
+  "executions": [
+   {
+    "n": 1,
+    "kind": "py_compile",
+    "target": "module+tests",
+    "when": "pre-freeze",
+    "classification": "static syntax check"
+   },
+   {
+    "n": 2,
+    "kind": "python -c hashlib/json digest derivation",
+    "target": "vectors (subject/attempt/record)",
+    "when": "pre-freeze",
+    "classification": "independent canonical computation \u2014 module under test NOT imported"
+   },
+   {
+    "n": 3,
+    "kind": "scanner simulation python",
+    "target": "6 registries over real tree",
+    "when": "pre-freeze",
+    "classification": "static text analysis required by static review"
+   },
+   {
+    "n": 4,
+    "kind": "functional smoke #1",
+    "target": "import + fixture build",
+    "when": "pre-freeze",
+    "result": "KeyError profile_id on ad-hoc result (same defect, disclosed)",
+    "classification": "prohibited exploratory execution \u2014 disclosed, preliminary diagnostic only"
+   },
+   {
+    "n": 5,
+    "kind": "functional smoke #2",
+    "target": "publish/verify/conflict/reconcile/contention/race on tempfile dirs",
+    "when": "pre-freeze",
+    "result": "all outcomes legal",
+    "classification": "prohibited exploratory execution \u2014 disclosed, preliminary diagnostic only"
+   },
+   {
+    "n": 6,
+    "kind": "pytest --collect-only",
+    "target": "full suite + c3 + gov files",
+    "when": "pre/post-freeze",
+    "classification": "matrix A input"
+   },
+   {
+    "n": 7,
+    "kind": "formal B run",
+    "target": "test_qualification_c3.py",
+    "when": "post-freeze",
+    "classification": "sanctioned single matrix execution"
+   }
+  ],
+  "compliance": "entirely synthetic; tempfile.TemporaryDirectory only; no runtime/provider/spend; no production source changed; no evidence destroyed; no protected test weakened; no unrelated mutation",
+  "ratification": "meets all H6 conditions -> owner retrospective nonblocking ratification applies; classified preliminary diagnostic, never counted toward A-G",
+  "influence": "smoke results did NOT alter Stage A or implementation decisions (they validated the intended design; the fixture defect was orthogonal)"
+ },
+ "H7_stage_a_preservation": "F1 restores intended fixture parity (spec already required well-formed results); F2 tightens a refusal boundary ALREADY specified (controlled refusal classes); neither alters four-layer identity, record schema, attempt protocol, commit point, cancellation, containment, bounds, capacity, concurrency or retrieval semantics; no second ledger, no mutable index, no active qualification pointer, no new contract, no dependency",
+ "correction_boundary": "exactly 2 of the 4 authorized paths touched (module + c3 test); c1/c2 registry lines byte-identical",
+ "material_blocker": "NONE \u2014 both defects inside the C-III validation/test boundary"
+}

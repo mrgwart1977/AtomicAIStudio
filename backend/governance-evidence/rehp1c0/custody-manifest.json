@@ -1,0 +1,118 @@
+{
+  "schema": "rehp1c0-manifest/v1",
+  "artifact": "rehp1c0-custody-manifest",
+  "created_utc_observed": "2026-12-05T19:39:58Z",
+  "assembly": "programmatic (python directory scan)",
+  "self_digest_excluded": true,
+  "artifact_count": 11,
+  "deliverable_mapping": {
+    "a1-a2-reconciliation-inventory.json": [
+      2,
+      3
+    ],
+    "a10-a12-tei-ci.json": [
+      11,
+      12,
+      13
+    ],
+    "a13-a15-eval-bounds-schema.json": [
+      14,
+      15,
+      16
+    ],
+    "a17-a18-regression-mapping.json": [
+      18,
+      19
+    ],
+    "a19-a22-boundaries-procedure.json": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "a23-a24-prereqs-cost.json": [
+      24,
+      25
+    ],
+    "a3-a16-architecture-dependency.json": [
+      4,
+      17
+    ],
+    "a4-a6-contracts.json": [
+      5,
+      6,
+      7
+    ],
+    "a7-a9-aec-execution-exception.json": [
+      8,
+      9,
+      10
+    ],
+    "gate0a-checkpoint.json": [
+      1
+    ],
+    "preservation-deviations-nextauth.json": [
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "entries": [
+    {
+      "file": "a1-a2-reconciliation-inventory.json",
+      "sha256": "ff458413a8b7e1ddda0c405d6929854994cf65cd0bf46b8406939254e1b107a5",
+      "size_bytes": 5479
+    },
+    {
+      "file": "a10-a12-tei-ci.json",
+      "sha256": "320bc2631200bcc50797ca36ea8e1c5480a5da406d20e6c36f57acf794014519",
+      "size_bytes": 4534
+    },
+    {
+      "file": "a13-a15-eval-bounds-schema.json",
+      "sha256": "46ecb4790f0df9932942945dbd518b9c0da338afd4a7ece6dfa179038a2bc142",
+      "size_bytes": 4330
+    },
+    {
+      "file": "a17-a18-regression-mapping.json",
+      "sha256": "f6cd7402142b588438b4433a75ef3c9b39362497fcb74ffc2a598f906b53fd55",
+      "size_bytes": 10181
+    },
+    {
+      "file": "a19-a22-boundaries-procedure.json",
+      "sha256": "b57286fe2bfab2242d3fb3dac6a3598973336dc9ca4bf303a9ec8693c53d5a03",
+      "size_bytes": 6795
+    },
+    {
+      "file": "a23-a24-prereqs-cost.json",
+      "sha256": "28ffb8968ee1e227cbd6d39b370c522cbf82e1820581bb3e6f1af41d3d7f1516",
+      "size_bytes": 3368
+    },
+    {
+      "file": "a3-a16-architecture-dependency.json",
+      "sha256": "61a3ef4333d7fe41f579b4097ddf57600e883dd3c6375ef76f757e41a5896499",
+      "size_bytes": 5063
+    },
+    {
+      "file": "a4-a6-contracts.json",
+      "sha256": "1ca1f343fa9b79f89983a447a8278207f6b68cbac3d25050bfcf55416457c2f0",
+      "size_bytes": 7151
+    },
+    {
+      "file": "a7-a9-aec-execution-exception.json",
+      "sha256": "d9a00cf0ec2b803c606537bac0ab04774c745c1e8679e8f7f253c244e035c6f0",
+      "size_bytes": 5673
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "2ec9346b6401ee4126afbed2a4b6d3ba6f1e6991226b1c45b5bd8a031372609a",
+      "size_bytes": 4579
+    },
+    {
+      "file": "preservation-deviations-nextauth.json",
+      "sha256": "7d0f8accdd1c688e499e44be0530d24c957c8be5680061dcca0ccd0fed412b1a",
+      "size_bytes": 2575
+    }
+  ]
+}

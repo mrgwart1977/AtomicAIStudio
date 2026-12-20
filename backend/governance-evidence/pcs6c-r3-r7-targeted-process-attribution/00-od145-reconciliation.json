@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6cr3r7-recon/v1",
+  "chronology": {
+    "synthetic_dir_created": "18:33:0x",
+    "watcher_start_and_observation_start": "18:33:15.182",
+    "plan_03_synthetic_plan_json_written": "~18:34-18:35 (sealed label 18:35:00Z embedded)",
+    "discrepancy": "OBSERVATION STARTED ~90-105s BEFORE plan seal — §16 prospective-sealing precondition violated",
+    "finding": "F-2-784"
+  },
+  "gate_ledger": {
+    "reported": "25 PASS / 5 ASSESSED",
+    "enumerated_assessed": "RR6-08, RR6-10, RR6-12, RR6-15, RR6-24, RR6-25 = 6 distinct",
+    "discrepancy": "arithmetic inconsistent: either 24/6 or 25/5 — reported summary does not match enumeration",
+    "finding": "F-2-785",
+    "effective": "6 assessed entries stand; count summary incorrect"
+  },
+  "od141_manifest_digest": {
+    "recorded": "d3ccb0b0cd2fd2f8a2cc44f40eebe45a55f1ff8d2c393f45a59c35e8959c8774",
+    "current_file_sha256": "d3ccb0b08a4b6c68b4e78dce36302b9a24a7aa52da1b860333c79cf2d8b68774",
+    "entries": "10/10 byte-verify against manifest entries — content intact",
+    "cause_assessment": "manifest.json regenerated during the documented post-E3 restore+re-seal (seal artifact itself records supersession); recorded digest reflects an intermediate serialization — custody-METADATA defect, not content loss",
+    "finding": "F-2-786",
+    "convention_note": "namespace uses manifest.json (manifest/v1 JSON); OD145 used manifest.txt — both self-describing; byte-verification remains valid"
+  }
+}

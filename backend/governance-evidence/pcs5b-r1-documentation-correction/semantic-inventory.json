@@ -1,0 +1,67 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "files": [
+  "AGENTS.md",
+  "ROADMAP.md"
+ ],
+ "kind": "documentation-semantic-inventory/v1",
+ "stale_statements_found": [
+  {
+   "authority": "rehp1bh-closure-final/v1; closure-record OD69; rgh1c4-closure OD45; rgh1c5-final-decision OD55",
+   "file": "AGENTS.md",
+   "line": 26,
+   "statement": "REHP-1B chain listed without closure marker; IV-D omitted from closed list; RGH-1C4/C5 absent",
+   "status": "stale-incomplete"
+  },
+  {
+   "authority": "closure effective 2026-12-08 / 2026-12-11",
+   "file": "AGENTS.md",
+   "line": 28,
+   "statement": "REHP-1B-H consolidated formal closure pending; REHP-1C-IV-D pending formal acceptance",
+   "status": "stale"
+  },
+  {
+   "authority": "OD69/OD45/OD55/2026-12-08 records",
+   "file": "AGENTS.md",
+   "line": 48,
+   "statement": "REHP-1C-IV-D closeout acceptance pending; RGH-1C4 transition + provider-scenario verification held; RGH-1C5 actor separation held; 1B-H closure pending in completed list",
+   "status": "stale"
+  },
+  {
+   "authority": "PR #222 b496072 effective; PR #235 5ef7a9ca; OD69",
+   "file": "ROADMAP.md",
+   "line": 50,
+   "statement": "RR-06 closure becomes effective only after doc merge; REHP-1B-H closure prepared/becomes effective only after; IV-D pending",
+   "status": "stale"
+  },
+  {
+   "authority": "closure effective 2026-12-08",
+   "file": "ROADMAP.md",
+   "line": 71,
+   "statement": "REHP-1B-H formal closure pending",
+   "status": "stale"
+  },
+  {
+   "authority": "OD69 closure",
+   "file": "ROADMAP.md",
+   "line": 72,
+   "statement": "REHP-1C-IV-D pending formal acceptance",
+   "status": "stale"
+  }
+ ],
+ "verified_correct_statements": [
+  "checkpoint a67bafbc/22bcab7f/occ 49131992264/1",
+  "baseline 5138 + corrected digests dd02126e/30c7991a + file-bytes defect reconciliation",
+  "Tier-1 2190/23 files digest 5aeb48be; Tier-2 574/17; policy d3b7d962",
+  "migration head 0030_u4; contracts preserved",
+  "REHP-1D closed OD75 + REQ-1D-10 deferred",
+  "REHP-1E closed OD81",
+  "REHP-2 closed OD99 + REQ-2-08 deferred",
+  "IV-A closed PR #237; IV-B closed PR #245",
+  "RGH-1C3 closed OD36 (ROADMAP line 52)",
+  "RGH-1C4 closed OD45 (ROADMAP line 52)",
+  "RR-05 held; beta3-D/E held; C4/C5/M4.1/DeepSeek/G1-R1/ECG-PCT/AEC-R13..15/REHP-3..6/CIPR/evidence store held",
+  "PR #220 closed-as-superseded preserved; historical CI failures preserved; inherited Ruff debt preserved",
+  "REHP-1A evidence-engineering pending implementation authorization; M4.1 first run pending host RAM; LTX pending maturity"
+ ]
+}

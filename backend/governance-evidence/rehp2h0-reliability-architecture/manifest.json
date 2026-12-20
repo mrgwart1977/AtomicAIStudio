@@ -1,0 +1,59 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "entries": [
+  {
+   "bytes": 20902,
+   "path": "acceptance-matrix.json",
+   "sha256": "5f077977dcc272597d457207b88810fb297a90021b52c78b0b21f457ce184a67"
+  },
+  {
+   "bytes": 4966,
+   "path": "gate-ledger.json",
+   "sha256": "214b3300c7aae1fe6081a93e17bb91949a28b9b24a343b5fba50b7c0c1584ec5"
+  },
+  {
+   "bytes": 1397,
+   "path": "h1-design.json",
+   "sha256": "cad3170cbfdd96d3ee3720f819d55df34b81cb1918faff350df1777a96010755"
+  },
+  {
+   "bytes": 2033,
+   "path": "h1-inventory.json",
+   "sha256": "710e9170977d26daf40f41ba063b159cb623ba903687f460b8b7070b0bb00304"
+  },
+  {
+   "bytes": 1132,
+   "path": "h2-design.json",
+   "sha256": "f303d095e5babc38e79a30d29785e5f1613451b6d8e7141ab450235ee89f8a93"
+  },
+  {
+   "bytes": 1991,
+   "path": "h2-inventory.json",
+   "sha256": "0dbd17fdfcf7b69f5ecac6161bdf6a5dc5fcbd76db6e0243c08d6928a8e57e43"
+  },
+  {
+   "bytes": 1416,
+   "path": "h3-design.json",
+   "sha256": "99edc03bb13eedc2091bea943c8c12c658ea8a222028225bd083eb28e4942ba4"
+  },
+  {
+   "bytes": 850,
+   "path": "preservation-and-readiness.json",
+   "sha256": "224601f83dcf566e79c78e15c4a53d72e0afce4d10774ebfc950f54ade901196"
+  },
+  {
+   "bytes": 2004,
+   "path": "proposed-allowlist.json",
+   "sha256": "c62ceb6291057b9f880ebf82d8b7d75980e6e6c7afed58ff9599209a01810c95"
+  },
+  {
+   "bytes": 1249,
+   "path": "residual-reconciliation.json",
+   "sha256": "eef7652bcb120714cf990711908d463e4cfe010430b7aa6d94db0a3d5d46697b"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - architecture + bounded implementation readiness established; implementation held",
+ "package": "rehp2h0-reliability-architecture",
+ "seal": "2026-12-14T00:15:00Z"
+}

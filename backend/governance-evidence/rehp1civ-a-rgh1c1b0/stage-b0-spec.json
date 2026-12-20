@@ -1,0 +1,46 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1b0-spec",
+ "schema": "rehp1civ-a-rgh1c1b0/v1",
+ "created_utc_observed": "2026-12-09T13:20:00Z",
+ "decision_identity": "DEC-RGH1C1B0-OD20 — Stage B0 read-only execution preflight (namespace verified; bound to DEC-R554-OD13 → DEC-RGH1C1-OD19)",
+ "gate0": "PASS — remote main 715d2cac; 18 governed packages / 101 manifest entries zero-mismatch incl. rgh1c1a manifest 69a10c84; original worktree b6c84b28 + 4 unstaged preserved; local main 3fecfeda; ruleset 26991619 unchanged",
+ "BD01_reconciliation": {
+  "stage_a_inclusion": "rgh1c1a package (4 files: source-inventory.jsonl, stage-a-spec.json, custody-manifest.json, custody-receipt.json) folded into E1 governed set",
+  "updated_counts": {"E1": [137, 19675733], "E2": [698, 126153763], "E3": [339, 1106872324], "E4": [0, 0], "total": [1174, 1252741420]},
+  "note": "E3 340→339: source-inventory.jsonl moved from evidence root into rgh1c1a at Stage A publication — reclassified E1, not omitted",
+  "cutoff_rule": "first-archive input = frozen inventory at Stage B1 cutoff; includes this B0 package and any authorized governed records published before cutoff; archive-internal index + post-cutoff receipts belong to next epoch; no retroactive ratification of E2/E3"
+ },
+ "BD02_encryption": {
+  "owner_selection": "age authenticated encryption",
+  "availability": "age NOT installed — absent from PATH, scoop shims, WinGet Links, chocolatey bin",
+  "age_keygen": "NOT installed",
+  "proposed_install": "age-v1.x.y-windows-amd64.zip from github.com/FiloSottile/age releases (latest stable ≥7 days old); integrity: publisher-signed checksums + sha256 verification + optional Authenticode check; REQUIRES SEPARATE AUTHORIZATION",
+  "recipient_model": "native age X25519 recipient — owner runs age-keygen in trusted environment, retains private identity; Devin receives ONLY the public recipient string (age1...); correspondence verified by owner before B1; no key material ever enters Devin conversation, files, logs, manifests, receipts or git",
+  "fallback": "none without owner decision — no silent switch to passphrase or gpg (gpg.exe present at C:\\Program Files\\Git\\usr\\bin\\gpg.exe is NOT authorized as substitute)"
+ },
+ "packaging_tool": {
+  "primary": "bsdtar 3.8.9 (libarchive 3.8.9) at C:\\Windows\\System32\\tar.exe — OS-bundled, supported; handles Windows paths, large files, streamed create/extract",
+  "alternate": "GNU tar 1.35 at C:\\Program Files\\Git\\usr\\bin\\tar.exe",
+  "format": "uncompressed .tar payload streamed directly into age (no intermediate plaintext archive on disk)"
+ },
+ "archive_format": {
+  "filename": "evidence-backup-<YYYYMMDD>-<epoch-id>.tar.age",
+  "pipeline": "tar -cf - -C backend/governance-evidence <filelist> | age -r <age1...> -o <archive>.tar.age  (PROSPECTIVE — unexecuted)",
+  "compression": "none — payload dominated by incompressible installers/zips (~1.03 GB of 1.25 GB); avoids gzip CPU cost and preserves streaming simplicity; owner may choose zstd via tar later",
+  "internal_index": "source-inventory (path+sha256+bytes+class) embedded inside archive AND retained externally; inventory digest binds archive input",
+  "incomplete": "write to <name>.partial then rename on both-process success; .partial never published as complete"
+ },
+ "BD03_staging_candidates": [
+  {"path": "E:\\atomic-evidence-staging\\", "exists": false, "device": "Disk 2 — TOSHIBA External USB 3.0", "fs": "NTFS", "free_GB": 840, "notes": "physically independent of primary (Disk 1 NVMe); huge headroom; candidate to double as SECONDARY destination; no cloud-sync indicators observed"},
+  {"path": "D:\\atomic-evidence-staging\\", "exists": false, "device": "Disk 0 — WDC WD10EZEX HDD", "fs": "NTFS", "free_GB": 46, "notes": "independent internal device; sufficient capacity; 96% full"},
+  {"path": "C:\\atomic-evidence-staging\\", "exists": false, "device": "Disk 1 — NVMe Micron 2300 (primary)", "fs": "NTFS", "free_GB": 73, "notes": "same device as source — acceptable ONLY as staging working area; cannot satisfy secondary independence"}
+ ],
+ "BD03_capacity": "peak working set = streamed archive (~1.0–1.1 GB) + isolated restore working set (~1.25 GB) + inventory overhead → ~2.5 GB minimum; recommend ≥5 GB free, prefer 10 GB; E: (840 GB) and D: (46 GB) satisfy; C: (73 GB) satisfies staging-only",
+ "physical_independence": "verified via Get-Partition DiskNumber + Get-PhysicalDisk: source on Disk 1 (NVMe); E: Disk 2 external USB = true independence; D: Disk 0 = true independence",
+ "ED07_disposition": "capacity/filesystem method frozen; destination execution compatibility NOT PASS — requires owner-approved destination + authorized write probe at Stage B1/C",
+ "BD04_digest_arch": "external receipt record: archive-id, filename, final bytes, sha256(final .tar.age), input-inventory sha256, tool versions+paths+hashes, recipient fingerprint (non-secret), creation timestamp, source checkpoint 715d2cac, governed-package count, manifest-entry count, verification disposition — digest NEVER embedded in the archive it describes; recommend owner-held independent digest copy",
+ "BD05_confidentiality": "internal-confidential classification retained; streaming tar→age = zero plaintext intermediate; both PIPESTATUS verified (upstream tar failure cannot be masked by age success); restore into isolated authorized dir with member-path traversal validation; no secrets in args/env/files/logs/manifests/receipts/git",
+ "BD06_recovery": "owner-controlled decryption — owner performs private-key operation in trusted environment OR supplies age identity file path at execution time without Devin persisting it; restored bytes sha256-compared to frozen inventory + manifest/receipt re-verification; copy-success and decrypt-success alone insufficient",
+ "stop_conditions": "all §17 conditions enumerated and frozen; no auto-retry/install/format-switch",
+ "disposition": "PREPARATION COMPLETE — BLOCKER: age not installed; staging directory, recipient and recovery mechanism owner-pending"
+}

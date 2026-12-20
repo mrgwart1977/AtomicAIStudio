@@ -1,0 +1,27 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "12-verification-architecture",
+ "schema": "verify-arch/v1",
+ "runtime_requirements": {
+  "python_3_12_16": "preserved historical identity - digest to be captured from the materialized interpreter on target host",
+  "python_3_14_7": "same",
+  "powershell": "pwsh-7 required for U3 hosted qualification - separate obligation",
+  "no_retries_no_timeout_changes": true
+ },
+ "test_inventory": {
+  "governance_test_identities": 138,
+  "nested_behavioral_per_interpreter": 27,
+  "combined_nested_expected": 54,
+  "suites": 2
+ },
+ "harness_design": {
+  "authority_gateway": "single entry point - the ONLY component permitted to create processes; every creation logged with unique execution identity (P3)",
+  "case_state": "centralized per-case state machine; result finalization never touches nonexistent artifacts (F-2-796/799 correction carried as requirement)",
+  "mandatory_stop": "checked at the gateway AND between every case including inline/custom blocks (F-2-798 correction carried as requirement)",
+  "process_accounting": "complete create/exit/timeout counts; suspended, refused, nested all classified",
+  "containment": "prequalified mechanism - Job Objects with KILL_ON_CLOSE on Windows hosts; plain subprocess timeouts acceptable ONLY where interference supervision is not required (trusted host)",
+  "no_supervisor_dependency": "the OD150 supervisor is NOT assumed; on a trusted host the watchdog function is unnecessary"
+ },
+ "design_boundary": "architecture only - no implementation or execution authorized/performed",
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

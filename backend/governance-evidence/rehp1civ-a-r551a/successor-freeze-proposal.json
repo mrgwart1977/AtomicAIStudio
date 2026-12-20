@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1civ-a-r551a-successor-freeze-proposal",
+ "schema": "rehp1civ-a-r551a-sfp/v1",
+ "created_utc_observed": "2026-12-08T19:50:00Z",
+ "NOT_ACTIVATED": true,
+ "proposed_stage": "R5.5-1B — successor acceptance verification (requires separate owner authorization)",
+ "successor_candidate": {
+  "commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "ancestry": "7f88cbbc -> 10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35"
+ },
+ "change_inventory": "4 files vs 15367c35: timeline_export.py, jobs.py, test_c5b_export_cancel.py, test_n1d_composite.py",
+ "corrective_fingerprints": {
+  "app/adapters/timeline_export.py": "a8a9c6cf112fe7db (raw sha256)",
+  "tests/test_n1d_composite.py": "8fbbc2743a496e5f (raw sha256)"
+ },
+ "environment": "same as R5.5-1: .venv-r544 (Python 3.14.7, pytest 9.2.0, sqlalchemy 2.1.10, fastapi 0.165.2, otel-api 1.45.3), editable->r544, ffmpeg fixture fcdcbcb2",
+ "proposed_inventory": {
+  "V1-1B": "pytest tests --collect-only -q — expect 4,932 (= 4,931 + 1 additive masked-exit test); zero removals/renames/dups",
+  "V2-1B": "focused cancel/composite regressions: test_n1d_composite.py -k cancel (2) + test_c5b_export_cancel.py (14)",
+  "V3-1B": "composite + c5b module: test_n1d_composite.py (31) + test_c5b_export.py (25)",
+  "V4-1B": "governance tests (87) + verifiers (manifest/policy/change-inventory)",
+  "V5-1B": "full local backend execution — expect 4,932 collected; projected 4,914p + 17s + 0f +1 new-pass = 4,915p/17s/0f; ANY failure -> stop"
+ },
+ "reconciled_collection": "4,932 = historical 4,931 + 1 authorized additive identity; membership delta justified by this corrective commit only",
+ "protected_baseline": "4,905 unchanged; 2,190 + 12 N_A; no membership evolution",
+ "historical_preservation": "V1-V4 R5.5-1 successes NOT transferable as successor credit; V5-R551 failure preserved; V6 full-suite success NOT claimed",
+ "publication_readiness": "proposed criteria — fresh all-green V1-V5-1B incl. full suite zero-failed + candidate immutability + all evidence complete",
+ "mandatory_stop": "any unexpected failure/skip/exit/env/candidate-mutation",
+ "non_activation": "explicitly NOT activated — separate owner authorization required for R5.5-1B execution"
+}

@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp0-a1-closure-reporting-reconciliation",
+  "schema": "rehp0-a1/v1",
+  "created_utc": "2026-12-05T14:20:30Z",
+  "closure_evidence_verified": {
+    "merge": "73aac41d5933d8cec96979aba284a55be461d6f1 parents [da6246a,3c28959] tree e453b1f8990aaba2d3f3be68d3cae9d8db52dae9 — verified in merged-main-verification.json",
+    "mmci": "47487901112 attempt1 push success, six contexts executed",
+    "promotion_record": "merge/checkpoint-promotion.json 9dc1f1b3281ed6c8557f4e3bd3c80f4b908fd03456d77328cec816c28b006dc2 (2430B) — 07:23:20Z",
+    "pr220_supersession": "CLOSED mergedAt=null comment 07:23:35Z by mrgwart1977; head 699e34c; branch retained",
+    "closure_record": "merge/consolidated-formal-closure.json dde51bfbc85a273899979791132d5d1a4dac6cd9042b32f0a02ba850a15b01a5 (3798B) — 07:25:10Z",
+    "custody_manifest": "merge/final-custody-manifest.json 458febb2e5fa0812ebc5fd084eea4be7d31eadb1e15a9fd8e2b46c267a5d5c0f (4055B)"
+  },
+  "chronology_terminology_reconciliation": {
+    "established_order": ["promotion 07:23:20Z", "supersession comment 07:23:35Z", "historical-fingerprint recompute 07:23:47Z", "formal closure 07:25:10Z"],
+    "finding": "the closure record field name 'historical_fingerprints_post_closure' is a TERMINOLOGY IMPRECISION in the create-only artifact: the recompute at 07:23:47Z preceded the closure record (07:25:10Z). Correct classification: POST-PROMOTION + POST-SUPERSESSION + PRE-FORMAL-CLOSURE. The recomputed values, actual timestamp, and ordering record are all accurate; only the field label over-states the ordering boundary.",
+    "classification": "bounded reporting imprecision, NON-MATERIAL — preserved unmodified per create-only convention and DEC-REHP-04 (no historical artifact modification); this reconciliation record supplies the corrected classification",
+    "not_described_as": "post-closure"
+  },
+  "installer_identity": {
+    "name": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+    "size_bytes": 76730944,
+    "full_sha256": "9435559fa806a4e54ed1d3b1f98fa88fb084407ae6399faebeb4072c6ad07384",
+    "resolution_source": "ACTUAL RETAINED BYTES — extracted artifact at ci-artifacts-merged-main-73aac41/atomic-dream-engine-nsis/ (re-hashed under this authorization)",
+    "abbreviated_report_identity": "9435559fa806a4e5 (prefix, correct)",
+    "external_retention": "GitHub Actions artifact 'atomic-dream-engine-nsis', run 47487901112, retention-days 14 (subject to external expiry — bytes NOT independently re-downloaded under this authorization)"
+  },
+  "evidence_identity_classes": {
+    "retained_bytes_local": ["all b3c-*/rr07*/b4iii* artifacts", "ci-artifacts-merged-main-73aac41/ (jsonl+logs+exe)", "ci-artifacts-merged-main-da6246a/", "ci-artifacts-pr*-*/"],
+    "recorded_identities": "all digests in the merge/ + prior-stage artifacts",
+    "abbreviated_identities": "report-level sha256_prefix fields (full digests resolvable from retained bytes on demand)",
+    "externally_retained": "GitHub artifact store (evidence 90-day, installer 14-day retention)",
+    "unavailable": "none discovered for the closure chain"
+  },
+  "material_contradictions": "none — no stop required; b3-C remains closed"
+}

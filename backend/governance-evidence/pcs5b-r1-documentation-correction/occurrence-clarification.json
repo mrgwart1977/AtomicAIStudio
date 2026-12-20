@@ -1,0 +1,26 @@
+{
+ "attempt_1": {
+  "disposition": "PERMANENTLY UNSUCCESSFUL at occurrence level; never reclassified",
+  "jobs": {
+   "backend (3.12)": "cancelled (~75min timeout, 13:02:51-14:18:04Z)",
+   "backend (3.14)": "success",
+   "changes": "success",
+   "frontend": "success",
+   "governance-accept": "failure (aggregate consequence of cancelled required context)",
+   "package": "success",
+   "tauri-check": "success"
+  },
+  "run_level": "cancelled"
+ },
+ "attempt_2": {
+  "disposition": "QUALIFYING - accepted for progression under prospective OD68 authority",
+  "jobs": "all 7 success",
+  "run_level": "success"
+ },
+ "authority": "DEC-PCS5B-R1-OD102",
+ "event": "push (merged-main)",
+ "head": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+ "kind": "occurrence-clarification/v1",
+ "reconciliation": "OD101 Section 11 \"cancelled occurrence\" description is accurate at run level; job-level cause was backend (3.12) cancellation at the ~75-minute ceiling with governance-accept aggregate failure; both attempts preserved, neither rerun",
+ "run": "48788096420"
+}

@@ -1,0 +1,84 @@
+{
+ "artifact": "rehp2-1b1-r1-reconciliation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "root": "backend/governance-evidence/rehp2-1b1-r1-reconciliation",
+ "note": "OD86 incident reconciliation + prospective artifact requalification; OD85 execution noncompliance permanently preserved",
+ "entries": [
+  {
+   "path": "verification-plan.json",
+   "sha256": "efcfa66bcee9863f9578f08e04bbc86a9b1cf1fef310299c9b7508f0cc4b9b5b",
+   "bytes": 8905
+  },
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "a70c583c92b04fc09bcdb81460b3a31448a1d7e16612edda373085d3db743c70",
+   "bytes": 1193
+  },
+  {
+   "path": "incident-record.json",
+   "sha256": "47918de72611ab29a169e5c480d87d4067f202cdef51fa5bd113e076a1e71e1b",
+   "bytes": 1420
+  },
+  {
+   "path": "inspection-assessment.json",
+   "sha256": "8d3952c5d85365994303bb20483d4a0c1cc81e85d42a9c9ca5c17c7ec09158b5",
+   "bytes": 1156
+  },
+  {
+   "path": "publication-semantics.json",
+   "sha256": "f87832d14cd004edcc49a540dfb47ddf5916105430c754c44524bf87be8f7465",
+   "bytes": 878
+  },
+  {
+   "path": "verification-results.json",
+   "sha256": "03a8929e4c73c6f262111ba739391bc90bdc5c31da6c876f2e29beb401389f2a",
+   "bytes": 46543
+  },
+  {
+   "path": "closure-supplementary.json",
+   "sha256": "ebfc0e13b07edbe4941265f89bc42a4941831c6b65e182187380f6873a6bd2f2",
+   "bytes": 1097
+  },
+  {
+   "path": "inventory-reconciliation.json",
+   "sha256": "068f56c8f0be7e8c70669fecbdcf97be88e2221308b45c81717c8975e0569093",
+   "bytes": 1074
+  },
+  {
+   "path": "editable-and-duplicate.json",
+   "sha256": "3b948b2f6a1019122815723ee4885c887f44e35219a204bde3ca6d6a016b95a8",
+   "bytes": 920
+  },
+  {
+   "path": "build-bootstrap-resolver.json",
+   "sha256": "004ffde4f6a986d35a01e1538d131a01ab17b907dd59095eb77467ccb5f9f78a",
+   "bytes": 1303
+  },
+  {
+   "path": "wheelhouse-architecture.json",
+   "sha256": "dc89653d33aad3b2cefbc2107b064a15f00cbd3ebfdf0057cfe947c05fe6a627",
+   "bytes": 1197
+  },
+  {
+   "path": "findings-and-scenarios.json",
+   "sha256": "b9da22e19eb9d9b1328514120d3300ebef2657e0cb41d18f7ad7894490bc2536",
+   "bytes": 2763
+  },
+  {
+   "path": "implementation-boundary.json",
+   "sha256": "b08a8eb9605d49fe13d263592e561a48c36876babe34db4fa0039792bc572fcd",
+   "bytes": 1510
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "ebef5006c862bc2a3f94c164bdda5091968bbdd8905312230765226e4ff63d96",
+   "bytes": 1046
+  },
+  {
+   "path": "outcome.json",
+   "sha256": "2b928133c283e1a1fc3c547df7102ae634bd39d751f5d7826196221e94493d15",
+   "bytes": 1237
+  }
+ ]
+}

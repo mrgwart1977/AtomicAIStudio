@@ -1,0 +1,37 @@
+=== BACKUP EXECUTION RECORD (GATE 7, §86-§90) ===
+
+Occurrence: 1 of 1 separately admitted. Began only after
+PRIMARY COMPLETE — VERIFIED; combined T0 and counters carried
+(NOT reset). Destination revalidated at runtime: vol B656AADA,
+expected-absent chain, capacity.
+
+Source authority (§87): verified PRIMARY archive objects —
+backup objects copied from
+D:\…\pcs6c-r3-complete-plaintext\objects\<sha256>; index and
+metadata copied from primary's verified files (byte-identical).
+
+ACTUAL COUNTS (runstate-backup.json):
+  dir creates              4 (AtomicAIStudio, EvidenceBackup,
+                              genroot, objects)
+  payload temp-create   3,182
+  payload finalize      3,182
+  index create               1
+  metadata create            1
+  writes total           6,370
+  verify reads           3,184 (3,182 temp + index + metadata)
+  source stats           3,184
+  enumerations               2
+  owned .tmp deletions       0
+  bytes copied   2,584,151,598
+  elapsed (combined T0)  286.3 s
+  status: BACKUP COMPLETE — VERIFIED
+
+PRIMARY→BACKUP BYTE IDENTITY: every backup object's bytes were
+hashed at copy-time against the inventory-expected sha256 AND
+re-verified post-write — byte identity to primary established
+by digest equality (primary objects themselves verified
+identically). Index + metadata digests identical at both
+destinations (67a39a98… / b1bd3b9…).
+Structure enumeration clean; retained 2,584,860,311 B = exact.
+
+No sampling. No unexpected final objects.

@@ -1,0 +1,107 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "decisions": [
+  {
+   "eff": "2026-12-05",
+   "id": "consolidated beta3-C",
+   "record": "b3c-c4d/merge/consolidated-formal-closure.json",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-05..06",
+   "id": "REHP-1C-I/II/III substages",
+   "record": "rehp1c1/2/3-final promotion-completion",
+   "type": "promotion+integration"
+  },
+  {
+   "eff": "2026-12-08T01:39Z",
+   "id": "DEC-REHP-1136..1137",
+   "record": "rehp1bh-closure/consolidated-rehp1bh-closure.json",
+   "scope": "REHP-1B-H consolidated",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-09",
+   "id": "DEC-PCS2D-OD16",
+   "record": "rehp1civ-a-pcs2d/pcs-closure.json",
+   "scope": "PCS-1/2",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-09",
+   "id": "DEC-R554-OD13",
+   "record": "IV-A merge d9a137cd PR #237",
+   "type": "formal closure + promotion 4905->4932"
+  },
+  {
+   "eff": "2026-12-10",
+   "id": "DEC-RGH1C3D-OD36",
+   "record": "rehp1civ-a-rgh1c3d/promotion-and-closure.json",
+   "type": "closure+promotion 4932->4935"
+  },
+  {
+   "eff": "2026-12-10",
+   "id": "DEC-PCS3D-OD40",
+   "record": "rehp1civ-a-pcs3d/pcs3-closure.json",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-10T14:45Z",
+   "id": "DEC-RGH1C4D-OD45",
+   "record": "rehp1civ-a-rgh1c4d/rgh1c4-closure.json",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-10",
+   "id": "DEC-PCS4D-OD50",
+   "record": "rehp1civ-a-pcs4d/pcs4-closure.json",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-10T21:33Z",
+   "id": "DEC-RGH1C5D-OD55",
+   "record": "rehp1civ-a-rgh1c5d/rgh1c5-final-decision.json",
+   "type": "closure by owner-accepted non-implementation"
+  },
+  {
+   "eff": "2026-12-11",
+   "id": "DEC-REHP1C4BI-OD62",
+   "record": "rehp1civ-b-acceptance/promotion-and-closure-record.json",
+   "type": "closure+promotion 4935->4968 + Tier-2 371->404"
+  },
+  {
+   "eff": "2026-12-11T19:30Z",
+   "id": "DEC-REHP1C4D-F-OD69",
+   "record": "rehp1civ-d-acceptance/closure-record.json",
+   "scope": "IV-D + consolidated IV program; explicitly NOT parent",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-12T08:36Z",
+   "id": "DEC-REHP-DEP-OD76",
+   "record": "rehp-dependency-od76/",
+   "type": "read-only reconciliation - parent closure flagged needed"
+  },
+  {
+   "eff": "2026-12-12T13:39Z",
+   "id": "DEC-REHP1E0-OD77 / OD-E0-02 Outcome B",
+   "record": "rehp1e0-architecture/rehp1c-parent-closure-record.json",
+   "scope": "REHP-1C parent + all substages",
+   "supersedes": "OD69 parent-scoping note (for parent scope only)",
+   "type": "formal closure"
+  },
+  {
+   "eff": "2026-12-12/13",
+   "id": "DEC-REHP1D1-F-OD75 / DEC-REHP1E1-F-OD81",
+   "record": "rehp1d1|rehp1e1-acceptance promotion-and-closure-record.json",
+   "type": "closure+promotion 4968->5010->5040"
+  },
+  {
+   "eff": "2026-12-13T17:41:54Z",
+   "id": "DEC-REHP2-C-R1-OD99",
+   "record": "rehp2-formal-closure-r1-digest-reconciliation/promotion-and-closure-record.json",
+   "type": "closure+promotion 5040->5138 + corrected digests"
+  }
+ ],
+ "kind": "chronological-decision-inventory/v1"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "pcs6cr3r3-env/v1",
+  "affected_paths": [
+    "AtomicAIStudio-r3r2 root: .gitignore, AGENTS.md, CHANGELOG.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, LICENSE, README.md, ROADMAP.md, SECURITY.md, THIRD-PARTY-NOTICES.md"
+  ],
+  "classification": "tracked, root-level, none inside authorized boundary",
+  "chronology": [
+    {
+      "t": "08:41",
+      "event": "worktree created @859e505 (858 files)"
+    },
+    {
+      "t": "~08:5x",
+      "event": "first deletion discovered via git status (10 root D)"
+    },
+    {
+      "t": "~08:58",
+      "event": "restore #1 via git checkout"
+    },
+    {
+      "t": "09:12",
+      "event": "second deletion observed (dir mtime)"
+    },
+    {
+      "t": "~09:13",
+      "event": "restore #2"
+    },
+    {
+      "t": "09:2x",
+      "event": "still present; no third event; boundary files byte-match OD141 seal"
+    }
+  ],
+  "containment": {
+    "scope": "r3r2 root-level tracked files ONLY",
+    "unaffected": [
+      "boundary files (byte-identical)",
+      "main worktree",
+      "AtomicAIStudio-r3",
+      "AtomicAIStudio-h3i-r3",
+      "all sealed evidence"
+    ]
+  },
+  "responsible_process": "NOT ESTABLISHED — external actor; no filesystem repair/remediation taken or authorized",
+  "progression_gate": "SATISFIED — preserved source intact (sha-verified), evidence intact, containment established; residual limitation recorded: actor unknown, recurrence possible — monitored"
+}

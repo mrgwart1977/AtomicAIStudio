@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r2-runtime/v1",
+  "powershell": {
+    "available": "5.1 (Windows PowerShell, System32)",
+    "pwsh7": "ABSENT — no install performed",
+    "consequence": "U3 remains an explicit provider-qualification obligation; no local result represented as pwsh-7"
+  },
+  "python": {
+    "3.14": "backend/.venv 3.14.7",
+    "3.12": "uv cpython-3.12.16-windows-x86_64-none (Roaming)"
+  },
+  "fixture_compiler": "C:\\Windows\\Microsoft.NET\\Framework64\u000b4.0.30319\\csc.exe (OS-bundled)"
+}

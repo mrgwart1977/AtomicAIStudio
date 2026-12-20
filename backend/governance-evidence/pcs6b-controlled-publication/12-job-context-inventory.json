@@ -1,0 +1,73 @@
+{
+  "schema": "pcs6b-job-inventory/v1",
+  "actual_provider_records": [
+    {
+      "name": "changes",
+      "conclusion": "success",
+      "required_context": true
+    },
+    {
+      "name": "governance-accept",
+      "conclusion": "success",
+      "required_context": true
+    },
+    {
+      "name": "backend (3.12) shard ${{ matrix.shard }}",
+      "conclusion": "skipped",
+      "kind": "matrix-placeholder",
+      "required_context": false
+    },
+    {
+      "name": "backend (3.14) shard ${{ matrix.shard }}",
+      "conclusion": "skipped",
+      "kind": "matrix-placeholder",
+      "required_context": false
+    },
+    {
+      "name": "frontend",
+      "conclusion": "skipped",
+      "required_context": true,
+      "legitimate_inapplicability": true
+    },
+    {
+      "name": "backend (3.12)",
+      "conclusion": "skipped",
+      "required_context": true,
+      "legitimate_inapplicability": true
+    },
+    {
+      "name": "tauri-check",
+      "conclusion": "skipped",
+      "required_context": true,
+      "legitimate_inapplicability": true
+    },
+    {
+      "name": "backend (3.14)",
+      "conclusion": "skipped",
+      "required_context": true,
+      "legitimate_inapplicability": true
+    },
+    {
+      "name": "package",
+      "conclusion": "skipped",
+      "required_context": true,
+      "legitimate_inapplicability": true
+    }
+  ],
+  "required_contexts_verified": [
+    "changes",
+    "backend (3.12)",
+    "backend (3.14)",
+    "frontend",
+    "tauri-check",
+    "package",
+    "governance-accept"
+  ],
+  "shard_instances_materialized": 0,
+  "note": "skipped matrix jobs materialized as single placeholder records, not six distinct shard records",
+  "no_dependency_executions": true,
+  "no_d4": true,
+  "no_packaging_comparison": true,
+  "no_backend_union_execution": true,
+  "substantive_qualification_authority": "OD131 occurrence 49446948906/1 + OD132 occurrence 49453834993/1"
+}

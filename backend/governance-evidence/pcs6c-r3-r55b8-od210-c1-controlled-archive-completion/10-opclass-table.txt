@@ -1,0 +1,53 @@
+=== OPERATION-CLASS TABLE (§52-§54,§96) ===
+
+Counting unit: one logical destination-side write/read act.
+Sealed admitted maxima; actuals recorded post-execution.
+
+ID | CLASS | DEST | MAX | EXPECTED | FAIL-CONTAIN | ACTUAL
+---|------------------------------|-----|------|------|-----|------
+W1 | directory create (create-only)| D   |    3 |    3 |   0 | pending
+W2 | directory create (create-only)| E   |    4 |    4 |   0 | pending
+W3 | payload temp-create (O_EXCL)  | D+E | 6364 | 6364 |   0 | pending
+W4 | payload finalize (MoveFileExW | D+E | 6364 | 6364 |   0 | pending
+   | flags=0, no-overwrite rename) |     |      |      |     |
+W5 | index create (O_EXCL direct)  | D+E |    2 |    2 |   0 | pending
+W6 | metadata create (O_EXCL)      | D+E |    2 |    2 |   0 | pending
+---|------------------------------|-----|------|------|-----|------
+   | TOTAL LOGICAL WRITES          |     |12739 |12739 |     | pending
+   | APPROVED CEILING              |     |12740 |      |     |
+(Dirs: D EvidenceArchive+genroot+objects=3; E AtomicAIStudio+
+ EvidenceBackup+genroot+objects=4. Sealed admitted 12,739 ≤
+ approved 12,740; no unclassified headroom — 1 unused delta
+ is margin inside approval, not an admitted class.)
+
+ID | CLASS | DEST | MAX | EXPECTED | ACTUAL
+---|------------------------------|-----|------|------|------
+R1 | temp-object verify reread     | D+E | 6364 | 6364 | pending
+   | (sha256+size before finalize) |     |      |      |
+R2 | index verify reread           | D+E |    2 |    2 | pending
+R3 | metadata verify reread        | D+E |    2 |    2 | pending
+---|------------------------------|-----|------|------|------
+   | TOTAL VERIFICATION READS      |     | 6368 | 6368 | pending
+   | APPROVED CEILING              |     | 6368 |      |
+   | (exactly at approval — stop before execution if more
+   |  required; NOT weakened: every object verified)
+
+SEPARATELY CLASSIFIED (not billed to W/R ceilings, disclosed):
+S1 | source stat (size/identity)    | 6,368 expected (3,184/dest)
+S2 | copy-time source read+hash     | inherent in W3 (streamed
+   |                                | once during copy — copy
+   |                                | consumes source once)
+S3 | directory enumeration          | 4 (2/dest: objects dir +
+   | (structure verify)             | genroot listing)
+S4 | owned .tmp cleanup delete      | failure-containment ONLY —
+   |                                | expected 0; max bounded by
+   |                                | 1 in-flight per stop event
+S5 | final-object identity          | established BY W4 mechanism:
+   |                                | same-volume NTFS rename —
+   |                                | verified temp bytes BECOME
+   |                                | final bytes (same MFT file
+   |                                | record, directory-entry op);
+   |                                | 0 extra reads. Satisfies
+   |                                | §56 sealed-mechanism clause.
+
+Zero: canonical/crypto/behavioral/retry/delete-of-non-staging.

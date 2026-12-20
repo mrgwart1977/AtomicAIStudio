@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "kind": "preservation/v1",
+ "note": "successful OD96 qualification does not alter historical authority; no retrospective waiver",
+ "permanent": [
+  "OD85 acquisition noncompliance",
+  "OD87 implementation noncompliances (x2)",
+  "OD90 failed occurrence 49034033651/1",
+  "OD92 failed occurrence 49051317057/1",
+  "V7-a incomplete",
+  "V7-b unsuccessful canonical (IDENTITY_MISMATCH)",
+  "V7-c unauthorized re-execution",
+  "OD94 publication authorization noncompliance",
+  "OD94 original ledger + OD95 corrected ledger preserved"
+ ]
+}

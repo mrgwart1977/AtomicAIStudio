@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-d-acceptance-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-11T20:22:55Z",
+ "manifest_sha256": "93b90dff66136b94300e0ed620428c637407d33492d8f7fb75a6c519374ea879",
+ "entry_count": 2,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 70,
+  "manifest_entries": 324
+ },
+ "track_a_archive_scope": true,
+ "outcome": "PASS - consolidated REHP-1C-IV closeout effective"
+}

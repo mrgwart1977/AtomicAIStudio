@@ -1,0 +1,36 @@
+OFFICIAL AGE TOOLING PROVENANCE (read-only research; zero download)
+
+SELECTED: official release v1.4.0 (released 2026-12-01, tag
+27282b6, "post-quantum by default"; age-keygen now defaults to
+post-quantum hybrid recipients; legacy X25519 keys still
+supported with warnings).
+ASSET: age-v1.4.0-windows-amd64.zip (19.3 MB)
+  publisher SHA-256: 127128b0b996b289f83515cf623665c720260cbfbb
+  3546fbf5954e5f50b7b45f
+  transparency proof: age-v1.4.0-windows-amd64.zip.proof (1.88KB,
+  sigstore/Rekor transparency-log attestation, published
+  2026-12-02T00:38:12Z)
+  URL: github.com/FiloSottile/age/releases/download/v1.4.0/
+       age-v1.4.0-windows-amd64.zip
+INTEGRITY PLAN: HTTPS from official repo + publisher-published
+SHA-256 verified post-download + .proof transparency attestation
+verify => strong provenance. Local sha256 then binds the exact
+binary into the execution seal. License: BSD-3-Clause.
+EXISTING TOOLING: absent (reverified PATH + D:\pcs6verify +
+D:\Atomic\tools -- none).
+PROPOSED INSTALL (separate authorization):
+  dest: D:\AtomicAIStudio-Tools\age\v1.4.0\ (non-admin, absolute
+  paths, NO PATH modification, no auto-update), contents
+  age.exe + age-keygen.exe; post-install: sha256 of both exes
+  recorded into execution seal; verify via `age --version` only.
+OWNER IDENTITY PROCEDURE (future, owner-operated):
+  1. cd D:\AtomicAIStudio-Tools\age\v1.4.0
+  2. .\age-keygen.exe -o C:\<owner-private-dir>\age-identity.txt
+     -> prints "Public key: age1..." (v1.4.0: post-quantum
+     hybrid recipient)
+  3. Copy age-identity.txt to an INDEPENDENT offline device/print
+     (recovery backup, not on C:/D:/E:).
+  4. Give Devin ONLY the public age1... recipient string.
+  5. Never paste identity contents/passphrase anywhere.
+NOTE for R55C: PQ recipients fine; decryption needs the private
+identity on the owner side.

@@ -1,0 +1,40 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "closure_note": "all mandatory REQ-2-01..07 satisfied on the actual merged-main occurrence; requirement acceptance is complete - the ONLY blocker to formal closure is the digest-value discrepancy (FC-R2-20), not any requirement",
+ "kind": "originating-requirement-dispositions/v1",
+ "requirements": {
+  "REQ-2-01": {
+   "evidence": "per-env lock artifacts backend/dep-locks/ci-windows-{py3.12,py3.14,package-py3.12}.json + declared-ambient.json; dep_lock.py resolver; qualified resolver artifact binding exercised on merged main",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-02": {
+   "evidence": "CI acquire-wheelhouse -> verify-wheelhouse -> pip install --no-index --require-hashes (offline, hash-enforced) on all legs; exact locked wheel populations 39/39/38 on merged main",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-03": {
+   "evidence": "evaluate-drift on all 3 roles, verdict pass, drift classes enforced; drift-*.json records bound to M/tree/run/attempt/env",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-04": {
+   "evidence": "D4 early fail-fast smoke v2 + evaluate-smoke steps run BEFORE the regression suite on both backend legs; middleware_reached + provider_call_count=1",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-05": {
+   "evidence": "packaging-vs-CI actual comparison PASS on merged main (reference transfer bound to M/run/attempt/producer job/interpreter/platform/digests); expected-lock diagnostic separate pass",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-06": {
+   "evidence": "controlled update procedure: lock/pin changes only via owner-authorized milestone chain (OD82..OD98); drift enforcement blocks silent drift; no uncontrolled update occurred",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-07": {
+   "evidence": "compat-pin registry backend/governance/dep_pins.json with mechanism reference + retirement conditions; opentelemetry-api==1.45.3 preserved",
+   "verdict": "SATISFIED"
+  },
+  "REQ-2-08": {
+   "evidence": "optional/additive integrated-runner adoption remains deferred; not a mandatory acceptance criterion",
+   "verdict": "DEFERRED (pre-existing authority)"
+  }
+ },
+ "source": "rehp2-0-architecture/originating-authority-and-requirements.json (OD82, verbatim D2..D8 + proposed inventory)"
+}

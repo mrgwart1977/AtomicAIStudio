@@ -1,0 +1,106 @@
+{
+  "schema": "pcs6cr1-hypotheses/v1",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "registry initialization race",
+      "verdict": "WEAKENED",
+      "for": "health responds before any compat-path work",
+      "against": "lifespan completes AdapterRegistry before serving; 'models' is static-catalog, not registry",
+      "missing": "backend logs",
+      "confidence": "low",
+      "static_resolvable": "yes — models don't depend on registry"
+    },
+    {
+      "id": "H2",
+      "name": "health/readiness contract mismatch (15s single-shot vs cold probe)",
+      "verdict": "SUPPORTED",
+      "for": "19s failure signature ~ 4s health + 15s TimeoutSec; probe() runs powershell CIM + ffmpeg inside request path on first call; no warmup",
+      "against": "15s is normally ample for CIM",
+      "missing": "backend logs, actual response, runner load data",
+      "confidence": "moderate-high (client-side timeout near-certain; specific slow sub-call unknown)",
+      "static_resolvable": "partially"
+    },
+    {
+      "id": "H3",
+      "name": "frozen dynamic-import/hook omission",
+      "verdict": "WEAKENED",
+      "for": "frozen-only failure class exists",
+      "against": "collect_submodules('app'); identical build passed OD132 3h earlier; compat path has no dynamic-import seam",
+      "missing": "none decisive",
+      "confidence": "low",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H4",
+      "name": "adapter registration exception",
+      "verdict": "WEAKENED",
+      "for": "registry involved at startup",
+      "against": "assertion reads static catalog not registry; registration precedes serving",
+      "missing": "backend logs",
+      "confidence": "low",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H5",
+      "name": "packaged resource/discovery-path omission",
+      "verdict": "WEAKENED",
+      "for": "datas conditional on vendor/ffmpeg presence",
+      "against": "ffmpeg staged+verified (step 23 pass); identical inputs passed before",
+      "missing": "bundle inspection (static only)",
+      "confidence": "low",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H6",
+      "name": "dependency/runtime environment difference",
+      "verdict": "UNSUPPORTED",
+      "for": "—",
+      "against": "same locks, same artifacts, same env-key; drift checks passed",
+      "missing": "—",
+      "confidence": "very low",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H7",
+      "name": "hosted-runner variability (AV/CPU contention slowing cold subprocess chain)",
+      "verdict": "PLAUSIBLE-ENABLING",
+      "for": "windows-latest contention is a known variance class; cold powershell+CIM+PyInstaller bootstrap under load can exceed seconds-scale budgets",
+      "against": "cannot quantify without backend timing",
+      "missing": "backend timings, runner diagnostics",
+      "confidence": "moderate as enabling condition",
+      "static_resolvable": "no — needs reproduction or instrumentation"
+    },
+    {
+      "id": "H8",
+      "name": "smoke response-interpretation defect",
+      "verdict": "CONFIRMED-DESIGN",
+      "for": "catch{} discards status/payload; message 'adapter registry incomplete' misattributes a static-catalog assertion; stderr dumped only on health failure",
+      "against": "—",
+      "missing": "—",
+      "confidence": "high (confirmed from script text)",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H9",
+      "name": "documentation-derived build-input difference",
+      "verdict": "UNSUPPORTED",
+      "for": "—",
+      "against": "AGENTS.md/ROADMAP.md are not build inputs; provenance comparisons passed",
+      "missing": "—",
+      "confidence": "none",
+      "static_resolvable": "yes"
+    },
+    {
+      "id": "H10",
+      "name": "other evidence-supported cause",
+      "verdict": "OPEN",
+      "for": "backend stderr could reveal a distinct exception",
+      "against": "—",
+      "missing": "frozen backend stderr/stdout for compat-failure path",
+      "confidence": "undetermined",
+      "static_resolvable": "no"
+    }
+  ],
+  "conclusion": "client-side 15s timeout on the first /api/compatibility request is the best-supported proximate cause (H2); the underlying latency source is NOT establishable statically; H8 confirmed as an independent reporting defect"
+}

@@ -1,0 +1,17 @@
+{"t": 0.0, "t_abs": 1797459867.1583376, "kind": "init", "case": "VS-02", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.0, "t_abs": 1797459867.1583376, "kind": "runtime-verified", "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe", "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90", "version": "3.12.16"}
+{"t": 0.0, "t_abs": 1797459867.164285, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.0, "t_abs": 1797459867.164285, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.0, "t_abs": 1797459867.164285, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.5, "t_abs": 1797459868.6567729, "kind": "observe-complete", "elapsed": 1.5}
+{"t": 1.5, "t_abs": 1797459868.6631467, "kind": "launched-suspended", "pid": 48804}
+{"t": 1.5, "t_abs": 1797459868.664173, "kind": "contained", "pid": 48804}
+{"t": 1.5, "t_abs": 1797459868.664173, "kind": "resumed", "pid": 48804}
+{"t": 1.797, "t_abs": 1797459868.9646428, "kind": "job-members", "pids": [48804]}
+{"t": 1.797, "t_abs": 1797459868.9654276, "kind": "fs-event", "action": "removed", "path": "fixture-00.txt"}
+{"t": 1.797, "t_abs": 1797459868.9654276, "kind": "violation", "vkind": "removed", "path": "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-02\\fixtures\\fixture-00.txt"}
+{"t": 1.797, "t_abs": 1797459868.9654276, "kind": "stop-latch", "reason": "fixture-removed"}
+{"t": 1.797, "t_abs": 1797459868.9654276, "kind": "observer-shutdown", "submitted": 1, "completed": 1, "cancelled": 0, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 1.813, "t_abs": 1797459868.975823, "kind": "terminated", "latency_s": 0.0, "remaining": []}
+{"t": 2.016, "t_abs": 1797459869.1807127, "kind": "violation", "vkind": "secondary-inventory-diff", "path": "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-02\\fixtures\\fixture-00.txt"}
+{"t": 2.313, "t_abs": 1797459869.4742346, "kind": "inventory-post", "diffs": 1}

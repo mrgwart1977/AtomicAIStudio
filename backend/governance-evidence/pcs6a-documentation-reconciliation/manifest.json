@@ -1,0 +1,63 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6a-documentation-reconciliation",
+  "authorization": "DEC-PCS6A-OD134",
+  "sealed_utc": "2026-12-15T05:11:00Z",
+  "entries": [
+    {
+      "path": "00-gate-ledger.json",
+      "size": 7924,
+      "sha256": "120f039327a0e1d67e7c893031e7382ffddeaae159fdc28ab3b81a415a4aeb5a"
+    },
+    {
+      "path": "01-authority-inventory.json",
+      "size": 4961,
+      "sha256": "0bf3091fa3ccb7ec4e21c97ee1d3c996cc13f8bb5b436ab369dbd6746503d0f3"
+    },
+    {
+      "path": "02-od133-reporting-reconciliation.json",
+      "size": 2440,
+      "sha256": "8c65b9a3c159e9a56841e9d6f6b9d0661024b9086a111abf192bf0032710742c"
+    },
+    {
+      "path": "03-change-plan.json",
+      "size": 1845,
+      "sha256": "0ab7499fbbd4a1524a2d29818f9561bb050c529bffd2633503a1b702d7b0b2ea"
+    },
+    {
+      "path": "04-file-boundary.txt",
+      "size": 27,
+      "sha256": "03e5eefd36eac0ee10e41bfbb0b30511356181274dbff4c6c3a9a8328ef6c734"
+    },
+    {
+      "path": "05-diffstat.txt",
+      "size": 100,
+      "sha256": "320f70a95d494a6cf137c3033d8207c6a21fe9426854dbb59fe110423bd1879d"
+    },
+    {
+      "path": "06-candidate-diff.patch",
+      "size": 50356,
+      "sha256": "4a8339d5989058a60c53837d7ca9bb0b0022111c7e83eaca6dd2847a74f67b80"
+    },
+    {
+      "path": "07-static-verification.json",
+      "size": 3003,
+      "sha256": "41df9c73c280f7d06ad165f49ff459ad6704a2c973f928990f70f142e6743260"
+    },
+    {
+      "path": "08-invocation-ledger.json",
+      "size": 1593,
+      "sha256": "a97d08c3928e21409ad8b623f4d432292e7530bf3441d66025ebd6c1e7cafa15"
+    },
+    {
+      "path": "09-frozen-candidate-identity.json",
+      "size": 905,
+      "sha256": "b8e4e2cfe6d42b98f295129633cbd28755c8c8057739d7d335ab0dddc854c663"
+    },
+    {
+      "path": "10-standing-holds.json",
+      "size": 1031,
+      "sha256": "62bbfe3309e7cc1c6147e7fbd19c56f5cffdbf99ad0402aed46e420a4e78a41b"
+    }
+  ]
+}

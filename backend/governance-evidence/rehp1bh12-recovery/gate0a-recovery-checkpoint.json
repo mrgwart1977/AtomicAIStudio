@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1bh12-recovery-gate0a",
+ "schema": "rehp1bh12rec-gate0a/v1",
+ "deliverables": [1, 2],
+ "created_utc_observed": "2026-12-07T00:30:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "instruction_title": "REHP-1B-H12 MANDATORY-STOP OWNER ACKNOWLEDGEMENT, POST-STOP INVOCATION RECONCILIATION, BOUNDED ENGINEERING RECOVERY, SEPARATE E3 VERIFICATION AND CONDITIONAL EXACT-HEAD ACCEPTANCE READINESS AUTHORIZATION",
+  "decisions": "DEC-REHP-311-328",
+  "prior_authority": "DEC-REHP-286-310 (original allowances permanently exhausted)",
+  "scope": "read-only reconciliation + stopped-source preservation + ONE bounded correction batch (3 established mechanisms only) + ONE separate E3 invocation + conditional Formal A-G + one commit/push/PR/normal CI attempt; no merge/promotion/adoption"
+ },
+ "accepted_checkpoint": {
+  "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+  "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+  "verified_origin_main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7 fetched identical; HEAD on impl/u5d0b-rehp-1b-h12 = d7aba6c (exact parent, uncommitted work)",
+  "inventories": "4777/4767+10 CI; 4760+17 local; ECG 33; pub 14; UEM 12; TEI 32; AEC 53; ver-rep 87; tier2 231; qual 193; enr 227; protected 2190/23; 6 conditional; 0030_u4",
+  "digests": "membership 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a; policy d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+  "prior_custody": "rehp1c3-final cf7b8c00...; rehp1bh0 249daee7...; rehp1bh0-r1 364bc636..."
+ },
+ "gate0_verifications": {
+  "worktree": "4 tracked modifications (8-file boundary) + untracked new files; zero unrelated tracked modifications",
+  "fingerprints_recomputed_now": "multiset 586785c5... MATCH; pathbound 314212c7... MATCH (14 untracked docs/{a8,c1,c2} files)",
+  "ruleset": "26991619", "otel_pin": "1.45.3", "timeouts": "75min", "migration": "0030_u4",
+  "contracts_non_activation": "10 units, 8 families, cached semantics, 5 declarations",
+  "original_h12_state": "mandatory-stop report + gate0a + pre-source + invocation plan preserved in rehp1bh12/; stopped implementation uncommitted on branch"
+ },
+ "recovery_allowances": "ONE correction batch (S1/S2/S3 established mechanisms); ONE E3 invocation; ZERO E4; ONE commit; Formal A(1)/B(1)/C(1)/D(1)/E(4 ops)/F(1)/G(1 push+PR+CI attempt)",
+ "mandatory_stop_conditions": "section 26 adopted verbatim",
+ "procedures": "P1-P10 + RC1-RC6 applied"
+}

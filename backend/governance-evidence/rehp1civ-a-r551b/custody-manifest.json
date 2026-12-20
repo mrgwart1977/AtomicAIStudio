@@ -1,0 +1,59 @@
+{
+ "artifact": "rehp1civ-a-r551b-manifest",
+ "schema": "rehp1civ-a-r551b-manifest/v1",
+ "created_utc_observed": "2026-12-08T23:35:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r551b/",
+ "entries": [
+  {
+   "path": "freeze-activation.json",
+   "sha256": "a6676d9dabb72f6a600cac7e807d0cd3b08b61500503682262e154344d2f84a2",
+   "bytes": 2901
+  },
+  {
+   "path": "post-execution-reconciliation.json",
+   "sha256": "87e54996ad9d4a7480840c24e425eba73d13104e71128a727361f73ad3e87118",
+   "bytes": 2785
+  },
+  {
+   "path": "pre-activation-reconciliation.json",
+   "sha256": "19ebbec133d68f4c424bc5e1620eb9818bb18ade24bf86f6f585117f137a9bcf",
+   "bytes": 11652
+  },
+  {
+   "path": "v1b-collection.txt",
+   "sha256": "4620a9f76bbfd561916e5443a9a0da76acd0fa9c7fa05369e0a5b8ead3070aac",
+   "bytes": 376769
+  },
+  {
+   "path": "v2b-focused.txt",
+   "sha256": "0e43064b239d449345bbc7dca6f8b4b64ce006820dd12d9c4ebab7a6ef584161",
+   "bytes": 1346
+  },
+  {
+   "path": "v3b-governance.txt",
+   "sha256": "3b9827851834a5a36ee127fda0028742e76735c4b7ac6fe4f4d7ebf3b10cd6cb",
+   "bytes": 1427
+  },
+  {
+   "path": "v4b-change-inventory.txt",
+   "sha256": "db356897d60ba754190674cced1f670f0960d14aa8d766e1376670dd5a3f64e8",
+   "bytes": 1293
+  },
+  {
+   "path": "v4b-manifest.txt",
+   "sha256": "e260bd5d69c5a0fcfd276714cf9e4f426a89d150974192254ab395e896f8b01a",
+   "bytes": 111
+  },
+  {
+   "path": "v4b-policy.txt",
+   "sha256": "577b047a5e82edb75a68c3e04bd97e549e54cfc5f2cbcc41bde4b9fd052f391d",
+   "bytes": 109
+  },
+  {
+   "path": "v5b-full-suite.txt",
+   "sha256": "9257783dce602800ea46e59b78a1f80f6c6b99d44191bd39b22710945447d822",
+   "bytes": 11721
+  }
+ ],
+ "entry_count": 10
+}

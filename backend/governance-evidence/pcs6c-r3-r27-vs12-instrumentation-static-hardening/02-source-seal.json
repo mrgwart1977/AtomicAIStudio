@@ -1,0 +1,41 @@
+{
+ "stage": "pcs6c-r3-r27",
+ "doc": "02-seal",
+ "schema": "seal/v1",
+ "new_source": "harness2_vs12_observe_r2.py",
+ "path": ".od166-prep/harness2_vs12_observe_r2.py",
+ "sha256": "29b616f620cbaf07398a1d3581c09fdadd9afbe42a2cad0ab4f4ec71dbb06107",
+ "bytes": 55590,
+ "predecessor": "harness2_vs12_observe.py",
+ "predecessor_sha256": "a0e6b61ab42668b60dcb47c08f89c3a8b7b471a76444631c8a9d1abe2991bb8e",
+ "original": "harness2.py",
+ "original_sha256": "cf725a71677424bce2c38c01fdb5971060e490f29ea4849dc42e21300431a444",
+ "changed_regions": [
+  {
+   "region": "helper binding block",
+   "change": "+GetProcessId signature; VS12_LAST/VS12_OBS_LIMIT; vs12_observe +identity capture"
+  },
+  {
+   "region": "checkpoint/final",
+   "change": "bracketed O3xO5 classifier; exclusive-create+fsync+256KiB; final record"
+  },
+  {
+   "region": "VS-12 block",
+   "change": "0.3s sleep removed; bounded WFSO(2000) post-terminate; diag_ok + final record"
+  }
+ ],
+ "static_acceptance": {
+  "diff_hunks": 5,
+  "all_in_permitted_regions": true,
+  "pid_alive": "byte-identical",
+  "non_vs12_cases": "byte-identical",
+  "governing_query": "one os.kill(pid,0) via observational equivalent; exception fields captured",
+  "exit_259": "signaled handle + 259 => terminated-with-259 (never overrides signaled state)",
+  "bracketing": "O3(pre)+O5(post) surrounding O4; transition classes implemented",
+  "identity": "GetProcessId vs sp.pid each observation; mismatch -> IDENTITY_MISMATCH",
+  "evidence": "O_EXCL create + fsync + 256KiB bound on both records; digest bound; missing pre-cleanup explicitly represented",
+  "failure_propagation": "vs12_diagnostic_ok False on any evidence/cleanup failure; additive field alone insufficient -> boolean gate",
+  "cleanup": "original sp.terminate() preserved; bounded WFSO(2000) post-termination observation; no sleeps/retries/respawns"
+ },
+ "recorded": "2026-12-17T04:05:21.923236+00:00"
+}

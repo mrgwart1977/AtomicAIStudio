@@ -1,0 +1,48 @@
+{
+ "artifact": "rehp1bh-closeout-authorization-accounting",
+ "schema": "rehp1bh-closeout-accounting/v1",
+ "created_utc_observed": "2026-12-08T00:46:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1105 (hard authorization budget) + deliverables 41-42",
+ "budget_consumed": {
+  "read_only_gate0": 1, "gate0a": 1, "stage_r": 1, "stage_p_freeze": 1,
+  "branch": 1, "isolated_worktree": 1, "doc_implementation": 1,
+  "static_verification": 1, "immutable_commit": 1, "non_force_push": 1,
+  "draft_pr": 1, "initial_pr_ci_observation": 1,
+  "artifact_retrieval": "read-only metadata only (no artifact downloads needed - changes-only run)",
+  "evidence_ops": "create-only under rehp1bh-closeout/"
+ },
+ "zero_budget_honored": {
+  "production_source_modifications": 0, "test_modifications": 0, "new_regression_identities": 0,
+  "local_test_collection_or_execution": 0, "verifier_execution": 0, "diagnostic_probes": 0,
+  "package_acquisition": 0, "environment_creation_or_mutation": 0, "dependency_changes": 0,
+  "workflow_changes": 0, "timeout_changes": 0, "migration_changes": 0,
+  "protected_membership_or_policy_changes": 0, "correction_cycles": 0,
+  "candidate_amendments": 0, "additional_commits": 0, "additional_pushes": 0,
+  "force_pushes": 0, "ci_reruns_or_dispatches": 0, "pr_ready_transitions": 0,
+  "merges": 0, "branch_deletions": 0, "baseline_promotions": 0,
+  "credential_or_permission_changes": 0, "historical_evidence_deletion": 0,
+  "finalized_evidence_overwrite": 0, "installer_execution": 0,
+  "real_provider_calls": 0, "formal_closure_activation": 0
+ },
+ "mandatory_stop": "NO condition triggered (DEC-1104): all checkpoint/chain/fingerprint/manifest verifications exact; no discrepancy encountered",
+ "deliverable_mapping": {
+  "1-7": "gate0a-checkpoint.json (checkpoint, promotion, worktrees, fingerprints, chain, manifests, Gate 0A)",
+  "8-27": "r1-r24-dispositions.json (R4-R8 scopes, R10 requirements, R11 findings, R12 exceptions, R13 failures, R14 limitations, R15 env, R16 inventories, R17 local provenance, R18 CI custody, R19/R20 registers, R21 CIPR, R22 roadmap)",
+  "28": "r1-r24-dispositions.json",
+  "29": "stage-p-documentation-freeze.json",
+  "30": "candidate-record.json (worktree+branch section) + this record",
+  "31-32": "documentation-change-inventory.json",
+  "33-34": "stage-v-record.json",
+  "35-36": "candidate-record.json",
+  "37-40": "stage-g-record.json",
+  "41-42": "this record",
+  "43": "custody-manifest.json + receipt.json"
+ },
+ "readiness_recommendation": {
+  "recommendation": "READY for separate owner acceptance and exact-head merge authorization",
+  "candidate": "754ea47e4ce542534d247a448da3d66fc3a7904e (parent 9ca14949, tree e1586a3a, 4-file docs-only diff)",
+  "pr": "#235 OPEN draft base main CLEAN; initial CI 47953257702 success (changes executed; 5 classifier-authorized skips)",
+  "pending": "owner acceptance -> gh pr ready 235 -> exact-head merge --match-head-commit 754ea47... -> fresh merged-main verification -> effective consolidated formal closure"
+ }
+}

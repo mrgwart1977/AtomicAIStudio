@@ -1,0 +1,38 @@
+R52 GATE-0 RECONCILIATION + STAGE-A SEAL (OD197 / DEC-PCS6CR3R52)
+GATE-0A — CUSTODY DISCREPANCY RESOLVED (F-2-849 instance 1):
+  Convention established mechanically: custody "entries" = manifest
+  entry-lines only; a manifest file is never an entry of itself.
+  R51 package manifest = 9 entry lines. Prior verified 3,100 + 9 =
+  AUTHORITATIVE 3,109. My R51 report's "3,110" counted the manifest
+  file itself — pure arithmetic error. No missing entry exists;
+  nothing manufactured. Corrected cumulative: 197 packages / 3,109.
+GATE-0A — VECTOR-IDENTITY DUPLICATION (F-2-849 instance 2):
+  R51 report line "V01-V09 + V10a-e + V11-V17 + V14" lists 22 refs /
+  21 unique (V14 inside V11-V17). Narrative-only duplication; the
+  underlying matrix (gate-ledger "21 IDs / 17 classes", 21 vec()
+  calls x4 driver versions, 21 persisted R50F results) is correct.
+  F-2-849 (reporting-control; two instances, one root cause —
+  manually generated narrative arithmetic/enumeration):
+  DISPOSITION: CLOSED-RECONCILED. Corrected counts: custody 3,109;
+  vector matrix 21 unique identities.
+GATE-0A — R50F ADMISSION CHRONOLOGY:
+  The 21-vs-23 discrepancy was first discovered at R50F report-prep
+  (counting vec() for the identity matrix) — AFTER Stage D admission.
+  Stage B/D admissions verified the identity-bound driver artifact;
+  the seal's numeric field error was never an executable requirement
+  and no gate performed a count check. No knowing admission-control
+  violation; technical inventory complete. F-2-848 CLOSED-RECONCILED
+  preserved; F-2-849 records the reporting chronology permanently.
+GATE-0B — VERIFICATION: F-2-846 CQ (deterministic + 2x natural
+  reproduction + post-check/ledger), F-2-847 tech CQ + gov CR = CLOSED,
+  R51 21/21 + seq/cycle evidence + VS-18 zero-latency contract verified.
+GATE-0C — R52 ELIGIBILITY: all Gate-0 conditions satisfied.
+STAGE-A SEAL: COMPLETE P3B roster — harness argv[2] omitted => full
+  37-case FULL_ROSTER in source order (VS-14B inside VS-14 block);
+  VS-01 min_observe_seconds=1800 + observe-complete elapsed>=1800
+  expectation (full 30-minute observation, no shortcut).
+  Fresh .od194-env/p3b-r52; staging .od194-stage 12 files verified;
+  cfg 3600s deadline (VS-01 1800 + ~26 post-01 cases ~700 + margin);
+  envelope <=120 derived (32 run_case x2=64 + VS-32 ~20 + 3 seq ~9 +
+  VS-35 2 + VS-14/14B nested + boundary ~5 ~100 nominal);
+  zero-execution Gate 0 honored.

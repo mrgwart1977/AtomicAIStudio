@@ -1,0 +1,88 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6b-controlled-publication",
+  "authorization": "DEC-PCS6B-OD135",
+  "sealed_utc": "2026-12-15T05:50:00Z",
+  "entries": [
+    {
+      "path": "00-gate-ledger.json",
+      "size": 5826,
+      "sha256": "86ce6b04c5a9caa2853f9b0b5cb11edf591a3f932b3dc9cb9d1c2004bbee4b40"
+    },
+    {
+      "path": "01-od134-reconciliation.json",
+      "size": 3046,
+      "sha256": "18c489fbe523111f97f79f3650e9730081a361e34d30a97a7adc7375f268770d"
+    },
+    {
+      "path": "02-committed-diff.patch",
+      "size": 50356,
+      "sha256": "4a8339d5989058a60c53837d7ca9bb0b0022111c7e83eaca6dd2847a74f67b80"
+    },
+    {
+      "path": "03-candidate-head.txt",
+      "size": 41,
+      "sha256": "6fbf7e233196f11844745803bafb90e22cb5f2cd0dd2421cd21a65bb46f0045e"
+    },
+    {
+      "path": "04-publication-preflight.json",
+      "size": 1425,
+      "sha256": "795dd95a230d0cbdca080bb158c4895fba5de213aeed769f0c3fa57eaa5d0938"
+    },
+    {
+      "path": "05-run-record.json",
+      "size": 393,
+      "sha256": "34df3c94ec7988c05daad5c6af64f8bc30097d0c7c35238ea61f9e310614f0d8"
+    },
+    {
+      "path": "06-jobs-raw.json",
+      "size": 11019,
+      "sha256": "3d3845c92a10e7ae92ec15603a24e8680c24e068531e720310a865a0e9d81926"
+    },
+    {
+      "path": "07-artifacts-inventory.json",
+      "size": 1478,
+      "sha256": "637a92abb55c1cb9fe444ba1b084b87bd7d8e97a7c8ee98d1e183bafad99e7d6"
+    },
+    {
+      "path": "08-classify-result.json",
+      "size": 302,
+      "sha256": "3a5cc7b42b91f5277cd87685b47ca925a20ec31dc82ffccb539696dca0acc45a"
+    },
+    {
+      "path": "09-accept-result.json",
+      "size": 876,
+      "sha256": "ed50fddc1ee704cfa8355079f3e5d2248f18ddc4d9794e41ff80a9fc5b079367"
+    },
+    {
+      "path": "10-occurrence-identity.json",
+      "size": 767,
+      "sha256": "d5e4cf76c57f895584ba4ca9cbdfb20b15f1e850fb78fa734813ed76468cbef3"
+    },
+    {
+      "path": "11-classifier-qualification.json",
+      "size": 429,
+      "sha256": "88580ca4aa821d0691d406bea1c4e7e82381eec075e0b541ad6128b1be840c04"
+    },
+    {
+      "path": "12-job-context-inventory.json",
+      "size": 1906,
+      "sha256": "5ad4fea05bf86fb64ae42961e2122bfcf75c02dc5bdb65f474fcb878d6d02244"
+    },
+    {
+      "path": "13-aggregate-acceptance.json",
+      "size": 728,
+      "sha256": "4625a94ce30b25f9a56433bc1bd1346cce2bcf28aac1126dfbf993afe1e0de0c"
+    },
+    {
+      "path": "14-invocation-ledger.json",
+      "size": 1525,
+      "sha256": "4cfecff883e693d5bfb54d5ab054ae66f2dc7383ff1662a6bea8528fc6f183af"
+    },
+    {
+      "path": "15-standing-holds.json",
+      "size": 556,
+      "sha256": "ac14cb07409c542ca66d049473a14e1bc1d59355d1da88bfbbc6e10aa32aac39"
+    }
+  ]
+}

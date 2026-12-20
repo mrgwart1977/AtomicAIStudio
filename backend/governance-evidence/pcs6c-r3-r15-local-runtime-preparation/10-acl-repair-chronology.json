@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "10-acl-repair-chronology",
+ "schema": "repair/v1",
+ "incident": "prepare script propagated a Deny-Modify ACE for gwart onto runtime\\ children via auto-inheritance -> elevated Set-Acl self-locked (deny user-SID beats Administrators-group allow incl. WRITE_DAC)",
+ "recovery": "SYSTEM scheduled task (fix_pcs6_p2_acl2.ps1, owner-created/run/deleted) rebuilt explicit ACLs leaf-first with NO deny ACEs on runtime dirs",
+ "design_correction": "protection via omitted grant (implicit deny) instead of explicit Deny ACEs on runtime dirs; src/evidence/inv keep their existing denies - no further ACL work needed there",
+ "owner_elevated_ops": [
+  "prepare_pcs6_p2.ps1 (partially succeeded: dirs+copy+extract done, ACL step failed)",
+  "fix_pcs6_p2_acl.ps1 (takeown ok, Set-Acl still denied - no state change)",
+  "schtasks create/run/delete pcs6aclfix -> SYSTEM repair succeeded"
+ ],
+ "system_task": "one-shot schtasks as NT AUTHORITY\\SYSTEM; deleted after run; transcript at 06-acl-repair-transcript.log",
+ "recorded": "2026-12-16T12:59:54.194002+00:00"
+}

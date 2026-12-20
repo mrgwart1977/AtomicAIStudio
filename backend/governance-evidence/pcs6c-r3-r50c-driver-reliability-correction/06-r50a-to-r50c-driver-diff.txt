@@ -1,0 +1,63 @@
+135c135,149
+<            "vectors": [], "propagation": {}}
+---
+>            "vectors": [], "propagation": {}, "complete": False}
+> 
+> def persist():
+>     os.makedirs(ENV_DIR, exist_ok=True)
+>     with open(OUT, "w", encoding="utf-8") as f:
+>         json.dump(results, f, indent=1)
+> 
+> def leg(fn, *a):
+>     """Option C: independently evaluate each computation; classify outcome as
+>     ('count'|'result', value) or ('exception', 'Type: msg') — one leg's
+>     outside-domain exception never suppresses the mandatory substantive leg."""
+>     try:
+>         return ("value", fn(*a))
+>     except Exception as e:
+>         return ("exception", f"{type(e).__name__}: {e}")
+139,144c153,155
+<     got_exc = None
+<     try:
+<         r = run_postcheck(events)
+<     except Exception as e:      # malformed-record diagnostics
+<         got_exc = f"{type(e).__name__}: {e}"
+<         r = None
+---
+>     b_old = leg(old_nviol, events)          # historical bookkeeping, independent
+>     b_new = leg(new_nviol, events)          # corrected bookkeeping, independent
+>     subst = leg(run_postcheck, events)      # mandatory substantive extracted leg
+146,154c157,170
+<     rec = {"id": vid, "events": events, "old_nviol": old_nviol(events),
+<            "expected_nviol": exp_nviol, "actual_nviol": new_nviol(events),
+<            "expected_result": exp_res,
+<            "actual_result": r["result"] if r else None,
+<            "ledger_state": st, "abort": ab, "abort_origin": org,
+<            "exception": got_exc, "note": note}
+<     ok = ((got_exc is not None) if exc_expected else
+<           (r is not None and r["result"] == exp_res
+<            and new_nviol(events) == exp_nviol))
+---
+>     r = subst[1] if subst[0] == "value" else None
+>     rec = {"id": vid, "events": events,
+>            "book_old": {"kind": b_old[0], "out": b_old[1]},
+>            "book_new": {"kind": b_new[0], "out": b_new[1]},
+>            "substantive": {"kind": subst[0],
+>                            "out": subst[1]["result"] if r else subst[1]},
+>            "expected_nviol": exp_nviol, "expected_result": exp_res,
+>            "ledger_state": st, "abort": ab, "abort_origin": org, "note": note}
+>     if exc_expected:
+>         ok = (b_old[0] == "exception" and b_new[0] == "exception"
+>               and subst[0] == "exception")
+>     else:
+>         ok = (b_new[0] == "value" and b_new[1] == exp_nviol
+>               and subst[0] == "value" and r["result"] == exp_res)
+156a173
+>     persist()                              # bounded checkpoint per vector
+231,233c248,249
+< os.makedirs(ENV_DIR, exist_ok=True)
+< with open(OUT, "w", encoding="utf-8") as f:
+<     json.dump(results, f, indent=1)
+---
+> results["complete"] = True
+> persist()

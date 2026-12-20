@@ -1,0 +1,7 @@
+{
+ "assessment": "OD90 PB-R2-01..30 dispositions were individually satisfied on their stated basis (ancestry, digests, contracts, statics) but were insufficiently scoped: no gate required simulating a fresh-checkout lifecycle (directory existence, step-order vs working-directory prerequisites). The defects were static and detectable; gate coverage, not disposition honesty, was the gap.",
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "corrective": "RC-P-12/RC-P-24 now require explicit lifecycle prerequisite matrix + clean-checkout execution evidence",
+ "kind": "gate-adequacy/v1",
+ "original_ledger": "rehp2-publication/prepublication-gates.json preserved verbatim"
+}

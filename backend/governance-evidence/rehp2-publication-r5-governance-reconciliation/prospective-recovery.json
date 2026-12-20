@@ -1,0 +1,13 @@
+{
+ "alternatives": {
+  "A": "Evidence-only genuine concurrent publication qualification on unchanged ccac2f23 via separately authorized external harness: deterministic overlapping operations (paired writer processes on shared wheelhouse dir), O_EXCL .part staging ownership, exactly one winner + one refused loser (EEXIST -> DepLockError), post-race destination digest == winner bytes, zero overwrite, residue either absent or flagged by verify-wheelhouse, repeated N>=5 both orderings. Satisfies literal concurrent requirement prospectively; candidate unchanged.",
+  "B": "Bounded tracked regression addition (concurrent test in test_governance_dep_lock.py) -> new immutable successor -> full canonical + fresh occurrence. Only if durable executable coverage required.",
+  "C": "Broader recovery only on actual technical defect \u2014 none established."
+ },
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "canonical_gap": "V7-c authority noncompliance means lawful canonical qualification of ccac2f23 additionally requires either (a) separate owner authorization accepting preserved technical evidence (V7-c suite results + provider occurrence 49070977239 which independently executed the complete suite on the exact merge under CI authority), or (b) fresh authorized canonical V7 on the unchanged candidate",
+ "finding": "F-2-193",
+ "kind": "prospective-recovery/v1",
+ "minimum_sufficient": "Alternative A",
+ "recommendation": "Alternative A + separate owner decision on technical-evidence reuse; if reuse rejected, Alternative A + fresh bounded canonical V7. No fresh provider occurrence needed if OD94 evidence accepted; otherwise republication authority also required separately"
+}

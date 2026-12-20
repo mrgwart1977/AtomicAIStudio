@@ -1,0 +1,31 @@
+{
+  "schema": "pcs6cr3r3-od141-recon/v1",
+  "source_seal": {
+    "diff_sha256": "2063895c136e40b8b2039f22ba1601515ca3a3c8a5f52be4303427bfca823a58",
+    "recipe": "sha256(git diff) + per-file sha256; base 859e505",
+    "files": {
+      ".github/workflows/ci.yml": "33add6aa19af14ca6312ea55c300997b33e28ef645b83e5f7c93f37ab1fd944e",
+      "scripts/ci/test_ci_governance.py": "a68f6a741e84fe2c5114ed347d3413b62174295a9bc072fcc32656c3e3835de7"
+    }
+  },
+  "v6": {
+    "command": "python(3.12.16 uv) -m unittest discover -s scripts/ci -p test_*.py",
+    "result": "Ran 136 / 341.183s FAILED (1)",
+    "failed_test": "test_S04_S09_long_single_line: 'truncated' not found in 'err=ok out=empty'",
+    "binding": "sealed 2063895c"
+  },
+  "ledger": {
+    "total": 45,
+    "dev": 20,
+    "mandatory_nested": 25,
+    "elapsed": "~1.2h/3h"
+  },
+  "confirmations": [
+    "V7 not executed",
+    "V9 not executed",
+    "no postfailure tracked edits",
+    "no successor commit",
+    "OD139 corrected accounting 102/30/72 preserved"
+  ],
+  "emitted_size_confirmation": "die-longline emits 1,572,864 x-chars + 18-byte trailer = ~1,572,882 bytes; per-file cap 4,194,304 → below cap → 'ok' is CORRECT implementation behavior; assertion defect confirmed"
+}

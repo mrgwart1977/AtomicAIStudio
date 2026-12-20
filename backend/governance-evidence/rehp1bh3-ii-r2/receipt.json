@@ -1,0 +1,24 @@
+{
+ "schema": "custody-receipt/v1",
+ "artifact": "rehp1bh3-ii-r2-outer-receipt",
+ "issued_utc_observed": "2026-12-07T15:41:22Z",
+ "authorization": "DEC-REHP-786..810",
+ "custody_dir": "backend/governance-evidence/rehp1bh3-ii-r2/",
+ "manifest": {
+  "path": "custody-manifest.json",
+  "sha256": "443b44d7d5155b39fb4b81f12c09d7c4582bfd70465e638c41846d284af3924d",
+  "bytes": 2391,
+  "self_digest": "excluded",
+  "entries": 5,
+  "independent_verification": "PASS"
+ },
+ "key_identities": {
+  "candidate_commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "remote_branch_ref": "refs/heads/impl/u5d0b-rehp-1b-h3-ii -> 40863037 (verified post-push)",
+  "pr": "#233 draft",
+  "ci_run": "47843684108 attempt 1 (pull_request, head 40863037, merge cf99645, tree 6ca6de62, conclusion success)",
+  "ci_312_canonical": "8923c2ff56f9269e8ea6778e8f7631513ab22435c7e91c7745a8898fa6bfa46e @3008150B",
+  "ci_314_canonical": "fbb31a2366aaf564c163f750c60124bc62c1416f3e52c1229df606a89c2ea562 @3008150B"
+ },
+ "statement": "final reconciliation + single conditional Formal G complete: non-force push + draft PR + initial exact-head PR CI verified green on both backend legs; no merge/promotion; awaiting separate owner acceptance"
+}

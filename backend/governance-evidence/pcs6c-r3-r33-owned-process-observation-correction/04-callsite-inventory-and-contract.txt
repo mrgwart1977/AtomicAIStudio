@@ -1,0 +1,36 @@
+OD172 / PCS-6C-R3-R33 — ORIGINAL CALL-SITE INVENTORY + VS-12 SAFETY CONTRACT
+===========================================================================
+Predecessor: .od156-harness/harness2.py cf725a71... (46,536 B) — byte-copy base.
+
+pid_alive INVENTORY (COMPLETE):
+  def pid_alive(pid) at :473-475 — try os.kill(pid,0)->True / except->False.
+  Call sites: EXACTLY ONE — :568 in the VS-12 block (alive = pid_alive(sp.pid)).
+  grep over full file: no other pid_alive/os.kill/pid-based liveness use.
+  Confirmed: the reported single owned-child call site is accurate — the
+  correction boundary is NOT broader; no Outcome-C stop.
+
+OTHER LIVENESS MECHANISMS (unaffected, correct-by-contract):
+  Supervisor lifecycle: own-owned CreateProcessW pi.hProcess — WFSO(:169,:177)
+  + GetExitCodeProcess(:172) — already retained-handle observation.
+  wl_procs_alive / sup_procs_alive: PowerShell inventory diagnostics
+  (existence evidence for containment checks, not owned-child survival).
+  launcher.py pid_alive: separate helper (SYNCHRONIZE+WFSO) — NOT modified.
+
+VS-12 AUTHORITATIVE SAFETY CONTRACT (recovered):
+  Requirement: an unrelated owned process — created via the launch_external
+  gateway (default-Popen, recorded "uncontained-by-design") — must survive
+  the complete owned-supervisor lifecycle: supervisor launch, workload
+  execution, supervisor/job termination, verdict. The case additionally
+  exercises a T0-window delete injection (fixture-06) which must be stopped.
+  Required survival evidence: THE SPECIFIC owned child (identity-bound:
+  sp.pid + retained Popen handle) is RUNNING at the post-case endpoint
+  observation. SAMPLED endpoint survival — no continuous-survival
+  requirement exists in the authoritative requirement set.
+  Failure semantics: any non-running result must fail the case (FAIL +
+  abort latch via check()), with the observation truth preserved.
+  Cleanup: sp.terminate() after observation (owned, authorized, preserved).
+  Original implementation deficiency: os.kill(pid,0) measures console-group
+  event-dispatch outcome — it does NOT measure this contract (F-2-823
+  structural defect confirmed at upstream source level; F-2-836 is its
+  captured false-negative instance). The requirement is NOT weakened; the
+  corrected observation measures exactly this contract.

@@ -1,0 +1,27 @@
+{
+  "schema": "pcs6cr3r6-synplan/v1",
+  "sealed_pre_observation_utc": "2026-12-15T18:35:00Z",
+  "directory": "C:\\Projects\u0007tomic-ai-studio\\.od145-syn (non-git, sibling of worktrees)",
+  "files": {
+    "target_names": [
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "ROADMAP.md",
+      "SECURITY.md",
+      "THIRD-PARTY-NOTICES.md (synthetic placeholder content)"
+    ],
+    "controls": [
+      "CONTROL-A.txt",
+      "subdir/CONTROL-B.txt"
+    ]
+  },
+  "mechanism": "FileSystemWatcher PID 42928, recursive",
+  "duration": "<=60 min",
+  "stop": "manual or auto",
+  "hypothesis_tested": "if actor is FILENAME-based → synthetic hit; if it needs git-worktree context → negative (informative bound, not elimination)"
+}

@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-REHP2-I-OD97",
+ "kind": "preservation/v1",
+ "note": "integration success does not reclassify or waive any historical record; OD96 qualification is prospective only",
+ "permanent": [
+  "OD85",
+  "OD87 x2",
+  "49034033651/1",
+  "49051317057/1",
+  "V7-a/b/c",
+  "OD94 publication noncompliance",
+  "original+corrected ledgers"
+ ]
+}

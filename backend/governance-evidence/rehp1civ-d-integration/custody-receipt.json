@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-d-integration-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-11T14:21:17Z",
+ "manifest_sha256": "2d3c1a16571f90ffbc6f27031a4d8b6252fea1ccd83f9cf9e0c5229ff008bef6",
+ "entry_count": 9,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 67,
+  "manifest_entries": 307
+ },
+ "track_a_archive_scope": true,
+ "outcome": "BLOCKED - merged-main verification failed (backend-312 timeout cancellation)"
+}

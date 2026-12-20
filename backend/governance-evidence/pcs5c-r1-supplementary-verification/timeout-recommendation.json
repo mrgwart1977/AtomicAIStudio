@@ -1,0 +1,17 @@
+{
+ "authority": "DEC-PCS5C-R1-OD107",
+ "cost_note": "+15min worst-case billable runner time per cancelled leg occurrence vs current; zero cost when legs complete under 75min",
+ "evidence": "backend legs cancelled twice at 75m ceiling on different interpreters (312 once, 314 once); successes 48m22s-70m (attempt-2 312 leg used 59m37s); cancelled leg completed 86% in 74m10s -> projected ~86min",
+ "kind": "timeout-reliability-recommendation/v1",
+ "options": {
+  "105min": "+40%: additional margin for suite growth; justified only if suite continues expanding at current rate",
+  "120min": "+60%: over-provisioned vs evidence; not currently justified",
+  "90min": "+20% headroom: covers observed worst-case ~86min projection; SMALLEST justified intervention - RECOMMENDED",
+  "diagnostics": "retain partial pytest progress summary on timeout (captured automatically - observed working); consider step-level per-test duration logging",
+  "early-hang": "not indicated - no hang observed in either cancellation",
+  "monitoring": "track per-leg durations across occurrences to detect trend before ceiling breach",
+  "partitioning": "deterministic split of backend legs (e.g., two half-suite jobs) would cap leg duration ~45min but adds orchestration complexity and evidence-binding surface - evaluate only if 90min proves insufficient"
+ },
+ "recommendation": "raise backend timeout 75 -> 90 minutes as smallest justified intervention, plus duration monitoring; reassess partitioning if cancellations recur at 90min",
+ "status": "PROSPECTIVE - no implementation authorized"
+}

@@ -1,0 +1,22 @@
+=== OWNER IDENTITY DEFERRAL (OD207 §6/§88-90) ===
+
+Owner identity setup: DEFERRED — not requested, not progressed, no
+public recipient solicited, no key material generated/accessed/
+copied/inspected/exported by Devin. Zero occurrences.
+
+Selected recipient format preserved (docs-verified):
+public `age1pq1…` (PQ hybrid, stanza mlkem768x25519),
+private `AGE-SECRET-KEY-PQ-1…`, verifiable via age-inspect.
+
+Previously prepared owner-operated instructions: preserved as
+prospective documentation (generation → public-recipient extraction →
+private isolation → independent recovery backup → owner-controlled
+recovery verification). Not executed this stage.
+
+Private-identity isolation requirements preserved: future private
+identities must remain outside repo paths, historical workspace,
+original evidence corpus, canonical inputs, archive+backup payloads,
+governance evidence, diagnostic logs, Devin-readable config, and
+temporary archive workspaces; same-account access risk must be
+addressed. Owner-operated generation alone does not establish
+technical isolation — gate preserved.

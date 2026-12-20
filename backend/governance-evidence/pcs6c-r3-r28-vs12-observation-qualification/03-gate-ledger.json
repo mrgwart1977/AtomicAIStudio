@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r28",
+ "doc": "03-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR28-01": "PASS",
+  "RR28-02": "PASS",
+  "RR28-03": "PASS",
+  "RR28-04": "PASS",
+  "RR28-05": "PASS",
+  "RR28-06": "PASS",
+  "RR28-07": "PASS",
+  "RR28-08": "PASS",
+  "RR28-09": "PASS",
+  "RR28-10": "PASS",
+  "RR28-11": "ASSESSED",
+  "RR28-12": "ASSESSED",
+  "RR28-13": "PASS",
+  "RR28-14": "PASS",
+  "RR28-15": "PASS",
+  "RR28-16": "PASS",
+  "RR28-17": "PASS",
+  "RR28-18": "PASS",
+  "RR28-19": "NOT-EXECUTED",
+  "RR28-20": "NOT-EXECUTED",
+  "RR28-21": "NOT-EXECUTED",
+  "RR28-22": "NOT-EXECUTED",
+  "RR28-23": "NOT-EXECUTED",
+  "RR28-24": "NOT-EXECUTED",
+  "RR28-25": "NOT-EXECUTED",
+  "RR28-26": "NOT-EXECUTED",
+  "RR28-27": "ASSESSED",
+  "RR28-28": "ASSESSED",
+  "RR28-29": "PASS",
+  "RR28-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 17,
+  "ASSESSED": 5,
+  "NOT-EXECUTED": 8,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR28-19..26": "behavioral controls not executed - stopped on F-2-832 material prerequisite defect",
+  "RR28-30": "Outcome B - architecture decision required for r3 correction"
+ },
+ "recorded": "2026-12-17T12:23:10.260541+00:00"
+}

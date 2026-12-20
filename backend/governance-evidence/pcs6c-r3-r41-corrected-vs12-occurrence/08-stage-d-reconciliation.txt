@@ -1,0 +1,38 @@
+R41 STAGE-D — ACTUAL OCCURRENCE RECONCILIATION
+Occurrence: pcs6verify detached console via launcher ab473dd7 — the exact
+F-2-812 false-negative context. launcher_pid 35664, harness pid 38264,
+EXITED exit_code 0, elapsed 5.016s.
+Launches recorded: unrelated-proc pid 6960 (external/uncontained-by-design,
+retained Popen handle), supervisor pid 14020 (owned job).
+verdict.json: STOP-INTEGRITY, fixture-removed, first_violation t=1.953,
+term_latency 0.0, events 17.
+Ledger: pass=1 executed=1 abort=False origin=None; launches=2.
+VS-12 record: verdict STOP-INTEGRITY result PASS;
+unrelated_alive=TRUE, unrelated_observation="running" — the corrected
+retained-handle observation returning the TRUE state where os.kill(pid,0)
+deterministically produced False (ERROR_INVALID_HANDLE) in every prior
+detached occurrence. :593 PASS eligibility satisfied by the actual
+production call site: STOP_OK(STOP-INTEGRITY)=True AND alive=True.
+check() real propagation; sp.terminate() cleanup.
+Roster: VS-12 PASS; other 36 NOT-EXECUTED ("not in CASES_ONLY roster") —
+authorized slice exclusion, no PASS credit, no suppression.
+Processes: launcher 35664 + harness 38264 + supervisor 14020 + workload
+(in supervisor job) + unrelated-proc 6960 = 5 predicted/actual; zero
+failed creations; zero surviving owned processes (post-run scan clean).
+FINDINGS
+  F-2-812 -> propose CLOSED-QUALIFIED: the deterministic detached-context
+    false-negative class is eliminated at the actual production call site —
+    the owned child provably observed RUNNING post-STOP.
+  F-2-823 -> propose CLOSED-QUALIFIED: corrective implementation verified
+    end-to-end at :592-594 in actual scenario execution.
+  F-2-838 -> matrix: static+injected(gle-6/gle-0)+integration satisfied;
+    native getprocessid-failure = optional class-C (unreachable on valid
+    owned handle); propose CLOSED-QUALIFIED pending owner acceptance.
+  F-2-840 -> matrix: static+injected(-1 & 0xFFFFFFFF)+integration
+    satisfied; native WAIT_FAILED marshalling = optional class-C (R39
+    reconciliation: not generatable on valid owned handle; QO-06 injected
+    coverage owner-accepted as authoritative); propose CLOSED-QUALIFIED.
+  F-2-836/825..832/824/833/834/835/837 preserved; F-2-839/841 closed-
+  reconciled preserved; F-2-842 CLOSED-QUALIFIED preserved.
+REPORTING: 30 records/unique/one-class; VS-12 1 PASS + 36 NOT-EXECUTED;
+5/5/0 creations; package accounting verified.

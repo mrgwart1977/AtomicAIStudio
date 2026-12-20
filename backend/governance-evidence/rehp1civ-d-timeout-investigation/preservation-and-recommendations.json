@@ -1,0 +1,25 @@
+{
+  "record": "od67-preservation-and-recommendations",
+  "successful_individual_evidence_preserved": {
+    "backend_314": "QUALIFYING on its own: e4dc7d6b/4603a9ba/run 48788096420/attempt 1/env ci-windows-py3.14 - 4968/4958/10 frozen skips/0 failed/0 errors/exit 0; canonical set f6b72fad exact; 32/32 mandatory; 45/45 IV; NOT combined with a different 3.12 occurrence to claim OD66 PASS",
+    "frontend_tauri_package": "all individually successful; installer retained not activated (76,731,022B sha256 80956baa...)"
+  },
+  "f_ivd_23_36": {
+    "F-IVD-23": "PASS - original failure preserved verbatim (run cancelled, aggregate FAIL)",
+    "F-IVD-24": "PASS - exact mechanism: job timeout-minutes 75 -> provider cancellation; KeyboardInterrupt mid-Tests",
+    "F-IVD-25": "PASS - absent 3.12 canonical evidence preserved as explicit limitation (never produced: sessionfinish interrupted)",
+    "F-IVD-26": "PASS - runner-variance inference assessed = supported inference, not certified",
+    "F-IVD-27": "PASS - aggregate cancellation rejection recorded (bounded: applicable job cancelled -> FAIL)",
+    "F-IVD-28": "PASS - OD66 9-entry inventory recovered (manifest 2d3c1a16)",
+    "F-IVD-29": "PASS - artifact metadata complete (4 artifacts + absent-312 limitation)",
+    "F-IVD-30": "PASS - receipt discrepancy resolved: single authoritative OD65 receipt e1ebf9cb @12:57:23Z; '541e' = report-text transcription error",
+    "F-IVD-31": "PASS - scopes reconciled (67/307 governed vs 567/122 full-tree sweep)",
+    "F-IVD-32": "PASS - supplementary eligibility requirements enumerated",
+    "F-IVD-33": "PASS - full-vs-failed-job rerun semantics assessed (full rerun coherent; --failed mixed-attempt weaker)",
+    "F-IVD-34": "PASS - headroom assessed: ~103min needed at degraded rate vs 75m limit",
+    "F-IVD-35": "PASS - merged doc preserved with closure blocked",
+    "F-IVD-36": "PASS - bounded language: zero observed test failures; completion NOT inferred"
+  },
+  "gr_dispositions": "GR-71..178 preserved; GR-179..194 incorporated (integration/verification separation; cancellation!=success; causation-before-timeout; job-vs-step duration; permanent failed occurrence; prospective supplementary authority; coherent full-attempt verification; unchanged commit/tree; all contexts execute; no artificial commits; naturally-occurring negative governance evidence; evidence-based timeout policy; receipt chronology; individual success != promotion; bounded recovery+stop-on-recurrence; no unrelated expansion)",
+  "final_preservation": "remote main e4dc7d6b; substantive checkpoint 0f73761c; baseline 4968 + historical 4905/4932/4935; Tier-1 2190+12; Tier-2 404/14; gov-exec 79; mandatory 32; IV 45; manifest/policy/frozen-skips; ruleset 26991619 + A+/AT-01..10; OD56; worktree b6c84b28 (+294/-68, staged state, untracked custody); stale main 3fecfeda; branches docs/rehp1civ-d-consolidated-closeout@c9229dc + impl/rehp1civ-b-aec-evaluator@f7bb5514; PRs #245/#246; Track A deferred; RGH-1D open; actor separation closed-by-nonimplementation; ALL holds held"
+}

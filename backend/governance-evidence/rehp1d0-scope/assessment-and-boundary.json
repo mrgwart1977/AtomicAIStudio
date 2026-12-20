@@ -1,0 +1,48 @@
+{
+  "record": "rehp1d0-assessment-gap-boundary",
+  "accepted_tree_inspection": {
+    "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "relevant_blobs": {
+      "backend/governance/evidence_schema.py": "canonical_json_bytes/sha256_file/strict_json_loads/current_env_key/interpreter_identity (blobs verified on both trees)",
+      "backend/governance/reporter.py": "header record asserts env_key+ci fields+interpreter; identities asserted not independently verified (documented)",
+      "backend/app/domain/hw_identity.py": "hwid:nv/v1 simulated physical GPU identity (NVIDIA-UUID token, PNPDeviceID, PCI topology) - synthetic evidence-correlation module",
+      "backend/app/domain/gpu_sched.py, runtime_caps.py, runtime_resolver.py": "declared-capability/runtime contracts - architecturally relevant but OUTSIDE ratified REHP-1D scope (no automatic expansion)",
+      ".github/workflows/ci.yml": "7 contexts; backend legs install -e .[dev]; package installs -e . pyinstaller; no inventory emission today"
+    },
+    "reused_not_imported": "original dirty worktree NOT used as implementation source"
+  },
+  "readiness_semantics": "existing contracts preserve identity-vs-readiness separation: env_key asserted; mock adapters labeled; production_trust=false envelopes; owner_acceptance=NOT_EVALUATED - REHP-1D must preserve declared/observed/derived/unknown classes and fail-closed semantics",
+  "evidence_freshness": "canonical JSONL + strict json + bounded fields + create-only paths + run/attempt/job/commit binding exist; stale-evidence/drift invalidation to be designed within ratified acceptance only (no invented freshness thresholds)",
+  "security_minimization": "env record must contain only: env_key, interpreter, platform/os fields, resolved name==version list + digest, binding fields - no credential values, no unnecessary machine identifiers, no path/user disclosure, no unbounded diagnostics (hw UUID contract is synthetic-only, not env record)",
+  "fixture_readiness": "future verification requires: ffmpeg manifest fixture (sha256-pinned), interpreter availability, no new fixture; OD58 lesson: fixture absence caused original failure - future preflight must check fixture presence BEFORE execution (fixture inventory: backend/vendor/ffmpeg-approved build only)",
+  "gap_analysis": [
+    {"gap": "no resolved-inventory artifact", "consequence": "I11-class dep drift only post-hoc; acceptance line unsatisfied", "severity": "the core REHP-1D gap", "smallest_correction": "env-identity:v1 contract + emit step on 3 install surfaces + artifact upload + deterministic canonicalization"},
+    {"gap": "equivalence semantics descriptive only", "consequence": "declared-vs-observed class not machine-checkable", "severity": "low-medium", "smallest_correction": "classify fields in contract (declared/observed)"},
+    {"gap": "env-validation check", "consequence": "A13 recommendation unratified", "severity": "clarification needed", "smallest_correction": "owner decision: in-scope or deferred"}
+  ],
+  "alternatives": {
+    "A_insufficient": "rejected - resolved-inventory capture demonstrably absent",
+    "B_verification_only": "rejected - nothing to verify against",
+    "C_bounded_implementation": "RECOMMENDED - single small contract + emission wiring + tests",
+    "D_clarification": "partially needed only for REQ-1D-10 scope (validation check)",
+    "E_blocked": "not blocked"
+  },
+  "proposed_implementation_boundary_PROPOSAL_ONLY": {
+    "new_files": ["backend/governance/environment.py (env-identity:v1: env_key, interpreter_identity reuse, platform fields, resolved_inventory sorted name==version + sha256 canonical digest, declared/observed classes, binding fields commit/tree/run/attempt/job)", "backend/tests/test_governance_environment.py (~12-18 Tier-2 nodes: determinism, digest stability, required fields, env_key binding, no credential/sensitive fields, create-only path behavior)"],
+    "modified_files": [".github/workflows/ci.yml (emit step on backend-312, backend-314, package job + artifact upload - reuse existing upload conventions)"],
+    "prohibited": ["evidence_schema.py record schema (header binding unchanged)", "reporter.py record contract", "protected_manifest.json", "disposition_policy.json", "any app/ domain file", "fixtures/vendor", "no new dependencies - reuse importlib.metadata (stdlib)"],
+    "optional_component": "verify.py 'environment' check extension - separate bounded decision, not required for acceptance line",
+    "projected_delta": "collection ~4968 -> ~4980-86 (est 12-18 Tier-2 nodes); Tier-2 404 -> ~416-422; protected membership 2190 + policy unchanged; PLANNING ESTIMATE ONLY",
+    "mandatory_stops": "any protected-test effect, policy/manifest effect, fixture absence, nondeterministic digest, credential-field detection"
+  },
+  "prospective_verification_plan": {
+    "static": "contract tests locally",
+    "execution": "one authorized local canonical run after implementation authorization (fixture preflight first - OD58 lesson)",
+    "provider": "ci legs emit + artifact retained; evidence binds env artifact via run/attempt/job/commit",
+    "formal": "separate acceptance + closeout stages as per program convention",
+    "baseline": "no promotion anticipated; Tier-2 count update only"
+  },
+  "recommendations": "GR-227..GR-244 incorporated per DEC; disposition recorded individually in report",
+  "outcome": "C - scope recovered; bounded implementation readiness established; REQ-1D-10 scope-clarification flagged",
+  "min_next_authorization": "separately authorized REHP-1D implementation DEC naming the bounded file boundary (environment.py + test file + ci.yml emit/upload steps) with CEVIF-class custody, then provider verification, then separate acceptance"
+}

@@ -1,0 +1,19 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "05-account-architecture",
+ "schema": "account/v1",
+ "design_only": true,
+ "proposal": "standard (non-admin) local account e.g. 'pcs6verify'; owner elevates once to create it",
+ "owner_actions": [
+  "create local standard user (one elevated action)",
+  "grant RunAs/LogonAsBatch only if scheduled-task execution chosen",
+  "no group memberships beyond Users"
+ ],
+ "profile_separation": "own profile dir C:\\Users\\pcs6verify; own HKCU hive; no shared AppData with dev agents",
+ "ntfs": "workspace ACL: pcs6verify=Modify, SYSTEM=Full, Administrators=Read (evidence export) - DENY nothing to avoid breaking system services; dev-agent processes running as owner account get no ACE",
+ "runtime": "Python 3.14.7 system-wide readable; 3.12.16 is under owner's user profile - must be re-acquired or ACLed for pcs6verify (sub-item of P2)",
+ "exposure": "does NOT stop: elevated deleter, SYSTEM services, Defender, or anything running as Administrators; DOES stop: same-user non-elevated agents and accidental housekeeping",
+ "evidence_return": "shared read-only staging dir or copy-out to owner-readable path",
+ "residual": "account separation is access-boundary only - not a trust boundary against SYSTEM/elevated code",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

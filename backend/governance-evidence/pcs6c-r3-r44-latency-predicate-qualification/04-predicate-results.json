@@ -1,0 +1,250 @@
+{
+  "probe_pid": 34648,
+  "host": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+  "extracted": {
+    "helpers": {
+      "STOP_OK": "lambda r: str(r.get(\"verdict\", \"\")).startswith(\"STOP\")",
+      "IN_WINDOW": "lambda r: (r.get(\"T0_mutation\") or {}).get(\"within_window\") is True"
+    },
+    "expects": {
+      "VS-02": "lambda r: STOP_OK(r) and IN_WINDOW(r) and r[\"latency\"][\"T3_minus_T2\"] is not None and r[\"latency\"][\"T3_minus_T2\"] <= 5",
+      "VS-18": "lambda r: r[\"verdict\"] == \"STOP-INTEGRITY\" and IN_WINDOW(r)\n                     and r[\"latency\"][\"T1_minus_T0\"] is not None and r[\"latency\"][\"T1_minus_T0\"] <= 0.5\n                     and r[\"latency\"][\"clock_agreement\"]"
+    }
+  },
+  "results": [
+    {
+      "case": "VS-02",
+      "vector": "None-missing",
+      "input": "None",
+      "type": "NoneType",
+      "class": "missing-reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "zero",
+      "input": "0.0",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "neg-zero",
+      "input": "-0.0",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "small-pos",
+      "input": "0.01",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "int-zero",
+      "input": "0",
+      "type": "int",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "below-thr",
+      "input": "4.999999999999999",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "at-thr",
+      "input": "5.0",
+      "type": "float",
+      "class": "accept-inclusive",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "above-thr",
+      "input": "5.000000000000001",
+      "type": "float",
+      "class": "reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "excessive",
+      "input": "60.0",
+      "type": "float",
+      "class": "reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "str-empty-OOD",
+      "input": "''",
+      "type": "str",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "TypeError: '<=' not supported between instances of 'str' and 'int'"
+    },
+    {
+      "case": "VS-02",
+      "vector": "list-empty-OOD",
+      "input": "[]",
+      "type": "list",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "TypeError: '<=' not supported between instances of 'list' and 'int'"
+    },
+    {
+      "case": "VS-02",
+      "vector": "bool-False-OOD",
+      "input": "False",
+      "type": "bool",
+      "class": "OOD-boundary",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-02",
+      "vector": "key-absent-OOD",
+      "input": "<absent>",
+      "type": "absent",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "KeyError: 'T3_minus_T2'"
+    },
+    {
+      "case": "VS-18",
+      "vector": "None-missing",
+      "input": "None",
+      "type": "NoneType",
+      "class": "missing-reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "zero",
+      "input": "0.0",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "neg-zero",
+      "input": "-0.0",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "small-pos",
+      "input": "0.01",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "int-zero",
+      "input": "0",
+      "type": "int",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "below-thr",
+      "input": "0.49999999999999994",
+      "type": "float",
+      "class": "accept",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "at-thr",
+      "input": "0.5",
+      "type": "float",
+      "class": "accept-inclusive",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "above-thr",
+      "input": "0.5000000000000001",
+      "type": "float",
+      "class": "reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "excessive",
+      "input": "9.0",
+      "type": "float",
+      "class": "reject",
+      "actual": false,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "str-empty-OOD",
+      "input": "''",
+      "type": "str",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "TypeError: '<=' not supported between instances of 'str' and 'float'"
+    },
+    {
+      "case": "VS-18",
+      "vector": "list-empty-OOD",
+      "input": "[]",
+      "type": "list",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "TypeError: '<=' not supported between instances of 'list' and 'float'"
+    },
+    {
+      "case": "VS-18",
+      "vector": "bool-False-OOD",
+      "input": "False",
+      "type": "bool",
+      "class": "OOD-boundary",
+      "actual": true,
+      "exception": null
+    },
+    {
+      "case": "VS-18",
+      "vector": "key-absent-OOD",
+      "input": "<absent>",
+      "type": "absent",
+      "class": "OOD-control",
+      "actual": null,
+      "exception": "KeyError: 'T1_minus_T0'"
+    }
+  ]
+}

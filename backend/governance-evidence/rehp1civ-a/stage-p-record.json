@@ -1,0 +1,205 @@
+{
+ "artifact": "rehp1civ-a-stage-p",
+ "schema": "rehp1civ-a-stagep/v1",
+ "created_utc_observed": "2026-12-08T07:05:00Z",
+ "dec": "DEC-REHP-1241-1295",
+ "dispositions": [
+  {
+   "item": "P1",
+   "disposition": "PASS - seven schema contracts recovered verbatim from rehp1civ0-r1/stage-s-schemas.json @21709B"
+  },
+  {
+   "item": "P2",
+   "disposition": "PASS - F199 resolved: existing slot schema is aec-requirements/v1 (aec.py REQ_SCHEMA); proposed acceptance-requirements/v1 is a NEW identifier, no collision; at IV-B it must project into aec-requirements/v1 (authority_id+deliverables) - recorded reconciliation, no incompatible reuse"
+  },
+  {
+   "item": "P3",
+   "disposition": "PASS - observer-owned: observe-plan/v1, observe-record/v1; session/result objects internal; aec_eval-input/result evaluator-held (IV-B)"
+  },
+  {
+   "item": "P4",
+   "disposition": "PASS - no existing schema/module amendment; all 15 governance modules preserved"
+  },
+  {
+   "item": "P5",
+   "disposition": "PASS - B15 adopted for observer: record<=16KiB, files<=4096, depth<=16, file<=256MiB, hash<=2GiB, findings<=2048, reason<=4096B, plan<=64KiB, aggregate<=2GiB"
+  },
+  {
+   "item": "P6",
+   "disposition": "PASS - cumulative read+hash byte counters; double-read hashing counted per pass; no silent reset"
+  },
+  {
+   "item": "P7",
+   "disposition": "PASS - findings<=2048 + serialized result<=256KiB enforced before return; exhaustion -> OBSERVATION_LIMIT finding, never silent drop"
+  },
+  {
+   "item": "P8",
+   "disposition": "PASS - record bytes<=16KiB checked pre-parse; string/unicode length checked; retained structures bounded by files bound"
+  },
+  {
+   "item": "P9",
+   "disposition": "PASS - restricted metadata allowlist {logical name, size_bytes, mtime_iso8601, presence, containment_ok}; raw path/name withheld; unknown sensitivity -> withhold (F196)"
+  },
+  {
+   "item": "P10",
+   "disposition": "PASS - classification from plan before any open/read/hash of restricted bytes (F197)"
+  },
+  {
+   "item": "P11",
+   "disposition": "PASS - bounded diagnostic codes + opaque refs; no argv/env/abs paths/exception strings"
+  },
+  {
+   "item": "P12",
+   "disposition": "PASS - authority-declaration never authorizes; declared authority treated as data only (F198)"
+  },
+  {
+   "item": "P13",
+   "disposition": "PASS - expected inventory supplied in plan; observed evidence cannot define completeness"
+  },
+  {
+   "item": "P14",
+   "disposition": "PASS - session binds plan_digest + per-record seq/digests; unavailable/restricted recorded explicitly (F200)"
+  },
+  {
+   "item": "P15",
+   "disposition": "PASS - realpath containment under authorized root; symlink/reparse refusal (publication recipe); double-read mutation detection"
+  },
+  {
+   "item": "P16",
+   "disposition": "PASS - residual TOCTOU documented; no multi-file snapshot claim; conflict detection only"
+  },
+  {
+   "item": "P17",
+   "disposition": "PASS - 45-node inventory verbatim; digest b1a6de07 (sorted+LF)"
+  },
+  {
+   "item": "P18",
+   "disposition": "PASS - partition: N_A=12 observer-owned, N_B=33; disjoint, union=45"
+  },
+  {
+   "item": "P19",
+   "disposition": "PASS - per-node expectations mapped in stage-i inventory"
+  },
+  {
+   "item": "P20",
+   "disposition": "PASS - 12 nodes cover all observer responsibilities"
+  },
+  {
+   "item": "P21",
+   "disposition": "PASS - 2-file boundary feasible: observer standalone (stdlib + governance.errors only)"
+  },
+  {
+   "item": "P22",
+   "disposition": "PASS - projections: collection 4917; CI 4907+10s; local 4900+17s; Tier-2 371; protected 2190/23"
+  },
+  {
+   "item": "P23",
+   "disposition": "PASS - focused = accepted 175 (8 files) + 12 N_A = 187"
+  },
+  {
+   "item": "P24",
+   "disposition": "PASS - interpreter: AtomicAIStudio/backend/.venv python 3.14.7, pytest 9.2.0, otel 1.45.3, env_key local-windows-py3.14"
+  },
+  {
+   "item": "P25",
+   "disposition": "PASS - no editable mutation: conftest sys.path.insert(0, backend) resolves app/governance from the running worktree; editable finder points at main (bypassed by path precedence) - recorded limitation"
+  },
+  {
+   "item": "P26",
+   "disposition": "PASS - FFmpeg not required (synthetic tests; prior local F ran standard 17 skips without a copy)"
+  },
+  {
+   "item": "P27",
+   "disposition": "PASS - branch impl/u5d0b-rehp-1c-iv-a; worktree C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civa @5ef7a9ca"
+  },
+  {
+   "item": "P28",
+   "disposition": "PASS - invocation inventory frozen (stage-p-invocations)"
+  },
+  {
+   "item": "P29",
+   "disposition": "PASS - correction budget: 1 ordinary (E2); mandatory-stop per DEC-1278"
+  },
+  {
+   "item": "P30",
+   "disposition": "PASS - all prerequisites satisfied; conditional ratification ACTIVATED for observer-owned scope only"
+  }
+ ],
+ "partition": {
+  "N_A": [
+   "tests/test_governance_aec_eval.py::TestSchemaStrictness::test_invalid[unsupported_version]",
+   "tests/test_governance_aec_eval.py::TestSchemaStrictness::test_invalid[malformed]",
+   "tests/test_governance_aec_eval.py::TestAvailability::test_missing_bytes",
+   "tests/test_governance_aec_eval.py::TestAvailability::test_recorded_only",
+   "tests/test_governance_aec_eval.py::TestSensitive::test_restricted_class",
+   "tests/test_governance_aec_eval.py::TestObservation::test_refused[path_escape]",
+   "tests/test_governance_aec_eval.py::TestObservation::test_refused[reparse]",
+   "tests/test_governance_aec_eval.py::TestObservation::test_mutation_during_read",
+   "tests/test_governance_aec_eval.py::TestObservation::test_bound[per_file]",
+   "tests/test_governance_aec_eval.py::TestObservation::test_bound[aggregate]",
+   "tests/test_governance_aec_eval.py::TestDiagnostics::test_bounded_output",
+   "tests/test_governance_aec_eval.py::TestDeterminism::test_equivalent_inputs"
+  ],
+  "N_B": [
+   "tests/test_governance_aec_eval.py::TestRequirementsBinding::test_independent_binding",
+   "tests/test_governance_aec_eval.py::TestRequirementsBinding::test_embedded_refused",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_missing_required",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_unexpected_extra",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_duplicate_identity",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_conflicting_identity",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_conditional_missing",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_manifest_set_mismatch_same_count",
+   "tests/test_governance_aec_eval.py::TestInventoryReconciliation::test_manifest_set_match_convention_diff",
+   "tests/test_governance_aec_eval.py::TestArtifactAssociation::test_archive_extracted_mismatch",
+   "tests/test_governance_aec_eval.py::TestArtifactAssociation::test_association_mismatch",
+   "tests/test_governance_aec_eval.py::TestExecution::test_unknown_exit",
+   "tests/test_governance_aec_eval.py::TestCompliance::test_success_with_violation",
+   "tests/test_governance_aec_eval.py::TestCompliance::test_repeated_invocation",
+   "tests/test_governance_aec_eval.py::TestStop::test_post_stop_progression",
+   "tests/test_governance_aec_eval.py::TestEnvironment::test_identity[transition]",
+   "tests/test_governance_aec_eval.py::TestEnvironment::test_identity[stale]",
+   "tests/test_governance_aec_eval.py::TestException::test_scope[mismatch]",
+   "tests/test_governance_aec_eval.py::TestException::test_scope[valid_bounded]",
+   "tests/test_governance_aec_eval.py::TestCIAttempts::test_inherited_not_executed",
+   "tests/test_governance_aec_eval.py::TestCIAttempts::test_classifier_skip_not_executed",
+   "tests/test_governance_aec_eval.py::TestDispositions::test_unexpected_skip",
+   "tests/test_governance_aec_eval.py::TestRecovery::test_association_mismatch",
+   "tests/test_governance_aec_eval.py::TestTemporal::test_ordering_violation",
+   "tests/test_governance_aec_eval.py::TestTemporal::test_uncertainty_preserved",
+   "tests/test_governance_aec_eval.py::TestReceipt::test_missing_terminal",
+   "tests/test_governance_aec_eval.py::TestPublication::test_interrupted",
+   "tests/test_governance_aec_eval.py::TestEvidenceRecords::test_conflicting_records",
+   "tests/test_governance_aec_eval.py::TestComposite::test_contradictory",
+   "tests/test_governance_aec_eval.py::TestFailure::test_contained",
+   "tests/test_governance_aec_eval.py::TestAcceptance::test_not_evaluated",
+   "tests/test_governance_aec_eval.py::TestStop::test_post_stop_candidate",
+   "tests/test_governance_aec_eval.py::TestEndToEnd::test_happy_path"
+  ],
+  "n_a": 12,
+  "n_b": 33,
+  "union": 45,
+  "disjoint": true
+ },
+ "projected": {
+  "collection": 4917,
+  "ci_passes": 4907,
+  "ci_skips": 10,
+  "local_passes": 4900,
+  "local_skips": 17,
+  "focused": 187,
+  "tier2": 371,
+  "protected": 2190,
+  "protected_files": 23
+ },
+ "focused_selector_files": [
+  "tests/test_governance_ecg.py",
+  "tests/test_governance_execution_custody.py",
+  "tests/test_governance_ci_association.py",
+  "tests/test_governance_ecg_hardening.py",
+  "tests/test_governance_lineage.py",
+  "tests/test_governance_publication.py",
+  "tests/test_governance_input_profile.py",
+  "tests/test_governance_temporal.py",
+  "tests/test_governance_aec_eval.py"
+ ]
+}

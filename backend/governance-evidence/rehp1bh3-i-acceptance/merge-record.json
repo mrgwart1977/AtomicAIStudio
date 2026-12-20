@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-stage-m",
+ "schema": "rehp1bh3i-acceptance-stage-m/v1",
+ "created_utc_observed": "2026-12-07T05:30:00Z",
+ "m1_pre_merge": {"remote_main_before": "3628aa21e121c2fc7973f65f677c9654e0b1d101", "pr_head": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "pr_state": "OPEN draft CLEAN MERGEABLE", "ready_transition": {"command": "gh pr ready 232", "exit": 0, "output": "marked as ready for review", "post_state": "OPEN isDraft=false head unchanged CLEAN MERGEABLE", "unexpected_ci": "none - head unchanged, no new run triggered"}},
+ "m2_merge": {"command": "gh pr merge 232 --merge --match-head-commit 36b4c6eba31cb037c12ae54f1275153d5c37fc83", "exit": 0, "method": "merge-commit", "no_admin_bypass": true, "no_force": true, "no_squash": true, "no_rebase": true, "no_automerge": true, "no_branch_deletion": true, "no_retry": true},
+ "m3_identity": {"merge_commit": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "tree_equals_candidate_tree": true, "ordered_parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"], "pr_state": "MERGED", "mergedAt": "2026-12-07T05:04:49Z", "origin_main_now": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "branch_preserved": "impl/u5d0b-rehp-1b-h3-i-r3", "worktrees_untouched": true},
+ "stage_v_run": {"id": "47753651771", "attempt": 1, "event": "push", "head_sha": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "workflow": "CI", "created_at": "2026-12-07T05:04:52Z", "jobs_started_utc": "2026-12-07T05:05:08Z", "jobs": {"changes": "146412008852 success 05:04:55Z", "package": "146412086310", "frontend": "146412086315", "tauri-check": "146412086322", "backend_312": "146412086340", "backend_314": "146412086355"}, "all_six_actually_executing": true}
+}

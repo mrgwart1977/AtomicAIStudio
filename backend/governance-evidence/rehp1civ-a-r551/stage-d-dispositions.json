@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r551-stage-d",
+ "schema": "rehp1civ-a-r551-d/v1",
+ "created_utc_observed": "2026-12-08T19:30:00Z",
+ "D1": "zero-source R5.5 charter EFFECTIVE 2026-12-08T19:30:00Z — integration+verification milestone, 4 separately-gated sub-stages; only R5.5-1 exercised herein",
+ "D2": "F237 preserved FAILED occurrence (run 48058253844, backend-314, test_export_cancel_terminates_and_preserves_sources); supersession of the progression restriction permitted only after separately authorized fresh merged-main verification — no supersession record in R5.5-1",
+ "D3": "F238 preserved partial; future closure requires fresh merged-main + exact requirement-evidence association + independent disposition reconciliation + explicit closure authority — no auto-close on green",
+ "D4": "F243 preserved BLOCKED — promotion only after integration + merged-main all-six-executed-green + exact membership reconciliation + separate owner promotion DEC",
+ "D5": "F264 ratified PERMANENT HISTORICAL EVIDENCE LIMITATION — missing ffmpeg diagnostic unavailable; never reconstructed or converted to success",
+ "D6": "RC-U ratified: historical causation unestablished does not prohibit controlled integration when all cumulative requirements satisfied; prospective verification success does NOT establish historical causation; eventual proposed record: CLOSED FOR PROGRESSION BY SUPERSESSION — HISTORICAL ROOT CAUSE UNESTABLISHED — PERMANENT EVIDENCE LIMITATION RETAINED; no closure in R5.5-1",
+ "D7": "prospective mechanism ratified: PR-based exact-head merge-commit binding candidate 10951e33 + authorized remote base; cumulative scope reconciliation required — no ancestry-alone acceptance; no merge now",
+ "D8": "environment+verification prerequisites ratified: complete dependency identity, editable->r544 worktree, subprocess import readiness, bundled ffmpeg fcdcbcb2 fixture",
+ "D9": "separate gates ratified: R5.5-1 local verify (this), R5.5-2 publication+PR CI, R5.5-3 merge+merged-main, R5.5-4 supersession+promotion+closure",
+ "D10": "R5.5 = integration-only; no implementation scope; IV-A final closure and IV-B remain separately held"
+}

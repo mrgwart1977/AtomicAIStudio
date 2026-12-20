@@ -1,0 +1,17 @@
+{
+ "schema": "custody-receipt/v1",
+ "artifact": "rehp1bh4-0-outer-receipt",
+ "issued_utc_observed": "2026-12-07T17:47:12Z",
+ "authorization": "DEC-REHP-836..865",
+ "custody_dir": "backend/governance-evidence/rehp1bh4-0/",
+ "manifest": {
+  "path": "custody-manifest.json",
+  "sha256": "e717c5f26bd4733afb0534e93a8196c482515823008c87604731d58399ca3e42",
+  "bytes": 9174,
+  "self_digest": "excluded",
+  "entries": 26,
+  "independent_verification": "PASS"
+ },
+ "readiness": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS",
+ "statement": "read-only integrated safeguard architecture readiness assessment complete; no source/test/CI/commit/push/PR/merge/promotion; awaiting separate owner direction"
+}

@@ -1,0 +1,22 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "governance": "GR-836..855 incorporated; R2-S01..150 preserved",
+ "kind": "findings/v1",
+ "registered": {
+  "F-2-181": "permanent publication noncompliance",
+  "F-2-182": "canonical authority recovery",
+  "F-2-183": "lifecycle exit-2 reconciled",
+  "F-2-184": "skip set 10 approved reconciled",
+  "F-2-185": "corrected ledger 25/3/2",
+  "F-2-186": "9-file diff exact",
+  "F-2-187": "families reconciled",
+  "F-2-188": "provider technical evidence preserved",
+  "F-2-189": "V7 prospective classification determined",
+  "F-2-190": "lifecycle correction authorized-in-scope",
+  "F-2-191": "provider reference/inventory complete",
+  "F-2-192": "timing headroom recovered",
+  "F-2-193": "same-candidate eligible",
+  "F-2-194": "reuse requires separate owner decision",
+  "F-2-195": "permanent noncompliance disposition"
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "oq-qual/v1",
+ "driver": "oq_vs12_qualification_r2.py",
+ "r3_sha256": "11aca8f00edbd5836b1fd3c8c83deaaefe851dcceab33ddaa29258e95f3d00a0",
+ "runtime": "3.12.16",
+ "runtime_exe": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+ "runtime_exe_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+ "elapsed_s": 0.06,
+ "process_creations": 1,
+ "creation_pids": [
+  38292
+ ],
+ "leftover_owned": [],
+ "results": {
+  "OQ-01": {
+   "result": "FAIL",
+   "detail": {
+    "cls": "FALSE_NEGATIVE_OBSERVATION",
+    "q": {
+     "kill_result": "exception",
+     "kill_exc_type": "OSError",
+     "kill_exc_errno": 9,
+     "kill_exc_winerror": 6,
+     "kill_exc_str": "[WinError 6] The handle is invalid"
+    }
+   },
+   "expected": "CONSISTENT_POSITIVE"
+  },
+  "OQ-02": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-03": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-04": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-05": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-06": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-07": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-08": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-09": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-10": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-11": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-12": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-13": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-14": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-15": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-16": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-17": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-18": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-19": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-20": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-21": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  },
+  "OQ-22": {
+   "result": "NOT-EXECUTED",
+   "reason": "abort latch"
+  }
+ },
+ "pass": 0,
+ "fail": 1,
+ "not_executed": 21
+}

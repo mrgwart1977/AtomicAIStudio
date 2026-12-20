@@ -1,0 +1,13 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "corrected_authority": "corrected invocation falls within the same authorized lifecycle obligation (step itself authorized; the flag was an operator specification error, both records preserved verbatim)",
+ "exit2": {
+  "cause": "harness passed CI-only --producer-job against honest local record (ci_job=null)",
+  "classification": "harness operator flag defect \u2014 NOT a candidate defect; corrected invocation without the flag produced verdict pass",
+  "step": "[package] compare-packaging actual"
+ },
+ "finding": "F-2-183/F-2-190",
+ "kind": "lifecycle-reconciliation/v1",
+ "records": "42 harness invocations: backend-312 x14 + backend-314 x14 + package x14",
+ "reporting_correction": "OD93 \"42/42 steps pass\" appended-only corrected to: 41 exit-0 + 1 exit-2 superseded-by-correction + corrected invocation pass"
+}

@@ -1,0 +1,11 @@
+{
+ "stage": "pcs6c-r3-r18",
+ "doc": "04-termination",
+ "schema": "analysis/v1",
+ "observed": "runas console window closed during VS-13 -> session teardown killed process tree; transcript shows TerminatingError 'pipeline stopped'; harness finally-finalize() ran (catchable termination)",
+ "evidence": "stage-run-transcript.log ends 20261216172453 abnormally; ledger: VS-13 ABORTED 'never reached terminal state', VS-14..36 QUEUED",
+ "cleanup": "zero orphaned supervisor/workload/harness processes post-mortem - job-object containment held through harness death",
+ "classification": "EXTERNAL ENVIRONMENTAL TERMINATION - not a case failure; abort latch never set (no unexpected failure occurred)",
+ "consequence": "mandatory occurrence consumed and incomplete; no rerun authorized under OD157",
+ "recorded": "2026-12-16T22:57:37.644540+00:00"
+}

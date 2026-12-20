@@ -1,0 +1,30 @@
+R44 STAGE-E — ACTUAL RECONCILIATION
+STAGE C (deterministic, source-bound): probe pid 34648, exit 0.
+26/26 vectors per contract:
+ None->False(missing reject); 0.0/-0.0/int0->True(the fix);
+ below/at-thr->True(inclusive); above/excessive->False;
+ ""/[]/key-absent->TypeError/KeyError propagate (fail-closed, OOD);
+ False->True (bool~0.0, OOD boundary, excluded domain — recorded).
+ malformed-domain clarification: equivalence claimed ONLY within the
+ authoritative domain (float>=0/None); outside-domain objects diverge
+ from old `or 9` semantics (old: falsy->9->False; new: exception
+ propagates = still rejecting, stricter). restricted-domain preserved.
+STAGE D (actual slice occurrence): launcher->harness 40928, EXITED 0,
+10.078s. CASES_ONLY "VS-02,VS-18" admitted exactly 2 cases.
+ VS-02 PASS: STOP-INTEGRITY, fixture-removed at t=2.0, 17 events,
+   T3_minus_T2=0.0 ACTUAL NATURAL ZERO — the precise F-2-843 trigger —
+   corrected predicate accepted in production integration.
+ VS-18 PASS: STOP-INTEGRITY, fixture-modified at t=0.718 (scheduled
+   0.6s delay + fs-event latency), T1_minus_T0=0.0075<=0.5,
+   clock_agreement=True.
+ Ledger: pass=2 executed=2 abort=False; roster 2 PASS + 35
+ NOT-EXECUTED (reason "not in CASES_ONLY roster" = authorized slice
+ exclusion, NOT abort suppression). launches=2 supervisors.
+ Creations total 7/7, zero survivors; timing compliant.
+F-2-843: all closure requirements now satisfied — original failure,
+ confirmed inherited root cause, static sibling identification, exact
+ bounded r4 correction, static truth tables, verified domain,
+ deterministic zero/missing/threshold behavior, exceptional controls,
+ ACTUAL VS-02 + VS-18 scenario evidence incl. natural 0.0, actual
+ ledger propagation. Propose CLOSED-QUALIFIED (full-P3B regression
+ obligation remains separately outstanding).

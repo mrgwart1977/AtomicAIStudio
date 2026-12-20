@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp-dependency-od76",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T08:36:55Z",
+ "root": "backend/governance-evidence/rehp-dependency-od76",
+ "note": "OD76 - read-only authoritative dependency reconciliation + baseline serialization governance + next-milestone readiness assessment: F-1D-61..70 dispositions; serialization convention recovered (sorted-nodeid LF-join) vs activated emitted-order digest - both preserved, minimum prospective owner decision proposed; REHP-1B-H corrected to FORMALLY CLOSED (effective 2026-12-08); broader-1C parent closure = open formal question; recommendation: REHP-1E bounded substantive authorization as minimum justified next action; 607-entry custody rescan clean; no implementation/promotion/adoption/closure authorized",
+ "entries": [
+  {
+   "path": "authority-and-dependency-reconciliation.json",
+   "sha256": "285a1bb5795cffa7976cee7a22201931853026f0bebaa211e957a49994121879",
+   "bytes": 14984
+  },
+  {
+   "path": "baseline-serialization-assessment.json",
+   "sha256": "c31742632391d562ec4ed05fca95a0aae67ec5ca4e49c1f65fd21e817b716988",
+   "bytes": 4132
+  },
+  {
+   "path": "next-stage-readiness.json",
+   "sha256": "0f19813678f2c004ea892021a89f91c65c3dbb445b6627c8c255f2815ab5095b",
+   "bytes": 11267
+  }
+ ]
+}

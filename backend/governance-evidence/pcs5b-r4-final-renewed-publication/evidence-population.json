@@ -1,0 +1,11 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "kind": "population-reconciliation/v1",
+ "post_od104": "105 packages / 876 entries (OD104 added 13); json now 1549 (OD104 files); authority-bearing still 62",
+ "reconciliation": {
+  "104_packages_863_entries": "governed sealed packages pre-OD104 per program accounting (manifest+custody-manifest dirs with entries)",
+  "1536_json_records": "ALL json files under governance-evidence incl. manifests, receipts, and every manifest ENTRY file itself + non-manifested supporting records",
+  "62_authority_bearing": "subset of 1536 carrying effective dispositions (closure/final-decision/promotion/activation/acceptance schema markers)",
+  "relationship": "manifest entries = sealed entry files; json records = entries + manifests + receipts + loose supporting records; authority-bearing = classified subset - populations are nested, not equivalent"
+ }
+}

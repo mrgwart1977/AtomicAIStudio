@@ -1,0 +1,18 @@
+R39 STAGE REPORT — QUALIFICATION-DRIVER LIFECYCLE CORRECTION + STATIC ACCEPTANCE
+Reconciliation complete: R38 occurrence verified (4 creations incl. driver
+host, exit 1, zero survivors); metadata discrepancy = 288 CRLF bytes
+(translation-explained, hash authoritative); QO semantics corrected
+(positive-integration leg + in-occurrence QO-12 outstanding); F-2-842 root
+cause :94/:204/:223/:245 (ordering defect, not a candidate defect).
+Closure matrices produced; F-2-838/840 remain OPEN pending owner closure
+disposition. Native WAIT_FAILED established not safely generatable on a
+valid owned handle — injected coverage is the authoritative QO-06 path;
+optional native mechanism identified, not executed.
+Design C selected; driver r2 7a4d5342/16482B statically accepted (parse OK,
+diff confined to authorized regions, lifecycle defect eliminated
+structurally, L_pos/L2 isolation, QO-12 pre-integration, QO-10 last +
+unconditional). Prospective fresh QO-01..12 re-occurrence plan: driver 7a4d5342,
+pythonw da361959 host, r3 9a52d641 candidate, predicted creations 5/20,
+outdir create-only — prepared, NOT executed.
+Ledger: 30 PASS/30 (mechanical). Outcome: STATIC ACCEPTANCE COMPLETE.
+Zero executions/imports/compiles/creations in R39.

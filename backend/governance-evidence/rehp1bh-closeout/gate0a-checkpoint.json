@@ -1,0 +1,96 @@
+{
+ "artifact": "rehp1bh-closeout-gate0a-checkpoint",
+ "closeout_scope": {
+  "budget": "Gate0+0A+StageR+StageP+1 doc impl+1 static verify+1 commit+1 push+1 draft PR+1 CI observation",
+  "covered_stages": [
+   "H12",
+   "H12-H1",
+   "H3-I",
+   "H3-II",
+   "H4",
+   "associated readiness/correction/recovery/acceptance"
+  ],
+  "documentation_only": true,
+  "historical_exceptions": "HX-01..HX-06 individually preserved; no retroactive compliance",
+  "remaining_holds": "ECG-PCT, REHP-1C-IV (next gated milestone), REHP-1D, REHP-1E, CIPR(high), G1-R1(mandatory pre-activation), all \u00a714 holds",
+  "zero": "source/test/config/dependency/migration/workflow/policy changes; merge; closure activation"
+ },
+ "created_utc_observed": "2026-12-08T00:11:09Z",
+ "dec": "DEC-REHP-1066..1105 (Gate 0 + Gate 0A)",
+ "gate0_checkpoint": {
+  "baseline_promotion": "rehp1bh4-acceptance/baseline-promotion.json exercised 4879->4905; membership 2190/23 files UNCHANGED",
+  "merged_main_ci": "47936776375 attempt 1 push; all six contexts EXECUTED success (changes/frontend/tauri-check/package/backend-3.12 42m44s/backend-3.14 58m06s)",
+  "ordered_parents": [
+   "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+   "7c48da7385852cbf592c4772ecd7e6fb660b8981"
+  ],
+  "pr234": "MERGED 2026-12-07T22:41:43Z merge_commit=9ca14949 branch impl/u5d0b-rehp-1b-h4 preserved",
+  "remote_main": "9ca149498185522a21293b1df08e408f896c5565 (fresh ls-remote)",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86"
+ },
+ "gate0_fingerprints": {
+  "basis": "14 untracked docs/{a8,c1,c2}-evidence files via git ls-files --others",
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH (path-sorted recipe)"
+ },
+ "gate0_implementation_chain": {
+  "chain_ordering": "exact-ordered unbroken: each merge parents = [prior accepted main, exact candidate head]",
+  "pr230_h12": "head ac37dbeec7e523fb50e6afed74f887abdb162993 merge b6c84b28bbce53150eaa381ad47bf2139411a7ee parents[d7aba6cc,ac37dbee] merged 2026-12-06T19:21:42Z",
+  "pr231_h12h1": "head 06be95b6150836b8340f0c25a7f10c76eda4c62b merge 3628aa21e121c2fc7973f65f677c9654e0b1d101 parents[b6c84b28,06be95b6] merged 2026-12-07T01:08:31Z",
+  "pr232_h3i": "head 36b4c6eba31cb037c12ae54f1275153d5c37fc83 merge 6feb456de85a8cc4e31adb8478d36b33d6521dc4 parents[3628aa21,36b4c6eb] merged 2026-12-07T05:04:49Z",
+  "pr233_h3ii": "head 40863037f89ee03483e848b09278468d5b543f46 merge 1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a parents[6feb456d,40863037] merged 2026-12-07T15:49:04Z",
+  "pr234_h4": "head 7c48da7385852cbf592c4772ecd7e6fb660b8981 merge 9ca149498185522a21293b1df08e408f896c5565 parents[1d0647dd,7c48da73] merged 2026-12-07T22:41:43Z"
+ },
+ "gate0_infrastructure": {
+  "backend_ceilings": "timeout-minutes 75 on both backend legs (.github/workflows/ci.yml lines 91,169)",
+  "contracts": "rref:v0/racq:v0/rgen:v0/rtq:v1/lcfg:v1/hwid:nv/v1/execbind:v1/renroll:v0 preserved; non-activation five declarations preserved in baseline-promotion.json",
+  "migration_head": "0030_u4_compat_verdicts (last version file)",
+  "otel_pin": "opentelemetry-api==1.45.3 in backend/pyproject.toml + both merged-main backend job logs",
+  "ruleset": "26991619 Atomic Dream Engine - Main Protection: ACTIVE"
+ },
+ "gate0_manifest_chain": {
+  "acceptance_manifests_230_234": "h12 4855c620@1155/5, h12h1 4db64830@1548/6, h3i 7f7bbd11@2679/11, h3ii a5495ff4@3410/6, h4 60e4f08a@3807/17 - ALL 45 entries re-hash exact; h3i/h3ii/h4 receipts bind; h12/h12h1 manifest schema predates receipt convention (no receipt file - historical, preserved)",
+  "h4_0_assessment": "e717c5f2 @9174B/26 rehp1bh4-0/ (receipt binds, nested schema)",
+  "h4_0_r1": "24f9964d @2244B rehp1bh4-0-r1/ (receipt binds)",
+  "h4_acceptance": "60e4f08a @3807B/17 rehp1bh4-acceptance/ (receipt binds)",
+  "h4_impl_worktree": "5ed78a12 @4169B/24 AtomicAIStudio-h4/rehp1bh4/ (receipt binds)",
+  "h4_r1_stop": "7501b5b3 @636B/2 rehp1bh4-r1/ (receipt binds)",
+  "h4_r2": "dfc084ab @1218B rehp1bh4-r2/ (receipt binds)",
+  "h4_r3": "29adb494 @1061B/4 rehp1bh4-r3/ (receipt binds)",
+  "h4_stop": "7d70d56b @826B rehp1bh4/custody-manifest.json (receipt binds)",
+  "local_f_canonical": "cebcef4c @3029718B AtomicAIStudio-h4/rehp1bh4/formal-f/canonical.jsonl"
+ },
+ "gate0_membership_policy": {
+  "exception_scope": "local-windows-py3.14 only; 2x env.symlinks-not-permitted + 4x env.symlink-privilege-unavailable",
+  "exceptions_6": [
+   "test_execbind_u5d0::test_symlink_escape_refused",
+   "test_execbind_u5d0::test_gate_containment_escape_refuses",
+   "test_runtime_integrity_u5d0b::test_reparse_point_refused",
+   "test_runtime_enrollment_u5d0b4::test_g15_generation_reparse_refused",
+   "test_runtime_enrollment_u5d0b4::test_x03_reparse_root_refused",
+   "test_runtime_enrollment_u5d0b4::test_x28_lock_symlink_refused"
+  ],
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a RECOMPUTED MATCH (S.membership_digest over 2190)",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b RECOMPUTED MATCH (S.policy_digest)"
+ },
+ "gate0_result": "ALL CHECKS PASS - no mandatory-stop condition",
+ "gate0_skip_sets": {
+  "ci_skips_10": "exact established set verified vs merged-main canonicals this session (bijective under stored abbreviated normalization): c15_cli_detect x2 + c2b2a x2 + m3 github + m4_2a TestRealSdServer x5",
+  "local_skips_17": "re-derived from retained local F canonical (formal-f/canonical.jsonl cebcef4c @3029718B): 6 protected exceptions + 11 non-protected env skips (c15_bridge x3, c15_cli_detect x2, c15_watch_polling, c2b2a x3, m3, s2_upload_staging) = EXACT established set; local totals 4888+17s/0f over 4905"
+ },
+ "gate0_worktrees": {
+  "h3i_stopped_six": "ALL MATCH: budget_ledger 5dc41f17@37545, ecg_runner 1c8877df@25121, ecg_spec 6e21a4ac@18208, execution_custody 85f70b99@12334, test_governance_ecg e855ea48@27513, test_governance_execution_custody 2e51a862@18905",
+  "preserved": [
+   "AtomicAIStudio @b6c84b2 impl/u5d0b-rehp-1b-h3-i (stopped H3-I state)",
+   "AtomicAIStudio-h12h1 @06be95b",
+   "AtomicAIStudio-h3i-r3 @36b4c6e",
+   "AtomicAIStudio-h3ii @4086303",
+   "AtomicAIStudio-h4 @7c48da7 (candidate worktree)",
+   "AtomicAIStudio-rr01 @2b9fd86",
+   "pre-n1-release @149690a detached",
+   "pre-n3-release @663cb5d detached"
+  ]
+ },
+ "schema": "rehp1bh-closeout-gate0a/v1",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events"
+}

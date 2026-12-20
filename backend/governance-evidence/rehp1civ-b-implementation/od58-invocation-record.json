@@ -1,0 +1,76 @@
+{
+ "artifact": "rehp1civ-b-implementation-invocation-record",
+ "schema": "invocation-record/v1",
+ "authority": "DEC-REHP1C4BI-OD58 sections 21-24",
+ "candidate": {
+  "commit": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "parent": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "branch": "impl/rehp1civ-b-aec-evaluator",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb"
+ },
+ "interpreter": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python (3.14.7, pytest 9.2.0, opentelemetry-api 1.45.3)",
+ "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb/backend",
+ "invocations": [
+  {
+   "id": "Formal-A-collection",
+   "cmd": "python -m pytest tests --collect-only -q",
+   "exit_status": 0,
+   "outcome": "4968 collected; all 33 N_B + 12 N_A present; zero removals/renames/dupes",
+   "raw": "raw/A_collect.txt"
+  },
+  {
+   "id": "Formal-B-focused",
+   "cmd": "python -m pytest tests/test_governance_aec_eval.py -q",
+   "exit_status": 0,
+   "outcome": "45 passed (12 N_A preserved + 33 N_B), 0 failed/skipped",
+   "raw": "raw/B_focused.txt"
+  },
+  {
+   "id": "Formal-C-related-l2",
+   "cmd": "python -m pytest tests/test_governance_aec.py tests/test_governance_tei.py tests/test_governance_uem.py -q",
+   "exit_status": 0,
+   "outcome": "97 passed; L2 evaluator suites unaffected",
+   "raw": "raw/C_l2.txt"
+  },
+  {
+   "id": "Formal-D-infra",
+   "cmd": "python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -x -q",
+   "exit_status": 0,
+   "outcome": "87 passed",
+   "raw": "raw/D_infra.txt"
+  },
+  {
+   "id": "Formal-E-verify-manifest",
+   "cmd": "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified",
+   "exit_status": 0,
+   "outcome": "no-structural-failures; zero violations",
+   "raw": "raw/E_manifest.txt"
+  },
+  {
+   "id": "Formal-E-verify-policy",
+   "cmd": "python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified",
+   "exit_status": 0,
+   "outcome": "no-structural-failures; zero violations",
+   "raw": "raw/E_policy.txt"
+  },
+  {
+   "id": "Formal-E-change-inventory",
+   "cmd": "python -m governance.verify change-inventory --base 23ba4f48f2531f3fbe250146eca6384fc59870a2 --head HEAD --repo C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb",
+   "exit_status": 0,
+   "outcome": "no-structural-failures; inventory = exactly 2 authorized files (A backend/governance/aec_eval.py, M backend/tests/test_governance_aec_eval.py)",
+   "raw": "raw/E_changeinv.txt"
+  },
+  {
+   "id": "Formal-F-full-canonical",
+   "cmd": "python -m pytest tests -q -rs",
+   "exit_status": 1,
+   "duration_s": 1800.77,
+   "outcome": "FAILED — 4968 collected, 4950 passed, 17 skipped, 1 failed: tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl (mandatory-regression member; environment-induced, see formal-f-mandatory-stop-record.json and od58-additive-correction.json)",
+   "raw": "raw/F_full.txt",
+   "classification": "FAILED-QUALIFYING-INVOCATION — permanently preserved, never reclassified, never retried"
+  }
+ ],
+ "development_smoke_runs": "pre-freeze focused file runs (non-qualifying) recorded in session: initial 39/45 then 45/45 after in-scope iteration; not aggregated into qualifying evidence",
+ "outcome": "Outcome D — BLOCKED — mandatory-stop on unexpected Formal F failure; A-E qualifying occurrences PASS"
+}

@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-a-rgh1a-manifest",
+ "schema": "rehp1civ-a-rgh1a-manifest/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-rgh1a/",
+ "entries": [
+  {
+   "path": "assessment.json",
+   "sha256": "59f79672fe8d8f73f05ce662d131f8e5808f0a1f6dc30f51ef9af02d01f76fad",
+   "bytes": 6935
+  },
+  {
+   "path": "recommendation.json",
+   "sha256": "278df4bda61391a67a22bdf141b7435babc9d2ec6b0a7ff9ee575311e558240c",
+   "bytes": 4882
+  }
+ ],
+ "entry_count": 2
+}

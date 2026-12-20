@@ -1,0 +1,91 @@
+{
+ "artifact": "rehp1bh4-acceptance-stage-v-record",
+ "schema": "rehp1bh4-acceptance-stagev/v1",
+ "created_utc_observed": "2026-12-07T23:50:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events",
+ "dec": "DEC-REHP-1054..1061 (V1-V9)",
+ "v1_run_identity": {
+  "run_id": "47936776375",
+  "event": "push",
+  "branch": "main",
+  "head_sha": "9ca149498185522a21293b1df08e408f896c5565",
+  "created_at": "2026-12-07T22:41:46Z",
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "classification": "fresh merged-main CI run on the actual merge commit; zero dispatch/rerun/retry (F-constraint honored: no reruns, no pushes, no branch deletion, no rollback)"
+ },
+ "v2_context_execution": {
+  "all_six_executed_and_success": true,
+  "jobs": [
+   {"name": "changes", "id": 147039421876, "started_at": "2026-12-07T22:41:49Z", "completed_at": "2026-12-07T22:42:02Z", "conclusion": "success"},
+   {"name": "frontend", "id": 147039581187, "started_at": "2026-12-07T22:42:05Z", "completed_at": "2026-12-07T22:42:28Z", "conclusion": "success"},
+   {"name": "tauri-check", "id": 147039581182, "started_at": "2026-12-07T22:42:06Z", "completed_at": "2026-12-07T22:46:07Z", "conclusion": "success"},
+   {"name": "package", "id": 147039581168, "started_at": "2026-12-07T22:42:05Z", "completed_at": "2026-12-07T22:50:52Z", "conclusion": "success", "note": "NSIS installer built + uploaded (atomic-dream-engine-nsis artifact)"},
+   {"name": "backend (3.12)", "id": 147039581119, "started_at": "2026-12-07T22:42:08Z", "completed_at": "2026-12-07T23:24:52Z", "conclusion": "success", "duration": "42m44s"},
+   {"name": "backend (3.14)", "id": 147039581262, "started_at": "2026-12-07T22:42:05Z", "completed_at": "2026-12-07T23:40:11Z", "conclusion": "success", "duration": "58m06s"}
+  ],
+  "path_classifier": "all six jobs EXECUTED on merged-main push - zero classifier skips; no unexpected/missing contexts"
+ },
+ "v3_run_conclusion": {
+  "overall": "success",
+  "observed_completion": "2026-12-07T23:40:11Z (last job); poller observed all-completed 23:42:59Z"
+ },
+ "v4_artifact_integrity": {
+  "backend_312_zip": {"name": "governance-evidence-backend-312-47936776375-1", "artifact_id": 16115523749, "api_size_in_bytes": 180504, "downloaded_bytes": 180504, "zip_sha256": "b40cc12d151f24d919e177ea4ae2814ccdb1416b544bb046cc58496b0134d93e", "member": "evidence-backend-312.jsonl", "member_bytes": 3028596, "member_sha256": "e2f23d0ef3c9dfe5cb099b126e9340f152c051ec22e6f1f87b8494ccd3a132d2"},
+  "backend_314_zip": {"name": "governance-evidence-backend-314-47936776375-1", "artifact_id": 16116801097, "api_size_in_bytes": 180505, "downloaded_bytes": 180505, "zip_sha256": "c904c2239289c7e2e11ea28c6bf292fecf670e5018502c0b907965620aa64157", "member": "evidence-backend-314.jsonl", "member_bytes": 3028596, "member_sha256": "72cc0e527e0f6ea50b43392b5435bc190209c1def612e7ea874fb7fa6d838d8b"},
+  "nsis_zip": {"name": "atomic-dream-engine-nsis", "artifact_id": 16111868207, "api_size_in_bytes": 76722320, "downloaded_bytes": 76722320, "zip_sha256": "aa248cb16665a59bc1aeef5569b750a45219c5d2f89125da7555652f0472e557", "member": "Atomic Dream Engine_0.1.0_x64-setup.exe", "member_bytes": 76718038},
+  "job_logs": {"backend_312": {"bytes": 1385525, "sha256": "985b77f9ba9e78413b6fecfb8f7cf4b2034e60b5599ed54878b2e11a44d892a2"}, "backend_314": {"bytes": 1385844, "sha256": "400e68b42e286869d6c97f605ee34314d6717ceaa9fc9da0d96cea78f5193bd1"}},
+  "size_match": "all three downloaded artifact zips match api size_in_bytes exactly"
+ },
+ "v5_header_verification": {
+  "both_legs": {
+   "schema": "governance-evidence/v2",
+   "asserted_commit": "9ca149498185522a21293b1df08e408f896c5565 = actual merge commit",
+   "asserted_tree": "01d87df684751382b51aaf4143ed0c2d407c8f86 = verified merge tree",
+   "ci_run_id": "47936776375",
+   "ci_attempt": "1",
+   "ci_sha": "9ca149498185522a21293b1df08e408f896c5565",
+   "source": "ci",
+   "rootdir": "backend",
+   "nodeid_prefix": "tests"
+  },
+  "backend_312": {"env_key": "ci-windows-py3.12", "ci_job": "backend-312", "interpreter": "CPython 3.12.10 win32 AMD64", "pytest": "9.2.0"},
+  "backend_314": {"env_key": "ci-windows-py3.14", "ci_job": "backend-314", "interpreter": "CPython 3.14.10 win32 AMD64", "pytest": "9.2.0"}
+ },
+ "v6_collection_and_dispositions": {
+  "collection_count": 4905,
+  "unique_nodes": 4905,
+  "both_legs_identical": true,
+  "dispositions_per_leg": {"passed": 4895, "skipped": 10, "failed": 0},
+  "session": {"status": "complete", "exitstatus": 0},
+  "protected_membership": "all 2190 manifest members present in each leg; ZERO protected missing",
+  "ci_skips_10_identity": "10 skipped nodes match the established CI skip identity set exactly (set stored in gate0a-checkpoint.json gate0_preservation/ci_skips_10 under abbreviated nodeid form; verified bijective under tests/-prefix + .py-suffix normalization): c15_cli_detect x2 symlink, c2b2a_validation_permit x2, m3 release_resolution_real_github, m4_2a TestRealSdServer x5 - all non-protected env-dependent skips",
+  "disposition_rule": "per-phase case records (setup/call/teardown) folded with priority failed>skipped>passed"
+ },
+ "v7_h4_nodes": {
+  "h4_only_26": "all 26 H4-added nodes (h4_core_175 - historical_149) PASSED in both backend legs"
+ },
+ "v8_dependency_observations": {
+  "install_method": "pip install -e . (editable) - atomic-dream-engine-backend-0.1.0 installed",
+  "otel_pin": "opentelemetry-api==1.45.3 present in BOTH backend leg logs (install + verification lines) - pin preserved on merged main",
+  "other_observed": "fastapi-0.165.2, pydantic-2.14.4, pydantic-settings-2.16.4, pytest-9.2.0, pytest-asyncio-1.5.0; 36 packages total in 3.12 leg; zero dependency changes vs PR-leg baseline",
+  "python_versions": "3.12.10 / 3.14.10"
+ },
+ "v9_focused_inventory_projections": {
+  "projection_rule": "merged-main canonical dispositions per leg",
+  "historical_149": {"projected": "all pass everywhere", "actual_312": "149 passed", "actual_314": "149 passed", "match": true},
+  "h4_core_175": {"projected": "all pass everywhere", "actual_312": "175 passed", "actual_314": "175 passed", "match": true},
+  "expanded_329": {"projected": "CI 329 pass (local 327+2s execbind)", "actual_312": "329 passed", "actual_314": "329 passed", "match": true},
+  "comprehensive_341": {"projected": "CI 341 pass (local 339+2s)", "actual_312": "341 passed", "actual_314": "341 passed", "match": true},
+  "omitted_12_input_profile": {"projected": "all pass", "actual_312": "12 passed", "actual_314": "12 passed", "match": true}
+ },
+ "v10_mandatory_stop_check": {
+  "backend_failures": "none",
+  "identity_discrepancy": "none - asserted commit/tree/run/attempt/job all verified",
+  "unexpected_contexts": "none",
+  "protected_missing": "none",
+  "result": "NO mandatory-stop condition triggered"
+ },
+ "stage_v_result": "ALL CHECKS PASS - merged-main enforcement verified end-to-end on the actual merge commit"
+}

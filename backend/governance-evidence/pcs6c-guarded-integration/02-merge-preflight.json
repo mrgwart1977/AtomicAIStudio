@@ -1,0 +1,29 @@
+{
+  "schema": "pcs6c-merge-preflight/v1",
+  "generated_utc": "2026-12-15T06:02:00Z",
+  "pr": {
+    "number": 253,
+    "state": "OPEN",
+    "draft": false,
+    "head": "da358b48983f279afa13f79fd9e7bcceea96c396",
+    "base": "main",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN"
+  },
+  "remote_branch_head": "da358b48983f279afa13f79fd9e7bcceea96c396",
+  "live_main": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+  "required_contexts": {
+    "changes": "SUCCESS",
+    "governance-accept": "SUCCESS",
+    "backend (3.12)": "SKIPPED-legitimate",
+    "backend (3.14)": "SKIPPED-legitimate",
+    "frontend": "SKIPPED-legitimate",
+    "tauri-check": "SKIPPED-legitimate",
+    "package": "SKIPPED-legitimate"
+  },
+  "aggregate_acceptance": "ci-accept/v2 PASS (49463035541/1)",
+  "expected_merged_tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "exact_invocation": "gh pr merge 253 --merge --match-head-commit da358b48983f279afa13f79fd9e7bcceea96c396",
+  "no_pending_occurrence": true,
+  "no_drift": true
+}

@@ -1,0 +1,84 @@
+OD171 / PCS-6C-R3-R32 — CPYTHON IMPLEMENTATION ASSESSMENT (§11, RR32-12)
+=======================================================================
+Source: Modules/posixmodule.c @ v3.12.16 (entry 03), os_kill_impl lines 8966-9014.
+
+EXACT RECOVERED SEQUENCE (MS_WINDOWS branch):
+
+    DWORD sig = (DWORD)signal;
+    #ifdef HAVE_WINDOWS_CONSOLE_IO
+    if (sig == CTRL_C_EVENT || sig == CTRL_BREAK_EVENT) {          // line 8991
+        if (GenerateConsoleCtrlEvent(sig, (DWORD)pid) == 0) {      // line 8992
+            return PyErr_SetFromWindowsErr(0);                     // GLE -> OSError
+        }
+        Py_RETURN_NONE;                                            // line 8995
+    }
+    #endif
+    HANDLE handle = OpenProcess(PROCESS_ALL_ACCESS, FALSE, (DWORD)pid);  // 9001
+    if (handle == NULL) {
+        return PyErr_SetFromWindowsErr(0);                         // 9003
+    }
+    BOOL res = TerminateProcess(handle, sig);                      // 9006
+    CloseHandle(handle);                                           // 9007
+    if (res == 0) return PyErr_SetFromWindowsErr(0);               // 9009
+    Py_RETURN_NONE;
+
+ANALYSIS FOR signal == 0:
+
+1. CTRL_C_EVENT == 0 (wincon.h). Therefore os.kill(pid, 0) takes the FIRST
+   branch: GenerateConsoleCtrlEvent(CTRL_C_EVENT, pid). It never reaches
+   OpenProcess/TerminateProcess on this build (gh-128932's missing-return fix
+   IS present — the Py_RETURN_NONE at line 8995 prevents fallthrough).
+
+2. GenerateConsoleCtrlEvent contract: dwProcessGroupId must be a PROCESS GROUP
+   identifier (pid of a CREATE_NEW_PROCESS_GROUP leader, or 0 = caller's own
+   console group). The function sends CTRL+C to that console group. Passing the
+   pid of a child that is NOT a group leader => invalid group id => failure.
+   A caller with NO console (detached) => the function fails.
+   Documented/consistent failure GLE for invalid group id: ERROR_INVALID_HANDLE (6)
+   — exactly the winerror 6 captured in OQ-01.
+
+3. Therefore os.kill(pid, 0) on this runtime is a CONSOLE CONTROL-EVENT
+   DISPATCH, not a liveness query:
+   - FAILURE path (detached caller and/or non-group-leader child):
+     OSError errno 9 / winerror 6 -> pid_alive returns False while the child
+     is alive => FALSE-NEGATIVE observation. Matches OQ-01 exactly.
+   - SUCCESS path (console-attached, group-resolvable pid): returns None ->
+     True — while having DELIVERED a Ctrl-C event to that console group. On a
+     bare Python probe without a handler this event can terminate the probe
+     (and targets the caller's own console group). Returns "alive" anyway.
+   - Neither branch measures "the specific child process is alive."
+
+4. RE-ASSESSMENT OF PRIOR M9 INTERPRETATION (od160 retained note):
+   The note claimed gh-128932 made os.kill(pid,0) an OpenProcess(QLI)
+   existence check, backported to 3.12 => SAFE. THIS WAS INCORRECT. The actual
+   fix is a missing-return repair on the console-event branch; no
+   existence-check path exists in this build. M9 ("the check may be
+   destructive/harmful") is NOT refuted — on the success path the query
+   dispatches a console Ctrl event, which is worse than inert; on the failure
+   path it is a false-negative. Corrected assessment: the original query was
+   never a liveness contract on Windows.
+
+5. MECHANISM CONSISTENCY ACROSS HISTORY (deduction, not proof):
+   - OD150/OD157 console-attached PASS: GenerateConsoleCtrlEvent path can
+     return success in a console context; a delivered Ctrl-C may have killed
+     the probe post-check (PASS reported regardless; sp.terminate() follows).
+   - OD158/OD163 detached-roster FAIL: detached caller => GenerateConsoleCtrlEvent
+     fails => exception => alive=False => FAIL while probe alive. Consistent
+     with false-negative liveness (F-2-836 mechanism class).
+   - OD162 isolated PASS: used WFSO on the RETAINED HANDLE (vs12_diag.py:45-46
+     alive(h)), NOT os.kill — different query; does not exercise the anomaly.
+   - OD169 OQ-01 FAIL: detached driver, non-leader probe => ERROR_INVALID_HANDLE.
+   All six observations consistent with a single observation-layer cause:
+   the query's contract is console-group Ctrl-event dispatch, not liveness.
+   This narrows but does not final-prove the F-2-812 mechanism; the retained
+   external-termination hypothesis is not required to explain any occurrence.
+   F-2-812 remains OPEN pending the bounded characterization occurrence.
+
+6. NATIVE OPERATIONS CAPABLE OF WinError 6: GenerateConsoleCtrlEvent with an
+   invalid process-group id (primary, source-supported); OpenProcess rarely
+   emits 6 (would imply handle-table/parameter corruption — disfavored);
+   WFSO on a valid handle does not emit 6. The diagnostic measures all three
+   to discriminate.
+
+7. No runtime or native API experiments performed this stage. Assessment is
+   static source analysis + historical evidence reconciliation only.

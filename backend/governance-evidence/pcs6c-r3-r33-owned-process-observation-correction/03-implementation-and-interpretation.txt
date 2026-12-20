@@ -1,0 +1,57 @@
+OD172 / PCS-6C-R3-R33 — UPSTREAM IMPLEMENTATION + INTERPRETATION CORRECTION
+==========================================================================
+Re-verified against retained v3.12.16 capture (OD171 entry 03, a772127c —
+unchanged, custody verified this stage).
+
+EXACT WINDOWS SIGNAL-ZERO BRANCH (os_kill_impl, posixmodule.c @v3.12.16):
+  sig == CTRL_C_EVENT (0) is TRUE for signal 0  ->  line 8991 branch taken:
+      GenerateConsoleCtrlEvent(0, (DWORD)pid)   — argument is dwProcessGroupId
+      == 0 (failure) -> PyErr_SetFromWindowsErr(0) -> OSError with GLE
+      != 0           -> Py_RETURN_NONE (success)
+  The OpenProcess(PROCESS_ALL_ACCESS)/TerminateProcess branch (lines
+  9001-9009) is UNREACHABLE for signal 0: the console-event branch returns in
+  both outcomes (post-gh-128932 missing-return fix present in this build).
+  PID conversion: (DWORD)pid passed as process-group id.
+  Error handling: immediate GLE capture -> OSError (winerror preserved).
+
+INSTALLED-BINARY PROVENANCE LIMITATION: the acquired source is the matching
+  v3.12.16 upstream tag; the managed runtime reports version 3.12.16. The
+  exact python.org installer build flags are not independently proven beyond
+  the version tag — bounded limitation recorded, not waived. No runtime
+  execution performed to verify.
+
+HISTORICAL INTERPRETATION CORRECTION (append-only, RR33-08):
+  OD160/M9 retained note claimed gh-128932 made os.kill(pid,0) a
+  PROCESS_QUERY_LIMITED_INFORMATION existence check backported to 3.12 —
+  INCORRECT. Actual fix (gh-58689/GH-128932, main 939df0f, 3.12 cherry-pick
+  299cba4): repairs a MISSING RETURN so a successful GenerateConsoleCtrlEvent
+  no longer falls through to OpenProcess+TerminateProcess. That prevents a
+  destructive fallthrough for CTRL_C/CTRL_BREAK calls; it does NOT establish
+  harmless signal-zero semantics and does NOT add any existence check.
+  Distinction preserved: prevented-fallthrough != safe-liveness-query.
+
+CONSOLE CONTROL-EVENT SAFETY ASSESSMENT (RR33-09):
+  Operation under signal 0: GenerateConsoleCtrlEvent(CTRL_C_EVENT=0, pid)
+  — a request to deliver a console control event to a process GROUP,
+  where the argument is a group identifier (leader pid or 0=own console
+  group). Assessment dimensions kept distinct:
+  * Console association: caller without a console (detached launcher/driver
+    chain) -> function fails before any delivery; failure GLE consistent
+    with ERROR_INVALID_HANDLE (6) for a non-group identifier — matches the
+    OQ-01 capture. Deterministic in no-console context is NOT claimed
+    universally; consistent-with-evidence is claimed.
+  * API success vs delivery: success means the event request was accepted,
+    not that a specific process received or survived it. Delivery targets a
+    console process group, potentially including the caller's own group.
+  * Success-path interference: on success a CTRL_C event is dispatched to a
+    real console group — CAN terminate unhandled console processes
+    (potentially including the probe and co-console processes). Whether any
+    historical PASS delivered such an event is UNPROVEN — no delivery or
+    termination is asserted; the property that matters is that the query is
+    structurally incapable of being a non-interfering liveness observation.
+  * Process survival vs termination: the query returns None/raises —
+    neither outcome reports the specific child's running state.
+  CONCLUSION: structural mismatch confirmed — os.kill(pid,0) cannot satisfy
+  the VS-12 non-interfering owned-child survival-observation requirement on
+  this runtime. No GenerateConsoleCtrlEvent/os.kill/console-signaling/native
+  experiment performed (none needed — source + captured evidence suffice).

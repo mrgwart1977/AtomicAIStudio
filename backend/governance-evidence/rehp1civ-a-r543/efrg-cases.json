@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r543-efrg",
+ "schema": "rehp1civ-a-r543-efrg/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "cases": [
+  "verification-discovered defects vs execution budget enforcement \u2014 the stop clause boundary",
+  "test-evidence fingerprint binding to the final commit",
+  "ordinary vs integrity failure classification seam (exc attribute marking)",
+  "success/failure terminal arbitration symmetry",
+  "internal helper commits silently redefining transaction boundaries",
+  "warn-only cleanup visibility vs material disposition",
+  "historical authority vs technical candidate validity as separate axes"
+ ]
+}

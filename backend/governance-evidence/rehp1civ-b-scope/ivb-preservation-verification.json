@@ -1,0 +1,42 @@
+{
+ "schema": "ivb-preservation-verification/v1",
+ "artifact": "ivb-preservation-verification",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "identities": {
+  "remote_main": "23ba4f48",
+  "tree": "2439e7fb",
+  "candidate": "3871948",
+  "branch": "docs/pcs4-governance-description-sync",
+  "merged_main": "48606670980/1",
+  "checkpoint": "d156aca8",
+  "occurrence": "48445112528/1"
+ },
+ "mechanical": {
+  "baseline": 4935,
+  "historical": [
+   4932,
+   4905
+  ],
+  "tier1": "2190+12 N_A",
+  "tier2": "371/14",
+  "tests": 79,
+  "mandatory": "32 nodeids"
+ },
+ "custody_before": "57/229 incl. od56 manifest 6b97d121 (4 entries, byte-exact)",
+ "governance": "ruleset 26991619 active; 7 contexts @15368; strict; SHA pin; mandatory PR; 0 reviews; bypass []; AT-01..10; A+",
+ "worktree": "impl/u5d0b-rehp-1b-h3-i @b6c84b28, 4 files +294/-68, local main 3fecfeda — UNTOUCHED; intersection: NONE (its files are ECG execution-authority modules, forbidden imports for IV-B)",
+ "dirty_worktree_intersection": "NONE — budget_ledger/ecg_runner/ecg_spec/test_governance_ecg are execution-authority namespace; aec_eval must not import them and no file overlap exists",
+ "residual_risk_continuity": "OD56 acceptance valid: no evidence loss/corruption/drift/deterioration; GR-71..83 carried; create-only obligations continue; Track A archive scope += OD57",
+ "gr_84_90": {
+  "GR-84": "INCORPORATED — every proposed requirement traced to recovered authority (IV-R/O/S/B/T/stage-p) or labeled recommendation",
+  "GR-85": "INCORPORATED — inventory bound to accepted tree 23ba4f48, not worktree",
+  "GR-86": "INCORPORATED — only recovered-requirement work proposed",
+  "GR-87": "INCORPORATED — dirty-worktree + held-work intersection assessed (none)",
+  "GR-88": "INCORPORATED — acceptance criteria + negative controls defined pre-implementation",
+  "GR-89": "INCORPORATED — no recursive governance stages proposed",
+  "GR-90": "INCORPORATED — design approval != execution"
+ },
+ "remaining_holds": "IV-B implementation; IV-D closeout; remaining REHP (1D/1E/2-6); C4(47); M4.1; C5; DeepSeek B2b; G1/G1-R1; RR-05; Req-4 dynamic coverage; worktree disposition; Track A; RGH-1D; production/release/provider/downloads/spending",
+ "no_mutation": true
+}

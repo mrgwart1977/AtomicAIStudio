@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1civ-a-r542-verify",
+ "schema": "rehp1civ-a-r542-verify/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "V1_static": "PASS \u2014 2 prod + 1 test file; no supervisor/migration/API/dep changes; lint parity with parent (same 7 pre-existing ruff findings)",
+ "V2_new_er": "4/4 passed (1.66s)",
+ "V3_r54_regressions": "8/8 passed (2.06s)",
+ "V4_c5b_module": "25/25 passed (16.38s)",
+ "V5_shared_jobs": "71/71 passed (74.37s): test_jobs + test_a4_motion_clips + test_c3_staged_export",
+ "V6_collection": "4,929 = 4,925 + exactly 4; 0 removals/renames/dups",
+ "candidate": {
+  "commit": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "tree": "ac737f79838f97c967cd24ee6e6c3758af101cfc",
+  "parent": "075b2e943b078441140cea835d3f11c6eb159e32",
+  "ancestry": "075b2e94 -> 15367c35 (main)"
+ },
+ "not_pushed": true,
+ "no_pr": true,
+ "iteration_disclosure": "V2 first pass surfaced a real defect \u2014 finish_attempt's internal commit published asset rows before the guard; corrected by ordering the guarded transition BEFORE finish_attempt. The failing interim state was repaired in-worktree before the single authorized commit \u2014 no second commit created."
+}

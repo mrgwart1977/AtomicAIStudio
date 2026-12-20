@@ -1,0 +1,258 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "entries": [
+  {
+   "bytes": 1137,
+   "path": "concurrency-evidence.json",
+   "sha256": "5b057068cf6b561ec9f0c3c48b4d4a8d5badb64401378e390ae27885f15b7226"
+  },
+  {
+   "bytes": 1534,
+   "path": "earlier-execution-reconciliation.json",
+   "sha256": "00ca8d60b6185bdcdb0e582410245d284a3ea809454b4b09d5eab38658c03c40"
+  },
+  {
+   "bytes": 854,
+   "path": "findings-governance.json",
+   "sha256": "7dfd4a0a52a4a04ec098d082b54ef623841f36e4f18a7ed1e2645ea6286a7321"
+  },
+  {
+   "bytes": 2399,
+   "path": "gate-ledger.json",
+   "sha256": "a6e6421501f84af96f2cdcb9b616dd2691fe824ab8204d9c63d826707ec06a98"
+  },
+  {
+   "bytes": 1290,
+   "path": "lifecycle-arithmetic.json",
+   "sha256": "85d4c44bf9d6ebdab0fd43e6579d73bd206ea7deee891600752191ead78b103d"
+  },
+  {
+   "bytes": 736,
+   "path": "occurrence.json",
+   "sha256": "c9a0b0d0a7ccf766cf6cff0a27bc913afd8488bfee4d4a10a5372419b6704a16"
+  },
+  {
+   "bytes": 548,
+   "path": "preservation.json",
+   "sha256": "b0d1f089b9c547e84af173f54c7d7c39da536d031d45c7acf621ca717e03a5a7"
+  },
+  {
+   "bytes": 1544,
+   "path": "provider-verification.json",
+   "sha256": "0229e6a94bfb0c937d834f926b3c59cc85427e122a9dab8fc4dc1e6ac1ca2a1a"
+  },
+  {
+   "bytes": 867,
+   "path": "provider/aggregate/governance-accept.json",
+   "sha256": "2a456d66dc810ea9796c9d60d69b962cb0afe008719f688e8c0d18ebdea69ab3"
+  },
+  {
+   "bytes": 670,
+   "path": "provider/classification/classify-result.json",
+   "sha256": "394f0b260a59cd78e915f76151549d6dd327132f1d123293b93875ea10af842a"
+  },
+  {
+   "bytes": 313,
+   "path": "provider/dep-enforcement/d4-smoke-backend-312.json",
+   "sha256": "aedebfe7f402e64598f23929e9e290c1bd426dad1e376fbdd5b58bfa72cb8ead"
+  },
+  {
+   "bytes": 313,
+   "path": "provider/dep-enforcement/d4-smoke-backend-314.json",
+   "sha256": "999ccc29cd87d6d5a6fdecc518321ccdcb9e0b8ae9472300ae580e86274833d8"
+  },
+  {
+   "bytes": 215,
+   "path": "provider/dep-enforcement/d4-verdict-backend-312.json",
+   "sha256": "b0a1ef0abc2e1067b5f78b4314d7294de186ef92db250974c08f9d3fb6cbf1c5"
+  },
+  {
+   "bytes": 215,
+   "path": "provider/dep-enforcement/d4-verdict-backend-314.json",
+   "sha256": "b0a1ef0abc2e1067b5f78b4314d7294de186ef92db250974c08f9d3fb6cbf1c5"
+  },
+  {
+   "bytes": 956,
+   "path": "provider/dep-enforcement/drift-backend-312.json",
+   "sha256": "5d433681b200bd8aaf207d86a18952182b8749f9dbee7fec2804e10d3265ef1d"
+  },
+  {
+   "bytes": 247,
+   "path": "provider/dep-enforcement/drift-backend-314.json",
+   "sha256": "87b0f5193773e59dbbfeb53061dbe4d6342a407699856a9fee53c2f8e6ce4367"
+  },
+  {
+   "bytes": 964,
+   "path": "provider/dep-enforcement/drift-package.json",
+   "sha256": "cae6281c1cb0a24899a573ae621bde04ec7256a3ba3d27e283c244a8b143ec42"
+  },
+  {
+   "bytes": 249,
+   "path": "provider/dep-enforcement/packaging-lock-package.json",
+   "sha256": "843657731db9845eaeb63931f071c9f7c5d4f15f915e6e389717c34c95cab5ff"
+  },
+  {
+   "bytes": 906,
+   "path": "provider/dep-enforcement/packaging-package.json",
+   "sha256": "33b6992563e8baba25ba0c64ebb4cd434d51b387a7b210186c0b62e391595448"
+  },
+  {
+   "bytes": 216,
+   "path": "provider/dep-enforcement/reference-producer-package.json",
+   "sha256": "84b5f6a729584044c1c4c38662ec67518ade44f347ba149f6a2e9773e6b73d12"
+  },
+  {
+   "bytes": 3758,
+   "path": "provider/dep-enforcement/requirements-backend-312.txt",
+   "sha256": "18e15afadc1952c7b4bc9a7cbf984c2b6ea11879c2cad72c3d82c360c80b5c0a"
+  },
+  {
+   "bytes": 3758,
+   "path": "provider/dep-enforcement/requirements-backend-314.txt",
+   "sha256": "7a7c981398309a4bf6ba38ad161cccdb971273431846e7addd8512bccbc68d3f"
+  },
+  {
+   "bytes": 3694,
+   "path": "provider/dep-enforcement/requirements-package.txt",
+   "sha256": "a69f222864954f0823e3e204cbe087b5089c317624ea6c6b7e95ceaeb6924283"
+  },
+  {
+   "bytes": 309,
+   "path": "provider/dep-enforcement/resolver-acquire-backend-312.json",
+   "sha256": "323435ca6c159b45379a0ba6dfaad3b7a8a6d8cc923690a67fb942f40f011a9c"
+  },
+  {
+   "bytes": 309,
+   "path": "provider/dep-enforcement/resolver-acquire-backend-314.json",
+   "sha256": "323435ca6c159b45379a0ba6dfaad3b7a8a6d8cc923690a67fb942f40f011a9c"
+  },
+  {
+   "bytes": 309,
+   "path": "provider/dep-enforcement/resolver-acquire-package.json",
+   "sha256": "323435ca6c159b45379a0ba6dfaad3b7a8a6d8cc923690a67fb942f40f011a9c"
+  },
+  {
+   "bytes": 440,
+   "path": "provider/dep-enforcement/resolver-artifact-backend-312.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 440,
+   "path": "provider/dep-enforcement/resolver-artifact-backend-314.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 440,
+   "path": "provider/dep-enforcement/resolver-artifact-package.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 170,
+   "path": "provider/dep-enforcement/resolver-backend-312.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 170,
+   "path": "provider/dep-enforcement/resolver-backend-314.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 170,
+   "path": "provider/dep-enforcement/resolver-package.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 7568,
+   "path": "provider/dep-enforcement/wheelhouse-backend-312.json",
+   "sha256": "446b871cfe3ba8234a074557fb7564dcaca51f3ad04bf45533ecd6521df818a7"
+  },
+  {
+   "bytes": 7568,
+   "path": "provider/dep-enforcement/wheelhouse-backend-314.json",
+   "sha256": "f8be8dc7f77d1c59ed94a8818c9dbc22deef355eb97b89099e94fdcb2fdc08b0"
+  },
+  {
+   "bytes": 7442,
+   "path": "provider/dep-enforcement/wheelhouse-package.json",
+   "sha256": "10e846adf511e95c99c62cdf951a2e4e99bbbab4864810fb21caeec83acfde15"
+  },
+  {
+   "bytes": 5680,
+   "path": "provider/dep-enforcement/wheelhouse-verify-backend-312.json",
+   "sha256": "84ad024ac24aa8d177655cae270e64a860e52ef3f6972e5b941da7e4d9d793a6"
+  },
+  {
+   "bytes": 5680,
+   "path": "provider/dep-enforcement/wheelhouse-verify-backend-314.json",
+   "sha256": "b50dd9abb7ede7ab1007cd7ad71c6d908c977666562136ba8d47bd05fe6bcb16"
+  },
+  {
+   "bytes": 5576,
+   "path": "provider/dep-enforcement/wheelhouse-verify-package.json",
+   "sha256": "e9845ec9dd5089b256ba044394ba1e00b0ccdb6bba835292036a20fc2fb5b6fb"
+  },
+  {
+   "bytes": 5232,
+   "path": "provider/env-identity/env-backend-312-49070977239-1.json",
+   "sha256": "a198aa12d4cd7a39b98aab250e7b3ae2acdbb8ac66225f20194be3367475939f"
+  },
+  {
+   "bytes": 4829,
+   "path": "provider/env-identity/env-backend-314-49070977239-1.json",
+   "sha256": "eea3a4a48b6fc7c1716babf098ce0f51a69341ade7d906a9bbc70c57dfb0e99a"
+  },
+  {
+   "bytes": 5207,
+   "path": "provider/env-identity/env-package-49070977239-1.json",
+   "sha256": "b7294761c0e808f62cd26df9ef11d8270564e632b37fd88c0c6b6ee6d09956ab"
+  },
+  {
+   "bytes": 3180085,
+   "path": "provider/governance/evidence-backend-312.jsonl",
+   "sha256": "81cd43537b2995638e0fe00199971df9d55d66be3e5f648dbe450182c4404a81"
+  },
+  {
+   "bytes": 3180085,
+   "path": "provider/governance/evidence-backend-314.jsonl",
+   "sha256": "0e3a097d8d574a73a0cdeff34c3fdbc481e76ba0740df995d308eb30ee683509"
+  },
+  {
+   "bytes": 41819,
+   "path": "provider/job-logs/0_governance-accept.txt",
+   "sha256": "686336609d0edf6689e5dd29cf27b34fe8f9b8de046f1d81029818bfe4f75044"
+  },
+  {
+   "bytes": 118782,
+   "path": "provider/job-logs/1_package.txt",
+   "sha256": "88da4cb92fec491df185f861b40fbbfd735e9e1480b8e91fe8fb9be705f680bb"
+  },
+  {
+   "bytes": 16422,
+   "path": "provider/job-logs/2_frontend.txt",
+   "sha256": "04268d15ba596e1650f7861659fe109e16476772f28db26995a32aae841af3cf"
+  },
+  {
+   "bytes": 902323,
+   "path": "provider/job-logs/3_tauri-check.txt",
+   "sha256": "ff8bcffddaf273a4eeaf898380b407ae3cb4088c2a0f24e96e8ce5a4f35c1071"
+  },
+  {
+   "bytes": 1474717,
+   "path": "provider/job-logs/4_backend (3.12).txt",
+   "sha256": "56e8cf4198e0bf56904a3b31dd6d668291adb8fd6b9b1de49cb0f36656ab4347"
+  },
+  {
+   "bytes": 1473463,
+   "path": "provider/job-logs/5_backend (3.14).txt",
+   "sha256": "259ba0de3eae439134beff52f3a778b458b8e5c9dfba3bb7f78b7cc6a781aedf"
+  },
+  {
+   "bytes": 46683,
+   "path": "provider/job-logs/6_changes.txt",
+   "sha256": "f3ace1b35211bf6b973cbf12786adf37078fca64be4d2fabc8c4fa16d4ed5ba1"
+  }
+ ],
+ "kind": "manifest/v1",
+ "namespace": "backend/governance-evidence/rehp2-publication-r4-requalification/",
+ "seal": "2026-12-13T06:50:00Z"
+}

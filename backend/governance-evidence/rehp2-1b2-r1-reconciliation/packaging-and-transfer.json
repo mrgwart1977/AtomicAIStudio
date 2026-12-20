@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp2-1b2-r1-packaging",
+ "schema": "rehp2-1b2-r1-packaging/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-79",
+  "F-2-96",
+  "F-2-97"
+ ],
+ "comparison_semantics": {
+  "mechanism": "compare_packaging(ci_entries from reference_lock.entries, pkg_entries from emitted inventory, declared ci_only/pkg_only, ambient-stripped, resolver-excluded)",
+  "enforcement": "missing shared identity undeclared -> fail; unexpected -> fail; version mismatch -> fail; declared-but-absent reported (non-failing)",
+  "assessment": "comparison DOES use mandatory expected shared identities (reference lock), not intersection-of-observed - contract internally sound"
+ },
+ "only_pip_difference_explained": "provider inventory baseline shows pip as resolver-only delta; all shared distributions matched; pip excluded via resolver channel - consistent with declared-ambient and lock structure",
+ "reference_transfer": {
+  "finding": "IMPLEMENTATION BLOCKER (F-2-96/97 confirmed)",
+  "detail": "package job declares `needs: changes` only; no download-artifact step retrieves backend-312's emitted env-identity from the same run/attempt; compare-packaging consumes the EXPECTED reference lock, never the actual same-occurrence backend-312 installed inventory",
+  "consequence": "expected-lock vs observed-pkg equivalence verified; actual same-occurrence backend-312-vs-package installed-inventory equivalence NOT established on the provider path",
+  "correction_scope": "bounded: package job needs += backend-312; upload backend-312 env-identity as named artifact; download+verify in package leg; extend compare-packaging to consume observed reference inventory alongside lock"
+ },
+ "classes_distinguished": {
+  "expected_lock_comparison": "implemented+locally verified",
+  "observed_inventory_comparison": "local run only (same-host files); provider path missing",
+  "frozen_executable_inventory": "explicitly not claimed"
+ }
+}

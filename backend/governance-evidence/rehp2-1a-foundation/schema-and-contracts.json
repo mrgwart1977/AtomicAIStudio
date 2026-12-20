@@ -1,0 +1,106 @@
+{
+ "artifact": "rehp2-1a-schema-and-contracts",
+ "schema": "rehp2-1a-contracts/v1",
+ "created_utc_observed": "2026-12-12T18:26:40Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "dep_lock_v1": {
+  "fields": [
+   "schema",
+   "lock_id",
+   "applicability{env_key}",
+   "declaration{path,sha256}",
+   "resolver{name,version}",
+   "provenance{class,evidence_ref,authority_ref}",
+   "entries[]",
+   "limitations",
+   "lock_sha256"
+  ],
+  "entry_fields": [
+   "name(normalized)",
+   "version",
+   "role(direct|transitive)",
+   "markers",
+   "applies_to(env_keys|*)",
+   "source{index,artifact_sha256}",
+   "integrity",
+   "install_mode(standard|editable)"
+  ],
+  "integrity_states": [
+   "verified",
+   "declared",
+   "unavailable",
+   "mismatch",
+   "not_applicable"
+  ],
+  "rules": [
+   "verified requires artifact_sha256",
+   "unavailable forbids artifact_sha256",
+   "conflicting same-name versions rejected",
+   "canonical sorted entries",
+   "strict allowlist",
+   "unsupported schema refused",
+   "digest = sha256 canonical record minus digest field"
+  ],
+  "functions": [
+   "make_entry",
+   "build_lock",
+   "validate_lock",
+   "lock_digest",
+   "lock_bytes",
+   "installer_lines",
+   "evaluate_drift",
+   "compare_packaging",
+   "load_pin_registry",
+   "check_pins",
+   "evaluate_smoke",
+   "evaluate_lock_update",
+   "retain_bytes"
+  ],
+  "imports": "re + environment(E) + evidence_schema(S) only - stdlib/governance, zero process/network APIs",
+  "blob": {
+   "backend/governance/dep_lock.py": {
+    "git_blob": "c023316ef931d00035aa8e5a1938dbc2399b99fb",
+    "bytes": 28515,
+    "sha256_file_prefix": "d920f1f4758c923e",
+    "lines": 642
+   },
+   "backend/governance/dep_pins.json": {
+    "git_blob": "4e60a617ec4db94d6ff4830c525d7f47393f1205",
+    "bytes": 637,
+    "sha256_file_prefix": "222914d9e22ad7ee",
+    "lines": 12
+   },
+   "backend/tests/test_governance_dep_lock.py": {
+    "git_blob": "9ce8cd40b6377959cfbd34bc46129207c6b37889",
+    "bytes": 15850,
+    "sha256_file_prefix": "2dd80de148332862",
+    "lines": 382
+   }
+  }
+ },
+ "drift_classes": [
+  "missing",
+  "unexpected",
+  "version_mismatch",
+  "source_mismatch",
+  "artifact_mismatch",
+  "applicability_mismatch",
+  "duplicate_conflict",
+  "incomplete_evidence",
+  "unknown_identity",
+  "declared_difference",
+  "pin_contradiction",
+  "resolver_mismatch",
+  "unauthorized_regeneration",
+  "collision"
+ ],
+ "verdict_semantics": "pass only when zero failure-class drift and zero unknown/incomplete evidence; cancelled/missing inventory -> inconclusive never pass; malformed -> DepLockError refusal",
+ "lock_vs_inventory": "lock = prospective expected set (owner-accepted); resolved-inventory/v1 = observed actual (REHP-1D) - never conflated; verification never regenerates either side",
+ "installer_representation": "installer_lines(): deterministic constraint lines name==version[; markers][--hash=sha256:...] sorted by name, filtered by env_key applicability; incomplete mandatory metadata refuses; no installer invocation",
+ "packaging_equivalence": "packaging inventory == CI reference minus declared ci_only plus declared pkg_only; shared ids+versions must match; undeclared differences fail; packaging inventory != frozen executable inventory/SBOM",
+ "pin_registry": "dep-pin-registry/v1: name+version+mechanism+authority+retirement_condition; conflicting pins refused; opentelemetry-api==1.45.3 preserved as only pin",
+ "smoke_contract": "dep-smoke/v1 {job,executed,import_ok,telemetry_ok,error}: not executed -> inconclusive; failure -> fail; pass never implies universal compatibility",
+ "controlled_update": "evaluate_lock_update: identical bytes fail (nothing to update); lock_id reuse fail (collision); missing authority fail (no regeneration); authorized transition reports added/removed/changed_version",
+ "duplicate_semantics": "conflicting versions -> duplicate_conflict fail; identical duplicate allowed only under declared editable install_mode; conflicting duplicates fail closed",
+ "limitations": "no package-file integrity/provenance/attestation claims; lock is prospective not measured; env_key binding strict; packaging inventory not frozen-exe inventory or SBOM"
+}

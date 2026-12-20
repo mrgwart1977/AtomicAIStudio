@@ -1,0 +1,24 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "04-runtime",
+ "schema": "recon/v1",
+ "python312": {
+  "dest_exe_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "full_distribution_byte_verify": "NOT performed - exe digest + 3481-file copy count + functional controls only; distribution equivalence not claimed"
+ },
+ "python314": {
+  "exe_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "version": "3.14.7"
+ },
+ "pwsh7": {
+  "version": "7.7.1",
+  "archive_sha256": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48",
+  "pwsh_exe_sha256": "1d95a10b09d3d2de2afbd95b2094a7de1c4c7196381b73c4a47cb3338109861d",
+  "authenticode": "Valid Microsoft",
+  "files": 328
+ },
+ "ps51": "5.1.26100.10248",
+ "missing_controls": "none required for P3A boundary; U3 candidate-specific acceptance remains OPEN",
+ "eligibility": "runtime evidence eligible for reconciliation; NOT qualification",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

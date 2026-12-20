@@ -1,0 +1,30 @@
+=== R55B8 PREDECESSOR + REPOSITORY AUTHORITY (GATE 0) ===
+
+R55B8 package pcs6c-r3-r55b8-plaintext-retention-controlled-
+preservation/: manifest sha256
+1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808
+— MATCH. Entries 15/15 verified (sha256sum -c, 0 failures).
+Physical files 16 (15 members + manifest). Original sealed,
+unchanged, not reopened for append.
+
+Predecessor chain (carried, verified R55B8/01):
+R55B7 470bef79… 16/16 | R55B6 165a7232… 13/13 |
+R55B5 b7906567… 15/15 | R55B4 0ec01fc6… 16/16.
+
+REMOTE: origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 —
+fetched and re-verified, NO DRIFT. Tree fd4280cb, parents
+[7eeaff37, da358b4], PR #253, CI 49464062375/1.
+SUBSTANTIVE: 7eeaff37 / d6e9db73 / PR #252 / CI 49453834993/1 /
+baseline 5,285 / 394 / 2,190+12 / policy d3b7d962 /
+2026-12-15T04:11:37Z — unchanged.
+
+WORKSPACE: HEAD b6c84b28bbce53150eaa381ad47bf2139411a7ee; 4
+modified tracked (budget_ledger, ecg_runner, ecg_spec,
+test_governance_ecg) + untracked execution_custody.py,
+test_governance_execution_custody.py, governance-evidence/,
+ci-artifacts-* — preserved, unmutated. No ECG inclusion.
+
+STATUS: baseline 5,285 | PCS-6 BLOCKED | REHP-4 UNAUTHORIZED |
+OQ-01 FAIL, OQ-02..22 NOT-EXECUTED (historical) | i7 OPEN
+bounded-nonblocking | sigsum PRESENT-UNVERIFIED | tooling
+Option B trust preserved, zero tooling invocations.

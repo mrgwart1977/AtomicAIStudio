@@ -1,0 +1,34 @@
+R39 QO CLASSIFICATION RECONCILIATION + F-2-842 ROOT CAUSE
+
+QO-12 / PASS-STATIC SEMANTICS
+  PASS-STATIC is a legitimate REPORTED classification only when it marks a
+  requirement whose authoritative satisfaction is itself static. QO-12's
+  obligation (contract preservation in the sealed source) is static by
+  definition — satisfied in Stage-D review — but its in-occurrence leg
+  remains NOT-EXECUTED and is NOT upgraded. PASS-STATIC is not equivalent
+  to behavioral PASS and must not be read as such.
+
+ACCURATE ACCEPTANCE POSITION (corrected characterization)
+  - Exercised helper paths: QUALIFIED (QO-01..10 real+injected evidence).
+  - Negative integration propagation: DEMONSTRATED on actual check()/L
+    (FAIL + post-check override + abort latch + 36 NOT-EXECUTED).
+  - Positive integration leg (STOP+RUNNING->PASS via actual check()):
+    UNOBTAINED in R38 (evidence destroyed by ordering before use).
+  - Complete bounded integration: NOT qualified.
+  - QO-12 in-occurrence verification: NOT EXECUTED (latch ordering).
+  - Full VS-12 acceptance: OUTSTANDING (separately gated).
+
+F-2-842 EXACT ROOT CAUSE (driver source, actual lines)
+  :94  p1 = mk_probe(PROBE_CODE,"QO-01/QO-03/QO-10")  shared probe
+  :204 p1.terminate()                                 QO-10 consumes evidence
+  :223 a,st = h.owned_alive(p1)                       observes dead p1
+       -> (False,"terminated") — helper CORRECT (retained handle now signals)
+  :225 res["result"]=...and a -> "FAIL"               predicate CORRECT
+  :225 h.check(res,...) -> L.transition RUNNING->FAIL (post-check override)
+       + L.set_abort("VS-12") -> 36 roster cases QUEUED->NOT-EXECUTED
+  :245 QO-12 skipped by `if not STOP[0]` latch — ordering casualty.
+  Dependency chain: QO-11 required p1 RUNNING at its observation endpoint;
+  QO-10 destroyed it first. The QUALIFICATION OBJECTIVE failed; the
+  negative-path behavior was correct throughout — no defect attributable
+  to the substantive candidate r3. F-2-842 remains OPEN (driver defect;
+  statically corrected in driver r2, behavioral acceptance pending).

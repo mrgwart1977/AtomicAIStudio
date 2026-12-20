@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp1a-q1-q3-reconciliation",
+  "schema": "rehp1a-q123/v1",
+  "created_utc_observed": "2026-12-05T14:42:00Z",
+  "Q1_classification_c_disposition": {
+    "original_path": "backend/governance-evidence/rehp0/final-custody-manifest.json",
+    "recorded_original": {"bytes": 3204, "sha256": "379f8b1eb80a422532f3464bb215fcaf8ae731cf289f0a165f6d7d6f2f1503e9", "status": "RECORDED identity — original bytes NOT retained, NOT independently re-verified (unavailable)"},
+    "corrected": {"bytes": 3192, "sha256": "821e345971af1c890be58b439372acbd0703b7f03030c2039c827867e147d54d", "status": "VERIFIED retained bytes"},
+    "mechanism": "physical write of malformed a20 field (a2 digest + _placeholder suffix, column-misaligned transcription) -> detection on verification pass -> in-place edit -> re-hash",
+    "outer_receipt_association": "corrupted identity never entered any outer record; delivery receipt carried only corrected identity",
+    "affected_artifacts": "exactly one file; all 13 other rehp0 artifacts byte-verified unchanged",
+    "owner_disposition": "DEC-REHP-26 ratifies bounded permanent nonblocking limitation; DEC-REHP-27 preserves corrected manifest; NOT retroactive authorization; no precedent",
+    "no_reclassification_no_reconstruction": true,
+    "future_improvement_associations": ["DEC-REHP-31 programmatic manifest assembly", "DEC-REHP-32 finalized immutability", "REHP-1A publication lifecycle deliverable"]
+  },
+  "Q2_temporal_labels": {
+    "affected_artifacts": "13 of 14 rehp0/ artifacts carry manually estimated created_utc labels ahead of actual observation; gate0a (14:18:15Z) is an observed-style label close to actual",
+    "label_range": "earliest 14:18:15Z (gate0a) -> latest 15:12:00Z (manifest); actual authoring window bounded ~14:10-14:29Z by observed session events (dir creation 14:29:34Z observed)",
+    "discrepancy": "labels run ~20-50min ahead of observed times; approximate only — no exact clock offset claimed",
+    "source_of_actual_times": "observed `date -u` readings during the subsequent reconciliation session + filesystem evidence creation order",
+    "acceptance_critical_ordering": "NONE — no acceptance/promotion/closure decision depends on these labels; ordering support is event-order of writes (file creation sequence) not label values",
+    "actual_event_ordering_supported": "YES — write sequence + observed timestamps independently establish ordering",
+    "owner_disposition": "DEC-REHP-28 ratifies permanent nonblocking limitation; labels preserved unchanged; prospective machine-observed timestamps integrated into REHP-1A TEI",
+    "no_backdate_no_forwarddate_new_records": true
+  },
+  "Q3_incident_inventory": {
+    "prior_report_said": "17 incidents; category counts summing to 20",
+    "actual_distinct_identities": 18,
+    "incident_ids": ["I1..I18"],
+    "evolution": "18th identity = I18 missing/overwritten evidence class + I17 invalid-green historical CI — the a3 inventory lists 18 unique identities; the earlier '17' was a report-level undercount of the artifact's own inventory",
+    "category_total_20_explained": "summary categories mix dimensions: observed(9)+resolved(4)+closed_with_limitations(3)+unresolved_or_bounded(4)=20 counts ATTRIBUTE assignments across non-exclusive dimensions (causal confidence vs lifecycle disposition), not disjoint incident buckets; 18 identities carry 20 attribute assignments because some incidents are both observed and closed-with-limitations",
+    "no_duplicates": true, "no_reopen": true, "no_diagnostics": true,
+    "lifecycle_each": {"I1": "controlled-preventive in place", "I2": "ratified nonblocking", "I3": "ratified nonblocking", "I4": "permanent recorded limitation", "I5": "disclosed variance ratified", "I6": "ratified nonblocking", "I7": "ratified deviation", "I8": "authorized targeted recovery", "I9": "formally closed w/ limitations", "I10": "RR-07 corrected+closed", "I11": "ratified for that verification", "I12": "explicitly authorized exception", "I13": "Classification-B ratified", "I14": "preserved limitation", "I15": "reconciled A1", "I16": "tracked-sync separately authorized", "I17": "preserved never reclassified", "I18": "P2 convention"}
+  }
+}

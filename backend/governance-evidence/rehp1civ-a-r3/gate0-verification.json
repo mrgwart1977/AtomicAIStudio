@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp1civ-a-r3-gate0",
+ "schema": "rehp1civ-a-r3-gate0/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "mode": "read-only",
+ "checks": [
+  "remote main 5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 / e1586a3a / parents [9ca14949,754ea47] PASS",
+  "candidate a4c639370cb65a96dd1726ab97fe90494b44422f / d261c189 / parent 5ef7a9ca PASS",
+  "local+remote branch impl/u5d0b-rehp-1c-iv-a associated at a4c63937 PASS",
+  "PR #236 head a4c63937 base 5ef7a9ca draft MERGEABLE/CLEAN PASS",
+  "CI 47993157747/1 completed success, headSha a4c63937 PASS",
+  "baseline 4905 + manifests 847d4671/ff603d38/fc9219e4/64a26590/e4593eee + R2 manifest f915f328 PASS",
+  "no unauthorized implementation/publication/activation detected PASS"
+ ],
+ "discrepancies": 0
+}

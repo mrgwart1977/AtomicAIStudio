@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "historical_branches": "pcs1/pcs3/pcs4a/rehp1civ-d remote branches untouched",
+ "kind": "preservation/v1",
+ "noncompliances": "OD85, OD87x2, V7-a/b/c, F-2-195, OD94, OD98 Outcome C, F-2-235, PCS-4 deviations, occ 48788096420/1 - all preserved",
+ "od101_dispositions": "Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED permanent; F-2-261/262/263 preserved",
+ "predecessor": "1faa14cc preserved unmodified (no amend/reset/rebase)",
+ "remote": "no push; branch remains local-only; no PR"
+}

@@ -1,0 +1,54 @@
+{
+  "record": "od68-gate0a-and-rerun-evidence",
+  "authority": "DEC-REHP1C4D-R-OD68 (exactly one full-workflow rerun; 75m timeout retained; no technical modification; no closure)",
+  "sv_ivd_checks": {
+    "SV-IVD-01": "PASS - complete 22-section authority incl. END marker",
+    "SV-IVD-02": "PASS - rehp1civ-d-supplementary-verification namespace fresh (create-only)",
+    "SV-IVD-03": "PASS - 68 packages / 313 entries verified",
+    "SV-IVD-04": "PASS - OD66 2d3c1a16 + OD67 15788791 byte-verified (OD67 6 entries, receipt 18:02:44Z)",
+    "SV-IVD-05": "PASS - remote main e4dc7d6b / tree 4603a9ba",
+    "SV-IVD-06": "PASS - ancestry [0f73761c,c9229dc]; PR #246 closed-merged; candidate c9229dc preserved",
+    "SV-IVD-07": "PASS - checkpoint 0f73761c + baseline 4968 / f6b72fad",
+    "SV-IVD-08": "PASS - original run 48788096420 attempt 1 cancelled",
+    "SV-IVD-09": "PASS - attempt-1 permanent failure preserved (FAIL, backend-312 cancelled)",
+    "SV-IVD-10": "PASS - no intervening rerun; run_attempt still 1 at preflight",
+    "SV-IVD-11": "PASS - attempt-1 logs/artifacts/aggregate retained (OD66 package + OD67 logs)",
+    "SV-IVD-12": "PASS - OD67 Outcome A readiness",
+    "SV-IVD-13": "PASS - workflow bytes unchanged; timeout-minutes:75 on both backend legs (lines 83,161)",
+    "SV-IVD-14": "PASS - full-rerun semantics recovered (same run id, attempt+1, all jobs re-execute, -2 artifact suffix)",
+    "SV-IVD-15": "PASS - supplementary eligibility prospectively authorized by OD68 section 2",
+    "SV-IVD-16": "PASS - supplementary-verification-plan.json published pre-rerun",
+    "SV-IVD-17": "PASS - literal argv authorized verbatim",
+    "SV-IVD-18": "PASS - ruleset 26991619 + 7 contexts @15368 + A+/AT-01..10",
+    "SV-IVD-19": "PASS - original worktree b6c84b28 intact",
+    "SV-IVD-20": "PASS - OD56 residual-risk continuity",
+    "SV-IVD-21": "PASS - Track A deferred; RGH-1D open",
+    "SV-IVD-22": "PASS - all independent holds preserved",
+    "SV-IVD-23": "PASS - no promotion/closure authority exercised"
+  },
+  "f_ivd_37_45": {
+    "F-IVD-37": "OD67 6-entry inventory + receipt recovered (manifest 15788791, receipt @18:02:44Z)",
+    "F-IVD-38": "~103min figure preserved as extrapolation from observed degraded rate, not observed runtime",
+    "F-IVD-39": "timeout characterization corrected: 105m only marginally exceeds ~103m projection (insufficient margin); 120m is a future candidate only",
+    "F-IVD-40": "causal inference bounded: no single-test hang demonstrated; distributed slowdown better supported; transient delays not conclusively excluded",
+    "F-IVD-41": "teardown KeyError preserved as observed exception during cancellation cascade; no completed pass/fail outcome assigned to unobserved tests",
+    "F-IVD-42": "full-rerun behavior verified live: run_attempt 1->2, status queued, same run id/event/head",
+    "F-IVD-43": "attempt-1 evidence preserved before provider state change (OD66 package + retained logs)",
+    "F-IVD-44": "attempt-2 hosted environments to be recovered independently from job metadata",
+    "F-IVD-45": "formal closure authority remains separate and unexercised"
+  },
+  "rerun_command": {
+    "argv": "gh run rerun 48788096420 --repo mrgwart1977/AtomicAIStudio",
+    "cwd": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-ivd-docs",
+    "actor": "Devin (agent) under DEC-REHP1C4D-R-OD68",
+    "timestamp_utc": "2026-12-11T18:19Z",
+    "exit_status": 0,
+    "prohibited_args_used": "none - exact literal argv only"
+  },
+  "attempt2_occurrence": {
+    "run_id": 48788096420, "run_attempt": 2, "status_at_invocation": "queued @18:19:26Z",
+    "event": "push", "head_sha": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "check_suite_id": 131889589925 (provider returned same suite id for attempt 2),
+    "no_competing_rerun": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "artifact": "gate0a-b3c-c2-acceptance",
+  "authorization": "owner conditional technical acceptance + L1-L8 reconciliation + exact-head merge + merged-main verification authorization",
+  "accepted_main": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a",
+  "accepted_tree": "c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38",
+  "gate0_verification": {
+    "origin_main": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a / c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38",
+    "pr_218": "OPEN, ready (not draft), head 9f60ab8, base main, MERGEABLE",
+    "candidate": "9f60ab8cdb2d6f2573e708cb577a42e88d293516 / tree 1d11ff29675f25bd6864fdc488bf0ef6b605aa72 / parent b5ddeca",
+    "boundary_diff": "exactly 3 paths vs main: 2 A + 1 M; qualification.py zero-diff (byte-identical)",
+    "original_candidate_6318362": "exists locally (tree 2b1f219d); confirmed NEVER pushed (ls-remote count 0)",
+    "checks": "changes/backend3.12/backend3.14 SUCCESS; frontend/tauri-check/package SKIPPED",
+    "evidence": "all b3c-c2 artifacts + ci-artifacts-pr218-9f60ab8 retained"
+  },
+  "baselines": {
+    "accepted": {"collection": 4481, "c1": 43, "enrollment": 227, "protected": 1997, "files": 20, "gov_infra": 85, "conditional": 6, "migration": "0030_u4"},
+    "candidate": {"collection": 4535, "c1": 43, "c2": 54, "combined": 97, "delta": 54},
+    "digests": {"membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b", "ruleset": 26991619}
+  },
+  "artifact_identities": {
+    "gate0a_original": {"sha256": "bdda2d28a12aa8c80cd2cb3034ba05ef689b8268b93b03a2a2a88a25a5b3c366", "size": 1029},
+    "k1_k3": {"sha256": "6df72c9167fc38ef449e93e5d01d2d6f24b84d50f382748b3b77c57f2614edf3", "size": 3187},
+    "spec": {"sha256": "8394c7e19b18df15c87383c07a71e1a30a33eba85adbece71d55b116127478e5", "size": 4668},
+    "blocker": {"sha256": "30aa1e5161c77aaa070bfb42fc7c2deacaafa62026d1ed16ce2d29c08c175b7c", "size": 4277},
+    "gate0a_recovery": {"sha256": "5a9152da050740de035a583ddb5825029fd6bd1e8a2d022f981646a60ed3209c", "size": 3817},
+    "r1_r5_gate": {"sha256": "027d598a8312853efddd52c24c5c1d082a6095b5fd91fa72a8a0cf93afba9a76", "size": 7108},
+    "preserved_module": {"sha256": "ab0d56880df6d707adec8e077612145ae6b77c4c69ceca7ba9ff055543750312", "size": 17563},
+    "preserved_test": {"sha256": "07b4555c2add38accfea5a755822d5e23b56950b6dda207d68c24759b1a67147", "size": 17101},
+    "pr218_custody": {"sha256": "513f8121e41fa40f31ff600043472a3efc95adc51aef41e1d4cab26e98d79da1", "size": 2956}
+  },
+  "conditional_merge_authorization": "gh pr merge 218 --merge --match-head-commit 9f60ab8cdb2d6f2573e708cb577a42e88d293516 only if all L1-L8 gates pass",
+  "expected_merged_main": "push-event CI on the actual merge commit; all six contexts must execute and succeed",
+  "mandatory_stop_conditions": ["main/candidate mutation", "merge identity mismatch", "any context failure/timeout/cancellation", "canonical evidence failure", "governance violation", "material L1-L8 discrepancy"],
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

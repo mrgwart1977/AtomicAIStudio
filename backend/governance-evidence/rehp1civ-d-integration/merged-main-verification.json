@@ -1,0 +1,54 @@
+{
+  "record": "od66-merged-main-verification",
+  "schema": "provider-verification-record/v1",
+  "authority": "DEC-REHP1C4D-OD66 sections 14-18",
+  "occurrence": {
+    "run_id": "48788096420",
+    "attempt": 1,
+    "event": "push",
+    "branch": "main",
+    "workflow": "CI (411668112)",
+    "check_suite_id": 131889589925,
+    "head": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "trigger_binding": "created 2026-12-11T13:02:32Z by the authorized merge push; no dispatch/rerun; fresh occurrence, PR run 48786927774 never reused",
+    "run_status": "completed",
+    "run_conclusion": "cancelled"
+  },
+  "seven_context_actual": {
+    "changes": "success (executed, 11s)",
+    "backend (3.12)": "CANCELLED - job exceeded maximum execution time 1h15m0s while Tests step in progress; cancelled 14:18:04Z (started 13:02:51Z)",
+    "backend (3.14)": "success (executed, 13:02:50Z-13:58:41Z, ~56m)",
+    "frontend": "success (executed)",
+    "tauri-check": "success (executed)",
+    "package": "success (executed - installer artifact produced)",
+    "governance-accept": "FAILURE (executed 14:18:08Z-14:18:15Z) - ci-accept/v2 disposition FAIL, failures [applicable-not-success:backend-312=cancelled]"
+  },
+  "classification_actual": {
+    "schema": "ci-classify/v1", "status": "ok", "file_count": 3, "groups_all_false": true, "unknown_paths": [],
+    "note": "push event ignores path gating - all technical jobs ran regardless; groups=false has no skip effect on push"
+  },
+  "backend_legs": {
+    "backend-314": {
+      "qualifying": true,
+      "env": "ci-windows-py3.14 (CPython 3.14.10, pytest 9.2.0)",
+      "asserted_commit": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+      "asserted_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+      "collected": 4968, "passed": 4958, "distinct_skips": 10, "failed": 0, "errors": 0, "exitstatus": 0,
+      "collection_set_sha256": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8 (sha256 of sorted-nodeid LF-join - convention recovered; set byte-identical to OD61 accepted evidence: 0 adds/removes/renames/dups)",
+      "frozen_skip_identities": "exact established 10-identity provider set (2 c15 symlink + 2 c2b2a permit + 1 m3 release-resolution + 5 m4_2a real-sd-server); zero new approvals; zero protected skips",
+      "mandatory_32": "all pass (no failed cases)", "iv_45": "all pass (no failed cases)",
+      "enforcement": "manifest+policy+tested-identity(push-variant)+fetch-ffmpeg+evidence-verify+upload steps all completed success"
+    },
+    "backend-312": {
+      "qualifying": false,
+      "status": "cancelled at job timeout 1h15m0s - Tests step never completed",
+      "completed_steps": "checkout, setup-python, FFmpeg cache, install, manifest-verify, policy-verify, tested-identity(push), change-inventory(skipped-on-push), fetch-ffmpeg - ALL SUCCESS",
+      "no_evidence_artifact": "canonical backend-312 evidence archive does not exist (verify/upload steps never ran)",
+      "no_test_failures_observed": "zero test failures reported before cancellation; prior merged-main run 48709067230 executed identical suite on 3.12 in ~52m - timeout appears runner-duration variance, not a suite defect (inference, not a determination)"
+    }
+  },
+  "frontend_tauri_package": {"frontend": "success", "tauri_check": "success", "package": "success - atomic-dream-engine-nsis artifact produced"},
+  "aggregate": "ci-accept/v2 disposition FAIL - NOT semantic acceptance for merged-main",
+  "disposition": "MERGED-MAIN VERIFICATION FAILED - mandatory stop; merged state preserved; no retry/rerun performed or authorized"
+}

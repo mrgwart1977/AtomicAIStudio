@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-r553-decision-gate",
+ "schema": "rehp1civ-a-r553-dg/v1",
+ "created_utc_observed": "2026-12-09T01:25:23Z",
+ "decision_identity": "DEC-R553-OD12 — integration owner decision under DEC-R551-01-45 governance (OD namespace continued; no historical identifier reused)",
+ "authorizes": "DEC-R552-OD11 prospective tip substitution -> actual controlled integration; sole candidate 7f88cbbc; ONE merge op; ONE merged-main push-event CI; evidence reconciliation only",
+ "does_not_authorize": "R5.5-4 promotion/closure/supersession; source/test/workflow changes; any other remote mutation",
+ "gate0_checkpoint": {
+  "successor": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0 / tree 30ef95d450100372b6901bcd9339859fb0848df9 / parent 10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "ancestry": "linear 4-commit chain over 15367c35",
+  "local_branch": "fix/rehp1civa-r544-failure-arbitration @ 7f88cbbc",
+  "remote_branch": "fix/rehp1civa-r544-failure-arbitration @ 7f88cbbc (ls-remote)",
+  "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 preserved",
+  "worktree": "clean (0 porcelain)",
+  "inventories": "immediate +2/+39 (2 files); cumulative 4 authorized files",
+  "protected_baseline": 4905,
+  "result": "PASS"
+ },
+ "custody_8_packages": "all 8 manifests+receipts verified, 74 entries, zero byte mismatches",
+ "pr_reconciliation": {
+  "pr": 237, "state": "OPEN", "head": "7f88cbbc…", "base": "15367c35…", "autoMerge": null, "mergeable": "MERGEABLE/CLEAN",
+  "checks": "changes SUCCESS; backend(3.12) SUCCESS; backend(3.14) SUCCESS; frontend/tauri-check/package SKIPPED — matches frozen R5.5-2 results",
+  "result": "PASS"
+ },
+ "r552_ci_evidence": "run 48195415522 att1 success; both JSONL artifacts re-verified (4,932c/4,922p/0f/10s each; tree 30ef95d4; merge-ref 8b06e66b parents [15367c35,7f88cbbc]); merge-ref evidence does NOT substitute for merged-main verification",
+ "repo_governance_limitation": "main unprotected (no required checks/reviews/rulesets/queue) — declared limitation; concurrent-update risk contained by final-preflight-then-merge minimized interval; no settings modification",
+ "result": "PASS"
+}

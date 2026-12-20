@@ -1,0 +1,44 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "corrections": [
+  {
+   "authority": "closure records OD69/OD45/OD55/2026-12-08",
+   "change": "mark REHP-1B-H formally closed; add IV-D to closed list; add RGH-1C4 closed + RGH-1C5 closed-by-non-implementation",
+   "file": "AGENTS.md line 26",
+   "id": "C1"
+  },
+  {
+   "authority": "rehp1bh-closure-final/v1",
+   "change": "REHP-1B-H pending -> formally closed (5ef7a9ca PR #235 DEC-REHP-1136..1137)",
+   "file": "AGENTS.md line 28",
+   "id": "C2"
+  },
+  {
+   "authority": "authoritative-closure-record/v1",
+   "change": "IV-D pending acceptance -> formally closed (e4dc7d6b PR #246 DEC-REHP1C4D-F-OD69)",
+   "file": "AGENTS.md line 28",
+   "id": "C3"
+  },
+  {
+   "authority": "OD45/OD55 records",
+   "change": "remove IV-D pending from held; remove RGH-1C4 transition + RGH-1C5 from held (RGH-1D preserved); update completed list",
+   "file": "AGENTS.md line 48",
+   "id": "C4"
+  },
+  {
+   "authority": "PR #222 merge + closure records",
+   "change": "RR-06 closure conditional -> effective (b496072 PR #222); 1B-H prepared/pending -> effective 2026-12-08 (5ef7a9ca PR #235); IV-D pending -> closed",
+   "file": "ROADMAP.md line 50",
+   "id": "C5"
+  },
+  {
+   "authority": "closure records",
+   "change": "1B-H pending -> formally closed; IV-D pending -> formally closed",
+   "file": "ROADMAP.md lines 71+72",
+   "id": "C6"
+  }
+ ],
+ "deferred_obligations_preserved": "ECG-PCT, operational adoption, REQ-2-08/D8, REQ-1D-10, AEC-R13..15, RGH-1D, actor-separation non-implementation, shared-principal limitation, Track A, all other standing holds",
+ "frozen_before_edits": true,
+ "kind": "correction-allowlist/v1"
+}

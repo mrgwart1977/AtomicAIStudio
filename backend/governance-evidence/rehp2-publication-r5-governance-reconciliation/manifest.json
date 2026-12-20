@@ -1,0 +1,58 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "entries": [
+  {
+   "bytes": 999,
+   "path": "corrected-ledger.json",
+   "sha256": "892730c4eab54517aad4e14f01850efeb1f26de251e4556365ea946fd29b9cd3"
+  },
+  {
+   "bytes": 1768,
+   "path": "execution-authority.json",
+   "sha256": "b177c73651ce54e596440132d8762977ebd88ec77d1283abcac9f86a606ce8bd"
+  },
+  {
+   "bytes": 1357,
+   "path": "family-reconciliation.json",
+   "sha256": "012bac2ebcc7f9cda7ea0c7ec4cd7a7f8b987fff8a0bde90b34139005647d062"
+  },
+  {
+   "bytes": 880,
+   "path": "findings.json",
+   "sha256": "ee0d4b0711dcae24c9a25d7b631c6f95e2fcc5e3fa5a2e3b790fecb7e9f1bc56"
+  },
+  {
+   "bytes": 2072,
+   "path": "gate-ledger.json",
+   "sha256": "b2a6e194cdee51e4112cc60a37961df49beec6c06a9bc50008a6d717d1e5c576"
+  },
+  {
+   "bytes": 871,
+   "path": "lifecycle-reconciliation.json",
+   "sha256": "ff93d24e6397b86e31ecb6463ff6878d9a751efa5ae7ad7d1af940dd77475455"
+  },
+  {
+   "bytes": 1267,
+   "path": "permanent-noncompliance.json",
+   "sha256": "a7e2c518d58d35da37172c023b9583efd85dee18d4291b99994b76ffdd149f02"
+  },
+  {
+   "bytes": 492,
+   "path": "preservation.json",
+   "sha256": "4e3248f265766134259cb966e6183df7ede0fd7268244e0aeb5a9ac1605e7253"
+  },
+  {
+   "bytes": 1689,
+   "path": "prospective-recovery.json",
+   "sha256": "84dc57d6952999e80d3fc6086f0e6b4ffef55bbb02fed6406d6f5aff82dff93b"
+  },
+  {
+   "bytes": 2374,
+   "path": "provider-qualification.json",
+   "sha256": "8845b93d8037d1c31d372c755dd3294fcb61261100741554aeb1e28d5ea0d886"
+  }
+ ],
+ "kind": "manifest/v1",
+ "namespace": "backend/governance-evidence/rehp2-publication-r5-governance-reconciliation/",
+ "seal": "2026-12-13T07:20:00Z"
+}

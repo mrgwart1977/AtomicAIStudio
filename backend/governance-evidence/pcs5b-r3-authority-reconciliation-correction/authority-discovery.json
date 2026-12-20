@@ -1,0 +1,15 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "authority_bearing_records": 62,
+ "criteria": "schema or artifact containing closure/final-decision/promotion/activation/acceptance-record markers",
+ "cross_namespace_finds": [
+  "rehp1e0-architecture/rehp1c-parent-closure-record.json (OD77 - REHP-1C parent)",
+  "rehp-dependency-od76/ (OD76 reconciliation)",
+  "rehp1bh-closure/consolidated-rehp1bh-closure.json (1B-H)",
+  "rehp1civ-a-rgh1c5d/rgh1c5-final-decision.json (OD55)",
+  "rehp1civ-a-pcs2d|pcs3d|pcs4d (OD16/OD40/OD50)"
+ ],
+ "excluded": "custody manifests/receipts (provenance not status authority); run-logs; CI artifact blobs; inventory/verification records without effective dispositions; diagnostic probe records",
+ "kind": "authority-discovery/v1",
+ "method": "schema/artifact/record-field classification of every governed JSON (1536 files across all package namespaces) - not filename-limited"
+}

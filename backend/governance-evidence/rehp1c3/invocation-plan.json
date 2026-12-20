@@ -1,0 +1,24 @@
+{
+  "artifact": "rehp1c3-invocation-plan",
+  "schema": "rehp1c3-verif/v1",
+  "deliverables": [14],
+  "created_utc_observed": "2026-12-06T03:20:00Z",
+  "timestamp_provenance": "machine-observed",
+  "operations": [
+    {"op": "CEVIF-E1", "auth": "DEC-196/§16", "exe": "backend/.venv/Scripts/python -m pytest tests/test_governance_aec.py -q", "cwd": "backend/", "prereq": "source written, uncommitted", "input_scope": "complete new AEC regression file", "expected": "53 passed, exit 0", "exit_capture": "direct process exit, no pipeline", "budget": 1},
+    {"op": "COMMIT", "auth": "DEC-197/§17", "exe": "git add <2 files> && git commit", "prereq": "E1 pass", "input_scope": "exactly the two new files", "expected": "one commit, parent 309b25c", "budget": 1},
+    {"op": "FORMAL-A", "auth": "DEC-198/§18", "exe": "python -m pytest tests --collect-only -q", "cwd": "backend/", "prereq": "commit", "input_scope": "full suite", "expected": "4724+53=4777 unique nodeids; all existing preserved; no dup/remove/rename", "budget": 1, "note": "retained complete observed collection evidence; nodeids opaque, never split at spaces"},
+    {"op": "FORMAL-B", "auth": "§19", "exe": "python -m pytest tests/test_governance_aec.py -q", "cwd": "backend/", "prereq": "A", "expected": "53 passed", "budget": 1},
+    {"op": "FORMAL-C", "auth": "§20", "exe": "python -m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_uem.py tests/test_governance_tei.py -q", "cwd": "backend/", "prereq": "A", "input_scope": "exactly the four named files", "expected": "91 passed (33+14+12+32)", "budget": 1},
+    {"op": "FORMAL-D", "auth": "§21", "exe": "python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q", "cwd": "backend/", "prereq": "A", "input_scope": "BOTH files combined (72-node verifier-only scope insufficient)", "expected": "87 passed", "budget": 1},
+    {"op": "FORMAL-E-manifest", "auth": "§22.1", "exe": "python -m governance.verify manifest --require-ratified", "cwd": "backend/", "expected": "exit 0", "budget": 1},
+    {"op": "FORMAL-E-policy", "auth": "§22.2", "exe": "python -m governance.verify policy --require-ratified", "cwd": "backend/", "expected": "exit 0", "budget": 1},
+    {"op": "FORMAL-E-prep", "auth": "§22 derivation", "exe": "non-executing Python transformation", "prereq": "A collection evidence", "derivation": "C=observed Formal-A collection (4777 unique); E=expected protected membership (2190); O=C∩E; require |C|=4777, |E|=2190, E\C empty, |O|=2190, all complete opaque nodeids; input=O (NOT C); derived from observed evidence not copied from E; hash+size recorded", "prohibited": "NO pytest collection inside prep; NO nested invocation", "budget": "0 executions (transformation only)"},
+    {"op": "FORMAL-E-protected", "auth": "§22.3", "exe": "python -m governance.verify collection <prepared-O-file> --require-ratified", "cwd": "backend/", "prereq": "prep semantic validation passed; input hash+size recorded", "input_identity": "recorded sha256+bytes of prepared O file", "expected": "exit 0", "budget": 1, "stop": "unexpected result -> STOP, no corrected retry"},
+    {"op": "FORMAL-E-inventory", "auth": "§22.4", "exe": "python -m governance.verify changes <base..head>", "cwd": "backend/", "expected": "exactly the two authorized additions, zero existing modifications", "budget": 1},
+    {"op": "FORMAL-F", "auth": "§23", "exe": "canonical full local backend verification (accepted workflow, canonical evidence emission)", "cwd": "backend/", "prereq": "A-E", "expected": "4777 collected / 4760 passed / 17 skips / 0 failures; exit 0; all group dispositions", "budget": 1},
+    {"op": "FORMAL-G", "auth": "DEC-202/§24", "exe": "git push -u origin impl/u5d0b-rehp-1c-iii-aec; gh pr create; observe single PR-CI attempt", "prereq": "A-F all pass, no unresolved stop", "expected": "tested merge parents=base+head, tree==candidate; contexts per path classifier (backend legs execute)", "budget": 1}
+  ],
+  "prohibited": ["pytest inside input prep", "nested invocations", "corrected-input retry", "pipeline-masked exit capture", "supplemental collection", "merge/promotion/branch deletion"],
+  "stop_checklist": "before every invocation: stage, authorization, prerequisites, exact invocation, remaining budget, actual input identity, semantic scope, expected result, output custody, stop conditions (§25)"
+}

@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "failures": "OD101 Outcome C + OD103 Outcome C + all FAIL/BLOCKED dispositions permanent",
+ "kind": "preservation/v1",
+ "predecessors": "1faa14cc + c90b528 immutable - neither eligible for publication",
+ "records": "OD100/OD102 reports byte-exact; F-2-251..295 preserved",
+ "remote": "no push/PR; branch local-only",
+ "worktrees_and_branches": "all preserved"
+}

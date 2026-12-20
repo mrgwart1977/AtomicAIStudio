@@ -1,0 +1,12 @@
+{
+ "artifact": "rehp1bh0r1-custody-receipt",
+ "schema": "rehp1bh0r1-receipt/v1",
+ "created_utc_observed": "2026-12-06T22:01:00Z",
+ "manifest_file": "custody-manifest.json",
+ "manifest_sha256": "364bc636726c7cc3aa3a3ede232c46a3d7977fd97060f1a92cb72e4ea76a9e53",
+ "manifest_bytes": 2211,
+ "physical_files": 9,
+ "logical_deliverables": 31,
+ "authorization": "DEC-REHP-264-285; read-only reconciliation + create-only evidence only",
+ "acceptance": "NOT_EVALUATED"
+}

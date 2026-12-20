@@ -1,0 +1,16 @@
+{
+  "artifact": "rr07e-merge-identity-checkpoint",
+  "created_utc": "2026-12-05T00:58Z",
+  "merge_command": {"cmd": "gh pr merge 222 --merge --match-head-commit 00a5262dd2e4ea561682cca83f9c48210a0d10c3", "exit_status": 0, "utc": "2026-12-05T00:56:23Z", "invocations": 1},
+  "actual_merge": {
+    "commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "merged_at": "2026-12-05T00:56:27Z",
+    "committer_time_iso": "2026-12-04T19:56:26-05:00",
+    "ordered_parents": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "changed_paths_vs_previous_main": ["CHANGELOG.md", "ROADMAP.md"],
+    "no_implementation_source_difference": true
+  },
+  "pr222": "MERGED closed; branch docs/u5d0b-rr07-closeout retained at 00a5262d",
+  "expected_vs_actual": "parents MATCH; tree MATCH; paths MATCH; exact-head guard accepted candidate"
+}

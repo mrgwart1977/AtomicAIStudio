@@ -1,0 +1,56 @@
+{
+  "artifact": "rehp1c1rec-formal-f",
+  "schema": "rehp1c1rec-verif/v1",
+  "deliverables": [23, 25],
+  "formal_f": {
+    "exec_id": "rehp1c1-formalF-1",
+    "command": ".venv/Scripts/python.exe -m pytest tests -q -rs",
+    "cwd": "backend/",
+    "candidate": "51142a78c9b2e987bbe39d3afaa29e8fce244241",
+    "actual_exit": 0,
+    "pipe_masked": false,
+    "duration_s": 2069.36,
+    "collected": 4692,
+    "passed": 4675,
+    "failed": 0,
+    "skipped": 17,
+    "skip_identities": [
+      "tests/test_c15_bridge.py:716 symlink creation unavailable",
+      "tests/test_c15_bridge.py:869 symlink creation unavailable",
+      "tests/test_c15_bridge.py:883 symlink creation unavailable",
+      "tests/test_c15_cli_detect.py:139 posix symlink check covered on CI linux",
+      "tests/test_c15_cli_detect.py:306 posix ancestor symlink covered on CI linux",
+      "tests/test_c15_watch_polling.py:354 symlinks unavailable on this host",
+      "tests/test_c2b2a_validation_permit.py:295 xai model not grantable in this catalog",
+      "tests/test_c2b2a_validation_permit.py:1086 symlinks unavailable (WinError 1314)",
+      "tests/test_c2b2a_validation_permit.py:1099 POSIX mode-bit check only",
+      "tests/test_execbind_u5d0.py:999 symlinks not permitted in this environment",
+      "tests/test_execbind_u5d0.py:1943 symlinks not permitted in this environment",
+      "tests/test_m3.py:636 real-network integration (ATOMIC_TEST_NETWORK)",
+      "tests/test_runtime_enrollment_u5d0b4.py:784 symlink privilege unavailable",
+      "tests/test_runtime_enrollment_u5d0b4.py:1716 symlink privilege unavailable",
+      "tests/test_runtime_enrollment_u5d0b4.py:2320 symlink privilege unavailable",
+      "tests/test_runtime_integrity_u5d0b.py:298 symlink privilege unavailable",
+      "tests/test_s2_upload_staging.py:227 symlink creation not permitted"
+    ],
+    "conditional_local_protected_exceptions_observed": 6,
+    "conditional_exceptions_detail": "execbind x2 (env.symlinks-not-permitted) + integrity x1 + enrollment x3 (env.symlink-privilege-unavailable) under local-windows-py3.14 policy d3b7d962 - all approved; no other protected skips",
+    "output_file": "C:\\Users\\gwart\\AppData\\Local\\Temp\\rehp1c1-formalF.txt",
+    "output_sha256": "0c5f64883a4ba88bc7929f7dc5aaa3e4b3b3cc3061a8b8bb6f6da8b59ec22ebc",
+    "output_bytes": 11376,
+    "result": "PASS - matches expected 4692/4675/17/0; all 12 UEM, 47 ECG/pub, 87 verifier/reporter, 193 qualification, 227 enrollment, 2190 protected passed-or-dispositioned; l91/x10/a87 passed",
+    "supplemental_invocations": 0
+  },
+  "dependency_timing": {
+    "repo_pin_verified_at_candidate": "opentelemetry-api==1.45.3 in backend/pyproject.toml at 09bf18d6 (unchanged)",
+    "local_venv_resolved": {
+      "fastapi": "0.162.2", "opentelemetry-api": "1.45.2", "pydantic": "2.14.3",
+      "pydantic_core": "2.50.4", "pydantic-settings": "2.16.2", "SQLAlchemy": "2.1.8", "starlette": "1.10.0",
+      "note": "local venv stale vs accepted CI-resolved inventory (0.165.2/1.45.3/2.14.4/2.50.5/2.16.4/2.1.10) - staleness, not repo drift; pins unchanged; no new resolution performed per authorization"
+    },
+    "ci_resolved": "pending - captured from PR-227 backend leg pip install logs",
+    "equivalence_vs_locking": "observed equivalence only; no reproducible lockfile claimed",
+    "timeout_headroom": "2069s used vs 75-min (4500s) backend timeout - ~2431s headroom",
+    "new_installs": 0, "env_changes": 0, "cipr_preserved": true
+  }
+}

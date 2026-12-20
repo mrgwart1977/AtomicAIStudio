@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-04T19:34:31.945874+00:00",
+  "artifact": "R5 upstream compatibility and release chronology",
+  "release_chronology_pypi": {
+    "opentelemetry-api 1.45.2": "2026-10-29T17:29:06Z",
+    "opentelemetry-api 1.45.3": "2026-12-01T09:38:07Z",
+    "opentelemetry-api 1.46.0": "2026-12-04T17:20:17Z",
+    "fastapi 0.162.2": "2026-11-07T15:41:38Z",
+    "fastapi 0.165.1": "2026-12-03T13:11:38Z",
+    "window": "1.46.0 published ~53 minutes before failed run's pip resolution (18:13 UTC); green run resolved 1.45.3 ~16:5x UTC",
+    "latest": "fastapi 0.165.1 and opentelemetry-api 1.46.0 remain latest on PyPI at assessment time \u2014 no upstream fix released yet"
+  },
+  "signature_evidence": {
+    "otel_1.45.3": "opentelemetry._logs._internal.get_logger(instrumenting_module_name, instrumenting_library_version='', logger_provider=None, schema_url=None, attributes=None) \u2014 positional OK",
+    "otel_1.46.0": "opentelemetry._logs became a deprecated alias re-exporting opentelemetry.logs; get_logger(name, *, version=None, schema_url=None, attributes=None, logger_provider=None) \u2014 ALL params after name are KEYWORD-ONLY and renamed",
+    "fastapi_0.165.1": "fastapi/telemetry/_asgi.py:332 calls _logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL) \u2014 3 positional + 1 kw",
+    "observed_error": "TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given \u2014 EXACTLY matches the keyword-only signature change",
+    "declared_constraint": "fastapi 0.165.1 requires_dist: opentelemetry-api>=1.44.0 (core, no extra marker, NO UPPER BOUND) \u2014 admits 1.46.0",
+    "source_urls": [
+      "https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.45.3/opentelemetry-api/src/opentelemetry/_logs/_internal/__init__.py (line 463)",
+      "https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.46.0/opentelemetry-api/src/opentelemetry/logs/_internal/__init__.py (line 500)",
+      "https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.46.0/opentelemetry-api/src/opentelemetry/_logs/__init__.py (deprecated alias)",
+      "https://raw.githubusercontent.com/fastapi/fastapi/0.165.1/fastapi/telemetry/_asgi.py (line ~332)",
+      "https://pypi.org/pypi/opentelemetry-api/json",
+      "https://pypi.org/pypi/fastapi/0.165.1/json"
+    ]
+  },
+  "diagnosis": {
+    "classification": "source-supported compatibility diagnosis with strongly-supported causal inference \u2014 deterministic signature mismatch fully explains all 1,771 identical failures plus the single skip-disposition anomaly; NOT experimentally demonstrated (no controlled run authorized in RR-07-A)",
+    "requires_python": "both otel versions >=3.10 \u2014 no env-gating explanation",
+    "candidate_implication": "none \u2014 candidate tree identical to locally green source"
+  }
+}

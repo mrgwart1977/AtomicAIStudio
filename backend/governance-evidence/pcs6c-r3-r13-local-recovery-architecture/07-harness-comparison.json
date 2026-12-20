@@ -1,0 +1,21 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "07-harness-comparison",
+ "schema": "compare/v1",
+ "design_only": true,
+ "A_corrected_od150_harness": {
+  "changes": "fix F-2-797 (barrier-scheduled injects), F-2-798 (ABORT gate at every block incl. custom), F-2-799 (state-guarded post-checks) - 3 bounded edits; supervisor2.py untouched",
+  "pros": "maximal demonstrated-behavior reuse; observer proven on this host; smallest code delta",
+  "cons": "carries an unqualified artifact's history; full requalification still required; harness complexity grew from custom blocks",
+  "qualification_burden": "full synthetic roster re-run (fresh mandatory budget)"
+ },
+ "B_new_minimal_layer": {
+  "changes": "new single-file verification-control: gateway-only process creation, centralized case-state, Job-Object containment, sync-RDCW observer (proven mechanism), ledger-always",
+  "pros": "purpose-designed smaller; no inherited defect surface",
+  "cons": "new implementation = full dev+mandatory qualification from zero; re-derivation risk of same defect classes",
+  "qualification_burden": "equivalent or greater (new code)"
+ },
+ "assessment": "Option A (L6 narrow harness-only correction) is the smaller total architecture - the supervisor's demonstrated behaviors are correct; only the harness failed, twice, in bounded ways",
+ "neither_qualified_by_assessment": true,
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

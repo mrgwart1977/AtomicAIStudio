@@ -1,0 +1,51 @@
+=== PROSPECTIVE RECONSTRUCTION ENVELOPE (§56-§67) ===
+
+OP-CLASS TABLE (sealed bounds; actuals in 10/11/13):
+ID | CLASS | DEST | MAX | EXPECTED | FAIL-CONTAIN | ACTUAL
+---|------------------------------|-----|-----|------|-----|------
+R1 | payload content read (full)  | D+E |6364 | 6364 |  0  | 6,364
+R2 | index content read           | D+E |   2 |    2 |  0  | 2
+R3 | metadata content read        | D+E |   2 |    2 |  0  | 2
+   | total content reads          |     |6368 | 6368 |     | 6,368
+E1 | directory enumeration        | D+E |   4 |    4 |  0  | 4
+S1 | file identity/size query     | D+E |6376 | 6364 |  0  | 6,364
+M1 | logical mapping validation   | D+E |7852 | 7852 |  0  | 7,852
+D1 | duplicate-ref validation     | D+E |1488 | 1488 |  0  | 1,488
+O1 | evidence-output writes       | .od210-work |64| ≤26 | 0 | 18
+---|------------------------------|-----|-----|------|-----|------
+
+READ BYTES: complete retained-file content 5,169,720,622 B
+(2,584,860,311/dest exact); static-authority reads (sealed
+inventory + packages) not billed to archive-content class.
+
+WRITES: archive destinations 0; physical payload 0;
+supplemental destinations 0; only bounded .od210-work
+evidence outputs (O1 ≤64 ops, ≤2 MB).
+
+MEMORY: 1 MB streaming buffer; index map ~5 MB; results
+~0.5 MB → declared bound ≤256 MB; open handles ≤3; processes
+1 per occurrence; no subprocess/network resolver.
+
+DURATION: combined ceiling 900 s monotonic (shared T0 epoch
+primary→backup via runstate; no reset). Basis: 5.17 GB reads
++ hashing; measured primary verify pace ~152 GB/min-equivalent
+in OD210-C1 reread phase; 900 s = ~6× observed need margin.
+Not a performance guarantee — a bound.
+
+PROCEDURE: driver sha256 599679deccfc1f1d87e3ab4d7f3411932d0555545420a5453a22ca26a6809894 (8,576 B),
+.od210-work\od211_recon_driver.py — statically reviewed (§65):
+no retry path, no archive write/overwrite/delete path, no
+uncontrolled traversal, resolver root-asserted, no private-
+identity access, no tooling/provider/network, no cross-
+destination reuse. Static review ≠ proof of all runtime
+behavior — stated plainly.
+
+FINAL SEAL (§66) binds: OD211 authority; predecessor digests;
+archive roots+vols; expected payload/index/metadata identities;
+3,926-map population; driver identity; read-only restriction;
+op/read/duration/memory/output limits; separate occurrence
+authorities; §88 stop set armed (mismatch/missing/unexpected/
+escape/write/drift/ceiling/duration/memory/sensitive-finding).
+
+ADMISSION RESULT: **R55C RECONSTRUCTION ADMITTED** — every
+mandatory prerequisite passed pre-execution.

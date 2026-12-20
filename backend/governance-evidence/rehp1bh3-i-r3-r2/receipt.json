@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh3-i-r3-r2-outer-receipt",
+ "schema": "rehp1bh3ir3r2-receipt/v1",
+ "created_utc_observed": "2026-12-07T05:01:00Z",
+ "manifest_sha256": "3bb613a0b2d1401278329b28ac40d3dddf0e7c8b07de63c301f8add4d5da3a18",
+ "manifest_bytes": 2334,
+ "artifact_count": 9,
+ "result": "Gate0 PASS + Gate0A + Stage R R1-R20 PASS + historical exception applied + G1 push exit0 + G2 draft PR232 + G3/G4 run 47744944397/1 SUCCESS all six contexts dispositioned + G5 artifacts retrieved+verified + custody complete; ZERO merges/promotions/ready-transitions; Formal-G1..G5 exhausted",
+ "completeness": "all 39 deliverables; recorded-only E1/E2 permanently absent (disclosed limitation); F70-F83 preserved"
+}

@@ -1,0 +1,30 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "08-recovery",
+ "schema": "comparison/v1",
+ "alternatives": {
+  "A-unchanged-OQ-rerun": {
+   "verdict": "REJECTED - same environment, same intermittent wall; low information gain"
+  },
+  "B-instrumentation-r4": {
+   "verdict": "REJECTED - instrumentation already discriminated correctly; not a source problem"
+  },
+  "C-bounded-anomaly-characterization": {
+   "verdict": "SELECTED - discriminates the actual failing sub-operation at minimal cost (see 09)"
+  },
+  "D-retained-handle-correction": {
+   "verdict": "PROMISING BUT PREMATURE - contract assessment supports it; implement only after mechanism characterization (must not paper over a real environmental defect)"
+  },
+  "E-immediate-D1": {
+   "verdict": "REJECTED - D1 would hit the same intermittent anomaly uninstrumented-at-source"
+  },
+  "F-environmental-investigation": {
+   "verdict": "PARTIAL - ambient job + security software remain uncharacterized; bounded version inside C"
+  },
+  "G-supervisor-architecture-reassessment": {
+   "verdict": "DOCUMENTED - qualification remains proportionate; the anomaly is an observation-contract problem, not supervisor-function"
+  }
+ },
+ "proportionality": "the full P3B machinery stays justified ONLY because VS-12's survival requirement is a safety property; if the environment cannot reliably answer 'is my own child alive' via the canonical API, a retained-handle contract is the minimal correction, not architectural replacement",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

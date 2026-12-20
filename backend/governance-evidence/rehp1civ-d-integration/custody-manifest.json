@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ-d-integration",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T14:21:17Z",
+ "root": "backend/governance-evidence/rehp1civ-d-integration",
+ "note": "OD66 - PR #246 exact-head merged (M=e4dc7d6b, parents [0f73761c,c9229dc], tree 4603a9ba); merged-main run 48788096420/1 FAILED: backend-312 job cancelled at 1h15m timeout; ci-accept/v2 FAIL; merged state preserved, NO rollback/retry; formal IV-D closure remains held",
+ "entries": [
+  {
+   "path": "artifact-custody-and-preservation.json",
+   "sha256": "5cbb5b571df933b45c7aa2b9c249d545d8c794c2eae28c205be5dda665f6d94d",
+   "bytes": 3209
+  },
+  {
+   "path": "gate0a-and-custody.json",
+   "sha256": "a0e2ab5f6915205f558724b8dc896658e946de5d256cc90e8ee3c5625b18934d",
+   "bytes": 3069
+  },
+  {
+   "path": "merge-evidence.json",
+   "sha256": "1b11cbefbeda05d5b6d3523375559d691cf539fc347cd7dafecc3307d0906fc6",
+   "bytes": 1866
+  },
+  {
+   "path": "merged-main-verification-plan.json",
+   "sha256": "dfbaf284df15c96fbdc4777b07b5ec26a4340a4db08913dcb61d5360ded059b8",
+   "bytes": 2953
+  },
+  {
+   "path": "merged-main-verification.json",
+   "sha256": "24ff9bc1063ff9febfa369d791e0f9db44c86aff47dea6ccc07d59be30b804d0",
+   "bytes": 3698
+  },
+  {
+   "path": "raw/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "80956baad28ed1ef3262ae359a501d4f58f480f28d2951e1d88fa64cc0d20cfb",
+   "bytes": 76731022
+  },
+  {
+   "path": "raw/classification-48788096420-1/classify-result.json",
+   "sha256": "7065e99d070277e0140e41fe780b43baaf1111dfad5e8c97e1e1f554135fba3b",
+   "bytes": 348
+  },
+  {
+   "path": "raw/governance-accept-48788096420-1/accept-result.json",
+   "sha256": "73db6af9c303d268531801e7375336e35917b344f8da35ce74b2b3b6bd63402f",
+   "bytes": 920
+  },
+  {
+   "path": "raw/governance-evidence-backend-314-48788096420-1/evidence-backend-314.jsonl",
+   "sha256": "2b58cd0e9182752a3401691184981f1b5ccb253063582cd8742da494108886e9",
+   "bytes": 3068199
+  }
+ ]
+}

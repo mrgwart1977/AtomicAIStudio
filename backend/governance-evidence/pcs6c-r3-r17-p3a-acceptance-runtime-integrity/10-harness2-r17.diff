@@ -1,0 +1,185 @@
+--- /c/Projects/atomic-ai-studio/.od155-harness/harness2.py	2026-12-16 08:52:31.218360500 -0500
++++ harness2.py	2026-12-16 08:59:30.891705400 -0500
+@@ -41,15 +41,19 @@
+ class CaseLedger:
+     """Single authority for case state. Every roster identity exists from t=0;
+     every result record carries the complete key set — no missing-artifact
+-    dereference is possible."""
++    dereference is possible. Transition history is append-only (RR17-25)."""
+     def __init__(self):
+         self.state = {c: "QUEUED" for c in FULL_ROSTER}
+         self.reason = {c: None for c in FULL_ROSTER}
+         self.records = {c: None for c in FULL_ROSTER}
+         self.secondary = {c: [] for c in FULL_ROSTER}   # retained diagnostics, never replace primary
++        self.history = []            # append-only transition record (monotonic t)
+         self.abort = False
+         self.abort_origin = None
+         self.launches = []          # nested-launch accounting
++        self.budgets = {}           # reserved launch budgets per case
++        self.lock = threading.Lock()
++        self.t0 = time.monotonic()
+     def transition(self, cid, to, reason=None):
+         frm = self.state[cid]
+         if to not in LEGAL_TRANSITIONS.get(frm, set()):
+@@ -57,6 +61,8 @@
+         self.state[cid] = to
+         if reason is not None:
+             self.reason[cid] = reason
++        self.history.append({"case": cid, "from": frm, "to": to,
++                             "reason": reason, "t_mono": round(time.monotonic() - self.t0, 6)})
+     def mkres(self, cid):
+         return {"case": cid, "state": "RUNNING", "verdict": None, "result": None,
+                 "unexpected": None, "detail": None, "events": [],
+@@ -94,7 +100,7 @@
+                 "executed": sum(1 for c in FULL_ROSTER
+                                 if self.state[c] in ("PASS", "FAIL", "EVIDENCE-ERROR")),
+                 "abort": self.abort, "abort_origin": self.abort_origin,
+-                "launches": self.launches,
++                "launches": self.launches, "transition_history": self.history,
+                 "legal_states": sorted(LEGAL_STATES), "results": rows}
+ 
+ L = CaseLedger()
+@@ -233,25 +239,42 @@
+           f" T3-T2={(res.get('latency') or {}).get('T3_minus_T2')}", flush=True)
+     return res
+ 
+-def launch_supervisor(cid, cmdline, outd):
+-    """The only supervisor-creation path. Refuses unless the case is RUNNING
+-    under this harness and the ABORT latch is clear."""
+-    if L.state.get(cid) != "RUNNING" or L.abort:
+-        raise RuntimeError(f"gateway refusal: supervisor launch for {cid} denied "
+-                           f"(state={L.state.get(cid)} abort={L.abort})")
+-    sup = OwnedSupervisor(cmdline, outd, cid)
+-    L.launches.append({"case": cid, "kind": "supervisor", "pid": sup.pid, "t": time.time()})
++def launch_supervisor(cid, cmdline, outd, deadline_mono=None, budget=None):
++    """The only supervisor-creation path. Admission and creation are atomic
++    under L.lock: roster membership, RUNNING state, ABORT latch, deadline and
++    budget reservation are decided in one locked section (RR17-24)."""
++    with L.lock:
++        if L.state.get(cid) != "RUNNING" or L.abort:
++            raise RuntimeError(f"gateway refusal: supervisor launch for {cid} denied "
++                               f"(state={L.state.get(cid)} abort={L.abort})")
++        if deadline_mono is not None and time.monotonic() > deadline_mono:
++            raise RuntimeError(f"gateway refusal: deadline exhausted for {cid}")
++        if budget is not None:
++            if L.budgets.get(budget, 0) <= 0:
++                raise RuntimeError(f"gateway refusal: launch budget {budget} exhausted")
++            L.budgets[budget] -= 1
++        sup = OwnedSupervisor(cmdline, outd, cid)
++        L.launches.append({"case": cid, "kind": "supervisor", "pid": sup.pid,
++                           "t": time.time(), "t_mono": round(time.monotonic() - L.t0, 6)})
+     return sup
+ 
+-def launch_external(cid, tag, args, **kw):
++def launch_external(cid, tag, args, deadline_mono=None, budget=None, **kw):
+     """The only non-supervisor process-creation path (unrelated-proc control,
+-    nested sequencer cases, diagnostics). Same latch enforcement; containment
++    nested sequencer cases, diagnostics). Same atomic admission; containment
+     contract recorded per launch."""
+-    if L.state.get(cid) != "RUNNING" or L.abort:
+-        raise RuntimeError(f"gateway refusal: external launch {tag} for {cid} denied")
+-    p = subprocess.Popen(args, **kw)
+-    L.launches.append({"case": cid, "kind": "external", "tag": tag,
+-                       "pid": p.pid, "containment": "uncontained-by-design", "t": time.time()})
++    with L.lock:
++        if L.state.get(cid) != "RUNNING" or L.abort:
++            raise RuntimeError(f"gateway refusal: external launch {tag} for {cid} denied")
++        if deadline_mono is not None and time.monotonic() > deadline_mono:
++            raise RuntimeError(f"gateway refusal: deadline exhausted for {cid}")
++        if budget is not None:
++            if L.budgets.get(budget, 0) <= 0:
++                raise RuntimeError(f"gateway refusal: launch budget {budget} exhausted")
++            L.budgets[budget] -= 1
++        p = subprocess.Popen(args, **kw)
++        L.launches.append({"case": cid, "kind": "external", "tag": tag,
++                           "pid": p.pid, "containment": "uncontained-by-design",
++                           "t": time.time(), "t_mono": round(time.monotonic() - L.t0, 6)})
+     return p
+ 
+ def external_run(cid, tag, args, **kw):
+@@ -289,12 +312,14 @@
+         res["error"] = f"barrier timeout waiting for {inject['after']}"
+         res["t_completed"] = time.time()
+         return res
+-    t_fire = anchor["t_abs"] + inject.get("delay", 0.0)
++    delay = inject.get("delay", 0.0)
++    t_fire = anchor["t_abs"] + delay
+     dt = t_fire - time.time()
+     if dt > 0:
+         time.sleep(dt)
+     act = inject["action"]
+     tt = time.time()
++    tt_mono = time.monotonic()
+     if act == "delete": os.remove(inject["target"])
+     elif act == "modify": open(inject["target"], "a").write("\nmutated\n")
+     elif act == "rename": os.rename(inject["target"], inject["target"] + ".renamed")
+@@ -315,8 +340,13 @@
+         kernel32.TerminateJobObject(wintypes.HANDLE(sup.job), 97)
+     tt2 = time.time()
+     window_end = anchor["t_abs"] + inject.get("window", float("inf"))
++    # Dual-clock evidence: wall-clock fields for cross-process comparability,
++    # supervisor-monotonic fields (`t`) enable a wall-independent latency check.
+     res.update({"fired": True, "t_requested": tt, "t_completed": tt2,
+-                "anchor_t": anchor["t_abs"], "within_window": tt2 <= window_end})
++                "t_requested_mono": tt_mono, "delay_scheduled": delay,
++                "anchor_t": anchor["t_abs"], "anchor_t_mono": anchor.get("t"),
++                "anchor_kind": anchor.get("kind"),
++                "within_window": tt2 <= window_end})
+     return res
+ 
+ def run_case(cid, cfg_extra, inject=None, expect=None, fix_n=12, wl_bound_s=60, pre=None):
+@@ -351,7 +381,8 @@
+         json.dump(cfg, open(cfgp, "w"), indent=1)
+         deadline = observe + wl_bound_s + 60.0   # full supervisor lifecycle covered
+         t0 = time.time()
+-        sup = launch_supervisor(cid, f'"{PY}" "{SUP_PY}" --config "{cfgp}"', outd)
++        sup = launch_supervisor(cid, f'"{PY}" "{SUP_PY}" --config "{cfgp}"', outd,
++                                deadline_mono=time.monotonic() + deadline)
+         evpath = os.path.join(outd, "events.jsonl")
+         if inject:
+             res["T0_mutation"] = run_inject(cid, inject, evpath, sup)
+@@ -375,15 +406,30 @@
+         v = next((x for x in res["events"] if x.get("kind") == "violation"), None)
+         latch = next((x for x in res["events"] if x.get("kind") == "stop-latch"), None)
+         term = next((x for x in res["events"] if x.get("kind") == "terminated"), None)
++        # Monotonic latency (supervisor-internal `t` fields) is authoritative for
++        # T2-T1 and T3-T2. T1-T0 is cross-process: wall-clock delta plus a
++        # monotonic corroboration derived from anchor_event.t and the scheduled
++        # delay; disagreement > 150ms fails clock_agreement.
++        t0m = res["T0_mutation"] or {}
++        mono_t1_t0 = None
++        if v is not None and t0m.get("anchor_t_mono") is not None and T0 is not None:
++            sched_jitter = t0m.get("t_requested", T0) - (t0m["anchor_t"] + t0m.get("delay_scheduled", 0.0))
++            mono_t1_t0 = round((v["t"] - t0m["anchor_t_mono"]) - t0m.get("delay_scheduled", 0.0) - sched_jitter, 4)
++        wall_t1_t0 = round(v["t_abs"] - T0, 4) if (v and T0) else None
++        clock_ok = (mono_t1_t0 is None or wall_t1_t0 is None
++                    or abs(mono_t1_t0 - wall_t1_t0) <= 0.15)
+         res["latency"] = {
+             "T0": T0, "T1_event_receipt": v["t_abs"] if v else None,
+             "T2_latch": latch["t_abs"] if latch else None,
+             "T3_tree_dead": term["t_abs"] if term else None,
+-            "T1_minus_T0": round(v["t_abs"] - T0, 4) if (v and T0) else None,
+-            "T2_minus_T1": round(latch["t_abs"] - v["t_abs"], 4) if (latch and v) else None,
+-            "T3_minus_T2": round(term["t_abs"] - latch["t_abs"], 4) if (term and latch) else None,
++            "T1_minus_T0": wall_t1_t0,
++            "T1_minus_T0_mono": mono_t1_t0,
++            "clock_agreement": clock_ok,
++            "T2_minus_T1": round(latch["t"] - v["t"], 4) if (latch and v) else None,
++            "T3_minus_T2": round(term["t"] - latch["t"], 4) if (term and latch) else None,
+             "T3_minus_T0": round(term["t_abs"] - T0, 4) if (term and T0) else None,
+-            "T0_note": "T0 = verified barrier-bound mutation completion (wall clock)"}
++            "T0_note": "T0 = verified barrier-bound mutation completion (wall); "
++                       "T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"}
+     except Exception as e:
+         res["verdict"] = "EVIDENCE-ERROR"
+         res["detail"] = f"case execution exception: {e}"
+@@ -562,7 +608,8 @@
+                  inject={"after": "observe-start", "delay": 0.6, "window": 1.5,
+                          "barrier_deadline": 20, "action": "modify", "target": fx("VS-18", 10)},
+                  expect=lambda r: r["verdict"] == "STOP-INTEGRITY" and IN_WINDOW(r)
+-                     and (r["latency"]["T1_minus_T0"] or 9) <= 0.5)
++                     and (r["latency"]["T1_minus_T0"] or 9) <= 0.5
++                     and r["latency"]["clock_agreement"])
+     if "VS-19" in todo:
+         denied = custom_case("VS-19")
+         if denied is None:

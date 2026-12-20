@@ -1,0 +1,9 @@
+R44 STAGE REPORT — FOCUSED LATENCY-PREDICATE QUALIFICATION
+Stage C: AST-bound deterministic qualification 26/26 pass.
+Stage D: one VS-02,VS-18 slice occurrence under r4 — 2 PASS
+(incl. natural T3-T2=0.0) + 35 slice-excluded, abort=False, 7/7
+creations, zero survivors, exit 0, 10.078s.
+Outcome: FOCUSED LATENCY-PREDICATE QUALIFICATION COMPLETE.
+F-2-843 proposed CLOSED-QUALIFIED; VS-12 fresh regression + full-P3B
+remain separately outstanding. Next: DEC-PCS6CR3R45 fresh complete P3B
+(separately gated).

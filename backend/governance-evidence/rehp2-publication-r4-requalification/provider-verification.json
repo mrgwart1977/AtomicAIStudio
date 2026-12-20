@@ -1,0 +1,35 @@
+{
+ "aggregate": "ci-accept/v2 disposition PASS; changes prerequisite success; 4 independent groups true",
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "dep_enforcement": {
+  "backend-312": {
+   "d4": "middleware_reached provider_call_count=1 job=backend-312",
+   "drift": "pass",
+   "env_record": "ci-windows-py3.12 source=ci commit=d9af2da6 tree=22bcab7f run=49070977239 attempt=1",
+   "wheelhouse": "39 acquired, 0 problems; verify pass 0 unexpected 0 missing"
+  },
+  "backend-314": {
+   "d4": "middleware_reached provider_call_count=1 job=backend-314",
+   "drift": "pass",
+   "env_record": "ci-windows-py3.14",
+   "wheelhouse": "39 acquired, 0 problems; verify pass 0 unexpected 0 missing"
+  },
+  "package": {
+   "comparison": "actual reference verdict pass, 0 declared-but-absent",
+   "drift": "pass",
+   "env_record": "ci-windows-package-py3.12",
+   "producer_gate": "producer_result=success -> passed",
+   "wheelhouse": "38 acquired verify pass 0 unexpected 0 missing"
+  }
+ },
+ "filenames": "job-specific rendered names verified (wheelhouse-verify-backend-312.json etc.) \u2014 D-PUB-4 fixed on provider",
+ "kind": "provider-verification/v1",
+ "part_residue": 0,
+ "regression": {
+  "backend-312": "5128 passed / 10 skipped / 0 failed in 4019.25s",
+  "backend-314": "5128 passed / 10 skipped / 0 failed in 3658.61s",
+  "collection": 5138,
+  "order_digest": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9",
+  "set_digest": "2b0e8b0d06f442fc34257ecd90e9ffeb1d8901703d39d5248b11f2775ef3737e"
+ }
+}

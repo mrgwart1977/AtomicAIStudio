@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1bh3-i-r3-r1-f-r1-record",
+ "schema": "rehp1bh3ir3r1-fr1/v1",
+ "created_utc_observed": "2026-12-07T03:40:00Z",
+ "frozen_invocation": {
+  "cwd": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h3i-r3/backend",
+  "executable": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python",
+  "argv": ["-m","pytest","tests","-q","-rs","-p","governance.reporter","--governance-evidence","governance-evidence/rehp1bh3-i-r3-local-evidence-r1.jsonl"],
+  "pre_execution_gate": "HEAD 36b4c6eba31cb037c12ae54f1275153d5c37fc83; tree af69b051f21119b0b8aaaf47619e59b754197df1; 0 tracked modifications; vendor/ffmpeg/bin/{ffmpeg.exe,ffprobe.exe} present (12-file byte-verified distribution); destination absent (create-only); reporter plugin exercised in prior F; direct process-exit capture; start observed ~03:07:09Z UTC"
+ },
+ "actual_result": {
+  "process_exit": 0,
+  "collection": 4846,
+  "passed": 4829,
+  "skipped": 17,
+  "failed": 0,
+  "duration_seconds": 1922.60,
+  "duration_display": "0:32:02",
+  "skip_identities": "identical 17 to original-F set (recorded in gate0-verification.skip_identities_17)",
+  "previously_failing": "tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl = PASSED (setup/call/teardown all 'passed' in canonical records)",
+  "protected_2190": "all passed or approved-skipped within the suite result (zero failures anywhere); all 87 focused + 29 additions + 116 combined passed within the same run"
+ },
+ "canonical_evidence": {
+  "path": "AtomicAIStudio-h3i-r3/backend/governance-evidence/rehp1bh3-i-r3-local-evidence-r1.jsonl",
+  "bytes": 2986371,
+  "sha256": "8d05ff1b55acb5b200756522774d29fee00a054dfba938f9810af09d6c755fdd",
+  "records": 14537,
+  "structure": "header x1 + collection x1 (status complete, count 4846) + case x14534 (outcomes: 14517 passed, 17 skipped - phase-level records) + session x1 (complete)",
+  "retained_bytes": true,
+  "create_only": true
+ },
+ "console_output": "complete console captured via invocation channel (progress + warnings + 17 -rs skip reasons + summary line); exit code echoed directly 'FR1_EXIT:0' - no pipeline masking",
+ "association": "candidate 36b4c6eba31cb037c12ae54f1275153d5c37fc83 on impl/u5d0b-rehp-1b-h3-i-r3; env local-windows shared venv; vendor/ffmpeg 12-file verified distribution",
+ "classification": "CANONICAL SUCCESSFUL VERIFICATION - single authorized invocation, no retry, no supplemental run",
+ "original_f_preserved": "rehp1bh3-i-r3-local-evidence.jsonl 2986371B sha256 987708dffb23f9cb757884a033006af8285489fc4ccef3597672366944062a32 retained; failure never reclassified"
+}

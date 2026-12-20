@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b1-outcome",
+ "schema": "rehp2-1b1-outcome/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "selected_outcome": "A - controlled acquisition complete",
+ "basis": "51/51 approved artifacts acquired, sha256-verified vs index-declared digests, applicable, durably retained; zero unexplained differences; lock inputs prepared",
+ "incident": "one mandatory stop mid-session: setuptools wheel rejected by inspection heuristic counting nested vendored dist-info dirs; wheel bytes had already passed digest verification; corrected top-level-only check applied on resume - documented, not concealed",
+ "limitations": [
+  "verified = observed sha256 == index-declared sha256; not publisher attestation",
+  "integrity states in lock inputs remain 'declared' - 'verified' promotion is separate authority",
+  "lock inputs are evidence-stage; no tracked lockfile created or activated",
+  "no installation/build/execution; build-isolation deps remain floating",
+  "acquired wheels are dev-quality inputs; real CI enforcement is OD86+"
+ ],
+ "minimum_next_authorization": "OD86: three real lockfiles + declared-ambient contract + bounded foundation correction (S34 precedence, source.index/ambient channels, emit CLI) + installer emission + workflow changes + packaging comparison + supplementary tests + full verification cycle"
+}

@@ -1,0 +1,7 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "basis": "integrated_verify.py: canonical_set_sha256/collection_order_sha256 are DERIVED from supplied collection nodeids at verify time and compared only to asserted values inside the same records; no retained evidence record carries asserted collection digest fields; CI \"verify evidence\" steps enforce asserted identity, complete collection, pass-or-approved-skip - never a stored collection digest; enforced digest anchors are MEMBERSHIP_DIGEST_MISMATCH (protected_manifest 5aeb48be) and POLICY_DIGEST_MISMATCH (disposition_policy d3b7d962) - both unrelated and unchanged",
+ "determination": "NONE - evidence-supported",
+ "kind": "enforcement-impact-assessment/v1",
+ "unaffected": "Tier-1 manifest, policy, skip registry, evidence verifier, collection membership, test execution, dependency enforcement, aggregate ci-accept evaluation"
+}

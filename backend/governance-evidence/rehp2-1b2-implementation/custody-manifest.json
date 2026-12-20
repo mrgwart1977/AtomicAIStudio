@@ -1,0 +1,184 @@
+{
+ "artifact": "rehp2-1b2-implementation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "root": "backend/governance-evidence/rehp2-1b2-implementation",
+ "note": "OD87 bounded implementation + canonical verification; OD85 noncompliance preserved; OD86 supplementary execution reconciled within authority",
+ "entries": [
+  {
+   "path": "verification-plan.json",
+   "sha256": "b34d30faf6e448751dfd26e23e3f1b8bcdff3ca08e14c419f2531452d97dec67",
+   "bytes": 2942
+  },
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "d0c801123713fa3a531e988d0cd961307e98ab409eb2e0bcbfadb8998c5af8cd",
+   "bytes": 1582
+  },
+  {
+   "path": "supplementary-authority.json",
+   "sha256": "ea79e83ec4a82caafaa8f19229bc585d4a2d16ce48e36a64ff897d53bb871514",
+   "bytes": 1729
+  },
+  {
+   "path": "owner-ratifications.json",
+   "sha256": "18f3ef63e29b8ca835e2f7c4cc3396ea131b76e9492fbdd43153fe7eecaa351b",
+   "bytes": 867
+  },
+  {
+   "path": "implementation-boundary.json",
+   "sha256": "a4cc2ef7996a259997db923adaa26214d65d42b26db20b49df2e0f3bce07ea7c",
+   "bytes": 1106
+  },
+  {
+   "path": "development-chronology.json",
+   "sha256": "3127b8329be28a4f9bb5ce6c5c2b2cebc8b1aa0a33758029a21994c3f5f67e16",
+   "bytes": 1730
+  },
+  {
+   "path": "lock-identities.json",
+   "sha256": "4a941c8c753a92c52f15f4b38961744cb49cf8d729dab15bbebe2410648dee77",
+   "bytes": 1619
+  },
+  {
+   "path": "run-312-resolver.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1",
+   "bytes": 170
+  },
+  {
+   "path": "run-312-requirements.txt",
+   "sha256": "18e15afadc1952c7b4bc9a7cbf984c2b6ea11879c2cad72c3d82c360c80b5c0a",
+   "bytes": 3758
+  },
+  {
+   "path": "run-312-wheelhouse-stage.json",
+   "sha256": "581838db6690b2c564d7a72ee0f1ea639ab02500a8640e0e8647efda4844fb3d",
+   "bytes": 5682
+  },
+  {
+   "path": "run-312-wheelhouse-verify.json",
+   "sha256": "386cf96d0628316510ef93d332eb3288a835911a7543b1c0a64d1a12c9304ee0",
+   "bytes": 5670
+  },
+  {
+   "path": "run-312-env-identity-v5.json",
+   "sha256": "7ec429ecbdd1ebdda7ca0d587b0e147a0d542112496efe18fb74ec783d88877f",
+   "bytes": 4846
+  },
+  {
+   "path": "run-312-drift-v5.json",
+   "sha256": "443e0afe7260b2e12940a74cb92a9a2c72686b0ae56e7b5145fc7b60daa57252",
+   "bytes": 247
+  },
+  {
+   "path": "run-312-d4-smoke-v6.json",
+   "sha256": "9561dbe8ce97ff438434986e5882d1e84f5fa1727c47a9a362a102dfc415c859",
+   "bytes": 122
+  },
+  {
+   "path": "run-312-d4-verdict-v6.json",
+   "sha256": "c25b8e2c2d7849f7bfdefd2885754e13d06d9800054b139660f19557a4d2da7a",
+   "bytes": 203
+  },
+  {
+   "path": "run-314-resolver.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1",
+   "bytes": 170
+  },
+  {
+   "path": "run-314-requirements.txt",
+   "sha256": "7a7c981398309a4bf6ba38ad161cccdb971273431846e7addd8512bccbc68d3f",
+   "bytes": 3758
+  },
+  {
+   "path": "run-314-wheelhouse-stage.json",
+   "sha256": "b8245d9e36bf97fca3d7d83be4eda5535298cd5d1b8b05ccd84fd900ba6a40b8",
+   "bytes": 5682
+  },
+  {
+   "path": "run-314-wheelhouse-verify.json",
+   "sha256": "1c246ca8237d6342ba603704688a7a9e15b69ba0dfe0570564a6d38db41e1980",
+   "bytes": 5670
+  },
+  {
+   "path": "run-314-env-identity-v5.json",
+   "sha256": "7fe5b0d37dc465c46847e227dd229d263d3b4ac3f3a283c663af583a936f5ec2",
+   "bytes": 4845
+  },
+  {
+   "path": "run-314-drift-v5.json",
+   "sha256": "b3878dd3291db877510e7af972d2f84a675089da9c35f5bc8d73e5c107d01f54",
+   "bytes": 247
+  },
+  {
+   "path": "run-314-d4-smoke-v6.json",
+   "sha256": "096f6ee8d0e9a4048257fb5fc3899f56adca069dda612eebac5e9f73f56b3ac6",
+   "bytes": 122
+  },
+  {
+   "path": "run-314-d4-verdict-v6.json",
+   "sha256": "c25b8e2c2d7849f7bfdefd2885754e13d06d9800054b139660f19557a4d2da7a",
+   "bytes": 203
+  },
+  {
+   "path": "run-pkg-resolver.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1",
+   "bytes": 170
+  },
+  {
+   "path": "run-pkg-requirements.txt",
+   "sha256": "a69f222864954f0823e3e204cbe087b5089c317624ea6c6b7e95ceaeb6924283",
+   "bytes": 3694
+  },
+  {
+   "path": "run-pkg-wheelhouse-stage.json",
+   "sha256": "e7cda144ca282746a46e5d448b6847f3608754645890a35d5f62260b5021352f",
+   "bytes": 5578
+  },
+  {
+   "path": "run-pkg-wheelhouse-verify.json",
+   "sha256": "b0a36dfa7ced5928878e144be0848d9f8bb2c27b98a9d3c20c057dcb50ca99e1",
+   "bytes": 5566
+  },
+  {
+   "path": "run-pkg-env-identity-v5.json",
+   "sha256": "c97ccebe7dcb9891d18f1f8edff231fdf78fc90161d74f38bba15789e3bbebde",
+   "bytes": 4833
+  },
+  {
+   "path": "run-pkg-drift-v5.json",
+   "sha256": "b57003dd7800a8392f4e0eabb01411e0ee4c92cfd85c7f5ff62e84248e60ca5a",
+   "bytes": 255
+  },
+  {
+   "path": "run-pkg-packaging-v5.json",
+   "sha256": "843657731db9845eaeb63931f071c9f7c5d4f15f915e6e389717c34c95cab5ff",
+   "bytes": 249
+  },
+  {
+   "path": "installation-evidence.json",
+   "sha256": "f8ad8cd5fd773fdf874ee21a650214b09dc01b08f334deba85ee554c52d27840",
+   "bytes": 1605
+  },
+  {
+   "path": "canonical-verification.json",
+   "sha256": "1a653b929e4a89bb47676b381c04eceecd24eb6c4bebd02f5d346c3a899928b0",
+   "bytes": 1812
+  },
+  {
+   "path": "findings-and-scenarios.json",
+   "sha256": "74dc76e7cd225cdb3380f796a8fb13affa87c1fa7c7251600a9698137410ee39",
+   "bytes": 3318
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "534ed6871d9372b18d292e93c6eb4ec79c815353df2f334419b8744fce912db9",
+   "bytes": 1118
+  },
+  {
+   "path": "outcome.json",
+   "sha256": "4d39b7729d81b76636c0694552f4dbab4bc7da611af8086dfe532944af916105",
+   "bytes": 1576
+  }
+ ]
+}

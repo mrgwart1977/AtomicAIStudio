@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-r553-merged-main-freeze",
+ "schema": "rehp1civ-a-r553-mmf/v1",
+ "created_utc_observed": "2026-12-09T01:25:23Z",
+ "ACTIVATED": true,
+ "pre_integration": {"main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "candidate": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0", "pr": 237},
+ "authorized_merge": "gh pr merge 237 --merge --match-head-commit 7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0 — actual merge commit ONLY; no squash/rebase/ff/admin-bypass/queue/branch-delete",
+ "expected_merge": {"parents": ["15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0"], "tree": "30ef95d450100372b6901bcd9339859fb0848df9", "merge_sha": "UNKNOWN until execution — bind post-hoc; any parent/tree deviation -> STOP"},
+ "workflow": {
+  "path": ".github/workflows/ci.yml", "blob": "cd5d2349087ba2e7de6702da71826a752f6d152a", "unchanged_in_candidate": true,
+  "trigger": "push on main — merge produces exactly ONE push-event run on the merge commit M",
+  "push_semantics": "CRITICAL — push-event job conditions are (event != pull_request || changes-output != false): ALL SIX LEGS EXECUTE on push regardless of path outputs; unlike the PR run, frontend/tauri-check/package are NOT path-skipped on main",
+  "tested_source": "github.sha = actual merge commit M (direct exact-head execution, NOT merge-ref); checkout = M; tested tree = M.tree (expected 30ef95d4); tested-identity verifier push-variant binds --expect-checkout M"
+ },
+ "six_leg_expectations": {
+  "changes": {"runner": "ubuntu-latest", "expect": "conclusion success; classifier step passes"},
+  "backend (3.12)": {"runner": "windows-latest", "env_key": "ci-windows-py3.12", "expect": "conclusion success; collection 4,932; passed 4,922; failed 0; skipped 10 (frozen set); exit 0; zero protected skips; all enforce steps pass"},
+  "backend (3.14)": {"runner": "windows-latest", "env_key": "ci-windows-py3.14", "expect": "conclusion success; collection 4,932; passed 4,922; failed 0; skipped 10 (same frozen set); exit 0; zero protected skips"},
+  "frontend": {"runner": "ubuntu-latest", "expect": "conclusion success — EXECUTES on push (npm ci + build)"},
+  "tauri-check": {"runner": "windows-latest", "expect": "conclusion success — EXECUTES on push (npm build + cargo build)"},
+  "package": {"runner": "windows-latest", "expect": "conclusion success — EXECUTES on push (pyinstaller + ffmpeg verify + smoke + NSIS build + artifact)"}
+ },
+ "frozen_skips_10": ["tests/test_c15_cli_detect.py::test_symlink_rejected", "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "tests/test_m3.py::test_release_resolution_real_github", "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness", "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop", "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails", "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"],
+ "mandatory_identities": ["tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration", "tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence", "tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output", "tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output", "tests/test_c5b_export.py::test_export_cancel_terminates_and_preserves_sources — all PASS on both backend legs"],
+ "run_attempt_policy": "attempt 1 only — no rerun/dispatch authorized",
+ "mandatory_stop": "any unexpected merge result, wrong parents/tree, missing run, unauthorized workflow, any leg failure/cancel/timeout, unexpected collection/skip/exit, provenance mismatch, protected discrepancy",
+ "evidence_destination": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r553/",
+ "non_promotion": "F243 stays blocked; no supersession/closure; baseline not promoted"
+}

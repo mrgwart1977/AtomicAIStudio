@@ -1,0 +1,12 @@
+STATIC TRUTH TABLES — VS-15 post-correction (r5)
+producer verd=verdict.json record; expect: r["verdict"]!="PASS" and
+len(r.get("diffs") or [])>0 ; res["diffs"]=verd.get("diffs")
+STOP-INTEGRITY + diffs=[p]  -> T,T -> PASS  intended accept
+STOP-INTEGRITY + diffs=[]   -> T,F -> FAIL  empty rejects
+STOP-INTEGRITY + diffs=None -> T,F -> FAIL  missing rejects
+PASS + diffs=[p]            -> F   -> FAIL  verdict clause gates
+PASS + absent               -> F   -> FAIL
+verdict key missing         -> KeyError->EVIDENCE-ERROR -> FAIL (same)
+file unreadable             -> EVIDENCE-ERROR -> FAIL (same)
+diffs non-list truthy       -> len>0 accept (outside producer contract;
+                             authoritative list — same trust boundary)

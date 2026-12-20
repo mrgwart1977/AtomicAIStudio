@@ -1,0 +1,73 @@
+import ast, json, os, sys
+
+SRC = r"C:\Projects\atomic-ai-studio\.od186-prep\harness2_owned_observation_r5.py"
+OUT = r"C:\Projects\atomic-ai-studio\.od187-prep\result-probe-results.json"
+src = open(SRC, "r", encoding="utf-8").read()
+tree = ast.parse(src)
+
+tryseg = exceptseg = expectseg = None
+for node in ast.walk(tree):
+    if isinstance(node, ast.Try) and any(
+        isinstance(s, ast.Assign) and isinstance(s.value, ast.Call)
+        and isinstance(s.value.func, ast.Attribute) and s.value.func.attr == "load"
+        for s in node.body):
+        tryseg = [ast.get_source_segment(src, s) for s in node.body]
+        exceptseg = [ast.get_source_segment(src, s) for s in node.handlers[0].body]
+    if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant) \
+            and node.args[0].value == "VS-15":
+        for kw in node.keywords:
+            if kw.arg == "expect":
+                expectseg = ast.get_source_segment(src, kw.value)
+
+assert tryseg and 'verd = json.load(open(os.path.join(outd, "verdict.json")))' in tryseg[0]
+assert 'res["diffs"] = verd.get("diffs")' in tryseg[2]
+assert expectseg == 'lambda r: r["verdict"] != "PASS" and len(r.get("diffs") or []) > 0'
+expect = eval("(" + expectseg + ")")
+
+def run_vector(name, record, unreadable=False):
+    outd = os.path.join(WORK, name.replace(" ", "_"))
+    os.makedirs(outd, exist_ok=True)
+    if unreadable:
+        target = os.path.join(outd, "verdict.json")   # never written
+    else:
+        with open(os.path.join(outd, "verdict.json"), "w", encoding="utf-8") as f:
+            json.dump(record, f)
+    res = {}
+    rec = {"vector": name, "input": repr(record)[:120]}
+    try:
+        loc = {"res": {}, "os": os, "json": json, "outd": outd}
+        for st in tryseg:
+            exec(st, globals(), loc)
+        res = loc["res"]
+        rec["propagated"] = {"verdict": res.get("verdict"), "diffs": res.get("diffs")}
+        rec["actual"] = bool(expect(res))
+        rec["exception"] = None
+    except Exception as e:
+        loc = {"res": {}, "e": e, "rc": "PROBE-SIM"}
+        for st in exceptseg:
+            exec(st, globals(), loc)
+        res = loc["res"]
+        rec["propagated"] = {"verdict": res.get("verdict")}
+        rec["actual"] = bool(expect(res))
+        rec["exception"] = type(e).__name__ + ": " + str(e)
+    return rec
+
+WORK = os.path.dirname(OUT)
+vectors = [
+    ("nonPASS+nonempty", {"verdict": "STOP-INTEGRITY", "diffs": ["fixture-08.txt"]}),
+    ("nonPASS+empty", {"verdict": "STOP-INTEGRITY", "diffs": []}),
+    ("nonPASS+missing", {"verdict": "STOP-INTEGRITY"}),
+    ("nonPASS+None", {"verdict": "STOP-INTEGRITY", "diffs": None}),
+    ("PASS+nonempty", {"verdict": "PASS", "diffs": ["x"]}),
+    ("PASS+empty", {"verdict": "PASS", "diffs": []}),
+    ("PASS+missing", {"verdict": "PASS"}),
+    ("PASS+None", {"verdict": "PASS", "diffs": None}),
+    ("missing-verdict", {"diffs": ["x"]}),
+    ("malformed-record", [1, 2]),
+    ("diffs-str-OOD", {"verdict": "STOP-INTEGRITY", "diffs": "x"}),
+]
+results = [run_vector(n, r) for n, r in vectors]
+results.append(run_vector("unreadable", {}, unreadable=True))
+json.dump({"probe_pid": os.getpid(), "extracted": {"try": tryseg, "except": exceptseg,
+           "expect": expectseg}, "results": results}, open(OUT, "w"), indent=1)
+print("probe", os.getpid(), "vectors", len(results))

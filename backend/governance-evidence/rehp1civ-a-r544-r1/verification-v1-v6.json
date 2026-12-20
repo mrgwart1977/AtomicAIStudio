@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1civ-a-r544r1-verify",
+ "schema": "rehp1civ-a-r544r1-verify/v1",
+ "created_utc_observed": "2026-12-09T03:20:00Z",
+ "V1-R1": {
+  "result": "PASS",
+  "detail": "3-file allowlist; no supervisor/migration/API/dep change; ruff parity (jobs 7 = baseline); corrected fingerprint 24946de0 bound"
+ },
+ "V2-R1": {
+  "command": "pytest tests/test_c5b_export_cancel.py -k 'fr01 or fr02' -x -q",
+  "result": "2 passed, 12 deselected, exit 0, 1.85s",
+  "cl_d_evidence": "FR-02 scenario C (open-handle work-dir residue on JobCancelled path -> 'failed' + 'material cleanup failure' durable diagnostic) exercised and passed \u2014 the previously unreached cleanup scenario verified"
+ },
+ "V3-R1": {
+  "command": "pytest tests/test_c5b_export_cancel.py -k 'not fr01 and not fr02' -x -q",
+  "result": "12 passed, 2 deselected, exit 0, 4.37s"
+ },
+ "V4-R1": {
+  "command": "pytest tests/test_c5b_export.py -x -q",
+  "result": "25 passed, exit 0, 21.28s"
+ },
+ "V5-R1": {
+  "command": "pytest tests/test_jobs.py tests/test_a4_motion_clips.py tests/test_c3_staged_export.py -x -q",
+  "result": "71 passed, exit 0, 97.24s"
+ },
+ "V6-R1": {
+  "command": "pytest --collect-only -q",
+  "result": "4,931 collected = 4,929 + exactly 2 (test_fr01, test_fr02); 0 removals/renames/dups; 2,190 protected + 12 N_A + 12 correction regressions retained"
+ },
+ "execution_counts": "each batch executed exactly once \u2014 no rerun, no supplemental execution"
+}

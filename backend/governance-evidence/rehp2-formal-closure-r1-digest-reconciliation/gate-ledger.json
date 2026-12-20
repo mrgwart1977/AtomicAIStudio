@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "dispositions": "30 PASS / 0 FAIL / 0 BLOCKED / 0 PARTIAL - mutually exclusive statuses; all-30-PASS activation precondition MET",
+ "gates": {
+  "DC-R1-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "DC-R1-02": {
+   "basis": "fresh namespace rehp2-formal-closure-r1-digest-reconciliation/ created, no overwrite",
+   "status": "PASS"
+  },
+  "DC-R1-03": {
+   "basis": "cumulative custody 99 packages/814 entries verified (OD98 12 entries manifest c77d35b2, byte-verify PASS; chain OD91..OD98 verified)",
+   "status": "PASS"
+  },
+  "DC-R1-04": {
+   "basis": "OD98 manifest c77d35b2 + receipt + byte-verify; transaction-disposition confirms NO activation occurred",
+   "status": "PASS"
+  },
+  "DC-R1-05": {
+   "basis": "previous authority preserved: 1e300e38/4b872a5b/48997762362-1/baseline 5040",
+   "status": "PASS"
+  },
+  "DC-R1-06": {
+   "basis": "live remote main = a67bafbc, tree 22bcab7f, parents 1e300e38+ccac2f23 verified via gh api; no advancement",
+   "status": "PASS"
+  },
+  "DC-R1-07": {
+   "basis": "OD-E0-01 recipes recovered verbatim from rehp1e0-architecture/serialization-governance.json + integrated_verify.py: LF-joined, UTF-8, NO trailing newline, codepoint-sorted for set, emitted-order for order, duplicate rejection",
+   "status": "PASS"
+  },
+  "DC-R1-08": {
+   "basis": "independent canonical-set recomputation: two independent paths both yield dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527 on all 8 retained populations",
+   "status": "PASS"
+  },
+  "DC-R1-09": {
+   "basis": "independent collection-order recomputation: both paths yield 30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+   "status": "PASS"
+  },
+  "DC-R1-10": {
+   "basis": "cross-occurrence equality: OD93 local 312+314, OD96 worktree 312+314, OD94 PR CI evidence 312+314, OD97 merged-main CI 312+314 - membership AND emitted order identical (verified as sets and sequences, not counts)",
+   "status": "PASS"
+  },
+  "DC-R1-11": {
+   "basis": "5138 minus the 98 identified additions = exactly 5040 nodes reproducing BOTH ratified baseline digests 8147b18e/30641d3f",
+   "status": "PASS"
+  },
+  "DC-R1-12": {
+   "basis": "exact 98 additions recovered by milestone: foundation s01-30, OD87 s71-90, OD89 s91-110, OD91 s111-121+od91-verifier, OD93 s126-135+s136-141; chain diffs +20/-0,+12/-0,+16/-0",
+   "status": "PASS"
+  },
+  "DC-R1-13": {
+   "basis": "OD91 defect origin confirmed: recorded 5122 e237b387/188e4100 reproduce exactly as file-bytes convention; corrected ratified values 70cb9ba2/d5110094; no earlier affected assertion (5070 has no recorded digest; 5040/5090/5110 all verify under ratified recipe)",
+   "status": "PASS"
+  },
+  "DC-R1-14": {
+   "basis": "propagation inventory complete: 5122 in OD91 canonical-digests + OD92 canonical-evidence + OD92 gate-ledger; 5138 in OD93 dual-digests+canonical-verification, OD94 provider-verification, OD95 provider-qualification, OD96 canonical-verification, OD97 provider-verification, OD98 records (as authorized proposed values); manifest sha256 entries are LEGITIMATE file-byte digests",
+   "status": "PASS"
+  },
+  "DC-R1-15": {
+   "basis": "file-byte vs identity digest distinguished: a247e9bc is sha256 of raw collected-*.txt bytes (valid file digest, correctly recorded in manifests); it is NOT a nodeid-order-lf-utf8/v1 digest",
+   "status": "PASS"
+  },
+  "DC-R1-16": {
+   "basis": "historical authorization implications assessed: incorrect values appeared as reporting assertions in records and as literal proposed bindings in OD93..OD98 owner authorizations; no unauthorized execution established - OD94 noncompliance (separate defect) remains the sole execution-authority violation; new finding F-2-235 preserved; this authority prospectively permits reuse, no retroactive waiver",
+   "status": "PASS"
+  },
+  "DC-R1-17": {
+   "basis": "prospective technical evidence eligible: unchanged collections from qualified occurrences; owner authority DEC-REHP2-C-R1-OD99 explicitly permits",
+   "status": "PASS"
+  },
+  "DC-R1-18": {
+   "basis": "mechanical enforcement impact NONE, evidence-supported: integrated_verify derives collection digests from nodeids and compares derived-vs-asserted within supplied records only; no supplied record asserts the defective values; enforced anchors are MEMBERSHIP_DIGEST_MISMATCH + POLICY_DIGEST_MISMATCH on protected_manifest/disposition_policy - unrelated; no collection digest is an enforcement input",
+   "status": "PASS"
+  },
+  "DC-R1-19": {
+   "basis": "OD98 gate-ledger reconciled: original sealed byte-exact shows 29 entries marked PASS + FC-R2-20 FAIL + FC-R2-29 \"FAIL-derived\"; mutually-exclusive correction: 28 PASS / 1 FAIL (FC-R2-20) / 1 BLOCKED (FC-R2-29 dependent transaction readiness, not executed)",
+   "status": "PASS"
+  },
+  "DC-R1-20": {
+   "basis": "merged-main qualification preserved: 49131992264/1 all 7 contexts success + ci-accept/v2 PASS, exact M/tree/run/attempt binding",
+   "status": "PASS"
+  },
+  "DC-R1-21": {
+   "basis": "mandatory identities + skips preserved: 32/45/42/30/30+20+20+12+16, 10 CI + 17 local approved skips exact, 0 protected CI skips",
+   "status": "PASS"
+  },
+  "DC-R1-22": {
+   "basis": "REQ-2-01..07 satisfied with merged-main evidence; REQ-2-08 deferred (OD98 dispositions incorporated)",
+   "status": "PASS"
+  },
+  "DC-R1-23": {
+   "basis": "Tier-1 2190+12 enforced membership preserved; policy d3b7d962 + skip registry unchanged; --require-ratified PASS on merged-main occurrence",
+   "status": "PASS"
+  },
+  "DC-R1-24": {
+   "basis": "Tier-2 reconciled: 476+98=574 nodes / 16+1=17 files exactly (all additions governance-infrastructure; +1 file = test_governance_dep_lock.py); descriptive only",
+   "status": "PASS"
+  },
+  "DC-R1-25": {
+   "basis": "all permanent noncompliances preserved incl. OD98 Outcome C + F-2-235",
+   "status": "PASS"
+  },
+  "DC-R1-26": {
+   "basis": "ruleset 26991619 active, 7 contexts @15368, SHA-pinned, no bypass; A+/AT-01..10 preserved",
+   "status": "PASS"
+  },
+  "DC-R1-27": {
+   "basis": "OD56 continuity reassessed: no new material durability risk; independent encrypted recovery still unestablished (standing limitation)",
+   "status": "PASS"
+  },
+  "DC-R1-28": {
+   "basis": "corrected prospective authority DEC-REHP2-C-R1-OD99 \u00a74 values dd02126e/30c7991a verified by two independent implementations on 8 populations",
+   "status": "PASS"
+  },
+  "DC-R1-29": {
+   "basis": "create-only transaction ready: all prerequisites validated; promotion-and-closure record authored; no tracked changes required",
+   "status": "PASS"
+  },
+  "DC-R1-30": {
+   "basis": "all standing holds, worktrees, branches, prior closures preserved",
+   "status": "PASS"
+  }
+ },
+ "kind": "recovery-gate-ledger/v1"
+}

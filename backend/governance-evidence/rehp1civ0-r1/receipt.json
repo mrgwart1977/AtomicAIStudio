@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ0-r1-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-08T02:22:03Z",
+ "manifest": {
+  "path": "custody-manifest.json",
+  "sha256": "fc9219e41fb296a18075f2441052870465b2b44b7a2cc3d5cf34d4775fe6b688",
+  "bytes": 1697
+ },
+ "entry_count": 10,
+ "self_digest_excluded": true,
+ "dec": "DEC-REHP-1237"
+}

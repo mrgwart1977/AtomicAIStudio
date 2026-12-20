@@ -1,0 +1,33 @@
+{
+ "case": "VS-17",
+ "fixtures": [
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-00.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-01.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-02.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-03.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-04.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-05.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-06.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-07.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-08.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-09.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-10.txt",
+  "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures\\fixture-11.txt"
+ ],
+ "watch_dir": "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\fixtures",
+ "output_dir": "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17\\out",
+ "min_observe_seconds": 1.5,
+ "workload_file": "D:\\pcs6-verify\\src\\p3b-od157\\workloads\\wl_normal.py",
+ "workload_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "workload_cmdline": "\"D:\\pcs6-verify\\runtime\\python312\\python.exe\" \"D:\\pcs6-verify\\src\\p3b-od157\\workloads\\wl_normal.py\" ",
+ "workload_cwd": "D:\\pcs6-verify\\run\\p3b\\prelim-env\\cases\\VS-17",
+ "max_exec": null,
+ "ledger_path": null,
+ "final_drain_ms": 500,
+ "runtime": {
+  "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+  "version": "3.12.16",
+  "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+ },
+ "inject": {}
+}

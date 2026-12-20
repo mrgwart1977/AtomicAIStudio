@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp2-1b2-canonical",
+ "schema": "rehp2-1b2-canonical/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "legs": {
+  "V1": "PASS - successor c27ca005/cabb9895/parent 5a839fb2; file boundary 8 files; YAML valid; ruff clean; a87/h9 scans clean",
+  "V2": "PASS - 5,090 collected, 0 duplicates; set bbedfaba6a03c09be8eda945146caacb7b05400890a89e9b5597a0c23e6f502e; order ec9fd93c6c2c8d346eac6a30b38ee4fdeb8393a951ec50479699193cf19981d8",
+  "V3": "PASS - test_governance_dep_lock.py 50/50 under canonical env",
+  "V4": "PASS - tei 32 + aec_eval 45 + environment 42 + integrated_verify 30 + dep_lock 50 = 199/199",
+  "V5": "PASS - 3 env roles: resolver 26.3 verified; 39+39+38 wheels offline --require-hashes; editable --no-build-isolation; env-identity bound to c27ca005; drift pass all",
+  "V6": "PASS - d4 smoke+eval pass on both backend envs; packaging-equivalence pass; negative controls discriminating",
+  "V7": "PASS - canonical 5,073 passed + 17 established skips, 0 failed, exit 0, 1,916.39s",
+  "V8": "PASS - post-execution immutability verified; custody 87/444 intact; main 1e300e38 unchanged"
+ },
+ "digests": {
+  "collected": 5090,
+  "set": "bbedfaba6a03c09be8eda945146caacb7b05400890a89e9b5597a0c23e6f502e",
+  "order": "ec9fd93c6c2c8d346eac6a30b38ee4fdeb8393a951ec50479699193cf19981d8",
+  "recipes": [
+   "nodeid-set-lf-utf8/v1",
+   "nodeid-order-lf-utf8/v1"
+  ]
+ },
+ "canonical_run": {
+  "env": "env-ci-windows-py3.14",
+  "command": "python -m pytest tests -q -rs -p governance.reporter --governance-evidence evidence-v7.jsonl",
+  "passed": 5073,
+  "skipped": 17,
+  "failed": 0,
+  "exit": 0,
+  "seconds": 1916.39,
+  "evidence_sha256": "7bd1ceb4ea8ae3f8341b93f6ee9176c29613cea62901f7d210d5ca294fd956f4",
+  "evidence_bytes": 3150123
+ }
+}

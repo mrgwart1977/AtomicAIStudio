@@ -1,0 +1,22 @@
+{
+ "canonical_cycle": {
+  "V1": "statics pass: boundary exact (8 files), verify-lock x3, resolver-artifact x3 vs qualified wheel, ruff clean, yaml ok, H7 workflow statics updated+pass",
+  "V2": "collection 5110 nodes both interpreters identical; +20 (S91-S110), 0 removed/renamed",
+  "V3": "focused dep_lock 70 pass (py3.12); dep_lock+verifier 142 pass (py3.14)",
+  "V4": "mandatory32 executed 32/32 pass; family files 291 pass",
+  "V5": "fresh three-role provisioning; controlled bootstrap from qualified wheel; offline installs; editable builds; env-identity emitted; drift pass x3",
+  "V6": "d4-smoke v2 pass x2 (middleware reached, provider call observed); actual packaging comparison pass; wrong-commit and wrong-producer negatives both fail",
+  "V7": "5093 passed / 17 skipped / 0 failed in 1854.53s under locked env-ci-windows-py3.14; evidence enforce no-structural-failures",
+  "V8": "worktree clean; commit/tree/parent intact; fsck clean"
+ },
+ "schema": "r2-canonical/v1",
+ "successor": {
+  "branch": "impl/rehp2-dependency-lock-foundation",
+  "commit": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+  "deletions": 43,
+  "files_changed": 8,
+  "insertions": 882,
+  "parent": "c27ca005ec1b778b030b4bcc144b1b6ac858d358",
+  "tree": "3b389bbb405b19a7dea020137d37da2c2bb91c4f"
+ }
+}

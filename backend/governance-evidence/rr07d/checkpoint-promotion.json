@@ -1,0 +1,77 @@
+{
+  "artifact": "rr07d-checkpoint-promotion",
+  "created_utc": "2026-12-05T00:45:00Z",
+  "stage": "stage_d",
+  "promotion_condition": "complete successful merged-main verification - SATISFIED",
+  "merge_record": {
+    "pr": 221, "state": "MERGED",
+    "merge_commit": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "merged_at": "2026-12-04T23:42:38Z",
+    "ordered_parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "merged_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "changed_paths_vs_previous_main": ["backend/pyproject.toml"],
+    "merge_command": "gh pr merge 221 --merge --match-head-commit f07ff11e3bec5af4c6b84ec87edb342cf6949ad2 (exit 0, merge-console.txt)",
+    "branch_preserved": "feat/u5d0b-rr07-dependency-compatibility not deleted"
+  },
+  "merged_main_ci": {
+    "run": "47448900963", "event": "push", "attempt": 1, "head": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "conclusion": "success",
+    "jobs": {
+      "changes": {"id": "145445329945", "conclusion": "success", "duration_s": 7},
+      "frontend": {"id": "145445405193", "conclusion": "success", "duration_s": 33},
+      "tauri-check": {"id": "145445405228", "conclusion": "success", "duration_s": 180},
+      "package": {"id": "145445405240", "conclusion": "success", "duration_s": 539, "evidence": "pip install -e . resolved otel-api-1.45.3 fastapi-0.165.1 sqlalchemy-2.1.10; frozen sidecar built; fail-closed /health smoke passed; NSIS artifact 15902710208 zip sha 3471d2621722d4e5151137539fe2712560df039927408c74d54fec978af063e8 (76,731,229B)"},
+      "backend_3.12": {"id": "145445405259", "conclusion": "success", "job_wall": "48:36", "pytest": "4621 passed, 10 skipped, 0 failed, exit 0 in 2846.81s", "env": "ci-windows-py3.12 CPython 3.12.10", "artifact": "15903088562 zip 4242eab975d1138b82410892356efe67889c61b2356a406d88d6eff2e1975e5d jsonl ddede57d94a05f0dfc90061d68316c8fc410f13fdf507d1b3993c6ec56f11ff1"},
+      "backend_3.14": {"id": "145445405278", "conclusion": "success", "job_wall": "51:18", "pytest": "4621 passed, 10 skipped, 0 failed, exit 0 in 3017.12s", "env": "ci-windows-py3.14 CPython 3.14.10", "artifact": "15904497510 zip 5836e4216e3e6a230d3df3e94c8029282c7c930b7e16df5b5d409a20bbb6c61a jsonl a6cba109b13478c0ac60ce897ccec10699265ed209ec62114f7ee48a4a2f2c00"}
+    },
+    "all_six_executed_no_path_skips": true,
+    "backend_acceptance": {
+      "both": "4631 collected / 4621 passed / exact 10 established unprotected skips / 0 failed / exit 0 / complete canonical sessions",
+      "classes": "193 qual / 227 enroll / 1997 protected / 85 gov-infra all passed in both envs",
+      "l91_x10": "passed both", "arm_only_deepseek": "legitimate established skip in both",
+      "nodeid_sets_identical": true, "skip_sets_identical_to_pr_evidence": true,
+      "governance": "all enforce steps no-structural-failures, violations [] in both jobs"
+    },
+    "dependency_reconciliation": {
+      "otel_api_1.45.3": "both merged-main envs + package env",
+      "fastapi_0.165.1": "all three",
+      "sqlalchemy_2.1.10": "both merged-main envs — identical to ratified attempt-2 resolution; NOT a new difference (2.1.10 published before all these installs)",
+      "other_differences": "none — click/colorama/packaging pre-seed pattern unchanged",
+      "new_unexpected_drift": false
+    }
+  },
+  "new_accepted_checkpoint": {
+    "main": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "merged_pr": 221,
+    "merged_main_ci": "47448900963 attempt 1",
+    "promoted_at": "2026-12-05T00:45:00Z",
+    "scope": "technical checkpoint promotion only - NOT formal RR-07 closure"
+  },
+  "unchanged_inventories": {
+    "collection": 4631, "c1": 43, "c2": 54, "c3": 96, "qualification": 193,
+    "enrollment": 227, "protected": 1997, "protected_files": 20, "gov_infra": 85,
+    "conditional_local": 6, "migration_head": "0030_u4",
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5 UNCHANGED",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b UNCHANGED",
+    "qualification_still_outside_protected_admission": "193 nodes remain outside protected membership pending separately authorized C-IV-B integration + C-IV-C acceptance"
+  },
+  "pin_maintenance": {
+    "pin": "opentelemetry-api==1.45.3 in backend/pyproject.toml [project].dependencies",
+    "incompatible_combination": "fastapi 0.165.x + opentelemetry-api >=1.46.0 (telemetry get_logger signature change)",
+    "known_good": "opentelemetry-api 1.45.3",
+    "evidence": "historical CI failure 47395381228 (1,771 node failures), controlled causal experiment (RR-07-B class-C + ratified limitations), RR-07-C local canonical + combined PR verification + merged-main verification + packaging verification",
+    "retirement": "requires separate authorization + compatibility verification; do not remove/upgrade automatically",
+    "not_complete_reproducibility": "floating deps still resolve at install time (sqlalchemy drift observed)"
+  },
+  "future_work_tracking": {
+    "D2_D8": "separately gated improvements; sqlalchemy drift adds evidence for D2 reproducibility assessment",
+    "ECG": "proposed mechanical execution-custody improvement",
+    "CIPR": "HIGH PRIORITY assessment following qualification governance closure: repeated timeout incidents, recovery within ceiling w/ ~3.5min headroom, ~24-43% timing degradation on slow cohorts, unestablished root cause, need for consistent measurement"
+  },
+  "chronology": [
+    "23:42:38Z PR #221 merged e7e5b71 (parents 2b799c7+f07ff11, tree a437555)",
+    "23:42:42Z fresh push run 47448900963 attempt 1 started",
+    "23:51:55Z package success", "00:31:33Z backend 3.12 success", "00:34:14Z backend 3.14 success — run success",
+    "Stage C verification complete; Stage D promotion recorded"
+  ]
+}

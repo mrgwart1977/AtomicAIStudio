@@ -1,0 +1,35 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "branch": "impl/rehp2-dependency-lock-foundation",
+ "commit": "033ad51f563f9bbe47c3e5f48d49ffafd8691fc4",
+ "cumulative_boundary_main_to_successor": {
+  "files": 9,
+  "paths": [
+   ".github/workflows/ci.yml",
+   "backend/dep-locks/ci-windows-package-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.14.json",
+   "backend/dep-locks/declared-ambient.json",
+   "backend/governance/dep_lock.py",
+   "backend/governance/dep_pins.json",
+   "backend/tests/test_governance_dep_lock.py",
+   "backend/tests/test_governance_verifier.py"
+  ],
+  "provider_confirmation": "classify-result.json file_count=9 lists identical paths"
+ },
+ "immediate_boundary": {
+  "deletions": 20,
+  "files": 4,
+  "insertions": 343,
+  "paths": [
+   ".github/workflows/ci.yml",
+   "backend/governance/dep_lock.py",
+   "backend/tests/test_governance_dep_lock.py",
+   "backend/tests/test_governance_verifier.py"
+  ]
+ },
+ "kind": "candidate-identity/v1",
+ "parent": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+ "pr": 249,
+ "tree": "459d31597d6aadff6cb4d06f7baf92d7df3b9bcc"
+}

@@ -1,0 +1,22 @@
+R52 GATE-0 RECONCILIATION + FINDING REGISTER (OD197 / DEC-PCS6CR3R52)
+CUSTODY DISCREPANCY RESOLVED (F-2-849 instance 1): authoritative
+convention = manifest entry-lines only. R51 = 9 entries; corrected
+cumulative 197 packages / 3,109 entries (prior report's 3,110 counted
+the manifest file itself — narrative arithmetic error, no missing
+evidence, nothing manufactured). This package adds 9 manifest
+entries => post-R52 cumulative: 198 packages / 3,118 entries.
+VECTOR-IDENTITY DUPLICATION (F-2-849 instance 2): R51 report grouped
+"V11-V17" then re-listed V14 (22 refs / 21 unique). Narrative-only;
+matrix correct (21 vec() x4 drivers, 21 persisted R50F results, 17
+classes). F-2-849 reporting-control: CLOSED-RECONCILED, both
+instances, permanent record.
+R50F ADMISSION CHRONOLOGY: 21-vs-23 discovered at report-prep AFTER
+Stage D; admissions bound the sealed driver artifact whose actual
+21-vector inventory fully executed; no knowing violation. F-2-848
+CLOSED-RECONCILED preserved.
+VERIFIED CLOSURES: F-2-846 CLOSED-QUALIFIED (3x natural dual-observer
+reproduction: R50F, R51, R52); F-2-847 tech CQ + gov CR = CLOSED;
+F-2-845 CLOSED-RECONCILED (R52 resources compliant).
+PRESERVED: F-2-843/844/812/823/838/840/842 CLOSED-QUALIFIED;
+F-2-839/841 CLOSED-RECONCILED; F-2-836 OPEN-SIGNIFICANT; U3 OPEN;
+PCS-6 BLOCKED; baseline 5,285; R44 exceedance; R50 inv-2; R48 FAIL.

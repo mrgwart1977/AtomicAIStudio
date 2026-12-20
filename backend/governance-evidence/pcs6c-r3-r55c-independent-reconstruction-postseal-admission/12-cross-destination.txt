@@ -1,0 +1,24 @@
+=== CROSS-DESTINATION RECONCILIATION (GATE 5, §87) ===
+
+Mechanical digest-based comparison of the two independently
+verified result populations (cross_reconcile.py over
+r55c-results-{primary,backup}.jsonl):
+
+  payload content identities (3,182 sha256 sets): EQUAL
+  payload sizes:                                  EQUAL
+  index identity (sha+bytes):                     EQUAL
+    (67a39a98…/707,927 both destinations)
+  metadata identity:                              EQUAL
+    (b1bd3b9…/786)
+  logical mapping identities (3,926):             EQUAL
+  historical-state mappings:                      EQUAL
+  duplicate relationships (744/130 groups):       EQUAL
+  path-issue sets (63 absolute):                  EQUAL
+
+No additional full-content reread used — comparison is
+DIGEST-BASED (§87): each destination's content was already
+independently full-read + verified; primary↔backup byte
+identity established by equal verified digests. NOT claimed
+as a literal byte-by-byte comparison.
+
+GATE 5 PASS — exact correspondence established.

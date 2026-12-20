@@ -1,0 +1,39 @@
+{
+  "schema": "pcs6cr3r7-capplan/v1",
+  "sealed_utc": "2026-12-16T01:00:00Z",
+  "clock": "system-local (UTC-5), UTC stamps recorded",
+  "tool": {
+    "exe": "C:\\Projects\u0007tomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+    "version": "4.21",
+    "signature": "Microsoft Authenticode Valid"
+  },
+  "capture": {
+    "command": "procmonc64 session start --output cap.pml --duration 3300 --accept-eula --categories file-system --include path contains AtomicAIStudio-r3r7 --drop-filtered --yes",
+    "duration_s": 3300,
+    "backing": "C:\\Projects\u0007tomic-ai-studio\\.od146-work\\cap.pml",
+    "scope": "capture-time include filter on diagnostic worktree path ONLY; drop-filtered → non-matching events discarded at capture; category=file-system only"
+  },
+  "environment": {
+    "worktree": "C:\\Projects\u0007tomic-ai-studio\\AtomicAIStudio-r3r7 detached@55c0c230, 858/858 verified, digest 0b652d7663f17069",
+    "activity": "agent-context reproduction only: periodic git status/diff/dir-listing/file-reads; NO test/pytest/smoke/backend execution"
+  },
+  "positive_control": {
+    "fixture": "CONTROL-DELETE.synthetic (new untracked file inside r3r7)",
+    "actor": "single stage-owned powershell.exe, PID recorded",
+    "op": "one Remove-Item deletion",
+    "success_criteria": "procmon records op+process+PID+path+result; if absent → STOP"
+  },
+  "privacy": {
+    "capture_time": "path-scoped include + drop-filtered",
+    "retention": "governed export = scoped paths only",
+    "raw_pml": "retained access-controlled at .od146-work, recorded identity/size/digest, privacy classification RESTRICTED"
+  },
+  "stop_conditions": [
+    "positive control fails",
+    "recurring pattern captured + sufficient evidence",
+    "3300s duration",
+    "resource ceiling",
+    "protected-object interference"
+  ],
+  "shutdown": "session stop -> log export -> session cleanup --yes -> residual-state check (fltmc/driver/services)"
+}

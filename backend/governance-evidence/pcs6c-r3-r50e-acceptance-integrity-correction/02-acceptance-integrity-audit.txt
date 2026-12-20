@@ -1,0 +1,19 @@
+R50E STAGE-B — ACCEPTANCE-INTEGRITY + VECTOR-PATH AUDIT
+T5 ROOT CAUSE: r50c vec() exc_expected -> presence-only conjunction; the
+  recorded per-leg out strings carried type+message but the gate never
+  tested them -> false-positive path (statically confirmed; no actual
+  false V14 PASS occurred — R50D ran zero vectors).
+T6 ROOT CAUSE: persist() open(OUT,"w") truncate-write each checkpoint ->
+  mid-write failure destroys prior valid checkpoint (static vulnerability;
+  no actual checkpoint loss occurred).
+ACCEPTANCE-INTEGRITY AUDIT (full chain, read-only): extraction asserts,
+  unique selection, dependency binding, per-leg independence, expectation
+  comparison, ledger/abort contexts, per-vector persistence, final
+  complete flag, exit status — the T5 presence-gate was the SOLE
+  false-positive acceptance path; T6 the sole evidence-integrity gap.
+  V14 is the only exc_expected vector; its contract: all three legs raise
+  AttributeError originating from the intended .get access on the
+  non-dict record (bookkeeping legs in driver file; substantive leg in
+  the extracted r6 region).
+23-VECTOR STATIC AUDIT: all expectations preserved; no vector may PASS
+  without every mandatory per-leg expectation satisfied.

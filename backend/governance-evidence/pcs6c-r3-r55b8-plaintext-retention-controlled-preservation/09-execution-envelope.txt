@@ -1,0 +1,46 @@
+=== R55B8 COMPLETE-RETENTION EXECUTION ENVELOPE (SEALED BOUND) ===
+
+DESTINATIONS (pre-verified, both absent → create-only):
+  PRIMARY  D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-complete-plaintext
+  BACKUP   E:\AtomicAIStudio\pcs6c-r3-complete-plaintext-backup
+  Free space: D ~93.5 GiB / E ~839 GiB — ≥36× headroom on D.
+
+PER-DESTINATION RETAINED BYTES (hard bound):
+  payload 3,182 objects  = 2,584,151,598 B
+  index (exact bytes)    =     707,927 B  (archive-index.jsonl,
+    sha256 67a39a984d62dc9bbcce2c2a3aadd8fd7b18cd5c92b239af6877138a6f1d2f22)
+  exec-metadata file     =      65,536 B MAX (actual ≤ bound)
+  ----------------------------------------------
+  TOTAL ≤ 2,584,925,061 B per destination
+  BOTH destinations ≤ 5,169,850,122 B written total.
+
+OPERATIONS (separate counter; write-class only):
+  per destination: gen-dir create 1
+    + payload tmp-create 3,182 + payload finalize 3,182
+    + index tmp-create 1 + index finalize 1
+    + metadata create 1
+    + owned-temp cleanup reserve 2
+    = 6,370 per destination
+  TOTAL ops ceiling (both destinations) = 12,740
+  VERIFY reads (read-only, separate counter):
+    (3,182 objects + index + metadata) × 2 = 6,368
+  ZERO delete/overwrite/move of any source; ZERO writes to
+  paths other than the two destination roots and their owned
+  staging dirs (<dest>\.staging-<uuid>, deleted on success —
+  the only permitted deletion, create-scoped).
+
+ORDER: primary fully written + verified → Gate check → backup
+written + verified. Sequential per OD210 §19-§20; backup is a
+separately gated operation — any primary-stage anomaly pauses
+before backup starts.
+
+INVOCATIONS: canonical 0, crypto 0 (hard), behavioral 0.
+DURATION: provisional 60 min covering ~10.3 GB total I/O
+(2.585 GB write + verify-read per side at HDD/USB3 rates).
+PEAK TEMP: ≤76.8 MB staged (largest object) + accumulating
+final ~2.585 GB steady-state per destination.
+PATH-DEPTH/NAME: all relative paths preserved verbatim under
+each root (no flattening; collisions impossible — unique by
+source path within a root). Reserved-name guard: none of the
+3,182 object paths contain .staging- prefix or collide with
+index/metadata reserved names (verified at inventory build).

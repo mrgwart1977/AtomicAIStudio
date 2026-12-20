@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1bh12-h1-g-formal-g-record",
+ "schema": "rehp1bh12h1g-record/v1",
+ "created_utc_observed": "2026-12-07T01:00:00Z",
+ "push": {"cmd": "git push origin 06be95b6150836b8340f0c25a7f10c76eda4c62b:refs/heads/impl/u5d0b-rehp-1b-h12-h1", "exit": 0, "remote_ref_observed": "06be95b6150836b8340f0c25a7f10c76eda4c62b", "force": false},
+ "pr": {"number": 231, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/231", "draft": true, "base": "main", "head_branch": "impl/u5d0b-rehp-1b-h12-h1", "head_sha": "06be95b6150836b8340f0c25a7f10c76eda4c62b", "state": "OPEN"},
+ "ci": {
+  "run": 47717933381, "attempt": 1, "event": "pull_request", "workflow": "CI", "headSha": "06be95b6150836b8340f0c25a7f10c76eda4c62b", "createdAt": "2026-12-06T23:43:48Z", "conclusion": "success",
+  "jobs": [
+   {"name": "changes", "id": 146298537377, "conclusion": "success", "executed": true, "note": "classifier output backend=true"},
+   {"name": "backend (3.12)", "id": 146298598375, "conclusion": "success", "executed": true, "tests": "4807 passed, 10 skipped in 3411.87s", "governance": "manifest/policy/change-inventory/evidence all no-structural-failures", "otel": "opentelemetry-api==1.45.3"},
+   {"name": "backend (3.14)", "id": 146298598383, "conclusion": "success", "executed": true, "tests": "4807 passed, 10 skipped in 3747.21s", "governance": "identical enforcement chain green"},
+   {"name": "frontend", "id": 146298599881, "conclusion": "skipped", "executed": false, "note": "classifier-authorized skip (backend-only change)"},
+   {"name": "tauri-check", "id": 146298600378, "conclusion": "skipped", "executed": false},
+   {"name": "package", "id": 146298599421, "conclusion": "skipped", "executed": false}
+  ],
+  "per_leg_expected": "4817 collected, 4807 passed, 10 skipped - MATCHED both legs",
+  "protected": "all 2190 passed (verify-evidence enforce green)",
+  "new_identities": "all 4 TestStopRevocationLinearization nodes present with passed dispositions both legs",
+  "timeouts": "backend legs < 75min ceiling (57m / 62m); no timeout changes"
+ },
+ "artifacts": {
+  "gov-evidence-312.zip": {"artifact_id": 16019345674, "archive_bytes": 176203, "sha256_prefix": "46a7424dc6fdb98d", "extracted": "evidence-backend-312.jsonl 2963976B sha256 57997a7d2c5fa23a"},
+  "gov-evidence-314.zip": {"artifact_id": 16019565602, "archive_bytes": 176203, "sha256_prefix": "8e783c98cd00ce63", "extracted": "evidence-backend-314.jsonl 2963976B sha256 3d01e02f07cfa5d3"}
+ },
+ "disposition": "FORMAL G PASS - candidate ready for separately authorized exact-head acceptance and merge",
+ "non_results": "no merge, no ready-for-review, no baseline promotion; accepted main b6c84b28 and 4813 baseline unchanged; original H3-I untouched"
+}

@@ -1,0 +1,77 @@
+{
+ "artifact": "rehp1civ-a-r551c-c10-integration",
+ "schema": "rehp1civ-a-r551c-ci/v1",
+ "created_utc_observed": "2026-12-08T23:55:00Z",
+ "AR03_C10_reconciliation": {
+  "authority_note": "'C10' is the DEC-R551-01-45 publication-readiness criterion label; no literal identifier in retained evidence — substance recovered = readiness to enter R5.5-2 (publication+PR CI) per ratified charter. Not manufactured",
+  "categories": {
+   "evidence_publication_readiness": {"disposition": "READY", "evidence": "6 custody packages byte-verified, manifests+receipts bound", "outstanding": "none"},
+   "candidate_publication_readiness": {"disposition": "CONDITIONALLY READY", "evidence": "successor verified locally end-to-end; immutable; inventory authorized", "outstanding": "R5.5-2 DEC naming successor tip 7f88cbbc (OD-7 names predecessor tip 10951e33 — the integration DEC must bind the successor), push+PR authority, exact-head CI expectations incl. CI skip reconciliation"},
+   "pull_request_readiness": {"disposition": "CONDITIONALLY READY", "outstanding": "same — PR requires publication DEC"},
+   "controlled_integration_readiness": {"disposition": "CONDITIONALLY READY", "outstanding": "merge DEC post fresh PR CI; parents [main,7f88cbbc]; tree-equivalence check == 30ef95d4"},
+   "release_readiness": {"disposition": "NOT APPLICABLE", "note": "no release scope in R5.5 charter"},
+   "baseline_promotion_readiness": {"disposition": "BLOCKED", "blockers": "F243 promotion block; RC-U substance classification (U10); fresh merged-main green required; separate promotion DEC"}
+  }
+ },
+ "AR04_V6_credit_boundaries": {
+  "original_authority": "V6 = collection-only identity reconciliation (r550 + r544r1 V1-V6 plan); never full-suite execution credit",
+  "recognized_credit": {
+   "local_successor_verification": "V5-1B 4,915p/17s/0f + V1-1B 4,932c — CREDITED as local successor acceptance evidence within DEC-R551-1B scope",
+   "collection_identity": "V1-1B satisfies V6-class collect-only expectation at successor inventory 4,932",
+   "exact_head_ci": "NOT credited — not executed",
+   "pr_verification": "NOT credited",
+   "prospective_merge": "NOT credited",
+   "merged_main": "NOT credited — F243 cannot close on local evidence; F237 occurrence stays FAILED",
+   "release": "NOT applicable",
+   "baseline_promotion": "NOT credited"
+  }
+ },
+ "AR09_prospective_integration": {
+  "remote_main": "15367c35 — unmoved, live-verified",
+  "ancestry": "15367c35 is direct ancestor of 7f88cbbc (4-commit linear chain, zero divergence)",
+  "expected_integrated_tree": "30ef95d450100372b6901bcd9339859fb0848df9 — determinable WITHOUT mutation: merging an ancestor yields the descendant's tree; no conflict possible",
+  "divergence": "none",
+  "governance_compatibility": "PR + exact-head merge-commit (--match-head-commit) per U-5d-0b/OD-7 pattern — compatible",
+  "outstanding_protection": "change-inventory PR check will report the 4-file cumulative delta (all authorized); no unauthorized scope",
+  "authority_conflict": "none identified",
+  "result": "COMPATIBLE (read-only determination; no integration executed)"
+ },
+ "AR10_controlled_integration_plan_PROPOSED_NOT_ACTIVATED": {
+  "candidate": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "base": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "required_authority": "R5.5-2 publication DEC (push branch + create PR; names successor tip + expected 6-leg CI + fresh CI skip expectations) -> R5.5-3 merge DEC (post fresh PR CI green; exact-head merge parents [main,7f88cbbc]; verify tree == 30ef95d4) -> R5.5-4 promotion DEC (post merged-main all-six-green; F237 supersession record; F238 resolution; RC-U classification; F243 release; baseline promotion)",
+  "ci": "six jobs required: changes, frontend, tauri-check, package, backend 3.12, backend 3.14 — path-skipped legs reported as skipped never executed",
+  "expected_ci_collection": "PROPOSED (requires freeze in the DEC): 4,932; skip expectations must be freshly frozen per-leg (linux runners — local env skips NOT transferable)",
+  "fr01_fr02": "must pass on both backend legs",
+  "regressions": "both cancel-cleanup regression tests must pass on both backend legs",
+  "merged_main": "fresh push-event run observed; parents [15367c35,7f88cbbc]; tree == 30ef95d4; all six legs executed+green (or explicitly dispositioned skips); F237 supersession evidence = the new occurrence",
+  "pre_integration_gates": "candidate immutability re-verified; remote main re-verified at 15367c35 else STOP (advancement invalidates frozen expectations)"
+ },
+ "AR11_containment_plan_NON_EXECUTING": {
+  "remote_main_advancement": {"detect": "ls-remote at each gate", "stop": "before push", "preserve": "ls-remote evidence + frozen expectations", "options": "re-reconcile expected tree/base under new DEC"},
+  "candidate_mismatch": {"detect": "rev-parse HEAD/tree at gates", "stop": "immediate", "preserve": "object identities", "options": "none without new DEC"},
+  "unexpected_tree": {"detect": "merge-tree equivalence check post-merge", "stop": "before any promotion step", "preserve": "merge commit + both trees", "options": "owner decision; no auto-revert"},
+  "pr_ci_failure": {"detect": "CI observation", "stop": "no merge attempt", "preserve": "run ids + artifacts", "options": "bounded correction DEC only"},
+  "merged_main_failure": {"detect": "push-event run", "stop": "no promotion", "preserve": "run + job + artifacts; failure preserved forever like F237", "options": "new correction cycle DEC; rollback requires explicit DEC — never automatic"},
+  "regression_recurrence": {"detect": "test identities in CI/local", "stop": "immediate", "preserve": "full output", "options": "bounded corrective DEC"},
+  "protected_discrepancy": {"detect": "manifest/policy verifiers + skip reconciliation", "stop": "immediate", "preserve": "verifier outputs", "options": "owner decision"},
+  "unauthorized_modification": {"detect": "porcelain + inventory", "stop": "immediate", "preserve": "state", "options": "owner decision — no concealment"},
+  "custody_failure": {"detect": "manifest byte-verification", "stop": "immediate", "preserve": "raw files", "options": "republish under corrective artifact"},
+  "finding_conflict": {"detect": "disposition matrix", "stop": "immediate", "options": "owner DEC"}
+ },
+ "AR12_authority_matrix": {
+  "A_r551b_delivery_acceptance": "GRANTED (this DEC acknowledges)",
+  "B_r551c_readiness_determination": "EXECUTING (this stage, read-only)",
+  "C_formal_successor_acceptance": "NOT granted — requires owner DEC",
+  "D_candidate_publication": "NOT granted — R5.5-2 DEC",
+  "E_pr": "NOT granted — R5.5-2 DEC",
+  "F_exact_head_ci": "NOT granted — follows D/E",
+  "G_controlled_integration": "NOT granted — R5.5-3 DEC",
+  "H_merged_main_verification": "NOT granted — follows G",
+  "I_r551_closure": "NOT granted — owner DEC",
+  "J_finding_closure": "NOT granted — separate authority each",
+  "K_baseline_promotion": "BLOCKED — F243 + separate promotion DEC",
+  "L_general_r55_impl": "NOT granted — charter is integration-only"
+ },
+ "result": "PASS"
+}

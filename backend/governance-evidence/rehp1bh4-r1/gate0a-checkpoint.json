@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1bh4-r1-gate0a",
+ "schema": "rehp1bh4-r1-gate0a/v1",
+ "created_utc_observed": "2026-12-08T02:55:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-931..960 - bounded environment provisioning + readiness recovery + conditional resumption of unexercised DEC-REHP-896..930 authority; original DEC-896..930 remains controlling",
+ "accepted_checkpoint": {"remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a", "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e", "parents": ["6feb456de85a8cc4e31adb8478d36b33d6521dc4", "40863037f89ee03483e848b09278468d5b543f46"], "verified_via": "fresh ls-remote; remote impl/u5d0b-rehp-1b-h4 absent"},
+ "custody_chain": {
+  "acceptance": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5 @3410B",
+  "h4_0": "e717c5f26bd4733afb0534e93a8196c482515823008c87604731d58399ca3e42 @9174B/26",
+  "h4_0_r1": "24f9964d8c6a438b7e79a9b23fef73ac3986f739f64dfdbc40f1fd8f5445ef82 @2244B/10",
+  "h4_stop": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B/3 - original P18/P24 failures preserved intact"
+ },
+ "spec_binding": {"sha256": "fcc09c66aa0e7407b9237b6438996fe657c882d1a2ef0565c2245c6e3d83523f", "bytes": 7836, "ids": "IVS-01..19 - unamended"},
+ "findings_registered": ["F146","F147","F148","F149","F150","F151","F152"],
+ "provisioning_authority": "1 acquisition batch (PyPI only), 1 venv backend/.venv-h4 from C:/Python314 py3.14.7, 1 install batch (exact versions+hashes), 1 validation sequence",
+ "dependency_constraints": "otel-api==1.45.3 required; historical 1.45.2 exception NOT extended; required FastAPI 0.165.2 / SQLAlchemy 2.1.10 / pytest 9.2.0",
+ "resumption_criteria": "R18 success -> activate H4-IVS/v1 + S01-S26 + N=26 -> Stage W; original E/formal budgets preserved once",
+ "mandatory_stop": "per DEC-959 + original DEC-929",
+ "gate0_result": "PASS",
+ "no_h4_state": "no h4 branch/worktree/test-source/candidate/push/PR exists"
+}

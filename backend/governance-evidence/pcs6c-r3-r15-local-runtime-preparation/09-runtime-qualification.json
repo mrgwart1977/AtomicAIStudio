@@ -1,0 +1,40 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "09-runtime-qualification",
+ "schema": "runtime-qual/v1",
+ "python312": {
+  "src": "uv cpython-3.12.16 distribution",
+  "dest": "D:\\pcs6-verify\\runtime\\python312",
+  "dest_exe_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90 (exact match to source)",
+  "files": 3481,
+  "version": "3.12.16",
+  "prefix": "D:\\pcs6-verify\\runtime\\python312",
+  "subprocess": "ok",
+  "imports": "ok",
+  "pcs6verify_execution": "verified \u2014 ran under pcs6verify; TEMP resolves to own profile"
+ },
+ "python314": {
+  "path": "C:\\Python314\\python.exe",
+  "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "version": "3.14.7",
+  "subprocess": "ok",
+  "systemwide_access": "Users ReadAndExecute"
+ },
+ "pwsh7": {
+  "version": "7.7.1",
+  "asset": "PowerShell-7.7.1-win-x64.zip",
+  "url": "github.com/PowerShell/PowerShell/releases/download/v7.7.1/...",
+  "archive_sha256": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48 = published",
+  "pwsh_exe_sha256": "1d95a10b09d3d2de2afbd95b2094a7de1c4c7196381b73c4a47cb3338109861d",
+  "authenticode": "Valid, CN=Microsoft Corporation",
+  "files": 328,
+  "scope": "portable extract only",
+  "controls": "version+json+exitcode+stderr+file-op all pass under pcs6verify"
+ },
+ "ps51": {
+  "version": "5.1.26100.10248",
+  "present": true,
+  "note": "PWSH fallback path exists but U3 requires pwsh7 for candidate smoke cases"
+ },
+ "recorded": "2026-12-16T12:59:54.194002+00:00"
+}

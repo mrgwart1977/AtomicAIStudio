@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-a-pcs1-record",
+ "schema": "rehp1civ-a-pcs1/v1",
+ "created_utc_observed": "2026-12-09T04:10:00Z",
+ "owner_decision": "R5.5-4 final owner acceptance + PCS-1 bounded documentation synchronization (post-closure maintenance; does not reopen R5.5/IV-A)",
+ "gate0": {
+  "accepted_integrated_main": "d9a137cd979ce04de7c922af1fc6965727f097c8 / tree 30ef95d450100372b6901bcd9339859fb0848df9 / parents [15367c35, 7f88cbbc]",
+  "remote_main_live": "d9a137cd — verified via ls-remote post-fetch; unmoved",
+  "pr237": "MERGED",
+  "active_baseline": "4,932 collected identities (activated 2026-12-09T02:51:20Z, DEC-R554-OD13); previous 4,905 preserved immutable",
+  "closures": "R5.5 + IV-A formally closed; F243 RELEASED; F237 SUPERSEDED; F238 RESOLVED; RC-U closed-for-progression w/ retained limitation; F264 preserved",
+  "tier1": "membership digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a (2190+12 N_A) + policy d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b — unchanged",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 preserved, not reconciled",
+  "main_worktree_state": "4 pre-existing modified tracked files (budget_ledger.py, ecg_runner.py, ecg_spec.py, test_governance_ecg.py) — pre-existing user state, preserved untouched; correction executed in NEW clean worktree at d9a137cd",
+  "result": "PASS"
+ },
+ "custody": "10 packages verified / 84 manifest entries / zero mismatches: r544-r1 107b9842(9) r544-r2 838c9991(8) r550 386c3011(11) r551 cd6b02eb(14) r551a 99549242(11) r551b 6bb3867d(10) r551c 73aa5350(5) r552 cb0e7bf1(6) r553 c898ba48(6) r554 374dfbb5(4)",
+ "documentation_authority": {
+  "file": "AGENTS.md (tracked, root)",
+  "contract": "'Accepted technical checkpoint' bullet is a LABELED SNAPSHOT — line itself states 'the live acceptance authority is the newest create-only promotion record, not this line'; descriptive, not mechanically consumed (no verifier reads it)",
+  "mechanically_consumed": "none — protected_manifest.json + disposition_policy.json are the enforced anchors; untouched"
+ },
+ "stale_references_corrected": [
+  "checkpoint bullet: 9ca14949/CI-47936776375/4905 -> d9a137cd/CI-48204783673/4932",
+  "Tier-2 clause: '359 nodes across 13 test_governance_*.py files' -> '371 nodes across 14' (test_governance_aec_eval.py +12 nodes added by a4c63937 DEC-REHP-1241-1295, present since 15367c35; verified statically 9 funcs incl. 3x2-way parametrize)",
+  "milestone list: appended REHP-1C-IV-A formally closed",
+  "release-engineering bullet: 'REHP-1C-IV is the next' -> IV-A formally closed + IV-B onward held; added rehp1civ*/ evidence dirs",
+  "held-work bullet: 'REHP-1C-IV onward' -> 'REHP-1C-IV-B onward'; completed-note appended IV-A closure"
+ ],
+ "preserved_stale_references": [
+  "line 28 REHP-1B-H4 historical checkpoint 9ca14949/47936776375 — accurate history, preserved",
+  "ROADMAP.md line 50 'next ... REHP-1C-IV' + line 71 REHP-1B row — OUTSIDE authorized scope (AGENTS.md only); deferred recommendation"
+ ],
+ "diff": {"file": "AGENTS.md", "blob_before": "3eb7bb0951755c1392b28ed3850e6e2594a5fc0d", "blob_after": "2239711b3861c0cd8dcd3460c70fcee13a2a7163", "stat": "1 file changed, 4 insertions(+), 4 deletions(-)", "only_file_changed": true},
+ "static_verification": "git diff limited to AGENTS.md; no source/test/dependency/workflow/manifest/policy/evidence mutation; grep confirms no remaining stale live-checkpoint refs; historical refs verified intentional",
+ "local_commit": {"branch": "docs/pcs1-checkpoint-sync", "commit": "6ae1d1a01ebb60fcdae5d0b4602483337f143f8e", "parent": "d9a137cd", "files": ["AGENTS.md"], "pushed": false, "worktree": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-pcs1"},
+ "publication_plan": {
+  "step1": "push docs/pcs1-checkpoint-sync (separate authorization)",
+  "step2": "open PR targeting main",
+  "ci_impact": "path classifier: AGENTS.md matches no backend/frontend/tauri/package pattern -> on PR those legs path-skip (reported skipped, never executed); 'changes' leg executes and must be green incl. test-ci-paths.ps1 static check; on merge push-event ALL six legs execute and must be green",
+  "step3": "exact-head merge via gh pr merge --merge --match-head-commit (separate authorization)",
+  "step4": "fresh merged-main verification of actual merge commit"
+ },
+ "limitations": [
+  "ROADMAP.md stale next-milestone phrase (line 50) + REHP-1B row status — requires separate bounded doc authorization",
+  "Tier-2 '371' is a statically-derived count (359+12), not a collection-executed count — flagged; the authoritative 4,932 collection is CI-verified",
+  "RGH-1 not activated; IV-B, C4, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, production/provider holds all preserved"
+ ]
+}

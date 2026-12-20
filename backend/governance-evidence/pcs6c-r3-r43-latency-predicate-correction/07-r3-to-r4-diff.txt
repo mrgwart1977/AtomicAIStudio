@@ -1,0 +1,8 @@
+537c537
+<                  expect=lambda r: STOP_OK(r) and IN_WINDOW(r) and (r["latency"]["T3_minus_T2"] or 9) <= 5)
+---
+>                  expect=lambda r: STOP_OK(r) and IN_WINDOW(r) and r["latency"]["T3_minus_T2"] is not None and r["latency"]["T3_minus_T2"] <= 5)
+635c635
+<                      and (r["latency"]["T1_minus_T0"] or 9) <= 0.5
+---
+>                      and r["latency"]["T1_minus_T0"] is not None and r["latency"]["T1_minus_T0"] <= 0.5

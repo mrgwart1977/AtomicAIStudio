@@ -1,0 +1,18 @@
+{
+ "src_count": 3481,
+ "dst_count": 3481,
+ "missing": [],
+ "extra": [],
+ "differing": [],
+ "src_root": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none",
+ "dst_root": "D:\\pcs6-verify\\runtime\\python312",
+ "src_pyexe": [
+  91648,
+  "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+ ],
+ "dst_pyexe": [
+  91648,
+  "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+ ],
+ "equiv": true
+}

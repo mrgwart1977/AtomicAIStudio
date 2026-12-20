@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp2-1a-foundation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T18:26:40Z",
+ "root": "backend/governance-evidence/rehp2-1a-foundation",
+ "note": "OD83-A bounded dependency-lock foundation: dep-lock/v1 schema + synthetic drift/packaging/pin/update contracts in exactly 3 new files on candidate 5a839fb2 (parent 1e300e38). OD83-B (actual lock acquisition, CI install enforcement, packaging enforcement) requires separate owner authorization. No REHP-2 closure, baseline promotion, or operational adoption.",
+ "entries": [
+  {
+   "path": "gate-and-authority.json",
+   "sha256": "93b5e39590461d73043ebbf89daec580a4a19bba127d39d7726b4699186e16b0",
+   "bytes": 4141
+  },
+  {
+   "path": "schema-and-contracts.json",
+   "sha256": "752604b51889dbf5735903a73751e7d4bb58e460a5ffd26ce7ed5ded99b38389",
+   "bytes": 4184
+  },
+  {
+   "path": "scenario-traceability.json",
+   "sha256": "3239e6b4b44a789326d86dec81c38be064aa73dc4d25ec69a7a2aea2d49ef96e",
+   "bytes": 4688
+  },
+  {
+   "path": "candidate-and-verification.json",
+   "sha256": "6a781a4a3f132c64f65b16b188ac21f1ca28bcf43a51a2f33a55329abffb7a1c",
+   "bytes": 3619
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "447bc6e39d77fb6459671a7d1601a3f262590216f4a8603e8f4de8eb9c23cb7d",
+   "bytes": 3662
+  },
+  {
+   "path": "canonical-verification-log.txt",
+   "sha256": "dee50aeb2cbf4dad81b8141755da71027f8ea0a367fb28db60900bc34b79114c",
+   "bytes": 11834
+  }
+ ]
+}

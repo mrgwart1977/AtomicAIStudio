@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r18",
+ "doc": "07-gate-ledger",
+ "schema": "gate-ledger/v5",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR18-01": "PASS",
+  "RR18-02": "PASS",
+  "RR18-03": "PASS",
+  "RR18-04": "PASS",
+  "RR18-05": "PASS",
+  "RR18-06": "PASS",
+  "RR18-07": "PASS",
+  "RR18-08": "PASS",
+  "RR18-09": "PASS",
+  "RR18-10": "PASS",
+  "RR18-11": "PASS",
+  "RR18-12": "PASS",
+  "RR18-13": "PASS",
+  "RR18-14": "PASS",
+  "RR18-15": "PASS",
+  "RR18-16": "PASS",
+  "RR18-17": "PASS",
+  "RR18-18": "PASS",
+  "RR18-19": "ASSESSED",
+  "RR18-20": "ASSESSED",
+  "RR18-21": "PASS",
+  "RR18-22": "PASS",
+  "RR18-23": "PASS",
+  "RR18-24": "PASS",
+  "RR18-25": "FAIL",
+  "RR18-26": "PASS",
+  "RR18-27": "ASSESSED",
+  "RR18-28": "PASS",
+  "RR18-29": "PASS",
+  "RR18-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 24,
+  "ASSESSED": 5,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR18-25": "FAIL - mandatory roster incomplete: 12/37 executed, externally terminated at VS-13",
+  "RR18-19/20": "VS-18/VS-28 contracts unexecuted (queued at termination)",
+  "RR18-27": "post-integrity phase never ran; staged+runtime state preserved in place",
+  "RR18-30": "Outcome C - mandatory qualification incomplete and ineligible"
+ },
+ "recorded": "2026-12-16T22:57:37.644540+00:00"
+}

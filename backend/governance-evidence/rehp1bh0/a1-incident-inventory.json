@@ -1,0 +1,122 @@
+{
+  "artifact": "rehp1bh0-a1-a2-a3",
+  "schema": "rehp1bh0-a123/v1",
+  "deliverables": [3, 4, 5],
+  "created_utc_observed": "2026-12-06T16:55:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "a1_historical_incident_inventory": {
+    "method": "evidence-grounded enumeration from retained program records; no shared implementation defect inferred; no incident reopened",
+    "incidents": [
+      {"id": "INC-1C1-input-scope", "source": "rehp1c1-recovery records", "facts": "protected-collection verification invoked against input whose scope did not match the intended protected subset (file identity valid, scope wrong)", "unknown": "none material", "ratification": "ratified procedural deviation; ECG-R23/R24/R25 registered", "safeguard": "semantic input profile + scope binding (A9)", "boundary": "PREVENTABLE inside cooperative guard (spec-bound input profile); detectable regardless"},
+      {"id": "INC-1C1-truncated-nodeids", "source": "rehp1c1-recovery closure-preservation (ECG-R23 rationale)", "facts": "opaque space-bearing pytest node identifiers truncated by columnar/whitespace handling during input preparation", "unknown": "none material", "ratification": "ratified; ECG-R23 registered", "safeguard": "lossless structured opaque-identity handling", "boundary": "PREVENTABLE (structured preparation)"},
+      {"id": "INC-1C1-pipeline-mask", "source": "rehp1c1 incident records", "facts": "verifier process exit masked by downstream pipeline/filtering exit status", "unknown": "none material", "ratification": "ratified; ECG-R25 registered", "safeguard": "direct process-exit custody (A10)", "boundary": "PREVENTABLE (direct-child custody) / DETECTABLE"},
+      {"id": "INC-1C1-delayed-stop", "source": "rehp1c1 incident records + ECG-R28 rationale", "facts": "covered invocations continued after the first mandatory-stop trigger before the stop was enforced", "unknown": "none material", "ratification": "ratified; ECG-R28 registered", "safeguard": "persistent stop latch (A6/A7)", "boundary": "PREVENTABLE for covered invocations inside cooperative boundary"},
+      {"id": "INC-1C1-poststop-continuation", "source": "rehp1c1 incident records", "facts": "continuation occurred after mandatory stop", "unknown": "none material", "ratification": "ratified; mandatory-stop recovery DEC-REHP-124-137", "safeguard": "stop latch + scoped recovery authority (A6/A11)", "boundary": "PREVENTABLE (cooperative) / outside boundary if unmediated"},
+      {"id": "INC-1C2-DEV01-input-artifact", "source": "rehp1c2-final prospective-registers (ECG-R26/R27)", "facts": "verifier invoked against a complete-but-wrong-scope input file; content digest valid, semantic scope wrong", "unknown": "none material", "ratification": "ratified; ECG-R26/R27 registered", "safeguard": "exact input-artifact binding + pre-invocation semantic validation", "boundary": "PREVENTABLE (profile-bound input)"},
+      {"id": "INC-1C2-DEV02-nested-budget", "source": "rehp1c2-final prospective-registers (ECG-R29)", "facts": "a pytest collection embedded inside a permitted preparation step escaped the top-level invocation budget", "unknown": "none material", "ratification": "ratified; ECG-R29 registered", "safeguard": "nested execution-budget accounting / preparation-vs-execution separation", "boundary": "PARTIALLY PREVENTABLE (declared-operation accounting); descendant observation limited - A15"},
+      {"id": "INC-1C2-DEV03-post-trigger", "source": "rehp1c2-final prospective-registers (ECG-R28/R30)", "facts": "covered invocations proceeded after first trigger; recovery proceeded via separately issued authorization", "unknown": "none material", "ratification": "ratified; ECG-R28/R30 registered", "safeguard": "latched stop + recovery binding", "boundary": "PREVENTABLE (cooperative)"},
+      {"id": "INC-1C2-unauthorized-corrected-input", "source": "1C-II DEV incident records", "facts": "corrected-input verification repeated without separate authorization", "unknown": "none material", "ratification": "ratified", "safeguard": "invocation budget + authorization continuity", "boundary": "PREVENTABLE (budget) / DETECTABLE"},
+      {"id": "INC-1C2-unauthorized-collection", "source": "1C-II DEV incident records", "facts": "additional collection executed outside authorized scope", "unknown": "none material", "ratification": "ratified", "safeguard": "operation classification + budget accounting", "boundary": "PREVENTABLE (covered ops) / outside boundary if direct terminal"},
+      {"id": "INC-1C3-cevif-exhaustion", "source": "rehp1c3/stop-preservation.json", "facts": "E1 exit1 51p/2f -> bounded correction -> E2 exit1 52p/1f -> mandatory stop; allowance permanently exhausted", "unknown": "none", "ratification": "preserved; DEC-214/215 separate recovery (E3 53p exit0)", "safeguard": "ECG-R31 exhausted-allowance recovery authorization", "boundary": "PREVENTABLE over-continuation (budget); the engineering failure itself is a legitimate test outcome, not a defect"},
+      {"id": "INC-1C3-ci-cancel", "source": "run 47604111051 job 145938763838 + rehp1c3-ci-recovery records", "facts": "backend-3.14 job cancelled at preserved 75-min ceiling mid-Tests; 3505p/10s/0f partial, 1262 undispositioned; no terminal session record", "unknown": "none material", "ratification": "classified incomplete verification; DEC-231 ECG-R32 + AEC-R36/R37 registered", "safeguard": "targeted CI recovery authority + partial-coverage/cancellation distinctions", "boundary": "DETECTABLE only (external GitHub execution outside ECG mediation)"},
+      {"id": "INC-1C3-cross-attempt", "source": "DEC-228 + stage-t-verification.json", "facts": "evidence from two attempts associated to one candidate/merge for PR acceptance", "unknown": "none", "ratification": "exact non-transitive exception authorized", "safeguard": "explicit cross-attempt exception records; A12", "boundary": "controlled by authorization, not mechanism"},
+      {"id": "INC-1C3-normalization-identity", "source": "formal-a-e.json vs committed blob", "facts": "E3-tested CRLF bytes 9bf86d40 vs committed LF blob df11bee8; 'committed sha256 == E3 sha256' phrasing was normalization-blind", "unknown": "none", "ratification": "classified phrasing imprecision; equivalence via normalization verified", "safeguard": "identity declarations must specify normalization domain (raw-bytes vs git-blob vs canonical)", "boundary": "PREVENTABLE (declared identity domains) / DETECTABLE"},
+      {"id": "INC-1C3-stageR-timestamp", "source": "stage-r-reconciliation.json declared 05:14:00Z vs stage-s invocation 05:11:11Z", "facts": "declared created_utc_observed postdated declared invocation by 2m49s while actual ordering was disposition-before-invocation", "unknown": "exact internal clock at write", "ratification": "classified declared-timestamp imprecision (DEC-259 design input)", "safeguard": "temporal provenance model (A14): distinguish event/observation/record/publication/declared time; causal ordering not provable from inconsistent wall-clock", "boundary": "DETECTABLE / preventable only by monotonic+multi-timestamp recording"},
+      {"id": "INC-1C3-recorded-only", "source": "stop-preservation.json classification", "facts": "E1/E2 raw console output recorded-only (not byte-preserved)", "unknown": "raw bytes", "ratification": "accurately classified recorded-only evidence", "safeguard": "terminal evidence completeness classes (A13)", "boundary": "DETECTABLE classification"},
+      {"id": "INC-1C3-incomplete-evidence", "source": "cancelled 3.14 job", "facts": "1262 identities without pass/skip disposition at cancellation; evidence enforcement/upload never ran", "unknown": "dispositions of the 1262", "ratification": "incomplete canonical verification; never substituted", "safeguard": "AEC-R36 partial coverage distinction", "boundary": "DETECTABLE"},
+      {"id": "INC-finalized-replacement", "source": "no established incident in this program", "facts": "no finalized-evidence replacement incident established; publication contract is non-replacing by construction", "unknown": "n/a", "ratification": "n/a", "safeguard": "publication.py non-replacing semantics (existing)", "boundary": "PREVENTABLE (mechanism)"}
+    ]
+  },
+
+  "a2_current_ecg_implementation": {
+    "inspected_files": {
+      "ecg_spec.py": "ecg-spec/v1 strict validation: REQUIRED+OPTIONAL frozensets, unknown-field refuse, canonical_encode sorted-compact-ascii, content_digest self-excludes {authorization_digest, exec_id}, 15 CEILINGS + Windows argv/env aggregate bounds, abs-path required (UNC refused), env allowlist (ambient env never inherited), budget 1..100, timeout<=5400, limits within ceilings, candidate {commit,parent,tree,repo} association, sensitivity {sensitive_args, restricted_output, allowed_env}, recovery {allow_recovery, recovery_authorization}, bounded metadata",
+      "ecg_runner.py": "execute(): validate -> namespace must pre-exist (R13) -> optional bounded git source observation (cat-file parent check, 10s bound) -> executable isfile/isabs + env-vs-allowed_env -> budget_ledger.reserve() -> ownership.consume(nonce) -> subprocess.Popen argv shell=False cwd env -> bounded reader threads -> monotonic timeout -> terminate(5s)/kill(5s) escalation -> bounded reader join (<=5s) -> _finalize: publish stdout/stderr -> terminal record (verified re-read, redacts argv when sensitive_args) -> receipt. Independent dispositions; acceptance always NOT_EVALUATED",
+      "budget_ledger.py": "ecg-ledger/v1: namespace_id=sha256(auth_id|digest)[:16]; init_namespace create-only (repeat->InitializationConflict never resets; corrupted->NamespaceError); _load_namespace revalidates id/digest/root; NamespaceLock=msvcrt.locking LK_NBLCK + per-path threading.Lock, post-acquire dev/ino substitution check, no auto-delete/auto-refund, kernel releases on death; account_namespace bounded scandir (inaccessible->CorruptState); reserve() under lock: revalidate, enumerate committed, DuplicateExecution, BudgetExhausted, capacity projection (usage+needed+8KiB), publish+verify reservation, return nonce-bound LaunchOwnership; inspect_execution read-only (absent/committed_no_terminal/terminal_present)",
+      "publication.py": "create_temp bounded+fsync same-dir; publish_final via os.link: containment under realpath root, per-component reparse/symlink refusal below root, dest-exists conflict, unsupported-link fail-closed, post-publish verify_identity; sha256_file bounded; no overwrite path exists",
+      "tests": "test_governance_ecg.py 33 identities + test_governance_publication.py 14 identities"
+    },
+    "implemented_properties": [
+      "authorization content binding via canonical digest (form-validated, not authenticated provenance)",
+      "budget reservation under cross-process OS-backed lock; exhaustion/duplicate/uncertainty refuse",
+      "capacity pre-commit accounting",
+      "single-use nonce-bound launch ownership; stored record never a token",
+      "direct argv child, no shell, explicit cwd, env allowlist only",
+      "direct child exit-status custody (proc.returncode; no inference from output)",
+      "bounded output capture with truncation classification",
+      "monotonic timeout + bounded terminate/kill escalation + orphan-risk classification",
+      "independent disposition dimensions; mandatory output-association rule for terminal when custody failed",
+      "non-replacing verified publication + receipt association",
+      "read-only inspect_execution recovery observation",
+      "optional bounded git source-observation point check"
+    ],
+    "proposed_not_implemented": [
+      "persistent mandatory-stop latch and its atomic coordination with reservation (ECG-R28)",
+      "authorization lineage/expiry/revocation/single-use capability beyond per-exec budget (ECG-R17/R18)",
+      "semantic input profiles and scope validation (ECG-R23/R24/R26/R27)",
+      "pipeline exit provenance for composed invocations (ECG-R25)",
+      "nested/descendant budget accounting (ECG-R29) and process-tree containment (ECG-PCT)",
+      "recovery authorization binding (ECG-R30/R31) and targeted CI recovery association (ECG-R32)",
+      "sensitive-evidence disclosure policy beyond allowed_env/redaction (ECG-R20)",
+      "temporal provenance/causal-order model (new input)",
+      "enforcement coverage inventory and bypass detection (new)"
+    ],
+    "existing_limitations": [
+      "cooperative boundary only - cannot prevent arbitrary direct terminal/editor invocation",
+      "direct-child only; descendants unobserved (ORPHAN_RISK flagged, not contained)",
+      "no authenticated owner provenance (G1-R1 dependency); caller assertions form-validated only",
+      "observation-point executable/source identity (declared TOCTOU residual)",
+      "terminal publication best-effort under external fs exhaustion/corruption",
+      "namespace atomicity != power-loss durability",
+      "Windows-first; POSIX best-effort; msvcrt lock is Windows-only",
+      "declared wall-clock timestamps only - no causal-order or monotonic-domain provenance in records"
+    ]
+  },
+
+  "a3_complete_ecg_requirement_register": {
+    "authoritative_sources": "rehp-s0 spec records (rehp1b-spec-core/execution/publication), rehp-s0-final r9-r12 spec records, rehp1b implementation-records, rehp1c0 a23-a24, rehp1c1-recovery closure-preservation, rehp1c2-final prospective-registers, rehp1c3-recovery prospective-registers, DEC-231 section 16",
+    "register": {
+      "ECG-R1": {"def": "atomic bounded budget reservation under cross-process lock", "disposition": "IMPLEMENTED (budget_ledger.reserve)", "regression": ["test_reserve_commits_and_verifies","test_budget_exhausted_refused"], "allocation": "existing"},
+      "ECG-R2": {"def": "non-replacing atomic evidence publication contract", "disposition": "IMPLEMENTED (publication.publish_final)", "regression": ["test_publish_final_commits_and_verifies","test_existing_destination_conflict_preserves"], "allocation": "existing"},
+      "ECG-R3": {"def": "indeterminate execution recovery - absent record != non-execution; no auto-retry/refund", "disposition": "IMPLEMENTED (inspect_execution states + no-refund semantics)", "regression": ["test_inspect_never_launches","test_stored_reservation_not_reusable"], "allocation": "existing"},
+      "ECG-R4": {"def": "process management - monotonic timeout, bounded terminate/kill escalation, orphan-risk honesty", "disposition": "IMPLEMENTED (ecg_runner lifecycle)", "regression": ["test_timeout_terminate_kill_escalation","test_inherited_handle_bounded_wait"], "allocation": "existing"},
+      "ECG-R5": {"def": "authorization-content binding - field-by-field vs canonical spec; digest = content identity not provenance", "disposition": "IMPLEMENTED (ecg_spec)", "regression": ["test_authorization_digest_mismatch_rejected","test_digest_deterministic_and_self_excluding"], "allocation": "existing"},
+      "ECG-R6": {"def": "sensitive evidence - env allowlist, argv sensitivity, restricted output", "disposition": "IMPLEMENTED partially (allowlist+redaction; disclosure policy deferred to ECG-R20)", "regression": ["test_sensitive_args_digested_not_echoed"], "allocation": "existing + R20 residual"},
+      "ECG-R7": {"def": "resource bounds - declared per-execution limits within ceilings", "disposition": "IMPLEMENTED (spec limits + runner bounds)", "regression": ["test_argv_aggregate_bound","test_output_truncation_partial_custody"], "allocation": "existing"},
+      "ECG-R8": {"def": "executable integrity - absolute path, shell=False, cwd/env binding, observation-point identity", "disposition": "IMPLEMENTED", "regression": ["test_relative_executable_rejected"], "allocation": "existing"},
+      "ECG-R9": {"def": "OS-backed cross-process locking; no stale auto-delete; substitution checks", "disposition": "IMPLEMENTED (NamespaceLock)", "regression": ["test_actual_cross_process_lock_contention","test_lock_file_substitution_refused"], "allocation": "existing"},
+      "ECG-R10": {"def": "authorization-budget namespace integrity (id+digest+root binding)", "disposition": "IMPLEMENTED (_load_namespace)", "regression": ["test_substituted_root_refused","test_corrupted_descriptor_refused"], "allocation": "existing"},
+      "ECG-R11": {"def": "terminal publication sequence + failure modes (partial custody, indeterminate)", "disposition": "IMPLEMENTED (_finalize)", "regression": ["test_terminal_requires_verified_outputs","test_terminal_failure_preserves_artifacts","test_partial_custody_stdout_kept_stderr_conflict"], "allocation": "existing"},
+      "ECG-R12": {"def": "fifteen-limit resource-bound table + exhaustion dispositions", "disposition": "IMPLEMENTED (CEILINGS)", "regression": ["test_create_temp_bounded","test_capacity_counts_temp_and_final"], "allocation": "existing"},
+      "ECG-R13": {"def": "explicit create-only namespace initialization; re-init never resets", "disposition": "IMPLEMENTED (init_namespace)", "regression": ["test_init_creates_descriptor","test_repeated_init_conflict_no_reset","test_missing_namespace_exec_refused"], "allocation": "existing"},
+      "ECG-R14": {"def": "bounded physical evidence capacity accounting", "disposition": "IMPLEMENTED (account_namespace + projection)", "regression": ["test_capacity_exhaustion_refused","test_concurrent_accounting_serialized"], "allocation": "existing"},
+      "ECG-R15": {"def": "single launch ownership; committed reservation is not a reusable permit", "disposition": "IMPLEMENTED (LaunchOwnership nonce)", "regression": ["test_second_operation_same_exec_refused","test_stored_reservation_not_reusable","test_duplicate_exec_id_refused"], "allocation": "existing"},
+      "ECG-R16": {"def": "bounded source observation - observation-point git parent/commit check", "disposition": "IMPLEMENTED (_verify_source_observation)", "regression": ["test_source_observation_wrong_parent_refused"], "allocation": "existing; recovered from scenario-map/impl records (definition form recorded, not a standalone spec section)"},
+      "ECG-R17": {"def": "authorization-identity continuity", "disposition": "OPEN (DEC-REHP-98; blocks operational adoption)", "regression": [], "allocation": "PROPOSED H1"},
+      "ECG-R18": {"def": "anti-rollback authority", "disposition": "OPEN (blocks operational adoption)", "regression": [], "allocation": "PROPOSED H1/H2"},
+      "ECG-R19": {"def": "(implemented+verified REHP-1B; existing disposition preserved verbatim)", "disposition": "IMPLEMENTED - disposition preserved", "regression": ["existing"], "allocation": "existing - no change"},
+      "ECG-R20": {"def": "sensitive-evidence disclosure policy", "disposition": "OPEN (representation designed under UEM-R9; policy separate)", "regression": [], "allocation": "deferred (1C-IV/UEM adjacency; not H-scope by default)"},
+      "ECG-R21": {"def": "filesystem classification", "disposition": "OPEN (REHP-1D scope)", "regression": [], "allocation": "deferred to REHP-1D"},
+      "ECG-R22": {"def": "compliance evidence", "disposition": "OPEN (REHP-1E)", "regression": [], "allocation": "deferred to REHP-1E"},
+      "ECG-R23": {"def": "structured verification input preparation - lossless opaque node identities, no truncation", "disposition": "REGISTERED, not implemented", "regression": [], "allocation": "PROPOSED H1 (semantic input profile)"},
+      "ECG-R24": {"def": "exact invocation-scope binding - intended file scope/expected identities/purpose bound to authorization", "disposition": "REGISTERED", "regression": [], "allocation": "PROPOSED H1"},
+      "ECG-R25": {"def": "explicit pipeline exit provenance - actual process exits distinct from downstream formatting exits", "disposition": "REGISTERED", "regression": [], "allocation": "PROPOSED H1+H3"},
+      "ECG-R26": {"def": "exact input-artifact binding", "disposition": "REGISTERED (ECG-PCT milestoned)", "regression": [], "allocation": "PROPOSED H1 (overlaps R23/R24 - reconcile, likely merged profile)"},
+      "ECG-R27": {"def": "pre-invocation semantic validation", "disposition": "REGISTERED (ECG-PCT)", "regression": [], "allocation": "PROPOSED H1"},
+      "ECG-R28": {"def": "latched mandatory-stop state", "disposition": "REGISTERED (ECG-PCT)", "regression": [], "allocation": "PROPOSED H2 - CRITICAL (DEC-252)"},
+      "ECG-R29": {"def": "nested execution-budget accounting", "disposition": "REGISTERED (ECG-PCT)", "regression": [], "allocation": "PROPOSED H2/H3 (bounded, not universal descendant observation)"},
+      "ECG-R30": {"def": "recovery authorization binding - separate authority bound to original execution identity", "disposition": "REGISTERED (ECG-PCT)", "regression": [], "allocation": "PROPOSED H2"},
+      "ECG-R31": {"def": "exhausted-allowance recovery authorization - bind recovery to original allowance/source/mechanism/correction boundary/identity/new budget/stop conditions", "disposition": "REGISTERED (DEC-217)", "regression": [], "allocation": "PROPOSED H2 (overlaps R30 - unify recovery model)"},
+      "ECG-R32": {"def": "targeted CI recovery authority - bind to exact original execution/job/candidate/merge/scope/budget/attempt/stop conditions", "disposition": "REGISTERED (DEC-231)", "regression": [], "allocation": "PROPOSED H3"}
+    },
+    "missing_or_incomplete_definitions": "none unrecoverable - R16 recovered via scenario-map+implementation records rather than a standalone spec paragraph (classified, not invented)",
+    "overlap_notes": [
+      "R7 and R12 overlap (R12 is the concrete table implementing R7's responsibility)",
+      "R23/R24/R26/R27 form one semantic-input cluster - candidate for a single profile mechanism with four requirement bindings",
+      "R28 is the hardening-critical latch; R29 nested accounting bounds its enforcement claim",
+      "R30/R31/R32 form one recovery cluster - single scoped-recovery mechanism with three bindings",
+      "R17/R18 precondition true operational adoption; H-stages can implement the representation without claiming G1-R1 trust root"
+    ]
+  }
+}

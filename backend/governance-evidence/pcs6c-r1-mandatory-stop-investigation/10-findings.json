@@ -1,0 +1,41 @@
+{
+  "schema": "pcs6cr1-findings/v1",
+  "new_findings": [
+    {
+      "id": "F-2-765",
+      "title": "Push-path topology expectation defect in OD136 authorization handling",
+      "class": "process/verification",
+      "state": "OPEN",
+      "detail": "OD136 section-18 expected 9 records w/ legitimate skips; committed push-path contract always executes full topology on push (inherited, retained). Discrepancy stopped correctly; expectation defect registered, not waived."
+    },
+    {
+      "id": "F-2-766",
+      "title": "Package smoke failure: frozen backend /api/compatibility empty/timeout on occurrence 49464062375/1",
+      "class": "ci/reliability",
+      "state": "OPEN",
+      "detail": "health OK; compat single-shot 15s exceeded (timing signature); backend logs unretained; root cause of latency unresolved pending reproduction."
+    },
+    {
+      "id": "F-2-767",
+      "title": "Preintegration verification interpretation gap (P6C-27 class)",
+      "class": "process/verification",
+      "state": "OPEN",
+      "detail": "event-gated job expressions inspected for triggers only; per-event applicability not reasoned; gate ledger recorded PASS with incomplete basis — append-only deficiency registration."
+    },
+    {
+      "id": "F-2-768",
+      "title": "Smoke step evidence deficiency",
+      "class": "ci/evidence",
+      "state": "OPEN",
+      "detail": "catch{} discards response status/payload; stderr dumped only on health failure; failure message misattributes 'models' (static catalog) to 'adapter registry' — diagnosis-hostile script contract."
+    }
+  ],
+  "preserved": [
+    "occurrence 49464062375/1 permanently unsuccessful",
+    "push-path expectation discrepancy",
+    "preintegration gate deficiencies",
+    "package smoke failure OPEN until resolved",
+    "all prior findings incl. F-2-352 monitoring unchanged"
+  ],
+  "note": "F-2-765..768 assigned as next available identifiers in the authoritative register sequence"
+}

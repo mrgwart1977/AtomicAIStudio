@@ -1,0 +1,19 @@
+{
+  "artifact": "c4d-merge-pre-merge-checkpoint",
+  "schema": "b3c-c4d-premerge/v1",
+  "created_utc": "2026-12-05T06:18:05Z",
+  "reverified": {
+    "origin_main": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "pr224_head": "3c2895968095d00d4412bba37ebd8f317921af81",
+    "pr224_base": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "checks": "changes SUCCESS; backend-3.12/3.14/frontend/tauri-check/package legitimately path-SKIPPED (docs-only classifier; mergeStateStatus CLEAN = required checks satisfied)",
+    "mergeability": "MERGEABLE/CLEAN",
+    "candidate_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+    "pr220": "OPEN head 699e34c25a49b2208fecf68b946a415a30ebc551 unchanged",
+    "ruleset": "26991619 active, six required contexts"
+  },
+  "expected_ordered_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"],
+  "expected_merged_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+  "authorized_invocation": "gh pr merge 224 --merge --match-head-commit 3c2895968095d00d4412bba37ebd8f317921af81",
+  "constraints": "exactly one invocation; merge-commit only; no admin bypass; no auto-merge; no branch deletion; no retry on failure"
+}

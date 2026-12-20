@@ -1,0 +1,109 @@
+{
+  "boundary": [
+    "backend/app/domain/runtime_enrollment.py",
+    "backend/tests/test_runtime_enrollment_u5d0b4.py"
+  ],
+  "candidate": {
+    "commit": "0601b94120ddb2fc1799da46aad2511cd66eba65",
+    "parent": "2b0e3c27857a265179433c4eba665cc9be72b6c9",
+    "pr": 213,
+    "pr_state": "open-draft",
+    "tree": "5aa264cd2583f1f08eead863eda8ab8b0456656d"
+  },
+  "created_before_tracked_modifications": true,
+  "expected_evidence": {
+    "ci": "fresh exact-head run on correction commit; artifact JSONL recovery + hashes",
+    "focused": "enrollment file all-green; siblings+governance 818/1",
+    "regression": "canonical JSONL + verify enforce 0 violations + console log, create-only"
+  },
+  "findings": {
+    "J1": {
+      "disposition": "report-item",
+      "location": "test file ~3149; F1-mandated objective supersession; historical deviation disclosed",
+      "original_node": "test_l46_cancel_during_confirmation_uncertain",
+      "replacement_node": "test_l46_cancel_during_confirmation_committed"
+    },
+    "J2": {
+      "disposition": "test-required",
+      "locations": "appended to test file after test_l92",
+      "objective": "dedicated enroll/supersede concurrency pairing",
+      "planned_nodes": [
+        "test_l93_concurrent_enroll_supersede_legal",
+        "test_l94_concurrent_enroll_supersede_same_reference"
+      ]
+    },
+    "J3": {
+      "actual": "reconcile_enrollments(enroll_root, *, cancel_check=None) at module line 2241 exposes no authority-context observation; verify_enrollment (line 2103) exposes authority_observation at lines 2189-2213",
+      "disposition": "confirmed-gap-extension-required",
+      "proposed_change": "reconcile_enrollments(enroll_root, *, authority=None, cancel_check=None) \u2014 exact-type gate -> authority_context_invalid (fail closed); authority_observation block: context present/absent, associated/unassociated instance counts, authority_revoked_in_snapshot, permits_revoked_in_snapshot, references_revoked_in_snapshot, current_eligibility; bounded counts only, non-mutating, no generation revalidation implied",
+      "tests": "appended l95-l98: absent context, associated, unrelated (unassociated count), malformed (subclass/non-authority), revoked reference/permit/authority snapshots, terminal disposition accounting, non-mutating assertion"
+    },
+    "J4a": {
+      "actual": "tmp publication file ev-{seq}-{tail}.{nonce}.tmp is created inside the counted events directory (module ~1214); tmp+final coexist between os.link and os.unlink (~1235-1290); retained tmp persists after genuine confirmation failure (cleanup=tmp_retain ~1266-1285); _capacity_check reserves entries_scanned+1+eff (~956) inside the effective-creating gate only, so (a) +1 under-accounts worst-case +2 (tmp+final) and (b) terminal withdrawals skip the directory-entry bound entirely",
+      "disposition": "confirmed-defect-correction-required",
+      "proposed_change": "hard check entries_scanned+2 > _MAX_DIR_ENTRIES -> ledger_capacity_exceeded for ALL ops (physical bound incl. tmp coexistence); reserved check entries_scanned+2+eff > _MAX_DIR_ENTRIES -> ledger_reserved_capacity for effective-creating legs; +2 covers transient tmp+final coexistence and retained-tmp worst case",
+      "tests": "l99: genuine unconfirmed leaves tmp+final -> next admission accounts both entries; l100: dir-bound admission boundary honors +2"
+    },
+    "J4b": {
+      "actual": "growth=(sd, net_delta) implemented at 0601b94 (~931-963, 1941-1948); net_delta=0 same-subject, 1 cross-subject; existing l71/l72/l73 cover old-subject charge, once-charge, replay bound; _RESERVE_EVENT_BYTES=64KiB preserved",
+      "disposition": "verified-compliant"
+    },
+    "J5": {
+      "artifacts": {
+        "15625701596": {
+          "asserted_commit": "1a7edcc38703f15f3b1a0a138d4e0f7c8b55ef9d",
+          "bytes": 2689777,
+          "jsonl_sha256": "9a33d240bcb021780ad124d7b4bcd8d7f1a934c4dcde290274db510daa15dc30",
+          "leg": "backend-3.14",
+          "run": "46905352240"
+        },
+        "15627185422": {
+          "asserted_commit": "1a7edcc38703f15f3b1a0a138d4e0f7c8b55ef9d",
+          "bytes": 2689777,
+          "jsonl_sha256": "6890a618e8353044e96ffb17a5a8eeeb8da1c65dd6796e7ecafb2bbf33a51e44",
+          "leg": "backend-3.12",
+          "run": "46905352240"
+        },
+        "15659750398": {
+          "asserted_commit": "13e51006199f2744fb8d9f9ac9733a3371195627",
+          "bytes": 2714419,
+          "jsonl_sha256": "e777b18d54cbf59d69f84c0f910544f7d26cb94233e8224be3658e2cd0fdee6a",
+          "leg": "backend-3.14",
+          "run": "46968668526"
+        },
+        "15659905795": {
+          "asserted_commit": "13e51006199f2744fb8d9f9ac9733a3371195627",
+          "bytes": 2714419,
+          "jsonl_sha256": "b071995fd2fac0e03010eac0fe32578b4bead2dc75d84c01b4b9ea86a2e3cd4b",
+          "leg": "backend-3.12",
+          "run": "46968668526"
+        }
+      },
+      "custody": "backend/governance-evidence/ci-artifacts-0601b94/",
+      "disposition": "verified-recovered",
+      "protected_all_passed": true,
+      "violations": 0
+    },
+    "J6": {
+      "disposition": "verification-item",
+      "note": "skip accounting reconciled from canonical evidence (17 local skips); inventory 130/181/219 mechanical set comparison in report",
+      "vector_sha256": "db53c4feaf508f46f74414881abb5629131d264b9788f685991a839b481c531b"
+    },
+    "J7": {
+      "disposition": "accepted-limitations",
+      "items": [
+        "no original Gate 0A artifact",
+        "no retained 2b0e3c2 canonical local JSONL",
+        "r08/r15 deviation",
+        "l46 deviation (dispositioned)"
+      ]
+    }
+  },
+  "preservation": {
+    "hard_limits_unchanged": true,
+    "no_existing_expectation_changes": true,
+    "node_identities": "all 219 existing nodes preserved; l93-l100 additions only",
+    "reserve_event_bytes": 65536
+  },
+  "schema": "u5d0b-b4ii-gate0a-j/v1"
+}

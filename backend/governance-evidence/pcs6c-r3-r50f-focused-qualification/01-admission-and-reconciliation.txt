@@ -1,0 +1,16 @@
+R50F STAGE-A/B — CUSTODY + ADMISSION
+authority 21c84a6c / 7eeaff37; custody R50 7/7 + R50A 8/8 + R50B 8/8 +
+R50C 8/8 + R50D 4/4 + R50E 8/8 re-verified (195/3088). OD195 registered once.
+r6 be144644/48061B; driver probe_r50e 7ead2ee2/14292B; lineage 4 versions.
+ASSERTIONS: PYTHONOPTIMIZE unset + no -O in invocation (env/arg inspection;
+no interpreter-inspection creation consumed).
+PROVENANCE (S.16): leg() invokes exactly the target computation -> exception
+inherently originates within it; exc_ok requires type AND origin marker
+(probe_r50e driver file / <r6-postcheck-667-672> synthetic compile name)
+AND semantic cause; check()/STOP_OK exceptions (<string> provenance) are
+correctly rejected. Adequate.
+STAGING .od192-stage: 11 pinned artifacts + 1 cfg (12 files) verified;
+fresh ENV .od192-env/vs20-r50f; fresh OUT .od190-prep/probe-results.json
+(confirmed absent pre-session).
+SEAL 13937c23...8eb3 — cumulative envelope <=6 (1 cfg-parse consumed +
+probe + launcher + harness + sup + wl); probe 60s; launcher 120s.

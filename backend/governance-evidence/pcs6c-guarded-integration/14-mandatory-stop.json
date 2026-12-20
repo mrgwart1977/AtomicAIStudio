@@ -1,0 +1,21 @@
+{
+  "schema": "pcs6c-stop/v1",
+  "stops_triggered": [
+    {
+      "condition": "unexpected substantive execution",
+      "detail": "authorization section-18 expected 9 records with legitimate inapplicability (modeled on PR path); the committed push-path gate makes all substantive groups applicable on push events; 13 job records executed — discrepancy verified against committed workflow, run NOT cancelled or mutated"
+    },
+    {
+      "condition": "aggregate semantic non-PASS",
+      "detail": "ci-accept/v2 disposition FAIL — package smoke failure propagated correctly"
+    }
+  ],
+  "action": "progression stopped; actual state preserved; no retry/rerun/cancel/revert/branch-deletion",
+  "actual_state": {
+    "pr_253": "MERGED at 21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+    "origin_main": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+    "branch": "docs/pcs6-rehp3-sync retained (head da358b4)",
+    "occurrence": "49464062375/1 completed failure",
+    "baseline": "5,285 remains active — merge is documentation-only, not a substantive checkpoint"
+  }
+}

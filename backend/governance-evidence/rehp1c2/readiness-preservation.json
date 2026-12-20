@@ -1,0 +1,56 @@
+{
+  "artifact": "rehp1c2-readiness-preservation",
+  "schema": "rehp1c2-verif/v1",
+  "deliverables": [27, 28, 29, 31, 32, 33],
+  "created_utc_observed": "2026-12-06T01:15:00Z",
+  "timestamp_provenance": "machine-observed",
+  "proposed_inventories": {
+    "collection_total": "4724 (4692 accepted + 32 TEI)",
+    "ci_passed": 4714,
+    "ci_skipped": 10,
+    "local_passed": 4707,
+    "local_skipped": 17,
+    "tier2_governance_tests": "178 (146 + 32 TEI) - candidate inventory proposal only; NOT ratified",
+    "protected_membership": "2190 across 23 files - UNCHANGED (membership digest 5aeb48be... verified --require-ratified)",
+    "disposition_policy": "UNCHANGED (digest d3b7d962... verified --require-ratified)",
+    "note": "TEI tests are Tier-2 additions; no protected-manifest, policy, or anchor change proposed or made"
+  },
+  "historical_and_contract_preservation": {
+    "prior_evidence": "all rehp*/rr07*/b*/ci-artifacts-* evidence sets, candidates and branches preserved; no cleanup or overwrite",
+    "fingerprints": "Gate-0-verified multiset 586785c5 + pathbound 314212c7 unchanged by this work (no docs/{a8,c1,c2}-evidence additions)",
+    "contracts": "10 units / 8 families / migration head 0030_u4 unchanged; rref/racq/rgen/rtq/lcfg/hwid/execbind identities preserved",
+    "historical_incident_handling": "h04/h05/n21-n27/RR-07 incidents represented as SYNTHETIC fixtures only; no replay of actual executions; failed run 46213955568 and invalid-green 46552851863 remain preserved unmodified"
+  },
+  "non_activation_preservation": {
+    "production_trust": false,
+    "execution_eligible": false,
+    "operational_qualification": "unestablished",
+    "trusted_enrollment": "unestablished",
+    "installation_publication": "not_performed",
+    "tei_specific": "TEI evaluates supplied representations only; owner_acceptance always NOT_EVALUATED; no AEC content evaluation, no observation, no orchestration, no adoption"
+  },
+  "actual_deviations_and_limitations": {
+    "E_collection_j1_class_deviation": {
+      "what": "collection verify invoked twice; run1 on wrong input file (full-suite 4724-nodeid file -> 'violations', 2534 UNAUTHORIZED_ADDITION, exit 1); run2 on manifest-scope file -> 'no-structural-failures', exit 0, E=O=2190",
+      "classification": "J1-class procedural deviation: unauthorized corrected-input verifier repetition beyond stated one-invocation budget; same incident class as REHP-1C-I Formal-E (regression-encoded as test_aec_exec::test_h16_j1_corrected_input_budget)",
+      "non_mutating": true,
+      "substance": "manifest membership itself intact; corrected-input verification ultimately established E=2190 O=2190 zero missing/extra",
+      "requires_owner_ratification": true
+    },
+    "input_preparation_note": "the bounded preparation step included a second pytest --collect-only invocation (Formal A also collected); recorded for owner classification",
+    "local_environment_staleness": "disclosed; local evidence env_key absent (local run); local skips 17 vs CI 10 - all established conditional identities",
+    "masked_exit_none": "no masked exit this phase; all invocations captured unmasked exits"
+  },
+  "remaining_genuine_owner_decisions": [
+    "ratify or reject the recorded J1-class collection-verify repetition (and the noted extra collect-only inside input preparation)",
+    "separate explicit authorization for: final reconciliation (Stage-A equivalent), exact-head merge of PR #228, fresh merged-main verification, conditional checkpoint promotion, REHP-1C-II formal completion declaration",
+    "REHP-1C-III / REHP-1C-IV implementation authorizations remain unissued",
+    "ECG-PCT prerequisite for REHP-1E unchanged (DEC-REHP-155)",
+    "all held work preserved: RR-05, CIPR diagnostics, production activation, real inference, adoption"
+  ],
+  "proposed_next_owner_authorization": {
+    "recommendation": "ratify the recorded procedural deviations as bounded historical (non-mutating, fully preserved); authorize final reconciliation + exact-head merge of PR #228 + fresh merged-main verification + conditional checkpoint promotion as a separate authorization",
+    "candidate": "657d7cd7ad130aaf47519cd5ed1c2128251a6573 retains validity - source unchanged since freeze; PR-CI verified the tested merge f16d87c (tree de862b26) on both backend legs",
+    "completion_declaration": "NOT issued verbatim - the §44 declaration is reported with the recorded deviation foregrounded; owner decides acceptance"
+  }
+}

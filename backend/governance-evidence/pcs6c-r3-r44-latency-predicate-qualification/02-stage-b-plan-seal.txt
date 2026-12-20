@@ -1,0 +1,33 @@
+R44 STAGE-B/C/D PLAN SEAL — sealed before any R44 execution.
+AUTHORITIES 21c84a6c / 7eeaff37 substantive; custody 183/2976 verified.
+CANDIDATE r4 .od183-prep/harness2_owned_observation_r4.py
+  2db425aac87a861cf7cae939bb636896dfe0e909e147bfccc788f3590575d133 47824B
+STAGE C — deterministic predicate probe
+  mechanism: AST parse of r4 source -> ast.get_source_segment extraction
+    of the ACTUAL expect lambdas (VS-02, VS-18) + ACTUAL STOP_OK/
+    IN_WINDOW helpers -> compile extracted expressions only -> evaluate
+    against fabricated r fixtures (all PASS-side fields except the tested
+    latency var). NO whole-candidate import/execution; no manual
+    replication — bound by source-segment assertions.
+  host: python.exe 246221b5 via controlled shell; 1 probe creation;
+    writes predicate-results.json.
+  vectors/site: None-missing, 0.0, -0.0, 0.01, int 0, nextafter-below,
+    at-threshold, nextafter-above, excessive, OOD controls ("", [],
+    False), key-absent OOD. Thresholds 5 / 0.5 inclusive.
+STAGE D — ONE scenario-slice occurrence (conditional on Stage C pass)
+  staging .od184-stage/: r4 harness + supervisor 25cb7a97 + sequencer
+    e6f7b4a0 + 7 workloads byte-identical; fresh ENV .od184-env\slice-r44
+  cfg: launcher ab473dd7 -> python.exe -> harness.py ENV "VS-02,VS-18"
+    (native split(",") mechanism; authoritative order preserved; 35
+    others NOT-EXECUTED by authorized slice exclusion)
+  topology: pcs6verify detached console, same as P3B contract
+  envelope: probe 1 + launcher 1 + harness 1 + supervisors <=2 +
+    workloads <=2 = <=7 total; launcher deadline 300s (VS-02 ~5s +
+    VS-18 ~25s + margin)
+  acceptance: 2 PASS + 35 slice-excluded; VS-02 scenario PASS contract =
+    STOP_OK + IN_WINDOW + T3_minus_T2 present & <=5; VS-18 = verdict
+    STOP-INTEGRITY + IN_WINDOW + T1_minus_T0 present & <=0.5 +
+    clock_agreement. Natural positive latencies expected; natural zero
+    NOT required.
+STOPS: extraction mismatch / vector surprise / slice invalid / scenario
+  FAIL / abort / resource breach -> halt, preserve, report.

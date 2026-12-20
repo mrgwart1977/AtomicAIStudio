@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp1civ-a-ratification-activation",
+ "schema": "rehp1civ-a-activation/v1",
+ "created_utc_observed": "2026-12-08T07:05:00Z",
+ "dec": "DEC-REHP-1241-1295 (DEC-1291)",
+ "activated": {
+  "observer_schemas": [
+   "observe-plan/v1",
+   "observe-record/v1"
+  ],
+  "policy": "sensitive-evidence-policy/v1 (observer-relevant R-S rules)",
+  "numerical": "B15 observer subset",
+  "regression": "N_A=12 nodes (frozen ids)"
+ },
+ "held_inactive": [
+  "aec_eval-input/v1",
+  "aec_eval-result/v1",
+  "acceptance-requirements/v1 (evaluator slot projection)",
+  "environment-identity/v1",
+  "authority-declaration/v1",
+  "N_B=33 evaluator/integrated nodes"
+ ],
+ "precondition": "P30 PASS - no partial activation",
+ "create_only": true
+}

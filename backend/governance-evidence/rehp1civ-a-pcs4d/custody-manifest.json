@@ -1,0 +1,43 @@
+{
+ "artifact": "rehp1civ-a-pcs4d",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T19:23:48Z",
+ "root": "backend/governance-evidence/rehp1civ-a-pcs4d",
+ "entries": [
+  {
+   "path": "f-pcs4-09-command-reconciliation.json",
+   "sha256": "d5927367b22896a49585ced6dfd44ebc3f2251dfab822c1107497003409f89aa",
+   "bytes": 2569
+  },
+  {
+   "path": "f-pcs4-10-mandatory-identity-table.json",
+   "sha256": "de35a8de9ac5d577c72796b5fec441a1b0158cc85c35bb48ad387c50ece0d8c3",
+   "bytes": 10678
+  },
+  {
+   "path": "f-pcs4-10-reconciliation.json",
+   "sha256": "8afbe555d00e9fe073f2062a2916cdb4e5ca9ebb013759e544eb882cb7ffde74",
+   "bytes": 2232
+  },
+  {
+   "path": "governance-procedure-recommendations.json",
+   "sha256": "c9fab68510fd9e6dfe8d27ca308dc08d25a4291600931079a9a3d8f2398eef59",
+   "bytes": 3041
+  },
+  {
+   "path": "pcs4-closure.json",
+   "sha256": "a5ebccbb9c2d3f8163701f155a93b02efcb7dacc4948b447768b7e102c8efaf6",
+   "bytes": 12834
+  },
+  {
+   "path": "post-closure-verification.json",
+   "sha256": "bab932457a0abd7eb5f228a454dcbafc0ac382f5500866d3629d8939d05fa8c8",
+   "bytes": 1429
+  },
+  {
+   "path": "rgh1c5a-proposal.json",
+   "sha256": "9149ef73ad25d845e371f85e61d288557bab67ab580d16029f0aa98eb09cb214",
+   "bytes": 2071
+  }
+ ]
+}

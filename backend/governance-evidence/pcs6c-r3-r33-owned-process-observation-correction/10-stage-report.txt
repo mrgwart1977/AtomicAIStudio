@@ -1,0 +1,47 @@
+OD172 / PCS-6C-R3-R33 — CONDENSED STAGE RECORD
+=============================================
+Authority: DEC-PCS6CR3R33-OD172 (24 sections). Class: interpretation
+reconciliation + recovery decision + bounded corrective preparation +
+static acceptance + create-only publication. ZERO executions/imports/
+compilation/acquisitions/sign-ins this stage.
+
+RECOVERY DECISION (RR33-17): structural observation-contract mismatch
+accepted as sufficient justification for narrow correction. Distinctions
+preserved: correcting the mechanism != proving historical causation !=
+qualifying the correction != qualifying the supervisor. No global helper
+replacement; no supervisor/job/architecture change; no unrelated-case change.
+
+DIAGNOSTIC WITHDRAWAL: d141a6ee/3f00a9c8 inert; DQ/CQ occurrence superseded;
+not an executed failure; no replacement characterization authorized.
+
+SUCCESSOR ADMITTED (RR33-19): harness2_owned_observation_r1.py —
+byte-copy of ORIGINAL cf725a71; two sealed regions only:
+  R1 helper swap (pid_alive removed — single-call-site verified; owned_alive
+     retained-handle helper added; zero new imports)
+  R2 VS-12 call-site (:568/:570) — owned_alive(sp) + unrelated_observation
+     evidence field.
+Seal: f955a2b989ea9fbf7540279230b72b5ae32723941c50d1e37229e792246291e5,
+47,267 B. Exact diff verified (entry 07). Statically accepted (entry 08).
+
+FINDINGS: F-2-812 OPEN (not closed by mechanism narrowing); F-2-823 OPEN —
+structural mismatch ESTABLISHED at upstream source level; F-2-836
+OPEN-SIGNIFICANT (verified OQ-01 false-negative); F-2-825..832 pending;
+F-2-824/833/834/835/837 permanent; corrected M9/OD160 interpretation +
+potential console-event interference recorded append-only; no unproven
+consequences registered.
+
+QUALIFICATION DESIGN: QO-01..12 (real controls + synthetic fault injection)
+-> bounded VS-12-only roster occurrence -> fresh complete P3B under f955a2b9.
+D1/characterization supersession returned as EXPLICIT OWNER DECISION —
+no automatic waiver.
+
+RESOURCES: 1 corrective source; ~20 KiB stage-owned; zero executions/drivers/
+cfgs/acquisitions/CI/provider calls; all standing holds preserved; U3 OPEN;
+PCS-6 blocked; REHP-4 unauthorized.
+
+OUTCOME: A — structural correction justified; all prerequisites satisfied;
+bounded corrective successor statically accepted and sealed.
+NEXT AUTHORITY (minimum): DEC-PCS6CR3R34 — focused QO-01..12 helper+path
+qualification (driver source + bounded owned controls, <=20 creations),
+then separately authorized bounded VS-12-only roster occurrence, then
+fresh complete P3B — each separately gated.

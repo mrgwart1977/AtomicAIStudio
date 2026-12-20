@@ -1,0 +1,11 @@
+exec_id=c4b-int-d-collection-rerun-corrected-input
+cmd=/c/Users/gwart/AppData/Local/Temp/rr07c-verify/Scripts/python.exe -m governance.verify collection --manifest governance/protected_manifest.json --collected-file governance-evidence/b3c-c4b/integration/formal/a-collected-protected.txt
+head=e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3
+note=attempt1 input was full-suite collection (operator input error, not a source defect); corrected to protected-file scope per tool semantics
+{
+  "mode": "collection",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}
+EXIT=0

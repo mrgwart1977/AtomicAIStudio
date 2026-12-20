@@ -1,0 +1,21 @@
+{
+  "schema": "pcs6cr3r3-findings/v1",
+  "locally_corrected": [
+    "F-2-777 — corrected under fresh mandatory verification (formal closure separately gated)"
+  ],
+  "preserved": [
+    "F-2-766 OPEN",
+    "F-2-768 OPEN",
+    "F-2-770",
+    "F-2-771 (102/30/72)",
+    "F-2-772",
+    "F-2-773",
+    "F-2-774",
+    "F-2-775",
+    "F-2-776",
+    "F-2-778 (3rd event observed; contained; actor unknown)",
+    "F-2-779 (preserved; not claimed as historical root cause)"
+  ],
+  "od141_v6_occurrence": "permanently unsuccessful",
+  "occurrence_49464062375_1": "permanently unsuccessful"
+}

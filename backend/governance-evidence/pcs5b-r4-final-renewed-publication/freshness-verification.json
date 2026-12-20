@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "cutoff": "2026-12-13T19:10:00Z (OD104 seal) -> rechecked 2026-12-13T19:4xZ pre-push",
+ "kind": "authority-freshness/v1",
+ "method": "re-executed OD104 manifest-driven scan + milestone reverse reconciliation",
+ "pre_push_recheck": "live main a67bafbc unchanged; no intervening authority",
+ "result": "1549 json (OD104 package only added); 62 authority-bearing unchanged; zero new effective decisions; zero supersessions; historical records intact"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "pcs6c-job-inventory/v1",
+  "actual_provider_records": 13,
+  "records": [
+    {
+      "name": "changes",
+      "conclusion": "success"
+    },
+    {
+      "name": "frontend",
+      "conclusion": "success"
+    },
+    {
+      "name": "tauri-check",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.12) shard 0",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.12) shard 1",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.12) shard 2",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.14) shard 0",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.14) shard 1",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.14) shard 2",
+      "conclusion": "success"
+    },
+    {
+      "name": "backend (3.12)",
+      "conclusion": "success",
+      "kind": "union"
+    },
+    {
+      "name": "backend (3.14)",
+      "conclusion": "success",
+      "kind": "union"
+    },
+    {
+      "name": "package",
+      "conclusion": "failure",
+      "failed_step": "Smoke frozen backend (fail closed)"
+    },
+    {
+      "name": "governance-accept",
+      "conclusion": "failure",
+      "failed_step": "Aggregate acceptance (enforce)"
+    }
+  ],
+  "note": "13 actual job records materialized — full substantive topology executed on push path (committed contract); package smoke failed; aggregate FAIL",
+  "package_failure": "frozen backend passed /health but /api/compatibility returned empty model list — 'adapter registry incomplete'",
+  "required_contexts_present": [
+    "changes",
+    "backend (3.12)",
+    "backend (3.14)",
+    "frontend",
+    "tauri-check",
+    "package",
+    "governance-accept"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1d1-implementation-r1-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T00:40:30Z",
+ "manifest_sha256": "1a9226bb099befec867684fac951ca30d37c295c1293ecec59f57822c7c5dd0b",
+ "entry_count": 3,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 73,
+  "manifest_entries": 333
+ },
+ "track_a_archive_scope": true,
+ "outcome": "PASS - immutable corrective successor verified"
+}

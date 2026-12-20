@@ -1,0 +1,25 @@
+{
+  "artifact": "gate0a-b3c-c3-recovery2",
+  "authorization": "owner Option-2 modified: third corrected candidate; F3/F4 bounded corrections + J7/J8 regressions + bounded pre-freeze engineering verification (E1, at most one bounded E2) + fresh A-G",
+  "accepted_main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "accepted_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "failed_candidates": {
+    "original": {"commit": "bdf0e3fec7b7114ec98dcea367e4b5f7cdda4867", "tree": "56cc3169e0441201b71e8b2d7324a71f124026f6", "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c", "branch": "feat/u5d0b-b3c3-qualification-evidence", "matrix": "A PASS 4608 / B FAIL 54+19 (fixture KeyError profile_id)"},
+    "second": {"commit": "a8f9145edf0de0dcab526233bb3f599866dd73d5", "tree": "a0c3b17f6e492bab2935a70a564607ef11acd496", "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c", "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery", "matrix": "A PASS 4621 / B FAIL 83+3"},
+    "preservation": "both branches retained unpushed; no amendment/delete/rebase; ls-remote confirms zero remote b3c3 refs (no push/PR/CI ever)"
+  },
+  "gate0": {"origin_main": "83a8fce", "head": "a8f9145 on recovery branch", "tracked_tree": "clean", "ruleset": 26991619, "migration": "0030_u4"},
+  "baselines": {"collection": 4535, "c1": 43, "c2": 54, "enrollment": 227, "protected": 1997, "files": 20, "gov_infra": 85, "conditional": 6, "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "correction_history": "F1 profile_id fixture parity + F2 KeyError/TypeError->RESULT_INVALID guard + 13 H5 regressions (all preserved from a8f9145; verified passed in second B run: 83 incl. all 13)",
+  "new_defects": {
+    "F3": "test-only — oversized pad 500x300 chars = 502+ nodes trips BOUND_METADATA_NODES (512) during _norm before reaching BOUND_RECORD; correction: 34x4000-char strings payload reaching BOUND_RECORD with all preceding bounds satisfied",
+    "F4": "module race — _resolve_namespace(create=True) mkdir pre-lock; concurrent first publish loses mkdir race -> FileExistsError -> spurious CONTAINMENT; correction: exist_ok=True + mandatory post-creation containment revalidation distinguishing legit dir/file/symlink/junction/inaccessible"
+  },
+  "j1_j12": "J1 both candidates preserved; J2 second failure reconciled; J3 F1/F2 preserved; J4 F3 bound analysis (string<=4096 chars, <=16384 bytes, nodes<512, depth<8, input<262144, record>131072, isolated refusal); J5 F4 race-tolerant init with revalidation; J6 equivalent-init review (only mkdir site; lock/tmp are atomic exclusive-create by design; read paths never create); J7 deterministic concurrency regressions incl. barrier-forced double-arrival at mkdir; J8 unsafe-substitution regressions; J9 bounded E1 (+<=1 E2); J10 immutable freeze; J11 fresh A-G; J12 stop discipline",
+  "correction_boundary": "delta vs a8f9145 touches ONLY qualification_evidence.py + test_qualification_c3.py; total diff vs 83a8fce remains the same 4 paths; c1/c2 registry lines byte-identical to both failed candidates",
+  "engineering_verification": "E1 one focused c3 run on corrected working tree with recorded identities; if failure is strictly within F3/F4/test-construction scope -> ONE bounded correction + E2; any other defect -> stop; no E3",
+  "formal_limits": "fresh A-G once on third immutable candidate; original/recovery A-B evidence historical only; no reuse",
+  "mandatory_stop_conditions": "material discrepancy, additional independent defect, broader correction, production-source change, registry evolution, numerical-bound conflict, architecture contradiction, engineering budget exhaustion, E2 failure, post-freeze verification failure, timeout, cancellation, governance violation",
+  "evidence_paths": "backend/governance-evidence/b3c-c3/ unique create-only; engineering evidence under b3c-c3/engineering/",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

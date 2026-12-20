@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh4-f139-corrective-association",
+ "schema": "corrective-association/v1",
+ "created_utc_observed": "2026-12-08T01:45:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-897 (F139) - one reporting-only corrective association; original artifacts preserved unmodified",
+ "subject": {
+  "family": "delivery-report",
+  "id": "REHP-1B-H4-0-R1 final report (conversation delivery)",
+  "error": "Owner-acknowledgement line stated 'DEC-REHP-836–865 exercised: read-only bounded reconciliation only' - referencing the PRIOR DEC instead of the correct DEC-REHP-866–895"
+ },
+ "event_kind": "associated",
+ "verification_of_actual_binding": {
+  "gate0a_artifact": "backend/governance-evidence/rehp1bh4-0-r1/gate0a-checkpoint.json field authorization = 'DEC-REHP-866..895 - read-only bounded reconciliation ONLY...' - CORRECT binding",
+  "stage_r_artifact": "backend/governance-evidence/rehp1bh4-0-r1/stage-r-reconciliation.json authorization = 'DEC-REHP-866..895' - CORRECT",
+  "corrective_association_artifact": "authorization = 'DEC-REHP-874 (F133)' - CORRECT",
+  "conclusion": "Actual authority binding in ALL persisted execution/evidence records is DEC-REHP-866..895. The discrepancy is REPORTING-ONLY (final report acknowledgement sentence). No retroactive compliance claim; no binding defect demonstrated."
+ },
+ "source": {"family": "owner-authorization", "id": "DEC-REHP-896..930"}
+}

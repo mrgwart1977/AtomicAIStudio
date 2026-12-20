@@ -1,0 +1,78 @@
+{
+  "artifact": "rehp1c3-ci-recovery-gate0a-checkpoint",
+  "schema": "rehp1c3cirec-verif/v1",
+  "deliverables": [1],
+  "created_utc_observed": "2026-12-06T05:09:14Z",
+  "timestamp_provenance": "machine-observed",
+  "owner_authorization": {
+    "instruction_title": "ATOMIC AI STUDIO - REHP-1C-III FINAL IMPLEMENTATION RECONCILIATION, CI CANCELLATION DISPOSITION, BOUNDED TARGETED PYTHON 3.14 RECOVERY AND CONDITIONAL EXACT-HEAD ACCEPTANCE READINESS AUTHORIZATION",
+    "decisions": "DEC-REHP-219-232",
+    "selected_option": "B - one separately authorized targeted recovery of the cancelled Python 3.14 CI job, conditional on successful read-only reconciliation",
+    "rejected": "Option A (acceptance on existing evidence) at this stage",
+    "deferred": "Option C and all workflow timeout adjustments"
+  },
+  "accepted_checkpoint": {
+    "main": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "accepted_pr": 228,
+    "accepted_merged_main_ci": "47592706242",
+    "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "disposition_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "rehp1c2_final_custody_manifest": "3d1c9324797214d42fa449e1e5a09b80a7e3b045fc5996ddc02debe66d9de0f4 (4547 bytes)"
+  },
+  "immutable_candidate": {
+    "commit": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "parent": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "files": {
+      "backend/governance/aec.py": "df11bee8973fe15a7b22dadfcfae021267a39d75bf24f00185c2a5674e7858cc",
+      "backend/tests/test_governance_aec.py": "b12a11bb87e96d5dfa0cf0faec3edf558ac2814d7c6350bedeb9739189fb437a"
+    },
+    "dec_220": "no amendment, rebase, replacement, source correction or additional commit"
+  },
+  "original_tested_merge": {
+    "sha": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+    "ordered_parents": ["309b25cb7808c613726931366121c270dc5b7f7c", "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"],
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "tree_equivalence": "candidate tree == tested merge tree (verified via GitHub API)"
+  },
+  "original_run": {
+    "run_id": "47604111051",
+    "attempt": 1,
+    "run_attempt_field": 1,
+    "event": "pull_request",
+    "pr": 229,
+    "cancelled_job": {
+      "name": "backend (3.14)",
+      "job_id": "145938763838",
+      "conclusion": "cancelled",
+      "mechanism": "job timeout-minutes=75 reached during Tests step; pytest KeyboardInterrupt at 4445.80s",
+      "partial_outcomes": {"passed": 3505, "skipped": 10, "failed": 0, "undispositioned": 1262}
+    }
+  },
+  "original_mandatory_stop_condition": "E2 failure after exhausted original CEVIF allowance (E1 51p/2f -> 34-site correction -> E2 52p/1f -> stop); recovery under DEC-REHP-204-218 completed through PR CI observation",
+  "conditional_recovery_authority": {
+    "scope": "exactly one targeted rerun of job 145938763838 within run 47604111051",
+    "command_form": "gh run rerun 47604111051 --job 145938763838",
+    "budget": "single invocation; no retry; no full-workflow rerun; no --failed substitution",
+    "preconditions": ["Stage R PASS or PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS", "exact job ID verified from retained authoritative GitHub evidence"],
+    "preserved_constraints": ["75-minute backend job timeout unchanged", "no workflow modification", "no dependency change", "no runner configuration change"]
+  },
+  "cross_attempt_exception": "DEC-REHP-228: exact, non-transitive cross-attempt evidence association for run 47604111051 / candidate ec31cd1 / tested merge 3ed734a / cancelled job 145938763838 only; not standing authority",
+  "preservation_requirements": ["DEC-REHP-224 cancellation preserved as incomplete verification", "DEC-REHP-225 all original evidence preserved; missing observations not reconstructed", "P1-P10 evidence procedures", "create-only artifacts under backend/governance-evidence/rehp1c3-ci-recovery/"],
+  "mandatory_stop_conditions": "authorization section 21 stop conditions apply in full",
+  "gate0_verification": {
+    "origin_main": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "local_head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b (candidate branch checked out)",
+    "tracked_modifications": 0,
+    "remote_branch_head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b (no subsequent push)",
+    "post_freeze_source_integrity": "working files CRLF-normalized; tr -d '\\r' digests match committed blobs exactly",
+    "prior_ci_rerun": "none (run_attempt=1)",
+    "ruleset_26991619": "Atomic Dream Engine - Main Protection, enforcement=active",
+    "opentelemetry_api_pin": "1.45.3 (pyproject.toml line 34)",
+    "backend_job_timeouts": "75 minutes on both backend legs (ci.yml lines 91, 169)",
+    "migration_head": "0030_u4 (single head, 30 revisions)",
+    "historical_fingerprints": "membership 5aeb48be... and policy d3b7d962... independently recomputed via evidence_schema recipes - exact match",
+    "local_main_note": "local 'main' ref 3fecfed is stale relative to origin/main; authoritative accepted checkpoint is origin/main=309b25c (no action taken; observation only)"
+  }
+}

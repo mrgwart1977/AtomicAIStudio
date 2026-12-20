@@ -1,0 +1,25 @@
+=== PREDECESSOR + REPOSITORY AUTHORITY (GATE 0) ===
+
+OD210-C1 completion package: manifest sha256
+f8c337526162f0dce329400934c6abd60918d9f20a4c320b23b2e44662a680e0
+— MATCH. 19/19 verified (sha256sum -c, 0 failures), 20 physical.
+R55B8 prep package: manifest 1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808
+— MATCH. 15/15 verified, 16 physical. Chain carried: R55B7
+470bef79…/16 | R55B6 165a7232…/13 | R55B5 b7906567…/15 |
+R55B4 0ec01fc6…/16 — preserved, unchanged.
+
+REMOTE: origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 —
+re-fetched, NO DRIFT. Tree fd4280cb / parents
+[7eeaff37, da358b4] / PR #253 / CI 49464062375/1.
+SUBSTANTIVE: 7eeaff37 / d6e9db73 / PR #252 / CI 49453834993/1 /
+baseline 5,285 / 394 / 2,190+12 / policy d3b7d962 /
+2026-12-15T04:11:37Z — unchanged.
+
+WORKSPACE: HEAD b6c84b28; 4 modified tracked + untracked set
+(governance-evidence, execution_custody, test, ci-artifacts-*,
+docs/*-evidence, evidence/) — identical to OD210-C1 record;
+preserved, unmutated.
+
+STATUS: baseline 5,285 | PCS-6 BLOCKED | REHP-4 UNAUTHORIZED |
+OQ-01 FAIL / OQ-02..22 NOT-EXECUTED | i7 OPEN bounded-
+nonblocking | tooling Option B, sigsum PRESENT-UNVERIFIED.

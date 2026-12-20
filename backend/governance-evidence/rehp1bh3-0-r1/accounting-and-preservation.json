@@ -1,0 +1,90 @@
+{
+ "artifact": "rehp1bh3-0-r1-accounting",
+ "schema": "rehp1bh3-0-r1-accounting/v1",
+ "deliverables": [
+  1,
+  2,
+  44,
+  45,
+  46,
+  48,
+  49,
+  50,
+  52
+ ],
+ "created_utc_observed": "2026-12-07T06:15:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "h4_preservation": "H4-V1..V10 fully deferred, zero discharged; corrected coverage classification preserved: 4 direct / 3 indirect / 5 static-only (static-only NEVER dynamically verified); H3 adds S24-S45 proposals as H3-scoped dynamic obligations, no H4 duplicate allocation",
+ "cipr": {
+  "retained_durations": {
+   "pr_3_12_s": 3908,
+   "pr_3_14_s": 3882,
+   "main_3_12_s": 2947,
+   "main_3_14_s_approx": 3060
+  },
+  "distinctions": "job duration != test-session duration; cumulative runner-hours != wall-clock; headroom PR ~10min vs merged-main ~24-26min",
+  "h3_cost_estimate": "+4-6 bounded record writes + one ns-lock hold per execution; marginal vs existing record classes; est. suite delta small; NO benchmark performed; retained-evidence only; CIPR stays HIGH priority"
+ },
+ "guarantees": [
+  "H12 launch linearization preserved",
+  "root->ns ordering preserved",
+  "stop enforcement prospective+persistent",
+  "unresolved lineage-scoped blocking",
+  "single-use recovery ownership",
+  "reservation association",
+  "single-use launch ownership",
+  "nested authority+carved budgets",
+  "262144B headroom",
+  "create-only publication",
+  "fail-closed unsupported platform",
+  "independent acceptance",
+  "non-escalation",
+  "sensitive protection"
+ ],
+ "non_guarantees": [
+  "unmediated-command prevention",
+  "unrelated-root prevention",
+  "universal capacity",
+  "universal terminal publication",
+  "durability of never-published observation",
+  "trusted identity pre-G1-R1",
+  "trusted/rollback-resistant time",
+  "universal causal order",
+  "process-tree containment pre-ECG-PCT",
+  "CI scheduling control",
+  "operational adoption"
+ ],
+ "fingerprints_final": {
+  "inventory": 14,
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+  "multiset_match": true,
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+  "pathbound_match": true
+ },
+ "accounting": {
+  "pytest_invocations": 0,
+  "collection_invocations": 0,
+  "verifier_invocations": 0,
+  "diagnostics": 0,
+  "benchmarks": 0,
+  "ci_invocations": 0,
+  "commits": 0,
+  "pushes": 0,
+  "prs": 0,
+  "source_modifications": 0,
+  "test_modifications": 0,
+  "tracked_doc_modifications": 0,
+  "evidence_deletions": 0,
+  "evidence_overwrites": 0,
+  "read_only_operations": "git/gh api reads, file reads, sha256 recomputation, canonical digest recomputation",
+  "create_only_writes": "5 artifacts under rehp1bh3-0-r1/"
+ },
+ "deviations_limitations": [
+  "file-byte sha256 of protected_manifest/disposition_policy differs from canonical digests BY DESIGN - canonical membership_digest/policy_digest recomputed per evidence_schema recipe: both MATCH",
+  "51-deliverable map in F15 is a grouping reconstruction by theme ranges (exact per-line wording not independently recoverable per deliverable) - flagged",
+  "45-scenario count has one flagged split decision (S45 family 1 vs 3 entries)",
+  "headroom derivation and terminal v1-vs-v2 schema decisions deferred to ratification",
+  "no live CI observation possible for outcome record design - assessed from retained evidence only",
+  "E3 actual exit remains permanently UNKNOWN (P1/P5); H12-D1 diagnostic-only; all preserved"
+ ]
+}

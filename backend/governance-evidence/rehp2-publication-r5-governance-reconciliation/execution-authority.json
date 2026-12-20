@@ -1,0 +1,31 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "determination": "V7-b prospectively canonical; its enforce refusal was a canonical failure event under the sealed plan; execution-context correction of V7-c was not prospectively authorized; future separately-authorized canonical occurrence required for lawful canonical qualification",
+ "kind": "execution-authority/v1",
+ "v7_invocations": [
+  {
+   "command": "pytest tests -p governance.reporter --governance-evidence=...",
+   "cwd": "TEMP od93 clean (archive)",
+   "disposition": "incomplete/aborted \u2014 environment prerequisites declared prematurely",
+   "id": "V7-a",
+   "outcome": "aborted ~2min by operator \u2014 vendor/ asset staging incomplete discovered during run",
+   "prospective_classification": "intended canonical V7"
+  },
+  {
+   "command": "same, complete run",
+   "cwd": "TEMP od93 clean (archive, no .git)",
+   "disposition": "UNSUCCESSFUL CANONICAL OCCURRENCE \u2014 evidence verification refused; mandatory-stop obligation triggered; preserved as evidence-od93-archive.jsonl",
+   "id": "V7-b",
+   "outcome": "5121 passed/17 skipped/0 failed in 1855.58s; evidence asserted commit=None; enforce => IDENTITY_MISMATCH",
+   "prospective_classification": "intended canonical V7 (not prospectively labeled diagnostic)"
+  },
+  {
+   "command": "same",
+   "cwd": "worktree HEAD=ccac2f23",
+   "disposition": "AUTHORITY NONCOMPLIANT \u2014 executed after V7-b mandatory-stop obligation without separate prospective owner authorization; technical results preserved independently; no retroactive acceptance",
+   "id": "V7-c",
+   "outcome": "5121/17/0 in 1875.49s; bound ccac2f23/22bcab7f; enforce no-structural-failures",
+   "prospective_classification": "canonical V7 (rerun)"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+OD175 / PCS-6C-R3-R36 — FOCUSED FINAL RECONCILIATION TQ-09..12 (§12)
+====================================================================
+Inspected: sealed r2 d13548e4, helper :473-499, call site :592-594.
+
+TQ-09 NATIVE ARGUMENT CONVERSION — PASS.
+  GetProcessId(h) / WaitForSingleObject(h, 0):
+  h = wintypes.HANDLE(int(sp._handle)) — HANDLE is c_void_p subclass;
+    the ctypes object marshals at pointer width (64-bit safe) — an explicit
+    correctly-typed argument, not an untyped int. PASS.
+  timeout literal 0 -> Python int -> inferred c_int -> DWORD 0. PASS.
+  Absence of argtypes is NOT a defect here: the explicitly-typed HANDLE
+  argument establishes the required conversion; consistent with the file's
+  proven convention (:169-177 supervisor path).
+
+TQ-10 NATIVE RETURN NORMALIZATION — *** MATERIAL DEFECT ***
+  No restype declared => ctypes default restype = c_int (SIGNED 32-bit).
+  Actual native WAIT_FAILED (0xFFFFFFFF) therefore arrives as -1, NOT
+  4294967295. Line :495 `if r == 0xFFFFFFFF:` is a DEAD BRANCH on the real
+  native path: WAIT_FAILED falls through to
+  `observation-failed-waitresult--1` — still rejects (fail-closed holds)
+  but the designed waitfailed-gle-* class and its captured GLE evidence
+  never attach on the real path.
+  WORSE: a synthetic stub returning literal 0xFFFFFFFF WOULD match the
+  dead branch — falsely confirming correctness and concealing the actual
+  conversion contract (exactly the TQ-10 prohibition).
+  WAIT_TIMEOUT 0x102 / WAIT_OBJECT_0 0x0 are positive — unaffected.
+  CONFIRMED BY SOURCE => REGISTERED F-2-840 (entry 04).
+  Recommended correction (proposed r3 — NOT created, unauthorized):
+    if r == -1 or r == 0xFFFFFFFF:   # c_int vs DWORD marshalling
+        return False, "observation-failed-waitfailed-gle-" + str(gle)
+  (equivalently normalize `r = r & 0xFFFFFFFF` immediately post-call).
+
+TQ-11 NATIVE ERROR AVAILABILITY — PASS.
+  kernel32 bound use_last_error=True (:20) => ctypes.get_last_error()
+  returns the private saved copy — valid mechanism. set_last_error(0)
+  precedes each native call (zero-initialized -> nonzero capture is real,
+  zero capture = unavailable/none — not fabricated). Immediate capture:
+  GLE read at :485 and :490 directly after the calls. Stale-error
+  attribution prevented by the explicit zero-init. PASS.
+
+TQ-12 COMPLETE OBSERVATION-STATE DOMAIN — PASS WITH TQ-10 EXCEPTION.
+  Input domain (valid/invalid/missing handle, identity failure, mismatch,
+  all wait results, exceptions, unexpected evidence) is fully classified
+  by the four active states — the accidental waitresult--1 path still
+  rejects (domain coverage intact; the defect is label/evidence routing,
+  not uncovered domain). INDETERMINATE remains a legitimate RESERVED
+  class — domain is adequately classified without it; not claimed as
+  implemented; no artificial branch. Conditionally accepted as reserved
+  per owner decision — reconciliation complete.
+
+STOP DECISION: TQ-10 material deficiency => correction requires an r3
+successor — NOT authorized this stage. HALT BEFORE EXECUTABLE ASSET
+CREATION. No driver, no configuration created. Outcome C.

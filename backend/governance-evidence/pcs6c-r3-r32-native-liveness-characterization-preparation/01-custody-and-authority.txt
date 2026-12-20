@@ -1,0 +1,18 @@
+OD171 / PCS-6C-R3-R32 — CUSTODY AND AUTHORITY VERIFICATION
+=========================================================
+Verification time basis: local session clock, stage start.
+
+OD170 namespace: backend/governance-evidence/pcs6c-r3-r31-native-liveness-anomaly-reassessment/
+Expected manifest: 341714f10d661ff73e91123e1dffba24ee95c7095cb4cdff589cb5e4cfb8e858, 10 entries.
+Result: VERIFIED 10/10 raw-byte identities match manifest. Custody preserved.
+
+OD169 manifest ad64d6b94fe716e8672a0d29166e794ce040dfb7a6ffae27cea60e758d03eb9c: preserved (verified OD170-stage and re-verified).
+
+Cumulative custody arithmetic: 170 packages / 2,859 entries (pre-OD170) + OD170 10 = 171 / 2,869. VERIFIED.
+
+Repository authority: origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564,
+tree fd4280cbf49798afae5f5a7adcd98584db01b26d, parents [7eeaff37, da358b4], PR #253 MERGED. No drift.
+Substantive authority: 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd / d6e9db73ee5d3269cab35670d7c0e87f5e395d2f / PR #252 / 49453834993/1. Preserved.
+Failed merged-main occurrence 49464062375/1: preserved.
+Frozen candidate 55c0c2301cb4ea33b703d08bedfcfac651057401: preserved, untouched.
+Protected environments: b6c84b28 dirty worktree, 3fecfeda stale main, r3r5 deletions, cap.pml, 11-file staged set, 3,482-file managed runtime — all untouched, no materialization.

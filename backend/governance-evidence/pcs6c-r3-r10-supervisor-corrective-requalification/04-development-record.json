@@ -1,0 +1,73 @@
+{
+ "dev_supervisor_invocations": 13,
+ "dev_workload_launches": 14,
+ "dev_case_invocations_incl_seq": 13,
+ "dev_runs": [
+  {
+   "id": "dev1-hang",
+   "purpose": "normal/io",
+   "result": "hang — job_pids count parse off-by-4 (NumberOfProcessIdsInList) — fixed"
+  },
+  {
+   "id": "dev1",
+   "purpose": "normal io",
+   "result": "PASS — separate stdout/stderr captured; job-members correct"
+  },
+  {
+   "id": "dev2",
+   "purpose": "delete->stop",
+   "result": "STOP-INTEGRITY; native fs-event; vio->term 0.2ms"
+  },
+  {
+   "id": "dev3",
+   "purpose": "observer_die",
+   "result": "TIMEOUT — blocking RDCW can't check timers — reworked to overlapped+timed-wait"
+  },
+  {
+   "id": "dev4",
+   "purpose": "runtime refuse",
+   "result": "REFUSED-IDENTITY"
+  },
+  {
+   "id": "dev5",
+   "purpose": "transient",
+   "result": "STOP-INTEGRITY via notification path"
+  },
+  {
+   "id": "dev6",
+   "purpose": "descendant io",
+   "result": "STOP-INTEGRITY"
+  },
+  {
+   "id": "dev7-seq",
+   "purpose": "nested sequencer",
+   "result": "N3 NOT-EXECUTED after N2 unexpected — control path proven"
+  },
+  {
+   "id": "dev8",
+   "purpose": "observer_die overlapped",
+   "result": "STOP-OBSERVER term 0.2ms"
+  },
+  {
+   "id": "dev9",
+   "purpose": "normal",
+   "result": "PASS"
+  },
+  {
+   "id": "dev10",
+   "purpose": "observer_loss",
+   "result": "STOP-OBSERVER term 0.2ms"
+  },
+  {
+   "id": "dev11",
+   "purpose": "tree",
+   "result": "STOP-INTEGRITY term 0.1ms"
+  },
+  {
+   "id": "dev12-probe",
+   "purpose": "RDCW resource characterization",
+   "result": "1450 reproduced deterministically under pending-read reissue pattern; all buffer sizes issue OK"
+  }
+ ],
+ "budgets": "dev wl launches 14/20; dev case invocations 13/30; builds 0/4"
+}

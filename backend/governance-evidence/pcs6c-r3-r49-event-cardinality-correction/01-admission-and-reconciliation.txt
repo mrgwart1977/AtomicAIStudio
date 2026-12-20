@@ -1,0 +1,24 @@
+R49 STAGE-A — CUSTODY + RECONCILIATIONS
+authority 21c84a6c / 7eeaff37; custody R47 f800a266 14/14 + R48
+e9d06baf 12/12 re-verified (188/3038).
+OD188 registration verified (no duplicate owner-decision record).
+R48 ledger: 30/30 unique, 28+2; roster 4 PASS + 1 FAIL + 32 NE
+(16 selected-suppressed + 16 slice-excluded), unique ids, abort
+origin VS-20 post-check override — preserved, not upgraded.
+Fresh VS-18 regression preserved (T1-T0=0.0026, clock_agreement).
+F-2-844 CLOSED-QUALIFIED preserved.
+F-2-845 CLOSED-RECONCILED conditional -> VERIFIED: permanent R44
+exceedance record preserved AND corrective control applied in R47
+(5/5) AND R48 (~13/80, single interval, no resets) -> all mandatory
+closure requirements satisfied -> CLOSED-RECONCILED, historical
+exceedance permanently recorded.
+F-2-846 OPEN — root cause + attribution verified:
+  r5:668-669 == cf725a71:642-643 nviol==1 on kind=="violation" records
+  producer: supervisor 25cb7a97 :199 primary vkind in ACT_NAMES
+    {added,removed,modified,rename-old,rename-new}; :220 secondary-
+    inventory-diff sentinel, co-emits inside stop window (0.5s tick);
+    verified in 8/8 actual streams (VS-02/09/10/12/13/16/18/20).
+  structural unsatisfiability: records!=incidents; persistent diff
+  guarantees secondary co-emission -> nviol>=2 always.
+SIBLING CARDINALITY AUDIT: nviol==1 sole count site; :693/:783
+any(violation) unaffected; single defect site.

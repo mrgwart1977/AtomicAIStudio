@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1civ-d-scope-sufficiency",
+ "schema": "readiness-assessment/v1",
+ "authority": "DEC-REHP1C4D-OD63 sections 8-12",
+ "predecessor_reconciliation": {
+  "iv_a": "formally closed — observer evidence_observe.py on accepted tree (blob fb9cca65), 12 N_A nodes, baseline promotion 4905->4932, merge d9a137cd, run 48204783673 green, r554 closure matrix SATISFIED",
+  "iv_b": "formally closed — evaluator aec_eval.py on accepted tree (blob 89412b19), 33 N_B nodes, OD56->OD62 chain complete, baseline promotion 4935->4968, Tier-2 371->404, checkpoint 0f73761c",
+  "dependency_relationship": "IV-A delivered observer substrate consumed contractually by IV-B (input-supplied observation); IV-D consumes both closures + integrated verification evidence — all satisfied"
+ },
+ "cumulative_tree_inventory": {
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "boundary": "exactly 3 files per DEC-1199 ratified boundary: evidence_observe.py + aec_eval.py + test_governance_aec_eval.py — all present, exact blobs verified via git ls-tree on merged commit; zero cumulative scope deviation"
+ },
+ "integrated_contract": {
+  "observation": "input-supplied observe-record/v1 (bounded 4096, nullable, opaque-ref policy R-S1..9)",
+  "evaluation": "aec_eval.evaluate_integrated -> aec.evaluate + tei.evaluate verbatim L2 reuse",
+  "projection": "requirements -> aec-requirements/v1 + tei-input/v1 per-schema sanitization",
+  "bounds": "B15 enforced; schemas S1-S7 verbatim; determinism; provenance + result digest; owner_acceptance=NOT_EVALUATED; exec-authority imports absent; TOCTOU disclosed",
+  "verification_distinction": "all of the above = STATIC source inspection + previously-executed qualifying verification — NO new dynamic verification claimed"
+ },
+ "inventory_reconciliation": {
+  "iv_inventory": "45 ratified nodeids (digest b1a6de07) — 12 N_A preserved + 33 N_B passing; 45/45 on all 4 qualifying provider legs = 180/180; OD59 supplementary 45/45",
+  "mandatory": "32-node inventory incl. entry 20; 160/160 qualifying local+provider; OD58 historical 31/32 preserved separately",
+  "distinction": "unique identities vs repeated outcomes preserved"
+ },
+ "sufficiency_matrix": {
+  "iv_d_closeout_doc_content": {"class": "PARTIAL", "requirement": "consolidated closeout documentation recording integrated IV acceptance, all dispositions, preserved failures (OD58 F, V5-R551, R5/R5.5), permanent limitations (F264, RC-U, AT-10, TOCTOU), custody totals, residual-risk acceptance, remaining holds", "evidence": "all source material exists in 63 sealed packages — the DOC ITSELF does not exist; requires bounded tracked-file authoring + docs PR + merged-main verification"},
+  "descriptive_doc_sync": {"class": "PARTIAL", "requirement": "AGENTS.md + ROADMAP.md carry stale statements post-OD62 (see doc-inventory record)", "evidence": "stale lines identified; sync is a tracked-file change — may fold into the closeout stage or separate PCS"},
+  "technical_verification": {"class": "NOT REQUIRED", "evidence": "45-node inventory + mandatory 32/32 + collection 4968 verified on accepted main across 4 provider legs; no originating authority requires a fresh occurrence for the docs stage beyond the standard docs-PR merged-main verification"},
+  "source_implementation": {"class": "NOT REQUIRED", "evidence": "3-file boundary complete on accepted tree; no originating IV-D code requirement exists (P11: IV-C/IV-D folded into IV-B verification + closeout docs)"},
+  "integrated_acceptance_decision": {"class": "SATISFIED-for-scope", "evidence": "OD62 promotion-and-closure record formally closed IV-B with integrated binding; IV-D closeout doc records it for the program — the doc-stage itself awaits authorization"}
+ }
+}

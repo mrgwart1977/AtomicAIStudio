@@ -1,0 +1,18 @@
+{
+  "schema": "pcs6cr3r7-shutdown/v1",
+  "finalization": "cap.pml auto-finalized at duration bound; 13,381,589 bytes; SHA-256 8c90f5ba9fbdf351195f07833edb1d17a4dc2adc770fac3d69667f8c6ce72353",
+  "residual": {
+    "processes": "none (procmonc64 exited)",
+    "driver": "no PROCMON-registered driver in Win32_SystemDriver",
+    "fltmc": "access denied — minifilter enumeration not verifiable non-elevated",
+    "session_store": "C:\\ProgramData\\SysinternalsProcmonSessions ACL'd admin — terminal metadata cleanup attempted via elevated session cleanup c5e89a30… (unverifiable non-elevated)",
+    "registry": "procmonc64 may retain user config under HKCU\\Software\\Sysinternals — harmless settings state"
+  },
+  "raw_capture": {
+    "location": "C:\\Projects\u0007tomic-ai-studio\\.od146-work\\cap.pml",
+    "size": 13381589,
+    "export": "cap-full.jsonl (9,749 records) + procs.jsonl (755 process records incl. full command lines)",
+    "privacy": "RESTRICTED — contains system-wide process inventory incl. command lines; retained access-controlled in stage work dir, NOT published to governed namespace",
+    "sha256_pml": "8c90f5ba9fbdf351195f07833edb1d17a4dc2adc770fac3d69667f8c6ce72353"
+  }
+}

@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r20",
+ "doc": "06-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR20-01": "PASS",
+  "RR20-02": "PASS",
+  "RR20-03": "PASS",
+  "RR20-04": "PASS",
+  "RR20-05": "PASS",
+  "RR20-06": "PASS",
+  "RR20-07": "PASS",
+  "RR20-08": "PASS",
+  "RR20-09": "PASS",
+  "RR20-10": "ASSESSED",
+  "RR20-11": "PASS",
+  "RR20-12": "PASS",
+  "RR20-13": "PASS",
+  "RR20-14": "PASS",
+  "RR20-15": "PASS",
+  "RR20-16": "PASS",
+  "RR20-17": "PASS",
+  "RR20-18": "PASS",
+  "RR20-19": "PASS",
+  "RR20-20": "PASS",
+  "RR20-21": "PASS",
+  "RR20-22": "PASS",
+  "RR20-23": "PASS",
+  "RR20-24": "FAIL",
+  "RR20-25": "PASS",
+  "RR20-26": "ASSESSED",
+  "RR20-27": "PASS",
+  "RR20-28": "PASS",
+  "RR20-29": "PASS",
+  "RR20-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 25,
+  "ASSESSED": 4,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR20-10": "OD158 contemporaneous full-runtime verify at both boundaries not fully evidenced - recorded as historical gap",
+  "RR20-24": "PD-09/PD-10 unexpected synthetic failures established - safety-relevant",
+  "RR20-26": "mechanism partially established (M3) + unresolved proximate cause (M8)",
+  "RR20-30": "Outcome C"
+ },
+ "recorded": "2026-12-17T00:55:16.378704+00:00"
+}

@@ -1,0 +1,8 @@
+{
+ "activation": "PERFORMED - promotion-and-closure-record.json published in this namespace (create-only activation)",
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "cumulative": "100 packages pending manifest seal",
+ "kind": "final-activation-verification/v1",
+ "outcome": "A",
+ "verified": "record exists; sha256 recorded in manifest; baseline 5138 with corrected ratified digests activated; previous records byte-exact preserved"
+}

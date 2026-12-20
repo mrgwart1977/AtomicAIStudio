@@ -1,0 +1,7 @@
+{
+  "mode": "policy",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}
+EXIT=0

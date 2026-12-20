@@ -1,0 +1,33 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "11-launch-accounting",
+ "schema": "accounting/v2",
+ "elevated_sessions": 4,
+ "owner_signins": 2,
+ "probes": {
+  "sealed_roster": 12,
+  "executed": 12,
+  "unexpected": 0
+ },
+ "runtime_launches": {
+  "python312": 4,
+  "python314": 2,
+  "pwsh7": 4,
+  "powershell51": 3,
+  "total": 13,
+  "ceiling": 20
+ },
+ "downloads": {
+  "pwsh7_zip": "1 (115,465,936 B, published digest matched)",
+  "api_metadata": "release+hashes queries",
+  "ceiling": "1 distribution <=200MiB - met"
+ },
+ "storage": {
+  "runtime_python312_mb": "~180",
+  "runtime_pwsh7_mb": "~110",
+  "within_4GiB": true
+ },
+ "reruns": 0,
+ "unexpected_mutations": 0,
+ "recorded": "2026-12-16T12:59:54.194002+00:00"
+}

@@ -1,0 +1,527 @@
+backend (3.14)	Set up job	﻿2026-12-03T21:47:48.3229361Z Current runner version: '2.338.2'
+backend (3.14)	Set up job	2026-12-03T21:47:48.3541740Z ##[group]Runner Image Provisioner
+backend (3.14)	Set up job	2026-12-03T21:47:48.3542650Z Hosted Compute Agent
+backend (3.14)	Set up job	2026-12-03T21:47:48.3543794Z Version: 20261111.635
+backend (3.14)	Set up job	2026-12-03T21:47:48.3544489Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+backend (3.14)	Set up job	2026-12-03T21:47:48.3545196Z Build Date: 2026-11-11T01:49:01Z
+backend (3.14)	Set up job	2026-12-03T21:47:48.3545847Z Worker ID: {3619ba52-7896-46cc-98df-74cd56b61502}
+backend (3.14)	Set up job	2026-12-03T21:47:48.3546513Z Region: eastus
+backend (3.14)	Set up job	2026-12-03T21:47:48.3547075Z Cloud: Azure
+backend (3.14)	Set up job	2026-12-03T21:47:48.3547613Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-03T21:47:48.3549094Z ##[group]Operating System
+backend (3.14)	Set up job	2026-12-03T21:47:48.3549775Z Microsoft Windows Server 2025
+backend (3.14)	Set up job	2026-12-03T21:47:48.3550354Z 10.0.26100
+backend (3.14)	Set up job	2026-12-03T21:47:48.3550854Z Datacenter
+backend (3.14)	Set up job	2026-12-03T21:47:48.3551345Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-03T21:47:48.3551847Z ##[group]Runner Image
+backend (3.14)	Set up job	2026-12-03T21:47:48.3552433Z Image: windows-2025-vs2026
+backend (3.14)	Set up job	2026-12-03T21:47:48.3553048Z Version: 20261129.326.1
+backend (3.14)	Set up job	2026-12-03T21:47:48.3554151Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+backend (3.14)	Set up job	2026-12-03T21:47:48.3556082Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+backend (3.14)	Set up job	2026-12-03T21:47:48.3557089Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-03T21:47:48.3558101Z ##[group]GITHUB_TOKEN Permissions
+backend (3.14)	Set up job	2026-12-03T21:47:48.3559948Z Contents: read
+backend (3.14)	Set up job	2026-12-03T21:47:48.3560539Z Metadata: read
+backend (3.14)	Set up job	2026-12-03T21:47:48.3561088Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-03T21:47:48.3563695Z Secret source: Actions
+backend (3.14)	Set up job	2026-12-03T21:47:48.3564713Z Cache mode: write
+backend (3.14)	Set up job	2026-12-03T21:47:48.3565397Z Prepare workflow directory
+backend (3.14)	Set up job	2026-12-03T21:47:48.4838302Z Prepare all required actions
+backend (3.14)	Set up job	2026-12-03T21:47:48.4889004Z Getting action download info
+backend (3.14)	Set up job	2026-12-03T21:47:48.7790403Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend (3.14)	Set up job	2026-12-03T21:47:49.0021922Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+backend (3.14)	Set up job	2026-12-03T21:47:49.2613420Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+backend (3.14)	Set up job	2026-12-03T21:47:49.7017999Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+backend (3.14)	Set up job	2026-12-03T21:47:50.1856351Z Complete job name: backend (3.14)
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-03T21:47:50.3438482Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3439617Z with:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3439939Z   repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3442488Z   token: ***
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3442730Z   ssh-strict: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3442965Z   ssh-user: git
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3443207Z   persist-credentials: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3443485Z   clean: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3443732Z   sparse-checkout-cone-mode: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3444023Z   fetch-depth: 1
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3444285Z   fetch-tags: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3444524Z   show-progress: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3444764Z   lfs: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3445001Z   submodules: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3445241Z   set-safe-directory: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3445536Z   allow-unsafe-pr-checkout: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.3446019Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.4955376Z Syncing repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.4956881Z ##[group]Getting Git version info
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.4957439Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:50.7938483Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.2061743Z git version 2.56.1.windows.1
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.2195804Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.2202196Z Temporarily overriding HOME='D:\a\_temp\10d627e2-f4a8-44b4-8be4-b580d7388dda' before making global git config changes
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.2203018Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.2206532Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.3122321Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.3129479Z ##[group]Initializing the repository
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.3147537Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.5908714Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.5976543Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.6873643Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.6874493Z ##[group]Disabling automatic garbage collection
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.6883712Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.7319949Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.7321153Z ##[group]Setting up auth
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.7339892Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:51.7796553Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:53.8216852Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:53.8594111Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:54.3870441Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:54.4254778Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:54.9833156Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:55.0218438Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:55.0219182Z ##[group]Fetching the repository
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:55.0232032Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d159496502b68b814d4e53509e71ee148ead19ae:refs/remotes/origin/main
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8357321Z From https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8358629Z  * [new ref]         d159496502b68b814d4e53509e71ee148ead19ae -> origin/main
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8407585Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8408314Z ##[group]Determining the checkout info
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8410797Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8420745Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.8943303Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.9328496Z ##[group]Checking out the ref
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:57.9337420Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:58.5107212Z Switched to a new branch 'main'
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:58.5129512Z branch 'main' set up to track 'origin/main'.
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:58.5207581Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:58.5665807Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T21:47:58.6045346Z d159496502b68b814d4e53509e71ee148ead19ae
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	﻿2026-12-03T21:47:58.6540815Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6541333Z with:
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6541531Z   python-version: 3.14
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6541931Z   cache: pip
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6542316Z   cache-dependency-path: backend/pyproject.toml
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6542774Z   check-latest: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6547287Z   token: ***
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6548617Z   update-environment: true
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6549103Z   allow-prereleases: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6549490Z   freethreaded: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.6549880Z ##[endgroup]
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.8177836Z ##[group]Installed versions
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.8384445Z (node:2360) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.8386154Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.8386950Z Successfully set up CPython (3.14.10)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:47:58.8387702Z ##[endgroup]
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:07.9063284Z Cache hit for: setup-python-Windows-x64-python-3.14.10-pip-cd455607dc435ef00ea3a427455aafee0a4f2b39d0177ace0d82d7950e59896a
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:07.9193946Z (node:2360) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:08.5425308Z Received 72299142 of 72299142 (100.0%), 117.9 MBs/sec
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:08.5427488Z Cache Size: ~69 MB (72299142 B)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:08.5456610Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/6dc22b91-7bc3-48d9-baa4-a9e3d4f46f2a/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:09.2930475Z Cache restored successfully
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-03T21:48:09.2978900Z Cache restored from key: setup-python-Windows-x64-python-3.14.10-pip-cd455607dc435ef00ea3a427455aafee0a4f2b39d0177ace0d82d7950e59896a
+backend (3.14)	FFmpeg binary cache	﻿2026-12-03T21:48:09.4326997Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4327453Z with:
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4327646Z   path: backend/vendor
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4328015Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4328449Z   enableCrossOsArchive: false
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4328692Z   fail-on-cache-miss: false
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4328931Z   lookup-only: false
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4329120Z   save-always: false
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4329292Z env:
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4329543Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4330048Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4330519Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4330936Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4331349Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.4331715Z ##[endgroup]
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.5681054Z (node:8676) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.5681809Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.7434528Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:09.7549075Z (node:8676) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:10.6909598Z Received 141063339 of 141063339 (100.0%), 148.3 MBs/sec
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:10.6913577Z Cache Size: ~135 MB (141063339 B)
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:10.6954683Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/acc7fd75-099c-44d1-a512-442526d4f60b/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:11.1043096Z Cache restored successfully
+backend (3.14)	FFmpeg binary cache	2026-12-03T21:48:11.1235159Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	Install backend	﻿2026-12-03T21:48:11.1565182Z ##[group]Run pip install -e ".[dev]"
+backend (3.14)	Install backend	2026-12-03T21:48:11.1565585Z ^[[36;1mpip install -e ".[dev]"^[[0m
+backend (3.14)	Install backend	2026-12-03T21:48:11.2183395Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Install backend	2026-12-03T21:48:11.2184075Z env:
+backend (3.14)	Install backend	2026-12-03T21:48:11.2184395Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Install backend	2026-12-03T21:48:11.2185391Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Install backend	2026-12-03T21:48:11.2185971Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Install backend	2026-12-03T21:48:11.2186450Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Install backend	2026-12-03T21:48:11.2186916Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Install backend	2026-12-03T21:48:11.2187294Z ##[endgroup]
+backend (3.14)	Install backend	2026-12-03T21:48:19.5478686Z Obtaining file:///D:/a/AtomicAIStudio/AtomicAIStudio/backend
+backend (3.14)	Install backend	2026-12-03T21:48:19.5512736Z   Installing build dependencies: started
+backend (3.14)	Install backend	2026-12-03T21:48:21.9315086Z   Installing build dependencies: finished with status 'done'
+backend (3.14)	Install backend	2026-12-03T21:48:21.9331539Z   Checking if build backend supports build_editable: started
+backend (3.14)	Install backend	2026-12-03T21:48:22.6341373Z   Checking if build backend supports build_editable: finished with status 'done'
+backend (3.14)	Install backend	2026-12-03T21:48:22.6370555Z   Getting requirements to build editable: started
+backend (3.14)	Install backend	2026-12-03T21:48:23.3147993Z   Getting requirements to build editable: finished with status 'done'
+backend (3.14)	Install backend	2026-12-03T21:48:23.3176461Z   Preparing editable metadata (pyproject.toml): started
+backend (3.14)	Install backend	2026-12-03T21:48:23.6641132Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+backend (3.14)	Install backend	2026-12-03T21:48:23.7907070Z Collecting fastapi>=0.115 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:23.8359763Z   Downloading fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:23.9454717Z Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:23.9517515Z   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:24.3513086Z Collecting sqlalchemy>=2.0.30 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:24.3634014Z   Downloading sqlalchemy-2.1.9-cp314-cp314-win_amd64.whl.metadata (9.9 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:24.4295667Z Collecting alembic>=1.13 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:24.4316014Z   Using cached alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:24.6028524Z Collecting pydantic>=2.7 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:24.6142175Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:24.7446911Z Collecting pydantic-settings>=2.3 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:24.7536027Z   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:24.8857760Z Collecting psutil>=6.0 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:24.8880463Z   Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.1585763Z Collecting pillow>=10.3 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.1609474Z   Using cached pillow-13.0.0-cp314-cp314-win_amd64.whl.metadata (9.3 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.2018709Z Collecting httpx>=0.27 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.2087539Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.3210028Z Collecting av>=13 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.3232548Z   Using cached av-19.0.2-cp312-abi3-win_amd64.whl.metadata (5.1 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.3671092Z Collecting pytest>=8.2 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.3694484Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.3966880Z Collecting pytest-asyncio>=0.23 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.4011954Z   Using cached pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.8048848Z Collecting ruff>=0.5 (from atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.8106101Z   Downloading ruff-0.17.6-py3-none-win_amd64.whl.metadata (21 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.9574501Z Collecting Mako (from alembic>=1.13->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:25.9595454Z   Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:25.9996444Z Collecting typing-extensions>=4.12 (from alembic>=1.13->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.0016354Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.0466380Z Collecting starlette>=1.6.0 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.0560307Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.2250027Z Collecting anyio>=4.1.0 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.2280824Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.3319608Z Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.3340430Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.5385041Z Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.5436967Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.6444603Z Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.6489497Z   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.7326709Z Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:26.7346929Z   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:26.8192247Z Collecting certifi (from httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:27.1519136Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3244162Z Collecting httpcore==1.* (from httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3273916Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3617056Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3639698Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3903422Z Collecting annotated-types>=0.6.0 (from pydantic>=2.7->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:27.3933286Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.2596277Z Collecting pydantic-core==2.50.5 (from pydantic>=2.7->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.2647761Z   Downloading pydantic_core-2.50.5-cp314-cp314-win_amd64.whl.metadata (6.7 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.3481599Z Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.3->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.3502022Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.3772380Z Collecting colorama>=0.4 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.3792034Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.4142457Z Collecting iniconfig>=2 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.4162305Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.4520424Z Collecting packaging>=24 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.4580035Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.5069992Z Collecting pluggy<2,>=1.6 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.5093267Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.5462339Z Collecting pygments>=2.15 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.5485896Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:28.5870324Z Collecting click>=7.0 (from uvicorn>=0.30->uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:28.6729119Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:29.1265226Z Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:29.1345150Z   Using cached httptools-0.9.0-cp314-cp314-win_amd64.whl.metadata (3.7 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:29.2392660Z Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:29.2453517Z   Downloading pyyaml-6.0.4-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:29.4310116Z Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:29.4340178Z   Using cached watchfiles-1.3.0-cp310-abi3-win_amd64.whl.metadata (5.0 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:29.6474242Z Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:29.6496802Z   Using cached websockets-17.4-cp314-cp314-win_amd64.whl.metadata (6.5 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:29.9537511Z Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->atomic-dream-engine-backend==0.1.0)
+backend (3.14)	Install backend	2026-12-03T21:48:29.9575022Z   Using cached markupsafe-3.0.4-cp314-cp314-win_amd64.whl.metadata (2.8 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.0109518Z Using cached alembic-1.20.1-py3-none-any.whl (270 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.0138610Z Using cached av-19.0.2-cp312-abi3-win_amd64.whl (28.2 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.1022410Z Downloading fastapi-0.165.1-py3-none-any.whl (159 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.2702802Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5178916Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5339824Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5597434Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5617466Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5636248Z Using cached idna-3.20-py3-none-any.whl (69 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5698480Z Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.5974059Z Using cached pillow-13.0.0-cp314-cp314-win_amd64.whl (7.3 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.6027294Z Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.6083381Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.6570203Z Downloading pydantic_core-2.50.5-cp314-cp314-win_amd64.whl (2.3 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7373307Z    ---------------------------------------- 2.3/2.3 MB 27.2 MB/s  0:00:00
+backend (3.14)	Install backend	2026-12-03T21:48:30.7391959Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7502774Z Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7783569Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7806131Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7827408Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7845997Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.7888603Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.8451768Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.8478315Z Using cached pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.8496808Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:30.8666255Z Downloading ruff-0.17.6-py3-none-win_amd64.whl (10.4 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.0079014Z    ---------------------------------------- 10.4/10.4 MB 73.2 MB/s  0:00:00
+backend (3.14)	Install backend	2026-12-03T21:48:31.0202045Z Downloading sqlalchemy-2.1.9-cp314-cp314-win_amd64.whl (2.5 MB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1270869Z    ---------------------------------------- 2.5/2.5 MB 21.1 MB/s  0:00:00
+backend (3.14)	Install backend	2026-12-03T21:48:31.1292760Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1311490Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1330436Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1379126Z Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1773969Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1792650Z Using cached httptools-0.9.0-cp314-cp314-win_amd64.whl (94 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.1868157Z Downloading pyyaml-6.0.4-cp314-cp314-win_amd64.whl (157 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.2214465Z Using cached watchfiles-1.3.0-cp310-abi3-win_amd64.whl (290 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.2235322Z Using cached websockets-17.4-cp314-cp314-win_amd64.whl (219 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.2282442Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.2520522Z Using cached mako-1.4.3-py3-none-any.whl (80 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.2538978Z Using cached markupsafe-3.0.4-cp314-cp314-win_amd64.whl (14 kB)
+backend (3.14)	Install backend	2026-12-03T21:48:31.6821604Z Building wheels for collected packages: atomic-dream-engine-backend
+backend (3.14)	Install backend	2026-12-03T21:48:31.6854409Z   Building editable for atomic-dream-engine-backend (pyproject.toml): started
+backend (3.14)	Install backend	2026-12-03T21:48:32.0875549Z   Building editable for atomic-dream-engine-backend (pyproject.toml): finished with status 'done'
+backend (3.14)	Install backend	2026-12-03T21:48:32.1051612Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-nzj_6x79\overlay\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+backend (3.14)	Install backend	2026-12-03T21:48:32.1052861Z   !!
+backend (3.14)	Install backend	2026-12-03T21:48:32.1053085Z   
+backend (3.14)	Install backend	2026-12-03T21:48:32.1053380Z           ********************************************************************************
+backend (3.14)	Install backend	2026-12-03T21:48:32.1053975Z           Please be careful with folders in your working directory with the same
+backend (3.14)	Install backend	2026-12-03T21:48:32.1054607Z           name as your package as they may take precedence during imports.
+backend (3.14)	Install backend	2026-12-03T21:48:32.1055132Z           ********************************************************************************
+backend (3.14)	Install backend	2026-12-03T21:48:32.1055532Z   
+backend (3.14)	Install backend	2026-12-03T21:48:32.1055729Z   !!
+backend (3.14)	Install backend	2026-12-03T21:48:32.1056058Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+backend (3.14)	Install backend	2026-12-03T21:48:32.1094289Z   Created wheel for atomic-dream-engine-backend: filename=atomic_dream_engine_backend-0.1.0-0.editable-py3-none-any.whl size=3209 sha256=b8692987be75479533aa5a29bc16893dcbbcf96921ef9f69cf522158a55513ea
+backend (3.14)	Install backend	2026-12-03T21:48:32.1097284Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-u20lsf49\wheels\83\6c\f5\0455c6633050d062cacf54f76716db05ec9de3f5ba6626d9f9
+backend (3.14)	Install backend	2026-12-03T21:48:32.1121023Z Successfully built atomic-dream-engine-backend
+backend (3.14)	Install backend	2026-12-03T21:48:32.2118647Z Installing collected packages: websockets, typing-extensions, ruff, pyyaml, python-dotenv, pygments, psutil, pluggy, pillow, packaging, MarkupSafe, iniconfig, idna, httptools, h11, colorama, click, certifi, av, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, opentelemetry-api, Mako, httpcore, anyio, watchfiles, starlette, pytest-asyncio, pydantic, httpx, alembic, pydantic-settings, fastapi, atomic-dream-engine-backend
+backend (3.14)	Install backend	2026-12-03T21:48:49.2196350Z 
+backend (3.14)	Install backend	2026-12-03T21:48:49.2241141Z Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 atomic-dream-engine-backend-0.1.0 av-19.0.2 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 fastapi-0.165.1 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 opentelemetry-api-1.45.3 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 python-dotenv-1.2.4 pyyaml-6.0.4 ruff-0.17.6 sqlalchemy-2.1.9 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0 watchfiles-1.3.0 websockets-17.4
+backend (3.14)	Governance manifest verification (enforce)	﻿2026-12-03T21:48:49.6845680Z ##[group]Run python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6846684Z ^[[36;1mpython -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified^[[0m
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6921044Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6921596Z env:
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6922120Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6922606Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6923136Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6923571Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6924017Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:49.6924347Z ##[endgroup]
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1166367Z {
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1166748Z   "mode": "manifest",
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1167140Z   "observations": [],
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1167451Z   "result": "no-structural-failures",
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1167823Z   "violations": []
+backend (3.14)	Governance manifest verification (enforce)	2026-12-03T21:48:50.1168072Z }
+backend (3.14)	Governance policy verification (enforce)	﻿2026-12-03T21:48:50.2647373Z ##[group]Run python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2648328Z ^[[36;1mpython -m governance.verify policy --policy governance/disposition_policy.json --require-ratified^[[0m
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2719039Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2719414Z env:
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2719691Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2720627Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2721118Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2721542Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2721968Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.2722291Z ##[endgroup]
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6357570Z {
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6358088Z   "mode": "policy",
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6358631Z   "observations": [],
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6359176Z   "result": "no-structural-failures",
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6359729Z   "violations": []
+backend (3.14)	Governance policy verification (enforce)	2026-12-03T21:48:50.6360184Z }
+backend (3.14)	Governance tested identity (enforce)	﻿2026-12-03T21:48:50.7677297Z ##[group]Run python -m governance.verify tested-identity --repo .. --expect-checkout "d159496502b68b814d4e53509e71ee148ead19ae"
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7678337Z ^[[36;1mpython -m governance.verify tested-identity --repo .. --expect-checkout "d159496502b68b814d4e53509e71ee148ead19ae"^[[0m
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7749545Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7749915Z env:
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7750203Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7750695Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7751185Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7751614Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7752335Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:50.7752677Z ##[endgroup]
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2251105Z {
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2251593Z   "mode": "tested-identity",
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2252149Z   "observations": [],
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2252528Z   "result": "no-structural-failures",
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2253123Z   "tested_identity": {
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2253565Z     "checkout": "d159496502b68b814d4e53509e71ee148ead19ae",
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2254132Z     "parent1": "02432a3bead4e7f2faa490e7626233d6b46eaaee",
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2254736Z     "parent2": "673822f371095a80b720a6d263360cb3480ccbe4",
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2255258Z     "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b"
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2255706Z   },
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2255971Z   "violations": []
+backend (3.14)	Governance tested identity (enforce)	2026-12-03T21:48:51.2256255Z }
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	﻿2026-12-03T21:48:51.3663936Z ##[group]Run scripts/fetch-ffmpeg.ps1
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3664364Z ^[[36;1mscripts/fetch-ffmpeg.ps1^[[0m
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3736317Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3736685Z env:
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3736988Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3737664Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3738177Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3738615Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3739046Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.3739375Z ##[endgroup]
+backend (3.14)	Fetch approved FFmpeg (sha256-verified, see backend/ffmpeg-manifest.json)	2026-12-03T21:48:51.7685163Z ffmpeg already staged at D:\a\AtomicAIStudio\AtomicAIStudio\backend\vendor\ffmpeg\bin
+backend (3.14)	Tests	﻿2026-12-03T21:48:51.8464099Z ##[group]Run python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-backend-314.jsonl"
+backend (3.14)	Tests	2026-12-03T21:48:51.8465244Z ^[[36;1mpython -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-backend-314.jsonl"^[[0m
+backend (3.14)	Tests	2026-12-03T21:48:51.8558888Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Tests	2026-12-03T21:48:51.8559516Z env:
+backend (3.14)	Tests	2026-12-03T21:48:51.8559966Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Tests	2026-12-03T21:48:51.8560808Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Tests	2026-12-03T21:48:51.8561681Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Tests	2026-12-03T21:48:51.8562450Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Tests	2026-12-03T21:48:51.8563215Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Tests	2026-12-03T21:48:51.8563800Z ##[endgroup]
+backend (3.14)	Tests	2026-12-03T21:48:55.4781927Z C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+backend (3.14)	Tests	2026-12-03T21:48:55.4784937Z The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+backend (3.14)	Tests	2026-12-03T21:48:55.4787186Z 
+backend (3.14)	Tests	2026-12-03T21:48:55.4787496Z   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+backend (3.14)	Tests	2026-12-03T21:52:05.7189430Z ........................................................................ [  1%]
+backend (3.14)	Tests	2026-12-03T21:55:41.7553747Z ........................................................................ [  3%]
+backend (3.14)	Tests	2026-12-03T21:59:46.0844489Z ........................................................................ [  4%]
+backend (3.14)	Tests	2026-12-03T22:02:48.7256550Z ........................................................................ [  6%]
+backend (3.14)	Tests	2026-12-03T22:05:29.5675274Z ........................................................................ [  8%]
+backend (3.14)	Tests	2026-12-03T22:07:54.7628593Z ........................................................................ [  9%]
+backend (3.14)	Tests	2026-12-03T22:09:20.0374026Z ........................................................................ [ 11%]
+backend (3.14)	Tests	2026-12-03T22:10:51.5508016Z ........................................................................ [ 12%]
+backend (3.14)	Tests	2026-12-03T22:13:42.9585996Z ..s.............s....................................................... [ 14%]
+backend (3.14)	Tests	2026-12-03T22:15:27.5540759Z ........................................................................ [ 16%]
+backend (3.14)	Tests	2026-12-03T22:15:56.2250444Z ........................................................................ [ 17%]
+backend (3.14)	Tests	2026-12-03T22:17:40.7178090Z ........................................................................ [ 19%]
+backend (3.14)	Tests	2026-12-03T22:18:59.5510939Z ........................................................................ [ 21%]
+backend (3.14)	Tests	2026-12-03T22:19:26.0540133Z ........................................................................ [ 22%]
+backend (3.14)	Tests	2026-12-03T22:21:28.9477648Z ..................s.....................................s............... [ 24%]
+backend (3.14)	Tests	2026-12-03T22:22:34.9273073Z ........................................................................ [ 25%]
+backend (3.14)	Tests	2026-12-03T22:24:48.9093701Z ........................................................................ [ 27%]
+backend (3.14)	Tests	2026-12-03T22:26:36.8232428Z ........................................................................ [ 29%]
+backend (3.14)	Tests	2026-12-03T22:29:01.9585427Z ........................................................................ [ 30%]
+backend (3.14)	Tests	2026-12-03T22:31:27.5090213Z ........................................................................ [ 32%]
+backend (3.14)	Tests	2026-12-03T22:33:36.7655175Z ........................................................................ [ 34%]
+backend (3.14)	Tests	2026-12-03T22:34:01.8714085Z ........................................................................ [ 35%]
+backend (3.14)	Tests	2026-12-03T22:34:54.2272248Z ........................................................................ [ 37%]
+backend (3.14)	Tests	2026-12-03T22:35:19.8648726Z ........................................................................ [ 38%]
+backend (3.14)	Tests	2026-12-03T22:35:20.0374085Z ........................................................................ [ 40%]
+backend (3.14)	Tests	2026-12-03T22:35:20.2149333Z ........................................................................ [ 42%]
+backend (3.14)	Tests	2026-12-03T22:35:29.1226995Z ........................................................................ [ 43%]
+backend (3.14)	Tests	2026-12-03T22:37:25.6764564Z ........................................................................ [ 45%]
+backend (3.14)	Tests	2026-12-03T22:39:28.4259524Z ........................................................................ [ 47%]
+backend (3.14)	Tests	2026-12-03T22:39:50.5758250Z ........................................................................ [ 48%]
+backend (3.14)	Tests	2026-12-03T22:39:58.1280599Z ........................................................................ [ 50%]
+backend (3.14)	Tests	2026-12-03T22:40:07.4411650Z ........................................................................ [ 51%]
+backend (3.14)	Tests	2026-12-03T22:40:50.0197508Z ........................................................................ [ 53%]
+backend (3.14)	Tests	2026-12-03T22:43:09.8921832Z ........................................................................ [ 55%]
+backend (3.14)	Tests	2026-12-03T22:44:20.0583339Z .....................s.................................................. [ 56%]
+backend (3.14)	Tests	2026-12-03T22:48:54.7606218Z ..................................................sssss................. [ 58%]
+backend (3.14)	Tests	2026-12-03T22:50:26.8374422Z ........................................................................ [ 60%]
+backend (3.14)	Tests	2026-12-03T22:53:00.8623830Z ........................................................................ [ 61%]
+backend (3.14)	Tests	2026-12-03T22:54:37.4427504Z ........................................................................ [ 63%]
+backend (3.14)	Tests	2026-12-03T22:56:27.2904628Z ........................................................................ [ 64%]
+backend (3.14)	Tests	2026-12-03T22:58:39.6289452Z ........................................................................ [ 66%]
+backend (3.14)	Tests	2026-12-03T23:00:36.2781295Z ........................................................................ [ 68%]
+backend (3.14)	Tests	2026-12-03T23:02:52.8457435Z Traceback (most recent call last):
+backend (3.14)	Tests	2026-12-03T23:02:52.8489763Z   File "<frozen runpy>", line 203, in _run_module_as_main
+backend (3.14)	Tests	2026-12-03T23:02:52.8490714Z   File "<frozen runpy>", line 88, in _run_code
+backend (3.14)	Tests	2026-12-03T23:02:52.8491603Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pytest\__main__.py", line 9, in <module>
+backend (3.14)	Tests	2026-12-03T23:02:52.8492410Z     raise SystemExit(_console_main())
+backend (3.14)	Tests	2026-12-03T23:02:52.8492815Z                      ~~~~~~~~~~~~~^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8493644Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\config\__init__.py", line 286, in _console_main
+backend (3.14)	Tests	2026-12-03T23:02:52.8494499Z     code = _main(prog=_get_prog_name(sys.argv))
+backend (3.14)	Tests	2026-12-03T23:02:52.8495423Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\config\__init__.py", line 262, in _main
+backend (3.14)	Tests	2026-12-03T23:02:52.8496356Z     ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+backend (3.14)	Tests	2026-12-03T23:02:52.8496974Z                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8497773Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+backend (3.14)	Tests	2026-12-03T23:02:52.8500480Z     return self._hookexec(
+backend (3.14)	Tests	2026-12-03T23:02:52.8501045Z            ~~~~~~~~~~~~~~^
+backend (3.14)	Tests	2026-12-03T23:02:52.8501871Z         self.name, self._hookimpls.copy(), call_kwargs, firstresult
+backend (3.14)	Tests	2026-12-03T23:02:52.8502530Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8503056Z     )
+backend (3.14)	Tests	2026-12-03T23:02:52.8503308Z     ^
+backend (3.14)	Tests	2026-12-03T23:02:52.8504239Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+backend (3.14)	Tests	2026-12-03T23:02:52.8507868Z     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+backend (3.14)	Tests	2026-12-03T23:02:52.8508803Z            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8510072Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8511252Z     raise exception
+backend (3.14)	Tests	2026-12-03T23:02:52.8512403Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8513564Z     res = hook_impl.function(*args)
+backend (3.14)	Tests	2026-12-03T23:02:52.8514726Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\main.py", line 380, in pytest_cmdline_main
+backend (3.14)	Tests	2026-12-03T23:02:52.8515912Z     return wrap_session(config, _main)
+backend (3.14)	Tests	2026-12-03T23:02:52.8517045Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\main.py", line 368, in wrap_session
+backend (3.14)	Tests	2026-12-03T23:02:52.8518138Z     config.hook.pytest_sessionfinish(
+backend (3.14)	Tests	2026-12-03T23:02:52.8518791Z     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+backend (3.14)	Tests	2026-12-03T23:02:52.8519415Z         session=session, exitstatus=session.exitstatus
+backend (3.14)	Tests	2026-12-03T23:02:52.8520125Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8520691Z     )
+backend (3.14)	Tests	2026-12-03T23:02:52.8521718Z     ^
+backend (3.14)	Tests	2026-12-03T23:02:52.8523011Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+backend (3.14)	Tests	2026-12-03T23:02:52.8524132Z     return self._hookexec(
+backend (3.14)	Tests	2026-12-03T23:02:52.8524701Z            ~~~~~~~~~~~~~~^
+backend (3.14)	Tests	2026-12-03T23:02:52.8525345Z         self.name, self._hookimpls.copy(), call_kwargs, firstresult
+backend (3.14)	Tests	2026-12-03T23:02:52.8526177Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8526784Z     )
+backend (3.14)	Tests	2026-12-03T23:02:52.8527186Z     ^
+backend (3.14)	Tests	2026-12-03T23:02:52.8528170Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+backend (3.14)	Tests	2026-12-03T23:02:52.8529450Z     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+backend (3.14)	Tests	2026-12-03T23:02:52.8530385Z            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8531654Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8532802Z     raise exception
+backend (3.14)	Tests	2026-12-03T23:02:52.8533832Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8534992Z     teardown.throw(exception)
+backend (3.14)	Tests	2026-12-03T23:02:52.8535578Z     ~~~~~~~~~~~~~~^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8536698Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\logging.py", line 901, in pytest_sessionfinish
+backend (3.14)	Tests	2026-12-03T23:02:52.8537909Z     return (yield)
+backend (3.14)	Tests	2026-12-03T23:02:52.8538359Z             ^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8539403Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8540565Z     teardown.throw(exception)
+backend (3.14)	Tests	2026-12-03T23:02:52.8541105Z     ~~~~~~~~~~~~~~^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8542693Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\terminal.py", line 992, in pytest_sessionfinish
+backend (3.14)	Tests	2026-12-03T23:02:52.8543912Z     result = yield
+backend (3.14)	Tests	2026-12-03T23:02:52.8544411Z              ^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8545600Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8546709Z     teardown.throw(exception)
+backend (3.14)	Tests	2026-12-03T23:02:52.8547263Z     ~~~~~~~~~~~~~~^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8548457Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\warnings.py", line 104, in pytest_sessionfinish
+backend (3.14)	Tests	2026-12-03T23:02:52.8549626Z     return (yield)
+backend (3.14)	Tests	2026-12-03T23:02:52.8550084Z             ^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8551173Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+backend (3.14)	Tests	2026-12-03T23:02:52.8552532Z     res = hook_impl.function(*args)
+backend (3.14)	Tests	2026-12-03T23:02:52.8553816Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\runner.py", line 112, in pytest_sessionfinish
+backend (3.14)	Tests	2026-12-03T23:02:52.8555029Z     session._setupstate.teardown_exact(None)
+backend (3.14)	Tests	2026-12-03T23:02:52.8555723Z     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8556881Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\runner.py", line 579, in teardown_exact
+backend (3.14)	Tests	2026-12-03T23:02:52.8558088Z     raise exceptions[0]
+backend (3.14)	Tests	2026-12-03T23:02:52.8559200Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\runner.py", line 568, in teardown_exact
+backend (3.14)	Tests	2026-12-03T23:02:52.8560327Z     fin()
+backend (3.14)	Tests	2026-12-03T23:02:52.8560802Z     ~~~^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8562050Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1235, in finish
+backend (3.14)	Tests	2026-12-03T23:02:52.8563235Z     raise exceptions[0]
+backend (3.14)	Tests	2026-12-03T23:02:52.8564300Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1225, in finish
+backend (3.14)	Tests	2026-12-03T23:02:52.8565412Z     fin()
+backend (3.14)	Tests	2026-12-03T23:02:52.8565834Z     ~~~^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8566942Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1083, in _teardown_yield_fixture
+backend (3.14)	Tests	2026-12-03T23:02:52.8568182Z     next(it)
+backend (3.14)	Tests	2026-12-03T23:02:52.8568622Z     ~~~~^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8569525Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\tmpdir.py", line 343, in tmp_path
+backend (3.14)	Tests	2026-12-03T23:02:52.8570682Z     result_dict = request.node.stash[tmppath_result_key]
+backend (3.14)	Tests	2026-12-03T23:02:52.8571458Z                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8572569Z   File "C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\site-packages\_pytest\stash.py", line 84, in __getitem__
+backend (3.14)	Tests	2026-12-03T23:02:52.8573713Z     return cast(T, self._storage[key])
+backend (3.14)	Tests	2026-12-03T23:02:52.8574306Z                    ~~~~~~~~~~~~~^^^^^
+backend (3.14)	Tests	2026-12-03T23:02:52.8575041Z KeyError: <_pytest.stash.StashKey object at 0x0000022B2CA577E0>
+backend (3.14)	Tests	2026-12-03T23:02:53.0224770Z ..................................................................!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+backend (3.14)	Tests	2026-12-03T23:02:53.0225613Z C:\hostedtoolcache\windows\Python\3.14.10\x64\Lib\threading.py:369: KeyboardInterrupt
+backend (3.14)	Tests	2026-12-03T23:02:53.0226400Z (to show a full traceback on KeyboardInterrupt use --full-trace)
+backend (3.14)	Tests	2026-12-03T23:02:56.2184221Z ##[error]The operation was canceled.
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-03T23:02:56.4084498Z Post job cleanup.
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.8998142Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.9382797Z git version 2.56.1.windows.1
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.9457624Z Temporarily overriding HOME='D:\a\_temp\ed2cc8bb-3c1e-43a7-8496-c0bbd5150bfc' before making global git config changes
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.9458920Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.9469474Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:56.9862182Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:57.0246552Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:58.1279781Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:58.1621645Z http.https://github.com/.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:58.1667880Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:58.2055579Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:59.1412285Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-03T23:02:59.1785953Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	Complete job	﻿2026-12-03T23:02:59.7805447Z Cleaning up orphan processes
+backend (3.14)	Complete job	2026-12-03T23:02:59.8522255Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

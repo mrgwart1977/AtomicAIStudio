@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp1civ-a-r543-proposal",
+ "schema": "rehp1civ-a-r543-prop/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "name": "R5.4.4 \u2014 opt-in ordinary-failure cancellation arbitration",
+ "unresolved": "FA-03/04 \u2014 except-Exception terminal write does not consult persisted cancel_requested for opt-in jobs",
+ "minimum_correction": [
+  "timeline_export.py: mark integrity-class exceptions with an `exc.integrity_failure = True` attribute on the ValueError at integrity boundaries (source-byte mismatch, output verification, registration surfacing) \u2014 backward-compatible pattern matching JobCancelled.diagnostics",
+  "jobs.py except-Exception handler: for opt-in adapters, s.refresh(job) and if persisted job.cancel_requested is set AND not getattr(exc,'integrity_failure',False) -> write 'cancelled' with job.error = 'cancelled; superseded failure: {exc}' (diagnostics preserved); integrity-marked or unset -> existing 'failed' path"
+ ],
+ "ordinary_vs_integrity": "adapter marks integrity; engine defaults to ordinary-only conversion \u2014 genuine infra failures without marking still map to 'cancelled'+diagnostics, so the marking seam must be applied deliberately at each integrity boundary",
+ "files": {
+  "production": [
+   "app/domain/jobs.py",
+   "app/adapters/timeline_export.py"
+  ],
+  "test": [
+   "tests/test_c5b_export_cancel.py"
+  ]
+ },
+ "new_identities": "<=2: cancel-committed->ordinary-exception -> 'cancelled'+diagnostics; cancel-committed->integrity-marked-exception -> 'failed' honest",
+ "inventory_impact": "4,929 + <=2 = <=4,931",
+ "protected_impact": "none",
+ "cross_job_impact": "opt-in only",
+ "verification": "V2 new batch + V3 8-id batch + V4 c5b + V5 shared + V6 collection",
+ "owner_decision_CL": "independent of this proposal \u2014 accept warn-only purge as recorded non-material limitation, or require material cleanup failure to surface in outcome (needs its own DEC if 'failed'-upgrade chosen)"
+}

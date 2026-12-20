@@ -1,0 +1,301 @@
+{
+ "files": [
+  {
+   "bytes": 937,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\00-od210-registration.txt",
+   "name": "00-od210-registration.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "aa040ac7aeb202e33ffc8e721f45f6e9ce36824580a7c635ac38ffb69e552f3c"
+  },
+  {
+   "bytes": 1394,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\01-authority-verify.txt",
+   "name": "01-authority-verify.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "aa4607c5bd4d5a64a8cdf94f898b91f40ff56c7766b3a2cd58ce70ef9759b865"
+  },
+  {
+   "bytes": 1270,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\02-custody-reconciliation.txt",
+   "name": "02-custody-reconciliation.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "3d3a7c14c5121f547d83264829dc3200017268dabbd4f09edbdd212ef4b90b11"
+  },
+  {
+   "bytes": 1423,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\03-encryption-rescope-recovery.txt",
+   "name": "03-encryption-rescope-recovery.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "c2d70232e3cd3d604d34f97a2beb501eb116095d5d1903ef3c46fffd3ae83a6f"
+  },
+  {
+   "bytes": 2435,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\04-invocation-chronology.txt",
+   "name": "04-invocation-chronology.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "19cbac57c3e9fca8699017167a078d71c287ee90937cff2575994db174a7987a"
+  },
+  {
+   "bytes": 2419,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\05-i11-assessment.txt",
+   "name": "05-i11-assessment.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "9f6845814250624f5dfd3f8d6efb01ab3a8c857fddecc59a6a04f4141a9610da"
+  },
+  {
+   "bytes": 1799,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\06-sensitivity-admission.txt",
+   "name": "06-sensitivity-admission.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "d76f976efa761d4a92704bcd64dd4751102519e0778e03cf8e45a66efc0547bf"
+  },
+  {
+   "bytes": 841122,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\07-complete-retention-inventory.json",
+   "name": "07-complete-retention-inventory.json",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "33142759db4fa3e29bbbfed3cbdc7dd5f60f6c70561f9fe5d9f41d70659386df"
+  },
+  {
+   "bytes": 1426,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\08-envelope-reconciliation.txt",
+   "name": "08-envelope-reconciliation.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "6e9a0efde244451ae2c706871a071dc0b673d719c1705182051995c007960262"
+  },
+  {
+   "bytes": 2270,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\09-execution-envelope.txt",
+   "name": "09-execution-envelope.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "f1649f4f5952aad95511732b1270a243eea9aab1d6e5e266a4ea605173bc4e55"
+  },
+  {
+   "bytes": 1342,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\10-destination-authority.txt",
+   "name": "10-destination-authority.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "4ac6af691727d89c21dfdd138be4fc485615e8c3410a1bcd165432e412a9909f"
+  },
+  {
+   "bytes": 1688,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\11-admission-request.txt",
+   "name": "11-admission-request.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "85b84aa6a7f2257b885328f89be68f45a7a04e5707afc6e39f46b241ba7df6c6"
+  },
+  {
+   "bytes": 2129,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\12-gate-ledger-r55b8.txt",
+   "name": "12-gate-ledger-r55b8.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "c153f79441a5084bd3ef665115fb802bfae7753240cacd1e3d47997100bf18bd"
+  },
+  {
+   "bytes": 1607,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\13-admission-matrix.txt",
+   "name": "13-admission-matrix.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "9f40066a90920447c24aa0f101dd9377a224a3e105dd81dadf502b8a61b7b122"
+  },
+  {
+   "bytes": 707927,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\archive-index.jsonl",
+   "name": "archive-index.jsonl",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "67a39a984d62dc9bbcce2c2a3aadd8fd7b18cd5c92b239af6877138a6f1d2f22"
+  },
+  {
+   "bytes": 1402,
+   "is_manifest": true,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-plaintext-retention-controlled-preservation\\manifest.txt",
+   "name": "manifest.txt",
+   "package": "pcs6c-r3-r55b8-plaintext-retention-controlled-preservation",
+   "sha256": "1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808"
+  },
+  {
+   "bytes": 967,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\00-od210c1-registration.txt",
+   "name": "00-od210c1-registration.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "33c1d8f2cfd695cb4bffde541597f4fe9c66d8b6eabe5ffa2554c7d09c8855d6"
+  },
+  {
+   "bytes": 1402,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\01-predecessor-authority.txt",
+   "name": "01-predecessor-authority.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "1cb71f09266e406ec4e078fa22492ac764cb5dd7e5db082266c66d6a526b9d00"
+  },
+  {
+   "bytes": 1707,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\02-custody-reconciliation.txt",
+   "name": "02-custody-reconciliation.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "d467240d77da040f63cf0ca3c40088b5f56fe104a456d7333e114d238be03b07"
+  },
+  {
+   "bytes": 2298,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\03-occurrences-1-3-authority.txt",
+   "name": "03-occurrences-1-3-authority.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "df1dd9dac6414450d4804de1da68ff7aa7a1f62bbddceef694f83fb61938c766"
+  },
+  {
+   "bytes": 2306,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\04-i11-final-disposition.txt",
+   "name": "04-i11-final-disposition.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "b6920f75a2934bbb965260ed3f9e5954f350787b2879a577c71bccc8355719c6"
+  },
+  {
+   "bytes": 1566,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\05-reporting-corrections.txt",
+   "name": "05-reporting-corrections.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "547fd8feacc2b45815e711dc636a55c59bf53e17ddb5f1a05676f9a8618c9af8"
+  },
+  {
+   "bytes": 2614,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\06-binary-sensitivity.txt",
+   "name": "06-binary-sensitivity.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "aff46e47c637bb1c872c28a1b0401bf6e607b0f31818af265646eadf37c0480d"
+  },
+  {
+   "bytes": 1932,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\07-inventory-admission.txt",
+   "name": "07-inventory-admission.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "a64d6025ce4d180e49b2fb541abd8bbf58559f46ff0861febdfb550cfd10d0b5"
+  },
+  {
+   "bytes": 1706,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\08-postseal-retention.txt",
+   "name": "08-postseal-retention.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "ccdf353fb91dbe0bcf47182df235d6e9c3128181216705d06fff8b23ae301148"
+  },
+  {
+   "bytes": 2250,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\09-envelope-attribution.txt",
+   "name": "09-envelope-attribution.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "8bdbca6f1aeddd0a25a09c166d4b074646c3e6499d0d0455320241719dc8e325"
+  },
+  {
+   "bytes": 3088,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\10-opclass-table.txt",
+   "name": "10-opclass-table.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "607744eeef28cac5085f4ee4e33df687f6e3179c378c8dcd16147e29608ac209"
+  },
+  {
+   "bytes": 2185,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\11-destination-authority.txt",
+   "name": "11-destination-authority.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "3bad810473f78e0a9ef8ed753504232804d29c25e53aca065880c3dd46b7e2a8"
+  },
+  {
+   "bytes": 2615,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\12-execution-seal.txt",
+   "name": "12-execution-seal.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "ee0ad85ecef9143a90f77c23480757720a8432345dbbed0238b2d831d907334a"
+  },
+  {
+   "bytes": 1680,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\13-primary-execution.txt",
+   "name": "13-primary-execution.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "fdc5df4fad58c59a5b0e0ebd94b07398acefc94d4e607574c7b6373ef5f0d5c1"
+  },
+  {
+   "bytes": 1537,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\14-backup-execution.txt",
+   "name": "14-backup-execution.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "5419b29e58272078b3d4bda0c0f75b04397da570fd614cd3ac3263b4a5a2adeb"
+  },
+  {
+   "bytes": 2369,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\15-combined-accounting.txt",
+   "name": "15-combined-accounting.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "45731825c0edfebde2dd5b86fdd88df918d372c7ca36c4e5f2672348ad519d38"
+  },
+  {
+   "bytes": 1154,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\16-gate-ledger-od210c1.txt",
+   "name": "16-gate-ledger-od210c1.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "11d071aaca833d69342122845320ad9befa02185d0d87c017d37d23a63a7d8f8"
+  },
+  {
+   "bytes": 2153,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\17-admission-matrix.txt",
+   "name": "17-admission-matrix.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "f768fbdd2ebed406a250eda45e3666c10a088d480ccab881011b8805f03796e0"
+  },
+  {
+   "bytes": 4484,
+   "is_manifest": false,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\18-completion-report.txt",
+   "name": "18-completion-report.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "6f29e37c55136229704a6f3a4115c3c294ded4d109ab102ef13aa438c9cc21e0"
+  },
+  {
+   "bytes": 1763,
+   "is_manifest": true,
+   "logical_ref": "backend\\governance-evidence\\pcs6c-r3-r55b8-od210-c1-controlled-archive-completion\\manifest.txt",
+   "name": "manifest.txt",
+   "package": "pcs6c-r3-r55b8-od210-c1-controlled-archive-completion",
+   "sha256": "f8c337526162f0dce329400934c6abd60918d9f20a4c320b23b2e44662a680e0"
+  }
+ ],
+ "schema": "pcs6cr3r55c-supplemental-inventory/v1",
+ "totals": {
+  "base_dup_objects": 0,
+  "files": 36,
+  "logical_bytes": 1614366,
+  "new_bytes": 1614366,
+  "new_objects": 36,
+  "unique_objects": 36
+ }
+}

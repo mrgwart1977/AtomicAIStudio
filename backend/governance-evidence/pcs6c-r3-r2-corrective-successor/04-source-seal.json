@@ -1,0 +1,10 @@
+{
+  "seal_utc": "2026-12-15T14:58:00Z",
+  "base": "859e505264145cd441d85e7ba56a6776aced813c",
+  "diff_sha256": "2063895c136e40b8b2039f22ba1601515ca3a3c8a5f52be4303427bfca823a58",
+  "note": "supersedes 7078498b seal which included spurious external root-file deletions; restored pre-seal",
+  "files": {
+    ".github/workflows/ci.yml": "33add6aa19af14ca6312ea55c300997b33e28ef645b83e5f7c93f37ab1fd944e",
+    "scripts/ci/test_ci_governance.py": "a68f6a741e84fe2c5114ed347d3413b62174295a9bc072fcc32656c3e3835de7"
+  }
+}

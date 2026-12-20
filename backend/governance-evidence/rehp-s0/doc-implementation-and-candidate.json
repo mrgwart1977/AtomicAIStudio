@@ -1,0 +1,32 @@
+{
+  "artifact": "rehp-s0-doc-implementation-candidate-pr",
+  "schema": "rehps0-d789/v1",
+  "created_utc_observed": "2026-12-05T14:58:00Z",
+  "deliverables": [7, 8, 9],
+  "doc_implementation": {
+    "paths_changed": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"],
+    "exactly_three_paths": true,
+    "diff_check": "git diff --check CLEAN",
+    "delta": "+38/-21 lines across the three files",
+    "no_source_test_workflow_dep_membership_policy_migration_changes": true,
+    "terminology_accuracy": "b3-C formally closed; PR #220 closed-as-superseded-not-merged; REHP-0 accepted-with-limitations; REHP-1A accepted; no REHP-1B implementation claim; no self-referential commit identity"
+  },
+  "immutable_candidate": {
+    "branch": "docs/u5d0b-rehp-s0-sync",
+    "commit": "6e9da61c1c66dbfca158f8238ca85745f57fb8d3",
+    "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2",
+    "parent": "73aac41d5933d8cec96979aba284a55be461d6f1",
+    "parent_equals_accepted_main": true,
+    "single_commit_single_push": true,
+    "no_amendment_no_rebase": true
+  },
+  "pr_verification": {
+    "pr": 225,
+    "base": "main", "head": "6e9da61c1c66dbfca158f8238ca85745f57fb8d3",
+    "commits": 1, "mergeState": "CLEAN",
+    "ci_run": {"id": 47532495346, "event": "pull_request", "attempt": 1, "conclusion": "success", "headSha": "6e9da61c1c66dbfca158f8238ca85745f57fb8d3"},
+    "contexts": {"changes": "COMPLETED/SUCCESS (executed)", "backend-3.12": "COMPLETED/SKIPPED (path-skipped)", "backend-3.14": "COMPLETED/SKIPPED", "frontend": "COMPLETED/SKIPPED", "tauri-check": "COMPLETED/SKIPPED", "package": "COMPLETED/SKIPPED"},
+    "skipped_reported_as_skipped": true,
+    "no_rerun": true, "no_merge": true
+  }
+}

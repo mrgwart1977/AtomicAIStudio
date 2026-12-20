@@ -1,0 +1,45 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "boundary": "AGENTS.md + ROADMAP.md only - no new tracked files",
+ "changes": [
+  {
+   "file": "AGENTS.md",
+   "new": "adds REHP-1D + REHP-1E + REHP-2 formally closed",
+   "prior": "milestone list ended at RGH-1C3",
+   "source": "promotion-and-closure records DEC-REHP1D1-F-OD75 / DEC-REHP1E1-F-OD81 / DEC-REHP2-C-R1-OD99"
+  },
+  {
+   "file": "AGENTS.md",
+   "new": "REHP-1D closed (8539147b, 48935595173/1, 4968->5010), REHP-1E closed (1e300e38, 48997762362/1, 5010->5040), REHP-2 closed (a67bafbc, 49131992264/1, 5040->5138 corrected digests); held: ECG-PCT, IV-E onward, REHP-3-6, CIPR, G1-R1",
+   "prior": "release-engineering state: \"ECG-PCT, REHP-1D, REHP-1E, REHP-2\u20136, CIPR and G1-R1 remain held\"",
+   "source": "acceptance packages rehp1d1-acceptance / rehp1e1-acceptance / rehp2-formal-closure-r1-digest-reconciliation"
+  },
+  {
+   "file": "AGENTS.md",
+   "new": "a67bafbc / 49131992264 / 5138 (set dd02126e/order 30c7991a corrected) / Tier-2 574 nodes 17 files",
+   "prior": "labeled snapshot 0f73761c / 4968 / Tier-2 404 nodes 14 files",
+   "source": "OD99 promotion record + verified collection"
+  },
+  {
+   "file": "AGENTS.md",
+   "new": "removed (now closed); completed list adds the three closures",
+   "prior": "held-work enumeration listed environment identity + dependency controls as held",
+   "source": "promotion records"
+  },
+  {
+   "file": "ROADMAP.md",
+   "new": "D2/D3-D7 marked delivered (D8/REHP-4 held); IV-B closure recorded; IV-D pending; REHP-1D/1E/2 closures recorded with exact identities + corrected digest convention note; stale active-checkpoint parenthetical removed",
+   "prior": "\"D2\u2013D8 ... remain separately gated\"; tail clause \"next separately gated implementation stage is REHP-1C-IV-B onward, with ... REHP-1D, REHP-1E, REHP-2\u20136 ... holds\"; stale \"active checkpoint 0f73761c\" inside IV-B entry",
+   "source": "promotion records + verified collection"
+  },
+  {
+   "file": "ROADMAP.md",
+   "new": "REHP-1D/1E/2 marked formally closed with authorities; IV-E onward + REHP-3-6 remain held",
+   "prior": "REHP-1C\u2013REHP-6 row: \"REHP-1D ... identified and separately held\"",
+   "source": "promotion records"
+  }
+ ],
+ "deferred_accuracy": "REQ-2-08/D8 deferred; REQ-1D-10 deferred; installer retained not released; no adoption/release claimed",
+ "digest_convention_note": "both files now record that ratified identity digests (LF-joined node IDs, no trailing newline) differ from raw file-byte digests; corrected 5138 values dd02126e/30c7991a active; no second digest registry created",
+ "kind": "documentation-inventory/v1"
+}

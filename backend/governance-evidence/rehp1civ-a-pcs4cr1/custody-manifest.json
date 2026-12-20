@@ -1,0 +1,74 @@
+{
+ "artifact": "rehp1civ-a-pcs4cr1",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T18:54:25Z",
+ "root": "backend/governance-evidence/rehp1civ-a-pcs4cr1",
+ "entries": [
+  {
+   "path": "artifacts-list.json",
+   "sha256": "34ad047713a508f0109a1496aaaa345d9d7f9a82f36208943ffbc3ff3df76294",
+   "bytes": 3605
+  },
+  {
+   "path": "atomic-dream-engine-nsis.zip",
+   "sha256": "0ee0664d9f5f6855ea4912cace268c430bae1ca7139e9c7c3aa67c0d71037c09",
+   "bytes": 76740131
+  },
+  {
+   "path": "changes-job-log.txt",
+   "sha256": "8080f19673387094f036fcb2e44b9fa5df9fdba622f6f9967f3b7223fc171e32",
+   "bytes": 43124
+  },
+  {
+   "path": "checkruns-23ba4f48.json",
+   "sha256": "3afcf879e45ddc0f5610b5e375b97ab8605f6fa5631f4e966d5e69ac58f73afa",
+   "bytes": 21635
+  },
+  {
+   "path": "classification.zip",
+   "sha256": "b821dab989d6e089f9f546f0431303f269716e3edbcc4fa5dabc65cf05ba5d7c",
+   "bytes": 360
+  },
+  {
+   "path": "governance-accept.zip",
+   "sha256": "4e44b462e85c4ce4f35c852bcf1a0b9e7b4487d84ba0eb70c5d85502a0fda029",
+   "bytes": 410
+  },
+  {
+   "path": "governance-evidence-backend-312.zip",
+   "sha256": "b7c754a7e02c786d6c0152fc9b3dd0dd2bfa9e661eb0dc6159ce7860b784a5a8",
+   "bytes": 181691
+  },
+  {
+   "path": "governance-evidence-backend-314.zip",
+   "sha256": "5fa920f507126e22f772a40406d83ef293240e4254f5eff1511241e5d302ddf6",
+   "bytes": 181692
+  },
+  {
+   "path": "job-steps.json",
+   "sha256": "4a439fb3bb184dee6cd7b855f14eb5f5f27078e3dab9d151df020c9f238ca384",
+   "bytes": 6198
+  },
+  {
+   "path": "jobs-48606670980.json",
+   "sha256": "a742c08085d9f025a973b381df4f3712483cfab64b254d7d983915523ad6da31",
+   "bytes": 22326
+  },
+  {
+   "path": "pcs4cr1-record.json",
+   "sha256": "089291a464d663d0199da93dc894083104208c6d18691ac48a817a8d9bcec6ec",
+   "bytes": 15508
+  },
+  {
+   "path": "pr-244.json",
+   "sha256": "703cfb693b4632fbd9de1d9ee9c89191cca93a0accd40fcc32c2a87ab0ff400a",
+   "bytes": 371
+  },
+  {
+   "path": "run-48606670980.json",
+   "sha256": "3c568da71d63d5b667c6fdcb0a9b9581789c2f8900ff993ac9506b9b1b462ac7",
+   "bytes": 12911
+  }
+ ],
+ "entry_count": 13
+}

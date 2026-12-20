@@ -1,0 +1,39 @@
+{
+  "artifact": "rehp1b-amended-spec-core",
+  "schema": "rehps0-d10-12-17-21/v1",
+  "created_utc_observed": "2026-12-05T15:02:00Z",
+  "deliverables": [10, 11, 12, 17, 21],
+  "note": "incorporates all accepted REHP-1A requirements + ECG-R1..R8 refinements; specification only — no source created",
+  "source_boundary": {
+    "exactly_six_files": [
+      {"path": "backend/governance/ecg_spec.py", "role": "strict bounded spec validation + canonical identity + auth-content binding + SAB + executable/cwd/env association; NO launch"},
+      {"path": "backend/governance/ecg_runner.py", "role": "direct authorized child execution, actual exit-status, bounded output custody, timeout/cancel, cleanup disposition, observed timestamps+monotonic duration, terminal evidence; no inferred success"},
+      {"path": "backend/governance/budget_ledger.py", "role": "bounded auth namespace, cross-process serialized reservation, create-only reservation records, budget accounting, duplicate/uncertain refusal, recovery association; no acceptance authority"},
+      {"path": "backend/governance/publication.py", "role": "shared bounded evidence publication: containment, non-replacing atomic publication, content identity, conflict handling, interruption, finalized immutability; no acceptance/activation authority"},
+      {"path": "backend/tests/test_governance_ecg.py", "role": "ECG contract + refusal + disposition matrix"},
+      {"path": "backend/tests/test_governance_publication.py", "role": "publication lifecycle + immutability"}
+    ],
+    "boundary_sufficient": "YES — six files suffice; dependency direction: ecg_spec/budget_ledger/publication are leaves (depend only on evidence_schema + stdlib); ecg_runner composes all three; tests exercise all four. No app/ imports, no production consumers, no new dependency, no workflow change, no existing protected test or enforcement file modified",
+    "publication_in_first_stage": "DEC-REHP-49 — shared publication foundation lands WITH the first ECG stage; no temporary duplicate mechanism"
+  },
+  "authorization_content_binding_ECG-R5": {
+    "spec_fields": {"authorization_id": "owner auth reference", "permitted_exec_identity": "preallocated exec_id", "accepted_checkpoint": "73aac41-family", "authorized_source": "full accepted commit", "candidate_commit_tree_parent": "identity triple", "executable_argv": "exact resolved executable + argv array", "cwd": "authorized working dir", "env_scope": "declared allowlist of env adds/overrides", "evidence_root": "configurable engineering-only root (DEC-REHP-50)", "budget": "max_invocations", "timeout_seconds": "int", "output_bounds": "R7 limits", "sensitivity_policy": "R6 policy ref", "recovery_permissions": "what re-execution requires"},
+    "verification": "actual invocation checked field-by-field against canonical spec before launch; mismatch -> REFUSE with named reason",
+    "content_identity_vs_provenance": "canonical spec digest = content identity; NOT authenticated owner provenance — that claim waits on G1-R1",
+    "authorization_id_alone_insufficient": true
+  },
+  "execution_evidence_state_model": {
+    "dimensions": {
+      "authorization_disposition": "NOT_EVALUATED|VALID|REFUSED(reason)",
+      "reservation_disposition": "NOT_EVALUATED|RESERVED|REFUSED(reason)|UNCERTAIN",
+      "execution_disposition": "NOT_EVALUATED|LAUNCHED|COMPLETED|TIMEOUT|CANCELLED|LAUNCH_FAILED|INDETERMINATE",
+      "exit_status_availability": "NOT_EVALUATED|OBSERVED(int)|UNAVAILABLE",
+      "output_custody": "NOT_EVALUATED|COMPLETE|PARTIAL|MISSING|FAILED",
+      "process_cleanup": "NOT_EVALUATED|CONFIRMED|ORPHAN_RISK|UNCERTAIN",
+      "evidence_publication": "NOT_EVALUATED|PUBLISHED|FAILED|CONFLICT",
+      "acceptance": "NOT_EVALUATED always — outside ECG authority (DEC-REHP-51)"
+    },
+    "rules": "each dimension independent — a zero child exit does NOT override failed output custody; no single success boolean; no synthetic success substitution"
+  },
+  "deployment_boundary_ECG-52": "synthetic, isolated, non-activating; no production/CI-workflow integration; no automatic replacement of existing procedures; unaccepted candidate never authoritative evidence for its own acceptance; adoption+integration boundary prepared for REHP-1E"
+}

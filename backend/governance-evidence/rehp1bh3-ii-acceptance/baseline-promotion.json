@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1bh3-ii-baseline-promotion",
+ "schema": "baseline-promotion/v1",
+ "authorization": "DEC-REHP-830 conditional baseline promotion - exercised after successful Stage V",
+ "promoted_utc_observed": "2026-12-07T22:05:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500); recorded AFTER fresh merged-main verification completed 2026-12-07T16:52:09Z UTC",
+ "promotion_evidence_record_only": true,
+ "no_tracked_documentation_change": true,
+ "accepted_merged_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+ "merged_tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+ "merge_parents": ["6feb456de85a8cc4e31adb8478d36b33d6521dc4", "40863037f89ee03483e848b09278468d5b543f46"],
+ "pr": 233,
+ "merged_at_utc": "2026-12-07T15:49:04Z",
+ "fresh_merged_main_ci": "47858711758 attempt 1 push; all six contexts EXECUTED success",
+ "promotion": {
+  "backend_collection": {"from": 4846, "to": 4879},
+  "ci_passes_per_backend_leg": {"from": 4836, "to": 4869},
+  "local_passes": {"from": 4829, "to": 4862},
+  "combined_focused_identities": {"from": 116, "to": 149},
+  "tier2_governance_infrastructure": {"from": 300, "to": 333},
+  "new_regression_allocation": {"ci_association": 26, "temporal": 7, "total": 33}
+ },
+ "preserved": {
+  "ci_skips": 10, "local_skips": 17,
+  "conditional_protected_local_exceptions": 6,
+  "protected_identities": 2190, "protected_files": 23,
+  "qualification": 193, "enrollment": 227,
+  "uem": 12, "tei": 32, "aec": 53, "verifier_reporter": 87,
+  "migration": "0030_u4",
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+ },
+ "local_verification_basis": "successful candidate Formal F-R1 under bounded otel-1.45.2 environment exception (DEC-790/819), associated with accepted merged main via exact tree equivalence 6ca6de62 - NOT a fresh post-merge local verification",
+ "technical_completion": "REHP-1B-H3-II technically complete - no consolidated REHP-1B-H closure",
+ "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

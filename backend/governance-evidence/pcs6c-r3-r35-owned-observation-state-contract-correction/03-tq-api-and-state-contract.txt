@@ -1,0 +1,57 @@
+OD174 / PCS-6C-R3-R35 — COMPLETE TECHNICAL ASSESSMENT (§12-§14)
+==============================================================
+Inspected: sealed r1 f955a2b9 (:473-499 helper; :582-584 call site).
+
+TQ RE-RECONCILIATION:
+  TQ-01 PASS — retained Popen-owned handle IS the process-object identity
+    (CreateProcess handle binds the object, not the number); GetProcessId
+    equality corroborates. Numeric PID alone does not establish identity —
+    the contract wording honored: provenance(primary)+corroboration.
+    Handle lifetime: borrowed handle outlives the child (owned until Popen
+    object close) — lifetime requirement satisfied for the post-case
+    endpoint observation. No creation-time instrumentation needed — no
+    material deficiency established for it.
+  TQ-02 CONFIRMED — F-2-838: :479 conflates 0-return API failure with
+    proven mismatch. Correction REQUIRED (performed in r2).
+  TQ-03 PASS — wintypes.HANDLE objects marshal pointer-width safe; raw-call
+    convention consistent with file (supervisor path :169-177 proven);
+    DWORD returns fit c_int; calling convention WinDLL/stdcall-correct.
+  TQ-04 RE-ASSESSED — the valid mechanism EXISTS: kernel32 bound
+    use_last_error=True (:20) => ctypes.set_last_error/get_last_error are
+    the correct private-copy mechanism. r1 omitted capture => real gap,
+    now co-corrected (authorized by §1 error-capture reconciliation
+    mandate). Upgraded from "review question" to corrected deficiency —
+    folded into the same bounded correction, registered as part of the
+    F-2-838 scope correction (not a new finding; documented).
+  TQ-05 PASS — reachable states under r2: running/terminated/identity-
+    mismatch/observation-failed-{getprocessid-gle,waitfailed-gle,
+    waitresult,ExcType}. INDETERMINATE unreachable — proof below.
+  TQ-06 PASS-WITH-NOTE (unchanged from OD173): helper does not verify
+    terminate() (preserved original); occurrence-level zero-leftover
+    requirement covers acceptance; case-vs-occurrence distinction kept.
+  TQ-07 PASS-design — binding design stands for the future driver.
+  TQ-08 PASS — helper contains only GetProcessId+WFSO(h,0); no signaling,
+    termination, group/job mutation, handle closure.
+
+NATIVE API + ERROR-CAPTURE CONTRACT (§13):
+  GetProcessId(HANDLE)->DWORD; WFSO(HANDLE,DWORD)->DWORD — signatures as
+  declared. ctypes.set_last_error(0) before each native call and
+  get_last_error() immediately after — private-copy mechanism valid for
+  this binding (use_last_error=True). Return value / applicable native
+  error / unavailable error / Python exception / unexpected native result
+  all distinguished: 0-return=>GLE tag; WAIT_FAILED=>GLE tag; raw
+  return=>waitresult tag; exception=>ExcType tag; no fabricated codes.
+
+COMPLETE OBSERVATION-STATE DECISION TABLE (RR35-16):
+  RUNNING            : hid==sp.pid AND WFSO==0x102        -> True,"running"
+  TERMINATED         : hid==sp.pid AND WFSO==0x0          -> False,"terminated"
+  OBSERVATION_FAILED : hid==0 | WFSO==0xFFFFFFFF | WFSO raw | exception
+                       -> False,"observation-failed-*"
+  IDENTITY_MISMATCH  : hid!=0 AND hid!=sp.pid             -> False,"identity-mismatch"
+  INDETERMINATE      : UNREACHABLE — total function; every outcome
+    classifies specifically. DISPOSITION: reserved contract class;
+    no artificial branch added (§14-compliant, returned for owner).
+
+CONFIRMED DEFICIENCIES REGISTERED: F-2-838 (corrected in r2); GLE-capture
+  gap co-corrected under the same boundary. No unrelated infrastructure or
+  case modification required — no stop.

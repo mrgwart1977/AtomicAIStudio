@@ -1,0 +1,50 @@
+=== INVENTORY + SEALED ARTIFACT IDENTITIES (GATE 3,
+§34-§45, §50-§54) ===
+
+FIXED POPULATION (§34): R55B8 15/16 + OD210-C1 19/20 +
+R55C 22/23 = 56 entries / 59 physical (3 manifests are
+mandatory members). Verified against sealed manifests —
+all three re-verified this stage.
+
+CONSOLIDATED INVENTORY (verified bytes, not regenerated):
+supplemental-inventory-59.json 23,383 B sha256
+c23aa2221527535f554012a3183cbc638e6c7b57561b0d00008f248b07d015e0
+  physical 59 | unique objects 59 | internal dups 0/0 |
+  base-gen refs 0 | new payload 1,673,602 B | logical
+  mappings 59 — all mandatory.
+§39 additional R55C payload: 1,673,602 − 1,614,366 =
+59,236 B / +23 physical identities — verified.
+
+SEALED EXECUTION ARTIFACTS (re-hashed this stage):
+supplemental-index-59.jsonl 15,093 B sha256
+2ce7e92f28559736248df374d92a62cac69f744547e237560dbbbafb0ddeef9f
+supplemental-metadata-59.json 1,002 B sha256
+8f0a6bc9bb35f114050c24cbd588fe5f80c9c2f85e07a277c5ea24b8692b3a2a
+od211c1_supp_driver.py 10,009 B sha256
+01e19fc147f7e3cf3e0fdb78591f82096a936e60c8c284fd9da888e159898819
+
+ORIGINAL 36-FILE PROPOSAL: preserved (36 obj/1,614,366 B/
+index 9,204/meta 802/retained-dest 1,624,372/152w/76r/300s);
+152 = 4+144+2+2 class reconciliation VALID; superseded;
+no execution under it (§37-§38).
+
+COMPILATION ACCOUNTING (§45): during OD211-C1 the sealed
+driver was syntax/bytecode-validated via py-compile — ONE
+invocation, input = sealed source (sha 01e19fc1…), exit 0,
+artifact = .od210-work\__pycache__\od211c1_supp_driver.
+cpython-312.pyc (17,185 B). Owned scratch artifact in the
+bounded .od210-work workspace — NOT a mandatory retention
+member, NOT in the prep manifest (prep manifest covers
+governance-evidence package only; .od210-work artifacts
+were never manifest members). Not classified as governed
+behavioral execution: static compile check, no driver run,
+no behavioral submission. No additional compilation this
+stage (§46).
+
+SENSITIVITY (§50-§54): all 59 per-file ADMISSIBLE
+dispositions verified — program-generated plaintext
+evidence under credential-exclusion constraints; no live
+credentials/private identities/recovery secrets/ECG/
+personal material; provenance-based binary limitation
+preserved (no uninspected-binary claim); zero omissions
+or redactions.

@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp2-1b2-r1-cli",
+ "schema": "rehp2-1b2-r1-cli/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-82",
+  "F-2-95"
+ ],
+ "implemented_commands": [
+  "verify-lock",
+  "emit-requirements",
+  "wheelhouse-plan",
+  "stage-wheelhouse",
+  "acquire-wheelhouse",
+  "verify-wheelhouse",
+  "evaluate-drift",
+  "d4-smoke",
+  "evaluate-smoke",
+  "compare-packaging",
+  "verify-resolver"
+ ],
+ "workflow_invocations_all_implemented": true,
+ "report_omission": "OD87 report section 13 omitted acquire-wheelhouse, wheelhouse-plan and verify-lock from the command list - report-level omission only; implementation and workflow invocations are consistent",
+ "exit_codes": {
+  "0": "pass",
+  "2": "verdict fail",
+  "3": "refused (DepLockError)"
+ },
+ "acquisition_contract": "index JSON on pypi.org -> exactly-one matching approved filename -> host allowlist pypi.org/files.pythonhosted.org -> index-declared sha256 must equal lock expectation -> .part O_EXCL staging -> byte verify -> archive inspect -> os.link atomic no-replace publish; any deviation aborts (no retry loop, no fallback)",
+ "resolver_verify": "verify-resolver --expect-name pip --expect-version 26.3 on all three legs - fail closed on unexpected/missing"
+}

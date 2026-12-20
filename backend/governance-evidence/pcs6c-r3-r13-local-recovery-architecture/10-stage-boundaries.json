@@ -1,0 +1,18 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "10-stage-boundaries",
+ "schema": "stages/v1",
+ "stages": {
+  "P1": "local account + workspace preparation (create pcs6verify, ACL D:\\pcs6-verify)",
+  "P2": "runtime acquisition + qualification (pwsh7 install; 3.12.16 availability for the verification account)",
+  "P3": "verification-control implementation + synthetic qualification (narrow harness correction OR new minimal layer; full roster requalification)",
+  "P4": "exact-candidate materialization + environmental qualification (bundle/copy to workspace, identity re-derivation, baseline interference observation)",
+  "P5": "actual exact-candidate verification (2 suites x 138 + 27 nested each = 276 methods + 54 nested)",
+  "P6": "controlled publication + existing required CI (provider occurrences separately gated)",
+  "P7": "guarded integration + fresh merged-main verification",
+  "P8": "formal PCS-6 closure"
+ },
+ "consolidation": "P1+P2 consolidatable by owner decision (both are preparation); P3 must remain separate (implementation authority); P4+P5 consolidatable only under an explicit combined authorization; P6-P8 never consolidated",
+ "none_authorized": true,
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

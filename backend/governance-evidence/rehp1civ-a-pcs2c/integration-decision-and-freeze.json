@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1civ-a-pcs2c-decision-freeze",
+ "schema": "rehp1civ-a-pcs2c-df/v1",
+ "created_utc_observed": "2026-12-09T03:30:41Z",
+ "decision_identity": "DEC-PCS2C-OD15 — PCS-2C exact-head controlled documentation integration owner decision (OD namespace continued; bound to DEC-R554-OD13 + DEC-PCS2B-OD14; documentation maintenance, not an R5.5/IV-A reopening)",
+ "gate0": "PASS — remote main d9a137cd, remote branch 07c1647, PR #238 OPEN/MERGEABLE/CLEAN head+base exact, no auto-merge, isolated worktree clean, original worktree preserved, custody 13pkgs/89entries zero-mismatch",
+ "qualifying_pr_ci": "run 48219903583 pull_request: changes job 148017112583 success (outputs backend=false frontend=false tauri=false package=false), five legs path-skipped; synthetic merge 6cbab6e6d25e031bb4c2f880d42a1f764c789761 parents [d9a137cd,07c1647] tree 5c505cb3; no execution credit transferred",
+ "governance_limitation": "main unprotected — exact-head guard protects PR head only; preflight->merge interval minimized",
+ "merge_freeze": {
+  "command": "gh pr merge 238 --merge --match-head-commit 07c1647ed6f23ef5b733a9353d122c3101d150f6",
+  "expected_parents": ["d9a137cd979ce04de7c922af1fc6965727f097c8", "07c1647ed6f23ef5b733a9353d122c3101d150f6"],
+  "expected_tree": "5c505cb3ba76336a6760c998f6dd1802723a769b",
+  "expected_inventory": "cumulative AGENTS.md +4/-4 + ROADMAP.md +2/-2",
+  "no_branch_deletion": true, "no_squash_rebase_ff": true, "no_admin": true
+ },
+ "ci_freeze": {
+  "workflow": "ci.yml blob cd5d2349087ba2e7de6702da71826a752f6d152a unchanged",
+  "trigger": "exactly ONE push-event run on main @ merge commit M — all six legs EXECUTE (push semantics: legs do not path-skip)",
+  "jobs": {
+   "changes": "executed, success",
+   "backend_312": "executed, success — 4,932 collected / 4,922 passed / 0 failed / 10 skipped / exit 0 / zero protected skips",
+   "backend_314": "executed, success — identical expectations",
+   "frontend": "executed, success", "tauri_check": "executed, success", "package": "executed, success"
+  },
+  "run_count": 1, "attempt": 1,
+  "provenance": "checkout = actual merge commit M on main; asserted commit/tree bound to artifacts",
+  "mandatory_identities": "FR01, FR02, observed-cancel regression (test_composite_cancel_during_render_cleans_output), masked-exit regression (test_composite_masked_exit_cancel_cleans_output), test_export_cancel_terminates_and_preserves_sources — all pass both legs",
+  "skip_set": "frozen 10-identity CI set: test_c15_cli_detect symlink x2, test_c2b2a group_writable_approval + arm_only_deepseek, test_m3::test_release_resolution_real_github, test_m4_2a::TestRealSdServer x5 — unchanged",
+  "baseline_set": "4,932 exact — zero added/removed/renamed/duplicates expected",
+  "no_run_id_invented": true, "no_merge_sha_invented": true
+ },
+ "result": "FROZEN — merge authorized by owner decision per consolidated pre-merge gate"
+}

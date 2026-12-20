@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar4i",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-09T19:26:50Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1c3ar4i",
+ "entries": [
+  {
+   "path": "d1.jsonl",
+   "sha256": "f9edd2fb98ad64e4ac5f7cdc41383272f47ca950508eab2015073a930e3c6db9",
+   "bytes": 620
+  },
+  {
+   "path": "d2.jsonl",
+   "sha256": "e4640fd3e297117ed0dd0a01c6220dd4990048c5ae068ff0e15ab885bd7ecd9d",
+   "bytes": 2758
+  },
+  {
+   "path": "d3.jsonl",
+   "sha256": "a7d0d57bd19901d9e356ebacd1c3338a7b381866cb28470b845702bb555ab4fc",
+   "bytes": 3961
+  },
+  {
+   "path": "d4.jsonl",
+   "sha256": "32c4da14593a2aec21545d03e36fc7431b3f9f23ea0ea6fd0848a0b7025ab0b2",
+   "bytes": 4174
+  },
+  {
+   "path": "r4i-record.json",
+   "sha256": "1f1a5a6588a2ad16d293dd8771f194b8199d73794a700fe8fd249a35ae79f976",
+   "bytes": 5602
+  }
+ ],
+ "entry_count": 5
+}

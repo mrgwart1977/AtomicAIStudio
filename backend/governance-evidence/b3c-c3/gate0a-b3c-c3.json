@@ -1,0 +1,38 @@
+{
+  "artifact": "gate0a-b3c-c3",
+  "authorization": "owner C-III bounded synthetic qualification evidence custody/publication authorization — two-stage (A reconciliation, B conditional implementation)",
+  "accepted_main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "accepted_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "merge_parents": ["b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a", "9f60ab8cdb2d6f2573e708cb577a42e88d293516"],
+  "gate0_verification": {
+    "origin_main": "83a8fce / 1d11ff29",
+    "head_branch": "feat/u5d0b-b3c2-qualification-applicability @ 9f60ab8",
+    "tracked_tree": "clean, nothing staged",
+    "pr218": "MERGED at 83a8fce",
+    "merged_main_ci": "47332155248 push attempt1 all six success",
+    "c3_files": "absent (qualification_evidence.py, test_qualification_c3.py do not exist)",
+    "c3_branch": "absent",
+    "evidence": "all b3c-c2, ci-artifacts-pr218-9f60ab8, ci-artifacts-merged-main-83a8fce + historical dirs retained"
+  },
+  "baselines": {"collection": 4535, "c1": 43, "c2": 54, "enrollment": 227, "protected": 1997, "files": 20, "gov_infra": 85, "conditional": 6, "migration": "0030_u4", "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b", "ruleset": 26991619},
+  "architecture": "Alternative D+ retained",
+  "q1_preflight": {
+    "scanners": [
+      {"registry": "_QUAL_CONSUMERS (c1)", "tokens": ["app.domain.qualification", "app/domain/qualification", "import qualification"], "scope": "backend/**/*.py substring", "collision": "YES — app.domain.qualification_evidence is a prefix-superset; module+test need admission"},
+      {"registry": "_APP_CONSUMERS (c2)", "tokens": ["app.domain.qualification_applicability", "app/domain/qualification_applicability", "import qualification_applicability", "from app.domain.qualification_applicability"], "scope": "backend/**/*.py substring", "collision": "YES only via explicit C-II references — module imports _verify_result_integrity; test references C-II — module+test need admission"},
+      {"registry": "_ACQ_CONSUMERS", "tokens": ["runtime_acquisition"], "collision": "none"},
+      {"registry": "_ENR_CONSUMERS + x14/a87 sibling scans", "tokens": ["runtime_enrollment", "runtime_acquisition"], "collision": "none"},
+      {"registry": "_COORD_CONSUMERS + i83", "tokens": ["runtime_integration"], "collision": "none; COORD AST audit is module-scoped"}
+    ],
+    "prospective_admissions": {
+      "_QUAL_CONSUMERS": ["+app/domain/qualification_evidence.py", "+tests/test_qualification_c3.py"],
+      "_APP_CONSUMERS": ["+app/domain/qualification_evidence.py", "+tests/test_qualification_c3.py"],
+      "other": "none"
+    },
+    "constraint": "new files must not contain literals runtime_acquisition/runtime_enrollment/runtime_integration anywhere in content"
+  },
+  "proposed_boundary": {"new": ["backend/app/domain/qualification_evidence.py", "backend/tests/test_qualification_c3.py"], "modified": ["backend/tests/test_qualification_c1.py", "backend/tests/test_qualification_c2.py — registry extensions only"]},
+  "stage_gates": "Stage A spec+readiness artifact precedes any editing; Stage B single commit then A-G matrix once",
+  "mandatory_stop_conditions": ["material baseline discrepancy", "additional source path needed", "accepted production source modification needed", "scanner weakening needed", "unresolved architecture decision", "verification failure/timeout/cancel", "governance violation"],
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

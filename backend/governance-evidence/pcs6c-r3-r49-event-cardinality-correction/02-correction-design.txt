@@ -1,0 +1,17 @@
+CORRECTION DESIGN — Option A (exactly-one-PRIMARY-event semantics)
+r5:668 -> r6:668-670:
+  nviol = len([e for e in r["events"] if e.get("kind") == "violation"
+               and e.get("vkind") in ("added", "removed", "modified",
+                                      "rename-old", "rename-new")])
+POSITIVE discriminator: membership in the authoritative primary
+fs-action domain (ACT_NAMES values), not negative exclusion of the
+secondary sentinel. secondary-inventory-diff = corroboration record
+of the same incident, not a distinct violation.
+nviol>=1 REJECTED — accepts multiple distinct primary incidents
+(weaker than the exactly-one contract).
+TRUTH TABLE (primary-count semantics; inject=delete -> vkind removed)
+  1 removed + 1 secondary  -> 1 -> PASS  intended
+  0 violations             -> 0 -> FAIL
+  2 distinct primaries     -> 2 -> FAIL   exactly-one preserved
+  0 primary + secondary    -> 0 -> FAIL   secondary alone cannot pass
+  1 primary, no secondary  -> 1 -> PASS

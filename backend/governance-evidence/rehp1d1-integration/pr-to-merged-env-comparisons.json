@@ -1,0 +1,83 @@
+{
+ "schema": "rehp1d1-integration-comparisons/v1",
+ "authority": "DEC-REHP1D1-I-OD74",
+ "created_utc_observed": "2026-12-12T01:26:00Z",
+ "note": "Same-job cross-occurrence comparisons: OD73 PR occurrence (run 48915284345, synthetic merge 721148bb) vs OD74 merged-main occurrence (run 48935595173, actual merge 8539147b). Cross-occurrence, not same-run cross-attempt. Record digests differ across occurrences by design (run/commit bindings); comparison covers interpreter/platform/env_key/resolved inventory only.",
+ "comparisons": {
+  "backend-312": {
+   "documented_equivalence": {
+    "basis": "A13: same interpreter version + same resolved dependency set + same source",
+    "claim": "documented equivalence class only - not byte-exact reproduction, package-file integrity or full machine identity",
+    "equal": true
+   },
+   "env_key_equal": true,
+   "interpreter_equal": true,
+   "inventory": {
+    "added": [],
+    "changed_version": [],
+    "identical": true,
+    "removed": []
+   },
+   "platform_equal": true,
+   "_records": {
+    "pr_record": "env-backend-312-48915284345-1.json",
+    "merged_main_record": "env-backend-312-48935595173-1.json",
+    "pr_run": "48915284345",
+    "merged_main_run": "48935595173",
+    "pr_commit": "721148bbed33d30cb9b0cc256fb1e239cf926f51",
+    "merged_main_commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff"
+   }
+  },
+  "backend-314": {
+   "documented_equivalence": {
+    "basis": "A13: same interpreter version + same resolved dependency set + same source",
+    "claim": "documented equivalence class only - not byte-exact reproduction, package-file integrity or full machine identity",
+    "equal": true
+   },
+   "env_key_equal": true,
+   "interpreter_equal": true,
+   "inventory": {
+    "added": [],
+    "changed_version": [],
+    "identical": true,
+    "removed": []
+   },
+   "platform_equal": true,
+   "_records": {
+    "pr_record": "env-backend-314-48915284345-1.json",
+    "merged_main_record": "env-backend-314-48935595173-1.json",
+    "pr_run": "48915284345",
+    "merged_main_run": "48935595173",
+    "pr_commit": "721148bbed33d30cb9b0cc256fb1e239cf926f51",
+    "merged_main_commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff"
+   }
+  },
+  "package": {
+   "documented_equivalence": {
+    "basis": "A13: same interpreter version + same resolved dependency set + same source",
+    "claim": "documented equivalence class only - not byte-exact reproduction, package-file integrity or full machine identity",
+    "equal": true
+   },
+   "env_key_equal": true,
+   "interpreter_equal": true,
+   "inventory": {
+    "added": [],
+    "changed_version": [],
+    "identical": true,
+    "removed": []
+   },
+   "platform_equal": true,
+   "_records": {
+    "pr_record": "env-package-48915284345-1.json",
+    "merged_main_record": "env-package-48935595173-1.json",
+    "pr_run": "48915284345",
+    "merged_main_run": "48935595173",
+    "pr_commit": "721148bbed33d30cb9b0cc256fb1e239cf926f51",
+    "merged_main_commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff"
+   }
+  }
+ }
+}

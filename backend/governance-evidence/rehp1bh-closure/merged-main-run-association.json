@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp1bh-closure-merged-main-run-association",
+ "schema": "rehp1bh-closure-v1/v1",
+ "created_utc_observed": "2026-12-08T01:22:00Z",
+ "timestamp_provenance": "GitHub API created_at authoritative",
+ "dec": "DEC-REHP-1126..1127 (Stage V1)",
+ "run": {
+  "id": "47954765231",
+  "event": "push",
+  "head_sha": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 == actual merge commit EXACT",
+  "run_attempt": 1,
+  "created_at": "2026-12-08T00:33:15Z",
+  "status_at_association": "in_progress",
+  "selection": "first applicable fresh main push run associated with the documentation merge commit; no dispatch; no rerun"
+ },
+ "required_contexts": ["changes", "frontend", "tauri-check", "package", "backend (3.12)", "backend (3.14)"],
+ "requirement": "all six must actually execute and conclude success; no inherited results; no classifier-authorized skips on merged-main"
+}

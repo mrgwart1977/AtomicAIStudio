@@ -1,0 +1,24 @@
+{
+  "schema": "pcs6cr3r7-acq/v1",
+  "page": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
+  "download_url": "https://download.sysinternals.com/files/ProcessMonitor.zip",
+  "http": 200,
+  "redirects": "none",
+  "acquired_utc": "2026-12-16T00:56:02Z",
+  "size": 7280344,
+  "sha256": "f4156a80f127f65d40decdcedc7c50720f7bdbc9f81dce34e3a2f8d9737b561f",
+  "extract_dir": "C:\\Projects\u0007tomic-ai-studio\\.od146-tools\\procmon",
+  "contents": [
+    "Eula.txt",
+    "Procmon.exe",
+    "Procmon64.exe",
+    "Procmon64a.exe",
+    "procmonc.exe",
+    "procmonc64.exe",
+    "procmonc64a.exe"
+  ],
+  "selected": "procmonc64.exe (console CLI v4.21 — native filters, bounded duration, non-GUI)",
+  "exe_sha256": "procmonc64.exe",
+  "note": "exe digest recorded in 02-qualification.json",
+  "signature": "Authenticode Valid (verified on Procmon64.exe; procmonc64 verified separately in qualification)"
+}

@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp1bh3-i-r2-checkpoint",
+ "schema": "rehp1bh3-i-r2-checkpoint/v1",
+ "created_utc_observed": "2026-12-07T10:00:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "authorization": "DEC-REHP-471..492; read-only reconciliation + inert preservation + create-only evidence",
+ "gate0": {
+  "main_tree_parents": "b6c84b28/89d2d66/[d7aba6c,ac37dbe] MATCH",
+  "worktree": "4 modified + 2 new = expected stopped inventory; corrected test differs from R1 copy (expected)",
+  "manifests": "h3-i 486a2744 (6), h3-i-r1 0f4da2aa (11) MATCH; e3r1 3433B c8152827 MATCH",
+  "fingerprints": "14-file multiset+pathbound MATCH",
+  "digests": "membership 5aeb48be / policy d3b7d962 canonical MATCH"
+ },
+ "binds": ["F33-F40", "H3-P34", "H12-H1 conditional proposal", "exhausted allowances: E1,E2,corr1,E3-R1,corr2; no restoration"],
+ "prohibitions": "zero source/test modifications, zero executions, zero branch ops, zero corrections; stop after report"
+}

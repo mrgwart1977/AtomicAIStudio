@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp2-1b1-acquisition-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "manifest_sha256": "3d048c4396bfb81395882aa01ae4cb39cb94d0a5372b9428d5fdf28f826d5670",
+ "record_entries": 11,
+ "artifact_count": 51,
+ "artifact_bytes": 72865117,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 86,
+  "manifest_entries": 429
+ },
+ "track_a_archive_scope": "includes acquired artifacts",
+ "outcome": "A - controlled acquisition complete; OD86 implementation requires separate authorization"
+}

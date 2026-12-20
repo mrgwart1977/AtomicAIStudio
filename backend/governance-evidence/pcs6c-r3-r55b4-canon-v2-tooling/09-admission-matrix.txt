@@ -1,0 +1,50 @@
+R55B4 FINAL ADMISSION MATRIX (one classification per prerequisite)
+common repository authority .............................. SAT
+active substantive authority (7eeaff37/5285) ............. SAT
+protected historical workspace ........................... SAT
+protected ECG work ....................................... SAT
+predecessor custody verification (R54..R55B3 n/n) ........ SAT
+R52 preservation ......................................... SAT
+corrected R55B3 custody contribution (+7) ................ SAT
+exact pseudo-line attribution (33) ....................... SAT
+exact provenance-field attribution (14/83) ............... SAT
+exact manifest population (8) ............................ SAT
+historical 204 attribution (era-level only) .............. ODR (i7)
+historical parser provenance ............................. ODR (i7 OPEN)
+F-2-849 i5 eligibility ................................... SAT
+i6 closure verification .................................. SAT
+i7 OPEN status preserved ................................. SAT
+i8 registration + control ................................ SAT
+canonical v1 defect disposition .......................... SAT
+canonical v2 source + seal ............................... SAT
+canonical v2 static acceptance ........................... SAT
+canonical v2 execution (2 admitted invocations) .......... SAT
+canonical v2 identical-build reproducibility ............. PO (budget)
+canonical semantic acceptance (cross-check exact) ........ SAT
+gen-1 inventory .......................................... SAT
+gen-2 inventory .......................................... SAT
+successor retention (gen-2 declared+quantified) .......... SAT
+approved primary destination ............................. SAT
+approved independent backup destination .................. SAT
+actual device identity (3 devices) ....................... SAT
+approved temporary architecture .......................... SAT
+official release provenance .............................. SAT
+actual asset identity (size+sha256) ...................... SAT
+integrity verification ................................... SAT
+attestation verification (gh/Sigstore/Rekor/SLSA-v1) ..... SAT
+version-pinned installation (non-admin) .................. SAT
+installed executable identities .......................... SAT
+both version invocations (v1.4.0, exit 0) ................ SAT
+owner private-identity custody ........................... ODR
+independent recovery ..................................... ODR
+exact public recipient (age1pq1…) ........................ ODR
+exact ciphertext bounds .................................. SAT
+exact operation envelope (580+64) ........................ SAT
+exact invocation envelope (150) .......................... SAT
+exact capacity requirements .............................. SAT
+prospective execution-seal readiness ..................... PO (incomplete)
+historical-limitation disposition ........................ ODR
+archive-creation authority ............................... ODR
+backup-transfer authority ................................ ODR
+internal-index plaintext bound ........................... PO
+=== 48 rows — SAT 39 / ODR 7 / PO 2 (48 = 39+7+2) ===

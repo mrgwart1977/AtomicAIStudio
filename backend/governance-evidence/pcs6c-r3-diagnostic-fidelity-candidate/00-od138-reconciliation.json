@@ -1,0 +1,72 @@
+{
+  "schema": "pcs6cr3-od138-recon/v1",
+  "authorization": "DEC-PCS6CR3-OD139",
+  "items": [
+    {
+      "n": 1,
+      "item": "five non-launching PowerShell parse failures",
+      "reconciliation": "CONFIRMED — first smoke_exact.ps1 (em-dash text) failed PS5.1 parsing at line 33 (UnexpectedToken); 5 parse-error attempts consumed ZERO launch budget (Start-Process never reached); recorded in invocation-ledger anomalies"
+    },
+    {
+      "n": 2,
+      "item": "original vs ASCII-corrected harness identities",
+      "reconciliation": "v1 (em-dash, UTF-8-without-BOM under PS5.1 ANSI-read) was OVERWRITTEN by v2 ASCII-clean — v1 bytes not retained; v2 sealed as harness-smoke_exact.ps1 (hash in OD138 manifest). GAP: v1 bytes unrecoverable; identity preserved via recorded parse-error location + overwrite note"
+    },
+    {
+      "n": 3,
+      "item": "invocation plan vs corrected harness",
+      "reconciliation": "plan referenced 'harness/smoke_exact.ps1' by path generically; correction changed only string-message punctuation (em-dash -> '--'), zero semantic delta; consistent"
+    },
+    {
+      "n": 4,
+      "item": "authority for correction + repeated attempts",
+      "reconciliation": "OD138 section 12 authorized new diagnostic harness scripts outside tracked tree; the rewrite remained within that boundary (same contract, ASCII text). Repeated attempts were re-executions of the SAME authorized invocation, not adaptive expansion"
+    },
+    {
+      "n": 5,
+      "item": "retention of failed parsing outputs",
+      "reconciliation": "DEFICIENCY — the 5 parse-error console.log outputs were overwritten by the successful re-executions (same filenames); only one parse error (smoke-exact-1) survived into conversation record before overwrite. Correction for future stages: allocate unique per-attempt dirs BEFORE writing"
+    },
+    {
+      "n": 6,
+      "item": "exact invocation ledger accounting",
+      "reconciliation": "20/20 launches (5 smoke + 5 source + 10 frozen), 30 warm, 12 components, 1 build — all within budgets; parse errors 0 launches"
+    },
+    {
+      "n": 7,
+      "item": "section-18 trial-entry count vs section-22 total",
+      "reconciliation": "CORRECTION — report section-18 'trials/ (50 manifest entries)' mislabeled: actual = 32 trial files under trials/ + 18 top-level records = 50 total manifest entries"
+    },
+    {
+      "n": 8,
+      "item": "component timing aggregation",
+      "reconciliation": "CORRECTION — published 'component sum ~1.2-1.5s' was an arithmetic overestimate; actual 12-record set: CIM 0.635/0.641/0.668 + nvidia 0.082/0.093/0.159 + ffmpeg 0.038/0.047/0.099 => single-chain min 0.755s / max 0.926s; endpoint cold ~2.7s includes framework/DB overhead beyond component sum"
+    },
+    {
+      "n": 9,
+      "item": "PS5.1 vs pwsh equivalence limits",
+      "reconciliation": "NOT equivalent-qualified — PS5.1 exercises Invoke-RestMethod .NET WebClient path; hosted pwsh 7 uses HttpClient path (different exception types). Behavioral equivalence for contract logic claimed; NOT hosted pwsh qualification"
+    },
+    {
+      "n": 10,
+      "item": "3.14.7 vs 3.12.10 packaging distinction",
+      "reconciliation": "local frozen artifact is a 3.14.7/venv-wheels build — diagnostic evidence only; NOT the qualified 3.12.10 packaging path; no provider equivalence claimed"
+    },
+    {
+      "n": 11,
+      "item": "Defender/GPU/runner hypotheses",
+      "reconciliation": "Defender scan, cold-VM contention were HYPOTHESED conditions (H7), never observed; local GPU present = nvidia-smi exercised a probe branch absent on CI"
+    },
+    {
+      "n": 12,
+      "item": "peak vs final temp storage",
+      "reconciliation": "peak ~1.4 GiB (src extract + PyInstaller build/dist + 20 run dirs), final ~60 KiB after retention cleanup; both within 15 GiB ceiling"
+    }
+  ],
+  "evidence_gaps": [
+    "v1 harness bytes overwritten",
+    "parse-error console outputs overwritten"
+  ],
+  "no_reconstruction": true,
+  "no_retroactive_waiver": true
+}

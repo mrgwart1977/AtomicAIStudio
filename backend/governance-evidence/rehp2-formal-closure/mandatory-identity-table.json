@@ -1,0 +1,17 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "combined_family": "dep_lock file 91 + verifier file 79 = 170 combined (not summed as unique identities beyond file boundary)",
+ "families": {
+  "IV45": "45 nodes pass",
+  "OD87_20": "test_r2_s71..s90 pass",
+  "OD89_20": "test_r2_s91..s110 pass",
+  "OD91_12": "test_r2_s111..s121 (dep_lock, 11) + test_r2_od91_workflow_lifecycle_prerequisites (verifier) pass",
+  "OD93_16": "test_r2_s126..s135 (dep_lock, 10) + test_r2_s136..s141 (verifier, 6) pass",
+  "REHP-1D42": "42 nodes pass",
+  "REHP-1E30": "30 nodes pass",
+  "REHP-2_foundation30": "test_r2_s01..s30 (30 nodes) pass",
+  "historical_mandatory_32": "32/32 pass both legs"
+ },
+ "kind": "mandatory-identity-table/v1",
+ "no_overlap_summing": "mandatory families overlap free by construction; arithmetic 5040+30+20+20+12+16=5138 exact"
+}

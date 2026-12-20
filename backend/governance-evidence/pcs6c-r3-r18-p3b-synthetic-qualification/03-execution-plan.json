@@ -1,0 +1,17 @@
+{
+ "stage": "pcs6c-r3-r18",
+ "doc": "03-plan",
+ "schema": "exec-plan/v1",
+ "sign_in_design": "single runas session: staging->prelim->mandatory->post-integrity, fail-closed (owner-confirmed)",
+ "budget_ruling": "case/control invocations = supervisor+external launches (49 expected <=55); 7 read-only diagnostics counted separately (owner ruling)",
+ "prelim_roster": [
+  "VS-05",
+  "VS-11",
+  "VS-17",
+  "VS-24"
+ ],
+ "mandatory_roster": "all 37 identities",
+ "runtime": "D:\\pcs6-verify\\runtime\\python312\\python.exe sha256 246221b5 (verified in-session)",
+ "account": "pcs6verify SID S-1-5-21-3629284304-1459850400-201663409-1003, elevated=False verified in-session",
+ "recorded": "2026-12-16T22:57:37.644540+00:00"
+}

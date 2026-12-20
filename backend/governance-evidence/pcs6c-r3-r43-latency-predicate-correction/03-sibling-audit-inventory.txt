@@ -1,0 +1,9 @@
+TARGETED SIBLING AUDIT — complete r3 ` or ` inventory (read-only)
+:537 VS-02  (x or 9)<=5    DEFECT (fired R42)     -> corrected in r4
+:635 VS-18  (x or 9)<=0.5  DEFECT (latent, suppressed) -> corrected in r4
+:216/:247/:266            boolean-or between conditions — intentional SAFE
+:419-420                  explicit `x is None or y is None or abs()<=0.15`
+                          — the CORRECT presence pattern already SAFE
+:522                      `c in todo or c=="VS-14B"...` boolean SAFE
+`.get(...) or {}` uses    dict-default truthiness — intended SAFE
+NO third material sibling — no scope expansion; audit closed 2 sites.

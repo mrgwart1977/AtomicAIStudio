@@ -1,0 +1,49 @@
+=== COMBINED ACCOUNTING + PRESERVATION (§96-§103) ===
+
+OPERATIONS (actual vs admitted):
+  logical writes        12,739  admitted ≤12,739 / approved ≤12,740 ✓
+    primary 6,369 + backup 6,370 (dirs 3+4, payload 12,728,
+    index 2, metadata 2)
+  verification reads     6,368  admitted = approved 6,368 ✓
+  enumerations               4  (structure checks, disclosed class)
+  source stats           6,368  (disclosed class)
+  owned .tmp deletions       0  (no failure events)
+  retries                    0
+  occurrences          1+1 = 2 (primary/backup, as authorized)
+
+BYTES:
+  logical source bytes      2,637,257,461
+  unique payload copied     2,584,151,598 ×2 = 5,168,303,196
+  dedup savings (exact)        53,105,863
+  retained/destination        2,584,860,311 (payload + index
+                              707,927 + metadata 786)
+  combined retained           5,169,720,622 ≤ 5,169,850,122 ✓
+  temp residue bytes                    0
+
+DURATION (monotonic basis: epoch T0 shared via runstate;
+perf internally): primary 170.5 s / backup 286.3 s cumulative
+→ combined 286.3 s ≤ 3,600 s. No failure-containment time.
+
+VERIFICATION COVERAGE (§98):
+  source logical paths    3,926 mapped (index) — verified
+  unique payload objects  3,182 — sha+size at copy + reread
+  primary final objects   3,182 + index + metadata — verified
+  backup final objects    3,182 + index + metadata — verified
+  duplicate mappings        744 — index-bound
+  historical-state maps   3,926 — index-bound
+
+PRESERVATION (§100-§101): post-run re-check — git status
+identical (4 modified + untracked set), HEAD b6c84b28,
+origin/main 21c84a6c; source corpus untouched (create-only
+reads); original R55B8 package unmodified (manifest-bound);
+canonical sources, frozen inventories, installed tooling,
+ECG work — all preserved. No discrepancies.
+
+ZERO-PROHIBITED COUNTERS (§102): canonical invocations 0,
+behavioral 0, keygen 0, encrypt 0, decrypt 0, private-identity
+access 0, tooling download/install/version/attestation/sigsum
+0, evidence deletion 0, source mutation 0, unauthorized
+writes/overwrites 0, repo mutation 0, publication/integration/
+promotion 0, provider calls 0, spending 0, retries 0.
+Historical 9 owner crypto occurrences remain separate history
+(§103) — not transposed into these counts.

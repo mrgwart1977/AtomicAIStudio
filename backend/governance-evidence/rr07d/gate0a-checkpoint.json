@@ -1,0 +1,68 @@
+{
+  "artifact": "rr07d-gate0a-checkpoint",
+  "created_utc": "2026-12-04T23:50:00Z",
+  "stage": "gate0a",
+  "owner_authorization": "U-5d-0b RR-07-C COMBINED VERIFICATION ACCEPTANCE, L1–L10 FINAL RECONCILIATION AND CONDITIONAL RR-07-D EXACT-HEAD MERGE AND MERGED-MAIN VERIFICATION AUTHORIZATION",
+  "decisions": {
+    "DEC-RR07-21": "combined A–F verification accepted with cross-attempt exception; cancelled attempt-1 3.14 never relabeled",
+    "DEC-RR07-22": "Formal B -rs over-budget enumeration conditionally ratified subject to L1",
+    "DEC-RR07-23": "sqlalchemy 2.1.9->2.1.10 drift ratified for this combined verification only; no new pin",
+    "DEC-RR07-24": "conditional exact-head merge of PR #221 at f07ff11 after L1–L10 pass",
+    "DEC-RR07-25": "one fresh merged-main CI; all six contexts must actually execute and succeed",
+    "DEC-RR07-26": "75-min timeout preserved; no recovery/adjustment under RR-07-D",
+    "DEC-RR07-27": "conditional checkpoint promotion only after complete merged-main verification",
+    "DEC-RR07-28": "RR-07-E closeout and C-IV-B integration separately gated",
+    "DEC-RR07-29": "D2-D8/ECG/CIPR tracked as separately gated; CIPR elevated to high priority"
+  },
+  "accepted_checkpoint": {
+    "main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "pr": 219,
+    "merged_main_ci": "47370655947",
+    "baselines": {"collection": 4631, "qualification": 193, "enrollment": 227, "protected": 1997, "protected_files": 20, "gov_infra": 85, "conditional_local": 6, "migration_head": "0030_u4"},
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "authorized_candidate": {
+    "commit": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "required_parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "delta": "backend/pyproject.toml only: opentelemetry-api==1.45.3 + rationale comment",
+    "pr": 221, "pr_state": "OPEN", "mergeable": "MERGEABLE", "merge_state": "CLEAN"
+  },
+  "combined_pr_verification": {
+    "run": "47419842967", "attempts": [1, 2],
+    "tested_merge": "bc6e8369c902ca42f2645bacee04ec28e601e2b0",
+    "tested_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "ordered_parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "cancelled_314_job": "145345385961",
+    "recovery_314_job": "145402006469",
+    "artifacts": {"backend312": "15891457211", "backend314_a2": "15899917518", "nsis": "15888206169"}
+  },
+  "frozen_c4b": {"commit": "699e34c25a49b2208fecf68b946a415a30ebc551", "branch": "feat/u5d0b-b3c4b-qualification-governance", "pr": 220, "state": "OPEN", "failed_ci": "47395381228", "proposed_membership_not_promoted": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a"},
+  "gate0_verifications": {
+    "origin_main": "2b799c7 match / tree 924773f match",
+    "local_head": "recovery branch @ f07ff11; tracked tree+index clean (untracked evidence only)",
+    "candidate": "f07ff11 / parent 2b799c7 / tree a437555c verified",
+    "one_file_delta": "backend/pyproject.toml only",
+    "pr221": "OPEN head f07ff11 base 2b799c7 non-draft MERGEABLE CLEAN; contexts: changes pass, package pass, backend-312 pass, backend-314 pass (attempt2), frontend skip, tauri-check skip",
+    "pr220": "OPEN head 699e34c non-draft untouched",
+    "ruleset_26991619": "active",
+    "timeout": "timeout-minutes: 75 both backend jobs unchanged",
+    "migration_head": "0030_u4",
+    "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"}
+  },
+  "stages": {
+    "A": "read-only L1-L10 reconciliation",
+    "B": "exactly one exact-head merge of PR #221",
+    "C": "one fresh merged-main verification (push event, attempt 1, all six contexts executed)",
+    "D": "conditional checkpoint promotion after complete Stage C success"
+  },
+  "prohibited": ["source modification", "rebase/amendment", "squash or rebase merge", "auto-merge scheduling", "branch deletion", "protection bypass", "workflow/timeout change", "new pins", "additional reruns", "automatic revert", "PR #220 modification", "C-IV-B integration", "RR-07-E closeout", "membership evolution", "ECG/CIPR implementation", "provider calls", "production activation"],
+  "stop_conditions": "per owner authorization section 34 verbatim",
+  "chronology": [
+    "2026-12-04T23:25:40Z attempt-2 backend (3.14) job 145402006469 success",
+    "combined acceptance + custody delivered; owner issued RR-07-D authorization",
+    "Gate 0 verifications executed and passed; this checkpoint created"
+  ]
+}

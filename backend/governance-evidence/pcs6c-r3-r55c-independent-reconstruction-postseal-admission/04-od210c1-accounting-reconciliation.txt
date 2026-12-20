@@ -1,0 +1,45 @@
+=== OD210-C1 EXECUTION-ACCOUNTING RECONCILIATION (§33-§45) ===
+
+§37/§38 OPERATION-CLASS RESOLUTION — apparent 4-vs-2
+discrepancy resolved from sealed evidence (OD210-C1/10 + driver
+d6eeddcdc058… + runstate records):
+  Payload objects: TWO counted ops each — tmp-create (O_EXCL
+    exclusive owned temp) + finalize (MoveFileExW flags=0
+    no-overwrite same-volume rename) → 3,182×2×2dest = 12,728.
+  Index + metadata: ONE counted op each — direct O_EXCL create
+    (no-overwrite by construction, no tmp/rename stage; the
+    tmp+finalize mechanism was admitted for PAYLOAD only per
+    OD210-C1 §82; index/meta followed §83 "create exact sealed
+    objects") → 1×2 + 1×2 = 4 total.
+  Directories: 7 (D:3, E:4).
+  TOTAL 12,728+7+4 = 12,739 — matches reported actual exactly.
+  No operation omitted; no class redefined; procedure matched
+  sealed authority. NOT a violation — mechanism difference was
+  admitted in the sealed op-class table (W1-W6).
+
+§39 VERIFICATION-READ DEFINITION: a counted read = full-content
+reread for digest verification. Actual = (3,182 temp-object
+verifies + 1 index + 1 metadata) × 2 = 6,368 = ceiling.
+Copy-time source hashing = read component INSIDE the copy op
+(streamed once), not a verification read. Final-object identity
+= verified temp bytes + same-volume no-overwrite rename —
+same NTFS file record; 0 extra reads (documented mechanism,
+satisfied §56 sealed-mechanism clause).
+
+§40 COPY-TIME SOURCE IDENTITY: every object's source bytes
+hashed inline during its single copy pass; size+sha compared
+vs admitted expectation BEFORE finalize; mismatch → stop
+(armed; never triggered). No historical-hash substitution.
+
+§42 DRIVER: full sha256 d6eeddcdc058f4e83ad78d370a2d9311f6ad9856bed755c3f56c0adbd804320f — bound in execution seal
+(OD210-C1/12) and runstate records; identity consistent.
+
+§43 DURATION/OCCURRENCES: primary 170.5 s, combined 286.3 s
+≤3,600; occurrences 1+1; failures/retries/residue/unexpected
+all 0 — sealed in runstate JSONs.
+
+§44 AUTHORITY CONSUMED: no headroom reuse under OD211.
+
+§45 RESULT: OD210-C1 OUTCOME A — ACCEPTED (no nonmaterial
+reconciliation needed — all summarized-arithmetic questions
+resolve to admitted mechanics).

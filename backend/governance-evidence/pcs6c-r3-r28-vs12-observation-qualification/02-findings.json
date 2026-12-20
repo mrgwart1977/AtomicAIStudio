@@ -1,0 +1,39 @@
+{
+ "stage": "pcs6c-r3-r28",
+ "doc": "02-findings",
+ "schema": "findings/v1",
+ "new_findings": [
+  {
+   "id": "F-2-831",
+   "status": "OPEN-RESIDUAL",
+   "desc": "r2 vs12_final diag_ok folds cleanup_err but not the bounded WFSO(2000) post-termination wait result; wait outcome is observable in O8 but not folded into the diagnostic gate. Non-blocking for observation correctness; cleanup-acceptance folding is caller-side.",
+   "found_in": "OD167 mandatory prerequisite assessment"
+  },
+  {
+   "id": "F-2-832",
+   "status": "OPEN-MATERIAL",
+   "desc": "r2 vs12_final computes diag_ok BEFORE its own _vs12_write -> a final-record write failure returns diagnostic_ok=True; additionally the VS-12 block discards the vs12_final return and check() emits a snapshot of VS12_OBS_ERR taken before the final write -> a final-write failure is invisible to diagnostic acceptance. Violates the authorized evidence-failure-propagation contract. Execution stopped pre-admission; correction requires new source authority (r3).",
+   "found_in": "OD167 mandatory prerequisite assessment + driver expectation review"
+  }
+ ],
+ "preserved": {
+  "F-2-812": "OPEN",
+  "F-2-823": "OPEN",
+  "F-2-824": "permanent historical deviation",
+  "F-2-825": "corrected-statically (behavioral acceptance pending)",
+  "F-2-826": "corrected-statically",
+  "F-2-827": "corrected-statically",
+  "F-2-828": "corrected-statically",
+  "F-2-829": "corrected-statically",
+  "F-2-830": "PARTIALLY - pre-cleanup propagation corrected; final-record propagation defective (F-2-832)"
+ },
+ "mandatory_assessment": {
+  "items_checked": 10,
+  "satisfied": 8,
+  "residual": [
+   "F-2-831 wait-result not folded",
+   "F-2-832 final-write propagation defect"
+  ]
+ },
+ "recorded": "2026-12-17T12:23:10.260541+00:00"
+}

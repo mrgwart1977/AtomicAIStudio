@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-b-integration-merged-main-verification",
+ "schema": "provider-verification-record/v1",
+ "authority": "DEC-REHP1C4BI-OD61 sections 13-16",
+ "occurrence": {
+  "run_id": "48709067230", "attempt": 1, "event": "push", "branch": "main",
+  "workflow": "CI", "head": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "trigger_binding": "created 2026-12-11T03:52:50Z by the authorized merge push; no dispatch/rerun/cancellation"
+ },
+ "seven_context_actual": {
+  "changes": "success (executed)",
+  "backend (3.12)": "success (executed)",
+  "backend (3.14)": "success (executed)",
+  "frontend": "success (executed)",
+  "tauri-check": "success (executed)",
+  "package": "success (executed — installer artifact produced)",
+  "governance-accept": "success (executed — ci-accept/v2 disposition PASS, failures [], run/attempt 48709067230/1, all jobs applicable+ok+success)"
+ },
+ "backend_legs": {
+  "backend-312": {"asserted_commit": "0f73761c17b4", "asserted_tree": "bc5991fd6711", "env": "ci-windows-py3.12", "collected": 4968, "passed": 4958, "distinct_skips": 10, "failed": 0, "exit": 0, "mandatory": "32/32", "iv": "45/45"},
+  "backend-314": {"asserted_commit": "0f73761c17b4", "asserted_tree": "bc5991fd6711", "env": "ci-windows-py3.14", "collected": 4968, "passed": 4958, "distinct_skips": 10, "failed": 0, "exit": 0, "mandatory": "32/32", "iv": "45/45"},
+  "skip_set": "identical frozen 10-identity provider set (same identities as PR run 48702145113)",
+  "enforcement": "manifest+policy ratified PASS; tested-identity PASS (push variant binds pushed commit); evidence-enforce PASS; FFmpeg fetch sha256-verified",
+  "reconciliation": "4935 + 33 = 4968 exact; zero protected skips; zero unauthorized identities"
+ },
+ "other_job_evidence": {
+  "frontend_tauri_package": "all executed and succeeded on merged-main (classifier groups reflect the push-range diff; the workflow executes the full job set on default-branch push as established)",
+  "installer_artifact": {"name": "atomic-dream-engine-nsis", "file": "Atomic Dream Engine_0.1.0_x64-setup.exe", "bytes": 76727292, "artifact_id": 16485620701, "sha256": "287b3b60e4ad81ecc63a22ce07466d2d388c2b591df86fcc6a57f615313f11ef", "expires": "2026-12-25T04:01:19Z", "disposition": "retained in evidence custody — NOT distributed/installed/activated"}
+ },
+ "artifact_inventory": [
+  {"name": "classification-48709067230-1", "id": 16483863799, "expires": "2027-03-11T03:52:50Z"},
+  {"name": "governance-accept-48709067230-1", "id": 16488568128, "expires": "2027-03-11T03:52:50Z"},
+  {"name": "governance-evidence-backend-312-48709067230-1", "id": 16488176227, "expires": "2027-03-11T03:52:50Z"},
+  {"name": "governance-evidence-backend-314-48709067230-1", "id": 16488647548, "expires": "2027-03-11T03:52:50Z"},
+  {"name": "atomic-dream-engine-nsis", "id": 16485620701, "expires": "2026-12-25T04:01:19Z"}
+ ]
+}

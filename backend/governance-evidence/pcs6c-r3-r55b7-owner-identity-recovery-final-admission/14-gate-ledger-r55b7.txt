@@ -1,0 +1,74 @@
+=== R55B7 GATE LEDGER (final, mechanically counted) ===
+GATE | disposition | note
+G01 od209-registration            | SAT    | 00
+G02 remote-authority-21c84a6c     | SAT    | 01
+G03 substantive-baseline-5285     | SAT    | 01
+G04 r55b6-13of13-manifest         | SAT    | 01
+G05 r55b5-15of15                  | SAT    | 01
+G06 r55b4-16of16                  | SAT    | 01
+G07 workspace-preserved-b6c84b28  | SAT    | 01
+G08 lineage-preserved             | SAT    | 01
+G09 tooling-digests-verified      | SAT    | 01/04
+G10 r55b6-contrib-+13             | SAT    | 02
+G11 v3-carry-3024                 | SAT    | 02
+G12 nine-variance-models          | SAT    | 02
+G13 plus2-rr07a-attribution       | SAT    | 02
+G14 canonical-v3-authority        | SAT    | 02/03
+G15 v1v2-prospective-closures     | SAT    | 03
+G16 i5-eligible                   | SAT    | 03
+G17 i6-closed-scoped              | SAT    | 03
+G18 i7-open-bounded-nonblocking   | SAT    | 03
+G19 i8-closed                     | SAT    | 03
+G20 i9-closed                     | SAT    | 03
+G21 i10-closed                    | SAT    | 03
+G22 ref-integrity-27refs          | SAT    | 03
+G23 zero-loss-supported           | SAT    | 03
+G24 optionB-trust-preserved       | SAT    | 04
+G25 sigsum-unverified-preserved   | SAT    | 04
+G26 installed-exe-identities      | SAT    | 04
+G27 observed-keygen-pq-default    | SAT    | 04
+G28 owner-op-seal-prepared        | SAT    | 05/10
+G29 c1-39byte-correction          | SAT    | 09
+G30 c1-powershell-single-shell    | SAT    | 09/10
+G31 c1-collision-guards           | SAT    | 09/10
+G32 c1-exit-status-checks         | SAT    | 09/10
+G33 c1-ciphertext-1698B-bound     | SAT    | 09
+G34 c1-boundary-strengthened      | SAT    | 09
+G35 c1-capacity-exact-bytes       | SAT    | 09
+G36 attempt1-3x-failed-recorded   | SAT    | 11
+G37 attempt2-keygen-failed        | SAT    | 11
+G38 v3-keygen-success-script-abort| SAT    | 11
+G39 devin-acct-keygen-success     | SAT    | 11
+G40 boundary-not-established-decl | SAT    | 11/12
+G41 encryption-rescope-amendment  | SAT    | 12
+G42 identity-prereqs-withdrawn    | SAT    | 12
+G43 owner-ledger-9-attested       | SAT    | 12
+G44 gen1-frozen-verified          | SAT    | 06
+G45 gen2-frozen-verified          | SAT    | 06
+G46 supplemental-48files          | SAT    | 06
+G47 r55b6-postseal-14-git         | SAT    | 06
+G48 acyclic-boundary-rule         | SAT    | 06
+G49 postseal-incorporation-rule   | SAT    | 06
+G50 tooling-retention             | SAT    | 06
+G51 pub-review-deferred           | SAT    | 06
+G52 plaintext-envelope-reconciled | SAT    | 13
+G53 ops-ceiling-666               | SAT    | 13
+G54 enc-invocations-0             | SAT    | 13
+G55 capacity-d-e-verified         | SAT    | 08/13
+G56 dest-no-writes                | SAT    | 08
+G57 phys-device-independence      | SAT    | 08
+G58 samevol-temp-architecture     | SAT    | 08
+G59 duration-provisional          | PROSP  | 13
+G60 final-inventory-acceptance    | ODR    | pending owner
+G61 archive-creation-authority    | ODR    | pending owner
+G62 backup-transfer-authority     | ODR    | pending owner
+G63 zero-devin-crypto             | SAT-0  | all stages
+G64 zero-evidence-encryption      | SAT-0  | n/a post-amend
+G65 zero-archive-writes           | SAT-0  | 08
+G66 zero-repo-mutations           | SAT-0  | 01
+G67 zero-publication              | SAT-0  | —
+G68 baseline-5285-preserved       | SAT    | 01/03
+G69 pcs6-blocked                  | SAT    | 03
+G70 rehp4-unauthorized            | SAT    | 03
+=== TOTALS (mechanically counted): 70 gates —
+SAT 61 / SAT-0 5 / PROSP 1 / ODR 3 = 70

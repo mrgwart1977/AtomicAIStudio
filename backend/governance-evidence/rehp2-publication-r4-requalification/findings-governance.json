@@ -1,0 +1,16 @@
+{
+ "F-2-171": "reconciled (see earlier-execution-reconciliation.json)",
+ "F-2-172": "lifecycle arithmetic corrected (42 = 14+14+14; superseded flag-defect disclosed)",
+ "F-2-173": "family identity arithmetic +16 (10 dep_lock + 6 verifier)",
+ "F-2-174": "packaging inventory 41/40 reconciled",
+ "F-2-175": "concurrency via sequential post-state equivalence; literal racing absent (limitation)",
+ "F-2-176": "R2-S126..150 mapped",
+ "F-2-177": "26 malformed expressions corrected, zero remaining",
+ "F-2-178": "canonical chronology verified",
+ "F-2-179": "boundary verified 4-file +368/-20; cumulative 9-file (provider classify file_count=9)",
+ "F-2-180": "aggregate PASS observed",
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "governance_recommendations": "GR-816..835 incorporated",
+ "kind": "findings/v1",
+ "scenarios": "R2-S01..150 preserved"
+}

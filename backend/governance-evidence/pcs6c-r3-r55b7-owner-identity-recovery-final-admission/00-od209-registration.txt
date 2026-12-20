@@ -1,0 +1,22 @@
+=== PCS-6C-R3-R55B7 / OD209 REGISTRATION ===
+Registered once. Predecessor: R55B6 (Outcome A conditionally
+accepted per OD209 §2). Scope: static reconciliation + owner-operated
+identity/recovery admission + prospective archive admission prep.
+
+Consumed authorization (Devin): canonical measurement invocations 0;
+governed behavioral executions 0; cryptographic invocations 0;
+tooling downloads/installs/version/attestation/Sigsum ops 0;
+private-identity access 0; encryption/decryption 0; archive creation/
+destination writes/backup transfer 0; repo mutations/publication/
+integration/promotion/provider calls/spending 0.
+
+Owner-only authorizations (§8): 1× keygen, owner custody, 1 recovery
+copy, 1× disposable test encryption, 1× recovery decryption, nonsecret
+verify + confirmations + exact public recipient. Ceiling 3 owner
+crypto invocations total; retries 0; derivation 0; help/version 0.
+
+Two-step admission (§35): Checkpoint A = Devin static procedure
+preparation (this stage) → PAUSE → Checkpoint B = owner execution +
+nonsecret confirmation → Devin resumes static reconciliation.
+Final R55B7 seal deferred until Checkpoint B confirmations received.
+Package created now = pre-seal evidence; manifest deferred.

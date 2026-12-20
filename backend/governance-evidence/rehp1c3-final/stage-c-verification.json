@@ -1,0 +1,118 @@
+{
+  "artifact": "rehp1c3-final-stage-c",
+  "schema": "rehp1c3final-stagec/v1",
+  "deliverables": [28,29,30,31,32,33,34,35,36,37],
+  "created_utc_observed": "2026-12-06T15:55:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "pr_readiness_transition": {
+    "executed": false,
+    "reason": "PR #229 was already non-draft/ready at merge time (isDraft=false, mergeStateStatus CLEAN); zero transitions consumed; no readiness-triggered verification"
+  },
+
+  "exact_head_merge": {
+    "command": "gh pr merge 229 --merge --match-head-commit ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "invocation_utc": "2026-12-06T14:39:05Z",
+    "direct_process_exit": 0,
+    "command_output": "empty stdout; exit 0; merge completed server-side",
+    "pre_merge_state": "origin/main=309b25c (accepted checkpoint); PR head=ec31cd1; OPEN/CLEAN/MERGEABLE; checks resolved; no new workflow attempt; ruleset 26991619 active",
+    "constraints_honored": "merge-commit only; no squash; no rebase; no auto-merge; no admin bypass; no retry; no branch deletion (remote branch head ec31cd1 verified retained post-merge)",
+    "unique_execution_identity": "single authorized invocation, 1 of 1 consumed"
+  },
+
+  "merged_main_identity": {
+    "pr_state": "MERGED at 2026-12-06T14:39:09Z",
+    "merge_commit": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "ordered_parents": ["309b25cb7808c613726931366121c270dc5b7f7c", "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"],
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "tree_eq_candidate": "identical to immutable candidate tree - exactly two authorized additions (backend/governance/aec.py +1446, backend/tests/test_governance_aec.py +669), zero existing tracked modifications",
+    "branch_retained": true,
+    "membership_unchanged": true,
+    "policy_unchanged": true
+  },
+
+  "fresh_merged_main_run": {
+    "run_id": 47662118069,
+    "event": "push",
+    "head_sha": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "attempt": 1,
+    "created_at": "2026-12-06T14:39:11Z",
+    "status": "completed",
+    "conclusion": "success",
+    "context_inventory": {
+      "changes":       {"job": 146121785886, "conclusion": "success", "window": "14:39:14Z-14:39:23Z", "duration": "9s"},
+      "frontend":      {"job": 146121840950, "conclusion": "success", "window": "14:39:25Z-14:39:44Z", "duration": "19s"},
+      "tauri-check":   {"job": 146121840912, "conclusion": "success", "window": "14:39:26Z-14:42:14Z", "duration": "2m48s"},
+      "package":       {"job": 146121840987, "conclusion": "success", "window": "14:39:26Z-14:48:07Z", "duration": "8m41s"},
+      "backend_312":   {"job": 146121840962, "conclusion": "success", "window": "14:39:25Z-15:41:32Z", "duration": "1h2m7s"},
+      "backend_314":   {"job": 146121840967, "conclusion": "success", "window": "14:39:26Z-15:31:38Z", "duration": "52m12s"}
+    },
+    "all_six_actually_executed_and_passed": true,
+    "no_inherited_outcomes": "push event executes all contexts; no path-skips, no cross-attempt exception used"
+  },
+
+  "merged_main_backend_312": {
+    "job": 146121840962,
+    "tests": "4767 passed, 10 skipped, 11 warnings in 3665.71s (1:01:05)",
+    "artifact": {"name": "governance-evidence-backend-312-47662118069-1", "id": 15995636335, "zip_bytes": 174505},
+    "evidence": {"file": "evidence-backend-312.jsonl", "sha256": "c5c75cd2d9dc231404d842b921bc130414f445624c14b7986c94ed31029594d7", "bytes": 2936480},
+    "header": "commit d7aba6c / tree 0976b3d4 / run 47662118069 / attempt 1 / job backend-312 / env ci-windows-py3.12 / CPython 3.12.10 win32 / pytest 9.2.0",
+    "collection": "complete 4777; case-id set == collection set; 14,322 phase records",
+    "dispositions": {"passed": 4767, "skipped": 10, "failed": 0},
+    "skipped": "the same 10 established env-gated unprotected skips",
+    "families": "AEC 53/53, TEI 32/32, UEM 12/12, ECG 33/33, publication 14/14, verifier+reporter 87/87, qualification 193/193, enrollment 227/227, protected 2190/2190 passed, l91/x10/a87 all passed",
+    "session": "complete, exitstatus 0",
+    "enforce_steps": "manifest/policy/tested-identity(push variant binds d7aba6c)/verify-evidence(upload: no-structural-failures, violations []) all passed",
+    "timeout_headroom": "12m53s"
+  },
+
+  "merged_main_backend_314": {
+    "job": 146121840967,
+    "tests": "4767 passed, 10 skipped, 11 warnings in 3074.66s (0:51:14)",
+    "artifact": {"name": "governance-evidence-backend-314-47662118069-1", "id": 15994608145, "zip_bytes": 174506},
+    "evidence": {"file": "evidence-backend-314.jsonl", "sha256": "ac0fbdb3945b3268a59b7f0e724f4d45752934e58f781e2b9b2afe889a19ae6b", "bytes": 2936480},
+    "header": "commit d7aba6c / tree 0976b3d4 / run 47662118069 / attempt 1 / job backend-314 / env ci-windows-py3.14 / CPython 3.14.10 win32 / pytest 9.2.0",
+    "collection": "complete 4777; case-id set == collection set; 14,322 phase records",
+    "dispositions": {"passed": 4767, "skipped": 10, "failed": 0},
+    "skipped": "the same 10 established env-gated unprotected skips",
+    "families": "AEC 53/53, TEI 32/32, UEM 12/12, ECG 33/33, publication 14/14, verifier+reporter 87/87, qualification 193/193, enrollment 227/227, protected 2190/2190 passed, l91/x10/a87 all passed",
+    "session": "complete, exitstatus 0",
+    "enforce_steps": "manifest/policy/tested-identity(push variant binds d7aba6c)/verify-evidence(upload: no-structural-failures, violations []) all passed",
+    "timeout_headroom": "22m48s"
+  },
+
+  "governance_enforcement": {
+    "tested_identity_variant": "push variant bound checkout/commit d7aba6c on both legs (no PR merge variant)",
+    "verifier_results": "both legs: result no-structural-failures; session_exitstatus 0; violations []",
+    "artifacts_uploaded": "both governance evidence artifacts uploaded (required steps green)"
+  },
+
+  "packaging": {
+    "job": 146121840987,
+    "conclusion": "success",
+    "artifact": {"name": "atomic-dream-engine-nsis", "id": 15992734801, "zip_bytes": 76738029},
+    "member": {"file": "Atomic Dream Engine_0.1.0_x64-setup.exe", "bytes": 76733735, "sha256": "632cc5295177f9d13c5ec58e7447d554623ab08d9ed0f968a3faeb50c7f74b06", "identity_class": "BYTE-VERIFIED (actual downloaded bytes hashed)"},
+    "association": "merged-main run 47662118069 / commit d7aba6c / attempt 1",
+    "retained_as": "rehp1c3-final/ci-artifacts-merged-main/installer/Atomic Dream Engine_0.1.0_x64-setup.exe",
+    "no_installation": true, "no_human_acceptance_claim": true, "no_production_publication": true
+  },
+
+  "dependencies_and_timing": {
+    "resolved_both_legs": {"fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "pydantic": "2.14.4", "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4", "sqlalchemy": "2.1.10", "starlette": "1.10.0"},
+    "comparison_with_pr_evidence": "identical to accepted PR-attempt resolved versions; otel pin 1.45.3 preserved; observed equivalence is not reproducibility",
+    "durations": {"changes": "9s", "frontend": "19s", "tauri-check": "2m48s", "package": "8m41s", "backend_312": "62m7s (headroom 12m53s)", "backend_314": "52m12s (headroom 22m48s)"},
+    "timeouts_75min_unchanged": true,
+    "no_cipr_diagnostics": true
+  },
+
+  "stage_c_disposition": {
+    "verdict": "PASS",
+    "basis": [
+      "exact merged-main identity established (d7aba6c, ordered parents, tree == candidate tree)",
+      "all six required contexts actually executed and passed on attempt 1",
+      "both backend canonical artifacts downloaded and byte-verified (complete collection, session exitstatus 0, zero failures, all families + 2190 protected passed)",
+      "packaging evidence byte-verified",
+      "no dependency discrepancy; enforcement steps green; historical preservation verified"
+    ]
+  }
+}

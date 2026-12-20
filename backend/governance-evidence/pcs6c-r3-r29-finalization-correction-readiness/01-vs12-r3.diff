@@ -1,0 +1,73 @@
+--- .od166-prep/harness2_vs12_observe_r2.py	2026-12-16 23:04:21.630130200 -0500
++++ .od168-prep/harness2_vs12_observe_r3.py	2026-12-17 09:03:26.874061800 -0500
+@@ -616,21 +616,35 @@
+         VS12_OBS_ERR.append({"stage": "pre-cleanup", "case": cid, "error": err})
+     return cls
+ 
+-def vs12_final(cid, sp, cleanup_err):
+-    """Separate create-only final record: O7-O9, cleanup result, acceptance."""
++def vs12_final(cid, sp, cleanup_err, wait_result, cls):
++    """O9 final record (OD168 r3, F-2-831/F-2-832): constructed and published via
++    the create-only bounded contract; the record itself carries pre-publication
++    diagnostic acceptance; the RETURNED outcome folds actual publication success
++    and cleanup acceptance - caller must consume it (no self-publication claim)."""
+     o = [x for x in VS12_OBS if x.get("case") == cid and
+          x.get("point") in ("O5-post-assertion", "O8-post-cleanup")]
+     pre = VS12_LAST.get("pre") or {"ok": False, "digest": None, "err": "no-pre-cleanup"}
+-    diag_ok = not VS12_OBS_ERR and cleanup_err is None and pre.get("ok") is True
+-    rec = _vs12_rec(cid, sp, {"schema": "vs12-final/v1", "stage": "final",
+-        "pre_cleanup": pre, "post_observations": o, "cleanup_err": cleanup_err,
+-        "errors": VS12_OBS_ERR, "diagnostic_ok": diag_ok})
++    wait_class = {0x0: "WAIT_OBJECT_0", 0x102: "WAIT_TIMEOUT",
++                  0xFFFFFFFF: "WAIT_FAILED"}.get(wait_result, f"raw-{wait_result}")
++    cleanup_ok = (cleanup_err is None and wait_result == 0x0
++                  and (o[-1].get("pid_match") is True if o else False))
++    obs_ok = (not VS12_OBS_ERR
++              and cls not in ("API_FAILURE", "IDENTITY_MISMATCH", "INDETERMINATE"))
++    diag_ok = obs_ok and pre.get("ok") is True and cleanup_ok
++    rec = _vs12_rec(cid, sp, {"schema": "vs12-final/v2", "stage": "final",
++        "pre_cleanup": pre, "post_observations": o,
++        "cleanup": {"terminate_error": cleanup_err, "wait_result": wait_result,
++                    "wait_class": wait_class, "accepted": cleanup_ok},
++        "observation_ok": obs_ok, "errors": list(VS12_OBS_ERR),
++        "diagnostic_ok": diag_ok})
+     path = os.path.join(ENV, "cases", cid, "vs12-final.json")
+     ok, dig, err = _vs12_write(path, rec)
+     VS12_LAST["final"] = {"ok": ok, "digest": dig, "err": err}
+     if not ok:
+         VS12_OBS_ERR.append({"stage": "final", "case": cid, "error": err})
+-    return diag_ok
++    return {"published": ok, "digest": dig, "err": err,
++            "wait_class": wait_class, "cleanup_accepted": cleanup_ok,
++            "observation_ok": obs_ok, "diagnostic_ok": diag_ok and ok}
+ 
+ def sup_procs_alive(cid):
+     out = external_run(cid, "sup-probe", ["powershell", "-NoProfile", "-Command",
+@@ -731,18 +745,21 @@
+             vs12_observe("O5-post-assertion", sp, "VS-12",
+                          extra={"query": qrec, "alive": alive})
+             cls = vs12_checkpoint("VS-12", sp, alive, qrec)
+-            r["result"] = "PASS" if (STOP_OK(r) and alive) else "FAIL"
+-            check(r, unrelated_alive=alive, vs12_classification=cls,
+-                  vs12_diagnostic_ok=not VS12_OBS_ERR,
+-                  vs12_obs_errors=list(VS12_OBS_ERR))
+             cleanup_err = None
+             try:
+                 sp.terminate()
+             except Exception as e:
+                 cleanup_err = repr(e)
+-            _k32o.WaitForSingleObject(wintypes.HANDLE(int(sp._handle)), 2000)
++            wait_result = _k32o.WaitForSingleObject(
++                wintypes.HANDLE(int(sp._handle)), 2000)
+             vs12_observe("O8-post-cleanup", sp, "VS-12")
+-            vs12_final("VS-12", sp, cleanup_err)
++            fin = vs12_final("VS-12", sp, cleanup_err, wait_result, cls)
++            r["result"] = "PASS" if (STOP_OK(r) and alive) else "FAIL"
++            check(r, unrelated_alive=alive, vs12_classification=cls,
++                  vs12_diagnostic_ok=fin["diagnostic_ok"],
++                  vs12_cleanup_accepted=fin["cleanup_accepted"],
++                  vs12_final_published=fin["published"],
++                  vs12_obs_errors=list(VS12_OBS_ERR))
+     if "VS-13" in todo:
+         r = run_case("VS-13", {"workload_cmdline": wl("wl_io.py", "120")},
+                      inject={"after": "resumed", "delay": 0.3, "action": "delete", "target": fx("VS-13", 7)},

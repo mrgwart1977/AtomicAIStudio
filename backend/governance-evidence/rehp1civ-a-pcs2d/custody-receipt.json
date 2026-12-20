@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1civ-a-pcs2d-receipt",
+ "schema": "rehp1civ-a-pcs2d-receipt/v1",
+ "created_utc_observed": "2026-12-09T04:34:02Z",
+ "manifest_sha256": "65ca8e4da7b643261edb2446f050494879d4531011155debd003580c7a3357b6",
+ "entry_count": 1,
+ "byte_verified": true,
+ "prior_packages_preserved": 14
+}

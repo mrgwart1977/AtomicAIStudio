@@ -1,0 +1,152 @@
+test_T22_disagreement (__main__.TestAggregate.test_T22_disagreement) ... ok
+test_T23_applicable_success (__main__.TestAggregate.test_T23_applicable_success) ... ok
+test_T24_applicable_skipped (__main__.TestAggregate.test_T24_applicable_skipped) ... ok
+test_T25_applicable_failed (__main__.TestAggregate.test_T25_applicable_failed) ... ok
+test_T26_applicable_cancelled (__main__.TestAggregate.test_T26_applicable_cancelled) ... ok
+test_T27_timed_out (__main__.TestAggregate.test_T27_timed_out) ... ok
+test_T28_missing (__main__.TestAggregate.test_T28_missing) ... ok
+test_T29_nonapplicable_skipped (__main__.TestAggregate.test_T29_nonapplicable_skipped) ... ok
+test_T30_nonapplicable_success (__main__.TestAggregate.test_T30_nonapplicable_success) ... ok
+test_T31_nonapplicable_failed (__main__.TestAggregate.test_T31_nonapplicable_failed) ... ok
+test_T32_leg312_missing (__main__.TestAggregate.test_T32_leg312_missing) ... ok
+test_T33_leg314_missing (__main__.TestAggregate.test_T33_leg314_missing) ... ok
+test_T34_one_leg_failed (__main__.TestAggregate.test_T34_one_leg_failed) ... ok
+test_T35_one_leg_cancelled (__main__.TestAggregate.test_T35_one_leg_cancelled) ... ok
+test_T36_both_legs (__main__.TestAggregate.test_T36_both_legs) ... ok
+test_T38_empty_result (__main__.TestAggregate.test_T38_empty_result) ... ok
+test_T39_push_all_success (__main__.TestAggregate.test_T39_push_all_success) ... ok
+test_T40_push_one_skipped (__main__.TestAggregate.test_T40_push_one_skipped) ... ok
+test_T41_push_one_missing (__main__.TestAggregate.test_T41_push_one_missing) ... ok
+test_T42_dependency_failure (__main__.TestAggregate.test_T42_dependency_failure) ... ok
+test_T43_fallback_runall (__main__.TestAggregate.test_T43_fallback_runall) ... ok
+test_T44_workflow_change_full (__main__.TestAggregate.test_T44_workflow_change_full) ... ok
+test_BR1T01_all_success (__main__.TestChangesPrerequisite.test_BR1T01_all_success) ... ok
+test_BR1T02_failed_valid_artifact (__main__.TestChangesPrerequisite.test_BR1T02_failed_valid_artifact) ... ok
+test_BR1T03_failed_clean_reclassification (__main__.TestChangesPrerequisite.test_BR1T03_failed_clean_reclassification) ... ok
+test_BR1T04_cancelled (__main__.TestChangesPrerequisite.test_BR1T04_cancelled) ... ok
+test_BR1T05_skipped (__main__.TestChangesPrerequisite.test_BR1T05_skipped) ... ok
+test_BR1T06_missing (__main__.TestChangesPrerequisite.test_BR1T06_missing) ... ok
+test_BR1T07_malformed (__main__.TestChangesPrerequisite.test_BR1T07_malformed) ... ok
+test_BR1T08_leg312_failed (__main__.TestChangesPrerequisite.test_BR1T08_leg312_failed) ... ok
+test_BR1T09_leg314_failed (__main__.TestChangesPrerequisite.test_BR1T09_leg314_failed) ... ok
+test_BR1T10_applicable_skipped (__main__.TestChangesPrerequisite.test_BR1T10_applicable_skipped) ... ok
+test_BR1T11_docs_only_legitimate (__main__.TestChangesPrerequisite.test_BR1T11_docs_only_legitimate) ... ok
+test_BR1T12_disagreement (__main__.TestChangesPrerequisite.test_BR1T12_disagreement) ... ok
+test_BR1T13_malformed_run_identity (__main__.TestChangesPrerequisite.test_BR1T13_malformed_run_identity) ... ok
+test_BR1T14_conservative_legs_still_rejected (__main__.TestChangesPrerequisite.test_BR1T14_conservative_legs_still_rejected) ... ok
+test_BR1T15_full_applicability_preserved (__main__.TestChangesPrerequisite.test_BR1T15_full_applicability_preserved) ... ok
+test_T01_docs_only (__main__.TestClassifier.test_T01_docs_only) ... ok
+test_T02_backend (__main__.TestClassifier.test_T02_backend) ... ok
+test_T03_frontend (__main__.TestClassifier.test_T03_frontend) ... ok
+test_T04_tauri (__main__.TestClassifier.test_T04_tauri) ... ok
+test_T05_package (__main__.TestClassifier.test_T05_package) ... ok
+test_T06_dependency (__main__.TestClassifier.test_T06_dependency) ... ok
+test_T07_workflow (__main__.TestClassifier.test_T07_workflow) ... ok
+test_T08_classifier_impl (__main__.TestClassifier.test_T08_classifier_impl) ... ok
+test_T09_unknown_path (__main__.TestClassifier.test_T09_unknown_path) ... ok
+test_T10_empty_inventory (__main__.TestClassifier.test_T10_empty_inventory) ... ok
+test_T14_malformed_output (__main__.TestClassifier.test_T14_malformed_output) ... ok
+test_T15_missing_output (__main__.TestClassifier.test_T15_missing_output) ... ok
+test_T16_rename_into_critical (__main__.TestClassifier.test_T16_rename_into_critical) ... ok
+test_T17_rename_out_of_critical (__main__.TestClassifier.test_T17_rename_out_of_critical) ... ok
+test_T18_deleted_critical (__main__.TestClassifier.test_T18_deleted_critical) ... ok
+test_T19_cross_rename (__main__.TestClassifier.test_T19_cross_rename) ... ok
+test_T20_unusual_chars (__main__.TestClassifier.test_T20_unusual_chars) ... ok
+test_T21_unsupported_event (__main__.TestClassifier.test_T21_unsupported_event) ... ok
+test_dispatch (__main__.TestClassifier.test_dispatch) ... ok
+test_unknown_status (__main__.TestClassifier.test_unknown_status) ... ok
+test_T48_schema (__main__.TestContract.test_T48_schema) ... ok
+test_R3T13_valid_identities (__main__.TestExecutionIdentity.test_R3T13_valid_identities) ... ok
+test_R3T14_missing_run (__main__.TestExecutionIdentity.test_R3T14_missing_run) ... ok
+test_R3T15_missing_attempt (__main__.TestExecutionIdentity.test_R3T15_missing_attempt) ... ok
+test_R3T16_malformed_run (__main__.TestExecutionIdentity.test_R3T16_malformed_run) ... ok
+test_R3T17_malformed_attempt (__main__.TestExecutionIdentity.test_R3T17_malformed_attempt) ... ok
+test_R3T18_nonpositive (__main__.TestExecutionIdentity.test_R3T18_nonpositive) ... ok
+test_T12_empty_path_value (__main__.TestInventoryCompleteness.test_T12_empty_path_value) ... ok
+test_T12_incomplete_copy (__main__.TestInventoryCompleteness.test_T12_incomplete_copy) ... ok
+test_T12_incomplete_rename (__main__.TestInventoryCompleteness.test_T12_incomplete_rename) ... ok
+test_T12_invalid_arity (__main__.TestInventoryCompleteness.test_T12_invalid_arity) ... ok
+test_T12_malformed_evaluator (__main__.TestInventoryCompleteness.test_T12_malformed_evaluator) ... ok
+test_T12_mixed_valid_malformed (__main__.TestInventoryCompleteness.test_T12_mixed_valid_malformed) ... ok
+test_T12_pathless_record (__main__.TestInventoryCompleteness.test_T12_pathless_record) ... ok
+test_T12_truncated_boundary (__main__.TestInventoryCompleteness.test_T12_truncated_boundary) ... ok
+test_T11_unresolvable_base (__main__.TestRetrieval.test_T11_unresolvable_base) ... ok
+test_T13_diff_failed (__main__.TestRetrieval.test_T13_diff_failed) ... ok
+test_T01_pass (__main__.TestSmokeDiagnostics.test_T01_pass) ... ok
+test_T02_launch_failure (__main__.TestSmokeDiagnostics.test_T02_launch_failure) ... ok
+test_T03_T19_T22_premature_exit_cleanup_logs (__main__.TestSmokeDiagnostics.test_T03_T19_T22_premature_exit_cleanup_logs) ... ok
+test_T04_health_deadline (__main__.TestSmokeDiagnostics.test_T04_health_deadline) ... ok
+test_T05_health_after_retries (__main__.TestSmokeDiagnostics.test_T05_health_after_retries) ... ok
+test_T06_T17_compat_timeout_15s (__main__.TestSmokeDiagnostics.test_T06_T17_compat_timeout_15s) ... ok
+test_T07_T14_transport_status_unavailable (__main__.TestSmokeDiagnostics.test_T07_T14_transport_status_unavailable) ... ok
+test_T08_http_error (__main__.TestSmokeDiagnostics.test_T08_http_error) ... ok
+test_T09_malformed (__main__.TestSmokeDiagnostics.test_T09_malformed) ... ok
+test_T10_T15_missing_models_count_unavailable (__main__.TestSmokeDiagnostics.test_T10_T15_missing_models_count_unavailable) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59774)
+Traceback (most recent call last):
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "C:\Projects\atomic-ai-studio\AtomicAIStudio-r3\scripts\ci\test_ci_governance.py", line 1169, in do_GET
+    self._send(200, b'{"models":[{"id":"m1"}]}')
+  File "C:\Projects\atomic-ai-studio\AtomicAIStudio-r3\scripts\ci\test_ci_governance.py", line 1117, in _send
+    self.wfile.write(body)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+----------------------------------------
+ok
+test_T11_empty_catalog (__main__.TestSmokeDiagnostics.test_T11_empty_catalog) ... ok
+test_T12_T16_nonempty_count_and_single_request (__main__.TestSmokeDiagnostics.test_T12_T16_nonempty_count_and_single_request) ... ok
+test_T13_unclassified (__main__.TestSmokeDiagnostics.test_T13_unclassified) ... ok
+test_T17_static_timeout15 (__main__.TestSmokeDiagnostics.test_T17_static_timeout15) ... ok
+test_T18_health_contract_static (__main__.TestSmokeDiagnostics.test_T18_health_contract_static) ... ok
+test_T20_primary_survives_cleanup (__main__.TestSmokeDiagnostics.test_T20_primary_survives_cleanup) ... ok
+test_T21_primary_survives_diag_failure (__main__.TestSmokeDiagnostics.test_T21_primary_survives_diag_failure) ... ok
+test_T23_diag_failure_no_false_green (__main__.TestSmokeDiagnostics.test_T23_diag_failure_no_false_green) ... ok
+test_T24_T25_redaction_truncation (__main__.TestSmokeDiagnostics.test_T24_T25_redaction_truncation) ... ok
+test_T26_artifact_identity (__main__.TestSmokeDiagnostics.test_T26_artifact_identity) ... ok
+test_T27_upload_condition (__main__.TestSmokeDiagnostics.test_T27_upload_condition) ... ok
+test_T28_pin_preserved (__main__.TestSmokeDiagnostics.test_T28_pin_preserved) ... ok
+test_T29_no_relaxation (__main__.TestSmokeDiagnostics.test_T29_no_relaxation) ... ok
+test_T30_topology_unchanged (__main__.TestSmokeDiagnostics.test_T30_topology_unchanged) ... ok
+test_DL_T01_historical_env_collision (__main__.TestUnionDownloadLayout.test_DL_T01_historical_env_collision) ... ok
+test_DL_T02_corrected_env_extraction (__main__.TestUnionDownloadLayout.test_DL_T02_corrected_env_extraction) ... ok
+test_DL_T03_historical_dep_collision (__main__.TestUnionDownloadLayout.test_DL_T03_historical_dep_collision) ... ok
+test_DL_T04_corrected_dep_extraction (__main__.TestUnionDownloadLayout.test_DL_T04_corrected_dep_extraction) ... ok
+test_DL_T05_T06_download_order (__main__.TestUnionDownloadLayout.test_DL_T05_T06_download_order) ... ok
+test_DL_T07_T08_union_command_contracts (__main__.TestUnionDownloadLayout.test_DL_T07_T08_union_command_contracts) ... ok
+test_DL_T09_missing_artifact (__main__.TestUnionDownloadLayout.test_DL_T09_missing_artifact) ... ok
+test_DL_T10_no_unexpected_selection (__main__.TestUnionDownloadLayout.test_DL_T10_no_unexpected_selection) ... ok
+test_DL_T11_extraction_failure_stops (__main__.TestUnionDownloadLayout.test_DL_T11_extraction_failure_stops) ... ok
+test_DL_T12_partial_extraction_rejected (__main__.TestUnionDownloadLayout.test_DL_T12_partial_extraction_rejected) ... ok
+test_DL_T13_stale_and_malformed_rejected (__main__.TestUnionDownloadLayout.test_DL_T13_stale_and_malformed_rejected) ... ok
+test_DL_T14_member_bytes_preserved (__main__.TestUnionDownloadLayout.test_DL_T14_member_bytes_preserved) ... ok
+test_DL_T15_content_shard_identity (__main__.TestUnionDownloadLayout.test_DL_T15_content_shard_identity) ... ok
+test_DL_T16_designated_transfer_after_union (__main__.TestUnionDownloadLayout.test_DL_T16_designated_transfer_after_union) ... ok
+test_DL_T17_no_transfer_after_failure (__main__.TestUnionDownloadLayout.test_DL_T17_no_transfer_after_failure) ... ok
+test_DL_T17b_third_shard_env_missing_rejected (__main__.TestUnionDownloadLayout.test_DL_T17b_third_shard_env_missing_rejected) ... ok
+test_DL_T17c_third_shard_dep_download_failure_aborts (__main__.TestUnionDownloadLayout.test_DL_T17c_third_shard_dep_download_failure_aborts) ... ok
+test_DL_T17d_shard2_env_substitution_rejected (__main__.TestUnionDownloadLayout.test_DL_T17d_shard2_env_substitution_rejected) ... ok
+test_DL_T18_downstream_gates_preserved (__main__.TestUnionDownloadLayout.test_DL_T18_downstream_gates_preserved) ... ok
+test_DL_T19_no_overwrite_masking (__main__.TestUnionDownloadLayout.test_DL_T19_no_overwrite_masking) ... ok
+test_DL_T20_evidence_layout_unchanged (__main__.TestUnionDownloadLayout.test_DL_T20_evidence_layout_unchanged) ... ok
+test_DL_contract_per_artifact_destination (__main__.TestUnionDownloadLayout.test_DL_contract_per_artifact_destination) ... ok
+test_T45_check_names (__main__.TestWorkflowStatic.test_T45_check_names) ... ok
+test_T46_sha_pinning (__main__.TestWorkflowStatic.test_T46_sha_pinning) ... ok
+test_T47_permissions (__main__.TestWorkflowStatic.test_T47_permissions) ... ok
+test_aggregate_condition (__main__.TestWorkflowStatic.test_aggregate_condition) ... ok
+test_status_output_declared (__main__.TestWorkflowStatic.test_status_output_declared) ... ok
+test_union_gate_semantics (__main__.TestWorkflowStatic.test_union_gate_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 126 tests in 311.714s
+
+OK

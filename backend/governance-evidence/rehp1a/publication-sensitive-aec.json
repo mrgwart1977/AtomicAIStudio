@@ -1,0 +1,43 @@
+{
+  "artifact": "rehp1a-publication-sensitive-aec",
+  "schema": "rehp1a-d14151617/v1",
+  "created_utc_observed": "2026-12-05T14:54:00Z",
+  "deliverables": [14, 15, 16, 17],
+  "publication_lifecycle": {
+    "states": ["explicit_mutable_draft", "validated_unpublished", "finalized_create_only", "publication_conflict", "preserved_failed_publication", "corrective_superseding_artifact"],
+    "immutability_boundary": "artifact becomes immutable at FINALIZATION — defined as atomic publication completing + outer-receipt identity recorded. Pre-designated drafts MAY mutate; undesignated files under evidence dirs are create-only from first write (prospective rule)",
+    "publication_identity": "path + sha256 + size + schema + authored/observed time",
+    "correction_association": "corrections = separate corrective_superseding_artifact with explicit supersedes-reference; original preserved",
+    "atomicity": "write-to-temp -> validate -> atomic rename -> verify bytes -> record outer receipt",
+    "containment": "publication confined to declared evidence dir; path-traversal refused",
+    "concurrent_publication": "same-name conflict -> publication_conflict disposition, never silent overwrite",
+    "interruption": "partial write -> preserved_failed_publication marker, never finalized",
+    "content_conflict": "same path different bytes -> conflict refused",
+    "mechanical_limit": "file permissions/git are cooperative enforcement; an agent with owner-level shell access CAN still overwrite — honesty boundary (G1-R1 relation)",
+    "no_retrospective_draft": true
+  },
+  "sensitive_evidence_protection": {
+    "exclusion": "no credential/API-key values in evidence; env inventories restricted to declared-safe keys",
+    "env_handling": "sensitive env vars excluded by default allowlist, not blocklist",
+    "argv_sensitivity": "args scanned for secret patterns before custody",
+    "output_secrets": "outputs scanned; secrets trigger restricted-raw handling",
+    "access_restrictions": "restricted raw evidence marked with redaction metadata; derived evidence shareable",
+    "redaction_metadata": "explicit fields {redacted:true, reason, span-classes} — redacted output NOT claimed byte-identical complete",
+    "raw_vs_derived": "restricted raw (full output, access-limited) vs derived (redacted, shareable)",
+    "fail_closed": "if safe custody can't be established -> refuse publication rather than publish unsafe evidence",
+    "no_silent_alter": "retained raw evidence never silently altered; redaction is a derived copy",
+    "retention_access": "restricted evidence has declared retention+access requirements"
+  },
+  "AEC_core_contract": {
+    "schema_id": "aec-report/v1",
+    "fields": {"expected_deliverables": "list of logical deliverables (required/optional)", "actual_artifacts": "physical artifact refs + sha256+size", "source_tested_assoc": "candidate+tested commit/tree", "execution_assoc": "exec_ids", "env_assoc": "env-identity ref", "ci_assoc": "run/attempt/job", "expected_vs_actual_dispositions": "per-artifact expected vs actual", "archive_vs_extracted": "distinct classes", "limitation_refs": "historical limitation references", "owner_exceptions": "explicit ratified exceptions", "missing_classification": "MISSING_MANDATORY|MISSING_OPTIONAL|UNEXPECTED_PRESENT", "promotion_ready": "bool", "closure_ready": "bool"},
+    "completeness_vs_correctness": "completeness = declared deliverables present+identified; correctness = technical outcome — separate",
+    "success_vs_acceptance": "technical success != owner acceptance — separate",
+    "fail_closed": "missing mandatory -> not promotion/closure ready regardless of narrative"
+  },
+  "independent_acceptance_validation": {
+    "separation": "evidence PRODUCER != completeness VALIDATOR != technical VERIFIER != owner ACCEPTANCE authority",
+    "against_established": "validation runs against independently established expected requirements (pre-declared deliverables), never the producer's own success declaration",
+    "honest_limit": "same agent retains owner-level creds -> no PROCESS-level independence claim; validation independence is STRUCTURAL (different code path + pre-declared criteria), authority independence needs G1-R1"
+  }
+}

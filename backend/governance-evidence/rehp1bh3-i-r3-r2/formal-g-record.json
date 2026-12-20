@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1bh3-i-r3-r2-formal-g",
+ "schema": "rehp1bh3ir3r2-formalg/v1",
+ "created_utc_observed": "2026-12-07T04:58:00Z",
+ "G1_push": {"command": "git push origin 36b4c6eba31cb037c12ae54f1275153d5c37fc83:refs/heads/impl/u5d0b-rehp-1b-h3-i-r3", "exit": 0, "non_force": true, "remote_ref_observed": "36b4c6eba31cb037c12ae54f1275153d5c37fc83 refs/heads/impl/u5d0b-rehp-1b-h3-i-r3", "no_retry": true},
+ "G2_draft_pr": {"number": 232, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/232", "title": "REHP-1B-H3-I — execution custody, terminal evidence and mandatory-capacity safeguards", "base": "main", "head": "impl/u5d0b-rehp-1b-h3-i-r3", "head_oid": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "draft": true, "state": "open", "mergeable_state": "clean", "disclosure": "full deviation+limitation disclosure in body; no compliance claim; no ready-for-review; no merge"},
+ "G3_G4_ci": {
+  "run_id": 47744944397, "attempt": 1, "event": "pull_request", "workflow": "CI", "head_sha": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "merge_commit": "54b7321d4e84af0aa92763af6966940e6080b2ad (PR232 merge_commit_sha; tested tree af69b051f21119b0b8aaaf47619e59b754197df1 == candidate tree EXACT)", "created": "2026-12-07T03:48:55Z", "status": "completed", "conclusion": "success",
+  "contexts": {"changes": "success executed (146384495758)", "frontend": "skipped (classifier-authorized, path-filtered - backend-only change)", "tauri-check": "skipped (classifier-authorized)", "package": "skipped (classifier-authorized)", "backend_312": "success EXECUTED job 146384550778 03:49:08->04:45:39 = 56m31s", "backend_314": "success EXECUTED job 146384550901 03:49:08->04:49:09 = 60m01s"},
+  "enforce_steps_both_legs": "manifest(enforce)success; policy(enforce)success; tested-identity(enforce) PR-variant success + push-variant skipped(conditional); change-inventory(enforce)success; fetch-approved-ffmpeg(sha256-verified)success; Tests success; verify-evidence(enforce)success; upload-evidence(required)success",
+  "per_leg": {"collection": 4846, "session": "complete exitstatus 0", "case_records": 14529, "passed_records": 14519, "skipped_records": 10, "failed": 0, "skips": "exact 10 established CI identities", "protected": "2190/2190 all passed", "new_29": "29/29 all passed (87 phase records)", "focused_87_116": "within zero-failure suite"},
+  "interpreters": {"312": "CPython 3.12.10 pytest 9.2.0", "314": "CPython 3.14.10 pytest 9.2.0"},
+  "deps": "Install-backend resolved from pinned requirements; opentelemetry-api 1.45.3 per pyproject pin; no material unratified drift observed",
+  "durations_headroom": {"312": "56m31s used -> ~18m29s headroom of 75min ceiling", "314": "60m01s used -> ~14m59s headroom (tighter than H12-H1 merged-main 48:12/46:01; recorded per CIPR, no diagnostics)"}
+ },
+ "G5_custody": {
+  "artifacts": [
+   {"artifact_id": 16029729138, "name": "governance-evidence-backend-312-47744944397-1", "archive_bytes": 177607, "archive_sha256": "233bc38a0c016d04c736826207edd43b9e732f5f11caa45220ec5e235742954e", "extracted": "evidence-backend-312.jsonl", "extracted_bytes": 2985249, "extracted_sha256": "281c95c25b9b3969f315312d8cc70aebad2dfaa08926c414009582bb1aea06c4", "retained": "ci-artifacts/gov-16029729138.zip + evidence-backend-312.jsonl"},
+   {"artifact_id": 16029583713, "name": "governance-evidence-backend-314-47744944397-1", "archive_bytes": 177608, "archive_sha256": "5f268d42f16d005a1e6a82d0ae5567c34c93a3e7ea7a671a380d397c3e789c03", "extracted": "evidence-backend-314.jsonl", "extracted_bytes": 2985249, "extracted_sha256": "55d929ce779c9793ba93656c3c7a5a155cbb5ba41053f3062c14772b2c4ae808", "retained": "ci-artifacts/gov-16029583713.zip + evidence-backend-314.jsonl"}
+  ],
+  "association": "headers assert ci_run 47744944397 attempt 1 jobs backend-312/314 ci_sha+commit 54b7321d tree af69b051 - exact candidate-tree association via tested-merge",
+  "archive_vs_extracted": "zip identity and extracted jsonl identity recorded separately - no substitution"
+ }
+}

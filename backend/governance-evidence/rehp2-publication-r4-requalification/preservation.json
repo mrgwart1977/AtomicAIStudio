@@ -1,0 +1,21 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "kind": "preservation/v1",
+ "preserved": [
+  "failed occurrences 49034033651 + 49051317057 permanently unsuccessful",
+  "OD85/OD87 noncompliances",
+  "active main 1e300e38 + baseline 5040",
+  "ruleset 26991619 7-context @15368",
+  "dirty worktree b6c84b28 +294/-68",
+  "stale main 3fecfeda",
+  "PR #249 open",
+  "Track A deferred",
+  "RGH-1D open",
+  "all standing holds"
+ ],
+ "remote_state_after_push": {
+  "base": "1e300e38",
+  "branch_head": "ccac2f23",
+  "merge_performed": false
+ }
+}

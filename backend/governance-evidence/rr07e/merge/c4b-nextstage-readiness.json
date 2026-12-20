@@ -1,0 +1,19 @@
+{
+  "artifact": "c4b-next-stage-readiness-recommendation",
+  "created_utc": "2026-12-05T02:14Z",
+  "status": "RECOMMENDATION ONLY — no branch/commit/PR/integration executed; PR #220 untouched",
+  "basis": {
+    "newly_accepted_main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b / tree 0a7888749b8a365408fea3130f42ecf75dd438ad (includes otel-api==1.45.3 correction + RR-07 closeout docs)",
+    "frozen_candidate": "699e34c25a49b2208fecf68b946a415a30ebc551 (object present)",
+    "original_delta": "three-file governance delta (qualification test files + manifest/policy evolution proposal)",
+    "original_failed_ci": "47395381228 — both backend legs failed 1,771 identical nodes due to the now-corrected otel incompatibility",
+    "proposed_membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a (2,190 nodes / 23 files / 4,633 collection / 87 gov-infra) — PROPOSED, unpromoted",
+    "current_anchors": "80bedbab…/d3b7d962… 1,997/20; compatibility pin in place"
+  },
+  "approach_comparison": {
+    "fresh_integration_pr": "RECOMMENDED — re-apply the exact original three-file governance delta onto current main (b496072+); clean base containing the dependency correction; fresh full verification; original candidate preserved immutably; PR #220 explicitly superseded afterward by disposition, not modified",
+    "update_existing_pr220": "ALTERNATIVE — rebase/amend prohibited by frozen-candidate doctrine; merging main INTO the branch would disturb the immutable candidate identity; not recommended"
+  },
+  "required_future_authorization_spec": ["exact base+parent identities", "exact original governance blob preservation (byte-identical re-application)", "conflict handling", "immutable integrated candidate", "full local verification", "fresh exact-head PR CI (all applicable contexts)", "separate technical acceptance", "separate exact-head merge", "fresh merged-main verification (all six executed)", "conditional protected-membership promotion 1,997->2,190 + digest evolution to 5aeb48be…", "explicit PR #220 supersession disposition"],
+  "prohibited_now": ["integration branch/commit/PR", "PR #220 modification", "membership promotion", "C-IV-B execution"]
+}

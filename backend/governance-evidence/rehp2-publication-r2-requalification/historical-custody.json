@@ -1,0 +1,21 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "cumulative_pre_od92": {
+  "manifest_entries": 553,
+  "packages": 92
+ },
+ "kind": "historical-custody/v1",
+ "od91_entries": 18,
+ "od91_manifest": "ca2af071b15339aa2ab2741ce6bf5e076953128d9ac9875acac7c0e8340ddf96",
+ "od91_namespace": "backend/governance-evidence/rehp2-publication-r1-recovery/",
+ "od91_seal": "2026-12-13T00:08:01Z",
+ "preserved_noncompliance": [
+  "OD85 permanent",
+  "OD87 permanent",
+  "OD90 failed occurrence 49034033651/1"
+ ],
+ "wheels_retained": {
+  "dependency_wheels": 51,
+  "resolver_wheel": "pip-26.3-py3-none-any.whl"
+ }
+}

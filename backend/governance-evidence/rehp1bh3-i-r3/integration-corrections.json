@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh3-i-r3-integration-corrections",
+ "schema": "rehp1bh3ir3-integration/v1",
+ "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h3i-r3",
+ "branch": "impl/u5d0b-rehp-1b-h3-i-r3",
+ "base_commit": "3628aa21e121c2fc7973f65f677c9654e0b1d101",
+ "frozen_files_sha256_16": {
+  "backend/governance/budget_ledger.py": "ac8b507d7bc5658d (merged: preserved delta + H12-H1 docstring both retained; 3-way conflict resolution: theirs/import+headroom+reserve-block, ours/ECG-R33 docstring)",
+  "backend/governance/ecg_runner.py": "1c8877df0e8a5e48 (== preserved stopped-source hash, untouched by H12-H1)",
+  "backend/governance/ecg_spec.py": "8225368942a2c195 (preserved + components_aggregate_bytes=4096 ceiling + canonical-aggregate guard)",
+  "backend/governance/execution_custody.py": "85f70b990a4420c9 (== preserved stopped-source hash)",
+  "backend/tests/test_governance_ecg.py": "0ea098877e815c31 (merged: H12-H1 TestStopRevocationLinearization verbatim + TestEcgV2CustodyIntegration appended)",
+  "backend/tests/test_governance_execution_custody.py": "4a6c065c21893d34 (preserved + import time + spec2 _v2setup + K3 guard tests)",
+  "backend/governance/lineage.py": "UNTOUCHED (H12-H1-owned; zero modifications)"
+ },
+ "correction_log": [
+  "C1 import time added to test_governance_execution_custody.py (frozen correction DEC-575)",
+  "C2 components canonical-aggregate guard ecg_spec.py (ECG-R14-amend, frozen text in gate0a-readiness.json)",
+  "C3 _components_to builder rework: 16 authorized-component entries (validation cap) with id padding - original builder unreachable at 4096 under 16-entry cap",
+  "C4 preserved-test defect: test_stop_engagement_during_running_process asserted reservation==REFUSED but spec2 (new exec_id/digest/ns) was never namespace-initialized -> refusal occurred at authorization 'namespace not initialized', leaving reservation NONE. Correction: _v2setup(tmp_path, spec2) initializes spec2 namespace so refusal exercises the actual stop-coverage latch inside reserve() (budget_ledger.py L548). Test intent (latch refuses subsequent ordinary launch) preserved and strengthened",
+  "C5 oversize_refused_before_reservation: replaced _ns() call (re-validates -> raises SpecRejected) with direct evidence-root emptiness assertion"
+ ],
+ "engineering_verification": {
+  "E1-R3": "112/116 (4 failed): latent preserved-test defect C4 + builder defect C3 + my C5 helper defect exposed",
+  "E2-R3": "115/116 (1 failed): C5 defect - _ns() re-raises SpecRejected",
+  "post-E2": "C5 corrected; no further engineering runs authorized (E2-R3 budget consumed); Formal A/B are the authorized first verification of the final state",
+  "note": "Formal A collect-only + Formal B focused-116 verify the candidate; residual unverified-correction state recorded transparently per P7"
+ },
+ "delta_verification": "git diff vs 3628aa21 limited to the six frozen paths + lineage.py zero-change verified via status"
+}

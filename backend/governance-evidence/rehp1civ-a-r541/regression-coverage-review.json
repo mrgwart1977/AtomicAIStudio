@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1civ-a-r541-regrev",
+ "schema": "rehp1civ-a-r541-reg/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "scope": "all 8 identities exercise ADAPTER-LEVEL arbitration (_cancel_preempts/_run_supervised) with real stub subprocesses; none drive the job engine's consumption loop or terminal commit",
+ "map": {
+  "REG-01": "dynamic (test_masked_natural_failure)",
+  "REG-02": "dynamic (test_masked_natural_success)",
+  "REG-03": "PARTIAL \u2014 test_masked_timeout covers observation->arbitration only; the observation->engine-commit boundary is NOT dynamically exercised",
+  "REG-04": "inspection only (terminal guard in request_cancel)",
+  "REG-05": "inspection only (existing test_c5b success path)",
+  "REG-06": "dynamic",
+  "REG-07": "dynamic",
+  "REG-08": "dynamic",
+  "REG-09": "dynamic",
+  "REG-10": "dynamic for hook invocation; failure-path is inspection only",
+  "REG-11": "inspection only",
+  "REG-12": "inspection only"
+ },
+ "post_final_check_pre_commit_exercised": false,
+ "note": "the 8/8 result is preserved; the residual window is unreachable from the adapter seam \u2014 no adapter-level test can cover it"
+}

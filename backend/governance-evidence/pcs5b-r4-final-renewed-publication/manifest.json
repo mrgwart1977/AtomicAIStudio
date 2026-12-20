@@ -1,0 +1,59 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "entries": [
+  {
+   "bytes": 745,
+   "path": "allowlist-reconciliation.json",
+   "sha256": "81b2185f41d1187ee9fa5b03aa11b475237cedfeb45e526be6b12c0029eeda64"
+  },
+  {
+   "bytes": 343,
+   "path": "classification-49154658159-1.zip",
+   "sha256": "0fec2f2ff672ac2a9055c8b05d82887905db4c8fd04925afcef00a9720b882f1"
+  },
+  {
+   "bytes": 713,
+   "path": "committed-document-verification.json",
+   "sha256": "07757cdd7ed71f8d36b546ec8afdd294d69bea23aebdc9eb531918d067a52077"
+  },
+  {
+   "bytes": 897,
+   "path": "evidence-population.json",
+   "sha256": "39ff23e645d439edf3a231873cdad03aff4272717a59e8206c4f47f88601342a"
+  },
+  {
+   "bytes": 495,
+   "path": "freshness-verification.json",
+   "sha256": "efd26f734c8bd46310fce987b38c6defd21a71d0cf0538ae96ef315e8792fc6c"
+  },
+  {
+   "bytes": 4089,
+   "path": "gate-ledger.json",
+   "sha256": "eed9dfea22657a0758d559e6a2d1d1ebc3dc8454afe57d2570584bda235f6570"
+  },
+  {
+   "bytes": 424,
+   "path": "governance-accept-49154658159-1.zip",
+   "sha256": "94a36000af36de428d4c868952fc2cd7ae04e7efbb1084acace795bb09825b61"
+  },
+  {
+   "bytes": 1056,
+   "path": "positive-authority.json",
+   "sha256": "17bd2476f91760c7d9371fff10820799e34c98495ba02b14de685b63ad253164"
+  },
+  {
+   "bytes": 601,
+   "path": "preservation.json",
+   "sha256": "fe1fdd230e10f359f1671769c6a614bafff2317b9d7ed105043a235a91a59f63"
+  },
+  {
+   "bytes": 2071,
+   "path": "publication-record.json",
+   "sha256": "78e88bf1c742383da5af568031c860d28973aa54b9cb710be0960029293b9d6e"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - exact cumulative successor published; PR #250 created; initial occurrence qualified; integration readiness established",
+ "package": "pcs5b-r4-final-renewed-publication",
+ "seal": "2026-12-13T19:55:00Z"
+}

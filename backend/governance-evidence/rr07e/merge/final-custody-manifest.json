@@ -1,0 +1,19 @@
+{
+  "artifact": "rr07e-merge-final-custody-manifest",
+  "created_utc": "2026-12-05T02:16Z",
+  "stage_result": "RR-07-E final closeout COMPLETE: Stage A PASS -> merge b496072 -> Stage C PASS -> promoted + formally closed",
+  "merge_stage_artifacts": [
+    {"path": "backend/governance-evidence/rr07e/merge/gate0a-premerge-checkpoint.json", "bytes": 5561, "sha256": "cc01d48e36d80f9965b03da0b01ac95799e7bf0c42f0cf91a3fce4e9981e67a4"},
+    {"path": "backend/governance-evidence/rr07e/merge/m1-m10-final-reconciliation.json", "bytes": 7466, "sha256": "aacf37fa361a2e9e0348ca88ac49e423b8046d1cd473980db8cc3f6fe747f3d0"},
+    {"path": "backend/governance-evidence/rr07e/merge/merge-command-evidence.txt", "bytes": "verbatim cmd+exit", "sha256": "recorded inline"},
+    {"path": "backend/governance-evidence/rr07e/merge/merge-identity-checkpoint.json", "bytes": 1272, "sha256": "b05333705affa6d722a80b391ed00cf697ba0d3a80c52effaa26e306739c5a76"},
+    {"path": "backend/governance-evidence/rr07e/merge/merged-main-verification.json", "bytes": 3458, "sha256": "cf59a5752fa7e1d228f7790841062409d91576ee3bd8d3b84ddd8c16a69962d3"},
+    {"path": "backend/governance-evidence/rr07e/merge/checkpoint-promotion.json", "bytes": 1313, "sha256": "b61a6a137342c8a22818e44a7f2d75b160688793ddff853d516ca58d45d9d01b"},
+    {"path": "backend/governance-evidence/rr07e/merge/formal-closure-record.json", "bytes": 3458, "sha256": "598c2711197923caf5cd368f8ba8484afd788686a9d322101a2f0112bcdf98bb"},
+    {"path": "backend/governance-evidence/rr07e/merge/c4b-nextstage-readiness.json", "bytes": 2204, "sha256": "a681a450b90c609e6e187f0a422bbe3f847168e89f109ba571e263057706d0ec"}
+  ],
+  "ci_evidence_dir": "ci-artifacts-rr07e-merged-main/: backend-312.log sha256=d0c31073a8eaccec08ef90791d84d0dfc573e1a5fc519c69ff7c6ec0bb06b003 (2,274,861B); backend-314.log sha256=fe4428f7b7e354ae43f683323471ee10ce05b4da48b21299004c0955fcb16bb8 (2,275,461B); package.log sha256=445ad30e06746f1ab65ae3c912ae64a16b25299d9f10b69a0819dbacc07381af (103,036B); evidence-backend-312.jsonl sha256=6c0a2ad7…; evidence-backend-314.jsonl; NSIS exe sha256=b2404d3b… (archive digest 0b96e75c… distinct from extracted-content digest — distinguished per P-rules)",
+  "final_state": {"accepted_main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b", "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad", "rr07": "FORMALLY CLOSED 2026-12-05T02:12Z", "pr220": "OPEN frozen 699e34c untouched", "docs_branch": "docs/u5d0b-rr07-closeout retained at 00a5262d"},
+  "fingerprints_post_merge": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14"},
+  "no_overwrite": true, "no_backdating": true, "no_fabrication": true
+}

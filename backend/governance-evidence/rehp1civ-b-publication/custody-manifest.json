@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-b-publication",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T03:47:36Z",
+ "root": "backend/governance-evidence/rehp1civ-b-publication",
+ "note": "OD60 Outcome A \u2014 PR #245 exact-head provider verification PASS (run 48702145113/1); OD58 failure preserved",
+ "entries": [
+  {
+   "path": "acceptance-decision.json",
+   "sha256": "54e3eeb23e9acc90425f44dac38937cee5c6508e829d03d51d1bcf1e01bcfb02",
+   "bytes": 2452
+  },
+  {
+   "path": "gate0a-and-mutation-record.json",
+   "sha256": "1fb50e0960d0c78d8437bc6aef5ceb7a3fc480001cbb16133e84871471c460a4",
+   "bytes": 3127
+  },
+  {
+   "path": "provider-occurrence-and-acceptance.json",
+   "sha256": "69e614c30df30745d36b626178216077ecbd109cce5b31ebba350f3099752d1a",
+   "bytes": 3848
+  },
+  {
+   "path": "provider-verification-plan.json",
+   "sha256": "586cbeb79fb0be7aa2eac462cea51b190ecb1c8d829c08fc425edc57766b412f",
+   "bytes": 3024
+  },
+  {
+   "path": "raw/classification-48702145113-1/classify-result.json",
+   "sha256": "89c4c9d359bca334a7d5c384843558a635208c8f9273c99c387d3621165bb0d0",
+   "bytes": 353
+  },
+  {
+   "path": "raw/governance-accept-48702145113-1/accept-result.json",
+   "sha256": "f846d82e329a9372bb7b99129dfea3fc85fba0ece56d4e48f9f8bf7e56c13a1c",
+   "bytes": 873
+  },
+  {
+   "path": "raw/governance-evidence-backend-312-48702145113-1/evidence-backend-312.jsonl",
+   "sha256": "faf980d541c01a79b67e81ebc27600ff34cfe49f707195420e18b74b35dd1232",
+   "bytes": 3068199
+  },
+  {
+   "path": "raw/governance-evidence-backend-314-48702145113-1/evidence-backend-314.jsonl",
+   "sha256": "6016e773d5141ed7d6c7cb1da5adfe861e285074228a0a0f3d6b841c52a071bd",
+   "bytes": 3068199
+  }
+ ]
+}

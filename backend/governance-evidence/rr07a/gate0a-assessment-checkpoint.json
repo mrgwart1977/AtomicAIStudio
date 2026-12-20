@@ -1,0 +1,78 @@
+{
+  "artifact": "rr07a-gate0a-assessment-checkpoint",
+  "created_utc": "2026-12-04T19:31:39.109904+00:00",
+  "authorization": "U-5d-0b \u03b23-C-IV-B Formal F failure reconciliation and RR-07-A dependency compatibility and resolution reproducibility assessment (owner directive)",
+  "scope": "read-only reconciliation/assessment; create-only artifacts; NO package/environment/source changes, no test/diagnostic execution, no CI rerun, no commits/PRs/merge",
+  "rr07_designation": {
+    "status": "available",
+    "register": "RR-01..RR-04 formally closed; RR-05 held; RR-06 technically complete; RR-07 unused"
+  },
+  "accepted_main": {
+    "commit": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "merged_main_ci": 47370655947,
+    "pr": 219,
+    "baseline": {
+      "collection": 4631,
+      "c1": 43,
+      "c2": 54,
+      "c3": 96,
+      "qualification": 193,
+      "enrollment": 227,
+      "protected": 1997,
+      "protected_files": 20,
+      "gov_infra": 85,
+      "conditional_local_dispositions": 6,
+      "migration_head": "0030_u4",
+      "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+      "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+    }
+  },
+  "frozen_candidate": {
+    "commit": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "branch": "feat/u5d0b-b3c4b-qualification-governance",
+    "pr": 220,
+    "pr_state": "OPEN/MERGEABLE (unchanged)",
+    "boundary": "backend/governance/protected_manifest.json, backend/governance/evidence_schema.py, backend/tests/test_governance_verifier.py (+327/-18)",
+    "proposed_membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a"
+  },
+  "failed_ci": {
+    "run": 47395381228,
+    "event": "pull_request",
+    "attempt": 1,
+    "tested_merge_commit": "f2d8ab84401b2fe573a29174a1381e14525c8f32",
+    "tested_merge_tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "jobs": {
+      "backend-3.12": 145259530828,
+      "backend-3.14": 145259530886
+    }
+  },
+  "gate0": {
+    "origin_main": "2b799c7bfafda505c881b4970a9a367d0183c749 == accepted",
+    "head": "699e34c on feat/u5d0b-b3c4b-qualification-governance",
+    "working_tree": "tracked clean; only untracked evidence dirs",
+    "candidate_delta": "exactly 3 files +327/-18",
+    "ruleset": 26991619,
+    "migration_head": "0030_u4",
+    "result": "PASS"
+  },
+  "requirements": [
+    "R1 preserve C-IV-B verification",
+    "R2 failed-CI accounting",
+    "R3 unexpected-skip reconciliation",
+    "R4 dependency inventories",
+    "R5 upstream diagnosis",
+    "R6 declaration/install-path assessment",
+    "R7 recovery alternatives",
+    "R8 RR-07-B causal-verification spec",
+    "R9 recovery boundary",
+    "R10 D1-D8",
+    "R11 RR-07 sequencing",
+    "R12 C-IV-B integration plan"
+  ],
+  "stop_conditions": "accepted-main/candidate discrepancy; missing failure evidence; node-inventory/package/upstream discrepancy; unresolved independent failure mechanism; need for unauthorized execution/modification",
+  "evidence_dir": "backend/governance-evidence/rr07a/",
+  "artifacts_planned": 10
+}

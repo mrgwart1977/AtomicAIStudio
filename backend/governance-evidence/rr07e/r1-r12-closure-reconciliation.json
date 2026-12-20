@@ -1,0 +1,103 @@
+{
+  "artifact": "rr07e-r1-r12-closure-reconciliation",
+  "created_utc": "2026-12-05T01:10:00Z",
+  "stage": "stage_a",
+  "R1_incident_chronology": {
+    "2026-12-04 (earlier)": "C-IV-B candidate 699e34c (branch feat/u5d0b-b3c4b-qualification-governance, parent 2b799c7, tree ee9f03c, 3-file governance delta) completed local Formal A-E; pushed; PR #220 opened",
+    "2026-12-04T~18:4xZ": "PR run 47395381228 attempt 1 tested merge f2d8ab8 (tree == candidate tree): backend-312 job 145259530828 + backend-314 job 145259530886 BOTH FAILED - 4,633 collected, 2,853 passed, 1,771 failed, 9 skipped; byte-identical failure nodeid sets both envs; every failure TypeError get_logger() at fastapi/telemetry/_asgi.py:332",
+    "root_cause_observed": "single-package diff vs green run 47370655947: opentelemetry-api 1.45.3->1.46.0 (published 2026-12-04T17:20Z between runs); otel 1.46.0 moved get_logger to opentelemetry.logs with all-but-name keyword-only signature; fastapi 0.165.1 calls it positionally; floating fastapi>=0.115 declaration + no pin/lockfile",
+    "skip_anomaly": "test_arm_only_deepseek_no_generic_switch FAILED (fixture raised before skip evaluated) instead of skipping - explains 9-vs-10 CI skips",
+    "rr07a": "read-only dependency-compatibility assessment; 10 logical artifacts under backend/governance-evidence/rr07a/; source-supported diagnosis + upstream verification + installation-path coverage + recovery alternatives + D2-D8 assessment + C-IV-B controlled integration proposal",
+    "rr07b": "controlled causal verification: two disposable envs, same py3.14.7, fastapi 0.165.1 both, sole variable otel-api 1.45.3 vs 1.46.0; 1.45.3 request STATUS 200, 1.46.0 request TypeError reproduced; ratified limitations: DiagB python exit status unavailable (pipeline-masked), partial traceback custody, class-C standalone-FastAPI diagnostic scope",
+    "rr07c": "immutable candidate f07ff11 (parent 2b799c7, tree a437555c, one-file pin); Formal A-E pass (E: 4614/17/exit0 32:52); push; PR #221; run 47419842967 attempt 1: changes+package+backend-312 success; backend-314 cancelled at 75-min ceiling at 62% progress, zero observed failures, canonical unavailable",
+    "rr07c_recovery": "owner-authorized single targeted rerun gh run rerun 47419842967 --job 145345385961 exit 0; attempt 2 job 145402006469 success 71:28 wall; identical tested merge bc6e8369/tree a437555; 4621/10-exact-skips/exit0; combined cross-attempt acceptance under explicit owner exception",
+    "rr07d": "L1-L10 reconciliation PASS-WITH-LIMITATIONS; exact-head merge gh pr merge 221 --merge --match-head-commit f07ff11 exit 0; merge commit e7e5b71 parents [2b799c7,f07ff11] tree a437555; fresh push run 47448900963 attempt 1 ALL SIX executed+success; checkpoint promoted",
+    "inference_boundary": "timestamps from retained CI/job metadata; no fabricated times; slowdown mechanism remains unestablished"
+  },
+  "R2_rr07a": {
+    "artifacts": "10 logical artifacts under backend/governance-evidence/rr07a/ incl. gate0a-assessment-checkpoint b5471e78, r1-c4b-verification-preservation 6e9a11d1, r2-r3-failed-ci-reconciliation e0b3794f, r4-dependency-inventory-comparison 5da33dde, r5-upstream-compatibility-assessment 6b8fb6a8, r6-dependency-declaration-assessment 19e1e3bd, r10-r12-sequencing-integration, custody-manifest",
+    "distinction_preserved": "source-supported diagnosis (log diff + upstream signature inspection) vs experimental demonstration (RR-07-B) kept separate",
+    "deliverables": "failure inventory, dependency resolution evidence, upstream compat evidence, installation paths, recovery alternatives, ratified exact correction, causal-verification spec, D2-D8 assessment, C-IV-B integration proposal"
+  },
+  "R3_rr07b": {
+    "environments": "exactly two disposable venvs; same Python 3.14.7; fastapi 0.165.1 both; sole variable otel-api 1.45.3 vs 1.46.0",
+    "results": "1.45.3: STATUS 200 known-good request; 1.46.0: TypeError get_logger() reproduced at fastapi telemetry call site",
+    "limitations_preserved": ["Diagnostic B python child exit status UNAVAILABLE (pipeline-masked, ratified nonblocking - not claimed as captured)", "partial traceback custody (ratified)", "class-C standalone FastAPI request-path scope (not full application path)", "no Python 3.12 experimental coverage", "not all 1,771 failures individually reproduced", "no repeated-execution determinism claim beyond actual 2 executions"],
+    "env_preservation": ".venv/.venv-ci-312/.venv-ci-314 unmodified"
+  },
+  "R4_rr07c": {
+    "implementation": "exactly one tracked file backend/pyproject.toml; pin opentelemetry-api==1.45.3 + adjacent rationale comment",
+    "candidate": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2 tree a437555c parent 2b799c7 - verified",
+    "evidence": "install a4a996d2 exit0; inv 5af4fb9f; pip-check dc331dcc; e1 smoke d34f031b STATUS200; freeze 2353cf19 equivalence; A d606518d 4631; B cf1c777c 417+3skips exit0; C 85781d5c 85 exit0; D no-structural-failures digests unchanged; E fba15dee 2845416B 4631/4614/17-exact-local-skips/0/exit0",
+    "ratified_deviations": ["Formal B supplementary -rs enrollment-scope execution (over-budget, fully disclosed, ratified)", "verbatim -rs command line not retained"]
+  },
+  "R5_cancellation_recovery": {
+    "run": "47419842967 attempt1 cancelled / attempt2 success",
+    "a1": "3.12 job 145345386014 success (artifact 15891457211, jsonl cf5ce0f8); package success (NSIS 15888206169); 3.14 job 145345385961 cancelled at 75:12, Tests-step 74:18, 62%, zero FAILED lines, KeyboardInterrupt+cancelled marker",
+    "unavailable": "complete 3.14 canonical session + pytest exit status for cancelled job - preserved as unavailable, never inferred",
+    "a2": "targeted rerun exact command exit 0; job 145402006469 success; jsonl b3d910e7; artifact 15899917518; combined manifest 233665c8; allowance exhausted",
+    "not_relabeled": true, "slowdown_cause": "unestablished"
+  },
+  "R6_drift_limitations": {
+    "sqlalchemy": "2.1.9 (a1 both jobs) -> 2.1.10 (a2-314); mechanism: 2.1.10 PyPI-published 22:14:06Z, 6s before a2 install; floating sqlalchemy>=2.0.30; ratified for this verification only; canonical disposition equivalence established; universal equivalence NOT claimed; merged-main resolved 2.1.10 in both envs (no new drift)",
+    "formal_b_supplemental": "227 collected / 224 passed / 3 established skips / EXIT=0 / unfiltered output 9b0450a8 / verbatim command unavailable / primary independently valid"
+  },
+  "R7_rr07d_merge": {
+    "merge_commit": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "changed_paths": ["backend/pyproject.toml"],
+    "operation": "gh pr merge 221 --merge --match-head-commit f07ff11 exit 0 at 2026-12-04T23:42:38Z; PR MERGED; branch retained",
+    "l1_l10": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS c718e935"
+  },
+  "R8_merged_main": {
+    "run": "47448900963 push attempt1 head e7e5b71 conclusion success",
+    "six_contexts_all_executed": {"changes": "7s", "frontend": "33s", "tauri-check": "3:00", "package": "~9m", "backend_312": "4621/10/0 exit0 2846.81s", "backend_314": "4621/10/0 exit0 3017.12s"},
+    "canonical": "both sessions: 4631/4621/10-exact-skips/0/exit0; 193/227/1997/85 all passed; l91/x10 passed; arm_only_deepseek legitimately skipped; zero violations",
+    "dependencies": "otel-api 1.45.3 + fastapi 0.165.1 + sqlalchemy 2.1.10 both envs; no new drift",
+    "packaging": "frozen sidecar + fail-closed /health smoke + NSIS artifact 15902710208 zip 3471d262; NOT human acceptance",
+    "promotion": "e7e5b71 promoted at 2026-12-05T00:45Z (record aeb7e7be)"
+  },
+  "R9_performance": {
+    "pytest_internal_seconds": {"green_47370655947": {"312": 2784.94, "314": 2930.67}, "rr07c_combined": {"312": 3455.67, "314_a2": 4176.65}, "rr07d_merged_main": {"312": 2846.81, "314": 3017.12}},
+    "job_walls": {"green": "47:22/50:23", "rr07c": "58:44/cancelled->71:28(a2)", "rr07d": "48:36/51:18"},
+    "finding": "latest merged-main performance returned to ~2-3% of previous accepted baseline; earlier cancellation preserved; a2 headroom ~3.5min recorded; cause unestablished; CIPR remains necessary (HIGH priority)"
+  },
+  "R10_pin_maintenance": {
+    "pin": "opentelemetry-api==1.45.3 in [project].dependencies + rationale comment identifying fastapi-0.165.x + otel-api>=1.46.0 incompatibility",
+    "evidence_chain": "CI failure 47395381228 -> RR-07-A source diagnosis -> RR-07-B controlled causal reproduction (with limitations) -> RR-07-C local canonical + combined PR verification -> RR-07-D fresh merged-main + frozen-sidecar packaging verification",
+    "obligations": "temporary pin; future upstream compatibility reassessment + security/maintenance review; retirement requires separate authorization + compatibility verification",
+    "non_claims": ["future otel releases not all necessarily incompatible", "no complete dependency reproducibility (sqlalchemy drift observed)"]
+  },
+  "R11_future_work": {
+    "D2_D8": "D2 resolved-inventory retention; D3 reproducible resolution architecture; D4 early compat smoke; D5 controlled updates; D6 packaging dependency consistency; D7 pin maintenance/retirement; D8 provenance/SBOM - all separately gated",
+    "ECG": "proposed mechanical execution custody + budget enforcement",
+    "CIPR": "high-priority CI performance/resilience assessment",
+    "REHP": "proposed coordinated release-engineering program covering D2-D8/ECG/CIPR - NOT an accepted roadmap; no implementation authorized"
+  },
+  "R12_c4b_integration_readiness": {
+    "frozen_candidate": "699e34c available; parent 2b799c7; tree ee9f03c; exact 3-file delta: backend/governance/evidence_schema.py + protected_manifest.json + backend/tests/test_governance_verifier.py",
+    "proposed_inventory": "2190 members / 23 files / digest 5aeb48be; adds exactly test_qualification_c1.py(43) c2(54) c3(96)=193 + collection 4633 + gov-infra 87",
+    "failed_ci_preserved": "47395381228 + both job logs + evidence artifacts in ci-artifacts-pr220-699e34c/",
+    "rr07_impact": "NO qualification source/test change and NO membership/policy change through RR-07; main now carries otel pin - the upstream cause of the original C-IV-B CI failure is removed, so a fresh integration attempt should no longer hit the telemetry TypeError",
+    "doc_boundary_check": "RR-07-E doc changes must not touch governance/qualification/test files - verified at Stage B/C",
+    "proposed_future_boundary": {
+      "recommendation": "NEW PR on a fresh branch carrying the byte-identical 3-file governance delta onto then-accepted main (fresh candidate commit, not rebase of frozen 699e34c); PR #220 supersession by explicit owner disposition (close-with-reference or leave open - recommend close-with-reference after new PR verifies, preserving original history)",
+      "rationale": "frozen candidate is parented on pre-pin main 2b799c7 and must remain immutable; GitHub tested-merge on stale base would still work but fresh-candidate-on-new-main gives exact-head semantics, clean tree identity, and avoids amending PR #220 history",
+      "required_steps": "verify original 3-file blobs byte-identical in new commit; fresh full formal matrix A-F; separate technical acceptance; exact-head merge; merged-main six-job verification; membership promotion 1997->2190 only after merge+verification"
+    }
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "limitations_register": [
+    "DiagB python exit status unavailable (ratified)",
+    "DiagB partial traceback custody (ratified)",
+    "class-C standalone-FastAPI diagnostic scope (ratified)",
+    "cancelled-attempt canonical evidence + pytest exit status unavailable (owner-accepted)",
+    "partial cancelled-job log custody",
+    "Formal B over-budget -rs enumeration + unretained verbatim command (ratified)",
+    "sqlalchemy 2.1.9->2.1.10 drift (ratified this verification only)",
+    "package-distribution hash + runner equivalence not established",
+    "slowdown root cause unestablished",
+    "packaging success != installed-application human acceptance"
+  ]
+}

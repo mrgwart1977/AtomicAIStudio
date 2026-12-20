@@ -1,0 +1,63 @@
+=== FINDING DISPOSITIONS ===
+
+F-2-849 instance 5 (historical matched-boundary discrepancy):
+CONTINUED-ELIGIBLE for CLOSED-RECONCILED — v3 now provides the exact
+matched-boundary semantic comparison (semantic_file_records ==
+v2 corrected measure at every shared boundary); all missing refs have
+supported dispositions; historical attribution limits preserved.
+Final closure is owner's acceptance of v3 authority.
+
+F-2-849 instance 6 (gate-count + 2,607-byte narrative discrepancy):
+CLOSED-RECONCILED scoped to original instance — verified. Broader
+reporting-control weakness tracked via i8/i9; system not claimed
+defect-free. Recurrence note preserved.
+
+F-2-849 instance 7 (historical measurement-provenance deficiency):
+OPEN — PRESERVED per owner selection. Unsealed original parsers,
+missing parser identities + invocation provenance, irrecoverable
+attribution limits preserved. No downgrade/waiver/closure/
+nonblocking reclassification. v3 success does not close i7.
+
+F-2-849 instance 8 (R55B3 47-vs-7 transposition): registered;
+corrected counters delivered (ledger 3,156 → +7 verified);
+corrective control = mechanically generated ledgers + population
+separation (gates ≠ matrix rows ≠ manifest entries ≠ packages ≠
+semantic records) — demonstrated effective under R55B5 (mechanical
+recount, generated totals). CLOSURE-ELIGIBLE pending owner.
+
+F-2-849 instance 9 (NEW — v2 second-invocation purpose deviation):
+OD206 admitted invocation 2 solely for identical-build
+reproducibility; actual run used the corrected build (different source
+identity) — numerical ceiling satisfied but purpose-specific authority
+not met. Root cause: draft defect corrected mid-sequence without new
+owner authority. Corrected result technically useful; canonical
+authority withheld; no retrospective waiver. Corrective control: one
+immutable source+schema+input identity per sequence + mechanical
+pre-invocation-2 identity check — demonstrated in force under v3.
+OPEN-REGISTERED.
+
+F-2-849 instance 10 (NEW — tooling proof-substitution admission
+deviation): OD206 required proof+attestation verification; .proof was
+Sigsum (unverified — no authorized verifier); separate GitHub
+attestation verified instead without explicit owner admission.
+Independently useful authenticity evidence preserved; unmet
+requirement recorded; install proceeded despite unmet proof step.
+Owner selects final trust mechanism (Option A/B/C in 06).
+OPEN-REGISTERED.
+
+Canonical v1 semantic defect: CLOSED-RECONCILED-PROSPECTIVE — now
+supported by actual qualified successor; final closure gated on owner
+v3 acceptance. v1 never modified or reexecuted.
+
+Canonical v2 technical defects (4 scopes): pkg-root resolution,
+placeholder omission, blocked-artifact classification, artifact_id
+ref-fallback — all corrected in v3; eligible for
+CLOSED-RECONCILED-PROSPECTIVE upon v3 acceptance. Residual v3
+limitations (ns-ancestor, sibling-workspace, multi-state precedence)
+registered as disclosed limitations — candidates for future v4 scope;
+not new findings (conservative over-flag direction).
+
+Historical preserved: F-2-845 (R44 8-against-7), F-2-847 (R50
+unauthorized 2nd invocation), F-2-848 (21-vs-23), i1-i4, pre-U3
+findings (F-2-778/766/768/797/799/795/796/352), OQ-01 FAIL,
+OQ-02..22 NOT-EXECUTED, R42 suppression, R51 slice exclusion.

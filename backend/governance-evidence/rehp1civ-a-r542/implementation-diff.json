@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r542-diff",
+ "schema": "rehp1civ-a-r542-diff/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "supplemental": {
+  "backend/app/domain/jobs.py": "request_cancel -> atomic conditional UPDATEs (queued|running); _cancel_events lifetime extended through terminal commitment (outer try/finally); opt-in guarded terminal arbitration (conditional UPDATE status='succeeded' WHERE running AND NOT cancel_requested) covering no_asset + asset success paths; cancel-wins -> rollback + cancelled outcome + purge; failure terminals remain unconditional honest-failure writes",
+  "backend/app/adapters/timeline_export.py": "+6: cancel_preempts_at_commit = True class attribute + comment",
+  "backend/tests/test_c5b_export_cancel.py": "+163: 4 engine-level identities via _GateStubAdapter (threading.Event barriers, real engine+WAL DB, no monkeypatching/sleeps)"
+ },
+ "supplemental_stat": "3 files, +384/-109",
+ "cumulative": "075b2e94 + 0f41c6ad vs main 15367c35: timeline_export.py, jobs.py, test_c5b_export_cancel.py only",
+ "supervise_py": "UNMODIFIED",
+ "migration": "none",
+ "api": "unchanged"
+}

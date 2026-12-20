@@ -1,0 +1,23 @@
+{
+  "artifact": "rehp0final-r2-r3-evidence-completeness",
+  "schema": "rehp0final-r23/v1",
+  "created_utc": "2026-12-05T14:34:00Z",
+  "R2_completeness": {
+    "artifacts_resolved": 14,
+    "all_valid_json": true,
+    "manifest_entries_verified": "13/13 recorded digests+bytes MATCH actual files (verified independently, including corrected a20 = 9c8b7d93... and a2 = 0fd34b8b...)",
+    "deliverables_mapped": "22 of 23 logical deliverables -> 13 physical artifacts (deliverable 23 is the manifest itself)",
+    "self_digest_exclusion": true,
+    "malformed_fields": "NONE in final bytes (the malformed a20 field existed only in the overwritten pre-correction state)",
+    "outer_receipt": "delivery report recorded manifest sha256 821e3459... / 3192 B — MATCHES actual",
+    "missing_mandatory": "none",
+    "note_on_timestamps": "created_utc fields in the 13 rehp0/ artifacts were authoring estimates that ran ahead of actual UTC (~14:29Z); values up to 15:12Z are forward-dated labels, not observed times — recorded as an I14 temporal-precision limitation, not backdated"
+  },
+  "R3_a17_a20": {
+    "a17": "all four alternatives A/B/C/D present with the 13 required dimensions each; hybrid justified; owner decisions listed — COMPLETE",
+    "a18": "6 milestones each with objective/problem/components/reuse/source-areas/contracts/dependencies/acceptance/non-goals/complexity/risks/authorization/stops/class — COMPLETE; classification summary present (2 mandatory / 3 incremental / 2 deferrable)",
+    "a19": "discrepancy, nature, 3-path smallest update, per-file deltas, standalone-PR justification, proposed PR shape, no-edits-now — COMPLETE",
+    "a20": "recommended architecture, 10 component boundaries, evidence+authority flow, reuse, rejected alternatives+reasons, sequence, pre-qualification minimum, deferred, G1-R1/β3-D/β3-E relationships, roadmap impact, subset-vs-program, next authorization, 8 unresolved owner decisions — COMPLETE",
+    "abbreviated_vs_detailed": "delivery report compressed findings to summaries; full detailed content is retained in the physical artifacts — no missing content detected"
+  }
+}

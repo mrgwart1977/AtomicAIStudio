@@ -1,0 +1,45 @@
+{
+ "development": {
+  "supervisor_invocations": 8,
+  "workload_launches": 6
+ },
+ "mandatory": {
+  "supervisor_invocations": 21,
+  "workload_launches_by_case": {
+   "VS-01": 1,
+   "VS-02": 1,
+   "VS-03": 1,
+   "VS-04": 1,
+   "VS-05": 0,
+   "VS-06": 1,
+   "VS-07": 1,
+   "VS-08": 0,
+   "VS-09": 2,
+   "VS-10": 3,
+   "VS-11": 1,
+   "VS-12": 1,
+   "VS-13": 1,
+   "VS-14": 1,
+   "VS-14B": 0,
+   "VS-15": 1,
+   "VS-16": 1,
+   "VS-17": 0,
+   "VS-18": 1,
+   "VS-19": 1,
+   "VS-20": 1
+  },
+  "workload_launches_total": 20
+ },
+ "combined_workload": 26,
+ "combined_ceiling": 40,
+ "mandatory_ceiling": 30,
+ "build_compile_invocations": 0,
+ "procmon_executions": 0,
+ "elevated_invocations": 0,
+ "downloads": 0,
+ "new_worktrees": 0,
+ "tracked_edits": 0,
+ "commits": 0,
+ "unrelated_processes_terminated": 0,
+ "method": "counts derived mechanically from case roster + workload nesting (wl_child+1, wl_tree+2); refused pre-launch cases count 0; VS-11 suspended-create counts 1"
+}

@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b2-governance",
+ "schema": "rehp2-1b2-gov/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "preserved": {
+  "checkpoint": "1e300e38/4b872a5b unchanged; remote never advanced",
+  "foundation": "5a839fb2/fb94e1a4 predecessor preserved; successor c27ca005/cabb9895 direct child",
+  "baselines": "5,040+8147b18e/30641d3f active; foundation 5,070+0498d00b/2bbeba9e; candidate 5,090+bbedfaba/ec9fd93c unpromoted",
+  "ruleset": "26991619/7ctx@15368/A+/AT-01..10 preserved",
+  "worktrees": "dirty b6c84b28+294/-68 main worktree preserved; stale 3fecfeda; all branches",
+  "od56": "continuity valid; Track A scope extended to new evidence + disposable-env artifacts",
+  "noncompliance": "OD85 permanent execution noncompliance preserved",
+  "holds": "ECG-PCT,G1-R1,REQ-1D-10,AEC-R13..15,C4/47,M4.1,C5,DeepSeek B2b,RR-05,Req-4,REQ-2-08,D8,production/release/provider/spending/promotion"
+ },
+ "env_preservation": "existing dev venv + shared envs untouched; 3 disposable envs under %TEMP%od87 retained for evidence; wheelhouses under %TEMP%od87/wh-*"
+}

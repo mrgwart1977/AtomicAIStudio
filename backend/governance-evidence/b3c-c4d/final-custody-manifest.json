@@ -1,0 +1,37 @@
+{
+  "artifact": "c4d-final-custody-manifest",
+  "schema": "b3c-c4d-custody/v1",
+  "created_utc": "2026-12-05T06:20:10Z",
+  "labeling_note": "created_utc labels are authoring-time clock reads; filesystem mtimes corroborate ordering (gate0a -> r1-r15 -> pre-source-spec -> candidate-identity -> pr-ci -> closure-spec -> custody); same bounded label-vs-mtime class already preserved as a temporal-precision limitation",
+  "b3c_c4d_artifacts": [
+    {"file": "gate0a-precloseout-checkpoint.json", "sha256": "443fe522ab1c088d875c0674f55716202398ce2e3bf148b66ca60d08a6281dce", "size": 4295},
+    {"file": "r1-r15-consolidated-reconciliation.json", "sha256": "c714038346af3f2b0a39c4578c22ac0f50fd2a7184738512f70386a1900a7a9e", "size": 14155},
+    {"file": "pre-source-documentation-spec.json", "sha256": "5caa0d37a92411eb8122af9da106df5817cf1a8fb871cbdf5ae3f6e72955e939", "size": 4759},
+    {"file": "immutable-candidate-identity.json", "sha256": "803db086b41f640d15becb6cbe539b72865ca4af07bf1a58c7b906f31d32b2b4", "size": 2114},
+    {"file": "pr-ci-reconciliation.json", "sha256": "e03d576a11bddedde52c58fa3bbc243f304322d0fcbdae1abc833f1f43a6a0cd", "size": 1957},
+    {"file": "final-closure-readiness-spec.json", "sha256": "cf05de0d8dcfc98511e254a1ec09d20fe1939683d78a4473cf1f4e30d95ca031", "size": 2518}
+  ],
+  "deliverable_mapping": {
+    "1_gate0a_checkpoint": "b3c-c4d/gate0a-precloseout-checkpoint.json",
+    "2_r1_r15_reconciliation": "b3c-c4d/r1-r15-consolidated-reconciliation.json",
+    "3_c4c_acceptance_ratification": "b3c-c4d/r1-r15-consolidated-reconciliation.json R1 + delivery report §3",
+    "4_temporal_precision": "b3c-c4d/r1-r15-consolidated-reconciliation.json R2",
+    "5_ten_fingerprints": "b3c-c4d/r1-r15-consolidated-reconciliation.json R3",
+    "6_consolidated_history": "r1-r15 R4-R10 + docs/u5d0b-b3c-consolidated-closeout.md §2-10",
+    "7_limitation_register": "r1-r15 R12 + closeout doc §11",
+    "8_cevif_spec": "r1-r15 R13 + pre-source-spec cevif_scope + closeout doc §13",
+    "9_pr220_supersession": "r1-r15 R14 + b3c-c4c/pr220-supersession-readiness.json + closeout doc §14",
+    "10_pre_source_spec": "b3c-c4d/pre-source-documentation-spec.json",
+    "11_doc_consistency_verification": "b3c-c4d/immutable-candidate-identity.json consistency_verification + report §17",
+    "12_immutable_candidate": "b3c-c4d/immutable-candidate-identity.json (commit 3c28959, tree e453b1f8)",
+    "13_pr_ci_reconciliation": "b3c-c4d/pr-ci-reconciliation.json (run 47487232338)",
+    "14_historical_nonactivation": "r1-r15 R15 + closeout doc §12 + report §26-28",
+    "15_final_closure_readiness": "b3c-c4d/final-closure-readiness-spec.json",
+    "16_custody_manifest": "this artifact"
+  },
+  "execution_budget_actual": {"docs_branch": 1, "commits": 1, "pushes": 1, "prs": 1, "pr_ci_runs": 1, "pytest": 0, "diagnostics": 0, "dep_installs": 0, "source_corrections": 0, "ci_reruns": 0, "amendments": 0, "rebases": 0, "pr220_modifications": 0, "branch_deletions": 0, "merges": 0, "promotions": 0, "closure_declarations": 0},
+  "immutable_candidate": {"commit": "3c2895968095d00d4412bba37ebd8f317921af81", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "parent": "da6246a321524881a535f9c0bc7600a4021f9c80", "branch": "docs/u5d0b-b3c-consolidated-closeout"},
+  "pr": {"number": 224, "state": "OPEN", "head": "3c2895968095d00d4412bba37ebd8f317921af81", "run": 47487232338, "conclusion": "success (changes executed; five contexts legitimately path-skipped)"},
+  "pr220_preserved": "OPEN head 699e34c25a49b2208fecf68b946a415a30ebc551 unchanged; branch feat/u5d0b-b3c4b-qualification-governance retained",
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH at Gate 0"}
+}

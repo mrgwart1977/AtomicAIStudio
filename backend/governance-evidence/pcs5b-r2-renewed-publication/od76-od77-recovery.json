@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "chronology": "OD69 (IV-D + IV program, 2026-12-11) -> OD75 (REHP-1D) -> OD76 (reconciliation) -> OD77 (REHP-1C parent closure) -> OD81 (REHP-1E) -> OD99 (REHP-2)",
+ "kind": "authority-recovery/v1",
+ "od76": {
+  "dec": "DEC-REHP-DEP-OD76",
+  "disposition": "read-only reconciliation: 1B-H formally closed; all five REHP-1C substages technically complete on main (I-UEM #227, II-TEI #228, III-AEC #229, IV-A #237, IV-B #245); IV program closed OD69; parent-level consolidated closure NOT executed; required owner decision whether parent closeout needed; does NOT block REHP-1E/REHP-2 engineering",
+  "record": "rehp-dependency-od76/authority-and-dependency-reconciliation.json + baseline-serialization-assessment.json + next-stage-readiness.json",
+  "time": "2026-12-12T08:36:55Z"
+ },
+ "od77": {
+  "dec": "DEC-REHP1E0-OD77 / owner decision OD-E0-02 Outcome B",
+  "disposition": "REHP-1C parent FORMALLY CLOSED via create-only authoritative record; qualifying evidence = existing merged-main verification + OD69 closure + ratified inventories; no doc commit required; closed scope: REHP-1C parent + I/II/III + IV program",
+  "effective": "2026-12-12T13:39:04Z",
+  "not_closed": "REHP-1E (subsequently closed OD81), REHP-2..6, ECG-PCT, G1-R1, RGH-1D, REQ-1D-10, all production/operational",
+  "record": "rehp1e0-architecture/rehp1c-parent-closure-record.json (authoritative-closure-record/v1)"
+ }
+}

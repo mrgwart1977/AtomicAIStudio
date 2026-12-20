@@ -1,0 +1,25 @@
+=== EXISTING ARCHIVE DESTINATION AUTHORITY (§68-§72) ===
+
+PRIMARY D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-complete-plaintext
+  vol serial 5E903D13 (Disk 0, WDC WD10EZEX, internal HDD)
+BACKUP  E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-complete-plaintext-backup
+  vol serial B656AADA (Disk 2, Toshiba External USB 3.0)
+
+Re-verified at reconstruction runtime by driver: volume
+serials matched (preflight inside each occurrence); distinct
+physical devices confirmed. Topology: C=Disk1 NVMe / D=Disk0 /
+E=Disk2 — unchanged.
+
+CONTAINMENT: roots + parents verified existing (present —
+created by OD210-C1; NOT absent-expected now); no reparse
+points on ancestors; expected structure {objects,
+archive-index.jsonl, execution-metadata.json} verified by
+enumeration inside each occurrence; object path containment
+enforced by resolver (every open asserted under GENROOT).
+
+ACCESS: READ-ONLY — no modification/replacement/append/cleanup
+performed; enumeration + content reads only; 0 archive writes;
+no ACL/system changes; no external sharing configured.
+Filesystem access-time updates may occur at OS level — not a
+write operation within admitted semantics; no stronger
+physical write-protection claimed.

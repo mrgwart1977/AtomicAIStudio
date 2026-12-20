@@ -1,0 +1,46 @@
+{
+  "artifact": "rehp1bh0r1-gate0a-checkpoint",
+  "schema": "rehp1bh0r1-gate0a/v1",
+  "deliverables": [1, 2],
+  "created_utc_observed": "2026-12-06T19:30:00Z",
+  "timestamp_provenance": "machine-observed",
+  "owner_authorization": {
+    "instruction_title": "ATOMIC AI STUDIO - REHP-1B-H0 OWNER ACKNOWLEDGEMENT, CONDITIONAL ARCHITECTURE RATIFICATION AND REHP-1B-H0-R1 BOUNDED ARCHITECTURE RECONCILIATION AUTHORIZATION",
+    "decisions": "DEC-REHP-264-285",
+    "scope": "one bounded read-only architecture reconciliation + one create-only evidence package; Alternative C conditionally selected subject to amendments; H1+H2 combined as REHP-1B-H12 (sequencing only)"
+  },
+  "accepted_checkpoint": {
+    "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "verified_origin_main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7 (fetched identical)",
+    "pr_229": "MERGED; merge commit d7aba6c; ordered parents [309b25c, ec31cd1]",
+    "merged_main_ci": "run 47662118069 attempt 1 success; six contexts executed+passed",
+    "backend_evidence": "b312 c5c75cd2d9dc... / b314 ac0fbdb3945b...",
+    "promotion": "Tier-2 231; membership 5aeb48be...; policy d3b7d962...; final manifest cf7b8c00...",
+    "inventories": "4777/4767+10 CI; 4760+17 local; ECG 33; pub 14; UEM 12; TEI 32; AEC 53; ver-rep 87; tier2 231; qual 193; enr 227; protected 2190/23; 6 conditional; migration 0030_u4"
+  },
+  "gate0_verifications": {
+    "worktree": "HEAD ec31cd1; zero tracked modifications",
+    "ruleset": "26991619",
+    "otel_pin": "1.45.3",
+    "backend_timeouts": "75 min unchanged",
+    "migration": "0030_u4",
+    "h0_custody": "all 7 physical artifacts byte-verified against manifest 249daee749540626a3307f5799923b8a02507e84ceefb4585bcc93647dd50f0c (1,765 B); 30 logical deliverables mapped",
+    "historical_fingerprints_recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sha256 over newline-joined sorted digests + trailing newline; pathbound=sha256 over '<hash> *<path>' lines path-sorted + trailing newline",
+    "historical_fingerprints_recomputed_now": {
+      "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 - MATCH",
+      "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 - MATCH",
+      "file_count": 14,
+      "recomputation_time_utc_observed": "2026-12-06T19:2x:00Z (Gate 0 of this reconciliation)"
+    },
+    "contracts_non_activation": "10 units, 8 families, cached semantics, all five non-activation declarations preserved",
+    "unrelated_holds": "all section-33 holds preserved"
+  },
+  "permitted": [
+    "read-only static inspection of retained evidence and ECG source",
+    "create-only JSON artifacts under backend/governance-evidence/rehp1bh0-r1/"
+  ],
+  "prohibited": "per section 36: zero source/test/tracked-doc modifications; zero pytest/collection/verifier/diagnostic/fault-injection/benchmark invocations; zero commits/pushes/PRs/merges/CI actions/workflow/timeout/dependency/schema/migration/credential/permission/governance/promotion/deletion/overwrite changes",
+  "mandatory_stop_conditions": "section 32 adopted verbatim",
+  "procedures": "P1-P10 applied"
+}

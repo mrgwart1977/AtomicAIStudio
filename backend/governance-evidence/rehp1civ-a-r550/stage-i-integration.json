@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1civ-a-r550-stage-i",
+ "schema": "rehp1civ-a-r550-i/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "I1_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f (origin/main verified live; local 'main' ref 3fecfeda is stale — non-authoritative, recorded)",
+ "I2_candidate": "10951e334456855e9e1a6eb42d0f008bd6f85f3d tree 37ecac22",
+ "I3_ancestry": "10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35 — linear, candidate base == current origin/main (main has NOT advanced/diverged since acceptance)",
+ "I4_acceptance_granularity": "only 10951e33 carries an explicit acceptance record (r544-r2); 075b2e94/0f41c6ad are ancestors whose content is inside the accepted tree — scope limitation recorded; owner decision OD-7: accept cumulative-tree coverage (recommended) or require explicit predecessor-acceptance records",
+ "I5_source_boundary": "exactly 3 files vs 15367c35 (+975/-130): jobs.py, timeline_export.py, test_c5b_export_cancel.py — verified via git diff --stat on candidate",
+ "I6_regression_inventory": "4,931 collected; +26 vs 4,905 baseline (12 merged-main a4c63937 + 8 R5.4 + 4 R5.4.2 + 2 R5.4.4-R1); zero removals/renames/dups",
+ "I7_exceptions": "EA-B historical; original failed V2 (no credit); F237/F238/F243/F264 carried; RC-U open — all occurrence-bound, none generalized",
+ "I8_finding_impact": "F237/F238 superseded by fresh merged-main evidence post-integration; F243 blocks promotion only; F264 permanent limitation — none block integration itself",
+ "I9_rcu_impact": "none — RC-U is historical-occurrence; candidate code supersedes the mechanism class",
+ "I10_stop_impact": "R5 stop binds occurrence 48058253844 only (no rerun/repair); does not restrict a fresh merge or fresh merged-main run — integration is a new occurrence",
+ "I11_mechanisms": {
+  "direct_local_merge": "possible (fast-forward-able ancestry) but bypasses PR CI + review trail — NOT recommended",
+  "controlled_pr_exact_head_merge": "push branch -> PR -> fresh CI -> gh pr merge --merge --match-head-commit 10951e33 — matches U-5d-0b pattern — RECOMMENDED",
+  "rebase/cherry-pick": "FORBIDDEN — would rewrite immutable accepted history (DEC-R550-26)"
+ },
+ "I12_recommended": "controlled PR + exact-head merge-commit",
+ "I13_tree_parent_conditions": "merge commit parents == [<origin/main at merge time>, 10951e33]; merged tree == candidate tree 37ecac22 (if main unmoved) else reconcile divergence; verify base == 15367c35 immediately before merge (r5 F231 pattern: head guard + immediate base re-verify)",
+ "I14_environment": "CI-managed for official verification; local spot verification (if authorized): Python 3.14.7, pytest 9.2.0, pytest-asyncio 1.5.0, sqlalchemy 2.1.10, ruff 0.17.6, fastapi>=0.115 pin-family, opentelemetry-api==1.45.3",
+ "I15_editable": "editable install -> verification worktree (r544 association reusable only if worktree preserved; fresh integration worktree would need its own editable binding — separately authorized)",
+ "I16_fixtures": "bundled vendor/ffmpeg/bin fixture required for C5b module tests",
+ "I17_ffmpeg": "approved regression build n9.0.2/win64-lgpl-shared-9.0 sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b at backend/vendor/ffmpeg/bin/ — PATH-resolved ffmpeg is NOT acceptable; copy provisioning separately authorized",
+ "I18_local_verify_proposal": "on integration worktree pre-push (optional, owner-decided): V1 static, V2 fr01-or-fr02 (2), V3 12-id correction batch, V4 c5b module (25), V5 shared-job batch (71), V6 collect-only 4,931 — same inventory as R1, fresh worktree",
+ "I19_ci_proposal": "PR CI: all required legs incl. backend-312 + backend-314 execute+green on the PR head; merged-main: all six jobs (changes, frontend, tauri-check, package, backend-312, backend-314) execute+green; governance enforce steps pass; canonical artifacts retained",
+ "I20_cost_timeout": "backend-314 leg observed 1:08:23 under shared-runner load on run 48058253844 — vs 75-min ceiling ~6.5 min headroom; timeout risk REAL on the 3.14 leg; CIPR implementation preserved high-priority; NO timeout/workflow changes proposed",
+ "I21_publication_gate": "separate DEC: push fix/rehp1civa-r544-failure-arbitration, create PR to main, verify head==10951e33 + base==origin/main-at-that-time + fresh PR CI all-green before merge authorization",
+ "I22_merge_gate": "separate DEC: verify head 10951e33 + base re-verified immediately before; gh pr merge --merge --match-head-commit; expected parents [<main>,10951e33]; merged tree == 37ecac22 if main unmoved",
+ "I23_merged_main_proposal": "observe fresh push-event run; all six jobs must EXECUTE (skips never credited as executed); backend legs: collection 4,931, 0 failed, 2,190 protected + 12 N_A pass-or-approved-skip; governance anchors verify; canonical artifacts retained",
+ "I24_disposition": "CONDITIONALLY READY — mechanics fully specified; BLOCKED pending OD-7/OD-8/OD-9 ratification and zero integration authority"
+}

@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1bh-closeout-stage-p-freeze",
+ "schema": "rehp1bh-closeout-stagep/v1",
+ "created_utc_observed": "2026-12-08T00:20:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1091..1097 + Stage P (P1-P16)",
+ "p1_base_commit": "9ca149498185522a21293b1df08e408f896c5565 (accepted merged main; fresh ls-remote verified)",
+ "p2_authoritative_doc_paths": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"],
+ "p3_existing_blob_identities": {
+  "AGENTS.md": "6526849e999de6e6994c016e63a329327d03daa9",
+  "ROADMAP.md": "c74a413604892b259e408982b5c6a397da731b30",
+  "CHANGELOG.md": "0b399afc5a76564a6a1ca4fe42d7ba376f7ee387"
+ },
+ "p4_proposed_change_inventory": {
+  "NEW docs/u5d0b-rehp-1b-h-consolidated-closeout.md": "consolidated I1-I13 closeout record (program overview, implementation chain, capabilities, requirements, findings/exceptions, limitations, baseline, inventories, provenance, evidence chain, operational limitations, roadmap, closure effectiveness)",
+  "ROADMAP.md": "update REHP-1B Planned row to technically-complete/consolidated-closure-pending; extend Governance paragraph with H-program chain (PRs 230-234, merges, baseline 4777->4905, checkpoint 9ca14949) + pointer to new closeout doc",
+  "AGENTS.md": "milestone-state line += REHP-1B-H stages + consolidated closeout; release-engineering state -> H-program technically complete, next gated = REHP-1C-IV; protected-regression snapshot -> checkpoint 9ca14949/collection 4905/membership 2190-unchanged/infra-family 359 incl. verifier+reporter 87; held-work line preserves remaining REHP items",
+  "CHANGELOG.md": "one Unreleased entry recording H-program chain + promoted 4905 baseline + consolidated closeout, matching established beta3-C entry convention"
+ },
+ "p5_new_doc_necessity": "JUSTIFIED - every prior consolidated closure carries exactly one docs/u5d0b-*-consolidated-closeout.md record; R23 confirmed none exists for REHP-1B-H; DEC-1093 requires one coherent consolidated technical closure record",
+ "p6_new_doc_path": "docs/u5d0b-rehp-1b-h-consolidated-closeout.md",
+ "p7_requirement_findings_mapping": "new doc I4/I5 sections carry requirement disposition register (implemented/registered/proposed/deferred/unsupported-boundary) + findings register through F176 + HX-01..06 exception activations; ROADMAP/AGENTS lines reference without duplicating detail",
+ "p8_baseline_inventory_mapping": "new doc I7/I8 + AGENTS.md protected-regression bullet + ROADMAP governance paragraph carry 4905 baseline + 2190 unchanged + four-inventory classification (149/175/329/341)",
+ "p9_exception_limitation_mapping": "new doc I5/I6 preserve HX-01..06 + F-dispositions + permanent limitations (editable-install console, V-enumeration, console unavailabilities); no tracked-file claims beyond evidence",
+ "p10_roadmap_holds_mapping": "new doc I12 + ROADMAP.md + AGENTS.md held-work: REHP-1C-IV next gated; ECG-PCT/REHP-1D/REHP-1E/CIPR/G1-R1 and all section-14 holds preserved verbatim",
+ "p11_static_verification": "one bounded static stage: git diff --stat/--name-only boundary check + whitespace check (git diff --check); baseline/chain/requirement/findings/inventory/provenance/digest consistency cross-checks vs accepted records; no pytest/collection/verifier/app execution",
+ "p12_branch_worktree": "branch impl/u5d0b-rehp-1b-h-closeout (absent verified local+remote); worktree C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1bh-closeout (absent verified)",
+ "p13_evidence_destinations": "backend/governance-evidence/rehp1bh-closeout/ in main worktree (this dir; create-only)",
+ "p14_candidate_boundary": "one immutable commit; parent exactly 9ca14949; exactly 4 tracked paths (3 modified + 1 new); no amend/replacement/additional commits",
+ "p15_ci_observation_budget": "observe first applicable pull_request CI run on the draft PR only; distinguish executed vs classifier-authorized skips; no dispatch/rerun; backend legs not expected on docs-only diff (path classifier) - if they execute, 4905 baseline + 10-skip + 2190 + otel-1.45.3 required",
+ "p16_mandatory_stop": "per DEC-1104: checkpoint/association/worktree/fingerprint/evidence-loss/requirement/baseline/scope/authority/static-verify/candidate/CI/dependency/boundary discrepancy -> STOP, preserve evidence, no recovery",
+ "authorization_note": "ONLY the 4 frozen tracked files authorized; no source/test/config/dependency/migration/workflow/policy/protected-manifest changes"
+}

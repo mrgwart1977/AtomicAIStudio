@@ -1,0 +1,56 @@
+{
+  "artifact": "rr07b-custody-manifest",
+  "created_utc": "2026-12-04T19:47:41.659840+00:00",
+  "namespace": "backend/governance-evidence/rr07b/",
+  "associated": {
+    "accepted_main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "candidate": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "pr": 220,
+    "failed_run": 47395381228
+  },
+  "artifacts": {
+    "causal-verification-reconciliation.json": {
+      "sha256": "a44a461e1a6ffe2b6ca6ef8d471e8dddb3b478155cf8e25cd84c7e396c3dfbca",
+      "bytes": 4373
+    },
+    "diag-request.py.txt": {
+      "sha256": "8ee46212e826a27aae36c0dc1b7adff23effa806a2bfb69bb140284eb19aaa3a",
+      "bytes": 717
+    },
+    "final-diagnostic-spec.json": {
+      "sha256": "6b15fd3e1a309bf7c23deb4bb4da17a31f9b69f857e0365b151487d527d6e804",
+      "bytes": 2753
+    },
+    "gate0a-checkpoint.json": {
+      "sha256": "b5d6cdb39cf9872dbba377c8fa60977ea326850a4a1a40e92c0315869ac060a4",
+      "bytes": 2604
+    },
+    "inv-a.txt": {
+      "sha256": "05d36a07975742c2331df4399a026da400f141b70adeb936797f0592bf89168c",
+      "bytes": 310
+    },
+    "inv-b.txt": {
+      "sha256": "652f1fade51a3766bf44a869b3f77dad3057fd1133009465c6faa8a660d3581f",
+      "bytes": 310
+    },
+    "rr07c-readiness-spec.json": {
+      "sha256": "d9aebcd64a71b4ddbeacaf049455cf6d2f4acac44bbab348015bc2d5b38fa877",
+      "bytes": 2520
+    }
+  },
+  "environment_identities": {
+    "env-a": "%TEMP%\rr07b-envs\\env-a (py3.14.7, pip 26.2.1)",
+    "env-b": "%TEMP%\rr07b-envs\\env-b",
+    "existing_envs_untouched": [
+      ".venv",
+      ".venv-ci-312",
+      ".venv-ci-314"
+    ]
+  },
+  "historical_fingerprints": {
+    "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+    "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+    "recomputed": "MATCH (14 untracked docs artifacts)"
+  },
+  "p_discipline": "P1-P10; 2 envs; 1 install per env; 2 diagnostic executions; disclosed exit-status capture caveat for diag-B"
+}

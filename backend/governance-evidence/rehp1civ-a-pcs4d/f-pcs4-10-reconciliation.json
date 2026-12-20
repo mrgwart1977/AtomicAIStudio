@@ -1,0 +1,29 @@
+{
+ "schema": "pcs4d-fpcs410-reconciliation/v1",
+ "created_utc_observed": "2026-12-10T19:21:35Z",
+ "authority": "DEC-PCS4D-OD50 §8",
+ "authoritative_inventory_size": 32,
+ "inventory_source": "Union of all established mandatory controls from original acceptance authorities (IV-A arbitration R554/OD13 cancellation set; C5B/ER/FR rollback+cancellation; N1D composite; N2E review; H7 governance enforcement statics; M4.0.1 bundled-binary LGPL; 12 test_governance_input_profile.py identities) — not inferred from the number 17",
+ "reported_description_check": "PCS-4C-R1 report enumerated FR01/FR02, composite render cancellation, composite masked-exit cancellation, export cancellation preserving sources, and 12 test_governance_input_profile.py identities. That enumeration is a subset of the authoritative 32-nodeid inventory — correct as far as it went, but incomplete; the full authoritative union is recorded here.",
+ "legs": {
+  "PR-312": "run 48576208857 attempt 1, backend (3.12) — evidence rehp1civ-a-pcs4b",
+  "PR-314": "run 48576208857 attempt 1, backend (3.14) — evidence rehp1civ-a-pcs4b",
+  "MM-312": "run 48606670980 attempt 1, backend (3.12) — evidence rehp1civ-a-pcs4cr1",
+  "MM-314": "run 48606670980 attempt 1, backend (3.14) — evidence rehp1civ-a-pcs4cr1",
+  "OD36-312": "baseline merged-main legs (rehp1civ-a-pcs3c evidence-backend-312/314.jsonl)"
+ },
+ "results": {
+  "PR-312_passed": 32,
+  "PR-314_passed": 32,
+  "MM-312_passed": 32,
+  "MM-314_passed": 32,
+  "OD36-312_passed": 32,
+  "OD36-314_passed": 32,
+  "cells_total": 128,
+  "cells_passed": 128,
+  "baseline_cells_passed": 64
+ },
+ "per_identity_table": "f-pcs4-10-mandatory-identity-table.json (32 nodeids × 6 legs; no aggregation across occurrences or legs)",
+ "disposition": "F-PCS4-10 RESOLVED — exact authoritative mandatory regression identity reconciliation established; reporting discrepancy corrected additively without additional execution",
+ "notes": "Every authoritative mandatory identity passed independently in all four qualifying PCS-4 legs and on both OD36 baseline legs. No identity missing, failed, skipped, ambiguous or unsupported. No test execution performed — reconciliation from preserved evidence only."
+}

@@ -1,0 +1,43 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-supplementary-verification-plan",
+ "schema": "ivb-supplementary-verification-plan/v1",
+ "created_utc_observed": "PREDECLARED-BEFORE-EXECUTION",
+ "authority": "DEC-REHP1C4BI-R1-OD59",
+ "predecessor": "DEC-REHP1C4BI-OD58 (Outcome D preserved)",
+ "candidate": {
+  "commit": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "parent": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "branch": "impl/rehp1civ-b-aec-evaluator",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb",
+  "integrity_verified": "HEAD/tree/parent re-verified post-copy; git status clean; vendor/ffmpeg git-ignored as expected"
+ },
+ "environment_correction_applied": {
+  "change": "copy of approved untracked fixture backend/vendor/ffmpeg (9 ship files + licenses) from main worktree into IV-B worktree; byte-identical (ffmpeg.exe sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b; archive sha256 b0981aea79d223dd78e769ce3c9106e4b3f62f56464e243537e8976d957bb2a6 == ffmpeg-manifest.json)",
+  "scope": "environment-only; zero tracked-file changes; no PATH/registry/resolver changes; no links or reparse points"
+ },
+ "invocation": {
+  "id": "OD59-F-SUPPLEMENTARY-01",
+  "max_invocations": 1,
+  "cmd": "python -m pytest tests -q -rs",
+  "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb/backend",
+  "interpreter": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python (3.14.7, pytest 9.2.0, opentelemetry-api 1.45.3)"
+ },
+ "expected": {
+  "collected": 4968,
+  "passed": 4951,
+  "skipped": 17,
+  "failed": 0,
+  "errors": 0,
+  "exit_status": 0,
+  "notes": [
+   "exact established local skip identities (same 17 as the failed OD58 F and prior canonical runs)",
+   "all 33 N_B identities passing",
+   "all 12 N_A identities passing",
+   "all 32 applicable authoritative mandatory regressions passing incl. tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl",
+   "zero unauthorized additions/removals/renames/duplicates"
+  ]
+ },
+ "mandatory_stop": "any unexpected failure/error/count deviation/skip deviation/environment discrepancy/input-integrity violation -> STOP; preserve occurrence; no retry",
+ "zero_items": "no source change, no commit, no push, no PR, no CI dispatch, no merge, no promotion, no settings mutation"
+}

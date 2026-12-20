@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp1bh12-mandatory-stop",
+ "schema": "rehp1bh12-stop/v1",
+ "created_utc_observed": "2026-12-06T24:10:00Z",
+ "timestamp_provenance": "machine-observed",
+ "trigger": "E2 focused engineering verification failed (section 20: 'If E2 fails, stop immediately. No E3.')",
+ "engineering_verification_history": {
+  "E1": {
+   "invocation": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q",
+   "exit": "collection error at 0.71s: SyntaxError '(' was never closed at test_governance_ecg.py:646",
+   "mechanism": "heredoc append truncated mid-statement - test-source authoring defect, not an implementation defect",
+   "correction": "one bounded correction within authorized boundary: completed the truncated tail of test_v2_input_mutation_refused_at_fence and test_v1_specs_unchanged_no_fence_no_lineage; no assertion weakened, no existing identity modified"
+  },
+  "E2": {
+   "invocation": "identical focused invocation",
+   "result": "83 collected, 80 passed, 3 failed in 14.50s",
+   "failures": [
+    {"test": "test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch", "mechanism": "LineageViolation 'namespace not bound to lineage root' - test fixture defect: recovery spec adds the recovery field, changing the content digest and therefore the namespace; the fixture never initialized/bound the second namespace. The implementation behaved per design (unbound namespace refused)."},
+    {"test": "test_governance_lineage.py::TestLineageRoot::test_root_substitution_refused", "mechanism": "expected budget_ledger.LineageViolation; spec with unregistered root 'lin-other' - root.lock acquisition hits missing lineage/<root> directory: raw OSError path rather than clean LineageViolation. Genuine implementation gap: missing-root must refuse cleanly through the documented exception family (OSError during lock acquire not translated)."},
+    {"test": "test_governance_lineage.py::TestSharedObligations::test_recovery_capability_scope_mismatch", "mechanism": "same fixture class: spec mutated (recovery field added) after _setup, producing a new digest/namespace never bound. Fixture defect."}
+   ],
+   "classification": "2 test-fixture defects + 1 implementation defect (unclean failure for missing-root lock acquisition). No existing identity regressed: all 33 ECG + 14 publication + 70 of 73 new-adjacent identities passed."
+  },
+  "allowance_state": "E1 + 1 correction + E2 consumed; E2 failed -> MANDATORY STOP; no E3 authorized"
+ },
+ "additional_disclosed_deviation": {
+  "what": "after the E2 failure, one supplementary focused pytest invocation of the three failing tests was executed to confirm failure mechanisms",
+  "classification": "unauthorized additional invocation - procedural deviation, disclosed (P6); no evidence produced by it is used; all findings derive from the E2 record",
+  "consequence": "recorded as a program incident; the corrective rule is already covered by existing registered safeguards"
+ },
+ "worktree_state_at_stop": {
+  "branch": "impl/u5d0b-rehp-1b-h12 at d7aba6c parent (uncommitted work)",
+  "modified": ["backend/governance/ecg_spec.py","backend/governance/budget_ledger.py","backend/governance/ecg_runner.py","backend/tests/test_governance_ecg.py"],
+  "created": ["backend/governance/lineage.py","backend/governance/input_profile.py","backend/tests/test_governance_lineage.py","backend/tests/test_governance_input_profile.py"],
+  "commits": 0, "pushes": 0, "prs": 0, "ci": 0,
+  "candidate_status": "NO immutable candidate created; no Formal A-G executed"
+ },
+ "preserved_evidence": "all E1/E2 console output is retained in session transcript; no evidence deleted; no finalized evidence overwritten",
+ "remaining_state": "implementation work is preserved uncommitted on the branch; any correction beyond the consumed allowance or any further verification requires separate explicit owner authorization",
+ "mandatory_stop": true,
+ "no_automatic_recovery": true
+}

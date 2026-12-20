@@ -1,0 +1,18 @@
+{
+  "schema": "pcs6cr3r6-caps/v1",
+  "available": {
+    "filesystem_events": "FileSystemWatcher (used)",
+    "event_logs": "System/Application/Defender Operational readable",
+    "process_list": "yes",
+    "scheduled_tasks": "enumerated",
+    "git_objects": "yes"
+  },
+  "unavailable": {
+    "sysmon": "not installed",
+    "procmon": "not installed",
+    "object_access_auditing": "auditpol unreadable — privilege required",
+    "usn_journal": "fsutil access denied",
+    "process_attribution": "NO existing capability without install/elevation"
+  },
+  "no_changes_made": "no policy/service/config mutation"
+}

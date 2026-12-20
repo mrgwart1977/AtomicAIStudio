@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "kind": "preservation/v1",
+ "preserved": [
+  "ruleset 26991619 / 7 contexts @15368 / A+",
+  "main 1e300e38 baseline 5040",
+  "dirty worktree b6c84b28 +294/-68",
+  "stale main 3fecfeda",
+  "both failed occurrences",
+  "provider occurrence 49070977239 technical evidence",
+  "OD85/OD87 noncompliances",
+  "OD94 noncompliance (new permanent)",
+  "Track A deferred",
+  "RGH-1D open",
+  "all standing holds",
+  "REHP-1C/1D/1E closures"
+ ]
+}

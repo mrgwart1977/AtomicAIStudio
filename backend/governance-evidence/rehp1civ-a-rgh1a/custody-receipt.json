@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1civ-a-rgh1a-receipt",
+ "schema": "rehp1civ-a-rgh1a-receipt/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "manifest_sha256": "4e35cc4071a8b4e3c88f62f06d630e8c53d37462377ec98cd2600a85012a845c",
+ "entry_count": 2,
+ "byte_verified": true,
+ "prior_packages_preserved": 15
+}

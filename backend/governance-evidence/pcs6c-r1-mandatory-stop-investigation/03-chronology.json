@@ -1,0 +1,43 @@
+{
+  "schema": "pcs6cr1-chronology/v1",
+  "events": [
+    {
+      "t_utc": "2026-12-15T04:34:02Z",
+      "event": "merge invocation completed (gh pr merge 253 exit 0)"
+    },
+    {
+      "t_utc": "2026-12-15T04:34:0x",
+      "event": "push occurrence 49464062375 created on main (natural)"
+    },
+    {
+      "t_utc": "2026-12-15T04:34:3x",
+      "event": "changes job completed (classifier docs-only, all groups false)"
+    },
+    {
+      "t_utc": "2026-12-15T04:34:4x",
+      "event": "first substantive job execution started (push-path gate made all applicable) — topology discrepancy objectively observable"
+    },
+    {
+      "t_utc": "2026-12-15T04:34:5x",
+      "event": "discrepancy recognized and progression stopped by investigator; no cancellation/mutation"
+    },
+    {
+      "t_utc": "2026-12-15T04:58:33Z",
+      "event": "package 'Smoke frozen backend (fail closed)' step started"
+    },
+    {
+      "t_utc": "2026-12-15T04:58:52Z",
+      "event": "smoke step failed: /health passed, /api/compatibility did not yield models.Count>0 within its single 15s window"
+    },
+    {
+      "t_utc": "2026-12-15T04:59:04Z",
+      "event": "governance-accept Aggregate acceptance (enforce) failed: ci-accept/v2 FAIL applicable-not-success:package=failure"
+    },
+    {
+      "t_utc": "2026-12-15T05:0x",
+      "event": "run completed conclusion=failure; observation + evidence acquisition; package sealed 18 entries"
+    }
+  ],
+  "interventions": "none — observation of an already-running natural occurrence is distinct from authorizing execution",
+  "note": "sub-minute fields approximated (x) where API timestamps not captured verbatim; precise step timestamps retained where available"
+}

@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1civ-a-r542-design",
+ "schema": "rehp1civ-a-r542-design/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "D1_atomic_acceptance": "request_cancel replaced read-then-write with two conditional UPDATEs: WHERE status='queued' -> cancelled transition + spend release in one txn; WHERE status='running' -> cancel_requested only. Zero rows -> re-derive 'terminal'/'not_found' \u2014 stale-read acceptance eliminated; first/repeat/post-terminal semantics preserved ('cancelling' idempotent on running).",
+ "D2_terminal_arbitration": "opt-in guarded UPDATE: VALUES(status='succeeded') WHERE id AND status='running' AND cancel_requested IS FALSE \u2014 executed inside the terminal transaction; pending asset rows + progress + post-command flush and publish atomically with it via finish_attempt's internal commit + the tail commit. rowcount 0 -> rollback + cancelled terminal path. Single-writer lock + busy_timeout=5000 serialize against request_cancel's UPDATE \u2014 incompatible observations cannot both win. NOT a refresh+write.",
+ "D3_authority": "persisted cancel_requested column is authoritative; the threading.Event is an observation signal only \u2014 a valid persisted cancellation is never lost to an unavailable event.",
+ "D4_event_lifetime": "_cancel_events registration retained through terminal commitment \u2014 moved from the inner loop finally to an enclosing try/finally that covers every terminal path including exceptional early returns; popped exactly once, no leak.",
+ "D5_output_publication": "asset rows are DB-only (no filesystem copy in _register_asset); they sit pending until the guarded UPDATE wins and publish atomically via finish_attempt's commit \u2014 cancel-wins rolls them back, the uncommitted render file is purged. PRE-EXISTING LIMITATION RECORDED: finish_attempt's internal commit means the engine's terminal write is a multi-commit sequence (attempt/outcome + pending rows, then tail) \u2014 the guarded UPDATE makes the status transition itself atomic with cancellation arbitration, which is the ratified boundary.",
+ "D6_cleanup_integrity": "cleanup hook exceptions propagate to 'failed' (never masked as cancelled); purge_work_dir remains best-effort with logged warnings \u2014 partial visibility carried as recorded limitation; committed outputs never purged (succeeded guard).",
+ "D7_optin": "adapter-class attribute cancel_preempts_at_commit (CapabilityProfile is a frozen dataclass \u2014 a profile field would require base.py, an unauthorized 3rd production file; this deviation from the proposed profile.* name is the design-verified mechanism). Default getattr(...,False) \u2014 only TimelineExportAdapter sets True; all other adapters take the legacy unconditional write.",
+ "D8_gate": "PASS \u2014 all required guarantees resolvable within the 2-production-file boundary",
+ "file_allowlist": {
+  "production": [
+   "backend/app/domain/jobs.py",
+   "backend/app/adapters/timeline_export.py"
+  ],
+  "test": [
+   "backend/tests/test_c5b_export_cancel.py"
+  ]
+ },
+ "identity_inventory": [
+  "test_er01_cancel_accepted_in_commit_window_wins",
+  "test_er02_committed_success_beats_late_cancel",
+  "test_er03_atomic_acceptance_transitions",
+  "test_er04_non_optin_precedence_unchanged"
+ ]
+}

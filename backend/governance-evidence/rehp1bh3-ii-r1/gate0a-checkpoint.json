@@ -1,0 +1,68 @@
+{
+ "artifact": "rehp1bh3-ii-r1-gate0a",
+ "schema": "rehp1bh3iir1-gate0a/v1",
+ "created_utc_observed": "2026-12-07T12:10:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "authorization": "DEC-REHP-761..785 (bounded read-only reconciliation + one conditional full-suite F-R1; Formal G held)",
+ "accepted_checkpoint": {
+  "remote_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "tree": "af69b051f21119b0b8aaaf47619e59b754197df1",
+  "parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"],
+  "pr": 232,
+  "merged_main_ci": "47753651771/1",
+  "verified_via": "git ls-remote + git cat-file (fresh)"
+ },
+ "stopped_candidate": {
+  "commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "parent": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "branch": "impl/u5d0b-rehp-1b-h3-ii",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h3ii",
+  "files": ["backend/governance/ci_association.py", "backend/governance/temporal.py", "backend/governance/lineage.py", "backend/tests/test_governance_ci_association.py", "backend/tests/test_governance_temporal.py"],
+  "diff": "+1766/-0; lineage.py purely additive",
+  "tracked_state": "clean except untracked backend/governance-evidence/ (expected)",
+  "pushed": false, "pr": "none", "ci_runs": "none"
+ },
+ "original_formal_f_failure": {
+  "nodeid": "tests/test_n1e_perf.py::test_detail_endpoint_1000_clips",
+  "assertion": "assert dt < 2.0 (measured 2.080s, +80ms/4.0%)",
+  "owner_classification": "DEC-762: unexpected wall-clock performance-threshold failure, suspected timing variability, causation unestablished"
+ },
+ "worktree_preservation": {
+  "h3i_stopped": "AtomicAIStudio @ impl/u5d0b-rehp-1b-h3-i HEAD b6c84b2; six preserved digests verified sha256[:8]: budget_ledger 5dc41f17, ecg_runner 1c8877df, ecg_spec 6e21a4ac, execution_custody 85f70b99, test_governance_ecg e855ea48, test_governance_execution_custody 2e51a862",
+  "h12h1": "AtomicAIStudio-h12h1 @ 06be95b6 clean",
+  "h3i_r3": "AtomicAIStudio-h3i-r3 @ 36b4c6e; tracked clean, untracked empty governance-evidence only",
+  "local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 stale, non-authoritative, untouched"
+ },
+ "fingerprints": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+  "files": 14, "recipe": "multiset=sorted-hash-column+LF; pathbound='<sha> *<path>' path-sorted+LF; recomputed live, both MATCH"
+ },
+ "manifests": {
+  "rehp1bh3-i-acceptance": "sha256[:8] 7f7bbd11 @2679B",
+  "rehp1bh3-ii-0": "sha256[:8] a7193bc2 @2549B",
+  "rehp1bh3-ii-0-r1": "sha256[:8] adb770a6 @1306B",
+  "rehp1bh3-ii": "gate0a+stage-p in main worktree; engineering/formal/stop evidence in h3ii worktree (to be consolidated into this r1 dir for custody)"
+ },
+ "invariants": {
+  "membership": "2190 nodes, ratified, digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a (pinned in evidence_schema.py)",
+  "policy": "disposition-policy/v2 ratified, digest d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b; 6 approved exceptions verified exact",
+  "ruleset": "26991619 'Atomic Dream Engine - Main Protection' enforcement=active",
+  "otel": "pyproject pin opentelemetry-api==1.45.3; venv installed 1.45.2 (installed 2026-11-08, predates all REHP work; identical for original F and F-R1; <1.46 compat intent holds)",
+  "backend_ceilings": "2 x timeout-minutes: 75 (ci.yml lines 91, 169)",
+  "migration_head": "0030_u4 (revision 0030_u4, down 0029_u3, no successor)",
+  "ci_skip_identities": "10 exact (extracted from merged-main 312+314 evidence jsonl)",
+  "local_skip_identities": "17 exact (extracted from original F canonical evidence)",
+  "contracts": "no contract/membership/policy/schema file touched (change-inventory: 5 files, all OTHER)"
+ },
+ "original_evidence_present": {
+  "h3ii_worktree": ["e1-output.txt", "e2-output.txt", "formal-a-collect.txt", "formal-a-nodeids.txt", "formal-a-nodeids-protected.txt", "formal-b-focused.txt", "formal-c-compat.txt", "formal-d-gov.txt", "formal-f-full.txt", "rehp1bh3-ii-local-evidence.jsonl", "e1-e2-correction.json", "formal-verification.json", "mandatory-stop-f.json"],
+  "main_worktree": ["rehp1bh3-ii/gate0a-checkpoint.json", "rehp1bh3-ii/stage-p-readiness.json"]
+ },
+ "findings_registered": ["F110 perf-threshold failure causation", "F111 E1 correction eligibility", "F112 CI domain limit authority", "F113 logical-vs-physical capacity", "F114 stage-P completeness", "F115 failed-evidence custody"],
+ "stage_r": "R1-R26 must ALL pass before the single conditional F-R1",
+ "conditional_fr1": {"allowance": 1, "argv": "pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1bh3-ii-local-evidence-r1.jsonl", "expected": "4879 collected / 4862 passed / 17 skipped / 0 failed / exit 0 / perf test passed"},
+ "prohibitions": "no source/test/candidate modification, no push/PR/CI/merge/promotion, no supplemental diagnostics, no F-R2, no env provisioning",
+ "gate0_result": "PASS - every listed identity verified fresh; fingerprint full digests recovered"
+}

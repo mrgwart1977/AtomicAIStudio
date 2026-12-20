@@ -1,0 +1,21 @@
+{
+  "artifact": "rehp1b-cevif-and-candidate",
+  "schema": "rehp1b-cevif/v1",
+  "created_utc_observed": "2026-12-05T16:55:00Z",
+  "deliverables": [19, 20, 21],
+  "cevif": {
+    "E1": {"command": "cd backend && .venv/Scripts/python -m pytest tests/test_governance_ecg.py tests/test_governance_publication.py -q", "exit_status": "2 failed, 45 passed", "failures": [{"test_wrong_type_rejected": "helper collision — argv positional+keyword", "test_output_truncation_partial_custody": "_reader didn't flag single-chunk overflow"}], "in_scope": true},
+    "correction": "two fixes inside authorized files only: tests/test_governance_ecg.py override via s['argv']; governance/ecg_runner.py set truncated=True when chunk exceeds remaining bound. No existing files, no deps, no weakened assertions/limits, no identity renames",
+    "E2": {"command": "same both-file invocation", "result": "47 passed", "exit_status": 0},
+    "allowance_consumed": "E1 + one correction + E2; no third invocation; non-replenished"
+  },
+  "candidate": {
+    "commit": "449a11b50a9f9a93e47595ff058b7aa376b5a5ac",
+    "tree": "24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2",
+    "parent": "c66274ad88661d9a0b448e79fbf9ac30d24ac997",
+    "branch": "impl/u5d0b-rehp-1b-ecg",
+    "paths": "exactly six new files (4 governance + 2 tests), 2138 insertions, 0 modifications",
+    "verified": "committed source == E2-verified source (committed after E2 with zero post-E2 edits); diff --check clean; no app imports/deps/consumers",
+    "no_amendment": true, "no_rebase": true
+  }
+}

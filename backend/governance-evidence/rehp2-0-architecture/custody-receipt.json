@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp2-0-architecture-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T17:43:49Z",
+ "manifest_sha256": "50efd759c9da07741a0728c5fd3d0c5055aedc1a0f53bc26d72f6bbb5bacfad7",
+ "entry_count": 4,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 83,
+  "manifest_entries": 402
+ },
+ "track_a_archive_scope": true,
+ "outcome": "OUTCOME A - REHP-2 architecture readiness; separate implementation authorization required"
+}

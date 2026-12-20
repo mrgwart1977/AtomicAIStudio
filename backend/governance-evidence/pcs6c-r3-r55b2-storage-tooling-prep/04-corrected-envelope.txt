@@ -1,0 +1,32 @@
+CORRECTED PROSPECTIVE EXECUTION ENVELOPE (incomplete-pending)
+
+CIPHERTEXT OVERHEAD (official age v1.4.0 binary format, single
+hybrid-PQ recipient; static format arithmetic, no invocation):
+  per object: header <=4,096 B (PQ recipient stanza, conservative)
+  + 16 B Poly1305 tag per 64 KiB payload chunk + <=64 B trailer.
+  Aggregate across 136 objects (~29,638 payload chunks):
+  tags ~474,208 B + headers ~557,056 B =>
+  AGGREGATE CIPHERTEXT BOUND <= 1,942,790,000 B
+  (corrected from the earlier ~1,941,758,000; +~1.0 MB).
+  Binary output (no armor overhead).
+
+CAPACITY: primary >=2.65 GB (payload 1.943 GB + encrypted internal
+  index <=0.1 GB + margin); backup same magnitude; temp peak
+  <=2.1 GB (one object at a time within generation tmp).
+
+INVOCATION ACCOUNTING (corrected from 139):
+  136 payload encryptions + 1 encrypted internal index = 137 age
+  invocations. The two prior "verification invocations" are moved
+  OUT of the creation envelope: (a) `age --version` -> tooling-
+  installation verification stage; (b) recipient-syntax check ->
+  same preflight stage, not an encrypt invocation. No retry
+  class. R55C decryption = separate stage envelope.
+
+LOGICAL FILE-OPERATION ACCOUNTING (exact derivation of 448):
+  dir creations <=14; temp object writes 136; publish renames 136;
+  backup byte-copies 136; index/manifest writes <=10 (x2 dest);
+  misc owned temp <=8. Sum ceiling = 448 logical file-creation
+  events. Does NOT bound OS-level write calls.
+
+DURATION: <=60 min provisional (HDD primary + USB3.0 backup;
+  no benchmark run under OD204).

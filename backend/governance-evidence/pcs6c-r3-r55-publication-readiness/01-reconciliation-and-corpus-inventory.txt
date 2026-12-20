@@ -1,0 +1,70 @@
+R55 STAGE B/D — R54 REPORTING RECONCILIATION + CORPUS INVENTORY
+(OD200 / DEC-PCS6CR3R55; zero governed executions; zero publication)
+
+=== REPORTING DISCREPANCIES (all registered under F-2-849 as new
+instances — same root cause: manually generated narrative totals) ===
+F-2-849 instance 3 — OQ CLASSIFICATION COUNT: R54 narrative said
+"13 SQSE + 9 SSE". Authoritative matrix enumerates 14 SQSE
+(OQ-01 + 02,03,05,06,07,09,11,12,14,18,19,20,21) + 8 SSE
+(04,08,10,13,15,16,17,22) = 22/22. Matrix correct; narrative wrong.
+Corrected totals: 14 SQSE / 8 SSE / 0 OUTSTANDING.
+F-2-849 instance 4 — F-2-836 OCCURRENCE ATTRIBUTION: R54 D1 record
+cited "4 qualifying occurrences (R41/R42/R51/R52)". Actual VS-12
+execution inventory: R41 VS-12-only PASS; R45 fresh VS-12 PASS
+(09-vs12-verdict.json, before VS-15 abort); R52 fresh VS-12 PASS.
+R42 aborted at VS-02 (VS-12 NOT-EXECUTED); R51 slice VS-16..36
+(VS-12 slice-excluded). CORRECTED: 3 qualifying occurrences
+(R41/R45/R52). F-2-836 CLOSED-RECONCILED remains supported —
+mechanism correction + 3 actual VS-12 PASSes + OQ design evidence;
+attribution record corrected here, original record preserved.
+F-2-849 instance 5 — CUMULATIVE-CUSTODY BOOKKEEPING VARIANCE:
+ledger 3,124 manifest entries vs mechanical recount 2,879
+file-entry fields (1,221 manifest.txt lines + 1,658 JSON file-entry
+objects across 74 manifest schemas). Per-package manifests all
+verify. Residual ~245 = accumulated stage-bookkeeping variance /
+schema variance; authoritative per-schema recount recommended as an
+owner-gated reconciliation — NOT silently substituted. Physical
+corpus: 279 dirs (240 manifested; 39 unmanifested — mostly
+ci-artifacts-* raw dumps referenced by other manifests), 3,670
+files, 2.00 GB, 2,934 unique contents, 716 duplicate-content files.
+
+=== REPOSITORY TOPOLOGY (Stage C) ===
+Clone: C:\Projects\atomic-ai-studio\AtomicAIStudio on branch
+impl/u5d0b-rehp-1b-h3-i, HEAD b6c84b28 (REHP-1B-H12 merge, PR#230).
+origin/main (remote-tracking) = 21c84a6c — clone is 8 commits behind
+accepted authority. `git ls-remote origin HEAD` = 21c84a6ce0ac... —
+authoritative remote CONFIRMED, no drift. Working tree: 4 modified
+tracked files (budget_ledger/ecg_runner/ecg_spec/test_governance_ecg
+— uncommitted ECG work), untracked: execution_custody.py + test,
+entire governance-evidence/ corpus, ci-artifacts-*/ dirs.
+CONCLUSION: this is a preserved historical qualification workspace —
+publication MUST use a separate clean workspace at 21c84a6c.
+
+=== SENSITIVE-CONTENT SCAN (Stage D) ===
+Bounded pattern scan over ~2,100 text files <=5MB: 7 candidate hits,
+ALL FALSE POSITIVES (literal "sk-" substring inside "risk-acceptance"
+etc.). Zero credential-shaped content found. Limitation: pattern
+scan only; no semantic analysis; binaries not deep-inspected.
+
+=== REDISTRIBUTION / SIZE (Stage D) ===
+137 files >1MB, dominated by 76.7MB identical NSIS installer
+artifacts (.exe + .zip, product's own build — owner-redistributable
+but unsuitable for Git: GitHub 100MB hard limit, ~25MB practical;
+plus 51 .whl, 10 .exe, 90 .zip, Procmon-era tooling in work dirs).
+Duplicate-content 716 files (installer byte-dupes across packages).
+
+=== PUBLICATION CLASSIFICATION (proposed, not executed) ===
+A) REQUIRED GIT: all 254 manifest files + all text evidence
+   (.txt/.json reports, ledgers, findings, ADRs, seals, cfg, .py
+   harness/driver sources, .diff, small .log/.jsonl) — the complete
+   verifiable evidence chain (manifest->file->sha256).
+B) ARCHIVE-RETAIN (not Git): 137 files >1MB (installer binaries,
+   artifact zips, whl, exe captures) — byte-identical dedup
+   (2934->2218 unique large) reduces archive payload to ~1.5GB;
+   requires approved archive destination — NONE APPROVED YET.
+C) REFERENCE-ONLY: unmanifested ci-artifacts-* raw dirs (39) —
+   referenced by parent manifests; git-publish as referenced files
+   where size permits else archive tier.
+No redacted derivatives required (no secrets found).
+Path portability: manifests use relative paths within packages —
+self-contained, portable, independently verifiable.

@@ -1,0 +1,40 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3br2-record",
+ "schema": "rehp1civ-a-rgh1c3br2/v1",
+ "created_utc_observed": "2026-12-10T00:20:00Z",
+ "decision_identity": "DEC-RGH1C3BR2-OD34 — exact-successor fast-forward republication + complete provider-side acceptance verification (bound to OD25->OD33 incl. F-CI12 noncompliance and failed run 48397299003/1)",
+ "gate0_prepub": "PASS — 33 pkgs/120 entries custody; ancestry 715d2cac->14f7867->ac4d759->8042be1->58a1633 (tree 4f0fba5b); worktree b6c84b28+4; baselines 4932/4905 + inventories 4933/4935; ruleset active (6 contexts @15368, bypass [], pinning, read perms, governance-accept non-required, no automerge); PR #239 OPEN head 8042be1 base main MERGEABLE; remote main 715d2cac; BR1-V1..V8 recorded (V6 4,918/17/0f raw sha256 b6fba138); diff-stat arithmetic fully reconciled; concurrent coverage executable; ratified verification established; ci.yml unchanged in BR1; protected bytes byte-identical; F-CI12 stop correctly executed this time (no unresolved mandatory item)",
+ "diffstat_final": "numstat consistent: main->R4C +1113/-74; R4C->BR1 +330/-4; naive sum +1443/-78 vs actual main->BR1 +1438/-73; delta -5ins/-5del fully explained — BR1 modified lines that R3 itself had added (2 in test_ci_governance ne() body, 3 in ps1 TEMP block): each edited added-line collapses in the direct base diff reducing both counts by one. No unexplained discrepancy.",
+ "publication": {
+  "command": "git push origin 58a1633ad2d0927eb2124e91f4c625ff13b3d12f:refs/heads/impl/rgh1c3-ci-governance-accept",
+  "result": "ordinary fast-forward 8042be1..58a1633, exit 0, no force push, remote branch now 58a1633ad2d0927eb2124e91f4c625ff13b3d12f",
+  "pr239": "OPEN unmerged, head 58a1633, base main, MERGEABLE, no automerge"
+ },
+ "provider_run": {
+  "run_id": "48427386624", "attempt": "1", "event": "pull_request",
+  "head_sha": "58a1633ad2d0927eb2124e91f4c625ff13b3d12f", "workflow_id": "411668112",
+  "conclusion": "success", "created": "2026-12-09T23:07:51Z", "completed": "2026-12-10T00:07:14Z",
+  "synthetic_merge": "3d85648096f08644d4fe1d2908cb37be864b647f — parents [715d2cace74ce08a7596de74a34cf8dd0556f2a9, 58a1633ad2d0927eb2124e91f4c625ff13b3d12f]; tested tree 4f0fba5b119f13effae03e198ee8d0508cf8ee74 (exact BR1 tree, verified in both backend headers)"
+ },
+ "check_conclusions": {
+  "changes": "SUCCESS — job 148744529586",
+  "backend (3.12)": "SUCCESS — job 148744704525",
+  "backend (3.14)": "SUCCESS — job 148744704432",
+  "frontend": "SUCCESS", "tauri-check": "SUCCESS", "package": "SUCCESS",
+  "governance-accept": "SUCCESS (non-required in settings; mandatory under this acceptance)"
+ },
+ "rp05_ubuntu_pwsh": "VERIFIED — ubuntu-26.04 runner image; pwsh -File scripts/test-ci-paths.ps1 executed the actual candidate bytes: all 22 classifier cases PASS, matrix-guard PASS, required-name guards PASS, aggregate-name guard PASS, NEW temp-portable guard PASS (scratch root resolves with TEMP/TMPDIR unset); Join-Path/GetTempPath scratch dir created+cleaned; zero null-path errors; job conclusion success. Local Linux limitation RESOLVED through actual qualifying provider execution.",
+ "gov_suite_provider": "79/79 tests OK on the ubuntu changes job — all 15 BR1-T01..T15 identities executed 'ok' in-job (log lines enumerated)",
+ "classification": "ci-classify/v1 status ok; 7-file authoritative inventory identical to cumulative candidate diff; groups all-true; zero unknown_paths; zero fallback_reasons; bound to run 48427386624 attempt 1",
+ "backend_legs": {
+  "3.12": "4,935 collected = 4,925 call-passed + 9 setup-skips + 1 call-skip; missing 0, extra 0, session exit 0; header binds merge 3d856480/tree 4f0fba5b/run 48427386624-1/env ci-windows-py3.12/pytest 9.2.0",
+  "3.14": "IDENTICAL independent result — 4,925/10/0, exit 0, env ci-windows-py3.14; NOT aggregated",
+  "skip_identities": "identical 10-node env-conditional set both legs — 9 setup (2 posix-symlink c15, 1 group_writable, 1 real-github, 5 real-SD) + 1 call (deepseek-switch); zero new approvals; zero unauthorized protected skips",
+  "mandatory_inbatch": "all 17 required node identities executed+passed on BOTH legs: br1c01, br1c02, r4c01, render_v2_cancel_cleans_up, h7_workflow_enforcement_statics, bundled_binary_lgpl, fr01, fr02, observed-cancel, masked-cleanup, er01-er04, masked-failure/success/timeout"
+ },
+ "rp07_aggregate": "accept-result.json ci-accept/v2: run_id 48427386624, run_attempt 1, changes{required:true,result:'success'} bound to actual provider conclusion, independent reclassification agrees, 5 legs applicable+ok, disposition PASS, failures []",
+ "artifacts": "5 inventoried: classification-48427386624-1 (id 16345616227), governance-evidence-backend-312/314-48427386624-1 (ids 16349677250/16350351423, 181,690 B each), governance-accept-48427386624-1 (id 16348024923), atomic-dream-engine-nsis (id 16346017500, 76,727,061 B, sha256:3ace16f99a25ce7ab3426e892235574e9b10374866784ed366d1bf22356e226a, expires 2026-12-23). Retrieved bytes reconciled; historical artifacts untouched.",
+ "post_reconciliation": "remote main 715d2cac unchanged; branch 58a1633; PR open unmerged; worktree b6c84b28+4 digests intact; rgh1c3 tree clean; settings unchanged; baselines unpromoted; failed run 48397299003/1 + F-CI12 noncompliance preserved permanently",
+ "remaining_scenarios": "provider negative-path scenarios (changes-failure/cancelled/skipped/missing/malformed aggregate rejection) verified by LOCAL deterministic BR1 tests + positive provider run only — no failure-inducing provider execution performed or claimed",
+ "outcome": "PASS — exact corrective successor republished by authorized fast-forward to PR #239; complete qualifying provider-side acceptance succeeded; historical publication noncompliance and failed provider occurrence permanently preserved; successor eligible for separate RGH-1C3-C controlled integration authorization. NOT merged; baseline not promoted; governance-accept not required; RGH-1C3 not closed."
+}

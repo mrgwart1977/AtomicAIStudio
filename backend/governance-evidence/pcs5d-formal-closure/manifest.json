@@ -1,0 +1,49 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "entries": [
+  {
+   "bytes": 587,
+   "path": "dual-digest-verification.json",
+   "sha256": "3b4138d48142795ceb26f55a7e32c0fdf0638b40116806f2dbbd36f184e8c0bf"
+  },
+  {
+   "bytes": 3886,
+   "path": "gate-ledger.json",
+   "sha256": "bd641ec37b6fa8c9d24334c4f3efbf6d675fb346bb3e48d5801b2f8d046850ec"
+  },
+  {
+   "bytes": 1246,
+   "path": "governance-preservation.json",
+   "sha256": "06c975982688bc55db4c536413a11311301822e54bd9d55140f8933fea73710b"
+  },
+  {
+   "bytes": 1283,
+   "path": "mandatory-identity-reconciliation.json",
+   "sha256": "03f69616bdc98d7c0abb586c1644bfe5afe299d3be2c3e8d0f1c7f716f4e19e8"
+  },
+  {
+   "bytes": 1106,
+   "path": "packaging-reconciliation.json",
+   "sha256": "c36e1c8a1b2411c0cd82122161e5c53cfbe2cdd137541cda91b02239df93884c"
+  },
+  {
+   "bytes": 828,
+   "path": "pcs5-chronology.json",
+   "sha256": "ddb997cf9dc8c30297f6fb0b89b8b84eb6c211506d23f5fcde797f58d6280320"
+  },
+  {
+   "bytes": 2869,
+   "path": "pcs5-closure-record.json",
+   "sha256": "57b3bc89f8257b6124143de9b6fba201b04b938f829ad1a97a8df55ffb236e1f"
+  },
+  {
+   "bytes": 1025,
+   "path": "timeout-and-finding-record.json",
+   "sha256": "8c90b60fe414fc0db3dee016d1507739ed94e6ff408f927dddce97c86ca7daff"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - PCS-5 formally closed; baseline 5138 unchanged",
+ "package": "pcs5d-formal-closure",
+ "seal": "2026-12-13T23:30:00Z"
+}

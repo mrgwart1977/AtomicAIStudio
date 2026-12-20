@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh-closeout-receipt",
+ "created_utc_observed": "2026-12-08T00:48:00Z",
+ "dec": "DEC-REHP-1066..1105",
+ "disposition": "DOCUMENTATION CLOSEOUT CANDIDATE DELIVERED - immutable commit 754ea47e4ce542534d247a448da3d66fc3a7904e (parent 9ca14949, 4-file docs-only) pushed non-force; draft PR #235 OPEN CLEAN; initial PR CI 47953257702 success (changes executed + 5 classifier-authorized skips); NO merge/ready/closure-activation/promotion; awaits separate owner acceptance + exact-head merge + merged-main verification",
+ "entry_count": 8,
+ "manifest_bytes": 1877,
+ "manifest_sha256": "4fc4e7daa9e9fa9bda687ce6e28bb02f639e60585f416c2c423378d34234e255",
+ "schema": "custody-receipt/v1"
+}

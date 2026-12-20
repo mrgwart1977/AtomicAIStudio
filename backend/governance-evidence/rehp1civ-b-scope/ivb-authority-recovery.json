@@ -1,0 +1,75 @@
+{
+ "schema": "ivb-authority-recovery/v1",
+ "artifact": "ivb-authority-recovery",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "milestone": {
+  "title": "REHP-1C-IV-B — AEC integrated evaluator stage (acceptance-evidence evaluation orchestration)",
+  "identifier": "REHP-1C-IV-B (stage B of REHP-1C-IV; 'IV' = the acceptance-evidence observation+evaluation capability)",
+  "purpose": "deliver the L3 evaluator module backend/governance/aec_eval.py + the 33 N_B evaluator/integration test nodes, completing the ratified 3-file IV boundary started by IV-A (observer)"
+ },
+ "originating_authority_chain": [
+  {
+   "authority": "DEC-REHP-1196..1240",
+   "record": "rehp1civ0-r1/authorization-accounting.json",
+   "effect": "authorized IV-0 read-only scope assessment (rehp1civ0 + revision r1 stage records)"
+  },
+  {
+   "authority": "owner OD-1 (DEC-1198)",
+   "record": "rehp1civ0-r1/findings-and-ratification.json",
+   "effect": "SELECTED Alternative D (staged C) — two authorization cycles"
+  },
+  {
+   "authority": "owner OD-2 (DEC-1199)",
+   "record": "same",
+   "effect": "APPROVED IN PRINCIPLE exact 3-file boundary: evidence_observe.py (L1), aec_eval.py (L3), test_governance_aec_eval.py"
+  },
+  {
+   "authority": "owner OD-3",
+   "record": "same",
+   "effect": "ratified all seven schemas verbatim: observe-plan/v1, observe-record/v1, aec_eval-input/v1, aec_eval-result/v1, acceptance-requirements/v1, environment-identity/v1, authority-declaration/v1"
+  },
+  {
+   "authority": "owner OD-4",
+   "record": "same",
+   "effect": "ratified stage-b-resources B15 bounds table"
+  },
+  {
+   "authority": "owner OD-5",
+   "record": "same",
+   "effect": "ratified sensitive-evidence-policy/v1 D12 rules R-S1..R-S9"
+  },
+  {
+   "authority": "owner OD-6",
+   "record": "same",
+   "effect": "ratified N=45 node inventory, digest b1a6de07b4db003e02c50a9cadd94dc78fa404834d46605c8d01b03cd31dd993"
+  },
+  {
+   "authority": "owner OD-7",
+   "record": "same",
+   "effect": "AEC-R13/R14/R15 remain registered-not-implemented (PRESERVED)"
+  },
+  {
+   "authority": "owner OD-8",
+   "record": "same",
+   "effect": "authorized staged implementation: IV-A observer then IV-B aec_eval.py + remaining tests; separate immutable candidate + full verification per stage"
+  },
+  {
+   "authority": "DEC-REHP-1241-1295 (DEC-1291)",
+   "record": "rehp1civ-a/ratification-activation.json + stage-p-record.json",
+   "effect": "activated observer scope ONLY: observe-plan/record schemas, R-S observer rules, B15 observer subset, N_A=12 nodes; HELD INACTIVE: aec_eval-input/result, acceptance-requirements projection, environment-identity, authority-declaration, N_B=33"
+  },
+  {
+   "authority": "IV-A closure",
+   "record": "ROADMAP + session record",
+   "effect": "PR #237 merge d9a137cd, merged-main CI 48204783673 all six jobs green; baseline promoted 4,905→4,932 under DEC-R554-OD13 after R3..R5.5x recovery chain; formally closed 2026-12-09"
+  },
+  {
+   "authority": "DEC-RGH1DEV-OD56",
+   "record": "rehp1civ-a-rgh1dev-od56/",
+   "effect": "removed the governance-sequencing block (Track A + RGH-1D) on development eligibility — scope recovery authorized separately"
+  }
+ ],
+ "conflicts": "none — IV-A activation held evaluator schemas INACTIVE pending this stage; no contradiction between original 3-file boundary and staged delivery",
+ "hierarchy_note": "ratified contracts/bounds/nodes are authoritative; stage-* assessment artifacts are ratified design inputs; ROADMAP wording descriptive only"
+}

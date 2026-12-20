@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T02:52:13Z",
+ "root": "backend/governance-evidence/rehp1civ-b-implementation-r1",
+ "note": "OD59 Outcome A \u2014 environmental correction + supplementary F PASS; original OD58 F failure permanently preserved",
+ "entries": [
+  {
+   "path": "acceptance-decision.json",
+   "sha256": "7028e34674e8a43c12264c371c1a6c625bfece5c97955d1f560d507389226095",
+   "bytes": 3023
+  },
+  {
+   "path": "ae-qualification-reconciliation.json",
+   "sha256": "22327c42341f3d6ed16d57ccc9dcc25dd505fd7e2894f0229a6216fd39454288",
+   "bytes": 2029
+  },
+  {
+   "path": "fixture-provenance.json",
+   "sha256": "b100137d8d2632801729b2bfa8a270c9a071fa4017c53a50c1afe9272d82f506",
+   "bytes": 2204
+  },
+  {
+   "path": "gate0a-record.json",
+   "sha256": "a2ae3e9bdb7184c6e077363d261002a6042b45db8353e05390da9f8697c9b5b9",
+   "bytes": 1789
+  },
+  {
+   "path": "root-cause-and-reconciliation.json",
+   "sha256": "77005edf7f41e9bddaf34d07408cb3e9a39ba2bf7da5c8bb0b7f9194f0b3deb2",
+   "bytes": 3180
+  },
+  {
+   "path": "supplementary-outcome.json",
+   "sha256": "f8600bf23e9ba79a527db829f7dc666a42c818809f1e7f8b51756859bfc1991a",
+   "bytes": 1739
+  },
+  {
+   "path": "supplementary-verification-plan.json",
+   "sha256": "b5f380a3f621cbe3c9f72f5ddfdd77206d152df91e9ac589b54ccb537abe7078",
+   "bytes": 2409
+  },
+  {
+   "path": "raw/F_supplementary.txt",
+   "sha256": "7f0ecdc2580b92005ecf6534a84b28d9b243abded824df59afe7a010e8c6dda5",
+   "bytes": 11688
+  }
+ ]
+}

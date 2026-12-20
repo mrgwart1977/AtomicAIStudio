@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp1civ-a-r543-gate0",
+ "schema": "rehp1civ-a-r543-g0/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "result": "PASS",
+ "main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "r54_candidate": {
+  "commit": "075b2e943b078441140cea835d3f11c6eb159e32",
+  "tree": "d355b2eac15102b57de184d782bee427452a7e10",
+  "branch": "fix/rehp1civa-r54-export-cancellation"
+ },
+ "r542_candidate": {
+  "commit": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "tree": "ac737f79838f97c967cd24ee6e6c3758af101cfc",
+  "parent": "075b2e94",
+  "ancestry": "-> 15367c35",
+  "branch": "fix/rehp1civa-r542-terminal-commit"
+ },
+ "remote_fix_branches": "11 remote fix/* heads, 0 correction-related (verified individually)",
+ "worktrees": "both clean except untracked gitignored evidence dir",
+ "diffs_reverified": {
+  "jobs.py": "+317/-109",
+  "timeline_export.py": "+6",
+  "test_c5b_export_cancel.py": "+163"
+ },
+ "read_only": "no source/test/env/fixture modification; no execution"
+}

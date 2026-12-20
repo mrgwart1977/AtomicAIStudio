@@ -1,0 +1,24 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "dimensions": {
+  "checkout_commit": "explicit --expect-commit on both records",
+  "checkout_tree": "record binding.tree (hex40) carried + strict-validated; tree equality transitive via commit",
+  "completeness": "record completeness recomputed; entries canonical-order enforced",
+  "exact_lock_digest": "producer drift verification enforces lock on same record",
+  "interpreter_platform": "producer's own --expect-env-key step + interpreter/platform observed fields",
+  "inventory_digest": "resolved_inventory.sha256 recomputed by E.validate_record at load; surfaced in comparison output",
+  "producer_job": "explicit --producer-job on reference record",
+  "producer_outcome": "needs.backend-312.result == 'success' gate before materialization/comparison",
+  "record_digest": "record_sha256 recomputed (binds binding+inventory+classes together)",
+  "repository": "transitive via commit hash (unique content address)",
+  "run_attempt": "explicit --expect-attempt",
+  "run_id": "explicit --expect-run"
+ },
+ "kind": "binding-assessment/v1",
+ "transport": {
+  "channel": "job outputs env_identity_b64",
+  "malformed": "FromBase64String throws; strict parser + validate_record refuse",
+  "missing_output": "empty-output check exit 1",
+  "size": "~6.5KB base64 (well under output limits)"
+ }
+}

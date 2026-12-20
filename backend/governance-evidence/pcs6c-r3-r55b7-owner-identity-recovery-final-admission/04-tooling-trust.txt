@@ -1,0 +1,35 @@
+=== OFFICIAL TOOLING TRUST PRESERVATION ===
+
+OPTION B scope preserved: PROSPECTIVELY TRUST-ACCEPTED — EXACT
+ARTIFACT AND INSTALLED TOOLING ONLY.
+Release: FiloSottile/age v1.4.0, published 2026-12-01T14:22:08Z,
+tag commit 27282b6f4feedd127d810e21e119d1ca61fcbadb; asset
+age-v1.4.0-windows-amd64.zip 20,272,849 B sha256
+127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f;
+BSD-3-Clause. GitHub attestation binding (SLSA v1, Rekor tlog
+2026-12-01, run 46666587690/1) preserved within accepted scope.
+
+STATIC INTEGRITY VERIFICATION (read-only sha256, no invocation):
+age.exe     7,209,984 B 9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7 MATCH
+age-keygen  4,366,336 B 79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43 MATCH
+Paths: D:\AtomicAIStudio-Tools\age\v1.4.0\ — approved exact paths.
+
+SIGSUM: PRESENT — UNVERIFIED (zip.proof 1,921 B, b126e9c4…;
+age-sigsum-key.pub + sigsum-generic-2025-1.policy preserved).
+GitHub attestation does NOT validate the Sigsum proof; separate
+channel. Zero verifier ops.
+Historical version checks preserved (v1.4.0 exit 0 ×2) — NOT repeated.
+gh.exe provenance preserved (d303d8ac…, v2.103.3); zero gh invocations.
+
+OBSERVED v1.4.0 BEHAVIOR (sealed b1e-r2-01 corpus):
+keygen-1.log/keygen-2.log: `age-keygen -o <path>` warns "writing
+secret key to a world-readable file" (stderr) + prints
+`Public key: age1pq1…` — PQ (mlkem768x25519 hybrid) is the v1.4.0
+DEFAULT family; no family flag required. derived-1.txt shows
+`age-keygen -y` recipient-derivation capability exists (NOT used —
+derivation ceiling is 0; recipient is taken from keygen stderr).
+Fault records: malformed recipient -> `age: error: malformed
+recipient…`; wrong identity -> `age: error: no identity matched any
+of the recipients`; corrupt payload -> decryption-authentication
+failure. Output `-o` semantics and restore/recovery procedures
+observed working on this exact installed build.

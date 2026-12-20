@@ -1,0 +1,17 @@
+R47 STAGE-A — CUSTODY + R44 GOVERNANCE DETERMINATION
+authority 21c84a6c / 7eeaff37 verified; custody R45 e3260408 13/13 +
+R46 133c8692 9/9 re-verified (186/3012).
+OD183 controlling resource clauses (recovered): sealed R44 plan stated
+"envelope <=7: probe 1 + launcher + harness + sups <=2 + wls <=2" —
+the admitted launch-path enumeration; OD183 prohibited "replacement
+invocation"/"retry" of a consumed attempt and post-seal expansion.
+ACTUAL: two launcher processes ran (failed cfg-parse, zero children,
+then the admitted occurrence). Cumulative reading -> 8 creations vs
+sealed 7 -> +1 exceedance of the self-sealed envelope.
+DETERMINATION: registered as F-2-845 (resource-boundary exceedance —
++1 pre-admission launcher; zero occurrence consumed; disclosed +
+accounted). Resolved within the OD186 mechanism: §23 now mandates
+cumulative accounting from the first governed creation ("a failed
+parse... does not reset the creation budget"), which R47 applies.
+Does not independently block admission. Technical R44 evidence
+unaffected (occurrence-scoped 7/7 remains accurate).

@@ -1,0 +1,12 @@
+{
+ "stage": "pcs6c-r3-r11",
+ "doc": "15-artifact-status",
+ "schema": "artifact-status/v2",
+ "recorded": "2026-12-16T04:56:15.619547+00:00",
+ "artifact": "supervisor2.py 25cb7a97667d99ae (full digest in 08-final-source-seal.json)",
+ "status": "NOT QUALIFIED",
+ "demonstrated": "All supervisor-facing behaviors correct in all 19 executed cases: 1800s observation, sync-RDCW observer (max 1 read in flight, CancelIoEx drain), violation detection T1-T0 1.2-2.5ms, owned-tree kill T3-T2 0.5-7.7ms, containment, refuse-paths, KILL_ON_CLOSE propagation, runtime/workload identity binding",
+ "blocking": "harness2.py defects F-2-797 (inject timing), F-2-798 (ABORT bypass), F-2-799 (unguarded post-check crash) \u2014 qualification did not complete; 16 cases unexecuted",
+ "eligible": "nothing \u2014 no governed use; third consecutive unqualified supervisor occurrence",
+ "u3_pwsh7_obligation": "preserved unexecuted"
+}

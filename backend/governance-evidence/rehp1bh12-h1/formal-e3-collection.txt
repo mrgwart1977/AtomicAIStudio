@@ -1,0 +1,6 @@
+{
+  "mode": "collection",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

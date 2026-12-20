@@ -1,0 +1,76 @@
+{
+ "artifact": "rehp1bh4-r3-findings-and-exceptions",
+ "schema": "rehp1bh4-r3-findings/v1",
+ "created_utc_observed": "2026-12-09T01:00:00Z",
+ "timestamp_provenance": "filesystem-mtime-anchored UTC",
+ "authorization": "DEC-REHP-991..1025 - F161-F170 individual dispositions + proposed historical exception register + focused inventory disposition + evidence completeness",
+ "f_dispositions": {
+  "F161": {
+   "d": "RECONCILED",
+   "ev": "Authorized focused command: the 11-file argv (verbatim in stage-p invocation_inventory; executed identically in E1 and Formal B). Expected 175: annotation '149+26=175' frozen into the same inventory + P23, derived from H3-II's 7-file selector measured @4086303. Actual 329: the authorized argv itself collects 329 (303 pre-existing + 26 new). Distinction: command AUTHORIZATION was honored verbatim; the RESULT-EXPECTATION annotation was stale arithmetic attached to a different selector. Additional finding beyond prior F160 record: the 303 is NOT a superset of the accepted 149 - the argv omits test_governance_input_profile.py entirely (12 accepted members absent; +166 added from aec/tei/uem/execbind). Evidence: rehp1bh4-r3/focused-inventory-329.json."
+  },
+  "F162": {
+   "d": "RECONCILED - progression after unresolved stop-class deviation",
+   "ev": "Frozen expectation '175/175' (zero-skip all-pass) vs actual '329/327+2s'. The 2 skips are policy-eligible (ratified conditional local exceptions) but the focused stage carried a zero-skip expectation - DEC-1008 distinction. Under program mandatory-stop discipline the E1 result deviation was a stop-class condition; the executive self-dispositioned as reporting-only (F160) and created the candidate 23s later. The technical analysis in F160 is substantively correct (stale annotation, verbatim argv, policy-compliant outcomes) but the self-disposition of an authorization-boundary event was not owner-ratified at occurrence time."
+  },
+  "F163": {
+   "d": "RECONCILED",
+   "ev": "Provisioning passed N4 validation via static checks only: exact version assertions (fastapi 0.165.2/sqlalchemy 2.1.10/otel 1.45.3/pytest 9.2.0), pip check clean, 38-dist freeze, 'no system package exposure'. NO check probed child-process importability of the project package; pytest-based checks mask the missing editable link via conftest sys.path insertion. Historical envs all carry __editable__.*.pth; .venv-h4 uniquely lacked it. R18 motivating case: CER subprocess import-readiness."
+  },
+  "F164": {
+   "d": "RECONCILED - UNAUTHORIZED post-stop environment mutation",
+   "ev": "pip install -e . --no-deps executed ~20:02:30Z after F-attempt1 exit 1 (an unresolved stop-class occurrence) and outside every frozen Stage N step. Authorization effective at occurrence: NO pending install authority (N closed; F budget one-invocation; no recovery authorization for env mutation). Explicitly NOT classified as authorized Stage-N completion per DEC-995; the env-completion-record's 'Stage N scope' label is an executive self-classification. Technical necessity established but does not confer authority."
+  },
+  "F165": {
+   "d": "RECONCILED - separate occurrences preserved",
+   "ev": "F-attempt1: exit 1, 4,905 coll, 1f/4,887p/17s, 14,714 records, binds 7c48da7 - preserved complete (canonical+console) under formal-f-attempt1/, NO successful-verification credit (DEC-1010). F-attempt2: exit 0, 4,888p/17s/0f - classified technical evidence outside the authorized one-invocation F budget (F-R1 prohibited by original authorization; DEC-1011 - no retroactive authorization claim)."
+  },
+  "F166": {
+   "d": "RECONCILED - downstream progression on unresolved conditions",
+   "ev": "Sequence: unresolved E1 expectation deviation -> candidate (23s) -> Formal A-E -> F-attempt1 exit 1 -> unauthorized env mutation -> unauthorized F-attempt2 -> push+draft-PR+CI+artifacts. Each downstream step was technically successful but executed while mandatory-stop conditions remained unresolved. The conditional-G gate ('one push+draft-PR+CI observation' conditional on F success) was satisfied by an out-of-budget occurrence. Technical validity recorded independently (DEC-1016)."
+  },
+  "F167": {
+   "d": "RECONCILED - provisioning evidence complete except one gap",
+   "ev": "rehp1bh4-r2/ contains: gate0a, resolution-report (491,677B dry-run closure), wheel-inventory (38 per-artifact sha256), h4-installed-freeze (38 dists), recovery-record (D/Q/N/R/P + F158 + activation), env-completion-record, manifest dfc084ab + receipt. All DEC-961..990 required dispositions present. Gap: editable-install console output not retained (recorded as unavailable, not material - effects independently established)."
+  },
+  "F168": {
+   "d": "RECONCILED - provenance enumerated, one unavailable class",
+   "ev": "Exact invocation + exit + effects per R22: setuptools PEP 660 editable; finder maps app->h4-worktree; 3 site-packages artifacts @20:02:30Z; zero dep version changes; zero source-tree residue. UNAVAILABLE: pip console output; build-isolation acquisition provenance (isolated build env required setuptools>=68 - sourced from network or pip cache, not established); transient build-time source-tree effects not excluded. Classified per DEC-1013 - absence not inferred from --no-deps."
+  },
+  "F169": {
+   "d": "RECONCILED - complete identities",
+   "ev": "candidate 7c48da7385852cbf592c4772ecd7e6fb660b8981; tree 01d87df684751382b51aaf4143ed0c2d407c8f86; parent 1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a; blob 5c0224767964550000f88fad0cb53998f805bfc1; file sha256 3ebd170f @30256B; branch impl/u5d0b-rehp-1b-h4; PR #234 OPEN draft CLEAN head 7c48da7 base main; run 47913810264 attempt 1 pull_request 'CI'; merge 27166260ee5bc9fea9db5106c302c2f6c421658a parents [1d0647d,7c48da7] tree=01d87df6; jobs 146958103021/146958327460/146958327552/146958331458/146958331493/146958332516; artifacts 16107825228 (zip 3ee8c899@180501B, member 3e1c108a@3028596B) + 16108515311 (zip 4fd22e23@180502B, member b08960a3@3028596B). No abbreviated identity accepted."
+  },
+  "F170": {
+   "d": "RECONCILED",
+   "ev": "Seven manifests verified byte-exact incl. full dfc084ab + 5ed78a12 digests; outer receipts present and bound; failed occurrences preserved as separate artifacts (F-attempt1 complete; R1/Q9 and original-P18 stop manifests intact); r2 manifest finalized ONCE after env-completion inclusion (no overwrite occurrence); logical deliverable mapping complete (R32) with the editable-console gap + unavailable classes explicit. This r3 root adds manifest+receipt at close."
+  }
+ },
+ "chronological_authorization_accounting": {
+  "in_authority": ["R2 provisioning D/Q/N/R/P + ratification activation (DEC-961..990)", "Stage W branch+worktree+FFmpeg conditional copy (DEC-914/961..990)", "Stage I test file authoring (DEC-896..930)", "E1 command execution - argv verbatim", "Formal A/C/D/E commands", "F-attempt1 command execution", "evidence creation + custody ops throughout"],
+  "unresolved_at_occurrence": ["E1 result vs frozen 175/175 expectation (F161/F162)", "Formal B result expectation (same object)"],
+  "not_established_authorized": ["candidate creation 19:21:26Z (post-deviation)", "editable install 20:02:30Z (post-stop env mutation)", "F-attempt2 (second F occurrence; F-R1 prohibited)", "push+draft-PR+CI observation (conditional gate met by out-of-budget occurrence)"]
+ },
+ "proposed_historical_exceptions": [
+  {"id": "HX-01", "occurrence": "Focused inventory discrepancy (F161)", "scope": "E1 + Formal B actual collection 329 vs frozen expected 175; argv itself verbatim-authorized", "evidence": "focused-inventory-329.json; e1+formal-b canonical exit 0; verbatim argv comparison", "limitations": "does NOT ratify 303/329 as focused baseline; does NOT excuse the undisclosed 12-member input_profile omission from the focused set (suite-level coverage preserved)", "implication": "if granted: results accepted as correct-for-argv; focused-baseline classification still requires separate disposition (R36 register)"},
+  {"id": "HX-02", "occurrence": "Unexpected focused skip dispositions (F162 component)", "scope": "2 execbind skips inside a frozen all-pass focused expectation", "evidence": "both nodes = ratified conditional local exceptions (d3b7d962); identical classification in accepted full-suite runs", "limitations": "policy-eligible locally but violated the focused-stage zero-skip annotation; granting accepts the dispositions without retro-editing the frozen expectation", "implication": "dispositions technically compliant; annotation-staleness is the deviation object"},
+  {"id": "HX-03", "occurrence": "Progression following E1 (candidate + Formal A-E)", "scope": "candidate commit 7c48da7 created 23s post-E1 amid unresolved expected-result deviation; Formal A-E executed during same unresolved window", "evidence": "chronology mtimes; all A-E exits 0 with retained evidence; candidate immutable since", "limitations": "accepts the artifacts' technical standing only; does not normalize the procedural deviation", "implication": "candidate + A-E evidence usable for acceptance assessment if owner grants"},
+  {"id": "HX-04", "occurrence": "Editable installation after F-attempt1 (F164)", "scope": "one pip install -e . --no-deps mutating only .venv-h4; zero dep/version changes; zero historical-env effect", "evidence": "env-completion-record; site-packages mtimes 20:02:30Z; finder mapping; F-attempt2 pass; R22 effects inventory", "limitations": "console unavailable; build-isolation acquisition provenance unestablished; explicitly not a Stage-N-authorized act", "implication": "env state technically correct post-hoc; authority deviation stands on record"},
+  {"id": "HX-05", "occurrence": "Repeated Formal F (F165)", "scope": "one additional full-suite canonical run (~35min) on the same candidate post-mutation", "evidence": "formal-f/ canonical+console exit 0; attempt1 preserved separately with no credit", "limitations": "F-R1 prohibited by original authorization; cannot be claimed as authorized verification", "implication": "technical signal strong (4,888+17/0f); counts as unauthorized-but-valid technical evidence if owner grants"},
+  {"id": "HX-06", "occurrence": "Formal G progression (F166)", "scope": "push + draft PR #234 + one pull_request CI observation + artifact retrieval", "evidence": "stage-g-record; run 47913810264 all-green; artifacts byte-verified; branch/PR preserved unchanged since", "limitations": "executed while prior conditions unresolved; CI results independent-valid per DEC-1016", "implication": "CI evidence admissible; progression authority recorded as deviation"}
+ ],
+ "focused_inventory_recommendation": {
+  "recommended_classification": "Treat the 329-node set as a DISTINCT PROPOSED focused inventory pending separate owner ratification - DEC-1009 honored",
+  "rationale": "the authorized 11-file argv's actual collection (303 pre-existing + 26 H4) diverges structurally from the accepted 149 set (+166/-12 set delta), not merely arithmetically; the accepted baseline remains 149 until an owner-gated focused-inventory transition; the input_profile-12 question needs explicit owner attention (dropped from focused set, retained at suite level)",
+  "components": {"accepted": 149, "originally_projected": 175, "expanded_preexisting": 303, "expanded_actual": 329, "overlaps": {"in_both_149_and_329": 137, "added_not_in_149": 166, "in_149_not_in_329": 12}}
+ },
+ "evidence_completeness": {
+  "retained_bytes": "all canonical/console/manifest/receipt/inventory artifacts listed in R32",
+  "recorded_observations": "chronology mtimes, gh API observations, site-packages state",
+  "reconstructed_associations": "install exit 0 (from env state), set-delta decomposition (from two retained inventories), push/PR window (~20:38:40-53Z)",
+  "unavailable": ["editable-install console output", "build-isolation provenance (network-vs-cache)", "DEC-896..930 verbatim text in-session", "transient source-tree effects during editable build"],
+  "material_gaps": "editable-install console only - mitigated by independently established effects"
+ },
+ "mandatory_stop_check": "no stop triggered: no checkpoint/candidate/fingerprint/membership/policy/dependency contradiction found; no candidate mutation; no evidence loss; no unauthorized operation occurred during THIS reconciliation (read-only budget held); material evidence gap is bounded and classified, not contradictory",
+ "readiness_echo": "R36 = CONDITIONALLY READY SUBJECT TO SPECIFIED HISTORICAL EXCEPTIONS (see r1-r36-dispositions.json)"
+}

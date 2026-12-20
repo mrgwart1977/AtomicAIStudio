@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "branches": "historical pcs/rehp1civ-d remote branches untouched; no cleanup",
+ "holds": "all standing holds + REHP-2-H recommendation preserved",
+ "kind": "preservation/v1",
+ "noncompliances": "OD85, OD87x2, V7-a/b/c + F-2-195, OD94, OD98 Outcome C, F-2-235, PCS-4 command-vector dispositions - all preserved",
+ "worktrees": "original dirty b6c84b28 (+4/+294/-68), stale main 3fecfeda, all historical + pcs5a worktrees preserved"
+}

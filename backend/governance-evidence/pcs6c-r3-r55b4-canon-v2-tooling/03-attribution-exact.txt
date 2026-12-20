@@ -1,0 +1,60 @@
+EXACT SEMANTIC ATTRIBUTION (OD206 §22–26; mechanical enumeration)
+
+=== AFFECTED-MANIFEST POPULATION: 8 files (narrative "eight" was
+CORRECT; the nine-designation reading double-counted formal-e1 —
+only two formal-e1 manifests exist) ===
+JSON-content .txt manifests (6): rehp1bh12-h1/formal-e1-manifest.txt;
+rehp1bh12-recovery3/formal-e1-manifest.txt; rehp1civ-a-r551/
+v4-manifest.txt; rehp1civ-a-r551a/e4-manifest.txt; rehp1civ-a-r551b/
+v4b-manifest.txt; rehp1civ-b-implementation/raw/E_manifest.txt —
+each contributes 4 v1-pseudo-lines (JSON syntax), total 24.
+Execution-log .txt (2): b3c-c4b/integration/formal/d-manifest.txt
+(5 pseudo-lines: cmd line + 4 JSON-syntax lines) and
+rr07c/formal-d-manifest.txt (4 pseudo-lines) — the latter is
+BLOCKED under v2 (json-looking-malformed) and contributes 0.
+v1 pseudo-line population: 24+5+4 = 33 EXACT.
+
+=== v1-COUNTED POPULATION DECOMPOSITION (through-r55b2) ===
+v1 records 2,939 = txt_lines 1,279 (1,246 real `sha256  path [size]`
+entries + 33 pseudo) + json_obj 1,658 (1,656 digest-bearing entry
+dicts + 2 NON-DIGEST placeholders: rr07e artifacts[4]
+'self-referential — recorded in report' and rr07e/merge
+final-custody merge_stage_artifacts[2] 'recorded inline')
++ dictmap 2 (rehp1c3 candidate_files path-keyed hex, both real).
+
+=== v1-MISSED POPULATION: 83 hex fields under META-excluded keys ===
+REAL file-entry references (69 refs in 67 records): 64 `sha256`
+fields in filename-keyed artifact maps (b3c-c4a 8, rehp1c3 18+1,
+rr07a 7, rr07b 8, rr07c 9, rr07d 13) + 2 `jsonl_sha256` +
+2 `zip_sha256` + 1 `upload_zip_sha256` (rr07c/rr07d CI-evidence
+entry dicts {artifact_id|bytes|digests} = 3 records / 5 refs).
+PROVENANCE digests (14): multiset 5 + pathbound 4 + path_bound 1
+(historical_fingerprints/fingerprints_post_merge) +
+proposed_membership_digest 1 + membership_sha256 1 +
+applies_to_digest 1 + current_manifest_json_bytes_sha256 1
+(manifest self-reference).
+
+=== SIX-RECORD DECOMPOSITION — RESOLVED TO ZERO ===
+v1 2,939 = 1,246 + 1,656 + 2 + 33; v2 2,971 = 1,246 + 1,656 +
+2 + 67. Delta +32 = +67 recovered records - 33 pseudo - 2
+non-digest placeholders. EXACT, zero residual.
+recorded-reconciled at through-r55b2 (2,945) vs v2 (2,971) = -26:
+the recorded recount undercounted real records by 26 net — its
+unsealed parser counted some of the 83 META-key fields while
+v1/v2-exact shows 69 of them are real file refs; original parser
+provenance remains unsealed (i7 OPEN). The difference is bounded
+at component level by v2's classified populations; it is NOT a
+retrospective parser-provenance closure.
+
+=== MISSING/EXTERNAL/UNRESOLVED (through-r55b2, v2) ===
+external 189 (resolve under corpus/backend/repo bases —
+cross-package refs); missing 23 = 5 package-root-relative
+(rr07c/recovery/* — resolve under package root; v2 chain did not
+include package-root base: disclosed conservative over-flag)
++ 18 genuinely absent (2 cross-clone AtomicAIStudio-h3i-r3 refs,
+2 bare run-id refs, 14 non-retained CI artifacts: job-*.log x3,
+inv-*.txt x3, evidence-*.zip x2, extracted members x2,
+nsis_artifact x1, attempt2 paths included). No retained evidence
+is concealed; every unresolved ref is listed in canon-v2-result.
+unclassified 0; unsupported/blocked 1; entry_count_mismatch 0
+(every declaring manifest's declared count == v2 measured).

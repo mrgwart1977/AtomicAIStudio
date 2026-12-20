@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1civ-a-rgh1dev-od56",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T21:39:46Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1dev-od56",
+ "entries": [
+  {
+   "path": "bounded-residual-risk-acceptance.json",
+   "sha256": "ef04781825e7f6acebf646410e7a6afc1f959f15f81de42d9551ee75d68c0183",
+   "bytes": 1559
+  },
+  {
+   "path": "od56-preservation-verification.json",
+   "sha256": "475c78323a97c4c951d072b65228722f979f09f41bdb7b276837c8d314e907f8",
+   "bytes": 2182
+  },
+  {
+   "path": "od56-progression-decision.json",
+   "sha256": "6381471133bdece589e3b84ef9300fd08f04fc3e55d2196ef02e9bb399627662",
+   "bytes": 4883
+  },
+  {
+   "path": "originating-dependency-reconciliation.json",
+   "sha256": "a76839af6b4724b9c967b19a4bc8a560fe4ef9ff69d052ef4455b1ff1572d012",
+   "bytes": 2325
+  }
+ ]
+}

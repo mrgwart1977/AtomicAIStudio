@@ -1,0 +1,94 @@
+{
+ "artifact": "rehp1civ0-stage-r-reconciliation",
+ "schema": "rehp1civ0-r/v1",
+ "created_utc_observed": "2026-12-08T02:40:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+ "r1_original_rehp1c_authority": {
+  "disposition": "RECOVERED",
+  "source": "rehp1c0/ (a3-a16, a7-a9, a13-a15, a17-a18, a19-a22, gate0a) + rehp1c3/architecture-reconciliation.json (retained, receipt-bound)",
+  "architecture": "dependency shape C shared representation + D staged implementation; L2 pure evaluators depend on uem only",
+  "layering": "L1 bounded filesystem observation (evidence_observe.py, the ONLY fs-touching layer) -> L2 pure evaluators (uem representation layer; tei temporal; aec acceptance-completeness) -> L3 orchestration (aec_eval.py)",
+  "stage_sequence": "REHP-1C-I uem.py+test (DONE) | 1C-II tei.py+test (DONE) | 1C-III aec.py+test (DONE; evidence_observe deferred) | 1C-IV aec_eval.py + evidence_observe.py + test (THIS assessment)",
+  "bootstrap": "a22: unaccepted evaluator never sole authority for own acceptance; each stage accepted by external owner-authorized process; no operational routing"
+ },
+ "r2_original_1civ_boundary": {
+  "disposition": "RECOVERED",
+  "source": "rehp1c0/a19-a22-boundaries-procedure.json a19 REHP_1C_IV_integrated + rehp1c3 boundary_reconciliation",
+  "files": [
+   {"path": "backend/governance/evidence_observe.py", "responsibility": "bounded artifact observation: enumeration, size, bounded digest, existence classification - the ONLY fs-touching layer", "deps": "publication (sha256_file/verify_identity), uem", "imports": "os,hashlib + .publication,.uem", "note": "originally allocated to 1C-III; deferred to 1C-IV by retained boundary reconciliation"},
+   {"path": "backend/governance/aec_eval.py", "responsibility": "orchestration: load UEM, run bounded observation, call pure evaluators, emit independent-dimension result + acceptance=NOT_EVALUATED", "deps": "evidence_observe,aec,tei,uem", "note": "integrated synthetic acceptance runner (no CLI operational routing)"},
+   {"path": "backend/tests/test_governance_aec_eval.py", "responsibility": "end-to-end synthetic scenario (~3-5 nodes)", "note": "exact retained test filename"},
+  ],
+  "classification": "Tier-2 governance infrastructure; protected 2190/23 unchanged; ~134->~171 Tier-2 expected by original estimate"
+ },
+ "r3_uem": {
+  "disposition": "INSPECTED",
+  "file": "backend/governance/uem.py blob 70d3ea74 sha256 136f251db83085a7 @25005B",
+  "surface": "validate_artifact/validate_manifest/parse_manifest/assemble_inventory; canonical_bytes/record_identity/occurrence_identity/manifest_digest; UEMRejected; CEILINGS",
+  "semantics": "unified-evidence-manifest/v1; closed enums; canonical encoding reusing evidence_schema; domain-separated record+occurrence identities (R11/R12); typed associations (R13); supersession (R14); independent classification dims (R15); observation-point distinction (R16); strict canonical validation (R17); resource accounting (R18); ordered/unordered (R19)"
+ },
+ "r4_tei": {
+  "disposition": "INSPECTED",
+  "file": "backend/governance/tei.py blob 069db42f sha256 d1419f0940bb9c6e @36906B",
+  "surface": "validate_event/validate_input/evaluate; canonical_bytes/result_digest; TEIRejected/_LimitHit",
+  "semantics": "tei-input/v1 + tei-result/v1 pure temporal evaluation over supplied records: timestamp provenance (R1), closed event kinds (R2), monotonic clock domains (R3/R4), declared causal ordering (R5), label backdating detection (R6), bounded uncertainty intervals (R7), cross-attempt chronology (R8), prerequisite ordering (R9), no fabricated precision (R10), recovery chronology (R13), auth/invocation association (R14); owner_acceptance=NOT_EVALUATED convention"
+ },
+ "r5_aec": {
+  "disposition": "INSPECTED",
+  "file": "backend/governance/aec.py blob 0d090df0 sha256 9bf86d409b11bae9 @62795B",
+  "surface": "validate_input/evaluate; canonical_bytes/result_digest; AECRejected/_LimitHit; BOUNDS",
+  "semantics": "aec-input/v1 + aec-result/v1 pure deterministic evaluator over SUPPLIED records; requirements independent authority input never derived from evidence (R1/R24); evidence records defining own requirements refused",
+  "dimensions_exact": ["evaluation_status (COMPLETE/PARTIAL_INPUT/REFUSED)", "input_structural_validity", "technical_result", "requirement_coverage", "artifact_identity_association", "source_association", "evidence_completeness", "invocation_inventory", "execution_authorization_compliance", "mandatory_stop_compliance", "temporal_integrity", "applicability", "recovery_association", "historical_limitations", "owner_admissibility", "acceptance_prerequisites", "owner_acceptance=NOT_EVALUATED hard-coded"],
+  "bounds": "input 256KiB; requirements 128KiB; counts delegated to uem.CEILINGS; findings<=2048; result<=256KiB; traversal_work 65536"
+ },
+ "r6_ecg": {
+  "disposition": "INSPECTED",
+  "files": "ecg_spec.py 367ca02a/8225368942a2c195@18780B; ecg_runner.py 64eb1a6d/1c8877df0e8a5e48@25121B; budget_ledger.py c18821e0/ac8b507d7bc5658d@37883B; publication.py 6e8d15ee/145ec263cc51fd0f@7199B",
+  "semantics": "ecg_spec: authorization validation ecg-spec/v1; ecg_runner: controlled synthetic direct-child execution (argv shell=False, bounded capture, monotonic timeout); budget_ledger: namespaces, OS-backed locking (msvcrt), atomic reservation, launch ownership, stop/revoke/recovery; publication: create-only os.link, reparse/symlink refusal, containment, sha256_file/verify_identity"
+ },
+ "r7_h12": {
+  "disposition": "INSPECTED",
+  "basis": "budget_ledger lineage/stop semantics + lineage.py a64e9d11/55c13e454b51d076@23510B: root identity, create-only init, exact parent-child binding, stop/revocation/recovery/continuation families, input_profile.py 431b5e84/7cf6961f3650063a@6260B exact-intersection profiles",
+  "semantics": "authorization lineage, stop latching (StopEngaged), recovery authority, semantic input validation, launch fencing (single-use LaunchOwnership)"
+ },
+ "r8_h12h1": {
+  "disposition": "INSPECTED",
+  "basis": "lineage.py revocation/continuation/recovery-consumption APIs + TestStopRevocationLinearization (+4 nodes accepted) - stop/revocation linearization preserved"
+ },
+ "r9_h3i": {
+  "disposition": "INSPECTED",
+  "basis": "execution_custody.py 9366cd2a/85f70b990a4420c9@12334B: occurrence/components/exit-observation/capture/association publication under namespace coordination; temporal.py f7f798e1/cbb6f04389e75763@3573B bounded temporal envelopes (null unknown, no guessing)"
+ },
+ "r10_h3ii": {
+  "disposition": "INSPECTED",
+  "basis": "ci_association.py e75ea4f8/45f1edc395071aba@39174B: bindings/submission-markers/outcomes/inherited-eligibility/artifact-occurrences/late-associations; open_obligations; capacity accounting; create-only record families"
+ },
+ "r11_h4": {
+  "disposition": "INSPECTED",
+  "basis": "test_governance_ecg_hardening.py 5c022476/3ebd170f49ee790b@30256B = the 26 accepted H4 nodes; integrated regression scenarios covering stop/revocation/editable/environment/repeat cases verified passed both CI legs at 5ef7a9ca"
+ },
+ "r12_requirement_register": {
+  "disposition": "RECONCILED",
+  "implemented": "UEM-R1..R19; TEI-R1..R14(+family); AEC-R1..R12, R16..R33 (per rehp1c3 retained dispositions); ECG-R families through H4",
+  "registered_not_implemented": "AEC-R13/R14/R15 (registered identity only - no retained definition text; explicitly not invented)",
+  "deferred": "evidence_observe.py + aec_eval.py + integrated test (this assessment scope); ECG-PCT; deferred AEC corrections"
+ },
+ "r13_deferred_aec": {
+  "disposition": "RECOVERED",
+  "items": "AEC-R13/R14/R15 = registered identities with NO retained definition text in-repo; retained reconciliation classifies them alongside TEI-R11/R12 observation-deferred class; near coverage: supplied-observation-record classification (R4/R20 dims)",
+  "relevance": "1C-IV cannot silently implement R13-R15 semantics; any activation requires owner-supplied definition or explicit derivation authorization - remains deferred"
+ },
+ "r14_source_census": {
+  "disposition": "COMPLETE - census record source-census.json binds all inspected paths to git blob + sha256 + bytes at merge commit 5ef7a9ca",
+  "inspection_class": "FULL header+interface inspection of all 15 governance modules + identity census of all 13 governance test modules; no module executed"
+ },
+ "r15_dependency_graph": {
+  "disposition": "RECORDED - dependency-graph.json",
+  "summary": "evidence_schema (leaf stdlib) <- uem <- tei,aec (pure L2); publication+lineage+budget_ledger (custody) -> execution_custody -> ci_association; ecg_spec->budget_ledger->ecg_runner (execution authority); evaluator boundary: L2 evaluators NEVER import execution/publication; evidence_observe.py planned as sole publication+ueme dependent fs layer"
+ },
+ "r16_readiness": {
+  "disposition": "COMPATIBLE - original REHP-1C-IV architecture (L1 observation + L3 orchestration over pure L2) remains compatible with the accepted implementation; no material unresolved source or authority discrepancy",
+  "forward": "Stage A/D/H/P/T proceed under retained architecture"
+ }
+}

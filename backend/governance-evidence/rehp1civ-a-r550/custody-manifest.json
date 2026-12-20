@@ -1,0 +1,64 @@
+{
+ "artifact": "rehp1civ-a-r550-manifest",
+ "schema": "rehp1civ-a-r550-manifest/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r550/",
+ "entries": [
+  {
+   "path": "gate0-checkpoint.json",
+   "sha256": "6cd25e98603a62d699cba377935a230473620ab91d1b22c3cbeb7f78ae811243",
+   "bytes": 2720
+  },
+  {
+   "path": "gate0a-assessment.json",
+   "sha256": "63dd97001875d20ade931f23ab82c1c257d05058922be4efa150a4b7c0f11c9a",
+   "bytes": 836
+  },
+  {
+   "path": "owner-decisions-od1-od10.json",
+   "sha256": "f5493dec07a81cf25f164e02d545a1326882108e8b100380efd80ac4a798d67f",
+   "bytes": 4988
+  },
+  {
+   "path": "preventive-r55p01-p12.json",
+   "sha256": "1d8f9bb897c5cf7642f1a51b4aca7e995cf50a14e2ef46b08db523c7cf3c7cfa",
+   "bytes": 1802
+  },
+  {
+   "path": "stage-a-charter.json",
+   "sha256": "bc116efe1352ff38f1c698351bef1244d97c8ae3b3a2e70e4e877dacfbe66d3e",
+   "bytes": 5302
+  },
+  {
+   "path": "stage-b-baseline.json",
+   "sha256": "e43ccb838238623d265056f4a37d23682f02d36b80f6f12bf73275fcbacdd85d",
+   "bytes": 1911
+  },
+  {
+   "path": "stage-f-findings.json",
+   "sha256": "4370ac4b6b58f2fcb3c19a71d27befd9c8343cd15468300391b83940c9c5059e",
+   "bytes": 4966
+  },
+  {
+   "path": "stage-i-integration.json",
+   "sha256": "254cc2f2db0c4af2f1c06ddbc53275df4cb73004ab012241f23977f8c2dad973",
+   "bytes": 5001
+  },
+  {
+   "path": "stage-p-progression.json",
+   "sha256": "f3a4631ecf89018ab604cbd1a06fa869c769292e7934b2b66e7c3514be8d1c07",
+   "bytes": 2588
+  },
+  {
+   "path": "stage-r-authority-recovery.json",
+   "sha256": "8097b78954c29ddd6be1b1c3435c8d43b3b849cfeaece9defdcd91292dabd60e",
+   "bytes": 4528
+  },
+  {
+   "path": "stage-u-rcu-stop.json",
+   "sha256": "a312279936c2e2c6b7de69afa3fd9faeb6cf3270789a77b37c9c3d7d8ff41453",
+   "bytes": 2302
+  }
+ ],
+ "entry_count": 11
+}

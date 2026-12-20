@@ -1,0 +1,12 @@
+{
+  "schema": "pcs6cr3r6-records/v1",
+  "scheduled_tasks": "vendor updaters + OneDrive/SoftLanding only — nothing file-ops related",
+  "repo_scripts": "only temp-dir self-cleanup (build-sidecar, fetch-ffmpeg)",
+  "git_hooks": "none in affected worktrees",
+  "git_maintenance": "no config",
+  "defender": "no remediation events in 3h window",
+  "one_drive": "C:\\Projects not synced",
+  "storage_sense": "enabled flag=1 but targets temp/recycle/downloads only",
+  "processes": "only Devin + standard shells visible at probe time; no robocopy/sync agent",
+  "other_worktrees": "26 additional worktrees — ALL intact (3/3 root files); only stage-active worktrees hit: r3r2 x3, r3r5 x1"
+}

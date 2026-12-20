@@ -1,0 +1,57 @@
+{
+ "artifact": "rehp1civ-a-rgh1b-proposal",
+ "schema": "rehp1civ-a-rgh1b-p/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "GP04_settings_delta": [
+  {"field": "ruleset.26991619 (whole)", "current": "active as snapshotted", "proposed": "RETAIN unchanged", "reason": "already enforces PR+checks+bans", "lockout": "none"},
+  {"field": "required_status_checks.strict_required_status_checks_policy", "current": false, "proposed": true, "reason": "closes base-advance race preventively", "compat": "COMPATIBLE with immutable-candidate contract: stale candidate fails merge -> separately-authorized successor freeze required (frozen candidate never rebased/amended); friction trivial under serial single-owner integration", "lockout": "low — any base advance forces re-check cycle; recovery = authorized successor", "owner_decision": "OD-C preferred-enable"},
+  {"field": "actions/permissions.sha_pinning_required", "current": false, "proposed": true, "reason": "hardens future workflows; existing ci.yml already fully pinned", "compat": "no impact on current workflow; future unpinned uses: blocked (desirable)", "lockout": "none — owner can relax anytime", "owner_decision": "OD-D preferred-enable"},
+  {"field": "actions/permissions.allowed_actions", "current": "all", "proposed": "KEEP 'all' (assessed; allowlist rejected)", "reason": "20 uses: refs, all first-party actions/*, already SHA-pinned — allowlist adds maintenance burden with marginal benefit; revisit if third-party actions introduced", "owner_decision": "OD-F recommendation: keep"},
+  {"field": "pull_request.required_approving_review_count", "current": 0, "proposed": "KEEP 0", "reason": "single-actor deadlock — no eligible independent reviewer exists", "owner_decision": "OD-B"},
+  {"field": "pull_request.require_code_owner_review", "current": false, "proposed": "KEEP false (CODEOWNERS stays dormant)", "reason": "same deadlock; file retained for future multi-actor model", "owner_decision": "OD-B"},
+  {"field": "merge queue / auto-merge / linear history", "current": "disabled/disabled/not-required", "proposed": "KEEP", "reason": "prescribed exact-head merge-commit convention preserved", "owner_decision": "none"},
+  {"field": "required_status_checks.checks", "current": "6 contexts @ app 15368", "proposed": "RETAIN until aggregate check verified (see GP-08 transition)", "reason": "never remove protection before replacement established", "owner_decision": "none"}
+ ],
+ "GP05_evidence_backup": {
+  "inventory": "governance-evidence tree ~1.17 GB / ~1,165 files; 16 manifest-governed packages (96 entries) + pre-manifest program dirs; per-package 6KB–160MB; dominant = raw CI JSONL (~3MB/leg) + legacy artifacts",
+  "sensitivity": "no secrets by inspection policy; contains test identities, run metadata, system paths — treat as internal-confidential; encryption at rest recommended",
+  "architecture_3_2_1": [
+   "PRIMARY: existing untracked dir (status quo)",
+   "SECONDARY (separate physical medium, owner-selected): versioned archive bundle = tar/zip per package + custody-manifest + receipt + top-level index manifest; integrity = per-file sha256 verified at write + periodic re-verify",
+   "OFF-SITE (owner-selected): private repository or private object storage w/ versioning+immutability; encrypted (provider-managed or client-side); NO public repo, NO raw-evidence publication"
+  ],
+  "format": "create-only dated archive dirs; never overwrite; new package onboarding = append + index update + manifest",
+  "restore_spec": "restore = extract -> recompute sha256 per manifest entry -> compare receipts -> byte-identity report; 'backup written' != 'recoverable backup' — only restore-verified bytes count; annual or per-milestone restore drill",
+  "owner_decisions": "OD-A destination selection (external SSD / private NAS / private cloud-object-store); encryption-key custody + recovery owner responsibility",
+  "estimate": "full tree ~1.2GB raw; JSONL compresses well (<300MB est. compressed)"
+ },
+ "GP06_actor_separation": {
+  "options": [
+   {"alt": "owner OAuth (status quo)", "separation": "none — procedural only", "verdict": "current"},
+   {"alt": "dedicated GitHub App", "separation": "strong (app-authors PRs; owner approves)", "verdict": "FEASIBLE but requires Devin-side integration support + installation creds — Devin currently uses the owner's gh token; an App identity needs separate auth plumbing — owner investigation required, NOT claimed feasible for this tooling today"},
+   {"alt": "second least-privilege bot account/collaborator", "separation": "medium", "verdict": "technically viable; adds account-management burden"},
+   {"alt": "second human reviewer", "separation": "strongest", "verdict": "owner decision; not required"}
+  ],
+  "preferred": "retain owner-OAuth + procedural DEC records now; pursue App-identity feasibility question as OD-B; if a distinct Devin actor is later established, enable required_approving_review_count=1 + CODEOWNERS review"
+ },
+ "GP07_strict_compat": "COMPATIBLE — strict=true prevents merging stale-base candidates; when base advances, candidate is NOT auto-updated (frozen candidate preserved); a separately-authorized successor candidate + fresh PR CI replaces it (matches existing supersession discipline); final-preflight + actual-parent verification retained as defense in depth; strict does NOT eliminate every race (post-check base advance still possible in theory — actual-parent check after merge remains mandatory)",
+ "GP08_aggregate_design": {
+  "classifier_hardening": "conservative-unknown handling: unreadable diff/empty file list/truncated list/unknown event => fail or run-all (never docs-only); malformed outputs => fail-closed; rename/delete handled by name-status (already); governance-critical paths (.github/, scripts/, backend/governance/, manifests, lockfiles) => ALWAYS full suite (proposed additional pattern class)",
+  "aggregate_check": "new job 'governance-accept' (stable context name), always runs, needs all legs: re-derives applicability from the SAME files.txt but INDEPENDENTLY asserts: required-applicable legs must be success; non-applicable legs must be skipped|success; any failed/cancelled/missing => fail; classifier outputs cross-checked; fail-closed on inconsistency",
+  "trust_boundary": "candidate-controlled workflow/classifier edits remain the residual hole — mitigated by: governance-critical path pattern forcing full suite + Tier-2 owner review convention + required checks on the changes job; GitHub Actions binding (15368) proves workflow provenance, not logic correctness — recorded as residual limitation under single-actor model",
+  "transition": "add job + required context alongside existing six; only after aggregate verified live may contexts be consolidated — never remove before established",
+  "status": "DESIGN ONLY — tracked ci.yml change, separately authorized (RGH-1C3)"
+ },
+ "GP09_workflow_sec": "sha_pinning_required=true compatible (existing all-pinned); allowed_actions keep 'all'; permissions contents:read preserved; governance-critical file set protected via proposed classifier pattern + existing PR change-inventory + Tier-1 mechanical digests; descriptive-vs-mechanical distinction preserved",
+ "GP10_emergency_recovery": "procedure: trigger -> owner DEC record -> snapshot current config -> minimum ruleset/settings change -> bounded action -> restore config -> drift-compare snapshot -> fresh verification -> acceptance record; owner admin settings-level recovery is the mechanism (not bypass actors); drift spec = snapshot JSON (ruleset+repo-merge+actions-perms+actors) vs live GET, field compare, manual cadence (monthly or per milestone)",
+ "post_merge_containment": "no technical enforcement exists for 'main CI failed -> block next merge'; procedural DEC-gated progression preserved; optional future check: verify latest main-run success before merge (scriptable, procedural)",
+ "sequencing_RGH1C": [
+  "1C1 evidence durability (owner picks destination; archive+verify+restore-drill)",
+  "1C2 native settings (sha_pinning_required, strict_checks — only after owner OD-C/OD-D)",
+  "1C3 tracked CI hardening (classifier + aggregate job — separate dev authorization)",
+  "1C4 required-check transition (add aggregate context; keep six during overlap)",
+  "1C5 actor separation (only if App identity established feasible)",
+  "1D verification + acceptance"
+ ],
+ "result": "FROZEN PROPOSAL — Alternative B+; no implementation performed"
+}

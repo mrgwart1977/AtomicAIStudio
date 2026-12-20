@@ -1,0 +1,75 @@
+{
+  "artifact": "rr07b-causal-verification-reconciliation",
+  "created_utc": "2026-12-04T19:47:29.650820+00:00",
+  "environments": {
+    "base": "%TEMP%\rr07b-envs (outside tracked tree & scanned backend paths); interpreter C:\\Python314\\python.exe 3.14.7; pip 26.2.1 both; Windows x64; PyPI",
+    "env_a": {
+      "path": "env-a",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.45.3",
+        "starlette": "1.10.0",
+        "httpx": "0.29.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "anyio": "4.16.0",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "annotated-types": "0.8.0",
+        "annotated-doc": "0.0.7",
+        "idna": "3.21",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9"
+      },
+      "pip_check": "No broken requirements found; exit 0"
+    },
+    "env_b": {
+      "path": "env-b",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.46.0",
+        "note": "all other name==version identical to env-a"
+      },
+      "pip_check": "No broken requirements found; exit 0"
+    }
+  },
+  "h1_single_variable": {
+    "result": "PASS \u2014 only delta: opentelemetry-api 1.45.3<->1.46.0; fastapi==0.165.1 explicit both; 16-package sets otherwise identical",
+    "non_substantive": "no editable installs; env path differences only"
+  },
+  "h2_fastapi": "both 0.165.1 as required",
+  "diagnostic": {
+    "file": "governance-evidence/rr07b/diag-request.py.txt",
+    "sha256": "(recorded in custody)",
+    "operation": "bare FastAPI() + GET / via starlette TestClient \u2014 one in-process request through the ASGI middleware stack incl. NativeTelemetry.__call__ -> _asgi.py:332",
+    "diag_A": {
+      "versions": "fastapi 0.165.1 / otel-api 1.45.3",
+      "outcome": "STATUS 200 {'ok': True}",
+      "exit_status": "0 (captured directly)"
+    },
+    "diag_B": {
+      "versions": "fastapi 0.165.1 / otel-api 1.46.0",
+      "outcome": "unhandled TypeError propagated through TestClient",
+      "exception": {
+        "class": "TypeError",
+        "message": "get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given",
+        "origin": "env-b/.../fastapi/telemetry/_asgi.py line 332, in __call__ -> logger=_logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL)",
+        "traceback_tail": "captured (call chain: testclient close_app -> run_app -> applications.py:1229 __call__ -> _asgi.py:332)"
+      },
+      "exit_status_deviation": "CAPTURE-PIPELINE CAVEAT: invocation piped through tail; recorded EXIT=0 is tail's status, not the python process's. Effective status = 1 per unhandled-exception interpreter semantics (consistent with CI session exitstatus 1). Disclosed, not masked; no re-execution performed (2-execution cap consumed).",
+      "traceback_completeness": "terminal ~25 lines captured incl. complete exception identification (class/message/origin); earlier frames consistent with retained CI traceback"
+    }
+  },
+  "causal_conclusion": "EXPERIMENTALLY DEMONSTRATED for the controlled application request path, Python 3.14.7, recorded dependency environments: fastapi 0.165.1 request path fails deterministically with opentelemetry-api 1.46.0 and succeeds with 1.45.3, single-variable difference. Scope limits per H7: not all 1,771 historical failures individually reproduced; 3.12 not experimentally covered; packaged-build compatibility asserted by resolution-path analysis only",
+  "h8_pin_maintenance": {
+    "pin": "opentelemetry-api==1.45.3",
+    "reason": "fastapi 0.165.1 telemetry (_asgi.py:332) calls get_logger positionally; otel-api 1.46.0 made params keyword-only AND moved _logs to deprecated alias (proxy provider module renamed -> fastapi _unconfigured() false-negative -> path activates unconfigured)",
+    "affected_fastapi": "0.165.x (telemetry built-in era)",
+    "incompatible_otel": ">=1.46.0",
+    "historical_failure": "PR #220 run 47395381228 attempt 1 jobs 145259530828/145259530886",
+    "known_good": "1.45.3 (resolved in green merged-main run 47370655947)",
+    "reassess_when": "upstream fix released (fastapi kwargs call or otel restoring positional compat); require full regression + both CI envs green before pin removal",
+    "no_auto_removal": true
+  }
+}

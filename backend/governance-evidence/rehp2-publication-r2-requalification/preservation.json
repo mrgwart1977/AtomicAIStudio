@@ -1,0 +1,20 @@
+{
+ "active_main": "1e300e38c8c5539eaf6897a37938e1f46262c85e (unchanged)",
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "baseline": "5040 active collected nodes - unpromoted",
+ "closures": "REHP-1C/1D/1E closures preserved; Track A deferred; RGH-1D open",
+ "dirty_worktree": "b6c84b28 4 modified tracked files +294/-68 preserved",
+ "kind": "preservation/v1",
+ "occurrences_preserved": [
+  "OD90 49034033651/1",
+  "OD92 49051317057/1"
+ ],
+ "pr249": "OPEN, head now 033ad51 (ff-advanced by authorized push)",
+ "remote_branch": "impl/rehp2-dependency-lock-foundation @033ad51",
+ "ruleset": "26991619 / 7 required contexts @15368 unchanged",
+ "stale_main": "3fecfeda preserved",
+ "standing_holds": "ECG-PCT, G1-R1, REQ-1D-10, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Req-4 dynamic coverage, REQ-2-08, D8 preserved",
+ "tier1": "2190+12",
+ "tier2": "476 nodes / 16 files",
+ "worktrees": "all preserved"
+}

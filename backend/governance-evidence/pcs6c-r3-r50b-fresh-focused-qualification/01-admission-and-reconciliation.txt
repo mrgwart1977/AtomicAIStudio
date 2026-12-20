@@ -1,0 +1,14 @@
+R50B STAGE-A — CUSTODY + IDENTITIES + ASSERTION ENFORCEMENT
+authority 21c84a6c / 7eeaff37; custody R49 7/7 + R50 7/7 + R50A 8/8
+re-verified (191/3060). OD191 registered once.
+R50A ledger: 30/30 unique PASS (08-gate-ledger.txt).
+R50 preserved: 28+2, AssertionError :69, zero vectors, unauthorized inv-2,
+  2/5 numerical compliance, Stage D non-admission, VS-20 NOT-EXECUTED.
+r6 be144644/48061B + driver cdbc6b2d/11910B byte-exact; predecessor
+  bc670141/11792B; +118 diff 2 hunks verified.
+ASSERTIONS: optimize=0, no -O/-OO, PYTHONOPTIMIZE unset — enabled
+  (S.15 static inspection; creation counted in envelope).
+STAGING .od191-stage 11/11 verified; ENV .od191-env/vs20-r50b fresh
+  (historical .od190-env NOT reused); cfg-vs20-r50b parses.
+SEAL 454d067d...3974 — cumulative envelope <=7 creations incl. 2
+  pre-admission inspections; probe 60s; launcher 120s.

@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh-closure-verification-acceptance",
+ "schema": "rehp1bh-closure-vacc/v1",
+ "created_utc_observed": "2026-12-08T01:50:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1126..1132 (Stage V7)",
+ "result": "MERGED-MAIN VERIFICATION ACCEPTED",
+ "basis": "V1-V6 all pass (stage-v-record.json): fresh push run 47954765231/1 on actual merge 5ef7a9ca; all six contexts executed success; both backend canonicals 4905/4895+10s/0f/2190-protected/26-H4 exitstatus 0; inventory projections 175/149/329/341/12 all passed both legs; otel-api 1.45.3 both legs; artifacts retrieved with exact identities",
+ "formal_closure_prerequisite_satisfied": true
+}

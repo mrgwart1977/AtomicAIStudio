@@ -1,0 +1,120 @@
+{
+ "artifact": "rehp1bh-closure-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T01:38:39Z",
+ "dec": "DEC-REHP-1143 (section 12)",
+ "dir": "rehp1bh-closure",
+ "entry_count": 22,
+ "entries": [
+  {
+   "path": "authorization-accounting.json",
+   "sha256": "ca0bfd058c75891458ccfb34936d2b99be127e3f9deb8d5d6e52a7f44ceeeecd",
+   "bytes": 2136
+  },
+  {
+   "path": "baseline-association.json",
+   "sha256": "57359b80c78f0422d071b4cae35f68a4a0b15f1b8eacc58394372c2737e576a8",
+   "bytes": 1955
+  },
+  {
+   "path": "candidate-acceptance.json",
+   "sha256": "cb4ef1d45042b82ed27d6ee296c97b192d8786d7230e532ab9dc3a19b7fef109",
+   "bytes": 1505
+  },
+  {
+   "path": "consolidated-rehp1bh-closure.json",
+   "sha256": "bc7243666be503b9151e331309ead5afc0c92ca7085be074ab746543865a9c15",
+   "bytes": 2781
+  },
+  {
+   "path": "f177-f180-dispositions.json",
+   "sha256": "9ffcadc2aa751316eef37207053db739f3bc7e1745d096d2cb50c761f9cc6c1b",
+   "bytes": 1798
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "627a9c2cebe0e37ed381692044b79f4c46428fe0a98f7e7e7397d08b4851ac2f",
+   "bytes": 4988
+  },
+  {
+   "path": "h4-closure.json",
+   "sha256": "99ec12276ac402d0c0d5c1af4829930a815ba18d1e170d0742ecb77ccc9bb9d9",
+   "bytes": 1431
+  },
+  {
+   "path": "merge-readiness-freeze.json",
+   "sha256": "ef39b1c1c7d8426fe42ecd7ef97a2fb8af525519178a08aa80cbbd20934a7575",
+   "bytes": 1598
+  },
+  {
+   "path": "merge-record.json",
+   "sha256": "e3fd4a6e664c181975f04887f83a66b222c14be32232912137795b86f746bd34",
+   "bytes": 1524
+  },
+  {
+   "path": "merged-main-artifacts/16120393818.zip",
+   "sha256": "0fbda23989cdf0c70dbe7a6bd6b1555cf0af5629b034b7650c382c1a6a434904",
+   "bytes": 76729360
+  },
+  {
+   "path": "merged-main-artifacts/16123384069.zip",
+   "sha256": "85855d5fc6a97bb15f8d6fa8fb56a39473489b53d9ceb38409f2153c9ceb9faf",
+   "bytes": 180501
+  },
+  {
+   "path": "merged-main-artifacts/16124052139.zip",
+   "sha256": "edcd04806000c0e6c41e385f792af2c0f8babd54cb1a468ae8567aa1dd92666f",
+   "bytes": 180500
+  },
+  {
+   "path": "merged-main-artifacts/ex-16120393818/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "8b99c9f87b726a4517a1af83ba1b506eb4cc1075abb4d650dc4e3af4b444d68a",
+   "bytes": 76725073
+  },
+  {
+   "path": "merged-main-artifacts/ex-16123384069/evidence-backend-314.jsonl",
+   "sha256": "79510866971546805d99729f7d7b43f4b3f85f16956defabd9100ded63f86854",
+   "bytes": 3028596
+  },
+  {
+   "path": "merged-main-artifacts/ex-16124052139/evidence-backend-312.jsonl",
+   "sha256": "e1b0293289acf0ecd2050ebb1a971ecabba88ab9772bc9dfba623794899ab6ed",
+   "bytes": 3028596
+  },
+  {
+   "path": "merged-main-artifacts/job-312.log",
+   "sha256": "15aabe87e647c927df7ad682769a32056d8a5f63f3ff3f8582fb601355d8aa72",
+   "bytes": 1385606
+  },
+  {
+   "path": "merged-main-artifacts/job-314.log",
+   "sha256": "2e6581e9cbdd701a5a04a4268b227d03aa8c791d6489ebf3d8ae32f1531081df",
+   "bytes": 1386012
+  },
+  {
+   "path": "merged-main-run-association.json",
+   "sha256": "ec20a7f9b4a044349e0ece4144204089433f78a68d3aec6652d78b533fadc8ab",
+   "bytes": 889
+  },
+  {
+   "path": "r1-r20-dispositions.json",
+   "sha256": "ca51e45513bd8acd6dd081bd3f40bef96d9f4ba5bd9085240f3cd032589098e8",
+   "bytes": 5450
+  },
+  {
+   "path": "remaining-holds.json",
+   "sha256": "9ab1a6bc550dce427d73e8c0f772f8e2d5424be5e645726c5dda510744c1e2e0",
+   "bytes": 1441
+  },
+  {
+   "path": "stage-v-record.json",
+   "sha256": "1dab6cc827be8d9d77c048b2aed088b28f4d6d63d8bf51a25a1eecb06e26848d",
+   "bytes": 5524
+  },
+  {
+   "path": "verification-acceptance.json",
+   "sha256": "f06d8ed6a4f9172147439c315f9f51c48eda11a1ca1bfd1cef6f21464bc73580",
+   "bytes": 692
+  }
+ ]
+}

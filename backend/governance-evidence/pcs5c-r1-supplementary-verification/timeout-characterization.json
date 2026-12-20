@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-PCS5C-R1-OD107",
+ "comparison": {
+  "48788096420/1": "backend-312 CANCELLED 75m13s / backend-314 success 55m51s",
+  "48788096420/2": "backend-312 success 59m07s / backend-314 success 60m40s (qualified)",
+  "49131992264/1": "backend-312 success 53m07s / backend-314 success 60m41s",
+  "49157399437/1": "backend-312 success 48m22s / backend-314 CANCELLED 75m11s"
+ },
+ "configured_timeout": "75 minutes on both backend legs (ci.yml lines 91,169) - unchanged",
+ "confirmed_facts": [
+  "both backend legs have each been timeout-cancelled once at ~75m11-13s",
+  "successful backend leg durations observed 48m22s-60m41s",
+  "pytest progress continuous - no hang signature",
+  "3.14 leg projected completion ~86min on the cancelled runner (4432 tests/74min rate)"
+ ],
+ "kind": "timeout-characterization/v1",
+ "occurrence_49157399437_1": {
+  "backend_314": "Tests step ran 20:07:20Z-21:21:30Z (74m10s); pytest printed KeyboardInterrupt at runtime_installation.py:490; partial summary 4422 passed 10 skipped in 4439.60s (4432/5138 completed = 86%); job cancelled at 75m11s total",
+  "classification": "PROVIDER-CONFIRMED TIMEOUT (configured ceiling) - NOT external cancel, NOT runner interruption, NOT dependency/prep delay (setup completed in 58s), NOT individual test hang (steady progress, KeyboardInterrupt mid-test)",
+  "evidence": "job log line: KeyboardInterrupt in app/domain/runtime_installation.py:490 then ##[error]The operation was canceled."
+ },
+ "supported_hypothesis": "windows runner execution-speed variance; the same suite varies ~48-61min on success and crossed the 75-min ceiling twice",
+ "unavailable": "provider-side cancellation diagnostics beyond the visible ceiling enforcement",
+ "unsupported": "individual test hang; runner-specific permanent fault; dependency acquisition delay"
+}

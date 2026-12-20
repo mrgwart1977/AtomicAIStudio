@@ -1,0 +1,135 @@
+{
+  "artifact": "rr07c-formal-f-reconciliation",
+  "recorded_utc": "2026-12-04T21:55:00Z",
+  "candidate": {
+    "commit": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "branch": "feat/u5d0b-rr07-dependency-compatibility",
+    "pr": 221,
+    "pr_state": "open",
+    "amended_post_freeze": false
+  },
+  "ci_run": {
+    "run_id": "47419842967",
+    "event": "pull_request",
+    "attempt": 1,
+    "head_sha": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+    "tested_merge": "bc6e8369c902ca42f2645bacee04ec28e601e2b0",
+    "tested_merge_parents_ordered": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "tested_merge_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "tested_tree_equals_candidate_tree": true,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-04T20:33:48Z",
+    "updated_at": "2026-12-04T21:49:26Z"
+  },
+  "job_outcomes": {
+    "changes": {"conclusion": "success", "duration_s": 19},
+    "package": {"conclusion": "success", "started_at": "2026-12-04T20:34:13Z", "completed_at": "2026-12-04T20:43:20Z", "note": "frozen sidecar build + smoke executed and passed with pin in place", "nsis_artifact_id": "15888206169"},
+    "frontend": {"conclusion": "skipped", "reason": "path filter"},
+    "tauri-check": {"conclusion": "skipped", "reason": "path filter"},
+    "backend_3.12": {
+      "job_id": "145345386014",
+      "conclusion": "success",
+      "started_at": "2026-12-04T20:34:13Z",
+      "completed_at": "2026-12-04T21:32:57Z",
+      "pytest_summary": "4621 passed, 10 skipped, 11 warnings in 3455.67s (0:57:35)",
+      "collected": 4631,
+      "passed": 4621,
+      "skipped": 10,
+      "failed": 0,
+      "exit_status": 0,
+      "resolved_opentelemetry_api": "1.45.3",
+      "resolved_fastapi": "0.165.1",
+      "interpreter": "CPython 3.12.10",
+      "pytest": "9.2.0",
+      "arm_only_deepseek_disposition": "skipped",
+      "l91": "passed",
+      "x10": "passed",
+      "governance_change_inventory": "no-structural-failures",
+      "governance_evidence_verify": "no-structural-failures",
+      "governance_violations": [],
+      "evidence_artifact_id": "15891457211",
+      "evidence_artifact_name": "governance-evidence-backend-312-47419842967-1",
+      "evidence_zip_sha256": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3",
+      "evidence_jsonl_sha256": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b",
+      "evidence_jsonl_bytes": 2844294,
+      "session_record": "complete, exitstatus 0",
+      "exact_ten_skips": [
+        "tests/test_c15_cli_detect.py::test_symlink_rejected",
+        "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+        "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+        "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+        "tests/test_m3.py::test_release_resolution_real_github",
+        "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+      ]
+    },
+    "backend_3.14": {
+      "job_id": "145345385961",
+      "conclusion": "cancelled",
+      "started_at": "2026-12-04T20:34:13Z",
+      "completed_at": "2026-12-04T21:49:25Z",
+      "tests_step_started_at": "2026-12-04T20:35:04Z",
+      "tests_step_cancelled_at": "2026-12-04T21:49:22Z",
+      "termination_mechanism": "job-level timeout-minutes: 75 ceiling enforced by GitHub Actions (KeyboardInterrupt inside pytest; '##[error]The operation was canceled.')",
+      "progress_at_cancellation": "62% (~2870 of 4631 nodes)",
+      "progress_uniformity": "uniform ~57s per percent (~46 tests) from 1% at 20:39:26 to 62% at 21:49:00; no stall, no FAILED lines in streamed log",
+      "observed_failures_before_cancel": 0,
+      "resolved_opentelemetry_api": "1.45.3",
+      "resolved_fastapi": "0.165.1",
+      "pre_test_steps": "all succeeded: checkout, setup-python, ffmpeg cache, Install backend (34s), governance manifest/policy/identity/change-inventory enforce, fetch ffmpeg",
+      "skipped_steps": ["Verify governance evidence (enforce)", "Upload governance evidence (required)", "Post FFmpeg binary cache", "Post Run actions/setup-python"],
+      "canonical_evidence_artifact": "none — upload step conditioned on Tests step completion; skipped by cancellation"
+    }
+  },
+  "comparative_timings": {
+    "green_merged_main_run_47370655947": {
+      "backend_3.12_s": 2842,
+      "backend_3.14_s": 3023
+    },
+    "this_run_47419842967": {
+      "backend_3.12_s": 3524,
+      "backend_3.14_s": "cancelled at 4512; projected ~6900 at observed uniform rate"
+    },
+    "assessment": "Both jobs ran on a slower runner cohort than the green run (~24% slower for 3.12). The 3.14 job additionally ran ~2x slower per test than 3.12 in the same run on an identical resolved dependency set. The pin is exonerated as the mechanism: opentelemetry-api resolved to the pinned 1.45.3 in both jobs, backend 3.12 completed fully green with zero failures, and 3.14 showed zero failures through 62%. The cancellation mechanism is the 75-minute job ceiling interacting with degraded runner throughput, not a test failure or dependency resolution error."
+  },
+  "formal_f_disposition": "FAILED — mandatory stop condition 'CI cancellation / timeout' met. Authorized single PR-CI execution consumed. No rerun, no automatic recovery.",
+  "required_outcomes_met": {
+    "both_backends_green": false,
+    "backend_312_all_requirements": true,
+    "backend_314_all_requirements": false,
+    "otel_1.45.3_verified_both_jobs": true,
+    "tested_merge_identity_verified": true,
+    "tested_tree_equals_candidate": true,
+    "arm_only_deepseek_skip_restored": true,
+    "all_six_contexts_executed": "4 executed (changes, package, backend 3.12, backend 3.14); frontend and tauri-check path-skipped as expected for backend-only change"
+  },
+  "evidence_custody": {
+    "ci_artifacts_dir": "ci-artifacts-pr221-f07ff11/",
+    "files": {
+      "job-145345385961-backend-314.log": {"sha256": "cbe121c0c5f726139f03dc65b81b3d78fe2b5e0569af8c744a55cbc860635ffb", "bytes": 77495, "note": "partial streamed log only; cancelled-job full log unavailable"},
+      "job-145345386014-backend-312.log": {"sha256": "3fae2350c09dfa486d524f87633b76030f6111ee75db6d241397384c517d9b5b", "bytes": 2281883},
+      "evidence-backend-312-15891457211.zip": {"sha256": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3", "bytes": 168226},
+      "evidence-312-extracted/evidence-backend-312.jsonl": {"sha256": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b", "bytes": 2844294}
+    },
+    "prior_custody_intact": "all rr07c artifacts preserved; no overwrite"
+  },
+  "procedural_accounting": {
+    "executions_consumed": {"pr_ci": 1, "reruns": 0},
+    "frozen_pr220_touched": false,
+    "frozen_candidate_699e34c_touched": false,
+    "post_freeze_amendments": 0,
+    "merges": 0
+  },
+  "stop_conditions_hit": ["CI cancellation", "Timeout"],
+  "owner_decisions_needed": [
+    "Disposition of PR #221 / candidate f07ff11 given backend 3.12 fully green and backend 3.14 ceiling-cancelled with zero observed failures.",
+    "Whether a separately authorized fresh PR-CI execution (new attempt on same immutable head) is permitted — requires explicit owner authorization; current authorization permits no rerun.",
+    "Whether the 75-minute ceiling interacts systematically with Python 3.14 per-test latency on degraded runner cohorts (observed only at assessment level; no diagnostic executions available under this authorization)."
+  ]
+}

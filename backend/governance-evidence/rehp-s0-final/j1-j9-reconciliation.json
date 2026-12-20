@@ -1,0 +1,16 @@
+{
+  "artifact": "rehp-s0-final-j1-j9-reconciliation",
+  "schema": "rehps0f-j/v1",
+  "created_utc_observed": "2026-12-05T14:54:00Z",
+  "deliverables": [2, 3],
+  "J1_evidence_custody": {"rehp_s0": "11 artifacts all byte-verified; manifest 95d06523a2f7ae7534d2d37446ddde9e3344a1dc66e573a979d3698b873311eb / 2794 B MATCH; self-digest excluded; 27 deliverables mapped; programmatic assembly confirmed; no artifact rewritten"},
+  "J2_rehp1a_acceptance": {"record": "rehp1a-architecture-acceptance.json verified create-only; ECG-R1..R8 confirmed PROSPECTIVE requirements not implemented capabilities; Classification-C + temporal limitations preserved"},
+  "J3_execution_inventory": {"sequence": "pre-source spec authored BEFORE tracked edits; branch created at 73aac41; 1 commit (6e9da61), 1 push, 1 PR (#225), 1 PR-CI (47532495346); NO pytest/diagnostic/install/source-impl/correction/amendment/rebase/unauthorized execution", "budget": "within authorized budget exactly"},
+  "J4_candidate_identity": {"commit": "6e9da61c1c66dbfca158f8238ca85745f57fb8d3", "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2", "parent": "73aac41d5933d8cec96979aba284a55be461d6f1 (accepted main)", "paths": "exactly AGENTS.md/ROADMAP.md/CHANGELOG.md +38/-21", "no_residual": "no implementation/test/workflow/dep/governance/migration delta"},
+  "J5_doc_consistency": {"b3c_closed": "accurately stated", "pr220": "closed-as-superseded not merged", "rehp0": "accepted with permanent limitations", "rehp1a": "accepted", "rehp_s0": "not prematurely declared merged (delivery status)", "rehp1b": "implementation NOT claimed", "checkpoint_snapshot": "AGENTS.md explicitly labeled historical snapshot", "promotion_authority": "create-only records carry authority", "holds": "all unrelated holds preserved; completed items dispositioned"},
+  "J6_exact_head_ci": {"run": 47532495346, "event": "pull_request", "attempt": 1, "head": "6e9da61", "tested_merge": {"commit": "8c0bd16ca8087516cccd68f0b8cab401142b8398", "parents": ["73aac41", "6e9da61"], "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2"}, "tree_equals_candidate": true, "changes": "executed+success", "other_five": "legitimately path-skipped", "no_rerun": true},
+  "J7_governance": {"membership": "2190 nodes/23 files, digest 5aeb48be recomputed MATCH", "policy": "d3b7d962 verified, 6 exceptions", "migration": "0030_u4", "no_evolution": true, "no_supplemental_collection": true},
+  "J8_preservation": {"multiset": "586785c5... MATCH", "pathbound": "314212c7... MATCH", "ten_units": "preserved", "eight_families": "preserved", "five_non_activation": "preserved", "evidence_branches_worktrees": "all preserved"},
+  "J9_merge_readiness": {"origin_main": "73aac41 remains authorized parent", "pr225": "OPEN/MERGEABLE/CLEAN", "head": "6e9da61 exact", "contexts": "satisfied (PR-CI)", "ruleset": "26991619 unchanged", "no_modification": true, "expected_merge": "parents [73aac41, 6e9da61], tree 1f8c55fd..."},
+  "stage_a_disposition": "ALL J1-J9 PASS — proceed to conditional exact-head merge"
+}

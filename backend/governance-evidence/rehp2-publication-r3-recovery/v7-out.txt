@@ -1,0 +1,129 @@
+C:\Users\gwart\AppData\Local\Temp\od93\envs\env-ci-windows-py3.14\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+.............................................s..........ss.............. [ 11%]
+..s.............s...................s................................... [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+..................s...................................s.s............... [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+.............................................s.......................... [ 39%]
+...........s............................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+.......................s................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+..............s...........................................s............. [ 86%]
+.................s...................................................... [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+.......................................................................s [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+...................s......                                               [100%]
+============================== warnings summary ===============================
+..\..\..\..\Users\gwart\AppData\Local\Temp\od93\envs\env-ci-windows-py3.14\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\gwart\AppData\Local\Temp\od93\envs\env-ci-windows-py3.14\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_c15_cli_detect.py::test_detect_is_a_command_not_automatic
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-rehp2\backend\tests\test_c15_cli_detect.py:178: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).count() == 0
+
+tests/test_c15_cli_detect.py::test_detect_is_a_command_not_automatic
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-rehp2\backend\tests\test_c15_cli_detect.py:183: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).count() == 0
+
+tests/test_c15_cli_detect.py::test_audit_minimization_no_paths
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-rehp2\backend\tests\test_c15_cli_detect.py:233: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).order_by(
+
+tests/test_c2_cloud_mock.py::test_audit_minimization_no_prompt_or_secrets
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-rehp2\backend\tests\test_c2_cloud_mock.py:378: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cloud%")).order_by(
+
+tests/test_c2_package_security.py::test_duplicate_zip_member_refused
+  C:\Python314\Lib\zipfile\__init__.py:1730: UserWarning: Duplicate name: 'files/x'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+tests/test_n1a_tracks.py::test_migration_backfill_realistic_pre_n1
+tests/test_n1a_tracks.py::test_migration_genuine_pre_n1_release_db
+tests/test_n1a_tracks.py::test_migration_raw_ddl_stamped_db
+tests/test_n1a_tracks.py::test_migration_idempotent_backfill
+  C:\Users\gwart\AppData\Local\Temp\od93\envs\env-ci-windows-py3.14\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_c15_bridge.py:716: symlink creation unavailable
+SKIPPED [1] tests\test_c15_bridge.py:869: symlink creation unavailable
+SKIPPED [1] tests\test_c15_bridge.py:883: symlink creation unavailable
+SKIPPED [1] tests\test_c15_cli_detect.py:139: posix symlink check covered on CI linux
+SKIPPED [1] tests\test_c15_cli_detect.py:306: posix ancestor symlink covered on CI linux
+SKIPPED [1] tests\test_c15_watch_polling.py:354: symlinks unavailable on this host
+SKIPPED [1] tests\test_c2b2a_validation_permit.py:295: xai model not grantable in this catalog
+SKIPPED [1] tests\test_c2b2a_validation_permit.py:1086: symlinks unavailable here: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\gwart\\AppData\\Local\\Temp\\pytest-of-gwart\\pytest-2052\\test_symlink_arm_approval_refu0\\data\\owner\\real.json' -> 'C:\\Users\\gwart\\AppData\\Local\\Temp\\pytest-of-gwart\\pytest-2052\\test_symlink_arm_approval_refu0\\data\\owner\\arm-approval.json'
+SKIPPED [1] tests\test_c2b2a_validation_permit.py:1099: POSIX mode-bit check only
+SKIPPED [1] tests\test_execbind_u5d0.py:999: symlinks not permitted in this environment
+SKIPPED [1] tests\test_execbind_u5d0.py:1943: symlinks not permitted in this environment
+SKIPPED [1] tests\test_m3.py:636: real-network integration — run with ATOMIC_TEST_NETWORK=1
+SKIPPED [1] tests\test_runtime_enrollment_u5d0b4.py:784: symlink privilege unavailable
+SKIPPED [1] tests\test_runtime_enrollment_u5d0b4.py:1716: symlink privilege unavailable
+SKIPPED [1] tests\test_runtime_enrollment_u5d0b4.py:2320: symlink privilege unavailable
+SKIPPED [1] tests\test_runtime_integrity_u5d0b.py:298: symlink privilege unavailable
+SKIPPED [1] tests\test_s2_upload_staging.py:227: symlink creation not permitted
+5121 passed, 17 skipped, 10 warnings in 1875.49s (0:31:15)
+V7b exit=0

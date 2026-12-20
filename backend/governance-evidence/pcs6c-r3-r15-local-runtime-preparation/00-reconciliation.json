@@ -1,0 +1,26 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "00-reconciliation",
+ "schema": "recon/v1",
+ "od153_admin_chronology": [
+  {
+   "order": 1,
+   "op": "prepare_pcs6_p1.ps1 v1 run elevated - ABORTED at New-LocalUser (56-char Description >48 limit); ZERO state-changing operations performed"
+  },
+  {
+   "order": 2,
+   "op": "prepare_pcs6_p1.ps1 v2 (sha 2f80900a) sealed + owner-run elevated - created account + 5 dirs + ACLs + PREP-META"
+  },
+  {
+   "order": 3,
+   "op": "tighten_pcs6_p1.ps1 sealed + owner-run elevated - Users membership + artifact removal + explicit-only ACLs"
+  }
+ ],
+ "admin_sessions": 2,
+ "elevated_invocations": 3,
+ "probe_reconciliation": "Devin performed behavioral write-probes during OD153 (t.txt write on workspace root + wtest attempts on all 5 paths). Literal OD153 authority permitted ACL/effective-access INSPECTION; the write attempts were actual creation operations exceeding the literal inspection bound. Harmless, fully accounted, t.txt removed by owner script, probes revealed the broad-grant flaw. Registered F-2-802.",
+ "od150_manifest_convention": "raw a717e0f1 (CRLF on-disk) vs LF-canonical c4dce8dc - relationship verified in OD153, carried",
+ "od152_namespace": "pcs6c-r3-r13-local-recovery-architecture - authorized by OD152-A2 'authorized create-only OD152 evidence namespace'; name was stage-chosen, reconciliation complete",
+ "custody": "OD152 14/14 + OD153 12/12 byte-verified fresh; chain carried",
+ "recorded": "2026-12-16T12:49:13.005467+00:00"
+}

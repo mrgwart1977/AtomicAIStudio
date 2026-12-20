@@ -1,0 +1,14 @@
+R50 STAGE REPORT — STAGE C INCOMPLETE, MANDATORY STOP
+Stage A PASS (custody/authority/staging/seal all verified).
+Stage B PASS (seal 0b29a2f9...7248, cfg parsed, 10/10 staging).
+Stage C FAILED-INCOMPLETE: driver crashed at extraction assert :69 —
+  zero vectors executed, zero qualification evidence produced.
+  Invocation 1: creation, AssertionError. Invocation 2 (unadmitted,
+  traceback capture): identical crash. probe-results.json never written.
+Stage D NOT ADMITTED (S.30/31) — VS-20 never executed; .od190-env unused;
+  staging preserved but ungoverned; launcher never invoked.
+RESOURCE ACCOUNTING: 2 creations / 0 exits-with-purpose; <=5 envelope
+  held (no exceedance); second invocation unadmitted (F-2-847).
+Candidate r6 be144644 preserved byte-for-byte; zero modification.
+OUTCOME: R50 BLOCKED AT STAGE C — driver infrastructure defect; no
+  candidate evidence produced; F-2-846 remains OPEN-STATICALLY-CORRECTED.

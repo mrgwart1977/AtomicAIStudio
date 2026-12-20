@@ -1,0 +1,8 @@
+{
+ "commit": "ccac2f23e528e829747b8075674d03044599a29a",
+ "producer_job": "backend-312",
+ "producer_result": "success",
+ "run_attempt": "1",
+ "run_id": "local-od93",
+ "schema": "dep-ref-producer/v1"
+}

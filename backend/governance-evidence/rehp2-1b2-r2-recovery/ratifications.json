@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "decisions": [
+  "combined Alternative B+C accepted",
+  "actual filename ci-windows-package-py3.12.json ratified prospectively, never renamed",
+  "pip 26.3 wheel qualified by official index-declared digest",
+  "controlled -m pip offline bootstrap from qualified wheel only",
+  "actual provider inventory reference via job outputs (no new action or permission)",
+  "build_bootstrap orthogonal role representation",
+  "dep-smoke/v2 actual integration path",
+  "expected-lock comparison retained as diagnostic only"
+ ],
+ "schema": "r2-ratifications/v1"
+}

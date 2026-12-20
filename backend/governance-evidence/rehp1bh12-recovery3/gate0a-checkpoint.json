@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh12-recovery3-gate0a",
+ "schema": "rehp1bh12rec3-gate0a/v1",
+ "deliverables": [1, 2],
+ "created_utc_observed": "2026-12-07T02:10:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "decisions": "DEC-REHP-343-365",
+  "prior": "DEC-REHP-286-310 exhausted; DEC-REHP-311-328 exhausted at E3; DEC-REHP-329-342 diagnostic consumed",
+  "scope": "Stage R3 read-only + byte-exact preservation + ONE bounded correction batch (budget_ledger.py + conditionally lineage.py ownership reader) + ONE E4 (83/83, exit 0, complete custody) + conditional commit + renewed Formal A-G; NO merge/promotion/adoption"
+ },
+ "accepted_checkpoint": {
+  "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+  "verified": "origin/main identical; HEAD impl/u5d0b-rehp-1b-h12 = d7aba6c parent; fingerprints recomputed MATCH; all section-3 inventories/digests/holds preserved incl. recovery2 manifest e6db8fce"
+ },
+ "established_mechanism": "reserve() commits cap consumption for the current operation; launch_fence() re-runs _shared_prechecks; recovery_consumed() is ownership-blind -> own consumption disqualifies -> StopEngaged; execution refused pre-launch (H12-D1 reproduced: exit_code None at assert rr['exit_code']==0)",
+ "allowances": "ONE correction batch; ONE E4; ONE commit; renewed Formal A(1)/B(1)/C(1)/D(1)/E(4)/F(1)/G(1)",
+ "mandatory_stop_conditions": "section 27 adopted verbatim",
+ "rc": "RC1-RC6 preserved; RC7-RC14 applied"
+}

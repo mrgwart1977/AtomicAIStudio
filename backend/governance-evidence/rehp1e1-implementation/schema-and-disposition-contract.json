@@ -1,0 +1,55 @@
+{
+ "artifact": "rehp1e1-schema-and-disposition-contract",
+ "schema": "rehp1e1-contract/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "schemas": {
+  "input": "integrated-verify-input/v1",
+  "result": "integrated-verify-result/v1",
+  "result_bytes_sha256": "d5b5abdcc2bec6050726f0c40432016a9ec7577bd182339bd6f6a13bd3d2b461 (8957 bytes; synthetic happy-path fixture result \u2014 schema/serialization example, not an acceptance verdict)",
+  "serialization": "evidence_schema canonical JSON + LF; result_digest = sha256 over record sans result_digest",
+  "digest_exclusion": "publication_outcome field excluded (occurrence metadata attached post-digest by run())"
+ },
+ "verdict_vocabulary": [
+  "PASS",
+  "REFUSED",
+  "INCONCLUSIVE",
+  "FAIL"
+ ],
+ "evaluation_status": [
+  "COMPLETE",
+  "PARTIAL_INPUT",
+  "REFUSED",
+  "INTERNAL_ERROR"
+ ],
+ "disposition_semantics": {
+  "PASS": "only when eval COMPLETE, zero findings, full required-scope coverage, all bindings verified",
+  "REFUSED": "input rejection (schema/bounds/plan), observe refusal, unexpected internal error",
+  "INCONCLUSIVE": "conflicting results, partial coverage, unevaluated required scope, observed-only unverifiable required bindings",
+  "FAIL": "any mandatory failure-class finding (REQUIRED_MISSING, MISSING_INVOCATION_EVIDENCE, BINDING_MISMATCH, POLICY_MISMATCH, DIGEST_MISMATCH, component findings)",
+  "owner_acceptance": "literal NOT_EVALUATED - owner acceptance is a separate owner-facing operation",
+  "publication": "reported separately; publication failure never rewrites eval outcome; not-requested => null"
+ },
+ "binding_dimensions": [
+  "commit",
+  "tree",
+  "run",
+  "attempt",
+  "job",
+  "interpreter",
+  "env_key",
+  "collection_identity",
+  "inventory_identity",
+  "evidence_schema",
+  "manifest_digest",
+  "policy_digest",
+  "custody_records"
+ ],
+ "binding_classes": [
+  "observed",
+  "asserted",
+  "derived",
+  "unknown"
+ ],
+ "provenance_rule": "binding equality does not attest independent provenance; shared-principal/candidate-controlled limitations preserved in record limitations"
+}

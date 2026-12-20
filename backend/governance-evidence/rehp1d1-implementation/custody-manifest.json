@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1d1-implementation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T23:33:40Z",
+ "root": "backend/governance-evidence/rehp1d1-implementation",
+ "note": "OD71 - REHP-1D env-identity:v1 + D2 resolved inventory implemented; candidate 9b2f481a on parent e4dc7d6b; V1-V8 PASS; canonical 4999/4982/17/0/exit0; REQ-1D-10 deferred; baseline 4968 + checkpoint 0f73761c preserved; provider verification requires separate authorization",
+ "entries": [
+  {
+   "path": "env-identity-devcheck.json",
+   "sha256": "85af31ed1ee1ef2d016f694363456123a6cce28773a11d0b4809aa4eb4ec07be",
+   "bytes": 5232
+  },
+  {
+   "path": "implementation-record.json",
+   "sha256": "dfe281b480245b351ea75f1e34f5879f39eb1efcb0d4d43fed9571f1551144d0",
+   "bytes": 7349
+  },
+  {
+   "path": "v7-canonical-run.log",
+   "sha256": "14c7608499eee7f55cd2a2350716d7fe4d5fcb784f18c295d5db09bc60040870",
+   "bytes": 11768
+  },
+  {
+   "path": "verification-outcomes.json",
+   "sha256": "2a7b2f0f232b502ea8fea9b546b35e3bb8ed63b60c8c0a8fb4917d1224b91b48",
+   "bytes": 2737
+  }
+ ]
+}

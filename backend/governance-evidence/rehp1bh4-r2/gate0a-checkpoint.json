@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1bh4-r2-gate0a",
+ "schema": "rehp1bh4-r2-gate0a/v1",
+ "created_utc_observed": "2026-12-08T03:45:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-961..990 (Option 1) + prior DEC-REHP-931..960 + original DEC-REHP-896..930 controlling for implementation",
+ "accepted_checkpoint": {"remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a", "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e", "parents": ["6feb456de85a8cc4e31adb8478d36b33d6521dc4", "40863037f89ee03483e848b09278468d5b543f46"], "verified": "fresh ls-remote; impl/u5d0b-rehp-1b-h4 absent"},
+ "stop_manifests_preserved": {
+  "h4_stop": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B/3 (P18+P24 FAIL)",
+  "h4_r1_stop": "7501b5b35e521be09d27ebc2d21b3a8d74b26ae393de687fe85b4fba6eaa099c @636B/2 (Q9+Q16 FAIL, DEC-937)"
+ },
+ "spec_binding": {"sha256": "fcc09c66aa0e7407b9237b6438996fe657c882d1a2ef0565c2245c6e3d83523f", "bytes": 7836},
+ "f153_correction": "DEC-937 premise corrected prospectively: historical local fastapi 0.162.x/sqlalchemy 2.1.8 NOT 'approved accepted versions'; DEC-964 targets: py3.14.7, fastapi 0.165.2, sqlalchemy 2.1.10, otel-api 1.45.3, pytest 9.2.0",
+ "targets_frozen": {"python": "3.14.7 (C:\\Python314\\python.exe sha256 4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9)", "fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3", "pytest": "9.2.0"},
+ "budgets": "1 metadata-resolution seq, 1 acquisition batch, 1 venv backend/.venv-h4, 1 hash-constrained install, 1 validation seq, 1 readiness recovery, then unexercised DEC-896..930 implementation authority once",
+ "findings": ["F153","F154","F155","F156","F157","F158","F159","F160"],
+ "no_h4_state": "no branch/worktree/env/test-source/candidate/push/PR",
+ "gate0_result": "PASS"
+}

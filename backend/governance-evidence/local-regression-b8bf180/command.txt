@@ -1,0 +1,1 @@
+.venv/Scripts/python -m pytest tests -q -p governance.reporter --governance-evidence governance-evidence/local-regression-b8bf180/canonical

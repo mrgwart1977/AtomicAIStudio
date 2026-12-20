@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1bh3-i-custody-manifest",
+ "schema": "rehp1bh3-i-manifest/v1",
+ "created_utc_observed": "2026-12-07T08:15:00Z",
+ "note": "MANDATORY-STOP manifest; partial evidence preserved",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/e1-output.txt",
+   "bytes": 1270,
+   "sha256": "9f02ba331261cab24fe1435180c57a473b224098d56e0e578cfa3c18e85871ed"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/e2-output.txt",
+   "bytes": 2780,
+   "sha256": "8241e8ae30a8a7f9428d72711ead160f0e2dc08e24faed57c6ec18d8c6fd752a"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/gate0a-checkpoint.json",
+   "bytes": 1407,
+   "sha256": "777ac7fd891255912c2050b44f3955626aa1c1612c222d337dd4d2de497e4ed8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/mandatory-stop-e2.json",
+   "bytes": 3371,
+   "sha256": "4adb1c4b6ff9cdd00b71a262ac41c067e9aabba9e6cf1bf4baffb0a444d7d201"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/normative-register.json",
+   "bytes": 6074,
+   "sha256": "e68ba46463f1c0def6c839736ffb170428d6c0d836e1d8cf9cc04fd88ae02ced"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i/readiness-specification-p1-p24.json",
+   "bytes": 10643,
+   "sha256": "3f9e7662a9912caf09a19aeaa89356a496f8a83cf0183086bc0b5e46e6a93014"
+  }
+ ]
+}

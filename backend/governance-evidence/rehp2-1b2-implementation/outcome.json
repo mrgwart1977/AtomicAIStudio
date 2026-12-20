@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b2-outcome",
+ "schema": "rehp2-1b2-outcome/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "selected_outcome": "A - bounded implementation and local verification complete",
+ "basis": "all IM-R2 gates pass; OD86 supplementary ruled within authority; 3 locks implemented; wheelhouse+offline install+editable build verified in 3 disposable envs; drift/d4/packaging pass; successor c27ca005 immutable; canonical 5,073 passed+17 established skips, 0 failed; digests recomputed for 5,090 collection",
+ "limitations": [
+  "provider acquire-wheelhouse path implemented but UNEXECUTED (no real CI leg run yet)",
+  "pip-26.3 bootstrap relied on locally retained cache wheel - resolver integrity grounded by installed-tree cross-verification, not index re-declaration",
+  "editable install produced one metadata entry locally (observation_allowance max 2 covers provider x2 convention)",
+  "canonical run executed under locked py3.14 env; py3.12 canonical-equivalence shown via identical collection+focused runs",
+  "locks are tracked artifacts - pyproject declarations and dep_pins.json unchanged",
+  "no OS-level network containment claimed; offline property established by --no-index + local artifact staging, not firewall proof"
+ ],
+ "minimum_next_authorization": "OD88 - provider-side execution: PR/push authorization for impl branch, real CI leg runs exercising acquire-wheelhouse on approved hosts, fresh merged-main verification, then baseline promotion decision; optional REQ-2-08/D8 remains held"
+}

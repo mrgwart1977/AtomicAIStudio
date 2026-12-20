@@ -1,0 +1,20 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "02-system-task",
+ "schema": "recon/v1",
+ "task_name": "pcs6aclfix",
+ "principal": "NT AUTHORITY\\SYSTEM",
+ "level": "highest",
+ "action": "powershell -NoProfile -ExecutionPolicy Bypass -File fix_pcs6_p2_acl2.ps1",
+ "lifecycle": "created -> run -> deleted by owner in one elevated session; residual query returns 'cannot find'",
+ "residual_artifacts": "fix_pcs6_p2_acl2.ps1 script + run\\acl-repair.log transcript retained in evidence",
+ "affected_paths": [
+  "D:\\pcs6-verify\\runtime",
+  "python312",
+  "pwsh7"
+ ],
+ "acl_result": "explicit-only, no deny ACEs",
+ "prospective_authority": "NOT prospectively authorized by DEC-PCS6CR3R15-OD154 (zero SYSTEM tasks was implied by 'zero additional administrative elevation'); deviation registered F-2-803 - owner ratified execution contemporaneously, no waiver claimed",
+ "privileged_side_effects": "bounded to three directory ACLs; transcript + verified post-state",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "artifact": "rehp-s0-pre-source-spec",
+  "schema": "rehps0-spec/v1",
+  "created_utc_observed": "2026-12-05T14:50:00Z",
+  "deliverable": 6,
+  "authorized_paths": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"],
+  "no_fourth_path": true,
+  "accepted_parent": "73aac41d5933d8cec96979aba284a55be461d6f1 (NOT stale local main 3fecfed)",
+  "intended_changes": {
+    "AGENTS.md": "checkpoint snapshot da6246a->73aac41 (CI 47487901112); snapshot-semantics + AGENTS.md procedural authority + promotion/closure records as acceptance authority; REHP-0 accepted-with-limitations + REHP-1A readiness; programmatic manifest assembly + finalized immutability + machine-observed timestamps + Source Authority Binding requirements; held-work: remove completed b3-C closure + PR220 supersession items, preserve all others; CEVIF individually-authorized reaffirmed",
+    "ROADMAP.md": "b3-C row -> formally closed (merge 73aac41/PR224/CI 47487901112/closure 07:25:10Z); PR #220 -> closed as superseded not merged; REHP-0 accepted+complete w/ limitations; REHP-1A accepted; REHP-S0 status; REHP-1B proposed next; REHP-1C-6 separately gated; CIPR high-priority; G1-R1 mandatory pre-qual; all unrelated holds preserved; closing paragraph 'closure-ready, not effective' -> effective",
+    "CHANGELOG.md": "smallest accurate consolidated entry — b3-C formal closure + REHP-0/1A acceptance; no REHP-1B implementation claim"
+  },
+  "non_goals": "no source/test/workflow/dependency/governance/migration changes; no self-referential commit identity; no REHP-1B claim; no ECG-existing claim",
+  "expected_ci_dispositions": "changes job EXECUTES and succeeds (docs-only path); frontend/tauri-check/package/backend-3.12/backend-3.14 legitimately PATH-SKIPPED (reported as skipped, never as executed)",
+  "preservation": "historical chronology, all unrelated holds, existing inventories",
+  "budget": "1 branch, 1 commit, 1 push, 1 PR, 1 PR-CI run, 0 merges/amendments/rebases"
+}

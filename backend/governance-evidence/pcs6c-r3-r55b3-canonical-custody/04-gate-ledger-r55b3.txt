@@ -1,0 +1,50 @@
+R55B3 GATE LEDGER — mechanical totals.
+J-A01 repo authority 21c84a6c no drift ............. SAT
+J-A02 substantive 7eeaff37/5285/394/2190+12 ......... SAT
+J-A03 r6 be144644 + drivers + lineage + runtime .... SAT
+J-A04 workspace b6c84b28 + ECG untouched ........... SAT
+J-A05 R55B2 7/7 + predecessors re-verified ......... SAT
+J-A06 R52 37/37 preserved .......................... SAT
+J-A07 OD201-204 verified; OD205 registered ......... SAT
+J-B01 204 constant at 6 verified boundaries ........ SAT
+J-B02 245 = 41+204 arithmetic accepted ............. SAT
+J-B03 204 causal attribution (eras/checkpoints) .... SAT
+J-B04 41-attribution: boundary-exact + residual 6 .. SAT
+J-B05 historical parser provenance: not recoverable. SAT (disclosed)
+J-B06 i5 eligible / i6 closed / i7 OPEN ............ SAT
+J-C01 tool sealed c5697422/4838B pre-execution ..... SAT
+J-C02 static acceptance: read-only/deterministic ... SAT
+J-C03 invocation 1 completed exit 0 ................ SAT
+J-C04 invocation 2 identical payload hash .......... SAT
+J-C05 canonical counters generated mechanically .... SAT
+J-C06 -6 delta decomposed to 0 residual ............ SAT
+J-C07 v1 txt/json-sniffing limitation disclosed ..... SAT
+J-C08 canonical authority adopted (this scope) ..... SAT
+J-D01 frozen inventory verified unchanged .......... SAT
+J-D02 dedup pair + reconstruction verified ......... SAT
+J-D03 successor retention gen-2 declared ........... SAT
+J-E01 topology A verified (3 devices) .............. SAT
+J-E02 primary root owner-approved .................. SAT
+J-E03 backup root owner-approved (device-bound) .... SAT
+J-E04 temp architecture owner-approved ............. SAT
+J-E05 capacity >=2.7GB verified .................... SAT
+J-F01 age v1.4.0 asset+sha256+proof verified ....... SAT
+J-F02 gh-attestation verify path identified ........ SAT
+J-F03 tooling install authorization ................ ODR
+J-F04 owner identity+recovery setup ................ ODR
+J-F05 public recipient ............................. ODR
+J-F06 owner keygen procedure (PQ hybrid) ........... SAT (prepared)
+J-G01 440-vs-448 resolved; ceiling 580 corrected ... SAT
+J-G02 ciphertext bound <=1,942,800,000 ............. SAT
+J-G03 invocations 137 (creation only) .............. SAT
+J-G04 duration <=60min provisional ................. SAT
+J-G05 execution seal: incomplete-pending ........... PO
+J-G06 i7 owner disposition required ................ ODR
+J-Z01 behavioral executions 0 ..................... SAT
+J-Z02 canonical invocations 2 (authorized max) ..... SAT
+J-Z03 age/keygen/tool installs+invocations 0 ....... SAT
+J-Z04 key gen / private-identity access 0 .......... SAT
+J-Z05 archive/encryption/destination writes 0 ...... SAT
+J-Z06 transfers/uploads/mutations 0 ................ SAT
+=== TOTALS: 47 gates — SAT 42 / ODR 4 / PO 1 ===
+(mechanical recount verified: 42+4+1=47)

@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar4c",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-09T20:12:51Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1c3ar4c",
+ "entries": [
+  {
+   "path": "r4c-record.json",
+   "sha256": "88fb5969a84fca9e41d332cc25abd5276d326f6a2e2c16a111ea2634dc1a06dc",
+   "bytes": 4521
+  }
+ ],
+ "entry_count": 1
+}

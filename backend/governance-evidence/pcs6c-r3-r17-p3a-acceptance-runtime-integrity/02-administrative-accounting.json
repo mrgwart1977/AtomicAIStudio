@@ -1,0 +1,29 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "02-admin-accounting",
+ "schema": "recon/v2",
+ "od153": {
+  "elevated_invocations": 3,
+  "admin_sessions": 2,
+  "ceiling": "1 session - exceeded (F-2-802 adjacent)",
+  "dev_agent_write_probes": "5 writes + 2 reads exceeded literal inspection authority - F-2-802"
+ },
+ "od154": {
+  "elevated_invocations": 3,
+  "system_tasks": 1,
+  "signins": 2,
+  "signin_ceiling": "1 initial - second runas counts as additional sign-in - F-2-805",
+  "report_discrepancy": "OD154 reported 4 elevated ops; actual = 3 scripts + 1 task lifecycle - reconciled"
+ },
+ "od155": {
+  "elevated_invocations": 0,
+  "pycompile_invocations": 1,
+  "artifact": "__pycache__ created then removed by dev agent"
+ },
+ "od156": {
+  "pycompile_invocations": 1,
+  "note": "RR17-22 ceiling said zero - F-2-806 registered (syntax verification tool, no workload/supervisor execution)"
+ },
+ "mandatory_stop_compliance": "no mid-stage stop triggered; all discrepancies registered prospectively; technical results preserved without compliance claim",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

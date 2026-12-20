@@ -1,0 +1,70 @@
+"""RR-06-A isolated probe harness — replicates l91's forced-termination
+scenario using the test module's own helpers. Untracked diagnostic code;
+synthetic tmp roots only; no tracked file modified."""
+import json, os, subprocess, sys, tempfile, time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tests import test_runtime_enrollment_u5d0b4 as T
+from app.domain import runtime_enrollment as ren
+
+OUT = Path(__file__).resolve().parent / "probe-results.jsonl"
+recs = []
+
+def run_iter(tag):
+    tmp = Path(tempfile.mkdtemp(prefix="rr06a-"))
+    scn = T._single()
+    _gid, _ir, iid, sd, _ev = T._enrolled(scn, tmp)
+    er = tmp / "enr"
+    cp = T._spawn("revoke_killable", tmp, nonce="pm-k1-" + tag,
+                  extra={"subject_digest": sd, "target_iid": iid})
+    flag = tmp / "holding.flag"
+    t0 = time.time()
+    while not flag.exists() and time.time() - t0 < 60:
+        time.sleep(0.1)
+    rec = {"iter": tag, "flag_seen": flag.exists(),
+           "flag_latency_s": round(time.time() - t0, 3)}
+    # P2: observe while child demonstrably holds the lock mid-seam
+    vb = ren.verify_enrollment(er, iid)
+    rec["v_before_kill"] = {k: vb.get(k) for k in
+                            ("state", "uncertain_cause", "historical_disposition", "refusals")}
+    cp.kill()
+    rec["child_rc"] = cp.wait(timeout=30)
+    rec["child_exited_confirmed"] = True
+    # P1: immediate observation after confirmed termination
+    t_kill_done = time.time()
+    v0 = ren.verify_enrollment(er, iid)
+    rec["v_immediate"] = {k: v0.get(k) for k in
+                          ("state", "uncertain_cause", "historical_disposition")}
+    rec["immediate_ms"] = round((time.time() - t_kill_done) * 1000, 1)
+    # P1/P4: bounded poll for availability + final ledger state
+    avail_ms = None
+    polls = 0
+    v_final = v0
+    while time.time() - t_kill_done < 10:
+        polls += 1
+        v = ren.verify_enrollment(er, iid)
+        if v.get("uncertain_cause") not in ("ledger_busy", "enrollment_locked"):
+            v_final = v
+            avail_ms = round((time.time() - t_kill_done) * 1000, 1)
+            break
+        time.sleep(0.05)
+    rec["lock_available_ms"] = avail_ms
+    rec["polls"] = polls
+    rec["v_final"] = {k: v_final.get(k) for k in
+                      ("state", "uncertain_cause", "historical_disposition")}
+    evs = T._events(er)
+    rec["ledger_events"] = len(evs)
+    if evs:
+        ev = json.loads(evs[-1].read_text(encoding="utf-8"))
+        rec["last_event_keys"] = sorted(ev)[:8]
+        rec["last_event_etype"] = ev.get("etype") or ev.get("event",{}).get("etype")
+        rec["last_event"] = ev.get("disposition") or ev.get("event",{}).get("disposition")
+    # drain child pipes post-mortem (diagnostic only)
+    recs.append(rec)
+    print(json.dumps(rec, default=str))
+
+os.environ["RR06A_OUT"] = str(OUT)
+for i in range(3):
+    run_iter(f"iter{i+1}")
+OUT.write_text("\n".join(json.dumps(r, default=str) for r in recs), encoding="utf-8")

@@ -1,0 +1,23 @@
+{
+ "active_main": {
+  "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+  "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+  "count": 5040
+ },
+ "candidate": {
+  "canonical_set_sha256": "41191c2846f535016552408eee29abb3d4d5f724d74ea17593d4ea80a04691bf",
+  "collection_order_sha256": "3dcaaca21377167a65ddabe4cbf00648f094725e591b76a5da90bc9e58abecbc",
+  "count": 5110,
+  "recipes": [
+   "nodeid-set-lf-utf8/v1",
+   "nodeid-order-lf-utf8/v1"
+  ]
+ },
+ "delta": "+20 (S91-S110) vs OD87 candidate; all 5090 predecessor identities preserved; no promotion",
+ "predecessor_od87": {
+  "canonical_set_sha256": "bbedfaba6a03c09be8eda945146caacb7b05400890a89e9b5597a0c23e6f502e",
+  "collection_order_sha256": "ec9fd93c6c2c8d346eac6a30b38ee4fdeb8393a951ec50479699193cf19981d8",
+  "count": 5090
+ },
+ "schema": "r2-digests/v1"
+}

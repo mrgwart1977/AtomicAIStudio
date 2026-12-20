@@ -1,0 +1,73 @@
+{
+  "artifact": "rehp1b-final-j7-j12",
+  "schema": "rehp1bf-j2/v1",
+  "created_utc_observed": "2026-12-05T18:30:00Z",
+  "deliverables": [9, 10, 11, 12, 13, 14],
+  "J7_evidence_accounting": {
+    "unit": "per-name byte accounting (logical named bytes, not physical allocation)",
+    "enumeration_bound": "dir_entries ceiling (10,000) enforced during walk",
+    "coverage": "descriptors, reservations, terminal, receipts, outputs, temps under ns all counted",
+    "hardlinks": "each name counted at least once -> conservative overcount (documented)",
+    "inaccessible": "scandir/stat errors -> CorruptState refuse (never silent absent)",
+    "prelaunch_commitment": "projected = usage + needed_evidence_bytes + 8192 record bound, checked INSIDE the lock before reservation commits",
+    "concurrent_serialization": "all capacity checks inside the single ns lock -> workers cannot overcommit simultaneously",
+    "lock_ordering": "single ns lock per authorization; publication does not take a second lock — no lock ordering cycle (budget lock released before child launch)",
+    "budget_lock_lifetime": "lock released at reserve() return — NOT held during child execution",
+    "terminal_headroom": "8192 B record bound included in projection before launch; output bounds are spec limits",
+    "limitation": "logical named-byte accounting only; global quotas/external writers outside guarantee (ECG-R18 prospective)"
+  },
+  "J8_publication_terminal": {
+    "temp_designation": "explicit create_temp in dest dir (same-fs), bounded",
+    "os_link": "non-replacing; FileExistsError->Conflict; EXDEV/EPERM/ENOTSUP->Unsupported",
+    "existing_dest": "refused, never modified",
+    "no_fallbacks": "no os.replace, no rename-fallback, no dest deletion, no direct finalized writes",
+    "verify": "post-publish sha256+size re-read of DEST; mismatch->Refused (published bytes preserved)",
+    "L3_injection": "post-publish verify-failure test monkeypatched verify_identity — SIMULATED injection, classified; not platform-fault proof",
+    "concurrency": "8-thread same-dest test: exactly 1 winner via os.link atomicity (REAL concurrency)",
+    "terminal_ordering": "reserve->launch->observe->finalize->verify->publish terminal->verify->receipt enforced in _finalize",
+    "output_before_terminal": "terminal['artifacts']['outputs'] carries verified {path,sha256,size}; mandatory_missing detection when custody FAILED after observed execution",
+    "child_exit_vs_custody": "independent dims; OBSERVED_EXIT+PUBLICATION:FAILED verified (terminal conflict test)",
+    "acceptance": "NOT_EVALUATED constant",
+    "no_multi_file_atomicity_no_durability_claim": true
+  },
+  "J9_process_lifecycle": {
+    "popen": "direct argv [executable]+argv, shell=False, explicit cwd, env=spec.env only",
+    "timeout": "monotonic deadline poll(20ms)",
+    "escalation": "terminate()->wait(5s)->kill()->wait(5s)->UNCERTAIN_ORPHAN_RISK if still alive",
+    "fixed_waits": "5s terminate grace + 5s kill grace — within cleanup_seconds ceiling 60 and per-auth limits",
+    "readers": "daemon threads, bounded buffers, bounded join min(cleanup_seconds,5s) — never unbounded communicate/join",
+    "post_join": "no stream mutation after join; sinks frozen at publish",
+    "inherited_handles": "grandchild holds pipe 8s > 5s join bound -> ORPHAN_RISK observed + wrapper unblocked",
+    "L4_orphan_fixture": "synthetic descendant exits on its own (~8s); no reaper claimed; residual = bounded sleeping python",
+    "no_descendant_containment_claim": true,
+    "pct_held": true
+  },
+  "J10_sensitivity_bounds": {
+    "env_allowlist": "env=spec.env only (ambient never inherited); sensitivity.allowed_env must cover spec.env at validation",
+    "sensitive_args": "terminal argv '<redacted>' + argv_digest (sha256 of canonical argv) — association preserved without echo",
+    "restricted": "sensitivity.restricted_output flag supported; custody classes include RESTRICTED",
+    "sentinel_only": "SEKRIT-VALUE synthetic sentinel — no real credentials",
+    "redaction_vs_storage": "redaction removes from terminal; raw custody remains bounded file artifacts — not a secure-storage claim",
+    "no_exhaustive_detection_no_hash_safety_claim": true,
+    "ceilings": "all 15 verified individually in validation; spec-level + aggregate cmdline 32767 + env-block 32767",
+    "per_auth_limits": "limits dict within ceilings required for smaller execution bounds",
+    "truncation": "single-chunk overflow flagged after E2 correction (verified)",
+    "no_ceiling_substitution": "spec rejects limits>ceiling; absence of limits uses conservative defaults in runner"
+  },
+  "J11_filesystem_boundary": {
+    "L7_junction": "mklink /J real junction created in fixture; _reparse detects via st_file_attributes&0x400 -> LockRefused/PublicationRefused verified",
+    "boundary": "local NTFS only: reparse/junction/symlink refusal, containment realpath, UNC evidence_root rejected at spec level, hardlink+msvcrt required -> Unsupported fail-closed",
+    "unsupported": "EXDEV/EPERM/ENOTSUP -> PublicationUnsupported; msvcrt failure -> LockRefused/Timeout",
+    "no_universal_claim": "successful link/lock != universal fs support; detection limits documented",
+    "no_probes_no_expansion": true
+  },
+  "J12_formal_reconciliation": {
+    "A": "4680 collected; 4633 preserved + 47 new; 0 removals/renames/dupes — from retained collect-only output (4680 lines)",
+    "B": "33 passed exit 0", "C": "14 passed exit 0", "D": "87 passed exit 0",
+    "E": "manifest/policy/collection/change-inventory each separate exit 0; J1 deviation per above; 6 files classified OTHER; digests enforced unchanged",
+    "F": "4680 collected; 4663 passed; 17 established local skips (enumerated identities+reasons); 0 failed; exit 0; 2008.55s; all 47 new passed; 2190 protected; 193 qual; 227 enroll; 87 gov; l91/x10/a87 passed; 0 violations",
+    "exceptions": "6 conditional local exceptions inside the 17-skip set, governed by unchanged policy",
+    "skips_not_described_as_passed": true,
+    "no_repeated_invocation": true
+  }
+}

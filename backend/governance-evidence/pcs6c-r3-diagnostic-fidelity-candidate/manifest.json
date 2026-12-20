@@ -1,0 +1,63 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6c-r3-diagnostic-fidelity-candidate",
+  "authorization": "DEC-PCS6CR3-OD139",
+  "sealed_utc": "2026-12-15T10:05:00Z",
+  "entries": [
+    {
+      "path": "00-od138-reconciliation.json",
+      "size": 4025,
+      "sha256": "8fca578e7fb8aeac1f41bdd9ab4f499bf82e53f93e59b6799736e74906f76cc3"
+    },
+    {
+      "path": "01-implementation-plan.json",
+      "size": 5273,
+      "sha256": "8171f7a9364042479b853278fdfe0554b8b0a441bc7dbfc83ec1d83027a6a3e3"
+    },
+    {
+      "path": "02-diff-and-contract.json",
+      "size": 870,
+      "sha256": "2dda8731127ffb62af0eeccc332be10ea6d198b8ac990395641c14e3bc5b1f63"
+    },
+    {
+      "path": "03-verification-results.json",
+      "size": 2200,
+      "sha256": "bc2ab738f5605671fec3b4c423692d3dea55e53fbd4541470a5244ca1ad1b60b"
+    },
+    {
+      "path": "04-candidate-identity.json",
+      "size": 414,
+      "sha256": "ca5690dd260b1337dbadfda6d882791944c86cd8eb535597d350285a1275a6c1"
+    },
+    {
+      "path": "05-gate-ledger.json",
+      "size": 3942,
+      "sha256": "66fe831fd364841af9415dda82887684931dff664b889ba17c42820a7b522676"
+    },
+    {
+      "path": "06-findings.json",
+      "size": 859,
+      "sha256": "223460b44906b29b4674b94589c39911181e3473c9082253b8867668f38612b3"
+    },
+    {
+      "path": "07-invocation-ledger.json",
+      "size": 2285,
+      "sha256": "04e828aaccb108bfe7e34d8c9fcd1bf4959747951e5af513f9c8c464d2f5f4cd"
+    },
+    {
+      "path": "08-cleanup-and-holds.json",
+      "size": 726,
+      "sha256": "8484de8fec65a2ee3b4c9197f46922a3754163f0557a6738919034137853edfe"
+    },
+    {
+      "path": "v5-312.log",
+      "size": 13802,
+      "sha256": "b4fd39c1232b9f7c7ff7a01a53308d35493d55d0a7a05c52038163e4226c2f4b"
+    },
+    {
+      "path": "v5-314.log",
+      "size": 13698,
+      "sha256": "39961f4d2dbb75ae86a37322f95bdce2f15449275a50d8ba1b7e3cd9924dc01d"
+    }
+  ]
+}

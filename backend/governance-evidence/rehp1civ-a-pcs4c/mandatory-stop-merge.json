@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1civ-a-pcs4c-stop",
+ "schema": "mandatory-stop/v1",
+ "created_utc_observed": "2026-12-10T17:14:00Z",
+ "decision_identity": "DEC-PCS4C-OD48 — merge operation aborted: provider GraphQL failure; MANDATORY STOP under authorization section 17/39.",
+ "pre_merge_state": {
+  "gate0": "PASS — 47 pkgs/183 entries byte-verified zero-mismatch; pcs4b manifest 7754f669 exact; OD45 closure cae90b58/10480 exact",
+  "identities": "main c90ade784efd16a6026f295f9b689b058327e89d; candidate 38719482390f66cf89c02a96e295f3aa6ccf4ee7/tree 2439e7fb3e5fc6f97591ed43423186d3fbff05c8/parent c90ade78; PR #244 open/unmerged/clean/mergeable/no-auto-merge; ruleset 7 contexts @15368 strict bypass[]; worktree b6c84b28+4; local main 3fecfeda",
+  "f_pcs4_01": "preserved — v1->v2 comment correction descriptive, evaluator ci-accept/v2 confirmed, OD47 prospective publication authority",
+  "f_pcs4_04": "DISPOSITION B — historical binding limitation retained: no contemporaneous pre-verification input digests recorded during PCS-4A (write-tree equivalence was post-hoc); limitation permanently recorded; integration acceptance independently supported by occurrence 48576208857/1 exact-candidate evidence; no retrospective upgrade; no concealed failure; no cross-occurrence aggregation",
+  "f_pcs4_05": "RESOLVED — per-leg 4,935 collected/4,925 passed+1 call-skip+9 setup-skips (exact frozen 10-identity sets)/0 failures/0 errors/0 dupes/exit 0; nodeid-set digest 0eedf58b9758644e886594112d43a21ffacb9f05f29262005d4eb4ecb27fb027 identical both legs AND equal to accepted baseline collection evidence (pcs3c evidence, run 48464364861); 17/17 mandatory identities passed both legs with individual outcomes recorded"
+ },
+ "ic4": "IC4-01..12 established — pre-merge decision PASS",
+ "preflight": "2026-12-10T17:12:47Z — all live conditions verified",
+ "merge_attempt": {
+  "command": "gh pr merge 244 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit 38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "executed_utc": "2026-12-10T17:12:53Z",
+  "result": "GraphQL provider error: 'Something went wrong while executing your query' — trace E924:144F4E:167BAE1:407990B:6B1ADD93",
+  "exit_status": 1
+ },
+ "post_failure_state": {
+  "verified_utc": "~2026-12-10T17:14:00Z",
+  "pr_244": "open, merged=false, merge_commit_sha=09ec69e1 (pre-merge test merge, NOT an integration commit)",
+  "remote_main": "c90ade784efd16a6026f295f9b689b058327e89d — UNCHANGED",
+  "candidate_branch": "38719482390f66cf89c02a96e295f3aa6ccf4ee7 — intact",
+  "ruleset": "7 contexts, unchanged",
+  "no_partial_mutation": "no merge commit created; no main advancement; no settings change; no provider occurrence triggered"
+ },
+ "stop": "MANDATORY STOP — merge command failed at provider level; no retry performed (automatic retry prohibited); actual state preserved; separate owner disposition requested. A single re-issuance of the identical guarded merge command requires explicit owner re-authorization."
+}

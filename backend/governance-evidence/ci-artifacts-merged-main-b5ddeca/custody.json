@@ -1,0 +1,41 @@
+{
+  "accounting": {
+    "c1": 43,
+    "collection": 4481,
+    "enrollment": 227,
+    "gov": 85,
+    "passed": 4471,
+    "protected": 1997,
+    "skips": 10,
+    "violations": 0
+  },
+  "commit": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a",
+  "contexts": {
+    "backend-312": "success",
+    "backend-314": "success",
+    "changes": "success",
+    "frontend": "success",
+    "package": "success",
+    "tauri-check": "success"
+  },
+  "custody": "merged-main b5ddeca run 47252373398 attempt 1",
+  "legs": {
+    "backend-312": {
+      "archive_sha": "87cf6d7468d112d0762b2e0cf4bcc5fb4a2316fd6a0675ba803d76dcd75243fa",
+      "artifact": 15804767995,
+      "canonical_sha": "b504d81f28cbe273171b4e617e5554c1512e2aa14fe1b211a4d908d18021f106",
+      "canonical_size": 2748216,
+      "duration": "48m37s",
+      "job": 144737137562
+    },
+    "backend-314": {
+      "archive_sha": "13dacc329285f47ee1ecb175633f1d22404a67627397afd06557fcf4e5af6027",
+      "artifact": 15804717879,
+      "canonical_sha": "ef071f51c3d1396a87c5399d1c5ecb80f81be150f0dc9267fd67b848a1d9b4be",
+      "canonical_size": 2748216,
+      "duration": "46m58s",
+      "job": 144737137554
+    }
+  },
+  "tree": "c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38"
+}

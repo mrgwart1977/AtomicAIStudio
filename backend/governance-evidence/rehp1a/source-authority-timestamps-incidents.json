@@ -1,0 +1,45 @@
+{
+  "artifact": "rehp1a-source-authority-timestamps-incidents",
+  "schema": "rehp1a-d222324/v1",
+  "created_utc_observed": "2026-12-05T14:58:00Z",
+  "deliverables": [22, 23, 24],
+  "source_authority_binding": {
+    "associations": {
+      "accepted_checkpoint": "owner-accepted main commit sha (create-only promotion record)",
+      "authorized_source": "the full accepted commit the candidate must derive from",
+      "actual_working_HEAD": "current local HEAD (informational)",
+      "candidate_parent": "candidate's first parent == authorized source sha",
+      "candidate_commit_tree": "candidate sha + tree sha",
+      "tested_commit_tree": "what CI actually executed",
+      "merged_main_identity": "merge commit + parents [base, head]",
+      "owner_accepted_identity": "promotion-record recorded identity"
+    },
+    "failure_assessments": {
+      "stale_local_main": "candidate based on ancestor of accepted main -> REFUSE (parent != authorized source)",
+      "wrong_parent": "candidate parent != authorized source -> REFUSE",
+      "equivalent_tree_unauthorized_parent": "same tree different parent -> REFUSE; tree equivalence does NOT authorize parent deviation",
+      "branch_movement": "branch name moves -> NOT evidence; commit sha is",
+      "candidate_amendment": "candidate sha changes post-authorization -> REFUSE, needs re-authorization",
+      "tested_source_mismatch": "tested commit != candidate -> REFUSE",
+      "merge_tree_mismatch": "merged tree != candidate tree -> REFUSE",
+      "source_identity_uncertainty": "unresolvable -> REFUSE (fail-closed)"
+    },
+    "fail_closed": "mandatory source association missing or inconsistent -> refuse; never infer",
+    "no_tree_equivalence_authorization": true
+  },
+  "machine_observed_timestamps": {
+    "event_classes": {"observed_process_start": "measured", "observed_process_completion": "measured", "observed_publication": "measured at atomic publish", "external_workflow_event": "observed + provenance", "authoring_assertion": "labeled non-observed", "planned_future": "labeled", "fs_metadata": "fs-declared", "monotonic_duration": "monotonic delta"},
+    "provenance": "each timestamp declares source+uncertainty",
+    "ordering": "cross-system ordering via observed sequence + provenance, not naive sort",
+    "mandatory_rule": "manually-estimated authoring labels CANNOT satisfy observed-event requirements",
+    "edge_cases": {"clock_adjustment": "detect via monotonic vs wall divergence", "interruption": "record partial observed events", "disagreement": "report both sources", "future_dated": "observed-event fields never future-dated"},
+    "acceptance_critical_ordering": "validated prospectively"
+  },
+  "incident_classification_consistency": {
+    "separate_dimensions": {"evidence_status": "observed|retained|inferred|unavailable", "causal_confidence": "established|inferred|unresolved", "lifecycle_disposition": "open|resolved|closed_with_limitations|permanent_limitation", "severity": "low|medium|high", "technical_impact": "qualitative", "evidence_custody_impact": "qualitative", "owner_disposition": "ratified|pending", "improvement_association": "linked REHP item"},
+    "stable_identity": "each incident has stable id across inventories",
+    "distinct_count_semantics": "distinct-count = unique ids; dimension totals may exceed distinct count (non-exclusive) — declared semantics prevent ambiguous totals",
+    "overlapping_attributes": "explicitly allowed and declared",
+    "no_separate_db": "incidents live in evidence inventory, not a separate database"
+  }
+}

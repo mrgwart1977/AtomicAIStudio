@@ -1,0 +1,50 @@
+{
+  "schema": "pcs6a-invocation-ledger/v1",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "read-only",
+      "action": "git ls-remote / rev-parse origin/main; custody byte-verification of OD131/132/133 manifests (13+106+87 entries)"
+    },
+    {
+      "seq": 2,
+      "kind": "read-only",
+      "action": "recover promotion-and-closure/v1 record + final-activation-verification from rehp3d-formal-closure"
+    },
+    {
+      "seq": 3,
+      "kind": "read-only",
+      "action": "recover OD118 CIPR matrix, findings register, canonical digests; re-verify order digest on retained collections"
+    },
+    {
+      "seq": 4,
+      "kind": "local",
+      "action": "git worktree add AtomicAIStudio-pcs6a -b docs/pcs6-rehp3-sync 7eeaff37 (uniqueness verified first)"
+    },
+    {
+      "seq": 5,
+      "kind": "read-only",
+      "action": "read AGENTS.md + ROADMAP.md; stale-statement inventory"
+    },
+    {
+      "seq": 6,
+      "kind": "local",
+      "action": "python count of test_governance_*.py nodeids in retained 5,285 canonical collection -> Tier-2 721/21"
+    },
+    {
+      "seq": 7,
+      "kind": "local",
+      "action": "bounded edits to AGENTS.md (5 sites) + ROADMAP.md (3 sites)"
+    },
+    {
+      "seq": 8,
+      "kind": "read-only",
+      "action": "git diff review; stale-token scans; boundary check; migration-head check; job-name check (.od132-work/jobs-raw.json)"
+    },
+    {
+      "seq": 9,
+      "kind": "local",
+      "action": "evidence package assembly under fresh namespace; single frozen commit; postfreeze verification; manifest seal + byte-verify"
+    }
+  ]
+}

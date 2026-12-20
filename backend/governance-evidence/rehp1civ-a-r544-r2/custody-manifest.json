@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-a-r544r2-manifest",
+ "schema": "rehp1civ-a-r544r2-manifest/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r544-r2/",
+ "entries": [
+  {
+   "path": "candidate-acceptance.json",
+   "sha256": "5bfc57e6d10945c6f8a2a1472506820f3b5ccc99bf7bbe1867d5b93c616b5832",
+   "bytes": 2133
+  },
+  {
+   "path": "cld-closure.json",
+   "sha256": "de964b04b1607a484d900f893602972303a5392cbf8b1f887b225522c537be90",
+   "bytes": 1159
+  },
+  {
+   "path": "findings-r544-a01-a08.json",
+   "sha256": "dda06abe462a0e9dee7a59ed971d514121957ec5190dcc7dc4561c768e7a879e",
+   "bytes": 1949
+  },
+  {
+   "path": "gate0-checkpoint.json",
+   "sha256": "7ce2ed9a05243a73ecc99c83b288fd968d958cc6921e8601be2040de2d14e43d",
+   "bytes": 2354
+  },
+  {
+   "path": "gate0a-acceptance.json",
+   "sha256": "b1a0474610b635633a49c5811af0e9ec1e694d09571f7db565b2a495da7fb964",
+   "bytes": 1039
+  },
+  {
+   "path": "r55-readiness.json",
+   "sha256": "d142d201671e166ee11d5d4d65ae03edd3e84a6aa20ef25c029c6d03f4d6715d",
+   "bytes": 4842
+  },
+  {
+   "path": "stage-r-dispositions.json",
+   "sha256": "613085ea878ee40390bcfdb71d65ebf286dbdba4b7d3731a2748bb59b1719598",
+   "bytes": 3956
+  },
+  {
+   "path": "tab-closure.json",
+   "sha256": "cf482c4e7d0c4baf53f3323ab2f3f2379a9d949e559d66c38755a2534808b645",
+   "bytes": 1244
+  }
+ ],
+ "entry_count": 8
+}

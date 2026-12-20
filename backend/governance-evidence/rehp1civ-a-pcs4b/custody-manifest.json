@@ -1,0 +1,69 @@
+{
+ "artifact": "rehp1civ-a-pcs4b",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T16:11:37Z",
+ "root": "backend/governance-evidence/rehp1civ-a-pcs4b",
+ "entries": [
+  {
+   "path": "artifacts-list.json",
+   "sha256": "eb48363a31c14bfcd9b6487310117dc7d5385cf4668b493a03c017e89de45098",
+   "bytes": 3770
+  },
+  {
+   "path": "atomic-dream-engine-nsis.zip",
+   "sha256": "d6b3e2f9bae59491fe24d56f73259933821028c35d4fb78250da2dfd3a312a11",
+   "bytes": 76742943
+  },
+  {
+   "path": "backend-312-48576208857-1.zip",
+   "sha256": "1a7a23a30b82b9dc78c4843168f1a98408926d91437bc45f4f232c18d2a30017",
+   "bytes": 181694
+  },
+  {
+   "path": "backend-314-48576208857-1.zip",
+   "sha256": "bde8a220ab812f4d2ddcc2e15a229e5d9f3fcd3e1d97a6922efc5b5114d3e2de",
+   "bytes": 181695
+  },
+  {
+   "path": "changes-job-log.txt",
+   "sha256": "68485c0d6f0c1344801e614fae032064ab968f3b01cdbdc4e1ac2ef1c0a4e5ea",
+   "bytes": 45964
+  },
+  {
+   "path": "checkruns-3871948.json",
+   "sha256": "2d67028e35bf0e763f740b4f794ba0c5eefdff2ae1e15e267f78dec4d28504e2",
+   "bytes": 25170
+  },
+  {
+   "path": "classification-48576208857-1.zip",
+   "sha256": "466809e6efb0fbab464f99ca6a995453d5173c1bb7c62d9f9378be123585cd66",
+   "bytes": 365
+  },
+  {
+   "path": "governance-accept-48576208857-1.zip",
+   "sha256": "6b6dbf2c8622d271e2b0f822d151dae71caefebd02adf972906c9cf3e7516e74",
+   "bytes": 415
+  },
+  {
+   "path": "jobs-48576208857.json",
+   "sha256": "42ab8e57a823c0ecbfbd0582eae4943ad2d0e0e5f41251b2fb23ab6b3bd3c7ad",
+   "bytes": 22557
+  },
+  {
+   "path": "pcs4b-record.json",
+   "sha256": "20251ad6c6c51d52f103a46ec83ff02090efbb79e05e4d757d5fadac5ee6d4f5",
+   "bytes": 9591
+  },
+  {
+   "path": "pr-244.json",
+   "sha256": "9a106a7a5f629accd051fcc14b566a7b06f43eab6fa8006d946698225b08f56f",
+   "bytes": 17433
+  },
+  {
+   "path": "run-48576208857.json",
+   "sha256": "7e0d60b76fe0ee3979a583057ce13d45a01e832861ed507a0c863999ddf05f29",
+   "bytes": 13632
+  }
+ ],
+ "entry_count": 12
+}

@@ -1,0 +1,43 @@
+{
+  "attempt": 2,
+  "branch": "main",
+  "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+  "custody": "recovery attempt-2 run 47210418637",
+  "enforcement_steps": {
+    "change_inventory": "skipped (push)",
+    "manifest": "success",
+    "policy": "success",
+    "tested_identity_pr": "skipped",
+    "tested_identity_push": "success",
+    "upload": "success",
+    "verify_evidence": "success"
+  },
+  "event": "push",
+  "files": {
+    "governance-evidence/ci-artifacts-merged-main-d159496-recovery/governance-evidence-backend-314-47210418637-2/evidence-backend-314.jsonl": {
+      "sha256": "32ed69bad4831bd696636a70d060bb9d8c4c349344075650f66ac181f1434eb3",
+      "size": 2721061
+    },
+    "governance-evidence/ci-artifacts-merged-main-d159496-recovery/raw/a-314.zip": {
+      "sha256": "4b7d3589ba30ef834412dba232740d600025eb6f7c31755fb4add577cca25505",
+      "size": 162141
+    },
+    "governance-evidence/ci-artifacts-merged-main-d159496-recovery/verify-314.json": {
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    }
+  },
+  "recovery_job": {
+    "artifact_created": "2026-12-04T00:09:18Z",
+    "artifact_id": 15786853436,
+    "completed": "2026-12-04T00:09:22Z",
+    "duration": "56m03s",
+    "env_key": "ci-windows-py3.14",
+    "expires": "2027-03-03T23:13:16Z",
+    "job_id": 144677761798,
+    "runner": "GitHub Actions 1000002564",
+    "started": "2026-12-03T23:13:19Z"
+  },
+  "run": 47210418637,
+  "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b"
+}

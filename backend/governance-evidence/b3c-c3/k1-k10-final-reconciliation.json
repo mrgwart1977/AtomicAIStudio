@@ -1,0 +1,50 @@
+{
+  "artifact": "u5d0b-b3c-c3-k1-k10-final-reconciliation",
+  "candidate": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+  "tree": "924773f18c285a333095bc43086562868525c30d",
+  "accepted_main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "dispositions": {
+    "K1": {
+      "result": "PASS",
+      "detail": "bdf0e3f (tree 56cc3169, branch feat/...-evidence) and a8f9145 (tree a0c3b17f6e492bab2935a70a564607ef11acd496, branch feat/...-recovery) both parented by 83a8fce, intact, unamended; zero remote refs contain either SHA; no PR other than 219 touches them; all failure artifacts + console overflows retained. LIMITATION: remote-absence + local push history do not strictly prove historical non-publication (refs could have been deleted) \u2014 no evidence of any such event exists in reflog or CI history."
+    },
+    "K2": {
+      "result": "PASS",
+      "detail": "F1: _result fixture carries profile_id (test_qualification_c3.py); F2: qualification_evidence.py:213-228 wraps ap._verify_result_integrity translating KeyError/TypeError to controlled refusals only \u2014 no exception broadening, no unrelated suppression; c1/c2 production sources untouched; all 13 H5 nodes (TestMalformedResult) preserved, passed in E1 96/96 + formal B 96/96 + CI 4621. Recomputed digest never claimed as provenance."
+    },
+    "K3": {
+      "result": "PASS",
+      "detail": "test_oversized_record_refused identity preserved; pad=[\"x\"*4000]*34: 4000<=4096 MAX_STRING_CHARS, 4000<=16384 MAX_STRING_BYTES, ~37 metadata nodes<=512, depth<=8, input<=262144; canonical rec_bytes>MAX_RECORD_BYTES=131072 asserted at test lines 315-319; BOUND_RECORD enforced at qualification_evidence.py:390-391 (post-norm, pre-filesystem); no bound or order change."
+    },
+    "K4": {
+      "result": "PASS",
+      "detail": "qualification_evidence.py:250-302 \u2014 ancestor loop 269-278 (each component real dir, non-link, non-reparse); mkdir(exist_ok=True) 286 with FileExistsError tolerance 287-288, other OSError -> CONTAINMENT 289-290; UNCONDITIONAL revalidation 296-301: absent+create -> CONTAINMENT; existing must pass islink+reparse+is_dir \u2014 file/symlink/junction/reparse/inaccessible all refuse; lock O_CREAT|O_EXCL post-resolution 412-418 (FileExistsError->CONTENTION); scan+capacity inside lock 423-447; threat model/observation-point limits documented in comments 291-295."
+    },
+    "K5": {
+      "result": "PASS",
+      "detail": "TestConcurrentInit 5 nodes (806-887): deterministic_double_mkdir_arrival (monkeypatched Path.mkdir BARRIER at the real mkdir boundary \u2014 instrumentation not simulation; asserts no CONTAINMENT, >=1 published/verified_existing, exactly 1 record); concurrent_first_publish_same_content (reasons<={CONTENTION}); concurrent_first_publish_conflicting (reasons<={ATTEMPT_CONFLICT,CONTENTION}); concurrent_first_publish_distinct (file count==published count); precreated_namespace_publish. All actual fs+threads, barrier sync w/ timeouts, join+is_alive asserts, legal serialized outcome sets, no guaranteed success."
+    },
+    "K6": {
+      "result": "PASS",
+      "detail": "TestNamespaceSubstitution 5 nodes (890-968): ns_regular_file_publish_refused (actual; CONTAINMENT; file bytes preserved \u2014 no adopt/repair/delete); ns_regular_file_reconcile_refused (actual; read-path refused; non-mutation); ns_substitution_during_init_refused (monkeypatched mkdir materializes FILE -> revalidation refuses; substituted content preserved); ns_symlink_refusal_simulated (explicitly labeled simulation \u2014 attribute-flag enforcement point; platform privilege limitation disclosed); substitution_refusal_non_activation (all 5 declarations on refused envelope). Ancestor/lock-file/inaccessible/read-absent coverage carried by original-73 nodes (TRAVERSAL refusals, test_lock_held_contention_refused, NAMESPACE_INACCESSIBLE, read-only absent-ns)."
+    },
+    "K7": {
+      "result": "PASS",
+      "detail": "Alternative D+ intact: 4-layer identity (subject/result/attempt/record keys), create-only publication, atomic os.link commit (490), verified_existing same-content path (474-487), ATTEMPT_CONFLICT divergent-attempt refusal (435-436), CONTENTION bounded single-acquisition (416), cancel stages before_temp/before_commit/after_commit, bounded norm+canon, physical capacity accounting (439-447), containment (269-301), no secondary index/ledger/active pointer/production consumer; NON_ACTIVATION five declarations on every envelope."
+    },
+    "K8": {
+      "result": "PASS",
+      "detail": "E1 exactly once: 96/96, 3.22s, exit 0; evidence e1-console.txt sha 593e759b (1354B), e1-pre-source-ids.txt sha 49aeb6b8 (394B); no correction cycle, no E2; readiness artifact 47a10087 (1933B) recorded pre-freeze; single commit d103b39 parent 83a8fce; J10 blob-vs-worktree equality verified modulo CRLF (autocrlf=true); zero post-freeze amendment."
+    },
+    "K9": {
+      "result": "PASS",
+      "detail": "N=96 = 73 original + 13 H5 + 10 J7/J8 (5 ConcurrentInit + 5 NamespaceSubstitution); all 86 second-candidate identities present; 97 C-I/C-II preserved; combined qualification=193. Matrix: A 4631 once; B 96/96 once; C 97/97 once; D 85/85 once; E verify clean; F 4614 passed/17 skips exit0; G both backends 4621/10 exit0. Skip identities enumerated from canonical evidence: local 17 (6 conditional env.symlink-privilege + 11 unprotected incl. m4_2a real-server + m3 github + group-writable + arm-switch + s2 staging), CI 10 unprotected (m4_2a x5, m3, arm x2, cli_detect x2). Distinction recorded: second failure = 3 failed nodes / 2 independent mechanisms (F3 test arithmetic, F4 module race)."
+    },
+    "K10": {
+      "result": "PASS",
+      "detail": "All retained evidence sha256+size recorded in custody (16 files b3c-c3 + 4 ci-artifacts); jsonl-vs-zip-vs-manifest-vs-blob identities distinguished; CRLF distinction recorded; CI artifacts: 15857397411 (backend-312, 168236B) / 15858481124 (backend-314, 168237B), evidence jsonl 479afb58 / dc1569aa (distinct bytes, per-job env binding); no unavailable items requiring materiality determination."
+    }
+  },
+  "material_blockers": "none",
+  "acceptance_readiness": "all acceptance conditions satisfied; non-material limitations preserved (non-authenticated provenance, observation-point races, simulated reparse coverage, file-level allowlist granularity)"
+}

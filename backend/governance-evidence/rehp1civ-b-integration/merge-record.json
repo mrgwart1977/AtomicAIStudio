@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp1civ-b-integration-merge-record",
+ "schema": "integration-record/v1",
+ "authority": "DEC-REHP1C4BI-OD61",
+ "gate0a": {
+  "MI-IVB-01..22": "ALL PASS — complete authority, clean namespace, 61/268 custody, OD58/59/60 preserved, exact candidate+base, PR #245 open/head f7bb5514/base 23ba4f48/MERGEABLE-CLEAN, synthetic merge ancestry verified, 2-file scope, contexts+aggregate PASS, inventories recovered, A+ ruleset 26991619 active @~DEFAULT_BRANCH, original worktree intact, workflow recovered, expectations predeclared, argv authorized, OD56 continuity, Track A/RGH-1D held"
+ },
+ "merge": {
+  "argv": "gh pr merge 245 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "working_directory": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb",
+  "principal": "gh CLI authenticated user (owner account)",
+  "exit_status": 0,
+  "immediate_prestate": "remote main re-verified 23ba4f48f2531f3fbe250146eca6384fc59870a2 in the same command block",
+  "timestamps": "merged_at 2026-12-11T03:52:47Z"
+ },
+ "actual_merged_main": {
+  "merge_commit_M": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+  "ordered_parents": ["23ba4f48f2531f3fbe250146eca6384fc59870a2", "f7bb5514bce74fbcb38ca7c3f9a02407297fc531"],
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "remote_main": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc (post-merge fetch)",
+  "pr_245": "MERGED + closed",
+  "candidate_branch": "preserved at f7bb5514 (no deletion)",
+  "note": "M differs from synthetic 0532db2e as expected; tree equals authorized cumulative tree"
+ }
+}

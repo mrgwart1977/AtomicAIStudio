@@ -1,0 +1,30 @@
+OD176 / PCS-6C-R3-R37 — OD175 RECONCILIATION + RR36 LEDGER CORRECTION
+====================================================================
+OD175 report/ledger/evidence verified. Outcome C preserved; F-2-840 verified
+at d13548e4:495 against actual call expressions; mandatory stop verified
+(no driver/cfg/execution/import/compile/stage/creation); stop-enforcement
+vs blocked-prerequisite satisfaction distinguished.
+
+RR36 LEDGER RECONCILIATION (append-only — original unchanged):
+  Owner reconstruction VERIFIED against the authoritative raw table:
+    17 PASS:         RR36-01..13, RR36-15, RR36-17, RR36-25, RR36-29
+     5 PASS-design:  RR36-22..24, RR36-26, RR36-27
+     1 PASS w/exception: RR36-16
+     1 BLOCKED:      RR36-18
+     1 FAIL:         RR36-14 (-> F-2-840)
+     1 NOT-ADMITTED: RR36-19
+     3 NOT-EXECUTED: RR36-20..21, RR36-28
+     1 ASSESSED:     RR36-30
+    TOTAL = 30. The raw TABLE was correct.
+  DISCREPANCY LOCATED: the OD175 narrative summary stated "19 PASS" and a
+    sum line "19+5+1+1+1+1+3+1=32" — internally inconsistent AND divergent
+    from the table (actual PASS=17). Second consecutive narrative-vs-table
+    accounting discrepancy (same defect family as F-2-839).
+  REGISTERED: F-2-841 — report-accounting discrepancy (OD175 narrative
+    totals). Confirmed; non-material to gate outcomes.
+  RR36-16 CLARIFIED: PASS with explanatory note — the supported domain was
+    adequately classified by the four active states (the TQ-10 defect was
+    label-routing, not uncovered domain); NOT an unresolved exception and
+    NOT an owner-approved behavioral exception. Record stands.
+  F-2-839 reconciliation closure preserved; F-2-840 NOT waived.
+  No historical gate outcome upgrades.

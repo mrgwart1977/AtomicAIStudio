@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r22",
+ "doc": "10-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR22-01": "PASS",
+  "RR22-02": "PASS",
+  "RR22-03": "PASS",
+  "RR22-04": "PASS",
+  "RR22-05": "PASS",
+  "RR22-06": "PASS",
+  "RR22-07": "PASS",
+  "RR22-08": "PASS",
+  "RR22-09": "PASS",
+  "RR22-10": "PASS",
+  "RR22-11": "PASS",
+  "RR22-12": "PASS",
+  "RR22-13": "PASS",
+  "RR22-14": "PASS",
+  "RR22-15": "PASS",
+  "RR22-16": "PASS",
+  "RR22-17": "PASS",
+  "RR22-18": "PASS",
+  "RR22-19": "PASS",
+  "RR22-20": "PASS",
+  "RR22-21": "PASS",
+  "RR22-22": "PASS",
+  "RR22-23": "PASS",
+  "RR22-24": "FAIL",
+  "RR22-25": "ASSESSED",
+  "RR22-26": "ASSESSED",
+  "RR22-27": "PASS",
+  "RR22-28": "PASS",
+  "RR22-29": "PASS",
+  "RR22-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 25,
+  "ASSESSED": 4,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR22-24": "VS-12 admission denied - cleanup verification found residual sleeper (fail-closed correct)",
+  "RR22-25": "VS-12 diagnostic not executed",
+  "RR22-26": "M10 confirmed; F-2-812 remains OPEN",
+  "RR22-30": "Outcome B"
+ },
+ "recorded": "2026-12-17T01:40:28.097580+00:00"
+}

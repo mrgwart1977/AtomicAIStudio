@@ -1,0 +1,11 @@
+{
+ "attempt1": "49157399437/1 permanently UNSUCCESSFUL (cancelled) - preserved, never reclassified",
+ "attempt2": "49157399437/2 fully QUALIFIED: all 7 contexts success, aggregate PASS, both backend legs 5138/5128/10/exit0 with exact ratified digests",
+ "authority": "DEC-PCS5C-R1-OD107",
+ "baseline": "5138 under OD99 UNCHANGED - no promotion",
+ "finding_clarification": "OD106 placeholder F-2-3xx resolves to the recurring backend-leg 75-minute timeout-cancellation risk (second occurrence: first 48788096420/1 backend-312, second 49157399437/1 backend-314) - registered under F-2-346..360; no unsupported causal claim",
+ "integrated_main": "a65e2291 accepted as merged-main-qualified for subsequent separately authorized formal documentation closure",
+ "kind": "disposition-record/v1",
+ "outcome": "A",
+ "preserved": "OD101/OD103/OD106 dispositions; F-2-251..345; all noncompliances; dirty worktree b6c84b28; stale main 3fecfeda; shallow state; all branches/worktrees; ruleset + A+ integrity"
+}

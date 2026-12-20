@@ -1,0 +1,28 @@
+=== GOVERNANCE + REFERENCE PRESERVATION ===
+
+FINDINGS (unchanged, verified preserved):
+i5: continued-eligible CLOSED-RECONCILED (not final closure;
+parser-provenance limits preserved).
+i6: CLOSED-scoped (verified scope only).
+i7: OPEN — CONDITIONALLY NONBLOCKING within OD208 scope; all 10
+conditions + reopening triggers preserved; never closed/waived.
+Future archive admission, R55C/R56/R57/R58 remain separately gated.
+i8: CLOSED-RECONCILED; population-separation control applied to
+R55B7 (physical files ≠ manifest entries ≠ ledger ≠ semantic
+records ≠ gate rows ≠ matrix rows ≠ unique objects).
+i9: CLOSED-RECONCILED; v2 invocation-purpose deviation permanent;
+immutable-identity sequence control stands.
+i10: CLOSED-RECONCILED; proof-substitution admission rule permanent;
+no retrospective waiver.
+
+CANONICAL DISPOSITIONS: v1 defect + v2 technical defects
+CLOSED-RECONCILED-PROSPECTIVE; v3 adopted authority preserved;
+no v4 work.
+
+REFERENCE INTEGRITY: 27-ref registry (A21/C5/F1), 10 intrinsic
+diagnostics, 4 digest divergences, 3 residual resolver limitations,
+zero-genuine-loss within established scope — all preserved.
+
+HISTORICAL: baseline 5,285; U3 CLOSED-BY-SUPERSESSION;
+PCS-6 BLOCKED; REHP-4 UNAUTHORIZED; OQ-01 FAIL; OQ-02..22
+NOT-EXECUTED; F-2-845/847/848 + i1-i4 + pre-U3 findings preserved.

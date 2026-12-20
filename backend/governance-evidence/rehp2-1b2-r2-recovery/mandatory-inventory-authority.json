@@ -1,0 +1,22 @@
+{
+ "authoritative_table": "backend/governance-evidence/rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json",
+ "families": {
+  "od87_supplementary": 20,
+  "od89_supplementary": 20,
+  "pcs4d_mandatory": 32,
+  "rehp1c_iv": 45,
+  "rehp1d": 42,
+  "rehp1e": 30,
+  "rehp2_foundation": 30
+ },
+ "family_execution": "test_governance_aec_eval(45)+environment(42)+integrated_verify(30)+dep_lock(70)+verifier(72)+tei(32) all passed; mandatory32 executed individually 32/32 pass",
+ "identity_count": 32,
+ "ratification": "IV-A arbitration (R554/OD13)",
+ "schema": "r2-mandatory-authority/v1",
+ "verification": {
+  "env": "env-ci-windows-py3.14 (canonical, fresh)",
+  "executed_canonical_py314": "32 passed / 0 failed / 0 skipped",
+  "missing": 0,
+  "present_in_candidate_collection": 32
+ }
+}

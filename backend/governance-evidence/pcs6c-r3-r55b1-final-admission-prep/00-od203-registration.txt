@@ -1,0 +1,10 @@
+OD203 REGISTRATION (exactly once; OD201/OD202 verified binding)
+Authority: DEC-PCS6CR3R55B1-OD203 — PREPARATION ONLY. Zero:
+behavioral executions, archive creation, encryption, key gen,
+private-identity access, tool install/invocation, destination
+writes, transfers, publication. R55B package verified: manifest
+44c5438f45c92ee3a0feb68e1682093ace18c2ec18adf5ae692d4f87b86c39f3
+re-verified 6/6; inventory sha 4104bbfb3bff0a5ea32539f5b30abe4f
+39f9ea07a2672cb423df84d6f839ea06 (full 64-hex recorded here).
+Predecessors re-verified: R54 8569df2e… 4/4; R55 e0bc8090… 2/2;
+R55A 2b3f9552… 3/3; R55B 44c5438f… 6/6.

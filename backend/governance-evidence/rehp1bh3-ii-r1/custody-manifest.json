@@ -1,0 +1,147 @@
+{
+ "schema": "custody-manifest/v1",
+ "artifact": "rehp1bh3-ii-r1-custody-manifest",
+ "assembled_utc_observed": "2026-12-07T14:20:54Z",
+ "authorization": "DEC-REHP-761..785",
+ "candidate": "40863037f89ee03483e848b09278468d5b543f46",
+ "occurrences": {
+  "formal-F": "original (failed, exit 1)",
+  "formal-F-R1": "recovery (passed, exit 0)"
+ },
+ "self_digest": "excluded",
+ "entries": [
+  {
+   "path": "formal-f-r1.txt",
+   "sha256": "0e8e00eef4d15b67999211a0bd145f425b4f144d7da9df3b3c945380e2e003fe",
+   "bytes": 11587,
+   "role": "f-r1-console",
+   "note": "F-R1 complete console output incl. actual exit observation"
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "0346c618ae0547630c5e904f8e377ebfd5fa9529a1580898eece2f1c7af6f188",
+   "bytes": 5269,
+   "role": "gate0a-checkpoint",
+   "note": "recovery checkpoint binding DEC-REHP-761..785"
+  },
+  {
+   "path": "original-h3ii/e1-e2-correction.json",
+   "sha256": "1298e900e29affbba7dd949f87af0da370908bff8b38758f03f5491cd401a2d3",
+   "bytes": 1959,
+   "role": "correction-record",
+   "note": "E1->E2 single-batch correction record"
+  },
+  {
+   "path": "original-h3ii/e1-output.txt",
+   "sha256": "12db6338d620727ffde2678d281d6cd7facfa219091aec003187d3e654a95756",
+   "bytes": 5326,
+   "role": "e1-console",
+   "note": "E1 focused leg console, exit 1, 148+1"
+  },
+  {
+   "path": "original-h3ii/e2-output.txt",
+   "sha256": "7f19643b07b17dffac8016cc98160859a33818ca61add782fbdf54f85e3acf6c",
+   "bytes": 1466,
+   "role": "e2-console",
+   "note": "E2 focused leg console, exit 0, 149"
+  },
+  {
+   "path": "original-h3ii/formal-a-collect.txt",
+   "sha256": "7a1b5350476e8d22ccbe006ce6662a949352f2f83e4a31c88e7b07276c5f09bd",
+   "bytes": 371892,
+   "role": "formal-a-console",
+   "note": "Formal A collection console"
+  },
+  {
+   "path": "original-h3ii/formal-a-nodeids-protected.txt",
+   "sha256": "8a29e48f305acd39c3fb8c4a2ea96e7100cbdd04c211bc26380e0aa20e6f50f0",
+   "bytes": 171171,
+   "role": "formal-a-protected",
+   "note": "2,190 protected projection input"
+  },
+  {
+   "path": "original-h3ii/formal-a-nodeids.txt",
+   "sha256": "8f07b61fa685534d37a6f7281733f3391b58c2144d9bf15ee43ca5339f49ff6f",
+   "bytes": 365473,
+   "role": "formal-a-nodeids",
+   "note": "4,879 collected identities"
+  },
+  {
+   "path": "original-h3ii/formal-b-focused.txt",
+   "sha256": "0df9b317bbb138341e6f7c9844357134d8648c2bc2fb578cf7d3ea1beaa32802",
+   "bytes": 1466,
+   "role": "formal-b-console",
+   "note": "Formal B 149/149"
+  },
+  {
+   "path": "original-h3ii/formal-c-compat.txt",
+   "sha256": "18ca60210aa84095aa83d3a91cb22aac2474d5f9548399e2c24232fdc0b9cc99",
+   "bytes": 1383,
+   "role": "formal-c-console",
+   "note": "Formal C 97/97"
+  },
+  {
+   "path": "original-h3ii/formal-d-gov.txt",
+   "sha256": "db28bafae991e4ebb430a965e22bd4e9070abe451100030dd4aaaafb51876a88",
+   "bytes": 1384,
+   "role": "formal-d-console",
+   "note": "Formal D 87/87"
+  },
+  {
+   "path": "original-h3ii/formal-f-full.txt",
+   "sha256": "1e5a40a2841ffd21cde66dbfaa9c839c8d97a2817ca2d286261e530ebcdab32a",
+   "bytes": 12370,
+   "role": "formal-f-console",
+   "note": "original F console, exit 1, 4861+17+1"
+  },
+  {
+   "path": "original-h3ii/formal-verification.json",
+   "sha256": "e95d04cef7da67e04e280c456070524af14014fd56b3a739ce01d7f7ad8b5421",
+   "bytes": 3250,
+   "role": "formal-ledger",
+   "note": "Formal A-F verification ledger"
+  },
+  {
+   "path": "original-h3ii/gate0a-checkpoint.json",
+   "sha256": "3013b9db430ed9cc225416cd2d28a1e1675aea79d8c908496a382581b8b60d69",
+   "bytes": 2099,
+   "role": "h3ii-gate0a",
+   "note": "original H3-II gate-0a (copy; original in main-worktree rehp1bh3-ii/)"
+  },
+  {
+   "path": "original-h3ii/mandatory-stop-f.json",
+   "sha256": "971367ad0e92ccc0ef756b88a42ee1ecb9b2ade0206edeafb3ca508813518a68",
+   "bytes": 4106,
+   "role": "mandatory-stop",
+   "note": "original mandatory-stop record"
+  },
+  {
+   "path": "original-h3ii/rehp1bh3-ii-local-evidence.jsonl",
+   "sha256": "be9e7d376684e05430b0d91f7d9d4bba5255aacecf755e9558000a093b37662a",
+   "bytes": 3009272,
+   "role": "formal-f-canonical",
+   "note": "original F canonical evidence sha be9e7d37...; original bytes in h3ii worktree"
+  },
+  {
+   "path": "original-h3ii/stage-p-readiness.json",
+   "sha256": "421307f5b1c75435155c7aede3993d509ced154e9c306f060333f579ddd9f11f",
+   "bytes": 11814,
+   "role": "h3ii-stage-p",
+   "note": "original P1-P24 + F103-F109 freeze (copy; original in main-worktree rehp1bh3-ii/)"
+  },
+  {
+   "path": "rehp1bh3-ii-local-evidence-r1.jsonl",
+   "sha256": "ee63ea60faad3ecd0883d37ce69259d628f49ec59dc42ead1d1fd400470ca487",
+   "bytes": 3009272,
+   "role": "f-r1-canonical",
+   "note": "F-R1 canonical per-node evidence (primary, in h3ii worktree; this copy is byte-identical custody)"
+  },
+  {
+   "path": "stage-r-dispositions.json",
+   "sha256": "9dbe4a9221ee06b6abbe533a6f1c8286d0f87429bebd35f158c15af12eaef190",
+   "bytes": 12266,
+   "role": "stage-r-reconciliation",
+   "note": "individual R1-R26 + F110-F115 dispositions"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "candidate": "1faa14cc56e9d3315460b63fe9df56a2e1a6570a",
+ "disposition": "candidate preserved unpushed at 1faa14cc; no edit/amend/rebase per Section 10; corrected successor requires separate authorization",
+ "kind": "candidate-semantic-verification/v1",
+ "new_findings": "F-2-262 (incomplete stale-statement inventory in PCS-5A) + F-2-263 (shallow-clone ancestry artifact) registered",
+ "root_cause": "PCS-5A stale-statement inventory was incomplete - the OD100 reconciliation relied on local shallow-clone ancestry (boundary artifacts) and did not recover closure records for IV-D/1B-H/RGH-1C4; tracked docs were independently stale (all three assertions predated the candidate)",
+ "stale_assertions_retained": [
+  {
+   "actual": "CONSOLIDATED REHP-1B-H FORMALLY CLOSED - rehp1bh-closure/consolidated-rehp1bh-closure.json (closeout doc merge 5ef7a9ca via PR #235)",
+   "claim": "REHP-1B-H consolidated formal closure pending",
+   "location": "AGENTS.md + ROADMAP.md"
+  },
+  {
+   "actual": "REHP-1C-IV-D formally closed OD69 - rehp1civ-d-acceptance/closure-record.json (merge e4dc7d6b via PR #246, occurrence 48788096420/2 qualifying)",
+   "claim": "REHP-1C-IV-D pending formal acceptance",
+   "location": "AGENTS.md + ROADMAP.md"
+  },
+  {
+   "actual": "RGH-1C4 formally closed DEC-RGH1C4D-OD45 - rehp1civ-a-rgh1c4d/rgh1c4-closure.json",
+   "claim": "RGH-1C4 required-check transition held",
+   "location": "AGENTS.md held-work"
+  }
+ ],
+ "verdict": "MATERIALLY INCORRECT - publication prohibited"
+}

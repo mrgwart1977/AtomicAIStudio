@@ -1,0 +1,1 @@
+pytest tests -q -p governance.reporter --governance-evidence evidence-local-a533e1f-a2.jsonl (attempt 2; attempt 1 preserved in local-regression-a533e1f)

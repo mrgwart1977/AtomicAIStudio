@@ -1,0 +1,53 @@
+{
+  "artifact": "rehp0final-custody-manifest",
+  "schema": "rehp0final-custody/v1",
+  "created_utc": "2026-12-05T14:39:30Z",
+  "note": "records all rehp0-final artifacts; does NOT contain its own digest \u2014 reported in outer receipt. rehp0/ artifacts unchanged (custody of those is in the rehp0 manifest + this reconciliation)",
+  "artifacts": [
+    {
+      "path": "gate0a-checkpoint.json",
+      "sha256": "4f5110591facaf99e1c39acc4158fe6db079f093a203fc898ba8954aa21598fa",
+      "bytes": 2908,
+      "deliverables": [
+        1
+      ]
+    },
+    {
+      "path": "preservation-and-custody.json",
+      "sha256": "2afaf62a16fcda23fcdb1213b1aa73f11c8e696fef47113cdc7668a7b9aedbe6",
+      "bytes": 2201,
+      "deliverables": [
+        26
+      ]
+    },
+    {
+      "path": "r1-manifest-correction-reconciliation.json",
+      "sha256": "78006873c44046d2cf0b452261fe4bc258b6b81a0d5af801ccb8cc02857b710f",
+      "bytes": 4126,
+      "deliverables": [
+        2
+      ]
+    },
+    {
+      "path": "r2-r3-evidence-completeness.json",
+      "sha256": "e7299e654a30f3d676315e9cbcf77fefd0e5e2ad60c2d5b529347856822c65d6",
+      "bytes": 2166,
+      "deliverables": [
+        3,
+        4
+      ]
+    },
+    {
+      "path": "r4-r5-r6-r7.json",
+      "sha256": "85ffd004d04a458d7368c4c1b80b2aba4926220ac6bc5baecaa351e02af309c0",
+      "bytes": 3066,
+      "deliverables": [
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "deliverables_9_through_25": "NOT PRODUCED \u2014 REHP-1A readiness gated on R7 disposition (R1=C)"
+}

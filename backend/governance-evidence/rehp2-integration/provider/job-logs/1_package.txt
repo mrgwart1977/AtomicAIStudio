@@ -1,0 +1,1095 @@
+﻿2026-12-13T17:00:44.8184762Z Current runner version: '2.338.2'
+2026-12-13T17:00:44.8370109Z ##[group]Runner Image Provisioner
+2026-12-13T17:00:44.8371060Z Hosted Compute Agent
+2026-12-13T17:00:44.8371581Z Version: 20261207.648
+2026-12-13T17:00:44.8372128Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-13T17:00:44.8373908Z Build Date: 2026-12-07T12:11:09Z
+2026-12-13T17:00:44.8374711Z Worker ID: {732ba76b-6203-4dec-bd1f-c53ce201cdda}
+2026-12-13T17:00:44.8375500Z Region: westus3
+2026-12-13T17:00:44.8376189Z Cloud: Azure
+2026-12-13T17:00:44.8378262Z ##[endgroup]
+2026-12-13T17:00:44.8380802Z ##[group]Operating System
+2026-12-13T17:00:44.8381450Z Microsoft Windows Server 2025
+2026-12-13T17:00:44.8382032Z 10.0.26100
+2026-12-13T17:00:44.8382542Z Datacenter
+2026-12-13T17:00:44.8383021Z ##[endgroup]
+2026-12-13T17:00:44.8383558Z ##[group]Runner Image
+2026-12-13T17:00:44.8384114Z Image: windows-2025-vs2026
+2026-12-13T17:00:44.8384644Z Version: 20261207.335.1
+2026-12-13T17:00:44.8386310Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-13T17:00:44.8388178Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-13T17:00:44.8389117Z ##[endgroup]
+2026-12-13T17:00:44.8390213Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T17:00:44.8392627Z Contents: read
+2026-12-13T17:00:44.8393418Z Metadata: read
+2026-12-13T17:00:44.8394174Z ##[endgroup]
+2026-12-13T17:00:44.8396475Z Secret source: Actions
+2026-12-13T17:00:44.8397367Z Cache mode: write
+2026-12-13T17:00:44.8398232Z Prepare workflow directory
+2026-12-13T17:00:44.9437915Z Prepare all required actions
+2026-12-13T17:00:44.9489711Z Getting action download info
+2026-12-13T17:00:45.4140404Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T17:00:45.5521673Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-13T17:00:45.7336189Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-13T17:00:45.9204978Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-13T17:00:46.1371584Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T17:00:47.2213641Z Complete job name: package
+2026-12-13T17:00:48.1106329Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-13T17:00:48.1107683Z with:
+2026-12-13T17:00:48.1108079Z   repository: mrgwart1977/AtomicAIStudio
+2026-12-13T17:00:48.1111089Z   token: ***
+2026-12-13T17:00:48.1111401Z   ssh-strict: true
+2026-12-13T17:00:48.1111743Z   ssh-user: git
+2026-12-13T17:00:48.1112027Z   persist-credentials: true
+2026-12-13T17:00:48.1112859Z   clean: true
+2026-12-13T17:00:48.1113183Z   sparse-checkout-cone-mode: true
+2026-12-13T17:00:48.1113523Z   fetch-depth: 1
+2026-12-13T17:00:48.1113860Z   fetch-tags: false
+2026-12-13T17:00:48.1114174Z   show-progress: true
+2026-12-13T17:00:48.1114496Z   lfs: false
+2026-12-13T17:00:48.1114826Z   submodules: false
+2026-12-13T17:00:48.1115125Z   set-safe-directory: true
+2026-12-13T17:00:48.1115494Z   allow-unsafe-pr-checkout: false
+2026-12-13T17:00:48.1116163Z ##[endgroup]
+2026-12-13T17:00:48.3019977Z Syncing repository: mrgwart1977/AtomicAIStudio
+2026-12-13T17:00:48.3021761Z ##[group]Getting Git version info
+2026-12-13T17:00:48.3022218Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+2026-12-13T17:00:48.3733848Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-13T17:00:48.6741260Z git version 2.56.1.windows.2
+2026-12-13T17:00:48.6799223Z ##[endgroup]
+2026-12-13T17:00:48.6836275Z Temporarily overriding HOME='D:\a\_temp\834d7e28-d138-4102-9a7b-cd52cba13b91' before making global git config changes
+2026-12-13T17:00:48.6887833Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T17:00:48.6889008Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-13T17:00:48.7426338Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+2026-12-13T17:00:48.7433311Z ##[group]Initializing the repository
+2026-12-13T17:00:48.7442420Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-13T17:00:48.8252629Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+2026-12-13T17:00:48.8322964Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-13T17:00:48.9026699Z ##[endgroup]
+2026-12-13T17:00:48.9027536Z ##[group]Disabling automatic garbage collection
+2026-12-13T17:00:48.9037788Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-13T17:00:48.9448481Z ##[endgroup]
+2026-12-13T17:00:48.9449374Z ##[group]Setting up auth
+2026-12-13T17:00:48.9463418Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T17:00:48.9877871Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-13T17:00:50.2368172Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T17:00:50.2763317Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-13T17:00:50.8363333Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T17:00:50.8752651Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-13T17:00:51.4279558Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-13T17:00:51.4684772Z ##[endgroup]
+2026-12-13T17:00:51.4685562Z ##[group]Fetching the repository
+2026-12-13T17:00:51.4756132Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a67bafbc246115f35ecfcc5f0a21cd2621dff554:refs/remotes/origin/main
+2026-12-13T17:00:53.7827962Z From https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-13T17:00:53.7828832Z  * [new ref]         a67bafbc246115f35ecfcc5f0a21cd2621dff554 -> origin/main
+2026-12-13T17:00:53.7879177Z ##[endgroup]
+2026-12-13T17:00:53.7880381Z ##[group]Determining the checkout info
+2026-12-13T17:00:53.7881525Z ##[endgroup]
+2026-12-13T17:00:53.7891814Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-13T17:00:53.8426238Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-13T17:00:53.8799590Z ##[group]Checking out the ref
+2026-12-13T17:00:53.8808235Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-13T17:00:54.4809585Z Switched to a new branch 'main'
+2026-12-13T17:00:54.4909438Z branch 'main' set up to track 'origin/main'.
+2026-12-13T17:00:54.4997236Z ##[endgroup]
+2026-12-13T17:00:54.5622692Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-13T17:00:54.6024947Z a67bafbc246115f35ecfcc5f0a21cd2621dff554
+2026-12-13T17:00:54.6747980Z ##[group]Run New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null
+2026-12-13T17:00:54.6751326Z [36;1mNew-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null[0m
+2026-12-13T17:00:55.0948418Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:00:55.0948814Z ##[endgroup]
+2026-12-13T17:00:55.5668967Z ##[group]Run $r = "success"
+2026-12-13T17:00:55.5669592Z [36;1m$r = "success"[0m
+2026-12-13T17:00:55.5670457Z [36;1m$rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_result = $r; run_id = "49131992264"; run_attempt = "1"; commit = "a67bafbc246115f35ecfcc5f0a21cd2621dff554" }[0m
+2026-12-13T17:00:55.5671245Z [36;1mif ($r -eq "skipped") {[0m
+2026-12-13T17:00:55.5671757Z [36;1m  # backend-312 not applicable this occurrence (e.g. a src-tauri-only[0m
+2026-12-13T17:00:55.5672304Z [36;1m  # PR): no producer inventory exists, so the actual-reference check[0m
+2026-12-13T17:00:55.5672859Z [36;1m  # is conditionally inapplicable and the expected-lock diagnostic[0m
+2026-12-13T17:00:55.5673410Z [36;1m  # remains enforced. Recorded explicitly - never a silent fallback.[0m
+2026-12-13T17:00:55.5673991Z [36;1m  $rec.note = "producer skipped; actual-reference check inapplicable"[0m
+2026-12-13T17:00:55.5674754Z [36;1m  $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"[0m
+2026-12-13T17:00:55.5675262Z [36;1m  exit 0[0m
+2026-12-13T17:00:55.5675559Z [36;1m}[0m
+2026-12-13T17:00:55.5676013Z [36;1m$rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"[0m
+2026-12-13T17:00:55.5676823Z [36;1mif ($r -ne "success") { Write-Error "backend-312 reference producer outcome: '$r' - actual packaging reference unavailable"; exit 1 }[0m
+2026-12-13T17:00:55.5743291Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:00:55.5743798Z ##[endgroup]
+2026-12-13T17:00:56.0423739Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-13T17:00:56.0424369Z with:
+2026-12-13T17:00:56.0424695Z   python-version: 3.12
+2026-12-13T17:00:56.0425022Z   cache: pip
+2026-12-13T17:00:56.0425338Z   cache-dependency-path: backend/pyproject.toml
+2026-12-13T17:00:56.0425737Z   check-latest: false
+2026-12-13T17:00:56.0428877Z   token: ***
+2026-12-13T17:00:56.0429196Z   update-environment: true
+2026-12-13T17:00:56.0429523Z   allow-prereleases: false
+2026-12-13T17:00:56.0429822Z   freethreaded: false
+2026-12-13T17:00:56.0430143Z ##[endgroup]
+2026-12-13T17:00:56.2149605Z ##[group]Installed versions
+2026-12-13T17:00:56.2326036Z (node:5852) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:00:56.2327025Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:00:56.2327897Z Successfully set up CPython (3.12.10)
+2026-12-13T17:00:56.2331941Z ##[endgroup]
+2026-12-13T17:00:58.4960559Z Cache hit for: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+2026-12-13T17:00:58.5074285Z (node:5852) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:00:59.7375756Z Received 50331648 of 69102409 (72.8%), 47.9 MBs/sec
+2026-12-13T17:01:00.3010813Z Received 69102409 of 69102409 (100.0%), 42.1 MBs/sec
+2026-12-13T17:01:00.3015048Z Cache Size: ~66 MB (69102409 B)
+2026-12-13T17:01:00.3154965Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/4169f6c6-c04e-48ca-8f36-9edfcc522bed/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-13T17:01:01.1508576Z Cache restored successfully
+2026-12-13T17:01:01.1581616Z Cache restored from key: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+2026-12-13T17:01:01.2979730Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-13T17:01:01.2980889Z with:
+2026-12-13T17:01:01.2981200Z   path: backend/vendor
+2026-12-13T17:01:01.2981682Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-13T17:01:01.2982195Z   enableCrossOsArchive: false
+2026-12-13T17:01:01.2982831Z   fail-on-cache-miss: false
+2026-12-13T17:01:01.2983188Z   lookup-only: false
+2026-12-13T17:01:01.2983494Z   save-always: false
+2026-12-13T17:01:01.2983785Z env:
+2026-12-13T17:01:01.2984202Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:01.2984747Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:01.2985340Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:01.2985823Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:01.2986480Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:01.2986862Z ##[endgroup]
+2026-12-13T17:01:01.4355491Z (node:5512) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:01:01.4356302Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:01:01.7462681Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-13T17:01:01.7575167Z (node:5512) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:01:02.9801333Z Received 62914560 of 141063339 (44.6%), 59.9 MBs/sec
+2026-12-13T17:01:03.9163704Z Received 141063339 of 141063339 (100.0%), 69.4 MBs/sec
+2026-12-13T17:01:03.9167200Z Cache Size: ~135 MB (141063339 B)
+2026-12-13T17:01:03.9239920Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/347e93b6-c0d6-4ce1-bc3e-6cb8466dd426/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-13T17:01:04.7260615Z Cache restored successfully
+2026-12-13T17:01:04.7500889Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-13T17:01:04.7860742Z ##[group]Run scripts/fetch-ffmpeg.ps1
+2026-12-13T17:01:04.7861516Z [36;1mscripts/fetch-ffmpeg.ps1[0m
+2026-12-13T17:01:04.7944618Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:04.7945112Z env:
+2026-12-13T17:01:04.7945508Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:04.7946111Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:04.7946660Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:04.7947176Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:04.7947670Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:04.7948086Z ##[endgroup]
+2026-12-13T17:01:05.1708168Z ffmpeg already staged at D:\a\AtomicAIStudio\AtomicAIStudio\backend\vendor\ffmpeg\bin
+2026-12-13T17:01:05.2310952Z ##[group]Run python -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-package-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-package.json"
+2026-12-13T17:01:05.2312374Z [36;1mpython -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-package-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-package.json"[0m
+2026-12-13T17:01:05.2378486Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:05.2378977Z env:
+2026-12-13T17:01:05.2379358Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:05.2379916Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:05.2381207Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:05.2381743Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:05.2382595Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:05.2383019Z ##[endgroup]
+2026-12-13T17:01:06.6117338Z acquire-resolver: pass
+2026-12-13T17:01:06.7469810Z ##[group]Run python -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-package-py3.12.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-package.json"
+2026-12-13T17:01:06.7471446Z [36;1mpython -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-package-py3.12.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-package.json"[0m
+2026-12-13T17:01:06.7538895Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:06.7539389Z env:
+2026-12-13T17:01:06.7539809Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:06.7540349Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:06.7540866Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:06.7541404Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:06.7542208Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:06.7542665Z ##[endgroup]
+2026-12-13T17:01:07.1523853Z verify-resolver-artifact: pass
+2026-12-13T17:01:07.2756250Z ##[group]Run python -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl
+2026-12-13T17:01:07.2757212Z [36;1mpython -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl[0m
+2026-12-13T17:01:07.2823867Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:07.2824388Z env:
+2026-12-13T17:01:07.2824758Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:07.2825832Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:07.2826420Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:07.2827023Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:07.2827539Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:07.2827914Z ##[endgroup]
+2026-12-13T17:01:09.2236373Z Processing .\dep-resolver\pip-26.3-py3-none-any.whl
+2026-12-13T17:01:09.2837034Z pip is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+2026-12-13T17:01:09.6482713Z ##[group]Run python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-package.json"
+2026-12-13T17:01:09.6484243Z [36;1mpython -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-package.json"[0m
+2026-12-13T17:01:09.6560803Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:09.6561259Z env:
+2026-12-13T17:01:09.6561797Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:09.6562347Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:09.6562948Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:09.6563433Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:09.6563917Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:09.6564355Z ##[endgroup]
+2026-12-13T17:01:10.1577171Z verify-resolver: pass
+2026-12-13T17:01:10.3103416Z ##[group]Run python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-package-py3.12.json --out "dep-run/requirements-package.txt"
+2026-12-13T17:01:10.3104865Z [36;1mpython -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-package-py3.12.json --out "dep-run/requirements-package.txt"[0m
+2026-12-13T17:01:10.3170423Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:10.3170926Z env:
+2026-12-13T17:01:10.3171991Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.3172942Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:10.3173495Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.3174009Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.3174523Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.3174978Z ##[endgroup]
+2026-12-13T17:01:10.9105018Z ##[group]Run python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-package.json"
+2026-12-13T17:01:10.9107131Z [36;1mpython -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-package.json"[0m
+2026-12-13T17:01:10.9173776Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:10.9174891Z env:
+2026-12-13T17:01:10.9175444Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.9176373Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:10.9177200Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.9177971Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.9178778Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:10.9179639Z ##[endgroup]
+2026-12-13T17:01:17.1057953Z acquire-wheelhouse: pass
+2026-12-13T17:01:17.2468060Z ##[group]Run python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-package.json"
+2026-12-13T17:01:17.2469265Z [36;1mpython -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-package.json"[0m
+2026-12-13T17:01:17.2535570Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:17.2535903Z env:
+2026-12-13T17:01:17.2536181Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.2536614Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:17.2537033Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.2537414Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.2538067Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.2538362Z ##[endgroup]
+2026-12-13T17:01:17.7197343Z verify-wheelhouse: pass
+2026-12-13T17:01:17.8465661Z ##[group]Run pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-package.txt"
+2026-12-13T17:01:17.8466519Z [36;1mpip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-package.txt"[0m
+2026-12-13T17:01:17.8534844Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:17.8535215Z env:
+2026-12-13T17:01:17.8535536Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.8535971Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:17.8536410Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.8536783Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.8537176Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:17.8537478Z ##[endgroup]
+2026-12-13T17:01:19.2110052Z Looking in links: dep-wheelhouse
+2026-12-13T17:01:19.2434572Z Processing .\dep-wheelhouse\alembic-1.20.1-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 1))
+2026-12-13T17:01:19.2496954Z Processing .\dep-wheelhouse\altgraph-0.17.5-py2.py3-none-any.whl (from -r dep-run/requirements-package.txt (line 2))
+2026-12-13T17:01:19.2538982Z Processing .\dep-wheelhouse\annotated_doc-0.0.7-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 3))
+2026-12-13T17:01:19.2577463Z Processing .\dep-wheelhouse\annotated_types-0.8.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 4))
+2026-12-13T17:01:19.2617047Z Processing .\dep-wheelhouse\anyio-4.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 5))
+2026-12-13T17:01:19.2662107Z Processing .\dep-wheelhouse\av-19.1.0-cp312-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 6))
+2026-12-13T17:01:19.3480317Z Processing .\dep-wheelhouse\certifi-2026.11.20-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 7))
+2026-12-13T17:01:19.3516966Z Requirement already satisfied: click==8.5.1 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 8)) (8.5.1)
+2026-12-13T17:01:19.3521413Z Requirement already satisfied: colorama==0.4.6 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 9)) (0.4.6)
+2026-12-13T17:01:19.3531317Z Processing .\dep-wheelhouse\fastapi-0.168.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 10))
+2026-12-13T17:01:19.3615755Z Processing .\dep-wheelhouse\h11-0.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 11))
+2026-12-13T17:01:19.3655929Z Processing .\dep-wheelhouse\httpcore-1.0.9-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 12))
+2026-12-13T17:01:19.3707411Z Processing .\dep-wheelhouse\httptools-0.9.0-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 13))
+2026-12-13T17:01:19.3745983Z Processing .\dep-wheelhouse\httpx-0.29.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 14))
+2026-12-13T17:01:19.3792731Z Processing .\dep-wheelhouse\idna-3.22-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 15))
+2026-12-13T17:01:19.3836024Z Processing .\dep-wheelhouse\mako-1.4.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 16))
+2026-12-13T17:01:19.3875999Z Processing .\dep-wheelhouse\markupsafe-3.0.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 17))
+2026-12-13T17:01:19.3912495Z Processing .\dep-wheelhouse\opentelemetry_api-1.45.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 18))
+2026-12-13T17:01:19.3947356Z Requirement already satisfied: packaging==26.4 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 19)) (26.4)
+2026-12-13T17:01:19.3956719Z Processing .\dep-wheelhouse\pefile-2024.8.26-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 20))
+2026-12-13T17:01:19.3994246Z Processing .\dep-wheelhouse\pillow-13.0.0-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 21))
+2026-12-13T17:01:19.4240894Z Processing .\dep-wheelhouse\psutil-7.2.2-cp37-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 22))
+2026-12-13T17:01:19.4309224Z Processing .\dep-wheelhouse\pydantic-2.14.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 23))
+2026-12-13T17:01:19.4418126Z Processing .\dep-wheelhouse\pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 24))
+2026-12-13T17:01:19.4520498Z Processing .\dep-wheelhouse\pydantic_settings-2.16.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 25))
+2026-12-13T17:01:19.4564126Z Processing .\dep-wheelhouse\pyinstaller-6.22.3-py3-none-win_amd64.whl (from -r dep-run/requirements-package.txt (line 26))
+2026-12-13T17:01:19.4670261Z Processing .\dep-wheelhouse\pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 27))
+2026-12-13T17:01:19.4754652Z Processing .\dep-wheelhouse\python_dotenv-1.2.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 28))
+2026-12-13T17:01:19.4806979Z Processing .\dep-wheelhouse\pywin32_ctypes-0.2.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 29))
+2026-12-13T17:01:19.4848594Z Processing .\dep-wheelhouse\pyyaml-6.0.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 30))
+2026-12-13T17:01:19.4888498Z Processing .\dep-wheelhouse\setuptools-84.2.1-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 31))
+2026-12-13T17:01:19.4987424Z Processing .\dep-wheelhouse\sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 32))
+2026-12-13T17:01:19.5130605Z Processing .\dep-wheelhouse\starlette-1.10.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 33))
+2026-12-13T17:01:19.5174977Z Processing .\dep-wheelhouse\typing_extensions-4.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 34))
+2026-12-13T17:01:19.5212386Z Processing .\dep-wheelhouse\typing_inspection-0.4.5-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 35))
+2026-12-13T17:01:19.5248328Z Processing .\dep-wheelhouse\uvicorn-0.56.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 36))
+2026-12-13T17:01:19.5296895Z Processing .\dep-wheelhouse\watchfiles-1.3.0-cp310-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 37))
+2026-12-13T17:01:19.5343496Z Processing .\dep-wheelhouse\websockets-17.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 38))
+2026-12-13T17:01:19.7371897Z Installing collected packages: altgraph, websockets, typing-extensions, setuptools, pyyaml, pywin32-ctypes, python-dotenv, pyinstaller-hooks-contrib, psutil, pillow, pefile, markupsafe, idna, httptools, h11, certifi, av, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pyinstaller, pydantic-core, opentelemetry-api, mako, httpcore, anyio, watchfiles, starlette, pydantic, httpx, alembic, pydantic-settings, fastapi
+2026-12-13T17:01:34.3882271Z 
+2026-12-13T17:01:34.3923006Z Successfully installed alembic-1.20.1 altgraph-0.17.5 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 av-19.1.0 certifi-2026.11.20 fastapi-0.168.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 mako-1.4.3 markupsafe-3.0.4 opentelemetry-api-1.45.3 pefile-2024.8.26 pillow-13.0.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 python-dotenv-1.2.4 pywin32-ctypes-0.2.3 pyyaml-6.0.4 setuptools-84.2.1 sqlalchemy-2.1.10 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0 watchfiles-1.3.0 websockets-17.4
+2026-12-13T17:01:34.5892899Z ##[group]Run pip install --no-index --no-deps --no-build-isolation -e .
+2026-12-13T17:01:34.5893801Z [36;1mpip install --no-index --no-deps --no-build-isolation -e .[0m
+2026-12-13T17:01:34.5994472Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:34.5995194Z env:
+2026-12-13T17:01:34.5995482Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:34.5995917Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:34.5996371Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:34.5996746Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:34.5997126Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:34.5997532Z ##[endgroup]
+2026-12-13T17:01:36.0442992Z Obtaining file:///D:/a/AtomicAIStudio/AtomicAIStudio/backend
+2026-12-13T17:01:36.0473534Z   Checking if build backend supports build_editable: started
+2026-12-13T17:01:36.3851265Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-13T17:01:36.3875870Z   Preparing editable metadata (pyproject.toml): started
+2026-12-13T17:01:36.7543210Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-13T17:01:36.7608393Z Building wheels for collected packages: atomic-dream-engine-backend
+2026-12-13T17:01:36.7630279Z   Building editable for atomic-dream-engine-backend (pyproject.toml): started
+2026-12-13T17:01:37.1894078Z   Building editable for atomic-dream-engine-backend (pyproject.toml): finished with status 'done'
+2026-12-13T17:01:37.1949609Z   C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-13T17:01:37.1950263Z   !!
+2026-12-13T17:01:37.1950450Z   
+2026-12-13T17:01:37.1950953Z           ********************************************************************************
+2026-12-13T17:01:37.1951362Z           Please be careful with folders in your working directory with the same
+2026-12-13T17:01:37.1951800Z           name as your package as they may take precedence during imports.
+2026-12-13T17:01:37.1952164Z           ********************************************************************************
+2026-12-13T17:01:37.1952453Z   
+2026-12-13T17:01:37.1952608Z   !!
+2026-12-13T17:01:37.1952847Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-13T17:01:37.1988926Z   Created wheel for atomic-dream-engine-backend: filename=atomic_dream_engine_backend-0.1.0-0.editable-py3-none-any.whl size=3232 sha256=37c1700bda85e49837ef390fb6811ee8001602a5b8c92f039d6727ddfe2ff03f
+2026-12-13T17:01:37.1990365Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-i8m82cwf\wheels\44\71\bd\7ffaf25d56a88999059c1ddecda203812bf505fd0f6380833c
+2026-12-13T17:01:37.2017593Z Successfully built atomic-dream-engine-backend
+2026-12-13T17:01:37.2253330Z Installing collected packages: atomic-dream-engine-backend
+2026-12-13T17:01:37.2552795Z Successfully installed atomic-dream-engine-backend-0.1.0
+2026-12-13T17:01:37.4512812Z ##[group]Run pyinstaller atomic-backend.spec --noconfirm
+2026-12-13T17:01:37.4513601Z [36;1mpyinstaller atomic-backend.spec --noconfirm[0m
+2026-12-13T17:01:37.4609130Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:01:37.4609655Z env:
+2026-12-13T17:01:37.4610091Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:37.4610850Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:01:37.4611544Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:37.4612177Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:37.4612943Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:37.4613423Z ##[endgroup]
+2026-12-13T17:01:38.0995996Z 214 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+2026-12-13T17:01:38.0998693Z 214 INFO: Python: 3.12.10
+2026-12-13T17:01:38.1244957Z 238 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+2026-12-13T17:01:38.1245964Z 238 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:01:39.9231356Z 2038 INFO: Module search paths (PYTHONPATH):
+2026-12-13T17:01:39.9232083Z ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts\\pyinstaller.exe',
+2026-12-13T17:01:39.9232832Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+2026-12-13T17:01:39.9233481Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+2026-12-13T17:01:39.9234037Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+2026-12-13T17:01:39.9234550Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+2026-12-13T17:01:39.9235156Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+2026-12-13T17:01:39.9235840Z  '__editable__.atomic_dream_engine_backend-0.1.0.finder.__path_hook__',
+2026-12-13T17:01:39.9236434Z  'D:\\a\\AtomicAIStudio\\AtomicAIStudio\\backend']
+2026-12-13T17:01:40.1715114Z 2287 INFO: Appending 'datas' from .spec
+2026-12-13T17:01:40.1730087Z 2287 INFO: checking Analysis
+2026-12-13T17:01:40.1731425Z 2287 INFO: Building Analysis because Analysis-00.toc is non existent
+2026-12-13T17:01:40.1732715Z 2289 INFO: Looking for Python shared library...
+2026-12-13T17:01:40.1733610Z 2289 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+2026-12-13T17:01:40.1735216Z 2289 INFO: Running Analysis Analysis-00.toc
+2026-12-13T17:01:40.1735530Z 2289 INFO: Target bytecode optimization level: 0
+2026-12-13T17:01:40.1735863Z 2289 INFO: Initializing module dependency graph...
+2026-12-13T17:01:40.1764617Z 2291 INFO: Initializing module graph hook caches...
+2026-12-13T17:01:40.1906343Z 2304 INFO: Analyzing modules for base_library.zip ...
+2026-12-13T17:01:41.3219561Z 3436 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:41.6860761Z 3801 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:42.9182734Z 5033 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:44.0881995Z 6203 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:44.5576440Z 6673 INFO: Caching module dependency graph...
+2026-12-13T17:01:44.5930712Z 6708 INFO: Analyzing D:\a\AtomicAIStudio\AtomicAIStudio\backend\sidecar_entry.py
+2026-12-13T17:01:44.6062083Z 6721 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:45.0675551Z 7181 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:45.2290648Z 7343 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:45.4570603Z 7572 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:46.2312937Z 8345 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:46.4144901Z 8528 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:46.4151063Z 8530 INFO: SetuptoolsInfo: initializing cached setuptools info...
+2026-12-13T17:01:47.0459099Z 9160 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:47.1912284Z 9306 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:47.3800887Z 9495 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:48.1613502Z 10275 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:48.8714824Z 10985 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:49.4108992Z 11526 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:52.8388122Z 14954 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:52.8390137Z 14954 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+2026-12-13T17:01:52.8438991Z 14958 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:52.8541327Z 14969 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:52.8779648Z 14993 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:52.8782844Z 14993 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+2026-12-13T17:01:52.8882617Z 15003 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:52.8885553Z 15003 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+2026-12-13T17:01:53.0136559Z 15127 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:53.0273071Z 15141 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:53.3342034Z 15449 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:53.3356129Z 15451 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:53.3423927Z 15457 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:53.3426669Z 15457 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+2026-12-13T17:01:54.4120694Z 16527 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+2026-12-13T17:01:54.4122883Z 16527 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+2026-12-13T17:01:54.7688905Z 16883 INFO: Processing standard module hook 'hook-mako.codegen.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:55.2265583Z 17341 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:56.4599249Z 18574 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:58.2759256Z 20391 INFO: Processing standard module hook 'hook-opentelemetry.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:58.8524193Z 20967 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:01:59.0123742Z 21127 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:59.1153709Z 21230 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:59.4515332Z 21567 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:01:59.6217377Z 21737 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:02:00.9050862Z 23019 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+2026-12-13T17:02:02.2349410Z 24350 INFO: Analyzing hidden import 'uvicorn.__main__'
+2026-12-13T17:02:02.2354746Z 24350 INFO: Analyzing hidden import 'uvicorn.lifespan'
+2026-12-13T17:02:02.2359838Z 24351 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+2026-12-13T17:02:02.2371782Z 24352 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+2026-12-13T17:02:02.2421665Z 24357 INFO: Analyzing hidden import 'uvicorn.loops'
+2026-12-13T17:02:02.2426153Z 24358 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+2026-12-13T17:02:02.2435504Z 24358 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+2026-12-13T17:02:02.2454314Z 24359 INFO: Analyzing hidden import 'uvicorn.loops.zuvloop'
+2026-12-13T17:02:02.2464693Z 24361 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+2026-12-13T17:02:02.2474075Z 24361 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+2026-12-13T17:02:02.2484928Z 24363 INFO: Analyzing hidden import 'uvicorn.workers'
+2026-12-13T17:02:02.2523607Z 24367 INFO: Analyzing hidden import 'websockets.__main__'
+2026-12-13T17:02:02.2597148Z 24373 INFO: Analyzing hidden import 'websockets.auth'
+2026-12-13T17:02:02.2648125Z 24379 INFO: Analyzing hidden import 'websockets.connection'
+2026-12-13T17:02:02.2655564Z 24379 INFO: Analyzing hidden import 'websockets.legacy.client'
+2026-12-13T17:02:02.2794229Z 24393 INFO: Analyzing hidden import 'websockets.sync'
+2026-12-13T17:02:02.2800134Z 24395 INFO: Analyzing hidden import 'websockets.sync.client'
+2026-12-13T17:02:02.3317270Z 24447 INFO: Analyzing hidden import 'websockets.sync.router'
+2026-12-13T17:02:02.3518819Z 24466 INFO: Analyzing hidden import 'websockets.trio'
+2026-12-13T17:02:02.3524731Z 24466 INFO: Analyzing hidden import 'websockets.trio.client'
+2026-12-13T17:02:02.4012749Z 24516 INFO: Analyzing hidden import 'websockets.trio.router'
+2026-12-13T17:02:02.4169499Z 24532 INFO: Analyzing hidden import 'app.domain.device_bind'
+2026-12-13T17:02:02.4381677Z 24553 INFO: Analyzing hidden import 'app.domain.firstrun_watchdog'
+2026-12-13T17:02:02.4580601Z 24573 INFO: Analyzing hidden import 'app.domain.qualification'
+2026-12-13T17:02:02.4692584Z 24584 INFO: Analyzing hidden import 'app.domain.qualification_applicability'
+2026-12-13T17:02:02.4783457Z 24593 INFO: Analyzing hidden import 'app.domain.qualification_evidence'
+2026-12-13T17:02:02.4957334Z 24611 INFO: Analyzing hidden import 'app.domain.runtime_acquisition'
+2026-12-13T17:02:02.5928019Z 24707 INFO: Analyzing hidden import 'app.domain.runtime_enrollment'
+2026-12-13T17:02:02.7286916Z 24843 INFO: Analyzing hidden import 'app.domain.runtime_integration'
+2026-12-13T17:02:02.7448902Z 24859 INFO: Processing module hooks (post-graph stage)...
+2026-12-13T17:02:03.0663097Z 25181 WARNING: Hidden import "tzdata" not found!
+2026-12-13T17:02:03.3207694Z 25436 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:02:03.5971359Z 25711 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:02:03.9665310Z 26081 WARNING: Hidden import "pysqlite2" not found!
+2026-12-13T17:02:03.9667843Z 26081 WARNING: Hidden import "MySQLdb" not found!
+2026-12-13T17:02:04.0464263Z 26161 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2026-12-13T17:02:04.4305533Z 26545 INFO: Performing binary vs. data reclassification (54 entries)
+2026-12-13T17:02:04.4406019Z 26555 INFO: Looking for ctypes DLLs
+2026-12-13T17:02:04.5000145Z 26615 INFO: Analyzing run-time hooks ...
+2026-12-13T17:02:04.5079192Z 26623 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-13T17:02:04.5105429Z 26624 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-13T17:02:04.5124878Z 26626 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-13T17:02:04.5146102Z 26628 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+2026-12-13T17:02:04.5358759Z 26651 INFO: Creating base_library.zip...
+2026-12-13T17:02:04.5561070Z 26671 INFO: Looking for dynamic libraries
+2026-12-13T17:02:05.9766538Z 28092 INFO: Extra DLL search directories (AddDllDirectory): []
+2026-12-13T17:02:05.9770750Z 28092 INFO: Extra DLL search directories (PATH): []
+2026-12-13T17:02:07.0268034Z 29142 INFO: Warnings written to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\warn-atomic-backend.txt
+2026-12-13T17:02:07.1641186Z 29278 INFO: Graph cross-reference written to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\xref-atomic-backend.html
+2026-12-13T17:02:07.2050012Z 29320 INFO: checking PYZ
+2026-12-13T17:02:07.2051185Z 29320 INFO: Building PYZ because PYZ-00.toc is non existent
+2026-12-13T17:02:07.2052097Z 29320 INFO: Building PYZ (ZlibArchive) D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\PYZ-00.pyz
+2026-12-13T17:02:08.7040570Z 30818 INFO: Building PYZ (ZlibArchive) D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\PYZ-00.pyz completed successfully.
+2026-12-13T17:02:08.7400286Z 30854 INFO: checking PKG
+2026-12-13T17:02:08.7400857Z 30854 INFO: Building PKG because PKG-00.toc is non existent
+2026-12-13T17:02:08.7403293Z 30854 INFO: Building PKG (CArchive) atomic-backend.pkg
+2026-12-13T17:02:08.7658937Z 30880 INFO: Building PKG (CArchive) atomic-backend.pkg completed successfully.
+2026-12-13T17:02:08.7667156Z 30882 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+2026-12-13T17:02:08.7667880Z 30882 INFO: checking EXE
+2026-12-13T17:02:08.7668310Z 30882 INFO: Building EXE because EXE-00.toc is non existent
+2026-12-13T17:02:08.7669421Z 30882 INFO: Building EXE from EXE-00.toc
+2026-12-13T17:02:08.7670829Z 30882 INFO: Copying bootloader EXE to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\atomic-backend.exe
+2026-12-13T17:02:08.7694194Z 30885 INFO: Copying icon to EXE
+2026-12-13T17:02:08.7714313Z 30887 INFO: Copying 0 resources to EXE
+2026-12-13T17:02:08.7714738Z 30887 INFO: Embedding manifest in EXE
+2026-12-13T17:02:08.7731463Z 30887 INFO: Appending PKG archive to EXE
+2026-12-13T17:02:08.7816350Z 30897 INFO: Fixing EXE headers
+2026-12-13T17:02:08.9437811Z 31057 INFO: Building EXE from EXE-00.toc completed successfully.
+2026-12-13T17:02:08.9465191Z 31061 INFO: checking COLLECT
+2026-12-13T17:02:08.9465744Z 31061 INFO: Building COLLECT because COLLECT-00.toc is non existent
+2026-12-13T17:02:08.9470718Z 31061 INFO: Building COLLECT COLLECT-00.toc
+2026-12-13T17:02:09.3511785Z 31466 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+2026-12-13T17:02:09.3549451Z 31469 INFO: Build complete! The results are available in: D:\a\AtomicAIStudio\AtomicAIStudio\backend\dist
+2026-12-13T17:02:09.5955675Z ##[group]Run python -m governance.environment emit --out "env-identity/env-package-49131992264-1.json" --commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --run "49131992264" --attempt "1" --job "package" && python -m governance.environment check --record "env-identity/env-package-49131992264-1.json" --expect-commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --expect-run "49131992264" --expect-attempt "1" --expect-job "package" --expect-env-key "ci-windows-py3.12"
+2026-12-13T17:02:09.5958568Z [36;1mpython -m governance.environment emit --out "env-identity/env-package-49131992264-1.json" --commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --run "49131992264" --attempt "1" --job "package" && python -m governance.environment check --record "env-identity/env-package-49131992264-1.json" --expect-commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --expect-run "49131992264" --expect-attempt "1" --expect-job "package" --expect-env-key "ci-windows-py3.12"[0m
+2026-12-13T17:02:09.6024486Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:09.6024819Z env:
+2026-12-13T17:02:09.6025090Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:09.6025528Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:09.6025949Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:09.6026341Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:09.6026714Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:09.6027073Z ##[endgroup]
+2026-12-13T17:02:10.0802957Z env-identity emitted: env-identity/env-package-49131992264-1.json inventory=0ef58109435c6474ac23fc4bb966de9bb138ab9304a158a39ee935dd872a82aa
+2026-12-13T17:02:10.2067107Z env-identity check PASS: env-identity/env-package-49131992264-1.json
+2026-12-13T17:02:10.3525325Z ##[group]Run python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-package-py3.12.json --env-key ci-windows-package-py3.12 --inventory "env-identity/env-package-49131992264-1.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-package.json"
+2026-12-13T17:02:10.3527768Z [36;1mpython -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-package-py3.12.json --env-key ci-windows-package-py3.12 --inventory "env-identity/env-package-49131992264-1.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-package.json"[0m
+2026-12-13T17:02:10.3594162Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:10.3594516Z env:
+2026-12-13T17:02:10.3594796Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:10.3595235Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:10.3595752Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:10.3596148Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:10.3596543Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:10.3596846Z ##[endgroup]
+2026-12-13T17:02:10.7315139Z evaluate-drift: pass
+2026-12-13T17:02:10.8914545Z ##[group]Run $b64 = "eyJiaW5kaW5nIjp7ImNpX2F0dGVtcHQiOiIxIiwiY2lfam9iIjoiYmFja2VuZC0zMTIiLCJjaV9ydW5faWQiOiI0OTEzMTk5MjI2NCIsImNvbW1pdCI6ImE2N2JhZmJjMjQ2MTE1ZjM1ZWNmY2M1ZjBhMjFjZDI2MjFkZmY1NTQiLCJzb3VyY2UiOiJjaSIsInRyZWUiOiIyMmJjYWI3ZjhiZDY4ZTc2OWU5ZTNhNDA5M2YxNDAyODcxNjZhZGMzIn0sImNsYXNzZXMiOnsiYmluZGluZyI6ImFzc2VydGVkIiwiaW50ZXJwcmV0ZXIiOiJvYnNlcnZlZCIsInBsYXRmb3JtIjoib2JzZXJ2ZWQiLCJyZXNvbHZlZF9pbnZlbnRvcnkiOiJvYnNlcnZlZCJ9LCJlbnZfa2V5IjoiY2ktd2luZG93cy1weTMuMTIiLCJpbnRlcnByZXRlciI6eyJpbXBsZW1lbnRhdGlvbiI6IkNQeXRob24iLCJtYWNoaW5lIjoiQU1ENjQiLCJwbGF0Zm9ybSI6IndpbjMyIiwicHl0ZXN0IjoiOS4yLjAiLCJ2ZXJzaW9uIjoiMy4xMi4xMCJ9LCJsaW1pdGF0aW9ucyI6WyJEaXN0cmlidXRpb24gbmFtZXMgYW5kIHZlcnNpb25zIGRvIG5vdCBlc3RhYmxpc2ggcGFja2FnZS1maWxlIGludGVncml0eSwgY29tcGxldGUgZGVwZW5kZW5jeSBwcm92ZW5hbmNlIG9yIHN1cHBseS1jaGFpbiBhdHRlc3RhdGlvbi4iLCJUaGUgaW5zdGFsbGVkIGRpc3RyaWJ1dGlvbiBpbnZlbnRvcnkgb2YgdGhlIGNvbGxlY3RpbmcgaW50ZXJwcmV0ZXIgaXMgbm90IHRoZSBkZXBlbmRlbmN5IGNvbnRlbnQgb2YgYW55IGZyb3plbiBleGVjdXRhYmxlIG9yIGluc3RhbGxlci4iLCJNYXRjaGluZyBpbnZlbnRvcmllcyBhbG9uZSBkbyBub3QgZXN0YWJsaXNoIGZ1bGwgZW52aXJvbm1lbnQgZXF1aXZhbGVuY2U7IGludGVycHJldGVyIGFuZCBwbGF0Zm9ybSBpZGVudGl0aWVzIGFyZSBjb21wYXJlZCBzZXBhcmF0ZWx5IGFuZCBlcXVpdmFsZW5jZSBpcyBuZXZlciBpbmZlcnJlZC4iLCJCaW5kaW5nIGZpZWxkcyBhcmUgYXNzZXJ0ZWQsIG5vdCBpbmRlcGVuZGVudGx5IHZlcmlmaWVkOyBpbnRlcnByZXRlciwgcGxhdGZvcm0gYW5kIGludmVudG9yeSBmaWVsZHMgYXJlIG9ic2VydmVkIGJ5IHRoZSBleGVjdXRpbmcgaW50ZXJwcmV0ZXIuIl0sInBsYXRmb3JtIjp7Im1hY2hpbmUiOiJBTUQ2NCIsInJlbGVhc2UiOiIyMDI1U2VydmVyIiwic3lzdGVtIjoiV2luZG93cyJ9LCJyZWNvcmRfc2hhMjU2IjoiZTU5YWRlM2MxMzBhMDQzY2ZlNjQ0YzhiY2UzZjRkZGYyMWYxZmQ1ZmExYjc0YWU2OWVkNDVmYWYzOWY3OTAyYyIsInJlc29sdmVkX2ludmVudG9yeSI6eyJjb21wbGV0ZW5lc3MiOiJjb21wbGV0ZSIsImNvbmZsaWN0aW5nX2R1cGxpY2F0ZXMiOltdLCJjb3VudCI6NDYsImVudHJpZXMiOlt7Im5hbWUiOiJhbGVtYmljIiwibmFtZV9yZXBvcnRlZCI6ImFsZW1iaWMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIwLjEifSx7Im5hbWUiOiJhbm5vdGF0ZWQtZG9jIiwibmFtZV9yZXBvcnRlZCI6ImFubm90YXRlZC1kb2MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjAuNyJ9LHsibmFtZSI6ImFubm90YXRlZC10eXBlcyIsIm5hbWVfcmVwb3J0ZWQiOiJhbm5vdGF0ZWQtdHlwZXMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjguMCJ9LHsibmFtZSI6ImFueWlvIiwibmFtZV9yZXBvcnRlZCI6ImFueWlvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4xNi4wIn0seyJuYW1lIjoiYXJnY29tcGxldGUiLCJuYW1lX3JlcG9ydGVkIjoiYXJnY29tcGxldGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIzLjguMCJ9LHsibmFtZSI6ImF0b21pYy1kcmVhbS1lbmdpbmUtYmFja2VuZCIsIm5hbWVfcmVwb3J0ZWQiOiJhdG9taWMtZHJlYW0tZW5naW5lLWJhY2tlbmQiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjEuMCJ9LHsibmFtZSI6ImF2IiwibmFtZV9yZXBvcnRlZCI6ImF2Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMTkuMS4wIn0seyJuYW1lIjoiY2VydGlmaSIsIm5hbWVfcmVwb3J0ZWQiOiJjZXJ0aWZpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMjAyNi4xMS4yMCJ9LHsibmFtZSI6ImNsaWNrIiwibmFtZV9yZXBvcnRlZCI6ImNsaWNrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiOC41LjEifSx7Im5hbWUiOiJjb2xvcmFtYSIsIm5hbWVfcmVwb3J0ZWQiOiJjb2xvcmFtYSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuNC42In0seyJuYW1lIjoiZmFzdGFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJmYXN0YXBpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNjguMCJ9LHsibmFtZSI6ImZpbGVsb2NrIiwibmFtZV9yZXBvcnRlZCI6ImZpbGVsb2NrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4zLjMifSx7Im5hbWUiOiJoMTEiLCJuYW1lX3JlcG9ydGVkIjoiaDExIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNi4wIn0seyJuYW1lIjoiaHR0cGNvcmUiLCJuYW1lX3JlcG9ydGVkIjoiaHR0cGNvcmUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjAuOSJ9LHsibmFtZSI6Imh0dHB0b29scyIsIm5hbWVfcmVwb3J0ZWQiOiJodHRwdG9vbHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjkuMCJ9LHsibmFtZSI6Imh0dHB4IiwibmFtZV9yZXBvcnRlZCI6Imh0dHB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4yOS4wIn0seyJuYW1lIjoiaWRuYSIsIm5hbWVfcmVwb3J0ZWQiOiJpZG5hIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4yMiJ9LHsibmFtZSI6ImluaWNvbmZpZyIsIm5hbWVfcmVwb3J0ZWQiOiJpbmljb25maWciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjMuMSJ9LHsibmFtZSI6Im1ha28iLCJuYW1lX3JlcG9ydGVkIjoiTWFrbyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNC4zIn0seyJuYW1lIjoibWFya3Vwc2FmZSIsIm5hbWVfcmVwb3J0ZWQiOiJNYXJrdXBTYWZlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4wLjQifSx7Im5hbWUiOiJvcGVudGVsZW1ldHJ5LWFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJvcGVudGVsZW1ldHJ5LWFwaSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNDUuMyJ9LHsibmFtZSI6InBhY2thZ2luZyIsIm5hbWVfcmVwb3J0ZWQiOiJwYWNrYWdpbmciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi40In0seyJuYW1lIjoicGlsbG93IiwibmFtZV9yZXBvcnRlZCI6InBpbGxvdyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEzLjAuMCJ9LHsibmFtZSI6InBpcCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXAiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi4zIn0seyJuYW1lIjoicGlweCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4xOS4zIn0seyJuYW1lIjoicGxhdGZvcm1kaXJzIiwibmFtZV9yZXBvcnRlZCI6InBsYXRmb3JtZGlycyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTQuOSJ9LHsibmFtZSI6InBsdWdneSIsIm5hbWVfcmVwb3J0ZWQiOiJwbHVnZ3kiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjcuMCJ9LHsibmFtZSI6InBzdXRpbCIsIm5hbWVfcmVwb3J0ZWQiOiJwc3V0aWwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI3LjIuMiJ9LHsibmFtZSI6InB5ZGFudGljIiwibmFtZV9yZXBvcnRlZCI6InB5ZGFudGljIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi4xNC40In0seyJuYW1lIjoicHlkYW50aWMtY29yZSIsIm5hbWVfcmVwb3J0ZWQiOiJweWRhbnRpY19jb3JlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi41MC41In0seyJuYW1lIjoicHlkYW50aWMtc2V0dGluZ3MiLCJuYW1lX3JlcG9ydGVkIjoicHlkYW50aWMtc2V0dGluZ3MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjE2LjQifSx7Im5hbWUiOiJweWdtZW50cyIsIm5hbWVfcmVwb3J0ZWQiOiJQeWdtZW50cyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMjEuMCJ9LHsibmFtZSI6InB5dGVzdCIsIm5hbWVfcmVwb3J0ZWQiOiJweXRlc3QiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI5LjIuMCJ9LHsibmFtZSI6InB5dGVzdC1hc3luY2lvIiwibmFtZV9yZXBvcnRlZCI6InB5dGVzdC1hc3luY2lvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS41LjAifSx7Im5hbWUiOiJweXRob24tZG90ZW52IiwibmFtZV9yZXBvcnRlZCI6InB5dGhvbi1kb3RlbnYiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIuNCJ9LHsibmFtZSI6InB5eWFtbCIsIm5hbWVfcmVwb3J0ZWQiOiJQeVlBTUwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI2LjAuNCJ9LHsibmFtZSI6InJ1ZmYiLCJuYW1lX3JlcG9ydGVkIjoicnVmZiIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuMTcuNyJ9LHsibmFtZSI6InNldHVwdG9vbHMiLCJuYW1lX3JlcG9ydGVkIjoic2V0dXB0b29scyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6Ijg0LjIuMSJ9LHsibmFtZSI6InNxbGFsY2hlbXkiLCJuYW1lX3JlcG9ydGVkIjoiU1FMQWxjaGVteSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMS4xMCJ9LHsibmFtZSI6InN0YXJsZXR0ZSIsIm5hbWVfcmVwb3J0ZWQiOiJzdGFybGV0dGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjEwLjAifSx7Im5hbWUiOiJ0eXBpbmctZXh0ZW5zaW9ucyIsIm5hbWVfcmVwb3J0ZWQiOiJ0eXBpbmdfZXh0ZW5zaW9ucyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTYuMCJ9LHsibmFtZSI6InR5cGluZy1pbnNwZWN0aW9uIiwibmFtZV9yZXBvcnRlZCI6InR5cGluZy1pbnNwZWN0aW9uIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC40LjUifSx7Im5hbWUiOiJ1c2VycGF0aCIsIm5hbWVfcmVwb3J0ZWQiOiJ1c2VycGF0aCIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuOS4yIn0seyJuYW1lIjoidXZpY29ybiIsIm5hbWVfcmVwb3J0ZWQiOiJ1dmljb3JuIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC41Ni4wIn0seyJuYW1lIjoid2F0Y2hmaWxlcyIsIm5hbWVfcmVwb3J0ZWQiOiJ3YXRjaGZpbGVzIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4zLjAifSx7Im5hbWUiOiJ3ZWJzb2NrZXRzIiwibmFtZV9yZXBvcnRlZCI6IndlYnNvY2tldHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxNy40In1dLCJpZGVudGljYWxfZHVwbGljYXRlcyI6W10sInNjaGVtYSI6InJlc29sdmVkLWludmVudG9yeS92MSIsInNoYTI1NiI6Ijk5OTgyZWU1MDNlYWYwOTg4NzM5ZTM5YmFmOWE3MGE0ZmI3MDRjZDFhZTk0YmI2ZDk4NzU1MTdlMmY5NmNhZjgifSwic2NoZW1hIjoiZW52LWlkZW50aXR5L3YxIn0K"
+2026-12-13T17:02:10.9732881Z [36;1m$b64 = "eyJiaW5kaW5nIjp7ImNpX2F0dGVtcHQiOiIxIiwiY2lfam9iIjoiYmFja2VuZC0zMTIiLCJjaV9ydW5faWQiOiI0OTEzMTk5MjI2NCIsImNvbW1pdCI6ImE2N2JhZmJjMjQ2MTE1ZjM1ZWNmY2M1ZjBhMjFjZDI2MjFkZmY1NTQiLCJzb3VyY2UiOiJjaSIsInRyZWUiOiIyMmJjYWI3ZjhiZDY4ZTc2OWU5ZTNhNDA5M2YxNDAyODcxNjZhZGMzIn0sImNsYXNzZXMiOnsiYmluZGluZyI6ImFzc2VydGVkIiwiaW50ZXJwcmV0ZXIiOiJvYnNlcnZlZCIsInBsYXRmb3JtIjoib2JzZXJ2ZWQiLCJyZXNvbHZlZF9pbnZlbnRvcnkiOiJvYnNlcnZlZCJ9LCJlbnZfa2V5IjoiY2ktd2luZG93cy1weTMuMTIiLCJpbnRlcnByZXRlciI6eyJpbXBsZW1lbnRhdGlvbiI6IkNQeXRob24iLCJtYWNoaW5lIjoiQU1ENjQiLCJwbGF0Zm9ybSI6IndpbjMyIiwicHl0ZXN0IjoiOS4yLjAiLCJ2ZXJzaW9uIjoiMy4xMi4xMCJ9LCJsaW1pdGF0aW9ucyI6WyJEaXN0cmlidXRpb24gbmFtZXMgYW5kIHZlcnNpb25zIGRvIG5vdCBlc3RhYmxpc2ggcGFja2FnZS1maWxlIGludGVncml0eSwgY29tcGxldGUgZGVwZW5kZW5jeSBwcm92ZW5hbmNlIG9yIHN1cHBseS1jaGFpbiBhdHRlc3RhdGlvbi4iLCJUaGUgaW5zdGFsbGVkIGRpc3RyaWJ1dGlvbiBpbnZlbnRvcnkgb2YgdGhlIGNvbGxlY3RpbmcgaW50ZXJwcmV0ZXIgaXMgbm90IHRoZSBkZXBlbmRlbmN5IGNvbnRlbnQgb2YgYW55IGZyb3plbiBleGVjdXRhYmxlIG9yIGluc3RhbGxlci4iLCJNYXRjaGluZyBpbnZlbnRvcmllcyBhbG9uZSBkbyBub3QgZXN0YWJsaXNoIGZ1bGwgZW52aXJvbm1lbnQgZXF1aXZhbGVuY2U7IGludGVycHJldGVyIGFuZCBwbGF0Zm9ybSBpZGVudGl0aWVzIGFyZSBjb21wYXJlZCBzZXBhcmF0ZWx5IGFuZCBlcXVpdmFsZW5jZSBpcyBuZXZlciBpbmZlcnJlZC4iLCJCaW5kaW5nIGZpZWxkcyBhcmUgYXNzZXJ0ZWQsIG5vdCBpbmRlcGVuZGVudGx5IHZlcmlmaWVkOyBpbnRlcnByZXRlciwgcGxhdGZvcm0gYW5kIGludmVudG9yeSBmaWVsZHMgYXJlIG9ic2VydmVkIGJ5IHRoZSBleGVjdXRpbmcgaW50ZXJwcmV0ZXIuIl0sInBsYXRmb3JtIjp7Im1hY2hpbmUiOiJBTUQ2NCIsInJlbGVhc2UiOiIyMDI1U2VydmVyIiwic3lzdGVtIjoiV2luZG93cyJ9LCJyZWNvcmRfc2hhMjU2IjoiZTU5YWRlM2MxMzBhMDQzY2ZlNjQ0YzhiY2UzZjRkZGYyMWYxZmQ1ZmExYjc0YWU2OWVkNDVmYWYzOWY3OTAyYyIsInJlc29sdmVkX2ludmVudG9yeSI6eyJjb21wbGV0ZW5lc3MiOiJjb21wbGV0ZSIsImNvbmZsaWN0aW5nX2R1cGxpY2F0ZXMiOltdLCJjb3VudCI6NDYsImVudHJpZXMiOlt7Im5hbWUiOiJhbGVtYmljIiwibmFtZV9yZXBvcnRlZCI6ImFsZW1iaWMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIwLjEifSx7Im5hbWUiOiJhbm5vdGF0ZWQtZG9jIiwibmFtZV9yZXBvcnRlZCI6ImFubm90YXRlZC1kb2MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjAuNyJ9LHsibmFtZSI6ImFubm90YXRlZC10eXBlcyIsIm5hbWVfcmVwb3J0ZWQiOiJhbm5vdGF0ZWQtdHlwZXMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjguMCJ9LHsibmFtZSI6ImFueWlvIiwibmFtZV9yZXBvcnRlZCI6ImFueWlvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4xNi4wIn0seyJuYW1lIjoiYXJnY29tcGxldGUiLCJuYW1lX3JlcG9ydGVkIjoiYXJnY29tcGxldGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIzLjguMCJ9LHsibmFtZSI6ImF0b21pYy1kcmVhbS1lbmdpbmUtYmFja2VuZCIsIm5hbWVfcmVwb3J0ZWQiOiJhdG9taWMtZHJlYW0tZW5naW5lLWJhY2tlbmQiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjEuMCJ9LHsibmFtZSI6ImF2IiwibmFtZV9yZXBvcnRlZCI6ImF2Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMTkuMS4wIn0seyJuYW1lIjoiY2VydGlmaSIsIm5hbWVfcmVwb3J0ZWQiOiJjZXJ0aWZpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMjAyNi4xMS4yMCJ9LHsibmFtZSI6ImNsaWNrIiwibmFtZV9yZXBvcnRlZCI6ImNsaWNrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiOC41LjEifSx7Im5hbWUiOiJjb2xvcmFtYSIsIm5hbWVfcmVwb3J0ZWQiOiJjb2xvcmFtYSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuNC42In0seyJuYW1lIjoiZmFzdGFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJmYXN0YXBpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNjguMCJ9LHsibmFtZSI6ImZpbGVsb2NrIiwibmFtZV9yZXBvcnRlZCI6ImZpbGVsb2NrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4zLjMifSx7Im5hbWUiOiJoMTEiLCJuYW1lX3JlcG9ydGVkIjoiaDExIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNi4wIn0seyJuYW1lIjoiaHR0cGNvcmUiLCJuYW1lX3JlcG9ydGVkIjoiaHR0cGNvcmUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjAuOSJ9LHsibmFtZSI6Imh0dHB0b29scyIsIm5hbWVfcmVwb3J0ZWQiOiJodHRwdG9vbHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjkuMCJ9LHsibmFtZSI6Imh0dHB4IiwibmFtZV9yZXBvcnRlZCI6Imh0dHB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4yOS4wIn0seyJuYW1lIjoiaWRuYSIsIm5hbWVfcmVwb3J0ZWQiOiJpZG5hIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4yMiJ9LHsibmFtZSI6ImluaWNvbmZpZyIsIm5hbWVfcmVwb3J0ZWQiOiJpbmljb25maWciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjMuMSJ9LHsibmFtZSI6Im1ha28iLCJuYW1lX3JlcG9ydGVkIjoiTWFrbyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNC4zIn0seyJuYW1lIjoibWFya3Vwc2FmZSIsIm5hbWVfcmVwb3J0ZWQiOiJNYXJrdXBTYWZlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4wLjQifSx7Im5hbWUiOiJvcGVudGVsZW1ldHJ5LWFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJvcGVudGVsZW1ldHJ5LWFwaSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNDUuMyJ9LHsibmFtZSI6InBhY2thZ2luZyIsIm5hbWVfcmVwb3J0ZWQiOiJwYWNrYWdpbmciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi40In0seyJuYW1lIjoicGlsbG93IiwibmFtZV9yZXBvcnRlZCI6InBpbGxvdyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEzLjAuMCJ9LHsibmFtZSI6InBpcCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXAiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi4zIn0seyJuYW1lIjoicGlweCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4xOS4zIn0seyJuYW1lIjoicGxhdGZvcm1kaXJzIiwibmFtZV9yZXBvcnRlZCI6InBsYXRmb3JtZGlycyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTQuOSJ9LHsibmFtZSI6InBsdWdneSIsIm5hbWVfcmVwb3J0ZWQiOiJwbHVnZ3kiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjcuMCJ9LHsibmFtZSI6InBzdXRpbCIsIm5hbWVfcmVwb3J0ZWQiOiJwc3V0aWwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI3LjIuMiJ9LHsibmFtZSI6InB5ZGFudGljIiwibmFtZV9yZXBvcnRlZCI6InB5ZGFudGljIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi4xNC40In0seyJuYW1lIjoicHlkYW50aWMtY29yZSIsIm5hbWVfcmVwb3J0ZWQiOiJweWRhbnRpY19jb3JlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi41MC41In0seyJuYW1lIjoicHlkYW50aWMtc2V0dGluZ3MiLCJuYW1lX3JlcG9ydGVkIjoicHlkYW50aWMtc2V0dGluZ3MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjE2LjQifSx7Im5hbWUiOiJweWdtZW50cyIsIm5hbWVfcmVwb3J0ZWQiOiJQeWdtZW50cyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMjEuMCJ9LHsibmFtZSI6InB5dGVzdCIsIm5hbWVfcmVwb3J0ZWQiOiJweXRlc3QiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI5LjIuMCJ9LHsibmFtZSI6InB5dGVzdC1hc3luY2lvIiwibmFtZV9yZXBvcnRlZCI6InB5dGVzdC1hc3luY2lvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS41LjAifSx7Im5hbWUiOiJweXRob24tZG90ZW52IiwibmFtZV9yZXBvcnRlZCI6InB5dGhvbi1kb3RlbnYiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIuNCJ9LHsibmFtZSI6InB5eWFtbCIsIm5hbWVfcmVwb3J0ZWQiOiJQeVlBTUwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI2LjAuNCJ9LHsibmFtZSI6InJ1ZmYiLCJuYW1lX3JlcG9ydGVkIjoicnVmZiIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuMTcuNyJ9LHsibmFtZSI6InNldHVwdG9vbHMiLCJuYW1lX3JlcG9ydGVkIjoic2V0dXB0b29scyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6Ijg0LjIuMSJ9LHsibmFtZSI6InNxbGFsY2hlbXkiLCJuYW1lX3JlcG9ydGVkIjoiU1FMQWxjaGVteSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMS4xMCJ9LHsibmFtZSI6InN0YXJsZXR0ZSIsIm5hbWVfcmVwb3J0ZWQiOiJzdGFybGV0dGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjEwLjAifSx7Im5hbWUiOiJ0eXBpbmctZXh0ZW5zaW9ucyIsIm5hbWVfcmVwb3J0ZWQiOiJ0eXBpbmdfZXh0ZW5zaW9ucyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTYuMCJ9LHsibmFtZSI6InR5cGluZy1pbnNwZWN0aW9uIiwibmFtZV9yZXBvcnRlZCI6InR5cGluZy1pbnNwZWN0aW9uIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC40LjUifSx7Im5hbWUiOiJ1c2VycGF0aCIsIm5hbWVfcmVwb3J0ZWQiOiJ1c2VycGF0aCIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuOS4yIn0seyJuYW1lIjoidXZpY29ybiIsIm5hbWVfcmVwb3J0ZWQiOiJ1dmljb3JuIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC41Ni4wIn0seyJuYW1lIjoid2F0Y2hmaWxlcyIsIm5hbWVfcmVwb3J0ZWQiOiJ3YXRjaGZpbGVzIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4zLjAifSx7Im5hbWUiOiJ3ZWJzb2NrZXRzIiwibmFtZV9yZXBvcnRlZCI6IndlYnNvY2tldHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxNy40In1dLCJpZGVudGljYWxfZHVwbGljYXRlcyI6W10sInNjaGVtYSI6InJlc29sdmVkLWludmVudG9yeS92MSIsInNoYTI1NiI6Ijk5OTgyZWU1MDNlYWYwOTg4NzM5ZTM5YmFmOWE3MGE0ZmI3MDRjZDFhZTk0YmI2ZDk4NzU1MTdlMmY5NmNhZjgifSwic2NoZW1hIjoiZW52LWlkZW50aXR5L3YxIn0K"[0m
+2026-12-13T17:02:11.0135151Z [36;1mif (-not $b64) { Write-Error "empty backend-312 reference output - stale or missing producer evidence"; exit 1 }[0m
+2026-12-13T17:02:11.0136020Z [36;1m[IO.File]::WriteAllBytes("ref-env-identity/reference-env-identity.json", [Convert]::FromBase64String($b64))[0m
+2026-12-13T17:02:11.0204262Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:11.0204644Z env:
+2026-12-13T17:02:11.0204934Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.0205390Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:11.0205827Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.0206216Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.0206615Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.0206945Z ##[endgroup]
+2026-12-13T17:02:11.4269374Z ##[group]Run python -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-package-49131992264-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --expect-run "49131992264" --expect-attempt "1" --producer-job backend-312 --out "dep-run/packaging-package.json"
+2026-12-13T17:02:11.4272498Z [36;1mpython -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-package-49131992264-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "a67bafbc246115f35ecfcc5f0a21cd2621dff554" --expect-run "49131992264" --expect-attempt "1" --producer-job backend-312 --out "dep-run/packaging-package.json"[0m
+2026-12-13T17:02:11.4339190Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:11.4339531Z env:
+2026-12-13T17:02:11.4339804Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.4340236Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:11.4340648Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.4341026Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.4341387Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.4341669Z ##[endgroup]
+2026-12-13T17:02:11.8266045Z compare-packaging: pass
+2026-12-13T17:02:11.9518018Z ##[group]Run python -m governance.dep_lock compare-packaging --reference-lock dep-locks/ci-windows-py3.12.json --pkg-inventory "env-identity/env-package-49131992264-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --out "dep-run/packaging-lock-package.json"
+2026-12-13T17:02:11.9520054Z [36;1mpython -m governance.dep_lock compare-packaging --reference-lock dep-locks/ci-windows-py3.12.json --pkg-inventory "env-identity/env-package-49131992264-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --out "dep-run/packaging-lock-package.json"[0m
+2026-12-13T17:02:11.9588620Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:11.9588987Z env:
+2026-12-13T17:02:11.9589304Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.9589756Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:11.9590267Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.9590669Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.9591075Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:11.9591388Z ##[endgroup]
+2026-12-13T17:02:12.3351894Z compare-packaging: pass
+2026-12-13T17:02:12.4734706Z ##[group]Run $ff = "backend/dist/atomic-backend/_internal/ffmpeg/bin"
+2026-12-13T17:02:12.4735294Z [36;1m$ff = "backend/dist/atomic-backend/_internal/ffmpeg/bin"[0m
+2026-12-13T17:02:12.4735770Z [36;1mif (-not ((Test-Path "$ff/ffmpeg.exe") -and (Test-Path "$ff/ffprobe.exe"))) {[0m
+2026-12-13T17:02:12.4736244Z [36;1m  throw "frozen build missing bundled ffmpeg/ffprobe"[0m
+2026-12-13T17:02:12.4736557Z [36;1m}[0m
+2026-12-13T17:02:12.4803373Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:12.4803748Z env:
+2026-12-13T17:02:12.4804043Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.4804511Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:12.4804956Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.4805371Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.4805824Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.4806154Z ##[endgroup]
+2026-12-13T17:02:12.8523766Z ##[group]Run $d = New-Item -ItemType Directory -Force "$env:TEMP\atomic-smoke-$PID"
+2026-12-13T17:02:12.8524498Z [36;1m$d = New-Item -ItemType Directory -Force "$env:TEMP\atomic-smoke-$PID"[0m
+2026-12-13T17:02:12.8524886Z [36;1m$err = "$d\err.log"[0m
+2026-12-13T17:02:12.8525240Z [36;1m$p = Start-Process "backend/dist/atomic-backend/atomic-backend.exe" `[0m
+2026-12-13T17:02:12.8525719Z [36;1m  -ArgumentList "--port 8899 --token smoketok --data-dir `"$d`"" `[0m
+2026-12-13T17:02:12.8526208Z [36;1m  -PassThru -RedirectStandardError $err -RedirectStandardOutput "$d\out.log"[0m
+2026-12-13T17:02:12.8526595Z [36;1m$ok = $false[0m
+2026-12-13T17:02:12.8526888Z [36;1mfor ($i = 0; $i -lt 90 -and -not $p.HasExited; $i++) {[0m
+2026-12-13T17:02:12.8527188Z [36;1m  try {[0m
+2026-12-13T17:02:12.8527527Z [36;1m    $h = Invoke-RestMethod "http://127.0.0.1:8899/health" -TimeoutSec 3[0m
+2026-12-13T17:02:12.8527932Z [36;1m    if ($h) { $ok = $true; break }[0m
+2026-12-13T17:02:12.8528296Z [36;1m  } catch { Start-Sleep -Seconds 1 }[0m
+2026-12-13T17:02:12.8528563Z [36;1m}[0m
+2026-12-13T17:02:12.8528770Z [36;1m$compat = $false[0m
+2026-12-13T17:02:12.8528990Z [36;1mif ($ok) {[0m
+2026-12-13T17:02:12.8529194Z [36;1m  try {[0m
+2026-12-13T17:02:12.8529509Z [36;1m    $r = Invoke-RestMethod "http://127.0.0.1:8899/api/compatibility" `[0m
+2026-12-13T17:02:12.8529948Z [36;1m      -Headers @{ 'X-Atomic-Token' = 'smoketok' } -TimeoutSec 15[0m
+2026-12-13T17:02:12.8530324Z [36;1m    if ($r.models.Count -gt 0) { $compat = $true }[0m
+2026-12-13T17:02:12.8530624Z [36;1m  } catch {}[0m
+2026-12-13T17:02:12.8530825Z [36;1m}[0m
+2026-12-13T17:02:12.8531124Z [36;1mStop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue[0m
+2026-12-13T17:02:12.8531466Z [36;1mif (-not $ok) {[0m
+2026-12-13T17:02:12.8531739Z [36;1m  Write-Output "----- frozen backend stderr -----"[0m
+2026-12-13T17:02:12.8532427Z [36;1m  Get-Content $err -Tail 50 -ErrorAction SilentlyContinue[0m
+2026-12-13T17:02:12.8533565Z [36;1m  throw "frozen backend failed its /health check — see stderr above"[0m
+2026-12-13T17:02:12.8533993Z [36;1m}[0m
+2026-12-13T17:02:12.8534239Z [36;1mif (-not $compat) {[0m
+2026-12-13T17:02:12.8534633Z [36;1m  throw "frozen backend healthy but /api/compatibility empty — adapter registry incomplete"[0m
+2026-12-13T17:02:12.8535042Z [36;1m}[0m
+2026-12-13T17:02:12.8600053Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:12.8600433Z env:
+2026-12-13T17:02:12.8600728Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.8601366Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:12.8601851Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.8602267Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.8602691Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:12.8603064Z ##[endgroup]
+2026-12-13T17:02:21.2574813Z ##[group]Run New-Item -ItemType Directory -Force apps/desktop/src-tauri/backend-dist | Out-Null
+2026-12-13T17:02:21.2575591Z [36;1mNew-Item -ItemType Directory -Force apps/desktop/src-tauri/backend-dist | Out-Null[0m
+2026-12-13T17:02:21.2576316Z [36;1mCopy-Item -Recurse backend/dist/atomic-backend apps/desktop/src-tauri/backend-dist/atomic-backend[0m
+2026-12-13T17:02:21.2645007Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:21.2645645Z env:
+2026-12-13T17:02:21.2646592Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.2647364Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:21.2648143Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.2648882Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.2649616Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.2650320Z ##[endgroup]
+2026-12-13T17:02:21.9560801Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-13T17:02:21.9561330Z with:
+2026-12-13T17:02:21.9561553Z   node-version: 22
+2026-12-13T17:02:21.9561775Z   cache: npm
+2026-12-13T17:02:21.9562069Z   cache-dependency-path: apps/desktop/package-lock.json
+2026-12-13T17:02:21.9562400Z   always-auth: false
+2026-12-13T17:02:21.9562649Z   check-latest: false
+2026-12-13T17:02:21.9565318Z   token: ***
+2026-12-13T17:02:21.9565553Z env:
+2026-12-13T17:02:21.9565845Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.9566490Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:21.9566969Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.9567384Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.9568084Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:21.9568497Z ##[endgroup]
+2026-12-13T17:02:22.1408372Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\x64
+2026-12-13T17:02:22.1415568Z (node:3256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:02:22.1416373Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:02:22.1419149Z ##[group]Environment details
+2026-12-13T17:02:25.8153465Z node: v22.23.5
+2026-12-13T17:02:25.8153916Z npm: 10.9.9
+2026-12-13T17:02:25.8154195Z yarn: 1.22.22
+2026-12-13T17:02:25.8154912Z ##[endgroup]
+2026-12-13T17:02:25.8835162Z [command]C:\Windows\system32\cmd.exe /D /S /C "C:\hostedtoolcache\windows\node\22.23.5\x64\npm.cmd config get cache"
+2026-12-13T17:02:26.3871035Z C:\npm\cache
+2026-12-13T17:02:26.7226507Z Cache hit for: node-cache-Windows-x64-npm-da48269502da2bde14a686dcaf53d45c0c35ade9971470cd989f17d76d243639
+2026-12-13T17:02:26.7351866Z (node:3256) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:02:27.7829152Z Received 37564026 of 37564026 (100.0%), 42.8 MBs/sec
+2026-12-13T17:02:27.7831372Z Cache Size: ~36 MB (37564026 B)
+2026-12-13T17:02:27.7861545Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/13d31966-dd80-4b51-8552-408f699f64dc/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-13T17:02:28.2312415Z Cache restored successfully
+2026-12-13T17:02:28.2366903Z Cache restored from key: node-cache-Windows-x64-npm-da48269502da2bde14a686dcaf53d45c0c35ade9971470cd989f17d76d243639
+2026-12-13T17:02:28.3808339Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-13T17:02:28.3808923Z with:
+2026-12-13T17:02:28.3809294Z   path: apps/desktop/src-tauri/target
+~/.cargo/registry
+~/.cargo/git
+
+2026-12-13T17:02:28.3809883Z   key: tauri-target-Windows-13d6b2708beb40828425eb6e1fb9db70c2929e2f7c81e1ba45cf80e76088bbf2
+2026-12-13T17:02:28.3810370Z   enableCrossOsArchive: false
+2026-12-13T17:02:28.3810640Z   fail-on-cache-miss: false
+2026-12-13T17:02:28.3810897Z   lookup-only: false
+2026-12-13T17:02:28.3811115Z   save-always: false
+2026-12-13T17:02:28.3811327Z env:
+2026-12-13T17:02:28.3811605Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:28.3812068Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:28.3812506Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:28.3812918Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:28.3813400Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:28.3813728Z ##[endgroup]
+2026-12-13T17:02:28.5312356Z (node:832) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:02:28.5313216Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:02:28.8299918Z Cache hit for: tauri-target-Windows-13d6b2708beb40828425eb6e1fb9db70c2929e2f7c81e1ba45cf80e76088bbf2
+2026-12-13T17:02:28.8414461Z (node:832) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:02:30.0888589Z Received 62914560 of 463835704 (13.6%), 59.8 MBs/sec
+2026-12-13T17:02:31.0887499Z Received 138412032 of 463835704 (29.8%), 65.9 MBs/sec
+2026-12-13T17:02:32.3197421Z Received 268435456 of 463835704 (57.9%), 79.1 MBs/sec
+2026-12-13T17:02:33.7471036Z Received 402653184 of 463835704 (86.8%), 82.4 MBs/sec
+2026-12-13T17:02:34.3998531Z Received 463835704 of 463835704 (100.0%), 83.2 MBs/sec
+2026-12-13T17:02:34.4003388Z Cache Size: ~442 MB (463835704 B)
+2026-12-13T17:02:34.4142651Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/f281f55c-9db5-4a0c-bfe0-5792501852c0/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-13T17:02:53.2802587Z Cache restored successfully
+2026-12-13T17:02:53.3340676Z Cache restored from key: tauri-target-Windows-13d6b2708beb40828425eb6e1fb9db70c2929e2f7c81e1ba45cf80e76088bbf2
+2026-12-13T17:02:53.3622523Z ##[group]Run npm ci
+2026-12-13T17:02:53.3622874Z [36;1mnpm ci[0m
+2026-12-13T17:02:53.3623112Z [36;1mnpm run tauri build[0m
+2026-12-13T17:02:53.3688563Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-13T17:02:53.3688943Z env:
+2026-12-13T17:02:53.3689242Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:53.3689716Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:02:53.3690182Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:53.3690800Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:53.3691202Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:02:53.3691544Z ##[endgroup]
+2026-12-13T17:03:05.8244996Z 
+2026-12-13T17:03:05.8245921Z added 190 packages, and audited 197 packages in 12s
+2026-12-13T17:03:05.8246367Z 
+2026-12-13T17:03:05.8246740Z 32 packages are looking for funding
+2026-12-13T17:03:05.8247192Z   run `npm fund` for details
+2026-12-13T17:03:05.8274729Z 
+2026-12-13T17:03:05.8275466Z 1 high severity vulnerability
+2026-12-13T17:03:05.8275821Z 
+2026-12-13T17:03:05.8276225Z To address all issues, run:
+2026-12-13T17:03:05.8276657Z   npm audit fix
+2026-12-13T17:03:05.8276853Z 
+2026-12-13T17:03:05.8277023Z Run `npm audit` for details.
+2026-12-13T17:03:07.0975440Z 
+2026-12-13T17:03:07.0976958Z > atomic-dream-engine-desktop@0.1.0 tauri
+2026-12-13T17:03:07.0977550Z > tauri build
+2026-12-13T17:03:07.0977810Z 
+2026-12-13T17:03:09.7402805Z         Info Looking up installed tauri packages to check mismatched versions...
+2026-12-13T17:03:10.4984909Z      Running beforeBuildCommand `npm run build`
+2026-12-13T17:03:10.7907667Z 
+2026-12-13T17:03:10.7908315Z > atomic-dream-engine-desktop@0.1.0 build
+2026-12-13T17:03:10.7908748Z > tsc -b && vite build
+2026-12-13T17:03:10.7908917Z 
+2026-12-13T17:03:21.9029013Z [36mvite v6.4.5 [32mbuilding for production...[36m[39m
+2026-12-13T17:03:21.9953297Z transforming...
+2026-12-13T17:03:24.3359557Z [32m✓[39m 152 modules transformed.
+2026-12-13T17:03:24.5235118Z rendering chunks...
+2026-12-13T17:03:24.7794059Z computing gzip size...
+2026-12-13T17:03:24.8070262Z [2mdist/[22m[32mindex.html                                    [39m[1m[2m  0.43 kB[22m[1m[22m[2m │ gzip:   0.29 kB[22m
+2026-12-13T17:03:24.8071656Z [2mdist/[22m[32massets/atomic-dream-engine-logo-MXuGSa9z.png  [39m[1m[2m562.32 kB[22m[1m[22m
+2026-12-13T17:03:24.8073059Z [2mdist/[22m[35massets/index-6O5qSkvH.css                     [39m[1m[2m 44.94 kB[22m[1m[22m[2m │ gzip:   8.18 kB[22m
+2026-12-13T17:03:24.8074491Z [2mdist/[22m[36massets/core-DV6XEvTN.js                       [39m[1m[2m  0.10 kB[22m[1m[22m[2m │ gzip:   0.11 kB[22m
+2026-12-13T17:03:24.8075710Z [2mdist/[22m[36massets/dist-js-DdXGR97A.js                    [39m[1m[2m  0.14 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-13T17:03:24.8077016Z [2mdist/[22m[36massets/dist-js-CNF69EbB.js                    [39m[1m[2m  0.17 kB[22m[1m[22m[2m │ gzip:   0.17 kB[22m
+2026-12-13T17:03:24.8078285Z [2mdist/[22m[36massets/index-CTSqNI6H.js                      [39m[1m[2m864.50 kB[22m[1m[22m[2m │ gzip: 232.81 kB[22m
+2026-12-13T17:03:24.8079718Z [32m✓ built in 2.87s[39m
+2026-12-13T17:03:27.5413534Z    Compiling proc-macro2 v1.0.107
+2026-12-13T17:03:27.5414022Z    Compiling quote v1.0.47
+2026-12-13T17:03:27.5414442Z    Compiling unicode-ident v1.0.27
+2026-12-13T17:03:27.5414965Z    Compiling serde_core v1.0.229
+2026-12-13T17:03:33.3557142Z    Compiling siphasher v1.0.4
+2026-12-13T17:03:33.9337992Z    Compiling phf_shared v0.13.1
+2026-12-13T17:03:34.4240125Z    Compiling cfg-if v1.0.5
+2026-12-13T17:03:34.4814779Z    Compiling icu_normalizer_data v2.4.0
+2026-12-13T17:03:35.3722336Z    Compiling fastrand v2.5.0
+2026-12-13T17:03:35.4622619Z    Compiling icu_properties_data v2.4.0
+2026-12-13T17:03:35.6806832Z    Compiling stable_deref_trait v1.2.1
+2026-12-13T17:03:35.7550372Z    Compiling phf_generator v0.13.1
+2026-12-13T17:03:35.8134391Z    Compiling thiserror v2.0.21
+2026-12-13T17:03:36.1570703Z    Compiling zmij v1.0.23
+2026-12-13T17:03:36.2426693Z    Compiling windows-link v0.2.1
+2026-12-13T17:03:36.2993983Z    Compiling smallvec v1.16.5
+2026-12-13T17:03:36.4265431Z    Compiling getrandom v0.4.3
+2026-12-13T17:03:37.1300423Z    Compiling parking_lot_core v0.9.12
+2026-12-13T17:03:37.3057459Z    Compiling syn v3.0.9
+2026-12-13T17:03:37.4327886Z    Compiling syn v2.0.119
+2026-12-13T17:03:37.5436276Z    Compiling serde v1.0.229
+2026-12-13T17:03:38.9668593Z    Compiling memchr v2.8.3
+2026-12-13T17:03:40.0486561Z    Compiling typeid v1.0.3
+2026-12-13T17:03:40.4617567Z    Compiling time-core v0.1.9
+2026-12-13T17:03:40.7412606Z    Compiling num-conv v0.2.2
+2026-12-13T17:03:40.9300299Z    Compiling phf_codegen v0.13.1
+2026-12-13T17:03:41.0621712Z    Compiling utf_types v1.0.0
+2026-12-13T17:03:41.3495419Z    Compiling strsim v0.11.1
+2026-12-13T17:03:41.6701356Z    Compiling itoa v1.0.19
+2026-12-13T17:03:41.7681006Z    Compiling ident_case v1.0.1
+2026-12-13T17:03:41.8637467Z    Compiling synstructure v0.14.0
+2026-12-13T17:03:41.8755943Z    Compiling erased-serde v0.4.11
+2026-12-13T17:03:42.1956388Z    Compiling writeable v0.6.4
+2026-12-13T17:03:42.4797902Z    Compiling litemap v0.8.3
+2026-12-13T17:03:42.7039773Z    Compiling darling_core v0.24.1
+2026-12-13T17:03:42.7381051Z    Compiling utf8_iter v1.1.0
+2026-12-13T17:03:42.9389347Z    Compiling windows-sys v0.61.2
+2026-12-13T17:03:44.2435794Z    Compiling phf_macros v0.13.1
+2026-12-13T17:03:44.6205818Z    Compiling zerofrom-derive v0.1.8
+2026-12-13T17:03:45.3644249Z    Compiling yoke-derive v0.8.4
+2026-12-13T17:03:46.6109067Z    Compiling zerovec-derive v0.11.7
+2026-12-13T17:03:47.0121659Z    Compiling displaydoc v0.2.7
+2026-12-13T17:03:47.3795856Z    Compiling serde_derive v1.0.229
+2026-12-13T17:03:47.9730491Z    Compiling zerofrom v0.1.8
+2026-12-13T17:03:48.1300935Z    Compiling yoke v0.8.4
+2026-12-13T17:03:48.1540952Z    Compiling thiserror-impl v2.0.21
+2026-12-13T17:03:48.4075304Z    Compiling zerovec v0.11.9
+2026-12-13T17:03:49.2200239Z    Compiling tinystr v0.8.5
+2026-12-13T17:03:49.4350252Z    Compiling icu_locale_core v2.4.0
+2026-12-13T17:03:49.8476978Z    Compiling potential_utf v0.1.6
+2026-12-13T17:03:49.9776683Z    Compiling zerotrie v0.2.5
+2026-12-13T17:03:50.0001433Z    Compiling icu_collections v2.4.0
+2026-12-13T17:03:50.3528078Z    Compiling darling_macro v0.24.1
+2026-12-13T17:03:50.7002086Z    Compiling icu_provider v2.4.0
+2026-12-13T17:03:50.9030553Z    Compiling scopeguard v1.2.0
+2026-12-13T17:03:51.0783983Z    Compiling new_debug_unreachable v1.0.6
+2026-12-13T17:03:51.1086477Z    Compiling anyhow v1.0.104
+2026-12-13T17:03:51.1249891Z    Compiling lock_api v0.4.14
+2026-12-13T17:03:51.4352431Z    Compiling darling v0.24.1
+2026-12-13T17:03:51.4401232Z    Compiling phf v0.13.1
+2026-12-13T17:03:51.5023306Z    Compiling string_cache_codegen v0.6.1
+2026-12-13T17:03:51.6463592Z    Compiling serde_json v1.0.154
+2026-12-13T17:03:51.7568842Z    Compiling precomputed-hash v0.1.1
+2026-12-13T17:03:51.8481365Z    Compiling parking_lot v0.12.5
+2026-12-13T17:03:52.0925508Z    Compiling web_atoms v0.2.6
+2026-12-13T17:03:52.3073079Z    Compiling serde_with_macros v3.24.0
+2026-12-13T17:03:52.4304857Z    Compiling icu_properties v2.4.0
+2026-12-13T17:03:52.5726109Z    Compiling icu_normalizer v2.4.0
+2026-12-13T17:03:52.7429952Z    Compiling semver v1.0.28
+2026-12-13T17:03:53.1545106Z    Compiling winnow v1.0.5
+2026-12-13T17:03:53.6461306Z    Compiling toml_parser v1.1.5+spec-1.1.0
+2026-12-13T17:03:53.8446249Z    Compiling string_cache v0.9.0
+2026-12-13T17:03:54.0887121Z    Compiling toml_datetime v1.1.3+spec-1.1.0
+2026-12-13T17:03:54.4276868Z    Compiling idna_adapter v1.2.2
+2026-12-13T17:03:54.4613143Z    Compiling serde_spanned v1.1.3
+2026-12-13T17:03:54.5509760Z    Compiling dtoa v1.0.11
+2026-12-13T17:03:54.5605493Z    Compiling autocfg v1.5.1
+2026-12-13T17:03:54.6135510Z    Compiling log v0.4.35
+2026-12-13T17:03:54.7065142Z    Compiling bitflags v2.13.2
+2026-12-13T17:03:54.8201617Z    Compiling percent-encoding v2.3.2
+2026-12-13T17:03:54.9415470Z    Compiling toml_writer v1.2.0+spec-1.1.0
+2026-12-13T17:03:55.0110417Z    Compiling form_urlencoded v1.2.2
+2026-12-13T17:03:55.0779908Z    Compiling indexmap v1.9.3
+2026-12-13T17:03:55.2039364Z    Compiling toml v1.2.1+spec-1.1.0
+2026-12-13T17:03:55.2115755Z    Compiling dtoa-short v0.3.5
+2026-12-13T17:03:55.3144035Z    Compiling idna v1.1.0
+2026-12-13T17:03:55.3485623Z    Compiling uuid v1.29.2
+2026-12-13T17:03:55.9074098Z    Compiling tendril v0.5.1
+2026-12-13T17:03:56.3062092Z    Compiling cssparser-macros v0.7.1
+2026-12-13T17:03:56.3090586Z    Compiling derive_more-impl v2.1.1
+2026-12-13T17:03:56.3988243Z    Compiling selectors v0.38.0
+2026-12-13T17:03:56.8211217Z    Compiling aho-corasick v1.1.5
+2026-12-13T17:03:56.8826713Z    Compiling camino v1.2.6
+2026-12-13T17:03:57.2027823Z    Compiling alloc-no-stdlib v3.0.0
+2026-12-13T17:03:57.2625729Z    Compiling libc v0.2.191
+2026-12-13T17:03:57.3952549Z    Compiling regex-syntax v0.8.11
+2026-12-13T17:03:57.6843620Z    Compiling derive_more v2.1.1
+2026-12-13T17:03:57.8025078Z    Compiling alloc-stdlib v0.3.0
+2026-12-13T17:03:58.0329096Z    Compiling cssparser v0.37.0
+2026-12-13T17:03:58.0958437Z    Compiling markup5ever v0.39.0
+2026-12-13T17:03:58.3564460Z    Compiling url v2.5.8
+2026-12-13T17:03:59.3192548Z    Compiling winapi-util v0.1.11
+2026-12-13T17:03:59.3742331Z    Compiling serde_derive_internals v0.29.1
+2026-12-13T17:03:59.4888151Z    Compiling servo_arc v0.4.3
+2026-12-13T17:03:59.5610079Z    Compiling schemars v0.8.22
+2026-12-13T17:03:59.6587463Z    Compiling web-time v1.1.0
+2026-12-13T17:03:59.7450904Z    Compiling rustc-hash v2.1.3
+2026-12-13T17:03:59.7814550Z    Compiling regex-automata v0.4.18
+2026-12-13T17:03:59.8475348Z    Compiling deranged v0.5.9
+2026-12-13T17:04:00.6818522Z    Compiling equivalent v1.0.3
+2026-12-13T17:04:00.7528398Z    Compiling powerfmt v0.2.1
+2026-12-13T17:04:00.9366562Z    Compiling hashbrown v0.12.3
+2026-12-13T17:04:01.1351736Z    Compiling hashbrown v0.17.1
+2026-12-13T17:04:01.4229536Z    Compiling fnv v1.0.7
+2026-12-13T17:04:01.5039111Z    Compiling bit-vec v0.8.0
+2026-12-13T17:04:01.8199942Z    Compiling bit-set v0.8.0
+2026-12-13T17:04:01.9496871Z    Compiling indexmap v2.14.2
+2026-12-13T17:04:02.0454855Z    Compiling cfb v0.14.0
+2026-12-13T17:04:02.1748038Z    Compiling time v0.3.55
+2026-12-13T17:04:02.8480669Z    Compiling regex v1.13.1
+2026-12-13T17:04:03.0254695Z    Compiling schemars_derive v0.8.22
+2026-12-13T17:04:04.5720116Z    Compiling same-file v1.0.6
+2026-12-13T17:04:04.7910956Z    Compiling html5ever v0.39.0
+2026-12-13T17:04:05.4004681Z    Compiling brotli-decompressor v6.3.0
+2026-12-13T17:04:05.4467697Z    Compiling jsonptr v0.7.1
+2026-12-13T17:04:05.4535203Z    Compiling cargo-platform v0.1.9
+2026-12-13T17:04:05.8519123Z    Compiling quick-xml v0.42.0
+2026-12-13T17:04:06.1696229Z    Compiling bytes v1.12.1
+2026-12-13T17:04:06.3061384Z    Compiling dunce v1.0.5
+2026-12-13T17:04:06.4681954Z    Compiling foldhash v0.2.0
+2026-12-13T17:04:06.6668004Z    Compiling tauri-utils v2.10.2
+2026-12-13T17:04:06.8932200Z    Compiling dyn-clone v1.0.20
+2026-12-13T17:04:07.0092139Z    Compiling base64 v0.23.1
+2026-12-13T17:04:07.2373820Z    Compiling http v1.5.0
+2026-12-13T17:04:07.3936350Z    Compiling brotli v9.1.1
+2026-12-13T17:04:07.5987252Z    Compiling plist v1.10.3
+2026-12-13T17:04:08.6376666Z    Compiling dom_query v0.28.0
+2026-12-13T17:04:08.9570630Z    Compiling json-patch v4.2.0
+2026-12-13T17:04:09.5123623Z    Compiling cargo_metadata v0.19.2
+2026-12-13T17:04:09.5260235Z    Compiling serde-untagged v0.1.9
+2026-12-13T17:04:09.8219775Z    Compiling walkdir v2.5.0
+2026-12-13T17:04:10.2173357Z    Compiling urlpattern v0.6.0
+2026-12-13T17:04:10.9138201Z    Compiling infer v0.22.0
+2026-12-13T17:04:11.5544465Z    Compiling serde_with v3.24.0
+2026-12-13T17:04:11.5651319Z    Compiling ctor v1.0.13
+2026-12-13T17:04:11.7200572Z    Compiling glob v0.3.4
+2026-12-13T17:04:11.8534274Z    Compiling version_check v0.9.5
+2026-12-13T17:04:12.1591894Z    Compiling find-msvc-tools v0.1.15
+2026-12-13T17:04:12.1993124Z    Compiling shlex v2.0.1
+2026-12-13T17:04:13.1806003Z    Compiling cc v1.11.1
+2026-12-13T17:04:15.6034316Z    Compiling vswhom-sys v0.1.3
+2026-12-13T17:04:18.2997755Z    Compiling windows-interface v0.59.3
+2026-12-13T17:04:19.1488384Z    Compiling windows-implement v0.60.2
+2026-12-13T17:04:19.1827241Z    Compiling windows-result v0.4.1
+2026-12-13T17:04:19.5209962Z    Compiling windows-strings v0.5.1
+2026-12-13T17:04:20.0561998Z    Compiling vswhom v0.1.0
+2026-12-13T17:04:20.1785979Z    Compiling windows-core v0.62.2
+2026-12-13T17:04:20.9511793Z    Compiling rustc_version v0.4.1
+2026-12-13T17:04:20.9938846Z    Compiling winreg v0.56.0
+2026-12-13T17:04:21.1710433Z    Compiling option-ext v0.2.0
+2026-12-13T17:04:21.2429794Z    Compiling embed-resource v3.0.12
+2026-12-13T17:04:21.3003986Z    Compiling dirs-sys v0.5.0
+2026-12-13T17:04:21.4661739Z    Compiling heck v0.5.0
+2026-12-13T17:04:21.7188447Z    Compiling tauri-winres v0.3.7
+2026-12-13T17:04:22.1082818Z    Compiling dirs v7.0.0
+2026-12-13T17:04:22.2442402Z    Compiling generic-array v0.14.7
+2026-12-13T17:04:22.4560747Z    Compiling cargo_toml v1.0.1
+2026-12-13T17:04:23.0393678Z    Compiling windows-threading v0.2.1
+2026-12-13T17:04:23.1997745Z    Compiling static_vcruntime v3.0.0
+2026-12-13T17:04:23.5593073Z    Compiling simd-adler32 v0.3.10
+2026-12-13T17:04:23.9662025Z    Compiling windows-future v0.3.2
+2026-12-13T17:04:24.2677307Z    Compiling tauri-build v2.7.4
+2026-12-13T17:04:25.0724927Z    Compiling windows-collections v0.3.2
+2026-12-13T17:04:25.8236762Z    Compiling windows-numerics v0.3.1
+2026-12-13T17:04:26.0789231Z    Compiling time-macros v0.2.32
+2026-12-13T17:04:26.6929160Z    Compiling raw-window-handle v0.6.2
+2026-12-13T17:04:27.2587016Z    Compiling crc32fast v1.5.4
+2026-12-13T17:04:27.5230333Z    Compiling typenum v1.20.1
+2026-12-13T17:04:28.2990729Z    Compiling adler2 v2.0.1
+2026-12-13T17:04:28.9904904Z    Compiling windows v0.62.2
+2026-12-13T17:04:33.0431040Z    Compiling tauri-plugin v2.7.2
+2026-12-13T17:04:34.3357740Z    Compiling webview2-com-sys v0.39.1
+2026-12-13T17:04:34.6663950Z    Compiling crossbeam-utils v0.8.23
+2026-12-13T17:04:37.2215319Z    Compiling tauri v2.12.5
+2026-12-13T17:04:42.1818654Z    Compiling miniz_oxide v0.9.1
+2026-12-13T17:04:42.5265048Z    Compiling dpi v0.1.2
+2026-12-13T17:04:43.0027589Z    Compiling cookie v0.18.2
+2026-12-13T17:04:46.9153471Z    Compiling flate2 v1.1.11
+2026-12-13T17:04:50.6697249Z    Compiling crypto-common v0.1.7
+2026-12-13T17:04:50.8002332Z    Compiling block-buffer v0.10.4
+2026-12-13T17:04:50.9353418Z    Compiling miniz_oxide v0.8.9
+2026-12-13T17:04:51.3576221Z    Compiling fdeflate v0.3.7
+2026-12-13T17:04:51.9807551Z    Compiling webview2-com-macros v0.8.1
+2026-12-13T17:04:53.4398891Z    Compiling windows-version v0.1.7
+2026-12-13T17:04:53.8784863Z    Compiling pin-project-lite v0.2.17
+2026-12-13T17:04:55.8397060Z    Compiling png v0.18.1
+2026-12-13T17:04:56.2835474Z    Compiling digest v0.10.7
+2026-12-13T17:04:58.1341560Z    Compiling crossbeam-channel v0.5.17
+2026-12-13T17:05:02.1942133Z    Compiling tauri-runtime v2.12.2
+2026-12-13T17:05:02.4568423Z    Compiling tracing-core v0.1.36
+2026-12-13T17:05:03.4737980Z    Compiling wry v0.57.1
+2026-12-13T17:05:03.7303323Z    Compiling cpufeatures v0.2.17
+2026-12-13T17:05:03.8473151Z    Compiling byteorder v1.5.0
+2026-12-13T17:05:04.7370195Z    Compiling ico v0.6.0
+2026-12-13T17:05:04.9834207Z    Compiling sha2 v0.10.9
+2026-12-13T17:05:05.4679788Z    Compiling tracing v0.1.44
+2026-12-13T17:05:05.7666280Z    Compiling getrandom v0.3.4
+2026-12-13T17:05:06.1546524Z    Compiling tauri-runtime-wry v2.12.3
+2026-12-13T17:05:06.3763464Z    Compiling unicode-segmentation v1.13.3
+2026-12-13T17:05:06.7708263Z    Compiling muda v0.20.0
+2026-12-13T17:05:07.1980579Z    Compiling softbuffer v0.4.8
+2026-12-13T17:05:07.2035253Z    Compiling tauri-codegen v2.7.4
+2026-12-13T17:05:08.7250842Z    Compiling keyboard-types v0.8.3
+2026-12-13T17:05:09.6912464Z    Compiling tauri-plugin-fs v2.7.1
+2026-12-13T17:05:10.7636637Z    Compiling serialize-to-javascript-impl v0.1.2
+2026-12-13T17:05:11.2554066Z    Compiling once_cell v1.21.4
+2026-12-13T17:05:11.3261125Z    Compiling serialize-to-javascript v0.1.2
+2026-12-13T17:05:11.5172198Z    Compiling tauri-macros v2.7.4
+2026-12-13T17:05:13.9242469Z    Compiling tokio v1.54.1
+2026-12-13T17:05:16.6599064Z    Compiling window-vibrancy v0.8.1
+2026-12-13T17:05:16.8821252Z    Compiling serde_repr v0.1.21
+2026-12-13T17:05:17.4667822Z    Compiling mime v0.3.18
+2026-12-13T17:05:17.9459843Z    Compiling windows_x86_64_msvc v0.52.6
+2026-12-13T17:05:22.5846461Z    Compiling tao v0.37.2
+2026-12-13T17:05:25.6454264Z    Compiling webview2-com v0.39.1
+2026-12-13T17:05:26.3310922Z    Compiling tauri-plugin-opener v2.7.2
+2026-12-13T17:05:27.5418018Z    Compiling tauri-plugin-dialog v2.8.4
+2026-12-13T17:05:27.9202270Z    Compiling rfd v0.17.2
+2026-12-13T17:05:28.3041824Z    Compiling windows-targets v0.52.6
+2026-12-13T17:05:28.6179242Z    Compiling open v5.4.5
+2026-12-13T17:05:30.6444005Z    Compiling atomic-dream-engine v0.1.0 (D:\a\AtomicAIStudio\AtomicAIStudio\apps\desktop\src-tauri)
+2026-12-13T17:05:32.9003019Z    Compiling windows-sys v0.59.0
+2026-12-13T17:07:36.0134478Z     Finished `release` profile [optimized] target(s) in 4m 10s
+2026-12-13T17:07:36.0625102Z        Built application at: D:\a\AtomicAIStudio\AtomicAIStudio\apps\desktop\src-tauri\target\release\atomic-dream-engine.exe
+2026-12-13T17:07:36.0750598Z         Info Patching D:\a\AtomicAIStudio\AtomicAIStudio\apps\desktop\src-tauri\target\release\atomic-dream-engine.exe with bundle type information: nsis
+2026-12-13T17:07:36.0997550Z         Info Verifying NSIS package
+2026-12-13T17:07:36.0998911Z  Downloading https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip
+2026-12-13T17:07:36.5005939Z         Info validating hash
+2026-12-13T17:07:36.5020588Z         Info extracting NSIS
+2026-12-13T17:07:36.6898221Z  Downloading https://github.com/tauri-apps/nsis-tauri-utils/releases/download/nsis_tauri_utils-v0.5.3/nsis_tauri_utils.dll
+2026-12-13T17:07:36.8785468Z         Info validating hash
+2026-12-13T17:07:36.8792235Z         Info Target: x64
+2026-12-13T17:07:36.9033790Z      Running makensis to produce D:\a\AtomicAIStudio\AtomicAIStudio\apps\desktop\src-tauri\target\release\bundle\nsis\Atomic Dream Engine_0.1.0_x64-setup.exe
+2026-12-13T17:09:30.6310376Z     Finished 1 bundle at:
+2026-12-13T17:09:30.6311250Z         D:\a\AtomicAIStudio\AtomicAIStudio\apps\desktop\src-tauri\target\release\bundle\nsis\Atomic Dream Engine_0.1.0_x64-setup.exe (73.19 MiB)
+2026-12-13T17:09:30.6311975Z 
+2026-12-13T17:09:30.7147917Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T17:09:30.7148639Z with:
+2026-12-13T17:09:30.7148981Z   name: atomic-dream-engine-nsis
+2026-12-13T17:09:30.7149409Z   path: apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+2026-12-13T17:09:30.7149854Z   retention-days: 14
+2026-12-13T17:09:30.7150195Z   if-no-files-found: warn
+2026-12-13T17:09:30.7150497Z   compression-level: 6
+2026-12-13T17:09:30.7150829Z   overwrite: false
+2026-12-13T17:09:30.7151163Z   include-hidden-files: false
+2026-12-13T17:09:30.7151470Z env:
+2026-12-13T17:09:30.7151839Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:30.7152419Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:09:30.7152914Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:30.7153407Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:30.7153946Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:30.7154355Z ##[endgroup]
+2026-12-13T17:09:30.9176688Z (node:1368) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:30.9178001Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:30.9258890Z With the provided path, there will be 1 file uploaded
+2026-12-13T17:09:30.9264105Z Artifact name is valid!
+2026-12-13T17:09:30.9265736Z Root directory input is valid!
+2026-12-13T17:09:31.2655456Z Beginning upload of artifact content to blob storage
+2026-12-13T17:09:31.5500611Z (node:1368) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:09:32.5871953Z Uploaded bytes 8388608
+2026-12-13T17:09:32.8004350Z Uploaded bytes 16777216
+2026-12-13T17:09:32.9812756Z Uploaded bytes 25165824
+2026-12-13T17:09:33.1193537Z Uploaded bytes 33554432
+2026-12-13T17:09:33.1901163Z Uploaded bytes 41943040
+2026-12-13T17:09:33.3982489Z Uploaded bytes 50331648
+2026-12-13T17:09:33.4594050Z Uploaded bytes 58720256
+2026-12-13T17:09:33.7507199Z Uploaded bytes 67108864
+2026-12-13T17:09:33.9222390Z Uploaded bytes 75497472
+2026-12-13T17:09:34.0275890Z Uploaded bytes 76748912
+2026-12-13T17:09:34.0928167Z Finished uploading artifact content to blob storage!
+2026-12-13T17:09:34.0932356Z SHA256 digest of uploaded artifact zip is 9ec8207c1c1e07e1ebda658c2ae6982decc76890108b434b722c69076f472dd3
+2026-12-13T17:09:34.0935155Z Finalizing artifact upload
+2026-12-13T17:09:34.4465145Z Artifact atomic-dream-engine-nsis.zip successfully finalized. Artifact ID 16686951233
+2026-12-13T17:09:34.4466070Z Artifact atomic-dream-engine-nsis has been successfully uploaded! Final size is 76748912 bytes. Artifact ID is 16686951233
+2026-12-13T17:09:34.4481639Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49131992264/artifacts/16686951233
+2026-12-13T17:09:34.4861256Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T17:09:34.4861856Z with:
+2026-12-13T17:09:34.4862182Z   name: dep-enforcement-package-49131992264-1
+2026-12-13T17:09:34.4862610Z   path: backend/dep-run/
+2026-12-13T17:09:34.4862966Z   if-no-files-found: error
+2026-12-13T17:09:34.4863322Z   retention-days: 90
+2026-12-13T17:09:34.4863663Z   compression-level: 6
+2026-12-13T17:09:34.4863953Z   overwrite: false
+2026-12-13T17:09:34.4864283Z   include-hidden-files: false
+2026-12-13T17:09:34.4864647Z env:
+2026-12-13T17:09:34.4865479Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:34.4866102Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:09:34.4866642Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:34.4867179Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:34.4867795Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:34.4868228Z ##[endgroup]
+2026-12-13T17:09:34.6979306Z (node:8248) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:34.6980380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:34.7084792Z With the provided path, there will be 10 files uploaded
+2026-12-13T17:09:34.7089746Z Artifact name is valid!
+2026-12-13T17:09:34.7091917Z Root directory input is valid!
+2026-12-13T17:09:35.0507917Z Beginning upload of artifact content to blob storage
+2026-12-13T17:09:35.0872915Z (node:8248) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:09:35.3121321Z Uploaded bytes 9859
+2026-12-13T17:09:35.3776326Z Finished uploading artifact content to blob storage!
+2026-12-13T17:09:35.3778365Z SHA256 digest of uploaded artifact zip is 4099ddec1653c1f56300c25427c699732cc075a02e0c64c3fb92642edb599171
+2026-12-13T17:09:35.3780067Z Finalizing artifact upload
+2026-12-13T17:09:35.7340327Z Artifact dep-enforcement-package-49131992264-1.zip successfully finalized. Artifact ID 16686840441
+2026-12-13T17:09:35.7341768Z Artifact dep-enforcement-package-49131992264-1 has been successfully uploaded! Final size is 9859 bytes. Artifact ID is 16686840441
+2026-12-13T17:09:35.7351786Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49131992264/artifacts/16686840441
+2026-12-13T17:09:35.7704658Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T17:09:35.7705381Z with:
+2026-12-13T17:09:35.7705779Z   name: environment-identity-package-49131992264-1
+2026-12-13T17:09:35.7706279Z   path: backend/env-identity/env-package-49131992264-1.json
+2026-12-13T17:09:35.7706736Z   if-no-files-found: error
+2026-12-13T17:09:35.7707098Z   retention-days: 90
+2026-12-13T17:09:35.7707434Z   compression-level: 6
+2026-12-13T17:09:35.7707737Z   overwrite: false
+2026-12-13T17:09:35.7708077Z   include-hidden-files: false
+2026-12-13T17:09:35.7708439Z env:
+2026-12-13T17:09:35.7708833Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:35.7709402Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-13T17:09:35.7709963Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:35.7710493Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:35.7711189Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-13T17:09:35.7711629Z ##[endgroup]
+2026-12-13T17:09:35.9796568Z (node:1808) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:35.9797471Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:35.9853422Z With the provided path, there will be 1 file uploaded
+2026-12-13T17:09:35.9859613Z Artifact name is valid!
+2026-12-13T17:09:35.9860893Z Root directory input is valid!
+2026-12-13T17:09:36.3325025Z Beginning upload of artifact content to blob storage
+2026-12-13T17:09:36.3513731Z (node:1808) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T17:09:36.5746927Z Uploaded bytes 1681
+2026-12-13T17:09:36.6390514Z Finished uploading artifact content to blob storage!
+2026-12-13T17:09:36.6391605Z SHA256 digest of uploaded artifact zip is d969dd747dd5da16000f12f7aa64acf245d58ae29651ba9c60fdc99651e5d548
+2026-12-13T17:09:36.6393554Z Finalizing artifact upload
+2026-12-13T17:09:36.9935038Z Artifact environment-identity-package-49131992264-1.zip successfully finalized. Artifact ID 16686456628
+2026-12-13T17:09:36.9936294Z Artifact environment-identity-package-49131992264-1 has been successfully uploaded! Final size is 1681 bytes. Artifact ID is 16686456628
+2026-12-13T17:09:36.9946795Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49131992264/artifacts/16686456628
+2026-12-13T17:09:37.1600203Z Post job cleanup.
+2026-12-13T17:09:37.3384214Z Cache hit occurred on the primary key tauri-target-Windows-13d6b2708beb40828425eb6e1fb9db70c2929e2f7c81e1ba45cf80e76088bbf2, not saving cache.
+2026-12-13T17:09:37.3385663Z (node:4312) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:37.3386645Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:37.3694416Z Post job cleanup.
+2026-12-13T17:09:37.5303561Z (node:3884) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:37.5305220Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:37.5311856Z Cache hit occurred on the primary key node-cache-Windows-x64-npm-da48269502da2bde14a686dcaf53d45c0c35ade9971470cd989f17d76d243639, not saving cache.
+2026-12-13T17:09:37.6664126Z Post job cleanup.
+2026-12-13T17:09:37.8131981Z Cache hit occurred on the primary key ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d, not saving cache.
+2026-12-13T17:09:37.8133397Z (node:4488) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:37.8134401Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:37.8454960Z Post job cleanup.
+2026-12-13T17:09:38.0462220Z Cache hit occurred on the primary key setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27, not saving cache.
+2026-12-13T17:09:38.0464189Z (node:8124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T17:09:38.0465802Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T17:09:38.0840085Z Post job cleanup.
+2026-12-13T17:09:38.2715567Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-13T17:09:38.3074305Z git version 2.56.1.windows.2
+2026-12-13T17:09:38.3143948Z Temporarily overriding HOME='D:\a\_temp\fd6b5174-f465-45d5-a4af-ebfbe576053c' before making global git config changes
+2026-12-13T17:09:38.3145268Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T17:09:38.3155397Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-13T17:09:38.3545796Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T17:09:38.3956525Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-13T17:09:38.9879718Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T17:09:39.0225634Z http.https://github.com/.extraheader
+2026-12-13T17:09:39.0276634Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T17:09:39.0669594Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-13T17:09:39.6388888Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T17:09:39.6787296Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-13T17:09:40.2878317Z Cleaning up orphan processes
+2026-12-13T17:09:40.3672682Z Terminate orphan process: pid (4008) (vctip)
+2026-12-13T17:09:40.4089753Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

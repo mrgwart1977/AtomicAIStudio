@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "06-boundary",
+ "schema": "boundary/v1",
+ "dev_dir": "C:\\Projects\\atomic-ai-studio\\.od155-harness",
+ "copied_assets": {
+  "supervisor2.py": "byte-identical 25cb7a97",
+  "sequencer.py": "copied then edited",
+  "harness2.py": "copied then edited",
+  "workloads/": "7 files byte-identical"
+ },
+ "editable_allowlist": [
+  ".od155-harness\\harness2.py",
+  ".od155-harness\\sequencer.py"
+ ],
+ "unlisted_changes": 0,
+ "candidate_changes": 0,
+ "runtime_changes": 0,
+ "supervisor_changes": 0,
+ "fixture_barrier_note": "no synthetic workload fixture required modification - barriers bind to supervisor events.jsonl only",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

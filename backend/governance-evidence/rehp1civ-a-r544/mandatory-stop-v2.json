@@ -1,0 +1,28 @@
+{
+  "artifact": "rehp1civ-a-r544-mandatory-stop",
+  "schema": "rehp1civ-a-r544-stop/v1",
+  "created_utc_observed": "2026-12-09T02:15:00Z",
+  "trigger": "unexpected V2 formal verification failure",
+  "stage": "Stage V / V2 — new deterministic regression batch (first and only execution)",
+  "command": "pytest tests/test_c5b_export_cancel.py -k 'fr01 or fr02' -x -q",
+  "outcome": "1 failed, 1 passed, 12 deselected (2.03s)",
+  "failed_identity": "tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence",
+  "passed_identity": "tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration",
+  "assertion": "assert \"integrity failure keeps explicit 'failed'\" in job.error — actual job.error == 'stub integrity failure' (acknowledgment suffix absent)",
+  "source_fingerprint_at_failure": {
+    "backend/app/domain/jobs.py": "65e9f5071245851c09d85879eca970cf949af560c96821d3c496a8e291b98c2a",
+    "backend/app/adapters/timeline_export.py": "2278283d1670cf04494fcd5af7aa9d8158a0520d981bfe76ad128a6e916d1fc9",
+    "backend/tests/test_c5b_export_cancel.py": "a0adf41062e5c913780d70199ac03acac0175b5ad276782a1b0a5ae4d2eb7226"
+  },
+  "environment": "backend/.venv-r544 (Python 3.14.7), editable -> r544 worktree, pytest 9.2.0, sqlalchemy 2.1.10, approved ffmpeg n9.0.2 fixture",
+  "worktree": "AtomicAIStudio-r544 @ branch fix/rehp1civa-r544-failure-arbitration, HEAD 0f41c6ad + uncommitted implementation (preserved, uncommitted)",
+  "root_cause_analysis_readonly": "the except-Exception unconditional-failure path reads job.cancel_requested on the session-bound job object — a stale in-session value, not the persisted flag; the cancel-acknowledgment diagnostic therefore never fires when the flag was committed after the job row was loaded. The 'failed' disposition itself is correct — only the durable cancel-ack diagnostic is missing. Fix would require s.refresh(job) or a persisted-state read — NOT authorized under DEC-R544-16.",
+  "batches_not_executed": ["V3 existing correction regressions", "V4 C5b module", "V5 shared-job batch", "V6 collection"],
+  "no_candidate_created": true,
+  "preserved_state": "worktree + branch + frozen source + venv retained unmodified; no repair, rerun, amend, revert or reset performed",
+  "owner_decision_required": [
+    "authorize a bounded fix (single s.refresh/persisted read in the unconditional path) + one fresh formal verification cycle under a new source freeze, or",
+    "accept the implementation with a recorded residual (cancel-ack diagnostic absent on integrity/unknown failure paths), or",
+    "reject the R5.4.4 candidate"
+  ]
+}

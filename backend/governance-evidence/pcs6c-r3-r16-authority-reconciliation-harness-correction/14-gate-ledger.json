@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "14-gate-ledger",
+ "schema": "gate-ledger/v3",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR16-01": "PASS",
+  "RR16-02": "PASS",
+  "RR16-03": "PASS",
+  "RR16-04": "PASS",
+  "RR16-05": "PASS",
+  "RR16-06": "PASS",
+  "RR16-07": "PASS",
+  "RR16-08": "PASS",
+  "RR16-09": "ASSESSED",
+  "RR16-10": "PASS",
+  "RR16-11": "PASS",
+  "RR16-12": "ASSESSED",
+  "RR16-13": "PASS",
+  "RR16-14": "PASS",
+  "RR16-15": "PASS",
+  "RR16-16": "PASS",
+  "RR16-17": "PASS",
+  "RR16-18": "PASS",
+  "RR16-19": "PASS",
+  "RR16-20": "PASS",
+  "RR16-21": "PASS",
+  "RR16-22": "PASS",
+  "RR16-23": "PASS",
+  "RR16-24": "PASS",
+  "RR16-25": "PASS",
+  "RR16-26": "PASS",
+  "RR16-27": "PASS",
+  "RR16-28": "ASSESSED",
+  "RR16-29": "PASS",
+  "RR16-30": "PASS"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 27,
+  "ASSESSED": 3,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR16-09": "SYSTEM task was not prospectively authorized - deviation F-2-803 registered; residual state verified clean",
+  "RR16-12": "full 3481-file distribution byte-verify not performed - equivalence not claimed",
+  "RR16-28": "P3B plan prepared; qualification remains unexecuted and unqualified"
+ },
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

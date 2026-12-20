@@ -1,0 +1,18 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "05-observer-substitution",
+ "schema": "substitution/v1",
+ "original_authority": "OD150 section-13 required a correct ASYNCHRONOUS overlapped RDCW state machine (at most one outstanding, no timeout reissue, completion-checked, CancelIoEx drain)",
+ "measured_failure": {
+  "return": "degenerate TRUE + 0 bytes synchronously, no event signal",
+  "submissions": "649,150 in ~8.2s (~79k/s)",
+  "terminal": "ERROR_NO_SYSTEM_RESOURCES 1450",
+  "config": "CreateFileW dir handle FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OVERLAPPED; buffer 64KiB; notify filter name|dir|last_write|size|creation; manual-reset event in OVERLAPPED.hEvent; no completion routine",
+  "runtime": "C:\\Python314\\python.exe 3.14.7 x64 ctypes kernel32"
+ },
+ "demonstrated_vs_claimed": "demonstrated: THIS overlapped configuration degenerates on THIS system - not a claim that overlapped RDCW is impossible on Windows generally (platform impossibility NOT established)",
+ "substitution": "synchronous blocking RDCW (no FILE_FLAG_OVERLAPPED) + CancelIoEx + watchdog injection; intent-equivalent lifecycle accounting but NOT the literally authorized async architecture",
+ "authority_assessment": "OUTSIDE literal OD150 section-11/13 wording - section-11 authorized 'native observer asynchronous I/O lifecycle' changes; a synchronous design is a different architecture",
+ "finding": "F-2-800 registered - architectural substitution deviation; synchronous RDCW accepted only as candidate alternative architecture for future consideration; no retrospective authorization or qualification",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

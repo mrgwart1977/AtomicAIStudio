@@ -1,0 +1,74 @@
+{
+  "artifact": "rehp1c3rec-architecture-disposition",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [4, 5, 6],
+  "created_utc_observed": "2026-12-05T21:42:00Z",
+  "timestamp_provenance": "machine-observed",
+  "r1_original_architecture": {
+    "source": "backend/governance-evidence/rehp1c0/a19-a22-boundaries-procedure.json (a19_proposed_source_boundaries.REHP_1C_III_aec)",
+    "original_1c3_allocated_paths": [
+      "backend/governance/evidence_observe.py (bounded artifact observation: enumeration, size, bounded digest, existence classification - the ONLY fs-touching layer; deps publication+uem)",
+      "backend/governance/aec.py (pure completeness/integrity/association/execution-compliance/exception evaluator; deps uem only)",
+      "backend/tests/test_governance_aec.py (AEC scenarios, Tier-2)"
+    ],
+    "original_1c4_allocated_paths": [
+      "backend/governance/aec_eval.py (orchestration: load UEM, run bounded observation, call pure evaluators; deps evidence_observe,aec,tei,uem)",
+      "backend/tests/test_governance_aec_eval.py"
+    ],
+    "original_observation_responsibility": "evidence_observe.py - the sole filesystem-touching layer; consumed only by the 1C-IV orchestrator (aec_eval.py)",
+    "original_evaluation_responsibility": "aec.py - pure evaluator over supplied records (requirements + UEM + artifact-measurement + exception records as in-memory values); never touches filesystem, subprocess, publication or acceptance authority",
+    "original_dependency_direction": "evidence_schema -> uem -> evidence_observe -> aec/tei (pure) -> aec_eval (a16 acyclic graph)",
+    "actual_dec_192_instruction": "Use exactly the two new source and test paths previously allocated to REHP-1C-III in the accepted REHP-1C-0 architecture. Resolve the exact retained paths before source creation. No existing tracked file modifications. If an architecture or consumer-isolation conflict requires an existing-file modification, stop and request separate authorization.",
+    "instruction_inconsistency": "DEC-192 instructed 'exactly two' while the retained a19 allocation named THREE paths for 1C-III - an owner-instruction file-count inconsistency (acknowledged by DEC-207)",
+    "actual_chronology": "architecture-reconciliation.json written BEFORE source creation; it resolved the retained paths, disclosed the 3-vs-2 discrepancy explicitly, and resolved to aec.py + test_governance_aec.py (the two pure-evaluator paths required by DEC-188/189 supplied-records scope) with evidence_observe.py deferred to its only retained consumer (1C-IV). Only the two authorized files were ever created."
+  },
+  "earlier_mandatory_stop_trigger_classification": {
+    "question": "did the 3-vs-2 file discrepancy constitute an earlier mandatory-stop trigger before source creation?",
+    "determination": "NO trigger under the letter of DEC-192, WITH HONEST QUALIFICATION",
+    "basis": [
+      "DEC-192's explicit stop clause is narrow: it fires only if an architecture or consumer-isolation conflict requires an EXISTING-FILE modification; the discrepancy required none",
+      "DEC-192's 'resolve the exact retained paths before source creation' step was performed; the discrepancy was discovered through that mandated resolution and disclosed in the architecture reconciliation artifact before any source existed",
+      "the resolution implemented strictly within the authorized count (2 of the 3 allocated paths, the pure-evaluator subset consistent with DEC-188/189 supplied-records-only scope) and DEFERRED rather than expanded the third - no unauthorized boundary expansion occurred at any point",
+      "the deferral was disclosed as a remaining owner decision, not silently applied"
+    ],
+    "qualification": "a stricter reading of 'use exactly the two paths previously allocated' (where three were retained) could have supported an earlier stop-and-request-authorization; the stage instead proceeded on the narrower authorized subset with explicit disclosure. This chronology is classified as a reconciled owner-instruction inconsistency, NOT as established original procedural compliance beyond that basis - per DEC-207 no stronger compliance is claimed. DEC-208 now prospectively approves the identical allocation, resolving the discrepancy going forward without retrospective authorization."
+  },
+  "r1_structural_findings": {
+    "8_source_after_trigger": "source creation proceeded only after the mandated retained-path resolution disclosed and reconciled the discrepancy within the authorized boundary",
+    "9_revised_preserves_combined": "YES - DEC-208's revised allocation (aec.py + test file to 1C-III; evidence_observe.py to 1C-IV) is exactly the executed resolution; the combined a19/a16 architecture is preserved with no interface change",
+    "10_deferred_observation_represented": "YES - evidence_observe.py responsibility remains explicitly allocated to 1C-IV (its only retained consumer aec_eval.py depends on it); DEC-209 preserves the pure-evaluator/observation separation: AEC consumes supplied observation records as values; filesystem measurement remains unimplemented anywhere",
+    "materially_different_interfaces": "NO - the revised allocation requires no interface changes, no additional source changes, no altered acceptance semantics; aec.py already consumes observation RECORDS as supplied inputs"
+  },
+  "r2_aec_r13_r15_recovery": {
+    "recovery_method": "single bounded read-only reconciliation over retained records (DEC-210)",
+    "authoritative_source": "REHP-1C-I owner authorization DEC-REHP-113 section 23 'Future evaluator requirements' - retained verbatim in the session record; identical text appears twice in that message; in-repo artifacts carry identifier-only registration",
+    "recovered_definitions": {
+      "AEC-R13": "Independent execution inventory completeness and observation coverage.",
+      "AEC-R14": "Non-vacuous acceptance requirements, distinguishing authorized empty requirements from malformed or insufficient requirements.",
+      "AEC-R15": "Exact exception scope and non-transitive ratification."
+    },
+    "dec210_leads_consistency": "CONSISTENT - recovered text matches the DEC-210 retrieval leads (independent observation coverage / non-vacuous acceptance requirements / non-transitive exception authorization); the leads were planning summaries of the same definitions, now confirmed against retained authority",
+    "dispositions": {
+      "AEC-R13": {
+        "disposition": "IMPLEMENTED within supplied-records scope",
+        "mechanism": "invocation_inventory dimension (COMPLETE/INCOMPLETE/UNOBSERVABLE over declared inventory_observation), INVENTORY_INCOMPLETE finding -> PARTIAL_INPUT status; execution records vs expected_execution_identities/budgets (UNAUTHORIZED_EXECUTION, BUDGET_DEVIATION); honest undetectable-limit preserved (executions absent from all supplied evidence are UNOBSERVABLE, never fabricated complete)",
+        "regression_coverage": ["test_a44 (complete/incomplete/unobservable)", "test_a15/a19/a20/a40 (execution compliance)"],
+        "deferred_dependency": "actual filesystem observation production remains with evidence_observe.py/1C-IV per DEC-209 - evaluator consumes supplied observation records only; this is the intended separation, not a gap"
+      },
+      "AEC-R14": {
+        "disposition": "IMPLEMENTED by construction (structural distinction)",
+        "mechanism": "three-way distinction: (i) malformed requirements -> structural REFUSED at intake (strict _fields + schema/type validators; test_a43); (ii) insufficient/vacuous evaluation basis -> honest disclosure via coverage_disclosure.evaluated (empty when no deliverables constrain the result) and PARTIAL_INPUT on unobservable inventory; (iii) authorized-empty requirements (authority_id+authority_digest bound, structurally valid, empty expectations) -> evaluated honestly, never accepted (owner_acceptance always NOT_EVALUATED per R12 - vacuous acceptance is impossible by construction)",
+        "regression_coverage": ["test_a43 (malformed refusal)", "test_a38 (self-requirement/acceptance refusal)", "test_a44 (unobservable -> PARTIAL_INPUT)", "test_a02/a46 (determinism over the distinction classes)"],
+        "recorded_caveat": "no dedicated INSUFFICIENT_REQUIREMENTS finding code exists; the authorized-empty vs malformed vs insufficient distinction is carried structurally (REFUSED vs disclosed-empty vs refused-intake). Interpretive disposition disclosed for owner visibility - not a silent claim of a dedicated mechanism."
+      },
+      "AEC-R15": {
+        "disposition": "IMPLEMENTED",
+        "mechanism": "EXCEPTION_SCOPES closed frozenset {'this-instance-only'} - any broader/unknown scope -> structural rejection (test_a53); exceptions resolve only against their exact target_ref deviation - wrong/absent target -> UNCERTAIN_ASSOCIATION (test_a51); NONCOMPLIANT_RATIFIED preserves noncompliance - ratification associates, never rewrites and never broadens (a9 invariants; test_a05/a24/a25/a27); no automatic exception creation - supplied records only",
+        "regression_coverage": ["test_a05", "test_a24", "test_a25", "test_a27", "test_a51", "test_a53"],
+        "deferred_dependency": "none"
+      }
+    },
+    "missing_required_responsibility": "NONE - all three requirements' applicable substance is implemented and regressed within the frozen 53-node inventory; the fs-observation production half of R13 is architecturally deferred (DEC-209), which is a stage-boundary fact, not an unresolved requirement",
+    "expansion_needed": "NONE - zero new source changes, zero new regression identities"
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "02-preflight",
+ "schema": "preflight/v1",
+ "workstation": "Win11 Home 26300 / i7-11700F 8C16T / 15.7GB RAM (5.3 free) / non-elevated token; owner account DOMINIC\\gwart IS in Administrators",
+ "d_drive": {
+  "device": "WDC WD10EZEX-75WN4A1 1TB internal HDD",
+  "fs": "NTFS",
+  "free_gib": 45.06,
+  "min_required_gib": 20,
+  "type": "Fixed internal",
+  "sync": "not a synchronized volume (G:=FAT32 Google Drive identified and excluded)",
+  "reparse": "D:\\pcs6-verify path - no junction/symlink/mount (target did not exist; parent D:\\ has no LinkType)"
+ },
+ "pre_existence": {
+  "pcs6verify": "absent before run",
+  "D:\\pcs6-verify": "absent before run"
+ },
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

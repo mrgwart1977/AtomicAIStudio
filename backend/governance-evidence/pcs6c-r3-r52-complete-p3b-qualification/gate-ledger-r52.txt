@@ -1,0 +1,46 @@
+R52 STRUCTURED GATE LEDGER (40 gates, one classification each)
+G-0A-01 repo authority 21c84a6c/fd4280cb/PR253/49464062375-1 ... PASS
+G-0A-02 substantive authority 7eeaff37/baseline 5285 preserved ... PASS
+G-0A-03 custody reconciliation: authoritative 3,109 recovered ... PASS
+G-0A-04 F-2-849 registered (2 instances reporting-control) ... PASS
+G-0A-05 r6 be144644/48061B + driver lineage preserved ... PASS
+G-0A-06 protected lineage + 8 packages re-verified ... PASS
+G-0B-01 21-vector identity matrix reconciled (21 unique) ... PASS
+G-0B-02 V14 narrative duplication dispositioned ... PASS
+G-0B-03 R50F admission chronology established (post-D discovery) ... PASS
+G-0B-04 no material admission-control violation ... PASS
+G-0B-05 F-2-848 closure authority verified ... PASS
+G-0B-06 F-2-847 six-defect closure matrix verified ... PASS
+G-0B-07 F-2-846 closure matrix verified ... PASS
+G-0C-01 R51 frontier evidence complete (21/21 actual) ... PASS
+G-0C-02 R51 VS-18 zero-latency contract verified ... PASS
+G-0C-03 R51 VS-20 natural reproduction verified ... PASS
+G-0C-04 R51 sequencer x3 + VS-32 cycle evidence verified ... PASS
+G-0C-05 R51 resources 37-launch / ~40 boundary <=80 reconciled ... PASS
+G-0C-06 R51 timing 220.031s + cleanup verified ... PASS
+G-0C-07 Gate-0 zero-execution accounting (0 consumed) ... PASS
+G-0C-08 R52 eligibility: all conditions satisfied ... PASS
+A-01 complete roster: argv[2] omitted => 37 FULL_ROSTER ... PASS
+A-02 dependencies recovered from unchanged source ... PASS
+A-03 fresh .od194-env/p3b-r52 (no historical reuse) ... PASS
+A-04 staging 12 files, all pinned identities verified ... PASS
+A-05 cfg dd88cd4b valid, no CASES_ONLY restriction ... PASS
+A-06 VS-01 full 1800s observation plan (min_observe 1800 +
+     observe-complete elapsed>=1800 expectation) ... PASS
+A-07 resource envelope <=120 derived (~100 nominal) ... PASS
+A-08 timing envelope 3600s derived (1800 obs + ~700 + margin) ... PASS
+A-09 prospective seal 50a26a77 bound pre-invocation ... PASS
+B-01 occurrence admission: exactly one, consumed at invocation ... PASS
+B-02 VS-01 observe-complete elapsed=1800.0 actual ... PASS
+B-03 37/37 executed+PASS, abort=False, 0 suppressed ... PASS
+B-04 fresh VS-02 PASS (T3-T2=0.0 valid zero <=5s) ... PASS
+B-05 fresh VS-12 PASS (T1-T0=0.001, borrowed-handle contract) ... PASS
+B-06 fresh VS-15 PASS (diffs=[fixture-08.txt] actual) ... PASS
+B-07 fresh VS-18 PASS (T1-T0=0.001, clock_agreement=true) ... PASS
+B-08 fresh VS-20 PASS (removed+secondary-inventory-diff, nviol=1) ... PASS
+B-09 fresh sequencer VS-27/34/36 nested evidence ... PASS
+B-10 fresh VS-32 10/10 cycles, resid=False, hd+5/td+1 ... PASS
+C-01 roster accounting 37/37/37, zero exclusions/suppressions ... PASS
+C-02 resources: 56 launches (43 sup+5 n-sup+7 diag+1 ext) <=120 ... PASS
+C-03 timing 2060.25s <=3600s; cleanup zero owned survivors ... PASS
+ACTUAL: 40 gates expected, 40 present, 40 PASS.

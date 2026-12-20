@@ -1,0 +1,10 @@
+{
+ "authority": "DEC-PCS5C-OD106",
+ "executed": "merge verified: M a65e2291 parents [a67bafbc,bf45329] tree 7705be96 on main; PR #250 MERGED",
+ "kind": "disposition-record/v1",
+ "outcome": "B",
+ "precedent": "identical signature to 48788096420/1 (backend leg 75min cancellation); that occurrence later qualified via separately authorized supplementary attempt 2",
+ "preserved": "OD101+OD103 stops; F-2-251..330; all noncompliances; occurrence preserved unsuccessful; dirty worktree + stale main + branches/worktrees untouched",
+ "state": "main at a65e2291; PR #250 MERGED; baseline 5138 unchanged (docs-only merge); no rollback/repair/dispatch/rerun",
+ "unsuccessful": "post-integration qualification: merged-main occurrence 49157399437/1 CANCELLED (backend-314 75m ceiling -> aggregate FAIL)"
+}

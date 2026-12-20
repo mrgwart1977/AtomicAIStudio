@@ -1,0 +1,122 @@
+{
+ "cases": [
+  {
+   "case": "VS-01",
+   "harness_recorded_verdict": "HARNESS-ERROR",
+   "harness_recorded_result": "FAIL",
+   "actual_supervisor_verdict": {
+    "verdict": "PASS",
+    "detail": "completed",
+    "exit_code": 0,
+    "diffs": [],
+    "term_latency_s": null,
+    "first_violation": null,
+    "events_count": 11
+   },
+   "actual_observe_elapsed_s": 1800.017,
+   "note": "harness wait cap 300s < required 1800s observation -> HARNESS-ERROR record; underlying execution ran to completion and produced verdict PASS (OD148-D2)"
+  },
+  {
+   "case": "VS-02",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-03",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-04",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-05",
+   "harness_recorded_verdict": "REFUSED-OBSERVER",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-06",
+   "harness_recorded_verdict": "STOP-OBSERVER",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-07",
+   "harness_recorded_verdict": "STOP-OBSERVER",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-08",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-09",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-10",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-11",
+   "harness_recorded_verdict": "REFUSED-CONTAINMENT",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-12",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-13",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "FAIL"
+  },
+  {
+   "case": "VS-14",
+   "harness_recorded_verdict": "PASS",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-14B",
+   "harness_recorded_verdict": "REFUSED-BUDGET",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-15",
+   "harness_recorded_verdict": "FAIL-INTEGRITY-POST",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-16",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-17",
+   "harness_recorded_verdict": "REFUSED-IDENTITY",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-18",
+   "harness_recorded_verdict": "FAIL-INTEGRITY-POST",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-19",
+   "harness_recorded_verdict": "KILL-TEST",
+   "harness_recorded_result": "PASS"
+  },
+  {
+   "case": "VS-20",
+   "harness_recorded_verdict": "STOP-INTEGRITY",
+   "harness_recorded_result": "PASS"
+  }
+ ],
+ "behavioral_tally": "19/20 unique cases PASS; VS-13 FAIL (OD148-D1); VS-01 actual PASS (harness record error only)",
+ "mandatory_verdict": "FAILED — VS-13 is an unexpected mandatory case failure; zero reruns authorized"
+}

@@ -1,0 +1,53 @@
+R55B2 GATE LEDGER — mechanical totals.
+I-A01 repo authority 21c84a6c no drift ............. SAT
+I-A02 substantive 7eeaff37/5285 .................... SAT
+I-A03 r6 be144644/48061 + drivers .................. SAT
+I-A04 protected lineage + runtime preserved ........ SAT
+I-A05 workspace b6c84b28 + ECG untouched ........... SAT
+I-A06 R55B1 7/7; R54/R55/R55A/R55B re-verified ..... SAT
+I-A07 R52 37/37 acceptance preserved ............... SAT
+I-A08 OD201-203 verified; OD204 registered once .... SAT
+I-B01 matched variance 204 all 5 boundaries ........ SAT
+I-B02 245 = 41+204 boundary-exact .................. SAT
+I-B03 204 causal attribution (eras+switch +792) .... SAT
+I-B04 51 ledger checkpoints recovered+ordered ...... SAT
+I-B05 41-attribution residual 6 disclosed ........... SAT
+I-B06 F-2-849 i5 closed; i6,i7 registered .......... SAT
+I-C01 frozen inventory identity + totals verified .. SAT
+I-C02 dedup pair verified; payload 1,941,751,409 ... SAT
+I-C03 reconstruction mapping complete .............. SAT
+I-C04 successor-retention: gen-2 for R55B+ ......... SAT
+I-D01 topology A verified technically .............. SAT
+I-D02 C: Disk1 NVMe SSD 101.5GB .................... SAT
+I-D03 D: Disk0 WD HDD 93.5GB ....................... SAT
+I-D04 E: Disk2 Toshiba USB3.0 839GB external ....... SAT
+I-D05 3-device physical independence ............... SAT
+I-D06 primary root suitability (read-only) ......... SAT
+I-D07 backup root recommended E:\AtomicAIStudio\EvidenceBackup . ODR
+I-D08 temp workspace proposal same-volume tmp ...... SAT
+I-D09 capacity verified >=2.65GB each .............. SAT
+I-E01 age v1.4.0 official release identified ....... SAT
+I-E02 windows-amd64.zip 19.3MB + sha256 + .proof .. SAT
+I-E03 integrity plan: HTTPS+sha256+proof ........... SAT
+I-E04 existing tooling: absent confirmed ........... SAT
+I-E05 install proposal D:\AtomicAIStudio-Tools\age\v1.4.0 .. ODR
+I-E06 owner keygen+recovery procedure prepared ..... SAT
+I-E07 private-identity isolation requirements ...... SAT
+I-E08 public recipient ............................. ODR
+I-F01 ciphertext bound <=1,942,790,000 corrected .. SAT
+I-F02 invocations corrected to 137 ................. SAT
+I-F03 op ceiling 448 exact derivation .............. SAT
+I-F04 duration <=60min provisional ................. SAT
+I-F05 failure-handling + no-overwrite preserved ..... SAT
+I-F06 execution seal: incomplete-pending ........... PO
+I-Z01 behavioral executions 0 ..................... SAT
+I-Z02 age/age-keygen invocations 0 ................. SAT
+I-Z03 tool downloads/installs 0 ..................... SAT
+I-Z04 key gens / private-identity access 0 ......... SAT
+I-Z05 archive creation/encryption 0 ................ SAT
+I-Z06 destination writes 0 ......................... SAT
+I-Z07 evidence transfers / cloud uploads 0 ......... SAT
+I-Z08 repo mutations 0 ............................. SAT
+I-Z09 admin inspection: 1 read-only storage query .. SAT
+=== TOTALS: 50 gates — SAT 46 / ODR 3 / PO 1 / BLK 0 ===
+(mechanical recount verified: 46+3+1=50; ODR = I-D07/I-E05/I-E08)

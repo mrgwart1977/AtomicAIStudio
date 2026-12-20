@@ -1,0 +1,49 @@
+=== EXACT TERMINAL ROSTER + PREP COVERAGE (§50-§56,
+GATE 5) ===
+
+19 members / 66,533 B /dest — VERIFIED member-level from
+sealed terminal-index.jsonl (not count-inference);
+checksum arithmetic: member bytes sum exactly to 66,533.
+All 18 prep manifest entries + physical manifest present —
+EXACT correspondence, complete §57-coverage.
+
+ #  member (ref suffix in prep pkg)             bytes  sha256 prefix     mandatory sensitivity  D+E verify
+ 1  00-od211c1-registration.txt                1,023  0221bf8ee560…   YES       ADMISSIBLE    VERIFIED
+ 2  01-predecessor-authority.txt               1,546  36dcc76351a4…   YES       ADMISSIBLE    VERIFIED
+ 3  02-technical-acceptance.txt                2,065  7ad4949aa279…   YES       ADMISSIBLE    VERIFIED
+ 4  03-i13-incident-reconciliation.txt         3,536  8a4f8c4389b6…   YES       ADMISSIBLE    VERIFIED
+ 5  04-p1-p6-controls.txt                      2,350  8f0d198c7a1d…   YES       ADMISSIBLE    VERIFIED
+ 6  05-original-proposal-preserved.txt         1,087  9e5bfafa5b97…   YES       ADMISSIBLE    VERIFIED
+ 7  06-consolidated-inventory.txt              1,850  45e438b52ea8…   YES       ADMISSIBLE    VERIFIED
+ 8  07-destination-authority.txt               1,018  b3e9560a23e8…   YES       ADMISSIBLE    VERIFIED
+ 9  08-terminal-architecture.txt               2,371  619ad32fcd1d…   YES       ADMISSIBLE    VERIFIED
+10  09-supplemental-envelope.txt               2,085  19e64a4a8d4d…   YES       ADMISSIBLE    VERIFIED
+11  10-op-class-table.txt                      1,747  4e3a5e4b3e6d…   YES       ADMISSIBLE    VERIFIED
+12  11-preexecution-seal.txt                   1,020  1b5c5ba71661…   YES       ADMISSIBLE    VERIFIED
+13  12-custody-ledger.txt                        939  88f9dc1938d1…   YES       ADMISSIBLE    VERIFIED
+14  13-consolidated-inventory-59.json         23,383  c23aa2221527…   YES       ADMISSIBLE    VERIFIED
+15  14-supplemental-index-v2.jsonl            15,093  2ce7e92f2855…   YES       ADMISSIBLE    VERIFIED
+16  15-supplemental-metadata-v2.json           1,002  8f0a6bc9bb35…   YES       ADMISSIBLE    VERIFIED
+17  16-gate-ledger.txt                         1,234  722d4db95e0a…   YES       ADMISSIBLE    VERIFIED
+18  17-admission-request.txt                   1,491  c8e063300c40…   YES       ADMISSIBLE    VERIFIED
+19  manifest.txt                               1,693  2c3e9e79c643…   YES       ADMISSIBLE    VERIFIED
+(full 64-hex shas in sealed terminal-index.jsonl, both
+destinations, sha 900d9eec8623fbf3f807bca4d27a3290c2a011b2b1acc361567c766211239c00
+— byte-identical D/E, verified this stage by digest
+comparison + roster diff = empty.)
+
+TERMINAL INDEX (§53): 4,866 B, sha 900d9eec8623fbf3f807bca4d27a3290c2a011b2b1acc361567c766211239c00
+— deterministic serialization (sorted names+keys);
+binds all 19 members; finalized BEFORE receipts.
+
+RECEIPTS (§54-§56, full identities recovered):
+  PRIMARY 507 B sha256 89b7c3a9c1e7b7af4a23507c13cd37e47002d024f30332d9e1a854620af30f24
+  BACKUP  506 B sha256 d618565048d093a18d7d3a043a8254df64f9c225492a288c5edaa4eb6d7e27c2
+  schema pcs6cr3r55c1-terminal-receipt/v1; permitted
+  dest-specific fields: mode + elapsed_s (+status text);
+  all other fields byte-identical (supp idx/meta/termidx
+  shas, object counts, verify_reads 81). Written LAST —
+  attest only completed+verified sets; verified post-write
+  by driver read-back + independent sha here; no rewrite;
+  index-exempt ONLY from recursive membership — durable,
+  identity-verified, size-accounted, create-only.

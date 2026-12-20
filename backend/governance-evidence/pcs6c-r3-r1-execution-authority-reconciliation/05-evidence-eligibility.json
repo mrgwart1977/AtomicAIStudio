@@ -1,0 +1,42 @@
+{
+  "schema": "pcs6cr3r1-eligibility/v1",
+  "per_run_binding": [
+    {
+      "run": "V4-r1",
+      "source": "pre-fix test file",
+      "binds_final": false,
+      "status": "authentic-but-superseded + excess-count"
+    },
+    {
+      "run": "V4-r2",
+      "source": "pre-fix test file (test corrections)",
+      "binds_final": "ci.yml block identical (retention fix post-dates) — block-version ambiguity",
+      "status": "authentic, excess-count"
+    },
+    {
+      "run": "V5-314-r1",
+      "source": "pre-retention-fix ci.yml",
+      "binds_final": false,
+      "status": "authentic, excess-count"
+    },
+    {
+      "run": "V5-312-r1",
+      "source": "pre-retention-fix ci.yml",
+      "binds_final": false,
+      "status": "authentic failure, excess-count"
+    },
+    {
+      "run": "V5-314-r2",
+      "source": "FINAL ci.yml",
+      "binds_final": true,
+      "status": "authentic, excess-count"
+    },
+    {
+      "run": "V5-312-r2",
+      "source": "FINAL ci.yml",
+      "binds_final": true,
+      "status": "authentic, excess-count"
+    }
+  ],
+  "verdict": "complete authorized verification subset binding final content: NONE — every run either exceeded the authorized execution total (post-execution-31) or was a rerun requiring separate authority; successful observations are authentic but are not mandatory-acceptance evidence"
+}

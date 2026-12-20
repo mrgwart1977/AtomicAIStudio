@@ -1,0 +1,19 @@
+=== OWNER IDENTITY DEFERRAL ===
+
+Owner identity setup: DEFERRED. Zero key generation, zero private-
+identity access/storage/copy/inclusion, zero recovery operations —
+Devin-side and requested-owner-side both absent under OD208.
+
+Expected recipient family preserved (static doc-verified):
+public `age1pq1…` (PQ hybrid mlkem768x25519 stanza); private
+`AGE-SECRET-KEY-PQ-1…`. No exact recipient exists yet — recipient gate
+remains OPEN: no placeholder/example/inferred recipient admitted.
+
+Future owner-operated procedure preserved: trusted keygen tooling →
+owner-operated generation → owner-controlled private custody →
+independent recovery backup → owner-confirmed recovery → exact public
+recipient → isolation from repo/evidence/automation/temp paths +
+same-account access-risk controls.
+
+Archive execution seal remains INCOMPLETE until exact recipient +
+all §85 prerequisites are owner-supplied.

@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1civ-d-documentation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T12:50:45Z",
+ "root": "backend/governance-evidence/rehp1civ-d-documentation",
+ "note": "OD64 Option B - consolidated IV closeout doc + bounded AGENTS/ROADMAP descriptive sync; immutable local candidate c9229dc on docs/rehp1civ-d-consolidated-closeout; IV-D formal closure remains held",
+ "entries": [
+  {
+   "path": "candidate-record.json",
+   "sha256": "58b9358efcfd893f66b3cc5abf46f26d905bdf776c7227d3cf759a340dd4b7f5",
+   "bytes": 1395
+  },
+  {
+   "path": "content-traceability-and-preservation.json",
+   "sha256": "97118641181ae81e4da255a9b72119596b81116b6e3b148043d52f4001b3c633",
+   "bytes": 3594
+  },
+  {
+   "path": "historical-custody.json",
+   "sha256": "d797f142d5e3d898f74d7bf1923e5094ec8f5eef42a0e4275209231730971d15",
+   "bytes": 1814
+  },
+  {
+   "path": "od64-gate0a.json",
+   "sha256": "0ce3bccd8df60c959c27ab5e92226e24ad8981e3dc43cbfb94f5e7ca7456b6c9",
+   "bytes": 2585
+  },
+  {
+   "path": "publication-readiness.json",
+   "sha256": "0e1774e6a98c1a3f42fc27264c7ea21c88d1e8e04fd21ca82b62bb9865f70249",
+   "bytes": 2060
+  },
+  {
+   "path": "static-review.json",
+   "sha256": "eea0704f426a120388c1bf5d5d6d5a2d8161e9870abea0168b65372dd45dceae",
+   "bytes": 2555
+  }
+ ]
+}

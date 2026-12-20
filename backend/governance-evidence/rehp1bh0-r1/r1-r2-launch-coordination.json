@@ -1,0 +1,85 @@
+{
+  "artifact": "rehp1bh0r1-r1-r2",
+  "schema": "rehp1bh0r1-r12/v1",
+  "deliverables": [3, 4],
+  "created_utc_observed": "2026-12-06T19:45:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r1_reservation_to_launch_race": {
+    "existing_sequence": [
+      "1 spec validation (outside lock)",
+      "2 namespace existence + source observation (outside lock, observation-point)",
+      "3 NamespaceLock acquire",
+      "4 namespace revalidation + committed-reservation enumeration + budget/capacity checks",
+      "5 reservation publication + verify (inside lock)",
+      "6 lock release",
+      "7 ownership.consume (nonce)",
+      "8 subprocess.Popen",
+      "9 bounded readers + lifecycle",
+      "10 terminal finalize"
+    ],
+    "distinguished_phases": {
+      "authorization_validation": "phase 1-2",
+      "reservation_publication": "phase 5",
+      "launch_ownership": "phase 7",
+      "final_prelaunch_validation": "currently NONE between phases 6-8",
+      "process_creation_attempt": "phase 8 entry",
+      "process_creation_success": "Popen returns / child PID exists",
+      "process_running": "child alive",
+      "outcome_observation": "returncode + bounded output",
+      "terminal_publication": "phase 10"
+    },
+    "gap_finding": {
+      "scenario": "reservation commits at T1 (pre-stop); mandatory stop engages at T2; process creation attempted at T3>T2",
+      "h0_design_defect": "H0's latch check sat INSIDE the reservation critical section only. A stop engaging between lock release and Popen is NOT observed by the launching process - a covered execution launches after committed stop engagement. This is an architectural gap in the PROPOSED model (not an assertion of an existing source defect - the current implementation has no latch at all).",
+      "classification": "the committed reservation is NOT an already-running process; phases 'reserved' and 'running' are distinct states with a real interleaving window",
+      "conclusion": "H0 latch-at-reservation alone is INSUFFICIENT - DEC-268 requires an explicit launch authorization boundary"
+    },
+    "amended_coordination_model": {
+      "states": "RESERVED -> LAUNCH_AUTHORIZED(fenced) -> CREATED -> RUNNING -> TERMINAL_PENDING -> COMPLETED|FAILED|INDETERMINATE",
+      "rule": "the stop-state check must be evaluated at a linearization point that also covers process creation - a pre-commit check and a post-creation check are both individually insufficient; see R2"
+    }
+  },
+
+  "r2_launch_fence": {
+    "mechanisms_assessed": {
+      "A_lock_held_across_check_and_creation": {
+        "description": "hold the coordination lock continuously from final latch/obligation check through subprocess.Popen return; publish launch-observation record inside the same critical section before release",
+        "linearization_point": "the single critical section: {check latch+unresolved+revocation+expiry; create process; publish launch record}",
+        "lock_ownership": "lineage-scope coordination lock (R3) - shared across related namespaces so a lineage stop interlocks every launch",
+        "process_creation_failure": "launch_failed disposition + terminal record path; no partial state",
+        "crash_before_launch": "inside section, before Popen: lock dies with process (kernel release); reservation exists, no launch record -> UNRESOLVED -> scope blocked (R5)",
+        "crash_during_creation": "Popen outcome unknown: reservation exists, launch record absent, possible orphan child -> UNRESOLVED + ORPHAN_RISK reconciliation; blocked pending independently-authorized reconciliation (R5)",
+        "crash_after_creation_before_evidence": "launch record committed => child tracked; running child not auto-killed; outcome observed at reconciliation or left INDETERMINATE",
+        "concurrent_stop": "stop engagement needs the same lock -> strictly ordered: either stop commits first (launch refused inside section) or launch commits first (process legitimately pre-stop; latch does not retroactively terminate it - declared)",
+        "timeout": "bounded lock wait already exists (LOCK_TIMEOUT)",
+        "lock_release": "after launch record verified; child runtime proceeds WITHOUT holding the lock",
+        "indeterminate": "ambiguous Popen result -> UNRESOLVED not assumed-running or assumed-failed",
+        "already_running": "legitimately pre-stop executions continue to normal terminal custody; latch governs NEW launches only",
+        "windows": "identical primitives (msvcrt byte-range lock, os.link, bounded reads)",
+        "residual": "external filesystem manipulation of the launch record outside lock scope remains an environmental assumption"
+      },
+      "B_durable_launch_intent": {
+        "description": "publish a launch-intent record inside lock, release, create process, publish launch-outcome record",
+        "weakness": "stop can engage between intent-publication and process creation; requires a second check OUTSIDE lock (racy) or a post-creation kill (mechanism C); strictly weaker than A",
+        "verdict": "rejected"
+      },
+      "C_post_creation_check_and_kill": {
+        "description": "create process then check latch, terminate+kill if engaged",
+        "weakness": "creation already occurred (a real side effect); relies on bounded-kill success; introduces kill-during-stop semantics the mandate did not request",
+        "verdict": "rejected as primary; retained only as documentation of why 'check-then-release-then-create' is insufficient"
+      }
+    },
+    "recommendation": "Mechanism A - single critical section spanning final check + process creation + launch-record publication",
+    "actual_guarantees": [
+      "no covered process is created while its lineage-scope latch is committed-ENGAGED at section entry",
+      "every covered creation attempt yields a durable record class (launch / launch_failed / unresolved-by-absence)",
+      "post-stop launch cannot occur silently"
+    ],
+    "actual_non_guarantees": [
+      "process creation is not atomic with filesystem publication in the general OS sense - the guarantee is mutual exclusion of the DECISION window, not transactional create+publish",
+      "a crash inside the section leaves UNRESOLVED scope requiring authorized reconciliation - never auto-resumed",
+      "no claim over unmediated execution"
+    ]
+  }
+}

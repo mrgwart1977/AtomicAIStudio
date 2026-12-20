@@ -1,0 +1,67 @@
+{
+  "artifact": "rehp1c0-a17-a18",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [18, 19],
+  "a17_historical_incident_regression_mapping": {
+    "note": "all fixtures synthetic; historical artifacts never executed or modified; proposed node identities are UNCOLLECTED",
+    "mappings": [
+      {"id": 1, "incident": "REHP-0 Classification-C finalized manifest overwrite with retained prior identity", "fixture": "two staged manifests same dest path; publication conflict record", "dims": "artifact_integrity=ALL_VERIFIED(both retained), association=SUPERSEDED edge required", "finding": "PUBLICATION_CONFLICT honest; overwrite impossible", "component": "publication reuse + UEM", "milestone": "1C-I", "regression": "test_aec_uem::test_h01_finalized_overwrite_conflict_preserved"},
+      {"id": 2, "incident": "REHP-0 missing original finalized bytes", "fixture": "manifest entry recorded_identity_only with no bytes", "dims": "integrity=IDENTITY_ONLY", "finding": "byte-verification requirement unsatisfied -> REQUIRED_MISSING", "component": "AEC", "milestone": "1C-III", "regression": "test_aec_uem::test_h02_missing_finalized_bytes_identity_only"},
+      {"id": 3, "incident": "REHP-0 a3 incorrect artifact digest association", "fixture": "artifact record digest vs measured digest mismatch", "dims": "integrity=MISMATCH", "finding": "INTEGRITY_MISMATCH", "component": "AEC integrity dim", "milestone": "1C-III", "regression": "test_aec_uem::test_h03_incorrect_digest_association"},
+      {"id": 4, "incident": "REHP-0 forward-dated timestamp labels", "fixture": "declared_label later than same-domain observation clock", "dims": "temporal=LABEL_INCONSISTENCY", "finding": "label never establishes event order", "component": "TEI", "milestone": "1C-II", "regression": "test_tei::test_h04_forward_dated_label"},
+      {"id": 5, "incident": "uncertain cross-machine chronology", "fixture": "two domains, skew inside declared uncertainty", "dims": "temporal=UNCERTAIN_SKEW", "finding": "no violation where uncertainty prevents conclusion", "component": "TEI", "milestone": "1C-II", "regression": "test_tei::test_h05_uncertain_cross_machine_skew"},
+      {"id": 6, "incident": "REHP-0/CI unauthorized supplemental pytest invocation", "fixture": "exec record absent from expected_execution_identities", "dims": "execution_compliance=UNAUTHORIZED_EXECUTION", "component": "AEC execution dim", "milestone": "1C-III", "regression": "test_aec_exec::test_h06_unauthorized_supplemental_invocation"},
+      {"id": 7, "incident": "masked child exit status (pipeline history)", "fixture": "terminal record missing exitstatus field", "dims": "execution_compliance=MISSING_EXIT_STATUS", "finding": "exit UNAVAILABLE, never assumed", "component": "AEC", "milestone": "1C-III", "regression": "test_aec_exec::test_h07_missing_exit_status"},
+      {"id": 8, "incident": "partial diagnostic output", "fixture": "output record class=actual_retained_partial_bytes, truncated=true", "dims": "completeness conditional", "finding": "partial custody honestly classified; required-full class unsatisfied", "component": "UEM+AEC", "milestone": "1C-III", "regression": "test_aec_uem::test_h08_partial_output_classified"},
+      {"id": 9, "incident": "RR-07/β3-B4 cross-attempt CI recovery", "fixture": "authorized cross-attempt association record", "dims": "association=ALL_RESOLVED with attempt linkage", "finding": "legitimate when explicitly authorized", "component": "AEC CI assoc", "milestone": "1C-III", "regression": "test_aec_ci::test_h09_authorized_cross_attempt"},
+      {"id": 10, "incident": "inherited CI result misrepresented as executed", "fixture": "job record claim EXECUTED_SUCCESS but attempt linkage shows earlier attempt", "dims": "association=INHERITED_FROM_ATTEMPT violation", "finding": "INHERITED_RESULT_MISREPRESENTED", "component": "AEC CI assoc", "milestone": "1C-III", "regression": "test_aec_ci::test_h10_inherited_as_executed"},
+      {"id": 11, "incident": "wrong candidate parent with equivalent tree", "fixture": "candidate.parent != expected parent though tree matches", "dims": "association failure", "finding": "tree equality does NOT satisfy parent requirement (J13 precedent)", "component": "AEC association", "milestone": "1C-III", "regression": "test_aec_ci::test_h11_parent_mismatch_equivalent_tree"},
+      {"id": 12, "incident": "historical checkpoint snapshot lag (AGENTS.md labeled snapshot)", "fixture": "requirements checkpoint vs doc snapshot value differs", "dims": "association/exception", "finding": "stale labeled snapshot flagged, not trusted", "component": "AEC", "milestone": "1C-III", "regression": "test_aec_uem::test_h12_checkpoint_snapshot_lag"},
+      {"id": 13, "incident": "incorrect artifact byte size", "fixture": "recorded size vs measured size mismatch", "dims": "integrity=MISMATCH", "component": "AEC integrity", "milestone": "1C-III", "regression": "test_aec_uem::test_h13_size_mismatch"},
+      {"id": 14, "incident": "missing canonical evidence after cancellation", "fixture": "CANCELLED job + no session record", "dims": "completeness", "finding": "missing canonical evidence REQUIRED_MISSING (cancellation doesn't excuse)", "component": "AEC completeness", "milestone": "1C-III", "regression": "test_aec_ci::test_h14_cancelled_missing_canonical"},
+      {"id": 15, "incident": "unexpected required-context skip", "fixture": "required context disposition PATH_SKIPPED without docs-only condition", "dims": "coverage", "finding": "REQUIRED_CONTEXT_NOT_EXECUTED", "component": "AEC CI", "milestone": "1C-III", "regression": "test_aec_ci::test_h15_required_context_skipped"},
+      {"id": 16, "incident": "J1 unauthorized corrected-input verifier invocation", "fixture": "two executions same tool, first exit 1 wrong input, budget=1", "dims": "execution_compliance=BUDGET_DEVIATION+UNAUTHORIZED_EXECUTION", "finding": "input error does not replenish budget; success doesn't erase", "component": "AEC execution", "milestone": "1C-III", "regression": "test_aec_exec::test_h16_j1_corrected_input_budget"},
+      {"id": 17, "incident": "successful later result following unauthorized repetition", "fixture": "as #16 with later success present", "dims": "both findings preserved independently", "component": "AEC execution", "milestone": "1C-III", "regression": "test_aec_exec::test_h17_later_success_preserves_violation"},
+      {"id": 18, "incident": "exception associated with wrong execution", "fixture": "exception record targets different exec_id than deviation", "dims": "exceptions=UNCERTAIN_ASSOCIATION/INVALID", "component": "AEC exceptions", "milestone": "1C-III", "regression": "test_aec_exc::test_h18_exception_wrong_target"},
+      {"id": 19, "incident": "missing authorization identity", "fixture": "exec record with authorization_digest absent", "dims": "association=DANGLING_REFERENCE", "component": "AEC", "milestone": "1C-III", "regression": "test_aec_exec::test_h19_missing_authorization_identity"},
+      {"id": 20, "incident": "evidence manifest attempting to define its own requirements", "fixture": "UEM containing embedded requirements field", "dims": "evaluation_status=REFUSED", "finding": "self-requirement rejection (A4 anti-self-reference)", "component": "AEC boundary", "milestone": "1C-III", "regression": "test_aec_uem::test_h20_self_defined_requirements_refused"}
+    ]
+  },
+  "a18_negative_regression_matrix": {
+    "note": "single fixture may establish multiple properties (combined where meaningful); all identities uncollected; counts not inflated",
+    "uem_negatives": [
+      "test_uem::test_n01_unknown_schema_refused",
+      "test_uem::test_n02_missing_required_field_refused",
+      "test_uem::test_n03_unknown_prohibited_field_refused (strict unknown-field precedent)",
+      "test_uem::test_n04_duplicate_artifact_identity_detected",
+      "test_uem::test_n05_conflicting_artifact_content_detected (same path, different digest)",
+      "test_uem::test_n06_digest_and_size_mismatch (combined: digest mismatch + size mismatch + missing-bytes classification)",
+      "test_uem::test_n07_recorded_identity_without_bytes_classified",
+      "test_uem::test_n08_archive_extracted_confusion_rejected (member digest presented as archive digest)",
+      "test_uem::test_n09_missing_unavailable_simulated_distinguished",
+      "test_uem::test_n10_finalized_replacement_refused (publication conflict)"
+    ],
+    "aec_negatives": [
+      "test_aec::test_n11_wrong_execution_association",
+      "test_aec::test_n12_wrong_ci_attempt_and_job_association (combined)",
+      "test_aec::test_n13_missing_conditional_requirement (predicate satisfied, evidence absent)",
+      "test_aec::test_n14_invalid_exception (malformed/scope-broadening/self-created)",
+      "test_aec::test_n15_unauthorized_repetition_and_missing_terminal (combined)",
+      "test_aec::test_n16_attempted_automatic_acceptance_field_rejected (acceptance always NOT_EVALUATED)",
+      "test_aec::test_n17_attempted_automatic_promotion_rejected",
+      "test_aec::test_n18_resource_exhaustion_fails_closed (each bound class: findings, artifacts, executions, size)",
+      "test_aec::test_n19_inconsistent_dimension_combination_rejected",
+      "test_aec::test_n20_sensitive_disclosure_rejected (raw sensitive bytes embedded; low-entropy digest published)"
+    ],
+    "tei_negatives": [
+      "test_tei::test_n21_unsupported_timestamp_format",
+      "test_tei::test_n22_invalid_timestamp_provenance",
+      "test_tei::test_n23_cross_domain_monotonic_comparison_noncomparable",
+      "test_tei::test_n24_proven_causal_contradiction (receipt before terminal on same domain)",
+      "test_tei::test_n25_uncertain_clock_skew_no_violation",
+      "test_tei::test_n26_premature_promotion_and_closure_ordering (combined)",
+      "test_tei::test_n27_fabricated_precision_rejected (sub-second on second-precision source)"
+    ],
+    "proposed_new_node_count": "~37 regression identities across 3 test files (test_governance_uem.py, test_governance_aec.py, test_governance_tei.py) — identity names above are the proposed canonical set, subject to collection at implementation"
+  }
+}

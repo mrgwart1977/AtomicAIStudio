@@ -1,0 +1,58 @@
+{
+ "artifact": "rehp1civ-a-pcs3b-record",
+ "schema": "rehp1civ-a-pcs3b/v1",
+ "created_utc_observed": "2026-12-10T03:35:00Z",
+ "decision_identity": "DEC-PCS3B-OD38 — exact documentation candidate publication + provider acceptance + documentation-only aggregate scenario verification (bound to OD36 promotion, RGH-1C3 closure, OD37/PCS-3A acceptance, frozen candidate 0738527, F-CI12 noncompliance preservation, remaining 1C4 obligations)",
+ "gate0": "PASS — 37 pkgs/124 entries zero-mismatch canonical custody (pcs3a manifest f873d52f exact); remote main d156aca882f54819e6f54a46c8e4237f004cf446; OD36 effective; OD37 acceptance intact; worktree b6c84b28+4; ruleset 26991619 active (deletion/non_fast_forward/pull_request/required_status_checks, 6 ctx @15368 strict, sha pinning, bypass 0); PR #239 merged with branch at 58a1633; governance-accept non-required; local main 3fecfeda",
+ "prepublication": {
+  "DP3-01": "PASS — AGENTS.md L33 distinguishes six native required contexts vs implemented non-required governance-accept; no claim of native-required status; no claim all downstream jobs must always execute",
+  "DP3-02": "PASS — Tier-2 basis = test_governance_*.py governance-infrastructure convention + governance impl files; +3 collected identities (test_r4c01/br1c01/br1c02 in test_c5b_export_cancel.py) excluded → 371/14 unchanged; naming aggregate evaluator does not alter enforcement",
+  "DP3-03": "PASS — candidate 073852797a4ca1a292ae4af4d6400b9fc1c7de51, tree e99e547f7239c51862ffe821423ebe6a289d3b31, exactly one direct child of d156aca8, AGENTS.md +5/-5 + ROADMAP.md +1/-1, clean worktree, no amendment",
+  "DP3-04": "PASS — DS-21..32 + V1..V5 + mandatory acceptance reconciled; membership 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a + policy d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b preserved",
+  "applicability": "local ci-classify/v1 ok on committed diff — all groups false",
+  "preflight": "PASS — main d156aca8, candidate 0738527, namespace docs/pcs3-checkpoint-sync free, no conflicting PR, settings unchanged, no prior provider run for this publication",
+  "decision": "MANDATORY PRE-PUBLICATION DECISION: PASS — every mandatory condition satisfied"
+ },
+ "publication": {
+  "command": "git push origin 073852797a4ca1a292ae4af4d6400b9fc1c7de51:refs/heads/docs/pcs3-checkpoint-sync (non-force)",
+  "result": "new branch created; remote branch = 0738527 exact; remote main unchanged d156aca8; exit 0",
+  "pr": {"number": 240, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/240", "head": "073852797a4ca1a292ae4af4d6400b9fc1c7de51", "base": "d156aca882f54819e6f54a46c8e4237f004cf446", "created_at": "2026-12-10T03:19:31Z", "files": ["AGENTS.md","ROADMAP.md"], "auto_merge": false, "merged": false}
+ },
+ "provider_occurrence": {
+  "run_id": 48463473157, "attempt": 1, "event": "pull_request", "workflow": "CI",
+  "check_suite_id": 131011456535, "check_runs": 7, "conclusion": "success",
+  "head_sha": "073852797a4ca1a292ae4af4d6400b9fc1c7de51", "head_branch": "docs/pcs3-checkpoint-sync",
+  "created": "2026-12-10T03:19:34Z", "completed": "2026-12-10T03:19:59Z",
+  "tested_tree": "e99e547f7239c51862ffe821423ebe6a289d3b31 (exact accepted candidate tree; PR-scoped tested-identity bound via check suite head + classification inventory = base d156aca8 + candidate)",
+  "jobs": [
+   {"name":"changes","job_id":148869453887,"conclusion":"success","duration":"12s","steps":"checkout@11d5960a → BASE_PR resolution → classification → assert evidence → required upload → Verify path classifier → Complete"},
+   {"name":"governance-accept","job_id":148869558976,"conclusion":"success","duration":"7s","steps":"checkout@11d5960a → Aggregate acceptance (enforce) → assert evidence → required upload → Complete"},
+   {"name":"package","job_id":148869560188,"conclusion":"skipped"},
+   {"name":"tauri-check","job_id":148869560322,"conclusion":"skipped"},
+   {"name":"frontend","job_id":148869560632,"conclusion":"skipped"},
+   {"name":"backend (3.14)","job_id":148869560851,"conclusion":"skipped"},
+   {"name":"backend (3.12)","job_id":148869561080,"conclusion":"skipped"}
+  ],
+  "distribution": "2 executed successful jobs + 5 legitimate nonapplicable skips — exactly the expected documentation-only outcome"
+ },
+ "classification_artifact": {"artifact_id":16361902732,"name":"classification-48463473157-1","bytes":343,"zip_sha256":"b869bed46e9ecb4e0aa5faa218f48df9ba3f7da4bde3a45e1050a04cdde2f2b2","payload":"classify-result.json 302B sha256 3a5cc7b42b91f5277cd87685b47ca925a20ec31dc82ffccb539696dca0acc45a","content":"ci-classify/v1 status ok, files [AGENTS.md, ROADMAP.md], all groups false, no fallback, no unknown_paths — BYTE-IDENTICAL to accepted local classification","expires":"2027-03-10"},
+ "aggregate_artifact": {"artifact_id":16362886964,"name":"governance-accept-48463473157-1","bytes":424,"zip_sha256":"300f53e68df9c4578c1ed8a53e9b1845251abad7bc4470aed84574c32549add2","payload":"accept-result.json 876B sha256 26abaf22b938db454545ccbcdc4c3b6b418f15a36cf12814df8ce0fb3fdeabc1","content":"ci-accept/v2: run_id 48463473157 attempt 1 bound; changes {required:true,result:success} bound to actual dependency conclusion; all 5 legs {applicable:false, ok:true, result:skipped}; independent.groups all-false (independent applicability derivation agrees with classifier artifact); failures []; disposition PASS","expires":"2027-03-10"},
+ "sc_doc": {
+  "SC-DOC-01": "ESTABLISHED — provider classification docs-only ok (artifact 16361902732)",
+  "SC-DOC-02": "ESTABLISHED — changes job actually executed on docs-only PR, success (job 148869453887)",
+  "SC-DOC-03": "ESTABLISHED — 5 legitimate nonapplicable downstream skip conclusions (jobs 148869560188-1080)",
+  "SC-DOC-04": "ESTABLISHED — aggregate actually executed despite all 5 deps skipped (job 148869558976, enforce step ran)",
+  "SC-DOC-05": "ESTABLISHED — independent applicability agreement (independent.groups all-false = classifier groups)",
+  "SC-DOC-06": "ESTABLISHED — aggregate accepted legitimate nonapplicable skips (ok:true per leg, disposition PASS)",
+  "SC-DOC-07": "ESTABLISHED — changes prerequisite bound to actual dependency result {required:true,result:success}",
+  "SC-DOC-08": "ESTABLISHED — run/attempt bound 48463473157/1 in aggregate artifact",
+  "transfer_note": "labels only — RGH-1C4 obligation dispositions require explicit reconciliation under that future authorization"
+ },
+ "native_required_check_observation": "PR mergeable=true, mergeable_state=clean, merged=false — native required contexts satisfied via 1 actual success + 5 legitimate skipped conclusions; governance-accept non-required; provider mergeability does not authorize merge — none executed",
+ "negative_path_limitations": "PRESERVED — no applicable-failure rejection, no missing/malformed-result rejection, no corrected-evaluator changes-failure rejection, no cancellation/duplicate/candidate-controlled-workflow-trust/required-check-enforcement claims; no induced failures",
+ "dp3_16": "PASS — remote main d156aca8; branch = 0738527; PR #240 open unmerged no auto-merge; worktree b6c84b28+4; local main 3fecfeda; impl branch 58a1633; settings unchanged; 6 required ctx; governance-accept non-required; baseline 4,935; checkpoint d156aca8; OD36 intact; RGH-1C3 closed; 37/124 preserved; no stage activated",
+ "mandatory_provider_acceptance": "ACCEPT — Gate 0/0A + prepublication decision + DP3-01..16 PASS; exact single publication + single PR; qualifying natural occurrence; exact tested tree; actual changes success; actual docs-only classification; 5 legitimate skips; actual aggregate execution + success; independent agreement; run/attempt binding; complete artifact custody; final preservation",
+ "pcs3c_proposal": "controlled exact-head integration of PR #240: final live pre-merge verification -> gh pr merge 240 --merge --match-head-commit 0738527... -> actual merge parents/tree verification -> fresh push-event merged-main run (main-push semantics: classifier full-applicability expected — all backend legs execute; 4,935 identity reconciliation) -> preserve checkpoint d156aca8 + baseline 4,935 (docs merge is NOT a substantive promotion)",
+ "pcs3d_proposal": "formal documentation-sync closure after PCS-3C merged-main acceptance: exact docs-only tree reconciliation, scenario evidence preservation, 1C4 transfer assessment, PCS-3 closure evidence",
+ "outcome": "PASS — exact documentation-only candidate published through authorized single branch publication and single PR creation; complete qualifying provider-side acceptance succeeded; actual documentation-only classification, legitimate nonapplicable downstream skips and aggregate acceptance verified; candidate eligible for separate PCS-3C controlled integration authorization. PR 240; run 48463473157/1; tested tree e99e547f; 2 executed successful jobs; 5 legitimate skips (no backend regression credit); no merge; remote main unchanged; checkpoint/baseline/mechanical authorities unchanged; governance-accept non-required; RGH-1C3 closed; RGH-1C4 not activated; Track A deferred; IV-B onward held."
+}

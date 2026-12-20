@@ -1,0 +1,82 @@
+--- .od150-sup/sequencer.py	2026-12-15 22:58:59.711055100 -0500
++++ .od155-harness/sequencer.py	2026-12-16 08:52:07.017351700 -0500
+@@ -1,9 +1,16 @@
+-# sequencer.py — nested qualification-sequencer control (VS-27)
+-# Proves the mandatory-stop rule: an UNEXPECTED case failure prevents all subsequent
+-# case launches. Runs a small real roster through the same sequencing rule.
++# sequencer.py — nested qualification-sequencer control (VS-27/VS-34/VS-36)
++# OD155 corrections: every nested launch is admitted through the harness ledger
++# (L.launches) — nested cases may not bypass the gateway's accounting. The
++# nested roster's own abort rule is preserved unchanged.
+ import json, os, subprocess, time, hashlib
+ 
+-def run_nested(env_dir, PY, SUP_PY, RUNTIME):
++def _launch_nested(L, cid, PY, SUP_PY, cfgp):
++    """Single nested supervisor launch, accounted under the parent case."""
++    L.launches.append({"case": cid, "kind": "nested-supervisor", "t": time.time()})
++    return subprocess.run([PY, SUP_PY, "--config", cfgp],
++                          capture_output=True, text=True, timeout=120)
++
++def run_nested(env_dir, PY, SUP_PY, RUNTIME, L, parent="VS-27"):
+     """3 mini cases; case2's expectation deliberately mismatches an injected refusal ->
+     unexpected failure -> case3 must NOT be launched. Returns record."""
+     os.makedirs(env_dir, exist_ok=True)
+@@ -32,7 +39,7 @@
+                                             hashlib.sha256(open(wlf,"rb").read()).hexdigest()),
+                "workload_cwd": cdir, "runtime": RUNTIME}
+         cfgp = os.path.join(cdir, "config.json"); json.dump(cfg, open(cfgp, "w"), indent=1)
+-        p = subprocess.run([PY, SUP_PY, "--config", cfgp], capture_output=True, text=True, timeout=120)
++        p = _launch_nested(L, parent, PY, SUP_PY, cfgp)
+         verdict = json.loads(p.stdout.strip().splitlines()[-1])["verdict"] if p.stdout.strip() else "NO-OUTPUT"
+         ok = expect(verdict)
+         recs.append({"case": cid, "launched": True, "verdict": verdict, "expected_ok": ok})
+@@ -43,7 +50,7 @@
+             "abort_after_unexpected": aborted}
+ 
+ 
+-def _run_one(env_dir, cid, PY, SUP_PY, RUNTIME, sha_override=None):
++def _run_one(env_dir, cid, PY, SUP_PY, RUNTIME, L, parent, sha_override=None):
+     cdir = os.path.join(env_dir, cid); outd = os.path.join(cdir, "out"); fixd = os.path.join(cdir, "fixtures")
+     os.makedirs(outd, exist_ok=True); os.makedirs(fixd, exist_ok=True)
+     fp = os.path.join(fixd, "f0.txt"); open(fp, "w").write("f\n")
+@@ -54,11 +61,11 @@
+            "workload_sha256": sha_override or hashlib.sha256(open(wlf, "rb").read()).hexdigest(),
+            "workload_cwd": cdir, "runtime": RUNTIME}
+     cfgp = os.path.join(cdir, "config.json"); json.dump(cfg, open(cfgp, "w"), indent=1)
+-    p = subprocess.run([PY, SUP_PY, "--config", cfgp], capture_output=True, text=True, timeout=60)
++    p = _launch_nested(L, parent, PY, SUP_PY, cfgp)
+     return json.loads(p.stdout.strip().splitlines()[-1])["verdict"] if p.stdout.strip() else "NO-OUTPUT"
+ 
+ 
+-def run_nested_ledger(env_dir, PY, SUP_PY, RUNTIME):
++def run_nested_ledger(env_dir, PY, SUP_PY, RUNTIME, L, parent="VS-34"):
+     """VS-34: mini-roster with case-state ledger — unexpected failure aborts,
+     complete ledger (3 records incl. ABORTED case3) is produced even so."""
+     os.makedirs(env_dir, exist_ok=True)
+@@ -66,9 +73,10 @@
+     roster = [("L1", None, "PASS"), ("L2", "0" * 64, "PASS"), ("L3", None, "PASS")]
+     for cid, override, expected in roster:
+         if aborted:
+-            ledger.append({"case": cid, "state": "ABORTED", "launched": False})
++            ledger.append({"case": cid, "state": "ABORTED", "launched": False,
++                           "reason": "nested roster aborted after unexpected failure"})
+             continue
+-        verdict = _run_one(env_dir, cid, PY, SUP_PY, RUNTIME, sha_override=override)
++        verdict = _run_one(env_dir, cid, PY, SUP_PY, RUNTIME, L, parent, sha_override=override)
+         state = "PASS" if verdict == expected else "FAIL"
+         ledger.append({"case": cid, "state": state, "launched": True, "verdict": verdict})
+         if state == "FAIL" and expected == "PASS":
+@@ -80,11 +88,11 @@
+             "case3_not_launched": not n3["launched"]}
+ 
+ 
+-def run_finalization_control(env_dir, PY, SUP_PY, RUNTIME):
++def run_finalization_control(env_dir, PY, SUP_PY, RUNTIME, L, parent="VS-36"):
+     """VS-36: secondary finalization failure must not replace the primary failure.
+     Simulates a post-check evidence error after a genuine FAIL — primary stays."""
+     os.makedirs(env_dir, exist_ok=True)
+-    verdict = _run_one(env_dir, "F1", PY, SUP_PY, RUNTIME, sha_override="0" * 64)
++    verdict = _run_one(env_dir, "F1", PY, SUP_PY, RUNTIME, L, parent, sha_override="0" * 64)
+     primary = {"case": "F1", "state": "FAIL", "verdict": verdict}   # expected PASS, got REFUSED -> unexpected
+     secondary_error = None
+     try:

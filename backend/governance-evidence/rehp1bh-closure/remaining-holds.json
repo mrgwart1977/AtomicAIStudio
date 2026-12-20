@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1bh-closure-remaining-holds",
+ "schema": "rehp1bh-closure-holds/v1",
+ "created_utc_observed": "2026-12-08T01:40:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1139..1142 (C3 + section 13)",
+ "contracts_preserved": "all ten fingerprint units, eight contract families, cached identity/evidence semantics, migration 0030_u4",
+ "non_activation": {
+  "production_trust": false, "execution_eligible": false,
+  "operational_qualification": "unestablished", "trusted_enrollment": "unestablished",
+  "installation_publication": "not_performed"
+ },
+ "unrelated_holds_preserved": [
+  "Alternative C", "further H4 implementation", "production-source corrections",
+  "REHP-1C-IV (next separately gated - no implementation or readiness assessment performed)",
+  "deferred AEC corrections", "ECG-PCT", "CER and REHP-1D", "REHP-1E through REHP-6",
+  "CIPR diagnostics and implementation (HIGH priority retained; durations 58m14s/52m56s, headroom 16m46s/22m04s recorded)",
+  "GOV-R1", "G1-R1 (mandatory authority-separation prerequisite before enrollment/qualification/activation)",
+  "D2-D8", "RR-05", "actual qualification", "M4.1 real inference",
+  "C4 and all 47 human acceptance checks", "C5", "DeepSeek B2b live validation",
+  "provider calls and spending", "real model acquisition and runtime execution",
+  "actual trusted enrollment", "production publication and activation"
+ ]
+}

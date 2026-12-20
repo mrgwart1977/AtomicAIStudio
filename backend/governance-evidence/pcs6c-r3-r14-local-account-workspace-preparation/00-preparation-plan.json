@@ -1,0 +1,53 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "00-preparation-plan",
+ "schema": "prep-plan/v1",
+ "sealed_before_admin_action": "2026-12-16T12:35:57.166022+00:00",
+ "account": {
+  "name": "pcs6verify",
+  "type": "local standard user",
+  "groups": "Users only (no Administrators)",
+  "password": "owner-entered privately via Read-Host -AsSecureString; never disclosed/logged/transcribed"
+ },
+ "workspace": {
+  "root": "D:\\pcs6-verify",
+  "children": [
+   "src",
+   "run",
+   "evidence",
+   "inv"
+  ],
+  "device": "D: NTFS internal HDD",
+  "size_limit": "preparation metadata only; no candidate/runtime/workload content"
+ },
+ "acls": {
+  "design": "pcs6verify=Modify (inherit to children); DOMINIC\\gwart=ReadAndExecute + explicit Deny-Write on src/evidence/inv; SYSTEM+Administrators inherited Full; no recursion outside boundary; D:\\ root untouched",
+  "claim_limit": "access-boundary only; no protection against elevated/SYSTEM"
+ },
+ "owner_actions": [
+  "run .od153-sup\\prepare_pcs6_p1.ps1 in elevated PowerShell",
+  "enter password privately"
+ ],
+ "permitted_admin_ops": [
+  "New-LocalUser pcs6verify",
+  "New-Item 5 directories",
+  "Set-Acl on 5 workspace paths",
+  "write PREP-META.json"
+ ],
+ "expected_changes": [
+  "1 local user",
+  "1 profile stub",
+  "5 directories + ACLs",
+  "1 metadata file"
+ ],
+ "verification": [
+  "Get-LocalUser/SID/group membership",
+  "directory + ACL + reparse inspection",
+  "effective-access read",
+  "baseline inventory"
+ ],
+ "failure_stop": "any unexpected pre-existence -> stop; failed creation -> preserve state, report; no rollback/deletion",
+ "no_improv": "no additional administrative operations beyond listed",
+ "script_sha256": "2f80900a33ca989cee54d52ce296d38bd67216777f96b737216d5a58cf2aeb6e",
+ "script_revision": "v2 - Description shortened to 24 chars (48-char OS limit); prior run aborted at New-LocalUser, nothing created"
+}

@@ -1,0 +1,10 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "holds": "REQ-2-08/D8, REQ-1D-10, ECG-PCT, G1/G1-R1, REHP-1E operational adoption, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Req-4 dynamic, AEC-R13..15, Track A, S1-O, KC02/03, BK01..10, production/release/provider/spending/downstream - all preserved",
+ "integrated_branch": "impl/rehp2-dependency-lock-foundation @ccac2f2 preserved",
+ "kind": "preservation/v1",
+ "no_actions": "no push, PR, merge, CI, cleanup, source/policy/workflow/test/dependency changes",
+ "original_worktree": "b6c84b28 +4 modified files +294/-68 untouched",
+ "stale_main": "3fecfeda preserved",
+ "worktrees": "all historical + od96/qt + new pcs5a preserved"
+}

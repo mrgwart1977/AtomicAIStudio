@@ -1,0 +1,41 @@
+{
+  "artifact": "rehp1c2final-ratification-recurrence",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [23, 24],
+  "created_utc_observed": "2026-12-06T01:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "conditional_ratification_matrix": {
+    "1_candidate_immutable": {"established": true, "basis": "single commit 657d7cd since 69881aa; no amendment/rebase/replacement"},
+    "2_no_unauthorized_tracked_mods": {"established": true, "basis": "git status clean; only two authorized additions"},
+    "3_no_membership_policy_mods": {"established": true, "basis": "digests verified --require-ratified locally and in CI enforce"},
+    "4_chronology_established": {"established": true, "basis": "deviations-reconciliation J18 chronology"},
+    "5_original_incorrect_input_preserved": {"established": true, "basis": "collected-nodeids-657d7cd.txt sha a677220c retained"},
+    "6_original_failed_evidence_preserved": {"established": true, "basis": "run1 'violations' report + exit 1 recorded in cevif-formal-evidence"},
+    "7_process_exits_established_or_limited": {"established": true, "basis": "run1 exit 1, run2 exit 0, F exit 0, E1 exit 0 observed; DEV-02 pytest-in-pipeline exit MASKED and explicitly recorded as limitation"},
+    "8_identity_discrepancy_explained": {"established": true, "basis": "2,534 additions == exact nonprotected set difference"},
+    "9_no_verifier_defect_concealed": {"established": true, "basis": "verifier correctly rejected out-of-scope input; no defect"},
+    "10_corrected_input_from_observed": {"established": true, "basis": "filtered from retained observed collection; every identity present in observation"},
+    "11_additional_collection_reconciled": {"established": true, "basis": "DEV-02 individually reconciled in J17"},
+    "12_no_concealed_changes": {"established": true, "basis": "additional collection set-identical to canonical evidence collection"},
+    "13_no_fabricated_membership": {"established": true, "basis": "scoped subset == observed intersect manifest"},
+    "14_poststop_ops_classified": {"established": true, "basis": "J19 inventory, each op individually classified"},
+    "15_no_unauthorized_op_as_compliant": {"established": true, "basis": "all post-trigger ops recorded as post-trigger, none reclassified"},
+    "16_technical_verification_sufficient": {"established": true, "basis": "Formal A-F + PR-CI each carry independent complete evidence; no repetition needed"},
+    "17_no_requirement_weakened": {"established": true, "basis": "all acceptance checks still individually verified"},
+    "18_no_rewriting": {"established": true, "basis": "malformed input, failed result, both invocations retained"},
+    "19_no_custody_discrepancy": {"established": true, "basis": "manifest byte-verified; 33-vs-34 counting convention established"},
+    "20_no_unsupported_claim": {"established": true, "basis": "R11/R12 honestly registered-not-implemented; deferrals explicit"},
+    "21_no_production_side_effect": {"established": true, "basis": "pure evaluator, no IO; no consumers"},
+    "22_no_additional_execution_needed": {"established": true, "basis": "retained evidence sufficient; DEC-176 honored"},
+    "all_established": true
+  },
+  "recurrence_assessment": {
+    "rehp1b_j1": {"class": "unauthorized corrected-input verifier invocation", "similarity": "identical incident class: verifier repetition beyond budget", "difference": "1B involved a malformed prepared input; 1C-II input was well-formed but out-of-scope"},
+    "rehp1c1_formal_d": {"class": "input-scope deviation", "similarity": "invocation-scope selection error", "difference": "1C-I D was a narrower-scope first run then authorized wider; 1C-II was out-of-scope-wide first run"},
+    "rehp1c1_malformed_input": {"class": "prepared-input defect", "similarity": "verification input failed semantic expectations", "difference": "1C-I truncated 13 space-bearing nodeids (extraction tool defect); 1C-II used complete but wrong-scope file (selection defect)"},
+    "rehp1c1_masked_exit": {"class": "pipeline exit masking", "similarity": "P1-class masked exit status", "difference": "1C-II DEV-02 pipeline masked the pytest exit inside input prep (recorded immediately, not discovered later)"},
+    "rehp1c1_unauthorized_repetition_delayed_stop": {"class": "continuation past trigger", "similarity": "work continued beyond a mandatory-stop-class event", "difference": "1C-I halted and sought owner reconciliation mid-stage; 1C-II completed the stage then disclosed fully"},
+    "rehp1c2_dev01_dev02_dev03": {"class": "input-scope selection + supplemental invocation + post-trigger continuation", "similarity": "same three-component deviation family: input-semantics error, budget-excess invocation, delayed halt", "established_shared_defect": "NONE - no implementation defect identified; verifier/tool behavior correct in all incidents; the recurring pattern is procedural (input-scope semantics + budget discipline), not a code defect"},
+    "assessment": "established similarities: recurring input-scope/semantic-selection deviations, budget-excess invocations, pipeline masked exits, delayed halts - all procedural; differences recorded per incident; no shared underlying implementation defect inferred"
+  }
+}

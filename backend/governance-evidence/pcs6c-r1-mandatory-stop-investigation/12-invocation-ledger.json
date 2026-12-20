@@ -1,0 +1,59 @@
+{
+  "schema": "pcs6cr1-invocation-ledger/v1",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "read-only",
+      "action": "custody verify pcs6c/pcs6b/pcs6a (45/45); live main+PR state"
+    },
+    {
+      "seq": 2,
+      "kind": "read-only",
+      "action": "workflow contract read at candidate tree; truth-table derivation"
+    },
+    {
+      "seq": 3,
+      "kind": "read-only",
+      "action": "5 prior docs-only merged-main occurrences job inventories via gh api"
+    },
+    {
+      "seq": 4,
+      "kind": "read-only",
+      "action": "failed run jobs/steps/logs; package-job.log; aggregate+classifier records"
+    },
+    {
+      "seq": 5,
+      "kind": "read-only",
+      "action": "source analysis: routers.py:2043, compat_report.py, hardware.py probe path, main.py lifespan, model_files.py, atomic-backend.spec"
+    },
+    {
+      "seq": 6,
+      "kind": "read-only",
+      "action": "OD132 package step timing comparison via jobs API"
+    },
+    {
+      "seq": 7,
+      "kind": "local",
+      "action": "investigation package assembly + manifest seal + byte-verify"
+    }
+  ],
+  "prohibited": {
+    "pytest": 0,
+    "collection": 0,
+    "backend_launch": 0,
+    "packaged_exe_launch": 0,
+    "package_build": 0,
+    "dependency_download": 0,
+    "provider_occurrence": 0,
+    "rerun": 0,
+    "tracked_edit": 0,
+    "commit": 0,
+    "push": 0,
+    "pr": 0,
+    "merge": 0,
+    "revert": 0,
+    "baseline_activation": 0,
+    "settings_mutation": 0,
+    "spending": 0
+  }
+}

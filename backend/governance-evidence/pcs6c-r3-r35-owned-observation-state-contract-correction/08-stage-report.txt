@@ -1,0 +1,43 @@
+OD174 / PCS-6C-R3-R35 — CONDENSED STAGE RECORD
+=============================================
+Authority: DEC-PCS6CR3R35-OD174 (24 sections). ZERO executions/imports/
+compilation/acquisitions/drivers/configs/staging/sign-ins this stage.
+
+OD173 RECONCILED: Outcome C preserved; mandatory stop verified; F-2-839
+registered (OD173 narrative gate-totals discrepancy — table correct,
+narrative mistranscribed; append-only corrected, original preserved).
+
+TECHNICAL ASSESSMENT: TQ-01..08 re-reconciled; F-2-838 confirmed; GLE-capture
+gap upgraded+co-corrected (use_last_error binding valid); decision table
+total-function; INDETERMINATE proven unreachable (reserved class — owner
+disposition returned).
+
+R2 SUCCESSOR ADMITTED + SEALED:
+  .od174-prep/harness2_owned_observation_r2.py
+  sha256 d13548e412212423f35f89d6ab38c3826d76a7d228eea54f60c46981174bdf70
+  47,744 B — immediate predecessor r1 f955a2b9; cumulative authority cf725a71.
+  Immediate diff: ONE helper-body hunk. Cumulative diff: helper + call-site
+  only — all else byte-identical.
+
+CORRECTIONS: F-2-838 split (0-return -> observation-failed-getprocessid-gle-*;
+nonzero!=pid -> identity-mismatch); GLE capture on identity-failure +
+WAIT_FAILED paths; unexpected-return class waitresult-<raw>; exception
+class preserved. Non-interference/propagation/cleanup/timing preserved.
+
+QO MAPPING (prospective): QO-04 (foreign pid vs 0-return distinct) /
+QO-05 (identity failure -> getprocessid-gle tag) / QO-06 (WAIT_FAILED ->
+waitfailed-gle tag w/ real GLE) / QO-07 (unexpected -> waitresult-<raw>).
+Launcher host: pythonw.exe prospectively designated for future detached
+QO (static compatibility verification pending next stage; F-2-837-class
+caution recorded); python.exe = workload/probe runtime.
+
+FINDINGS: F-2-838 OPEN pending behavioral acceptance; F-2-839 OPEN
+(accounting discrepancy, reconciled); F-2-812/823/836 OPEN; F-2-825..832
+pending; F-2-824/833/834/835/837 permanent; all others preserved.
+
+OUTCOME: A — complete reconciliation; all prerequisites satisfied; bounded
+r2 successor statically accepted and sealed.
+NEXT AUTHORITY (minimum): DEC-PCS6CR3R36 — focused QO-01..12 qualification
+preparation+execution against d13548e4 (driver source + bounded owned
+controls, <=20 creations), then corrected VS-12-only occurrence, then
+fresh complete P3B — each separately gated.

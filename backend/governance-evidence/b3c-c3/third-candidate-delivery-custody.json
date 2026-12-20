@@ -1,0 +1,117 @@
+{
+  "artifact": "u5d0b-b3c-c3-third-candidate-delivery-custody",
+  "created": "2026-12-04 (post-G, pre-merge)",
+  "candidate": {
+    "commit": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+    "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery2",
+    "generation": 3,
+    "corrections": [
+      "F1 fixture profile_id",
+      "F2 malformed-result guard",
+      "F3 oversized-record bound isolation",
+      "F4 namespace mkdir race + revalidation",
+      "J7/J8 concurrency+substitution regressions"
+    ]
+  },
+  "failed_candidates_preserved": {
+    "bdf0e3f": {
+      "commit": "bdf0e3fec7b7114ec98dcea367e4b5f7cdda4867",
+      "tree": "56cc3169e0441201b71e8b2d7324a71f124026f6",
+      "branch": "feat/u5d0b-b3c3-qualification-evidence",
+      "disposition": "frozen, never pushed, B failed 54/19"
+    },
+    "a8f9145": {
+      "commit": "a8f9145edf0de0dcab526233bb3f599866dd73d5",
+      "tree": "a0c3b17f6e492bab2935a70a564607ef11acd496",
+      "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery",
+      "disposition": "frozen, never pushed, B failed 83/3"
+    }
+  },
+  "formal_matrix": {
+    "A_collection": {
+      "result": "PASS",
+      "collected": 4631,
+      "formula": "4535 + 96 C-III"
+    },
+    "B_focused_c3": {
+      "result": "PASS",
+      "passed": 96,
+      "duration_s": 2.74
+    },
+    "C_c1_c2": {
+      "result": "PASS",
+      "passed": 97,
+      "duration_s": 4.04
+    },
+    "D_gov_infra": {
+      "result": "PASS",
+      "passed": 85,
+      "duration_s": 30.29
+    },
+    "E_governance_verify": {
+      "result": "PASS",
+      "detail": "manifest+policy+tested-identity+change-inventory all no-structural-failures; violations []"
+    },
+    "F_local_canonical": {
+      "result": "PASS",
+      "passed": 4614,
+      "skipped": 17,
+      "exit": 0,
+      "duration": "35:15",
+      "evidence": {
+        "path": "governance-evidence/evidence-c3-d103b39.jsonl",
+        "sha256": "466da8154f20c7c2febd2f2bb86b07d8dfc192157c274deeb0b4ca5048919516",
+        "size": 2845416,
+        "env_key": "local-windows-py3.14",
+        "verify": "enforce: no-structural-failures, violations []"
+      }
+    },
+    "G_pr_ci": {
+      "result": "PASS",
+      "run": 47358480443,
+      "event": "pull_request",
+      "head": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+      "tested_merge_commit": "65d5b0814f290a01e66a931846ea29fe9e59772b",
+      "tested_tree": "924773f18c285a333095bc43086562868525c30d",
+      "parents": [
+        "83a8fce024eb4251fff2e40c8719f1df7480999c",
+        "d103b39c545c92b2b48cb5b345a7984748b8b43c"
+      ],
+      "backend_312": {
+        "job": 145129422500,
+        "result": "pass",
+        "duration": "54m32s",
+        "pytest": "4621 passed, 10 skipped, 3191.57s",
+        "artifact_sha256": "479afb58f82c5a6c8618c28a187577f190ae479cf9e6e637e2ff942884b13dfe"
+      },
+      "backend_314": {
+        "job": 145129422299,
+        "result": "pass",
+        "duration": "51m52s",
+        "pytest": "4621 passed, 10 skipped, 3042.94s",
+        "artifact_sha256": "dc1569aa6dc597ae956be92fb8ee9e9fc46ed5424b298323863a12d31839b31b"
+      },
+      "other_contexts": {
+        "changes": "pass 11s",
+        "frontend": "skipped (path filter)",
+        "tauri-check": "skipped (path filter)",
+        "package": "skipped (path filter)"
+      }
+    }
+  },
+  "pr": {
+    "number": 219,
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/219",
+    "state": "open, not merged"
+  },
+  "non_activation": [
+    "production_trust: false",
+    "execution_eligible: false",
+    "operational_qualification: unestablished",
+    "trusted_enrollment: unestablished",
+    "installation_publication: not_performed"
+  ],
+  "note": "No merge. No promotion. Awaiting separate owner technical acceptance + exact-head merge authorization."
+}

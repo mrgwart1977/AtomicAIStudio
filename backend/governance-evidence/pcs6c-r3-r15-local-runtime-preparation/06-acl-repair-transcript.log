@@ -1,0 +1,25 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216075414
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: DOMINIC (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\Projects\atomic-ai-studio\.od153-sup\fix_pcs6_p2_acl2.ps1
+Process ID: 39152
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ACL set: D:\pcs6-verify\runtime\python312
+ACL set: D:\pcs6-verify\runtime\pwsh7
+ACL set: D:\pcs6-verify\runtime
+**********************
+Windows PowerShell transcript end
+End time: 20261216075415
+**********************

@@ -1,0 +1,29 @@
+{
+  "changes": [
+    {
+      "base_sha256": "b6319501bd5334806d027af9dfd8d9a9be569ae4db0e680f711980508d89c515",
+      "classification": "OTHER",
+      "head_sha256": "48b18103d7e1917cf8c52d33000ea750f35e53be8d6f40b6ad3b87d59983b764",
+      "path": "backend/app/adapters/timeline_export.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "17884540a91add1c8b2a10474e49d20f6568853dd16c305069cd8a6a5d7494c9",
+      "classification": "OTHER",
+      "head_sha256": "c3a938edf134bb5e9c1b80850c74a72320b3774c3a47542082e8cd60bb2df884",
+      "path": "backend/app/domain/jobs.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "4a779d11caefad0be0e861dba40d1273111e89897c29a549eb84ea708456bb41",
+      "path": "backend/tests/test_c5b_export_cancel.py",
+      "status": "A"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

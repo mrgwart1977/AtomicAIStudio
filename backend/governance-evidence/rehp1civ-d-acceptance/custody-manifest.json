@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-d-acceptance",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T20:22:55Z",
+ "root": "backend/governance-evidence/rehp1civ-d-acceptance",
+ "note": "OD69 - authoritative create-only closure record; REHP-1C-IV-D formally closed; consolidated REHP-1C-IV closeout effective; OD66 attempt 1 permanently cancelled; OD68 supplementary accepted; checkpoint 0f73761c + baseline 4968 preserved; REHP-1D remains held",
+ "entries": [
+  {
+   "path": "closure-record.json",
+   "sha256": "bc3fcdb5c3607f739ce50a931e87a07bbe8e6c9f6505591faa32e0da503d9d26",
+   "bytes": 5899
+  },
+  {
+   "path": "gate0a-and-reconciliation.json",
+   "sha256": "71f097db348096ec36c165a92d5ecfdddeaeba5a7dc3dc08d64c8139a6c64ab4",
+   "bytes": 4052
+  }
+ ]
+}

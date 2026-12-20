@@ -1,0 +1,27 @@
+=== DESTINATION AUTHORITY + MOUNT/MEDIA STATE ===
+
+PRIMARY  D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-complete-plaintext
+  Volume D: = WD HDD (Disk0), NTFS, ~93.5 GiB free.
+  Parent D:\AtomicAIStudio\EvidenceArchive — ABSENT (verified
+  R55B7, re-verified: still absent; create-only OK).
+BACKUP   E:\AtomicAIStudio\pcs6c-r3-complete-plaintext-backup
+  Volume E: = Toshiba USB3 external (Disk2), NTFS,
+  ~839 GiB free. Path E:\AtomicAIStudio ABSENT (verified
+  R55B7, re-verified: still absent; create-only OK).
+
+AUTHORITY MODEL: both roots are new top-level creations on
+owner hardware; no overwrite/rename/delete of any existing
+object is required or permitted. Write authority = OD210
+owner selections (primary TRUE / backup TRUE) CONDITIONAL on
+Gate-5 numerical admission (file 11) — limits changed since
+OD210 was issued, so admission is NOT implicit.
+
+PERMISSION MODEL: same-account (gwart/Administrator) writes;
+unelevated session. No ACL changes, no elevation, no remote
+paths. Streaming write + fsync flush + close; finalize by
+atomic rename within destination dir.
+
+MOUNT/STABILITY: D internal fixed; E USB3 — pre-write check
+re-verifies E: presence, free space, and NTFS type; backup
+aborts clean (no partial root left under non-owned path) if
+E: disappears mid-run → owned staging residue only.

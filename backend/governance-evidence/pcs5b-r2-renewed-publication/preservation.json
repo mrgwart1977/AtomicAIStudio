@@ -1,0 +1,10 @@
+{
+ "author_metadata": "c90b528 authored mrgwart1977; no independent-actor inference (shared-principal limitation applies)",
+ "authority": "DEC-PCS5B-R2-OD103",
+ "commits": "1faa14cc + c90b528 immutable",
+ "kind": "preservation/v1",
+ "noncompliances": "F-2-251, F-2-261..280, OD85, OD87x2, V7-a/b/c, F-2-195, OD94, OD98, F-2-235, PCS-4 deviations preserved",
+ "occurrences": "48788096420/1 cancelled (backend-312 timeout + aggregate failure), /2 qualifying - preserved",
+ "od101": "Outcome C + FAIL/BLOCKED dispositions preserved",
+ "od102": "report, allowlist, matrix preserved byte-exact"
+}

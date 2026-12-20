@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1e1-mandatory-iv-tier-inventory",
+ "schema": "rehp1e1-inventory/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "inventory": {
+  "authoritative_mandatory": "32/32 identities satisfied - REQ-1E-01..10 (10) + IV-S01..22 (22) authoritative stage identities all demonstrated; test_governance_tei.py ratified evaluator inventory also 32/32 pass",
+  "ratified_iv": "45/45 - test_governance_aec_eval.py all pass in qualifying canonical occurrence",
+  "new_tier2": "30 nodes in tests/test_governance_integrated_verify.py - all PASS",
+  "tier1": "2190+12 protected membership unchanged (manifest 5aeb48be)",
+  "tier2_candidate": "476 governance nodes (446 prior + 30 new); accepted Tier-2 remains 446/15 pending OD81 promotion",
+  "local_skips": "17 established identities preserved",
+  "provider_skips": "10 preserved (provider scope only)"
+ }
+}

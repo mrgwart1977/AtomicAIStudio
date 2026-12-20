@@ -1,0 +1,7 @@
+R45 STAGE REPORT
+15 PASS + 1 FAIL (VS-15 F-2-844 structural unsatisfiable predicate,
+inherited) + 21 abort-suppressed = 37. Fresh VS-01/VS-02/VS-12
+regressions obtained; VS-18 + tail cases suppressed.
+Outcome: INCOMPLETE OCCURRENCE. Next: owner disposition on F-2-844
+(likely bounded r5 verdict->res field propagation) then separately
+gated fresh complete P3B.

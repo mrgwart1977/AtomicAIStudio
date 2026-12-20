@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1e1-candidate-and-publication",
+ "schema": "rehp1e1-publication/v1",
+ "created_utc_observed": "2026-12-12T16:22:18Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "candidate": {
+  "commit": "4697b22528422b025e784c10a43b22c470c79556",
+  "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+  "parent": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "branch": "impl/rehp1e-integrated-verification",
+  "blobs": {
+   "backend/governance/integrated_verify.py": "55e0f9813a4698ebbcc2e8a6f493264f37246599",
+   "backend/tests/test_governance_integrated_verify.py": "3c40532ca210598fee432f61cda387dcee555413"
+  },
+  "numstat": "+862/-0 integrated_verify.py; +482/-0 test file; 2 files / 1344 insertions / 0 deletions"
+ },
+ "literal_commands": {
+  "push": "git push origin impl/rehp1e-integrated-verification (ordinary push, no force/refspec/args) -> remote head verified 4697b22528422b025e784c10a43b22c470c79556",
+  "pr_create": "gh pr create --repo mrgwart1977/AtomicAIStudio --base main --head impl/rehp1e-integrated-verification --title \"REHP-1E: integrated verification composition\" --body-file C:/Users/gwart/AppData/Local/Temp/iv_e1v2/pr-body.md"
+ },
+ "pr": {
+  "number": 248,
+  "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/248",
+  "state": "OPEN",
+  "base": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "head": "4697b22528422b025e784c10a43b22c470c79556",
+  "synthetic_merge": {
+   "sha": "2e5ab3c04fb1e756e3b0b158e29b5ca71fa14a01",
+   "parent1": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+   "parent2": "4697b22528422b025e784c10a43b22c470c79556",
+   "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+   "verified": "exact ancestry + exact candidate tree"
+  }
+ }
+}

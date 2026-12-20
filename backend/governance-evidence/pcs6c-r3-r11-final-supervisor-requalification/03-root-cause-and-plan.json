@@ -1,0 +1,31 @@
+{
+ "f2_795_root_cause_confirmed": {
+  "call_sequence": "loop{ ResetEvent; ReadDirectoryChangesW(pending); WaitForSingleObject(100ms); on WAIT_TIMEOUT -> continue -> ResetEvent -> ReadDirectoryChangesW AGAIN } — each idle 100ms timeout submitted a NEW pending read while the previous remained pending",
+  "observed_failure": "GetOverlappedResult -> ERROR_NO_SYSTEM_RESOURCES (1450) at ~29s of quiet observation — OBSERVED fact",
+  "inferred_mechanism": "pending-read accumulation exhausting non-paged notification pool — INFERRED mechanism, consistent with deterministic reproduction under rapid reissue (4.16M issue iterations -> 1450)",
+  "ownership": "single OVERLAPPED+event+64KB buffer owned by observer thread — ownership correct; the defect was submission cadence only"
+ },
+ "f2_796_root_cause_confirmed": {
+  "path": "harness2.py main() VS-13 post-check `open(.../wl-stdout.log)` executed unconditionally after run_case returned NOT-EXECUTED",
+  "chronology": "abort flag set at VS-01 -> NOT-EXECUTED records -> VS-13 post-check FileNotFoundError -> process exited; qualification-results.json never written"
+ },
+ "async_state_machine": "IDLE->ISSUED(pending)->{WAIT_TIMEOUT: re-wait only, check inject/stop, NO reissue | SIGNALED: GetOverlappedResult->consume->ISSUED again | CANCELLED->TERMINAL}; at most ONE outstanding read; counters submitted/completed/cancelled/outstanding_max instrumented",
+ "io_lifetime": "OVERLAPPED+event+buffer owned by observer thread; CancelIoEx on shutdown; wait GetOverlappedResult until terminal (ABORTED or completed); close handles only after terminal",
+ "harness_case_state_model": "NOT-EXECUTED/RUNNING/PASS/FAIL/ABORTED/EVIDENCE-ERROR; post-checks only when artifacts exist; missing required artifacts fail closed; complete ledger always written (try/finally); primary failure precedence; secondary failures recorded separately",
+ "harness_ownership": "harness launches supervisor suspended -> assigns to harness-owned Job Object (KILL_ON_JOB_CLOSE) -> resumes; deadline breach -> TerminateJobObject(harness job) -> supervisor dies -> supervisor's workload job closes -> workload dies; nested-job containment qualified empirically (VS-35)",
+ "mandatory_roster": "VS-01..VS-20 (VS-14B subordinate control under VS-14) + VS-21..VS-28 + VS-29..VS-36 = 36 cases",
+ "development_controls": [
+  "quiet soak >=600s",
+  "active soak >=300s bounded junk mutations",
+  "max outstanding<=1 asserted",
+  "10 startup/shutdown cycles",
+  "pending cancel+drain",
+  "nested abort ledger control",
+  "harness timeout ownership control",
+  "stdout/stderr+partial controls",
+  "handle/thread resource deltas"
+ ],
+ "latency_methodology": "T0 harness mutation completion; T1 violation event; T2 stop-latch; T3 terminated event; thresholds 250ms/5s/2s-target/500ms-declared",
+ "budgets": "as sealed in 01-corrective-boundary.json",
+ "stop_conditions": "first unexpected mandatory failure aborts roster; safely terminate owned in-flight ops; complete ledger without unexecuted artifacts"
+}

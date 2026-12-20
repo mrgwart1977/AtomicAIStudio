@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar4i-record",
+ "schema": "rehp1civ-a-rgh1c3ar4i/v1",
+ "created_utc_observed": "2026-12-09T19:40:00Z",
+ "decision_identity": "DEC-RGH1C3AR4I-OD30 — bounded N2E root-cause investigation (bound to OD25->OD29; R3 stop accepted; diagnostic-only authority)",
+ "gate0": "PASS — remote main 715d2cac; predecessor 14f7867/2a235916 + successor ac4d759/b9388310 intact; 29 pkgs/112 entries verified zero-mismatch; worktree b6c84b28 + 4 tracked files preserved; strict+pinning; 6 contexts @15368",
+ "historical_occurrences": {
+  "V7": "4,932/4,912/3f/17s exit 1, ~1823s, mid-execution edits (contaminated); N2E cancel 409-vs-200 signature",
+  "R3-V6": "R3-V6-EXEC-01, start 2026-12-09T18:05:43Z, 1862.78s, 4,914/1f/17s exit 1; test_n2e_review.py::test_render_v2_cancel_cleans_up — cancel POST 409; raw output sha256 a4fbb7d7 (13,982B)"
+ },
+ "cross_occurrence": "IDENTICAL signature both times: POST /api/jobs/{id}/cancel -> 409 on a job observed 'running'. Equivalence of signature established; causal equivalence NOT assumed — resolved by direct mechanism evidence below.",
+ "diagnostic_executions": {
+  "budget": "4 of 10 used (isolated 3/3, harness 1/2, subsets 0/3, main 0/2)",
+  "D1": {"cmd": "pytest tests/test_n2e_review.py::test_render_v2_cancel_cleans_up -p r4i_plugin", "result": "FAILED — natural reproduction #1 (isolated, ~3.5s)", "ev": "exec_done(cancelled)@t+0 -> request_cancel terminal@t+14ms; row: cancelled, cancel_requested=False, progress=0.05"},
+  "D2": {"result": "FAILED — natural reproduction #2 with raise-site stack", "ev": "JobCancelled raised at adapters/timeline_export.py:193 check_cancel() — event_set=true BEFORE the POST's request_cancel emit; persisted flag False"},
+  "D3": {"result": "PASSED — control run", "ev": "request_cancel -> ev.set() (routers.py:2599->jobs.py:190) -> running-CAS matched -> 'cancelling' -> 200 -> JobCancelled at line 220 -> 'cancelled'"},
+  "D4": {"result": "FAILED — DETERMINISTIC reproduction", "setup": "R4I_EV_SET_DELAY=0.3 — instrumentation delay inside ev.set() between event-set and CAS", "ev": "cancel_ev_set -> JobCancelled -> cancelled-commit -> CAS no-op -> 'terminal' -> 409; row identical: cancelled/cancel_requested=False/progress=0.12"}
+ },
+ "root_cause": {
+  "classification": "A — application runtime defect ESTABLISHED",
+  "mechanism": "JobEngine.request_cancel (app/domain/jobs.py:188-190) sets the live cancel EVENT before persisting cancel_requested via the state CASes. When the adapter observes the event and the engine commits 'cancelled' inside the ev.set()->CAS window, both conditional UPDATEs no-op -> returns 'terminal' -> endpoint 409 'job already cancelled' — for a cancellation that was ACCEPTED AND EXECUTED. cancel_requested stays False because the flag write never matched. Self-induced race; window widens under DB contention.",
+  "proof": "D4: injecting a 300ms delay between ev.set() and the CASes deterministically reproduces the identical signature (cancelled + flag False + 'terminal' -> 409). D1/D2 natural reproductions show the same path. D3 shows the CAS-won control path (200/'cancelling'/cancelled). Unique-causal-path: only request_cancel's ev.set() can set the event with flag=False (dispatch-flag path excluded by persisted False).",
+  "introduced": "ordering dates to the R5.4.2/R5.4.4 opt-in arbitration commits (0f41c6a/10951e3, REHP-1C-IV-A chain)",
+  "test_verdict": "test_render_v2_cancel_cleans_up is CORRECT — its assertion caught a real API contract violation; protected intent preserved, no test change needed"
+ },
+ "accepted_main_comparison": "backend/app/domain/jobs.py, test_n2e_review.py, app/api/routers.py are byte-IDENTICAL between 715d2cac and ac4d759 (empty diff) — defect inherited from accepted main; candidate CI-governance changes cannot influence local suite behavior (F-CI10: identical failure domain).",
+ "hypotheses": {
+  "H1 test-sync": "CONTRADICTED — assertion encodes the correct contract", "H2 premature-complete": "CONTRADICTED — terminal was 'cancelled' not 'succeeded'",
+  "H3 state-race": "ESTABLISHED — ev.set()-before-CAS ordering race", "H4 shared-state": "CONTRADICTED — fresh per-test app/db/work-dir; reproduced isolated",
+  "H5 env contention": "AMPLIFIER only — widens the window", "H6 API-contract defect": "ESTABLISHED — same defect as H3",
+  "H7 renderer failure": "CONTRADICTED — not 'failed'", "H8 stale-state": "CONTRADICTED — CAS read true committed state"
+ },
+ "correction_proposal": {
+  "files": ["backend/app/domain/jobs.py (request_cancel ordering)", "backend/tests/test_c5b_export_cancel.py (deterministic ordering regression)"],
+  "change": "Persist cancel_requested via the running-CAS FIRST; ev.set() only after acceptance (or after CAS resolves). Queued-branch unchanged. The flag — not the event — arbitrates terminal precedence (R5.4.2/5.4.4 design). Running job -> flag committed -> 'cancelling' -> 200 deterministically; genuinely-terminal job -> 'terminal' -> 409 correctly.",
+  "regression": "engine-level test: running job + event-reactive adapter -> request_cancel returns 'cancelling' (deterministic under fix); cancel on already-terminal job -> 'terminal' retained; existing protected N2E test then exercises the fixed ordering and asserts its original intent"
+ },
+ "preservation": "candidate ac4d759 + predecessor intact; zero tracked modifications; worktree preserved; 29 packages custody; no test/source edits; diagnostic artifacts isolated under C:/Projects/atomic-ai-studio/diag-r4i (outside all repos)"
+}

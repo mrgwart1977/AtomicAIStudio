@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar4c-record",
+ "schema": "rehp1civ-a-rgh1c3ar4c/v1",
+ "created_utc_observed": "2026-12-09T22:20:00Z",
+ "decision_identity": "DEC-RGH1C3AR4C-OD31 — Alternative A combined successor: bounded cancellation state-transition correction + deterministic regression + one complete acceptance sequence (bound to OD25->OD30)",
+ "gate0": "PASS — remote main 715d2cac; predecessor 14f7867 + R3 successor ac4d759 intact; 30 pkgs/117 entries custody; worktree b6c84b28+4; strict+pinning; 6 contexts @15368",
+ "correction": {
+  "defect": "JobEngine.request_cancel signalled the live cancel event BEFORE the conditional acceptance CAS — a worker terminating 'cancelled' inside the request window left the CASes no-op -> 'terminal' -> HTTP 409 for a cancellation it caused (F-CI07 mechanism, proven by R4-I D4 deterministic reproduction)",
+  "fix": "backend/app/domain/jobs.py:184-232 — acceptance transition (queued/running CAS) commits first; ev.set() publishes only after running.rowcount==1; 'terminal' preserved for genuine terminal-first; queued/repeated/idempotent semantics unchanged; HTTP mapping unchanged",
+  "regression": "backend/tests/test_c5b_export_cancel.py — test_r4c01_accepted_cancel_survives_instant_worker_terminal: _EventReactiveStub wakes on the real cancel event; a before_cursor_execute seam holds the acceptance UPDATE until the worker's terminal commit lands — deterministic recreation of the vulnerable window; asserts 'cancelling' + persisted cancel_requested=True + status 'cancelled' + repeated request -> 'terminal'. No sleeps, no mocks of the transition mechanism"
+ },
+ "controls": {
+  "negative": "PASS — test_r4c01 FAILS deterministically on unmodified jobs.py (byte-identical to R3): res==['terminal'], exactly the F-CI07 signature",
+  "positive": "PASS — same bytes/assertions PASS on the correction: res==['cancelling'], flag True, status cancelled",
+  "dev_suite": "25/25 PASS — full test_c5b_export_cancel.py + test_c1_reliability.py + test_render_v2_cancel_cleans_up (protected test bytes untouched)"
+ },
+ "successor": {
+  "commit": "8042be1f3c2770245387184467052af3a4dcd732",
+  "tree": "3b35cef72b212fc9b624654a17d9171904ff705a",
+  "parent": "ac4d7595770d6e02d79317ce72bc70674376cc60 (direct child)",
+  "immediate_diff": "2 files +96/-5 (jobs.py, test_c5b_export_cancel.py)",
+  "cumulative_vs_main": "7 files +1113/-74 (5 CI-governance + 2 R4-C)",
+  "additive_inventory": "exactly 1 new identity: tests/test_c5b_export_cancel.py::test_r4c01_accepted_cancel_survives_instant_worker_terminal"
+ },
+ "r5_sequence": {
+  "boundary": "successor committed before any mandatory batch; zero tracked modifications during sequence (pre/post git status=0); diagnostic instrumentation absent (no -p plugin, no R4I_* env)",
+  "R5-V1": "PASS — cumulative diff 7 files; other-5 unchanged from ac4d759 (0-line); protected N2E bytes preserved; 7 jobs/needs-ids/pinning/perms/identity env intact",
+  "R5-V2": "PASS — 64 CI-governance tests, 0 failures, exit 0 (~0.08s)",
+  "R5-V3": "PASS — 22 classification cases + 3 structural guards, exit 0",
+  "R5-V4": "PASS — governance.verify manifest+policy --require-ratified: no-structural-failures",
+  "R5-V5": "PASS — 4,933 collected = 4,932 + exactly 1 authorized additive identity; zero renames/dupes",
+  "R5-V6": "PASS — complete backend regression: 4,916 passed / 17 authorized skips / 0 failures / exit 0 / 1834.78s; historically-failed h7 + bundled-ffmpeg + test_render_v2_cancel_cleans_up all PASSED in-batch; new test_r4c01 PASSED in-batch; raw output sha256 b99050a3825ee3660459aa6a2c06f114d5c085febd8135a196d2f5efb22d1955",
+  "R5-V7": "PASS — post-execution reconciliation: 0 tracked diffs; successor+predecessor identities intact",
+  "R5-V8": "PASS — 30 packages/117 entries re-verified; worktree 4 tracked files + b6c84b28; remote main 715d2cac; settings live"
+ },
+ "outcome": "PASS — bounded cancellation state-transition correction and complete exact-successor acceptance verification succeeded; historical V7/R2/R3-V6 occurrences preserved; F-CI07 mechanism corrected and verified; successor eligible for prospective owner acceptance and separate RGH-1C3-B publication authorization; accepted main NOT yet corrected (correction exists only on candidate)",
+ "preserved": "predecessor 14f7867 + R3 ac4d759 + successor 8042be1; 30 packages; baselines 4932/4905; worktree; all closures; BK-01..10; SPOF; RGH-1C3-B and subsequent stages NOT activated"
+}

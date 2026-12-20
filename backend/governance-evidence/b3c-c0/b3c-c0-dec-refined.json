@@ -1,0 +1,102 @@
+{
+  "artifact": "b3c-c0-dec-refined",
+  "dispositions": {
+    "DEC01": {
+      "alts": "A stateless (refined R3: lacks custody/retrieval, not stale-eval ability); B ledger (deferred: unjustified machinery); C enrollment extension (rejected: conflation)",
+      "approval": "required",
+      "compat": "no contract change",
+      "decision": "Alternative D+",
+      "deferred": "B3-D may need ledger",
+      "rationale": "matches module-per-contract + digest-association conventions; smallest adequate custody",
+      "reliability": "deterministic; bounded",
+      "security": "fail-closed; no auth claims",
+      "status": "ratified",
+      "tradeoffs": "evidence records need bounded retention; no history fold"
+    },
+    "DEC02": {
+      "approval": "required",
+      "decision": "four-layer identity (S1)",
+      "status": "refined"
+    },
+    "DEC03": {
+      "approval": "required",
+      "decision": "association-only; renroll untouched; refined under S4/S9",
+      "status": "ratified+refined"
+    },
+    "DEC04": {
+      "approval": "required",
+      "decision": "versioned deterministic profiles; refined under S3",
+      "status": "ratified+refined"
+    },
+    "DEC05": {
+      "approval": "required",
+      "decision": "synthetic issuer + provenance limitations",
+      "status": "ratified"
+    },
+    "DEC06": {
+      "approval": "required",
+      "decision": "orthogonal 4-dimension result semantics (S2)",
+      "status": "refined"
+    },
+    "DEC07": {
+      "approval": "required",
+      "decision": "deterministic freshness (S8)",
+      "status": "refined"
+    },
+    "DEC08": {
+      "approval": "required",
+      "decision": "independent bounded evidence custody; refined S5/S6",
+      "status": "ratified+refined"
+    },
+    "DEC09": {
+      "approval": "required",
+      "decision": "observation-point model (S9)",
+      "status": "refined"
+    },
+    "DEC10": {
+      "approval": "required",
+      "decision": "hwid+lcfg declared association (S10)",
+      "status": "ratified+refined"
+    },
+    "DEC11": {
+      "approval": "required",
+      "decision": "contract preservation; internal schemas only (S11)",
+      "status": "ratified+refined"
+    },
+    "DEC12": {
+      "approval": "required",
+      "decision": "exact bounds table (S7)",
+      "status": "refined"
+    },
+    "DEC13": {
+      "approval": "required",
+      "decision": "B3-D adapter boundary reserved",
+      "status": "ratified"
+    },
+    "DEC14": {
+      "approval": "required",
+      "decision": "C-0..C-IV decomposition + C-IV-A..D gates",
+      "status": "ratified"
+    },
+    "DEC15": {
+      "approval": "required",
+      "decision": "13-step owner-gated admission",
+      "status": "ratified"
+    },
+    "DEC16": {
+      "approval": "required",
+      "decision": "G1-R1 prerequisites; held",
+      "status": "ratified"
+    },
+    "DEC17": {
+      "approval": "required",
+      "decision": "structured explainability foundation",
+      "status": "ratified"
+    },
+    "DEC18": {
+      "approval": "required",
+      "decision": "bounded verification; qualitative CI cost",
+      "status": "ratified"
+    }
+  }
+}

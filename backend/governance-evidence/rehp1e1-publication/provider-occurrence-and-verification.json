@@ -1,0 +1,131 @@
+{
+ "artifact": "rehp1e1-provider-occurrence",
+ "schema": "rehp1e1-provider/v1",
+ "created_utc_observed": "2026-12-12T16:22:18Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "occurrence": {
+  "run_id": "48991031786",
+  "attempt": "1",
+  "event": "pull_request",
+  "head_sha": "4697b22528422b025e784c10a43b22c470c79556",
+  "merge_commit": "2e5ab3c04fb1e756e3b0b158e29b5ca71fa14a01",
+  "conclusion": "success"
+ },
+ "seven_contexts": {
+  "changes": "success (executed)",
+  "backend (3.12)": "success (executed)",
+  "backend (3.14)": "success (executed)",
+  "frontend": "skipped (legitimate classifier skip - frontend paths unchanged)",
+  "tauri-check": "skipped (legitimate classifier skip)",
+  "package": "skipped (legitimate classifier skip)",
+  "governance-accept": "success (executed)"
+ },
+ "aggregate": {
+  "schema": "ci-accept/v2",
+  "disposition": "PASS",
+  "failures": [],
+  "changes": {
+   "required": true,
+   "result": "success"
+  },
+  "independent": {
+   "groups": {
+    "backend": true,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+   },
+   "notes": []
+  },
+  "jobs": {
+   "backend-312": "applicable/success",
+   "backend-314": "applicable/success",
+   "frontend": "not-applicable/skipped",
+   "tauri-check": "not-applicable/skipped",
+   "package": "not-applicable/skipped"
+  },
+  "run_id": "48991031786",
+  "run_attempt": "1",
+  "member_sha256": "575264a9f69a54b112f5f26417432089b9c6125e682d8b9ccc24f35ff4db6582",
+  "classification": {
+   "schema": "ci-classify/v1",
+   "status": "ok",
+   "file_count": 2,
+   "groups": {
+    "backend": true,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+   },
+   "member_sha256": "85acf91b35d9634782152a4f6d4351390219a6564bc340bef61b46ca9d8e5d28"
+  }
+ },
+ "backend_legs": {
+  "312": {
+   "collected": 5040,
+   "passed": 5030,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "duplicates": 0,
+   "exitstatus": 0,
+   "skips": [
+    "tests/test_c15_cli_detect.py::test_symlink_rejected",
+    "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+    "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+    "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+    "tests/test_m3.py::test_release_resolution_real_github",
+    "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+   ],
+   "mandatory_32": "32/32 passed",
+   "iv_45": "45/45 passed",
+   "new_1e_30": "30/30 passed",
+   "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1"
+  },
+  "314": {
+   "collected": 5040,
+   "passed": 5030,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "duplicates": 0,
+   "exitstatus": 0,
+   "skips": "identical 10 frozen provider identities as leg 312",
+   "mandatory_32": "32/32 passed",
+   "iv_45": "45/45 passed",
+   "new_1e_30": "30/30 passed",
+   "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1"
+  },
+  "digest_reconciliation": "canonical identity-set equality exact across local candidate, leg 312, leg 314 (8147b18e); emitted-order digests also identical (30641d3f) - recorded, not required"
+ },
+ "environment_artifacts": {
+  "backend-312": {
+   "env_key": "ci-windows-py3.12",
+   "commit": "2e5ab3c04fb1e756e3b0b158e29b5ca71fa14a01",
+   "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+   "run": "48991031786",
+   "attempt": "1",
+   "job": "backend-312",
+   "interpreter": "CPython 3.12.10 / pytest 9.2.0",
+   "check": "PASS via governance.environment check with externally supplied expectations",
+   "member_sha256": "3ca982fd54ac6044758e4b4b0c3c4d26c23c6d2d694d48c119b8d9d31c916e29"
+  },
+  "backend-314": {
+   "env_key": "ci-windows-py3.14",
+   "commit": "2e5ab3c04fb1e756e3b0b158e29b5ca71fa14a01",
+   "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+   "run": "48991031786",
+   "attempt": "1",
+   "job": "backend-314",
+   "check": "PASS via governance.environment check with externally supplied expectations",
+   "member_sha256": "fa2932efb36443acd433119c6a72ef9e45efdfa094a57b5e3b6a4d8601d4adc0"
+  },
+  "note": "actual interpreter differences preserved (3.12.10 vs 3.14.x); no forced equivalence; binding class asserted, interpreter/platform/inventory observed"
+ }
+}

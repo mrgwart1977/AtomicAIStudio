@@ -1,0 +1,39 @@
+{
+  "artifact": "c4d-merge-final-custody-manifest",
+  "schema": "b3c-c4d-merge-custody/v1",
+  "created_utc": "2026-12-05T07:26:00Z",
+  "self_digest_note": "this manifest does not claim its own final digest; its digest is recorded in the delivery report / outer receipt",
+  "merge_artifacts": [
+    {"file": "gate0a-final-closure-checkpoint.json", "sha256": "046ad06d15ef1389f499e52f8a6e779fed67e88cafcec8566d9fbe44361175b9", "size": 4931},
+    {"file": "m1-m12-final-reconciliation.json", "sha256": "7e3e0422f57193a4ad14365dde469b5169d8698807871b8f292961c5561cd1c2", "size": 10704},
+    {"file": "pre-merge-checkpoint.json", "sha256": "6c16ca11128379929673672130a2515cc6822babf608092c6b59bb6156394487", "size": 1216},
+    {"file": "merged-main-verification.json", "sha256": "86141f4dc54ed911fd085f1a9317898fcf427787914d6dd3478b8abf76383a4c", "size": 5479},
+    {"file": "checkpoint-promotion.json", "sha256": "9dc1f1b3281ed6c8557f4e3bd3c80f4b908fd03456d77328cec816c28b006dc2", "size": 2430},
+    {"file": "pr220-pre-supersession-checkpoint.json", "sha256": "232dc3c2664a9fc848fd5ac2b0a1387ea48c28200ebbc7d3eb55b4971229a725", "size": 2180},
+    {"file": "consolidated-formal-closure.json", "sha256": "dde51bfbc85a273899979791132d5d1a4dac6cd9042b32f0a02ba850a15b01a5", "size": 3798}
+  ],
+  "deliverable_mapping": {
+    "1_gate0a_checkpoint": "merge/gate0a-final-closure-checkpoint.json",
+    "2_m1_m12_reconciliation": "merge/m1-m12-final-reconciliation.json",
+    "3_preparation_evidence_mapping": "m1-m12 M1 section (all 7 prep artifacts, full digests)",
+    "4_ten_fingerprint_reconciliation": "m1-m12 M3 section (canonical grouping + per-unit expected/actual)",
+    "5_limitation_completeness": "m1-m12 M4 section (18/18 items mapped to register categories)",
+    "6_pre_merge_checkpoint": "merge/pre-merge-checkpoint.json",
+    "7_merge_invocation_evidence": "merged-main-verification.json merge_invocation + report §13",
+    "8_merged_main_identity": "merged-main-verification.json merged_main_identity",
+    "9_fresh_ci_reconciliation": "merged-main-verification.json merged_main_ci",
+    "10_canonical_session_custody": "merged-main-verification.json canonical_sessions + ci-artifacts-merged-main-73aac41/",
+    "11_dependency_reconciliation": "merged-main-verification.json dependency_reconciliation",
+    "12_packaging_verification": "merged-main-verification.json packaging",
+    "13_performance_reconciliation": "merged-main-verification.json performance_reconciliation",
+    "14_checkpoint_promotion": "merge/checkpoint-promotion.json",
+    "15_pr220_presupersession_checkpoint": "merge/pr220-pre-supersession-checkpoint.json",
+    "16_supersession_invocation_evidence": "pre-supersession checkpoint exact_comment_text + invocation output (exit0, closed PR #220) + report §28",
+    "17_pr220_post_verification": "report §29 (state CLOSED/not-merged, head unchanged, branch retained, comment identity at 07:23:35Z)",
+    "18_formal_closure_record": "merge/consolidated-formal-closure.json",
+    "19_final_historical_nonactivation": "consolidated-formal-closure.json historical_fingerprints_post_closure + non_activation + report §31-33",
+    "20_custody_manifest": "this artifact"
+  },
+  "execution_budget_actual": {"reconciliations": 1, "merge_invocations": 1, "push_ci": 1, "promotions": 1, "supersession_ops": 1, "closure_records": 1, "tracked_edits": 0, "commits": 0, "pytest": 0, "diagnostics": 0, "dep_installs": 0, "corrections": 0, "reruns": 0, "workflow_changes": 0, "timeout_changes": 0, "amendments": 0, "rebases": 0, "reverts": 0, "branch_deletions": 0, "membership_evolution": 0, "policy_evolution": 0, "migration_changes": 0},
+  "key_identities": {"merged_main": "73aac41d5933d8cec96979aba284a55be461d6f1", "merged_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "merge_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"], "mmci_run": 47487901112, "pr224": "MERGED", "pr220": "CLOSED not-merged", "closure_utc": "2026-12-05T07:25:10Z"}
+}

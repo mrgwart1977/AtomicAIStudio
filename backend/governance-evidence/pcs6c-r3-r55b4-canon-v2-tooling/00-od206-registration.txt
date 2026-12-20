@@ -1,0 +1,14 @@
+OD206 REGISTRATION (exactly once; OD201–OD205 binding, OD206 supplements)
+Authorized successor: PCS-6C-R3-R55B4 — canonical v2 semantic correction,
+final custody reconciliation, controlled official tooling admission.
+Newly authorized activity classes executed: (1) bounded canonical v2
+measurement (2 sealed interpreter invocations consumed: draft + final),
+(2) official tooling integrity verification (artifact already present),
+(3) attestation verification via existing gh.exe, (4) version-pinned
+non-admin installation to D:\AtomicAIStudio-Tools\age\v1.4.0\,
+(5) two exact installed-tool version invocations.
+NOT authorized / NOT performed: archive creation, encryption, destination
+writes, backup transfer, private-identity generation/access, repository
+publication, R55C–R58, governed behavioral execution (zero), additional
+verifier installation, agent key generation. Baseline 5,285 unchanged.
+PCS-6 BLOCKED. REHP-4 NOT AUTHORIZED.

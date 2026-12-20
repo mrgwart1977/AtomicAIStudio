@@ -1,0 +1,19 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "disposition": "PROSPECTIVELY ELIGIBLE for progression under explicit owner authority DEC-REHP2-P-R6-OD96 \u2014 conditioned on OD96 executable qualification success; does not retroactively cure OD94 publication noncompliance",
+ "finding": "F-2-205",
+ "kind": "provider-reuse/v1",
+ "occurrence": {
+  "attempt": 1,
+  "event": "pull_request",
+  "head": "ccac2f23",
+  "merge": "d9af2da64c9fe5102273e47e62e1033218287d9b",
+  "parents": [
+   "1e300e38",
+   "ccac2f23"
+  ],
+  "run": 49070977239,
+  "tree": "22bcab7f"
+ },
+ "qualification": "all 7 contexts success; complete dep enforcement; D4; packaging comparison; 5128/10/0 both legs; digests exact; ci-accept/v2 PASS"
+}

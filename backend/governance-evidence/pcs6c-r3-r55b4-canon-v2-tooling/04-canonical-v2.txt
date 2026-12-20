@@ -1,0 +1,73 @@
+STAGE C/D — CANONICAL V2 (OD206 §33–50)
+
+=== V1 PRESERVATION ===
+custody_canon_v1.py sha256 c56974229d41b93af2ba627014a46a190104d5
+736a3a5de2a121f78002f08b59, 4,838B; sealed .py.txt copy in R55B3
+package; result sha b320c537…; two OD205 invocations consumed,
+v1 not modified or reexecuted.
+
+=== V2 SOURCE + SEAL ===
+Admitted (final) source custody_canon_v2.py: sha256
+7a127ba53ee5f8286cf428910f7311bed45e97eaac6bb5fabe2f718b96f32ef6,
+11,298B; interpreter python 3.12.16 (D:\pcs6-verify\runtime\
+python312\python.exe); args: [output-name]; cwd .od206-work;
+input ROOT frozen; deterministic (sorted traversal, sort_keys,
+no subprocess/network/private-identity/destination writes).
+v1->v2 diff (bounded correction only): (a) TXTREC grammar now
+`^hex \s+ \*?path` accepting the actual 3-field `hash  path  size`
+grammar — v1's implicit sha256sum assumption broke 1,202 real
+records in run-1 review; (b) content-aware classification: .txt
+with JSON payload -> JSON semantics; JSON-looking-malformed ->
+BLOCKED (explicit), no silent text fallback; (c) schema-defined
+entry detection: entry dicts (digest+descriptor keys), filename-
+keyed artifact maps, path-keyed digest maps are records;
+(d) explicit PROV_KEYS/PROV_NAME provenance set instead of
+key-name ban; (e) pseudo-lines = separate counter; (f) reference
+resolution chain manifest-dir -> corpus -> backend -> repo-root
+splitting external vs missing; (g) unclassified-hex bucket must
+be zero or every residue is enumerated.
+Draft (superseded) source e79e2e35964b3927917ed7d10dba0db24a21c9b
+39c6731ace459c75f86988f08, 11,006B — invocation 1 result
+preserved (canon-v2-draft-run1.json); its review surfaced the
+record-grammar defect -> corrected before the second invocation.
+
+=== INVOCATION RECORDS (budget: exactly 2, both consumed) ===
+1) draft e79e2e35, args [canon-v2-run1.json], exit 0; result
+   records 1,774@r55b2 — semantically defective (grammar), kept
+   as consumed-invocation evidence.
+2) final 7a127ba5, args [canon-v2-run2.json], exit 0; result
+   sha256 d272d5c1aada9285517c6a309d0764b0da4b3811686e735365833
+   ec2a0905549; ~4 min; no subprocess; one output file.
+
+=== CANONICAL V2 RESULTS (records per boundary) ===
+r54 2,946 / r55 2,948 / r55a 2,951 / r55b 2,957 / r55b1 2,964 /
+r55b2 2,971 / r55b3 2,978.
+through-r55b2 counters: files 3,700 / bytes 2,000,712,742 /
+manifests 258 (191 json + 62 txt + 6 json-in-txt - 1 blocked) /
+records 2,971 / file_refs 2,973 / provenance 14 / pseudo 5 /
+external 189 / missing 23 / unclassified 0 / unsupported 1 /
+unmanifested 757 / unique_contents 2,984 / arch 137 objs /
+unique>1MB 136 / git 3,563 / entry_count_mismatch 0.
+
+=== REPRODUCIBILITY — DISCLOSED LIMITATION ===
+The two admitted invocations ran DIFFERENT sealed sources (draft
+vs final): an identical-build reproducibility pair for the final
+source does NOT exist within the two-invocation budget.
+Mitigating evidence: (a) method determinism by construction
+(sorted iteration, sort_keys, no ambient inputs); (b) v1 proved
+the identical-hash property for the same method; (c) the final
+measurement is independently cross-checked: exact per-class
+decomposition (03-attribution) reproduces every record with zero
+residual, entry_count declarations match 100%, unclassified=0.
+PROPOSAL: accept v2 as current canonical authority subject to ONE
+additional authorized identical-input invocation next stage to
+close the determinism-pair criterion — OWNER DECISION REQUIRED.
+
+=== CANONICAL V1 DEFECT DISPOSITION ===
+Registered semantic defect (extension-only classification +
+json_obj key-presence counting + META key-name ban masking real
+entries): disposition CLOSED-RECONCILED-PROSPECTIVE — v2 corrects
+all three; v1 preserved immutable; NOT a retrospective repair of
+historical parser provenance (i7 OPEN). Disclosed v2 gaps: 2
+digest-less placeholder dicts excluded without a dedicated
+bucket; 5 package-root-relative refs over-flagged missing.

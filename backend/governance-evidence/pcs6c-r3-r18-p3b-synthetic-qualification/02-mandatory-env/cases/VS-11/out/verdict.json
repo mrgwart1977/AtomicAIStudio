@@ -1,0 +1,58 @@
+{
+ "verdict": "REFUSED-CONTAINMENT",
+ "detail": "job assignment failed \u2014 process not resumed",
+ "events": [
+  {
+   "t": 0.0,
+   "t_abs": 1797459889.828642,
+   "kind": "init",
+   "case": "VS-11",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797459889.8301132,
+   "kind": "runtime-verified",
+   "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+   "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+   "version": "3.12.16"
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797459889.8376758,
+   "kind": "inventory-pre",
+   "n": 12,
+   "missing": 0
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797459889.8386905,
+   "kind": "observer-native-ready",
+   "mechanism": "ReadDirectoryChangesW-sync"
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797459889.8386905,
+   "kind": "observe-start",
+   "min_seconds": 1.5
+  },
+  {
+   "t": 1.5,
+   "t_abs": 1797459891.3304944,
+   "kind": "observe-complete",
+   "elapsed": 1.5
+  },
+  {
+   "t": 1.5,
+   "t_abs": 1797459891.3364806,
+   "kind": "launched-suspended",
+   "pid": 27824
+  },
+  {
+   "t": 1.5,
+   "t_abs": 1797459891.3364806,
+   "kind": "assign-fail",
+   "injected": true
+  }
+ ]
+}

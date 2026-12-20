@@ -1,0 +1,7 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "entry_count": 50,
+ "kind": "receipt/v1",
+ "manifest_sha256": "a7e121071cb33c723f75d62c7b5694d30450a9fa1c09fe609640c69ba867a351",
+ "seal": "2026-12-13T06:50:00Z"
+}

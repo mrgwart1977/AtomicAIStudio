@@ -1,0 +1,57 @@
+{
+  "artifact": "rehp1b-amended-spec-execution",
+  "schema": "rehps0-d13-15-16-20/v1",
+  "created_utc_observed": "2026-12-05T15:04:00Z",
+  "deliverables": [13, 15, 16, 20],
+  "ECG_R1_atomic_budget_reservation": {
+    "algorithm": ["1 validate authorization spec (ecg_spec)", "2 acquire bounded cross-process authorization lock (named lock file under evidence root; same-filesystem O_EXCL create + bounded wait + stale-detection)", "3 revalidate namespace + authorization identity inside lock", "4 inspect committed reservations for authorization_id", "5 refuse on exhausted or uncertain budget", "6 publish unique create-only reservation record (publication.py non-replacing)", "7 verify reservation publication (re-read + digest)", "8 release lock", "9 launch authorized child"],
+    "assessments": {
+      "two_requests_budget_one": "lock serializes; second sees committed reservation -> REFUSE BUDGET_EXHAUSTED; unique IDs alone would race — lock is required",
+      "threads_and_processes": "lock is cross-process (file-based O_EXCL), thread-safe within process",
+      "duplicate_exec_id": "reservation path contains exec_id -> publication_conflict -> refuse",
+      "lock_contention_timeout": "bounded lock wait -> LOCK_TIMEOUT refusal, no deadlock",
+      "interrupted_reservation": "lock released by holder-death detection (stale lock detection bounded); committed reservation record is the durable signal — absent reservation = uncertain, not free",
+      "publication_conflict": "conflict -> REFUSE, lock released, no launch",
+      "stale_uncertain_records": "unreadable/uncertain prior records -> refuse (fail-closed); NEVER auto-refund",
+      "recovery_after_interruption": "explicit owner recovery authorization required; no automatic retry"
+    },
+    "no_auto_refund": true
+  },
+  "ECG_R3_indeterminate_execution_recovery": {
+    "state_transitions": {
+      "interrupt_before_reservation": "no record -> known non-execution (may re-request under budget)",
+      "during_reservation": "partial -> reservation existence uncertain -> treat as UNCERTAIN (inspect committed records; refuse auto-retry)",
+      "after_reservation_before_launch": "reservation without launch/terminal record -> INDETERMINATE",
+      "during_child_creation": "launch result unrecorded -> INDETERMINATE (check process existence best-effort)",
+      "during_execution": "running, no terminal -> INDETERMINATE",
+      "after_exit_before_terminal_publication": "exit occurred, custody incomplete -> INDETERMINATE",
+      "during_output_custody": "partial output -> INDETERMINATE output custody",
+      "during_terminal_publication": "publication outcome uncertain -> publication INDETERMINATE"
+    },
+    "rules": "missing terminal record does NOT establish execution never occurred; reservation-without-terminal does NOT authorize automatic retry; known-non-execution vs uncertain-execution distinguished; recovery requires explicit owner authorization naming the recovery scope",
+    "no_auto_refund_no_auto_retry": true
+  },
+  "ECG_R4_process_management": {
+    "supported_os": "Windows-first (win32); POSIX best-effort where APIs overlap",
+    "child_model": "direct subprocess.Popen argv (shell=False per ECG-R8)",
+    "timeout": "monotonic deadline; on expiry -> terminate sequence",
+    "cancellation": "explicit cancel -> same escalation",
+    "escalation": "terminate() -> bounded wait -> kill() on non-exit",
+    "bounded_wait": "post-terminate wait bounded (declared seconds); reaping confirmed",
+    "descendants": "Windows Job Object containment ASSESSED as preferred approach; if deferred, supported boundary = direct child only + descendant-uncertainty flagged ORPHAN_RISK",
+    "inherited_handles": "stdout/stderr pipes held by descendants keep writer alive — bounded read with timeout; lingering-handle retention classified, not deadlocked",
+    "cleanup_uncertainty": "uncertain cleanup recorded, never claimed confirmed",
+    "no_universal_tree_claim": true
+  },
+  "ECG_R8_executable_integrity": {
+    "resolution": "absolute executable path required; resolution checked against spec",
+    "interpreter": "interpreter association declared (e.g. python -> script arg binding)",
+    "path_handling": "PATH searched only if spec permits; resolved path recorded",
+    "shell_prohibition": "shell=False; no shell strings; argv arrays only",
+    "cwd_validation": "cwd must equal spec cwd",
+    "env_overrides": "only declared env_scope permitted",
+    "identity_observation": "resolved executable path + size/digest observation point recorded",
+    "toctou": "observation-point verification only — NO continuous executable custody claimed; re-resolution at launch, residual TOCTOU window declared",
+    "source_identity_uncertainty": "unresolvable executable -> refuse"
+  }
+}

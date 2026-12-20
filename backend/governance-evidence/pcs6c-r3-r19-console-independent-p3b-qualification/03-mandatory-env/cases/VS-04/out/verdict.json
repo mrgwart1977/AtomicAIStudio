@@ -1,0 +1,15 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-rename-old",
+ "diffs": [
+  "d:\\pcs6-verify\\run\\p3b2\\mandatory-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+ ],
+ "term_latency_s": 0.0,
+ "first_violation": {
+  "vkind": "rename-old",
+  "path": "d:\\pcs6-verify\\run\\p3b2\\mandatory-env\\cases\\vs-04\\fixtures\\fixture-02.txt",
+  "t": 1.827999999979511,
+  "t_abs": 1797464676.3138273
+ },
+ "events_count": 18
+}

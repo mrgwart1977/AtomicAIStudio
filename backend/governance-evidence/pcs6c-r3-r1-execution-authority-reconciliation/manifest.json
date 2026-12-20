@@ -1,0 +1,53 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6c-r3-r1-execution-authority-reconciliation",
+  "authorization": "DEC-PCS6CR3R1-OD140",
+  "sealed_utc": "2026-12-15T13:35:00Z",
+  "entries": [
+    {
+      "path": "00-authority-and-chronology.json",
+      "size": 2641,
+      "sha256": "99e841f22e3c4389b17b690f03c1b2907951b2c664c2174d87dad7c4db1358ea"
+    },
+    {
+      "path": "01-od139-literal-authority.json",
+      "size": 1179,
+      "sha256": "4a2c6c064aca1adcacc99d1014ddb407cd8abbeea95cc7baf3761f3cb45601ae"
+    },
+    {
+      "path": "02-execution-accounting.json",
+      "size": 2126,
+      "sha256": "6fe88760dad993b92ffd1936ad45755f54a1fcf283e236e7db1a932e17cd1f85"
+    },
+    {
+      "path": "03-stop-and-freeze-assessment.json",
+      "size": 1388,
+      "sha256": "1015fb0e8133d0973c94132d5e711a24a4fa0714638cfd112f215685317e8fe2"
+    },
+    {
+      "path": "04-static-candidate-assessment.json",
+      "size": 1876,
+      "sha256": "0d7e51ee8caa7f2f282354f7ae1405cf342e95e1fd3c0e17edd5058c4643f020"
+    },
+    {
+      "path": "05-evidence-eligibility.json",
+      "size": 1347,
+      "sha256": "de47abf3afaeda6ba0487355787db89509f0e9434031b7ec5d1be6c61b9cd3ec"
+    },
+    {
+      "path": "06-successor-plan.json",
+      "size": 1591,
+      "sha256": "6abd41d3059b263660f162d89624ca186bc60ea0ff5b8169da4c72cca3a63648"
+    },
+    {
+      "path": "07-gate-ledger.json",
+      "size": 3562,
+      "sha256": "673d97f4bba3ba1fcae6b63efe7d6f3acd0355eb9c9e23af3254d252ac08dbc8"
+    },
+    {
+      "path": "08-findings-and-holds.json",
+      "size": 1510,
+      "sha256": "27e7bb2b6e474b7d9c0c23a865ff34a1e836947772561c3f58c9e333416644a1"
+    }
+  ]
+}

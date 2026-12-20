@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-a-pcs3b",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T03:21:18Z",
+ "root": "backend/governance-evidence/rehp1civ-a-pcs3b",
+ "entries": [
+  {
+   "path": "accept-result.json",
+   "sha256": "26abaf22b938db454545ccbcdc4c3b6b418f15a36cf12814df8ce0fb3fdeabc1",
+   "bytes": 876
+  },
+  {
+   "path": "classify-result.json",
+   "sha256": "3a5cc7b42b91f5277cd87685b47ca925a20ec31dc82ffccb539696dca0acc45a",
+   "bytes": 302
+  },
+  {
+   "path": "pcs3b-record.json",
+   "sha256": "f711725573404d5845e14c29dff6f25bd0a3901f45ef44717d9d4a55f13b8cd6",
+   "bytes": 9230
+  }
+ ],
+ "entry_count": 3
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "pcs6cr3r2-plan/v1",
+  "sealed_pre_edit_utc": "2026-12-15T14:05:00Z",
+  "boundary": {
+    "files": [
+      ".github/workflows/ci.yml",
+      "scripts/ci/test_ci_governance.py"
+    ],
+    "workflow_scope": "existing smoke diagnostics block + upload step only",
+    "test_scope": "TestSmokeDiagnostics additions S01-S15"
+  },
+  "worktree": "AtomicAIStudio-r3r2",
+  "branch": "fix/pcs6-smoke-diagnostic-fidelity-r2",
+  "base": "859e505264145cd441d85e7ba56a6776aced813c",
+  "corrections": {
+    "U1": "byte-bounded Write-SanitizedTail: last <=cap BYTES via seek (UTF8-safe post-redact byte trim), per-file caps err=4MiB out=4MiB, record<=1MiB (serialized check + overflow trim), total-dir check <=10MiB -> diagOk=false on overflow, unexpected-file whitelist rejection",
+    "U2": "Apply-SmokeRedact applied to ALL uploaded surfaces: err/out tails (byte-level), exception_message, response_excerpt, serialized diag JSON; raw logs NEVER written to upload dir; sanitization failure -> '<sanitization-failed>' only",
+    "U4": "exception_message_truncated + exception_message_original_chars fields recorded at every exception capture",
+    "missing_file": "if-no-files-found: warn -> error"
+  },
+  "runtime": {
+    "powershell": "5.1 local only — pwsh-7 ABSENT: U3 remains explicit provider-qualification obligation; PS5.1 results never claimed as pwsh qualification",
+    "python": [
+      "3.14.7 venv",
+      "3.12.16 uv"
+    ],
+    "fixture_compiler": "system csc.exe 4.0.30319 (OS-bundled, not a download)"
+  },
+  "regression_inventory": {
+    "preserve": "T01-T30 (24 methods, 17 behavioral)",
+    "add": "S01-S15 mapped to ~10 new behavioral + ~5 static methods"
+  },
+  "expected_counts": {
+    "behavioral_executions_per_suite_run": 27,
+    "two_suites_nested": 54,
+    "dev_executions_planned": 12,
+    "total_planned": 66,
+    "ceiling": 80,
+    "dev_ceiling": 20,
+    "mandatory_ceiling": 60
+  },
+  "budget_reservation": {
+    "dev": 20,
+    "mandatory": 60,
+    "total": 80,
+    "reservation_rule": "reserve full expected nested count before each invocation; unknown count = no invocation"
+  },
+  "stop_latch": [
+    "mandatory verification failure -> immediate stop, no rerun",
+    "development corrections only pre-seal within dev budget",
+    "no postfreeze edits"
+  ],
+  "source_seal": "V5: complete tracked diff digest + test-source hash sealed before V6/V7; no edits after",
+  "time_estimate": "2 suite runs ~11min + dev ~4min + verification ~1h ceiling 3h"
+}

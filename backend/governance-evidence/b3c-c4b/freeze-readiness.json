@@ -1,0 +1,23 @@
+{
+  "artifact": "u5d0b-b3c-c4b-freeze-readiness",
+  "e1": {
+    "id": "c4b-e1-001",
+    "result": "87/87 passed, 30.59s, exit 0",
+    "console": "b3c-c4b/e1-console.txt",
+    "correction_cycle": false,
+    "e2": false
+  },
+  "boundary": [
+    "governance/protected_manifest.json",
+    "governance/evidence_schema.py",
+    "tests/test_governance_verifier.py"
+  ],
+  "policy_preserved": "blob e1ca49d4, wt 2dc8520892f2ec51fcc7ce7babf4c4bf919abb1399098a6bf52021a12925fd24, digest d3b7d962 unchanged",
+  "membership": "2190 = 1997 + 193; digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "new_nodes": [
+    "tests/test_governance_verifier.py::test_gq1_qualification_membership_admission",
+    "tests/test_governance_verifier.py::test_gq2_qualification_negative_enforcement"
+  ],
+  "qual_sources": "byte-identical to accepted main (0-line diff)",
+  "status": "READY TO FREEZE"
+}

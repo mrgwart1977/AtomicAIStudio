@@ -1,0 +1,60 @@
+R54 IMPLEMENTED OWNER DECISIONS (OD199 / DEC-PCS6CR3R54)
+Authority basis: repo 21c84a6c/fd4280cb/PR#253/49464062375-1 (tracked);
+this working clone at b6c84b28 — ALL governance-evidence untracked;
+baseline 5285 preserved. Zero governed executions consumed.
+
+=== D1 IMPLEMENTED ===
+F-2-836 -> CLOSED-RECONCILED (conditional authority exercised).
+Closure matrix: OQ-01 actual FAIL (winerror 6 FALSE_NEGATIVE via
+os.kill(pid,0) console-group event-dispatch semantics — measures
+signal delivery, not process survival); F-2-823 structural defect =
+mechanism; F-2-836 = captured false-negative instance. Correction:
+owned_alive(sp) — retained-handle GetProcessId + zero-timeout
+WaitForSingleObject (r33/r2 lineage -> r3r5 -> r6). Behavioral
+basis: 4 successful production-path occurrences (R41, R42 slice,
+R51, R52 VS-12 PASS incl. fresh R52 regression). Historical OQ-01
+verdict is UNRECOVERABLE-BY-CONSTRUCTION (the child's instantaneous
+state cannot be re-adjudicated) — preserved FAIL permanently.
+Limitation preserved: false-negative risk class eliminated for
+owned-handle observations; unrelated-process semantics unchanged.
+
+=== D2 IMPLEMENTED (8 individual dispositions) ===
+F-2-825 CLOSED-QUALIFIED — single-observation classification; r2
+  correction (O3/O5 bracketing + transition semantics); behavioral
+  basis: every corrected-mechanism VS-12/VS-18 occurrence.
+F-2-826 CLOSED-QUALIFIED — signaled+exit259 mis-map; r2 correction
+  (signaled establishes termination; 259 = actual exit code);
+  exit-code semantics exercised in qualified paths.
+F-2-827 CLOSED-QUALIFIED — IDENTITY_MISMATCH unimplemented; r2
+  correction (retained handle + GetProcessId corroboration);
+  exercised R52 VS-12.
+F-2-828 CLOSED-QUALIFIED — non-durable evidence writes; r2
+  correction (exclusive create + fsync + size bound + schema/
+  source/occurrence binding); exercised every persisted record.
+F-2-829 CLOSED-QUALIFIED — no create-only final record; r2
+  correction; final records persisted R41/R42/R51/R52.
+F-2-830 CLOSED-QUALIFIED — evidence-failure propagation additive-
+  only; r2 pre-cleanup leg + r3 final-record leg (F-2-832);
+  success-path exercised. LIMITATION: write-FAILURE fault path
+  statically verified only (fault injection prohibited).
+F-2-831 CLOSED-QUALIFIED — wait-result not folded; r3 correction
+  (cleanup_accepted folds terminate_ok + WFSO OBJECT_0 + pid_match);
+  exercised. LIMITATION: wait-failure fault path static-only.
+F-2-832 CLOSED-QUALIFIED — final-write propagation defect; r3
+  correction (structured outcome; diagnostic_ok folds publication;
+  check() post-publication); exercised. LIMITATION: same.
+
+=== D5 IMPLEMENTED ===
+r6 CANDIDATE DISPOSITION: IMMUTABLE QUALIFICATION-EVIDENCE RETENTION.
+r6 (.od189-prep/harness2_owned_observation_r6.py, be144644, 48061B)
+is PCS-6C-R3 qualification infrastructure — no production or
+maintained-tooling destination exists (verified: no maintained
+governed tool still carries the defective mechanisms; the corrected
+contracts live in the qualified staged artifacts). Substantive
+production integration: NOT APPLICABLE WITH AUTHORITY.
+Cumulative qualified delta (predecessor->r6): owned-process
+observation (retained-handle, PID corroboration, endpoint-sampled
+survival), native wait-result signedness, valid-zero/missing-value
+latency, same-snapshot verdict+diffs projection, primary-vkind
+event cardinality (sole r5->r6 delta :668-670). Do not reduce the
+qualified candidate to the last incremental correction.

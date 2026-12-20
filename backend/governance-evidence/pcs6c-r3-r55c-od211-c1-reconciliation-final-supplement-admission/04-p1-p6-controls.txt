@@ -1,0 +1,50 @@
+=== P1–P6 BINDING PROTECTION CONTROLS (§39-§46) ===
+
+Effective upon OD211-C1 registration. Exact definitions:
+
+P1 SEALED-PACKAGE EXCLUSION + PROTECTED-ROOT REGISTRY.
+  Protected roots (writes forbidden except via separately
+  admitted execution authority):
+    - every sealed package dir under backend\governance-
+      evidence\ that has a manifest (create-only sealed set)
+    - D:\AtomicAIStudio\EvidenceArchive\ and all generations
+    - E:\AtomicAIStudio\EvidenceBackup\ and all generations
+    - frozen inventories, canonical sources, installed
+      tooling dirs (D:\AtomicAIStudio-Tools\), ci-artifacts-*,
+      docs\*-evidence, original harness/probe dirs.
+  No generic edit/write may target a protected root. Admitted
+  write namespace = the single current successor package dir
+  declared in that stage's registration, plus .od210-work.
+
+P2 PATH ADMISSION (pre-write): resolve destination → verify
+  admitted parent + containment → reparse/alias check →
+  assert NOT inside any protected root → assert op ∈
+  admitted class. Filesystem-level resolution (realpath),
+  not string-prefix only.
+
+P3 CREATE-ONLY EVIDENCE: new evidence only in the admitted
+  successor namespace; no modification of sealed predecessor
+  packages; no overwrite of sealed members; no uncontrolled
+  output paths; scratch workspaces explicitly bounded
+  (.od210-work).
+
+P4 INCIDENT CONTAINMENT: unexpected write into a protected
+  root → IMMEDIATE stop-and-return. No auto delete/overwrite/
+  rename/cleanup of the unexpected file. Preserve safe
+  metadata; obtain explicit recovery authority. Owned-staging
+  cleanup remains limited to its exact admitted scope.
+
+P5 EXACT ACCOUNTING: every actual unauthorized op recorded
+  in the permanent occurrence ledger; authorized/prohibited/
+  failed/suppressed/recovery classes reported separately;
+  size/duration never excuses recording.
+
+P6 POST-INCIDENT RECONCILIATION: establish affected
+  authority, manifest integrity, physical population,
+  preservation consequences, actual outcome classification —
+  smallest necessary verification scope; no auto replay/
+  retry.
+
+C1–C5 (owner-ops admission) preserved — P1–P6 supplement
+(agent-side discipline), do not replace. No behavioral
+qualification run claimed — these are procedural controls.

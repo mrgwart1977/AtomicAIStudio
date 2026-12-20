@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-a-r4-merge-auth",
+ "schema": "rehp1civ-a-r4-merge/v1",
+ "created_utc_observed": "2026-12-08T14:35:00Z",
+ "dec": "DEC-REHP-R4-02",
+ "strategy": "merge-commit only, exact-head guarded",
+ "head_guard": "a4c639370cb65a96dd1726ab97fe90494b44422f",
+ "base_verified_immediately_before": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+ "forbidden": [
+  "squash",
+  "rebase",
+  "force-push",
+  "amendment",
+  "admin-bypass",
+  "auto-merge",
+  "merge-queue"
+ ],
+ "operations": 1
+}

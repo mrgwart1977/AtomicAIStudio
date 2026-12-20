@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1bh3-ii-0-outer-receipt",
+ "schema": "rehp1bh3ii0-receipt/v1",
+ "created_utc_observed": "2026-12-07T07:36:00Z",
+ "manifest_sha256": "a7193bc209db5e3c813186a4fcec5fbabed7c0623fab19b79bb3fdbe2fa79064",
+ "manifest_bytes": 2549,
+ "artifact_count": 11,
+ "result": "Gate0 PASS + Gate0A + Stage A A1-A36 complete + 20 invariants supported + 25 proposed negative scenarios + Alternative C recommended per DEC-675 + implementation boundary proposed (N=18-24 provisional) + A36 CONDITIONALLY READY pending owner decisions; ZERO source/test/doc mutations, ZERO executions, ZERO pushes/PRs/CI; read-only honored"
+}

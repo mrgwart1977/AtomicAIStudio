@@ -1,0 +1,70 @@
+R55B GATE LEDGER (mechanically generated classifications; one per
+gate). Classification key: SAT/ODR/PO/BLK/NA.
+=== AUTHORITY & CUSTODY (Stage A/B) ===
+G-A01 remote-main 21c84a6c ls-remote, no drift ......... SAT
+G-A02 substantive authority 7eeaff37/5285/394/2190+12 . SAT
+G-A03 candidate r6 be144644 48061B identity ............. SAT
+G-A04 drivers bc670141/cdbc6b2d/3e0c95dc/7ead2ee2 ..... SAT
+G-A05 protected workspace b6c84b28 + ECG untouched ..... SAT
+G-A06 R55A package manifest verified 3/3 ............... SAT
+G-A07 R52 acceptance preserved (37/37, 1800.0s) ........ SAT
+G-A08 R54/R55 dispositions preserved ................... SAT
+G-A09 OD201 verified; OD202 registered once ............ SAT
+G-B01 2,922 boundary = through-R55 inclusive ........... SAT
+G-B02 R54=2,920 / R55=2,922 / R55A=2,925 resolved ...... SAT
+G-B03 2,925-vs-2,927 resolved to 2,925 ................. SAT
+G-B04 +43 recount adjustment attributed (parser) ....... SAT
+G-B05 202-variance package-level attribution ........... SAT
+G-B06 schema registry: 74 ids / ~8 structural families . SAT
+G-B07 permanent accounting counters defined ............ SAT
+G-B08 F-2-849 i5 CLOSED-RECONCILED supported ........... SAT
+=== INVENTORY (Stage C) ===
+G-C01 source corpus frozen through-R55A ................ SAT
+G-C02 physical-file inventory 3,677 files .............. SAT
+G-C03 logical-path inventory sealed .................... SAT
+G-C04 unique-object inventory: 136 / 1,941,751,409 B ... SAT
+G-C05 reconstruction mapping produced .................. SAT
+G-C06 dedup contract SHA-256-exact (1 dup pair) ........ SAT
+G-C07 39 unmanifested dirs dispositioned ............... SAT
+G-C08 secrets: 0 real matches (scan + spot-static) ..... SAT
+G-C09 redistribution matrix: wheels/installers flagged . SAT
+G-C10 prospective repo allowlist = git_tier 3,540 ...... PO (content
+    review at publication stage; per-file clearance pending)
+G-C11 excluded/deferred inventory defined .............. SAT
+=== ENCRYPTION & KEYS (Stage D) ===
+G-D01 age architecture amendment (AM1) ................. SAT
+G-D02 age tooling provenance ........................... ODR
+G-D03 owner key-management procedure ................... SAT (prepared)
+G-D04 public recipient admission requirements .......... SAT (defined)
+G-D05 approved public recipient ........................ ODR
+G-D06 private-identity custody + recovery .............. ODR
+G-D07 recipient/ciphertext identity model .............. SAT
+G-D08 internal vs publication-safe index split ......... SAT
+=== DESTINATION (Stage E) ===
+G-E01 primary destination + device identity ............ ODR
+G-E02 backup destination + independent device .......... ODR
+G-E03 capacity plan (>=2.5GB incl overhead; 100GB rec) . SAT (planned)
+G-E04 filesystem/safety admission checks ............... SAT (defined)
+G-E05 retention/immutability policy .................... SAT (defined)
+=== EXECUTION & ACCEPTANCE (Stage F) ===
+G-F01 prospective execution envelope derived ........... PO (await owner
+    approval of sealed values)
+G-F02 source-admission integrity procedure ............. SAT
+G-F03 failure/partial-output handling .................. SAT
+G-F04 index publication controls ....................... SAT
+G-F05 backup = ciphertext byte-copy procedure .......... SAT
+G-F06 R55C complete-verification requirements .......... SAT (defined)
+G-F07 restoration safety procedure ..................... SAT (defined)
+=== ACCOUNTING (all zero) ===
+G-Z01 governed behavioral executions 0 ................. SAT
+G-Z02 archive objects created 0 ........................ SAT
+G-Z03 encryption invocations 0 .......................... SAT
+G-Z04 key generations / private-identity accesses 0 ..... SAT
+G-Z05 destination writes 0 ............................. SAT
+G-Z06 archive transfers 0 .............................. SAT
+G-Z07 repository mutations 0 ........................... SAT
+G-Z08 evidence modified/deleted 0 ...................... SAT
+=== TOTALS: 52 gates — SAT 46 / ODR 7 / PO 2 / BLK 0 ===
+Outcome-A eligibility: all 7 ODR are expected owner inputs
+(destinations, recipient, tooling, custody confirmations); no
+mandatory stop triggered.

@@ -1,0 +1,55 @@
+{
+  "record": "od67-recovery-alternatives-and-readiness",
+  "alternatives": {
+    "A_full_rerun": {
+      "command_shape": "gh run rerun 48788096420 --repo mrgwart1977/AtomicAIStudio (PROPOSED ONLY - not executed)",
+      "semantics": "same run_id 48788096420; NEW run_attempt 2; event 'push' preserved; head e4dc7d6b + tree 4603a9ba unchanged; all seven jobs re-execute; new check suite; artifacts suffixed -2; evidence asserts ci_attempt '2' bound to same run id",
+      "coherence": "COHERENT - single supplementary attempt where ALL seven contexts execute under one attempt identity; no cross-attempt substitution",
+      "risk": "a fresh slow runner could repeat cancellation - GR-193 bounded recovery; recurrence => stop, escalate for separately bounded timeout-correction authority",
+      "assessment": "PREFERRED - minimum recovery preserving exact repository identity with coherent complete verification"
+    },
+    "B_failed_job_only": {
+      "command_shape": "gh run rerun 48788096420 --failed --repo mrgwart1977/AtomicAIStudio",
+      "semantics": "only cancelled/failed jobs + dependents re-execute (backend-312, governance-accept); other five keep attempt-1 conclusions under attempt 2",
+      "coherence": "WEAKER - mixed-attempt artifact set; 'all seven contexts actually execute' under the supplementary attempt is NOT satisfied; aggregate re-evaluation possible but evidence spans two attempt bindings",
+      "assessment": "not preferred given prospective requirement of uniform execution"
+    },
+    "C_fresh_push": {
+      "semantics": "requires a new repository mutation (artificial commit or new merge)",
+      "assessment": "NOT AUTHORIZED - no artificial commit solely to trigger CI (GR-188); also changes main/tree identity, violating exact-binding requirement"
+    },
+    "D_timeout_modification": {
+      "semantics": "governance-sensitive workflow change (timeout-minutes) requires separate bounded implementation authority + own verification",
+      "assessment": "not required for initial recovery; reserve for recurrence or if rerun unavailability is found"
+    },
+    "E_other": "none superior identified"
+  },
+  "prospective_supplementary_eligibility": {
+    "required_for_a_later_pass": [
+      "original attempt 1 remains permanently cancelled/unsuccessful (never reclassified)",
+      "supplementary attempt on EXACT same commit e4dc7d6b + tree 4603a9ba (no new merge/commit)",
+      "all seven contexts actually execute and succeed within the supplementary attempt",
+      "both backend legs: 4968 collected / 4958 passed / 10 frozen skips / 0 failed / 0 errors / exit 0",
+      "exact canonical collection-set digest f6b72fad on both legs; 32/32 mandatory + 45/45 IV",
+      "ci-accept/v2 disposition PASS with empty failures bound to the supplementary run/attempt",
+      "complete new applicable artifact custody (classification, both backend evidences, govaccept, installer)",
+      "no cross-attempt substitution of results",
+      "no substantive checkpoint or baseline promotion from doc verification",
+      "no formal IV-D closure (separate authority)"
+    ],
+    "attempt1_only_requirement": "original OD61-style 'fresh occurrence' semantics are prospectively defined by the supplementary authorization itself; attempt-2 supplementary is a distinct mechanism from the original attempt-1 requirement - not a retrospective waiver"
+  },
+  "timeout_policy_assessment": {
+    "current": "timeout-minutes: 75 (both backend jobs)",
+    "observed_need": "~98-103 min job time at the degraded 1.0 pct/min rate; ~52-60 min at normal rate",
+    "options": {
+      "retain_75": "viable if supplementary rerun lands on a normally performing runner (probable: 3.14 + OD61 both normal); retains fast-failure semantics",
+      "90": "insufficient for this occurrence (~103 min needed) - rejected as policy",
+      "105": "marginal for this occurrence - insufficient evidence to select",
+      "120": "covers the observed occurrence; only listed option with demonstrated headroom",
+      "further_investigation": "RECOMMENDED for policy: one cancelled sample + variance inference is thin for a governance-sensitive change; retain 75, attempt supplementary rerun, escalate to bounded timeout authority ONLY on recurrence"
+    },
+    "decision": "RECOMMEND retaining 75 pending supplementary outcome; recurrence => separately bounded DEC for timeout correction (120m evidence-supported)"
+  },
+  "readiness_disposition": "Outcome A supported: bounded supplementary verification is achievable WITHOUT technical modification via one separately authorized full rerun; unresolved causation explicitly disclosed"
+}

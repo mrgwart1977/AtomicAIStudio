@@ -1,0 +1,8 @@
+{"t": 0.0, "t_abs": 1797458063.513878, "kind": "init", "case": "VS-11", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.0, "t_abs": 1797458063.513878, "kind": "runtime-verified", "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe", "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90", "version": "3.12.16"}
+{"t": 0.0, "t_abs": 1797458063.5153801, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.0, "t_abs": 1797458063.522693, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.0, "t_abs": 1797458063.522693, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.5, "t_abs": 1797458065.0152507, "kind": "observe-complete", "elapsed": 1.5}
+{"t": 1.5, "t_abs": 1797458065.0209343, "kind": "launched-suspended", "pid": 27756}
+{"t": 1.5, "t_abs": 1797458065.0219688, "kind": "assign-fail", "injected": true}

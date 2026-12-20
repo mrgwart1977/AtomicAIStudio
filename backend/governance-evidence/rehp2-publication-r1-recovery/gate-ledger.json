@@ -1,0 +1,156 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "dispositions": [
+  {
+   "basis": "complete 24-section authority + END marker received verbatim",
+   "gate": "RC-P-01",
+   "verdict": "pass"
+  },
+  {
+   "basis": "fresh namespace rehp2-publication-r1-recovery, create-only",
+   "gate": "RC-P-02",
+   "verdict": "pass"
+  },
+  {
+   "basis": "91 packages / 535 entries custody verified pre-OD91",
+   "gate": "RC-P-03",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD90 manifest 5d82a654, seal 2026-12-12T22:30:21Z, 14 entries byte-verified",
+   "gate": "RC-P-04",
+   "verdict": "pass"
+  },
+  {
+   "basis": "live main 1e300e38c8c5539eaf6897a37938e1f46262c85e unchanged",
+   "gate": "RC-P-05",
+   "verdict": "pass"
+  },
+  {
+   "basis": "failed head bd56b44 ancestry verified to foundation 5a839fb2",
+   "gate": "RC-P-06",
+   "verdict": "pass"
+  },
+  {
+   "basis": "PR #249 OPEN, remote branch pinned bd56b44, no remote mutation",
+   "gate": "RC-P-07",
+   "verdict": "pass"
+  },
+  {
+   "basis": "occurrence 49034033651/1 pull_request, synthetic merge c6d3f805 parents 1e300e38+bd56b44 tree 3b389bbb",
+   "gate": "RC-P-08",
+   "verdict": "pass"
+  },
+  {
+   "basis": "both ratified digest recipes preserved; candidate digests 41191c28/3dcaaca2 carried forward",
+   "gate": "RC-P-09",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-1 recovered: dep-run parent absent -> FileNotFoundError in _write_json at first dep step; latent since OD87 c27ca005",
+   "gate": "RC-P-10",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-2 recovered: producer-outcome step working-directory=backend ordered before checkout -> pwsh start failure; introduced OD89",
+   "gate": "RC-P-11",
+   "verdict": "pass"
+  },
+  {
+   "basis": "ordered lifecycle prerequisite matrix for all three legs sealed in lifecycle-matrix.json",
+   "gate": "RC-P-12",
+   "verdict": "pass"
+  },
+  {
+   "basis": "boundary sealed pre-modification: ci.yml + dep_lock.py (conditional: output-path validation, record-validation completion, acquisition bounds) + two test files",
+   "gate": "RC-P-13",
+   "verdict": "pass"
+  },
+  {
+   "basis": "_write_json/emit-requirements fail closed via _require_output_parent; no auto-create; environment.retain_bytes create-only preserved",
+   "gate": "RC-P-14",
+   "verdict": "pass"
+  },
+  {
+   "basis": "producer-outcome never executed in OD90 (shell start failure) - corrected claim: enforcement code path unexercised, ordering defect",
+   "gate": "RC-P-15",
+   "verdict": "pass"
+  },
+  {
+   "basis": "10 binding dimensions assessed; strict E.validate_record now enforced on both records incl. inventory+record digest recomputation",
+   "gate": "RC-P-16",
+   "verdict": "pass"
+  },
+  {
+   "basis": "resolved_inventory.sha256 and record_sha256 recomputed by validate_record at load; surfaced in comparison reference block",
+   "gate": "RC-P-17",
+   "verdict": "pass"
+  },
+  {
+   "basis": "owner ratified Alternative A: conditional inapplicability only when backend-312 legitimately skipped; explicit NOT_EVALUATED disposition",
+   "gate": "RC-P-18",
+   "verdict": "pass"
+  },
+  {
+   "basis": "acquisition bounds: metadata 16MiB, per-artifact 512MiB cap+1 bounded read, resolver expected-bytes bounded read, aggregate 2GiB, 60s transport, atomic .part staging",
+   "gate": "RC-P-19",
+   "verdict": "pass"
+  },
+  {
+   "basis": "51 wheels + qualified pip 26.3 wheel preserved; no selection changes; locks untouched",
+   "gate": "RC-P-20",
+   "verdict": "pass"
+  },
+  {
+   "basis": "dep-smoke/v2 contract preserved; D4 real middleware path verified in canonical envs",
+   "gate": "RC-P-21",
+   "verdict": "pass"
+  },
+  {
+   "basis": "mandatory 32 from rehp1civ-a-pcs4d table; families 45+42+30+32 executed; all pass",
+   "gate": "RC-P-22",
+   "verdict": "pass"
+  },
+  {
+   "basis": "F-2-126..140 + GR-731..745 recovered + GR-746..765 + R2-S111..125 registered in findings file",
+   "gate": "RC-P-23",
+   "verdict": "pass"
+  },
+  {
+   "basis": "clean-checkout plan: git archive tracked-only extract, dir-absence proof, refusal negative, pwsh init, offline sequence - executed",
+   "gate": "RC-P-24",
+   "verdict": "pass"
+  },
+  {
+   "basis": "three fresh envs under %TEMP%od91; 87GiB free >= 25 required; storage <<20GiB cap",
+   "gate": "RC-P-25",
+   "verdict": "pass"
+  },
+  {
+   "basis": "RP-R1-V1..V8 sealed before execution; dependency ordering: provision -> verify -> V7",
+   "gate": "RC-P-26",
+   "verdict": "pass"
+  },
+  {
+   "basis": "R2-S111..125 mapped: 11 executable dep_lock nodes + lifecycle statics node; no arbitrary node quota",
+   "gate": "RC-P-27",
+   "verdict": "pass"
+  },
+  {
+   "basis": "ruleset 26991619, 7 contexts, A+, worktrees preserved; remote untouched",
+   "gate": "RC-P-28",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD56 continuity unaffected; durability chain extended",
+   "gate": "RC-P-29",
+   "verdict": "pass"
+  },
+  {
+   "basis": "no push/PR/rerun/merge/promotion; boundary 4 files respected; all holds preserved",
+   "gate": "RC-P-30",
+   "verdict": "pass"
+  }
+ ],
+ "kind": "gate-ledger/v1"
+}

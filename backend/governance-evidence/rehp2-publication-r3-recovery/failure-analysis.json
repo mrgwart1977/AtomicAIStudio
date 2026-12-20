@@ -1,0 +1,33 @@
+{
+ "aggregate_preserved": "ci-accept/v2 rejection of run 49051317057 sealed in OD92 package",
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "coverage_assessment": {
+  "classification": "insufficient gate scope (no acquisition-path transport-substitution exercise) + insufficient execution fidelity (no workflow-expression rendering contract), not overstated dispositions",
+  "original_ledgers": "OD90/OD91/OD92 ledgers preserved verbatim",
+  "why_dpub4_survived": "static verification checked ordering/prerequisites but never parsed expression syntax; local lifecycle ran commands with literal paths, not workflow-rendered shell strings; producer/consumer naming consistency masked generic names except the emit/drift path pair",
+  "why_od91_missed_dpub3": "clean-checkout verification exercised stage_wheelhouse (retained sources, no .part) - acquire paths require network transport never substituted; residue is only produced by acquire-side staging"
+ },
+ "defects": [
+  {
+   "correction": "_publish_atomic(src,dst,*,cleanup_staging=False) - acquire paths pass True; stage_wheelhouse keeps False (retained sources must not be consumed); cleanup failure raises explicit 'publication cleanup incomplete' DepLockError (artifact stays published, residue detectable)",
+   "id": "D-PUB-3",
+   "introduced": "c27ca005 (OD87) - latent: acquire paths unexercised until run 49051317057; local stage_wheelhouse publishes non-.part sources",
+   "mechanism": "_publish_atomic os.link(part,dst) never unlinked part; acquire-resolver + acquire-wheelhouse stage <name>.part files; on success all staging persisted; verify-wheelhouse enumerated 39 *.whl.part as unexpected per leg (resolver .part unobserved - file-level verify only)",
+   "status": "corrected",
+   "verified": "S126-S135 executable nodes + actual offline acquire (3 roles): zero .part residue, verify-wheelhouse pass 39/39/38"
+  },
+  {
+   "correction": "all 26 occurrences rewritten to ${{ github.<ctx> }}; complete workflow scan for related malformed patterns - none remain",
+   "id": "D-PUB-4",
+   "introduced": "c27ca005 (OD87) - dep-chain authoring; OD89 additions used ${{ }} correctly",
+   "mechanism": "26 single-brace '${ github.<ctx> }' occurrences (22 job, 2 run_id, 2 run_attempt across 16 lines in both backend legs) are pwsh variable syntax rendering empty: generic evidence filenames, empty d4-smoke --job, and drift --inventory env--<run>-<attempt>.json vs emitted env-backend-XXX-<run>-<attempt>.json (certain downstream failure)",
+   "status": "corrected",
+   "verified": "S136 expression-syntax contract test + S137 rendered-path-equality test + lifecycle runs produced correct job-bound filenames"
+  }
+ ],
+ "kind": "failure-analysis/v1",
+ "verified_prior_fixes": [
+  "D-PUB-1: init step executed on all 3 legs in run 49051317057",
+  "D-PUB-2: producer gate executed post-checkout, correctly failed closed on producer failure"
+ ]
+}

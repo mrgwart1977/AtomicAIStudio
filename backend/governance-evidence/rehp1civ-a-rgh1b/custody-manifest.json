@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-a-rgh1b-manifest",
+ "schema": "rehp1civ-a-rgh1b-manifest/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-rgh1b/",
+ "entries": [
+  {
+   "path": "snapshot-and-correction.json",
+   "sha256": "b8554321ed3be3a099c113296c0a0db4e396dc863c0f503708f2c17696af4e4d",
+   "bytes": 3048
+  },
+  {
+   "path": "proposal-b-plus.json",
+   "sha256": "1e53788edca83fd88a4602ec56db309543fe34d995fe0351f843b63da6b0ab3f",
+   "bytes": 8556
+  },
+  {
+   "path": "decision-register.json",
+   "sha256": "643eb4c59443ea10d233238a908974c01ec3e0844dae14569aedfa7f3eea44f0",
+   "bytes": 2732
+  }
+ ],
+ "entry_count": 3
+}

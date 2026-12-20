@@ -1,0 +1,8 @@
+{
+    "phase":  "post-integrity",
+    "ok":  true,
+    "staged_drift":  [
+
+                     ],
+    "runtime_exe_sha256":  "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+}

@@ -1,0 +1,16 @@
+{
+  "changes": [
+    {
+      "base_sha256": "4c20c8ba0d96c9b06a1a35d732447835d34bfcdc3683ee6d60a64bf05307dc8f",
+      "classification": "OTHER",
+      "head_sha256": "3b4f3ff3b74f89956770d2cc8799d4a26255617114c611390c8095e1161fb47a",
+      "path": "backend/pyproject.toml",
+      "status": "M"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}
+EXIT=0

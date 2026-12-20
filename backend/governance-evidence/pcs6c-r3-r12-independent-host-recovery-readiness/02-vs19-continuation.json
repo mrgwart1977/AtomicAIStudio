@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "02-vs19-continuation",
+ "schema": "reconciliation/v1",
+ "chronology": [
+  "VS-18 result=FAIL -> run_case set ABORT + wrote ledger",
+  "main() proceeded to VS-19 custom block which does NOT consult ABORT",
+  "OwnedSupervisor launched supervisor2 + wl_long(300) - unauthorized",
+  "harness TerminateJobObject after ~1s -> workload tree dead -> recorded PASS"
+ ],
+ "bypass_path": "VS-19 uses inline code (kill-test) not run_case(); the ABORT gate lives only inside run_case and per-case post-checks - never checked before VS-19's launch",
+ "post_failure_operations": "1 supervisor invocation + 1 workload launch + 1 TerminateJobObject - all unauthorized",
+ "disposition": "F-2-798 permanent execution-authority discrepancy; VS-19 acceptance-ineligible; OD150 mandatory-stop enforcement is NOT characterized as successful - narrative corrected append-only",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

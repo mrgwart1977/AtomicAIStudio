@@ -1,0 +1,40 @@
+{
+  "record": "od65-predeclared-provider-verification-plan",
+  "published_before_remote_mutation": true,
+  "authority": "DEC-REHP1C4D-OD65 section 9",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "base": {"ref": "main", "sha": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251"},
+  "candidate": {"branch": "docs/rehp1civ-d-consolidated-closeout", "commit": "c9229dc81794ce2b032236f7a94055a7e355db42", "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be", "parent": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc"},
+  "changed_paths": ["docs/u5d0b-rehp-1c-iv-consolidated-closeout.md (A)", "AGENTS.md (M)", "ROADMAP.md (M)"],
+  "classifier_evidence": {
+    "source": "scripts/ci/classify.py on tree 4603a9ba (identical to bc5991fd for these files)",
+    "rules": "docs/* prefix -> doc-safe (line 60); *.md basename -> doc-safe (line 67); none of the three paths match any GROUP rule",
+    "expected_outputs_pull_request": {"backend": false, "frontend": false, "tauri": false, "package": false}
+  },
+  "expected_pr_matrix": {
+    "changes": {"expectation": "EXECUTES, success", "why": "always runs on pull_request"},
+    "backend (3.12)": {"expectation": "LEGITIMATE PATH SKIP", "why": "if: event!=pull_request || needs.changes.outputs.backend != 'false' -> backend=false"},
+    "backend (3.14)": {"expectation": "LEGITIMATE PATH SKIP", "why": "same gate as backend 3.12"},
+    "frontend": {"expectation": "LEGITIMATE PATH SKIP", "why": "needs.changes.outputs.frontend == 'false'"},
+    "tauri-check": {"expectation": "LEGITIMATE PATH SKIP", "why": "needs.changes.outputs.tauri == 'false'"},
+    "package": {"expectation": "LEGITIMATE PATH SKIP", "why": "needs.changes.outputs.package == 'false'"},
+    "governance-accept": {"expectation": "EXECUTES, success, ci-accept/v2 PASS", "why": "needs:[all six], always() && !cancelled(); evaluator treats legitimate PR path-skips as non-required for this event"}
+  },
+  "synthetic_merge_expectation": {
+    "ordered_parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "c9229dc81794ce2b032236f7a94055a7e355db42"],
+    "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "note": "GitHub creates refs/pull/<n>/merge synthetic merge; identical content to candidate since parent is exact base"
+  },
+  "required_artifacts": ["classification artifact (changes job)", "governance-accept-<run_id>-<attempt> artifact"],
+  "not_required": "no backend/installer artifacts - those jobs legitimately skip",
+  "mandatory_stops": [
+    "classifier output differs from all-false for the four groups",
+    "any of the five technical jobs executes (unexpected applicability) or fails",
+    "changes or governance-accept missing/failed/cancelled",
+    "synthetic merge parents/tree mismatch",
+    "ci-accept/v2 disposition other than PASS",
+    "no qualifying pull_request occurrence attempt 1",
+    "malformed/missing required artifacts"
+  ],
+  "no_new_verification_claim": "skipped technical jobs are reported as skipped - never as executed tests"
+}

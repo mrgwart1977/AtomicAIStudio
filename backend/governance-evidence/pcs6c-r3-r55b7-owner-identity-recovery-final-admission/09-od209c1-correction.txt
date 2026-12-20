@@ -1,0 +1,69 @@
+=== OD209-C1 PRE-EXECUTION CORRECTION RECORD ===
+Registered as OD209-C1 — bounded correction to the existing OD209
+Checkpoint A procedure. Original evidence preserved (file 05
+unchanged); corrections recorded here, not rewritten in place.
+No cryptographic invocation consumed.
+
+C1 — PLAINTEXT LENGTH: literal `ATOMIC-AI-STUDIO-OD209-RECOVERY-
+TEST-V1` = **39 bytes** (mechanically verified), not 38 as stated in
+OD209 and carried into Checkpoint A. Expected sha256 unchanged and
+verified: ed640ad4caddaa361e3a5c2a71c991a4b668659d25d918c21504e881bfd03dc5.
+Original instruction preserved; correction recorded here. Acceptance
+predicate: original 39 B / recovered 39 B / exact byte equality /
+both sha256 = ed640ad4…d03dc5.
+
+C2 — SINGLE-SHELL PROCEDURE: corrected to one consistent Windows
+PowerShell procedure using the `&` call operator for quoted exe
+paths (v2 seal). No mixed CMD/PS syntax.
+
+C3 — COLLISION PREVENTION: prior WriteAllBytes step could overwrite.
+Corrected: [IO.File]::Open(...,'CreateNew') for the plaintext and
+explicit Test-Path guards before every new output — private identity,
+recovery copy, plaintext, ciphertext, recovered plaintext. No silent
+replacement.
+
+C4 — EXIT-STATUS CHECKS: explicit $LASTEXITCODE check + output-path
+existence check after each owner crypto invocation; stop on
+nonzero/missing/unexpected; no proceeding to later crypto steps.
+
+C5 — EXACT CIPHERTEXT BOUND (new authenticated observation):
+Sealed b1e-r2-01 fixture fixture.tar.age (22,139 B) measured:
+header = 1,627 B exact (`age-encryption.org/v1\n` 22 B +
+`-> mlkem768x25519` stanza region 1,557 B + `--- <MAC>\n` 48 B);
+payload = 16 B nonce + 20,480 B tar + 16 B tag = 20,512 B;
+formula: ct = 1,627 + 16 + pt + 16*ceil(pt/65536) — NO extra
+final-marker bytes (empirically verified: 1,627+16+20,480+16=22,139).
+=> 39-B test ciphertext EXACT EXPECTED = 1,627+16+39+16 = **1,698 B**;
+sealed ceiling **1,700 B** (2 B margin). Supersedes the earlier
+~1,214/~1,300 estimates.
+
+C6 — ENVELOPE OVERHEAD CORRECTION (carried-forward bound update):
+the earlier per-object bound used header ~1,128 B + 16 + 16 = ~1,160
+overhead; corrected = 1,643 + 16*ceil(pt/65536) => +483 B per object.
+Corrected currently-quantified totals (preliminary; final post-seal
+recalculation already mandated):
+  payload objects 151 x +483 = +72,933
+  index objects: sealed plaintext max 69,664 -> ciphertext bound
+    69,664+1,643+32 = 71,339 (was carried at 69,664; +1,675 x3 =
+    +5,025)
+  CORRECTED TOTAL per destination = 2,007,199,864 + 77,958 =
+    **2,007,277,822 B** (preserves prior value as superseded
+    estimate; still << capacity). Invocation ceiling 154 and op
+    ceiling 666 unaffected.
+
+C7 — SECURITY BOUNDARY STRENGTHENED: same-account folder placement
+insufficient; encrypted removable storage insufficient IF Devin can
+access it while unlocked; separate Windows account acceptable only
+where Devin's actual permissions cannot defeat isolation. Owner
+confirms nonsecretly that isolation prevents Devin access/
+observation across generation, recovery-copy and recovery-test steps.
+No Devin account/ACL/elevation/install changes.
+
+C8 — CAPACITY ACCOUNTING: exact byte observations recorded — D free
+100,405,469,184 B (~93.51 GiB / ~100.41 GB); E free 900,858,257,408 B
+(~838.94 GiB / ~900.86 GB). Decimal GB vs GiB distinguished; no
+capacity increase claimed.
+
+Ceilings unchanged: owner crypto invocations <=3 (1+1+1);
+derivation/help/version 0; retries 0; Devin crypto 0; evidence
+encryption 0; archive writes 0; backup transfer 0.

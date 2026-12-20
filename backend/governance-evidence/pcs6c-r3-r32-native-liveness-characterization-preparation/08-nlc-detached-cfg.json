@@ -1,0 +1,3 @@
+{"cmdline": "\"D:\\pcs6-verify\\runtime\\python312\\python.exe\" -B C:\\Projects\\atomic-ai-studio\\.od171-prep\\native_liveness_characterization.py D:\\pcs6-verify\\run\\nlc-detached dq 10",
+ "outdir": "D:\\pcs6-verify\\run\\nlc-detached",
+ "deadline_s": 180, "heartbeat_s": 5}

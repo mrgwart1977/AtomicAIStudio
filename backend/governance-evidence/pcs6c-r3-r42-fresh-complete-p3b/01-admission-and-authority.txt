@@ -1,0 +1,13 @@
+R42 STAGE-A/B ADMISSION RECORD
+authority 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253/49464062375-1 verified
+substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+custody R40 9b565248 9/9 + R41 d5ff952e 10/10 re-verified (181/2956)
+candidate r3 9a52d641; supervisor 25cb7a97; sequencer e6f7b4a0; workloads 7
+staged .od181-stage/ 10/10 byte-identical; fresh ENV p3b-r42 (fresh L)
+full roster 37 (36 VS + VS-14B) — NO CASES_ONLY arg -> todo=FULL_ROSTER
+finding closures verified: F-2-812/823/838/840 CLOSED-QUALIFIED
+(owner-approved; all mandatory matrix rows satisfied; native-failure
+remains optional class-C non-blocking)
+topology: pcs6verify detached console via launcher ab473dd7;
+host python.exe 246221b5; executing principal owner console
+envelope: roster-derived; launcher deadline 3600s outer bound

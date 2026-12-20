@@ -1,0 +1,56 @@
+{
+  "schema": "b3c-c4b-integration-readiness/v1",
+  "recorded_utc": "2026-12-05T04:20:00Z",
+  "stage": "C-IV-B controlled integration — Stage E terminal reconciliation",
+  "candidate": {
+    "commit": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+    "parent": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "pr": 223,
+    "pr_state": "OPEN",
+    "pr_mergeable": "MERGEABLE",
+    "pr_merge_state": "CLEAN"
+  },
+  "formal_results": {
+    "A_collection": {"exit": 0, "collected": 4633, "identity": "accepted-4631 + exactly GQ1+GQ2, 0 removed/dup"},
+    "B_qualification": {"exit": 0, "passed": 193},
+    "C_governance_infra": {"exit": 0, "passed": 87},
+    "D_matrix": {"manifest": "no-structural-failures", "policy": "no-structural-failures", "collection": "2190-members-exact", "tested_identity": "no-structural-failures", "change_inventory": ["MANIFEST_CHANGE", "GOVERNANCE_INFRA_CHANGE", "GOVERNANCE_TEST_CHANGE"]},
+    "E_canonical": {"exit": 0, "passed": 4616, "skipped": 17, "failed": 0, "duration_s": 1893.24, "skips_identical_to_baseline": true},
+    "evidence_enforce": {"exit": 0, "result": "no-structural-failures", "violations": 0}
+  },
+  "ci": {
+    "run": 47470068644,
+    "event": "pull_request",
+    "head_sha": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "conclusion": "success",
+    "jobs": {
+      "changes": "success",
+      "backend_3_12": "success",
+      "backend_3_14": "success",
+      "frontend": "skipped-path-filter",
+      "package": "skipped-path-filter",
+      "tauri_check": "skipped-path-filter"
+    },
+    "enforce_chain_both_legs": [
+      "manifest-enforce:success", "policy-enforce:success",
+      "tested-identity-enforce:success", "change-inventory-enforce:success",
+      "tests:success", "evidence-verify-enforce:success", "evidence-upload:success"
+    ]
+  },
+  "preservation": {
+    "origin_main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "pr220": {"state": "OPEN", "head": "699e34c25a49b2208fecf68b946a415a30ebc551", "note": "frozen original candidate preserved unchanged; supersession separately gated"},
+    "opentelemetry_pin": "opentelemetry-api==1.45.3 preserved on main + candidate"
+  },
+  "boundary": {
+    "membership_status": "PROPOSED-not-ratified (2190 vs ratified 1997 on accepted main)",
+    "remaining_gates": [
+      "C-IV-C: owner ratification of proposed membership + authorized manifest/anchor transition semantics",
+      "C-IV-C: exact-head merge (--match-head-commit e2bdfa0) + merged-main verification + checkpoint promotion",
+      "PR #220 supersession disposition (separately gated)"
+    ],
+    "no_merge_performed": true
+  },
+  "disposition": "PASS — integration candidate verified end-to-end at exact head; ready for C-IV-C gate"
+}

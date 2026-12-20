@@ -1,0 +1,81 @@
+{
+ "stage": "pcs6c-r3-r26",
+ "doc": "04-future-qual",
+ "schema": "plan/v1",
+ "observation_functionality_controls": [
+  {
+   "id": "OQ-01",
+   "target": "running process",
+   "expect": "CONSISTENT_POSITIVE",
+   "creations": 1
+  },
+  {
+   "id": "OQ-02",
+   "target": "naturally-exited process w/ retained handle",
+   "expect": "wait OBJECT_0 + real exit code",
+   "creations": 1
+  },
+  {
+   "id": "OQ-03",
+   "target": "non-destructive observation",
+   "expect": "target unaffected post-observe",
+   "creations": 1
+  },
+  {
+   "id": "OQ-04",
+   "target": "live target + injected failed liveness (API-failure class)",
+   "expect": "FALSE_NEGATIVE vs API_FAILURE distinguished",
+   "creations": 1
+  },
+  {
+   "id": "OQ-05",
+   "target": "dead-but-referenced object",
+   "expect": "FALSE_POSITIVE_OBSERVATION if assertion True",
+   "creations": 1
+  },
+  {
+   "id": "OQ-06",
+   "target": "identity mismatch (pid/handle divergence)",
+   "expect": "IDENTITY_MISMATCH",
+   "creations": 1
+  },
+  {
+   "id": "OQ-07",
+   "target": "process transition mid-observation",
+   "expect": "PROCESS_TRANSITION",
+   "creations": 1
+  },
+  {
+   "id": "OQ-08",
+   "target": "job membership valid + unavailable cases",
+   "expect": "membership reported vs 'unavailable' distinguished",
+   "creations": 2
+  },
+  {
+   "id": "OQ-09",
+   "target": "evidence-write failure (pre-created read-only path)",
+   "expect": "diagnostic-failure recorded; cleanup still safe",
+   "creations": 1
+  },
+  {
+   "id": "OQ-10",
+   "target": "intentional cleanup",
+   "expect": "post-cleanup terminal state captured",
+   "creations": 1
+  },
+  {
+   "id": "OQ-11",
+   "target": "original assertion preservation",
+   "expect": "alive drives result identically to original",
+   "creations": 1
+  },
+  {
+   "id": "OQ-12",
+   "target": "bounded evidence output",
+   "expect": "vs12-observation.json within evidence ceiling",
+   "creations": 0
+  }
+ ],
+ "next_authority": "DEC-PCS6CR3R27: observation-functionality qualification (OQ-01..OQ-12) THEN a separate bounded selective VS-12 occurrence (D1) - each under its own authority",
+ "recorded": "2026-12-17T03:59:11.753838+00:00"
+}

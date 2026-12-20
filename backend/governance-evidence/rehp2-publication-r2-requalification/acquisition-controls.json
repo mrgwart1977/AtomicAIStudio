@@ -1,0 +1,27 @@
+{
+ "approved_hosts": [
+  "pypi.org (metadata)",
+  "files.pythonhosted.org (payload)"
+ ],
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "finding": "F-2-148",
+ "implemented_bounds": {
+  "aggregate": "MAX_WHEELHOUSE_BYTES 2GiB",
+  "metadata": "MAX_METADATA_BYTES 16MiB bounded read",
+  "per_artifact": "MAX_ARTIFACT_BYTES 512MiB bounded read cap+1 pre-staging",
+  "resolver": "declared artifact_bytes+1 bounded read",
+  "transport_timeout_s": 60
+ },
+ "job_timeouts_min": {
+  "backend": 75,
+  "package": 30
+ },
+ "kind": "acquisition-controls/v1",
+ "provider_observed": {
+  "deviation": "D-PUB-3: .part staging files not unlinked post-publish (code defect, not an acquisition-protocol deviation)",
+  "part_staging": ".part O_EXCL staging used; publish hardlink succeeded for all 39 + resolver",
+  "resolver_acquire": "pip-26.3-py3-none-any.whl 1950951B sha256 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13 - digest+bytes exact",
+  "wheelhouse_acquire": "39 artifacts planned+acquired, each sha256-verified during bounded read, verdict pass, zero problems"
+ },
+ "sealed_pre_push": true
+}

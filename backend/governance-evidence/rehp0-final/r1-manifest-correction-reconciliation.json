@@ -1,0 +1,26 @@
+{
+  "artifact": "rehp0final-r1-manifest-correction-reconciliation",
+  "schema": "rehp0final-r1/v1",
+  "created_utc": "2026-12-05T14:32:00Z",
+  "subject": "disclosed correction to backend/governance-evidence/rehp0/final-custody-manifest.json during REHP-0 delivery",
+  "actual_mechanism": {
+    "preparation": "manifest content was authored in one write call; the a20 entry carried a literal invalid field '\"sha256\": \"0fd34b8b..._placeholder\"' — the a2 digest value concatenated with a placeholder marker, caused by a column-misaligned reading of the sha256sum output in which a2 and a20 digests were transposed during transcription",
+    "incorrect_bytes_written": "YES — the write tool physically committed the incorrect bytes to backend/governance-evidence/rehp0/final-custody-manifest.json",
+    "incorrect_state": {"path": "backend/governance-evidence/rehp0/final-custody-manifest.json", "bytes": 3204, "sha256": "379f8b1eb80a422532f3464bb215fcaf8ae731cf289f0a165f6d7d6f2f1503e9", "observed_in": "console sha256sum output only; never recorded into any evidence artifact or delivery receipt"},
+    "detection": "self-detected on the next verification pass (~1 minute later) when the written digest listing was compared against per-file re-hashes; the transcript of the delivery report records the detection",
+    "correction_operation": "in-place edit tool call replacing the malformed a20 sha256 line with the correct digest; file was NOT deleted, NOT recreated, NOT preserved under a separate name",
+    "final_state": {"path": "backend/governance-evidence/rehp0/final-custody-manifest.json", "bytes": 3192, "sha256": "821e345971af1c890be58b439372acbd0703b7f03030c2039c827867e147d54d", "verified_now": "MATCH"},
+    "finalized_at_correction_time": "the corrupted bytes were never bound to an outer record — the manifest's own identity is recorded only in the delivery report outer receipt, which carried the CORRECTED digest 821e3459...; however the file had already been physically written under the create-only evidence directory and was then overwritten in place",
+    "other_artifacts_modified": "NONE — all 13 other rehp0/ artifacts retain their originally written bytes (verified byte-for-byte against recorded digests)",
+    "incorrect_bytes_recoverable": "YES as exact content — the incorrect bytes are fully known from the transcript (the complete incorrect file content differs only in the a20 line); they are NOT retained as a physical artifact and are NOT reconstructed (per DEC-REHP-14)",
+    "chronology": "write(incorrect) -> hash listing -> verification pass -> detect -> in-place edit -> final hash 821e3459 -> delivery report recorded corrected identity"
+  },
+  "classification": {
+    "assigned": "C",
+    "reasoning": "incorrect bytes were physically written to a create-only evidence path (not memory-only, not a pre-designated draft — excludes A); the incorrect artifact was NOT preserved and no separate corrected artifact was published (excludes B); the file was not deleted and recreated (excludes D — it was an in-place edit); the mechanism is fully established (excludes E). The existing written evidence bytes were overwritten in place = classification C.",
+    "severity_context": "bounded: the corrupted state never entered any outer record; the corrected final identity is verified; the incorrect content is exactly known from the transcript; no third-party or historical evidence touched. The deviation is procedural (P2 create-only violation during preparation), not evidentiary-fabrication."
+  },
+  "permanent_historical_limitation": "the pre-correction manifest bytes (sha256 379f8b1e, 3204 B) are not preserved as a retained artifact; the correction is disclosed and the incorrect content exactly known, but per P2 an overwritten state was not preserved — corrected final hashes do not eliminate the deviation",
+  "no_reconstruction": true, "no_retrospective_draft": true, "no_additional_correction": true,
+  "required_owner_disposition": "classification C triggers mandatory stop before final REHP-0 acceptance and REHP-1A progression"
+}

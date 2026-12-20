@@ -1,0 +1,16 @@
+{
+  "schema": "pcs6c-merged-identity/v1",
+  "pr": 253,
+  "pr_state": "MERGED",
+  "merged_at": "2026-12-15T04:34:02Z",
+  "merge_commit": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "ordered_parents": [
+    "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+    "da358b48983f279afa13f79fd9e7bcceea96c396"
+  ],
+  "origin_main_after": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "documentation_only_delta": "AGENTS.md + ROADMAP.md, 7+/7-",
+  "synthetic_pr_merge_not_substituted": true,
+  "not_a_substantive_checkpoint": true
+}

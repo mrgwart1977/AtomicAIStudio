@@ -1,0 +1,23 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "08-pcs6-recovery-dependency",
+ "schema": "dependency/v1",
+ "original_objective": "PCS-6: recover the frozen smoke-diagnostic-fidelity candidate 859e505 (2-file boundary: .github/workflows/ci.yml + scripts/ci/test_ci_governance.py) into verified publishable state; successor frozen candidate 55c0c230 with identical boundary",
+ "intrinsic_to_candidate_acceptance": [
+  "exact candidate verification - 2 exact-candidate suites, 138 governance-test identities each, 27 nested behavioral executions per interpreter (Python 3.12.16 + 3.14.7), expected combined nested population 54",
+  "smoke diagnostic requirements - T-cases exercising smoke_exact.ps1 failure diagnostics",
+  "controlled publication + guarded integration + formal recovery/closure"
+ ],
+ "introduced_by_affected_environment": [
+  "independent verification supervisor - introduced because local filesystem interference (unexplained deletions) made on-host verification non-attributable",
+  "hosted PowerShell 7 qualification (U3) - introduced to manage pwsh-7 availability",
+  "observer/soak machinery - consequence of choosing local-supervised verification"
+ ],
+ "environmental_dependency_conclusion": "the supervisor program was always environment-management, never intrinsic to candidate acceptance. An independent trusted host removes the interference rationale AND the supervisor dependency in one move - verification on a clean host needs only a plain deterministic harness, not a file-integrity watchdog.",
+ "prerequisites_requiring_substitution_authority": [
+  "if the verification runtime identities change (non-3.12.16/3.14.7 interpreters) - explicit owner disposition required",
+  "if the observer/watchdog concept is retired on a trusted host - explicit owner disposition required (it was mandated as interference mitigation, unnecessary on a clean host)",
+  "if hosted pwsh7 moves to a different host - re-qualification on that host"
+ ],
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "mandatory": "no latency data — VS-01 failed during observation before any mutation/termination",
+ "development": {
+  "vio_to_term_s": [
+   0.0002,
+   0.0055,
+   0.0041,
+   0.0002,
+   0.0002,
+   0.0001
+  ],
+  "note": "from dev2/5/6/8/10/11 — all <<5s threshold; T0-T1 (mutation->event receipt) ~9-12ms for RDCW"
+ },
+ "instrumentation": "T0 harness-side mutation completion; T1 violation event; T2 stop-latch; T3 terminated event — recorded, unused in mandatory"
+}

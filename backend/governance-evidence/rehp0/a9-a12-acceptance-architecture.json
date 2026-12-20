@@ -1,0 +1,48 @@
+{
+  "artifact": "rehp0-a9-a12-acceptance-architecture",
+  "schema": "rehp0-a912/v1",
+  "created_utc": "2026-12-05T14:43:00Z",
+  "deliverables": ["A9 unified manifest", "A10 checkpoint authority", "A11 state consistency", "A12 evidence retention"],
+
+  "A9_unified_manifest": {
+    "proposal": "a single versioned machine-readable ACCEPTANCE EVIDENCE MANIFEST per milestone — extension/composition of existing governance-evidence schema family, not a new competing ledger",
+    "contents": ["authorization identity", "source checkpoint", "candidate identity", "tested commit+tree", "environment identity", "execution identities", "dependency inventory refs", "CI identities", "regression evidence refs", "packaging evidence refs", "expected-vs-actual dispositions", "temporal evidence (TEI-labeled)", "historical limitation refs", "explicit owner exceptions", "acceptance+promotion associations"],
+    "design": {"canonical_encoding": "reuse canonical_json_bytes/sorted-keys convention from evidence_schema.py", "bounded_schema": "versioned schema field; bounded fields like membership manifest", "digest": "manifest digest computed over canonical bytes", "self_digest_exclusion": "manifest never claims its own digest — outer receipt/report carries it (existing convention)", "create_only": "published create-only alongside existing evidence", "conflict": "conflicting manifests = explicit exception record, never overwrite", "version_compat": "schema version explicit; readers tolerate older versions", "ref_validation": "artifact references validated as present+identified (AEC)", "archive_semantics": "archive-vs-extracted distinction preserved", "independent_validation": "manifest verifiable by the existing verify-style standalone checker"},
+    "identity_vs_provenance": "SHA-256 establishes CONTENT IDENTITY only — never authority or authenticity (reinforces existing distinction)",
+    "no_second_ledger": "extends existing evidence; the manifest INDEXES evidence, it does not replace the per-artifact records",
+    "reuse_over_parallel": "strongly prefer composing existing schemas (evidence_schema/promotion/closure records) over a parallel acceptance subsystem",
+    "complexity": "medium — schema + writer + reader; no infra beyond files"
+  },
+
+  "A10_checkpoint_authority": {
+    "problem": "ambiguous authority among: HEAD, origin/main, immutable candidate, tested identity, verified merged-main, owner-accepted checkpoint, formal closure",
+    "existing_model": "create-only promotion + closure records under governance-evidence ARE the acceptance authority; git main is the CODE authority; they intentionally diverge (a promotion records an acceptance event, it is not itself a commit)",
+    "stale_docs": "tracked AGENTS.md retains pre-promotion checkpoint (da6246a) vs promoted 73aac41 — DETECTION: compare tracked anchor text vs latest promotion record; this is EXPECTED staleness, not an error",
+    "self_referential_trap": "a commit CANNOT contain its own hash — tracked docs can never literally name the checkpoint they live in; require the tracked line to name the checkpoint AT CANDIDATE AUTHORING TIME and treat it as a snapshot declaration, not live truth",
+    "smallest_durable_solution": {
+      "option_A": "keep tracked anchor as 'checkpoint at documentation-authoring time' + a single canonical LATEST-CHECKPOINT pointer record (create-only) that agents read for live truth",
+      "option_B": "a tracked machine-readable checkpoint file that is updated only by the separately-authorized sync milestone — still lags by design",
+      "recommendation": "Option A — declare tracked text historical-snapshot semantics in AGENTS.md wording; the live authority is the newest create-only promotion record; AEC/A11 check flagged discrepancies as KNOWN-SNAPSHOT-LAG not errors"
+    },
+    "no_new_store": "no new authority store introduced during REHP-0",
+    "no_infinite_cycle": "break the cycle by semantics: tracked line = snapshot-at-authoring; live truth = promotion record chain"
+  },
+
+  "A11_state_consistency": {
+    "surfaces": ["ROADMAP.md", "CHANGELOG.md", "AGENTS.md", "closeout docs", "promotion records", "closure records", "PR states", "accepted inventories", "held-work declarations"],
+    "distinction": "intentionally-historical documentation (stage records) vs inaccurate current-state claims (a stale 'accepted checkpoint' line presented as current)",
+    "machine_checkable": "a bounded set of consistency assertions IS machine-checkable: tracked anchor vs latest promotion; inventory counts vs manifest; PR states vs recorded dispositions; held-work lists vs closeout",
+    "discrepancy_handling": "detect+report discrepancies; never silently rewrite — produce a discrepancy record classified expected-snapshot-lag vs actual-inconsistency",
+    "current_known_lag": "AGENTS.md checkpoint line da6246a vs promoted 73aac41 = expected snapshot lag (A10); ROADMAP 'closure-ready not effective' language vs now-closed = expected (pre-closure doc)",
+    "complexity": "low — read-only consistency checker + discrepancy report"
+  },
+
+  "A12_evidence_retention": {
+    "classes": {"recorded_identity": "digests/sizes in artifacts", "retained_bytes": "actual local files", "retrievability": "currently accessible", "retention_expiry": "CI artifacts expire (evidence 90d, installer 14d)", "verified_recovery": "bytes re-hashed match recorded identity"},
+    "current_state": "local create-only dirs untracked (never committed by convention); CI artifacts on GitHub with expiry; full installer bytes retained locally + re-hashed",
+    "gaps": "local evidence is untracked+single-machine (bus-factor); CI artifacts expire; no systematic recovery verification; no retention policy",
+    "assessment": {"durable_retention": "designate a durable evidence store (could be an owner-controlled artifact location or a dedicated evidence-branch strategy) for the canonical chain", "content_addressed": "reuse sha256 addressing — artifacts are already content-identified", "retention_policy": "define which classes are permanent (manifests/records/canonical jsonl) vs expirable (raw logs)", "storage_bounds": "jsonl evidence ~2.8MB/run; installer ~77MB — bound what's kept by class", "integrity": "periodic re-hash verification of retained bytes vs recorded digests", "backup_restore": "documented backup/restore procedure; recovery verification drill", "portability": "evidence portable as content-addressed files", "historical_recovery": "all current retained artifacts re-verifiable (A1 installer re-hash demonstrated)"},
+    "avoid_duplication": "large binaries (installers, probe mp4s) — record identity + single durable copy; don't multiply",
+    "no_deletion": true, "no_new_downloads": true, "no_storage_impl": true
+  }
+}

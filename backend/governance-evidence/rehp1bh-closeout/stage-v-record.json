@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1bh-closeout-stage-v-record",
+ "schema": "rehp1bh-closeout-stagev/v1",
+ "created_utc_observed": "2026-12-08T00:35:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1097 (Stage V static documentation verification; no executable verification)",
+ "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1bh-closeout @9ca14949 branch impl/u5d0b-rehp-1b-h-closeout",
+ "dispositions": {
+  "V1": {"d": "PASS", "ev": "git status --porcelain = 3 modified (AGENTS.md, CHANGELOG.md, ROADMAP.md) + 1 untracked (docs/u5d0b-rehp-1b-h-consolidated-closeout.md) = exactly the frozen 4-file boundary"},
+  "V2": {"d": "PASS", "ev": "git diff --name-only + status: documentation-only; all four paths are .md tracked documentation"},
+  "V3": {"d": "PASS", "ev": "zero source/test/workflow/dependency/config/migration/policy paths in diff; protected_manifest.json + disposition_policy.json untouched"},
+  "V4": {"d": "PASS", "ev": "baseline consistency: 4905/4895-CI/4888-local/175/359/2190-23/6-exceptions consistent across all four files vs accepted promotion record; pre-program 4777 + attested intermediates 4813/4817/4846/4879 match stage records"},
+  "V5": {"d": "PASS", "ev": "implementation chain consistency: PR#230-234 heads ac37dbee/06be95b6/36b4c6eb/40863037/7c48da73, merges b6c84b28/3628aa21/6feb456d/1d0647dd/9ca14949, runs 47690971399/47727033137/47753651771/47858711758/47936776375 match GitHub-verified identities"},
+  "V6": {"d": "PASS", "ev": "requirement dispositions consistent: IVS-01..19 ratified+implemented; ECG-R45..56+amendments registered mappings; 329/341 registered-not-ratified; ECG-PCT unsupported-boundary; V-enumeration unavailable-preserved"},
+  "V7": {"d": "PASS", "ev": "findings+exceptions consistent: F139-F176 classifications match hx-activation-and-findings.json + stage records; HX-01..06 occurrence-scoped, no retroactive compliance"},
+  "V8": {"d": "PASS", "ev": "historical limitations preserved verbatim-class: editable-install console, V-enumeration, E3/E1-R3/E2-R3 consoles, env provenance, schema variance, F176 reporting-only"},
+  "V9": {"d": "PASS", "ev": "four-inventory classification + digests byte-exact vs focused-inventories.json: 149=02fdec2f, 175=22ef0691, 329=ec5e9bf1, 341=35b9ee9a; input_profile-12 inside 175"},
+  "V10": {"d": "PASS", "ev": "env+local provenance consistent: pre/post-install .venv-h4 identities; F-attempt2 canonical cebcef4c accepted under HX-05; no fresh post-merge local execution claimed"},
+  "V11": {"d": "PASS", "ev": "evidence references + digests consistent: all 13 manifest rows match byte-measured values (5 required + 8 chain); narrative abbreviations marked"},
+  "V12": {"d": "PASS", "ev": "roadmap/holds consistent: REHP-1C-IV next gated; ECG-PCT/1D/1E/2-6/CIPR/G1-R1 + all section-14 holds preserved in all three updated files"},
+  "V13": {"d": "PASS", "ev": "no premature closure: new content says 'technically complete' + 'closure pending/becomes effective only after'; zero 'formally closed' claims for H-program (grep-verified; remaining 'formally closed' hits are pre-existing historical beta3/RR lines)"},
+  "V14": {"d": "PASS", "ev": "no operational-adoption/production-activation claim; five non-activation declarations preserved verbatim in doc section 13"},
+  "V15": {"d": "PASS", "ev": "no restricted evidence/credentials/binary artifacts in tracked diff (token/secret/key/private-key scan clean); doc references evidence by digest+path only"},
+  "V16": {"d": "PASS", "ev": "git diff --check exit 0 (zero whitespace errors); diff integrity verified; +34/-7 lines over 3 modified files"}
+ },
+ "static_verification_result": "V1-V16 ALL PASS - candidate authorized for commit",
+ "no_execution": "zero pytest/collection/verifier/app invocations; no automatic correction cycle used"
+}

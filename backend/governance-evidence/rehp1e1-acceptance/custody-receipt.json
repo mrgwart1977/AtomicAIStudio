@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1e1-acceptance-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T17:38:54Z",
+ "manifest_sha256": "61313c11162c40c63f666d2421a20d00e97f3939c55adcb2185e54611f8c6402",
+ "entry_count": 2,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 82,
+  "manifest_entries": 398
+ },
+ "track_a_archive_scope": true,
+ "outcome": "REHP-1E FORMALLY ACCEPTED AND CLOSED + BASELINE 5040 PROMOTED; downstream implementation/adoption separately held"
+}

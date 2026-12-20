@@ -1,0 +1,30 @@
+{
+  "artifact": "rehp0-a20-integrated-architecture-recommendation",
+  "schema": "rehp0-a20/v1",
+  "created_utc": "2026-12-05T15:08:00Z",
+  "recommended_architecture": "Alternative C — coordinated extensions of existing governance+evidence infrastructure, staged like D (custody foundation first)",
+  "component_boundaries": {
+    "ECG": "execution custody — launches/custodies authorized executions only; never claims sandbox/authority-boundary",
+    "AEC": "completeness gate — validates declared deliverables exist+identified before acceptance/promotion/closure",
+    "TEI": "timestamp-provenance labeling inside AEC — honest temporal classes, no false precision",
+    "D2-D8": "dependency control — retained resolved inventory -> per-env locks -> early smoke -> controlled updates -> packaging consistency -> pin registry -> SBOM",
+    "manifest": "single versioned acceptance-evidence index — extends evidence_schema family, no second ledger",
+    "checkpoint_authority": "create-only promotion/closure record chain = live authority; tracked docs = authoring-time snapshot",
+    "consistency": "read-only checker classifying snapshot-lag vs actual-inconsistency",
+    "retention": "durable content-addressed evidence store + recovery verification",
+    "CIPR": "telemetry+analysis (no coverage cuts, no assumed-parallel safety)",
+    "packaging": "existing fail-closed chain + dep-consistency + SBOM + retention"
+  },
+  "evidence_authority_flow": "owner authorization -> ECG-spec -> custodied execution -> canonical/disposition evidence -> AEC completeness check -> (optional unified manifest) -> promotion record -> consistency checker -> closure record",
+  "existing_reuse": "rides verify.py enforce machinery, evidence_schema.py canonical encoding/anchors, reporter.py JSONL, custody conventions, ci.yml fail-closed steps, ci-budget.md posture",
+  "rejected_alternatives": {"A_point": "reproduces ad-hoc gap pattern", "B_subsystem": "over-weight; second ledger violates design principles", "D_alone": "leaves I2/I3/I8/I11 recurring"},
+  "risk_sequence": "REHP-1 (custody foundation) -> REHP-2 (dependency control) [MANDATORY pre-qualification] -> REHP-3 CIPR / REHP-5 manifest / REHP-6 integration [incremental] -> REHP-4 provenance / partitioning [deferred]",
+  "minimum_pre_qualification": "REHP-1 + REHP-2 + G1-R1 (G1-R1 mandatory for authority separation before trusted enrollment/qualification/activation)",
+  "deferred_enhancements": "D8/SBOM-signing, parallel partitioning, deep provenance",
+  "g1r1_relationship": "engineering (custody/inventory/smoke) can proceed first; the authority-separation CLAIM requires G1-R1 — they are complementary, not serial-blocking",
+  "b3d_b3e_relationship": "β3-D actual operational qualification should consume REHP-1+2 controls as inputs (execution custody + dep reproducibility); β3-E closure consumes the complete record. REHP does not block β3-D absolutely — it strengthens its evidence basis",
+  "roadmap_impact": "bounded — incremental milestones in existing source areas; does not gate unrelated AI filmmaking development (DEC-REHP-09); only qualification-critical paths consume the controls",
+  "program_vs_subset": "recommend the SUBSET as mandatory (REHP-1+2); rest incremental/deferred — whole program is NOT an automatic prerequisite",
+  "proposed_next_authorization": "REHP-1 — bounded execution+evidence custody foundation implementation (ECG core + AEC core + TEI labeling + D2 resolved-inventory artifact), with named file-change boundary",
+  "unresolved_owner_decisions": ["confirm C-with-D-staging vs alternatives", "G1-R1 timing relative to REHP-1/2", "D3 lock format (constraints vs uv.lock vs per-env)", "durable evidence store location", "tracked checkpoint snapshot-semantics wording", "doc-sync PR now vs later milestone", "whether CIPR's telemetry ships inside REHP-1 reporter change or REHP-3", "ratify mandatory subset REHP-1+2"]
+}

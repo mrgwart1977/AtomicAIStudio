@@ -1,0 +1,24 @@
+=== ORIGINAL 36-FILE PROPOSAL — PRESERVED + RECONCILED
+(§52-§55) ===
+
+Historical proposal (sealed R55C/15-16): population 36 files/
+36 unique objects / 1,614,366 B; index 9,204 B sha256
+8309b2595d53fcc671affa7ef79bade71eb889aa8807b533fd47903e2aa536a1;
+metadata 802 B sha256
+b6e46287510e81938b5a728eca86aefb93c96bf0b506f8d64212e72508f59dda;
+retained/dest 1,624,372 B; combined 3,248,744 B; proposed
+writes 152 / vreads 76 / duration 300 s.
+
+§54 OPERATION-CLASS RECONCILIATION — original 152 decomposes:
+  dir creates 4 (D: genroot+objects=2; E: genroot+objects=2)
+  payload tmp-create+finalize 36×2×2dest = 144
+  index O_EXCL direct-create ×2dest = 2
+  metadata O_EXCL direct-create ×2dest = 2
+  TOTAL = 152 — VALID, consistent with admitted base
+  conventions (payload tmp+finalize; index/meta direct
+  create). NOT merely 4×38 coincidence — class-derived.
+  vreads 76 = (36+1+1)×2 — consistent.
+
+STATUS: superseded prospectively by Option B (59-file
+consolidated population). Preserved unchanged as historical
+evidence; no execution under it.

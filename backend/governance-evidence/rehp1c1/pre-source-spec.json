@@ -1,0 +1,125 @@
+{
+  "artifact": "rehp1c1-pre-source-spec",
+  "schema": "rehp1c1-spec/v1",
+  "deliverables": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "created_utc_observed": "2026-12-05T21:10:00Z",
+  "timestamp_provenance": "machine-observed at authoring",
+  "architecture_reconciliation": {
+    "filename_check": "rehp1c0 a19 artifact specifies backend/governance/uem.py + backend/tests/test_governance_uem.py — DEC-REHP-111 paths match exactly, no reconciliation needed",
+    "boundary": "pure representation layer: no fs writes, no subprocess, no publication calls; publication compatibility = canonical bytes + lifecycle record semantics only (orchestration is 1C-IV)"
+  },
+  "schemas_and_versions": {
+    "manifest": "unified-evidence-manifest/v1",
+    "artifact": "uem-artifact/v1",
+    "association": "uem-association/v1",
+    "occurrence_identity_domain": "uem-occurrence/v1",
+    "record_identity_domains": "uem-manifest/v1 | uem-artifact/v1 | uem-association/v1 | uem-occurrence/v1 (record_type + version inside hashed content — UEM-R11)"
+  },
+  "manifest_fields": {
+    "required": ["schema", "manifest_id", "artifacts"],
+    "optional": ["associations", "metadata", "created_utc_observed", "evidence_root_class", "manifest_digest"],
+    "prohibited_acceptance_authority_fields": ["acceptance", "owner_acceptance", "accepted", "ratified", "ratification", "promotion", "promoted", "approved", "merge_authorized", "requirements", "acceptance_requirements"],
+    "manifest_id": "_ID_RE ^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+    "manifest_digest": "sha256 over canonical manifest minus manifest_digest field (self-exclusion, ecg content_digest pattern); declared value must equal recomputed"
+  },
+  "artifact_fields": {
+    "required": ["schema", "logical_id", "content", "occurrence", "classification", "locator"],
+    "optional": ["occurrence_id", "observed_disposition", "metadata"],
+    "content": {"sha256": "hex64 optional (required unless class rules forbid)", "size_bytes": "int >=0 optional"},
+    "occurrence": {"exec_ref": "optional string", "ci": "optional {run,attempt,job}", "instance": "int >=1 (default 1)"},
+    "occurrence_id": "declared value must equal recomputed record_identity('uem-occurrence','v1',{content_sha256,size_bytes,occurrence}) — byte-identical content from different executions/attempts yields distinct occurrence identities (UEM-R12)",
+    "locator": {"root_class": "repo-relative | evidence-root | temp | external", "path": "strict logical locator ^[a-z0-9][a-z0-9_./-]{0,511}$, segments non-empty, no '..', no drive/UNC/leading-slash (lexical only — no containment claim, UEM-R20)"}
+  },
+  "classification_dimensions": {
+    "byte_availability": ["complete", "partial", "recorded_identity_only", "derived_summary", "simulated", "missing", "unavailable"],
+    "origin": ["execution", "ci", "authored", "derived", "synthetic", "external"],
+    "representation": ["raw", "redacted_derivative", "identity_only", "summary"],
+    "identity_verification": ["byte_verified", "identity_recorded", "claimed_only", "unverified"],
+    "disposition_provenance": ["actual_observed", "inferred"],
+    "sensitivity": ["public_safe", "redacted_derivative", "restricted"],
+    "lifecycle": ["draft", "finalized", "verified_published", "superseded"],
+    "combination_rules": [
+      "byte_availability in {missing,unavailable,recorded_identity_only,derived_summary} => identity_verification != byte_verified",
+      "byte_availability in {missing,unavailable} => identity_verification == unverified",
+      "representation==raw => sensitivity==public_safe",
+      "sensitivity==restricted => content.sha256 absent AND representation != raw",
+      "observed_disposition.provenance==inferred => inference_basis non-empty string required",
+      "lifecycle==verified_published => byte_availability in {complete,simulated} is permitted; synthetic origin never upgrades to operational evidence"
+    ]
+  },
+  "association_spec": {
+    "edge_fields": ["schema", "type", "from", "to"],
+    "optional_edge_fields": ["resolution", "correction", "note"],
+    "types": {
+      "supersedes": "artifact->artifact; out-degree <=1; at most one successor per predecessor; correction {reason:bounded-str, scope:'this-instance-only'} required; acyclic",
+      "derived_from": "artifact->artifact",
+      "archive_member_of": "artifact->artifact (member->archive); member identity distinct from archive identity (UEM-R5)",
+      "produced_by": "artifact->external-ref; may be unresolved_external",
+      "receipt_for": "artifact->artifact",
+      "reservation_of": "artifact->artifact",
+      "verifies": "artifact->artifact"
+    },
+    "rules": "self-reference prohibited on supersedes/archive_member_of/derived_from; duplicate identical edges refused; conflicting edges (same from+type, different to, where cardinality<=1) refused; unresolved external refs explicit via resolution='unresolved_external' (syntactic validity != verification); supersedes+derived_from traversal bounded by association ceiling; cycle on supersedes = refused",
+    "ratification_note": "supersession record is structural; carries no owner ratification semantics (UEM-R14)"
+  },
+  "canonicalization_and_identity": {
+    "encoding": "evidence_schema.canonical_json_bytes reused (sorted keys, compact separators, UTF-8) — no competing encoder",
+    "strict_input": "evidence_schema.strict_json_loads reused (duplicate-key rejection); bool-in-int refused; non-finite refused; surrogates refused; int |v|<=2^63-1",
+    "sequence_semantics": "ORDERED_SEQUENCES = {artifacts (authored order preserved), merge_parents (verbatim), event_sequence}; UNORDERED = {required_contexts, permitted_exception_classes} canonicalized sorted-unique; canonicalization never alters semantics (UEM-R19)",
+    "duplicates": "logical_id unique; occurrence_id unique across artifacts; identical content permitted only with distinct valid occurrence identities"
+  },
+  "resource_accounting": {
+    "applicable_in_1C_I": {
+      "manifest_bytes": 1048576, "artifact_count": 4096, "association_count": 16384,
+      "execution_refs": 1024, "ci_jobs": 64, "ci_attempts": 16,
+      "metadata_depth": 16, "metadata_nodes": 4096, "string_bytes": 8192,
+      "temporal_event_refs": 8192, "exception_refs": 256
+    },
+    "deferred": "artifact measurement bytes (1 GiB) and directory enumeration (10,000) belong to bounded observation (1C-III); findings count (2,048) + result size (256 KiB) belong to evaluator output (1C-III/IV); requirements size (128 KiB) belongs to A4 contract",
+    "scopes": "per-record field bounds + per-collection count bounds + per-manifest byte bound + aggregate metadata-node budget counted once across all metadata trees",
+    "interaction_rules": ["metadata_nodes and temporal_event_refs counted independently (different namespaces); aggregate metadata node budget is global, not per-object", "byte-size bounds and count bounds evaluated independently; exceeding either refuses", "all bounds are ceilings — simultaneous maxima not achievable in one manifest"],
+    "exhaustion": "deterministic UEMRejected LIMIT_EXCEEDED at the first exceeded bound; no truncation of authoritative evidence"
+  },
+  "sensitive_evidence": "restricted class forbids published sha256 and raw representation (UEM-R21); no actual secrets; synthetic sentinels only in tests; error/finding messages never echo >128 chars of offending input and never echo restricted values",
+  "primitive_reuse": "evidence_schema: canonical_json_bytes, strict_json_loads, HEX64_RE, HEX40_RE, bounded_reason, path validation style; publication primitives NOT imported (boundary); ecg_* NOT imported",
+  "dependency_graph": "uem -> evidence_schema -> (stdlib); tests -> uem, evidence_schema, publication(optional compat check), tmp_path",
+  "implemented_vs_deferred": {
+    "UEM-R1": "implemented (schema-version refusal)", "UEM-R2": "implemented (canonical encoding reuse)",
+    "UEM-R3": "implemented (programmatic assemble_inventory over supplied entries; filesystem enumeration itself deferred to 1C-III bounded observation)",
+    "UEM-R4": "implemented (manifest_digest self-exclusion + manifest-file inventory exclusion rule)",
+    "UEM-R5": "implemented (archive/member distinct records + archive_member_of edge)",
+    "UEM-R6": "implemented (classification dims + provenance fields)",
+    "UEM-R7": "implemented (supersedes/correction edges, originals preserved)",
+    "UEM-R8": "structurally represented (canonical bytes + lifecycle states; publish_final compatibility asserted in test via create_temp+publish on tmp dir — actual orchestration deferred to 1C-IV)",
+    "UEM-R9": "implemented (sensitivity dims + restricted rules)",
+    "UEM-R10": "implemented (version-pinned; unknown version refused)",
+    "UEM-R11": "implemented (domain-separated record identities)", "UEM-R12": "implemented (content vs occurrence)",
+    "UEM-R13": "implemented (typed edges + validation)", "UEM-R14": "implemented (supersession semantics)",
+    "UEM-R15": "implemented (independent classification dims)", "UEM-R16": "implemented (observation-point distinctions in classification/provenance; actual measurement deferred to 1C-III)",
+    "UEM-R17": "implemented (strict validation)", "UEM-R18": "implemented (applicable ceilings + scopes; deferred bounds assigned to later stages)",
+    "UEM-R19": "implemented (ordered/unordered semantics)", "UEM-R20": "implemented (logical references, lexical only)",
+    "UEM-R21": "implemented (sensitive restrictions)", "UEM-R22": "implemented (independent literal test vectors embedded in regression file)",
+    "TEI-R11/R12, AEC-R13/R14/R15": "REGISTERED ONLY — no implementation"
+  },
+  "exact_regression_inventory": {
+    "N": 12,
+    "identities": [
+      "tests/test_governance_uem.py::test_u01_canonical_identity_and_independent_vectors",
+      "tests/test_governance_uem.py::test_u02_strict_validation_refusals",
+      "tests/test_governance_uem.py::test_u03_content_vs_occurrence_identity",
+      "tests/test_governance_uem.py::test_u04_archive_extracted_distinct_identities",
+      "tests/test_governance_uem.py::test_u05_association_integrity",
+      "tests/test_governance_uem.py::test_u06_supersession_preserves_original_no_ratification",
+      "tests/test_governance_uem.py::test_u07_independent_classification_dimensions",
+      "tests/test_governance_uem.py::test_u08_observation_point_distinctions",
+      "tests/test_governance_uem.py::test_u09_self_digest_exclusion_and_no_self_acceptance",
+      "tests/test_governance_uem.py::test_u10_ordered_unordered_semantics",
+      "tests/test_governance_uem.py::test_u11_resource_ceiling_refusals",
+      "tests/test_governance_uem.py::test_u12_logical_reference_and_sensitive_restrictions"
+    ],
+    "scenario_coverage": "canonical/vectors+domain-separation+equivalence, strict malformed refusals, occurrence distinct+conflict, archive/extracted, edge rules+cycle+unresolved, supersession preservation+scope, dimension combos, observation classes, self-digest+no-acceptance, ordered/unordered, ceiling exhaustion, locator+sensitive",
+    "expected_totals": {"collection": 4692, "formal_b": "12/12", "formal_f_passed": 4675, "formal_f_skips": 17, "ci_passed": 4682, "ci_skips": 10},
+    "execution_budget": {"E1": 1, "E2": "conditional max 1", "A": 1, "B": 1, "C": 1, "D": 1, "E": "each op once", "F": 1, "G": "1 PR CI run"}
+  },
+  "mandatory_stops": "per section 41"
+}

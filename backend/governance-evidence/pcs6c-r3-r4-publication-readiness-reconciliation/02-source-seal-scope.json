@@ -1,0 +1,15 @@
+{
+  "schema": "pcs6cr3r4-seal/v1",
+  "seal_digest": "0c6ecf6baddab79230ca006dd3b4684e12a81ac8b16c04223df8cdee151f26c3",
+  "recipe": "sha256(complete `git diff` bytes) + per-file sha256 of the 2 boundary files vs base 859e505",
+  "scope": "COMPLETE tracked diff — since `git diff` covers every tracked path, a deletion of any tracked file would have altered the digest; at seal time diff contained ONLY the 2 boundary modifications → full tracked-tree integrity established at seal moment (09:42), not merely 2-file identity",
+  "post_seal_checks": [
+    "post-V7 file sha256 re-verify MATCH (both boundary files)",
+    "committed blob sha256 == file sha256 (e9a338b3, dd6026a2)",
+    "current hash-object all-10 MATCH"
+  ],
+  "gap": "no continuous monitoring — boundary-file state between checkpoints is verified-by-sampling not by proof",
+  "index_state": "not separately sealed",
+  "untracked_fixtures": "emitter exe + ps1 in TEMP — outside seal (documented)",
+  "env_identities": "interpreter paths recorded in runtime file"
+}

@@ -1,0 +1,112 @@
+{
+ "stage": "pcs6c-r3-r11",
+ "doc": "14-gate-ledger",
+ "schema": "gate-ledger/v2",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR11-01": {
+   "verdict": "PASS"
+  },
+  "RR11-02": {
+   "verdict": "PASS"
+  },
+  "RR11-03": {
+   "verdict": "PASS"
+  },
+  "RR11-04": {
+   "verdict": "PASS"
+  },
+  "RR11-05": {
+   "verdict": "PASS"
+  },
+  "RR11-06": {
+   "verdict": "PASS"
+  },
+  "RR11-07": {
+   "verdict": "PASS"
+  },
+  "RR11-08": {
+   "verdict": "PASS"
+  },
+  "RR11-09": {
+   "verdict": "PASS"
+  },
+  "RR11-10": {
+   "verdict": "PASS"
+  },
+  "RR11-11": {
+   "verdict": "PASS"
+  },
+  "RR11-12": {
+   "verdict": "PASS"
+  },
+  "RR11-13": {
+   "verdict": "PASS"
+  },
+  "RR11-14": {
+   "verdict": "PASS"
+  },
+  "RR11-15": {
+   "verdict": "PASS"
+  },
+  "RR11-16": {
+   "verdict": "ASSESSED"
+  },
+  "RR11-17": {
+   "verdict": "PASS"
+  },
+  "RR11-18": {
+   "verdict": "PASS"
+  },
+  "RR11-19": {
+   "verdict": "FAIL"
+  },
+  "RR11-20": {
+   "verdict": "PASS"
+  },
+  "RR11-21": {
+   "verdict": "PASS"
+  },
+  "RR11-22": {
+   "verdict": "PASS"
+  },
+  "RR11-23": {
+   "verdict": "PASS"
+  },
+  "RR11-24": {
+   "verdict": "PASS"
+  },
+  "RR11-25": {
+   "verdict": "FAIL"
+  },
+  "RR11-26": {
+   "verdict": "FAIL"
+  },
+  "RR11-27": {
+   "verdict": "FAIL"
+  },
+  "RR11-28": {
+   "verdict": "ASSESSED"
+  },
+  "RR11-29": {
+   "verdict": "PASS"
+  },
+  "RR11-30": {
+   "verdict": "PASS"
+  }
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 24,
+  "ASSESSED": 2,
+  "FAIL": 4
+ },
+ "notes": {
+  "RR11-12": "F-2-795 root cause revised+confirmed (degenerate sync-return spin)",
+  "RR11-16": "overlapped async lifecycle correction was itself defective on this system; replaced by synchronous RDCW with equivalent lifecycle accounting (one read in flight, instrumented) \u2014 gate interpreted, not literally satisfied as 'asynchronous'",
+  "RR11-19": "harness lifecycle-aware finalization incomplete \u2014 F-2-799 unguarded post-check crash",
+  "RR11-25": "mandatory qualification failed at VS-18 (F-2-797); 19/36 executed, 17 PASS + VS-19 PASS-but-unauthorized + VS-18 FAIL + 16 NOT-EXECUTED unrecorded",
+  "RR11-26": "mandatory-stop precedence violated once \u2014 F-2-798 VS-19 bypassed ABORT",
+  "RR11-27": "final verification cannot run \u2014 qualification failed"
+ }
+}

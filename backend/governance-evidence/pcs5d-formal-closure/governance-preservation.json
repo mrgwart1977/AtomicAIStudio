@@ -1,0 +1,11 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "authority_freshness": "zero new effective decisions since OD107; committed AGENTS.md/ROADMAP.md semantically correct at checkpoint a65e2291",
+ "documentation_status_lag": "after this closure the committed docs describe PCS-5 as pending - historical lag recorded; the create-only closure record governs effective status; NO recursive PCS-6 synchronization initiated",
+ "durability": "OD56 continuity - no new material risk; Track A deferred; independent recovery unestablished; RGH-1D open",
+ "integrity": "A+ and AT-01..10 preserved; Tier-1 2190+12; Tier-2 574/17; policy d3b7d962; approved skip registry unchanged; no workflow/timeout/classifier/evaluator/lock/policy/settings modification",
+ "kind": "governance-preservation/v1",
+ "ruleset": "26991619 active; 7 required contexts @15368; strict required checks true; bypass actors []; deletion + non_fast_forward rules present",
+ "sha_pinning": "sha_pinning_required TRUE (repo actions permissions); all 5 actions in ci.yml pinned to full 40-char SHAs",
+ "worktree": "dirty worktree b6c84b28 (+4/+294/-68) preserved; stale local main 3fecfeda; all branches/worktrees preserved; shallow detected - remote ancestry used; author metadata preserved"
+}

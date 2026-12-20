@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "kind": "ratified-governance-preservation/v1",
+ "policy": "disposition-policy/v2 d3b7d962 unchanged; skip registry unchanged",
+ "ruleset": "26991619 active; 7 required contexts @15368; SHA-pinned; no bypass",
+ "tier1": "2190+12 mechanically enforced (manifest 5aeb48be, --require-ratified PASS on merged-main occurrence)",
+ "tier2": "574 nodes/17 files = 476+98/16+1 - descriptive inventory reconciled, no enforcement expansion"
+}

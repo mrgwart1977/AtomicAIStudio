@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "chronology_clarification": "OD104 report listed OD75/OD81 after OD77 for narrative grouping; effective chronology is OD75(2026-12-12T08:07:30Z)->OD76(08:36:55Z)->OD77(13:39:04Z)->OD81->OD99; decision numbering and effective chronology coincide; append-only clarification, records unchanged",
+ "kind": "positive-authority-reconciliation/v1",
+ "method": "held/deferred classifications verified against positive originating or subsequent authority, not mere absence of closure records",
+ "samples": {
+  "AEC-R13..15": "explicitly deferred in OD64 staged alternative + OD69 closure record",
+  "ECG-PCT": "listed as operational prerequisite in 1B-H closure c3 list",
+  "G1-R1": "deferred prerequisite in G1 hybrid disposition",
+  "REHP-3..6": "separately gated program stages - never authorized",
+  "REQ-1D-10": "deferred as unratified in OD75 closure",
+  "REQ-2-08/D8": "deferred in OD99 closure",
+  "RGH-1D": "open - explicitly not satisfied in OD55 record",
+  "RR-05": "remains held - no authority"
+ }
+}

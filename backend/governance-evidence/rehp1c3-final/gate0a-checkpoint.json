@@ -1,0 +1,79 @@
+{
+  "artifact": "rehp1c3-final-gate0a-checkpoint",
+  "schema": "rehp1c3final-gate0a/v1",
+  "deliverables": [1],
+  "created_utc_observed": "2026-12-06T14:35:50Z",
+  "timestamp_provenance": "machine-observed",
+  "owner_authorization": {
+    "instruction_title": "ATOMIC AI STUDIO - REHP-1C-III FINAL ACCEPTANCE RECONCILIATION, CONDITIONAL EXACT-HEAD MERGE, FRESH MERGED-MAIN VERIFICATION, CHECKPOINT PROMOTION AND SUBSEQUENT READINESS AUTHORIZATION",
+    "decisions": "DEC-REHP-233-247",
+    "bounded_sequence": "read-only Stage A reconciliation (J1-J20) -> conditional one-time exact-head merge -> one fresh merged-main CI observation -> conditional promotion -> readiness record"
+  },
+  "accepted_checkpoint": {
+    "main": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "verified_origin_main": "309b25cb7808c613726931366121c270dc5b7f7c (fetched 2026-12-06; identical)",
+    "accepted_pr": 228,
+    "accepted_merged_main_ci": "47592706242",
+    "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "disposition_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "rehp1c2_final_custody_manifest": "3d1c9324797214d42fa449e1e5a09b80a7e3b045fc5996ddc02debe66d9de0f4 (4547 bytes)",
+    "inventories": {
+      "backend_collection": 4724, "backend_ci_passed": 4714, "backend_ci_skips": 10,
+      "local_passed": 4707, "local_skips": 17, "ecg": 33, "publication": 14, "uem": 12,
+      "tei": 32, "verifier_reporter": 87, "tier2_governance_infra": 178, "qualification": 193,
+      "enrollment": 227, "protected_membership": 2190, "protected_files": 23,
+      "conditional_local_exceptions": 6, "migration": "0030_u4"
+    }
+  },
+  "immutable_candidate": {
+    "pr": 229,
+    "branch": "impl/u5d0b-rehp-1c-iii-aec",
+    "commit": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "direct_parent": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "remote_head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b (no subsequent push)",
+    "tracked_file_inventory": {
+      "backend/governance/aec.py": "A (+1446)",
+      "backend/tests/test_governance_aec.py": "A (+669)"
+    },
+    "existing_tracked_modifications": 0,
+    "pr_state": {"state": "OPEN", "isDraft": false, "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN", "baseRefOid": "309b25cb7808c613726931366121c270dc5b7f7c"}
+  },
+  "tested_merge": {
+    "sha": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+    "ordered_parents": ["309b25cb7808c613726931366121c270dc5b7f7c", "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"],
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "tree_equivalence": "candidate tree == tested merge tree"
+  },
+  "ci_identities": {
+    "run": 47604111051,
+    "observed_attempts": 2,
+    "original_cancelled_job": {"id": 145938763838, "name": "backend (3.14)", "conclusion": "cancelled", "classification": "incomplete verification"},
+    "recovery_job": {"id": 145963008475, "name": "backend (3.14)", "attempt": 2, "conclusion": "success", "window": "2026-12-06T05:11:18Z-06:11:45Z"},
+    "recovery_artifact": {"name": "governance-evidence-backend-314-47604111051-2", "id": 15973257759, "evidence_sha256": "1d62c858f06237bc7b96ed35aa4ea3836a00f2794ca3375ddb07149c869b9a56", "evidence_bytes": 2936480, "zip_sha256": "53472deaff9abf96d41d1f10cf5afc3d9683d9d35be03070c534c90f5889ef67", "zip_bytes": 174503}
+  },
+  "gate0_verifications": {
+    "worktree": "zero tracked modifications; HEAD=ec31cd1; untracked evidence dirs only",
+    "otel_pin": "opentelemetry-api==1.45.3 (pyproject.toml:34)",
+    "backend_timeouts": "timeout-minutes: 75 on both backend legs (ci.yml lines 91, 169)",
+    "ruleset": "26991619 'Atomic Dream Engine - Main Protection' enforcement=active",
+    "migration_head": "0030_u4 (backend/app/db/alembic/versions/0030_u4_compat_verdicts.py)",
+    "historical_fingerprints": "membership 5aeb48be... / policy d3b7d962... independently recomputed 2026-12-06 under DEC-REHP-219-232 Gate 0 and recorded in rehp1c3-ci-recovery/stage-r-reconciliation.json; retained",
+    "unrelated_holds": "all section-23 holds preserved; none touched"
+  },
+  "conditional_authorities": {
+    "merge": "exactly one: gh pr merge 229 --merge --match-head-commit ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b, only after Stage A PASS / PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+    "readiness": "at most one transition, and only if PR is draft (currently false - not draft)",
+    "merged_main_ci": "exactly one normal fresh push-event attempt; all six contexts must execute and pass; no rerun",
+    "promotion": "create-only, only after Stage C PASS",
+    "readiness_record": "one bounded read-only record"
+  },
+  "mandatory_stop_conditions": "section 22 of DEC-REHP-233-247 letter adopted verbatim; no automatic recovery; no promotion after stop",
+  "preservation": [
+    "original E1/E2 failures, 34-site correction, mandatory stop, two-guard correction, E3",
+    "attempt-1 cancellation as incomplete verification",
+    "DEC-228 exact cross-attempt association only",
+    "P1-P10 evidence procedures; create-only artifacts under backend/governance-evidence/rehp1c3-final/"
+  ]
+}

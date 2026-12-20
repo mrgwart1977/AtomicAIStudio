@@ -1,0 +1,18 @@
+{
+ "active_main": "1e300e38c8c5539eaf6897a37938e1f46262c85e (unchanged)",
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "baseline": "5040 active collected - unpromoted",
+ "closures": "REHP-1C/1D/1E preserved; Track A deferred; RGH-1D open",
+ "dirty_worktree": "b6c84b28 preserved",
+ "holds": "ECG-PCT, G1-R1, REQ-1D-10, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Req-4, REQ-2-08, D8 preserved",
+ "kind": "preservation/v1",
+ "occurrences": [
+  "OD90 49034033651/1",
+  "OD92 49051317057/1"
+ ],
+ "pr249": "OPEN, head 033ad51 (unchanged - no push performed)",
+ "remote_branch": "impl/rehp2-dependency-lock-foundation @033ad51",
+ "ruleset": "26991619 / 7 contexts @15368",
+ "stale_main": "3fecfeda preserved",
+ "successor_local_only": "ccac2f23e528e829747b8075674d03044599a29a"
+}

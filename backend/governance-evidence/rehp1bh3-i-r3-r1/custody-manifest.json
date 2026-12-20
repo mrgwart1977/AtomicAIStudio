@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1bh3-i-r3-r1-custody-manifest",
+ "schema": "rehp1bh3ir3r1-custody/v1",
+ "created_utc_observed": "2026-12-07T03:41:00Z",
+ "authorization": "DEC-REHP-597..620",
+ "artifacts": [
+  {
+   "path": "f-r1-record.json",
+   "sha256": "8fbc7ca6c2ec15ece10b487822bc037fef923be97b16201c218382ecf42d7c34",
+   "bytes": 2635
+  },
+  {
+   "path": "gate0-verification.json",
+   "sha256": "1b0eb80e4f7f3d175f5c92a9a1e55bb1baaec274bce96542bb1562ead0554075",
+   "bytes": 4806
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "a253f85899138a8659a4259fa451bf41ab567ad685ffd02b571e94ec0849bc3d",
+   "bytes": 3210
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "263706dec0b9481f73b3692028cc71a0506f19b052113215489c845b3449be4c",
+   "bytes": 22670
+  }
+ ],
+ "external_retained": [
+  {
+   "path": "../../../../AtomicAIStudio-h3i-r3/backend/governance-evidence/rehp1bh3-i-r3-local-evidence-r1.jsonl",
+   "sha256": "8d05ff1b55acb5b200756522774d29fee00a054dfba938f9810af09d6c755fdd",
+   "bytes": 2986371,
+   "note": "canonical F-R1 evidence retained in candidate worktree"
+  }
+ ],
+ "self_digest": "excluded - identity in outer receipt",
+ "principles": "P1-P10: real exit captured, create-only unique dir, no overwrite, complete identities, classification distinguished (retained bytes vs recorded-only)"
+}

@@ -1,0 +1,28 @@
+R50F STAGE-B FRESH PLAN SEAL (pre-execution)
+CANDIDATE: r6 be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515
+  48061B staged verbatim .od192-stage/harness.py.
+DRIVER: probe_r50e.py 7ead2ee2d742e9403e417c42850c49a6d6d7c28a3e7c4ab09cfda6e2908ccec5
+  14292B — T1..T6 corrected (main() scope, unique vkind selection, Option C
+  independent legs, incremental atomic persistence, structured exception
+  provenance exc_ok type+origin+cause). Assertions enabled: PYTHONOPTIMIZE
+  unset, no -O (env+argument inspection, no creation consumed).
+EXTRACTION: main-scope STOP_OK/IN_WINDOW :519-520; VS-20 post-check :667-672
+  via NOT-EXECUTED-guard + 'e.get("vkind")' unique filter; module machinery
+  CaseLedger/LEGAL_*/FULL_ROSTER/write_ledger/check/_end_case.
+VECTORS: 23 across 17 classes incl. V14 exc_expected (all 3 legs must raise
+  AttributeError at the intended .get access — book legs origin probe_r50e,
+  subst leg origin <r6-postcheck-667-672>); pos leg PASS + neg leg FAIL->
+  override+abort+suppression; per-vector atomic checkpoints; complete flag
+  at end only.
+SESSION LIMITS: exactly 1 deterministic session (consumed at invocation);
+  at most 1 conditional VS-20-only occurrence; no replacement.
+RUNTIME: python.exe 246221b5; launcher ab473dd7; supervisor 25cb7a97;
+  sequencer e6f7b4a0 staged; 7 workloads pinned; fresh .od192-env/vs20-r50f.
+STAGING .od192-stage: 11 pinned artifacts + 1 cfg (12 files) verified.
+ENVELOPE (fresh, cumulative): cfg JSON parse check 1 (consumed) + probe
+  session 1 + launcher 1 + harness 1 + supervisor 1 + workload 1 =
+  max 6 successful creations; attempts <=6. Single interval; no transfer.
+TIMING: probe session 60s; launcher deadline 120s.
+DIAGNOSTICS: tee stdout+stderr + PIPESTATUS exit on the single invocation.
+STOP: any vector miss, wrong exception provenance, persistence failure,
+  identity drift, VS-20 FAIL/abort.

@@ -1,0 +1,27 @@
+{
+  "schema": "pcs6cr3-findings/v1",
+  "new": [
+    {
+      "id": "F-2-770",
+      "title": "OD138 evidence-retention overwrites (harness v1 + parse-error consoles)",
+      "class": "process/evidence",
+      "state": "OPEN",
+      "detail": "unique-per-attempt artifact dirs required before writing in future stages"
+    },
+    {
+      "id": "F-2-771",
+      "title": "OD139 execution-count deviation: 34 direct + 34 nested smoke executions vs 30-direct ceiling",
+      "class": "process/authority",
+      "state": "OPEN",
+      "detail": "owner disposition required; section-20 nested-execution accounting clause outstanding"
+    }
+  ],
+  "preserved": [
+    "F-2-765",
+    "F-2-766 OPEN",
+    "F-2-767",
+    "F-2-768 (addressed by candidate, remains open until merged+qualified)",
+    "F-2-769",
+    "occurrence 49464062375/1 permanently unsuccessful"
+  ]
+}

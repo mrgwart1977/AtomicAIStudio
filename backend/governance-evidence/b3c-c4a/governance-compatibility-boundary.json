@@ -1,0 +1,51 @@
+{
+  "artifact": "u5d0b-b3c-c4a-governance-compatibility-and-boundary",
+  "NON_AUTHORITATIVE": true,
+  "constants_to_evolve": {
+    "governance/evidence_schema.py": [
+      "EXPECTED_FILE_HASHES += 3 entries (3c4dfd7a..:43, 6d763493..:54, c69bc086..:96); assert len==23; assert sum==2190",
+      "BASELINE_TOTAL: 1997 -> 2190",
+      "RATIFIED_MEMBERSHIP_DIGEST: 80bedbab.. -> 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+      "provenance comment update (C-IV-B ratification reference)"
+    ],
+    "governance/protected_manifest.json": [
+      "membership += 193 sorted nodeids",
+      "membership_sha256 -> 5aeb48be..",
+      "protected_files += 3 (sorted)",
+      "file_counts += 3",
+      "baseline.total -> 2190",
+      "ratification block: prior<-B4-III entry, current<-C-IV-B authorization per established provenance-chain pattern"
+    ]
+  },
+  "constants_unchanged": [
+    "RATIFIED_POLICY_DIGEST d3b7d962 (policy canonical unchanged)",
+    "policy approved_exceptions (6, all non-qualification)",
+    "REASON_TEXT_TO_CLASS",
+    "ENV_KEY semantics",
+    "change-inventory GOVERNANCE_PATHS table"
+  ],
+  "verify_rules": "validate_manifest auto-adapts via S.EXPECTED_FILE_HASHES/S.BASELINE_TOTAL/expected_digest=S.RATIFIED_MEMBERSHIP_DIGEST; no verify.py change required; change-inventory classifies manifest->MANIFEST_CHANGE, evidence_schema->GOVERNANCE_INFRA_CHANGE, test file->GOVERNANCE_TEST_CHANGE automatically",
+  "a87_compat": "governance .py sources must contain NO protected-path literal - hash-keyed design preserved; new qual paths never appear in .py (test_h9 enforces)",
+  "existing_test_impact": "test_ratified_production_manifest_and_policy_validate + test_h9_manifest_files_map_to_expected_hashes adapt automatically (constant-driven); no existing assertion weakened; all 85 gov-infra node identities preserved",
+  "proposed_c4b_boundary": {
+    "MODIFIED": [
+      "backend/governance/protected_manifest.json",
+      "backend/governance/evidence_schema.py"
+    ],
+    "CONDITIONAL": [
+      "backend/tests/test_governance_verifier.py - only if owner ratifies proposed new regression nodes"
+    ],
+    "NOT_REQUIRED": [
+      "backend/governance/disposition_policy.json (no semantic change)",
+      "governance/verify.py",
+      "governance/reporter.py",
+      "qualification production sources and tests"
+    ]
+  },
+  "proposed_new_regressions": [
+    "assert all 3 qual protected_files present with exact counts (43/54/96) - ~1 node, optional",
+    "assert qualification membership subset == retained canonical qual identities - ~1 node, optional"
+  ],
+  "isolation_registry": "c1 _QUAL_CONSUMERS / c2 _APP_CONSUMERS / c3 _EVID_CONSUMERS registries unchanged; file-level granularity + substring-prefix sensitivity preserved; admitting isolation-test identities is sufficient - no scanner/allowlist change",
+  "M4_non_activation": "membership admission changes enforcement only - not synthetic-vs-production semantics; five declarations unaffected; no provenance claim"
+}

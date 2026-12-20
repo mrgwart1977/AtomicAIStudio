@@ -1,0 +1,144 @@
+{
+  "artifact": "c4d-r1-r15-consolidated-reconciliation",
+  "schema": "b3c-c4d-rrecon/v1",
+  "created_utc": "2026-12-05T05:58:40Z",
+  "method": "read-only retained-evidence reconciliation + deterministic repo/API inspection; zero pytest, zero supplemental enumeration",
+  "R1_c4c_acceptance": {
+    "result": "PASS",
+    "artifacts": {"gate0a": "75321f20(5276B)", "j1_j12": "9329676b(17070B)", "merge_checkpoint": "1088e78e(1474B)", "mmv": "d915ab3b(4565B)", "promotion": "f9ffa33c(2512B)", "custody": "f87e8cfb(3825B)", "pr220_readiness": "f78dbb16(2154B)", "c4d_readiness": "35271212(2597B)"},
+    "merge": "da6246a321524881a535f9c0bc7600a4021f9c80 parents [b496072,e2bdfa0] tree 1d78e560 = candidate; 3-file delta; blobs = originals",
+    "ordering": "CI ended 05:49:38Z -> verification record 05:51:17 local -> promotion 05:51:24 local / accepted_utc 05:51:30Z — promotion after verification CONFIRMED"
+  },
+  "R2_temporal_precision": {
+    "result": "PASS WITH PRESERVED LIMITATION",
+    "classes": {
+      "github_recorded": "PR#222 mergedAt 2026-12-05T00:56:27Z; PR#223 mergedAt 04:56:36Z — strongest external-event evidence",
+      "workflow_timestamps": "run 47457973110 backend-312 completedAt 02:02:40Z — authoritative for CI completion",
+      "process_records": "pytest console end=02:50:04Z (c4b local run); exec_id headers bind invocations",
+      "embedded_created_utc": "self-reported authoring labels inside artifacts (02:10Z/02:12Z were ~4-min-late estimates)",
+      "filesystem_mtimes": "promotion 21:07:38 / closure 21:07:39 local EST — CORROBORATING evidence only, not independently authoritative event proof",
+      "reported_estimates": "distinguished from clock reads"
+    },
+    "ordering_established_by": "merge+CI ordering from GitHub/workflow timestamps (strong); promotion/closure ordering from mtimes + content-dependency (promotion record cites completed run 47457973110 — could not be authored before its completion)",
+    "preserved_limitation": "~4-minute discrepancy between artifact created_utc labels and filesystem mtimes; mtime is corroborating not authoritative; exact second-level authorship precision of the promotion/closure records is UNRESOLVED — preserved as temporal-precision limitation",
+    "ordering_status": "established; no modification; no backdating performed"
+  },
+  "R3_ten_contract_fingerprints": {
+    "result": "PASS — all ten verified individually on accepted main da6246a",
+    "definitions": "the ten established versioned canonical fingerprint schemes (input-derived values; verification binds the exact scheme prefix + producer, per established closeout convention distinguishing contracts from fingerprints)",
+    "verified": [
+      "hw:v2: snapshot fingerprint — app/domain/hw_snapshot.py:203",
+      "hwid:v1: digest + hwid:nv: token (hwid:nv/v1) — app/domain/hw_identity.py:60-61",
+      "fpv1 compat-verdict inputs fingerprint — app/domain/compat_verdicts.py:179,552",
+      "dep:v1: resolution fingerprint — app/domain/dep_resolve.py:748",
+      "pipe:v1: pipeline-def fingerprint — app/domain/pipeline_defs.py:1307",
+      "pipectx:v1: pipeline-context fingerprint — app/domain/pipeline_defs.py:1344",
+      "pipeplan:v1: pipeline-plan fingerprint — app/domain/pipeline_plan.py:745",
+      "piperesult:v1: pipeline-result fingerprint — app/domain/pipeline_plan.py:761",
+      "plan:v2: plan fingerprint — app/domain/plan_preview.py:384",
+      "planresult:v1: plan-result fingerprint — app/domain/plan_preview.py:418"
+    ],
+    "contract_families_also_verified": "rref:v0 racq:v0 rgen:v0 renroll:v0 rtq:v1 lcfg:v1 hwid:nv/v1 execbind:v1 + identity_cached()/evidence_cached() @hardware.py:434/452",
+    "note": "no literal-value substitution; fingerprints are scheme-verified per established definition; no contract modification"
+  },
+  "R4_c1_closure": {
+    "result": "PASS",
+    "pr": 217, "head": "64d4f3ac", "merge_commit": "b5ddeca", "merged": "2026-12-04T02:32:24Z",
+    "implementation": "app/domain/qualification.py + tests/test_qualification_c1.py; candidate tree c7f41d5f",
+    "nodes": "43 qualification-evaluator identities all passed in every verified session",
+    "verified_aspects": "controlled profile/policy evaluation; deterministic normalization+evaluation; independent result dims (qual-result/v0 field set incl per_criterion/aggregate_dims/reasons); bounded inputs/outputs (WORK_BUDGET=4194304 BOUND_WORK refusal); canonical identities + domain-separated digests; synthetic issuer semantics; no caller-controlled policy weakening; no production consumer; non-activation preserved",
+    "deviations_preserved": ["candidate-parent deviation: parent 673822f tree-identical ancestor of main (disclosed variance)", "PR-readiness deviation: draft-opened produced no pull_request run; gh pr ready 217 @~01:24Z produced ready_for_review run 47242559169 — ratified nonblocking, not retro-authorized"],
+    "distinction": "synthetic evaluation != actual operational qualification"
+  },
+  "R5_c2_closure": {
+    "result": "PASS",
+    "pr": 218, "head": "9f60ab8c", "merge_commit": "83a8fce0", "merged": "2026-12-04T12:12:49Z",
+    "nodes": "54 qualification-applicability identities all passed",
+    "verified_aspects": "exact subject/result association; enrollment+integrity+hardware+config association; freshness+profile/policy association; explicit supersession; deterministic precedence; no hardware probe; no production consumer",
+    "deviations_preserved": ["L1 preliminary-candidate amendment: original 6318362 (parent b5ddeca) -> +1 line admitting tests/test_qualification_c1.py to _APP_CONSUMERS (blob 3378c24->eaae726); never pushed; ratified", "consumer-isolation collision: c2 literal prefix-superset of c1 registry tokens -> authorized registry adaptation; irreducible collision documented", "historical preliminary runs classified development/diagnostic, none counted as formal"]
+  },
+  "R6_c3_closure": {
+    "result": "PASS",
+    "pr": 219, "head": "d103b39c", "merge_commit": "2b799c7b", "merged": "2026-12-04T15:58:01Z",
+    "nodes": "96 qualification-evidence-custody identities all passed",
+    "failed_candidates_preserved": ["bdf0e3f tree 56cc3169 branch ...-evidence", "a8f9145 tree a0c3b17f6e492bab2935a70a564607ef11acd496 branch ...-recovery — both parented by 83a8fce, intact, unamended, zero remote refs"],
+    "corrections": "F1-F4 corrections + H5 malformed-result hardening verified in k1-k10-final-reconciliation",
+    "engineering_history": "controlled pre-freeze engineering verification; concurrent namespace init correction; namespace substitution verification — preserved",
+    "verified_aspects": "create-only publication; atomic publication commit point; bounded contention; cancellation semantics; historical-vs-current applicability; capacity+containment enforcement; no second enrollment ledger; no active production qualification pointer; no authenticated provenance",
+    "limitations": ["remote-absence does not strictly prove historical non-publication (K1)", "non-authenticated provenance", "observation-point races", "simulated reparse coverage", "file-level allowlist granularity"]
+  },
+  "R7_c4a_proposal": {
+    "result": "PASS — nine artifacts all present in b3c-c4a/",
+    "artifacts": ["gate0a-discovery", "existing-membership-inventory", "proposed-membership-delta", "qualification-inventory-193", "disposition-policy-assessment", "governance-compatibility-boundary", "negative-enforcement-cevif-plan", "c4b-readiness-decision", "custody-manifest"],
+    "verified": "proposed-membership-delta.json: proposed_total 2190, additions 193 (43/54/96), removals 0, renames 0, unrelated_additions 0, files 20->23, digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a = promoted accepted digest; NON_AUTHORITATIVE provenance flag preserved (proposal != self-authorization); policy unchanged; 6 exceptions unchanged"
+  },
+  "R8_original_c4b": {
+    "result": "PASS — fully preserved, never rewritten",
+    "candidate": "699e34c25a49b2208fecf68b946a415a30ebc551 tree ee9f03c6 parent 2b799c7",
+    "pr220": "OPEN head unchanged", "failed_ci": 47395381228,
+    "failure_evidence": "ci-artifacts-pr220-699e34c/: backend-312 evidence has 1771 unique failed nodes; backend-314 IDENTICAL set (set-equality recomputed); 13890 case records each",
+    "local_evidence": "evidence-c4b-699e34c.jsonl (local successful run on original candidate)",
+    "classification": "dependency-compatibility failure (opentelemetry-api 1.45.x / fastapi chain) — original mandatory stop honored; failed CI history intact"
+  },
+  "R9_rr07": {
+    "result": "PASS — RR-07-A..E + consolidated formally closed",
+    "evidence": "governance-evidence/rr07a rr07b rr07c(+recovery) rr07d rr07e(+merge) all present",
+    "preserved": "controlled causal verification; otel-api==1.45.3 correction; diagnostic-B custody limitations; unauthorized supplemental enrollment enumeration; missing verbatim supplemental command; original cancelled CI attempt; targeted recovery authorization+execution; sqlalchemy 2.1.9->2.1.10 drift; cross-attempt exception; fresh merged-main verification; closure chronology (J1); permanent residual limitation register; unestablished CI slowdown mechanism",
+    "not_reopened": true
+  },
+  "R10_c4b_integration": {
+    "result": "PASS",
+    "candidate": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3 direct parent b496072 tree 1d78e560",
+    "blob_equivalence": "3 governance blobs = originals (verified in J4 + merge checkpoint)",
+    "local_formal": "A-E all pass; canonical ae332052",
+    "ci": "47470068644 success; both canonical sessions verified",
+    "deviation": "J2-B: failed d-collection attempt-1 (exit1 preserved 356555B aebc8a46) + subsequent unauthorized nonmutating repetition — ratified bounded, recorded as deviation, ECG input"
+  },
+  "R11_promotion": {
+    "result": "PASS",
+    "transition": "1997 -> 2190 = +193/−0/0-renames/0-dups; files 20->23 (exactly qualification c1/c2/c3); GQ1/GQ2 added; gov 85->87; 6 exceptions + policy d3b7d962 unchanged",
+    "independent_verification": "digests recomputed on merged-main blobs (5aeb48be/d3b7d962 MATCH); all 2190 passed both envs of run 47481249582",
+    "distinction": "mechanical admission != operational qualification"
+  },
+  "R12_limitation_register": {
+    "result": "COMPILED — consolidated permanent register follows",
+    "register": [
+      "C-I: candidate-parent deviation (673822f tree-identical ancestor); PR-readiness deviation (draft->ready trigger); all identities synthetic; work budget = counting model not CPU guarantee",
+      "C-II: preliminary candidate amendment (6318362 +1 _APP_CONSUMERS line); consumer-registry literal prefix collision -> authorized adaptation",
+      "C-III: two failed candidates bdf0e3f/a8f9145 preserved; K1 remote-absence limitation; non-authenticated provenance; observation-point races; simulated-vs-actual reparse distinction; file-level allowlist granularity",
+      "C-IV-A: proposals NON_AUTHORITATIVE until owner ratification",
+      "C-IV-B original: dependency-compatibility CI failure (1771-node identical sets); mandatory stop; candidate frozen unpromoted",
+      "RR-07: permanent residual register — diagnostic-B exit-status/traceback custody, unauthorized supplemental enrollment enumeration, missing verbatim supplemental command, cancelled attempt, cross-attempt acceptance exception, sqlalchemy 2.1.9->2.1.10 drift, unestablished CI slowdown mechanism",
+      "C-IV-B integration: J2-B unauthorized repeated nonmutating governance-verification invocation (bounded ratified)",
+      "Temporal: ~4-min created_utc-vs-mtime discrepancy; mtimes corroborating not authoritative; second-level authorship precision unresolved",
+      "Dependency: local sqlalchemy 2.1.9 vs CI 2.1.10 ratified difference; complete-reproducibility not claimed; temporary pin requires separately authorized retirement",
+      "Performance: observed run-to-run CI duration variability, mechanism unestablished; CIPR pending"
+    ]
+  },
+  "R13_cevif_readiness": {
+    "result": "PASS — formalization spec prepared for docs stage",
+    "history_distinctions": "engineering verification / candidate freeze / formal acceptance verification / diagnostic investigation / corrective implementation / recovery authorization — distinguished across C-II amendment, C-III engineering runs, RR-07 targeted recovery, C-IV-B J2-B",
+    "formalization": "documentation-only per §26 CEVIF-01..12; no automatic allowance; no retroactive authorization; ECG/AEC may assess future mechanical enforcement"
+  },
+  "R14_pr220_supersession": {
+    "result": "PASS",
+    "state": "PR #220 OPEN head 699e34c unchanged; associated failed CI 47395381228; branch retained",
+    "record": "b3c-c4c/pr220-supersession-readiness.json f78dbb16 — association chain complete (699e34c -> RR-07 -> e2bdfa0 -> PR223 -> da6246a -> 47481249582 -> 5aeb48be)",
+    "proposed_closure_text": "prepared in Stage E spec (not posted)"
+  },
+  "R15_closure_readiness": {
+    "result": "PASS",
+    "technical_records": "all retained and verified (R1-R14)",
+    "inventories": "4633/193/227/2190/23/87/6/0030_u4 verified on accepted main",
+    "digests": "membership 5aeb48be + policy d3b7d962 recomputed MATCH on main",
+    "fingerprints": "both historical recomputed MATCH; ten contract fingerprints verified",
+    "readiness_spec": "b3c-c4c/c4d-closure-readiness.json 35271212 — four proposed doc paths resolved: docs/u5d0b-b3c-consolidated-closeout.md, ROADMAP.md, CHANGELOG.md, AGENTS.md",
+    "non_activation": "all five declarations present on main",
+    "holds": "all unrelated holds preserved"
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "ratified_limitations_this_stage": [
+    "R2: temporal precision limitation preserved explicitly (~4-min label-vs-mtime discrepancy; mtimes corroborating not authoritative)"
+  ],
+  "proceeds_to": "Stage B — documentation boundary + pre-source specification"
+}

@@ -1,0 +1,89 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-modified",
+ "events": [
+  {
+   "t": 0.0,
+   "t_abs": 1797644279.8903878,
+   "kind": "init",
+   "case": "VS-18",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797644279.8913908,
+   "kind": "runtime-verified",
+   "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+   "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+   "version": "3.12.16"
+  },
+  {
+   "t": 0.016,
+   "t_abs": 1797644279.9151893,
+   "kind": "inventory-pre",
+   "n": 12,
+   "missing": 0
+  },
+  {
+   "t": 0.016,
+   "t_abs": 1797644279.9172149,
+   "kind": "observer-native-ready",
+   "mechanism": "ReadDirectoryChangesW-sync"
+  },
+  {
+   "t": 0.016,
+   "t_abs": 1797644279.9172149,
+   "kind": "observe-start",
+   "min_seconds": 1.5
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.519242,
+   "kind": "fs-event",
+   "action": "modified",
+   "path": "fixture-10.txt"
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.520275,
+   "kind": "violation",
+   "vkind": "modified",
+   "path": "c:\\projects\\atomic-ai-studio\\.od188-env\\frontier-r48\\cases\\vs-18\\fixtures\\fixture-10.txt"
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.520275,
+   "kind": "stop-latch",
+   "reason": "fixture-modified"
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.520275,
+   "kind": "observer-shutdown",
+   "submitted": 1,
+   "completed": 1,
+   "cancelled": 0,
+   "failed": 0,
+   "outstanding": 0,
+   "outstanding_max": 1
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.524526,
+   "kind": "observe-abort",
+   "reason": "fixture-modified"
+  },
+  {
+   "t": 0.625,
+   "t_abs": 1797644280.524526,
+   "kind": "verdict-pre",
+   "verdict": "STOP-INTEGRITY"
+  }
+ ],
+ "first_violation": {
+  "vkind": "modified",
+  "path": "c:\\projects\\atomic-ai-studio\\.od188-env\\frontier-r48\\cases\\vs-18\\fixtures\\fixture-10.txt",
+  "t": 0.625,
+  "t_abs": 1797644280.520275
+ }
+}

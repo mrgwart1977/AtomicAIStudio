@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp2-1b1-metadata-reconciliation",
+ "schema": "dep-metadata-check/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "method": "each wheel's top-level dist-info METADATA: Name/Version identity vs filename+selection; Requires-Python recorded; Requires-Dist evaluated for win32+py3.12/py3.14 applicability",
+ "result": "ZERO undeclared applicable dependencies",
+ "non_applicable_marker_deps": [
+  "alembic->tomli python_version<3.11",
+  "anyio->exceptiongroup python_version<3.11",
+  "pyinstaller-hooks-contrib->importlib_metadata python_version<3.10",
+  "pytest->exceptiongroup,tomli python_version<3.11",
+  "pytest-asyncio->backports-asyncio-runner python_version<3.11"
+ ],
+ "extra_gated": "extras-conditioned requirements evaluated under declared extras context; standard extras covered by uvicorn chain selections",
+ "vendored_note": "setuptools wheel vendors 12 nested dist-info dirs - top-level dist-info identity used; benign, recorded",
+ "uvicorn_standard": "httptools,watchfiles,websockets,python-dotenv,pyyaml resolved; uvloop unix-only absent on win32 as expected"
+}

@@ -1,0 +1,18 @@
+R50A EXECUTION-CONTROL DECISION TABLE (static, prospective)
+# | situation                              | session consumed | next action                | prohibited                    | owner auth
+1 | first admitted deterministic invoke    | yes (at invoke)  | observe outcome            | none                          | covered by stage OD
+2 | invocation succeeds (all vectors)      | yes              | Stage D admission review   | extra vector/session          | Stage D per OD
+3 | exits unsuccessfully before vectors    | yes              | MANDATORY STOP, preserve   | any retry / 2nd invocation    | new OD required
+4 | some vectors execute then failure      | yes              | MANDATORY STOP, preserve   | retry / latch reset           | new OD required
+5 | incomplete diagnostics on failure      | yes              | preserve what exists, STOP | re-invoke to capture output   | new OD required
+6 | traceback capture after failure        | n/a              | prohibited (was R50 defect)| second invocation             | new OD required
+7 | unused numerical capacity after fail   | n/a              | none — capacity!=session   | treat capacity as session     | n/a
+8 | identical-byte replacement invoke      | would consume    | prohibited                 | any replacement session       | new OD required
+9 | repaired-driver replacement invoke     | would consume    | prohibited until new OD    | execute under old OD          | new OD required
+10| session success -> Stage D admission   | consumed         | reverify identities+envelope| skip admission checks        | covered by stage OD
+11| Stage D prerequisite failure           | consumed         | MANDATORY STOP             | proceed to occurrence         | new OD required
+12| actual scenario failure/abort          | consumed         | MANDATORY STOP, preserve   | repeat for preferred outcome  | new OD required
+RULE: session authorization is consumed AT INVOCATION, not at first vector.
+RULE: remaining creation capacity NEVER equals remaining session authorization.
+RULE: diagnostic capture must be invocation-level (stdout+stderr+status to file
+      at first admission) — never requires a second invocation.

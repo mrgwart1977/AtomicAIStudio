@@ -1,0 +1,12 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "cumulative": {
+  "manifest_entries": 645,
+  "packages": 94
+ },
+ "entry_count": 53,
+ "kind": "receipt/v1",
+ "manifest_sha256": "12f482ca72a307721a172597004d305ae2bef48fb3d68a7b6b2d026184902626",
+ "namespace": "backend/governance-evidence/rehp2-publication-r3-recovery/",
+ "seal": "2026-12-13T04:06:48Z"
+}

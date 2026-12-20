@@ -1,0 +1,11 @@
+{
+ "attempt": 2,
+ "authority": "DEC-PCS5D-OD108",
+ "comparison": "packaging-vs-actual-reference verdict PASS; reference inventory_entries 41 = 46 observed - 5 declared ambient (argcomplete filelock pipx platformdirs userpath); digests_recomputed true; record_sha256 binds source record",
+ "d4_smoke": "executed true; middleware_reached true; provider_call_count 1; verdict pass - both backend legs",
+ "distinctions": "wheel count (39 acquired external wheels) != env inventory (46 observed) != qualified comparison membership (41) != comparison surfaces (packaging-vs-actual-reference + packaging-vs-ci) - all separate measurements verified consistent",
+ "enforcement": "pip 26.3 qualified bootstrap (acquire+verify+identity-drift pass x3); external wheels 39/39/38 acquired+verified; offline+editable install; drift failures 0",
+ "kind": "packaging-verification/v1",
+ "nsis": "atomic-dream-engine-nsis-49157399437-2 artifact 76,730,631 bytes retained; NOT released",
+ "producer_reference": "dep-ref-producer backend-312 run 49157399437 attempt 2 commit a65e2291 - actual same-attempt transfer"
+}

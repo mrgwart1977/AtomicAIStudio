@@ -1,0 +1,98 @@
+C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...................F.................................................... [ 48%]
+........................................................................ [ 96%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+_______________ TestCINegative.test_nci16_open_operation_bound ________________
+
+self = <tests.test_governance_ci_association.TestCINegative object at 0x000000000AEDF590>
+tmp_path = WindowsPath('C:/Users/gwart/AppData/Local/Temp/pytest-of-gwart/pytest-1895/test_nci16_open_operation_boun0')
+
+    def test_nci16_open_operation_bound(self, tmp_path):
+        root = _root(tmp_path)
+        ns_id, digest = _setup(tmp_path)
+        for i in range(ci.CI_OPS_BOUND):
+>           ci.publish_binding(
+                root, "lin-ci", ns_id,
+                _spec(ns_id, digest, binding_id=f"ci-{i}"),
+            )
+
+tests\test_governance_ci_association.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root_real = 'C:\\Users\\gwart\\AppData\\Local\\Temp\\pytest-of-gwart\\pytest-1895\\test_nci16_open_operation_boun0\\evidence'
+root_id = 'lin-ci', ns_id = 'ns-18f145c5182fbfed'
+spec = {'binding_id': 'ci-3', 'authorization_id': 'auth-ci', 'authorization_digest': 'ab6dcc95b27c64d587864786c35e9bbc90878933a74fa8ceeb80a223f1dff3be', 'allowance_id': 'allowance-1', ...}
+lock_timeout = 30.0
+
+    def publish_binding(
+        root_real: str,
+        root_id: str,
+        ns_id: str,
+        spec: dict,
+        lock_timeout: float = 30.0,
+    ) -> dict:
+        """Publish the durable recovery-binding record for one governed CI
+        operation (ECG-R50).
+    
+        Critical section: root.lock -> prechecks -> eligibility consume ->
+        ns.lock -> open-obligation/capacity check -> create-only publish.
+        The committed binding is the operation's durable outstanding
+        obligation: it holds the full CI class headroom until its outcome
+        commits. A binding alone never authorizes submission — the
+        submission marker must still commit under the same authority."""
+        _check_binding_form(spec)
+        lin = spec.get("lineage") or {}
+        if lin.get("root_id") != root_id:
+            raise CIValidationRefused("binding lineage root mismatch")
+        spec = dict(spec)
+        spec["operation_id"] = spec["binding_id"]
+    
+        ci_ns = ci_ns_dir(root_real, root_id, ns_id)
+        for name in CI_CUSTODY_DIRS:
+            os.makedirs(_sub(ci_ns, name), exist_ok=True)
+    
+        root_lock = budget_ledger.NamespaceLock(
+            ci_ns,
+            timeout_seconds=lock_timeout,
+            lock_path=lineage.root_lock_path(root_real, root_id),
+        )
+        root_lock.acquire()
+        try:
+            bypass = _ci_prechecks(root_real, spec, ns_id)
+            _consume_eligibility(root_real, root_id, ns_id, spec)
+    
+            ns_lock = budget_ledger.NamespaceLock(ci_ns, timeout_seconds=lock_timeout)
+            ns_lock.acquire()
+            try:
+                open_ops = open_obligations(root_real, root_id, ns_id)
+                if len(open_ops) >= CI_OPS_BOUND:
+                    raise CICapacityExhausted(
+                        f"open CI obligations {len(open_ops)} >= {CI_OPS_BOUND}"
+                    )
+                usage = budget_ledger.account_namespace(
+                    ci_ns, CI_DIR_ENTRIES_BOUND
+                )
+                projected = (
+                    usage["bytes"]
+                    + 8192
+                    + len(open_ops) * CI_CUSTODY_HEADROOM
+                    + CI_CUSTODY_HEADROOM
+                )
+                if projected > CI_DOMAIN_CAP:
+>                   raise CICapacityExhausted(
+                        f"projected {projected} > CI cap {CI_DOMAIN_CAP}"
+                    )
+E                   governance.ci_association.CICapacityExhausted: projected 7351228 > CI cap 7340032
+
+governance\ci_association.py:634: CICapacityExhausted
+============================== warnings summary ===============================
+..\..\AtomicAIStudio\backend\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 failed, 148 passed, 1 warning in 24.03s

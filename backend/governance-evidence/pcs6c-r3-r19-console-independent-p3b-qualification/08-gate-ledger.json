@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r19",
+ "doc": "08-gate-ledger",
+ "schema": "gate-ledger/v6",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR19-01": "PASS",
+  "RR19-02": "PASS",
+  "RR19-03": "PASS",
+  "RR19-04": "PASS",
+  "RR19-05": "PASS",
+  "RR19-06": "PASS",
+  "RR19-07": "PASS",
+  "RR19-08": "ASSESSED",
+  "RR19-09": "PASS",
+  "RR19-10": "PASS",
+  "RR19-11": "PASS",
+  "RR19-12": "PASS",
+  "RR19-13": "PASS",
+  "RR19-14": "PASS",
+  "RR19-15": "PASS",
+  "RR19-16": "PASS",
+  "RR19-17": "PASS",
+  "RR19-18": "PASS",
+  "RR19-19": "PASS",
+  "RR19-20": "PASS",
+  "RR19-21": "PASS",
+  "RR19-22": "PASS",
+  "RR19-23": "PASS",
+  "RR19-24": "PASS",
+  "RR19-25": "PASS",
+  "RR19-26": "FAIL",
+  "RR19-27": "PASS",
+  "RR19-28": "PASS",
+  "RR19-29": "PASS",
+  "RR19-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 27,
+  "ASSESSED": 2,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR19-26": "FAIL - roster incomplete: abort at VS-12 unexpected failure (F-2-812); abort machinery itself performed correctly",
+  "RR19-08": "F-2-809 attribution remains unproven",
+  "RR19-30": "Outcome C"
+ },
+ "recorded": "2026-12-16T23:58:12.480218+00:00"
+}

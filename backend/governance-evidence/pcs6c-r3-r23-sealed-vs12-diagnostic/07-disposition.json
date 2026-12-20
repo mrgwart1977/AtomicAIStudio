@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r23",
+ "doc": "07-disposition",
+ "schema": "disposition/v1",
+ "vs12": "PASS - sealed diagnostic executed once via detached launcher (EXITED, exit 0, 14.0s); probe pid 43568 continuously alive across 23 observations / 11.6s spanning owned-workload termination; workload killed exit 97; probe in_any_job=True, in_same_job=False (boundary clean)",
+ "notes": "assign_err=24 and term_err=24 are stale last-error residues (BOOL returns True; SetInformationJobObject for KOC returned false on the raw-buffer variant - terminate still correct per WA-07). exit 259 = STILL_ACTIVE (probe running at query).",
+ "f2_812": "remains OPEN - fresh reproduction succeeded; original OD158 proximate cause still unexplained (this is a successful reproduction, not an explanation)",
+ "f2_815": "RESOLVED - identifier collision: OD159 artifact used F-2-815 for the diag.py missing-mkdir defect while narrative used F-2-813; canonical: defect=F-2-815, corrective iteration+extra sign-in=F-2-813/814",
+ "f2_816": "preserved - OD160 console-teardown death, owner-confirmed",
+ "f2_817": "preserved - OD161 gate cleanup timing denial, fail-closed correct",
+ "f2_818": "NEW - OD159 narrative reported launcher digest 95cd89f6... which never existed; actual launcher has been ab473dd7... since OD158 (manifest 02-launcher.py). Reporting error, no source drift.",
+ "f2_819": "NEW - od162_run.ps1 v1 parse defect (unparenthesized index assignment) consumed sign-in with zero output; corrected driver v2 executed; VS-12 occurrence remained unconsumed by v1",
+ "f2_820": "NEW - runtime inventory delta: 3482 files vs authoritative 3481; +1 = runtime-generated Lib\\encodings\\__pycache__\\utf_16_le.cpython-312.pyc (bytecode cache from script execution, not distribution mutation; exe digest unchanged)",
+ "recovery": "P3B recovery readiness: Win32 liveness+job semantics verified end-to-end under dedicated account; launcher-mediated detached channel proven; VS-12 topology reproduces clean; only open blocker is F-2-812 proximate cause (unexplained OD158 mid-run probe death)",
+ "recorded": "2026-12-17T02:03:33.930809+00:00"
+}

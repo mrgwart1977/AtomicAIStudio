@@ -1,0 +1,15 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "kind": "publication-chronology/v1",
+ "occurrence_trigger": "pull_request synchronize on exact successor push",
+ "post_push_remote": {
+  "base": "main @1e300e38c8c5539eaf6897a37938e1f46262c85e unchanged",
+  "branch_head": "033ad51f563f9bbe47c3e5f48d49ffafd8691fc4",
+  "pr": "#249 OPEN, head auto-updated"
+ },
+ "prohibited_absent": "no force-push, PR edit, new PR, manual dispatch, rerun, merge",
+ "push": {
+  "command": "git push origin 033ad51f563f9bbe47c3e5f48d49ffafd8691fc4:impl/rehp2-dependency-lock-foundation",
+  "result": "fast-forward bd56b44..033ad51, no force, no rewrite"
+ }
+}

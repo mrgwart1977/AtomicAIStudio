@@ -1,0 +1,20 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "03-account-identity",
+ "schema": "account/v1",
+ "account": {
+  "name": "pcs6verify",
+  "sid": "S-1-5-21-3629284304-1459850400-201663409-1003",
+  "principal_source": "Local",
+  "enabled": true,
+  "description": "PCS-6 verification user"
+ },
+ "membership": {
+  "administrators": "ABSENT - verified",
+  "users": "member (added in tightening run; initial run omitted it - gap corrected)"
+ },
+ "credential_handling": "password entered by owner via Read-Host -AsSecureString; never disclosed/logged/transcribed/captured; no automated logon or persistent storage",
+ "profile": "C:\\Users\\pcs6verify does not yet exist - created at first interactive logon; no dev-agent credentials or profile content copied (verified absent)",
+ "script_revisions": "v1 aborted on 56-char Description (>48 OS limit) - nothing created; v2 sha256 2f80900a33ca989cee54d52ce296d38bd67216777f96b737216d5a58cf2aeb6e",
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

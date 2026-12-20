@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh4-r2-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-08T16:10:05Z",
+ "manifest_sha256": "dfc084ab9de16361853311d252b0ef5ffb0121e5ccfb88a8485c598e891fca1e",
+ "manifest_bytes": 1218,
+ "entry_count": 6,
+ "dec": "DEC-REHP-961..990",
+ "disposition": "RECOVERY COMPLETE - ratification activated; implementation pipeline resumed at Stage W"
+}

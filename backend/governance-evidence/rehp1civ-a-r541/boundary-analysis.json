@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1civ-a-r541-boundary",
+ "schema": "rehp1civ-a-r541-bnd/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "cancel_acceptance": {
+  "entry": "JobEngine.request_cancel (jobs.py:184)",
+  "sequence": [
+   "ev = _cancel_events.get(id); ev.set() if present (188-190)",
+   "separate session: s.get(job) status read (192)",
+   "status in TERMINAL -> 'terminal', no mutation (195-196)",
+   "status running -> cancel_requested=True + s.commit() -> 'cancelling' (197-212)"
+  ],
+  "atomicity": "NONE \u2014 status read and acceptance commit are one transaction, but independent of the engine's terminal transaction; stale-read acceptance is possible"
+ },
+ "adapter_final_observation": "check_cancel() at timeline_export.py:416, immediately before the done yield (417)",
+ "output_commitment": "asset rows inserted by _register_asset and job.status='succeeded' commit in ONE transaction (jobs.py:498-528) \u2014 atomic at DB level",
+ "engine_terminal_commit": "jobs.py:528 s.commit(); path 486-528 NEVER consults cancel_requested or cancel_ev",
+ "event_registration": "_cancel_events[job.id] popped in finally (484) BEFORE the terminal commit \u2014 during the residual window request_cancel finds no event to set and relies solely on the stale-able status read",
+ "shared_synchronization": "NONE between acceptance and terminal commitment \u2014 threading.Event is observation only; no lock, no conditional UPDATE, no commit-time recheck"
+}

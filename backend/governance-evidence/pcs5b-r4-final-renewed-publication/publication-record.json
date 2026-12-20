@@ -1,0 +1,52 @@
+{
+ "aggregate": "ci-accept/v2: disposition PASS, run/attempt-bound, all 5 skips applicable:false ok:true, independent classification agreement, zero failures",
+ "authority": "DEC-PCS5B-R4-OD105",
+ "classifier": "ci-classify/v1: files=[AGENTS.md,ROADMAP.md], all groups false, no unknown paths, no fallbacks",
+ "jobs": {
+  "backend-312": "skipped",
+  "backend-314": "skipped",
+  "changes": "success (Verify path classifier + evidence assert)",
+  "frontend": "skipped",
+  "governance-accept": "success (Aggregate acceptance enforce)",
+  "package": "skipped",
+  "tauri-check": "skipped"
+ },
+ "kind": "publication-record/v1",
+ "occurrence": {
+  "attempt": 1,
+  "conclusion": "success",
+  "event": "pull_request",
+  "head": "bf45329",
+  "merge_parents": [
+   "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+   "bf453298f7306cb19600782b6a7389c3bc16ef2a"
+  ],
+  "merge_tree": "7705be962be612a47852caf4da2c4d070c0e0ca3",
+  "run": 49154658159,
+  "synthetic_merge": "4320ffe06e15c69a893208deccaadeab1821397b",
+  "workflow": "CI"
+ },
+ "pr": {
+  "base": "main a67bafbc",
+  "body_records": "OD99/OD100/OD101/OD102/OD103/OD104/OD105 authorities, successor identity, boundary, OD77 correction, unchanged baseline, preserved stops",
+  "head": "docs/pcs5-post-rehp2-sync bf45329",
+  "number": 250,
+  "title": "docs: synchronize accepted REHP-2 checkpoint and milestone closures",
+  "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/250"
+ },
+ "pr_readiness": {
+  "integration": "separately held - NOT merged",
+  "mergeStateStatus": "CLEAN",
+  "mergeable": "MERGEABLE",
+  "required_contexts": "all satisfied (2 executed + 5 legitimate skips)",
+  "state": "OPEN"
+ },
+ "push": {
+  "command": "git push origin refs/heads/docs/pcs5-post-rehp2-sync:refs/heads/docs/pcs5-post-rehp2-sync",
+  "remote_head": "bf453298f7306cb19600782b6a7389c3bc16ef2a",
+  "remote_tree": "7705be962be612a47852caf4da2c4d070c0e0ca3",
+  "result": "new branch created",
+  "verified": "ls-remote + gh api commit tree exact",
+  "worktree": "AtomicAIStudio-pcs5a"
+ }
+}

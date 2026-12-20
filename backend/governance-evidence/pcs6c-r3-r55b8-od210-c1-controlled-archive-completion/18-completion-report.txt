@@ -1,0 +1,103 @@
+=== PCS-6C-R3-R55B8 / OD210-C1 COMPLETION REPORT (§123) ===
+
+A. REGISTRATION: OD210-C1 bound to OD210 + sealed R55B8 prep
+(manifest 1cf65fd1… 15/15). Scope: Gate-5 admission + 1 primary
++ 1 independent backup plaintext CAS occurrence.
+
+B. AUTHORITY: main 21c84a6c/fd4280cb/PR#253/CI 49464062375/1
+(no drift); substantive 7eeaff37/d6e9db73/5,285/394/2,190+12/
+d3b7d962. Workspace b6c84b28 preserved.
+
+C. PREDECESSOR CUSTODY: R55B8 15/15 verified, 16 physical,
+unchanged; chain B7/B6/B5/B4 intact.
+
+D. CUSTODY: R55B8 contribution +15 → 211/3,231/3,027/3,021/
+3,053/3,055v3-provisional. All 9 variances hold. v3 measured
+boundary 2,996 through R55B4 (ebb1688e/18,219B/d840d47f/2-2).
+
+E. CANONICAL/GOVERNANCE: zero new canonical invocations;
+findings preserved incl. i7 OPEN bounded-nonblocking;
+27-reference population preserved.
+
+F. HISTORICAL OPS: corrected 5/3/1=9 (was 4/4/1); occ 1-3
+ceiling-admitted but security-boundary prerequisite
+unsatisfied at invocation (failed before materialization);
+occ 4-9 unadmitted continuation attempts; retries 0 automatic.
+
+G. i11: CLOSED-RECONCILED-HISTORICAL — effective; C1-C5 binding
+prospective controls established.
+
+H. CORRECTIONS: 208,992 index + 980,000 arithmetic = 1,188,992
+attributed; split corrected; i12 registered CLOSED-RECONCILED
+(agent-side envelope arithmetic defect); C3-class mechanical
+derivation enforced.
+
+I. SENSITIVITY: PLAINTEXT RETENTION SUITABILITY — PASS WITH
+EXPLICITLY BOUNDED LIMITATIONS. Binary groups classified by
+provenance (98 zip CI/evidence, 51 whl distributions, 22 exe
+attested/pinned, fixtures+sigsum material reviewed); no
+unresolved credible risk; no omissions.
+
+J. INVENTORY: 3,926 files / 3,182 objects / 744 dup refs /
+2,584,151,598 B; dedup exact 53,105,863 B/130 groups; disjoint
+populations; gen-1 4104bbfb 3,677/3,677 preserved.
+
+K. POST-SEAL: all 16 R55B8 files = pending mandatory
+contribution (0 in inventory); acyclic procedure sealed;
+this package's files join the pending set upon its seal.
+
+L. ENVELOPE: 773,463 B = index 707,927 + metadata 786 +
+declared unused margin 64,750. Exact retained/dest
+2,584,860,311 B. Writes admitted 12,739/approved 12,740;
+vreads 6,368/6,368; duration 3,600 s ceiling.
+
+M. DESTINATIONS: primary D:\AtomicAIStudio\EvidenceArchive\
+pcs6c-r3-complete-plaintext (Disk0 WD, vol 5E903D13); backup
+CORRECTED E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-complete-
+plaintext-backup (Disk2 Toshiba USB3, vol B656AADA). Distinct
+physical devices; create-only; same-volume temp+finalize.
+
+N. SEAL + GATE 5: driver d6eeddcdc058…; seal binds authority/
+inventory/index/metadata/destinations/classes/procedures/
+stops. GATE 5 PASS — EXECUTION ADMITTED.
+
+O. PRIMARY: 1 occurrence; 6,369 writes/3,184 vreads/
+2,584,151,598 B; 3,182+index+meta all verified; retained
+2,584,860,311 B; status PRIMARY COMPLETE — VERIFIED.
+
+P. BACKUP: 1 independent occurrence, primary-sourced, byte-
+identical (digest equality); 6,370 writes/3,184 vreads;
+status BACKUP COMPLETE — VERIFIED.
+
+Q. COMBINED: writes 12,739 ≤12,740; vreads 6,368 ≤6,368;
+bytes 5,169,720,622 ≤5,169,850,122; duration 286.3 s ≤3,600;
+failures 0; temp residue 0; remaining budgets: writes +1,
+vreads +0, duration ~3,314 s — consumed as admitted.
+
+R. PRESERVATION: sources read-only consumed; workspace/repo/
+ECG/canonical/tooling/inventories/prior packages unchanged.
+
+S. LEDGER/MATRIX: 9/9 gates PASS; matrix 25 rows (23 SAT,
+1 SAT-0, 1 NA-DECLINED) — reported separately, not custody.
+
+T. SUCCESSOR CUSTODY: packages 211→212; this package N=19
+manifest-defined entries (20 physical incl. manifest);
+historical ledger 3,231+19=3,250; provisional v3 3,055+19=
+3,074 carry-forward (not a fresh measurement); reconciled
+3,046, v1 3,040, v2 3,072. Manifest sha below.
+
+U. OUTCOME: **OUTCOME A — COMPLETE CONTROLLED PRESERVATION**
+through the admitted execution inventory boundary (inventory
+33142759…, 3,182 objects, both destinations verified). Does
+NOT establish R55C reconstruction acceptance.
+
+V. REMAINING OWNER DECISIONS: none for this stage. Future:
+R55C acceptance, R56/R57/R58, bounded post-seal incorporation
+(R55B8 16 files + this package 20 files) — separate gates.
+
+W. NEXT STAGE: recommend separately authorized R55C — full
+unsampled archive acceptance with bounded post-seal
+incorporation.
+
+X. ZERO-PROHIBITED ACCOUNTING: all counters 0 (see 15);
+nothing concealed.

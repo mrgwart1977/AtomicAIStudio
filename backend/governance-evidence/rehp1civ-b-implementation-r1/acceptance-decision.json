@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-acceptance-decision",
+ "schema": "acceptance-decision/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 sections 14-16",
+ "decision": "OUTCOME A",
+ "published_statement": "REHP-1C-IV-B LOCAL IMPLEMENTATION VERIFICATION RECOVERY: PASS — ORIGINAL OD58 FORMAL F FAILURE PERMANENTLY PRESERVED — UNCHANGED CANDIDATE ELIGIBLE FOR SEPARATE PUBLICATION AUTHORIZATION.",
+ "reconciliation": {
+  "od58_ae": "7 qualifying occurrences PASS, preserved, reused",
+  "od58_f": "permanently FAILED — 1 mandatory-regression failure (bundled-binary isolation node, environment-induced); never reclassified",
+  "od59_supplementary": "1 qualifying occurrence PASS — 4968/4951/17/0, exit 0",
+  "ratified_iv_inventory": "45 nodes — 33 N_B additions all pass; 12 N_A preserved all pass",
+  "mandatory_regressions": "32 applicable identities all pass in supplementary F",
+  "baseline": "4935 accepted; candidate collection 4968 = 4935+33 (projection, NOT promotion)",
+  "tier2": "371+33=404 projected only; Tier-1 mechanical authority unchanged (2190+12 N_A)"
+ },
+ "gr98_106": {
+  "GR-98": "untracked fixture inventory made explicit (vendor/ffmpeg ship list)",
+  "GR-99": "fixture provenance digest-verified against ffmpeg-manifest.json (archive b0981aea…, exe fcdcbcb2…)",
+  "GR-100": "mandatory regression membership exact (32-node table recovered; bundled node reconciled)",
+  "GR-101": "failed occurrence permanently preserved",
+  "GR-102": "environment-only correction applied — zero tracked-file changes",
+  "GR-103": "recurrence prevention — fixture prerequisite now explicit in verification plan precedent",
+  "GR-104": "OD58 sealed before supplementary execution (manifest f0421fac…, receipt PASS)",
+  "GR-105": "source identity (immutable candidate) distinguished from environment identity (untracked fixture)",
+  "GR-106": "architecture-to-implementation reconciliation carried from OD57 (observer-contract F-IVB-14 verified)"
+ },
+ "gr95_recorded": "historical plan-completeness failure preserved — original plan incorrectly declared FFmpeg fixture not required; no claim of original plan completeness",
+ "preservation": {
+  "main": "23ba4f48f2531f3fbe250146eca6384fc59870a2 / tree 2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "prior_candidate": "38719482390f66cf89c02a96e295f3aa6ccf4ee7 / PR #244 / docs branch preserved",
+  "substantive_checkpoint": "d156aca882f54819e6f54a46c8e4237f004cf446 / 48445112528",
+  "original_worktree": "impl/u5d0b-rehp-1b-h3-i @ b6c84b28, 4 modified files, local main 3fecfeda — untouched",
+  "ruleset": "26991619 active, 7 contexts @15368, strict, bypass [], AT-01..10",
+  "holds": "IV-B publication/integration/promotion, IV-D, remaining REHP, AEC-R13..15, C4/47 checks, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, Req-4, worktree disposition, production/release/provider/downloads/spending — all preserved",
+  "track_a": "deferred; OD58+OD59 evidence added to future archive scope",
+  "rgh1d": "open"
+ }
+}

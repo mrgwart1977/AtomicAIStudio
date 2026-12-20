@@ -1,0 +1,24 @@
+=== SENSITIVITY + TOOLING + PLAINTEXT PRESERVATION (§29-§32) ===
+
+Carried disposition: PLAINTEXT RETENTION SUITABILITY — PASS
+WITH BOUNDED LIMITATIONS (OD210-C1/06, verified sealed):
+0 live-credential hits; 3 flagged hits = procedural label +
+test fixture; binary groups = provenance-supported bounded
+classifications; unscanned interiors NOT proven secret-free —
+limitation preserved. No new credible sensitive-content
+evidence encountered this stage; no unrestricted rescan run.
+
+SUPPLEMENTAL PREVIEW: all 36 pending files are text/json/txt/
+jsonl package evidence produced by this qualification program
+(same corpus class already admitted) — per-file dispositions
+in 14; no blanket PASS asserted.
+
+Tooling: Option B PROSPECTIVELY TRUST-ACCEPTED preserved;
+sigsum PRESENT-UNVERIFIED; ZERO tooling invocations this
+stage (no download/install/version/attestation/sigsum; age
+not executed — not required).
+
+Plaintext architecture preserved: CAS + per-object sha256;
+no confidentiality claim beyond SHA-256 identity + physical-
+device separation; rescope amendment + chronology preserved;
+no retrospective waiver.

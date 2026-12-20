@@ -1,0 +1,86 @@
+{
+  "artifact": "rehp0-a5-a8-execution-evidence-assessments",
+  "schema": "rehp0-a58/v1",
+  "created_utc": "2026-12-05T14:37:00Z",
+  "deliverables": ["A5 ECG", "A6 AEC", "A7 Temporal Evidence Integrity", "A8 CIPR"],
+
+  "A5_ECG": {
+    "purpose": "execution custody guard — binds each engineering/verification execution to explicit owner authorization, preallocated execution identity, exact command, environment, budget, actual disposition, and complete create-only evidence",
+    "design": {
+      "authorization_binding": "named owner decision + milestone-specific scope recorded before execution (CEVIF-01/02); refusal on missing authorization record",
+      "execution_identity": "preallocated unique exec_id allocated BEFORE invocation (P3); bound to authorization + spec",
+      "command_identity": "exact argv + working dir + invocation association recorded verbatim (remediates I4 missing-command custody)",
+      "environment_identity": "interpreter + resolved dep inventory + env key + platform captured (CEVIF-10)",
+      "budget": "max executions + correction cycles; refusal on exhaustion (remediates I2/I3); no implicit retries",
+      "scope": "permitted files/commands/envs enumerated; out-of-scope defect discovery => stop (CEVIF-05)",
+      "disposition": "actual child-process exit status captured — never pipeline-filter substitution (CEVIF-08, remediates I1); stdout/stderr separate where necessary; timeout/cancellation disposition explicit; child-process cleanup",
+      "evidence": "unique create-only evidence per exec (failed/cancelled/success all retained — CEVIF-07/09, remediates I18)",
+      "freeze": "post-freeze amendment refusal unless separately authorized (CEVIF-06); immutable candidate association",
+      "recovery": "explicit recovery authorization required; cross-attempt acceptance is an explicit exception (I12)"
+    },
+    "cevif_relationship": "ECG is the *mechanism* that could enforce CEVIF rules; CEVIF remains the *policy*. ECG does not grant standing permission — each allowance still needs a named owner decision. CEVIF documented today without mechanical enforcement; ECG would make it mechanical without weakening the policy",
+    "boundary_honesty": {
+      "cooperative_tooling": "a wrapper enforces custody FOR executions it launches — it cannot prevent an agent with independent shell/admin access from acting outside it",
+      "not_a_sandbox": "ECG is not and cannot be a hard security boundary; it is custody + budget + refusal tooling",
+      "credential_authority": "agent retains owner-level credentials today — true authority separation requires G1-R1 (I16 domain)",
+      "claim_limit": "never claim the wrapper prevents all unauthorized actions; claim only: executions through it are fully custodied and budgeted"
+    },
+    "g1r1_integration": "ECG records the acting identity; G1-R1 makes that identity a distinct least-privilege principal. ECG is useful before G1-R1 (custody value) but its refusal guarantees strengthen only after G1-R1 separates authority",
+    "complexity": "medium — a small custody wrapper + spec/record schemas; no service, no DB"
+  },
+
+  "A6_AEC": {
+    "purpose": "acceptance evidence completeness — fail-closed verification that every required logical deliverable exists with complete identity, association, and disposition before acceptance/promotion/closure",
+    "checks": {
+      "expected_vs_actual_inventory": "declared logical deliverables vs physically present artifacts",
+      "deliverable_mapping": "logical->physical mapping explicit (as practiced in custody manifests)",
+      "identity_completeness": "full sha256 + sizes; abbreviated identities resolvable",
+      "associations": "source/tested-tree, execution identity, CI run/attempt/job, environment identity bound",
+      "archive_vs_extracted": "archive hash distinct from extracted-file hash (established distinction preserved)",
+      "dispositions": "expected vs actual regression outcomes; skipped contexts never counted as executed",
+      "limitations": "historical limitation references must be carried, not dropped",
+      "exceptions": "explicit owner exceptions preserved as first-class records (I12)",
+      "missing_evidence": "classified missing/partial/external/unavailable — never silently filled by narrative success",
+      "promotion_readiness": "completeness gate before checkpoint promotion",
+      "closure_readiness": "completeness gate before formal closure"
+    },
+    "fail_closed": "missing mandatory evidence = BLOCK, not narrative override (I15 class)",
+    "narrative_rule": "a success declaration never substitutes for present, identified evidence",
+    "reuses": "existing create-only artifact conventions + P1-P10 + custody-manifest practice already proven",
+    "complexity": "low-medium — a completeness checker over the manifest + recorded expectations"
+  },
+
+  "A7_TEI": {
+    "purpose": "temporal evidence integrity as an AEC requirement — honest timestamps without false precision",
+    "classes_distinguished": ["external event time (GitHub-recorded mergeAt)", "workflow/job time", "process start/completion", "evidence creation time", "filesystem metadata", "authoring estimates"],
+    "requirements": {"utc": "ISO-8601 UTC everywhere", "provenance": "every timestamp labeled with its source class", "monotonic": "durations from monotonic measurement where available", "discrepancy": "clock/timestamp discrepancies reported explicitly (I14 ~4min class)", "cross_system": "cross-system event association via recorded IDs not assumed simultaneity", "chronology_verify": "ordering verified by strongest-available evidence class", "ordering_boundaries": "promotion/closure ordering recorded explicitly (I15)", "no_backdating": "prevention of unsupported backdating claims; never rewrite history"},
+    "honest_limits": "filesystem mtime = corroborating not authoritative; authoring estimates = weakest class; do NOT require false precision; preserve remaining limitations explicitly",
+    "reuses": "existing timestamp records across all artifacts; adds classification labels",
+    "complexity": "low — convention + schema fields + check in AEC"
+  },
+
+  "A8_CIPR": {
+    "priority": "HIGH-PRIORITY preserved",
+    "observed_evidence": {
+      "job_wall": "backend legs ~49-66min historical; latest 58m16s(312)/49m23s(314)",
+      "internal_pytest": "latest 3432.27s(312)/2898.41s(314); prior 3731.68/3048.87",
+      "timeout": "75min ceiling; headroom ~16.7min(312)/~25.6min(314) latest",
+      "historical_cancel": "RR-07-C 3.14 cancelled at ceiling at 62% zero-failures (I8)",
+      "variability": "run-to-run duration varies; slowdown mechanism UNRESOLVED (I8)"
+    },
+    "distinguish": "observed variation != established cause; no causation inferred from timing deltas",
+    "proposed_approaches": {
+      "timing_telemetry": "structured per-phase/per-test duration capture (reporter already emits case records — add duration fields; aggregate analysis artifact)",
+      "phase_attribution": "test-phase duration attribution (setup/call/teardown already recorded)",
+      "fixture_cost": "measure shared fixture + init cost",
+      "contention": "resource-contention observation on the runner",
+      "partitioning": "safe test partitioning analysis — NOT assumed safe; deterministic aggregation of partitioned evidence",
+      "early_smoke": "D4 early-compat smoke also bounds wasted long runs",
+      "failure_isolation": "isolate failure class faster (fail-fast on governance violation)",
+      "recovery": "explicitly authorized recovery remains procedure-bound (I12)"
+    },
+    "coverage_constraint": "never reduce protected regression coverage to hit a performance target; never weaken evidence completeness",
+    "constraints": ["no diagnostics", "no benchmarks", "no pytest", "no workflow changes", "no timeout changes"],
+    "complexity": "medium — telemetry additive; partitioning requires care"
+  }
+}

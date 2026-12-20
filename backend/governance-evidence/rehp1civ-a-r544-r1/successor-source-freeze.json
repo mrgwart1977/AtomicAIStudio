@@ -1,0 +1,37 @@
+{
+  "artifact": "rehp1civ-a-r544r1-successor-freeze",
+  "schema": "rehp1civ-a-r544r1-freeze/v1",
+  "created_utc_observed": "2026-12-09T02:55:00Z",
+  "supersedes": "rehp1civ-a-r544/source-freeze.json (preserved unchanged; prospective verification binds THIS record)",
+  "worktree": "AtomicAIStudio-r544",
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "original_head": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "original_fingerprints": {
+    "backend/app/domain/jobs.py": "65e9f5071245851c09d85879eca970cf949af560c96821d3c496a8e291b98c2a",
+    "backend/app/adapters/timeline_export.py": "2278283d1670cf04494fcd5af7aa9d8158a0520d981bfe76ad128a6e916d1fc9",
+    "backend/tests/test_c5b_export_cancel.py": "a0adf41062e5c913780d70199ac03acac0175b5ad276782a1b0a5ae4d2eb7226"
+  },
+  "corrected_fingerprints": {
+    "backend/app/domain/jobs.py": "24946de027c4fecd8754ae5a70625ceae842805ea409ae41102edbb64e3f43bf",
+    "backend/app/adapters/timeline_export.py": "2278283d1670cf04494fcd5af7aa9d8158a0520d981bfe76ad128a6e916d1fc9 (UNCHANGED)",
+    "backend/tests/test_c5b_export_cancel.py": "a0adf41062e5c913780d70199ac03acac0175b5ad276782a1b0a5ae4d2eb7226 (UNCHANGED)"
+  },
+  "correction": "one bounded correction — jobs.py except-Exception opt-in unconditional-'failed' tail: stale session-bound cancel_requested read replaced by a CASE-bound conditional UPDATE binding status='failed' + error=CASE(cancel_requested->ack, else->plain) at the committing transition; +65/-23 lines net vs frozen state",
+  "static_inspection": {"py_compile": "pass", "ruff": "7 findings = exact baseline (zero delta)"},
+  "verification_environment": {
+    "interpreter": "backend/.venv-r544 (Python 3.14.7)",
+    "editable": "atomic-dream-engine-backend -> AtomicAIStudio-r544/backend",
+    "pytest": "9.2.0", "pytest_asyncio": "1.5.0", "sqlalchemy": "2.1.10",
+    "fixture": "vendor/ffmpeg/bin/ffmpeg.exe fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b (n9.0.2 pin)",
+    "no_mutation": "environment/fixture/probes reused exactly as authorized — no installs, no changes"
+  },
+  "fresh_verification_inventory": {
+    "V1-R1": "structural: allowlist 3 files, no supervisor/migration/API/dep change, lint parity, fingerprint bind",
+    "V2-R1": "pytest tests/test_c5b_export_cancel.py -k 'fr01 or fr02' -x -q — expect 2 passed, 12 deselected, exit 0",
+    "V3-R1": "pytest tests/test_c5b_export_cancel.py -k 'not fr01 and not fr02' -x -q — expect 12 passed",
+    "V4-R1": "pytest tests/test_c5b_export.py -x -q — expect 25 passed",
+    "V5-R1": "pytest tests/test_jobs.py tests/test_a4_motion_clips.py tests/test_c3_staged_export.py -x -q — expect 71 passed",
+    "V6-R1": "pytest --collect-only -q — expect 4,931 identities"
+  },
+  "mandatory_stop": "any unexpected result -> stop; no second correction, no rerun"
+}

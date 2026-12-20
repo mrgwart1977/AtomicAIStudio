@@ -1,0 +1,123 @@
+{
+ "accepted_main": {
+  "commit": "59007da9555a15bccc320fbb01016c8c426c140c",
+  "merged_main_ci": "47002625467",
+  "merged_pr": 213,
+  "tree": "5e0a7ce3304c68cc9559bbec554f1c1cc5a610d4"
+ },
+ "anchor_transitions": {
+  "BASELINE_TOTAL": "1770 -> 1997",
+  "EXPECTED_FILE_HASHES": "19 -> 20 entries; +423b63cc699681a0735800f776f2562a0fc989ef08ae23cf125d36ca7030ed71 -> 227",
+  "RATIFIED_MEMBERSHIP_DIGEST": "f0ec242a\u2026 -> 80bedbab\u2026",
+  "RATIFIED_POLICY_DIGEST": "1f2bc55c\u2026 -> d3b7d962\u2026",
+  "asserts": "len 19->20; sum 1770->1997"
+ },
+ "authorized_existing_test_adaptation": "test_ratified_production_manifest_and_policy_validate: expected exception count 3 -> 6, plus exact new-exception identity assertions",
+ "chronology": "created after Gate 0 + P1 verification at 59007da, BEFORE any tracked modification; not retrospective",
+ "created_utc": "2026-12-03T02:12:20.333324+00:00",
+ "expected_regression_accounting": "backend collection 4436 + 2 new governance tests = 4438; governance inventory 83 -> 85; protected membership 1997; projected local protected: 1991 passed + 6 approved conditional skips; CI: 1997 passed 0 skips per backend leg",
+ "held_activities": [
+  "merge",
+  "baseline promotion",
+  "consolidated B4 closure",
+  "\u03b23-C/D/E",
+  "G1-R1",
+  "M4.1",
+  "C4/C5",
+  "B2b",
+  "RR-05",
+  "provider spend",
+  "real acquisition/execution/enrollment",
+  "production activation"
+ ],
+ "historical_metadata_transition": "manifest: membership 1770->1997 sorted; protected_files +1 sorted; file_counts +227; baseline.total 1997; membership_sha256 ratified; ratification updated to B4-III owner ratification with applies_to_digest=80bedbab\u2026 and prior G3-1C record preserved; source.commit/tree (a7e1754\u2026) preserved as historical derivation source; acceptance_chain appended '-> +227 enrollment = 1997'; provenance/qualifications preserved (one admission note appended); policy: +3 ratified exceptions + matching discovery_proposals entries; enforcement digest d3b7d962\u2026",
+ "membership_transition": {
+  "added": 227,
+  "added_file": "backend/tests/test_runtime_enrollment_u5d0b4.py",
+  "existing": 1770,
+  "existing_digest": "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753",
+  "files_after": 20,
+  "files_before": 19,
+  "proposed": 1997,
+  "ratified_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+  "removed": 0,
+  "renamed": 0
+ },
+ "new_governance_test_objectives": [
+  "direct enforce coverage of the three new enrollment exceptions (approved local skip; same-reason unauthorized node; CI-env skip; wrong reason)",
+  "change-inventory classification of the newly protected enrollment path (source edit observation; structural removal violation)"
+ ],
+ "owner_authorization": "U-5d-0b \u03b23-B4-III-A proposal ratification and \u03b23-B4-III-B bounded governance evolution implementation and verification authorization (owner message)",
+ "p_dispositions": {
+  "P1": "all nine proposal artifacts hash+size verified; membership and policy enforcement content independently reconstructed at 59007da \u2014 PASS",
+  "P2": "ratification/historical metadata transition plan defined (ratification.gate/authorization/applies_to_digest updated, prior record preserved; acceptance_chain appended; source.commit/tree preserved as historical)",
+  "P3": "three new exceptions carry exact node/env/reason; residual OSError skip-cause limitation accepted",
+  "P4": "enrollment-specific negative verification via one new bounded test; generic matrix already covered by h3/h7b/f5",
+  "P5": "enrollment path auto-classified via EXPECTED_FILE_HASHES; direct inventory test added",
+  "P6": "single disclosed adaptation excs 3->6; all 83 governance identities otherwise preserved",
+  "P7": "unique attempt-specific evidence directories; no output reuse; actual exit status preserved"
+ },
+ "policy_transition": {
+  "exceptions_after": 6,
+  "exceptions_before": 3,
+  "existing_digest": "1f2bc55c8d10797ce1aa9dccc6eebf4a7fe0e2e8e69fec43fd06583184f32350",
+  "ratified_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+ },
+ "proposal_artifacts": {
+  "b4iiia-01-accepted-membership.json": "f40996c488c40df0fbd34c541681d874f087f267c4952251b38f0e77d33541e0",
+  "b4iiia-02-enrollment-inventory.json": "b87ef2d5c0f2582096a392c42242ab93958eadc2763152fab5dd09c2a038dab8",
+  "b4iiia-03-proposed-membership.json": "5b294509bbf476c99356eb7a03a4168ed25602ea1fb13c29e99bb71ea2b50b19",
+  "b4iiia-04-set-difference.json": "cc24d0033bf99a96d434102dfbd39b186ac77e6601cd6c90dafb3dc4c8de0bc6",
+  "b4iiia-05-proposed-disposition-policy.json": "6ea9dd89e471a0121f1d691015a8e95ab79455dd52d6a39aac983c2703639830",
+  "b4iiia-06-digest-verification.json": "cbef3fb142695b9c906fecb9593dfeddc38178204c941dbaadc7f7ef01790d61",
+  "b4iiia-07-implementation-boundary.json": "48e8582a05ea46ca4d869880ee1acecda8ca0aa1a59f7d5b11ffe62a1d4573ca",
+  "b4iiia-08-governance-test-inventory.json": "d05c5127b60a52535f5e2415b13f9672366904a2f0147285f79ff620e7a54a81",
+  "b4iiia-09-proposal-summary.json": "de4c686605a217577ecad0fa03620fbe6e674212ad8db8e8f9353032b1a3c5cf"
+ },
+ "purpose": "contemporaneous pre-modification checkpoint for \u03b23-B4-III-B bounded governance evolution",
+ "schema": "u5d0b-gate0a-b4iii/v1",
+ "six_conditional_dispositions": [
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+   "reason": "env.symlinks-not-permitted"
+  },
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+   "reason": "env.symlinks-not-permitted"
+  },
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "disposition": "skipped",
+   "env": "local-windows-py3.14",
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+   "reason": "env.symlink-privilege-unavailable"
+  }
+ ],
+ "tracked_file_boundary": [
+  "backend/governance/protected_manifest.json",
+  "backend/governance/disposition_policy.json",
+  "backend/governance/evidence_schema.py",
+  "backend/tests/test_governance_verifier.py"
+ ]
+}

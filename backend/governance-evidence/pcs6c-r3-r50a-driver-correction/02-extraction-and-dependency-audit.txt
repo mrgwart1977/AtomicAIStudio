@@ -1,0 +1,18 @@
+R50A STAGE-B — EXTRACTION-TARGET + DEPENDENCY AUDIT
+ROOT CAUSE: STOP_OK/IN_WINDOW lambdas and the entire case sequence (incl.
+VS-20 post-check :667-672) are lexically inside main() (:516); driver
+searched run() body -> STOP_OK/IN_WINDOW not found -> assert :69.
+SECOND LATENT DEFECT: post-block guard 'r["result"] != "NOT-EXECUTED"'
+matches 11 If nodes; original walk retained last match :750 — silent
+wrong-block extraction would have followed had D1 not fired first.
+TARGET AUDIT: LEGAL_STATES :32, LEGAL_TRANSITIONS :34, FULL_ROSTER +VS-14B
+insert, CaseLedger :41, write_ledger :203, check :447, _end_case :230 —
+all module-level unique. STOP_OK/IN_WINDOW :519-520 unique in main.
+Post-block unique iff filtered on 'e.get("vkind")' (VS-20 cardinality only).
+ACT_NAMES not present in harness (supervisor-side constant) — optional.
+DEPENDENCIES: extracted code needs stdlib {os,json,time,threading,ctypes,
+datetime,hashlib} + ENV global + CaseLedger instance + fabricated r — fully
+bound in probe ns; check()->LEGAL_TRANSITIONS->L.transition->set_abort->
+write_ledger chain executable standalone. No candidate import.
+CORRECTION: H1 main-scope; H2 vkind-discriminated unique selection. Minimal;
+no scope expansion; vectors/ledger/propagation preserved.

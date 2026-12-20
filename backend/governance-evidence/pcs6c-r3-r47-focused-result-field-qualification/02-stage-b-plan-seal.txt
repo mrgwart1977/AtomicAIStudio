@@ -1,0 +1,24 @@
+R47 STAGE-B PLAN SEAL — sealed before Stage D occurrence.
+
+AUTHORITIES 21c84a6c / 7eeaff37 / custody 186/3012.
+CANDIDATE r5 .od186-prep/harness2_owned_observation_r5.py
+  b051738e.../47903B — qualified F-2-844 correction; sealed.
+GOVERNANCE: F-2-845 registered (R44 +1 pre-admission launcher vs sealed
+  ≤7 occurrence envelope — cumulative accounting now mandated per
+  OD186 §23; zero substantive impact; occurrence never consumed).
+
+STAGE C (DONE): AST source-segment extraction of r5's ACTUAL try/except
+propagation block :395-400 + ACTUAL expect :616; executed real
+json.load file path vs fabricated verdict fixtures; 12/12 vectors.
+probe 39749287.../3956B; host python.exe; pid 27048.
+
+STAGE D: CASES_ONLY="VS-15" (native split(",")); ENV-only slice; 36
+authorized exclusions. VS-15 contract: wl_touch appends to fixture-08
+-> supervisor STOP-INTEGRITY + diffs=[path] -> corrected propagation
+res["diffs"] -> expect verdict!=PASS and len(diffs)>0 -> PASS.
+staging .od187-stage/ 10/10 byte-identical (b051738e/25cb7a97/e6f7b4a0
+/7 workloads); fresh ENV vs15-r47; launcher ab473dd7; detached console.
+CUMULATIVE ENVELOPE (from first governed creation, per OD186 §23):
+probe 1 (27048) + launcher 1 + harness 1 + supervisor 1 + workload 1
+= <=5 total; deadline 120s; ~5s expected.
+STOPS: scenario FAIL / abort / resource breach / identity mismatch.

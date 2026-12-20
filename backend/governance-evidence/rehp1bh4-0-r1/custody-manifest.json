@@ -1,0 +1,60 @@
+{
+ "artifact": "rehp1bh4-0-r1-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T01:00:00Z",
+ "timestamp_provenance": "machine-observed",
+ "dec": "DEC-REHP-866..895",
+ "entries": [
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/corrective-association.json",
+   "bytes": 2135,
+   "sha256": "51efdd6612cf5a561e9fa704f4b5dbce384662a7a7117e7e04e545bcc0f990fc"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/gate0a-checkpoint.json",
+   "bytes": 3034,
+   "sha256": "464b16a657ba231df900578886dabf1663f01a680921af8f95513c36feae303f"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/prospective-spec-h4-ivs.json",
+   "bytes": 7836,
+   "sha256": "fcc09c66aa0e7407b9237b6438996fe657c882d1a2ef0565c2245c6e3d83523f"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/retained-scenarios.json",
+   "bytes": 5252,
+   "sha256": "edf74cc2f09d785dce5ab8b7dcd6ae6dc260c1547ac79b2fbb6e32d10f5d3df8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/source-inventory.json",
+   "bytes": 11654,
+   "sha256": "1f33bf51d2625a36e19cb934d451d64cde50628c8a8b38d1cd8c2c853679e114"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/stage-r-reconciliation.json",
+   "bytes": 20348,
+   "sha256": "04e9293900da6206bddf4b97654e6ff8f4aabe7692ddc68434dc8137ae240cb8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/supplement-snapshots/test_execbind_u5d0.py.txt",
+   "bytes": 85773,
+   "sha256": "510f020cb255e5e96ebd2fa345069095f2df55759091f8ebadef97da9a57fa46"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/supplement-snapshots/test_governance_input_profile.py.txt",
+   "bytes": 4438,
+   "sha256": "ee66e9a3cb3170699860e72c4f3383e0ca992a9c91b526b4896a68f4fe8fd4df"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/supplement-snapshots/test_governance_reporter.py.txt",
+   "bytes": 13371,
+   "sha256": "b4dfd761f1ab4439fb5e8ec9a37730f0b9c33e596ede55b7da037a835bfdb04a"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-0-r1/supplement-snapshots/test_governance_verifier.py.txt",
+   "bytes": 68472,
+   "sha256": "74faee688177b7dbc3dd41121aeeb525f0fac5963d77d6f25678ffedff9f9056"
+  }
+ ],
+ "entry_count": 10
+}

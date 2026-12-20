@@ -1,0 +1,56 @@
+=== BOUNDED BINARY SENSITIVITY CLASSIFICATION (§33-§37) ===
+
+Text-layer result (carried): 0 live-credential hits; 3 flagged
+hits resolved (procedural label; test fixture ×2). 41
+"name-suspicious" filename hits = governance identity-RECORD
+files (commit/tested-identity JSONs) — procedural, CLEAN.
+
+BINARY/OPAQUE GROUPS — provenance-based bounded classification:
+
+.zip ×98 (873,554,690 B): CI artifact archives (job logs,
+  environment-identity captures) + program-sealed evidence
+  packages. Provenance: CI run authority (49464062375/1,
+  49453834993/1, historical runs) + own seal records. Expected:
+  logs/build output/env captures of THIS program.
+  Risk: CI env captures may contain runner env-var dumps —
+  ephemeral CI-scoped values, dated, mandatory evidence.
+  → ADMISSIBLE — provenance-supported bounded limitation.
+
+.whl ×51 (72,865,117 B): Python wheels — authenticated PyPI
+  distributions under frozen dependency provenance.
+  → ADMISSIBLE — reviewed (public artifacts, hash-pinned).
+
+.exe ×22 (1,150,407,801 B): age v1.4.0 (attested release),
+  FFmpeg n9.0.2 (sha-pinned manifest), Python runtime and
+  pinned tool binaries. Authenticated distributions.
+  → ADMISSIBLE — provenance-supported bounded limitation.
+
+.age ×4 (61,177 B): verification-corpus ciphertext fixtures —
+  program-created (b1e-r2-01 fault/out set). No owner secret
+  plaintext ever encrypted.
+  → ADMISSIBLE — reviewed.
+
+.pub/.policy/.proof (sigsum material), LICENSE: age
+  distribution/attestation artifacts — public by definition.
+  → ADMISSIBLE — reviewed.
+
+.atomicpkg ×1 (a8-backup): program-generated synthetic runtime
+  package → ADMISSIBLE — reviewed.
+.capture ×1 (posixmodule characterization), .preserved ×2
+  (stopped .py sources), .patch, .request (6 B fixture),
+  canonical ×2 (2.7 MB measurement payloads): program-
+  generated qualification evidence → ADMISSIBLE — reviewed.
+.bin ×2, malicious.tar, .partial, .mp4 (probe capture):
+  fault-injection/probe fixtures → ADMISSIBLE — provenance-
+  supported bounded limitation.
+
+No group classified low-risk solely for being binary; none
+classified as containing secrets without evidence. No
+unrestricted binary analysis initiated (existing evidence +
+provenance only). Mandatory-retention items: none blocked, no
+omissions, no owner-resolution-required items.
+
+FINAL ADMISSION (§37):
+PLAINTEXT RETENTION SUITABILITY — PASS WITH EXPLICITLY BOUNDED
+LIMITATIONS (provenance-supported for opaque groups;
+absence-not-proven for unscanned archive interiors).

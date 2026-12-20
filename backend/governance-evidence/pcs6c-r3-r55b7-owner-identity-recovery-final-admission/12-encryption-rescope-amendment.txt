@@ -1,0 +1,45 @@
+=== OWNER AMENDMENT — ENCRYPTION REQUIREMENT REMOVED ===
+Recorded from owner instruction: "remove the encryption system
+ratified under OD202". Supersedes ONLY the encryption/key-custody
+wording of ADR-EVIDENCE-ARCHIVE-HYBRID-AM1 (OD202 E1C/E1D); the
+original ADR text is preserved byte-for-byte — amendments extend,
+never silently remove (project convention).
+
+AMENDED MODEL — PLAINTEXT ARCHIVE + INTEGRITY VERIFICATION:
+- Evidence objects are stored as BYTE-EXACT PLAINTEXT COPIES on the
+  primary (D:) and independent backup (E:) destinations.
+- Integrity: SHA-256 per object vs source manifest digests;
+  byte-identity verified post-copy on both destinations.
+- No age encryption, no recipient, no private identity, no recovery
+  identity, no key custody, no decryption stage.
+- Preserved unchanged: dual-destination architecture, generation
+  model, dedup mappings, logical-path reconstruction, internal
+  index, frozen inventories, source preservation (zero original
+  deletion), approval gates, no-overwrite/collision rules,
+  same-volume temp + atomic finalize, stop-on-mismatch controls.
+- R55C scope changes accordingly: full unsampled verification of
+  both archives = byte-exact plaintext comparison + SHA-256 vs
+  manifests + complete logical-path/dedup reconstruction —
+  decryption/recovery requirements no longer apply.
+- R56-R58 publication/integration/closure gates unchanged.
+
+ACCEPTED CONSEQUENCES (owner decision):
+- Confidentiality at rest is REMOVED: anyone with physical access
+  to either disk (including a lost/stolen USB drive) can read all
+  archived evidence. Owner accepts this exposure.
+- No cryptographic recoverability dependency; archive usability
+  requires only file access.
+- Any future re-encryption decision requires a new archive
+  generation + separate authorization.
+
+OWNER IDENTITY / RECOVERY / RECIPIENT PREREQUISITES: WITHDRAWN —
+no longer required. Recovery-test authorization lapses unused.
+The 3 generated identities (2 same-account, 1 under the second
+"Devin" account) are MOOT — no admission, no reliance; owner may
+delete them at leisure (non-crypto; not required for governance).
+
+OWNER CRYPTO LEDGER (final, attested): 9 invocations total —
+keygen x4 (1 failed, 3 succeeded incl. 1 under isolated account),
+test-encryption x4 (all failed), recovery-decryption x1 (failed).
+All abandoned under this amendment; none produced admitted material.
+Devin crypto invocations: 0 throughout.

@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp2-1b2-r1-recovery",
+ "schema": "rehp2-1b2-r1-recovery/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "alternatives": {
+  "A_reporting_only": {
+   "verdict": "NOT AVAILABLE - two registered noncompliances + one implementation blocker prevent unconditional readiness",
+   "required_authority": "n/a",
+   "boundary": "n/a",
+   "cost": "n/a",
+   "risks": "would erase permanent noncompliance record"
+  },
+  "B_ratification_plus_requalification": {
+   "scope": "owner prospectively ratifies: (1) cached pip-26.3 wheel as resolver bootstrap artifact under observed-digest semantics (or owner-approved reference digest promotion), (2) actual lock filename ci-windows-package-py3.12.json, (3) signature-level D4 smoke semantics; THEN a separately authorized environment-requalification occurrence re-runs V5/V6 (+ optionally V7) under ratified bootstrap to restore authority basis",
+   "required_authority": "new DEC approving the three ratifications + bounded requalification execution envelope",
+   "file_boundary": "none (or documentation-only ratification record)",
+   "artifacts": "existing cached wheel + retained wheelhouse + disposable envs",
+   "verification": "requalify 3 envs; re-emit env-identity; drift+d4+packaging; optional full canonical",
+   "cost": "bounded: ~40-60 min execution",
+   "risks": "V7 canonical under requalified env recommended for full evidentiary weight (~32 min)"
+  },
+  "C_bounded_successor_correction": {
+   "scope": "direct successor of c27ca005 fixing F-2-96/97 (package job needs+=backend-312; upload/download env-identity artifact; compare-packaging actual-inventory mode) + optionally F-2-78 role granularity + F-2-99 ambient-note arithmetic",
+   "required_authority": "new DEC with exact file boundary (ci.yml + dep_lock.py + tests)",
+   "verification": "new R2B cycle incl. fresh canonical",
+   "cost": "one commit + ~45 min verification",
+   "risks": "still requires Alternative B authority elements for resolver bootstrap noncompliance - C alone does not cure it"
+  },
+  "B_plus_C": "combined: ratifications + bounded source correction + requalified verification - the complete recovery path",
+  "D_blocked": "only if owner declines both ratification and correction authority"
+ },
+ "minimum_recommendation": "B+C combined"
+}

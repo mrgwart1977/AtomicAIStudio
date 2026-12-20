@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar2-record",
+ "schema": "rehp1civ-a-rgh1c3ar2/v1",
+ "created_utc_observed": "2026-12-09T20:10:00Z",
+ "decision_identity": "DEC-RGH1C3AR2-OD28 — frozen-candidate corrective acceptance verification authority (bound to OD25->OD26->OD27; Outcome C ratified; original V7 FAILED occurrence preserved permanently; no retrospective waiver)",
+ "gate0": "PASS — remote main 715d2cac unchanged; candidate 14f7867/tree 2a235916 parent 715d2cac intact (clean worktree, 0 diffs); 27 packages/110 entries zero-mismatch; worktree b6c84b28 + 4 unstaged preserved; local main 3fecfeda; strict+pinning live, 6 contexts @15368, bypass=[], governance-accept not required",
+ "historical_v7_preservation": "FAILED occurrence preserved verbatim: 4,932 collected / 4,912 passed / 3 failed / 17 skipped / exit 1 / ~1823s / non-candidate bytes / mid-run edits / rescinded PASS / stop not observed — NOT relabeled, NOT rewritten",
+ "environment_preparation": {
+  "python": "venv Python 3.14.7 at AtomicAIStudio/backend/.venv (borrowed from original worktree — read-only)",
+  "system_python": "C:/Python314 Python 3.14.7 (used for CI-governance scripts)",
+  "powershell": "5.1.26100.10248",
+  "ffmpeg": "backend/vendor/ffmpeg PRE-EXISTING mirror verified identical: ffmpeg.exe sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b, ffprobe.exe sha256 813f890c064b9423c2c48f2f419dbd432572ba46669be073dba84ac76d80651d — bin/ contains ffmpeg+ffprobe+7 dlls; source worktree digests byte-identical; no download/install/PATH change",
+  "env_record_only": true
+ },
+ "execution_plan_frozen_not_commenced": "sequence was frozen (R2-V1 static -> R2-V2 unittest 50 -> R2-V3 ps1 -> R2-V4 verify -> R2-V5 collect 4,932 -> R2-V6 full regression -q -rs -> R2-V7 post-reconcile -> R2-V8 custody) but NOT commenced — F-CI04 inspection halted progression per section 15",
+ "T01_T48_mapping": {
+  "dedicated": "T01-T10,T11,T13-T36,T38-T48 -> 46 test_T## methods",
+  "auxiliary": "test_unknown_status, test_dispatch, test_aggregate_condition, test_status_output_declared",
+  "T12": "NO dedicated or equivalent assertion-level coverage — truncated/partial inventory unexercised; closest: T10 empty-inventory->fallback, T11/T13 retrieval errors->fallback, unknown-status->fallback, T31 aggregate nonapplicable-failed->FAIL. ADDITIONALLY: expand_status silently drops status-with-empty-path-list records (returns paths,True) — potential implementation-level edge for truncated records",
+  "T37": "NO dedicated test — see F-CI05 architecture disposition"
+ },
+ "F_CI04": {
+  "disposition": "OPEN — blocks complete local acceptance",
+  "finding": "no assertion-level coverage of incomplete/truncated changed-file inventory on the frozen candidate; subset-inventory undetectability is mitigated architecturally (atomic git diff base...head — no API pagination cap) but the RECORD-truncation edge (status present, path list empty -> silently dropped, not flagged suspicious) has no test and no explicit handling",
+  "minimum_successor": "successor authorization for: (a) T12 test asserting status-without-paths record -> suspicious/fallback (requires minimal expand_status flagging change -> successor commit) OR documented equivalent assertion; (b) then fresh complete acceptance sequence on the successor candidate"
+ },
+ "F_CI05": {
+  "disposition": "ARCHITECTURE-SPECIFIC — T37's API-oriented wrong-run/wrong-attempt scenario is structurally inapplicable: native needs.*.result is scoped by GitHub to the current run's dependency graph — no external retrieval surface exists to observe another run/attempt; no Actions API permission taken",
+  "binding_present": "artifact NAMES embed ${{ github.run_id }}-${{ github.run_attempt }} (ci.yml:58,414)",
+  "gap": "accept-result.json schema carries {schema,event,disposition,jobs,failures,independent} — NO run_id/run_attempt fields inside the record; byte-level run binding exists only via artifact filename — successor should pass GITHUB_RUN_ID/GITHUB_RUN_ATTEMPT env into evaluate output (CIH-15/CIH-29 completeness)",
+  "provider_pending": "actual check-context + needs-result binding verification remains RGH-1C3-B (CIH-18/19/29)"
+ },
+ "F_CI06": "historical mid-execution modification preserved; the immutable-input procedure (pre/inter/post candidate-byte reconciliation) was prepared but its qualifying demonstration requires the successor acceptance sequence",
+ "outcome": "MANDATORY STOP — frozen candidate has an unresolved local acceptance requirement (F-CI04 T12 coverage gap OPEN; F-CI05 evidence-completeness gap recorded). NO acceptance batch was executed; no retest, no rerun, no aggregation, no source/test/workflow modification",
+ "preserved": "candidate 14f7867/2a235916 frozen and unmodified; 27 packages intact; baselines 4,932/4,905; Tier-1 authorities; all closures + limitations; Track-A deferral BK-01..10; subsequent stages NOT activated"
+}

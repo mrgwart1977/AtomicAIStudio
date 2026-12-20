@@ -1,0 +1,31 @@
+OD171 / PCS-6C-R3-R32 — AUTHORIZED SOURCE ACQUISITION RECORD (§10)
+=================================================================
+Budget: max 6 retrievals, max 8 MiB. Used: 2 retrievals, ~461 KB.
+
+Retrieval 1:
+  URL: https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/posixmodule.c
+  Immutable revision: tag v3.12.16 (matches managed runtime 3.12.16, exe 246221b5...)
+  Bytes: 460,929 (includes a single fetch-header line "# Web Content from <URL>";
+         underlying source verbatim after it — capture stored as retrieved, entry 03)
+  SHA-256 (as-retrieved bytes): a772127cab4c8296dfe93fcab27bddf64df1bd0129b4579b57eb058e2069b8ae
+  Evidence entry: 03-posixmodule-cpython-v3.12.16.capture
+
+Retrieval 2:
+  URL: https://github.com/python/cpython/issues/128932
+  Content: gh-128932 "gh-58689: Fix os.kill() error handling on Windows",
+           merged 2025-01-17 (main 939df0f), backported to 3.12 (miss-islington 299cba4) and 3.13 (GH-128937).
+  Key record (vstinner, PR author): the change fixes a MISSING RETURN in the
+  Windows kill path — the fix ensures a successful GenerateConsoleCtrlEvent
+  returns instead of FALLING THROUGH to OpenProcess+TerminateProcess.
+  Author quote: "GenerateConsoleCtrlEvent() and TerminateProcess() cannot fail
+  in practice: nobody reported an actual bug." (error-handling hygiene fix).
+  The fix did NOT add a signal-0 existence/liveness check.
+
+Applicability: retrieval 1 is the exact matching tag for the managed runtime's
+reported version (3.12.16). Installed-binary build provenance beyond the version
+tag (exact build flags of the python.org installer) is not independently
+established; python.org installers build from the tagged source. The limitation
+is bounded and recorded, not waived.
+
+No executables, installers, wheels, packages or binaries acquired. Nothing
+installed, compiled, imported or executed. No credentials or paid services.

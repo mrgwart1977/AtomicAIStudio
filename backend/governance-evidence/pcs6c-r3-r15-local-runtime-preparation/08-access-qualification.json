@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "08-access-qualification",
+ "schema": "access/v1",
+ "first_signin": {
+  "method": "owner-controlled runas /user:pcs6verify",
+  "profile_created": "C:\\Users\\pcs6verify",
+  "token_privilege": "standard, elevated=false",
+  "credential_handling": "owner-entered password; never disclosed"
+ },
+ "probe_results": {
+  "P-01..P-05": "pcs6verify create+read+remove ALLOW on src/evidence/inv/run + PREP-META read ALLOW",
+  "P-06": "evidence-return marker ALLOW, sha256 226D6273...",
+  "P-07..P-10": "gwart write attempts DENIED on all 4 protected paths",
+  "P-11": "gwart read of return marker ALLOW, digest byte-identical",
+  "P-12": "root listing ALLOW",
+  "total_probes": 12,
+  "all_expected": true
+ },
+ "f2_801_effective": "gwart fully denied on src/evidence/inv (list+read+write) \u2014 stricter than designed; evidence-return via run/ channel proven functional, so the stricter config is operationally viable",
+ "recorded": "2026-12-16T12:59:54.194002+00:00"
+}

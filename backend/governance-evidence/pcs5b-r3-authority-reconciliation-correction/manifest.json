@@ -1,0 +1,74 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "entries": [
+  {
+   "bytes": 914,
+   "path": "authority-discovery.json",
+   "sha256": "019e4257e82a14d93f9b37f08d5f1aea572a4ac43655da488aecba8ece34d1f0"
+  },
+  {
+   "bytes": 560,
+   "path": "boundary-verification.json",
+   "sha256": "ff55b25e50cbb64b1f13144a628cdee0117d9cf62f275b413b1a01219c17fc04"
+  },
+  {
+   "bytes": 3189,
+   "path": "chronological-decisions.json",
+   "sha256": "b23faa5f13386b3e9082fd98da64c1e434f0f118ef06c4607590765c189aa0de"
+  },
+  {
+   "bytes": 1384,
+   "path": "correction-allowlist.json",
+   "sha256": "aa0207b9cdc2c498c80a93cf3d5354f21ae329ccfd052045698b30db4897adfe"
+  },
+  {
+   "bytes": 39721,
+   "path": "cumulative-diff.txt",
+   "sha256": "dd3ce21a53e3ab2fc179e0e128e2d273c32d596977bc98d8a16aa62c1b7fa54a"
+  },
+  {
+   "bytes": 646,
+   "path": "discovery-cross-check.json",
+   "sha256": "96c4473584dddfe74368aa1e1dad5d9ed37b0a1b7bac3a664786202c14f64761"
+  },
+  {
+   "bytes": 1359,
+   "path": "effective-authority-matrix.json",
+   "sha256": "2214119bbec5638a9cdfb5f5c3043a6e2e9db08c08d48cdda7b2549bb44283d0"
+  },
+  {
+   "bytes": 4030,
+   "path": "gate-ledger.json",
+   "sha256": "6870b3dfa2a78c1a5ca68fc1641f8c4bc5f3d604e234a434716a72b25413d667"
+  },
+  {
+   "bytes": 37757,
+   "path": "immediate-diff.txt",
+   "sha256": "9e2d0a3cee50c26382e5cc0640e365fb5d575bfef31ab9be2e3e2db3732d959b"
+  },
+  {
+   "bytes": 654,
+   "path": "post-edit-verification.json",
+   "sha256": "550d8fad1669cf30cb2168e6e261c95095698f30fd00ad0561e5095f48053f60"
+  },
+  {
+   "bytes": 625,
+   "path": "pre-edit-comparison.json",
+   "sha256": "eb84371310cd3517d6c82e36a1d54efba3add47119a93e4f986b54dea1eb26c0"
+  },
+  {
+   "bytes": 408,
+   "path": "preservation.json",
+   "sha256": "3a1d36f81a1fd0eb756fe526bbd59c791df635a446675a27a66e831a8e2987c1"
+  },
+  {
+   "bytes": 775,
+   "path": "successor-identity.json",
+   "sha256": "3caff6b2bbd08d4537349e743b4e75a320311c39017b86fa38df680cb2821b33"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - complete authority reconciliation + bounded corrections + frozen verified second successor; publication held",
+ "package": "pcs5b-r3-authority-reconciliation-correction",
+ "seal": "2026-12-13T19:10:00Z"
+}

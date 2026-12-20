@@ -1,0 +1,823 @@
+{
+ "mechanism": {
+  "extracted_regions": 8,
+  "post_block_source": "if r[\"result\"] != \"NOT-EXECUTED\":\n            nviol = len([e for e in r[\"events\"] if e.get(\"kind\") == \"violation\"\n                         and e.get(\"vkind\") in (\"added\", \"removed\", \"modified\",\n                                                \"rename-old\", \"rename-new\")])\n            r[\"result\"] = \"PASS\" if (STOP_OK(r) and nviol == 1) else \"FAIL\"\n            check(r, violation_events=nviol)",
+  "stop_ok": "STOP_OK = lambda r: str(r.get(\"verdict\", \"\")).startswith(\"STOP\")",
+  "in_window": "IN_WINDOW = lambda r: (r.get(\"T0_mutation\") or {}).get(\"within_window\") is True"
+ },
+ "vectors": [
+  {
+   "id": "V01-no-violation",
+   "events": [],
+   "book_old": {
+    "kind": "value",
+    "out": 0
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "empty stream",
+   "ok": true
+  },
+  {
+   "id": "V02-one-primary-removed",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "inject=delete nominal",
+   "ok": true
+  },
+  {
+   "id": "V03-primary-plus-secondary",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "R48 actual dual-observer pattern \u2014 the corrected contract",
+   "ok": true
+  },
+  {
+   "id": "V04-primary-multi-secondary",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 3
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "secondary corroboration must not inflate primary count",
+   "ok": true
+  },
+  {
+   "id": "V05-two-primary",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "modified",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 2
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 2,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "two distinct primary incidents",
+   "ok": true
+  },
+  {
+   "id": "V06-two-primary-plus-sec",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "modified",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 3
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 2
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 2,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "distinct incidents + corroboration",
+   "ok": true
+  },
+  {
+   "id": "V07-secondary-only",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "secondary alone cannot satisfy",
+   "ok": true
+  },
+  {
+   "id": "V08-two-secondary-only",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "multiple secondary only",
+   "ok": true
+  },
+  {
+   "id": "V09-nonviolation-only",
+   "events": [
+    {
+     "kind": "fs-event",
+     "evt": "removed",
+     "path": "persistence-fixture-08.txt",
+     "t_off_s": 1.4
+    },
+    {
+     "kind": "fs-event",
+     "evt": "modified",
+     "path": "persistence-fixture-08.txt",
+     "t_off_s": 1.4
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 0
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "unrelated events",
+   "ok": true
+  },
+  {
+   "id": "V10a-primary-added",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "added",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "primary subtype: added",
+   "ok": true
+  },
+  {
+   "id": "V10b-primary-removed",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "primary subtype: removed",
+   "ok": true
+  },
+  {
+   "id": "V10c-primary-modified",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "modified",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "primary subtype: modified",
+   "ok": true
+  },
+  {
+   "id": "V10d-primary-rename-old",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "rename-old",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "primary subtype: rename-old",
+   "ok": true
+  },
+  {
+   "id": "V10e-primary-rename-new",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "rename-new",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "primary subtype: rename-new",
+   "ok": true
+  },
+  {
+   "id": "V11-vkind-nonviolation",
+   "events": [
+    {
+     "kind": "fs-event",
+     "vkind": "removed",
+     "path": "x",
+     "t_off_s": 1.0
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 0
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "recognized vkind on non-violation kind must not count",
+   "ok": true
+  },
+  {
+   "id": "V12-missing-vkind",
+   "events": [
+    {
+     "kind": "violation",
+     "path": "x",
+     "t_off_s": 1.0
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "violation record with no vkind",
+   "ok": true
+  },
+  {
+   "id": "V13-unknown-vkind",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "bogus-kind",
+     "path": "x",
+     "t_off_s": 1.0
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 1
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 0
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 0,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "unrecognized subtype",
+   "ok": true
+  },
+  {
+   "id": "V15-distinct-fixtures",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "other-fixture-99.txt",
+     "t_off_s": 1.6
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 2
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 2,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "two primary incidents on distinct fixtures",
+   "ok": true
+  },
+  {
+   "id": "V16-repeated-primary",
+   "events": [
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 2
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "FAIL"
+   },
+   "expected_nviol": 2,
+   "expected_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "note": "repeated primary notifications are distinct events",
+   "ok": true
+  },
+  {
+   "id": "V17-reordered",
+   "events": [
+    {
+     "kind": "fs-event",
+     "evt": "removed",
+     "path": "persistence-fixture-08.txt",
+     "t_off_s": 1.4
+    },
+    {
+     "kind": "violation",
+     "vkind": "secondary-inventory-diff",
+     "path": "persistence-fixture-08.txt",
+     "detail": "secondary inventory",
+     "t_off_s": 1.7
+    },
+    {
+     "kind": "violation",
+     "vkind": "removed",
+     "path": "persistence-fixture-08.txt",
+     "detail": "suppressed-path lifecycle observed",
+     "t_off_s": 1.5
+    },
+    {
+     "kind": "fs-event",
+     "evt": "added",
+     "path": "persistence-fixture-08.txt",
+     "t_off_s": 1.4
+    }
+   ],
+   "book_old": {
+    "kind": "value",
+    "out": 2
+   },
+   "book_new": {
+    "kind": "value",
+    "out": 1
+   },
+   "substantive": {
+    "kind": "value",
+    "out": "PASS"
+   },
+   "expected_nviol": 1,
+   "expected_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "order-independent: primary among non-violation+secondary",
+   "ok": true
+  },
+  {
+   "id": "V14-malformed-nondict",
+   "events": [
+    "not-a-dict"
+   ],
+   "book_old": {
+    "kind": "exception",
+    "out": {
+     "exc_type": "AttributeError",
+     "tb_file": "C:\\Projects\\atomic-ai-studio\\.od190-prep\\probe_r50e.py",
+     "tb_line": 120,
+     "tb_name": "old_nviol",
+     "msg": "'str' object has no attribute 'get'"
+    }
+   },
+   "book_new": {
+    "kind": "exception",
+    "out": {
+     "exc_type": "AttributeError",
+     "tb_file": "C:\\Projects\\atomic-ai-studio\\.od190-prep\\probe_r50e.py",
+     "tb_line": 123,
+     "tb_name": "new_nviol",
+     "msg": "'str' object has no attribute 'get'"
+    }
+   },
+   "substantive": {
+    "kind": "exception",
+    "out": {
+     "exc_type": "AttributeError",
+     "tb_file": "<r6-postcheck-667-672>",
+     "tb_line": 2,
+     "tb_name": "<module>",
+     "msg": "'str' object has no attribute 'get'"
+    }
+   },
+   "expected_nviol": null,
+   "expected_result": null,
+   "ledger_state": "PASS",
+   "abort": false,
+   "abort_origin": null,
+   "note": "non-dict event record \u2014 e.get AttributeError propagates",
+   "ok": true
+  }
+ ],
+ "propagation": {
+  "positive": {
+   "final_result": "PASS",
+   "ledger_state": "PASS",
+   "abort": false,
+   "violation_events_field": 1,
+   "transitions": [
+    {
+     "case": "VS-20",
+     "from": "QUEUED",
+     "to": "RUNNING",
+     "reason": null,
+     "t_mono": 0.0
+    },
+    {
+     "case": "VS-20",
+     "from": "RUNNING",
+     "to": "PASS",
+     "reason": null,
+     "t_mono": 0.0
+    }
+   ]
+  },
+  "negative": {
+   "final_result": "FAIL",
+   "ledger_state": "FAIL",
+   "abort": true,
+   "abort_origin": "VS-20",
+   "reason": "post-check override",
+   "unexpected_flag": true,
+   "roster_suppressed": 36,
+   "transitions": [
+    {
+     "case": "VS-20",
+     "from": "QUEUED",
+     "to": "RUNNING",
+     "reason": null,
+     "t_mono": 0.0
+    },
+    {
+     "case": "VS-20",
+     "from": "RUNNING",
+     "to": "PASS",
+     "reason": null,
+     "t_mono": 0.0
+    },
+    {
+     "case": "VS-20",
+     "from": "PASS",
+     "to": "FAIL",
+     "reason": "post-check override",
+     "t_mono": 0.0
+    },
+    {
+     "case": "VS-21",
+     "from": "QUEUED",
+     "to": "NOT-EXECUTED",
+     "reason": "roster aborted after unexpected failure in VS-20",
+     "t_mono": 0.0
+    }
+   ]
+  },
+  "old_formula_on_V03": {
+   "old_nviol": 2,
+   "old_result": "FAIL",
+   "new_nviol": 1,
+   "new_result": "PASS",
+   "meaning": "old record-count formula fails the exact dual-observer stream the corrected primary-count formula accepts"
+  }
+ },
+ "complete": true,
+ "summary": {
+  "vectors": 21,
+  "ok": 21,
+  "positive_prop": "PASS",
+  "negative_prop": "FAIL"
+ }
+}

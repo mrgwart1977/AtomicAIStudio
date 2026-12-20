@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1civ-a-r551-activation",
+ "schema": "rehp1civ-a-r551-act/v1",
+ "created_utc_observed": "2026-12-08T19:30:00Z",
+ "basis": "R30 READY + frozen inventory published",
+ "activates": "V1-R551, V2-R551, V3-R551, V4-R551, V5-R551 — each at most once, sequentially",
+ "authority_limit": "DEC-R551-01-45 only; nothing beyond",
+ "mandatory_stop": "on any unexpected result -> stop; preserve; report failed stage"
+}

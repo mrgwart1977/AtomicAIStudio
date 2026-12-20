@@ -1,0 +1,61 @@
+R55B4 GATE LEDGER — mechanically generated totals.
+K-A01 remote main 21c84a6c/tree fd4280cb/parents ........... SAT
+K-A02 substantive 7eeaff37/5285/394/2190+12/d3b7d962 ...... SAT
+K-A03 r6 be144644 + 4 drivers + runtime .................... SAT
+K-A04 workspace b6c84b28 + ECG + untracked preserved ....... SAT
+K-A05 chain R54..R55B3 n/n + OD201-205 verified ............ SAT
+K-A06 OD206 registered exactly once ........................ SAT
+K-A07 R52 acceptance preserved ............................. SAT
+K-B01 47-vs-7 transposition corrected (+7 actual) .......... SAT
+K-B02 variance models preserved distinctly (204/210/178) ... SAT
+K-B03 245-entry: 41+204 + v2 +67 decomposition ............. SAT
+K-B04 204 era-attribution preserved; i7 OPEN ............... SAT
+K-B05 33 pseudo-lines exact (24+5+4) ....................... SAT
+K-B06 8 manifest population exact (formal-e1 x2) ........... SAT
+K-B07 83 fields: 69 file-refs + 14 provenance .............. SAT
+K-B08 six-record decomposition exact to zero ............... SAT
+K-B09 missing 23 (18 absent + 5 package-rel) / ext 189 ..... SAT
+K-B10 i8 registered; reporting control strengthened ........ SAT
+K-C01 v1 preserved immutable; 2 OD205 runs consumed ........ SAT
+K-C02 v2 sealed 7a127ba5/11,298B pre-execution ............. SAT
+K-C03 static acceptance: deterministic/read-only ........... SAT
+K-C04 invocation 1 (draft) exit 0; defect surfaced ......... SAT
+K-C05 invocation 2 (final) exit 0; result d272d5c1 ......... SAT
+K-C06 identical-build repro pair for final build ........... PO
+K-C07 independent semantic cross-check: exact .............. SAT
+K-C08 unclassified=0; blocked=1 explicit; mismatch=0 ....... SAT
+K-C09 canonical v2 authority eligibility ................... SAT (pending repro)
+K-D01 gen-1 frozen inventory verified unchanged ............ SAT
+K-D02 dedup pair + reconstruction verified ................. SAT
+K-D03 gen-2 supplemental quantified (48/102,883,273) ....... SAT
+K-E01 topology A + device identities reverified ............ SAT
+K-E02 D:93.5/E:839/C:101.5 GB sufficient ................... SAT
+K-E03 temp paths prospective-only, not created ............. SAT
+K-F01 release v1.4.0 stable + asset identity verified ...... SAT
+K-F02 checksum authority (API digest) exact ................ SAT
+K-F03 proof format corrected: Sigsum (not attestation) ..... SAT
+K-F04 gh.exe provenance + single --version invocation ...... SAT
+K-F05 attestation verify exit 0; SLSA-v1 binding ........... SAT
+K-F06 member inspection safe (8 members) ................... SAT
+K-F07 non-admin install 8 files; no PATH changes ........... SAT
+K-F08 installed exe identities = zip members ............... SAT
+K-F09 age.exe --version -> v1.4.0 exit 0 ................... SAT
+K-F10 age-keygen.exe --version -> v1.4.0 exit 0 ............ SAT
+K-G01 ciphertext bounds: 1,942,785,713 + 54,807,870 ........ SAT
+K-G02 op ceilings 580 + 64; invocations 150 ................ SAT
+K-G03 index-overlap resolved; duration <=60min provisional . SAT
+K-G04 recipient format verified: age1pq1… .................. SAT
+K-G05 owner keygen+recovery+recipient ...................... ODR
+K-G06 i7 disposition ....................................... ODR
+K-G07 archive-creation authorization ....................... ODR
+K-G08 backup-transfer authorization ........................ ODR
+K-Z01 governed behavioral executions 0 ..................... SAT
+K-Z02 canon interpreter invocations 2 (=authorized max) .... SAT
+K-Z03 gh invocations: 1 --version + 1 attestation verify ... SAT
+K-Z04 age invocations 2 (exact authorized pair) ............ SAT
+K-Z05 downloads 0 (preexisting artifact verified) .......... SAT
+K-Z06 key gen/private-identity access/encryption 0 ......... SAT
+K-Z07 archive/destination writes/transfers 0 ............... SAT
+K-Z08 repository mutations 0 ............................... SAT
+=== TOTALS: 58 gates — SAT 53 / ODR 4 / PO 1 ===
+(mechanical recount verified: 53+4+1=58)

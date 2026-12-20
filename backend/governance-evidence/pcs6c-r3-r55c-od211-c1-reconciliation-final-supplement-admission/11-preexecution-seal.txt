@@ -1,0 +1,22 @@
+=== PRE-EXECUTION SEAL + FROZEN POPULATION (§90-§93) ===
+
+Sealed this stage (byte-exact, verified by re-hash):
+  supplemental-index.jsonl 15,093 B
+    sha256 2ce7e92f28559736248df374d92a62cac69f744547e237560dbbbafb0ddeef9f
+  supplemental-metadata.json 1,002 B
+    sha256 8f0a6bc9bb35f114050c24cbd588fe5f80c9c2f85e07a277c5ea24b8692b3a2a
+  consolidated inventory (13-…json)
+    sha256 c23aa2221527535f554012a3183cbc638e6c7b57561b0d00008f248b07d015e0
+  driver v2 10,009 B
+    sha256 01e19fc147f7e3cf3e0fdb78591f82096a936e60c8c284fd9da888e159898819
+
+POPULATION FROZEN: 59 refs / 59 objects / 1,673,602 B.
+Any index/metadata byte change after seal = STOP-AND-RETURN
+(re-prepare); no silent re-seal. Original 36-file artifacts
+preserved (file 05).
+
+RUNSTATE-LOCKED ENVIRONMENT PROJECTION (to be measured at
+execution, fail-closed): python 3.14.x py3.14-d20251204;
+Windows 11; Disk0 WD10EZEX serial 5E903D13 vol {39433d21};
+Disk2 Toshiba serial B656AADA vol {cc860181}; UTC
+monotonic/wall dual clock.

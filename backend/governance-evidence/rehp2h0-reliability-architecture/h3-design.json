@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "config_inventory": "ci.yml: backend-312 timeout-minutes 75 (L91), backend-314 timeout-minutes 75 (L169); changes 5, frontend 10, tauri-check 15, package 30 (approx. per L26/248/266/301)",
+ "diagnostics": "bounded: add -rs --durations=25 to the two backend pytest invocations (slow-test + skip-reason visibility inside retained provider logs); cancellation-time evidence = provider job log only (cancelled jobs skip all remaining steps incl. always() uploads - cannot promise post-timeout artifact upload); successful-artifact semantics unchanged",
+ "kind": "h3-design/v1",
+ "origin": "F-2-352 recurring 75-min backend-leg timeout risk - OPEN; occurrences 48788096420/1 (backend-312 75m13s) + 49157399437/1 (backend-314 75m11s); provider-confirmed ceiling; continuous progress; no hang; ~86min projection = estimate",
+ "proposal": "PREFERRED: backend timeout-minutes 75 -> 90 on BOTH backend legs only; all other timeouts, both interpreters, 7 contexts, dep acquisition/lock/D4/env/packaging, classifier + aggregate fail-closed semantics PRESERVED; no retry/no continue-on-error/no masking/no context reduction/no partitioning; NOT yet implemented or ratified",
+ "resource": "observed success 48-70min; 90min ceiling = +20%; worst-case added runner-minutes 15/leg/occurrence; no billing certainty claimed (provider quota unknown); H1 ~seconds per trial; H2 negligible"
+}

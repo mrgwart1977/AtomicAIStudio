@@ -1,0 +1,111 @@
+{
+  "artifact": "rehp1c1final-readiness-preservation",
+  "schema": "rehp1c1final-verif/v1",
+  "deliverables": [27, 28, 29, 30, 31, 32],
+  "created_utc_observed": "2026-12-05T22:57:02Z",
+  "timestamp_provenance": "machine-observed (Get-Date).ToUniversalTime()",
+  "gov_r1_prospective": {
+    "identity": "GOV-R1 - Explicit governance infrastructure classification and inventory coverage",
+    "status": "REGISTERED PROSPECTIVELY - no implementation, no classifier modification, no automatic policy evolution",
+    "assessment_scope": [
+      "ECG module classification",
+      "publication infrastructure classification",
+      "UEM classification",
+      "future TEI and AEC module classification",
+      "Tier-2 governance regression file classification",
+      "change-inventory coverage",
+      "applicable review and authorization requirements",
+      "existing classifier compatibility",
+      "potential explicit governance infrastructure categories"
+    ],
+    "distinction": "future classification improvement is NOT protected membership admission",
+    "motivation_observation": "the 12 UEM identities and 2 new governance source files received 'A OTHER' under the existing classifier contract; consistent with that contract, but explicit governance-infrastructure categories may improve review routing"
+  },
+  "subsequent_readiness_record": {
+    "authority": "DEC-REHP-152 - read-only readiness record; no implementation, no new branch, no PR, no tracked doc modification",
+    "rehp1c2_tei": {
+      "scope": "Temporal Evidence Integrity (TEI-R1..R12 preserved)",
+      "accepted_interfaces": "UEM evidence-manifest identities, evidence-schema primitives (evidence_schema.py contract families)",
+      "schema_dependencies": "UEM manifest records, observation-point records, canonical artifact identity bindings",
+      "temporal_requirements": "temporal provenance and ordering evaluation deferred from REHP-1C-I (UEM-R deferred bounds)",
+      "proposed_boundary": "per retained REHP-1C-0 architecture: representation-layer temporal primitives over UEM records; no production consumers, no application imports",
+      "design_inputs": "observation-point vs continuous-custody distinction; recorded-vs-byte-verified distinction"
+    },
+    "rehp1c3_aec": {
+      "scope": "Acceptance Evidence Completeness (AEC-R1..R18 preserved)",
+      "design_inputs": [
+        "Formal D scope deviation (72-verifier first invocation vs intended 87-node combined scope)",
+        "Formal E malformed input defect (split(' ')[0] truncation of 13 space-bearing parameterized nodeids)",
+        "permanent masked first collection-verifier process exit (UNKNOWN)",
+        "unauthorized second collection-verifier invocation",
+        "delayed mandatory stop"
+      ],
+      "deferred_responsibilities": "completeness evaluation, bounded observation, evaluation-result bounds"
+    },
+    "rehp1c4_integrated": {
+      "scope": "integrated synthetic evaluation",
+      "preserved": "independent acceptance authority; existing publication foundation",
+      "operational_adoption": "NONE"
+    },
+    "ecg_pct": "Windows Job Objects, descendant cleanup, process-tree regression - mandatory before applicable REHP-1E operational adoption",
+    "rehp1d": "environment identity and D2 requirements preserved",
+    "rehp1e": "integrated acceptance prerequisites preserved",
+    "g1_r1": "independent agent identity and least-privilege authority requirements preserved; no implementation or credential changes",
+    "genuine_unresolved_owner_decisions": [
+      "sequencing of REHP-1C-II vs other held work (ECG-PCT, RR-05, CIPR)",
+      "whether UEM operational adoption is ever desired (currently unestablished)",
+      "GOV-R1 disposition (classifier evolution vs documentation-only treatment)",
+      "checkpoint snapshot label refresh in AGENTS.md (currently labeled historical snapshot)"
+    ]
+  },
+  "historical_preservation": {
+    "multiset_fingerprint": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH at Gate 0",
+    "pathbound_fingerprint": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH at Gate 0 (recipe: sha256 of single-space 'hash path' lines, path-sorted, trailing newline, over 14 untracked docs/{a8,c1,c2}-evidence artifacts)",
+    "preserved_sets": [
+      "all historical evidence sets and custody manifests",
+      "all accepted and failed candidates",
+      "all retained branches and worktrees (candidate branch impl/u5d0b-rehp-1c-i-uem retained at 51142a7)",
+      "REHP-0 through REHP-1C-I evidence",
+      "original REHP-1C-I mandatory stop evidence",
+      "original malformed collection input (sha256 a90e2412..., 167944 bytes, retained)",
+      "original Formal D both invocations",
+      "original Formal E both invocations",
+      "original masked-exit limitation",
+      "separately authorized recovery evidence (manifest 0410e142...)",
+      "REHP-0 Classification-C limitation",
+      "historical temporal limitations",
+      "REHP-1B J1 Classification-B deviation",
+      "all other previously ratified limitations"
+    ],
+    "actions": "no cleanup, no historical rewriting, no evidence deletion, no finalized evidence overwrite"
+  },
+  "contract_preservation": {
+    "fingerprint_units": 10,
+    "contract_families": 8,
+    "cached_semantics": "cached identity/evidence semantics preserved",
+    "migration": "0030_u4 head unchanged",
+    "contracts": "rref:v0, racq:v0, rgen:v0, rtq:v1, lcfg:v1, hwid:nv/v1, execbind:v1 canonical identities preserved"
+  },
+  "non_activation_preservation": {
+    "production_trust": false,
+    "execution_eligible": false,
+    "operational_qualification": "unestablished",
+    "trusted_enrollment": "unestablished",
+    "installation_publication": "not_performed",
+    "actual_qualification": "NONE performed",
+    "production_activation": "NONE performed"
+  },
+  "actual_deviations_and_limitations": {
+    "permanent": [
+      "first collection-verifier process exit permanently UNKNOWN (DEC-REHP-141; no inferred numeric exit, no reconstruction)",
+      "local environment staleness (local venv resolves older pins than CI; disclosed limitation, no reproducible environment claim)"
+    ],
+    "ratified_historical_deviations": [
+      "Formal D scope deviation: first invocation covered 72 verifier identities only; intended combined 87-node scope required second invocation; authorization wording ambiguity and delayed stop preserved (DEC-REHP-139)",
+      "Formal E malformed input preparation defect and unauthorized second collection-verifier invocation ratified as bounded historical deviations; correct verifier refusal preserved; no verifier defect established (DEC-REHP-140)"
+    ],
+    "uem_bounds": "actual filesystem measurement, enumeration and evaluation-result bounds remain assigned to authorized future stages; TEI-R11/R12 and AEC-R13..R18 registered only",
+    "structural_uem_r8": "R8 structurally represented, not implemented",
+    "execution_compliance_this_stage": "zero source modifications, zero pytest invocations, zero verifier repetitions, zero CI reruns, zero merge retries, one merge, one push CI run, zero branch deletions - all within budget"
+  }
+}

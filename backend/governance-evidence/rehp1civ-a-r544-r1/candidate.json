@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1civ-a-r544r1-candidate",
+ "schema": "rehp1civ-a-r544r1-cand/v1",
+ "created_utc_observed": "2026-12-09T03:20:00Z",
+ "commit": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9",
+ "parent": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+ "ancestry": "10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35 (main)",
+ "branch": "fix/rehp1civa-r544-failure-arbitration",
+ "changed_files": [
+  "backend/app/domain/jobs.py (+225/-34 cumulative vs 0f41c6ad)",
+  "backend/app/adapters/timeline_export.py (+42/-5)",
+  "backend/tests/test_c5b_export_cancel.py (+182/-4)"
+ ],
+ "freeze_binding": "every committed blob byte-identical to LF-normalized frozen working-tree source (CRLF normalization only \u2014 identical convention to all prior candidates)",
+ "worktree_clean": true,
+ "pushed": false,
+ "pr": false,
+ "merge": false
+}

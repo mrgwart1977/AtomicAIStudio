@@ -1,0 +1,49 @@
+{
+ "stage": "pcs6c-r3-r29",
+ "doc": "02-seal",
+ "schema": "seal/v1",
+ "instrumentation_r3": {
+  "file": "harness2_vs12_observe_r3.py",
+  "path": ".od168-prep/harness2_vs12_observe_r3.py",
+  "sha256": "11aca8f00edbd5836b1fd3c8c83deaaefe851dcceab33ddaa29258e95f3d00a0",
+  "bytes": 56770,
+  "predecessor": "harness2_vs12_observe_r2.py",
+  "predecessor_sha256": "29b616f620cbaf07398a1d3581c09fdadd9afbe42a2cad0ab4f4ec71dbb06107",
+  "original": "harness2.py cf725a71...",
+  "diff_hunks": 2,
+  "permitted_regions_only": true,
+  "pid_alive": "byte-identical",
+  "non_vs12_bodies": "byte-identical"
+ },
+ "driver_r2": {
+  "file": "oq_vs12_qualification_r2.py",
+  "path": ".od168-prep/oq_vs12_qualification_r2.py",
+  "predecessor": "oq_vs12_qualification.py 71d359c7",
+  "relation": "byte-copy + bounded adaptations",
+  "changes": [
+   "import r3",
+   "R3SHA expectation",
+   "vs12_final new signature",
+   "OQ-16 verifies publication-folded diagnostic_ok (F-2-832)",
+   "OQ-20 verifies wait-result folding OBJECT_0/TIMEOUT/FAILED (F-2-831)",
+   "OQ-22 verifies cleanup_err->cleanup_accepted False"
+  ],
+  "all_22_oq_identities_preserved": true
+ },
+ "config": {
+  "file": "oq_cfg_r2.json",
+  "path": ".od168-prep/oq_cfg_r2.json",
+  "immutable": true,
+  "cmdline": "python.exe -B driver_r2 -> D:\\pcs6-verify\\run\\od169\\qual-env",
+  "deadline_s": 600,
+  "heartbeat_s": 5,
+  "launcher": "ab473dd7 unchanged"
+ },
+ "launch_mechanism": "direct invocation of existing authorized launcher under pcs6verify console (pythonw launcher.py oq_cfg_r2.json); NO session-driver file required - F-2-834 compliant",
+ "static_acceptance": {
+  "diff_hunks": 2,
+  "all_permitted": true,
+  "check_last": "case-result finalization emitted after all publications; vs12_obs_errors snapshot includes final-write failures"
+ },
+ "recorded": "2026-12-17T14:04:28.552271+00:00"
+}

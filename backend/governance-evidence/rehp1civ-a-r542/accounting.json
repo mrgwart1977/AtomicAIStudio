@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-r542-accounting",
+ "schema": "rehp1civ-a-r542-acct/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "exercised": {
+  "authority_reconciliation": 1,
+  "design": 1,
+  "branch": 1,
+  "worktree": 1,
+  "env": 1,
+  "offline_install": 1,
+  "editable": 1,
+  "probes": 4,
+  "fixture_copy": 1,
+  "impl": 1,
+  "prod_files": 2,
+  "test_files": 1,
+  "new_identities": 4,
+  "er_batch": 1,
+  "r54_batch": 1,
+  "c5b_module": 1,
+  "shared_batch": 1,
+  "collection": 1,
+  "commit": 1,
+  "package": 1
+ },
+ "zero_items": "all zero",
+ "within_budget": true
+}

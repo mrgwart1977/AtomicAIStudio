@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-a-r551c-manifest",
+ "schema": "rehp1civ-a-r551c-manifest/v1",
+ "created_utc_observed": "2026-12-08T23:55:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r551c/",
+ "entries": [
+  {
+   "path": "c10-v6-and-integration-preparation.json",
+   "sha256": "a786b076323fef0a7d4dc42c7eb096c7507a71d4b36da9544f8d662c0b78dbe2",
+   "bytes": 7181
+  },
+  {
+   "path": "findings-skips-coverage.json",
+   "sha256": "3ced595fe4c793f035c83e39042864e08ac89c7c89790a10ef46524f4f7a2a96",
+   "bytes": 5970
+  },
+  {
+   "path": "gate0-checkpoint.json",
+   "sha256": "1cdd0b5d7ba8cefc80bb21758a13313382b05000e625f7b082202d89f0f572ae",
+   "bytes": 3515
+  },
+  {
+   "path": "inventory-and-execution-reconciliation.json",
+   "sha256": "70df00ae1e9aba52fd27ec0510417f9d64b6820d7549057b1de9ce5fdbcf89df",
+   "bytes": 3564
+  },
+  {
+   "path": "readiness-dispositions.json",
+   "sha256": "75e8f71b5b0c29aee141102448110df83f25c2d0d1e03778c9a4e15db1e526a7",
+   "bytes": 2707
+  }
+ ],
+ "entry_count": 5
+}

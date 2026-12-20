@@ -1,0 +1,17 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "branch": "docs/pcs5-post-rehp2-sync",
+ "commit": "1faa14cc56e9d3315460b63fe9df56a2e1a6570a",
+ "direct_ancestry": true,
+ "kind": "frozen-candidate/v1",
+ "no_push": true,
+ "numstat": {
+  "AGENTS.md": "+4/-4",
+  "ROADMAP.md": "+2/-2"
+ },
+ "parent": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+ "post_commit_status": "clean (0 modified/untracked)",
+ "single_commit": true,
+ "tree": "8aba5e3d573ed371703b40dabbad4bb8dee82d9f",
+ "worktree": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-pcs5a"
+}

@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ-b-publication-gate0a-mutation",
+ "schema": "publication-record/v1",
+ "authority": "DEC-REHP1C4BI-OD60",
+ "gate0a": {
+  "PB-IVB-01": "PASS — 22/22 sections + END OF AUTHORIZATION",
+  "PB-IVB-02": "PASS — rehp1civ-b-publication namespace created empty",
+  "PB-IVB-03": "PASS — 60 packages / 260 entries (OD58 sealed 12 + OD59 8 verified)",
+  "PB-IVB-04": "PASS — OD58 manifest f0421facdf1283c77ba6c2653097793e0d4514b6751af9901d15510b8d0832c6",
+  "PB-IVB-05": "PASS — OD59 manifest b14953af78e5696ee91caeae3a04f96ebd30d969f0ed6c1b9b1d07eefcfe1743",
+  "PB-IVB-06": "PASS — f7bb5514 / bc5991fd / parent 23ba4f48",
+  "PB-IVB-07": "PASS — remote main re-fetched = 23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "PB-IVB-08": "PASS — diff = exactly aec_eval.py (new) + test_governance_aec_eval.py (+437)",
+  "PB-IVB-09": "PASS — impl/rehp1civ-b-aec-evaluator @ AtomicAIStudio-rehp1civb, clean",
+  "PB-IVB-10": "PASS — remote branch absent pre-push (ls-remote)",
+  "PB-IVB-11": "PASS — zero open PRs pre-creation (gh pr list -> [])",
+  "PB-IVB-12": "PASS — baseline 4935, manifest/policy ratified, Tier-1 2190+12, Tier-2 371/14, gov-exec 79",
+  "PB-IVB-13": "PASS — 45-node IV inventory verified",
+  "PB-IVB-14": "PASS — 32-node mandatory table incl. entry 20 bundled-binary",
+  "PB-IVB-15": "PASS — original worktree b6c84b28 +4 files / local main 3fecfeda untouched",
+  "PB-IVB-16": "PASS — ruleset 26991619, 7 contexts @15368, strict, bypass []",
+  "PB-IVB-17": "PASS — CI workflow 411668112 recovered (triggers push[main]/pull_request/dispatch; fetch-ffmpeg.ps1 fixture; literal backend jobs; governance-accept aggregate)",
+  "PB-IVB-18": "PASS — provider-verification-plan.json predeclared",
+  "PB-IVB-19": "PASS — exact argv declared (push + gh pr create)",
+  "PB-IVB-20": "PASS — OD56 risk continuity",
+  "PB-IVB-21": "PASS — Track A deferred, RGH-1D open",
+  "PB-IVB-22": "PASS — no unauthorized activation"
+ },
+ "mutations": [
+  {
+   "op": "push",
+   "argv": "git push origin impl/rehp1civ-b-aec-evaluator:impl/rehp1civ-b-aec-evaluator",
+   "response": "* [new branch] impl/rehp1civ-b-aec-evaluator -> impl/rehp1civ-b-aec-evaluator",
+   "verified": "remote branch resolves exactly to f7bb5514bce74fbcb38ca7c3f9a02407297fc531; remote main unchanged 23ba4f48",
+   "trigger": "none — workflow push trigger restricted to main; no run created by push"
+  },
+  {
+   "op": "pr-create",
+   "argv": "gh pr create --repo mrgwart1977/AtomicAIStudio --base main --head impl/rehp1civ-b-aec-evaluator --title 'REHP-1C-IV-B: AEC integrated evaluator and ratified N_B coverage' --body <disclosure: 2-file scope, exact candidate, original OD58 failure, OD59 env correction, supplementary PASS, 45-node inventory, projected 4968, non-authoritative boundary, no promotion>",
+   "response": "https://github.com/mrgwart1977/AtomicAIStudio/pull/245",
+   "identity": {"number": 245, "head": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531", "base": "23ba4f48f2531f3fbe250146eca6384fc59870a2", "state": "OPEN", "mergeable": "MERGEABLE"}
+  }
+ ]
+}

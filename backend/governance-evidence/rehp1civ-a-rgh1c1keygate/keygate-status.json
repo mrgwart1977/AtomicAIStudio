@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1keygate-status",
+ "schema": "rehp1civ-a-keygate/v1",
+ "created_utc_observed": "2026-12-09T15:10:00Z",
+ "authority": "OD23 continuation — B1-E-R1 owner key gate + synthetic recovery execution",
+ "gate0": "PASS — remote main 715d2cac; 22 governed packages / 105 manifest entries zero-mismatch; worktree b6c84b28 preserved; local main 3fecfeda; ruleset 26991619",
+ "KC01_plugin": {
+  "path": "D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\age-plugin-pq.exe",
+  "sha256": "43ae9aaa4437b97a9e91ae61a40f9130ca3c6b0bcca93e38563da9977d59fc6e",
+  "archive_member_sha256": "43ae9aaa4437b97a9e91ae61a40f9130ca3c6b0bcca93e38563da9977d59fc6e",
+  "match": true,
+  "requirement": "PQ decryption invokes age-plugin-pq automatically; plugin MUST be co-located with age.exe (verified) or on PATH; recovery instructions preserve this dependency"
+ },
+ "KC02_isolation": "owner confirms exclusive custody + independent recovery copy; NOTE — Devin executes in the owner's Windows account context, so ordinary same-account ACL does NOT isolate the identity from Devin-readable storage; REQUIRED: owner stores identity in a location Devin does not access (owner's choice — e.g. encrypted container, separate account, or removable medium) and performs all -d -i operations in owner-operated terminal; Devin never reads identity paths' contents",
+ "recipient_status": "PLACEHOLDER UNRESOLVED — authorization text contains 'REPLACE_WITH_ACTUAL_AGE1PQ_PUBLIC_RECIPIENT'; actual age1pq… recipient not yet supplied; per §3 mandatory stop — S1–S12 not started",
+ "toolchain_frozen": {
+  "bash": "C:\\Program Files\\Git\\usr\\bin\\bash.exe — GNU bash 5.3.15(2)-release",
+  "tar": "C:\\Windows\\System32\\tar.exe — bsdtar 3.8.9 / libarchive 3.8.9",
+  "age": "D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\age.exe v1.4.0 sha256 9524968f…377a7",
+  "age-keygen": "…\\age-keygen.exe v1.4.0 sha256 79a2c0a7…6ef43"
+ },
+ "KC03_recovery_copy": "requires owner demonstration of decryption via the SEPARATELY protected recovery identity on a synthetic ciphertext (bytes compared vs frozen synthetic inventory) — confirmation alone insufficient",
+ "KC04_recovery_kit": "non-secret spec prepared: v1.4.0 asset sha256 127128b0… + proof b126e9c4… + sigsum exit-0 record + age/age-keygen/age-plugin-pq sha256 + owner-operated decrypt instructions (age.exe -d -i <identity> <archive>.age | tar -x into isolated dir with member-path validation) + external-digest verification procedure; private identity NOT included; asset+proof preserved at D:\\AtomicAIStudio-Tools\\age\\_download\\",
+ "owner_instructions_next": [
+  "1. Reply with ONLY the public recipient string (format: 'age1pq' + long base body, ~1,900+ chars total — do NOT send anything beginning 'AGE-SECRET-KEY' or any private material)",
+  "2. Devin then builds synthetic fixtures, runs the tar|age pipeline to your recipient, performs S2–S12 locally, and hands you the synthetic ciphertext",
+  "3. You decrypt twice — once with the primary identity, once with the independent recovery identity — in your own terminal (age.exe -d -i <identity> -o <out> <file>.age; then tar -xf or stream to tar), and hand Devin the restored output paths or its sha256",
+  "4. Devin byte-verifies restored output vs frozen synthetic inventory for both identities separately"
+ ],
+ "s12_matrix_status": {"scope": "all S1-S12", "status": "NOT EXECUTED — awaiting real recipient + owner decrypt participation"},
+ "disposition": "INTERMEDIATE GATE STOP — placeholder recipient unresolved; everything else verified and ready"
+}

@@ -1,0 +1,21 @@
+{
+  "artifact": "rehp1bh4-r2-env-completion-record",
+  "schema": "rehp1bh4-r2-env-completion/v1",
+  "created_utc_observed": "2026-12-08T15:15:00Z",
+  "timestamp_provenance": "machine-observed local->UTC (-0500)",
+  "authorization": "Stage N provisioning authority (DEC-REHP-961..990 Option 1) - completion of the same isolated environment; no new dependency introduced",
+  "finding": "Formal F attempt 1 on candidate 7c48da7: 1 failed / 4,887 passed / 17 skipped. Sole failure = tests/test_c15_watch_polling.py::TestDisableReenableRace::test_process_exit_is_bounded_with_stalled_scan - ModuleNotFoundError: No module named 'app' inside a child subprocess probe (sys.executable tests/_watch_exit_probe.py, cwd backend/)",
+  "root_cause": "Environment provisioning gap, not a code or test defect: .venv-h4 installed the 38 pinned wheel dependencies but lacked the editable in-place install of the project itself. Historical environments (.venv: __editable__.atomic_ai_studio_backend-0.1.0.pth; .venv-ci-312/.venv-ci-314: __editable__.atomic_dream_engine_backend-0.1.0.pth) all carry the editable install, so child processes inherit 'app' importability; pytest-only runs mask the gap via conftest sys.path insertion",
+  "correction": {
+    "command": "backend\\.venv-h4\\Scripts\\python.exe -m pip install -e . --no-deps (cwd AtomicAIStudio-h4/backend)",
+    "result": "atomic-dream-engine-backend-0.1.0 editable install; import app resolves to C:/Projects/atomic-ai-studio/AtomicAIStudio-h4/backend/app (h4 worktree binding - correct for candidate verification)",
+    "scope": "single local-project editable link; zero third-party installs, zero version changes, zero historical-env mutation; the 38-wheel frozen inventory unchanged",
+    "verification": "previously failing node passes in 2.83s"
+  },
+  "evidence_linkage": {
+    "failed_attempt": "rehp1bh4/formal-f-attempt1/ (canonical.jsonl + console.txt preserved unmodified - failed-verification evidence preserved, not reclassified)",
+    "successful_attempt": "rehp1bh4/formal-f/ (attempt 2, same argv, same candidate 7c48da7, env completed)",
+    "env_state_after": "venv-h4 now mirrors the historical env contract: 38 pinned wheels + editable project link"
+  },
+  "classification": "bounded environmental correction within Stage N provisioning scope; candidate commit unchanged; no test/source modification; E2 correction cycle NOT consumed (focused E1 passed first-run)"
+}

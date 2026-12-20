@@ -1,0 +1,69 @@
+{
+  "artifact": "c4c-gate0a-premerge-checkpoint",
+  "schema": "b3c-c4c-gate0a/v1",
+  "created_utc": "2026-12-05T04:51:29Z",
+  "owner_authorization": "U-5d-0b β3-C-IV-B FINAL RECONCILIATION, C-IV-C EXACT-HEAD MERGE, FRESH MERGED-MAIN VERIFICATION AND CONDITIONAL GOVERNANCE MEMBERSHIP PROMOTION AUTHORIZATION (received 2026-12-05, post-C-IV-B final report)",
+  "decisions": {
+    "DEC-C4B-09": "conditional integration acceptance subject to J1-J12",
+    "DEC-C4B-10": "exact reconciliation of d-collection attempt-1 exit-1 and subsequent invocations",
+    "DEC-C4B-11": "bounded procedural ratification only where J2 satisfied",
+    "DEC-C4B-12": "no additional local verification — retained evidence + read-only inspection",
+    "DEC-C4C-01": "conditional exact-head merge of PR #223 after Stage A",
+    "DEC-C4C-02": "one fresh merged-main push CI, all six contexts executed+success",
+    "DEC-C4C-03": "conditional membership promotion after merged-main verification",
+    "DEC-C4C-04": "PR #220 preservation; supersession readiness only",
+    "DEC-C4C-05": "no automatic recovery",
+    "DEC-C4C-06": "C-IV-D closure separately gated",
+    "DEC-C4C-07": "D2-D8/ECG/CIPR/REHP proposals preserved, no implementation"
+  },
+  "accepted_checkpoint": {
+    "commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "pr": 222, "ci_run": 47457973110, "attempt": 1,
+    "collection": 4631, "qualification": 193, "enrollment": 227,
+    "protected_membership": 1997, "protected_files": 20, "gov_infra": 85,
+    "conditional_local_exceptions": 6, "migration_head": "0030_u4",
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "integration_candidate": {
+    "commit": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+    "parent": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "branch": "feat/u5d0b-b3c4b-controlled-integration",
+    "pr": 223, "pr_state": "OPEN MERGEABLE CLEAN",
+    "ci_run": 47470068644, "ci_conclusion": "success",
+    "delta": {"paths": 3, "added": 327, "removed": 18}
+  },
+  "original_frozen_candidate": {
+    "commit": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "pr": 220, "pr_state": "OPEN unchanged",
+    "failed_ci": 47395381228
+  },
+  "proposed_membership": {
+    "digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "collection": 4633, "protected": 2190, "files": 23, "gov_infra": 87,
+    "additions": 193, "removals": 0, "renames": 0, "duplicates": 0,
+    "status": "owner-ratified proposal, NOT yet promoted"
+  },
+  "j1_j12_requirements": ["J1 chronology", "J2 formal-D deviation", "J3 spec+budget", "J4 blob equivalence", "J5 local A-E", "J6 formal-F identity", "J7 both canonical CI sessions", "J8 dependency reconciliation", "J9 proposal+anchors", "J10 CI performance", "J11 historical+contract+nonactivation", "J12 custody+merge readiness"],
+  "conditional_merge": {"command": "gh pr merge 223 --merge --match-head-commit e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3", "method": "merge-commit", "expected_parents": ["b49607276a2f9105a5f337c89fb3ae80f84fc25b", "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3"], "expected_tree": "1d78e5604acc9ef12eb7c1800f989b842687b655", "single_invocation": true},
+  "merged_main_verification": {"event": "push", "attempt": 1, "contexts": ["changes", "frontend", "tauri-check", "package", "backend-3.12", "backend-3.14"], "all_executed_success": true, "timeouts_min": 75},
+  "promotion_requirements": "after merged-main verification only: checkpoint -> merged main; membership 1997->2190 digest 5aeb48be; policy digest unchanged; record exact sets",
+  "pr220_preservation": "no amend/rebase/merge/close/comment/relabel/delete; supersession readiness spec only",
+  "execution_budget": "one read-only J1-J12 reconciliation; one merge invocation; one push CI observation; zero pytest; zero diagnostics; zero reruns; zero source/dependency/workflow/timeout changes",
+  "stop_conditions": "material discrepancy -> bounded stop report; CI failure -> preserve+stop, no promotion",
+  "chronology_utc": {"gate0": "2026-12-05T04:40Z-04:51Z", "gate0a": "2026-12-05T04:51:29Z"},
+  "gate0_results": {
+    "origin_main": "b496072 MATCH", "local_head": "e2bdfa0 on integration branch, tracked tree clean",
+    "prs": "220 OPEN/699e34c unchanged; 221+222 MERGED; 223 OPEN MERGEABLE CLEAN/e2bdfa0",
+    "anchors_main": "membership 80bedbab @evidence_schema.py:76; policy d3b7d962 @:183; otel 1.45.3 @pyproject:34",
+    "ruleset": "26991619 active branch-protection",
+    "contexts": "changes/frontend/tauri-check/package/backend-3.12/backend-3.14",
+    "migration_head": "0030_u4 single head at backend/app/db/alembic/versions/",
+    "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"},
+    "custody": "b3c-c4b/integration complete (17 formal + 5 spec/custody artifacts + canonical evidence ae332052)"
+  }
+}

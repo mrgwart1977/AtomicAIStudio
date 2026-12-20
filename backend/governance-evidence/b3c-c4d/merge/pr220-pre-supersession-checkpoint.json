@@ -1,0 +1,11 @@
+{
+  "artifact": "c4d-merge-pr220-pre-supersession-checkpoint",
+  "schema": "b3c-c4d-presup/v1",
+  "created_utc": "2026-12-05T07:24:00Z",
+  "stage_d_completed": "checkpoint promoted 2026-12-05T07:23:20Z -> 73aac41d5933d8cec96979aba284a55be461d6f1",
+  "pr220_reverified": {"state": "OPEN", "closed": false, "head": "699e34c25a49b2208fecf68b946a415a30ebc551", "branch": "feat/u5d0b-b3c4b-qualification-governance", "failed_ci": 47395381228, "candidate_preserved": "699e34c commit present locally", "intervening_modification": "none detected"},
+  "approved_text_source": "docs/u5d0b-b3c-consolidated-closeout.md §14 on merged main (blob abe0038) — associations verified accurate: 699e34c -> failed CI 47395381228 (1771 identical failures both legs) -> RR-07 (otel-api==1.45.3, PR221, formally closed via PR222) -> integration e2bdfa0 -> PR223 -> merge da6246a -> merged-main CI 47481249582 -> promoted digest 5aeb48be",
+  "intended_operation": "single `gh pr close 220 --comment <approved text + closeout-verification line>` — closes with the explanatory comment in one supported operation; no merge, no head change, no rebase, no label change, no branch deletion, no comment edits",
+  "exact_comment_text": "Closing as superseded by PR #223 (merge `da6246a`). This PR's exact three-file governance candidate `699e34c` was integrated unchanged after the upstream `opentelemetry-api>=1.46.0` incompatibility (original failed CI `47395381228`, 1,771 identical failures on both backend legs) was corrected by RR-07 (`opentelemetry-api==1.45.3`, PR #221, formally closed via PR #222). The promoted membership (1,997→2,190, digest `5aeb48be…`) is enforced on accepted main `da6246a` (merged-main CI `47481249582`, all six contexts green). Original evidence preserved under `backend/governance-evidence/`.\n\nCloseout documentation PR #224 merged `73aac41` — fresh merged-main CI `47487901112` all six contexts executed and successful; accepted checkpoint promoted 2026-12-05T07:23:20Z. Consolidated β3-C formal closure follows under separate record.",
+  "constraints": "capture exit status + complete output; if fail or partial, stop and reconcile; no repetition"
+}

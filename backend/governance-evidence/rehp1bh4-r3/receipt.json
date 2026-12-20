@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh4-r3-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-09T01:05:05Z",
+ "manifest_sha256": "29adb494871de6aff7c84d19c01d5b4c5d0b0d4384fb1de149b20faa6fbc3bd9",
+ "manifest_bytes": 1061,
+ "entry_count": 4,
+ "dec": "DEC-REHP-991..1025",
+ "disposition": "RECONCILIATION COMPLETE - CONDITIONALLY READY subject to specified historical exceptions; candidate+PR preserved; no acceptance/promotion/merge"
+}

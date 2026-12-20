@@ -1,0 +1,34 @@
+{
+  "artifact": "rehp1civ-a-r544-source-freeze",
+  "schema": "rehp1civ-a-r544-freeze/v1",
+  "created_utc_observed": "2026-12-09T02:05:00Z",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-r544",
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "base_commit": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "fingerprints": {
+    "backend/app/domain/jobs.py": "65e9f5071245851c09d85879eca970cf949af560c96821d3c496a8e291b98c2a",
+    "backend/app/adapters/timeline_export.py": "2278283d1670cf04494fcd5af7aa9d8158a0520d981bfe76ad128a6e916d1fc9",
+    "backend/tests/test_c5b_export_cancel.py": "a0adf41062e5c913780d70199ac03acac0175b5ad276782a1b0a5ae4d2eb7226"
+  },
+  "diff": {"jobs.py": "+221/-44 approx", "timeline_export.py": "+42/-5 approx", "test": "+182/-4 approx"},
+  "allowlist": ["backend/app/domain/jobs.py", "backend/app/adapters/timeline_export.py", "backend/tests/test_c5b_export_cancel.py"],
+  "environment": {
+    "venv": "backend/.venv-r544 (Python 3.14.7)",
+    "editable": "atomic-dream-engine-backend resolves to AtomicAIStudio-r544/backend",
+    "pytest": "9.2.0", "pytest_asyncio": "1.5.0", "ruff": "0.17.6",
+    "sqlalchemy": "2.1.10",
+    "fixture": "vendor/ffmpeg/bin/ffmpeg.exe sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b (approved n9.0.2 manifest pin)"
+  },
+  "verification_plan": {
+    "V2": "pytest tests/test_c5b_export_cancel.py -k 'fr01 or fr02' -x -q — expect 2 passed",
+    "V3": "pytest tests/test_c5b_export_cancel.py -k 'not fr01 and not fr02' -x -q — expect 12 passed (8 R5.4 + 4 R5.4.2)",
+    "V4": "pytest tests/test_c5b_export.py -x -q — expect 25 passed",
+    "V5": "71-identity shared job batch (jobs+a4+c3 frozen allowlist) — expect 71 passed",
+    "V6": "collection-only — expect 4,931 = 4,929 + 2 (zero removals/renames/duplicates)"
+  },
+  "mandatory_stop": "any unexpected failure/interruption/timeout -> stop; no repair, no rerun, no subsequent batches",
+  "static_inspection": {
+    "py_compile": "all 3 files pass",
+    "ruff_delta": "zero — identical per-file findings vs r542 baseline (jobs 7, adapter 3, test 3)"
+  }
+}

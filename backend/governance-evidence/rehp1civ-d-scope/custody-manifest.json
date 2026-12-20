@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-d-scope",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T12:45:36Z",
+ "root": "backend/governance-evidence/rehp1civ-d-scope",
+ "note": "OD63 Outcome C \u2014 IV-D = consolidated closeout-docs stage; outstanding bounded doc obligation identified; no additional verification required",
+ "entries": [
+  {
+   "path": "doc-discrepancy-and-dependency.json",
+   "sha256": "a102fbb3b544879fe5a850b380e1d2a190389152099910563ee998bd31871de7",
+   "bytes": 2367
+  },
+  {
+   "path": "gate0a-and-authority-recovery.json",
+   "sha256": "5b57a315084512b5a4985c744dc2834520b43678dcfe70b676d49df0d6026f09",
+   "bytes": 3690
+  },
+  {
+   "path": "readiness-decision.json",
+   "sha256": "b6d5ae22f2b61debafe4860dc8a318f3a6a0b16eb8fdc5a64ee686b9404b7865",
+   "bytes": 3667
+  },
+  {
+   "path": "sufficiency-and-boundary-reconciliation.json",
+   "sha256": "76d48ddc1f53d727b219ca9479494e1ed0488c4c16e84678a53d565d96fa5f99",
+   "bytes": 3777
+  }
+ ]
+}

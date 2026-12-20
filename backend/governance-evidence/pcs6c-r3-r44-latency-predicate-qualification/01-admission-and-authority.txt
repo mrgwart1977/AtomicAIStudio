@@ -1,0 +1,16 @@
+R44 ADMISSION RECORD
+authority 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253/49464062375-1
+substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+custody R42 fa4f9420 10/10 + R43 8ac42558 10/10 re-verified (183/2976)
+candidate r4 2db425aa/47824B verified; predecessors preserved
+slice mechanism: CASES_ONLY sys.argv[2].split(",") — native multi-case;
+"VS-02,VS-18" -> todo=[VS-02,VS-18] order preserved, 35 excluded
+staging .od184-stage/ 10/10 byte-identical (harness 2db425aa, sup
+25cb7a97, seq e6f7b4a0, 7 workloads); fresh ENV slice-r44
+probe: AST source-segment extraction of ACTUAL r4 expect/STOP_OK/
+IN_WINDOW expressions (assert-bound) + compile extracted only; host
+python.exe 246221b5; NO whole-candidate import/execution
+envelope <=7: probe 1 (pid 34648) + launcher + harness 40928 + sups
+43824/46812 + wls 2 = 7 actual, all authorized script paths
+cfg first-attempt JSON escape defect fixed before any harness execution
+(zero candidate occurrence consumed by the failed parse)

@@ -1,0 +1,7 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "entry_count": 8,
+ "kind": "receipt/v1",
+ "manifest_sha256": "ebd60b86676d25bb9cd40b69189387b83e4b47369a3ecc79e5865398b87d8237",
+ "seal": "2026-12-13T17:48:34Z"
+}

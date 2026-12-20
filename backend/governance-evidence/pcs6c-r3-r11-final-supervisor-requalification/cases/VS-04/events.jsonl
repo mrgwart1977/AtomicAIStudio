@@ -1,0 +1,18 @@
+{"t": 0.000117, "t_abs": 1797396487.6601977, "kind": "init", "case": "VS-04", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.000904, "t_abs": 1797396487.6609805, "kind": "runtime-verified", "path": "C:\\Python314\\python.exe", "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9", "version": "3.14.7"}
+{"t": 0.009412, "t_abs": 1797396487.6695008, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.011076, "t_abs": 1797396487.6711602, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.011317, "t_abs": 1797396487.6713922, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.51333, "t_abs": 1797396489.1734047, "kind": "observe-complete", "elapsed": 1.502}
+{"t": 1.521375, "t_abs": 1797396489.1814537, "kind": "launched-suspended", "pid": 42716}
+{"t": 1.521977, "t_abs": 1797396489.182052, "kind": "contained", "pid": 42716}
+{"t": 1.522016, "t_abs": 1797396489.1820896, "kind": "resumed", "pid": 42716}
+{"t": 1.822653, "t_abs": 1797396489.4827297, "kind": "job-members", "pids": [42716]}
+{"t": 3.895172, "t_abs": 1797396491.55525, "kind": "fs-event", "action": "rename-old", "path": "fixture-02.txt"}
+{"t": 3.895218, "t_abs": 1797396491.5552917, "kind": "violation", "vkind": "rename-old", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt"}
+{"t": 3.895237, "t_abs": 1797396491.5553098, "kind": "stop-latch", "reason": "fixture-rename-old"}
+{"t": 3.895272, "t_abs": 1797396491.5553458, "kind": "fs-event", "action": "rename-new", "path": "fixture-02.txt.renamed"}
+{"t": 3.895312, "t_abs": 1797396491.555385, "kind": "observer-shutdown", "submitted": 1, "completed": 1, "cancelled": 0, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 3.89572, "t_abs": 1797396491.555794, "kind": "terminated", "latency_s": 5.9e-05, "remaining": []}
+{"t": 4.030459, "t_abs": 1797396491.6905377, "kind": "violation", "vkind": "secondary-inventory-diff", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt"}
+{"t": 4.398312, "t_abs": 1797396492.05839, "kind": "inventory-post", "diffs": 1}

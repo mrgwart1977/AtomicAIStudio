@@ -1,0 +1,62 @@
+=== FINAL STATIC EXECUTION-ENVELOPE ===
+
+FORMAT MODEL (verified age v1.4.0 + PQ hybrid mlkem768x25519, binary):
+header bound ~1,128 B (ASCII header + PQ+X25519 stanza + header MAC);
+payload nonce 16 B; 64 KiB streaming chunks; 16 B AEAD tag/chunk;
+final-chunk + empty-file semantics. Per-object bound =
+plaintext + 1,128 + 16 + 16·ceil(size/65536) + 16. Recipient-family
+dependency: stanza size is PQ-hybrid-specific; exact recipient value
+does not change bounds (fixed stanza encoding). Dependencies flagged:
+final index schema serialization + exact recipient remain pending.
+
+GEN-1: 136 objects / 1,941,751,409 pt / 1,942,785,713 payload-ct /
+index ≤69,664 / index-inclusive 1,942,855,377. Margin correction:
+prior 1,942,800,000 was payload-only — index-inclusive exceeds by
+55,377 B; complete-generation bound governs.
+GEN-2: 12 objects / 54,745,038 pt / 54,807,870 ct / index ≤69,664 /
+index-inclusive 54,877,534.
+COMBINED: 148 objects / 1,996,496,447 pt / 1,997,593,583 ct /
+index-inclusive 1,997,732,911 per destination.
+
+SUPPLEMENTAL (3 objects / 9,391,489 B): per-object bounds —
+2,057,531→2,059,203 (32 chunks) | 3,409,336→3,411,344 (53) |
+3,924,622→3,926,742 (60) = payload 9,397,289 + index ≤69,664 =
+≤9,466,953 index-inclusive. Pending R55B6 package files are git-tier
+(no additional archive objects) — bound unaffected.
+
+LOGICAL OPERATIONS (one operation = one owned filesystem object
+lifecycle step — dir create, temp create, temp finalize/move, backup
+copy, index write/finalize, metadata write, owned cleanup):
+gen-1 580 | gen-2 64 | combined 644 | supplemental ~22 (1 gen-dir +
+3 tmp-create + 3 tmp-final + 3 bkp-create + 3 bkp-final + ~6
+index/meta + ~3 cleanup) → ~666. Index ops are distinct classes —
+no double-count inside object classes; no unspecified headroom; no
+implicit retries (failure → stop + preserve evidence + owned-temp
+cleanup only).
+
+ENCRYPTION INVOCATIONS (prospective ceiling, none authorized):
+payloads 136 + 12 + 3 = 151 + indexes 3 = **154**. Backup = byte-
+identical copy (not re-encryption) → 0 extra invocations. Excludes:
+owner keygen/recovery ops, R55C decryption, all historical
+invocations.
+
+CAPACITY: primary-final ~2,007.2 MB + backup-final ~2,007.2 MB +
+same-volume temp ≤2,007.2 MB + indexes+metadata ~0.2 MB → peak
+simultaneous ~4.02 GB (primary side), backup side ~4.02 GB; failure
+containment = already-included temp space. Observed: D ~93.5 GB,
+E ~839 GB free (>20x margin). Restoration capacity ≈ final + temp
+(~4.0 GB on restore volume) — same order.
+
+DURATION: PROVISIONAL ~60 min (unmeasured; covers 154 encryptions +
+copies + finalization at HDD/USB speeds) — label preserved.
+
+FAILURE CONTROLS preserved: no retry, no overwrite, no evidence
+deletion, owned temp paths, atomic same-volume finalize, stop on
+integrity/recipient/source/capacity/authority drift, failure-evidence
+preservation, bounded owned cleanup only.
+
+SEAL: INCOMPLETE — EXECUTION NOT AUTHORIZED. Outstanding: owner
+identity + custody, recovery confirmation, exact recipient,
+recipient admission, final inventory boundary, supplemental
+acceptance, final envelope acceptance, explicit archive-creation +
+backup-transfer authorizations.

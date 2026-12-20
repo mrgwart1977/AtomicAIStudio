@@ -1,0 +1,47 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3b-record",
+ "schema": "rehp1civ-a-rgh1c3b/v1",
+ "created_utc_observed": "2026-12-09T21:35:00Z",
+ "decision_identity": "DEC-RGH1C3B-OD32 — exact-successor publication + provider-side CI verification (chained OD25->OD31)",
+ "prepublication": {
+  "custody": "PASS — 31 governed packages / 118 manifest entries, zero mismatches",
+  "diffstat_reconciliation": "PASS — cumulative vs remote main 715d2cac: 7 files +1113/-74, 3 commits (14f7867, ac4d759, 8042be1); net-of-base arithmetic reconciled against per-commit sums",
+  "concurrent_cancel_coverage": "RECONCILED — assertion-level sequential idempotent coverage exists (ER-03: persisted 'cancelling' twice; R4C-01 tail: repeated-on-terminal 'terminal'); TRUE two-thread concurrent request_cancel has NO assertion-level coverage — architectural evidence only (conditional-CAS single-writer serialization + idempotent flag); cannot be added under no-test-modification constraint — recorded as honest limitation",
+  "rollback_event_lifetime": "RECONCILED — explicit s.rollback() on guarded-lost paths + session-context rollback (inspection-level); ER-01 asserts event removal post-commit (_cancel_events membership); post-commit ev.get() in request_cancel cannot signal a popped event (None)",
+  "ratified_verifiers": "PASS — governance.verify manifest+policy --require-ratified: no-structural-failures (R5-V4)",
+  "local_acceptance": "PASS — R5-V6 frozen-candidate regression 4,916/17/0f exit 0 sha256 b99050a3825ee3660459aa6a2c06f114d5c085febd8135a196d2f5efb22d1955",
+  "frozen_base": "PASS — 8042be1->ac4d759->14f7867->715d2cac ancestry; PR mergeable",
+  "settings": "PASS — ruleset 26991619 active ~DEFAULT_BRANCH, bypass [], 6 required contexts @integration 15368, sha_pinning_required, read default_workflow_permissions, no PR review approval"
+ },
+ "publication": {
+  "branch": "impl/rgh1c3-ci-governance-accept pushed at exact frozen successor 8042be1f3c2770245387184467052af3a4dcd732",
+  "pr": "#239 base main head impl/rgh1c3-ci-governance-accept; headRefOid 8042be1; mergeable MERGEABLE, state BLOCKED (required check failure)",
+  "run": "48397299003 attempt 1 event pull_request head_sha 8042be1f3c2770245387184467052af3a4dcd732 created 2026-12-09T20:24:30Z completed 21:20:07Z conclusion failure",
+  "merge_commit": "7a3eeda8caef5b1915026befe1cd1d8ba51fda68 parents [715d2cac base, 8042be1 head] — verified via API AND enforced in-job by PR-variant tested-identity step on both backend legs"
+ },
+ "check_results": {
+  "changes": "FAILURE (13s) — REQUIRED check; fail-closed correctly blocks merge",
+  "backend (3.12)": "SUCCESS — enforcement chain executed: manifest enforce, policy enforce, PR-variant tested-identity, change-inventory, ffmpeg sha256 fetch, Tests, Verify governance evidence, required upload; evidence: 4,923 passed / 1 env-skip / 0 failed, exit 0, bound to merge 7a3eeda8 tree 3b35cef7 run 48397299003-1",
+  "backend (3.14)": "SUCCESS — identical chain; 4,923 passed / 1 env-skip / 0 failed; skip node tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch (env-conditional, same on both legs)",
+  "frontend": "SUCCESS (21s)", "tauri-check": "SUCCESS (3m55s)", "package": "SUCCESS (8m15s)",
+  "governance-accept": "SUCCESS — ci-accept/v2 artifact: run_id 48397299003 run_attempt 1, disposition PASS, 5 delivery legs ok:true; 'changes' evaluated via independent re-classification (groups all-true, notes []) not via needs-result — producer job not double-gated by aggregate (design observation)"
+ },
+ "finding_fci11": {
+  "class": "F-CI11 — NEW DEFECT introduced by R3 changeset",
+  "locus": "scripts/test-ci-paths.ps1:18-19 — Join-Path $env:TEMP is null on Linux (ubuntu-latest changes job); Join-Path throws 'Cannot bind argument to parameter Path because it is null' under ErrorActionPreference=Stop; script exits 1 before any classification check executes",
+  "origin": "test-ci-paths.ps1 existed on 715d2cac without $env:TEMP (inline-pattern era, no Python invocation); the R3 rewrite added the Python classifier invocation + TEMP-dependent scratch files — the header comment claims 'Windows or Linux' support but the implementation is Windows-only",
+  "masking": "passed R5-V3 locally because Windows defines TEMP — environment-divergence defect structurally identical in kind to F-CI07 (local acceptance cannot observe Linux runner env)",
+  "correct_enforcement": "system worked as designed: classification artifact written+uploaded before verify step; fail-open output contract kept all legs running; required check failed -> merge blocked; aggregate verified legs independently",
+  "remediation": "requires new bounded authorization — e.g. replace $env:TEMP with [IO.Path]::GetTempPath() (portable) or $env:TMPDIR fallback; NOT applied — no source/test modifications under RGH-1C3-B"
+ },
+ "fail_open_verification": "CONFIRMED — all 5 delivery legs + governance-accept executed despite changes failure (unset outputs != 'false'); the failed gate produced no silent skips",
+ "artifacts": {
+  "classification-48397299003-1": "id 16332726150 — classify-result.json status ok, 7 files, groups all-true, zero unknown_paths, zero fallback_reasons",
+  "governance-evidence-backend-312-48397299003-1": "id 16333989178 — governance-evidence/v2 JSONL, collection 4,933 complete, 14,790 case records, session exitstatus 0",
+  "governance-evidence-backend-314-48397299003-1": "id 16335979856 — same binding, identical tallies",
+  "governance-accept-48397299003-1": "id 16336024805 — ci-accept/v2, disposition PASS",
+  "atomic-dream-engine-nsis": "id 16330798626 — package leg installer artifact"
+ },
+ "outcome": "PUBLICATION COMPLETE; PROVIDER CI VERIFICATION RECORDS ONE REQUIRED-CHECK FAILURE — changes job fails on Linux due to R3-introduced $env:TEMP usage (F-CI11). All 5 delivery legs + aggregate green; fail-closed gate correctly blocks merge. Candidate content is otherwise verified end-to-end at provider level. A corrective successor for F-CI11 requires new bounded authorization.",
+ "preserved": "all 31 evidence packages; predecessor/frozen identities; original worktree b6c84b28+4; historical failures incl. run 48397299003 recorded as-is; no merge, no settings changes, no CI reruns, no baseline promotion; subsequent stages not activated"
+}

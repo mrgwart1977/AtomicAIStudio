@@ -1,0 +1,20 @@
+{
+  "schema": "pcs6b-classifier/v1",
+  "contract": "ci-classify/v1",
+  "status": "ok",
+  "fallback_reasons": [],
+  "file_count": 2,
+  "files": [
+    "AGENTS.md",
+    "ROADMAP.md"
+  ],
+  "groups": {
+    "backend": false,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "classification": "documentation-only",
+  "unknown_paths": [],
+  "artifact": "classification-49463035541-1 (id 16844265282, 343 bytes)"
+}

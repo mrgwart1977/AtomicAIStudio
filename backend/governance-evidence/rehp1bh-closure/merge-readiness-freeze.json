@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp1bh-closure-merge-readiness-freeze",
+ "schema": "rehp1bh-closure-freeze/v1",
+ "created_utc_observed": "2026-12-08T01:13:00Z",
+ "timestamp_provenance": "machine-observed UTC; frozen values from fresh ls-remote + gh api at freeze time",
+ "dec": "DEC-REHP-1122 + R20",
+ "frozen_operands": {
+  "remote_main": "9ca149498185522a21293b1df08e408f896c5565",
+  "candidate": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "candidate_tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "expected_merge_parents": ["9ca149498185522a21293b1df08e408f896c5565", "754ea47e4ce542534d247a448da3d66fc3a7904e"],
+  "pr": 235,
+  "pr_state": "OPEN + DRAFT + CLEAN",
+  "doc_boundary": "4 files: AGENTS.md, ROADMAP.md, CHANGELOG.md, docs/u5d0b-rehp-1b-h-consolidated-closeout.md; +197/-7",
+  "initial_ci": "47953257702/1 pull_request -> success (changes executed; 5 classifier skips NOT credited)"
+ },
+ "remaining_authority": [
+  "exactly one: gh pr ready 235",
+  "exactly one: gh pr merge 235 --merge --match-head-commit 754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "one fresh merged-main push CI observation (no dispatch/rerun)",
+  "read-only artifact retrieval",
+  "one unchanged-baseline checkpoint association",
+  "one H4 + one consolidated REHP-1B-H closure record",
+  "create-only evidence + manifest ops"
+ ],
+ "stop_conditions": "unexpected ready-transition CI, ready/merge failure, unexpected parents or tree, missing executed context, canonical mismatch, protected/H4 failure, dependency drift, artifact identity discrepancy -> mandatory stop, no recovery/rollback"
+}

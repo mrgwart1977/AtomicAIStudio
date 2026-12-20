@@ -1,0 +1,62 @@
+{
+  "schema": "pcs6c-invocation-ledger/v1",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "read-only",
+      "action": "custody verification pcs6b 16/16 + pcs6a 11/11 + rehp3d 13/13; origin/main live"
+    },
+    {
+      "seq": 2,
+      "kind": "read-only",
+      "action": "candidate/PR/preflight verification; contexts; workflow contract review"
+    },
+    {
+      "seq": 3,
+      "kind": "local",
+      "action": "preintegration evidence package (gates 30/30, reconciliation, preflight) sealed pre-merge"
+    },
+    {
+      "seq": 4,
+      "kind": "write",
+      "action": "gh pr merge 253 --merge --match-head-commit da358b4... (exit 0)"
+    },
+    {
+      "seq": 5,
+      "kind": "read-only",
+      "action": "merge identity verification: 21c84a6c parents [7eeaff37,da358b4] tree fd4280cb"
+    },
+    {
+      "seq": 6,
+      "kind": "read-only",
+      "action": "occurrence observation run 49464062375/1 push/main — natural completion, no intervention"
+    },
+    {
+      "seq": 7,
+      "kind": "read-only",
+      "action": "failure inspection: jobs API, package job log, aggregate record"
+    },
+    {
+      "seq": 8,
+      "kind": "read-only",
+      "action": "per-artifact evidence acquisition (24 dirs, no flat extraction)"
+    },
+    {
+      "seq": 9,
+      "kind": "local",
+      "action": "evidence package assembly; manifest seal; byte-verify"
+    }
+  ],
+  "prohibited": {
+    "pytest": 0,
+    "collection": 0,
+    "dependency_download": 0,
+    "extra_push": 0,
+    "extra_pr": 0,
+    "extra_merge": 0,
+    "baseline_activation": 0,
+    "ruleset_change": 0,
+    "rerun": 0,
+    "cancel": 0
+  }
+}

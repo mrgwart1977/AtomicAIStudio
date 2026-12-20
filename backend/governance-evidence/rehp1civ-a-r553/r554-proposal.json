@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-a-r553-r554-proposal",
+ "schema": "rehp1civ-a-r553-p4/v1",
+ "created_utc_observed": "2026-12-09T02:20:00Z",
+ "NOT_ACTIVATED": true,
+ "proposed_stage": "R5.5-4 — supersession, promotion and formal closure (requires separate owner authorization)",
+ "bound": {
+  "integrated_commit": "d9a137cd979ce04de7c922af1fc6965727f097c8",
+  "integrated_tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "merged_main_evidence": "run 48204783673 att1 all-six-success; backend 4,932c/4,922p/0f/10s both legs"
+ },
+ "items": {
+  "f237_supersession": "technical prerequisite SATISFIED — fresh merged-main backend-3.14 green incl. the same test identity; record = 'superseded for progression; original occurrence FAILED forever' — requires owner record + separate authority (D2/OD-2)",
+  "f238_resolution": "technical prerequisites assessed — merged-main inventory executed green; resolution requires requirement-evidence association + independent disposition + explicit closure authority (OD-3/D3)",
+  "rc_u_classification": "fresh merged-main green supports proposed 'resolved-by-supersession' classification (U10 recommended (a)); historical causation remains unestablished — owner record required",
+  "f243_release": "promotion block release prerequisites: merged-main all-six-executed-green SATISFIED technically; release requires separate promotion DEC (OD-4/D4)",
+  "f264": "permanent limitation — never closed",
+  "baseline_promotion": "proposed promoted collection identity = 4,932 (4,915+17 local / 4,922+10 CI) subject to original promotion contract — owner-gated exact-head merge done, fresh merged-main enforcement green; separate ratification required; do NOT auto-promote",
+  "closure_documentation": "R5.5-4 DEC should cover: F237 supersession record, F238 resolution, RC-U classification record, F243 release, baseline promotion record, formal R5.5 closure, IV-A progression assessment",
+  "governance_hardening_recommendation": "NON-EXECUTING — consider main branch protection, required status checks, force-push/deletion restrictions post-closure (main currently unprotected — residual risk acknowledged)"
+ },
+ "remaining_limitations": "inspection-only req-4 coverage; +39 narrative reconciliation; C10 label authority gap; m3/m4_2a env-gated identities",
+ "boundaries": "no finding transitions executed herein; technical eligibility != owner authorization"
+}

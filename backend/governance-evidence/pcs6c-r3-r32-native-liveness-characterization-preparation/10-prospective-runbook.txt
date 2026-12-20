@@ -1,0 +1,25 @@
+OD171 / PCS-6C-R3-R32 — PROSPECTIVE RUNBOOK (NOT AUTHORIZED — reference only)
+============================================================================
+For a FUTURE separately-authorized characterization occurrence (DEC-…-R33).
+Zero execution authorized by this stage. These commands are prospective text.
+
+STAGE-IN (future): copy source+cfg byte-identically under D:\pcs6-verify\
+  (e.g. D:\pcs6-verify\src\p3b-od171\) per account access needs; verify
+  post-copy sha256 equals d141a6ee / 3f00a9c8 before any invocation.
+
+DETACHED CONTEXT (pcs6verify console, one sign-in):
+  A) pre-staged/runtime digest dump (helper, established pattern)
+  B) & "D:\pcs6-verify\runtime\python312\python.exe" D:\pcs6-verify\src\p3b-od171\launcher.py <cfg-path>\nlc_detached_cfg.json
+       -> launcher spawns detached driver -> DQ-01..DQ-10 (10 probes)
+       -> wait for launcher-state terminal
+  C) post-dump (helper) + collect D:\pcs6-verify\run\nlc-detached\*
+
+CONSOLE-ATTACHED pcs6verify (CQ-01) — typed directly in the pcs6verify console:
+  & "D:\pcs6-verify\runtime\python312\python.exe" -B <src>\native_liveness_characterization.py D:\pcs6-verify\run\nlc-cq-01 cq-01 1
+
+CONSOLE-ATTACHED gwart (CQ-02) — typed in a gwart console (no sign-in):
+  "D:\pcs6-verify\runtime\python312\python.exe" -B C:\Projects\atomic-ai-studio\.od171-prep\native_liveness_characterization.py C:\Projects\atomic-ai-studio\.od17x-run\nlc-cq-02 cq-02 1
+
+PROCESS-CREATION BUDGET (prospective): detached 14 + CQ-01 2 + CQ-02 2 = 18 ≤ 20.
+MANDATORY STOPS: per entry 06. No automatic repeats; endpoint = one
+  occurrence then retained-handle-correction reassessment.

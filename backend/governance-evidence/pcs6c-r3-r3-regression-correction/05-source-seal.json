@@ -1,0 +1,9 @@
+{
+  "seal_utc": "2026-12-15T15:42:00Z",
+  "base": "859e505264145cd441d85e7ba56a6776aced813c",
+  "diff_sha256": "0c6ecf6baddab79230ca006dd3b4684e12a81ac8b16c04223df8cdee151f26c3",
+  "files": {
+    ".github/workflows/ci.yml": "33add6aa19af14ca6312ea55c300997b33e28ef645b83e5f7c93f37ab1fd944e",
+    "scripts/ci/test_ci_governance.py": "f8a8d842f726c505850ba40d2a1804ebbce77cad7ffbfc095281fb7de2495e09"
+  }
+}

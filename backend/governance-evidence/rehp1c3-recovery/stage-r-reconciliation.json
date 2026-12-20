@@ -1,0 +1,91 @@
+{
+  "artifact": "rehp1c3rec-stage-r-reconciliation",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [3, 9, 10, 11, 12, 13, 14],
+  "created_utc_observed": "2026-12-05T21:45:00Z",
+  "timestamp_provenance": "machine-observed",
+  "r3_custody": {
+    "original_artifacts": {
+      "rehp1c3/gate0a-checkpoint.json": "sha256 b0d9509b27d641830c1cc824473b31f589e174b057256f9d76b39dad96f3de73 (3784 B)",
+      "rehp1c3/architecture-reconciliation.json": "sha256 27ed036f70e509b24d18e4bb26c6c24e458cfa619ea9b29eb0861a5dec2fda64 (11021 B)",
+      "rehp1c3/pre-source-spec.json": "sha256 0a19abd33691222181b45cbf412433d4c66a82043b8ab8d83c0968f087edb4fb (8619 B)",
+      "rehp1c3/invocation-plan.json": "sha256 9406443a4ee5003ce4d3f6db37ee867ee186e0ac0581537eb55860a9384f5b76 (4436 B)",
+      "rehp1c3/stop-preservation.json": "sha256 145a93c5521177316db952a5845dcd4693b45df1b25c4c27ea4caf010cd2c73d (2694 B) - retains E1 exit1/51p2f + correction + E2 exit1/52p1f evidence"
+    },
+    "regression_inventory": "exactly 53 predeclared identities, frozen in pre-source-spec.json; test file unmodified since freeze",
+    "stopped_source": {
+      "backend/governance/aec.py": "sha256 aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6 (62767 B) - post-34-site-correction stopped state",
+      "backend/tests/test_governance_aec.py": "sha256 c00b589ed6daf258c2c55e2cd7c6c2210f512106cff8b047c2db876ebaedd9ad (25535 B)"
+    },
+    "preservation_copies": {
+      "stopped-aec.py.preserved": "sha256 aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6 - BYTE-EXACT copy, inert .preserved extension (P4: not runnable under backend/, invisible to x10/a87 scans)",
+      "stopped-test_governance_aec.py.preserved": "sha256 c00b589ed6daf258c2c55e2cd7c6c2210f512106cff8b047c2db876ebaedd9ad - BYTE-EXACT copy"
+    },
+    "retained_vs_recorded_vs_unavailable": {
+      "retained_bytes": "current stopped source (post-correction), all five original rehp1c3/ artifacts, the two .preserved copies",
+      "recorded_only": "E1/E2 pytest console output - invocations, exits, results, failure mechanisms recorded in stop-preservation.json; raw console bytes not separately retained",
+      "unavailable": "original PRE-correction source snapshot - files were never committed and no pre-correction copy was taken; NOT fabricated (DEC-206 honest limitation)"
+    }
+  },
+  "r4_static_review_34site_correction": {
+    "method": "static read-only review of every modified optional-field guard against the aec-input/v1 schema semantics; no test invocation",
+    "corrected_form": "'if obj.get(\"k\") is not None:' - explicit null and key-absence both treated as absent; non-null values receive unchanged exact validation",
+    "per_category_findings": [
+      {"category": "id/text fields (_check_id/_check_text)", "sites": "expected_scope, checkpoint.commit/tree/label, source_ref, input_identity, child_exec_ref, authorization_ref, attempt_ref, terminal_evidence_ref, applicability_authority, prereq evidence_refs, covered_after, identity fields", "absence_permitted": true, "null_permitted": true, "null_eq_absent": true, "nonnull_validation": "exact (non-empty, identity charset, bounds)", "empty_string": "STILL REJECTED (non-empty requirement intact)", "verdict": "SOUND"},
+      {"category": "digest fields (_check_digest)", "sites": "authority_digest, authorization_digest", "verdict": "SOUND - non-null exact 64-hex validation preserved"},
+      {"category": "integer fields (_check_int)", "sites": "exit_status (int32-bounded), invocation_budgets values", "verdict": "SOUND - 0 remains a valid supplied value; non-int/non-range still rejected"},
+      {"category": "boolean fields", "sites": "predicate_satisfied, requires_byte_verification, docs_only_claim, represented_as_actual, reuse_association, prereq.satisfied, permanent_limitation, preserved", "verdict": "SOUND - explicit False is preserved and validated (is not None -> isinstance(bool)); NOT a truthiness bypass - False is a legitimate supplied value"},
+      {"category": "closed-enum fields", "sites": "byte_availability, sensitivity, origin, exit_class, deviation_class, derivation, inventory_observation, ratification_scope", "verdict": "SOUND - non-null values still require closed-set membership"},
+      {"category": "list fields", "sites": "expected_execution_identities, acceptance_prerequisites, artifact_refs, incident_associations, observed_collection, expected_membership (already had 'and obj[k] is not None')", "verdict": "SOUND - null->absent default; non-null must be list with per-element validation"},
+      {"category": "object fields", "sites": "checkpoint, candidate, metadata", "verdict": "SOUND - null->absent; non-null validated as nested objects"},
+      {"category": "prohibition guards", "sites": "requirements_embedded, acceptance_field (evidence)", "verdict": "SOUND - explicit null now treated as absent rather than presence-rejected; a null embeds no requirement definition and no acceptance outcome, so null-as-absence is consistent with the A4/R24/R30 prohibition intent; non-null presence still rejected (test_a38 verified semantics preserved)"}
+    ],
+    "required_field_validation": "INTACT - _fields() required sets and direct obj[required] accesses unchanged across all validators",
+    "missing_observations_unestablished": "PRESERVED - measured_sha256/measured_size_bytes null -> treated absent -> byte-verification findings (IDENTITY_ONLY/BYTE_VERIFICATION_UNSATISFIED) still emitted; recorded-only never upgraded to verified",
+    "downstream_weakening": "NONE - no completeness, integrity, association, compliance, exception or limitation finding suppressed; dimension precedence unchanged",
+    "materially_incorrect_sites": "NONE",
+    "residual_note": "line 549 retains a redundant double null-check ('obj.get(...) is not None and obj[exit_status] is not None') - harmless, not a defect"
+  },
+  "r5_remaining_failure": {
+    "failing_identity": "tests/test_governance_aec.py::test_a34_recorded_only_identity_no_byte_verification (sole E2 failure; retained evidence: 52 passed/1 failed, exit 1)",
+    "exact_mechanism": "_check_artifact iterates 'for k in (recorded_sha256, measured_sha256): if k in obj' (line ~421) and 'for k in (recorded_size_bytes, measured_size_bytes): if k in obj' (line ~424). The loop-variable form was not reached by the literal-pattern 34-site correction. test_a34 supplies measured_sha256=None, measured_size_bytes=None with byte_availability=recorded_identity_only; 'k in obj' is True for explicit null -> _check_digest(None)/_check_int(None) -> non-empty-string/integer rejection -> AECRejected -> test failure",
+    "measured_sha256_semantics": "optional artifact field; explicit null means 'no measurement supplied' under the corrected null-as-absence contract; absence does NOT satisfy byte verification - it yields recorded-only integrity classification",
+    "measured_size_bytes_semantics": "same optional-field semantics",
+    "explicit_none_permitted": "YES - established by the corrected 34-site contract and by the frozen fixture convention",
+    "two_line_correction_sufficient": "YES - converting the two loop guards to 'if obj.get(k) is not None:' makes explicit null resolve to the existing absent default (out[k] stays None); test_a34's asserts (IDENTITY_ONLY + BYTE_VERIFICATION_UNSATISFIED + dimension UNVERIFIABLE) then hold. Non-null digest/size values still receive exact _check_digest/_check_int validation",
+    "correction_does_not": ["treat absent measurement as verified", "permit malformed non-null digests/sizes", "remove required completeness findings", "upgrade recorded-only evidence", "suppress integrity deficiencies", "alter owner authority, execution compliance, or limitation dispositions"],
+    "additional_sameform_sites": {
+      "observation": "three further 'if k in obj' loop-variable sites exist: exec input_scope/expected_scope (~line 547), exec post_trigger/reserved (~line 568), verification-input declared_scope/expected_scope/observed_source_ref/identity_set_ref (~line 761)",
+      "relevance": "SAME latent inconsistency class for hypothetical explicit-null inputs; NOT exercised by any of the 53 frozen identities (retained E2 evidence: only test_a34 failed - proof that no test supplies null to those paths); they implement strict-null rejection for unexercised optional fields - a defensible (if nonuniform) semantic",
+      "disposition": "OUTSIDE the authorized correction scope (DEC-214 caps at the two established guards); correcting them would be speculative correction. Recorded as a disclosed nonuniform-semantics limitation for owner visibility; the established failure mechanism requires exactly the two guards"
+    },
+    "failure_mechanism_established_from": "retained E2 evidence + direct inspection of stopped source (aad40374) - not inferred from plausibility"
+  },
+  "stage_r_disposition": {
+    "verdict": "PASS",
+    "conditions": [
+      "1. accepted checkpoint exact (309b25c/de862b26 verified)",
+      "2. stopped source preserved byte-exact (sha-verified .preserved copies)",
+      "3. original E1/E2 evidence reconciled (stop-preservation.json retains invocations/exits/results/mechanisms)",
+      "4. original allowance exhausted and preserved, not reset",
+      "5. earlier architectural decision accurately classified (owner-instruction inconsistency; no trigger under DEC-192's narrow stop clause; honest qualification recorded; not claimed compliant beyond disclosure basis)",
+      "6. revised architecture compatible (DEC-208 identical to executed resolution; combined architecture preserved)",
+      "7. AEC-R13..R15 definitions and dispositions resolved (verbatim definitions recovered from retained DEC-113 section 23; R13/R15 implemented, R14 implemented-by-construction with disclosed interpretive caveat)",
+      "8. 34-site correction semantically valid (all categories SOUND)",
+      "9. remaining failure mechanism established (loop-variable guards, retained evidence + stopped source)",
+      "10. exact two-line correction sufficient",
+      "11. no additional source change required for the established failure",
+      "12. no test modification required",
+      "13. exact 53-node inventory preserved unmodified",
+      "14. no new invocation occurred during reconciliation",
+      "15. no material unresolved acceptance requirement"
+    ],
+    "disclosed_nonblocking_limitations_for_owner_visibility": [
+      "L-a: three unexercised loop-variable sites (exec input/expected scope, post_trigger/reserved, verification-input scope refs) retain strict-null rejection - nonuniform optional-field null semantics; outside authorized correction scope; correcting them is not authorized and not required by the established failure",
+      "L-b: AEC-R14 has no dedicated INSUFFICIENT_REQUIREMENTS finding code; the vacuity distinction is structural (REFUSED / disclosed-empty / never-acceptance). Interpretive disposition disclosed, not silently claimed",
+      "L-c: no pre-correction source snapshot exists (unavailable, not fabricated); reconciliation relies on retained E1/E2 records + stopped source + test semantics",
+      "L-d: E1/E2 raw console bytes recorded-only (invocations/exits/results/mechanisms preserved; console text not separately retained)"
+    ],
+    "proceeds_to": "Stage S - exactly one bounded correction limited to the two established _check_artifact loop guards"
+  }
+}

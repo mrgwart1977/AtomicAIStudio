@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-a-pcs2b-manifest",
+ "schema": "rehp1civ-a-pcs2b-manifest/v1",
+ "created_utc_observed": "2026-12-09T03:22:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-pcs2b/",
+ "entries": [
+  {
+   "path": "publication-ci-freeze.json",
+   "sha256": "b81639abcf560b71138b90ee173226395b2e0831ae5400f625cf18f0fa146a05",
+   "bytes": 2114
+  },
+  {
+   "path": "post-publication-reconciliation.json",
+   "sha256": "bb8571acab03bce8f8fc7e89d86325b25902e32e23b3473df4248f2e77d497c6",
+   "bytes": 2709
+  },
+  {
+   "path": "ci-artifacts/changes-job-148017112583.log",
+   "sha256": "5f5b85340b3e9a5931402e4ce2e916be989976ff6478afb86d59175675f81d8b",
+   "bytes": 54757
+  }
+ ],
+ "entry_count": 3
+}

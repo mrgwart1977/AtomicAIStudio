@@ -1,0 +1,106 @@
+2026-12-12T22:24:25.2440499Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-12T22:24:25.2744249Z ##[group]Run python -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-312.json"
+2026-12-12T22:24:25.2745474Z [36;1mpython -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-312.json"[0m
+2026-12-12T22:24:25.3302269Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T22:24:25.3302652Z env:
+2026-12-12T22:24:25.3302945Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:25.3303402Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T22:24:25.3303842Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:25.3304674Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:25.3305210Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:25.3305620Z ##[endgroup]
+2026-12-12T22:24:26.5060448Z Traceback (most recent call last):
+2026-12-12T22:24:26.5067489Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-12T22:24:26.5067984Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-12T22:24:26.5068500Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1619, in <module>
+2026-12-12T22:24:26.5068999Z     raise SystemExit(main())
+2026-12-12T22:24:26.5142621Z                      ^^^^^^
+2026-12-12T22:24:26.5143239Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1609, in main
+2026-12-12T22:24:26.5148000Z     _write_json(args.out, obj)
+2026-12-12T22:24:26.5148612Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1491, in _write_json
+2026-12-12T22:24:26.5152969Z     with open(path, "wb") as fh:
+2026-12-12T22:24:26.5153344Z          ^^^^^^^^^^^^^^^^
+2026-12-12T22:24:26.5153816Z FileNotFoundError: [Errno 2] No such file or directory: 'dep-run/resolver-acquire-backend-312.json'
+2026-12-12T22:24:26.6545074Z ##[error]Process completed with exit code 1.
+2026-12-12T22:24:26.6786545Z ##[group]Run python -m governance.verify evidence --evidence "governance-evidence/evidence-backend-312.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b" --expect-job "backend-312" --expect-run "49034033651" --expect-attempt "1" --expect-env-key "ci-windows-py3.12"
+2026-12-12T22:24:26.6789146Z [36;1mpython -m governance.verify evidence --evidence "governance-evidence/evidence-backend-312.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b" --expect-job "backend-312" --expect-run "49034033651" --expect-attempt "1" --expect-env-key "ci-windows-py3.12"[0m
+2026-12-12T22:24:26.6857245Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T22:24:26.6857590Z env:
+2026-12-12T22:24:26.6857913Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:26.6858368Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T22:24:26.6858808Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:26.6859205Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:26.6859592Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:26.6859902Z ##[endgroup]
+2026-12-12T22:24:27.0023270Z {
+2026-12-12T22:24:27.0023760Z   "mode": "enforce",
+2026-12-12T22:24:27.0024194Z   "observations": [],
+2026-12-12T22:24:27.0024765Z   "result": "violations",
+2026-12-12T22:24:27.0025122Z   "violations": [
+2026-12-12T22:24:27.0025427Z     {
+2026-12-12T22:24:27.0025722Z       "code": "MISSING_EVIDENCE",
+2026-12-12T22:24:27.0026700Z       "detail": "governance-evidence/evidence-backend-312.jsonl: [Errno 2] No such file or directory: 'governance-evidence/evidence-backend-312.jsonl'"
+2026-12-12T22:24:27.0027726Z     }
+2026-12-12T22:24:27.0028002Z   ]
+2026-12-12T22:24:27.0028260Z }
+2026-12-12T22:24:27.1056026Z ##[error]Process completed with exit code 1.
+2026-12-12T22:24:27.1221030Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T22:24:27.1221516Z with:
+2026-12-12T22:24:27.1221774Z   name: governance-evidence-backend-312-49034033651-1
+2026-12-12T22:24:27.1222173Z   path: backend/governance-evidence/evidence-backend-312.jsonl
+2026-12-12T22:24:27.1222519Z   if-no-files-found: error
+2026-12-12T22:24:27.1222761Z   retention-days: 90
+2026-12-12T22:24:27.1222994Z   compression-level: 6
+2026-12-12T22:24:27.1223202Z   overwrite: false
+2026-12-12T22:24:27.1223410Z   include-hidden-files: false
+2026-12-12T22:24:27.1223647Z env:
+2026-12-12T22:24:27.1223913Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.1224375Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T22:24:27.1224820Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.1225217Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.1225663Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.1225980Z ##[endgroup]
+2026-12-12T22:24:27.3151429Z (node:8356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T22:24:27.3152620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T22:24:27.3211590Z ##[error]No files were found with the provided path: backend/governance-evidence/evidence-backend-312.jsonl. No artifacts will be uploaded.
+2026-12-12T22:24:27.3504735Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T22:24:27.3505237Z with:
+2026-12-12T22:24:27.3505487Z   name: dep-enforcement-backend-312-49034033651-1
+2026-12-12T22:24:27.3505805Z   path: backend/dep-run/
+2026-12-12T22:24:27.3506054Z   if-no-files-found: error
+2026-12-12T22:24:27.3506295Z   retention-days: 90
+2026-12-12T22:24:27.3506521Z   compression-level: 6
+2026-12-12T22:24:27.3506735Z   overwrite: false
+2026-12-12T22:24:27.3506952Z   include-hidden-files: false
+2026-12-12T22:24:27.3507184Z env:
+2026-12-12T22:24:27.3507448Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.3507898Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T22:24:27.3508334Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.3508732Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.3509158Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.3509470Z ##[endgroup]
+2026-12-12T22:24:27.5473628Z (node:2136) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T22:24:27.5475383Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T22:24:27.5528197Z ##[error]No files were found with the provided path: backend/dep-run/. No artifacts will be uploaded.
+2026-12-12T22:24:27.5900964Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T22:24:27.5901519Z with:
+2026-12-12T22:24:27.5901811Z   name: environment-identity-backend-312-49034033651-1
+2026-12-12T22:24:27.5902290Z   path: backend/env-identity/env-backend-312-49034033651-1.json
+2026-12-12T22:24:27.5902707Z   if-no-files-found: error
+2026-12-12T22:24:27.5902967Z   retention-days: 90
+2026-12-12T22:24:27.5903193Z   compression-level: 6
+2026-12-12T22:24:27.5903436Z   overwrite: false
+2026-12-12T22:24:27.5903662Z   include-hidden-files: false
+2026-12-12T22:24:27.5903917Z env:
+2026-12-12T22:24:27.5904230Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.5904809Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-12T22:24:27.5905257Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.5905654Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.5906111Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-12T22:24:27.5906434Z ##[endgroup]
+2026-12-12T22:24:27.7906566Z (node:1228) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T22:24:27.7907292Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T22:24:27.7963085Z ##[error]No files were found with the provided path: backend/env-identity/env-backend-312-49034033651-1.json. No artifacts will be uploaded.
+2026-12-12T22:24:27.8309027Z Post job cleanup.
+2026-12-12T22:24:28.0114467Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T22:24:28.0460760Z git version 2.56.1.windows.2

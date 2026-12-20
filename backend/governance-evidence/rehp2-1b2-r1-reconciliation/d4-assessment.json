@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp2-1b2-r1-d4",
+ "schema": "rehp2-1b2-r1-d4/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-81"
+ ],
+ "historical_record": {
+  "origin": "b3c-c4b/ci-failure-reconciliation.json (PR #220 run 47395381228)",
+  "error_site": "site-packages/fastapi/telemetry/_asgi.py:332",
+  "call_shape_0_165_1": "_logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL) - module-level, positional version+provider",
+  "failure": "opentelemetry-api 1.46.0 made version/provider keyword-only -> TypeError",
+  "pin_authority": "opentelemetry-api==1.45.3 preserved in locks",
+  "affected_component_note": "historically affected distribution is fastapi's call into opentelemetry-api; locked fastapi is 0.168.0 whose call shape changed to provider.get_logger('fastapi', version=..., schema_url=...) keyword form at _asgi.py:347"
+ },
+ "implemented_smoke": {
+  "exercises": [
+   "provider.get_logger('fastapi', version=fastapi.__version__, schema_url=...) - exact 0.168.0 call shape",
+   "_logs.get_logger('d4-smoke','0',provider) - exact historical 0.165.1 positional signature shape",
+   "fastapi import"
+  ],
+  "does_not_exercise": "fastapi's own telemetry middleware execution path (_RequestTelemetry construction / ASGI call)",
+  "classification": "direct API signature invocation at the exact historical failure signature + current-shape parity - NOT full integration-path execution",
+  "negative_controls": "synthetic keyword-only fake otel discriminating TypeError vs real API positional acceptance - discriminates the historical mechanism",
+  "binding": "outcome records bound to job + installed env + candidate occurrence"
+ },
+ "adequacy": "satisfies signature-level compatibility verification; whether literal fastapi integration-path execution is required is an owner ratification question (bounded correction available if required)"
+}

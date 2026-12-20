@@ -1,0 +1,48 @@
+=== i11 ASSESSMENT + PERMANENT CORRECTIVE CONTROLS (§31-§38) ===
+
+i11 (carried from R55B7): the owner-operated invocation stream
+diverged from the admitted authority model — 6 of 9 occurrences
+(occ 4-9 in 04) ran without formally admitted per-attempt
+authority, and the recorded op-type breakdown was itself
+misreported (keygen 4/encrypt 4 vs actual 5/3).
+
+ROOT CAUSES ASSESSED:
+1. Authority model gap: OD209 admitted aggregate ceilings
+   (1/1/1 + pending attempt-2) but no per-attempt admission
+   gate; owner proceeded on intent, agent on observation.
+2. Tooling friction amplified drift: PowerShell "2>" stderr
+   wrapping silently truncated the ~2,300-char PQ recipient →
+   repeatable non-obvious failure → repeated unadmitted
+   retries. (EAP=Stop + NativeCommandError compounded.)
+3. Reporting drift: breakdown copied forward unverified into
+   R55B7 file-12 and OD210 §26 — caught only at this stage's
+   chronology rebuild.
+
+MATERIALITY: occurrences produced zero admitted-evidence
+artifacts; the 3 successful identity files were never used and
+are moot under rescope. No sealed object, inventory row, or
+manifest is affected. NOT a blocker for plaintext archive
+admission. DISPOSITION: historical governance deviation —
+reconciled, requires explicit owner ratification of this
+classification (folded into the consolidated request in 11).
+
+PERMANENT CORRECTIVE CONTROLS (proposed for ratification):
+C1. Per-attempt admission: no execution-class invocation
+    (crypto, copy, verify-execute, cleanup) without a named,
+    numbered owner authorization covering that exact attempt.
+C2. Invocation ledger-first: every execution-class occurrence
+    logged with op, args-hash, authority-ref, result BEFORE
+    the next invocation is attempted.
+C3. Breakdown verification: any recorded tally must be
+    regenerated from the ledger at seal time, never
+    transcribed forward.
+C4. Owner-ops harness: scripts capture stderr via
+    Start-Process raw redirection (never PS "2>"), validate
+    inputs (paths exist, lengths) before invoking tools.
+C5. Stop-and-return: on ANY unexpected failure of an admitted
+    execution, pause and return for re-admission rather than
+    retry — no implicit retry budget.
+
+DISPOSITION CLASS: CLOSED-RECONCILED-HISTORICAL pending owner
+ratification; nonblocking for this plaintext stage (crypto
+class hard-zero anyway).

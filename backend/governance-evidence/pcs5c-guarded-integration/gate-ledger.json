@@ -1,0 +1,128 @@
+{
+ "authority": "DEC-PCS5C-OD106",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED - merge invocation authorized",
+ "gates": {
+  "IG5-01": {
+   "basis": "authority complete: 24/24 + END marker",
+   "status": "PASS"
+  },
+  "IG5-02": {
+   "basis": "fresh namespace created",
+   "status": "PASS"
+  },
+  "IG5-03": {
+   "basis": "OD105 verified: 10 entries incl. both CI zips, manifest 4fe9964e, byte-verify PASS; cumulative 106/886",
+   "status": "PASS"
+  },
+  "IG5-04": {
+   "basis": "OD105 membership reconciled (10 entries listed + verified)",
+   "status": "PASS"
+  },
+  "IG5-05": {
+   "basis": "OD104 D1-D7 allowlist reconciled: 2 parent-open + 4 IV-E + closed/held-list updates - zero unauthorized",
+   "status": "PASS"
+  },
+  "IG5-06": {
+   "basis": "discovery population reconciled: manifest-entries subset-of json-records; authority-bearing classified subset - nested not equivalent",
+   "status": "PASS"
+  },
+  "IG5-07": {
+   "basis": "OD101 Outcome C preserved",
+   "status": "PASS"
+  },
+  "IG5-08": {
+   "basis": "OD103 Outcome C preserved",
+   "status": "PASS"
+  },
+  "IG5-09": {
+   "basis": "live main a67bafbc/tree 22bcab7f unchanged pre-merge",
+   "status": "PASS"
+  },
+  "IG5-10": {
+   "basis": "baseline 5138 + digests preserved",
+   "status": "PASS"
+  },
+  "IG5-11": {
+   "basis": "PR #250 OPEN MERGEABLE CLEAN base a67bafbc head bf45329",
+   "status": "PASS"
+  },
+  "IG5-12": {
+   "basis": "remote branch tip bf45329 exact",
+   "status": "PASS"
+  },
+  "IG5-13": {
+   "basis": "tree 7705be96 exact",
+   "status": "PASS"
+  },
+  "IG5-14": {
+   "basis": "linear ancestry a67bafbc->1faa14cc->c90b528->bf45329",
+   "status": "PASS"
+  },
+  "IG5-15": {
+   "basis": "two-file boundary AGENTS+4/-4 ROADMAP+3/-3",
+   "status": "PASS"
+  },
+  "IG5-16": {
+   "basis": "authority freshness: zero new decisions since OD104 cutoff",
+   "status": "PASS"
+  },
+  "IG5-17": {
+   "basis": "committed blobs 52f2e38c/25b9eeb2 semantically correct vs matrix",
+   "status": "PASS"
+  },
+  "IG5-18": {
+   "basis": "initial occurrence 49154658159/1 recovered: pull_request, head bf45329",
+   "status": "PASS"
+  },
+  "IG5-19": {
+   "basis": "synthetic merge 4320ffe0 parents [a67bafbc,bf45329] tree 7705be96 verified",
+   "status": "PASS"
+  },
+  "IG5-20": {
+   "basis": "ci-classify: 2 docs files, all groups false",
+   "status": "PASS"
+  },
+  "IG5-21": {
+   "basis": "ci-accept/v2 PASS bound 49154658159/1",
+   "status": "PASS"
+  },
+  "IG5-22": {
+   "basis": "native merge eligibility: MERGEABLE/CLEAN + aggregate acceptance",
+   "status": "PASS"
+  },
+  "IG5-23": {
+   "basis": "ruleset 26991619 active 7 contexts @15368 strict SHA-pinned bypass[]",
+   "status": "PASS"
+  },
+  "IG5-24": {
+   "basis": "noncompliances preserved",
+   "status": "PASS"
+  },
+  "IG5-25": {
+   "basis": "dirty worktree b6c84b28 +4/+294/-68 preserved",
+   "status": "PASS"
+  },
+  "IG5-26": {
+   "basis": "shallow detected; remote ancestry used; author metadata preserved",
+   "status": "PASS"
+  },
+  "IG5-27": {
+   "basis": "OD56 continuity - no new material risk",
+   "status": "PASS"
+  },
+  "IG5-28": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "IG5-29": {
+   "basis": "merged-main qualification plan: full seven-context execution + dual digests + enforcement evidence",
+   "status": "PASS"
+  },
+  "IG5-30": {
+   "basis": "exact command vector recorded pre-invocation: gh pr merge 250 --merge --match-head-commit bf453298f7306cb19600782b6a7389c3bc16ef2a",
+   "status": "PASS"
+  }
+ },
+ "kind": "preintegration-gate-ledger/v1",
+ "post_merge_qualification": "UNSUCCESSFUL - merged-main occurrence cancelled (see occurrence-identity.json); Outcome B"
+}

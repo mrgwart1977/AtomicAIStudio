@@ -1,0 +1,17 @@
+=== PCS-6C-R3-R55B6 / OD208 REGISTRATION ===
+Registered once. Predecessor: R55B5 (Outcome D conditionally accepted
+per OD208 §2). Scope: static reconciliation, evidence verification,
+local governance disposition + prospective admission preparation only.
+
+Consumed authorization: zero additional canonical measurement
+invocations (0/0); zero governed behavioral executions; zero tooling
+invocations/downloads/installs/verifier/attestation/version checks;
+zero private-identity access; zero encryption/decryption; zero archive
+creation/destination writes/backup transfer; zero repo mutations;
+zero publication/integration/promotion; zero spending.
+Package creation = authorized governance-record writes only.
+
+Owner selections recorded: conditional v3 adoption (§28); i7 OPEN with
+bounded nonblocking classification (§34-37); i9 + i10 conditional
+CLOSED-RECONCILED (§39-42); Option B tooling trust (§44); owner
+identity DEFERRED (§55).

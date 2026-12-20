@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp2-1b1r1-inventory",
+ "schema": "rehp2-1b1r1-inventory/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "sets": {
+  "backend-312_observed": "46 entries / 45 unique + editable dup",
+  "backend-314_observed": "41 / 40 + dup",
+  "package_observed": "46 / 45 + dup",
+  "local_project": "atomic-dream-engine-backend 0.1.0 editable (git-bound, excluded from acquisition)",
+  "resolver": "pip 26.3 (tooling identity, not acquired)",
+  "ambient": "argcomplete,filelock,pipx,platformdirs,userpath (312 legs only)",
+  "external_selections": "44 unique (name,version) index acquisitions",
+  "unique_artifacts": "51 wheels"
+ },
+ "arithmetic": "per-env lock proposal: 40 entries = 33 shared + 6 env-specific + 1 duplicated editable-project entry (mirroring observed x2 duplicate); unique names 39; shared-with-package 33; ci_only {iniconfig,pluggy,pygments,pytest,pytest-asyncio,ruff}; pkg_only {altgraph,pefile,pyinstaller,pyinstaller-hooks-contrib,pywin32-ctypes,setuptools}",
+ "every_overlap_explained": true
+}

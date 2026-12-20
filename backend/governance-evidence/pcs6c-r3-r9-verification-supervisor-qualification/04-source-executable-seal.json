@@ -1,0 +1,44 @@
+{
+ "sealed_source": {
+  "supervisor.py": {
+   "sha256": "f3f691bf527b5320c04a63463b0ba3f207d8f9c276bf30d30181120f1af81df2",
+   "size": 16235
+  },
+  "harness.py": {
+   "sha256": "ada79cdd99cb602b632cc02acc5f833b9df0a586df9b60832a04697318e324cb",
+   "size": 13787
+  },
+  "make_fixtures.py": {
+   "sha256": "6ff83d37e49498ae373afd9aa36221bd717eb33c962d5d4f9f1d1af30706b802",
+   "size": 554
+  },
+  "workloads/wl_normal.py": {
+   "sha256": "948a3258635eb06bb4f1f1ae4553f808e542c8c244be43b0a722a49b070c01a1",
+   "size": 123
+  },
+  "workloads/wl_long.py": {
+   "sha256": "20b030bc902af16a9a433ee1c59383960381626eea832b8cf3aedf2157882cd9",
+   "size": 235
+  },
+  "workloads/wl_child.py": {
+   "sha256": "71f5a391bc83416d4f1fb3cfe293774c693c9899c425e2b0abf967c37fd9ed5a",
+   "size": 282
+  },
+  "workloads/wl_tree.py": {
+   "sha256": "1aa06743a674138ff8e967905035fc87b5f3703d4b4d2942a48511744b1480a9",
+   "size": 273
+  },
+  "workloads/wl_touch.py": {
+   "sha256": "cd77bd2544fec1a3032a39eadb5facd890f13572032e6f9450c9e8284d137cd9",
+   "size": 284
+  }
+ },
+ "artifact_form": "interpreted Python script — no compiled artifact; supervisor.py IS the artifact",
+ "runtime": {
+  "path": "C:\\Python314\\python.exe",
+  "version": "3.14.7"
+ },
+ "compiler_invocations": 0,
+ "known_defect": "OD148-D1: supervisor.py STARTUPINFO dwFlags=1 (STARTF_USESHOWWINDOW) — should be STARTF_USESTDHANDLES(0x100); workload stdio not redirected to wl-stdout/wl-stderr.log (inherited supervisor console instead).",
+ "post_seal_changes": "none — source frozen at these digests; defect documented, not corrected (zero correction after mandatory failure)"
+}

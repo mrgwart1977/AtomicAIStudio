@@ -1,0 +1,9 @@
+MEASUREMENT CONTRACTS (recovered from actual producer code)
+producer: run_case latency block; fields = rounded supervisor-t deltas.
+VS-02 T3_minus_T2: float>=0.0, 0.0 valid (same-tick), None=missing only.
+VS-18 T1_minus_T0: float>=0.0 (cross-process wall; 0.0 possible at
+sub-ms), None=missing only. Thresholds: <=5 and <=0.5 INCLUSIVE — both
+preserved unchanged. Missing rep: None is the sole authoritative
+sentinel. Malformed/non-finite: not produced upstream — excluded domain;
+exception path (TypeError on <=) preserved identically both sides.
+Non-negative requirement implicit in producer (deltas of ordered ticks).

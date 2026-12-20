@@ -1,0 +1,162 @@
+{
+  "schema": "pcs6c-gate-ledger/v1",
+  "authorization": "DEC-PCS6C-OD136",
+  "generated_utc": "2026-12-15T06:00:00Z",
+  "gates": [
+    {
+      "id": "P6C-01",
+      "disposition": "PASS",
+      "note": "DEC-PCS6C-OD136 complete: 24 sections + END marker."
+    },
+    {
+      "id": "P6C-02",
+      "disposition": "PASS",
+      "note": "Fresh namespace pcs6c-guarded-integration created."
+    },
+    {
+      "id": "P6C-03",
+      "disposition": "PASS",
+      "note": "Active substantive checkpoint 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd / tree d6e9db73 / PR #252 / occurrence 49453834993/1."
+    },
+    {
+      "id": "P6C-04",
+      "disposition": "PASS",
+      "note": "ls-remote origin main = 7eeaff37 immediately before merge; no drift."
+    },
+    {
+      "id": "P6C-05",
+      "disposition": "PASS",
+      "note": "OD133 promotion-and-closure/v1 authority; activation 2026-12-15T04:11:37Z; no replacement."
+    },
+    {
+      "id": "P6C-06",
+      "disposition": "PASS",
+      "note": "OD135 16/16 + OD134 11/11 + OD133 13/13 (+OD132 106, OD131 87 prior stage) byte-verified; cumulative 136 packages / 1,760 entries."
+    },
+    {
+      "id": "P6C-07",
+      "disposition": "PASS",
+      "note": "Candidate da358b48983f279afa13f79fd9e7bcceea96c396 / tree fd4280cbf49798afae5f5a7adcd98584db01b26d / parent 7eeaff37 exact."
+    },
+    {
+      "id": "P6C-08",
+      "disposition": "PASS",
+      "note": "Remote branch docs/pcs6-rehp3-sync head = da358b4 exact."
+    },
+    {
+      "id": "P6C-09",
+      "disposition": "PASS",
+      "note": "PR #253 OPEN, not draft, head da358b4, base main."
+    },
+    {
+      "id": "P6C-10",
+      "disposition": "PASS",
+      "note": "Exactly two modified tracked files (AGENTS.md, ROADMAP.md); 7+/7-; boundary re-verified."
+    },
+    {
+      "id": "P6C-11",
+      "disposition": "PASS",
+      "note": "OD135 reporting reconciled append-only (01-od135-reconciliation.json)."
+    },
+    {
+      "id": "P6C-12",
+      "disposition": "PASS",
+      "note": "OD134 literal obligations: candidate uses established abbreviated-digest documentation convention; full values anchored in sealed namespaces; OD135 reconciliation item 1 verified each requirement against literal text — no unmet mandatory requirement found."
+    },
+    {
+      "id": "P6C-13",
+      "disposition": "PASS",
+      "note": "Digests/recipes: set 3a27b1e2, order 288d08e5, plan bd1c3d07; recipes nodeid-set-lf-utf8/v1, nodeid-order-lf-utf8/v1, partition-sha256-be64modn/v1."
+    },
+    {
+      "id": "P6C-14",
+      "disposition": "PASS",
+      "note": "394 mandatory = 247+42+51+32+22 preserved; 1,576 dispositions authority."
+    },
+    {
+      "id": "P6C-15",
+      "disposition": "PASS",
+      "note": "N=3 shards 1,770/1,740/1,775; Tier-1 2,190+12; policy d3b7d962 unchanged."
+    },
+    {
+      "id": "P6C-16",
+      "disposition": "PASS",
+      "note": "CIPR-01..12 acceptance + CIPR-10 MET preserved; OD131/OD132 remain substantive authority."
+    },
+    {
+      "id": "P6C-17",
+      "disposition": "PASS",
+      "note": "Qualifying PR occurrence 49463035541/1 pull_request, head da358b4, completed success."
+    },
+    {
+      "id": "P6C-18",
+      "disposition": "PASS",
+      "note": "Synthetic merge e3396fa9261a3c1e93a1e7a10b005161932a7bd0 parents [7eeaff37,da358b4] tree fd4280cb verified."
+    },
+    {
+      "id": "P6C-19",
+      "disposition": "PASS",
+      "note": "Actual ci-classify/v1 status ok: 2 doc-safe files, all groups false, 0 unknown, 0 fallback."
+    },
+    {
+      "id": "P6C-20",
+      "disposition": "PASS",
+      "note": "Actual ci-accept/v2 disposition PASS, run/attempt bound, inapplicability legitimate."
+    },
+    {
+      "id": "P6C-21",
+      "disposition": "PASS",
+      "note": "7 required contexts verified: changes+governance-accept SUCCESS, 5 legitimate skips, 2 matrix placeholders."
+    },
+    {
+      "id": "P6C-22",
+      "disposition": "PASS",
+      "note": "Repo mrgwart1977/AtomicAIStudio; ruleset 26991619; strict checks; SHA pinning; no bypass."
+    },
+    {
+      "id": "P6C-23",
+      "disposition": "PASS",
+      "note": "A+/AT review: docs-only diff on 2 markdown files; no governance-sensitive implementation change; shared-principal/candidate-controlled limitations preserved."
+    },
+    {
+      "id": "P6C-24",
+      "disposition": "PASS",
+      "note": "mergeable=MERGEABLE, mergeStateStatus=CLEAN; all required contexts satisfied under maintained applicability contract."
+    },
+    {
+      "id": "P6C-25",
+      "disposition": "PASS",
+      "note": "Expected merged tree fd4280cbf49798afae5f5a7adcd98584db01b26d (identical to candidate tree — sole doc delta on first parent)."
+    },
+    {
+      "id": "P6C-26",
+      "disposition": "PASS",
+      "note": "Exact invocation authorized: gh pr merge 253 --merge --match-head-commit da358b48983f279afa13f79fd9e7bcceea96c396 (merge-commit only; no --repo/squash/rebase/auto-merge/admin/branch-delete)."
+    },
+    {
+      "id": "P6C-27",
+      "disposition": "PASS",
+      "note": "on.push.branches=[main] -> merge produces exactly one natural push occurrence on main; attempt 1 expected."
+    },
+    {
+      "id": "P6C-28",
+      "disposition": "PASS",
+      "note": "b6c84b28, 3fecfeda, impl/rehp3-cipr, docs/pcs6-rehp3-sync + all worktrees preserved."
+    },
+    {
+      "id": "P6C-29",
+      "disposition": "PASS",
+      "note": "<2h; 74 GiB free; 1 merge + 1 occurrence + 1 attempt; zero pytest/collection/edits/commits/pushes."
+    },
+    {
+      "id": "P6C-30",
+      "disposition": "PASS",
+      "note": "All preintegration obligations satisfied; guarded merge proceeds."
+    }
+  ],
+  "summary": {
+    "total": 30,
+    "pass": 30,
+    "fail": 0
+  }
+}

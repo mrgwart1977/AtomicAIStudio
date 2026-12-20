@@ -1,0 +1,36 @@
+=== COMBINED RECONSTRUCTION ACCOUNTING (§119-§124) ===
+
+PRIMARY: 1 occurrence | content reads 3,184 (3,182+index+meta)
+| bytes 2,584,860,311 | stats 3,182 | enums 2 | mappings 3,926
+| dups 744 | failed 0 | elapsed 29.4 s | evid writes 9 |
+archive writes 0 | materialization 0 | ~few MB peak mem
+(streamed 1 MB buffer + ~6 MB index map — ≤256 MB bound).
+
+BACKUP (independent): 1 occurrence | reads 3,184 | bytes
+2,584,860,311 | stats 3,182 | enums 2 | mappings 3,926 |
+dups 744 | failed 0 | elapsed 67.5 s combined | evid writes 9 |
+writes 0 | materialization 0.
+
+COMBINED: content reads 6,368 / expected 6,368 ✓ |
+bytes 5,169,720,622 / expected ✓ | mapping checks 7,852 /
+expected 7,852 ✓ | dup checks 1,488 / expected 1,488 ✓ |
+enums 4 | stats 6,364 | evidence writes 18 ≤64 | duration
+67.5 s ≤900 | archive writes 0 | materialization 0 | failures
+0 | retries 0 | remaining authority: consumed-complete.
+
+§122: unique objects verified 3,182×2 | logical mappings
+reconstructed 3,926×2 | historical states resolved all |
+physical files materialized 0 ✓.
+
+§123 PRESERVATION: sources untouched (0 source opens by
+resolver contract); archives read-only (0 writes); workspace/
+repo identical post-run (HEAD b6c84b28, origin 21c84a6c,
+status set unchanged); frozen inventories/canonical/tooling
+unchanged; predecessor packages unchanged.
+
+§124 ZERO COUNTERS: canonical v4/invocations 0, crypto 0,
+private-identity access 0, tooling ops 0, sigsum 0, archive
+writes 0, supplemental writes 0, payload writes 0, overwrite 0,
+source deletion/mutation 0, retries 0, ECG inclusion 0, repo
+mutation 0, publication/integration/promotion 0, behavioral
+execution 0, provider calls 0, spending 0.

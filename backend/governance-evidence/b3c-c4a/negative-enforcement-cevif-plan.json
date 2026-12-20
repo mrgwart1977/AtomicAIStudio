@@ -1,0 +1,28 @@
+{
+  "artifact": "u5d0b-b3c-c4a-negative-enforcement-and-cevif-plan",
+  "NON_AUTHORITATIVE": true,
+  "negative_scenarios": {
+    "remove existing protected identity": "covered: test_manifest_missing_protected_node -> MISSING_PROTECTED",
+    "remove c1/c2/c3 identity": "covered by same mechanism once members (MISSING_PROTECTED); optional proposed qual-subset node strengthens",
+    "unauthorized rename": "covered: change-inventory rename detection + membership identity exact-match",
+    "duplicate identity": "covered: DUPLICATE_MANIFEST_ID",
+    "unauthorized addition": "covered: membership exact-set vs collection reconciliation + digest pin",
+    "protected file omission": "covered: file_counts/expected_files enforcement + NONCANONICAL checks",
+    "wrong membership digest": "covered: BAD_MEMBERSHIP_DIGEST + ratified-anchor mismatch",
+    "wrong policy digest": "covered: policy validate vs RATIFIED_POLICY_DIGEST (unchanged)",
+    "unauthorized qualification skip/xfail/xpass": "covered: protected nodes require passed or ratified exception; unclassified-reason tests enforce",
+    "incorrect conditional env/reason": "covered: F2 closed-classification + env-key exact match",
+    "policy weakening": "covered: policy schema validation + digest anchor",
+    "ratification association": "covered: applies_to_digest == membership_sha256 check",
+    "tested identity": "covered: tested-identity verifier (expect-checkout/parents)",
+    "change-inventory classification": "covered: MANIFEST_CHANGE/GOVERNANCE_INFRA_CHANGE/GOVERNANCE_TEST_CHANGE classes"
+  },
+  "cevif_plan": {
+    "scope": "E1 = one focused governance-infra engineering execution (test_governance_verifier.py + test_governance_reporter.py) on corrected worktree pre-freeze; optional E2 bounded-correction cycle within boundary only if E1 fails on authorized-evolution mechanics",
+    "limits": "max 1 E1 + at most 1 bounded E2; allowance expires at freeze; no post-freeze correction",
+    "identities": "unique execution id, pre-invocation source ids, full console retention, real exit status",
+    "classification": "engineering != formal evidence",
+    "readiness": "engineering-readiness artifact before freeze; J10-style frozen-source equivalence check",
+    "formal": "independent A-F matrix post-freeze"
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ-a-r544r2-findings",
+ "schema": "rehp1civ-a-r544r2-find/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "R544-A01": "verified condition — V6 semantics resolved: authorized operation = pytest --collect-only -q per both freezes' verification_plan; collection reconciliation (4,931 = 4,929 + 2, zero removals/renames/dups), not classified as full-suite execution",
+ "R544-A02": "verified condition — complete V1-V6 occurrence inventory reconciled: 6 operations, each exactly once, all recorded with actual exit statuses (verification-v1-v6.json); original failed V2 preserved separately",
+ "R544-A03": "verified condition — representations distinguished: raw CRLF working bytes vs LF-normalized vs committed Git blob; blobs bind to LF-normalized frozen source (c3a938ed/48b18103/4a779d11); declared normalized equivalence, not raw byte equivalence",
+ "R544-A04": "verified condition — identity sets reconciled: 4,905 accepted baseline; +12 R5.4.1 unpromoted (4,917); +8 R5.4 (4,925); +4 R5.4.2 (4,929); +2 R5.4.4-R1 (4,931); cumulative +26, zero removals/renames at every recorded step",
+ "R544-A05": "verified condition — candidate ancestry 10951e33->0f41c6ad->075b2e94->15367c35 linear and merge-base verified; cumulative boundary = exactly 3 authorized files (+975/-130)",
+ "R544-A06": "verified condition — 9-entry manifest 107b9842 all byte-verified + receipt 3d487f61 binds manifest sha256, self-digest excluded",
+ "R544-A07": "verified condition — distinction preserved: technical completion reported 2026-12-09T03:20Z; effective owner acceptance/closure recorded at actual effective times in this package; no backdating",
+ "R544-A08": "outstanding limitation — R5.5 readiness CONDITIONALLY READY: no complete R5.5 charter in retained evidence; integration authority wholly separate; open findings F237/F238/F243/F264 require owner disposition for integration scope; RC-U preserved"
+}

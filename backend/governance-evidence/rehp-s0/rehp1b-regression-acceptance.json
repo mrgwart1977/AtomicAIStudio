@@ -1,0 +1,26 @@
+{
+  "artifact": "rehp1b-amended-regression-acceptance",
+  "schema": "rehps0-d23-24-25/v1",
+  "created_utc_observed": "2026-12-05T15:08:00Z",
+  "deliverables": [23, 24, 25],
+  "expanded_regression_matrix": {
+    "preserved_1a_scenarios": "all 45 REHP-1A proposed negative scenarios preserved and mapped to 1B components (ecg -> test_governance_ecg.py; publication/manifest/tei/sab/incidents/sensitive -> test_governance_publication.py + test_governance_ecg.py)",
+    "added_1b_scenarios": [
+      "concurrent budget-one reservation (cross-process)", "actual cross-process contention", "duplicate execution identity", "reservation without terminal record", "launch failure after reservation", "crash between reservation and launch", "exhausted budget", "uncertain prior execution", "unauthorized retry", "incorrect authorization content", "stale candidate parent", "equivalent tree unauthorized parent", "executable substitution", "cwd substitution", "unauthorized shell invocation", "child nonzero exit", "exit status unavailable", "timeout", "cancellation", "descendant cleanup uncertainty", "inherited output-handle retention", "output limit exhaustion", "evidence storage exhaustion", "partial output", "missing output", "sensitive argv/env refusal", "synthetic secret-like output", "finalized overwrite", "concurrent publication conflict", "destination substitution", "unsupported fs semantics", "interrupted publication", "publication verify failure", "invalid temporal observation", "unknown schema version", "malformed canonical spec", "nonzero wrapper disposition despite zero child exit when custody fails"
+    ],
+    "per_scenario_fields": "each proposed test records: stable proposed identity, source component, preconditions, expected disposition, preservation obligation, synthetic fixture requirements, platform applicability, whether actual process/fs concurrency required",
+    "proposed_counts": "PROPOSED — ecg ~28 test functions, publication ~14 (design targets; NOT collected identities; actual collection established at candidate freeze)",
+    "no_execution": true
+  },
+  "acceptance_procedure": {
+    "gates": ["Gate 0 checkpoint+inventories+fingerprints", "Gate 0A authorization checkpoint", "pre-source implementation spec (exact 6-file boundary)", "proposed CEVIF allowance IF needed (per-authorization, not standing)", "immutable candidate freeze", "exact new regression inventory established at freeze", "existing 4633-node baseline preserved", "existing 2190 protected identities preserved", "existing 87 gov-infra identities preserved", "expected new collection total = 4633 + new tests (proposed ~+42)", "focused ECG verification", "focused publication verification", "existing governance verification", "nonmutating change inventory", "one full local canonical backend session", "one normal exact-head PR CI", "separate exact-head merge authorization", "fresh merged-main verification", "checkpoint promotion", "technical completion boundary"],
+    "proposed_vs_collected": "proposed counts stated separately; never invented as collected",
+    "no_standing_cevif": true, "no_auto_retry": true, "no_implementation_now": true
+  },
+  "classification_isolation": {
+    "tier2_gov_infra": "new tests are proposed Tier-2 governance infrastructure (like existing 87), NOT protected membership — no inventory evolution",
+    "no_production_consumers": "governance modules do not become production app consumers; isolated under backend/governance/",
+    "scanner_adaptation": "x10/a87 scanners scan for specific literals (runtime_acquisition) — new modules do not introduce protected literals; NO scanner adaptation required (verified by name review)",
+    "no_silent_registry_expansion": true, "no_manifest_policy_evolution": true
+  }
+}

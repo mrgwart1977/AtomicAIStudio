@@ -1,0 +1,44 @@
+{
+ "LC-01": {
+  "exe": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+  "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "version": "3.12.16",
+  "pass": true
+ },
+ "LC-04": {
+  "status": "EXITED",
+  "exit": 7,
+  "pass": true
+ },
+ "LC-03": {
+  "parent_pid": 33836,
+  "child_pid": 47088,
+  "pass": true
+ },
+ "LC-05": {
+  "status": "CANCELLED",
+  "child_dead": true,
+  "pass": true
+ },
+ "LC-06": {
+  "status": "DEADLINE",
+  "child_dead": true,
+  "pass": true
+ },
+ "LC-07": {
+  "second_status": "REFUSED-DUPLICATE",
+  "pass": true
+ },
+ "LC-02": {
+  "console_host_pid": 20264,
+  "child_alive": true,
+  "launcher_alive": true,
+  "pass": true
+ },
+ "LC-08": {
+  "launcher_killed": true,
+  "child_survived": true,
+  "evidence_recovered": true,
+  "pass": true
+ }
+}

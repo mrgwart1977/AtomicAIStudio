@@ -1,0 +1,29 @@
+{
+  "artifact": "c4d-merge-gate0a-final-closure-checkpoint",
+  "schema": "b3c-c4d-merge-gate0a/v1",
+  "created_utc": "2026-12-05T06:13:30Z",
+  "owner_authorization": "U-5d-0b b3-C-IV-D FINAL CLOSEOUT RECONCILIATION, EXACT-HEAD DOCUMENTATION MERGE, FRESH MERGED-MAIN VERIFICATION, CHECKPOINT PROMOTION, ORIGINAL PR SUPERSESSION AND CONSOLIDATED b3-C FORMAL CLOSURE AUTHORIZATION",
+  "decisions": {
+    "DEC-C4D-11": "conditional acceptance of candidate 3c28959 (no modification)",
+    "DEC-C4D-12": "R2 temporal limitation ratified; mtimes corroborating not authoritative; no timestamp rewriting",
+    "DEC-C4D-13": "canonical ten-fingerprint inventory reconciliation required; no new definitions",
+    "DEC-C4D-14": "limitation completeness required",
+    "DEC-C4D-15": "complete evidence identities + 16-deliverable mapping required",
+    "DEC-C4D-16": "one conditional exact-head merge of PR #224 after Stage A",
+    "DEC-C4D-17": "one push-triggered merged-main CI; all six contexts must execute+pass",
+    "DEC-C4D-18": "promotion only after complete merged-main verification; no inventory evolution",
+    "DEC-C4D-19": "one bounded close-as-superseded on PR #220 after promotion; no merge/branch deletion",
+    "DEC-C4D-20": "consolidated formal closure only after all preceding stages",
+    "DEC-C4D-21": "future improvements preserved; no assessment/implementation",
+    "DEC-C4D-22": "no authorization for REHP-0/G1-R1/b3-D/b3-E/other held work"
+  },
+  "accepted_checkpoint": {"main": "da6246a321524881a535f9c0bc7600a4021f9c80", "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655", "pr": 223, "mmci": 47481249582, "attempt": 1, "promoted_utc": "2026-12-05T05:51:30Z"},
+  "immutable_candidate": {"commit": "3c2895968095d00d4412bba37ebd8f317921af81", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "parent": "da6246a321524881a535f9c0bc7600a4021f9c80", "branch": "docs/u5d0b-b3c-consolidated-closeout", "pr": 224, "prci": 47487232338, "tested_merge": "1bdb5ba470a070258491861a4001254762d323da", "paths": ["docs/u5d0b-b3c-consolidated-closeout.md", "ROADMAP.md", "CHANGELOG.md", "AGENTS.md"], "diff": "+396/-10"},
+  "accepted_inventories": {"collection": 4633, "qual_c1": 43, "qual_c2": 54, "qual_c3": 96, "qual_total": 193, "enrollment": 227, "protected": 2190, "protected_files": 23, "gov_infra": 87, "exceptions": 6, "migration_head": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "six_stage_boundary": ["A: Gate0+Gate0A+M1-M12 read-only reconciliation", "B: one exact-head merge PR#224", "C: one push CI on merged main — all six execute", "D: checkpoint promotion after C PASS", "E: one bounded PR220 close-as-superseded after D", "F: consolidated formal closure record"],
+  "expected_merge": {"ordered_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"], "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9"},
+  "pr220_state": {"state": "OPEN", "head": "699e34c25a49b2208fecf68b946a415a30ebc551", "branch": "feat/u5d0b-b3c4b-qualification-governance", "failed_ci": 47395381228, "permitted_operation": "single bounded close-as-superseded with approved historical-association comment; no merge/head-change/rebase/label/branch-delete/comment-edit"},
+  "execution_budget": {"reconciliations": 1, "merge_invocations": 1, "push_ci": 1, "promotions": 1, "supersession_ops": 1, "closure_records": 1, "tracked_edits": 0, "commits": 0, "pytest": 0, "enumerations": 0, "diagnostics": 0, "dep_installs": 0, "corrections": 0, "reruns": 0, "workflow_changes": 0, "amendments": 0, "rebases": 0, "reverts": 0, "branch_deletions": 0},
+  "mandatory_stops": "all Section-41 conditions adopted verbatim; first unsatisfied condition halts all later stages",
+  "gate0_actuals": {"origin_main": "da6246a321524881a535f9c0bc7600a4021f9c80 tree 1d78e5604acc9ef12eb7c1800f989b842687b655", "local_branch": "docs/u5d0b-b3c-consolidated-closeout clean of tracked mods", "pr224": "OPEN MERGEABLE/CLEAN head 3c28959 base da6246a", "pr220": "OPEN head 699e34c unchanged", "pr223": "MERGED da6246a", "pr221": "MERGED e7e5b71", "pr222": "MERGED b496072", "candidates": "699e34c + e2bdfa0 + bdf0e3fec7b7 + a8f9145edf0d all present", "anchors": "5aeb48be@L83 / d3b7d962@L190 on main", "manifest": "2190 members / 23 files / 0 renames", "ruleset": "26991619 active, six contexts [backend(3.12),backend(3.14),frontend,tauri-check,package,changes]", "timeouts": "75-min backend unchanged", "otel": "opentelemetry-api==1.45.3 pinned", "migration": "0030_u4 head", "fingerprints": "multiset 586785c5 MATCH; pathbound 314212c7 MATCH (recipe: binary-format hash-*path lines, path-sorted, trailing newline)", "custody": "complete b3c-*/rr07*/b4iii*/ci-artifacts-* evidence inventory present", "chronology": "gate0 verified 2026-12-05T06:13Z"}
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r8-manifest/v1",
+  "full_digests": {
+    "originally_recorded_in_OD141_report": "d3ccb0b08a4b6c68b4e78dce36302b9a24a7aa52da1b860333c79cf2d8b68774 (history lines 2201,2296,3218,3828 — recorded at seal)",
+    "disputed_expected_value_in_OD146_authority_chain": "d3ccb0b0cd2fd2f8a2cc44f40eebe45a55f1ff8d2c393f45a59c35e8959c8774 (appears in NO prior governed report; orphaned reference)",
+    "current_manifest_json_bytes_sha256": "d3ccb0b08a4b6c68b4e78dce36302b9a24a7aa52da1b860333c79cf2d8b68774"
+  },
+  "verification": "all 10 entries byte-verified against manifest; manifest.json = json.dumps(manifest,indent=2) exactly; schema manifest/v1; mtime 2026-12-15T09:19:31 consistent with single seal-time write",
+  "serialization_search": "16 serializations tested (raw/crlf/nl/indent/sort/compact/entries-only/manifest.txt-line-formats) — none produce cd2f... from current entries; cd2f... does not correspond to any retained artifact",
+  "origin_of_cd2f": "not present in any history record or prior governed manifest — entered the authority chain as an expected-value transcription error; NOT evidence of file mutation",
+  "disposition": "RESOLVED — reference/transcription error; no manifest regeneration occurred; custody continuity ESTABLISHED (original bytes = current bytes); F-2-786 reclassified append-only as resolved-transcription-error",
+  "limitations": "original seal-script console digest line not independently retained beyond history record; history line 2201 is the contemporaneous seal record"
+}

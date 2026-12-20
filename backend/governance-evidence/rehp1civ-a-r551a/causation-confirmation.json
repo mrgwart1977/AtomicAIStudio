@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp1civ-a-r551a-causation",
+ "schema": "rehp1civ-a-r551a-cause/v1",
+ "created_utc_observed": "2026-12-08T19:45:00Z",
+ "confirmed": true,
+ "mechanism": "_cancel_preempts (app/adapters/timeline_export.py:145-147 pre-fix) — observed-cancel branch 'if r[\"cancelled\"]: raise JobCancelled()' propagates BEFORE any cleanup; the caller-side 'if r[\"cancelled\"]: out_path.unlink; raise' branches (single-pass ~line 411, staged-stage ~line 336) are unreachable because _run_supervised raises inside. Partial output leaks.",
+ "introducing_commit": "075b2e943b078441140cea835d3f11c6eb159e32 (R5.4 candidate) — _cancel_preempts created here, byte-identical through 0f41c6ad and 10951e33; pre-candidate base 15367c35 unlinked out_path inline before raising (adapter lines 350-352 base)",
+ "call_sites": [
+  "inside _run_supervised (line 164) — reached by 4 supervised invocations: staged stage-encode (cleanup=ipath.unlink ~334), staged final-encode (cleanup=out_path.unlink ~360), copy path via 'if r is None' tail (cleanup=out_path.unlink ~404), single-pass (cleanup=out_path.unlink ~404)",
+  "direct call in run() (line ~413, cleanup=out_path.unlink) — masked-exit only; observed-cancel unreachable there (line ~408 raises first)"
+ ],
+ "cleanup_ownership": "per-call-site lambda targeting exactly one artifact (out_path or stage ipath); idempotent unlink(missing_ok=True); stage intermediates additionally rescued by interm/list_path finally blocks",
+ "cleanup_ordering_pre_fix": "observed-cancel: cleanup NEVER invoked at any call site; masked-exit: cleanup invoked once before raise — asymmetric, contract-violating",
+ "exception_cleanup_error_semantics": "cleanup() exceptions propagate (no suppression) — identical on both branches pre/post fix",
+ "cancellation_precedence": "observed-cancel (r['cancelled']) checked before masked-exit (event-set + cancelled=False) — order preserved",
+ "output_source_protection": "cleanup lambdas unlink ONLY work_dir-derived output/intermediates — never source media, never unrelated files",
+ "historical_vs_r551a": "R5 (48058253844): masked-exit PRECEDENCE failure — accepted cancel lost to natural nonzero exit -> 'failed' not 'cancelled'. R5.5-1: CLEANUP-ORDERING defect — cancel propagated correctly but partial output leaked. PARTIALLY OVERLAPPING: same adapter/cancellation domain + same function, different defect classes; not the same root cause. F243/F264/RC-U unchanged."
+}

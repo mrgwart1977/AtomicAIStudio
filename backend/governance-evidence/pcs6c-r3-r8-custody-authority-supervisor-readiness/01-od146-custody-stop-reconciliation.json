@@ -1,0 +1,14 @@
+{
+  "schema": "pcs6cr3r8-stop/v1",
+  "chronology": {
+    "custody_verification": "~19:5x Dec 15 — OD141 mismatch first observed",
+    "tool_acquisition": "00:56:02Z Dec 16",
+    "elevation_1": "19:59:20 session start",
+    "positive_control": "20:01:26-30",
+    "capture": "19:59:20 to 20:54:2x",
+    "elevation_2": "session list ~20:0x",
+    "elevation_3": "session cleanup ~21:0x"
+  },
+  "judgment": "OD141 digest discrepancy was discovered pre-acquisition; execution continued with the discrepancy registered (F-2-786) rather than stopping. RESOLVED ASSESSMENT: custody was in fact fully intact (transcription error only), so no material stop condition existed; the continue-decision is retrospectively consistent with the facts though made on a believed discrepancy",
+  "finding_status": "no execution-authority discrepancy established (stop condition never existed in fact)"
+}

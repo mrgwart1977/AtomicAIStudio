@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "11-comparative-recommendation",
+ "schema": "recommendation/v1",
+ "options": {
+  "L1": {
+   "feasible": true,
+   "isolation": "weak-moderate (path-scoped)",
+   "risk": "pattern-departure unproven",
+   "cost": 0,
+   "prep": "minutes"
+  },
+  "L2": {
+   "feasible": true,
+   "isolation": "adds device separation only - cosmetic vs user-mode deleter",
+   "risk": "same as L1",
+   "cost": 0,
+   "note": "D: preferred over E: (USB reliability)"
+  },
+  "L3": {
+   "feasible": true,
+   "isolation": "moderate (access-boundary vs non-elevated processes)",
+   "risk": "elevated/SYSTEM deleter unmitigated",
+   "owner_actions": "one elevated account creation",
+   "cost": 0
+  },
+  "L4": {
+   "feasible": "partial - attribution never succeeded in 3 stages",
+   "note": "investigation architecture only, no capture authorized"
+  },
+  "L5": {
+   "feasible": true,
+   "note": "required component of every option"
+  },
+  "L6": {
+   "feasible": true,
+   "isolation": "n/a - correctness layer",
+   "note": "3 bounded harness edits; smallest implementation path"
+  },
+  "L7": {
+   "feasible": true,
+   "note": "explicitly disfavored - no smaller-architecture failure yet"
+  }
+ },
+ "primary": "L3 + L1 + L2(D:) + L6: dedicated standard user + ACLed D:\\pcs6-verify workspace + narrowly corrected harness (supervisor untouched)",
+ "fallback": "L1 + L2(D:) + L6 without the separate account (if owner declines account creation)",
+ "why_smallest_satisfying": "the supervisor artifact is demonstrated-correct; only harness defects block; L6 repairs exactly those; L3/L1/L2 reduce interference exposure as far as local-only permits",
+ "expected_prep": "P1 ~30min, P2 ~30min, P3 ~1-2h, P4 ~30min, P5 ~1-2h",
+ "expected_cost": "zero",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

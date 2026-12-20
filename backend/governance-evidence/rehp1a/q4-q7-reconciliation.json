@@ -1,0 +1,42 @@
+{
+  "artifact": "rehp1a-q4-q7-reconciliation",
+  "schema": "rehp1a-q4567/v1",
+  "created_utc_observed": "2026-12-05T14:44:00Z",
+  "Q4_reconciliation_evidence_custody": {
+    "location": "backend/governance-evidence/rehp0-final/",
+    "artifacts_verified": "6 files — gate0a-checkpoint, r1-manifest-correction-reconciliation, r2-r3-evidence-completeness, r4-r5-r6-r7, preservation-and-custody, final-custody-manifest; all recorded digests+bytes MATCH actual retained bytes (verified 2026-12-05)",
+    "manifest_identity": {"sha256": "27377299f7df1e266fcbfca9623b7d38fc2a71912300c40fe65498a5a90a4a35", "bytes": 1584, "verified": "MATCH actual"},
+    "distinction": "the historical rehp0 overwrite (Classification C) is separate from rehp0-final/ publication — reconciliation artifacts were fresh create-only writes, programmatically assembled manifest, no overwrite",
+    "no_modification": true
+  },
+  "Q5_prior_decision_resolution": {
+    "method": "the 8 owner_decisions_needed from a20 reconciled against DEC-REHP-13..25+26..38",
+    "items": [
+      {"decision": "confirm C-with-D-staging", "status": "RATIFIED direction (DEC-REHP-13/35)"},
+      {"decision": "G1-R1 timing vs REHP-1/2", "status": "RATIFIED direction (DEC-REHP-17/38: mandatory pre-qualification; assess deps early; engineering may precede)"},
+      {"decision": "D3 lock format", "status": "RATIFIED direction (DEC-REHP-18: platform/interpreter-specific repro resolution); EXACT implementation choice DEFERRED to REHP-2 tooling-selection proposal (uv.lock vs constraints)"},
+      {"decision": "durable evidence store location", "status": "RATIFIED direction (DEC-REHP-19: logically independent store, configurable, content-addressed); EXACT location/config DEFERRED to implementation proposal"},
+      {"decision": "checkpoint snapshot-semantics wording", "status": "RATIFIED direction (DEC-REHP-20/21: snapshot semantics + dedicated sync PR); EXACT wording inside REHP-S0 proposal"},
+      {"decision": "doc-sync now vs later", "status": "RATIFIED (DEC-REHP-21/37: dedicated PR in principle; readiness only now)"},
+      {"decision": "CIPR telemetry inside REHP-1 reporter vs REHP-3", "status": "RATIFIED direction (DEC-REHP-22: minimal start/completion+monotonic duration fields in REHP-1 contracts; detailed telemetry deferred)"},
+      {"decision": "ratify mandatory subset REHP-1+2", "status": "RATIFIED (DEC-REHP-23/38: REHP-1+REHP-2+G1-R1 mandatory pre-qualification)"}
+    ],
+    "genuinely_unresolved": "none of the eight remain open as DIRECTION; exact implementation choices deferred are enumerated above — no repeated approval requests for ratified directions"
+  },
+  "Q6_source_authority": {
+    "accepted_remote_main": "73aac41d5933d8cec96979aba284a55be461d6f1",
+    "working_HEAD": "3c2895968095d00d4412bba37ebd8f317921af81 on branch docs/u5d0b-b3c-consolidated-closeout (the merged candidate)",
+    "local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 — strict ANCESTOR of origin/main (behind, not diverged)",
+    "tracked_state": "clean; only untracked evidence dirs",
+    "ruling": "local main lag does NOT invalidate the accepted checkpoint; branch name is not checkpoint evidence",
+    "future_requirement": "implementation candidates MUST bind to the full accepted commit identity (73aac41) as authorized parent — enforced by Source Authority Binding (separate deliverable)",
+    "no_sync_no_checkout": true
+  },
+  "Q7_installer_and_prior": {
+    "installer_digest": "9435559fa806a4e54ed1d3b1f98fa88fb084407ae6399faebeb4072c6ad07384",
+    "size": 76730944,
+    "association": "BYTE-VERIFIED 2026-12-05 against retained extracted installer at ci-artifacts-merged-main-73aac41/atomic-dream-engine-nsis/ — accepted without re-hash per §13",
+    "a17_a20_reconciliation": "previously completed detailed reconciliation accepted subject to retained artifact association (a17-a20 files verified in Q4 chain)",
+    "no_repeat": true
+  }
+}

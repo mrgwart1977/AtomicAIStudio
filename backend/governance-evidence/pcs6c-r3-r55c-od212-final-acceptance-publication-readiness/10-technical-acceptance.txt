@@ -1,0 +1,31 @@
+=== TECHNICAL + HISTORICAL GOVERNANCE ACCEPTANCE
+(GATE 2, §25-§32, §72-§77) ===
+
+BASE (§25): OD210-C1 Outcome A PRESERVED — both gens
+3,182 obj + idx 707,927 + meta 786 = 2,584,860,311 B/dest;
+5,169,720,622 combined; read-only, untouched this stage.
+R55C (§26): COMPLETE-VERIFIED preserved — 6,368 reads /
+5,169,720,622 B / 7,852+1,488 validations / 67.5 s / 0
+writes / 0 failures / 0 retries; resolver-enforced
+destination-local independence (application-level — no
+OS-denial claim); digest-based equality.
+63 absolute archival refs preserved; restoration
+unqualified+unauthorized; 0 base rereads this stage.
+
+SUPPLEMENTAL (§28-§30) — accepted from sealed evidence:
+  per dest: 59 obj / 1,673,602 B / idx 15,093 / meta
+  1,002 / retained 1,689,697 + term 19/66,533 + termidx
+  4,866 + receipt 507|506 = 1,761,603|1,761,602;
+  59 mappings resolved dest-locally; 0 dups; 0 base refs;
+  backup from verified primary only; digest-based equality
+  (not literal byte-compare).
+  D: Disk0 vol 5E903D13 / E: Disk2 vol B656AADA — distinct
+  physical devices (topology evidence preserved).
+
+SENSITIVITY (§72-§74): 59/59 + 19/19 ADMISSIBLE preserved;
+post-cutoff evidence reviewed same class (this package);
+publication clearance ≠ retention admission (§87 held for
+R56). Provenance-based binary limitation preserved.
+Canonical v3 (2,996 measured) + Option B tooling trust +
+Sigsum PRESENT-UNVERIFIED + 5/3/1 chronology + C1-C5 —
+all preserved; 0 ops against any of them this stage.

@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-a-r551c-findings",
+ "schema": "rehp1civ-a-r551c-f/v1",
+ "created_utc_observed": "2026-12-08T23:55:00Z",
+ "AR05_findings_matrix": {
+  "F237": {"disposition": "FAILED occurrence preserved forever (run 48058253844, backend-3.14, masked-exit precedence)", "closure_requirement": "fresh merged-main green supersedes for progression only (OD-2/D2)", "new_evidence_relevance": "relevant-not-sufficient — V5-1B local green includes the same test identity but local != merged-main", "remaining": "R5.5-3 merged-main verification", "integration_impact": "not a blocker per ratified scope (supersession occurs after integration)", "promotion_impact": "blocker until fresh merged-main green", "status": "PRESERVED"},
+  "F238": {"disposition": "partial — missing merged-main evidence, not a defect", "closure_requirement": "auto-resolve post-integration on fresh merged-main green + requirement-evidence association + independent disposition + explicit closure authority (OD-3/D3)", "new_evidence_relevance": "partially relevant — local green covers inventory but merged-main association absent", "integration_impact": "not a blocker", "promotion_impact": "gates", "status": "PRESERVED"},
+  "F243": {"disposition": "BLOCKED — baseline promotion only after integration + merged-main all-six-executed-green + exact membership reconciliation + separate promotion DEC (OD-4/D4)", "new_evidence_relevance": "unrelated to local result — block is on promotion not verification", "integration_impact": "not a blocker", "promotion_impact": "BLOCKER — preserved", "status": "PRESERVED"},
+  "F264": {"disposition": "PERMANENT HISTORICAL EVIDENCE LIMITATION — missing ffmpeg diagnostic, never reconstructed (OD-5/D5)", "new_evidence_relevance": "unrelated", "impact": "none on integration; permanent", "status": "PRESERVED"},
+  "RC_U": {"disposition": "historical causation unestablished; does NOT prohibit controlled integration (D6/U6-U7); prospective success does not establish historical causation", "required_before": "baseline promotion — owner record classifying resolved-by-supersession (recommended) or permanent limitation (U10)", "new_evidence_relevance": "relevant-not-sufficient — candidate supersedes failing code path; occurrence causation still unproven", "integration_impact": "no technical block", "promotion_impact": "required in substance before promotion", "status": "PRESERVED"},
+  "TA_B": {"disposition": "CLOSED (r544-r2 tab-closure.json)", "status": "PRESERVED"},
+  "CL_D": {"disposition": "CLOSED (r544-r2 cld-closure.json)", "status": "PRESERVED"},
+  "OD_1_10": "ratified subject to DEC-R551 qualifications — preserved",
+  "DEC_D10": "R5.5 integration-only — preserved",
+  "R5_stop": "effective; narrow prospective exception consumed by R5.5-1/1A/1B only; no rerun/repair/waiver of run 48058253844 — fresh merged-main run post-integration is a NEW occurrence (U9)"
+ },
+ "AR06_req4_inspection_limitation": {
+  "requirement": "observed cancellation without existing output",
+  "evidence": "inspection-only — cleanup lambda Path.unlink(missing_ok=True) idempotent; contract permits inspection evidence (P3 matrix ratified under R5.5-1A auth §6 which authorized 'existing or narrowly added tests as applicable' — no mandate that every listed item be a distinct dynamic test)",
+  "governing_authority": "R5.5-1A owner authorization Stage C enumerated coverage requirements with 'existing or narrowly added tests as applicable' — inspection coverage is consistent with that authorization",
+  "disposition": "LIMITATION PRESERVED — inspection evidence distinguished from executed evidence; no additional test required under existing contract; if owner requires a dedicated dynamic case it needs separate bounded authorization",
+  "remaining_11_reqs": "consistent with original acceptance criteria; 10 execution-covered + req-4 inspection + unrelated-output/cleanup-error inspection items as designed",
+  "call_sites": "5 audited: 4 via _run_supervised cleanup lambdas + 1 direct masked-only (no observed-cancel leak possible) — unchanged"
+ },
+ "AR07_skip_reconciliation": {
+  "total": 17,
+  "frozen_vs_actual": "17/17 identities + reasons match frozen list exactly",
+  "protected_approved_6": ["test_execbind_u5d0.py::test_gate_containment_escape_refused", "test_execbind_u5d0.py::test_symlink_escape_refused", "test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused", "test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused", "test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused", "test_runtime_integrity_u5d0b.py::test_reparse_point_refused"],
+  "env_dependent_11": ["test_c15_bridge.py×3 (TestWatchScan::test_symlinked_folder_and_symlinked_files_rejected; TestWatchImportRevalidation::test_replaced_by_symlink_rejected + ::test_symlink_to_inside_also_rejected)", "test_c15_cli_detect.py::test_no_recursive_scan", "test_c15_cli_detect.py::test_windows_extensionless_file_not_a_candidate", "test_c15_watch_polling.py::test_symlink_candidate_rejected_via_poll", "test_c2b2a_validation_permit.py×3 (TestApprovalFilesystem::test_symlink_arm_approval_refused + ::test_directory_as_approval_refused; TestArm::test_arm_only_deepseek_no_generic_switch)", "test_execbind — none further", "test_m3.py::test_pinned_release_resolution", "test_s2_upload_staging.py::test_symlinks_never_deleted_or_followed"],
+  "ci_projection": "PROPOSED (not ratified): the 11 non-protected env skips are local-Windows conditions — on CI linux legs several will likely EXECUTE (posix symlink cases, network-gated m3 may still skip); expected CI skip count must be independently frozen in the R5.5-2/3 authorization, not assumed 17",
+  "baseline": "4,905 protected baseline unchanged; ratified manifest digest enforced via --require-ratified exit 0 (V4-1B); collection reconciliation 4,931+1=4,932 verified; no protected removal/weakening"
+ },
+ "result": "PASS"
+}

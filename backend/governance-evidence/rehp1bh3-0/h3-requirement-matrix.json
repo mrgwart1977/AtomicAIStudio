@@ -1,0 +1,46 @@
+{
+ "artifact": "rehp1bh3-0-requirement-matrix",
+ "schema": "rehp1bh3-0-reqmatrix/v1",
+ "deliverables": [38,39,40,41,42,43],
+ "created_utc_observed": "2026-12-07T04:45:00Z",
+ "timestamp_provenance": "machine-observed",
+ "h3_p_overlap": {
+  "H3-P1_direct_exit_custody": {"classification": "NEW nonduplicative (partial overlap ECG-R11 terminal-output association; exit-observation record is new)", "proposed_id": "ECG-R45"},
+  "H3-P2_composed_semantics": {"classification": "NEW (ECG-R33 fence governs linearization only; component model new)", "proposed_id": "ECG-R46"},
+  "H3-P3_invocation_inventory": {"classification": "NEW (R28/R30/R31/R32 govern authorization records; per-invocation allowance ledger new)", "proposed_id": "ECG-R47"},
+  "H3-P4_output_completeness": {"classification": "AMEND existing ECG-R11 (add capture-class + counts + digests)", "proposed_id": "ECG-R11-amend"},
+  "H3-P5_independent_outcomes": {"classification": "COMPLETABLE existing (disposition dimensions exist; extend with custody sub-dimensions)", "proposed_id": "ECG-R48-or-existing-extension"},
+  "H3-P6_cancellation": {"classification": "EXISTING (timeout/termination present) + ECG-PCT held boundary", "proposed_id": "none-new"},
+  "H3-P7_temporal": {"classification": "COMPLETABLE (TEI responsibilities exist; envelope fields new)", "proposed_id": "TEI-extension"},
+  "H3-P8_causal_order": {"classification": "NEW (sequence-index ordering)", "proposed_id": "ECG-R49"},
+  "H3-P9_recovery_binding": {"classification": "NEW (targeted CI binding)", "proposed_id": "ECG-R50"},
+  "H3-P10_ci_association": {"classification": "NEW (detective association)", "proposed_id": "ECG-R51"},
+  "H3-P11_inherited_context": {"classification": "NEW (cross-attempt eligibility)", "proposed_id": "ECG-R52"},
+  "H3-P12_artifact_quadruple": {"classification": "COMPLETABLE (UEM evidence identity exists; quadruple new)", "proposed_id": "UEM-extension"},
+  "H3-P13_independent_acceptance": {"classification": "EXISTING principle (1C-IV layer)", "proposed_id": "none-new"},
+  "H3-P14_non_escalation": {"classification": "EXISTING principle preserved", "proposed_id": "none-new"},
+  "H3-P15_sensitive": {"classification": "EXISTING ECG-R6 sensitive-evidence + extend to execution output classes", "proposed_id": "ECG-R6-extension"}
+ },
+ "note": "identifiers PROPOSED ONLY pending authoritative overlap ratification; no ratification under this authorization",
+ "negative_matrix_23": [
+  ["masked process exit","dynamic-proposed"],["formatter success after primary failure","dynamic-proposed"],
+  ["missing exit observation","dynamic-proposed"],["incomplete output + exit 0","dynamic-proposed"],
+  ["complete output + failed exit","dynamic-proposed"],["unauthorized successful exec","dynamic-proposed"],
+  ["duplicate invocation","direct-existing+extend"],["nested allowance violation","direct-existing"],
+  ["output ceiling exhaustion","dynamic-proposed"],["terminal-publication failure","dynamic-proposed+H4-V8"],
+  ["crash after exit","dynamic-proposed+H4-V4"],["clock discontinuity","static+proposed"],
+  ["ambiguous timestamp precision","static+proposed"],["incorrect CI target","static+proposed"],
+  ["incorrect CI attempt","static+proposed"],["incorrect commit/tree","static+proposed"],
+  ["unexpected rerun context","static+proposed"],["invalid inherited context","static+proposed"],
+  ["dependency mismatch","static+proposed"],["missing canonical evidence","dynamic-proposed"],
+  ["archive/extracted substitution","dynamic-proposed"],["sensitive leakage","dynamic-proposed"],
+  ["historical limitation escalation","static-invariant"]
+ ],
+ "staging": {
+  "H3-I": {"files": ["governance/execution_custody.py (new)", "governance/lineage.py (new record-family loaders+bounds)", "governance/ecg_runner.py (exit-observation+capture+component records inside fence)", "governance/ecg_spec.py (composition declarations)", "tests/test_governance_execution_custody.py (new)", "tests/test_governance_ecg.py (additive)"], "safe_state": "records optional-absent for pre-H3 executions; v1/v2 specs unaffected", "proposed_N": "open (not frozen; est. 18-30 identities)"},
+  "H3-II": {"files": ["governance/ci_association.py (new)", "governance/temporal.py (new)", "governance/lineage.py (CI binding/outcome families)", "tests/test_governance_ci_association.py (new)", "tests/test_governance_temporal.py (new)"], "safe_state": "CI records independent; no fence changes", "proposed_N": "open (est. 16-26)"},
+  "combined_alternative": "single stage possible but weaker safe-intermediate-state story; separate recommended"
+ },
+ "h4_readiness_note": "H3 custody evidence feeds but does not discharge H4-V1..V10; 1C-IV consumes custody records",
+ "accounting": {"gate0": "verified", "gate0a": "written", "stageR": "12 findings PASS-limits", "assessment": "A1-A28 complete", "invocations_consumed": "0 pytest/verifier/CI (read-only honored)", "modifications": "0 source/test/doc"}
+}

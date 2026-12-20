@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp2-1b2-r1-chronology",
+ "schema": "rehp2-1b2-r1-chronology/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-88",
+  "F-2-89"
+ ],
+ "sequence": [
+  "dev: dep_lock.py corrections + tests + locks + ci.yml edits (impl branch worktree)",
+  "dev: disposable env creation x3; pip-26.3 bootstrap (UNAUTHORIZED - see resolver-authority.json)",
+  "dev: wheelhouse stage/verify + offline installs + editable installs + drift + d4 + packaging (all PASS, authority-deficient)",
+  "freeze: successor commit c27ca005 (8 files +1170/-66)",
+  "canonical: env-identity re-emit attempt -> create-only refusal -> resolved via unique -v5 filenames (expected P2 handling)",
+  "canonical: V1 boundary/digests; V2 collection 5090; V3 dep-lock 50; V4 199; V5 install/drift x3; V6 d4/packaging; V7 full suite 5073+17; V8 immutability"
+ ],
+ "distinction": "development installations vs canonical V5 installations both occurred inside the SAME disposable envs - envs persisted across the freeze boundary; env provenance is uniform (single provisioning occurrence per role)",
+ "create_only_refusal": "expected P2 create-only refusal on re-emit to occupied path - resolved by unique -v5 names; NOT a mandatory-stop event; permitted evidence handling"
+}

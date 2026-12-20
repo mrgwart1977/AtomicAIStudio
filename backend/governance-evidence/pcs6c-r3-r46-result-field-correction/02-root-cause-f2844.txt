@@ -1,0 +1,15 @@
+F-2-844 ROOT CAUSE + STRUCTURAL UNSATISFIABILITY (verified)
+r4:614 expect (== cf725a71:590):
+  r["verdict"] != "PASS" and len(r.get("diffs") or []) > 0
+PRODUCER: supervisor2.py writes verdict.json incl. diffs=[changed
+fixture paths] — authoritative integrity-difference evidence.
+CONSUMER PATH: run_case else-branch :395-396 loads verdict.json but
+projects ONLY ["verdict"] into res. res["diffs"] is assigned NOWHERE —
+audited every res[]= site: verdict:396, T0_mutation:388, events:402,
+latency:422-431, custom fields (workload_tree_dead:656, nested, cycles,
+rc, residual_sups, handle_delta, no_workload_*:771-814). NO path
+populates res["diffs"] via ANY route — structurally unsatisfiable.
+Actual R45: verdict STOP-INTEGRITY (!=PASS true) + verdict.json diffs=
+[fixture-08] present but unpropagated -> len([])>0 False -> FAIL ->
+abort -> 21 suppressed. Inherited (cf725a71 :396+:590 identical);
+never fired — prior complete-P3Bs aborted upstream of VS-15.

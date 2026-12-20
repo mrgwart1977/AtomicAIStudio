@@ -1,0 +1,34 @@
+OWNER-OPERATED KEY SETUP + CORRECTED EXECUTION ENVELOPE
+
+FUTURE OWNER-OPERATED STEPS (do not execute under OD203):
+ 1. Install approved age tooling (winget/scoop/signed release;
+    verify SHA-256 before use).
+ 2. In a local terminal: age-keygen -o C:\path\age-key.txt
+    (owner-chosen private path; tool prints "Public key: age1...").
+ 3. Store age-key.txt somewhere SAFE, separate from the archive
+    drives; make an INDEPENDENT recovery copy (e.g. second
+    physical device or offline print).
+ 4. Supply to Devin ONLY the public "age1..." recipient string.
+    NEVER supply age-key.txt contents, passphrase, or recovery
+    material. Devin needs only the recipient.
+ 5. Confirm to Devin: identity created + recovery exists.
+
+CORRECTED PROSPECTIVE EXECUTION ENVELOPE (proposed, owner-approval
+pending — exact accounting replaces the earlier 140/300/4GB):
+  unique plaintext objects      = 136
+  plaintext payload             = 1,941,751,409 B
+  age invocations               = 136 payload + 1 internal-index
+    + 2 bounded self-verify     = 139  (NO retry class; R55C
+    decryption is a separate stage envelope)
+  file-level destination ops    = <=448: 136 temp outputs +
+    136 publish renames + 136 backup byte-copies + <=12 index/
+    manifest + <=16 dir-creations + <=12 misc temp. Does NOT
+    bound OS write calls; bounds logical file-creation events.
+  ciphertext size               = plaintext + ~48B/object header
+    => expected <=1,941,758,000 B (measure actuals post-encrypt)
+  primary capacity              = >=2.6GB incl indexes+reserve
+    (2.5GB earlier was tight; peak = payload+temp <2.0GB extra)
+  temp workspace                = <=2.1GB (one object at a time)
+  duration                      = <=45 min (provisional; topology A
+    local NTFS; no benchmark run)
+  zero modifications to original evidence.

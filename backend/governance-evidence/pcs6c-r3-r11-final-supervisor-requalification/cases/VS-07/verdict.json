@@ -1,0 +1,8 @@
+{
+ "verdict": "STOP-OBSERVER",
+ "detail": "observer-failure",
+ "diffs": [],
+ "term_latency_s": 6.689998554065824e-05,
+ "first_violation": null,
+ "events_count": 14
+}

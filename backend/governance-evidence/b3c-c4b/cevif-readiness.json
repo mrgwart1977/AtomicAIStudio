@@ -1,0 +1,26 @@
+{
+  "artifact": "u5d0b-b3c-c4b-cevif-readiness-e1",
+  "execution_id": "c4b-e1-001",
+  "command": ".venv/Scripts/python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q",
+  "environment": "local-windows-py3.14 venv",
+  "base": "2b799c7bfafda505c881b4970a9a367d0183c749 (uncommitted corrected worktree)",
+  "expected": "87 collected, 87 passed, exit 0",
+  "source_identities": {
+    "governance/protected_manifest.json": {
+      "sha256": "bf096b82e363c30edad95635b2df66fe4a79f8e0e190f64770ca5064d9df1a08",
+      "size": 192679
+    },
+    "governance/evidence_schema.py": {
+      "sha256": "5b259ea528bf5041d3a4ab01271c536e9382f0119abfb5cd9db360862815cd09",
+      "size": 13462
+    },
+    "tests/test_governance_verifier.py": {
+      "sha256": "4cb59a6a6f9c714456a5bbc7c8525a5c1f667601b02292b4a2ac362adc776d51",
+      "size": 69800
+    },
+    "governance/disposition_policy.json": {
+      "sha256": "2dc8520892f2ec51fcc7ce7babf4c4bf919abb1399098a6bf52021a12925fd24",
+      "size": 4757
+    }
+  }
+}

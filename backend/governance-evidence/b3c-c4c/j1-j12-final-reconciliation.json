@@ -1,0 +1,164 @@
+{
+  "artifact": "c4c-j1-j12-final-reconciliation",
+  "schema": "b3c-c4c-jrecon/v1",
+  "created_utc": "2026-12-05T04:55:36Z",
+  "method": "read-only retained-evidence reconciliation + deterministic repo/API inspection per DEC-C4B-12; zero pytest, zero supplemental enumeration beyond J8 inventory recovery",
+  "J1_original_integration_reconciliation": {
+    "result": "PASS",
+    "retained_artifact": "b3c-c4b/integration/i1-i12-reconciliation.json sha256=3786b485a4918cb9 6110B",
+    "rr07_chronology": "merge PR#222 2026-12-05T00:56:27Z -> fresh merged-main CI complete 02:02:40Z (backend-312 completedAt) -> verification artifact 02:07:38Z -> promotion 02:07:38Z -> closure record 02:07:39Z (authoritative file mtimes local EST=UTC-5)",
+    "ordering": "merge precedes verification; verification precedes promotion; promotion precedes closure — VALID",
+    "discrepancy": "created_utc labels 02:10Z/02:12Z inside promotion/closure artifacts were ~4-min-late manual estimates, not clock reads; file mtimes are authoritative; no historical record modified; no backdating",
+    "disposition": "ordering holds; minor reporting discrepancy conclusively reconciled; RR-07 not reopened"
+  },
+  "J2_formal_d_deviation": {
+    "result": "CLASSIFICATION-B — conditionally ratified bounded procedural deviation",
+    "attempt1": {
+      "exec_id": "c4b-int-d-collection",
+      "command": "rr07c-verify/Scripts/python.exe -m governance.verify collection --manifest governance/protected_manifest.json --collected-file governance-evidence/b3c-c4b/integration/formal/a-collected-nodeids.txt",
+      "cwd": "backend/", "env": "rr07c-verify py3.14.7 local-windows-py3.14",
+      "head": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+      "timestamp_local": "2026-12-04T21:17:26-05:00 (file mtime)",
+      "exit_status": 1,
+      "output": "result=violations; UNAUTHORIZED_ADDITION per non-member node — verifier requires exact set equality with manifest membership; input wrongly contained all 4,633 collected nodeids instead of the 2,190 protected-scope subset",
+      "pytest_invoked": false,
+      "collection_performed_by_tool": "no pytest collection — pure set-comparison over provided file",
+      "canonical_evidence_generated": false,
+      "mutations": "none (read-only tool; output written to unique create-only evidence path)"
+    },
+    "subsequent_invocation": {
+      "exec_id": "c4b-int-d-collection-rerun-corrected-input",
+      "command": "same tool, --collected-file a-collected-protected.txt (protected-scope 2,190 nodeids)",
+      "timestamp_local": "2026-12-04T21:18:10-05:00",
+      "exit_status": 0,
+      "result": "no-structural-failures — exactly 2,190 members verified",
+      "separately_authorized": "no — second invocation of the same nonmutating check under a new exec_id; not independently allocated in the spec matrix"
+    },
+    "classification": "B — unauthorized repeated nonmutating governance-verification operation (NOT A: the re-run was not independently in the matrix; NOT C: no pytest collection/execution; NOT D: no source/env/candidate/evidence mutation; NOT E: scope fully established)",
+    "ratification_criteria": {
+      "exact_invocation_and_error_established": true,
+      "no_pytest_execution": true,
+      "no_source_mutation": true,
+      "no_environment_mutation": true,
+      "no_candidate_modification": true,
+      "original_failed_evidence_intact": "356555B sha aebc8a46426c preserved, never overwritten",
+      "actual_exit_status_preserved": "EXIT=1 recorded in-file",
+      "subsequent_evidence_complete": "d-collection.txt exit 0 no-structural-failures",
+      "no_test_failure_concealed": "violation was input-set mismatch, not a test result; Formal E passed after",
+      "no_acceptance_criterion_weakened": true,
+      "no_additional_unauthorized_execution": "exactly one extra invocation; no others found in evidence inventory",
+      "recorded_as_deviation": "filename attempt1-malformed-input + note in corrected run — not retroactively described as authorized"
+    },
+    "ecg_evidence_note": "recorded for future ECG assessment per §39"
+  },
+  "J3_spec_and_budget": {
+    "result": "PASS",
+    "spec": "pre-source-integration-spec.json sha256=2e193fdf6dd971 6939B, mtime 2026-12-04T21:15:12-05:00",
+    "precedence": "spec (21:15:12) precedes freeze commit (commit-time 21:15:23-05:00)",
+    "execution_identities": "exec_id headers allocated per invocation in retained evidence files",
+    "inventory": "pip-check 21:15:35 exit0; a-collect 21:15:47 exit0 (4633); b 193/0; c 87/0; d-matrix all no-structural-failures; e 4616/17/0 exit0; evidence enforce exit0",
+    "single_immutable_commit": "e2bdfa0 remains branch tip; no amendment",
+    "no_pre_freeze_pytest": "first pytest (a-collect) at 21:15:47, after 21:15:23 commit",
+    "no_package_install_or_venv_creation": "reused existing rr07c-verify venv",
+    "deviations": "d-collection re-run — reconciled under J2-B"
+  },
+  "J4_source_identity_blob_equivalence": {
+    "result": "PASS",
+    "accepted_main": {"commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b", "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad"},
+    "original": {"commit": "699e34c25a49b2208fecf68b946a415a30ebc551", "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce", "parent": "2b799c7bfafda505c881b4970a9a367d0183c749"},
+    "candidate": {"commit": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3", "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655", "parent": "b49607276a2f9105a5f337c89fb3ae80f84fc25b"},
+    "delta": "exactly 3 modified paths, +327/-18, all mode 100644 (candidate mode == original mode)",
+    "blobs": [
+      {"path": "backend/governance/protected_manifest.json", "cand": "6fc765fe1f84970ebd6ece259ad38ebf83512e07", "orig": "6fc765fe1f84970ebd6ece259ad38ebf83512e07", "main": "2f5c2268c00128cc25ba86bf92401d1456305c", "sha256": "21f7e20231195239f971bd0d6c5d3ab5b1840fd67e15368e19a491a44fbcce9c", "bytes": 190385},
+      {"path": "backend/governance/evidence_schema.py", "cand": "737653d7ad41a5c107c832b92068bbbe1aa7c5da", "orig": "737653d7ad41a5c107c832b92068bbbe1aa7c5da", "main": "3841401a48405b34e8db24daa7ee6d64e2158012", "sha256": "3e96a26bb4c908039ed0e9e2861034ff2d8e8af6a4de7a0668141940791f9f65", "bytes": 13151},
+      {"path": "backend/tests/test_governance_verifier.py", "cand": "390900781da92af086d0ca139197b474cf0b8b7c", "orig": "390900781da92af086d0ca139197b474cf0b8b7c", "main": "51566b4caba359b8dede3699f0232116680e4074", "sha256": "74faee688177b7dbc3dd41121aeeb525f0fac5963d77d6f25678ffedff9f9056", "bytes": 68472}
+    ],
+    "pyproject": "blob 02482a0b17da6d171b163a4c373bcdc177f7e566 identical on candidate and main; opentelemetry-api==1.45.3 @line34",
+    "residual": "none — every other tracked path equals accepted main"
+  },
+  "J5_local_formal_a_e": {
+    "result": "PASS",
+    "A": {"collected": 4633, "file": "a-collected-nodeids.txt 4633 lines", "identity": "accepted-4631 preserved + exactly test_gq1_qualification_membership_admission + test_gq2_qualification_negative_enforcement; 0 removed/dup", "exit": 0},
+    "B": {"C-I": 43, "C-II": 54, "C-III": 96, "total": 193, "exit": 0},
+    "C": {"original_85": "all passed", "GQ1_GQ2": "both passed", "total": 87, "exit": 0},
+    "D": {"manifest": "no-structural-failures", "policy": "no-structural-failures", "collection": "2190-exact", "tested_identity": "no-structural-failures", "change_inventory": ["MANIFEST_CHANGE", "GOVERNANCE_INFRA_CHANGE", "GOVERNANCE_TEST_CHANGE"], "procedural": "J2-B reconciled"},
+    "E": {"collected": 4633, "passed": 4616, "skipped": 17, "failed": 0, "exit": 0, "duration_s": 1893.24, "skip_set": "IDENTICAL to rr07c baseline (set-equality recomputed)", "qual": "193/193", "gov": "87/87", "enrollment": "227 collected: 224 passed + 3 approved local skips", "protected": "2190: 2184 passed + 6 approved conditional local dispositions", "l91_x10": "passed", "unexpected": "none"},
+    "canonical_evidence": {"file": "backend/governance-evidence/c4b-integration-evidence.jsonl", "sha256": "ae332052586cb0decfe435e3e58d992dac0d3b157f03285693debf44f77070e4", "bytes": 2846682, "asserted": "commit e2bdfa0, tree 1d78e560, env local-windows-py3.14, session exitstatus 0"}
+  },
+  "J6_formal_f_identity": {
+    "result": "PASS",
+    "run": 47470068644, "event": "pull_request", "attempt": 1, "workflow": "CI",
+    "pr": 223, "head": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3", "base": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "tested_merge": {"sha": "203866e1a2f7df4c0b4c99c4ec048d7a1a71e8f1", "parents": ["b49607276a2f9105a5f337c89fb3ae80f84fc25b", "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3"], "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655", "committed": "2026-12-05T02:52:32Z"},
+    "tree_equivalence": "tested tree == candidate tree",
+    "contexts": {"changes": "success", "backend-3.12": "success (145516284142)", "backend-3.14": "success (145516284278)", "frontend": "skipped-path-filter (145516285941)", "tauri-check": "skipped-path-filter (145516286277)", "package": "skipped-path-filter (145516286015)"},
+    "skip_legitimacy": "backend-only diff; changes output classified backend=true only; frontend-family jobs gated on frontend-paths output — legitimate skips, reported as skipped not executed",
+    "rerun": "none — attempt 1 only, no cross-attempt combination"
+  },
+  "J7_both_canonical_sessions": {
+    "result": "PASS",
+    "py312": {"file": "ci-artifacts-pr223-e2bdfa0/governance-evidence-backend-312-47470068644-1/evidence-backend-312.jsonl", "sha256": "1d14bdb442f7daa8...", "bytes": 2845560, "env": "ci-windows-py3.12 CPython 3.12.10 pytest 9.2.0", "asserted": "commit 203866e1 tree 1d78e560 run 47470068644 attempt 1 job backend-312", "collected": 4633, "passed": 4623, "skipped": 10, "failed": 0, "exitstatus": 0},
+    "py314": {"file": "ci-artifacts-pr223-e2bdfa0/governance-evidence-backend-314-47470068644-1/evidence-backend-314.jsonl", "sha256": "83946e625994d5ec...", "bytes": 2845560, "env": "ci-windows-py3.14 CPython 3.14.10 pytest 9.2.0", "asserted": "commit 203866e1 tree 1d78e560 run 47470068644 attempt 1 job backend-314", "collected": 4633, "passed": 4623, "skipped": 10, "failed": 0, "exitstatus": 0},
+    "skip_sets_identical_across_envs": true,
+    "established_10_unprotected_skips": ["tests/test_c15_cli_detect.py::test_symlink_rejected", "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "tests/test_m3.py::test_release_resolution_real_github", "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness", "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop", "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails", "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"],
+    "deepseek_conditional_skip": "test_arm_only_deepseek_no_generic_switch — exact established conditional",
+    "partition_checks": {"qualification": "193/193 passed both envs (43+54+96 by file)", "enrollment": "227/227 passed both envs", "protected": "2190/2190 passed both envs (recomputed member-by-member)", "gov_infra": "87/87 passed both envs", "l91_x10_a87": "passed"},
+    "enforcement_chains": "manifest/policy/tested-identity/change-inventory/tests/evidence-verify/upload all success on both legs",
+    "archive_vs_extracted": "downloaded artifact dirs retained; extracted jsonl hashed separately (distinct shas, identical size)"
+  },
+  "J8_dependency_reconciliation": {
+    "result": "PASS",
+    "local": {"inventory_file": "b3c-c4c/local-env-inventory.txt (40 pkgs)", "otel": "1.45.3", "fastapi": "0.165.1", "sqlalchemy": "2.1.9 (previously ratified local-vs-CI difference)", "pytest": "9.2.0", "pip_check": "retained exit 0"},
+    "ci_312": {"otel": "1.45.3", "fastapi": "0.165.1", "sqlalchemy": "2.1.10", "pytest": "9.2.0", "ruff": "0.17.6"},
+    "ci_314": {"otel": "1.45.3", "fastapi": "0.165.1", "sqlalchemy": "2.1.10", "pytest": "9.2.0", "ruff": "0.17.6"},
+    "vs_rr07e_accepted": "identical relevant versions — no actual drift",
+    "note": "version-string match does not imply full environment equivalence; only declared-relevant packages compared"
+  },
+  "J9_proposal_anchors": {
+    "result": "PASS",
+    "membership": "1997 -> 2190 = +193 / -0 / 0 renames / 0 duplicates (set-difference recomputed)",
+    "files": "20 -> 23; added exactly tests/test_qualification_c{1,2,3}.py",
+    "partition": "C-I 43 / C-II 54 / C-III 96 = 193",
+    "digest": {"declared": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "recomputed": "5aeb48be... MATCH", "ratified_const_candidate": "5aeb48be... @evidence_schema.py:76", "ratified_const_main": "80bedbab... unchanged on accepted main"},
+    "policy": {"recomputed": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b MATCH", "status": "ratified", "exceptions": "exactly 6 approved conditional local (2 execbind symlink + 1 integrity reparse + 3 enrollment reparse/lock)"},
+    "manifest_ratified": true,
+    "gq1_gq2": "present in candidate test file",
+    "a87": "test_a87_no_production_import_or_activation @tests/test_runtime_acquisition_u5d0b3b2.py:1184 — preserved, passed in CI",
+    "consumer_isolation": "verify.py/evidence_schema constants unchanged on main; candidate carries matching new anchor pair"
+  },
+  "J10_ci_performance": {
+    "result": "PASS",
+    "this_run": {"b312": {"wall": "02:52:50->03:56:03 = 63:13", "pytest_internal_s": 3731.68, "headroom": "~11:47 of 75"}, "b314": {"wall": "02:52:52->03:45:05 = 52:13", "pytest_internal_s": 3048.87, "headroom": "~22:47 of 75"}},
+    "rr07e_merged_main": {"b312_internal_s": 3894.53, "b314_internal_s": 2663.85},
+    "comparison": "same established py3.12-slower variability pattern; no degradation cause established (no diagnosis executed)",
+    "cipr": "high-priority, separately gated — preserved"
+  },
+  "J11_historical_contract_nonactivation": {
+    "result": "PASS",
+    "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH (recomputed)", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH (recomputed)", "set": "14 untracked docs/{a8,c1,c2}-evidence files"},
+    "contracts": {"present": ["rref:v0", "racq:v0", "rgen:v0", "renroll:v0", "rtq:v1", "lcfg:v1", "execbind:v1"], "hwid": "established representation preserved: _TOKEN_PREFIX hwid:nv: + atomic.hwidentity.v1|nvidia| fingerprint (hw_identity.py:60,270)"},
+    "migration_head": "0030_u4 single head (down=0029_u3), backend/app/db/alembic/versions/",
+    "non_activation": {"production_trust": "false present", "execution_eligible": "false present", "operational_qualification": "unestablished x7", "trusted_enrollment": "unestablished x7", "installation_publication": "not_performed x7"},
+    "preserved": ["all 14 historical artifacts", "B4+RR-06 closure", "RR-07 closure", "RR-05 held", "g3f245 evidence + custody twin", "original C-IV-A proposal", "frozen 699e34c + failed CI 47395381228", "PR #220", "all historical branches/worktrees"]
+  },
+  "J12_custody_merge_readiness": {
+    "result": "PASS",
+    "custody": {
+      "b3c-c4b/integration": "gate0a 44399004 (4886B) + i1-i12 3786b485 (6110B) + spec 2e193fdf (6939B) + custody 154270c1 (5323B) + readiness c329d3bf (2771B) + 14 formal/*.txt incl. preserved attempt-1 aebc8a46 (356555B)",
+      "canonical_local": "c4b-integration-evidence.jsonl ae332052 (2846682B)",
+      "ci_sessions": "ci-artifacts-pr223-e2bdfa0/: evidence-312 1d14bdb4 (2845560B) + evidence-314 83946e62 (2845560B) + backend-312.log (19137 lines) + backend-314.log (19144 lines)",
+      "b3c-c4c": "gate0a-premerge-checkpoint.json 75321f20 (5276B) + local-env-inventory.txt (40 pkgs) + this artifact"
+    },
+    "pr223": "OPEN MERGEABLE CLEAN head e2bdfa0 base main",
+    "origin_main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "required_contexts": "ruleset 26991619 requires exactly: backend (3.12), backend (3.14), frontend, tauri-check, package, changes — unchanged",
+    "merge_command": "gh pr merge 223 --merge --match-head-commit e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "expected_parents": ["b49607276a2f9105a5f337c89fb3ae80f84fc25b", "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3"],
+    "expected_merged_tree": "1d78e5604acc9ef12eb7c1800f989b842687b655"
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "ratified_limitations": [
+    "J2-B: one unauthorized repeated nonmutating governance-verification invocation (d-collection corrected-input re-run) — all J2-B criteria verified; no pytest, no mutation, evidence preserved, deviation recorded"
+  ],
+  "proceeds_to": "Stage B — exact-head merge"
+}

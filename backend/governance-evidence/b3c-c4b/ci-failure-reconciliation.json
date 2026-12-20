@@ -1,0 +1,99 @@
+{
+  "artifact": "b3c-c4b-ci-failure-reconciliation",
+  "created_utc": "2026-12-04T19:12:19.836669+00:00",
+  "disposition": "MANDATORY-STOP / failure evidence (create-only); no retry, no amendment, no merge",
+  "candidate": {
+    "commit": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "branch": "feat/u5d0b-b3c4b-qualification-governance",
+    "pr": 220,
+    "preserved": "candidate and branch untouched; no amendment, no deletion"
+  },
+  "ci_run": {
+    "id": 47395381228,
+    "event": "pull_request",
+    "attempt": 1,
+    "head": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "tested_merge_commit": "f2d8ab84401b2fe573a29174a1381e14525c8f32",
+    "tested_merge_tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "tested_tree_equals_candidate_tree": true,
+    "jobs": {
+      "changes": "success",
+      "frontend": "skipped (path-filtered)",
+      "tauri-check": "skipped (path-filtered)",
+      "package": "skipped (path-filtered)",
+      "backend-3.12": {
+        "job": 145259530828,
+        "conclusion": "failure"
+      },
+      "backend-3.14": {
+        "job": 145259530886,
+        "conclusion": "failure"
+      }
+    }
+  },
+  "failure_signature": {
+    "collected": 4633,
+    "passed": 2853,
+    "failed": 1771,
+    "skipped": 9,
+    "session_exitstatus": 1,
+    "protected": {
+      "total": 2190,
+      "passed": 2017,
+      "failed": 173
+    },
+    "unprotected": {
+      "total": 2443,
+      "passed": 836,
+      "failed": 1598,
+      "skipped": 9
+    },
+    "qualification_nodes": "200/200 passed (193 members + isolation/reporter matches)",
+    "governance_infra": "87/87 passed",
+    "identical_failure_set_across_envs": true,
+    "error": "TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given",
+    "error_site": "site-packages/fastapi/telemetry/_asgi.py:332 -> _logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL)"
+  },
+  "root_cause": {
+    "assessment": "upstream dependency drift, NOT candidate code",
+    "green_merged_main_run_47370655947": "fastapi 0.165.1 + opentelemetry-api 1.45.3 (passed ~16:5x UTC)",
+    "failed_pr_run_47395381228": "fastapi 0.165.1 + opentelemetry-api 1.46.0 (resolved 18:13 UTC)",
+    "local_venv": "fastapi 0.162.2 + opentelemetry-api 1.45.2 (formal E passed 4616/17)",
+    "dependency_spec": "pyproject.toml: fastapi>=0.115 (unbounded); opentelemetry-api transitively unpinned",
+    "mechanism": "opentelemetry-api 1.46.0 released between the two CI runs; fastapi 0.165.1 telemetry path incompatible with its get_logger signature -> TypeError on every request-scoped test",
+    "candidate_implication": "none: tested merge tree byte-identical to locally E-verified source; delta is 3 governance files only",
+    "skip_discrepancy": "9 skipped vs 10 expected; tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch ran and failed (call) instead of skipping"
+  },
+  "artifacts": {
+    "evidence-backend-312.jsonl": {
+      "sha256": "85ae7ff8857a98d0aed78f786b9bcfc3fb48baa273860b8d6b87acc05cff9e2c",
+      "bytes": 2845533,
+      "artifact_id": 15880295121,
+      "name": "governance-evidence-backend-312-47395381228-1"
+    },
+    "evidence-backend-314.jsonl": {
+      "sha256": "c0a50a65947ea3e0cc68715669a46eadffb5e3614289c7b89744899dac780282",
+      "bytes": 2845533,
+      "artifact_id": 15877667707,
+      "name": "governance-evidence-backend-314-47395381228-1"
+    },
+    "job-314-log.txt": {
+      "sha256": "212c373067e4096d4346d8625ffb4561ecfa0c466a3d95327f42d99439f838c5",
+      "bytes": 27213955
+    },
+    "artifact-312.zip": {
+      "sha256": "8c817d08b8f82991e0a124121156a95cc01f6645072931439b3848b11830283c"
+    },
+    "artifact-314.zip": {
+      "sha256": "9349b54f194335cab9cced49fa30fc88717e72a7a3bb23956ea59fed0072b4e9"
+    }
+  },
+  "stop_conditions_triggered": [
+    "Formal F failure (both backend environments)",
+    "unexpected skip disposition (9 vs 10)",
+    "canonical evidence failure"
+  ],
+  "awaiting": "separate owner authorization; recovery options: (a) upstream otel fix release then fresh candidate/CI, (b) owner-authorized dependency pin (requires boundary expansion beyond C-IV-B), (c) rerun authorization once upstream resolved"
+}

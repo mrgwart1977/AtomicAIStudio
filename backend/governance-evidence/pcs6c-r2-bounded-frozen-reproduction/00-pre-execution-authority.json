@@ -1,0 +1,26 @@
+{
+  "schema": "pcs6cr2-authority/v1",
+  "authorization": "DEC-PCS6CR2-OD138",
+  "sealed_utc": "2026-12-15T07:40:00Z",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "origin_main": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "pr_253": "MERGED",
+  "substantive": {
+    "checkpoint": "7eeaff37",
+    "pr": 252,
+    "occurrence": "49453834993/1",
+    "baseline": 5285,
+    "mandatory": 394
+  },
+  "custody": {
+    "od137": "14/14 sha a8c49df2",
+    "od136": "18/18 sha 810b0a25",
+    "od135": "16/16 sha 6c32d310",
+    "od134": "11/11 sha be61b275",
+    "pre_stage": "138 packages / 1,792 entries"
+  },
+  "failed_occurrence": "49464062375/1 push/main head 21c84a6c — permanently unsuccessful",
+  "isolated_source": "git archive 21c84a6c backend -> C:/Projects/atomic-ai-studio/.od138-work/src/backend (content-exact detached checkout; no worktree touch; vendor/ffmpeg copied as qualified staged build input)",
+  "status": "pre-execution — invocation plan sealed before any execution per OD138 section 11"
+}

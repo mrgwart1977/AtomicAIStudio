@@ -1,0 +1,44 @@
+﻿{
+    "user":  "pcs6verify",
+    "sid":  "S-1-5-21-3629284304-1459850400-201663409-1003",
+    "elevated":  false,
+    "profile":  "C:\\Users\\pcs6verify",
+    "results":  [
+                    {
+                        "op":  "create+read+remove",
+                        "path":  "D:\\pcs6-verify\\src",
+                        "result":  "ALLOW"
+                    },
+                    {
+                        "op":  "create+read+remove",
+                        "path":  "D:\\pcs6-verify\\evidence",
+                        "result":  "ALLOW"
+                    },
+                    {
+                        "op":  "create+read+remove",
+                        "path":  "D:\\pcs6-verify\\inv",
+                        "result":  "ALLOW"
+                    },
+                    {
+                        "op":  "create+read+remove",
+                        "path":  "D:\\pcs6-verify\\run",
+                        "result":  "ALLOW"
+                    },
+                    {
+                        "op":  "read PREP-META",
+                        "path":  "D:\\pcs6-verify",
+                        "result":  "ALLOW"
+                    },
+                    {
+                        "op":  "evidence-return marker",
+                        "path":  "D:\\pcs6-verify\\run",
+                        "result":  "ALLOW",
+                        "sha256":  "226D6273C2B9E5ADA4B996B83802587943E2034F5611C635E897AD8BCBC56470"
+                    }
+                ],
+    "env":  {
+                "PSModulePath":  "C:\\Users\\pcs6verify\\Documents\\WindowsPowerShell\\Modules|C:\\Program Files\\WindowsPowerShell\\Modules|C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules",
+                "TEMP":  "C:\\Users\\pcs6verify\\AppData\\Local\\Temp",
+                "PYTHONPATH":  null
+            }
+}

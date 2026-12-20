@@ -1,0 +1,100 @@
+{
+ "approved_exceptions": [
+  {
+   "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 1)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+   "ratified": true,
+   "reason": "env.symlinks-not-permitted"
+  },
+  {
+   "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 2)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+   "ratified": true,
+   "reason": "env.symlinks-not-permitted"
+  },
+  {
+   "authorization": "owner G3-1C conditional disposition ratification (authorization section 7, exception 3)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+   "ratified": true,
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "authorization": "proposed \u2014 pending owner \u03b23-B4-III ratification (III-A \u00a721, g15)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+   "ratified": false,
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "authorization": "proposed \u2014 pending owner \u03b23-B4-III ratification (III-A \u00a721, x03)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+   "ratified": false,
+   "reason": "env.symlink-privilege-unavailable"
+  },
+  {
+   "authorization": "proposed \u2014 pending owner \u03b23-B4-III ratification (III-A \u00a721, x28)",
+   "disposition": "skipped",
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+   "ratified": false,
+   "reason": "env.symlink-privilege-unavailable"
+  }
+ ],
+ "default_disposition": "pass",
+ "discovery_proposals": [
+  {
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 1 under G3-1C",
+   "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+   "observed": "skipped",
+   "reason": "env.symlinks-not-permitted",
+   "status": "proposed"
+  },
+  {
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 2 under G3-1C",
+   "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+   "observed": "skipped",
+   "reason": "env.symlinks-not-permitted",
+   "status": "proposed"
+  },
+  {
+   "environments": [
+    "local-windows-py3.14"
+   ],
+   "evidence_ref": "local evidence g3-1b-8c3664ae; ratified as approved exception 3 under G3-1C",
+   "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+   "observed": "skipped",
+   "reason": "env.symlink-privilege-unavailable",
+   "status": "proposed"
+  }
+ ],
+ "ratified": false,
+ "schema": "disposition-policy/v2",
+ "status": "proposed"
+}

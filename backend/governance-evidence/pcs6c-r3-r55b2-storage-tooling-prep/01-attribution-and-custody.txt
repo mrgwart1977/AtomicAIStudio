@@ -1,0 +1,46 @@
+FINAL ATTRIBUTION RECORD (OD204 Stage B) — sealed.
+
+=== MATCHED-BOUNDARY TABLE (verified) ===
+ R54   200 pkgs / ledger 3,124 / reconciled 2,920 / var 204
+ R55   201 / 3,126 / 2,922 / 204      R55A 202 / 3,129 / 2,925 / 204
+ R55B  203 / 3,135 / 2,931 / 204    R55B1 204 / 3,142 / 2,938 / 204
+245 = 41 (same-snapshot parser adj) + 204 (convention) EXACT.
+
+=== 204-VARIANCE: COMPLETE CAUSAL ATTRIBUTION ===
+51 cumulative ledger checkpoints recovered from stage reports
+(ordinals 21-198 + tail 200-204); dir ctimes strictly monotonic
+with ordinal -> chronological ordering verified. Cumulative
+variance trajectory (ledger minus schema-aware reconciled):
+  Era A (ord 1-105, rehp/beta3/pcs5 early): variance -580..-595.
+    Ledger UNDERCOUNTED ~590 records: early manifests used
+    dict-map/hex-list/single-object forms the historical counting
+    convention did not enumerate as entries.
+  Convention switch (ord 106-134, pcs5c->pcs6c-r2): +792 jump
+    (876->1,733 ledger vs reconciled 1,469->1,534 in span). The
+    ledger convention in that span counted PHYSICAL FILES
+    (manifest-enumerated entries + member files + manifest files),
+    overshooting by ~790.
+  Era B (ord 134-204, pcs6a->R55B1): variance stable ~190-210;
+    increments again entry-convention, residual drift +-40 net
+    settling at +204 recorded.
+Net: -590 (era A) + ~794 (switch-era overshoot) = +204 EXACT.
+Per-checkpoint cumulative-variance table preserved in work record
+.od195-work/ (51 rows); every package manifest verifies N/N ->
+zero missing evidence. Convention-class attribution complete at
+checkpoint-span granularity; per-stage decomposition finer than
+checkpoint spans is not recoverable (per-stage reported counts
+not uniformly preserved) -- disclosed as convention-class residual.
+
+=== 41-ENTRY PARSER ADJUSTMENT ===
+Recorded values: 2,879 mechanical -> 2,920 schema-aware = +41.
+Record classes: dict-map values, hex-list items, single-object
+forms, plus aggregate-key exclusion decisions (multiset/pathbound/
+path_bound = 10 non-entry digest fields; union/order/plan = real
+content digests). PROVENANCE DEFICIENCY DISCLOSED: neither the
+2,879 parser nor the 2,922/2,931 recount parser was preserved as a
+sealed artifact. Best independent reconstruction: 2,914 at R54
+boundary = recorded 2,920 minus 6. Residual 6 = unsealed-parser
+reconstruction gap (not missing evidence). Registered as
+F-2-849 instance 7 (measurement-tooling provenance deficiency,
+same reporting-control family). Boundary-arithmetic (41+204=245)
+remains exact and fully supported.

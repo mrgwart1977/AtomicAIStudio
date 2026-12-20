@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r542-env",
+ "schema": "rehp1civ-a-r542-env/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "worktree": "AtomicAIStudio-r542 @ fix/rehp1civa-r542-terminal-commit",
+ "venv": ".venv-r542 CPython 3.14.7, offline from wheels-rehp1civa (R2 inventory, editable install)",
+ "probes": "4/4 PASS: identities; pip check; direct + child-process app -> r542 worktree (cwd C:/)",
+ "fixture": "vendor/ffmpeg n9.0.2 copy \u2014 ffmpeg.exe sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b (byte-identical to r54 verified copy)",
+ "untouched": [
+  "r54 worktree/env",
+  "mm worktree",
+  "historical envs"
+ ]
+}

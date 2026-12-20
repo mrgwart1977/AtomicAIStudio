@@ -1,0 +1,21 @@
+{
+  "schema": "pcs6c-classifier/v1",
+  "contract": "ci-classify/v1",
+  "event": "push",
+  "status": "ok",
+  "fallback_reasons": [],
+  "file_count": 2,
+  "files": [
+    "AGENTS.md",
+    "ROADMAP.md"
+  ],
+  "groups": {
+    "backend": false,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "classification": "documentation-only",
+  "unknown_paths": [],
+  "note": "classifier emitted docs-only flags; the committed push-path job gate (github.event_name != 'pull_request' || outputs.X != 'false') does not consult classifier outputs on push events, so all substantive groups were applicable on the merged-main occurrence — actual provider representation consistent with committed workflow, divergent from authorization section-18 expectation"
+}

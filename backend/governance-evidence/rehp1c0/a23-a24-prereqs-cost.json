@@ -1,0 +1,33 @@
+{
+  "artifact": "rehp1c0-a23-a24",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [24, 25],
+  "a23_operational_adoption_prerequisites": {
+    "dependency_register": {
+      "ECG-R17": {"status": "OPEN — authorization-identity continuity + anti-rollback authority unresolved", "blocks": "operational adoption", "decision": "DEC-REHP-98"},
+      "ECG-R18": {"status": "OPEN — anti-rollback authority", "blocks": "operational adoption"},
+      "ECG-R19": {"status": "implemented+verified (REHP-1B)", "blocks": "none currently"},
+      "ECG-R20": {"status": "OPEN — sensitive-evidence disclosure policy (REHP-1C UEM-R9 designs the representation; policy itself separate)", "blocks": "operational adoption"},
+      "ECG-R21": {"status": "OPEN — filesystem classification (REHP-1D scope)", "blocks": "1D, then 1E"},
+      "ECG-R22": {"status": "OPEN — compliance evidence (REHP-1E)", "blocks": "1E"},
+      "ECG-PCT": {"status": "HELD — mandatory before REHP-1E; no Job Object impl", "blocks": "1E + any multi-process adoption", "decision": "DEC-REHP-100"},
+      "AEC": {"status": "architecture ready (this assessment); implementation pending", "blocks": "1C-IV, 1E evidence evaluation"},
+      "TEI": {"status": "architecture ready; implementation pending", "blocks": "1C-IV, temporal requirements of 1E"},
+      "UEM": {"status": "architecture ready; implementation pending", "blocks": "1C-I foundation for all"},
+      "REHP-1D_env_identity": {"status": "held", "blocks": "1E environment binding"},
+      "REHP-1E": {"status": "held — requires ECG-PCT + AEC + TEI + UEM + R17/R18/R22", "blocks": "operational adoption"},
+      "G1-R1": {"status": "held — authority separation", "blocks": "any mechanical acceptance acting as authority"},
+      "fs_classification": {"status": "open (supported-filesystem boundary documented)", "blocks": "1D"},
+      "sensitive_evidence_custody": {"status": "representation designed; custody policy open", "blocks": "operational adoption"},
+      "authorization_continuity": {"status": "open — content-derived namespaces do NOT establish owner-issued continuity (DEC-REHP-98)", "blocks": "operational adoption"}
+    },
+    "synthetic_vs_operational": "synthetic technical completion (tests pass, records verify) is categorically distinct from operational readiness — operational adoption requires every OPEN item above plus explicit owner authorization",
+    "no_implementation": true
+  },
+  "a24_ci_cost_documentation": {
+    "expected_cost": "per-stage: PR-CI backend legs ~50-64 min each + merged-main repeat; 4 stages ~8 backend-leg-hours total CI compute (uses existing timing evidence only — no new measurements)",
+    "timeouts": "75-min backend timeouts preserved; 64-min 3.12 leg leaves ~11 min headroom — CIPR preserved as high priority; reported timing does NOT establish root cause and does NOT justify automatic timeout increase (DEC-REHP-107)",
+    "documentation": "ROADMAP/AGENTS checkpoint synchronization NOT required before 1C-I implementation — authoritative acceptance lives in create-only evidence records (rehp1b-final); consolidate doc sync into the eventual REHP-1C closeout to avoid documentation-only CI cycles",
+    "recommendation": "defer doc edits; no documentation-only CI cycles (consistent with section-38 zero-doc-changes boundary)"
+  }
+}

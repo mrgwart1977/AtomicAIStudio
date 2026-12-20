@@ -1,0 +1,24 @@
+{
+  "artifact": "b3c-decision-register-summary",
+  "authoritative_register": "delivered in the assessment report (45 sections)",
+  "recommendations": {
+    "DEC01": "D \u2014 independent evaluator + associated evidence",
+    "DEC02": "rref digest + rgen generation + enrollment instance + profile + attempt + evidence digest",
+    "DEC03": "association-only; renroll:v0 untouched, no new event types",
+    "DEC04": "versioned family/flavor-specific profiles, deterministically identified",
+    "DEC05": "explicit synthetic issuer class; no authenticated-issuer claim",
+    "DEC06": "9-state fail-closed semantics",
+    "DEC07": "observation timestamps + policy-version + change-detection triggers; no arbitrary expiry",
+    "DEC08": "evidence-record custody (not stateless, not ledger)",
+    "DEC09": "attempt-scoped evaluation; immutable historical results; no continuous-custody claim",
+    "DEC10": "profile-scoped hwid:nv/v1 + lcfg:v1 device association",
+    "DEC11": "reuse contracts; possible rtq-family extension candidate \u2014 not recommended at assessment",
+    "DEC12": "bounded profile/criteria/evidence/metadata/result sizes mirroring existing constants",
+    "DEC13": "adapter boundary reserved for B3-D probes; all actual execution held",
+    "DEC14": "C-0..C-IV staged decomposition retained",
+    "DEC15": "no automatic admission; 13-step owner-gated evolution at B3-C-IV",
+    "DEC16": "G1-R1 prerequisites documented; no implementation",
+    "DEC17": "structured per-criterion results; nontechnical surface deferred",
+    "DEC18": "bounded-verify only; qualitative CI-cost assessment provided"
+  }
+}

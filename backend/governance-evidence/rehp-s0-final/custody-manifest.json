@@ -1,0 +1,65 @@
+{
+  "schema": "rehps0f-manifest/v1",
+  "artifact": "rehp-s0-final-custody-manifest",
+  "created_utc_observed": "2026-12-05T15:59:46Z",
+  "assembly": "programmatic (python directory scan)",
+  "self_digest_excluded": true,
+  "artifact_count": 11,
+  "entries": [
+    {
+      "file": "boundary-and-impl-acceptance.json",
+      "sha256": "f8a2327e7a63f4f59e44f4e7e9d2ae980096e7021b19de39a6a5d9fb527f9c94",
+      "size_bytes": 2098
+    },
+    {
+      "file": "checkpoint-promotion.json",
+      "sha256": "8a48e8927a3e34f26a37abe527b594cab4e1a5a07e69ec8fbb7ffd443dc85468",
+      "size_bytes": 1579
+    },
+    {
+      "file": "ecg-r11-r12-pct.json",
+      "sha256": "134f94d1bfded65f82a924a6698e8ea1034a775fd59f1e74597b830344ec74ac",
+      "size_bytes": 5297
+    },
+    {
+      "file": "ecg-r9-r10-locking-namespace.json",
+      "sha256": "e0ebcf809bb764788ca77c82b9a2238f75ac4570597dfd62d2268edf68f66cb7",
+      "size_bytes": 3388
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "28d7444c74dade594bd03956e0543c920785ed6080e8da43ecaae64b9de4d440",
+      "size_bytes": 2900
+    },
+    {
+      "file": "j1-j9-reconciliation.json",
+      "sha256": "fc11708dd987d707e5c93cb81996796bca1f856943f9b309d5706111bcb6946d",
+      "size_bytes": 3036
+    },
+    {
+      "file": "merge-and-merged-main.json",
+      "sha256": "639739751220f7e13d1718c75ee9445e929f677406a9329970d298529b097f02",
+      "size_bytes": 1348
+    },
+    {
+      "file": "merged-main-ci-verification.json",
+      "sha256": "472caf620cd5392913499686e8997a720e358f55033560f629e8274f0f22cf60",
+      "size_bytes": 3474
+    },
+    {
+      "file": "preservation.json",
+      "sha256": "6f6477dde8aee9489cdff22bd6db8b68f4f8169af3e5afcd520c4f44068649ac",
+      "size_bytes": 1402
+    },
+    {
+      "file": "rehp-s0-completion.json",
+      "sha256": "15b761127b8d24bf58de8c946b24898e99ecf7b1839a7beb11c96e767d06d2dc",
+      "size_bytes": 658
+    },
+    {
+      "file": "scenario-map-and-regression-inventory.json",
+      "sha256": "ecc23e679364d249277162d88005ea44eded3c973ca32432a21d32d5fa1329db",
+      "size_bytes": 5546
+    }
+  ]
+}

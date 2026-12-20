@@ -1,0 +1,460 @@
+﻿2026-12-13T05:18:48.6833402Z Current runner version: '2.338.2'
+2026-12-13T05:18:48.6867553Z ##[group]Runner Image Provisioner
+2026-12-13T05:18:48.6869274Z Hosted Compute Agent
+2026-12-13T05:18:48.6870466Z Version: 20261111.635
+2026-12-13T05:18:48.6871651Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T05:18:48.6872971Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T05:18:48.6874569Z Worker ID: {733425f9-cf39-4f9a-8d67-acb78755fdbf}
+2026-12-13T05:18:48.6875867Z Region: eastus
+2026-12-13T05:18:48.6876928Z Cloud: Azure
+2026-12-13T05:18:48.6877975Z ##[endgroup]
+2026-12-13T05:18:48.6880501Z ##[group]Operating System
+2026-12-13T05:18:48.6881856Z Ubuntu
+2026-12-13T05:18:48.6882814Z 26.04.1
+2026-12-13T05:18:48.6883808Z LTS
+2026-12-13T05:18:48.6884756Z ##[endgroup]
+2026-12-13T05:18:48.6885774Z ##[group]Runner Image
+2026-12-13T05:18:48.6887082Z Image: ubuntu-26.04
+2026-12-13T05:18:48.6888097Z Version: 20261129.15.1
+2026-12-13T05:18:48.6890440Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-13T05:18:48.6893276Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-13T05:18:48.6895062Z ##[endgroup]
+2026-12-13T05:18:48.6897365Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T05:18:48.6900570Z Contents: read
+2026-12-13T05:18:48.6901668Z Metadata: read
+2026-12-13T05:18:48.6902694Z ##[endgroup]
+2026-12-13T05:18:48.6905931Z Secret source: Actions
+2026-12-13T05:18:48.6907554Z Cache mode: write
+2026-12-13T05:18:48.6909009Z Prepare workflow directory
+2026-12-13T05:18:48.7407156Z Prepare all required actions
+2026-12-13T05:18:48.7480721Z Getting action download info
+2026-12-13T05:18:49.0351169Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T05:18:49.1311169Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T05:18:49.3266059Z Complete job name: changes
+2026-12-13T05:18:49.4212558Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-13T05:18:49.4213730Z with:
+2026-12-13T05:18:49.4214200Z   fetch-depth: 0
+2026-12-13T05:18:49.4214733Z   repository: mrgwart1977/AtomicAIStudio
+2026-12-13T05:18:49.4218980Z   token: ***
+2026-12-13T05:18:49.4219470Z   ssh-strict: true
+2026-12-13T05:18:49.4219947Z   ssh-user: git
+2026-12-13T05:18:49.4220433Z   persist-credentials: true
+2026-12-13T05:18:49.4220959Z   clean: true
+2026-12-13T05:18:49.4221447Z   sparse-checkout-cone-mode: true
+2026-12-13T05:18:49.4222023Z   fetch-tags: false
+2026-12-13T05:18:49.4222511Z   show-progress: true
+2026-12-13T05:18:49.4223006Z   lfs: false
+2026-12-13T05:18:49.4223451Z   submodules: false
+2026-12-13T05:18:49.4223936Z   set-safe-directory: true
+2026-12-13T05:18:49.4224479Z   allow-unsafe-pr-checkout: false
+2026-12-13T05:18:49.4225319Z ##[endgroup]
+2026-12-13T05:18:49.7422492Z Syncing repository: mrgwart1977/AtomicAIStudio
+2026-12-13T05:18:49.7426254Z ##[group]Getting Git version info
+2026-12-13T05:18:49.7428323Z Working directory is '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+2026-12-13T05:18:49.7431587Z [command]/usr/bin/git version
+2026-12-13T05:18:49.7437561Z git version 2.56.1
+2026-12-13T05:18:49.7462972Z ##[endgroup]
+2026-12-13T05:18:49.7481278Z Temporarily overriding HOME='/home/runner/work/_temp/1c933ecc-8d24-49a3-b22f-230a4514e592' before making global git config changes
+2026-12-13T05:18:49.7486297Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T05:18:49.7490747Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+2026-12-13T05:18:49.7585651Z Deleting the contents of '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+2026-12-13T05:18:49.7596452Z ##[group]Initializing the repository
+2026-12-13T05:18:49.7598111Z [command]/usr/bin/git init /home/runner/work/AtomicAIStudio/AtomicAIStudio
+2026-12-13T05:18:49.7732648Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T05:18:49.7736225Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T05:18:49.7739428Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T05:18:49.7741679Z hint: call:
+2026-12-13T05:18:49.7742741Z hint:
+2026-12-13T05:18:49.7744058Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T05:18:49.7745781Z hint:
+2026-12-13T05:18:49.7747272Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T05:18:49.7750450Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T05:18:49.7752813Z hint:
+2026-12-13T05:18:49.7753855Z hint: 	git branch -m <name>
+2026-12-13T05:18:49.7755090Z hint:
+2026-12-13T05:18:49.7756970Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T05:18:49.7760713Z Initialized empty Git repository in /home/runner/work/AtomicAIStudio/AtomicAIStudio/.git/
+2026-12-13T05:18:49.7783621Z [command]/usr/bin/git remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-13T05:18:49.7881547Z ##[endgroup]
+2026-12-13T05:18:49.7883571Z ##[group]Disabling automatic garbage collection
+2026-12-13T05:18:49.7885836Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T05:18:49.7942285Z ##[endgroup]
+2026-12-13T05:18:49.7950650Z ##[group]Setting up auth
+2026-12-13T05:18:49.7953097Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T05:18:49.8013348Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T05:18:49.8540174Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T05:18:49.8580249Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T05:18:49.8853086Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T05:18:49.8890567Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T05:18:49.9169866Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T05:18:49.9209976Z ##[endgroup]
+2026-12-13T05:18:49.9211279Z ##[group]Fetching the repository
+2026-12-13T05:18:49.9222882Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +d9af2da64c9fe5102273e47e62e1033218287d9b:refs/remotes/pull/249/merge
+2026-12-13T05:18:50.9610833Z From https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-13T05:18:50.9614925Z  * [new branch]      docs/a3-progress                         -> origin/docs/a3-progress
+2026-12-13T05:18:50.9617144Z  * [new branch]      docs/a4-progress                         -> origin/docs/a4-progress
+2026-12-13T05:18:50.9619837Z  * [new branch]      docs/a5-progress                         -> origin/docs/a5-progress
+2026-12-13T05:18:50.9621951Z  * [new branch]      docs/a6-merge                            -> origin/docs/a6-merge
+2026-12-13T05:18:50.9624409Z  * [new branch]      docs/a7-progress                         -> origin/docs/a7-progress
+2026-12-13T05:18:50.9626827Z  * [new branch]      docs/b2bl-candidate-reconciliation       -> origin/docs/b2bl-candidate-reconciliation
+2026-12-13T05:18:50.9629776Z  * [new branch]      docs/c15-slice4-roadmap                  -> origin/docs/c15-slice4-roadmap
+2026-12-13T05:18:50.9632401Z  * [new branch]      docs/c15-slice5-roadmap                  -> origin/docs/c15-slice5-roadmap
+2026-12-13T05:18:50.9634539Z  * [new branch]      docs/c2-closeout                         -> origin/docs/c2-closeout
+2026-12-13T05:18:50.9636578Z  * [new branch]      docs/c4-human-execution                  -> origin/docs/c4-human-execution
+2026-12-13T05:18:50.9639754Z  * [new branch]      docs/c4-tester-guide                     -> origin/docs/c4-tester-guide
+2026-12-13T05:18:50.9643152Z  * [new branch]      docs/gov01-contributor-guidance-roadmap  -> origin/docs/gov01-contributor-guidance-roadmap
+2026-12-13T05:18:50.9645557Z  * [new branch]      docs/n2f-merge-record                    -> origin/docs/n2f-merge-record
+2026-12-13T05:18:50.9647659Z  * [new branch]      docs/n3-final-report                     -> origin/docs/n3-final-report
+2026-12-13T05:18:50.9650039Z  * [new branch]      docs/n3a-closeout                        -> origin/docs/n3a-closeout
+2026-12-13T05:18:50.9652106Z  * [new branch]      docs/n3b-merge-record                    -> origin/docs/n3b-merge-record
+2026-12-13T05:18:50.9654307Z  * [new branch]      docs/pcs1-checkpoint-sync                -> origin/docs/pcs1-checkpoint-sync
+2026-12-13T05:18:50.9656584Z  * [new branch]      docs/pcs3-checkpoint-sync                -> origin/docs/pcs3-checkpoint-sync
+2026-12-13T05:18:50.9659486Z  * [new branch]      docs/pcs4-governance-description-sync    -> origin/docs/pcs4-governance-description-sync
+2026-12-13T05:18:50.9662089Z  * [new branch]      docs/phase-a-closeout                    -> origin/docs/phase-a-closeout
+2026-12-13T05:18:50.9664850Z  * [new branch]      docs/rehp1civ-d-consolidated-closeout    -> origin/docs/rehp1civ-d-consolidated-closeout
+2026-12-13T05:18:50.9667691Z  * [new branch]      docs/roadmap-c15-slice2                  -> origin/docs/roadmap-c15-slice2
+2026-12-13T05:18:50.9670543Z  * [new branch]      docs/roadmap-c15-slice3                  -> origin/docs/roadmap-c15-slice3
+2026-12-13T05:18:50.9673103Z  * [new branch]      docs/roadmap-c15-status                  -> origin/docs/roadmap-c15-status
+2026-12-13T05:18:50.9676409Z  * [new branch]      docs/rr01-protected-regression-reliability-closeout -> origin/docs/rr01-protected-regression-reliability-closeout
+2026-12-13T05:18:50.9680196Z  * [new branch]      docs/u5d0b-b3b3-2-closeout               -> origin/docs/u5d0b-b3b3-2-closeout
+2026-12-13T05:18:50.9683089Z  * [new branch]      docs/u5d0b-b3b3-3-consolidated-closeout  -> origin/docs/u5d0b-b3b3-3-consolidated-closeout
+2026-12-13T05:18:50.9686358Z  * [new branch]      docs/u5d0b-b3b3-4-rr03-consolidated-closeout -> origin/docs/u5d0b-b3b3-4-rr03-consolidated-closeout
+2026-12-13T05:18:50.9689929Z  * [new branch]      docs/u5d0b-b3c-consolidated-closeout     -> origin/docs/u5d0b-b3c-consolidated-closeout
+2026-12-13T05:18:50.9694096Z  * [new branch]      docs/u5d0b-b4-rr06-consolidated-closeout -> origin/docs/u5d0b-b4-rr06-consolidated-closeout
+2026-12-13T05:18:50.9697843Z  * [new branch]      docs/u5d0b-g1-g3-rr04-consolidated-closeout -> origin/docs/u5d0b-g1-g3-rr04-consolidated-closeout
+2026-12-13T05:18:50.9702509Z  * [new branch]      docs/u5d0b-rehp-s0-sync                  -> origin/docs/u5d0b-rehp-s0-sync
+2026-12-13T05:18:50.9706075Z  * [new branch]      docs/u5d0b-rr07-closeout                 -> origin/docs/u5d0b-rr07-closeout
+2026-12-13T05:18:50.9709097Z  * [new branch]      feat/a2-shot-planning                    -> origin/feat/a2-shot-planning
+2026-12-13T05:18:50.9711577Z  * [new branch]      feat/a3-keyframes                        -> origin/feat/a3-keyframes
+2026-12-13T05:18:50.9714187Z  * [new branch]      feat/a4-motion-clips                     -> origin/feat/a4-motion-clips
+2026-12-13T05:18:50.9716668Z  * [new branch]      feat/a5-dialogue-audio                   -> origin/feat/a5-dialogue-audio
+2026-12-13T05:18:50.9719265Z  * [new branch]      feat/a6-first-cut                        -> origin/feat/a6-first-cut
+2026-12-13T05:18:50.9721592Z  * [new branch]      feat/a7-scheduling                       -> origin/feat/a7-scheduling
+2026-12-13T05:18:50.9723874Z  * [new branch]      feat/a8-wizard                           -> origin/feat/a8-wizard
+2026-12-13T05:18:50.9726280Z  * [new branch]      feat/b2bl-credgen-hardening              -> origin/feat/b2bl-credgen-hardening
+2026-12-13T05:18:50.9729392Z  * [new branch]      feat/b3a-lora-ui-foundation              -> origin/feat/b3a-lora-ui-foundation
+2026-12-13T05:18:50.9731948Z  * [new branch]      feat/b3b-lora-binding-ui                 -> origin/feat/b3b-lora-binding-ui
+2026-12-13T05:18:50.9734589Z  * [new branch]      feat/b3c-lora-resolution-preview         -> origin/feat/b3c-lora-resolution-preview
+2026-12-13T05:18:50.9737201Z  * [new branch]      feat/b3d-lora-selection                  -> origin/feat/b3d-lora-selection
+2026-12-13T05:18:50.9740579Z  * [new branch]      feat/b3e1-lora-catalog                   -> origin/feat/b3e1-lora-catalog
+2026-12-13T05:18:50.9743359Z  * [new branch]      feat/brand-logo                          -> origin/feat/brand-logo
+2026-12-13T05:18:50.9745798Z  * [new branch]      feat/c1-reliability                      -> origin/feat/c1-reliability
+2026-12-13T05:18:50.9748126Z  * [new branch]      feat/c15-access-bridge                   -> origin/feat/c15-access-bridge
+2026-12-13T05:18:50.9751052Z  * [new branch]      feat/c15-bridge-dispatch                 -> origin/feat/c15-bridge-dispatch
+2026-12-13T05:18:50.9753385Z  * [new branch]      feat/c15-bridge-ui                       -> origin/feat/c15-bridge-ui
+2026-12-13T05:18:50.9755580Z  * [new branch]      feat/c15-cli-detect                      -> origin/feat/c15-cli-detect
+2026-12-13T05:18:50.9757874Z  * [new branch]      feat/c15-import-watcher                  -> origin/feat/c15-import-watcher
+2026-12-13T05:18:50.9761285Z  * [new branch]      feat/c15-watch-polling                   -> origin/feat/c15-watch-polling
+2026-12-13T05:18:50.9763566Z  * [new branch]      feat/c2-security                         -> origin/feat/c2-security
+2026-12-13T05:18:50.9765773Z  * [new branch]      feat/c2-spend-ledger                     -> origin/feat/c2-spend-ledger
+2026-12-13T05:18:50.9768059Z  * [new branch]      feat/c2-text-providers                   -> origin/feat/c2-text-providers
+2026-12-13T05:18:50.9770953Z  * [new branch]      feat/c2b1-live-transport                 -> origin/feat/c2b1-live-transport
+2026-12-13T05:18:50.9773299Z  * [new branch]      feat/c3-scalability                      -> origin/feat/c3-scalability
+2026-12-13T05:18:50.9775535Z  * [new branch]      feat/c3a-cloud-image                     -> origin/feat/c3a-cloud-image
+2026-12-13T05:18:50.9777967Z  * [new branch]      feat/c3d1-reference-foundation           -> origin/feat/c3d1-reference-foundation
+2026-12-13T05:18:50.9780587Z  * [new branch]      feat/c3d2-img2img                        -> origin/feat/c3d2-img2img
+2026-12-13T05:18:50.9782735Z  * [new branch]      feat/c3d3-masking                        -> origin/feat/c3d3-masking
+2026-12-13T05:18:50.9784839Z  * [new branch]      feat/c3d4-editor                         -> origin/feat/c3d4-editor
+2026-12-13T05:18:50.9787085Z  * [new branch]      feat/c4-human-acceptance                 -> origin/feat/c4-human-acceptance
+2026-12-13T05:18:50.9789540Z  * [new branch]      feat/c4a-refsets                         -> origin/feat/c4a-refsets
+2026-12-13T05:18:50.9791745Z  * [new branch]      feat/c4b-scene-shots                     -> origin/feat/c4b-scene-shots
+2026-12-13T05:18:50.9793898Z  * [new branch]      feat/c5a-timeline                        -> origin/feat/c5a-timeline
+2026-12-13T05:18:50.9795975Z  * [new branch]      feat/c5b-export                          -> origin/feat/c5b-export
+2026-12-13T05:18:50.9798118Z  * [new branch]      feat/c5c-consistency                     -> origin/feat/c5c-consistency
+2026-12-13T05:18:50.9800358Z  * [new branch]      feat/c5e-compat                          -> origin/feat/c5e-compat
+2026-12-13T05:18:50.9802554Z  * [new branch]      feat/first-run-watchdog                  -> origin/feat/first-run-watchdog
+2026-12-13T05:18:50.9804860Z  * [new branch]      feat/g2a-local-routing                   -> origin/feat/g2a-local-routing
+2026-12-13T05:18:50.9807194Z  * [new branch]      feat/g2b1-lora-subprocess                -> origin/feat/g2b1-lora-subprocess
+2026-12-13T05:18:50.9809781Z  * [new branch]      feat/i175-download-security              -> origin/feat/i175-download-security
+2026-12-13T05:18:50.9812331Z  * [new branch]      feat/m4-2b-readiness                     -> origin/feat/m4-2b-readiness
+2026-12-13T05:18:50.9814655Z  * [new branch]      feat/m4-2b-sdserver-contract             -> origin/feat/m4-2b-sdserver-contract
+2026-12-13T05:18:50.9817110Z  * [new branch]      feat/n1-timeline-foundation              -> origin/feat/n1-timeline-foundation
+2026-12-13T05:18:50.9819653Z  * [new branch]      feat/n1c-advanced-editing                -> origin/feat/n1c-advanced-editing
+2026-12-13T05:18:50.9822040Z  * [new branch]      feat/n1d-composite-export                -> origin/feat/n1d-composite-export
+2026-12-13T05:18:50.9824289Z  * [new branch]      feat/n1e-undo-perf                       -> origin/feat/n1e-undo-perf
+2026-12-13T05:18:50.9826534Z  * [new branch]      feat/n2a-audio-foundation                -> origin/feat/n2a-audio-foundation
+2026-12-13T05:18:50.9828937Z  * [new branch]      feat/n2b-waveforms                       -> origin/feat/n2b-waveforms
+2026-12-13T05:18:50.9831059Z  * [new branch]      feat/n2e-audio-mix                       -> origin/feat/n2e-audio-mix
+2026-12-13T05:18:50.9833182Z  * [new branch]      feat/n2f-audio-preview                   -> origin/feat/n2f-audio-preview
+2026-12-13T05:18:50.9835397Z  * [new branch]      feat/n3a-track-automation                -> origin/feat/n3a-track-automation
+2026-12-13T05:18:50.9837665Z  * [new branch]      feat/n3b-continuous-scrub                -> origin/feat/n3b-continuous-scrub
+2026-12-13T05:18:50.9839891Z  * [new branch]      feat/n3c-audio-ux                        -> origin/feat/n3c-audio-ux
+2026-12-13T05:18:50.9841893Z  * [new branch]      feat/n3d-hardening                       -> origin/feat/n3d-hardening
+2026-12-13T05:18:50.9843993Z  * [new branch]      feat/sc5-stabilization                   -> origin/feat/sc5-stabilization
+2026-12-13T05:18:50.9846310Z  * [new branch]      feat/u1-model-artifacts                  -> origin/feat/u1-model-artifacts
+2026-12-13T05:18:50.9848481Z  * [new branch]      feat/u2a-model-import                    -> origin/feat/u2a-model-import
+2026-12-13T05:18:50.9850658Z  * [new branch]      feat/u2b1-import-ux                      -> origin/feat/u2b1-import-ux
+2026-12-13T05:18:50.9852765Z  * [new branch]      feat/u2b2a-managed-copy                  -> origin/feat/u2b2a-managed-copy
+2026-12-13T05:18:50.9855109Z  * [new branch]      feat/u2b2b-managed-copy-desktop          -> origin/feat/u2b2b-managed-copy-desktop
+2026-12-13T05:18:50.9857448Z  * [new branch]      feat/u3-model-discovery                  -> origin/feat/u3-model-discovery
+2026-12-13T05:18:50.9859658Z  * [new branch]      feat/u4-model-compat                     -> origin/feat/u4-model-compat
+2026-12-13T05:18:50.9861800Z  * [new branch]      feat/u5-runtime-selection                -> origin/feat/u5-runtime-selection
+2026-12-13T05:18:50.9863947Z  * [new branch]      feat/u5b-dep-resolve                     -> origin/feat/u5b-dep-resolve
+2026-12-13T05:18:50.9866051Z  * [new branch]      feat/u5c-exec-preview                    -> origin/feat/u5c-exec-preview
+2026-12-13T05:18:50.9868152Z  * [new branch]      feat/u5c1a-hw-cacheonly                  -> origin/feat/u5c1a-hw-cacheonly
+2026-12-13T05:18:50.9870679Z  * [new branch]      feat/u5c1b-commit-memory-evidence        -> origin/feat/u5c1b-commit-memory-evidence
+2026-12-13T05:18:50.9873031Z  * [new branch]      feat/u5c2a-pipeline-defs                 -> origin/feat/u5c2a-pipeline-defs
+2026-12-13T05:18:50.9875391Z  * [new branch]      feat/u5c2b-pipeline-plan-preview         -> origin/feat/u5c2b-pipeline-plan-preview
+2026-12-13T05:18:50.9877627Z  * [new branch]      feat/u5d0-exec-bind                      -> origin/feat/u5d0-exec-bind
+2026-12-13T05:18:50.9879879Z  * [new branch]      feat/u5d0b-alpha-hw-identity             -> origin/feat/u5d0b-alpha-hw-identity
+2026-12-13T05:18:50.9882384Z  * [new branch]      feat/u5d0b-b3c1-qualification-evaluator  -> origin/feat/u5d0b-b3c1-qualification-evaluator
+2026-12-13T05:18:50.9885383Z  * [new branch]      feat/u5d0b-b3c2-qualification-applicability -> origin/feat/u5d0b-b3c2-qualification-applicability
+2026-12-13T05:18:50.9888476Z  * [new branch]      feat/u5d0b-b3c3-qualification-evidence-recovery2 -> origin/feat/u5d0b-b3c3-qualification-evidence-recovery2
+2026-12-13T05:18:50.9891718Z  * [new branch]      feat/u5d0b-b3c4b-controlled-integration  -> origin/feat/u5d0b-b3c4b-controlled-integration
+2026-12-13T05:18:50.9894517Z  * [new branch]      feat/u5d0b-b3c4b-qualification-governance -> origin/feat/u5d0b-b3c4b-qualification-governance
+2026-12-13T05:18:50.9897207Z  * [new branch]      feat/u5d0b-b4i-synthetic-enrollment      -> origin/feat/u5d0b-b4i-synthetic-enrollment
+2026-12-13T05:18:50.9899910Z  * [new branch]      feat/u5d0b-b4ii-enrollment-lifecycle     -> origin/feat/u5d0b-b4ii-enrollment-lifecycle
+2026-12-13T05:18:50.9902545Z  * [new branch]      feat/u5d0b-b4iii-protected-membership    -> origin/feat/u5d0b-b4iii-protected-membership
+2026-12-13T05:18:50.9905057Z  * [new branch]      feat/u5d0b-beta-qualification            -> origin/feat/u5d0b-beta-qualification
+2026-12-13T05:18:50.9907576Z  * [new branch]      feat/u5d0b-beta3b2-reference-foundation  -> origin/feat/u5d0b-beta3b2-reference-foundation
+2026-12-13T05:18:50.9986439Z  * [new branch]      feat/u5d0b-beta3b3-2-acquisition-foundation -> origin/feat/u5d0b-beta3b3-2-acquisition-foundation
+2026-12-13T05:18:50.9991656Z  * [new branch]      feat/u5d0b-beta3b3-3-installation-foundation -> origin/feat/u5d0b-beta3b3-3-installation-foundation
+2026-12-13T05:18:50.9996811Z  * [new branch]      feat/u5d0b-beta3b3-4-integration-foundation -> origin/feat/u5d0b-beta3b3-4-integration-foundation
+2026-12-13T05:18:51.0001928Z  * [new branch]      feat/u5d0b-g3-governance-foundation      -> origin/feat/u5d0b-g3-governance-foundation
+2026-12-13T05:18:51.0005256Z  * [new branch]      feat/u5d0b-rr07-dependency-compatibility -> origin/feat/u5d0b-rr07-dependency-compatibility
+2026-12-13T05:18:51.0008007Z  * [new branch]      feat/watchdog-hardening                  -> origin/feat/watchdog-hardening
+2026-12-13T05:18:51.0010674Z  * [new branch]      fix/instance-lock-release-wait           -> origin/fix/instance-lock-release-wait
+2026-12-13T05:18:51.0013218Z  * [new branch]      fix/rehp1civa-r544-failure-arbitration   -> origin/fix/rehp1civa-r544-failure-arbitration
+2026-12-13T05:18:51.0015992Z  * [new branch]      fix/rr01-protected-regression-reliability -> origin/fix/rr01-protected-regression-reliability
+2026-12-13T05:18:51.0019263Z  * [new branch]      fix/rr02-backup-concurrency-regression-reliability -> origin/fix/rr02-backup-concurrency-regression-reliability
+2026-12-13T05:18:51.0022413Z  * [new branch]      fix/rr03-model-import-deterministic-fixture -> origin/fix/rr03-model-import-deterministic-fixture
+2026-12-13T05:18:51.0025479Z  * [new branch]      fix/rr04-compat-inflight-regression-reliability -> origin/fix/rr04-compat-inflight-regression-reliability
+2026-12-13T05:18:51.0028130Z  * [new branch]      fix/s1-sidecar-lifecycle                 -> origin/fix/s1-sidecar-lifecycle
+2026-12-13T05:18:51.0030346Z  * [new branch]      fix/s2-upload-cleanup                    -> origin/fix/s2-upload-cleanup
+2026-12-13T05:18:51.0032511Z  * [new branch]      fix/sd-server-model-preload              -> origin/fix/sd-server-model-preload
+2026-12-13T05:18:51.0035006Z  * [new branch]      fix/u5d0b-g3-final-enforcement-hardening -> origin/fix/u5d0b-g3-final-enforcement-hardening
+2026-12-13T05:18:51.0037786Z  * [new branch]      fix/u5d0b-rr06-enrollment-termination-sync -> origin/fix/u5d0b-rr06-enrollment-termination-sync
+2026-12-13T05:18:51.0040512Z  * [new branch]      fix/watchdog-late-discovery-kill         -> origin/fix/watchdog-late-discovery-kill
+2026-12-13T05:18:51.0042899Z  * [new branch]      impl/rehp1civ-b-aec-evaluator            -> origin/impl/rehp1civ-b-aec-evaluator
+2026-12-13T05:18:51.0045295Z  * [new branch]      impl/rehp1d-environment-identity         -> origin/impl/rehp1d-environment-identity
+2026-12-13T05:18:51.0047939Z  * [new branch]      impl/rehp1e-integrated-verification      -> origin/impl/rehp1e-integrated-verification
+2026-12-13T05:18:51.0050656Z  * [new branch]      impl/rehp2-dependency-lock-foundation    -> origin/impl/rehp2-dependency-lock-foundation
+2026-12-13T05:18:51.0053187Z  * [new branch]      impl/rgh1c3-ci-governance-accept         -> origin/impl/rgh1c3-ci-governance-accept
+2026-12-13T05:18:51.0055451Z  * [new branch]      impl/u5d0b-rehp-1b-ecg                   -> origin/impl/u5d0b-rehp-1b-ecg
+2026-12-13T05:18:51.0057635Z  * [new branch]      impl/u5d0b-rehp-1b-h-closeout            -> origin/impl/u5d0b-rehp-1b-h-closeout
+2026-12-13T05:18:51.0059922Z  * [new branch]      impl/u5d0b-rehp-1b-h12                   -> origin/impl/u5d0b-rehp-1b-h12
+2026-12-13T05:18:51.0062016Z  * [new branch]      impl/u5d0b-rehp-1b-h12-h1                -> origin/impl/u5d0b-rehp-1b-h12-h1
+2026-12-13T05:18:51.0064144Z  * [new branch]      impl/u5d0b-rehp-1b-h3-i-r3               -> origin/impl/u5d0b-rehp-1b-h3-i-r3
+2026-12-13T05:18:51.0066307Z  * [new branch]      impl/u5d0b-rehp-1b-h3-ii                 -> origin/impl/u5d0b-rehp-1b-h3-ii
+2026-12-13T05:18:51.0068360Z  * [new branch]      impl/u5d0b-rehp-1b-h4                    -> origin/impl/u5d0b-rehp-1b-h4
+2026-12-13T05:18:51.0070563Z  * [new branch]      impl/u5d0b-rehp-1c-i-uem                 -> origin/impl/u5d0b-rehp-1c-i-uem
+2026-12-13T05:18:51.0072680Z  * [new branch]      impl/u5d0b-rehp-1c-ii-tei                -> origin/impl/u5d0b-rehp-1c-ii-tei
+2026-12-13T05:18:51.0074826Z  * [new branch]      impl/u5d0b-rehp-1c-iii-aec               -> origin/impl/u5d0b-rehp-1c-iii-aec
+2026-12-13T05:18:51.0076920Z  * [new branch]      impl/u5d0b-rehp-1c-iv-a                  -> origin/impl/u5d0b-rehp-1c-iv-a
+2026-12-13T05:18:51.0078815Z  * [new branch]      main                                     -> origin/main
+2026-12-13T05:18:51.0080693Z  * [new branch]      maint/ci-network-isolation               -> origin/maint/ci-network-isolation
+2026-12-13T05:18:51.0082821Z  * [new ref]         d9af2da64c9fe5102273e47e62e1033218287d9b -> pull/249/merge
+2026-12-13T05:18:51.0086391Z ##[endgroup]
+2026-12-13T05:18:51.0087875Z ##[group]Determining the checkout info
+2026-12-13T05:18:51.0089672Z ##[endgroup]
+2026-12-13T05:18:51.0090668Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T05:18:51.0093470Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T05:18:51.0096693Z ##[group]Checking out the ref
+2026-12-13T05:18:51.0098138Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/249/merge
+2026-12-13T05:18:51.1871976Z Note: switching to 'refs/remotes/pull/249/merge'.
+2026-12-13T05:18:51.1873564Z 
+2026-12-13T05:18:51.1874590Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T05:18:51.1876974Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T05:18:51.1879402Z state without impacting any branches by switching back to a branch.
+2026-12-13T05:18:51.1880538Z 
+2026-12-13T05:18:51.1881321Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T05:18:51.1883077Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T05:18:51.1884068Z 
+2026-12-13T05:18:51.1884543Z   git switch -c <new-branch-name>
+2026-12-13T05:18:51.1885253Z 
+2026-12-13T05:18:51.1885716Z Or undo this operation with:
+2026-12-13T05:18:51.1886377Z 
+2026-12-13T05:18:51.1886795Z   git switch -
+2026-12-13T05:18:51.1887309Z 
+2026-12-13T05:18:51.1888164Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T05:18:51.1889487Z 
+2026-12-13T05:18:51.1890711Z HEAD is now at d9af2da Merge ccac2f23e528e829747b8075674d03044599a29a into 1e300e38c8c5539eaf6897a37938e1f46262c85e
+2026-12-13T05:18:51.1907939Z ##[endgroup]
+2026-12-13T05:18:51.1959247Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T05:18:51.1984676Z d9af2da64c9fe5102273e47e62e1033218287d9b
+2026-12-13T05:18:51.2271795Z ##[group]Run if [ "$EVENT_NAME" = "pull_request" ]; then BASE="$BASE_PR"; else BASE="$BASE_PUSH"; fi
+2026-12-13T05:18:51.2274165Z [36;1mif [ "$EVENT_NAME" = "pull_request" ]; then BASE="$BASE_PR"; else BASE="$BASE_PUSH"; fi[0m
+2026-12-13T05:18:51.2275998Z [36;1m# Primary classifier (scripts/ci/classify.py, contract[0m
+2026-12-13T05:18:51.2277663Z [36;1m# ci-classify/v1): fail-CLOSED — unknown paths, retrieval failure,[0m
+2026-12-13T05:18:51.2279691Z [36;1m# empty or malformed inventories degrade to status=fallback with[0m
+2026-12-13T05:18:51.2281340Z [36;1m# ALL groups forced true, never a silent all-false result.[0m
+2026-12-13T05:18:51.2283919Z [36;1mpython scripts/ci/classify.py --event "$EVENT_NAME" --base "$BASE" --head "$HEAD_SHA" --repo . --json-out classify-result.json --github-output "$GITHUB_OUTPUT"[0m
+2026-12-13T05:18:51.2324904Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T05:18:51.2326183Z env:
+2026-12-13T05:18:51.2327150Z   EVENT_NAME: pull_request
+2026-12-13T05:18:51.2328369Z   BASE_PR: 1e300e38c8c5539eaf6897a37938e1f46262c85e
+2026-12-13T05:18:51.2329933Z   BASE_PUSH: 033ad51f563f9bbe47c3e5f48d49ffafd8691fc4
+2026-12-13T05:18:51.2331223Z   HEAD_SHA: d9af2da64c9fe5102273e47e62e1033218287d9b
+2026-12-13T05:18:51.2332373Z ##[endgroup]
+2026-12-13T05:18:51.2851424Z {"backend": true, "frontend": true, "package": true, "tauri": true} status: ok
+2026-12-13T05:18:51.3033572Z ##[group]Run test -s classify-result.json
+2026-12-13T05:18:51.3035271Z [36;1mtest -s classify-result.json[0m
+2026-12-13T05:18:51.3071412Z shell: /usr/bin/bash -e {0}
+2026-12-13T05:18:51.3072807Z ##[endgroup]
+2026-12-13T05:18:51.3314819Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T05:18:51.3316265Z with:
+2026-12-13T05:18:51.3317111Z   name: classification-49070977239-1
+2026-12-13T05:18:51.3318173Z   path: classify-result.json
+2026-12-13T05:18:51.3319409Z   retention-days: 90
+2026-12-13T05:18:51.3320308Z   if-no-files-found: warn
+2026-12-13T05:18:51.3321250Z   compression-level: 6
+2026-12-13T05:18:51.3322161Z   overwrite: false
+2026-12-13T05:18:51.3323045Z   include-hidden-files: false
+2026-12-13T05:18:51.3323997Z ##[endgroup]
+2026-12-13T05:18:51.5032432Z (node:2491) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T05:18:51.5034784Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T05:18:51.5084187Z With the provided path, there will be 1 file uploaded
+2026-12-13T05:18:51.5086722Z Artifact name is valid!
+2026-12-13T05:18:51.5097805Z Root directory input is valid!
+2026-12-13T05:18:51.7177735Z Beginning upload of artifact content to blob storage
+2026-12-13T05:18:51.7374825Z (node:2491) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T05:18:51.7887157Z Uploaded bytes 430
+2026-12-13T05:18:51.8078786Z Finished uploading artifact content to blob storage!
+2026-12-13T05:18:51.8082311Z SHA256 digest of uploaded artifact zip is 8ed23bd0b9a312b227a4454e00b42233bf8b5939d84c980c927aa7a67c12714d
+2026-12-13T05:18:51.8085464Z Finalizing artifact upload
+2026-12-13T05:18:52.1505744Z Artifact classification-49070977239-1.zip successfully finalized. Artifact ID 16658441166
+2026-12-13T05:18:52.1508836Z Artifact classification-49070977239-1 has been successfully uploaded! Final size is 430 bytes. Artifact ID is 16658441166
+2026-12-13T05:18:52.1512745Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49070977239/artifacts/16658441166
+2026-12-13T05:18:52.1678988Z ##[group]Run pwsh -File scripts/test-ci-paths.ps1
+2026-12-13T05:18:52.1679991Z [36;1mpwsh -File scripts/test-ci-paths.ps1[0m
+2026-12-13T05:18:52.1680885Z [36;1mpython scripts/ci/test_ci_governance.py[0m
+2026-12-13T05:18:52.1716307Z shell: /usr/bin/bash -e {0}
+2026-12-13T05:18:52.1717069Z ##[endgroup]
+2026-12-13T05:18:56.6247347Z PASS backend code
+2026-12-13T05:18:56.6887528Z PASS backend spec (pkg)
+2026-12-13T05:18:56.7465817Z PASS backend deps (pkg)
+2026-12-13T05:18:56.8065649Z PASS ffmpeg manifest (pkg)
+2026-12-13T05:18:56.8749509Z PASS UI source
+2026-12-13T05:18:56.9392742Z PASS src-tauri (pkg)
+2026-12-13T05:18:56.9963914Z PASS desktop package.json
+2026-12-13T05:18:57.0577859Z PASS CI workflow
+2026-12-13T05:18:57.1208187Z PASS other workflow file
+2026-12-13T05:18:57.1788915Z PASS validation script
+2026-12-13T05:18:57.2356653Z PASS sidecar script (pkg)
+2026-12-13T05:18:57.2922895Z PASS ffmpeg script (pkg)
+2026-12-13T05:18:57.3515904Z PASS ci governance code
+2026-12-13T05:18:57.4168081Z PASS dev-only script
+2026-12-13T05:18:57.4924020Z PASS docs only
+2026-12-13T05:18:57.5501892Z PASS gitignore only
+2026-12-13T05:18:57.6073959Z PASS unknown path (fallback)
+2026-12-13T05:18:57.6665139Z PASS empty diff (fallback)
+2026-12-13T05:18:57.7243794Z PASS rename docs->backend
+2026-12-13T05:18:57.7817717Z PASS rename backend->docs
+2026-12-13T05:18:57.8402728Z PASS mixed code+docs
+2026-12-13T05:18:57.8983924Z PASS governance manifest
+2026-12-13T05:18:57.9560369Z PASS governance policy
+2026-12-13T05:18:58.0199720Z PASS governance infra
+2026-12-13T05:18:58.0824901Z PASS governance tests
+2026-12-13T05:18:58.1044438Z PASS matrix-guard: no changes-gated matrix jobs; required leg names are literal; governance-accept present
+2026-12-13T05:18:58.1109943Z PASS temp-portable : scratch root resolves with TEMP/TMPDIR unset
+2026-12-13T05:18:58.1155988Z 
+2026-12-13T05:18:58.1156344Z All path classifications correct
+2026-12-13T05:18:58.3285317Z test_T22_disagreement (__main__.TestAggregate.test_T22_disagreement) ... ok
+2026-12-13T05:18:58.3286290Z test_T23_applicable_success (__main__.TestAggregate.test_T23_applicable_success) ... ok
+2026-12-13T05:18:58.3287611Z test_T24_applicable_skipped (__main__.TestAggregate.test_T24_applicable_skipped) ... ok
+2026-12-13T05:18:58.3289005Z test_T25_applicable_failed (__main__.TestAggregate.test_T25_applicable_failed) ... ok
+2026-12-13T05:18:58.3290243Z test_T26_applicable_cancelled (__main__.TestAggregate.test_T26_applicable_cancelled) ... ok
+2026-12-13T05:18:58.3291320Z test_T27_timed_out (__main__.TestAggregate.test_T27_timed_out) ... ok
+2026-12-13T05:18:58.3292281Z test_T28_missing (__main__.TestAggregate.test_T28_missing) ... ok
+2026-12-13T05:18:58.3293259Z test_T29_nonapplicable_skipped (__main__.TestAggregate.test_T29_nonapplicable_skipped) ... ok
+2026-12-13T05:18:58.3294261Z test_T30_nonapplicable_success (__main__.TestAggregate.test_T30_nonapplicable_success) ... ok
+2026-12-13T05:18:58.3295232Z test_T31_nonapplicable_failed (__main__.TestAggregate.test_T31_nonapplicable_failed) ... ok
+2026-12-13T05:18:58.3296131Z test_T32_leg312_missing (__main__.TestAggregate.test_T32_leg312_missing) ... ok
+2026-12-13T05:18:58.3296987Z test_T33_leg314_missing (__main__.TestAggregate.test_T33_leg314_missing) ... ok
+2026-12-13T05:18:58.3297820Z test_T34_one_leg_failed (__main__.TestAggregate.test_T34_one_leg_failed) ... ok
+2026-12-13T05:18:58.3298872Z test_T35_one_leg_cancelled (__main__.TestAggregate.test_T35_one_leg_cancelled) ... ok
+2026-12-13T05:18:58.3299726Z test_T36_both_legs (__main__.TestAggregate.test_T36_both_legs) ... ok
+2026-12-13T05:18:58.3300552Z test_T38_empty_result (__main__.TestAggregate.test_T38_empty_result) ... ok
+2026-12-13T05:18:58.3301435Z test_T39_push_all_success (__main__.TestAggregate.test_T39_push_all_success) ... ok
+2026-12-13T05:18:58.3302321Z test_T40_push_one_skipped (__main__.TestAggregate.test_T40_push_one_skipped) ... ok
+2026-12-13T05:18:58.3303224Z test_T41_push_one_missing (__main__.TestAggregate.test_T41_push_one_missing) ... ok
+2026-12-13T05:18:58.3304352Z test_T42_dependency_failure (__main__.TestAggregate.test_T42_dependency_failure) ... ok
+2026-12-13T05:18:58.3305256Z test_T43_fallback_runall (__main__.TestAggregate.test_T43_fallback_runall) ... ok
+2026-12-13T05:18:58.3306180Z test_T44_workflow_change_full (__main__.TestAggregate.test_T44_workflow_change_full) ... ok
+2026-12-13T05:18:58.3307100Z test_BR1T01_all_success (__main__.TestChangesPrerequisite.test_BR1T01_all_success) ... ok
+2026-12-13T05:18:58.3308317Z test_BR1T02_failed_valid_artifact (__main__.TestChangesPrerequisite.test_BR1T02_failed_valid_artifact) ... ok
+2026-12-13T05:18:58.3309937Z test_BR1T03_failed_clean_reclassification (__main__.TestChangesPrerequisite.test_BR1T03_failed_clean_reclassification) ... ok
+2026-12-13T05:18:58.3310927Z test_BR1T04_cancelled (__main__.TestChangesPrerequisite.test_BR1T04_cancelled) ... ok
+2026-12-13T05:18:58.3311526Z test_BR1T05_skipped (__main__.TestChangesPrerequisite.test_BR1T05_skipped) ... ok
+2026-12-13T05:18:58.3312086Z test_BR1T06_missing (__main__.TestChangesPrerequisite.test_BR1T06_missing) ... ok
+2026-12-13T05:18:58.3312657Z test_BR1T07_malformed (__main__.TestChangesPrerequisite.test_BR1T07_malformed) ... ok
+2026-12-13T05:18:58.3313587Z test_BR1T08_leg312_failed (__main__.TestChangesPrerequisite.test_BR1T08_leg312_failed) ... ok
+2026-12-13T05:18:58.3314493Z test_BR1T09_leg314_failed (__main__.TestChangesPrerequisite.test_BR1T09_leg314_failed) ... ok
+2026-12-13T05:18:58.3315472Z test_BR1T10_applicable_skipped (__main__.TestChangesPrerequisite.test_BR1T10_applicable_skipped) ... ok
+2026-12-13T05:18:58.3316540Z test_BR1T11_docs_only_legitimate (__main__.TestChangesPrerequisite.test_BR1T11_docs_only_legitimate) ... ok
+2026-12-13T05:18:58.3317523Z test_BR1T12_disagreement (__main__.TestChangesPrerequisite.test_BR1T12_disagreement) ... ok
+2026-12-13T05:18:58.3318537Z test_BR1T13_malformed_run_identity (__main__.TestChangesPrerequisite.test_BR1T13_malformed_run_identity) ... ok
+2026-12-13T05:18:58.3319999Z test_BR1T14_conservative_legs_still_rejected (__main__.TestChangesPrerequisite.test_BR1T14_conservative_legs_still_rejected) ... ok
+2026-12-13T05:18:58.3321266Z test_BR1T15_full_applicability_preserved (__main__.TestChangesPrerequisite.test_BR1T15_full_applicability_preserved) ... ok
+2026-12-13T05:18:58.3322199Z test_T01_docs_only (__main__.TestClassifier.test_T01_docs_only) ... ok
+2026-12-13T05:18:58.3322957Z test_T02_backend (__main__.TestClassifier.test_T02_backend) ... ok
+2026-12-13T05:18:58.3323713Z test_T03_frontend (__main__.TestClassifier.test_T03_frontend) ... ok
+2026-12-13T05:18:58.3324410Z test_T04_tauri (__main__.TestClassifier.test_T04_tauri) ... ok
+2026-12-13T05:18:58.3325131Z test_T05_package (__main__.TestClassifier.test_T05_package) ... ok
+2026-12-13T05:18:58.3325903Z test_T06_dependency (__main__.TestClassifier.test_T06_dependency) ... ok
+2026-12-13T05:18:58.3326649Z test_T07_workflow (__main__.TestClassifier.test_T07_workflow) ... ok
+2026-12-13T05:18:58.3327512Z test_T08_classifier_impl (__main__.TestClassifier.test_T08_classifier_impl) ... ok
+2026-12-13T05:18:58.3328307Z test_T09_unknown_path (__main__.TestClassifier.test_T09_unknown_path) ... ok
+2026-12-13T05:18:58.3329355Z test_T10_empty_inventory (__main__.TestClassifier.test_T10_empty_inventory) ... ok
+2026-12-13T05:18:58.3330297Z test_T14_malformed_output (__main__.TestClassifier.test_T14_malformed_output) ... ok
+2026-12-13T05:18:58.3331121Z test_T15_missing_output (__main__.TestClassifier.test_T15_missing_output) ... ok
+2026-12-13T05:18:58.3331988Z test_T16_rename_into_critical (__main__.TestClassifier.test_T16_rename_into_critical) ... ok
+2026-12-13T05:18:58.3332911Z test_T17_rename_out_of_critical (__main__.TestClassifier.test_T17_rename_out_of_critical) ... ok
+2026-12-13T05:18:58.3333792Z test_T18_deleted_critical (__main__.TestClassifier.test_T18_deleted_critical) ... ok
+2026-12-13T05:18:58.3334588Z test_T19_cross_rename (__main__.TestClassifier.test_T19_cross_rename) ... ok
+2026-12-13T05:18:58.3335556Z test_T20_unusual_chars (__main__.TestClassifier.test_T20_unusual_chars) ... ok
+2026-12-13T05:18:58.3336455Z test_T21_unsupported_event (__main__.TestClassifier.test_T21_unsupported_event) ... ok
+2026-12-13T05:18:58.3337212Z test_dispatch (__main__.TestClassifier.test_dispatch) ... ok
+2026-12-13T05:18:58.3338100Z test_unknown_status (__main__.TestClassifier.test_unknown_status) ... ok
+2026-12-13T05:18:58.3339082Z test_T48_schema (__main__.TestContract.test_T48_schema) ... ok
+2026-12-13T05:18:58.3340334Z test_R3T13_valid_identities (__main__.TestExecutionIdentity.test_R3T13_valid_identities) ... ok
+2026-12-13T05:18:58.3341408Z test_R3T14_missing_run (__main__.TestExecutionIdentity.test_R3T14_missing_run) ... ok
+2026-12-13T05:18:58.3342447Z test_R3T15_missing_attempt (__main__.TestExecutionIdentity.test_R3T15_missing_attempt) ... ok
+2026-12-13T05:18:58.3343508Z test_R3T16_malformed_run (__main__.TestExecutionIdentity.test_R3T16_malformed_run) ... ok
+2026-12-13T05:18:58.3344597Z test_R3T17_malformed_attempt (__main__.TestExecutionIdentity.test_R3T17_malformed_attempt) ... ok
+2026-12-13T05:18:58.3345808Z test_R3T18_nonpositive (__main__.TestExecutionIdentity.test_R3T18_nonpositive) ... ok
+2026-12-13T05:18:58.3346882Z test_T12_empty_path_value (__main__.TestInventoryCompleteness.test_T12_empty_path_value) ... ok
+2026-12-13T05:18:58.3347998Z test_T12_incomplete_copy (__main__.TestInventoryCompleteness.test_T12_incomplete_copy) ... ok
+2026-12-13T05:18:58.3349248Z test_T12_incomplete_rename (__main__.TestInventoryCompleteness.test_T12_incomplete_rename) ... ok
+2026-12-13T05:18:58.3349895Z test_T12_invalid_arity (__main__.TestInventoryCompleteness.test_T12_invalid_arity) ... ok
+2026-12-13T05:18:58.3350538Z test_T12_malformed_evaluator (__main__.TestInventoryCompleteness.test_T12_malformed_evaluator) ... ok
+2026-12-13T05:18:58.3351244Z test_T12_mixed_valid_malformed (__main__.TestInventoryCompleteness.test_T12_mixed_valid_malformed) ... ok
+2026-12-13T05:18:58.3351977Z test_T12_pathless_record (__main__.TestInventoryCompleteness.test_T12_pathless_record) ... ok
+2026-12-13T05:18:58.3352681Z test_T12_truncated_boundary (__main__.TestInventoryCompleteness.test_T12_truncated_boundary) ... ok
+2026-12-13T05:18:58.3353304Z test_T11_unresolvable_base (__main__.TestRetrieval.test_T11_unresolvable_base) ... ok
+2026-12-13T05:18:58.3370819Z test_T13_diff_failed (__main__.TestRetrieval.test_T13_diff_failed) ... ok
+2026-12-13T05:18:58.3393581Z /home/runner/work/AtomicAIStudio/AtomicAIStudio/scripts/ci/test_ci_governance.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/AtomicAIStudio/AtomicAIStudio/.github/workflows/ci.yml' mode='r' encoding='utf-8'>
+2026-12-13T05:18:58.3395584Z   cls.wf = open(WF, encoding="utf-8").read()
+2026-12-13T05:18:58.3396355Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-13T05:18:58.3397333Z test_T45_check_names (__main__.TestWorkflowStatic.test_T45_check_names) ... ok
+2026-12-13T05:18:58.3399377Z test_T46_sha_pinning (__main__.TestWorkflowStatic.test_T46_sha_pinning) ... ok
+2026-12-13T05:18:58.3399979Z test_T47_permissions (__main__.TestWorkflowStatic.test_T47_permissions) ... ok
+2026-12-13T05:18:58.3400572Z test_aggregate_condition (__main__.TestWorkflowStatic.test_aggregate_condition) ... ok
+2026-12-13T05:18:58.3401188Z test_status_output_declared (__main__.TestWorkflowStatic.test_status_output_declared) ... ok
+2026-12-13T05:18:58.3401557Z 
+2026-12-13T05:18:58.3401832Z ----------------------------------------------------------------------
+2026-12-13T05:18:58.3402204Z Ran 79 tests in 0.011s
+2026-12-13T05:18:58.3402356Z 
+2026-12-13T05:18:58.3478532Z OK
+2026-12-13T05:18:58.3621556Z Post job cleanup.
+2026-12-13T05:18:58.4492809Z [command]/usr/bin/git version
+2026-12-13T05:18:58.4535736Z git version 2.56.1
+2026-12-13T05:18:58.4606631Z Temporarily overriding HOME='/home/runner/work/_temp/2e4d64bb-a5a3-4ed7-95de-0a21794fb23e' before making global git config changes
+2026-12-13T05:18:58.4608021Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T05:18:58.4612112Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+2026-12-13T05:18:58.4657425Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T05:18:58.4697558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T05:18:58.5038272Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T05:18:58.5067454Z http.https://github.com/.extraheader
+2026-12-13T05:18:58.5080185Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T05:18:58.5123947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T05:18:58.5453271Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T05:18:58.5493409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T05:18:58.5918311Z Evaluate and set job outputs
+2026-12-13T05:18:58.5925808Z Set output 'backend'
+2026-12-13T05:18:58.5927488Z Set output 'frontend'
+2026-12-13T05:18:58.5928296Z Set output 'tauri'
+2026-12-13T05:18:58.5928905Z Set output 'package'
+2026-12-13T05:18:58.5929245Z Set output 'status'
+2026-12-13T05:18:58.5929983Z Cleaning up orphan processes
+2026-12-13T05:18:58.6291334Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

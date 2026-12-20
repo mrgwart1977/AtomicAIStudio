@@ -1,0 +1,61 @@
+{
+ "artifact": "rehp1civ-a-r550-stage-f",
+ "schema": "rehp1civ-a-r550-f/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "matrix": {
+  "F237": {
+   "original_requirement": "merged-main CI verification all six legs green on push of 15367c35",
+   "original_evidence": "rehp1civ-a-r5/merged-main-ci.json + mandatory-stop.json — run 48058253844 backend-314: 1 non-protected failure (test_export_cancel_terminates_and_preserves_sources), session_exit 1, artifact 538bcebc preserved",
+   "historical_disposition": "FAILED — no rerun authorized (R5 stop)",
+   "classification": "unresolved verification outcome — mechanism-class defect later demonstrated (DC-05a/b) and corrected, but firing in THIS occurrence unproven (RC-U)",
+   "current_evidence": "occurrence artifact preserved; mechanism class corrected in accepted candidate (masked-cancel arbitration 075b2e94 + 0f41c6ad + 10951e33)",
+   "technical_impact": "none on candidate correctness — mechanism class closed prospectively",
+   "integration_impact": "superseded by a fresh merged-main run post-integration; occurrence itself stays FAILED forever (no rerun)",
+   "r55_impact": "does not block integration; does block claiming 'merged-main green' until a fresh run exists",
+   "iv_a_iv_b": "IV-A progression requires a green merged-main; IV-B unaffected technically",
+   "alternatives": ["A: integrate -> fresh merged-main CI supersedes (recommended)", "B: bounded reproduction budget (r52 option C) — still cannot prove original occurrence", "C: record as permanent historical exception"],
+   "recommended": "A — integrate under separate authority; F237 remains FAILED as an occurrence but is superseded by fresh merged-main evidence",
+   "required_owner_authority": "integration DEC (push/PR/merge) — this assessment grants none",
+   "residual": "the failed occurrence is permanent history; never reclassified"
+  },
+  "F238": {
+   "original_requirement": "merged-main regression inventory fully verified",
+   "original_evidence": "4,917 reconciled locally + CI legs; one CI leg failed",
+   "historical_disposition": "partially satisfied",
+   "classification": "incomplete verification — missing evidence (failed leg's disposition), NOT a demonstrated defect",
+   "verified_portion": "4917 inventory reconciliation, backend-312 green, 5/6 legs green, 2,190 protected + 12 N_A accounted",
+   "unverified_portion": "backend-314 merged-main leg disposition at 15367c35",
+   "technical_impact": "none on candidate; evidence gap only",
+   "integration_impact": "resolves when fresh merged-main run is green — no separate action",
+   "recommended": "auto-resolve on fresh merged-main verification; no waiver needed",
+   "required_owner_authority": "none beyond integration authority",
+   "residual": "the original occurrence remains partial forever"
+  },
+  "F243": {
+   "original_requirement": "baseline promotion readiness",
+   "original_evidence": "promotion blocked while merged-main CI leg failed",
+   "historical_disposition": "BLOCKED",
+   "classification": "unresolved prerequisite — not a defect",
+   "technical_impact": "baseline stays 4,905; main already collects 4,917 (post a4c63937 merge)",
+   "integration_impact": "the gating question for promotion — resolves only via fresh green merged-main evidence after integration",
+   "recommended": "keep BLOCKED until fresh merged-main all-six-green; then separate promotion gate",
+   "required_owner_authority": "baseline promotion DEC — separate",
+   "residual": "4,905 baseline stands until promotion"
+  },
+  "F264": {
+   "original_requirement": "decisive failure diagnostic for the F237 occurrence",
+   "original_evidence": "ffmpeg failure text/job.error never captured; original artifact lacks it; no reproduction",
+   "historical_disposition": "blocked",
+   "classification": "permanent missing-evidence limitation — not a defect",
+   "technical_impact": "RC-U cannot be proven for the original occurrence; forward mitigation shipped (durable job.error diagnostics persist in candidate; masked-cancel mechanism corrected)",
+   "integration_impact": "none",
+   "recommended": "permanent evidence limitation — owner may close as 'unrecoverable historical gap' (no waiver of the finding)",
+   "required_owner_authority": "explicit owner record if classified permanent",
+   "residual": "original occurrence root cause permanently unprovable"
+  }
+ },
+ "F9_cross": "F237+F238+F243+F264 form one chain: failed leg -> partial inventory -> promotion block -> missing diagnostic. Single resolution path: controlled integration -> fresh merged-main verification. F264 alone is permanently unresolvable",
+ "F10_alternatives": "per-finding alternatives above; no closure/waiver under this DEC",
+ "F11_recommended": "OD-2..OD-5 in owner-decision package",
+ "F12_readiness": "READY FOR OWNER DISPOSITION — no executable diagnosis needed; all required evidence retained"
+}

@@ -1,0 +1,79 @@
+{
+ "attempt": 1,
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "conclusion": "failure",
+ "event": "pull_request",
+ "head_sha": "033ad51f563f9bbe47c3e5f48d49ffafd8691fc4",
+ "jobs": [
+  {
+   "conclusion": "success",
+   "id": 150880831150,
+   "name": "changes",
+   "window": "01:29:12-01:29:28Z"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Verify wheelhouse integrity (enforce)",
+   "id": 150880916739,
+   "mechanism": "D-PUB-3: 39 stale .part staging files enumerated as unexpected by verify-wheelhouse",
+   "name": "backend (3.14)",
+   "window": "01:29:31-01:30:10Z"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Verify wheelhouse integrity (enforce)",
+   "id": 150880916790,
+   "mechanism": "identical D-PUB-3 mechanism",
+   "name": "backend (3.12)",
+   "window": "01:29:30-01:30:06Z"
+  },
+  {
+   "conclusion": "success",
+   "id": 150880916800,
+   "name": "tauri-check",
+   "window": "01:29:30-01:32:40Z"
+  },
+  {
+   "conclusion": "success",
+   "id": 150880916867,
+   "name": "frontend",
+   "window": "01:29:30-01:29:54Z"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Reference producer outcome (enforce)",
+   "id": 150881097147,
+   "mechanism": "correct fail-closed: producer_result=failure -> Write-Error exit 1 (D-PUB-2 fix verified working)",
+   "name": "package",
+   "window": "01:30:09-01:30:25Z"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Aggregate acceptance (enforce)",
+   "id": 150881877453,
+   "mechanism": "correct ci-accept/v2 rejection: applicable-not-success backend-312/backend-314/package",
+   "name": "governance-accept",
+   "window": "01:32:43-01:32:48Z"
+  }
+ ],
+ "kind": "provider-occurrence/v1",
+ "raw_logs": [
+  "job-150880831150.log",
+  "job-150880916739.log",
+  "job-150880916790.log",
+  "job-150880916800.log",
+  "job-150880916867.log",
+  "job-150881097147.log",
+  "job-150881877453.log"
+ ],
+ "run_id": 49051317057,
+ "synthetic_merge": {
+  "commit": "59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58",
+  "parents": [
+   "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+   "033ad51f563f9bbe47c3e5f48d49ffafd8691fc4"
+  ],
+  "tree": "459d31597d6aadff6cb4d06f7baf92d7df3b9bcc",
+  "tree_equals_successor_tree": true
+ }
+}

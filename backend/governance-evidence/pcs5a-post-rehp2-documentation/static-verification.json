@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "checks": {
+  "no_dependency_changes": "PASS",
+  "no_executables": "no .py/.yml/.json/.lock changes - PASS",
+  "no_incorrect_closure_or_hold": "closed milestones not listed held; deferred items preserved - PASS",
+  "no_incorrect_digests": "only corrected values dd02126e/30c7991a referenced, marked corrected - PASS",
+  "no_noncompliance_erasure": "no historical failure/noncompliance text removed - PASS",
+  "no_policy_or_manifest": "PASS",
+  "no_stale_baseline_in_scope": "4968/0f73761c-as-active references updated - PASS",
+  "no_test_changes": "PASS",
+  "no_unrelated_changes": "only statement-level updates tied to recovered authorities - PASS",
+  "no_workflow_changes": "PASS",
+  "path_boundary": "exactly AGENTS.md + ROADMAP.md modified - PASS"
+ },
+ "kind": "static-verification/v1",
+ "method": "read-only git diff inspection + targeted content scans; no pytest, collection, CI or dependency execution"
+}

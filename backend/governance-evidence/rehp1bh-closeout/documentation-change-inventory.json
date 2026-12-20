@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1bh-closeout-doc-change-inventory",
+ "schema": "rehp1bh-closeout-docinv/v1",
+ "created_utc_observed": "2026-12-08T00:36:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1091/1092/1094 + closeout deliverables 31-32",
+ "boundary": "exactly 4 tracked paths; documentation-only",
+ "changes": {
+  "docs/u5d0b-rehp-1b-h-consolidated-closeout.md": {"op": "NEW", "content_mapping": "I1 program overview; I2 implementation chain table (5 stages exact heads/merges/runs); I3 safeguard capabilities; I4 requirement dispositions; I5 findings+HX exceptions; I6 permanent limitations; I7 baseline table 4777->4905; I8 four-inventory governance; I9 env+execution provenance; I10 evidence chain manifests; I11 operational limitations; I12 future roadmap; I13 closure effectiveness"},
+  "ROADMAP.md": {"op": "MODIFIED", "lines": "governance paragraph += H-program chain record + pending-closure statement + rehp1bh*/ evidence pointer + next-gated milestone; Planned table REHP-1B row -> technically complete + closure pending; REHP-1C-6 row += REHP-1C-IV next gated"},
+  "AGENTS.md": {"op": "MODIFIED", "lines": "milestone-state += H-chain + closeout doc; release-engineering state -> technically complete + pending closure + rehp1bh*/ evidence + next gated REHP-1C-IV; protected-regression snapshot -> checkpoint 9ca14949/CI 47936776375/collection 4905/infra-359-13-files/verifier+reporter-87+ecg_hardening-26; held-work -> REHP beyond H-chain still held + H-chain noted technically complete"},
+  "CHANGELOG.md": {"op": "MODIFIED", "lines": "one Unreleased entry at top: chain + baseline + inventories + exceptions + pending-closure + non-activation; matches established consolidated-closeout entry convention"}
+ },
+ "excluded": "all other tracked files unchanged; no evidence files committed (governance-evidence is untracked); no binaries; no restricted evidence"
+}

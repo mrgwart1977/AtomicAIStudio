@@ -1,0 +1,80 @@
+{
+  "acceptance": {
+    "verification": "canonical evidence + enforce verify; 1,997 baseline preserved until C-IV; skip-identity exactness; zero violations"
+  },
+  "artifact": "b3c-c0-ci-readiness",
+  "ci_cost": "qualitative: pure deterministic tests expected small; avoid sleeps/fs/subprocess/repeated setup; focused-verify possible; no measured durations invented",
+  "file_boundary": {
+    "modified_files": [],
+    "new_files": [
+      "backend/app/domain/qualification.py",
+      "backend/tests/test_qualification_c1.py"
+    ]
+  },
+  "qualification_py": {
+    "excludes": "all I/O, wall clock, enrollment mutation, probing, launch, network, production imports",
+    "internal": [
+      "_subject_key(...)",
+      "_result_key(...)",
+      "_per_criterion(...)",
+      "_aggregate(dims) - resolver-pattern precedence",
+      "_bound_* helpers"
+    ],
+    "proposed_public": [
+      "normalize_inputs(...) -> normalized|refusal",
+      "pure_evaluate(normalized) -> EvaluationResult",
+      "evaluate_profile(...) -> result dict"
+    ],
+    "responsibility": "bounded profile/criterion/input normalization + pure deterministic evaluation + result struct + explanation foundation"
+  },
+  "stops": [
+    "baseline drift",
+    "contract ambiguity",
+    "isolation cannot hold",
+    "required unauthorized execution"
+  ],
+  "test_file": {
+    "note": "proposed scenario ids only - not collected pytest node identities",
+    "responsibility": "pure evaluator scenarios only; no fs/network/sleeps/subprocess",
+    "scenario_matrix": {
+      "C-I": [
+        "positive criteria",
+        "mandatory enforcement",
+        "deterministic ordering",
+        "deterministic identity",
+        "exact-type custody",
+        "unknown fields",
+        "duplicate rejection",
+        "invalid unicode",
+        "non-finite numbers",
+        "oversized inputs",
+        "numeric bounds",
+        "empty/weakened profiles",
+        "policy mismatch",
+        "unknown criteria",
+        "missing mandatory criterion",
+        "explanation structure",
+        "isolation",
+        "non-activation"
+      ],
+      "C-II": [
+        "wrong subject/generation/instance",
+        "missing/unrelated authority",
+        "revoked/invalidated/superseded",
+        "hw/device mismatch",
+        "stale/uncertain evidence",
+        "lifecycle transitions",
+        "applicability"
+      ],
+      "C-III": [
+        "evidence substitution",
+        "duplicate publication",
+        "pre/post-commit cancellation",
+        "concurrent publication",
+        "capacity",
+        "corruption",
+        "recovery"
+      ]
+    }
+  }
+}

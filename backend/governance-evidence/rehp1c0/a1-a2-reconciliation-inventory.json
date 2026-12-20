@@ -1,0 +1,31 @@
+{
+  "artifact": "rehp1c0-a1-a2",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [2, 3],
+  "a1_rehp1b_acceptance_reconciliation": {
+    "technical_completion": "confirmed — merge 09bf18d6 (PR #226), merged-main CI 47553176064 att1 all-six executed+success, promotion record carries acceptance authority",
+    "actual_guarantees_verified": {
+      "J5_namespace": "ns-<sha256(auth|digest)[:16]>; re-init conflict never resets; missing/corrupt/substituted refuses; binds authorization identity+content, not owner provenance",
+      "J6_locking": "msvcrt.locking LK_NBLCK + per-path threading.Lock + post-acquire dev/ino substitution check; kernel release on handle close ≠ non-execution; no O_EXCL fallback",
+      "J7_capacity": "named-byte accounting inside lock pre-launch (account_namespace bounded walk + needed + 8192 reservation allowance); pre-launch check only — does NOT guarantee concurrent capacity safety (DEC-REHP-99); exact outstanding-capacity commitment + terminal headroom remain 1E prerequisites",
+      "J9_lifecycle": "bounded terminate 5s/kill 5s/reader-join 5s; ORPHAN_RISK honest under real grandchild; direct-child only, no Job Object containment — PCT held",
+      "J10_sensitivity": "env allowlist only (ambient never inherited); sensitive_args redaction + argv_digest; 15 ceilings + MAX_COMMAND_LINE 32767 + MAX_ENV_BLOCK 32767"
+    },
+    "cooperative_model_assumptions": "unrestricted external fs manipulation out of scope; same-process test code could fabricate reporter records (reporter is observational, not tamper boundary)",
+    "accepted_limitations_carried": ["L2 exec_id digest exclusion (documented)", "J1 Class-B unauthorized verifier repetition (ratified, permanent, design input)", "synthetic direct-child only", "supported-filesystem only (NTFS local)"],
+    "adoption_prerequisites": "ECG-R17 authorization-identity continuity + anti-rollback authority (DEC-REHP-98), ECG-PCT, J7 terminal-capacity commitment, REHP-1D env identity, G1-R1 authority separation",
+    "ecg_r17_r22_status": {"R17": "prospective — authorization continuity not established", "R18": "prospective — anti-rollback authority not established", "R19": "implemented (locking/reservation/ownership)", "R20": "prospective — sensitive-evidence disclosure policy (REHP-1C design input)", "R21": "prospective — filesystem classification (REHP-1D)", "R22": "prospective — compliance evidence (REHP-1E)"},
+    "violations": "none detected in retained evidence"
+  },
+  "a2_component_inventory": {
+    "ecg_spec.py (322)": {"role": "ecg-spec/v1 strict validation + canonical encode + content digest", "reusable": "canonical_encode, content_digest pattern (self-exclusion), CEILINGS dict pattern, REQUIRED/OPTIONAL field-set rejection, _check_number/bool-refusal, metadata node/depth counter", "limits": "caller-supplied source identity validated for form only"},
+    "ecg_runner.py (408)": {"role": "orchestration validate->ns->reserve->launch->bounded IO->finalize", "reusable": "_dispositions() independent-dimension result shape (acceptance NOT_EVALUATED); _json_bytes compact sorted encoding; bounded reader+join pattern", "limits": "subprocess launch — not reusable by pure evaluators"},
+    "budget_ledger.py (523)": {"role": "namespace/lock/reservation/ownership/capacity", "reusable": "init/create-only descriptor, bounded _bounded_read_json, account_namespace bounded enumeration, inspect_execution read-only recovery observation, LaunchOwnership single-use", "limits": "msvcrt = Windows-only; no multi-file atomicity"},
+    "publication.py (185)": {"role": "non-replacing publication", "reusable": "_check_containment/_check_dest_path (root containment + per-component reparse walk), create_temp bounded fsync, publish_final os.link + post-verify, sha256_file bounded, verify_identity", "limits": "same-filesystem hard-link only; EXDEV/ENOTSUP -> PublicationUnsupported"},
+    "evidence_schema.py (311)": {"role": "shared constants/primitives", "reusable": "canonical_json_bytes, sha256_bytes/file, strict_json_loads (dup-key reject), membership_digest, policy_digest+policy_canonical (semantic-vs-procedural split), closed reason classification, ENV_KEY_RE, HEX40/64_RE, interpreter_identity", "limits": "reason channel is closed-classification; evidence schema v2 fixed"},
+    "verify.py (814)": {"role": "governance verification engine", "reusable": "violations/observations report shape, _fail_report/_note, strict field-set validation, expected_digest anchor pattern (H1/F5: self-consistency insufficient), phase-disposition derivation, expected-vs-asserted identity cross-check, record-order enforcement, enforce vs discovery modes", "limits": "coupled to protected-manifest semantics; subprocess use in change-inventory/tested-identity only (git read)"},
+    "reporter.py (218)": {"role": "pytest evidence plugin", "reusable": "create-only output open 'x', asserted-header identity block, allowlisted fields, honest incomplete session (no session record on hard interrupt)", "limits": "asserted not verified; observational not tamper boundary"},
+    "manifest+policy": "protected_manifest.json (2294, ratified, digest-anchored) + disposition_policy.json (106, v2 six exceptions) — models for independent requirement supply vs observed evidence",
+    "no_duplication_needed": "canonical encoding, digest, containment, publication, bounded read all exist — REHP-1C must reuse, not re-implement"
+  }
+}

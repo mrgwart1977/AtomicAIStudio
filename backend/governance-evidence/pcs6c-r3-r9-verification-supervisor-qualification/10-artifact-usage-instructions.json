@@ -1,0 +1,15 @@
+{
+ "artifact": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od148-sup\\supervisor.py",
+  "sha256": "f3f691bf527b5320c04a63463b0ba3f207d8f9c276bf30d30181120f1af81df2",
+  "runtime": "C:\\Python314\\python.exe (3.14.7)"
+ },
+ "qualification_status": "NOT QUALIFIED — mandatory qualification failed (VS-13 defect OD148-D1); artifact must not be used for governed diagnostics until corrected under separate owner authorization and re-qualified",
+ "intended_usage": "python supervisor.py --config <cfg.json>; cfg: fixtures[], watch_dir, output_dir, min_observe_seconds, poll_ms, workload_cmdline, workload_cwd[, workload_file+sha256, max_exec+ledger_path]; exit 0 PASS / 98 STOP-INTEGRITY|STOP-OBSERVER / other refusal codes",
+ "required_correction": "STARTUPINFO dwFlags must be STARTF_USESTDHANDLES(0x100); optionally also pass -u to workloads for unbuffered stdio",
+ "limitations": [
+  "polling observer (50ms) not kernel FSW — event-latency floor is poll interval",
+  "unbuffered child output depends on child flush discipline under inherited-console fallback",
+  "job_members listing is best-effort QueryInformationJobObject"
+ ]
+}

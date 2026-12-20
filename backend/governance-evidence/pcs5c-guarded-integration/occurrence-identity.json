@@ -1,0 +1,23 @@
+{
+ "aggregate": "ci-accept/v2: disposition FAIL [applicable-not-success:backend-314=cancelled], bound 49157399437/1 - backend-312 success w/ outputs, others success, backend-314 cancelled applicable",
+ "attempt": 1,
+ "authority": "DEC-PCS5C-OD106",
+ "branch": "main",
+ "created": "2026-12-13T20:06:05Z",
+ "disposition": "FIRST NATURALLY TRIGGERED ATTEMPT PERMANENTLY UNSUCCESSFUL - mandatory stop observed; no dispatch/rerun/repair",
+ "event": "push",
+ "head": "a65e2291666c812c799b699c9255f8ba72ef2d2e",
+ "jobs": {
+  "backend (3.12)": "success 48m22s",
+  "backend (3.14)": "CANCELLED at 75m11s (75-minute ceiling - same signature as 48788096420/1)",
+  "changes": "success 11s",
+  "frontend": "success 17s",
+  "governance-accept": "failure 6s (aggregate consequence)",
+  "package": "success 8m37s",
+  "tauri-check": "success 3m47s"
+ },
+ "kind": "occurrence-identity/v1",
+ "run": 49157399437,
+ "run_conclusion": "cancelled",
+ "tree_checked_out": "7705be962be612a47852caf4da2c4d070c0e0ca3 (asserted in backend-312 evidence header)"
+}

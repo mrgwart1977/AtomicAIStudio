@@ -1,0 +1,29 @@
+{
+  "artifact": "rehps0-stage-a-reconciliation",
+  "schema": "rehps0-a/v1",
+  "created_utc_observed": "2026-12-05T14:48:00Z",
+  "deliverables": [2, 3, 4],
+  "A1_readiness_custody": {
+    "manifest": {"sha256": "c4a6bc8a551b98201b9f3055a2daeec478a4a1f99a563a88cdb14164afdbc6f5", "bytes": 3516, "status": "VERIFIED actual retained bytes"},
+    "entries": "13/13 artifact digests+bytes MATCH; self-digest excluded; outer receipt association confirmed",
+    "deliverables": "33 logical -> 13 physical + manifest; complete coverage verified",
+    "no_modification": true
+  },
+  "A2_rehp0_acceptance": {
+    "record": "backend/governance-evidence/rehp1a/rehp0-final-acceptance.json — create-only, verified",
+    "limitations_preserved": ["Classification-C overwrite (permanent nonblocking)", "forward-dated authoring labels (permanent nonblocking)", "recorded-original-identity vs unavailable-bytes distinction"],
+    "no_superseding_manifest": true, "no_reconstruction": true
+  },
+  "A3_incidents": {
+    "distinct_identities": 18,
+    "dimensions": "evidence-status / causal-confidence / lifecycle kept separate",
+    "prior_undercount": "17-count report undercount + 20-attribute overlap accepted per DEC-REHP-29 reconciliation",
+    "no_new_investigation": true
+  },
+  "A4_architecture_completeness": {
+    "contracts": "ECG/AEC/TEI/SAB/manifest/schema-evolution/env-identity/publication/sensitive-evidence contracts all retained under rehp1a/",
+    "negative_scenarios": "45 proposed scenarios present in assembly-immutability-negative-matrix.json — PROPOSED, not collected/executed nodes",
+    "source_boundaries": "six-file REHP-1B proposal retained (expanded by DEC-REHP-49 to include publication.py + its test — counted within the same six-file list)",
+    "acceptance_procedures": "retained"
+  }
+}

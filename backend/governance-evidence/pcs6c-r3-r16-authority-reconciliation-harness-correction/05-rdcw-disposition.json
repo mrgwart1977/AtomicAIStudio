@@ -1,0 +1,23 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "05-rdcw-disposition",
+ "schema": "arch/v1",
+ "decision": "synchronous ReadDirectoryChangesW selected as observer architecture (owner-approved)",
+ "f2_800": "preserved permanently",
+ "od150_impl": "NOT qualified by this disposition",
+ "future_required_qualification": [
+  "observer readiness",
+  "continuous observation",
+  "mutation detection",
+  "transient detection",
+  "event-loss",
+  "observer failure",
+  "cancel/shutdown",
+  "final drain",
+  "resource accounting",
+  "process containment",
+  "immediate mandatory stop"
+ ],
+ "substitution": "no async/polling substitution without separate authority",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

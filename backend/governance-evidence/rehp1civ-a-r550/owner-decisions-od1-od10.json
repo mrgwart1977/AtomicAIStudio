@@ -1,0 +1,79 @@
+{
+ "artifact": "rehp1civ-a-r550-od",
+ "schema": "rehp1civ-a-r550-od/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "OD-1_r55_charter": {
+  "question": "ratify R5.5 as the controlled-integration stage charter (stage-a-charter.json) or name different scope",
+  "authority": "no complete R5.5 charter in retained evidence — owner must supply",
+  "alternatives": ["integration-stage charter (recommended, matches F338 unblocking + R4 precedent)", "broader verification stage", "defer"],
+  "recommended": "integration-stage charter",
+  "consequences": "unblocks path to merged-main green + promotion; zero source risk",
+  "boundary": "one DEC: charter + at most push/PR/merge/verify/promote sub-gates, each explicitly named"
+ },
+ "OD-2_f237": {
+  "question": "how to record F237 (failed merged-main leg 48058253844/backend-314)",
+  "authority": "register line + merged-main-ci.json + mandatory-stop.json",
+  "alternatives": ["A: supersede via fresh merged-main evidence post-integration (recommended)", "B: reproduction budget (cannot prove original)", "C: permanent historical exception"],
+  "recommended": "A",
+  "consequences": "occurrence stays FAILED forever; fresh green supersedes for progression purposes",
+  "boundary": "record-only decision; execution via integration DEC"
+ },
+ "OD-3_f238": {
+  "question": "resolve partial verification on merged-main inventory",
+  "authority": "register line — missing evidence, not defect",
+  "alternatives": ["auto-resolve on fresh merged-main green (recommended)", "explicit owner closure now (weak — no new evidence)"],
+  "recommended": "auto-resolve post-integration",
+  "boundary": "record-only"
+ },
+ "OD-4_f243": {
+  "question": "baseline-promotion block release conditions",
+  "authority": "register line + R5 stop blocked items",
+  "alternatives": ["release only on fresh merged-main all-green + separate promotion DEC (recommended)", "release now (rejected — no new evidence)"],
+  "recommended": "keep blocked until fresh green; separate promotion DEC",
+  "boundary": "record-only"
+ },
+ "OD-5_f264": {
+  "question": "classify the never-captured ffmpeg failure diagnostic",
+  "authority": "register line + r51 root-cause (evidence absent, no reproduction)",
+  "alternatives": ["permanent evidence limitation record (recommended)", "leave open indefinitely"],
+  "recommended": "permanent limitation — original occurrence unrecoverable; forward mitigation already shipped",
+  "boundary": "record-only"
+ },
+ "OD-6_rcu_stop": {
+  "question": "RC-U timing + which R5-stop restrictions remain",
+  "authority": "r51/r52/r53 records; R5 stop = no rerun/waiver of run 48058253844",
+  "alternatives": ["decide after fresh merged-main verification (recommended: resolved-by-supersession if green)", "close now as limitation", "hold through IV-B"],
+  "recommended": "post-merge decision point; stop restrictions otherwise unchanged",
+  "boundary": "record-only decision"
+ },
+ "OD-7_integration": {
+  "question": "integration mechanism + predecessor acceptance granularity",
+  "authority": "accepted tip 10951e33; ancestors verified but carry no separate acceptance records",
+  "alternatives": ["PR + exact-head merge of tip, cumulative tree accepted as unit (recommended)", "explicit predecessor acceptance records first", "rebase/cherry-pick (FORBIDDEN)"],
+  "recommended": "PR + exact-head merge; cumulative-tree acceptance recorded explicitly in the integration DEC",
+  "consequences": "merge parents [<main>,10951e33]; tree equivalence check required",
+  "boundary": "1 push + 1 PR + 1 merge max"
+ },
+ "OD-8_env_verify": {
+  "question": "verification environment + local spot-verify before push",
+  "authority": "successor freeze environment record",
+  "alternatives": ["skip local verify (CI is authoritative, recommended)", "authorize bounded local spot-verify on integration worktree (needs editable+fixture provisioning DEC)"],
+  "recommended": "CI-authoritative; local verify optional only if owner wants belt-and-suspenders",
+  "boundary": "if authorized: interpreter/pins/editable/fixture per freeze; else zero"
+ },
+ "OD-9_gates": {
+  "question": "publication/merge/promotion gate granularity",
+  "authority": "U-5d-0b pattern + R4 precedent",
+  "alternatives": ["three separate DECs (recommended)", "one umbrella DEC naming all three ops"],
+  "recommended": "publication DEC -> merge DEC (post fresh PR CI) -> promotion DEC (post merged-main green)",
+  "boundary": "each DEC names exact head/base/expected results"
+ },
+ "OD-10_r55_impl": {
+  "question": "whether R5.5 carries any implementation scope beyond integration",
+  "authority": "none recovered — missing",
+  "alternatives": ["integration-only (recommended)", "name additional scope explicitly"],
+  "recommended": "integration-only",
+  "boundary": "any added scope needs its own file list + verification plan"
+ },
+ "status": "all pending owner ratification — nothing activated"
+}

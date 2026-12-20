@@ -1,0 +1,48 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "10-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR31-01": "PASS",
+  "RR31-02": "PASS",
+  "RR31-03": "PASS",
+  "RR31-04": "PASS",
+  "RR31-05": "PASS",
+  "RR31-06": "PASS",
+  "RR31-07": "PASS",
+  "RR31-08": "PASS",
+  "RR31-09": "PASS",
+  "RR31-10": "PASS",
+  "RR31-11": "PASS",
+  "RR31-12": "PASS",
+  "RR31-13": "PASS",
+  "RR31-14": "PASS",
+  "RR31-15": "PASS",
+  "RR31-16": "PASS",
+  "RR31-17": "PASS",
+  "RR31-18": "PASS",
+  "RR31-19": "PASS",
+  "RR31-20": "PASS",
+  "RR31-21": "PASS",
+  "RR31-22": "PASS",
+  "RR31-23": "PASS",
+  "RR31-24": "PASS",
+  "RR31-25": "PASS",
+  "RR31-26": "PASS",
+  "RR31-27": "PASS",
+  "RR31-28": "PASS",
+  "RR31-29": "PASS",
+  "RR31-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 29,
+  "ASSESSED": 1,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR31-30": "Outcome B - mechanism unresolved; bounded anomaly characterization justified"
+ },
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

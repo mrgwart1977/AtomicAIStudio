@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1e1-merge-command-and-identity",
+ "schema": "rehp1e1-merge/v1",
+ "created_utc_observed": "2026-12-12T17:21:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "literal_command": {
+  "argv": "gh pr merge 248 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit 4697b22528422b025e784c10a43b22c470c79556",
+  "cwd": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1e",
+  "exit_status": 0,
+  "stdout": "(empty)",
+  "executed_utc_observed": "2026-12-12T16:28:4xZ",
+  "notes": "no admin override, no auto-merge, no squash/rebase, no branch deletion, single invocation, no retry"
+ },
+ "live_preflight": {
+  "remote_main_pre_merge": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "pr_state": "OPEN / MERGEABLE / mergeStateStatus CLEAN",
+  "pr_base_head": "8539147b / 4697b225 exact",
+  "remote_branch_head": "4697b225",
+  "required_contexts": "ruleset 26991619: 7 contexts @15368 (changes, backend 3.12/3.14, frontend, tauri-check, package, governance-accept)"
+ },
+ "actual_merge": {
+  "commit": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "ordered_parents": [
+   "8539147b168d52544f3468e0699c12bf9ae0c1af",
+   "4697b22528422b025e784c10a43b22c470c79556"
+  ],
+  "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+  "mergedAt": "2026-12-12T16:28:43Z",
+  "remote_main_after": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "cumulative_boundary": "exact 2 files vs parent1: backend/governance/integrated_verify.py + backend/tests/test_governance_integrated_verify.py",
+  "remote_branch": "impl/rehp1e-integrated-verification preserved (no deletion authorized/performed)",
+  "distinction": "actual remote main 1e300e38 recorded separately from accepted substantive checkpoint 8539147b - no promotion"
+ }
+}

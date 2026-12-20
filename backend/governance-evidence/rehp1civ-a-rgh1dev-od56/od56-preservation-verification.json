@@ -1,0 +1,40 @@
+{
+ "schema": "od56-preservation-verification/v1",
+ "artifact": "od56-preservation-verification",
+ "authority": "DEC-RGH1DEV-OD56",
+ "created_utc_observed": "2026-12-10T21:39:46Z",
+ "identities": {
+  "repo": "mrgwart1977/AtomicAIStudio",
+  "remote_main": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "tree": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "pr": "#244 merged",
+  "candidate": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "branch": "docs/pcs4-governance-description-sync",
+  "merged_main_occurrence": "48606670980/1",
+  "substantive_checkpoint": "d156aca882f54819e6f54a46c8e4237f004cf446",
+  "substantive_occurrence": "48445112528/1"
+ },
+ "mechanical_authorities": {
+  "collected_baseline": 4935,
+  "historical": [
+   4932,
+   4905
+  ],
+  "tier1": "2190 + 12 N_A",
+  "tier2": "371 identities / 14 files",
+  "governance_tests": 79,
+  "mandatory_inventory": "32 nodeids subject to originating applicability"
+ },
+ "custody": {
+  "packages": 56,
+  "entries": 225,
+  "latest": "rehp1civ-a-rgh1c5d af3b8bf37aa1ed7390c8034595d50caae6928948236630e4655c1525db040538 (1 entry, 3686 B)",
+  "od54_partial": "rehp1civ-a-rgh1c5b1a c271efed4101d281d43cc6a772d5b89c8bb0a8af6103230d15d76a18b7d99beb (4)",
+  "od54_cont": "rehp1civ-a-rgh1c5b1a-cont 88cb90e3fa548ab518afa738647e2eb9a99a0876f542275706d3f83dbf4252b8 (3)",
+  "byte_verification": "PASS on all three reference manifests; cumulative chain verified via governed records"
+ },
+ "governance": "ruleset 26991619 active; 7 contexts @15368 (changes, backend 3.12/3.14, frontend, tauri-check, package, governance-accept); strict checks; SHA pinning; mandatory PR; 0 reviews; bypass []; non-FF + deletion protections; Actions policies unchanged; AT-01..10 preserved",
+ "worktree": "impl/u5d0b-rehp-1b-h3-i @ b6c84b28, 4 modified tracked files, +294/-68, local main 3fecfeda — untouched",
+ "historical_findings": "F237/F238, F243, F264, RC-U, TA-B/CL-D, Req-4 limitation, R5/R5.5-1 failures, RGH-1C3 failures, input-isolation noncompliance, F-CI12, RGH-1C4 bounded verification, N3-B, PCS-4 noncompliance, F-PCS4-09/11/12/13, F-AS-01..29 — all preserved, no rescission",
+ "no_mutation": true
+}

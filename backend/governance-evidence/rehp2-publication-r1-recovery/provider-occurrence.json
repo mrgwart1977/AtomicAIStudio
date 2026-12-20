@@ -1,0 +1,72 @@
+{
+ "attempt": 1,
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "conclusion": "failure",
+ "event": "pull_request",
+ "head_sha": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+ "jobs": [
+  {
+   "conclusion": "success",
+   "id": 150824507489,
+   "name": "changes"
+  },
+  {
+   "conclusion": "success",
+   "id": 150824580991,
+   "name": "tauri-check"
+  },
+  {
+   "conclusion": "success",
+   "id": 150824581050,
+   "name": "frontend"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Acquire qualified resolver artifact (enforce)",
+   "id": 150824581059,
+   "mechanism": "FileNotFoundError 'dep-run/resolver-acquire-backend-312.json' at dep_lock._write_json:1491 - dep-run parent never created",
+   "name": "backend (3.12)",
+   "secondary_failures": [
+    "Verify governance evidence (enforce) - MISSING_EVIDENCE (correct fail-closed)",
+    "Upload governance evidence / dep-enforcement / environment-identity (required) - no files found (correct fail-closed)"
+   ]
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Acquire qualified resolver artifact (enforce)",
+   "id": 150824581051,
+   "mechanism": "identical D-PUB-1 mechanism",
+   "name": "backend (3.14)"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Reference producer outcome (enforce)",
+   "id": 150824722058,
+   "mechanism": "pwsh start failure: working-directory 'D:/a/.../backend' invalid - step ordered before checkout; enforcement code path never executed",
+   "name": "package"
+  },
+  {
+   "conclusion": "failure",
+   "first_failure": "Aggregate acceptance (enforce)",
+   "id": 150825842157,
+   "mechanism": "correct ci-accept/v2 rejection: applicable jobs backend-312/backend-314/package failed",
+   "name": "governance-accept"
+  }
+ ],
+ "kind": "provider-occurrence/v1",
+ "raw_logs": [
+  "job-150824581059.log",
+  "job-150824581051.log",
+  "job-150824722058.log",
+  "job-150825842157.log"
+ ],
+ "run_id": 49034033651,
+ "synthetic_merge": {
+  "commit": "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b",
+  "parents": [
+   "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+   "bd56b4478047a80cc22c0dc73b05de0c7434de32"
+  ],
+  "tree": "3b389bbb405b19a7dea020137d37da2c2bb91c4f"
+ }
+}

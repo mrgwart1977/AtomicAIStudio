@@ -1,0 +1,61 @@
+{
+ "artifact": "rehp2-1a-candidate-and-verification",
+ "schema": "rehp2-1a-candidate/v1",
+ "created_utc_observed": "2026-12-12T18:26:40Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "candidate": {
+  "commit": "5a839fb2c9f573a7528f5956a60f8750e6549984",
+  "tree": "fb94e1a431b967f3c36f6ccf6157b7f115d6ad6c",
+  "parent": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "branch": "impl/rehp2-dependency-lock-foundation",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp2",
+  "diffstat": "+1036/-0 across exactly 3 new files; zero modifications to existing tracked files",
+  "remote_main_reverified": "1e300e38c8c5539eaf6897a37938e1f46262c85e (unchanged, no unexpected advancement)"
+ },
+ "preflight": {
+  "python": "3.14.7 via main-repo venv C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv",
+  "env_key": "local-windows-py3.14",
+  "env_emit": "env-identity/env-local-od83a.json; resolved-inventory sha256 010ff639a3c55bdee68882d4eab46d81e18a807c1e0d07602f6fef7fbf4b2362; env-identity check PASS",
+  "ffmpeg_fixture": "9 approved vendor ship files copied for skip parity (previously authorized local fixture copying only)",
+  "no_install": "zero package installation/download/resolution/upgrade performed"
+ },
+ "verification": {
+  "R2A-V1": "PASS - boundary exactly 3 new files; zero banned tokens; imports re/environment/evidence_schema only; ruff clean on both .py files (dep_pins.json is a data file outside Python lint scope; a B018 diagnostic emitted when .json was mistakenly passed to ruff was classified as scope error, not a source defect)",
+  "R2A-V2": "PASS - 5,070 collected (5,040 baseline + 30 new), zero duplicates; candidate set digest 0498d00bdce15b82c56901fbbd0556e1be2eaef38324200cac2b8b0fdb33142e; order digest 2bbeba9edac928481c8688351777aa0675af18d5384ba7481f3fcfefb4a0de35",
+  "R2A-V3": "PASS - 30/30 dep-lock nodes on frozen bytes",
+  "R2A-V4": "PASS - 506/506 governance regression (476 existing + 30 new)",
+  "R2A-V5": "PASS - env emit+check PASS; REHP-1D/1E/evidence/reporter/publication compatibility via 506-node batch",
+  "R2A-V6": "PASS - protected manifest + disposition policy --require-ratified: no-structural-failures both",
+  "R2A-V7": "PASS - canonical python -m pytest tests -q -rs: 5053 passed + 17 skipped (established local 17) / 0 failed / 0 errors / exit 0 / 1847.21s",
+  "R2A-V8": "PASS - HEAD 5a839fb2/fb94e1a4 unchanged post-verification; remote main 1e300e38 unchanged; only untracked env-identity/ added; original worktree b6c84b28 + stale main 3fecfeda + all branches preserved"
+ },
+ "collection": {
+  "total": 5070,
+  "baseline": 5040,
+  "new": 30,
+  "duplicates": 0,
+  "set_digest": "0498d00bdce15b82c56901fbbd0556e1be2eaef38324200cac2b8b0fdb33142e",
+  "order_digest": "2bbeba9edac928481c8688351777aa0675af18d5384ba7481f3fcfefb4a0de35",
+  "baseline_digests_preserved": {
+   "set": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "order": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1"
+  },
+  "canonical": {
+   "passed": 5053,
+   "skipped": 17,
+   "failed": 0,
+   "errors": 0,
+   "exit": 0,
+   "duration_s": 1847.21
+  }
+ },
+ "inventories": {
+  "mandatory_32": "32/32 present in 5,070 collection",
+  "iv_45": "45/45 present",
+  "environment_42": "42/42 present",
+  "integrated_verify_30": "30/30 present",
+  "dep_lock_30": "30/30 present, all pass",
+  "tier2_candidate": "506 nodes / 17 files (476/16 accepted + 30 new in test_governance_dep_lock.py) - reported separately, no promotion",
+  "governance_executable": "79 -> 80 candidate (dep_lock.py added) - reported separately"
+ }
+}

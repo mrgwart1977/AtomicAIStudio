@@ -1,0 +1,86 @@
+{
+  "schema": "pcs6cr2-trials/v1",
+  "counts": {
+    "build": 1,
+    "smoke_exact": 5,
+    "source_cold": 5,
+    "frozen_cold": 10,
+    "total_launches": 20,
+    "warm_requests": 30,
+    "component_invocations": 12
+  },
+  "exact_smoke": {
+    "all": "PASS (5/5)",
+    "note": "canonical 15s semantics, catch{} preserved, PS5.1 shell (pwsh absent locally)"
+  },
+  "source_cold": {
+    "health_s": [
+      3.67,
+      3.099,
+      3.095,
+      3.093,
+      3.095
+    ],
+    "compat_s": [
+      3.756,
+      2.758,
+      2.718,
+      2.698,
+      2.71
+    ],
+    "models": 14,
+    "all_within_15s": true
+  },
+  "frozen_cold": {
+    "health_s": [
+      3.751,
+      2.048,
+      2.043,
+      3.067,
+      3.05,
+      2.07,
+      2.058,
+      2.031,
+      3.075,
+      3.048
+    ],
+    "compat_s": [
+      2.797,
+      2.719,
+      2.781,
+      2.713,
+      2.681,
+      2.707,
+      2.676,
+      2.715,
+      2.722,
+      2.812
+    ],
+    "models": 14,
+    "all_within_15s": true
+  },
+  "warm": {
+    "min_s": 0.013,
+    "max_s": 0.036,
+    "note": "_cached_probe 300s bucket hit — probe work absent"
+  },
+  "component": {
+    "powershell_cim_s": [
+      0.668,
+      0.641,
+      0.635
+    ],
+    "nvidia_smi_s": [
+      0.159,
+      0.093,
+      0.082
+    ],
+    "ffmpeg_version_s": [
+      0.099,
+      0.038,
+      0.047
+    ],
+    "nvidia_smi_present": true,
+    "note": "sum of components ~1.2-1.5s does NOT prove endpoint latency — separate measurements only"
+  }
+}

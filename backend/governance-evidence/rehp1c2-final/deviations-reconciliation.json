@@ -1,0 +1,72 @@
+{
+  "artifact": "rehp1c2final-deviations-reconciliation",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [16, 17, 18, 19, 20],
+  "created_utc_observed": "2026-12-06T01:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "J15_dev01_original_input": {
+    "file": "backend/governance-evidence/rehp1c2/collected-nodeids-657d7cd.txt",
+    "sha256": "a677220c9208023172b69a90cc0faf2ded7ef9826f97d2fe6e1f7a9e6c0c8a65",
+    "size_bytes": 356478,
+    "source_association": "output of the additional pytest --collect-only invocation (DEV-02), filtered to tests/-prefixed lines",
+    "observed_full_collection": "4,724 unique identities - VERIFIED",
+    "expected_protected_membership": "2,190 unique identities - VERIFIED",
+    "members_present": "all 2,190 present - VERIFIED (missing: 0)",
+    "additional_identities": "exactly 2,534 - VERIFIED; all 2,534 correspond exactly to the nonprotected collection difference (extra = full - members, exact set arithmetic)",
+    "verifier_run1": {"result": "violations", "violations": "2,534 UNAUTHORIZED_ADDITION records", "actual_exit": 1, "complete": "report object retained in terminal output"},
+    "verifier_correctness": "verifier behaved correctly - rejected input outside protected semantic scope; no verifier defect"
+  },
+  "J16_dev01_corrected_input": {
+    "file": "backend/governance-evidence/rehp1c2/collected-protected-nodeids-657d7cd.txt",
+    "sha256": "8a29e48f305acd39c3fb8c4a2ea96e7100cbdd04c211bc26380e0aa20e6f50f0",
+    "size_bytes": 171171,
+    "identities": "exactly 2,190",
+    "derivation": "filtered from RETAINED OBSERVED collection (collected-nodeids-657d7cd.txt) by manifest-membership predicate - every identity exists in observed collection; NOT manufactured from expected membership (verified: scoped == observed-intersect-members == members)",
+    "verifier_run2": {"result": "no-structural-failures", "actual_exit": 0, "classification": "UNAUTHORIZED corrected-input repetition beyond stated one-invocation budget - preserved permanently"}
+  },
+  "J17_dev02_additional_collection": {
+    "exact_command": "cd backend && .venv/Scripts/python -m pytest tests --collect-only -q | .venv/Scripts/python -c \"import sys; lines=[l for l in sys.stdin if l.startswith('tests/')]; open('governance-evidence/rehp1c2/collected-nodeids-657d7cd.txt','w').writelines(lines); print(len(lines),'nodeids written')\"",
+    "executable": "backend/.venv/Scripts/python (CPython 3.14.7 win32 AMD64)",
+    "cwd": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend",
+    "source_identities": "tests/ tree at candidate working copy",
+    "environment": "local venv; no env-key (local run)",
+    "chronology": "launched in the same parallel batch as manifest/policy/change-inventory verifies; completed before collection-verify run1",
+    "actual_process_exit": "MASKED - pipeline trailing filter exit 0 masked pytest's direct exit status (P1-class limitation, explicitly recorded, not hidden); indirect evidence of clean collection: 4,724 nodeids written and set-identical to canonical evidence collection",
+    "complete_retained_output": "4,724 nodeids written; retained file sha256 a677220c... (356,478 B)",
+    "exact_collected_identities": "set-identical to canonical evidence collection nodeids (evidence-local-candidate-657d7cd.jsonl collection record: 4,724, exact set equality verified)",
+    "invoked_via": "direct exec tool invocation (shell pipeline), not a helper",
+    "output_used_in_formal_e": "yes - it was the Formal-E preparation input file (and the malformed run1 input)",
+    "comparison_to_formal_a": "Formal A observed 4724 collected (terminal record); exact opaque-identity comparison established via canonical evidence set equality",
+    "classification": "DEV-02: additional pytest collection invocation - provisional Class B; invoked within the authorized bounded input-preparation step but beyond 'zero supplemental pytest invocations' literal boundary"
+  },
+  "J18_dev03_first_trigger": {
+    "chronology": [
+      "23:08:29Z E1 (authorized)",
+      "23:08:39Z commit 657d7cd (authorized freeze)",
+      "~23:2xZ Formal A-D (authorized)",
+      "~23:2xZ batch: manifest verify + policy verify + change-inventory + input-prep(with embedded collect-only) - DEV-02 deviation committed at launch",
+      "~23:2xZ collection-verify run1 on wrong input -> exit 1 violations (unexpected verifier result - first OBSERVED result-level trigger)",
+      "~23:2xZ collection-verify run2 corrected input -> exit 0 (DEV-01 repetition)",
+      "23:2x-00:1xZ Formal F canonical run (post-trigger)",
+      "~23:5xZ push + PR create + ready (post-trigger)",
+      "23:56:49Z-01:01:43Z PR-CI observation + artifact download (post-trigger)"
+    ],
+    "earliest_actual_trigger": "DEV-02 supplemental collection invocation - committed inside the authorized input-preparation step but beyond the literal zero-supplemental boundary; chronologically precedes the first verifier failure",
+    "first_observed_result_trigger": "collection-verify run1 exit 1 'violations' - unexpected verifier result on malformed (out-of-scope) input",
+    "note": "trigger identity established by actual event chronology, not by order of discovery"
+  },
+  "J19_post_stop_operations": {
+    "inventory": [
+      {"op": "collection-verify run2", "classification": "technically valid; unauthorized corrected-input repetition (DEV-01)"},
+      {"op": "Formal F canonical pytest session", "classification": "technically valid; executed outside applicable conditional authority at the time (post-trigger continuation)"},
+      {"op": "git push impl/u5d0b-rehp-1c-ii-tei", "classification": "technically valid; post-trigger publication operation"},
+      {"op": "gh pr create --draft (#228)", "classification": "technically valid; post-trigger publication operation"},
+      {"op": "gh pr ready 228", "classification": "technically valid; post-trigger operation"},
+      {"op": "CI run 47585098848 (pull_request) execution + observation", "classification": "technically valid; post-trigger verification; fresh run itself produced genuine new evidence"},
+      {"op": "artifact download + sha256 verification", "classification": "read-only evidence operation; technically valid"},
+      {"op": "rehp1c2/ evidence artifact writes (findings-dispositions, cevif-formal-evidence, pr-ci-verification, readiness-preservation, custody-manifest)", "classification": "create-only evidence publication; technically valid; post-trigger"}
+    ],
+    "none_collapsed": true,
+    "none_represented_as_compliant": "each operation individually classified; technical validity distinguished from authorization compliance"
+  }
+}

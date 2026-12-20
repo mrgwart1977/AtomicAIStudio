@@ -1,0 +1,19 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "04-workspace-inventory",
+ "schema": "inventory/v1",
+ "baseline": {
+  "D:\\pcs6-verify": "dir",
+  "D:\\pcs6-verify\\src": "dir (empty)",
+  "D:\\pcs6-verify\\run": "dir (empty)",
+  "D:\\pcs6-verify\\evidence": "dir (empty)",
+  "D:\\pcs6-verify\\inv": "dir (empty)",
+  "D:\\pcs6-verify\\PREP-META.json": "453 B preparation metadata - only permitted content"
+ },
+ "reparse": "no junctions/symlinks anywhere in boundary",
+ "unexpected_content": "none (t.txt dev write-test artifact removed by tightening run)",
+ "no_candidate": true,
+ "no_executables": true,
+ "no_git_repo": true,
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

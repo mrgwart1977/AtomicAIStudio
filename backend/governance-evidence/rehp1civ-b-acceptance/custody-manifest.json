@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-b-acceptance",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T05:36:38Z",
+ "root": "backend/governance-evidence/rehp1civ-b-acceptance",
+ "note": "OD62 Outcome A \u2014 formal IV-B acceptance+closure; checkpoint->0f73761c; baseline 4935->4968; Tier-2 371->404; OD58 failure preserved",
+ "entries": [
+  {
+   "path": "artifact-and-preservation-verification.json",
+   "sha256": "8d00c888bd735d0279865939d9254fc4c65969f8f396da0550ab203e8b72261d",
+   "bytes": 2378
+  },
+  {
+   "path": "gate0a-and-reconciliation.json",
+   "sha256": "5d079d57e95fefd5b64005da95e353635d33e53a7a20265dd66f3c8cdd8510eb",
+   "bytes": 3411
+  },
+  {
+   "path": "promotion-and-closure-record.json",
+   "sha256": "520988dd7a90f5fac35d96bd08881f05af26f6205c895c3236edba94682f0000",
+   "bytes": 3237
+  }
+ ]
+}

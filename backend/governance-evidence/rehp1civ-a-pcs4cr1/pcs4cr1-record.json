@@ -1,0 +1,195 @@
+{
+ "artifact": "rehp1civ-a-pcs4cr1",
+ "schema": "pcs4cr1-record/v1",
+ "created_utc_observed": "2026-12-10T18:54:16Z",
+ "decision_identity": "DEC-PCS4CR1-OD49 -- bounded post-stop reconciliation + single guarded merge reissuance + fresh seven-context merged-main acceptance",
+ "authority": {
+  "od49": "prospective reissuance authority, exactly one issuance of the identical guarded merge command",
+  "bound": [
+   "OD36 substantive promotion",
+   "OD40 PCS-3 closure",
+   "OD41-45",
+   "RGH-1C4 closure",
+   "Alternative A+",
+   "AT-01..10",
+   "OD46",
+   "OD47",
+   "OD48",
+   "PCS-4A technical evidence",
+   "PCS-4B provider evidence",
+   "F-PCS4-01..08",
+   "IC4-01..12",
+   "MC4-01..12",
+   "original PCS-4C mandatory stop"
+  ]
+ },
+ "gate0": "PASS -- 48 pkgs/184 entries byte-verified zero-mismatch; pcs4c manifest 8b03ef34 exact (1 entry); pcs4b 7754f669 exact (12); pcs4a 1d9b7fec exact; OD45 closure cae90b58/10480 exact; main c90ade78/tree e99e547f; candidate 3871948/tree 2439e7fb; PR #244 open/unmerged; ruleset 26991619 7 contexts @15368 strict bypass[] reviews 0; worktree b6c84b28+4 (294+/68-); local main 3fecfeda; A+ preserved; Track A deferred; no subsequent stage",
+ "f_pcs4_06": "HISTORICAL FAILURE RETAINED -- OD48 command 'gh pr merge 244 --merge --match-head-commit 3871948...' executed 17:12:53Z exit 1, GraphQL 'Something went wrong while executing your query' trace E924:144F4E:167BAE1:407990B:6B1ADD93; apparently transient provider-operation failure with verified non-integration; no conclusive root cause claimed; permanently preserved",
+ "f_pcs4_07": "NON-INTEGRATION CONFIRMED pre-reissuance -- PR open/unmerged (09ec69e1 = synthetic test merge, not integration), main c90ade78 unchanged, no pending auto-merge, no unexpected occurrence; distinguished synthetic vs actual integration identity",
+ "f_pcs4_08": "PASS -- exactly one OD48 issuance, no auto retry/alternate method/admin override/bypass/settings mutation/repair/candidate amendment; stop evidence preserved in rehp1civ-a-pcs4c (unmodified)",
+ "f_pcs4_01": "preserved -- schema-version comment correction descriptive; ci-accept/v2 confirmed live; OD47 prospective authority",
+ "f_pcs4_02_04": "DISPOSITION B preserved -- historical verification-input binding limitation retained; integration acceptance independently supported by qualifying exact-candidate evidence; no retrospective upgrade; no concealed failure; no cross-occurrence aggregation",
+ "f_pcs4_03": "preserved -- OD43 activation 13:43:21Z; OD45 acceptance 14:45:00Z",
+ "f_pcs4_05": "RESOLVED preserved -- phase-aware backend evidence + 17/17 mandatory both legs; re-verified on merged-main legs",
+ "ic4_reconciliation": "IC4-01..12 dispositions remain applicable to unchanged candidate/repository state -- original pre-merge decision PASS; exact candidate/synthetic ancestry/tree; 7 actual PR jobs; aggregate semantic PASS; complete custody; exact frozen collection+skips; 17/17 both legs; governance preserved; A+ preserved; expensive batches not repeated",
+ "rr4": {
+  "rr4_01": "Gate 0/0A PASS",
+  "rr4_02": "48-package custody verified",
+  "rr4_03": "OD48 failure preserved",
+  "rr4_04": "F-PCS4-07 non-integration established",
+  "rr4_05": "F-PCS4-08 stop compliance",
+  "rr4_06": "candidate 3871948 + PR #244 unchanged",
+  "rr4_07": "IC4-01..12 applicable",
+  "rr4_08": "F-PCS4-01..05 preserved",
+  "rr4_09": "occurrence 48576208857/1 + aggregate PASS",
+  "rr4_10": "complete qualifying custody",
+  "rr4_11": "7-context governance + A+ preserved",
+  "rr4_12": "worktree + substantive authorities preserved"
+ },
+ "pre_reissuance_decision": "PCS-4C-R1 MANDATORY PRE-REISSUANCE DECISION: PASS -- all RR4-01..12",
+ "final_preflight": "2026-12-10T17:38Z -- main c90ade78, branch 3871948/tree 2439e7fb, PR open/unmerged/head 3871948/base c90ade78/mergeable/no-auto-merge, 7 contexts satisfied, aggregate PASS established, qualifying occurrence accepted, no unresolved conversations, no ambiguous contexts, no unexpected occurrence, ruleset unchanged; base-SHA not independently locked by exact-head match -- interval minimized",
+ "reissuance": {
+  "command": "gh pr merge 244 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit 38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "executed_utc": "2026-12-10T17:38:38Z",
+  "issuances": 1,
+  "exit_status": 0,
+  "provider_response": "success -- merge commit created",
+  "merged_at": "2026-12-10T17:38:38Z",
+  "merge_commit": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "controls": "merge-commit method; no admin override/bypass/squash/rebase/auto-merge/force-push/branch-deletion/amendment/additional-commit; candidate branch preserved at 3871948"
+ },
+ "merged_main": {
+  "commit": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "parents": [
+   "c90ade784efd16a6026f295f9b689b058327e89d",
+   "38719482390f66cf89c02a96e295f3aa6ccf4ee7"
+  ],
+  "tree": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "tree_equals_T": true,
+  "tree_equals_synthetic": true,
+  "message": "Merge pull request #244 from mrgwart1977/docs/pcs4-governance-description-sync",
+  "branch_preserved": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "no_unrelated_advancement": true
+ },
+ "occurrence": {
+  "run_id": 48606670980,
+  "attempt": 1,
+  "workflow_id": 411668112,
+  "check_suite": 131401192409,
+  "event": "push",
+  "branch": "main",
+  "head": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "tree_tested": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "created": "2026-12-10T17:38:41Z",
+  "completed": "2026-12-10T18:46:13Z",
+  "conclusion": "success",
+  "fresh_distinct_from": 48576208857,
+  "no_dispatch_no_rerun_no_cancel_no_retry": true,
+  "jobs": {
+   "changes": {
+    "id": 149367408755,
+    "conclusion": "success",
+    "window": "17:38:45-17:38:58Z"
+   },
+   "frontend": {
+    "id": 149367600189,
+    "conclusion": "success",
+    "window": "17:39:01-17:39:23Z"
+   },
+   "package": {
+    "id": 149367600202,
+    "conclusion": "success",
+    "window": "17:39:01-17:46:18Z"
+   },
+   "backend (3.12)": {
+    "id": 149367600220,
+    "conclusion": "success",
+    "window": "17:39:01-18:45:58Z"
+   },
+   "backend (3.14)": {
+    "id": 149367600292,
+    "conclusion": "success",
+    "window": "17:39:01-18:24:16Z"
+   },
+   "tauri-check": {
+    "id": 149367600471,
+    "conclusion": "success",
+    "window": "17:39:01-17:42:54Z"
+   },
+   "governance-accept": {
+    "id": 149415593675,
+    "conclusion": "success",
+    "window": "18:46:04-18:46:13Z"
+   }
+  },
+  "checkruns": "exactly 7, all completed/success @app 15368, zero duplicates"
+ },
+ "mc4": {
+  "mc4_01": "PASS -- changes success; ci-classify/v1 status ok; exact 3-path inventory (.github/workflows/ci.yml, AGENTS.md, ROADMAP.md); all 4 groups true; classification artifact required+retrieved; 25 classifier cases + matrix-guard + temp-portable = 27 PASS lines / 0 FAIL in actual job log; 79 governance unittests 'Ran 79 tests ... OK'",
+  "mc4_02": "PASS -- backend-312 actual execution+success 17:39:01-18:45:58Z; evidence JSONL asserted commit 23ba4f48/tree 2439e7fb/env ci-windows-py3.12/run 48606670980/attempt 1/job backend-312; CPython 3.12.10 pytest 9.2.0; collection complete 4,935 (digest 0eedf58b9758644e886594112d43a21ffacb9f05f29262005d4eb4ecb27fb027, 0 dupes); setup 4,926 passed + 9 skipped; call 4,925 passed + 1 skipped; teardown 4,935 passed; 0 failures/errors; exitstatus 0; exact frozen 10-skip set; 0 protected skips; ratified manifest+policy enforce success; push-variant tested-identity enforce success (PR variant legitimately skipped on push); evidence-verify enforce success; artifact uploaded",
+  "mc4_03": "PASS -- backend-314 independently identical: env ci-windows-py3.14, CPython 3.14.10; collection 4,935 identical digest; same phase-aware outcomes; same frozen 10-skip set; exitstatus 0; all enforce steps success; artifact uploaded",
+  "mc4_04": "PASS -- both merged-main leg collections set-identical (0eedf58b... both) and equal to both PCS-4B legs, OD36 baseline, and accepted PCS-3 merged-main evidence (4,935, zero adds/removes/dupes); phase-aware outcomes reconciled; 17/17 mandatory passed independently in both merged-main legs",
+  "mc4_05": "PASS -- frontend actual execution+success 17:39:01-17:39:23Z (checkout, setup-node, install+build UI) -- no skip",
+  "mc4_06": "PASS -- tauri-check actual execution+success 17:39:01-17:42:54Z (node, UI deps, sidecar stub, rust cache, cargo build) -- no skip",
+  "mc4_07": "PASS -- package actual execution+success 17:39:01-17:46:18Z (FFmpeg fetch sha256-verified, frozen sidecar build+verify+smoke, installer build, NSIS upload); artifact atomic-dream-engine-nsis id 16435995205, retrieved 76,740,131 B, sha256 0ee0664d9f5f6855ea4912cace268c430bae1ca7139e9c7c3aa67c0d71037c09, expires 2026-12-24T17:46:11Z; custody this package; no distribution",
+  "mc4_08": "PASS -- governance-accept actual execution+success 18:46:04-18:46:13Z; ci-accept/v2 artifact: run 48606670980/attempt 1; changes.required=true result=success; independent all-true applicability; all 5 downstream legs applicable+success+ok=true; failures [] empty; disposition PASS; artifact required+uploaded+retrieved",
+  "mc4_09": "PASS -- 7/7 jobs actually executed+successful; 0 skipped/cancelled/neutral/missing/duplicate contexts; exact attribution run 48606670980 attempt 1; all @app 15368; Alternative A+ preserved",
+  "mc4_10": "PASS -- all 5 applicable categories retrieved+preserved: classification (16434990453, 360 B, zip b821dab9), backend-312 (16440206058, 181,691 B, zip b7c754a7, payload 5d7e8a38), backend-314 (16439575744, 181,692 B, zip 5fa920f5, payload 9ca8e57b), NSIS (16435995205, 76,740,131 B, 0ee0664d), governance-accept (16438159685, 410 B, zip 4e44b462, payload a6e77d23); job log + step evidence preserved; gov artifacts expire 2027-03-10, NSIS 2026-12-24",
+  "mc4_11": "PASS -- remote main 23ba4f48/tree 2439e7fb; candidate branch 3871948; PR #244 MERGED; ruleset 26991619 unchanged (7 contexts @15368 strict, bypass [], reviews 0, governance-accept exactly once, non-FF+deletion protection); worktree b6c84b28+4 preserved; local main 3fecfeda unadvanced; no unauthorized mutation",
+  "mc4_12": "PASS -- substantive checkpoint d156aca8/occurrence 48445112528/1/baseline 4,935 preserved; OD36 authority, Tier-1 2190+12 N_A, mechanical policy, Tier-2 371/14, skip authority, historical baselines preserved; no substantive/baseline promotion"
+ },
+ "backend_payloads": {
+  "per_leg": {
+   "collected": 4935,
+   "passed_call": 4925,
+   "skipped_setup": 9,
+   "skipped_call": 1,
+   "failed": 0,
+   "errors": 0,
+   "duplicates": 0,
+   "exitstatus": 0
+  },
+  "frozen_skip_set": [
+   "tests/test_c15_cli_detect.py::test_symlink_rejected",
+   "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+   "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+   "tests/test_m3.py::test_release_resolution_real_github",
+   "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained",
+   "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch (call-phase)"
+  ],
+  "mandatory_17_both_legs_passed": [
+   "tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration",
+   "tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence",
+   "tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output",
+   "tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output",
+   "tests/test_c5b_export.py::test_export_cancel_terminates_and_preserves_sources",
+   "tests/test_governance_input_profile.py::TestConsumerBinding::test_consumer_binding_verified",
+   "tests/test_governance_input_profile.py::TestConsumerBinding::test_normalization_domain_declared",
+   "tests/test_governance_input_profile.py::TestConsumerBinding::test_observation_point_rehash_detects_mutation",
+   "tests/test_governance_input_profile.py::TestConsumerBinding::test_preparation_cannot_authorize_execution",
+   "tests/test_governance_input_profile.py::TestIntersection::test_duplicate_identifiers_detected",
+   "tests/test_governance_input_profile.py::TestIntersection::test_malformed_identifier_detected",
+   "tests/test_governance_input_profile.py::TestIntersection::test_missing_membership_classified",
+   "tests/test_governance_input_profile.py::TestIntersection::test_profile_exact_intersection",
+   "tests/test_governance_input_profile.py::TestIntersection::test_profile_size_bounds",
+   "tests/test_governance_input_profile.py::TestIntersection::test_space_bearing_ids_preserved",
+   "tests/test_governance_input_profile.py::TestIntersection::test_spurious_membership_classified",
+   "tests/test_governance_input_profile.py::TestIntersection::test_wrong_scope_valid_digest_refused"
+  ],
+  "nodeid_digest_both_legs": "0eedf58b9758644e886594112d43a21ffacb9f05f29262005d4eb4ecb27fb027",
+  "payload_digests": {
+   "312": "5d7e8a389558cd94f1ddcb05c5c22b8cb9e6a1bf256c0b82117c87993c39b200",
+   "314": "9ca8e57b992d8d985d38fe6ee327a96cc599dc6a90082a9ca1fa5e3c6930f6f1"
+  }
+ },
+ "merged_main_decision": "PCS-4C-R1 MANDATORY MERGED-MAIN ACCEPTANCE DECISION: PASS -- RR4-01..12 + pre-reissuance PASS + exactly one OD49 command + successful authorized integration + actual ancestry [B,H] + tree T + fresh first push occurrence 48606670980/1 + MC4-01..12 + 7/7 actual jobs + both legs exact 4,935 + frozen 10-skip sets + 17/17 mandatory both legs + 79 tests + 27 PASS harness + aggregate semantic PASS + complete custody + preservation + no unauthorized operation",
+ "historical_preservation": "OD48 failure+error+trace, original stop+reconciliation, pcs4c package, F-PCS4-04-B/F-PCS4-05/F-PCS4-06/07/08, OD49 outcome, F237/F238/F243/F264, RC-U D6, TA-B/CL-D, RGH-1C3/1C4 closures, historical isolation+CI12 noncompliance, run 48397299003/1, N2 failure, N3 cancellation, N3-B scope, A+ limitation, worktree chronology, stale local main -- all preserved; no waiver/rescission",
+ "track_a": "deferred -- key ceremony/S1-O/KC-02/KC-03/recovery copy/BK-01..10/Stage B1/C/D/archive reconciliation all pending; single-point-of-failure risk + RGH-1D dependency preserved; archive scope += this package; no keys/archives/off-site writes",
+ "subsequent_holds": "PCS-4D, additional merges/occurrences, emergency settings recovery, RGH-1C5, RGH-1D, permanent durability, IV-B, C4, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4 dynamic coverage, remaining REHP, production, release, external AI -- none activated",
+ "pcs4d_proposal": "prepared only -- original stop reconciliation, OD49 reissuance reconciliation, actual M=23ba4f48/[B,H]/T, PR+merged-main occurrence reconciliation, F-PCS4-01..08, complete backend+governance evidence, descriptive sync acceptance, A+ preservation, create-only closure authority, no promotions, no additional execution",
+ "limitations": "provider GraphQL root cause undetermined (transient, non-repeating); F-PCS4-04-B limitation permanent; Alternative A+ trust boundary; worktree chronology; single-point evidence durability pending Track A"
+}

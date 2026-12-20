@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1e0-serialization-governance",
+ "schema": "digest-role-ratification/v1",
+ "created_utc_observed": "2026-12-12T13:39:04Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "dec": "DEC-REHP1E0-OD77 / owner decision OD-E0-01",
+ "ratification": {
+  "governance": "dual-digest governance RATIFIED PROSPECTIVELY by owner decision OD-E0-01",
+  "canonical_field": {
+   "name": "canonical_set_sha256",
+   "recipe_id": "nodeid-set-lf-utf8/v1",
+   "recipe": "exact accepted unique node identities; duplicate identities rejected before acceptance; unicode codepoint sort; UTF-8; LF separator; no trailing newline; SHA-256"
+  },
+  "order_field": {
+   "name": "collection_order_sha256",
+   "recipe_id": "nodeid-order-lf-utf8/v1",
+   "recipe": "exact emitted node identity sequence; duplicate identities rejected before acceptance; emitted order preserved; UTF-8; LF separator; no trailing newline; SHA-256"
+  },
+  "promotion_obligation": "future collected-baseline promotions MUST identify both digest roles, both recipe identifiers and the exact underlying identity inventory; no silent normalization/trimming/rewriting of node identities; any future recipe change requires prospective explicit owner authorization"
+ },
+ "reconciliation": {
+  "active_baseline_5010": {
+   "canonical_set_sha256": "798a838e097912ebffe4441de9b82677f7ddbce2f480956bfdcbf57650879db1 (nodeid-set-lf-utf8/v1, verified reproduction on retained collections)",
+   "collection_order_sha256": "2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180 (nodeid-order-lf-utf8/v1, OD75-activated value, verified reproduction on all four qualifying leg records)"
+  },
+  "historical_4968": {
+   "canonical_set_sha256": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8 (same recipe; six records)"
+  },
+  "od75_preservation": "OD75 record, activated value 2d5444cf and effective timestamp 2026-12-12T08:07:30Z preserved exactly; this record is ADDITIVE - not a replacement promotion; identity set unchanged; no enforcement/schema mutation",
+  "authority_limitation_preserved": "the 4968->5010 serialization distinction remains disclosed; the pre-OD75 sorted-set convention was a recovered convention, never previously ratified - now superseded PROSPECTIVELY by ratified nodeid-set-lf-utf8/v1 (identical semantics); no retrospective waiver"
+ }
+}

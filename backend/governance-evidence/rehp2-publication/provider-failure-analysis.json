@@ -1,0 +1,40 @@
+{
+ "correct_enforcement_observed": [
+  "producer-outcome gate fail-closed as designed",
+  "required uploads fail closed on missing files (if-no-files-found: error)",
+  "governance-accept rejected non-success applicable jobs"
+ ],
+ "defects": [
+  {
+   "defect": "--out dep-run/... FileNotFoundError: dep-run/ directory never created on CI checkout; _write_json does not create parent dirs; latent defect inherited from OD87 workflow (never provider-executed before this run); env-identity/ has the same latent defect",
+   "id": "D-PUB-1",
+   "locus": "all three dep legs, first dep step",
+   "log": "provider-failure-excerpt-backend-312.log"
+  },
+  {
+   "defect": "working-directory: backend set on a step ordered before actions/checkout; backend/ absent on the runner -> pwsh fails to start (directory invalid)",
+   "id": "D-PUB-2",
+   "locus": "package job, Reference producer outcome step",
+   "log": "provider-failure-excerpt-package.log"
+  }
+ ],
+ "jobs": {
+  "backend (3.12)": "failure",
+  "backend (3.14)": "failure",
+  "changes": "success",
+  "frontend": "success",
+  "governance-accept": "failure",
+  "package": "failure",
+  "tauri-check": "success"
+ },
+ "note": "no repair, rerun or tracked modification authorized or performed under OD90",
+ "run": {
+  "attempt": 1,
+  "conclusion": "failure",
+  "event": "pull_request",
+  "head_sha": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+  "id": 49034033651,
+  "merge_sha": "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b"
+ },
+ "schema": "r2p-failure/v1"
+}

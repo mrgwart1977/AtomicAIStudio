@@ -1,0 +1,16 @@
+{
+  "schema": "pcs6cr3r5-checkpoints/v1",
+  "materialization": "858/858 blobs hash-object==tree-sha; digest 49df285a8d5091d38661265baeea073930c9a2b186b7d08a09ab5028146f570f",
+  "pre_v6": {
+    "digest": "49df285a…570f",
+    "result": "MATCH",
+    "obs": "zero events in ~29min"
+  },
+  "post_v6": {
+    "digest": "0c5d2768998fc6985e9cdcf45ed932c7fb905c622832088c01050650061495ca",
+    "result": "10 MISSING (exactly the F-2-778 pattern: same 10 root paths)"
+  },
+  "pre_v7": "NOT REACHED — mandatory stop",
+  "post_v7": "NOT REACHED",
+  "final": "state preserved unrestored"
+}

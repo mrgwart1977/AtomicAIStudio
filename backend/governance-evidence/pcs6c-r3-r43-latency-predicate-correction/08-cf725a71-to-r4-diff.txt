@@ -1,0 +1,48 @@
+473,475c473,499
+< def pid_alive(pid):
+<     try: os.kill(pid, 0); return True
+<     except Exception: return False
+---
+> def owned_alive(sp):
+>     """F-2-823/F-2-838 corrective: retained-handle owned-process liveness.
+>     Non-interfering observation only — no os.kill/GenerateConsoleCtrlEvent/
+>     termination. Only RUNNING satisfies a survival assertion; all other
+>     states fail closed. Identity-query failure, proven mismatch, wait
+>     failure and unexpected results are distinct classes. The borrowed
+>     Popen handle is never closed here."""
+>     try:
+>         h = wintypes.HANDLE(int(sp._handle))
+>         ctypes.set_last_error(0)
+>         hid = kernel32.GetProcessId(h)
+>         if hid == 0:
+>             return False, "observation-failed-getprocessid-gle-" + str(ctypes.get_last_error())
+>         if hid != sp.pid:
+>             return False, "identity-mismatch"
+>         ctypes.set_last_error(0)
+>         r = kernel32.WaitForSingleObject(h, 0)
+>         gle = ctypes.get_last_error()
+>         if r == 0x102:
+>             return True, "running"
+>         if r == 0x0:
+>             return False, "terminated"
+>         if r in (-1, 0xFFFFFFFF):
+>             return False, "observation-failed-waitfailed-gle-" + str(gle)
+>         return False, "observation-failed-waitresult-" + str(r)
+>     except Exception as e:
+>         return False, "observation-failed-" + type(e).__name__
+513c537
+<                  expect=lambda r: STOP_OK(r) and IN_WINDOW(r) and (r["latency"]["T3_minus_T2"] or 9) <= 5)
+---
+>                  expect=lambda r: STOP_OK(r) and IN_WINDOW(r) and r["latency"]["T3_minus_T2"] is not None and r["latency"]["T3_minus_T2"] <= 5)
+568c592
+<             alive = pid_alive(sp.pid)
+---
+>             alive, obs_state = owned_alive(sp)
+570c594
+<             check(r, unrelated_alive=alive)
+---
+>             check(r, unrelated_alive=alive, unrelated_observation=obs_state)
+611c635
+<                      and (r["latency"]["T1_minus_T0"] or 9) <= 0.5
+---
+>                      and r["latency"]["T1_minus_T0"] is not None and r["latency"]["T1_minus_T0"] <= 0.5

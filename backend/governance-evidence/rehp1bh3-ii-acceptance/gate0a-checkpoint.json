@@ -1,0 +1,61 @@
+{
+ "artifact": "rehp1bh3-ii-acceptance-gate0a",
+ "schema": "rehp1bh3iiacc-gate0a/v1",
+ "created_utc_observed": "2026-12-07T20:20:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-811..835 (final acceptance reconciliation + conditional exact-head merge + fresh merged-main verification + conditional baseline promotion)",
+ "accepted_checkpoint": {
+  "remote_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "tree": "af69b051f21119b0b8aaaf47619e59b754197df1",
+  "parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"],
+  "pr": 232, "merged_main_ci": "47753651771/1",
+  "verified_via": "git ls-remote (fresh)"
+ },
+ "immutable_candidate": {
+  "commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "parent": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "branch": "impl/u5d0b-rehp-1b-h3-ii",
+  "remote_ref": "refs/heads/impl/u5d0b-rehp-1b-h3-ii = 40863037 (ls-remote verified)",
+  "files": ["backend/governance/ci_association.py","backend/governance/temporal.py","backend/governance/lineage.py","backend/tests/test_governance_ci_association.py","backend/tests/test_governance_temporal.py"],
+  "tracked_state": "clean (untracked governance-evidence/ only)"
+ },
+ "pr233": {
+  "state": "OPEN", "draft": true, "merged": false,
+  "base": "main", "head": "40863037f89ee03483e848b09278468d5b543f46",
+  "mergeStateStatus": "CLEAN", "conflicting_pr": "none"
+ },
+ "formal_g": {
+  "run": "47843684108/1 pull_request",
+  "synthetic_merge": "cf9964539356ac06dfc7b2cdfb1a4bb4cd39bdfa parents [6feb456,40863037] tree 6ca6de62",
+  "backend_312": "job 146713875062 success; canonical 8923c2ff56f9269e8ea6778e8f7631513ab22435c7e91c7745a8898fa6bfa46e @3008150B; artifact 16076282833",
+  "backend_314": "job 146713875109 success; canonical fbb31a2366aaf564c163f750c60124bc62c1416f3e52c1229df606a89c2ea562 @3008150B; artifact 16075254599"
+ },
+ "custody_verification": {
+  "r1_manifest": "82b45f9d1e54d5f5d8fa06545e8bb6081b6f2d0e2fcbc6606c0e4a0d8d862e65 @5143B - 19/19 entries re-verified + receipt",
+  "r2_manifest": "443b44d7d5155b39fb4b81f12c09d7c4582bfd70465e638c41846d284af3924d @2391B - 5/5 entries re-verified + receipt"
+ },
+ "worktree_preservation": {
+  "h3i_stopped": "six digests ALL MATCH",
+  "h12h1": "06be95b6 clean", "h3i_r3": "36b4c6e tracked-clean",
+  "local_main": "3fecfeda stale non-authoritative untouched"
+ },
+ "fingerprints": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH",
+  "recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sorted hash col+LF; pathbound='<hash> *<path>'+LF path-sorted fwd-slash - authoritative serialization preserved verbatim"
+ },
+ "invariants": {
+  "membership": "2190 digest 5aeb48be...",
+  "policy": "d3b7d962... 6 exceptions",
+  "ruleset": "26991619 active",
+  "otel_pin": "1.45.3 (installed local 1.45.2 - F116 disclosed)",
+  "ceilings": "75min backend x2",
+  "migration": "0030_u4"
+ },
+ "findings": ["F120 max-usage figure classification","F121 dep occurrence associations","F122 logical-to-physical mapping"],
+ "bounded_exceptions": ["DEC-787/815 capacity ratification (candidate-specific)","DEC-790/819 local env exception","DEC-792/799/813 recovery-gate + historical exceptions - no retroactive compliance claim"],
+ "conditional_sequence": ["R1-R24","M1 ready","M2 exact-head merge","M3 identity","V1-V6 fresh merged-main","P baseline promotion"],
+ "prohibitions": "no source/test/candidate modification; no squash/rebase/bypass/auto-merge/branch-deletion/retry; no dispatch/rerun; no installer execution; no H4/closure/activation",
+ "gate0_result": "PASS"
+}

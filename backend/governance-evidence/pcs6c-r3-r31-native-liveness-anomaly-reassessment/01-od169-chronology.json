@@ -1,0 +1,25 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "01-chronology",
+ "schema": "chronology/v1",
+ "od169_actual": [
+  "1 sealed cfg 0f1bc894 verified (malformed, unrecognized - F-2-835 latent)",
+  "2 command A: pre-staged digest dump -> staged:11 (1 creation)",
+  "3 command B attempt 1: pythonw launcher.py oq_cfg_r2.json -> silent crash in json.load (1 creation, zero child)",
+  "4 command C attempt 1: poller waits (owner stopped it - would poll indefinitely)",
+  "5 malformed JSON discovered -> corrected cfg a5a4071b (same intended content) - F-2-835 registered",
+  "6 command B attempt 2: python.exe launcher.py oq_cfg_r2.json -> launcher RUNNING (1 creation) - F-2-837 substitution",
+  "7 qualification driver (1 creation) -> OQ-01 probe (1 creation) -> FAIL winerror6 -> abort latch -> cleanup -> EXITED rc=1",
+  "8 command C attempt 2: terminal wait + post dumps (1 creation)",
+  "9 evidence package sealed 10/10 (ad64d6b9)"
+ ],
+ "process_accounting": {
+  "governed_creations": 6,
+  "breakdown": "helper-A 1 + launcher-attempt(pythonw) 1 + launcher(python.exe) 1 + driver 1 + probe 1 + helper-C 1",
+  "correction": "reported 5 omitted the crashed first launcher attempt - actual 6 <=20 ceiling, still compliant",
+  "one_sign_in": "verified (single pcs6verify console session)",
+  "zero_supervisor/sequencer/vs-case": "verified",
+  "zero_leftover": "verified (0)"
+ },
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

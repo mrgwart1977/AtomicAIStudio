@@ -1,0 +1,23 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "exercised": [
+  "metadata JSON parse + single-match enforcement",
+  "bounded reads",
+  "index digest vs lock expectation",
+  "approved payload host check",
+  "exclusive .part staging (O_EXCL)",
+  "observed sha256 vs expected",
+  "archive wheel inspection",
+  "aggregate ceiling accounting",
+  "atomic no-replace publication",
+  "staging cleanup post-publish",
+  "verify-wheelhouse exact inventory enumeration"
+ ],
+ "kind": "acquisition-path-evidence/v1",
+ "method": "actual acquire_resolver + acquire_wheelhouse production functions; opener parameter substitutes ONLY the external transport - serving retained qualified wheel bytes + lock-derived index metadata",
+ "results": {
+  "resolver": "pip-26.3 wheel, zero .part residue, artifact verify pass (3 legs)",
+  "wheelhouse": "39/39/38 wheels acquired + digest-verified, zero .part residue, verify-wheelhouse pass (3 legs)"
+ },
+ "transport_classification": "simulated transport ONLY; all acquisition/publication logic is real production code"
+}

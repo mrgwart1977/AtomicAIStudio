@@ -1,0 +1,44 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "entries": [
+  {
+   "bytes": 850,
+   "path": "committed-content-verification.json",
+   "sha256": "ba046023d37b578a0f520c7e4cdd0c1396083db4576ebf51971796f7b4abf3ba"
+  },
+  {
+   "bytes": 1038,
+   "path": "f2-281-disposition.json",
+   "sha256": "3849a0ea7fd8c472a789d607fca56c5c2e98d21431d1d5fc8ab0d8941517c4ff"
+  },
+  {
+   "bytes": 4360,
+   "path": "gate-ledger.json",
+   "sha256": "e72e47c63f6273a11dc17b2e73c9979e9a265bbe93ed65e1fa08e8f46c0eb1b2"
+  },
+  {
+   "bytes": 815,
+   "path": "latest-effective-authority.json",
+   "sha256": "926e22134cd738cb71766d60d82811cab5c18edaa0138b8952828f9991db6858"
+  },
+  {
+   "bytes": 1451,
+   "path": "od76-od77-recovery.json",
+   "sha256": "91b2aa1f0f1333b3e033b079f1e4c5bbb5f0cd63a2c96ea33b7e392aa333b145"
+  },
+  {
+   "bytes": 600,
+   "path": "preservation.json",
+   "sha256": "20d0745ee29f0f4f26c63d3da327269649f0489ffc8a75cd7831a735950d2bda"
+  },
+  {
+   "bytes": 371,
+   "path": "publication-disposition.json",
+   "sha256": "845a509e4c92b0cface04e4fa028bee256528d67361cf2cf1141a1dd56a68054"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "C - committed successor materially misstates REHP-1C parent closure (OD77); publication not attempted",
+ "package": "pcs5b-r2-renewed-publication",
+ "seal": "2026-12-13T18:45:00Z"
+}

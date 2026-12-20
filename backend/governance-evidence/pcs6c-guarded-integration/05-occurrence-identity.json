@@ -1,0 +1,14 @@
+{
+  "schema": "pcs6c-occurrence/v1",
+  "run_id": "49464062375",
+  "run_attempt": 1,
+  "event": "push",
+  "branch": "main",
+  "head_sha": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "status": "completed",
+  "conclusion": "failure",
+  "occurrences_on_main_for_this_merge": 1,
+  "manual_dispatch": false,
+  "rerun": false,
+  "cancellation": false
+}

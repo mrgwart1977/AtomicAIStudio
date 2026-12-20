@@ -1,0 +1,31 @@
+{
+  "artifact": "rehp1a-rehp-s0-readiness",
+  "schema": "rehp1a-s0/v1",
+  "created_utc_observed": "2026-12-05T15:04:00Z",
+  "deliverables": [31],
+  "paths": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"],
+  "all_three_necessary": "YES — AGENTS.md (procedural+snapshot authority), ROADMAP.md (milestone status), CHANGELOG.md (release narrative)",
+  "proposed_delta": {
+    "AGENTS.md": [
+      "update 'Accepted technical checkpoint' line: da6246a-era -> 73aac41 + add snapshot-semantics clause: 'this value is a labeled historical snapshot; live acceptance authority = latest create-only promotion record'",
+      "AGENTS.md declared authoritative for procedural instructions",
+      "held-work line: remove 'consolidated b3-C formal closure' + 'PR #220 supersession' (completed), preserve all other holds verbatim",
+      "add one line: 'REHP-0 assessment accepted with permanent nonblocking limitations; REHP-1A readiness complete; REHP implementation separately gated'",
+      "CEVIF note: individually authorized, not standing permission"
+    ],
+    "ROADMAP.md": [
+      "b3-C row -> 'formally closed' + closure record ref (73aac41/PR224/CI 47487901112/closure 07:25:10Z)",
+      "PR #220 -> 'closed as superseded'",
+      "add REHP-0 row: 'accepted with permanent nonblocking limitations'; REHP-1A 'readiness complete, implementation separately gated'"
+    ],
+    "CHANGELOG.md": [
+      "append one line to b3-C entry: 'formally closed 2026-12-05; PR #220 superseded by #224'"
+    ]
+  },
+  "semantics": ["b3-C formally closed", "PR #220 closed-superseded", "checkpoint snapshot explicitly labeled", "promotion/closure records = acceptance authority", "AGENTS.md = procedural authority", "inventories preserved", "unrelated holds preserved", "CEVIF individually authorized"],
+  "no_self_referential_commit": "no status line requires a commit to name its own identity",
+  "no_obscure_holds": "completed holds removed from 'held' list only; their disposition recorded, not hidden",
+  "no_rehp1_impl_claim": "readiness stated, implementation NOT claimed",
+  "standalone_pr": "small dedicated docs-sync PR justified; separate authorization required",
+  "no_tracked_edits": true, "no_branch_no_pr": true
+}

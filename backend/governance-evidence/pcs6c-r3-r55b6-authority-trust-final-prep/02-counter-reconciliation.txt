@@ -1,0 +1,55 @@
+=== CUSTODY COUNTER RECONCILIATION ===
+
+COUNTER DEFINITIONS (canonical v3):
+- records: all manifest-declared entry records = digest-bearing file
+  entries + digest-less declared CI references + placeholders...
+  CORRECTION: placeholders are a PARALLEL classification, not counted
+  in `records`. records = digest-bearing entries + digest-less
+  declared-CI records. (manifest-declared)
+- semantic_file_records: digest-bearing file-entry records only —
+  the v2/v3-comparable measure.
+- file_refs: individual digest-valued reference fields (can exceed
+  records on multi-digest records).
+- prov: provenance-digest fields (never records).
+
+2,996 vs 2,971 EXACT RECONCILIATION:
+2,996 = records@through-r55b4; 2,971 = semantic_file_records@
+through-r55b2. Two axes differ: counter semantics AND boundary.
+Decomposition: same-boundary gap records−semantic = +2 constant
+(the 2 rr07a digest-less CI records); boundary delta r55b2→r55b4 =
++23 semantic records (R55B3 +7 + R55B4 +16 = 23, matching manifest
+contributions). 2,996−2,971 = 25 = 2 + 23 exactly.
+Nested populations: semantic_file_records ⊂ records at every
+boundary; not disjoint.
+
++2 V3-VS-V2 EXACT ATTRIBUTION (corrects R55B5 narrative):
+rr07a\custody-manifest.json /retained_failure_evidence holds
+2 digest-less composite CI-reference records:
+  ci-artifacts-pr220-699e34c/backend-312
+  ci-artifacts-pr220-699e34c/backend-314
+Values are composite "sha256 <hex> / <bytes> B" strings + artifact_id
+(15880295121 …) — no SHA_KEY-hex field pair -> v2 silently skipped
+them (not entry dicts); v3 classifies digest-less declared CI
+references as external_ci records (+2 at every boundary where rr07a
+exists — constant since r54). The two annotation placeholders do NOT
+increment records. Earlier "placeholders" attribution was a narrative
+mislabel — measurement unchanged; original R55B5 record preserved.
+Net check: records(r55b2) 2,973 = 2,971 semantic + 2 rr07a-CI.
+
+R55B5 SUCCESSOR CONTRIBUTION (static inspection):
+15 manifest-defined entries, all file-entry records -> semantic
+contribution +15. Provisional v3 = 2,996 + 15 = 3,011 —
+STATICALLY VERIFIED CARRY-FORWARD, not fresh measurement.
+
+CHECKPOINTS AFTER R55B5: packages 208 / ledger 3,187 / reconciled
+2,983 / v1 carry 2,977 / v2 carry 3,009 / v3 measured 2,996@r55b4 /
+v3 provisional 3,011.
+VARIANCE MODELS (all distinct, verified):
+3,187−2,983=204 | 3,187−2,977=210 | 3,187−3,009=178 |
+3,187−3,011=176 | 2,983−3,009=−26 | 2,983−3,011=−28 |
+3,009−2,977=+32 | 3,011−2,977=+34 | 3,011−3,009=+2.
+
+HISTORICAL ATTRIBUTION PRESERVED: 83 META-excluded fields =
+69 file-refs in 67 records + 14 provenance; 33 pseudo-lines
+(24+5+4); 8 manifests; 2 formal-e1; 2 digest-less placeholders;
+correction +67−33−2=+32; superseded 39-field reading preserved.

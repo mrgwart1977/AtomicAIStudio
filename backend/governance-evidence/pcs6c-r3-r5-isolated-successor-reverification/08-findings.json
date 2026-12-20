@@ -1,0 +1,24 @@
+{
+  "schema": "pcs6cr3r5-findings/v1",
+  "new": [
+    {
+      "id": "F-2-781",
+      "summary": "E4 deletion event live-captured in NEW isolated worktree: same 10 root-level tracked files deleted 18:18:32-33 during V6; actor NOT directory-confined (followed to r3r5); process attribution still unavailable; ~36s after suite start (correlation unestablished); no boundary-file impact"
+    }
+  ],
+  "preserved": [
+    "F-2-766 OPEN",
+    "F-2-768 OPEN",
+    "F-2-770..776",
+    "F-2-777 locally-corrected",
+    "F-2-778 OPEN (recurrence confirmed in fresh env)",
+    "F-2-779",
+    "F-2-780 permanent",
+    "OD141-V6 + 49464062375/1 permanently unsuccessful"
+  ],
+  "stopped_before": [
+    "V7",
+    "freeze assessment",
+    "publication plan finalization"
+  ]
+}

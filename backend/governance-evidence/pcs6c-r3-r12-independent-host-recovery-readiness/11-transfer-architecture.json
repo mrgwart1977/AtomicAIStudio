@@ -1,0 +1,28 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "11-transfer-architecture",
+ "schema": "transfer/v1",
+ "design_only": true,
+ "candidate": "55c0c2301cb4ea33b703d08bedfcfac651057401 (tree 00c1d237, parent 859e505, boundary 2 files)",
+ "mechanism": "git bundle - object-preserving: `git bundle create cand.bundle 55c0c230 --not <unrelated-refs>` or full-history bundle; preserves commit/tree/parent identities exactly; no dependence on unpublished branch availability",
+ "identity_preservation": [
+  "full commit SHA + tree SHA + parent SHAs embedded in bundle objects",
+  "receiver runs `git bundle verify` + `git cat-file commit` to re-derive identities",
+  "source-tree inventory (sha256 per file) shipped as separate manifest",
+  "bundle file sha256 recorded on sender AND receiver",
+  "2-file boundary re-verified post-checkout on receiver"
+ ],
+ "return_transfer": "evidence returns as a tar/zip of the evidence tree + manifest; receiver digests verified against sender manifest",
+ "evidence_classes": {
+  "ordinary": "case outputs, logs, ledgers, inventories - transferable",
+  "restricted": "raw diagnostics that may embed host paths/personal data - requires owner-gated subset or redaction manifest"
+ },
+ "exclusions": [
+  "cap.pml - NEVER transferred (restricted capture)",
+  "credentials/tokens",
+  "unrelated personal files",
+  ".od*-sup* directories unless specifically requisitioned"
+ ],
+ "not_executed": "no bundle/archive/upload/download/transfer performed in this stage",
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

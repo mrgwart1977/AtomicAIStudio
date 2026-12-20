@@ -1,0 +1,62 @@
+=== TERMINAL EVIDENCE ROSTER + CLOSURE BOUNDARY (GATE 4,
+§55-§67) ===
+
+FIXED TERMINAL PAYLOAD MEMBERS: exactly the 19 physical
+files of the sealed OD211-C1 prep package (18 manifest
+members + physical manifest), enumerated at execution
+from the protected source dir (read-only source; copied
+to objects\<sha256> in each supplemental generation).
+Bound: 19 ≤ 60 files; prep package bytes ≤ 8,388,608 B
+(actual ≈ 60 KB — far under).
+
+POST-CUTOFF EVIDENCE CLASSES (§58 enumeration + §64
+boundary disposition — each class has an explicit
+disposition, none silently omitted):
+
+CLASS T1 — fixed terminal payload members (19 prep files)
+  purpose: sealed prep lineage | path: objects\<sha256>
+  in each dest | count 19 | bytes ≈60 KB | phase: at
+  execution | sensitivity: ADMISSIBLE (predecessor class)
+  | retention: MANDATORY | op allowance: 2 writes +
+  1 vread per member per dest (in §69 envelope).
+CLASS R1 — destination execution facts → TERMINAL RECEIPT
+  (terminal-receipt.json ≤4,096 B/dest): supp index sha +
+  meta sha + terminal index sha + object counts +
+  verify-reads + elapsed + status. Index-exempt member,
+  last write, acyclic.
+CLASS R2 — terminal index → terminal-index.jsonl
+  ≤16,384 B/dest, deterministic serialization (sorted
+  names + sorted keys), binds all 19 members' sha+bytes
+  +refs; finalized BEFORE receipt.
+CLASS E1 — N1 registration/authority/identities/custody/
+  findings/admission/seal evidence (files 00-08):
+  generated THIS namespace pre-execution → N1 completion
+  package members (external completion record), NOT
+  terminal payload members (post prep-cutoff; per §64
+  they may not be claimed inside a population sealed
+  before generation).
+CLASS E2 — execution/verification evidence (runstates,
+  results, files 09-19, driver receipts): generated
+  during/after execution → N1 completion package members.
+CLASS F — R56/R57/R58 records: separately authorized
+  publication custody — none here.
+
+RECEIPT CONVENTION (§61-§63): name terminal-receipt.json;
+schema pcs6cr3r55c1-terminal-receipt/v1; per-dest copies
+differ ONLY in admitted fields (mode, verify_reads,
+elapsed_s) — destination-specific by schema; trusted
+expected identity = recomputed deterministic serialization
+verified post-write; both full shas recorded in 13; no
+receipt self-digest; no recursive receipt.
+
+FINITE CLOSURE (§64-§65): receipt is the terminal
+terminator — attests only completed+verified ops; N1
+completion package = external completion record with
+durable disposition = admitted successor package custody
+(repo evidence namespace, create-only; publication via
+separate R56 gate — same convention as all predecessors,
+whose own bytes are independently preserved inside the
+archive they document). No further generation required to
+preserve the receipt about a receipt — chain terminates.
+Independent durable copies: D: + E: both carry payload +
+terminal set + index + receipt (§66).

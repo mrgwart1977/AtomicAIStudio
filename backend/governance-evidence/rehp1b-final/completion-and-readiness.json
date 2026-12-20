@@ -1,0 +1,20 @@
+{
+  "artifact": "rehp1b-final-completion-readiness",
+  "schema": "rehp1bf-d/v1",
+  "created_utc_observed": "2026-12-05T19:34:00Z",
+  "deliverables": [28, 29],
+  "completion": {
+    "declaration": "REHP-1B technically complete within verified synthetic direct-child + supported-filesystem limitations",
+    "supported_by": "merge 09bf18d6 (PR #226), fresh merged-main CI 47553176064 att1 all-six executed+successful, promotion record",
+    "not_claimed": ["general engineering command readiness", "operational ECG adoption", "full Windows process-tree containment", "authenticated owner provenance", "production execution eligibility", "actual qualification", "trusted enrollment", "production activation"],
+    "limitations_preserved": "all accepted limitations incl. J1 Class-B deviation"
+  },
+  "subsequent_readiness": {
+    "REHP_1C": {"scope": "AEC/TEI + unified acceptance evidence", "prereqs": "REHP-1B accepted (DONE); ECG-R20 disclosure policy design; J1 Class-B deviation as verifier-input-contract design input", "separate_authorization": true},
+    "ECG_PCT": {"scope": "Windows process containment (Job Object assessment, descendant cleanup, process-tree regression)", "prereqs": "MANDATORY before REHP-1E; separately gated; no impl", "separate_authorization": true},
+    "REHP_1D": {"scope": "environment identity + D2", "prereqs": "REHP-1C evidence model; ECG-R21 fs classification", "separate_authorization": true},
+    "REHP_1E": {"scope": "integrated foundation acceptance", "prereqs": "ECG-PCT established+verified (hard gate); ECG-R17/R18/R22 compliance evidence", "separate_authorization": true},
+    "ecg_r17_r22_preserved": true,
+    "no_impl_no_branch_no_pr_no_docs": true
+  }
+}

@@ -1,0 +1,203 @@
+{
+ "schema": "rehp1d1-integration/v1",
+ "authority": "DEC-REHP1D1-I-OD74",
+ "predecessor": "DEC-REHP1D1-P-OD73",
+ "created_utc_observed": "2026-12-12T01:28:00Z",
+ "identities": {
+  "merged_main_M": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "merged_main_tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+  "ordered_parents": [
+   "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+   "e60e9ce5631fce7538398d714a452c140e63b37e"
+  ],
+  "pre_merge_main": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+  "pre_merge_main_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+  "authorized_head": "e60e9ce5631fce7538398d714a452c140e63b37e",
+  "candidate_direct_parent": "9b2f481a8e4411ce036f4e2eba104207d8c132c4",
+  "branch": "impl/rehp1d-environment-identity",
+  "pr": 247,
+  "worktree": "AtomicAIStudio-rehp1d"
+ },
+ "gate0_0A": "IG-1D-01..26 evaluated pre-merge, all applicable PASS (authority; fresh namespace; 74/342 custody; remote main/tree e4dc7d6b/4603a9ba; PR#247/head/base; candidate ancestry + 4-file boundary; OD71/OD72/OD73 integrity; F-1D-38 authority; OD-1D-03; F-1D-39 mandatory+IV; provider skip/outcome; env bindings; packaging continuity; archive custody; freeze chronology; collection digest; A+ review; merge eligibility; repo/credential/worktree; literal merge cmd; merged-main plan; worktree/branches; settings/policy/inventories; OD56 residual; independent holds)",
+ "findings": {
+  "F-1D-38": "OD73 applicability correction chronology: predeclaration asserted frontend-skip; pre-push correction recorded after inspecting ratified classifier scripts/ci/classify.py (workflow paths map to ALL FOUR groups); correction disclosed in OD73 report before push/PR; provider classification artifact (48915284345) groups all-true confirmed actual accepted behavior. Historical characterization: predeclaration was incorrect; corrected pre-push with full disclosure, no retrospective waiver; actual coverage strictly stronger. OD-1D-03 prospective disposition: all seven contexts execute in OD74 (satisfied). No unresolved material authority breach; OD73 reliance justified by independent identity/integrity verification.",
+  "F-1D-39": "mandatory 32/32 + IV 45/45 on both OD73 legs (64/64 + 90/90); OD74 merged-main legs also 32/32 + 45/45 each (authoritative inventories: rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json 32 nodeids; rehp1civ0-r1/stage-t-inventory.json .nodes 45, node_digest sha256 b1a6de07b4db003e02c50a9cadd94dc78fa404834d46605c8d01b03cd31dd993)",
+  "F-1D-40": "10 established provider skips each leg, identical set both occurrences: test_c15 symlink x2, test_c2b2a x2, test_m3 real_github, test_m4_2a TestRealSdServer x5 - zero unauthorized skips, zero errors",
+  "F-1D-41": "env check args externally supplied: commit/tree/run/attempt/job/env-key; asserted-vs-observed provenance: record asserts bindings, check recomputes digests and compares expectations - PASS x3 both occurrences",
+  "F-1D-42": "equal env_key ci-windows-py3.12 on backend-312 vs package with differing resolved inventories (packaging env adds pyinstaller set, lacks dev set); interpreter pytest field differs (9.2.0 vs unknown); packaging capture-to-execution continuity verified via emit+upload steps successful",
+  "F-1D-43": "8 raw archives + extracted members retained both occurrences; governed members vs supporting custody (NSIS) distinguished",
+  "F-1D-44": "OD71 freeze 9d140454 superseded pre-V7 -> 9b2f481a verified OD71 -> e60e9ce successor; V1..V8 bound to e60e9ce",
+  "F-1D-45": "candidate e60e9ce tree a9491c38 parent 9b2f481a; synthetic merge 721148bb parents [e4dc7d6b,e60e9ce] tree a9491c38; blobs 3e7cc5db/d2cd0efb/c404df5f/fe5aef6d",
+  "F-1D-46": "OD73 plan-seal before mutation; push->PR->occurrence->merge chronology preserved",
+  "F-1D-47": "OD73 job IDs/durations recovered; OD74 jobs: changes 150508038067/14s, backend-312 150508123334/1h0m52s, frontend 150508123353/19s, backend-314 150508123371/55m6s, tauri-check 150508123377/3m8s, package 150508123379/6m7s, governance-accept 150525838771/7s; runners GitHub Actions 1000002835..1000002841; CPython 3.12.10/3.14.10, pytest 9.2.0",
+  "F-1D-48": "OD73 nine-entry inventory + manifest 6ca691d1c5a8d919f1e5cd2e2958e7916f55e40b5c4c3224e0a30c8846a799dd + receipt fbd9e7ae byte-verified",
+  "F-1D-49": "aggregate ci-accept/v2 run 48935595173 attempt 1; changes.result success; per-leg applicable+success all five; failures []",
+  "F-1D-50": "canonical 5010-node collection sha256(joined-nodeids)=2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180 identical across OD73 both legs and OD74 both legs"
+ },
+ "live_merge_preflight": {
+  "repo": "mrgwart1977/AtomicAIStudio",
+  "pr_state": "OPEN unmerged",
+  "head": "e60e9ce5631fce7538398d714a452c140e63b37e exact",
+  "base": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b exact",
+  "remote_main": "e4dc7d6b exact",
+  "checks": "7/7 completed+success on head @ run 48915284345 attempt 1",
+  "aggregate": "PASS",
+  "competing_occurrences": "none",
+  "mergeable": "yes",
+  "aplus_review": "complete",
+  "worktree": "AtomicAIStudio-rehp1d",
+  "settings_drift": "none",
+  "residual_risk": "none new"
+ },
+ "merge_invocation": {
+  "argv": "gh pr merge 247 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit e60e9ce5631fce7538398d714a452c140e63b37e",
+  "executable": "gh (GitHub CLI)",
+  "cwd": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1d",
+  "invoked_utc": "2026-12-12T05:19:37Z",
+  "exit_status": 0,
+  "output": "merge accepted; no additional flags; no admin/auto-merge/squash/rebase/branch-delete; single invocation"
+ },
+ "mutation_evidence": {
+  "merge_commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+  "ordered_parents": [
+   "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+   "e60e9ce5631fce7538398d714a452c140e63b37e"
+  ],
+  "mergedAt": "2026-12-12T05:19:39Z",
+  "pr_state": "MERGED",
+  "intervening_commits": "none - parents exactly as required",
+  "remote_main_after": "8539147b (ls-remote verified)"
+ },
+ "merged_main_occurrence": {
+  "run_id": 48935595173,
+  "run_number": 627,
+  "attempt": 1,
+  "event": "push",
+  "workflow_id": 411668112,
+  "check_suite_id": 132293721922,
+  "head_sha": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+  "created": "2026-12-12T05:19:42Z",
+  "completed": "2026-12-12T06:21:05Z",
+  "conclusion": "success",
+  "single_occurrence": true
+ },
+ "seven_contexts": {
+  "changes": "success 14s",
+  "frontend": "success 19s",
+  "backend-312": "success 1h0m52s",
+  "backend-314": "success 55m6s",
+  "tauri-check": "success 3m8s",
+  "package": "success 6m7s",
+  "governance-accept": "success 7s"
+ },
+ "aggregate": {
+  "schema": "ci-accept/v2",
+  "disposition": "PASS",
+  "failures": [],
+  "changes_result": "success",
+  "run_attempt": "1",
+  "run_id": "48935595173",
+  "independent_groups": "all true"
+ },
+ "backend_outcomes": {
+  "leg_312": {
+   "interpreter": "CPython 3.12.10",
+   "pytest": "9.2.0",
+   "env_key": "ci-windows-py3.12",
+   "collected": 5010,
+   "passed": 5000,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "exitstatus": 0,
+   "env_nodes": "42/42 passed",
+   "mandatory": "32/32",
+   "iv": "45/45",
+   "asserted": {
+    "commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+    "run": "48935595173",
+    "attempt": "1",
+    "job": "backend-312",
+    "source": "ci"
+   }
+  },
+  "leg_314": {
+   "interpreter": "CPython 3.14.10",
+   "pytest": "9.2.0",
+   "env_key": "ci-windows-py3.14",
+   "collected": 5010,
+   "passed": 5000,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "exitstatus": 0,
+   "env_nodes": "42/42 passed",
+   "mandatory": "32/32",
+   "iv": "45/45",
+   "asserted": {
+    "commit": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+    "run": "48935595173",
+    "attempt": "1",
+    "job": "backend-314",
+    "source": "ci"
+   }
+  },
+  "cross_leg": "node sets + ordered lists + outcomes identical; identical frozen 10-skip set",
+  "collection_digest_equality_with_OD73": "sha256(joined-nodeids) 2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180 identical all four legs (OD73x2 + OD74x2)",
+  "enforcement_steps": "manifest --require-ratified, policy --require-ratified, tested-identity (push variant binds pushed commit 8539147b), FFmpeg sha256 fetch, evidence-enforce - all PASS on each leg; change-inventory legitimately skipped on push event"
+ },
+ "environment_artifacts": {
+  "backend-312": {
+   "artifact_id": 16602960436,
+   "member_sha256": "0b78de26e942dbd1bee0ab389ba28051123d743c8090e3cedf93898e10ee7dfd",
+   "check_independent": "PASS",
+   "inventory_sha256_prefix": "fbc0f98cc6ce",
+   "count": 46,
+   "completeness": "complete"
+  },
+  "backend-314": {
+   "artifact_id": 16602022166,
+   "member_sha256": "5d0090d7e759dcbb68d5c28cf4ac91f4a3b58b3c3571e38fd9887979679789f3",
+   "check_independent": "PASS",
+   "inventory_sha256_prefix": "9a692ec45e31",
+   "count": 41,
+   "completeness": "complete"
+  },
+  "package": {
+   "artifact_id": 16600157198,
+   "member_sha256": "1a72f20450695b1adb7f5363858156f14c8cbf2395043d24b2bf3fe4a4974c30",
+   "check_independent": "PASS",
+   "inventory_sha256_prefix": "d8842422f9e8",
+   "count": 46,
+   "completeness": "complete"
+  },
+  "independent_bindings": "check PASS x3 against externally supplied commit=8539147b tree=a9491c38 run=48935595173 attempt=1 job/env_key per leg; schema env-identity/v1; recomputed record digests; privacy minimization preserved"
+ },
+ "pr_to_merged_comparisons": "see pr-to-merged-env-comparisons.json - all three same-job cross-occurrence comparisons equal (interpreter/platform/env_key/inventory identical; documented_equivalence equal=true under A13); zero dependency drift; record digests differ by design (run/commit bindings)",
+ "aplus_review": "ruleset 26991619 preserved; seven required contexts @15368; strict checks; SHA pins; empty bypass inventory; AT-01..10 applied; workflow diff adds 3 emit/check + 3 upload surfaces only; no weakened assertions/bypass/continue-on-error/new deps; classifier + aggregate evaluator + permissions + 75-min timeouts unchanged; no settings mutation",
+ "preservation": {
+  "substantive_checkpoint": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+  "baseline": 4968,
+  "candidate_collection": 5010,
+  "tier1": "2190+12",
+  "tier2": "446/15",
+  "baselines_historical": "4905/4932/4935",
+  "manifest": "5aeb48be",
+  "policy": "d3b7d962",
+  "ruleset": 26991619,
+  "worktree_original": "b6c84b28 + 4 modified tracked files +294/-68 preserved",
+  "stale_local_main": "3fecfeda preserved",
+  "all_branches": "preserved",
+  "track_a": "deferred",
+  "rgh1d": "open",
+  "actor_separation": "closed by owner-accepted non-implementation",
+  "od73_package": "rehp1d1-publication manifest 6ca691d1 9 entries byte-verified",
+  "no_promotion_no_closure": true
+ },
+ "limitations": [
+  "single merged-main occurrence (attempt 1 only); negative missing-file/upload-failure/cancellation paths remain static/local evidence; NSIS retained only; OD73 predeclaration discrepancy preserved as characterized historical fact"
+ ]
+}

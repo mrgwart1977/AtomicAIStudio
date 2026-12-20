@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1bh12-h1-g-custody-manifest",
+ "schema": "rehp1bh12h1g-manifest/v1",
+ "created_utc_observed": "2026-12-07T01:05:00Z",
+ "disposition": "FORMAL G COMPLETE - PR 231 draft, CI 47717933381 attempt1 success",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/formal-g-record.json",
+   "bytes": 2754,
+   "sha256": "ae2ac4f8766bd828689ec5af4e1775d4373b6c91197b3ff7b074178c10a94edc"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/gate0a-final-readiness.json",
+   "bytes": 4167,
+   "sha256": "d4b3fa95dc0effaf4b068bd16d45d003c5048d4b960aec69158e50fca450fd0d"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/ci-artifacts/gov-evidence-312.jsonl",
+   "bytes": 2963976,
+   "sha256": "57997a7d2c5fa23a6fadb7db018c2606d0d9dfa68a9ff7e078b663fd780f8034"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/ci-artifacts/gov-evidence-312.zip",
+   "bytes": 176203,
+   "sha256": "46a7424dc6fdb98db2d82c6900384226039bf6c4380716797b350b798fdef959"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/ci-artifacts/gov-evidence-314.jsonl",
+   "bytes": 2963976,
+   "sha256": "3d01e02f07cfa5d3f0cfef54fd3ea5779c6704ca56a7cf044c785aa212133fd8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-g/ci-artifacts/gov-evidence-314.zip",
+   "bytes": 176203,
+   "sha256": "8e783c98cd00ce637fde122b988a2a3f407a49e4f847ad8f5184d29791fb4a0e"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+=== FINAL NUMERICAL ADMISSION + DERIVATION (GATE 5,
+§68-§78) ===
+
+ADMITTED ENVELOPE vs EXACT DERIVATION:
+  payload objects 59 = 59 ✓ | payload bytes 1,673,602
+  index 15,093 + metadata 1,002 → fixed retained/dest
+  1,689,697 exact; combined 3,379,394
+  terminal: 19 files ≤60; ≈60 KB ≤8,388,608;
+  term-index ≤16,384; receipt ≤4,096
+  retained/dest = 1,689,697 + 19-file bytes + termidx +
+  receipt ≤ 10,098,785 ✓ | combined ≤20,197,570 ✓
+
+WRITE DERIVATION (counting unit §70: one logical dest-side
+file/dir create OR tmp-create OR no-overwrite finalize =
+one logical write; NOT OS-level WriteFile calls — bound
+consistent with OD210-C1 base conventions):
+  dirs 2/dest = 4
+  payload 59 × (tmp+finalize) × 2 dest = 236
+  sealed creates: primary idx+meta direct = 2; backup
+    idx+meta byte-copies = 4; termidx: primary 1 + backup
+    copy 2 = 3; receipts 1+1 = 2 → 11
+  terminal objects 19 × 2 × 2 = 76
+  failure-containment reserve: owned .tmp delete ≤ number
+    of in-flight tmps (0 expected; counted separately as
+    'dels', not writes)
+  TOTAL projected = 4+236+11+76 = 327 ≤ 491 ✓
+VERIFY-READS: (59+19+4)/dest... exact = primary 82 +
+  backup 82 = 164 ≤ 246 ✓ (each = one full-content
+  read-back of a written object/sealed file)
+SOURCE/TRANSFER READS (separate bounded class §72):
+  primary: 59 payload + 19 term + idx/meta blob reads 2
+    = 80 source-consumption reads (inline-hashed during
+    copy — one read satisfies consumption+identity per
+    §73; NOT counted in 246)
+  backup: transfer from primary = 59 + idx + meta +
+    termidx + 19 term = 81 source-consumption reads
+  total ≈161 + stat calls ≤~200 — finite, exact.
+PEAK CAPACITY (§75): new retained/dest ≤10.10 MB; max
+  simultaneous temp = 1 .tmp ≤ largest member (~0.8 MB);
+  failure residue ≤1 tmp; FS overhead ~84 files×≤64 KB
+  ≤5.4 MB → need ≪91 GB/837 GB free; driver fail-closed
+  floor = new_bytes+idx+meta+8 MiB+70 KB ≈10.15 MB
+  (conservative floor, not the capacity ceiling).
+DURATION: shared monotonic T0 (backup reads primary's
+  runstate t0); ≤300 s combined, no reset; projected ≪10 s.
+FAILURE CONTAINMENT (§76): admitted ops = delete own
+  .tmp-* (recorded in 'dels'); no other cleanup; stop-
+  and-return on any stop condition §120.
+INVOCATION ROSTER (§47): exactly 2:
+  1) python od211c1_supp_driver.py primary
+     D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001 0 5E903D13 0
+  2) python od211c1_supp_driver.py backup
+     E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-postseal-supplement-001-backup
+     D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001
+     B656AADA .od210-work\od211c1-runstate-primary.json
+ALL §68-§78 CONDITIONS: PASS → execution admitted.

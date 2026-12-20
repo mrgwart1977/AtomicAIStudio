@@ -1,0 +1,28 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "02-capability-inventory",
+ "schema": "capability/v1",
+ "fixed": {
+  "os": "Windows 11 Home 10.0.26300 build 26300",
+  "cpu": "i7-11700F 8C/16T VT-x+SLAT (irrelevant - virtualization excluded)",
+  "ram_total_gb": 15.7,
+  "python_3_14_7": {
+   "path": "C:\\Python314\\python.exe",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9"
+  },
+  "python_3_12_16": {
+   "path": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\python.exe",
+   "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+  },
+  "pwsh7": "ABSENT - U3 open",
+  "av": "Windows Defender only"
+ },
+ "dynamic_at_inspection": {
+  "ram_free_gb": 5.3,
+  "c_free_gb": 71.3,
+  "d_free_gb": 45.1,
+  "e_free_gb": 839
+ },
+ "token": "non-elevated; account is member of Administrators group (elevation requires consent)",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

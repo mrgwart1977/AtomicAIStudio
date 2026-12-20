@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "invariants": [
+  "no repository-dependent step precedes checkout",
+  "every generated evidence destination initialized before first use",
+  "unexpected output destinations fail closed",
+  "occurrence-bound evidence preserved end-to-end"
+ ],
+ "kind": "lifecycle-matrix/v1",
+ "legs": {
+  "backend-312/backend-314": [
+   "checkout -> setup-python -> FFmpeg cache -> Initialize dependency evidence workspace (dep-run, env-identity, dep-resolver, dep-wheelhouse) -> acquire-resolver -> verify-resolver-artifact -> resolver bootstrap -> verify-resolver -> emit-requirements -> acquire-wheelhouse -> verify-wheelhouse -> offline install -> editable install -> env-identity emit+check [-> publish output on 312] -> evaluate-drift -> d4-smoke -> evaluate-smoke -> governance manifest/policy/tested-identity/change-inventory -> FFmpeg fetch -> tests -> verify evidence (always) -> required uploads (always)"
+  ],
+  "package": [
+   "checkout -> Initialize dependency evidence workspace (dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity) -> Reference producer outcome (enforce) -> setup-python -> FFmpeg cache -> Fetch FFmpeg -> acquire-resolver -> verify-resolver-artifact -> bootstrap -> verify-resolver -> emit-requirements -> acquire-wheelhouse -> verify-wheelhouse -> offline install -> editable install -> build frozen sidecar -> env-identity emit+check -> evaluate-drift -> materialize reference (success-producer only) -> actual packaging comparison (success only) -> expected-lock diagnostic -> ffmpeg staging verify -> frozen smoke -> stage sidecar -> node/tauri build -> required uploads (always)"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "artifact": "rehp1civ-a-r554-findings",
+ "schema": "rehp1civ-a-r554-f/v1",
+ "created_utc_observed": "2026-12-09T02:51:20Z",
+ "F237_supersession": {
+  "authority": "OD-2 alt A + stage-d D2 — 'fresh merged-main green supersedes for progression; occurrence stays FAILED forever'",
+  "criteria": {
+   "original_failed_occurrence": "run 48058253844 att1 backend-3.14 — PRESERVED FAILED",
+   "corrective_ancestry": "075b2e94->0f41c6ad->10951e33->7f88cbbc merged via d9a137cd — VERIFIED",
+   "fresh_merged_main_execution": "run 48204783673 att1 all-six-green — VERIFIED",
+   "original_failed_identity_green": "test_export_cancel_terminates_and_preserves_sources PASSED on both backend legs — VERIFIED in evidence JSONLs",
+   "owner_authority": "this DEC-R554-OD13 — SATISFIED"
+  },
+  "disposition": "SUPERSEDED FOR PROGRESSION — historical occurrence FAILED permanently; mechanism (masked-exit precedence) superseded by accepted implementation",
+  "explicit": "original occurrence is NOT classified PASS"
+ },
+ "F238_resolution": {
+  "authority": "OD-3 + D3 — 'auto-resolve post-integration on fresh merged-main green + requirement-evidence association + independent disposition + explicit closure authority'",
+  "criteria": {
+   "fresh_merged_main_green": "run 48204783673 all-six-green — SATISFIED",
+   "requirement_evidence_association": "evidence JSONLs bind complete 4,932-identity inventory to commit d9a137cd/tree 30ef95d4 — SATISFIED",
+   "independent_disposition_reconciliation": "this record's independent reconciliation — SATISFIED",
+   "explicit_closure_authority": "DEC-R554-OD13 — SATISFIED"
+  },
+  "disposition": "RESOLVED — was missing-evidence, not a defect; merged-main evidence now exists",
+  "remaining_limitations": "none specific to F238"
+ },
+ "RC_U_disposition": {
+  "authority": "D6 + U9/U10 — 'resolved-by-supersession conditional on fresh merged-main green; historical causation remains unestablished'",
+  "assessment": "integrated candidate supersedes the failing code path (masked-exit precedence + observed-cancel cleanup ordering both corrected); fresh merged-main run exercised the same test identity green on both backend legs — qualifies as new occurrence evidence, not a rerun",
+  "disposition": "CLOSED FOR PROGRESSION BY SUPERSESSION — HISTORICAL ROOT CAUSE UNESTABLISHED — PERMANENT EVIDENCE LIMITATION RETAINED (exact D6 terminology)",
+  "not_claimed": "identical mechanisms, sole-cause attribution, universal race elimination, dynamic req-4 execution, historical invalidation"
+ },
+ "F243_release": {
+  "authority": "OD-4 + D4 — 'release only on fresh merged-main all-green + separate promotion DEC'",
+  "prerequisites": {
+   "controlled_integration": "d9a137cd merged — SATISFIED",
+   "integrated_tree_verified": "30ef95d4 — SATISFIED",
+   "merged_main_all_six_green": "48204783673 — SATISFIED",
+   "f237_superseded": "this record — SATISFIED",
+   "f238_resolved": "this record — SATISFIED",
+   "rc_u_dispositioned": "this record — SATISFIED",
+   "baseline_preserved": "4,905 + manifest digest enforced throughout — SATISFIED",
+   "owner_decision": "DEC-R554-OD13 — SATISFIED"
+  },
+  "disposition": "RELEASED — the promotion block is lifted; release is distinct from baseline activation (gated by PC-14 record)",
+  "dependency_order": "integration -> merged-main green -> F237/F238/RC-U -> this release -> promotion gate -> activation"
+ },
+ "preserved": {
+  "F264": "PERMANENT HISTORICAL EVIDENCE LIMITATION — missing ffmpeg diagnostic never reconstructed; not waived",
+  "TA_B": "CLOSED (r544-r2) — preserved", "CL_D": "CLOSED (r544-r2) — preserved",
+  "OD1_10": "ratified subject to DEC qualifications — preserved",
+  "DEC_D10": "integration-only — preserved", "DEC_R552_OD11": "preserved", "DEC_R553_OD12": "preserved",
+  "zero_source_charter": "preserved", "v6_semantics": "collection-only — preserved",
+  "c10_gap": "literal identifier unrecovered — preserved as limitation",
+  "req4": "inspection-only limitation — preserved; no dynamic result manufactured",
+  "n39": "+39/-0 authoritative (vs +47 narrative) — reconciliation preserved",
+  "both_mandatory_stops": "V5-R551 + original R5 stop — preserved"
+ }
+}

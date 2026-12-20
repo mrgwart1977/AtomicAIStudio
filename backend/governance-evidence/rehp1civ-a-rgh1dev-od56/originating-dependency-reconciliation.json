@@ -1,0 +1,35 @@
+{
+ "schema": "od56-originating-dependency/v1",
+ "artifact": "originating-dependency-reconciliation",
+ "authority": "DEC-RGH1DEV-OD56",
+ "created_utc_observed": "2026-12-10T21:39:46Z",
+ "originating_dependency": {
+  "classification": "composite owner-controlled sequencing restriction (no single sentence; three-layer binding chain)",
+  "layer_1": {
+   "record": "rehp1civ-a-rgh1b/proposal-b-plus.json :: sequencing_RGH1C",
+   "operative_wording": "\"1D verification + acceptance\" — RGH-1 program sequence terminates at RGH-1D",
+   "origin": "DEC-RGH1B-era frozen Alternative B+ proposal, owner-accepted",
+   "purpose": "interpose repository-governance hardening between REHP-1C-IV-A closure and resumed substantive development"
+  },
+  "layer_2": {
+   "record": "rehp1civ-a-rgh1c2/rgh1c2-record.json",
+   "operative_wording": "\"Track A evidence durability/permanent recovery DEFERRED ... Final RGH-1D blocked until Track A completes\"",
+   "origin": "RGH-1C2 decision record — couples the last program gate (RGH-1D) to Track A permanent durability",
+   "purpose": "prevent integrated acceptance declaration while evidence SPOF remains"
+  },
+  "layer_3": {
+   "record": "standing held-work convention (AGENTS.md; every OD authorization; cumulative session records)",
+   "operative_wording": "\"REHP implementation (REHP-1C-IV-B onward) remain held\"; \"never touch without separate explicit owner authorization\"",
+   "origin": "owner-authorization discipline established at REHP-1A and re-ratified continuously",
+   "purpose": "procedural enforcement of the interposition"
+  }
+ },
+ "independent_restrictions_identified_and_preserved": [
+  "IV-B technical prerequisites (AEC, TEI, environment identity, dependency controls per REHP-1A architecture) — unaffected",
+  "C4/C5/G1-R1/production/release/spending/provider holds — each independently gated, unaffected",
+  "Track A hardware dependency (two independent secure USB devices) — unaffected",
+  "worktree uncommitted-changes disposition — requires separate authority"
+ ],
+ "no_technical_or_safety_dependency_overridden": true,
+ "substitution_validity": "the restriction is owner-controlled sequencing only — no technical, safety, contractual or security prerequisite binds development eligibility itself to Track A/RGH-1D"
+}

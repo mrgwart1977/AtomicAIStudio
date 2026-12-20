@@ -1,0 +1,44 @@
+{
+  "artifact": "u5d0b-b3c-c4a-proposal-custody-manifest",
+  "namespace": "backend/governance-evidence/b3c-c4a/",
+  "associated_checkpoint": {
+    "accepted_main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d"
+  },
+  "chronology": "gate0a -> inventories -> proposed delta -> policy assessment -> compatibility/boundary -> negative+cevif plan -> readiness -> custody manifest",
+  "artifacts": {
+    "c4b-readiness-decision.json": {
+      "sha256": "fb74395a084542060a869e56f5c3dc97e569b593781201fc501c6be6eaa3efcc",
+      "size": 1480
+    },
+    "disposition-policy-assessment.json": {
+      "sha256": "b19e26b1f3bc7ba481bbb332c8e4c01d4f65b516d072a6e01714326326dec00d",
+      "size": 3086
+    },
+    "existing-membership-inventory.json": {
+      "sha256": "2885eb734837a3f3af933bfd39810d62a6338790e4588ba9af029e6094ee5a57",
+      "size": 169836
+    },
+    "gate0a-discovery.json": {
+      "sha256": "9ba487aed5fe4657934d0ddecd38441b2b61fa6683954e2011d1a8d1085f0811",
+      "size": 2038
+    },
+    "governance-compatibility-boundary.json": {
+      "sha256": "8089d988caac297256770b638300b3aa2ca2473d5de2734c53e0ea9b336e93ac",
+      "size": 3017
+    },
+    "negative-enforcement-cevif-plan.json": {
+      "sha256": "7021ae8c96cecfc5491354a9e050ab16a508b6e82e4ea29c386b6c3eb13f2ec9",
+      "size": 2289
+    },
+    "proposed-membership-delta.json": {
+      "sha256": "3bd323fe257fa02d195e562f004469390e75ff312f9a97d4979bf90723eba6e0",
+      "size": 17969
+    },
+    "qualification-inventory-193.json": {
+      "sha256": "f61846725b9557f64365470ad39d4fea49edb682358854e73c0732f3b60e5c93",
+      "size": 17288
+    }
+  },
+  "note": "all proposed representations NON-AUTHORITATIVE; proposed membership digest 5aeb48be.. pending owner ratification; no source/test/manifest/policy modification performed"
+}

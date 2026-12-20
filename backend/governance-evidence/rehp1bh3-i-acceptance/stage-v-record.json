@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-stage-v",
+ "schema": "rehp1bh3i-acceptance-stage-v/v1",
+ "created_utc_observed": "2026-12-07T06:20:00Z",
+ "run": {"id": "47753651771", "attempt": 1, "event": "push", "head_sha": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "workflow": "CI", "created_at": "2026-12-07T05:04:52Z", "conclusion": "success", "dispatch": false, "rerun": false},
+ "contexts": {
+  "changes": {"job": "146412008852", "conclusion": "success", "duration": "10s"},
+  "frontend": {"job": "146412086315", "conclusion": "success", "duration": "21s", "actually_executed": true},
+  "tauri-check": {"job": "146412086322", "conclusion": "success", "duration": "3m41s", "actually_executed": true},
+  "package": {"job": "146412086310", "conclusion": "success", "duration": "8m46s", "actually_executed": true},
+  "backend (3.12)": {"job": "146412086340", "conclusion": "success", "duration": "65m08s", "ceiling": "75m", "headroom": "9m52s"},
+  "backend (3.14)": {"job": "146412086355", "conclusion": "success", "duration": "53m38s", "ceiling": "75m", "headroom": "21m22s"}
+ },
+ "all_six_actually_executed_success": true,
+ "backend_legs": {
+  "common": {"collected": 4846, "unique_nodes": {"pass": 4836, "skip": 10, "fail": 0}, "phase_records": {"passed": 14519, "skipped": 10}, "session": "complete exitstatus 0", "protected_passed": "2190/2190 (zero missing/failed)", "new_identities": "29/29 passed (25 custody + 3 TestComponentsAggregateGuard in test_governance_execution_custody.py; +1 TestEcgSpecValidation::test_argv_aggregate_bound in test_governance_ecg.py)", "focused_116": "all passed", "skips_exact": ["test_c15_cli_detect.py::test_symlink_rejected", "test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "test_m3.py::test_release_resolution_real_github", "test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness", "test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "test_m4_2a.py::TestRealSdServer::test_real_graceful_stop", "test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails", "test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"]},
+  "312": {"interpreter": "CPython 3.12.10 win32 AMD64", "pytest": "9.2.0", "asserted": {"commit": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "ci_run_id": "47753651771", "ci_attempt": "1", "ci_job": "backend-312", "ci_sha": "6feb456de85a8cc4e31adb8478d36b33d6521dc4"}, "enforce_steps": "manifest success, policy success, tested-identity(push-variant) success, change-inventory skipped (PR-only, correct), Tests success, evidence-verify success, artifact-upload success"},
+  "314": {"interpreter": "CPython 3.14.10 win32 AMD64", "pytest": "9.2.0", "asserted": {"commit": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "ci_run_id": "47753651771", "ci_attempt": "1", "ci_job": "backend-314", "ci_sha": "6feb456de85a8cc4e31adb8478d36b33d6521dc4"}, "enforce_steps": "identical dispositions to 3.12 leg"}
+ },
+ "artifacts": {
+  "evidence_312": {"artifact_id": "16034705880", "name": "governance-evidence-backend-312-47753651771-1", "zip_bytes": 177608, "zip_sha256": "ed1a74bee8b493aadeb4dfa0aadfb167c57dfa582463fd7dce9c8f3441b10207", "extracted": "evidence-backend-312.jsonl", "extracted_bytes": 2985249, "extracted_sha256": "b7e0564dc71929134af0a27c115134a9b0453abb3ed3827c64e2591264a25c00"},
+  "evidence_314": {"artifact_id": "16033746564", "name": "governance-evidence-backend-314-47753651771-1", "zip_bytes": 177607, "zip_sha256": "9e12da4b4f9d82041f7b6d167fa67c795c8a7710abe4da9df431ac71fdd07620", "extracted": "evidence-backend-314.jsonl", "extracted_bytes": 2985249, "extracted_sha256": "b1289848724620ea6dfe102d012ab4fdc48d5079522003e17024bc388819f990"},
+  "package": {"artifact_id": "16031861620", "name": "atomic-dream-engine-nsis", "zip_bytes": 76721408, "zip_sha256": "afb99c7bd5999379d98a9cce3a2540e6bcbb0b0bf49f4d262941c5794ce58cb2", "installer": "Atomic Dream Engine_0.1.0_x64-setup.exe", "installer_bytes": 76717125, "installer_sha256": "0ed43de60b9269a67fe5c028cb1f624b29836a9d15aa0371872d4a8cee29789f", "executed": false, "availability": "retrieved-and-hashed, not installed/run"}
+ },
+ "dependencies_observed": {"python": ["3.12.10", "3.14.10"], "pytest": "9.2.0", "fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3 (pinned, no drift)", "pydantic": "2.14.4", "alembic": "1.20.1", "uvicorn": "0.55.0", "av": "19.0.2", "drift": "none material"},
+ "f87_timing": "backend legs 65m08s + 53m38s vs 75m ceilings; minimum headroom 9m52s (3.12) - tighter than prior stages (56-60m); no causal claim; CIPR retained high priority",
+ "result": "STAGE V PASS - all six contexts actually executed successfully; complete canonical evidence associated to merge commit 6feb456de85a8cc4e31adb8478d36b33d6521dc4 / tree af69b051"
+}

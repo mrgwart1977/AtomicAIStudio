@@ -1,0 +1,10 @@
+{
+  "schema": "pcs6cr1-source-analysis/v1",
+  "tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d (identical to candidate tree — reads are exact-tree)",
+  "endpoint": "app/api/routers.py:2043 get_compatibility -> compat_report.build_report(db, settings, hardware.probe())",
+  "models_field": "models = [_model_entry(spec) for spec in model_catalog.catalog()] — static catalog, independent of adapter_registry; smoke's 'adapter registry incomplete' message MISATTRIBUTES the assertion target",
+  "health_contract": "routers.py:128 health() -> trivial dict on open_router — proves liveness + completed lifespan only; no warmup of probe/DB/compat path",
+  "probe_path": "hardware.probe() -> _cached_probe (300s bucket): first call spawns powershell -NoProfile Get-CimInstance Win32_VideoController + nvidia-smi (if present) + ffmpeg -version — subprocess cost inside the request path; exceptions swallowed per-source but total latency unbounded",
+  "startup": "app/main.py lifespan completes migrations, storage sweep, worker_pool.start, AdapterRegistry, job_engine.start BEFORE serving — /health implies full init, but NOT probe warmup",
+  "registry_validity": "empty adapter registry is NOT what the assertion measures; models list empty is only possible if catalog() yielded zero specs or the request never returned 200"
+}

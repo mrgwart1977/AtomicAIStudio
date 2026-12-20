@@ -1,0 +1,47 @@
+{
+ "dev_supervisor_invocations": 8,
+ "dev_workload_launches": 6,
+ "dev_runs": [
+  {
+   "id": "dev1",
+   "purpose": "normal-path smoke",
+   "result": "PASS"
+  },
+  {
+   "id": "dev2",
+   "purpose": "violation->stop",
+   "result": "exposed log() kwarg collision killing observer thread; fixed (renamed violation field vkind)"
+  },
+  {
+   "id": "dev3",
+   "purpose": "stop latency",
+   "result": "STOP-INTEGRITY detect~12ms term~0.15ms"
+  },
+  {
+   "id": "dev4",
+   "purpose": "containment tree",
+   "result": "job-members [9808,34728,28584] all terminated; harness self-match false-orphan fixed"
+  },
+  {
+   "id": "dev5a",
+   "purpose": "observer_die injection",
+   "result": "STOP-OBSERVER term 0.14ms"
+  },
+  {
+   "id": "dev5b",
+   "purpose": "assign_fail injection",
+   "result": "REFUSED-CONTAINMENT pre-resume"
+  },
+  {
+   "id": "dev5c",
+   "purpose": "identity mismatch",
+   "result": "REFUSED-IDENTITY"
+  },
+  {
+   "id": "dev5d",
+   "purpose": "readiness failure",
+   "result": "REFUSED-OBSERVER"
+  }
+ ],
+ "budget": "10 dev executions authorized; 8 supervisor invocations / 6 workload launches used"
+}

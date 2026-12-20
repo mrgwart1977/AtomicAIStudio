@@ -1,0 +1,12 @@
+{
+ "stage": "pcs6c-r3-r20",
+ "doc": "05-resources",
+ "schema": "accounting/v3",
+ "diagnostics": "12/12 controls executed once each (PD-09/10 unexpected-failure results preserved)",
+ "process_creations": "~30/36 ceiling",
+ "signins": "2 (F-2-814: additional sign-in; diag.py v1 crashed on missing OUT dir - F-2-815 source defect corrected pre-run)",
+ "residual_processes": "4 residual sleepers at sweep (PD-04/08 grandchild 60s sleepers + gwart test remnants) - expire naturally, synthetic only",
+ "elapsed": "~40min/3h",
+ "storage": "diagnostic evidence <1MiB",
+ "recorded": "2026-12-17T00:55:16.378704+00:00"
+}

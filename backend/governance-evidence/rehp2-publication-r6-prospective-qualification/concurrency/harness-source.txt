@@ -1,0 +1,117 @@
+"""REHP-2 OD96 genuine concurrent publication qualification harness.
+Imports the actual candidate _publish_atomic from the qualification worktree.
+No mocking of os.link; scheduling barriers control order only.
+"""
+import hashlib, importlib.util, json, multiprocessing as mp, os, sys, time
+
+QT = r'C:\Users\gwart\AppData\Local\Temp\od96\qt'
+MOD_PATH = os.path.join(QT, 'backend', 'governance', 'dep_lock.py')
+EXPECTED_SHA = hashlib.sha256(open(MOD_PATH, 'rb').read()).hexdigest()
+OUT = r'C:\Users\gwart\AppData\Local\Temp\od96\conc-results.jsonl'
+
+def _load():
+    be = os.path.join(QT, 'backend')
+    if be not in sys.path:
+        sys.path.insert(0, be)
+    import governance.dep_lock as m
+    assert m.__file__ == MOD_PATH, f'import resolved {m.__file__}'
+    return m
+
+def _sha(b): return hashlib.sha256(b).hexdigest()
+
+def worker(go_ns, trial, who, payload, fixdir, q):
+    m = _load()
+    part = os.path.join(fixdir, who + '.part')
+    with open(part, 'xb') as fh:
+        fh.write(payload)
+    dst = os.path.join(fixdir, 'dest.whl')
+    while time.perf_counter_ns() < go_ns:
+        pass
+    t0 = time.perf_counter_ns()
+    err = None
+    try:
+        m._publish_atomic(part, dst, cleanup_staging=True)
+        result = 'published'
+    except Exception as exc:
+        result = 'refused'
+        err = f'{type(exc).__name__}: {exc}'
+    t1 = time.perf_counter_ns()
+    q.put({'trial': trial, 'who': who, 't_enter': t0, 't_exit': t1,
+           'result': result, 'error': err,
+           'part_survives': os.path.exists(part)})
+    # caller-owned staging cleanup for the loser
+    if result == 'refused' and os.path.exists(part):
+        os.unlink(part)
+
+def run_trial(trial, mode, favored=None):
+    fixdir = os.path.join(r'C:\Users\gwart\AppData\Local\Temp\od96\fix', f't{trial:02d}')
+    os.makedirs(fixdir)
+    pa, pb = (f'PAYLOAD-A-{trial}'.encode() * 7), (f'PAYLOAD-B-{trial}'.encode() * 11)
+    dst = os.path.join(fixdir, 'dest.whl')
+    go = time.perf_counter_ns() + 300_000_000
+    if mode == 'A-favored':
+        go_b = go + 150_000   # B delayed 150us (< ~600us publish window)
+    elif mode == 'B-favored':
+        go_b = go - 150_000   # B releases early
+    else:
+        go_b = go
+    ctx = mp.get_context('spawn')
+    q = ctx.Queue()
+    a = ctx.Process(target=worker, args=(go, trial, 'A', pa, fixdir, q))
+    b = ctx.Process(target=worker, args=(go_b, trial, 'B', pb, fixdir, q))
+    a.start(); b.start(); a.join(30); b.join(30)
+    recs = sorted((q.get(), q.get()), key=lambda r: r['who'])
+    winner = [r for r in recs if r['result'] == 'published']
+    loser = [r for r in recs if r['result'] == 'refused']
+    overlap = max(r['t_enter'] for r in recs) < min(r['t_exit'] for r in recs)
+    verdict = {'trial': trial, 'mode': mode, 'records': recs,
+               'overlap_ns': min(r['t_exit'] for r in recs) - max(r['t_enter'] for r in recs)}
+    checks = {
+        'exactly_one_winner': len(winner) == 1,
+        'exactly_one_loser': len(loser) == 1,
+        'dest_digest_winner': os.path.exists(dst) and _sha(open(dst,'rb').read()) == (_sha(pa) if winner and winner[0]['who']=='A' else _sha(pb)),
+        'no_overwrite': os.path.exists(dst) and len(open(dst,'rb').read()) == (len(pa) if winner and winner[0]['who']=='A' else len(pb)),
+        'winner_part_cleaned': winner and not winner[0]['part_survives'],
+        'loser_part_preserved_for_caller': loser and loser[0]['part_survives'],
+        'loser_not_deleted_by_other': loser and loser[0]['part_survives'],
+    }
+    if mode == 'simultaneous':
+        checks['overlap_demonstrated'] = overlap
+    # favored trials: overlap recorded but not asserted — an early-released
+    # favored worker may legitimately finish before the unfavored enters;
+    # that serialized outcome IS the favored ordering. Schedule-level overlap
+    # is asserted separately below.
+    verdict['checks'] = checks
+    verdict['pass'] = all(checks.values())
+    verdict['dst_sha256'] = _sha(open(dst,'rb').read()) if os.path.exists(dst) else None
+    with open(OUT, 'a') as fh:
+        fh.write(json.dumps(verdict, sort_keys=True) + '\n')
+    return verdict
+
+def main():
+    assert hashlib.sha256(open(MOD_PATH,'rb').read()).hexdigest() == EXPECTED_SHA, 'candidate module mutated'
+    open(OUT, 'w').close()
+    trials = ([('A-favored','A')]*10 + [('B-favored','B')]*10 + [('simultaneous',None)]*10)
+    results = []
+    for i,(mode,fav) in enumerate(trials,1):
+        v = run_trial(i, mode, fav)
+        results.append(v)
+        print(i, mode, 'winner:', [r['who'] for r in v['records'] if r['result']=='published'],
+              'overlap_ns:', v['overlap_ns'], 'pass:', v['pass'], flush=True)
+    npass = sum(1 for v in results if v['pass'])
+    overlapped = sum(1 for v in results if v['overlap_ns'] > 0)
+    # schedule-level: each favored group must exercise BOTH winner orderings
+    grp = {'A-favored': set(), 'B-favored': set(), 'simultaneous': set()}
+    for v in results:
+        w = [r['who'] for r in v['records'] if r['result'] == 'published']
+        if w:
+            grp[v['mode']].add(w[0])
+    orderings_ok = all(g == {'A', 'B'} for g in grp.values())
+    sched_overlap = overlapped >= 20  # schedule must demonstrate genuine overlapping execution
+    print(f'TRIALS {npass}/30 pass | overlapping executions demonstrated: {overlapped}/30')
+    print('winner orderings per group:', {k: sorted(v) for k, v in grp.items()}, '| both orderings in every group:', orderings_ok)
+    print('schedule-level overlap demonstrated:', sched_overlap)
+    return 0 if npass == 30 and orderings_ok and sched_overlap else 2
+
+if __name__ == '__main__':
+    sys.exit(main())

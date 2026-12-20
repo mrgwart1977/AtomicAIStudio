@@ -1,0 +1,13 @@
+R41 STAGE-A/B ADMISSION RECORD
+authority 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253/49464062375-1
+substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+custody R37 acd85f35 + R38 92b73d15 + R39 4f04c777 + R40 9b565248 all 9/9
+candidate r3 9a52d641/47750B staged byte-identical .od180-stage/
+supervisor 25cb7a97 + 7 workloads staged byte-identical
+launcher ab473dd7 (.od158-sup, unmodified); cfg-vs12-r41.json 334B
+host python.exe 246221b5 (PY=sys.executable contract; pythonw NOT used)
+roster slice CASES_ONLY=VS-12 -> 36 NOT-EXECUTED ledger exclusion
+compile-disclosure reconciled: in-memory compile() of driver artifact —
+no bytecode file/import/execution; disclosed accurately, not as parsing
+F-2-842 CLOSED-QUALIFIED (owner-approved, driver scope)
+predicted processes 5 <=8; deadline 240s launcher / 121.5s case

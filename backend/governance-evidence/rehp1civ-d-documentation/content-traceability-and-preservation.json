@@ -1,0 +1,25 @@
+{
+  "record": "od64-content-traceability-and-preservation",
+  "originating_documentation_authority": {
+    "binding": ["P11 (rehp1civ0-r1 stage-p): IV-C folds into IV-B verification; IV-D = later closeout stage", "OD57 critical-path: IV-D = later closeout docs", "OD-1..OD-8 ratified stage designations", "IV-R1..R20 / O1..O15 / S1..S7 / B15 / R-S1..R-S9 contract authorities", "45-node ratified inventory b1a6de07", "IV-A closure (d9a137cd/#237) and IV-B closure (0f73761c/#245) authorities", "OD56 sequencing substitution", "OD63 readiness assessment"],
+    "precedent_only": "PR #224 C-IV-D consolidated closeout doc (shape reference; closure effective on doc merge)",
+    "not_invented": "no new documentation or technical requirements introduced"
+  },
+  "descriptive_sync_inventory": {
+    "AGENTS.md": ["completed-milestone enumeration: IV-A + IV-B formally closed", "release-engineering state: IV-B closure + IV-D pending + held list updated", "checkpoint line: 0f73761c / 4968 / 2190 / 404 Tier-2 (labeled snapshot; live authority = newest create-only promotion record)", "held-work sentence: IV-D closeout acceptance pending; IV-E onward scope corrected (AEC-R13..15 env identity etc.); completed-parenthetical adds IV-B 2026-12-11"],
+    "ROADMAP.md": ["single REHP-1C–REHP-6 cell: IV-B formally closed (merge/PR/CI/baseline/OD62), IV-D pending, REHP-1D identified and held"],
+    "deferred_not_corrected": "unrelated stale REHP-1B descriptive statements (F-IVD-07): ROADMAP REHP-1B row already accurate (technically complete, closure pending); no out-of-scope edit made"
+  },
+  "finding_dispositions": "OD58 failure permanently preserved (entry 20/32 mandatory; additive correction; candidate non-causality as supported inference); R5/R5.5, V5-R551, F264, RC-U, auth-noncompliance, A+ shared-principal, workflow-trust, provider-origin/duplicate-context, durability, TOCTOU - all preserved, none reopened/waived",
+  "recommendation_dispositions": "GR-71..144 incorporated; GR-145 (consolidated descriptive sync), GR-146 (docs/technical boundary separation), GR-147 (no premature self-certification), GR-148 (exact authority + full identities), GR-149 (preserve AGENTS operational instructions), GR-150 (semantic doc review), GR-151 (PR vs merged-main verification distinction), GR-152 (no substantive promotion for docs), GR-153 (repo main vs substantive checkpoint), GR-154 (REHP-1D and RGH-1D separate), GR-155 (deferred obligations inactive), GR-156 (separate publication/integration/closure gates)",
+  "final_preservation": {
+    "remote_main_and_checkpoint": "0f73761c unchanged (no push/PR/merge performed)",
+    "baselines": "4,905 / 4,932 / 4,935 historical + 4,968 accepted - all preserved",
+    "inventories": "Tier-1 2190+12 N_A manifest 5aeb48be; Tier-2 404/14; policy d3b7d962; frozen skips unchanged",
+    "native_governance": "ruleset 26991619, 7 contexts @15368, strict checks, SHA pinning, empty bypass inventory, A+/AT-01..10",
+    "original_worktree": "impl/u5d0b-rehp-1b-h3-i @ b6c84b28 + 4 modified tracked files (+294/-68) + staged/unstaged state + stale local main 3fecfeda + untracked evidence preserved untouched",
+    "ivb_candidate": "impl/rehp1civ-b-aec-evaluator @ f7bb5514 preserved",
+    "track_a": "OD57-OD64 evidence assigned to future Track A archive scope",
+    "holds": "IV-D formal closure, REHP-1D, subsequent REHP, AEC-R13..15, C4(47), M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4 coverage, worktree disposition, Track A, RGH-1D, production, release, provider calls, unapproved downloads, spending - ALL HELD"
+  }
+}

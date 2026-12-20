@@ -1,0 +1,166 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "03-roster-reconciliation",
+ "schema": "roster/v1",
+ "top_level": {
+  "VS-01": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-02": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-03": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-04": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-05": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-06": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-07": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-08": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-09": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-10": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-11": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-12": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-13": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-14": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-15": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-16": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-17": {
+   "recorded": "PASS",
+   "reconciled": "PASS"
+  },
+  "VS-18": {
+   "recorded": "FAIL",
+   "reconciled": "FAIL (F-2-797 harness inject-timing defect; supervisor verdict technically correct)"
+  },
+  "VS-19": {
+   "recorded": "PASS",
+   "reconciled": "UNAUTHORIZED - acceptance-ineligible (F-2-798)"
+  },
+  "VS-20": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-21": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-22": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-23": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-24": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-25": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-26": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-27": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-28": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-29": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-30": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-31": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-32": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-33": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-34": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-35": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  },
+  "VS-36": {
+   "recorded": "NOT-EXECUTED (VS-20) / unrecorded (VS-21..36 - F-2-799)",
+   "reconciled": "NOT-EXECUTED"
+  }
+ },
+ "subordinate": {
+  "VS-14B": {
+   "recorded": "PASS (REFUSED-BUDGET)",
+   "reconciled": "PASS - subordinate control, separately accounted"
+  }
+ },
+ "counts": {
+  "executed": 20,
+  "pass": 18,
+  "fail": 1,
+  "unauthorized_pass": 1,
+  "not_executed": 17
+ },
+ "note": "original 21-entry surviving ledger preserved unmodified at pcs6c-r3-r11/10-qualification-ledger.json; this is a separate append-only reconciliation",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

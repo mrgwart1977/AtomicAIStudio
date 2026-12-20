@@ -1,0 +1,18 @@
+{
+ "bypass_actors": [],
+ "conflicting_pr": null,
+ "enforcement": "active",
+ "remote_branch_before": "absent",
+ "required_contexts": [
+  "changes",
+  "backend (3.12)",
+  "backend (3.14)",
+  "frontend",
+  "tauri-check",
+  "package",
+  "governance-accept"
+ ],
+ "ruleset": 26991619,
+ "schema": "r2p-preflight/v1",
+ "sha_pinning": "preserved; no new actions introduced"
+}

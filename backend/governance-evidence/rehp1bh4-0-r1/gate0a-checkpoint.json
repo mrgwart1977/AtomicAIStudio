@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1bh4-0-r1-gate0a",
+ "schema": "rehp1bh4-0-r1-gate0a/v1",
+ "created_utc_observed": "2026-12-08T00:15:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-866..895 - read-only bounded reconciliation ONLY; zero source/test/CI/commit/push/merge/promotion/executable verification",
+ "accepted_checkpoint": {
+  "remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "merge_parents": ["6feb456de85a8cc4e31adb8478d36b33d6521dc4", "40863037f89ee03483e848b09278468d5b543f46"],
+  "pr233": "MERGED 2026-12-07T15:49:04Z",
+  "merged_main_ci": "47858711758/1 all six contexts success",
+  "verified_via": "fresh git ls-remote + cat-file"
+ },
+ "accepted_baseline": "collection 4879; ci 4869/10 per leg; local 4862/17; focused 149; tier2 333; h3ii 33; h3i 29; uem 12; tei 32; aec 53; verifier/reporter 87; qualification 193; enrollment 227; protected 2190/23 files/6 exceptions; migration 0030_u4",
+ "prior_custody_verified": {
+  "acceptance_manifest": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5 @3410B",
+  "h4_0_manifest": "e717c5f26bd4733afb0534e93a8196c482515823008c87604731d58399ca3e42 @9174B - 26/26 entries re-verified + receipt 95ec09711ac0bf910ce296bdf2a5a2425149bca7c0b3366c37dfbced9509682d @722B",
+  "h4_0_gate0a": "fa23aaf1114b99631563a0ca67e1bf9b8411b4db922d1e0122eca8701845cc2d",
+  "h4_0_stagea": "f82fbd4f37a07d0e999457c9d5ac872618cdacb9d82e9cf1fe1738ba1dfde3e6"
+ },
+ "worktree_preservation": {
+  "h3ii": "HEAD=40863037 tracked-clean; remote branch = 40863037",
+  "h3i_stopped": "six digests ALL MATCH",
+  "h12h1": "06be95b6 clean", "h3i_r3": "36b4c6e tracked-clean", "local_main": "3fecfeda stale"
+ },
+ "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH", "recipe": "14 untracked docs/{a8,c1,c2}-evidence; preserved verbatim"},
+ "invariants": {"membership": "2190 digest 5aeb48be... MATCH", "policy": "d3b7d962... MATCH 6 exceptions", "ruleset": "26991619 active", "otel": "pin 1.45.3; local bounded 1.45.2 exception", "ceilings": "75min x2", "skips": "10 CI + 17 local"},
+ "selected_direction": "Alternative B - bounded cross-layer integration verification via existing interfaces; C conditional on demonstrated defect + separate authorization",
+ "historical_limitation": "H4-V1..V10 member text partially unavailable; F131 registered; prospective spec proposed under distinct H4-IVS/v1 family",
+ "findings_registered": ["F131 historical requirement limitation", "F132 source inventory", "F133 completion wording", "F134 regression allocation", "F135 static boundary", "F136 resource limitation", "F137 environment readiness", "F138 completeness"],
+ "mandatory_stop": "per DEC-894",
+ "prohibitions": "read-only; no source/test/doc mutation; no execution/CI/commits; no evidence overwrite",
+ "gate0_result": "PASS"
+}

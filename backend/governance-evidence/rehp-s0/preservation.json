@@ -1,0 +1,11 @@
+{
+  "artifact": "rehp-s0-preservation",
+  "schema": "rehps0-preserve/v1",
+  "created_utc_observed": "2026-12-05T15:09:00Z",
+  "deliverable": 26,
+  "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH"},
+  "preserved": "14 historical artifacts, g3f245+twin, branches/worktrees, failed+successful candidates, all closures, PR#220 evidence, REHP-0, rehp0-final, REHP-1A evidence — no cleanup",
+  "contracts": "ten units + eight families + cached semantics + migration 0030_u4",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+  "boundary": "1 branch (docs/u5d0b-rehp-s0-sync), 1 commit (6e9da61), 1 push, 1 PR (#225), 1 PR-CI run (47532495346); zero merges/amendments/rebases/pytest/diagnostics/installs/CI-reruns/workflow/timeout/package/credential/permission/ruleset changes; zero evidence deletion/finalized overwrites"
+}

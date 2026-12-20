@@ -1,0 +1,31 @@
+{
+  "record": "od65-publication-and-pr-identity",
+  "publication_command": {
+    "argv": "git push origin docs/rehp1civ-d-consolidated-closeout",
+    "cwd": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-ivd-docs",
+    "remote": "https://github.com/mrgwart1977/AtomicAIStudio.git",
+    "actor": "Devin (agent) under owner authorization DEC-REHP1C4D-OD65",
+    "timestamp_utc": "2026-12-11T12:53Z (machine-observed, push output)",
+    "exit_status": 0,
+    "stderr_note": "ordinary new-branch publication only; no force/refspec/tag/retry"
+  },
+  "remote_branch_verification": {
+    "remote_branch_sha": "c9229dc81794ce2b032236f7a94055a7e355db42",
+    "remote_main_sha": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+    "provider_commit_view": {"sha": "c9229dc81794ce2b032236f7a94055a7e355db42", "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be", "parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc"]},
+    "unauthorized_advancement": "none",
+    "additional_commits": "none"
+  },
+  "pull_request": {
+    "argv": "gh pr create --repo mrgwart1977/AtomicAIStudio --base main --head docs/rehp1civ-d-consolidated-closeout --title \"docs: consolidate REHP-1C-IV closeout and synchronize accepted status\" --body <disclosed>",
+    "number": 246,
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/246",
+    "state": "open",
+    "mergeable": true,
+    "head": "c9229dc81794ce2b032236f7a94055a7e355db42",
+    "base": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+    "draft": false,
+    "body_disclosure": "OD64+OD65 authority; exact candidate/base identities; 3-file doc scope; consolidated closeout content; bounded AGENTS/ROADMAP sync; no technical changes; checkpoint 0f73761c + baseline 4968 unchanged; OD58 failure preserved; IV-D closure held; expected doc-only applicability; separate guarded integration authorization required",
+    "not_performed": "no auto-merge, reviewer assignment, labels, milestone, unrelated PR changes"
+  }
+}

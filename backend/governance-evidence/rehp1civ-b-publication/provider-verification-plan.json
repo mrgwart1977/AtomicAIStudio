@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-b-publication-provider-verification-plan",
+ "schema": "publication-verification-plan/v1",
+ "created_utc_observed": "PREDECLARED-BEFORE-PUBLICATION",
+ "authority": "DEC-REHP1C4BI-OD60",
+ "candidate": {
+  "commit": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "parent": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "branch": "impl/rehp1civ-b-aec-evaluator",
+  "scope": "A backend/governance/aec_eval.py + M backend/tests/test_governance_aec_eval.py (+437) — verified by change-inventory; no vendor/untracked artifacts in tree"
+ },
+ "authorized_mutations": [
+  {"op": 1, "argv": "git push origin impl/rehp1civ-b-aec-evaluator:impl/rehp1civ-b-aec-evaluator", "kind": "ordinary non-force push to identically named remote branch; remote verified absent pre-push"},
+  {"op": 2, "argv": "gh pr create --repo mrgwart1977/AtomicAIStudio --base main --head impl/rehp1civ-b-aec-evaluator --title 'REHP-1C-IV-B: AEC integrated evaluator and ratified N_B coverage' --body <disclosure>", "kind": "one PR creation; no draft/reopen/comment/label"}
+ ],
+ "remote": "origin -> https://github.com/mrgwart1977/AtomicAIStudio (principal: gh CLI authenticated user)",
+ "provider_contexts": {
+  "workflow": "CI (workflow id 411668112), triggers push[main]/pull_request/dispatch; PR occurrence only (push to non-main branch does NOT trigger — workflow push trigger is main-only)",
+  "expected_contexts": ["changes", "backend (3.12)", "backend (3.14)", "frontend", "tauri-check", "package", "governance-accept"],
+  "integration": "GitHub Actions @15368",
+  "applicability_expectation": "diff = backend/governance/aec_eval.py + backend/tests/test_governance_aec_eval.py -> backend group true; frontend/tauri/package expected false per classifier (legitimate path-filtered skip reported as skipped); governance-accept always runs and must emit semantic PASS; changes must succeed",
+  "attempt": 1
+ },
+ "backend_expectations_per_leg": {
+  "collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "errors": 0, "exit": 0,
+  "skip_set": "10 established provider (Linux) skip identities — distinct from the 17 local-windows set",
+  "regressions": "all 32 mandatory + all 45 ratified IV identities (12 N_A + 33 N_B) passing",
+  "reconciliation": "4935 + 33 = 4968; zero protected skips; zero unauthorized identities",
+  "enforcement": "manifest+policy --require-ratified PASS; tested-identity PASS (parents = base+head); change-inventory PASS; evidence-enforce PASS",
+  "fixture": "fetch-ffmpeg.ps1 sha256-verified vendor/ffmpeg -> bundled-binary isolation regression passes on both legs"
+ },
+ "synthetic_merge": "github.sha = synthetic merge; parents = [pull_request.base.sha=23ba4f48, pull_request.head.sha=f7bb5514]; merge tree must equal candidate tree bc5991fd (clean merge, no conflicts)",
+ "mandatory_stop": "any identity/applicability/conclusion/context/skip/count/evidence discrepancy -> STOP; no rerun/dispatch/repair"
+}

@@ -1,0 +1,34 @@
+{
+  "artifact": "rr07-consolidated-formal-closure-record",
+  "effective_closure_utc": "2026-12-05T02:12Z",
+  "owner_authorization": "U-5d-0b RR-07-E FINAL CLOSEOUT RECONCILIATION, EXACT-HEAD DOCUMENTATION MERGE, MERGED-MAIN VERIFICATION AND FORMAL RR-07 CLOSURE AUTHORIZATION (DEC-RR07-39..48)",
+  "formally_closed": {
+    "RR-07-A": "dependency compatibility assessment — closed",
+    "RR-07-B": "controlled causal verification — closed (limitations preserved)",
+    "RR-07-C": "compatibility correction + targeted recovery — closed (limitations preserved)",
+    "RR-07-D": "technical acceptance — closed",
+    "RR-07-E": "documentation closeout — closed",
+    "RR-07_consolidated": "CLOSED at 2026-12-05T02:12Z — effective only upon this record's creation following authorized merge + verified fresh merged-main CI + promotion; no backdating"
+  },
+  "incident_chronology": "C-IV-B Formal A-E success -> Formal F failure (1,771 identical failures on both backend legs, run 47395381228, candidate 699e34c / PR #220) -> otel>=1.46.0 get_logger signature incompatibility diagnosis -> RR-07-A assessment -> RR-07-B controlled causal verification (1.45.3 ok / 1.46.0 TypeError) -> RR-07-C one-file correction f07ff11 (otel-api==1.45.3) -> original PR CI backend-3.14 cancelled at 75-min ceiling at 62% zero failures -> owner-authorized targeted rerun succeeded -> cross-attempt combined acceptance -> RR-07-D exact-head merge e7e5b71 via PR #221 + fresh merged-main 47448900963 all-green -> checkpoint promoted -> RR-07-E docs-only closeout 00a5262d via PR #222 + merged-main 47457973110 all-green -> checkpoint promoted to b496072 -> THIS formal closure",
+  "exact_correction": "backend/pyproject.toml opentelemetry-api==1.45.3 (temporary compatibility pin; rationale comment preserved) — maintenance obligation + separately authorized retirement criteria",
+  "technical_acceptance": "both merged-main verifications: 4631/4621/10-exact-skips/exit0; 193 qual + 227 enroll + 1997 protected + 85 gov-infra passed; zero violations; fresh sidecar+NSIS packaging",
+  "residual_limitations_register": [
+    "1. Diagnostic B child-process exit status not directly captured",
+    "2. Diagnostic B complete traceback not retained",
+    "3. Supplemental Formal B execution exceeded original enumeration allowance",
+    "4. Verbatim supplemental command unavailable",
+    "5. Original cancelled CI canonical evidence unavailable",
+    "6. Original cancelled pytest exit status unavailable",
+    "7. Cancelled-job log custody partial",
+    "8. SQLAlchemy 2.1.9->2.1.10 cross-attempt drift specifically ratified",
+    "9. Complete runner and dependency-distribution equivalence not established",
+    "10. Original performance degradation cause unestablished",
+    "11. Compatibility pin remains a temporary maintenance obligation",
+    "12. Complete dependency reproducibility unestablished"
+  ],
+  "maintenance_obligations": ["otel pin periodic upstream compatibility reassessment", "security review of pinned version", "retirement only under separate authorization after compatibility verification"],
+  "future_separately_gated": ["D2-D8", "ECG", "CIPR (high-priority)", "REHP (proposed only; incl. verification-environment identity requirement per DEC-RR07-48)"],
+  "unrelated_holds": "C-IV-B/C/D integration+closure, β3-D/E, G1-R1, M4.1, C4+47, C5, DeepSeek B2b, RR-05, all production/qualification/provider holds — unchanged",
+  "no_backdating": true
+}

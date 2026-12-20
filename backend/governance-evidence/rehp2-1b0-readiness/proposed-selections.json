@@ -1,0 +1,1394 @@
+{
+ "artifact": "rehp2-1b0-proposed-selections",
+ "schema": "rehp2-1b0-selections/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "selection_authority": "proposed - NOT activated; owner-approved-version-selection provenance class pending ratification",
+ "locks_proposed": {
+  "dep-locks/ci-windows-py3.12.json": {
+   "env_key": "ci-windows-py3.12",
+   "entries": 40,
+   "note": "backend 3.12 leg expected set"
+  },
+  "dep-locks/ci-windows-py3.14.json": {
+   "env_key": "ci-windows-py3.14",
+   "entries": 40,
+   "note": "identical names+versions to 312 proposal; separate env_key binding"
+  },
+  "dep-locks/ci-windows-package.json": {
+   "env_key": "ci-windows-py3.12",
+   "entries": 40,
+   "note": "package-leg surface; distinct lock_id from backend-312 lock (env_key identical - leg distinguished by lock_id + workflow step binding)"
+  }
+ },
+ "common_fields": {
+  "resolver": {
+   "name": "pip",
+   "version": "26.3"
+  },
+  "integrity": "all index-acquired entries 'unavailable' pending acquisition; project entry 'not_applicable' (editable, no artifact)",
+  "source": "index 'pypi' for acquired entries; null for editable project",
+  "install_mode": "atomic-dream-engine-backend = editable; all others standard",
+  "applies_to": "['*'] within each env-keyed lock"
+ },
+ "entry_sets": {
+  "shared_with_package": 33,
+  "ci_only_proposed": [
+   "iniconfig",
+   "pluggy",
+   "pygments",
+   "pytest",
+   "pytest-asyncio",
+   "ruff"
+  ],
+  "pkg_only_proposed": [
+   "altgraph",
+   "pefile",
+   "pyinstaller",
+   "pyinstaller-hooks-contrib",
+   "pywin32-ctypes",
+   "setuptools"
+  ],
+  "roles": "direct = pyproject dependencies (11) + dev extras (pytest,pytest-asyncio,ruff) + pyinstaller (pkg) + project itself; all others transitive"
+ },
+ "entries": {
+  "ci-windows-py3.12": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pygments",
+    "version": "2.21.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pytest",
+    "version": "9.2.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pytest-asyncio",
+    "version": "1.5.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "ruff",
+    "version": "0.17.7",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   }
+  ],
+  "ci-windows-py3.14": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pygments",
+    "version": "2.21.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pytest",
+    "version": "9.2.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pytest-asyncio",
+    "version": "1.5.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "ruff",
+    "version": "0.17.7",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   }
+  ],
+  "ci-windows-package": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "altgraph",
+    "version": "0.17.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "source": {
+     "index": null,
+     "artifact_sha256": null
+    },
+    "integrity": "not_applicable"
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pefile",
+    "version": "2024.8.26",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.11",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pywin32-ctypes",
+    "version": "0.2.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "source": {
+     "index": "pypi",
+     "artifact_sha256": null
+    },
+    "integrity": "unavailable"
+   }
+  ]
+ },
+ "ambient_exclusions": {
+  "names": [
+   "argcomplete",
+   "filelock",
+   "pipx",
+   "platformdirs",
+   "userpath"
+  ],
+  "rationale": "runner-image tooling, not resolved from our declaration; require declared-difference channel (proposed dep-locks/declared-ambient.json consumed by drift evaluation - additive OD83-B change)"
+ },
+ "pip_handling": "pip 26.3 recorded as resolver identity, excluded from lock entries (resolver is tooling, not locked dependency); pip version policy = recorded + compared, self-upgrade not enforced in v1",
+ "selection_ambiguities": "ZERO on shared names (all three inventories agree on every shared version); ambient set is the only per-leg difference"
+}

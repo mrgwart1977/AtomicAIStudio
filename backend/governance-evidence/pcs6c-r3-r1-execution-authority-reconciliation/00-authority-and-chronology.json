@@ -1,0 +1,82 @@
+{
+  "schema": "pcs6cr3r1-chronology/v1",
+  "authorization": "DEC-PCS6CR3R1-OD140",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "origin_main": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "drift": "none",
+  "candidate": {
+    "commit": "859e505264145cd441d85e7ba56a6776aced813c",
+    "tree": "1988b850eb7741c9b91dfef806588967e92de0fe",
+    "parent": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+    "branch": "fix/pcs6-smoke-diagnostic-fidelity",
+    "worktree": "AtomicAIStudio-r3",
+    "clean": true,
+    "pushed": false,
+    "files": 2,
+    "diffstat": "+576/-14"
+  },
+  "chronology_observed_local_utc_minus_5": [
+    {
+      "t": "~07:1x",
+      "event": "OD139 stage began: custody verify + interpreter inventory",
+      "source": "inferred from first tool calls"
+    },
+    {
+      "t": "07:23:17",
+      "event": "reconciliation + implementation plan sealed (00/01) — before tracked edits",
+      "source": "write_plan.py mtime"
+    },
+    {
+      "t": "~07:3x",
+      "event": "worktree AtomicAIStudio-r3 created; first tracked edit ci.yml smoke step",
+      "source": "inferred"
+    },
+    {
+      "t": "07:40:43",
+      "event": "last test-file edit (TestSmokeDiagnostics)",
+      "source": "mtime"
+    },
+    {
+      "t": "~07:4x",
+      "event": "V3 PSParser PASS; V4 dev run 1: 17 executions, 3 test-harness failures",
+      "source": "inferred"
+    },
+    {
+      "t": "~07:5x",
+      "event": "V4 run 2: 17 executions (cumulative direct 34 — ceiling 30 breached at its 14th execution)",
+      "source": "inferred"
+    },
+    {
+      "t": "~07:5x",
+      "event": "V5 suite 3.14 first run 126/126; V5 suite 3.12 first run 125/126 — zero-byte err.log retention defect found",
+      "source": "inferred"
+    },
+    {
+      "t": "07:57:26",
+      "event": "corrective tracked edit: empty-log retention branch added to ci.yml",
+      "source": "ci.yml mtime"
+    },
+    {
+      "t": "08:02:42",
+      "event": "V5 suite 3.14.7 re-run 126/126 (final content)",
+      "source": "v5-314.log mtime"
+    },
+    {
+      "t": "08:07:57",
+      "event": "V5 suite 3.12.16 re-run 126/126 (final content)",
+      "source": "v5-312.log mtime"
+    },
+    {
+      "t": "08:09:12",
+      "event": "candidate commit 859e505 frozen (parent 21c84a6c)",
+      "source": "git committer date"
+    },
+    {
+      "t": "08:09:48",
+      "event": "manifest sealed",
+      "source": "manifest mtime"
+    }
+  ],
+  "elapsed_governed": "~1h00m (well under 3h ceiling)",
+  "narrative_correction": "OD139 report stated '~5.6h->within time' — INCORRECT MEASUREMENT; actual governed elapsed ~1h; no time breach occurred; statement error registered"
+}

@@ -1,0 +1,10 @@
+R38 STAGE REPORT — CONTROLLED FOCUSED OBSERVATION QUALIFICATION
+Occurrence: single authorized, executed 2026-12-18, gwart console,
+pythonw.exe (da361959) host, exit 1. Creations 4/20. Controls: QO-01..10
+PASS (5 REAL, 5 INJECTED); QO-11 FAIL -> F-2-842 driver-ordering defect
+(contract upheld on exercised path; positive STOP+RUNNING->PASS leg
+unobtained); QO-12 PASS-STATIC (stage-D; in-occurrence leg NOT-EXECUTED).
+Ledger: 28 PASS + 1 PASS-STATIC + 1 FAIL = 30 (mechanical).
+F-2-838 + F-2-840 proposed CLOSED-QUALIFIED (helper scope).
+Outcome: INCOMPLETE OCCURRENCE. Next: corrected driver + separately
+authorized re-occurrence (DEC-PCS6CR3R39 proposed).

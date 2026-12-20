@@ -1,0 +1,91 @@
+{
+ "artifact": "rehp2-0-originating-authority-and-requirements",
+ "schema": "rehp2-0-authority/v1",
+ "created_utc_observed": "2026-12-12T17:43:49Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "originating_authority": {
+  "milestone": "\"REHP-2\": {\"scope\": \"reproducible deps + compat control (D3/D4/D5/D6/D7)\", \"depends\": \"REHP-1D\", \"acceptance\": \"CI resolves from lock; drift detected; packaging==CI inventory\", \"class\": \"MANDATORY pre-qualification\"} (rehp1a/readiness-milestones-reuse.json, schema rehp1a-d1011/v1)",
+  "assessment": "rehp0/a4-dependency-assessment.json (rehp0-a4/v1) - verbatim D2..D8 records carried below",
+  "prerequisites_verified": "REHP-1D formally closed OD75 (promotion-and-closure 8539147b); REHP-1E formally closed OD81 (1e300e38); REHP-1B-H + broader REHP-1C closures preserved; no additional prerequisite",
+  "downstream": "REHP-4 evidence retention+packaging provenance incl. SBOM depends REHP-2 (D8 material feeds it) - recorded, not authorized"
+ },
+ "verbatim_d_requirements": {
+  "D2_resolved_inventory_retention": "record actual resolved pip-freeze-equivalent inventory as canonical artifact on every CI leg + packaging job + retained locally; compare across attempts -- SATISFIED by REHP-1D (env-identity/v1 resolved-inventory/v1 on all 3 CI surfaces; no gap)",
+  "D3_reproducible_resolution": "options: A constraints file from accepted inventory; B per-env lock artifacts (py312/py314 x windows) - RECOMMENDED; C single unified lock (rejected - couples pyinstaller churn); D floating+post-hoc (insufficient). Keep >= floors in pyproject as declaration, lock as resolution record -- GAP: nothing exists",
+  "D4_early_compatibility_smoke": "cheap fail-fast import+telemetry smoke early in each backend leg BEFORE the ~30-60min suite; bounds dep-incompatibility cost class; keep a smoke not a second suite -- GAP: exists only as post-build frozen smoke in package job",
+  "D5_controlled_updates": "dependency updates via dedicated owner-authorized update milestones: lock bump -> compat smoke -> targeted regression -> full CI; never silent drift -- PROCEDURAL GAP: no update registry/milestone convention",
+  "D6_packaging_consistency": "assert resolved packaging inventory == accepted CI inventory for shared deps (fail closed on divergence), or share the lock -- GAP: package job resolves independently; inventories captured but no assertion",
+  "D7_pin_maintenance": "pin registry/retirement procedure: each compat pin carries mechanism reference + retirement condition + periodic re-verification under D5; preserve opentelemetry-api==1.45.3 untouched -- PARTIAL: pin documented inline; no registry record",
+  "D8_provenance_sbom": "SBOM at packaging attached to installer -- DEFERRED (rehp0-a4 says deferrable vs pre-qualification controls; REHP-4 scope) - excluded from REHP-2 mandatory"
+ },
+ "proposed_requirement_inventory": [
+  {
+   "id": "REQ-2-01 (proposed)",
+   "source": "D3",
+   "text": "per-environment prospective resolution contract: lock artifact(s) per interpreter+platform env_key recording accepted resolved dependency set (direct+transitive, name+normalized name+version+markers)",
+   "class": "mandatory",
+   "gap": "none exists",
+   "boundary": "new dep_lock.py + new lock artifact(s) + tests"
+  },
+  {
+   "id": "REQ-2-02 (proposed)",
+   "source": "D3+acceptance",
+   "text": "CI resolves from the lock: install command consumes lock artifact so CI reproduces the accepted resolved set (constraint or lock semantics)",
+   "class": "mandatory",
+   "gap": "floating pip install",
+   "boundary": "workflow install line change - SEPARATE OWNER RATIFICATION REQUIRED (workflow is Tier-2 governance)"
+  },
+  {
+   "id": "REQ-2-03 (proposed)",
+   "source": "D3+drift",
+   "text": "drift detection: resolved-inventory vs lock comparison with explicit drift classes (missing/unexpected/version-mismatch/source-mismatch/hash-mismatch/marker-mismatch/duplicate/incomplete/unknown)",
+   "class": "mandatory",
+   "gap": "post-hoc only",
+   "boundary": "dep_lock.py compare + verifier integration"
+  },
+  {
+   "id": "REQ-2-04 (proposed)",
+   "source": "D4",
+   "text": "early fail-fast compatibility smoke on backend legs before the regression suite (seconds-scale import+telemetry exercise)",
+   "class": "mandatory",
+   "gap": "absent",
+   "boundary": "workflow step + small smoke script - workflow ratification required"
+  },
+  {
+   "id": "REQ-2-05 (proposed)",
+   "source": "D6",
+   "text": "packaging consistency: packaging job resolved inventory shared-dep subset asserted == accepted CI inventory, fail closed on divergence",
+   "class": "mandatory",
+   "gap": "unasserted",
+   "boundary": "verifier step reusing compare_inventories; legitimately differing deps (pyinstaller etc.) declared in an explicit expected-extras contract"
+  },
+  {
+   "id": "REQ-2-06 (proposed)",
+   "source": "D5",
+   "text": "controlled update procedure: lock changes only via owner-authorized update milestone (bump -> smoke -> targeted -> full CI) recorded procedurally",
+   "class": "mandatory-procedural",
+   "gap": "no convention record",
+   "boundary": "governance record/schema only - no automation required"
+  },
+  {
+   "id": "REQ-2-07 (proposed)",
+   "source": "D7",
+   "text": "compat-pin registry: each pin carries mechanism reference + retirement condition + re-verification under D5; opentelemetry-api==1.45.3 untouched",
+   "class": "mandatory",
+   "gap": "inline comment only",
+   "boundary": "pin-registry record (json) + verifier"
+  },
+  {
+   "id": "REQ-2-08 (proposed)",
+   "source": "REHP-1E integration (additive, optional)",
+   "text": "drift/lock evidence participates in integrated-verify as supplied_records + observation composition - additive, no existing contract mutation",
+   "class": "optional",
+   "gap": "not wired",
+   "boundary": "input composition only if ratified"
+  },
+  {
+   "id": "exclusions",
+   "text": "D8 SBOM deferred to REHP-4; npm/Cargo lock ecosystems adjacent (already locked); local inference runtime deps and model catalogs out of REHP-2 scope; no resolver replacement"
+  }
+ ]
+}

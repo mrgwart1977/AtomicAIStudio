@@ -1,0 +1,20 @@
+{
+  "schema": "pcs6cr3r8-boundary/v1",
+  "impl": "C:\\Projects\u0007tomic-ai-studio\\.od148-sup",
+  "env": "C:\\Projects\u0007tomic-ai-studio\\.od148-sup-env",
+  "isolation": "outside all worktrees, outside evidence namespaces",
+  "files_planned": [
+    "supervisor.py",
+    "harness.py",
+    "make_fixtures.py",
+    "wl_normal.py",
+    "wl_long.py",
+    "wl_child.py",
+    "wl_tree.py",
+    "wl_touch.py",
+    "wl_output.py",
+    "README.txt",
+    "qualconfig/*.json"
+  ],
+  "note": "no dependencies beyond stdlib; no production changes"
+}

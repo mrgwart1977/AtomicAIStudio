@@ -1,0 +1,35 @@
+{
+  "custody": "ci-artifacts-merged-main-83a8fce",
+  "merged_main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "merged_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "ordered_parents": ["b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a", "9f60ab8cdb2d6f2573e708cb577a42e88d293516"],
+  "merged_at": "2026-12-04T12:12:49Z",
+  "run": {"id": 47332155248, "event": "push", "branch": "main", "attempt": 1, "conclusion": "success"},
+  "jobs": [
+    {"name": "changes", "id": 145038256053, "conclusion": "success", "duration_s": 9},
+    {"name": "frontend", "id": 145038358157, "conclusion": "success", "duration_s": 17},
+    {"name": "tauri-check", "id": 145038358222, "conclusion": "success", "duration_s": 174},
+    {"name": "package", "id": 145038358156, "conclusion": "success", "duration_s": 474},
+    {"name": "backend (3.14)", "id": 145038358167, "conclusion": "success", "duration_s": 3435},
+    {"name": "backend (3.12)", "id": 145038358259, "conclusion": "success", "duration_s": 2665}
+  ],
+  "all_six_executed": true,
+  "artifacts": [
+    {"artifact_id": 15844021083, "name": "governance-evidence-backend-312-47332155248-1", "created": "2026-12-04T12:57:29Z", "expires": "2027-03-04T12:12:52Z", "job": "backend-312", "job_id": 145038358259, "env_key": "ci-windows-py3.12",
+     "canonical": "backend-312/evidence-backend-312.jsonl", "sha256": "acc3ee71f13edbd2fd7a1cb2144b412815a08a03db3953a3de35593310e172d6",
+     "asserted": {"commit": "83a8fce024eb4251fff2e40c8719f1df7480999c", "tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72", "run": 47332155248, "attempt": 1},
+     "verify": "enforce: no-structural-failures, violations [], session_exitstatus 0; collected 4535, call-passed 4525, skipped 10"},
+    {"artifact_id": 15844980916, "name": "governance-evidence-backend-314-47332155248-1", "created": "2026-12-04T13:10:18Z", "expires": "2027-03-04T12:12:52Z", "job": "backend-314", "job_id": 145038358167, "env_key": "ci-windows-py3.14",
+     "canonical": "backend-314/evidence-backend-314.jsonl", "sha256": "d5537aec0aee77bee774599fce7925405ece2f507fc2ec73bedbc61901902273",
+     "asserted": {"commit": "83a8fce024eb4251fff2e40c8719f1df7480999c", "tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72", "run": 47332155248, "attempt": 1},
+     "verify": "enforce: no-structural-failures, violations [], session_exitstatus 0; collected 4535, call-passed 4525, skipped 10"}
+  ],
+  "verify_results": [
+    {"file": "verify-result-312.json", "sha256": "da0a2b6e9d360959875becc7c121a198c74142c8ec9026fab4fe508c5c3aface", "size": 699598},
+    {"file": "verify-result-314.json", "sha256": "da0a2b6e9d360959875becc7c121a198c74142c8ec9026fab4fe508c5c3aface", "size": 699598}
+  ],
+  "verify_result_note": "both verify-result files are byte-identical (identical assertion inputs modulo job-agnostic result body); per P9 identical bytes do not establish independent execution identity — association is bound via each canonical artifact's asserted header (distinct sha256, distinct job/env binding)",
+  "unrelated_artifacts": [{"artifact_id": 15840110869, "name": "atomic-dream-engine-nsis", "size_bytes": 76703914, "disposition": "produced by package job; excluded from canonical evidence set — recorded for completeness"}],
+  "skip_identities_ci": ["tests/test_c15_cli_detect.py::test_symlink_rejected", "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected", "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused", "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch", "tests/test_m3.py::test_release_resolution_real_github", "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness", "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop", "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails", "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"],
+  "inventories_verified": {"collected": 4535, "passed": 4525, "skipped": 10, "c1": "43/43", "c2": "54/54", "combined_qualification": "97/97", "protected": "1997/1997", "enrollment": "227/227", "gov_infra": "85/85", "l91": "passed", "x10": "passed"}
+}

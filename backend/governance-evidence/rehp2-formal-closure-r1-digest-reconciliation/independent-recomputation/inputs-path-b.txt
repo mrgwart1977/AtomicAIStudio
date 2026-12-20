@@ -1,0 +1,6 @@
+json_in=[
+ ('od94-pr-312', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r4-requalification\provider\governance\evidence-backend-312.jsonl'),
+ ('od94-pr-314', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r4-requalification\provider\governance\evidence-backend-314.jsonl'),
+ ('od97-mm-312', r'C:\Users\gwart\AppData\Local\Temp\od97\artifacts\16685961722\evidence-backend-312.jsonl'),
+ ('od97-mm-314', r'C:\Users\gwart\AppData\Local\Temp\od97\artifacts\16685848240\evidence-backend-314.jsonl'),
+]

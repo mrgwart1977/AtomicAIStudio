@@ -1,0 +1,8 @@
+{
+ "artifact": "rehp1civ-a-r544r1-disposition",
+ "schema": "rehp1civ-a-r544r1-disp/v1",
+ "created_utc_observed": "2026-12-09T03:20:00Z",
+ "TA-B": "CLOSED \u2014 ordinary failure-terminal writes arbitrate atomically: adapter-marked ordinary exceptions AND the engine no-output path land via CASE-bound conditional UPDATE; cancel-committed-first -> 'cancelled'+superseded diagnostic (FR-01A/01C dynamic), failure-committed-first -> 'terminal' (FR-01B). Integrity (FR-02A) and unknown-materiality (FR-02B) keep explicit 'failed' with persisted-cancel acknowledgment bound in-statement.",
+ "CL-D": "RESOLVED \u2014 ratified supplement implemented: purge runs before terminal commit on all opt-in cancel/failure paths; residue (no established recovery for terminal rows) -> CL2 material 'failed' + durable job.error diagnostic (FR-02C dynamic); CL0 unchanged; commitment limitation satisfied (cleanup incident never overwrites a committed outcome \u2014 it precedes it).",
+ "residuals": "none established \u2014 engine terminal remains multi-commit with the status transition atomic at arbitration (recorded R5.4.2 limitation, unchanged scope)"
+}

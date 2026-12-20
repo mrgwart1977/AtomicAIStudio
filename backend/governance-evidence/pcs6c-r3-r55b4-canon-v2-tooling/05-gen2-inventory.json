@@ -1,0 +1,397 @@
+{
+ "boundary": "through-R55B3 (+od206 tooling/canon artifacts)",
+ "items": [
+  {
+   "bytes": 543,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/00-od202-registration.txt",
+   "role": "evidence",
+   "sha256": "5167485e8649f928c6b031f59ab9b2374a866f465a4d6e3cd179ad1e5e9597d8",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 802464,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/01-prospective-inventories.json",
+   "role": "evidence",
+   "sha256": "4104bbfb3bff0a5ea32539f5b30abe4f39f9ea07a2672cb423df84d6f839ea06",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2054,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/02-final-custody-reconciliation.txt",
+   "role": "evidence",
+   "sha256": "df6a40649e203ae0037edf87bd13e0492488540279a95397f58aff54cd855b59",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1985,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/03-age-adr-amendment.txt",
+   "role": "evidence",
+   "sha256": "833a6b91da236435b94407ebc055c42c884b894d44ef064180e38af27df21aa6",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2868,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/04-admission-matrix-and-envelope.txt",
+   "role": "evidence",
+   "sha256": "f7d5d8e167b91499618c442e9bcd2018903032dbf2757a397e4d4ffb3f150e56",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 4123,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/05-gate-ledger-r55b.txt",
+   "role": "evidence",
+   "sha256": "f3efa48fd183e8acb54dfe358fa429fe28e7f438c97159d6d93a168f0fc371b6",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 582,
+   "dup": false,
+   "path": "pcs6c-r3-r55b-archive-preparation/manifest.txt",
+   "role": "evidence",
+   "sha256": "44c5438f45c92ee3a0feb68e1682093ace18c2ec18adf5ae692d4f87b86c39f3",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 617,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/00-od203-registration.txt",
+   "role": "evidence",
+   "sha256": "6c55eaae96ba323fd8ca7f58e45934baef7b524b8e1067ca6c6219aa23fda03c",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1948,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/01-matched-boundary-reconciliation.txt",
+   "role": "evidence",
+   "sha256": "af9ef60cb3dcce8b3085a87f4aa06da32dde4026b9ca32af9227cc0c71e5f4e5",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1719,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/02-gate-ledger-reconciliation.txt",
+   "role": "evidence",
+   "sha256": "84f481027cb24108404c0050d7e02b68c0e785a8c15931b9f67419efa982acfe",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1198,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/03-corpus-inventory-reconciliation.txt",
+   "role": "evidence",
+   "sha256": "d690c0c9f09d4cdcf7200f6d2da52799044c617d12a03137006ab1f1a372ee28",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1445,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/04-execution-topology.txt",
+   "role": "evidence",
+   "sha256": "598488d8ff6e05c36906488fdb91d7eaa8c8ef746cc7de0b968f64c0c97d5c63",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1835,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/05-owner-procedure-and-envelope.txt",
+   "role": "evidence",
+   "sha256": "e40f31308874d2b0d0c1bbc1add9782903fcb928069653d84c860c6179d679af",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 3692,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/06-gate-ledger-r55b1.txt",
+   "role": "evidence",
+   "sha256": "3a9b9ffdcc3a1c2d4c010afe3ad280db4da173e3713e748917ff4c5937405f65",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 694,
+   "dup": false,
+   "path": "pcs6c-r3-r55b1-final-admission-prep/manifest.txt",
+   "role": "evidence",
+   "sha256": "b56b1f9fa18a87614fb51f1292150c0d4ce1a06f6c375bb32081104a45511942",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 647,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/00-od204-registration.txt",
+   "role": "evidence",
+   "sha256": "ea0ae5de4b0d7144ca6a49dc7d70795062eecbfe46fda79c139df52d29605c46",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2542,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/01-attribution-and-custody.txt",
+   "role": "evidence",
+   "sha256": "baf16d5e247b46bd0d00d9bae92583ccfa0710f73b3377b4a1bacaca8254024e",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1593,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/02-storage-admission.txt",
+   "role": "evidence",
+   "sha256": "0df2ae0cf82b9405cfb5377087015c8ba7d678c898c74a043444d95d9c20b9de",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1831,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/03-age-provenance.txt",
+   "role": "evidence",
+   "sha256": "631848990701e77a57938abdbec05b556f5c0d1ca57561b4716eb41ca319d300",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1563,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/04-corrected-envelope.txt",
+   "role": "evidence",
+   "sha256": "d6f3b99bdd130aae6d8324dba511a59c99650397279413b404ae1428fe2d3561",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2314,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/05-admission-matrix.txt",
+   "role": "evidence",
+   "sha256": "ac37902e446e61417c88f0a623d5b9e4e9808c3897341d26bc261232321fa4a4",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 3088,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/06-gate-ledger-r55b2.txt",
+   "role": "evidence",
+   "sha256": "8ad6e7ae3786d4637a65504296639d065a692854da904962327358d7c2ee78be",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 648,
+   "dup": false,
+   "path": "pcs6c-r3-r55b2-storage-tooling-prep/manifest.txt",
+   "role": "evidence",
+   "sha256": "144558fb283966067fdac2531b4aeabb2f585261d1f53d05a75362181779ed1a",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 762,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/00-od205-registration.txt",
+   "role": "evidence",
+   "sha256": "266073dc05222df9508519a158023a585fcf080f83a7210e513ede509620e256",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1820,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/01-canonical-results.txt",
+   "role": "evidence",
+   "sha256": "5eb102c12c0fa8ed753132d638271b7e6fc50a1e2303fb758e9b65585f2afebd",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1773,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/02-findings-and-envelope.txt",
+   "role": "evidence",
+   "sha256": "11a49fe7817e4cdb7dc016ab5842a422d65c6568ffadaa3bf742a56a28c2c35c",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 1937,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/03-admission-matrix.txt",
+   "role": "evidence",
+   "sha256": "649b82a269507f11bdd1871d776911ab90259a9e415146de965796c3be536d04",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2835,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/04-gate-ledger-r55b3.txt",
+   "role": "evidence",
+   "sha256": "751da2897a6fbb1f842e222f6c44f33347fc2aede0ddbfafd14bb698a5a3fdb4",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 4838,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/canon-custody-v1.py.txt",
+   "role": "evidence",
+   "sha256": "c56974229d41b93af2ba627014a46a190104d5736a3a5de2a121f78002f08b59",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 2715,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/canon-result.json",
+   "role": "evidence",
+   "sha256": "b320c5372b8d7fa428ceb4d01cf0880cc71eff30459a7aab7bcea7a66c535566",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 640,
+   "dup": false,
+   "path": "pcs6c-r3-r55b3-canonical-custody/manifest.txt",
+   "role": "evidence",
+   "sha256": "2651544dde066933efc3e19a4f336a2e70142ec2b10aa28723a96ab2ef955d26",
+   "tier": "gen2"
+  },
+  {
+   "bytes": 11298,
+   "dup": false,
+   "path": "C:/Projects/atomic-ai-studio/.od206-work/custody_canon_v2.py",
+   "role": "canon-v2-source",
+   "sha256": "7a127ba53ee5f8286cf428910f7311bed45e97eaac6bb5fabe2f718b96f32ef6",
+   "tier": "tool"
+  },
+  {
+   "bytes": 2057531,
+   "dup": false,
+   "path": "C:/Projects/atomic-ai-studio/.od206-work/canon-v2-run1.json",
+   "role": "canon-v2-draft-result",
+   "sha256": "ff0ee9b3424a3708cd858e719fedc2418ad6e4b09487531b1cf04041b1b605ce",
+   "tier": "measure"
+  },
+  {
+   "bytes": 3409336,
+   "dup": false,
+   "path": "C:/Projects/atomic-ai-studio/.od206-work/canon-v2-run2.json",
+   "role": "canon-v2-result",
+   "sha256": "d272d5c1aada9285517c6a309d0764b0da4b3811686e735365833ec2a0905549",
+   "tier": "measure"
+  },
+  {
+   "bytes": 15613,
+   "dup": false,
+   "path": "C:/Projects/atomic-ai-studio/.od206-work/attest.json",
+   "role": "gh-attestation-output",
+   "sha256": "d4a5595153c5530c6bfb06d50a3f1700221b5660277aeded85854cea15b2db7c",
+   "tier": "verify"
+  },
+  {
+   "bytes": 20272849,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/_download/age-v1.4.0-windows-amd64.zip",
+   "role": "official-release-asset",
+   "sha256": "127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 1921,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/_download/age-v1.4.0-windows-amd64.zip.proof",
+   "role": "sigsum-proof",
+   "sha256": "b126e9c46afc129590843203abe6774d81a4e973fc4d46bc835a1b00f6a68737",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 1339,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/_download/sigsum-generic-2025-1.policy",
+   "role": "sigsum-policy",
+   "sha256": "666d9d0b9ab2e4019769c42eaccd7d6d502a9abac45979bb9b08b7213e4f53e3",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 162,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/_download/age-sigsum-key.pub",
+   "role": "sigsum-pubkey",
+   "sha256": "ca60c0504ac65cc43ef180a34579ce6ed8f909b9136afef0ca42c88280f42cdc",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 7209984,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age.exe",
+   "role": "installed-exe",
+   "sha256": "9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4366336,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-keygen.exe",
+   "role": "installed-exe",
+   "sha256": "79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4548608,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-inspect.exe",
+   "role": "installed-exe",
+   "sha256": "729e5dd4e04d785e51a9cd72f383478479252163cfccb0abbf600362a0630ba0",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4664832,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-plugin-pq.exe",
+   "role": "installed-exe",
+   "sha256": "43ae9aaa4437b97a9e91ae61a40f9130ca3c6b0bcca93e38563da9977d59fc6e",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4574208,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-plugin-tag.exe",
+   "role": "installed-exe",
+   "sha256": "f8eb449cb749fe63863c3fac7ba779512a2e6cc077188bf498979347c78d5608",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4584960,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-plugin-tagpq.exe",
+   "role": "installed-exe",
+   "sha256": "cdfabe7ef7e1c0aeadf67b195a4c7f681b4129ac490d88f7f7f38421f6f1b8af",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 4516864,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/age-plugin-batchpass.exe",
+   "role": "installed-exe",
+   "sha256": "949325cafa2088f946be21631af0c12d021367b9011ec7bac541426b50df6d3b",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 2975,
+   "dup": false,
+   "path": "D:/AtomicAIStudio-Tools/age/v1.4.0/LICENSE",
+   "role": "license",
+   "sha256": "afbdb4e07a359499db587ae632815809b1fc1670a92d5449af112ce9a67833a2",
+   "tier": "tooling"
+  },
+  {
+   "bytes": 41785144,
+   "dup": false,
+   "path": "C:/Program Files/GitHub CLI/gh.exe",
+   "role": "verifier-exe",
+   "sha256": "d303d8ac3f5e9438bf7c977b64dd6425513eae46218f8881d30694f28c1d0dfd",
+   "tier": "verifier"
+  }
+ ],
+ "schema": "gen2-supplemental/v1",
+ "totals": {
+  "bytes": 102883273,
+  "dup_instances": 0,
+  "files": 48,
+  "unique_bytes": 102883273,
+  "unique_objects": 48
+ }
+}

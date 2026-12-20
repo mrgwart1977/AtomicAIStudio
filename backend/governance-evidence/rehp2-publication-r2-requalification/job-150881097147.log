@@ -1,0 +1,187 @@
+package	Set up job	﻿2026-12-13T01:30:10.0972112Z Current runner version: '2.338.2'
+package	Set up job	2026-12-13T01:30:10.1487941Z ##[group]Runner Image Provisioner
+package	Set up job	2026-12-13T01:30:10.1489286Z Hosted Compute Agent
+package	Set up job	2026-12-13T01:30:10.1490114Z Version: 20261207.648
+package	Set up job	2026-12-13T01:30:10.1491071Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+package	Set up job	2026-12-13T01:30:10.1492118Z Build Date: 2026-12-07T12:11:09Z
+package	Set up job	2026-12-13T01:30:10.1493090Z Worker ID: {da3a1908-4e1d-4ba0-9612-ca8c88490ea5}
+package	Set up job	2026-12-13T01:30:10.1494131Z Region: eastus
+package	Set up job	2026-12-13T01:30:10.1494877Z Cloud: Azure
+package	Set up job	2026-12-13T01:30:10.1496122Z ##[endgroup]
+package	Set up job	2026-12-13T01:30:10.1498019Z ##[group]Operating System
+package	Set up job	2026-12-13T01:30:10.1498858Z Microsoft Windows Server 2025
+package	Set up job	2026-12-13T01:30:10.1499755Z 10.0.26100
+package	Set up job	2026-12-13T01:30:10.1500412Z Datacenter
+package	Set up job	2026-12-13T01:30:10.1501080Z ##[endgroup]
+package	Set up job	2026-12-13T01:30:10.1501803Z ##[group]Runner Image
+package	Set up job	2026-12-13T01:30:10.1502578Z Image: windows-2025-vs2026
+package	Set up job	2026-12-13T01:30:10.1503363Z Version: 20261207.335.1
+package	Set up job	2026-12-13T01:30:10.1505104Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+package	Set up job	2026-12-13T01:30:10.1508081Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+package	Set up job	2026-12-13T01:30:10.1509434Z ##[endgroup]
+package	Set up job	2026-12-13T01:30:10.1510999Z ##[group]GITHUB_TOKEN Permissions
+package	Set up job	2026-12-13T01:30:10.1513551Z Contents: read
+package	Set up job	2026-12-13T01:30:10.1514392Z Metadata: read
+package	Set up job	2026-12-13T01:30:10.1515125Z ##[endgroup]
+package	Set up job	2026-12-13T01:30:10.1518492Z Secret source: Actions
+package	Set up job	2026-12-13T01:30:10.1519897Z Cache mode: write
+package	Set up job	2026-12-13T01:30:10.1520833Z Prepare workflow directory
+package	Set up job	2026-12-13T01:30:10.1846068Z Prepare all required actions
+package	Set up job	2026-12-13T01:30:10.1894603Z Getting action download info
+package	Set up job	2026-12-13T01:30:10.4630444Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+package	Set up job	2026-12-13T01:30:10.5931226Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+package	Set up job	2026-12-13T01:30:10.7797095Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+package	Set up job	2026-12-13T01:30:11.0466981Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+package	Set up job	2026-12-13T01:30:11.2243578Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+package	Set up job	2026-12-13T01:30:11.6245230Z Complete job name: package
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:30:11.8722188Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8724376Z with:
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8725163Z   repository: mrgwart1977/AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8731345Z   token: ***
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8732078Z   ssh-strict: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8732790Z   ssh-user: git
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8733519Z   persist-credentials: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8734476Z   clean: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8735195Z   sparse-checkout-cone-mode: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8736054Z   fetch-depth: 1
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8736841Z   fetch-tags: false
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8737592Z   show-progress: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8738301Z   lfs: false
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8738983Z   submodules: false
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8739682Z   set-safe-directory: true
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8740496Z   allow-unsafe-pr-checkout: false
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:11.8741693Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.0310477Z Syncing repository: mrgwart1977/AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.0314924Z ##[group]Getting Git version info
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.0316963Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.1220546Z [command]"C:\Program Files\Git\bin\git.exe" version
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.4996998Z git version 2.56.1.windows.2
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5043955Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5065566Z Temporarily overriding HOME='D:\a\_temp\c33b080e-4361-4c5c-8b34-6d24706d7201' before making global git config changes
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5070319Z Adding repository directory to the temporary git global config as a safe directory
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5077076Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5833749Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5840514Z ##[group]Initializing the repository
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.5850962Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.6626116Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.6678587Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7292753Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7294728Z ##[group]Disabling automatic garbage collection
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7303914Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7723344Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7725256Z ##[group]Setting up auth
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.7736837Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:12.8108831Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:14.1945984Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:14.2313634Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:14.7754859Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:14.8126795Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:15.3705021Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:15.4089811Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:15.4091864Z ##[group]Fetching the repository
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:15.4103466Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58:refs/remotes/pull/249/merge
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6661264Z From https://github.com/mrgwart1977/AtomicAIStudio
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6662722Z  * [new ref]         59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58 -> pull/249/merge
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6711277Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6712129Z ##[group]Determining the checkout info
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6714561Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.6724568Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.7252000Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.7610228Z ##[group]Checking out the ref
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:18.7618573Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/249/merge
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6019668Z Note: switching to 'refs/remotes/pull/249/merge'.
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6020168Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6020375Z You are in 'detached HEAD' state. You can look around, make experimental
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6021308Z changes and commit them, and you can discard any commits you make in this
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6022370Z state without impacting any branches by switching back to a branch.
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6022826Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6023180Z If you want to create a new branch to retain commits you create, you may
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6023699Z do so (now or later) by using -c with the switch command. Example:
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6025603Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6025805Z   git switch -c <new-branch-name>
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026078Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026200Z Or undo this operation with:
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026435Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026570Z   git switch -
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026730Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6026993Z Turn off this advice by setting config variable advice.detachedHead to false
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6027283Z 
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6027715Z HEAD is now at 59c4cd4 Merge 033ad51f563f9bbe47c3e5f48d49ffafd8691fc4 into 1e300e38c8c5539eaf6897a37938e1f46262c85e
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6226423Z ##[endgroup]
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.6713731Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+package	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:19.7047130Z 59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58
+package	Initialize dependency evidence workspace (enforce)	﻿2026-12-13T01:30:19.7493512Z ##[group]Run New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null
+package	Initialize dependency evidence workspace (enforce)	2026-12-13T01:30:19.7494748Z ^[[36;1mNew-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null^[[0m
+package	Initialize dependency evidence workspace (enforce)	2026-12-13T01:30:19.8080571Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	Initialize dependency evidence workspace (enforce)	2026-12-13T01:30:19.8081574Z ##[endgroup]
+package	Reference producer outcome (enforce)	﻿2026-12-13T01:30:20.2729714Z ##[group]Run $r = "failure"
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2730328Z ^[[36;1m$r = "failure"^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2731100Z ^[[36;1m$rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_result = $r; run_id = "49051317057"; run_attempt = "1"; commit = "59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58" }^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2731870Z ^[[36;1mif ($r -eq "skipped") {^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2732293Z ^[[36;1m  # backend-312 not applicable this occurrence (e.g. a src-tauri-only^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2732839Z ^[[36;1m  # PR): no producer inventory exists, so the actual-reference check^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2733390Z ^[[36;1m  # is conditionally inapplicable and the expected-lock diagnostic^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2734005Z ^[[36;1m  # remains enforced. Recorded explicitly - never a silent fallback.^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2734638Z ^[[36;1m  $rec.note = "producer skipped; actual-reference check inapplicable"^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2735364Z ^[[36;1m  $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2736181Z ^[[36;1m  exit 0^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2736451Z ^[[36;1m}^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2736901Z ^[[36;1m$rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2737651Z ^[[36;1mif ($r -ne "success") { Write-Error "backend-312 reference producer outcome: '$r' - actual packaging reference unavailable"; exit 1 }^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2801465Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.2801894Z ##[endgroup]
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.9066094Z ^[[31;1mWrite-Error: ^[[31;1mbackend-312 reference producer outcome: 'failure' - actual packaging reference unavailable^[[0m
+package	Reference producer outcome (enforce)	2026-12-13T01:30:20.9560046Z ##[error]Process completed with exit code 1.
+package	Upload dependency enforcement evidence (required)	﻿2026-12-13T01:30:20.9878493Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9879918Z with:
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9880309Z   name: dep-enforcement-package-49051317057-1
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9880884Z   path: backend/dep-run/
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9881327Z   if-no-files-found: error
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9881707Z   retention-days: 90
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9882099Z   compression-level: 6
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9882479Z   overwrite: false
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9882877Z   include-hidden-files: false
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:20.9883277Z ##[endgroup]
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.1822132Z (node:4924) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.1823063Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.1896527Z With the provided path, there will be 1 file uploaded
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.1902328Z Artifact name is valid!
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.1903713Z Root directory input is valid!
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.3974304Z Beginning upload of artifact content to blob storage
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.4153597Z (node:4924) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.4482729Z Uploaded bytes 324
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.4622234Z Finished uploading artifact content to blob storage!
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.4623804Z SHA256 digest of uploaded artifact zip is 4a610e6ba5e6dc23833dd7cf092292096e8ec71a5abfd6b021d1f0cb6db96d98
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.4626507Z Finalizing artifact upload
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.7450406Z Artifact dep-enforcement-package-49051317057-1.zip successfully finalized. Artifact ID 16649067790
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.7451939Z Artifact dep-enforcement-package-49051317057-1 has been successfully uploaded! Final size is 324 bytes. Artifact ID is 16649067790
+package	Upload dependency enforcement evidence (required)	2026-12-13T01:30:21.7462196Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49051317057/artifacts/16649067790
+package	Upload environment identity (required)	﻿2026-12-13T01:30:21.7804620Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	Upload environment identity (required)	2026-12-13T01:30:21.7805364Z with:
+package	Upload environment identity (required)	2026-12-13T01:30:21.7805846Z   name: environment-identity-package-49051317057-1
+package	Upload environment identity (required)	2026-12-13T01:30:21.7806387Z   path: backend/env-identity/env-package-49051317057-1.json
+package	Upload environment identity (required)	2026-12-13T01:30:21.7806836Z   if-no-files-found: error
+package	Upload environment identity (required)	2026-12-13T01:30:21.7807152Z   retention-days: 90
+package	Upload environment identity (required)	2026-12-13T01:30:21.7807501Z   compression-level: 6
+package	Upload environment identity (required)	2026-12-13T01:30:21.7807822Z   overwrite: false
+package	Upload environment identity (required)	2026-12-13T01:30:21.7808259Z   include-hidden-files: false
+package	Upload environment identity (required)	2026-12-13T01:30:21.7808518Z ##[endgroup]
+package	Upload environment identity (required)	2026-12-13T01:30:21.9676915Z (node:7212) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	Upload environment identity (required)	2026-12-13T01:30:21.9678512Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	Upload environment identity (required)	2026-12-13T01:30:21.9739368Z ##[error]No files were found with the provided path: backend/env-identity/env-package-49051317057-1.json. No artifacts will be uploaded.
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:30:22.0099162Z Post job cleanup.
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.1855254Z [command]"C:\Program Files\Git\bin\git.exe" version
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.2213118Z git version 2.56.1.windows.2
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.2292809Z Temporarily overriding HOME='D:\a\_temp\d8363a52-3568-421a-b2f7-1c836ccc55e2' before making global git config changes
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.2294098Z Adding repository directory to the temporary git global config as a safe directory
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.2305373Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.2682755Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.3127583Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.8880974Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.9212264Z http.https://github.com/.extraheader
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.9259251Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:22.9626759Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:23.5129010Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+package	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:23.5500924Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+package	Complete job	﻿2026-12-13T01:30:24.1042050Z Cleaning up orphan processes
+package	Complete job	2026-12-13T01:30:24.1560093Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,86 @@
+{
+ "artifact": "rehp1bh0-custody-manifest",
+ "schema": "rehp1bh0-manifest/v1",
+ "deliverable": 30,
+ "created_utc_observed": "2026-12-06T18:05:00Z",
+ "timestamp_provenance": "machine-observed",
+ "physical_entries": [
+  {
+   "file": "gate0a-checkpoint.json",
+   "sha256": "b0408323f613b77cf3920bf8b2a0fd09d0a9a3d2706ecbc4236744f042573b39",
+   "bytes": 3327
+  },
+  {
+   "file": "a1-incident-inventory.json",
+   "sha256": "b5ba792deac70b7922dae823ec145d2f6aa2ea7bbf98d6ee5696778828505f77",
+   "bytes": 22067
+  },
+  {
+   "file": "a4-a9-architecture-core.json",
+   "sha256": "daf67ff2c0d5053e5bb71a59691e9387a7b8c09f08bc10366580a49e4a0bb45b",
+   "bytes": 15747
+  },
+  {
+   "file": "a10-a17-custody-recovery-boundaries.json",
+   "sha256": "11a6587fcb8efaf62b3bbe7f70622258183637126a0ed48b38c91b6a46f51833",
+   "bytes": 10170
+  },
+  {
+   "file": "a17-a20-scenarios-staging.json",
+   "sha256": "b92a427bff79c35a7d974750273bad7b3af83f6a4f3bc03ce2361339ae8a0897",
+   "bytes": 13747
+  },
+  {
+   "file": "evolution-recommendation-preservation.json",
+   "sha256": "60c15b4728eb264a0e2f0c4de1a6b30a2e8c923cb29eead0a580843860cfb588",
+   "bytes": 8987
+  }
+ ],
+ "logical_deliverable_map": {
+  "gate0a-checkpoint.json": [
+   1,
+   2
+  ],
+  "a1-incident-inventory.json": [
+   3,
+   4,
+   5
+  ],
+  "a4-a9-architecture-core.json": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "a10-a17-custody-recovery-boundaries.json": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "a17-a20-scenarios-staging.json": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "evolution-recommendation-preservation.json": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "custody-manifest.json": [
+   30
+  ]
+ },
+ "independent_verification": "each entry re-hashed from bytes; manifest self-digest excluded"
+}

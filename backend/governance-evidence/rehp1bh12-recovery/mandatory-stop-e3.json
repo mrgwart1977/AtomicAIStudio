@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1bh12-recovery-mandatory-stop",
+ "schema": "rehp1bh12rec-stop/v1",
+ "deliverable": 37,
+ "created_utc_observed": "2026-12-07T01:00:00Z",
+ "timestamp_provenance": "machine-observed",
+ "trigger": "E3 failed: 83 collected, 82 passed, 1 failed in 27.17s (expected 83/83, exit-path pass) -> section 12/26 mandatory stop; no E4, no post-E3 source modification",
+ "recovery_allowance_accounting": {
+  "stage_r": "completed read-only (no invocation)",
+  "stage_p_preservation": "8 stopped files preserved byte-exact + verified",
+  "pre_correction_spec": "published",
+  "correction_batch": "ONE batch consumed - S1/S2/S3 applied to 3 predeclared sites only (boundary_check PASS)",
+  "E3": "consumed - FAILED: test_v2_recovery_success_keeps_latch",
+  "commit_formal_push_pr_ci": "0 used; all forfeited by stop"
+ },
+ "e3_failure_detail": {
+  "failed_identity": "tests/test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch",
+  "passed": "82 (all 33 ECG + 14 publication + 14 lineage + 12 input_profile + 9 other ecg-v2 identities)",
+  "evidence_completeness": "INCOMPLETE: invocation used tail -8 pipe; detailed traceback beyond summary not captured in retained output; failure mechanism classified recorded-only-unestablished",
+  "unauthorized_invocation_risk": "no supplementary or diagnostic re-run performed (P6 honored); no further pytest permitted"
+ },
+ "prior_failures_after_correction": {
+  "S2_root_substitution": "corrected site now returns bounded LineageViolation - test_root_substitution_refused PASSED in E3",
+  "S3_scope_mismatch": "fixture rebind established intended StopEngaged - test_recovery_capability_scope_mismatch PASSED in E3",
+  "S1_recovery_success": "fixture binding added but test still fails at an unestablished later point"
+ },
+ "worktree_state_at_stop": {
+  "branch": "impl/u5d0b-rehp-1b-h12, parent d7aba6c, 0 commits",
+  "tracked_modifications": 4, "untracked_new": 4, "evidence_only_additions": "rehp1bh12-recovery/ artifacts",
+  "corrections_applied_post_stop_report": "S1/S2/S3 within authorized batch - preserved in stopped-sources/ baseline for byte-exact comparison"
+ },
+ "preserved": "all original H12 artifacts, original stop report, E1/E2/supplementary history, stopped sources, recovery gate0a, stage-R, pre-correction spec, correction inventory",
+ "mandatory_stop": true,
+ "no_automatic_recovery": true,
+ "owner_decisions_required": ["accept failure report and disposition", "possible new bounded authorization for E3 failure mechanism diagnosis and separate correction+verification", "disposition of corrected-but-uncommitted recovery work"]
+}

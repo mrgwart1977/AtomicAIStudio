@@ -1,0 +1,45 @@
+{
+  "schema": "rehp1bf-manifest/v1",
+  "artifact": "rehp1b-final-custody-manifest",
+  "created_utc_observed": "2026-12-05T19:26:57Z",
+  "assembly": "programmatic (python directory scan)",
+  "self_digest_excluded": true,
+  "artifact_count": 7,
+  "entries": [
+    {
+      "file": "completion-and-readiness.json",
+      "sha256": "bf54dd97467269ec6c3c60456c2bf6c0c9d5ae7e9b21d6e2a7deccc3c8161b62",
+      "size_bytes": 1722
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "36e6bbbc0f64569115ecaa2d2ff60cdad0da29afb97b1dd6659ea7346dfd0083",
+      "size_bytes": 2963
+    },
+    {
+      "file": "j1-j6-reconciliation.json",
+      "sha256": "bf04bccb6c24e6be95541ccf1fb16f44f7d2fa9ee47312e53e37a4c94e6d2922",
+      "size_bytes": 8005
+    },
+    {
+      "file": "j13-j16-preservation.json",
+      "sha256": "0bab9d085c9354c9cffb273fda8b2436a1c24bc499d9c487f8e6c58c4740769b",
+      "size_bytes": 4492
+    },
+    {
+      "file": "j7-j12-reconciliation.json",
+      "sha256": "31503fb305d475ab6bf36291d7337ab78796d4b9f776055bed86a9f70226e9a0",
+      "size_bytes": 6143
+    },
+    {
+      "file": "merge-and-merged-main.json",
+      "sha256": "e98b6c3e8be48cd2740d04ea728898bbf7f204c1ee77c779122d91c2a86974ef",
+      "size_bytes": 1022
+    },
+    {
+      "file": "merged-main-ci-promotion.json",
+      "sha256": "a3f842ce0e0e7ac89c5dcf426a9232fb4d9328daddba5580ff328a84e5063ae8",
+      "size_bytes": 3070
+    }
+  ]
+}

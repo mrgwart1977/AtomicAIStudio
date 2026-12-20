@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp1bh3-ii-0-r1-custody-manifest",
+ "schema": "rehp1bh3ii0r1-custody/v1",
+ "created_utc_observed": "2026-12-07T08:50:00Z",
+ "authorization": "DEC-REHP-701..730",
+ "accepted_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+ "baseline": "4846",
+ "artifacts": [
+  {
+   "path": "corrective-association.json",
+   "sha256": "f85495db803ae7b4bb5a34eab89faa8eb4ff4870b934242c26614c2f4d559141",
+   "bytes": 2264
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "2e92959e2f7d95a8418351b951bca07a576b890d8839c1068f226cddd8794d6b",
+   "bytes": 2174
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "f3f46d5fb949b221d46910a62ab340ff7eccd1f661d8f88b6d096f396fdc3b13",
+   "bytes": 18645
+  }
+ ],
+ "self_digest": "excluded - in outer receipt",
+ "deliverables": "all 45 mapped: gate0+manifests(1-3)+gate0a(4)+corrective-association(F94/5-9)+stage-r R1-R36 covering normative/P-matrix/authority/submission/indeterminate/eligibility/consumption/stop-interaction/locking/schema/inheritance/outcome/temporal/publication-time/clock/sequence/acceptance/artifact/multiplicity/capacity/enforcement/compat/sensitive/evaluators/env/checklist/scenarios/staging/boundary/regression/budget(10-41)+F94-F102(42)+readiness(43)+owner-decisions(44)+manifest+receipt(45)"
+}

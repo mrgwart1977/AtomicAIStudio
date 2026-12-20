@@ -1,0 +1,28 @@
+=== PROPOSED R56 EXECUTION CHARTER (§97) — NOT EXECUTED ===
+
+BASE: exact head 21c84a6c (re-verify at R56; drift=STOP).
+SCOPE: evidence-only — backend/governance-evidence/**
+(successor packages incl. N1 + OD212 + predecessors) +
+mandated governance documents; zero substantive code,
+harness, model, behavior, migration, dependency changes.
+WORKSPACE: clean exact-head clone/worktree; historical
+workspace untouched; explicit allowlist; no git add -A;
+no unrelated modified/untracked inclusion.
+G-C10: mandatory per-file publication-safety review over
+the frozen candidate boundary before staging; unresolved
+sensitivity → file excluded or stage stops.
+EXCLUSIONS: substantive modifications, unrelated ECG,
+ci-artifacts-* binaries (unless cleared), tooling dirs,
+archive-private paths (references only), scratch
+workspaces (.od210-work), publication of receipts'
+private path details.
+CI: all 7 current required contexts on the candidate head;
+failed verification preserved; no waivers; fresh run
+identity recorded.
+STOP CONDITIONS: authority drift, sensitivity finding,
+scope breach, unexpected diff member, CI failure.
+APPROVAL GATE: separate owner R56 decision — no part of
+this charter executed under OD212.
+COMPLETION EVIDENCE: sealed R56 package (push identity +
+PR + CI run/artifact identities + custody update) —
+R57 integration remains separately gated.

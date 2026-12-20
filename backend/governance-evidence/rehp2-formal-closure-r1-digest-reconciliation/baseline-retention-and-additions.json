@@ -1,0 +1,14 @@
+{
+ "additions": {
+  "OD87_20": "test_r2_s71..s90",
+  "OD89_20": "test_r2_s91..s110",
+  "OD91_12": "test_r2_s111..s121 + test_r2_od91_workflow_lifecycle_prerequisites (verifier)",
+  "OD93_16": "test_r2_s126..s135 + test_r2_s136..s141 (verifier)",
+  "foundation_30": "test_r2_s01..s30 (dep_lock file)"
+ },
+ "arithmetic": "5040+30=5070+20=5090+20=5110+12=5122+16=5138",
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "kind": "baseline-retention-additions/v1",
+ "retention_proof": "retained-5138 minus the 98 identified additions = exactly 5040 nodes; ratified-recipe digests of that subset reproduce active baseline 8147b18e/30641d3f exactly",
+ "zero": "0 unexplained removals / 0 renames / 0 duplicates"
+}

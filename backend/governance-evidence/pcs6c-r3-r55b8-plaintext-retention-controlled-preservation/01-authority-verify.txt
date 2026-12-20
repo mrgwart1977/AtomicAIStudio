@@ -1,0 +1,27 @@
+=== R55B8 AUTHORITY + PRESERVATION VERIFICATION ===
+
+REMOTE: main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 / tree
+fd4280cb / parents [7eeaff37, da358b4] / PR #253 / CI
+49464062375/1 — verified, no drift.
+SUBSTANTIVE: 7eeaff37 / d6e9db73 / PR #252 / 49453834993/1 /
+baseline 5,285 / 394 / 2,190+12 / policy d3b7d962 /
+2026-12-15T04:11:37Z — unchanged.
+
+PREDECESSOR PACKAGES (mechanical verify this stage):
+R55B7: 16 manifest entries, 16/16 verified, 17 physical,
+manifest 470bef79aef7d88ff81d5df31f5ada18fb31300f69da82d9a06b5ad9aae6d021 — MATCH.
+R55B6: 13/13, 14 physical, 165a7232… — MATCH.
+R55B5: 15/15, 16 physical, b7906567… — MATCH.
+R55B4: 16/16, 17 physical, 0ec01fc6… — MATCH.
+
+WORKSPACE: HEAD b6c84b28; 4 modified (budget_ledger, ecg_runner,
+ecg_spec, test_governance_ecg) + untracked execution_custody.py /
+test_governance_execution_custody.py / governance-evidence /
+ci-artifacts-* / docs/a8-evidence probes — preserved, no mutation.
+LINEAGE: r1-r6, drivers, launcher/supervisor/sequencer, protected
+runtime/staging, R52 evidence, canonical v1-v3, parser evidence,
+original manifests — preserved.
+INSTALLED TOOLING + release provenance + frozen inventories —
+preserved. GEN-1 source integrity: all 3,677 declared paths
+re-hashed — 3,677 OK / 0 missing / 0 digest mismatch (complete-
+retention-inventory.json totals.gen1_verify_ok).

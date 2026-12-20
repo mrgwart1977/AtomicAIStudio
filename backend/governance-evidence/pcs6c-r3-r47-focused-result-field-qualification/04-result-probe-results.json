@@ -1,0 +1,138 @@
+{
+ "probe_pid": 27048,
+ "extracted": {
+  "try": [
+   "verd = json.load(open(os.path.join(outd, \"verdict.json\")))",
+   "res[\"verdict\"] = verd[\"verdict\"]",
+   "res[\"diffs\"] = verd.get(\"diffs\")"
+  ],
+  "except": [
+   "res[\"verdict\"] = \"EVIDENCE-ERROR\"",
+   "res[\"detail\"] = f\"verdict.json unreadable after supervisor rc={rc}: {e}\""
+  ],
+  "expect": "lambda r: r[\"verdict\"] != \"PASS\" and len(r.get(\"diffs\") or []) > 0"
+ },
+ "results": [
+  {
+   "vector": "nonPASS+nonempty",
+   "input": "{'verdict': 'STOP-INTEGRITY', 'diffs': ['fixture-08.txt']}",
+   "propagated": {
+    "verdict": "STOP-INTEGRITY",
+    "diffs": [
+     "fixture-08.txt"
+    ]
+   },
+   "actual": true,
+   "exception": null
+  },
+  {
+   "vector": "nonPASS+empty",
+   "input": "{'verdict': 'STOP-INTEGRITY', 'diffs': []}",
+   "propagated": {
+    "verdict": "STOP-INTEGRITY",
+    "diffs": []
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "nonPASS+missing",
+   "input": "{'verdict': 'STOP-INTEGRITY'}",
+   "propagated": {
+    "verdict": "STOP-INTEGRITY",
+    "diffs": null
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "nonPASS+None",
+   "input": "{'verdict': 'STOP-INTEGRITY', 'diffs': None}",
+   "propagated": {
+    "verdict": "STOP-INTEGRITY",
+    "diffs": null
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "PASS+nonempty",
+   "input": "{'verdict': 'PASS', 'diffs': ['x']}",
+   "propagated": {
+    "verdict": "PASS",
+    "diffs": [
+     "x"
+    ]
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "PASS+empty",
+   "input": "{'verdict': 'PASS', 'diffs': []}",
+   "propagated": {
+    "verdict": "PASS",
+    "diffs": []
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "PASS+missing",
+   "input": "{'verdict': 'PASS'}",
+   "propagated": {
+    "verdict": "PASS",
+    "diffs": null
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "PASS+None",
+   "input": "{'verdict': 'PASS', 'diffs': None}",
+   "propagated": {
+    "verdict": "PASS",
+    "diffs": null
+   },
+   "actual": false,
+   "exception": null
+  },
+  {
+   "vector": "missing-verdict",
+   "input": "{'diffs': ['x']}",
+   "propagated": {
+    "verdict": "EVIDENCE-ERROR"
+   },
+   "actual": false,
+   "exception": "KeyError: 'verdict'"
+  },
+  {
+   "vector": "malformed-record",
+   "input": "[1, 2]",
+   "propagated": {
+    "verdict": "EVIDENCE-ERROR"
+   },
+   "actual": false,
+   "exception": "TypeError: list indices must be integers or slices, not str"
+  },
+  {
+   "vector": "diffs-str-OOD",
+   "input": "{'verdict': 'STOP-INTEGRITY', 'diffs': 'x'}",
+   "propagated": {
+    "verdict": "STOP-INTEGRITY",
+    "diffs": "x"
+   },
+   "actual": true,
+   "exception": null
+  },
+  {
+   "vector": "unreadable",
+   "input": "{}",
+   "propagated": {
+    "verdict": "EVIDENCE-ERROR"
+   },
+   "actual": false,
+   "exception": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\atomic-ai-studio\\\\.od187-prep\\\\unreadable\\\\verdict.json'"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "artifact": "rehp1civ-a-r543-receipt",
+ "schema": "rehp1civ-a-r543-receipt/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "manifest": {
+  "sha256": "d372ba18840ced2c8b17a2ad3fb96e63c185c36113c31d8dd62d78fe21750a5e",
+  "bytes": 1889,
+  "entry_count": 11
+ },
+ "self_digest_excluded": true
+}

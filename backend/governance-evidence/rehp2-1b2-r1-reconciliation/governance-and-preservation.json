@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp2-1b2-r1-preservation",
+ "schema": "rehp2-1b2-r1-preserve/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "preserved": [
+  "ruleset 26991619",
+  "seven required contexts @15368",
+  "strict checks",
+  "SHA pinning",
+  "A+",
+  "AT-01..10",
+  "no standing bypass",
+  "dirty worktree b6c84b28 4 files +294/-68 verified intact",
+  "stale local main 3fecfeda",
+  "all historical branches+worktrees",
+  "REHP-1C/1D/1E closures",
+  "Tier-1 2190+12",
+  "baseline 5040",
+  "approved skips (17 local / 10 provider)",
+  "51 retained wheels 72,865,117 B",
+  "OD85 permanent noncompliance",
+  "OD86 supplementary disposition",
+  "Track A deferred",
+  "RGH-1D open",
+  "ECG-PCT/G1-R1/REQ-1D-10/AEC-R13..15/C4-47/M4.1/C5/DeepSeek-B2b/RR-05/REQ-2-08/D8 holds"
+ ],
+ "od56_continuity": "intact - no new durability risk; OD87 bootstrap noncompliance is a procedural record, custody itself undamaged",
+ "gov_executable_79": "historical descriptive figure, membership unrecoverable - preserved as such"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "pcs6cr1-gate-ledger/v1",
+  "authorization": "DEC-PCS6CR1-OD137",
+  "generated_utc": "2026-12-15T07:00:00Z",
+  "gates": [
+    {
+      "id": "R1-01",
+      "disposition": "PASS",
+      "note": "DEC-PCS6CR1-OD137 complete: 24 sections + END marker."
+    },
+    {
+      "id": "R1-02",
+      "disposition": "PASS",
+      "note": "Fresh namespace pcs6c-r1-mandatory-stop-investigation created."
+    },
+    {
+      "id": "R1-03",
+      "disposition": "PASS",
+      "note": "Repo mrgwart1977/AtomicAIStudio; PR #253 MERGED; branch docs/pcs6-rehp3-sync retained at da358b4."
+    },
+    {
+      "id": "R1-04",
+      "disposition": "PASS",
+      "note": "Live origin/main = 21c84a6ce0ac582be22a2eb2e8159cf813cd3564; PR MERGED; no drift."
+    },
+    {
+      "id": "R1-05",
+      "disposition": "PASS",
+      "note": "Substantive authority 7eeaff37/5,285/394/OD133 activation preserved; docs merge not substituted."
+    },
+    {
+      "id": "R1-06",
+      "disposition": "PASS",
+      "note": "pcs6c 18/18 + pcs6b 16/16 + pcs6a 11/11 byte-verified; cumulative 137 packages / 1,778 entries."
+    },
+    {
+      "id": "R1-07",
+      "disposition": "PASS",
+      "note": "Docs-only delta: AGENTS.md + ROADMAP.md, 7+/7- on first parent."
+    },
+    {
+      "id": "R1-08",
+      "disposition": "PASS",
+      "note": "OD136 report + sealed records recovered; both mandatory stops preserved."
+    },
+    {
+      "id": "R1-09",
+      "disposition": "PASS",
+      "note": "Failed occurrence 49464062375/1 push/main head 21c84a6c verified; permanently unsuccessful."
+    },
+    {
+      "id": "R1-10",
+      "disposition": "PASS",
+      "note": "13 actual job records recovered: 11 success + package failure + governance-accept failure."
+    },
+    {
+      "id": "R1-11",
+      "disposition": "PASS",
+      "note": "7 required contexts reconciled; see 02-topology-reconciliation for the 3-vs-2 disposition correction."
+    },
+    {
+      "id": "R1-12",
+      "disposition": "PASS",
+      "note": "Actual ci-classify/v1: 2 doc files, all groups false, status ok."
+    },
+    {
+      "id": "R1-13",
+      "disposition": "PASS",
+      "note": "Actual ci-accept/v2: disposition FAIL, applicable-not-success:package=failure."
+    },
+    {
+      "id": "R1-14",
+      "disposition": "PASS",
+      "note": "Committed contract recovered: event-gated if on shards/unions/fixed jobs + unconditional governance-accept."
+    },
+    {
+      "id": "R1-15",
+      "disposition": "ASSESSED",
+      "note": "5/5 prior docs-only merged-main occurrences ran the full suite — unconditional push qualification is inherited+retained architecture, not a defect."
+    },
+    {
+      "id": "R1-16",
+      "disposition": "PASS",
+      "note": "Event-specific truth table published (04-push-path-contract.json)."
+    },
+    {
+      "id": "R1-17",
+      "disposition": "ASSESSED",
+      "note": "P6C-27 deficiency: occurrence-count verified but topology expectation not reconciled vs push-path gate semantics — interpretation gap confirmed append-only (05)."
+    },
+    {
+      "id": "R1-18",
+      "disposition": "PASS",
+      "note": "Chronology sealed (03-chronology.json); discrepancy observable at first shard job start, recognized immediately; zero intervention."
+    },
+    {
+      "id": "R1-19",
+      "disposition": "PASS",
+      "note": "Package job log complete (679 lines); failed step captured; backend stderr/stdout identified as unretained."
+    },
+    {
+      "id": "R1-20",
+      "disposition": "PASS",
+      "note": "Exact assertion: $r.models.Count -gt 0 under single 15s Invoke-RestMethod; catch{} swallows error class."
+    },
+    {
+      "id": "R1-21",
+      "disposition": "ASSESSED",
+      "note": "/api/compatibility -> compat_report.build_report; 'models' comes from static model_catalog.catalog(), NOT adapter_registry — smoke's thrown message misattributes cause."
+    },
+    {
+      "id": "R1-22",
+      "disposition": "ASSESSED",
+      "note": "/health = trivial liveness (post-l lifespan). Readiness contract does not include compat-path warmup; cold hardware.probe() runs inside the single 15s request window."
+    },
+    {
+      "id": "R1-23",
+      "disposition": "ASSESSED",
+      "note": "spec: collect_submodules('app')+uvicorn+websockets; ffmpeg datas conditional; no discovered hidden-import gap for compat path; identical code passed 3h earlier."
+    },
+    {
+      "id": "R1-24",
+      "disposition": "ASSESSED",
+      "note": "Same lockfiles+pip 26.3+env-key; environments structurally identical; effective-environment equivalence not establishable beyond records."
+    },
+    {
+      "id": "R1-25",
+      "disposition": "ASSESSED",
+      "note": "OD132 package smoke success in 15s total vs OD136 failure at 19s; earliest divergence = first compat request exceeding its 15s window."
+    },
+    {
+      "id": "R1-26",
+      "disposition": "ASSESSED",
+      "note": "H2+H8 supported (timeout signature + misattributed message); specific slow sub-call unresolvable statically — root cause NOT established."
+    },
+    {
+      "id": "R1-27",
+      "disposition": "PASS",
+      "note": "New findings registered: F-2-765 (push-path expectation defect), F-2-766 (package smoke failure), F-2-767 (preintegration verification gap), F-2-768 (smoke evidence deficiency)."
+    },
+    {
+      "id": "R1-28",
+      "disposition": "ASSESSED",
+      "note": "Recovery alternatives A-E drafted; minimum lawful route = bounded local reproduction evidence + separately authorized corrective smoke/reporting hardening; none executed."
+    },
+    {
+      "id": "R1-29",
+      "disposition": "PASS",
+      "note": "All holds preserved; zero prohibited invocations."
+    },
+    {
+      "id": "R1-30",
+      "disposition": "ASSESSED",
+      "note": "Investigation complete -> Outcome B; investigation completion != technical recovery."
+    }
+  ],
+  "summary": {
+    "total": 30,
+    "pass": 21,
+    "assessed": 9,
+    "fail": 0,
+    "blocked": 0
+  }
+}

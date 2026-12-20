@@ -1,0 +1,39 @@
+R42 STAGE-D — ACTUAL P3B OCCURRENCE RECONCILIATION
+Occurrence: pcs6verify detached via launcher; launcher_pid 19348, harness
+pid 13564; EXITED exit_code 0; elapsed 1815.344s (VS-01 dominated).
+RESULTS (actual): VS-01 PASS (verdict PASS, elapsed 1801.47s, full 1800s
+observe). VS-02 FAIL (verdict STOP-INTEGRITY — containment CORRECT) ->
+abort latch -> VS-03..VS-36+VS-14B (35) NOT-EXECUTED "roster aborted
+after unexpected failure in VS-02" — authoritative abort-suppression,
+NOT slice exclusion, NOT PASS credit. Totals: 1 PASS + 1 FAIL +
+35 NOT-EXECUTED = 37.
+Launches: 2 supervisors (VS-01 pid 43468, VS-02 pid 30648) + workloads
+inside jobs; unrelated-proc never reached. Total creations ~6; zero
+survivors; elapsed within 3600s bound.
+
+F-2-843 ROOT CAUSE (actual evidence)
+  VS-02 expect :537 (r3) = cf725a71:513 verbatim:
+    STOP_OK and IN_WINDOW and (latency["T3_minus_T2"] or 9) <= 5
+  Actual latency: T3_minus_T2 = 0.0 — supervisor terminated the tree
+  within ONE supervisor tick (T2_latch t=1.843 == T3_tree_dead t=1.843;
+  wall delta 9.6ms). The `or 9` guard conflates falsy-zero with missing:
+  0.0 or 9 -> 9 -> 9<=5 False -> FAIL. A BEST-CASE latency (instant
+  termination) is deterministically misclassified.
+  SECOND LATENT SITE: VS-18 :635 (cf725a71:611) same class:
+  (latency["T1_minus_T0"] or 9) <= 0.5 — unexercised (abort-suppressed).
+  INHERITED from original harness — NOT introduced by the r3 corrections;
+  owned_alive/VS-12 path never executed (suppressed by the abort).
+  Prior occurrences passed because T3_minus_T2 was always >=1 tick.
+CLASSIFICATION: INCOMPLETE OCCURRENCE — genuine abort at VS-02; contract
+  abort semantics enforced correctly. NOT a P3B acceptance.
+FINDINGS
+  F-2-843 NEW OPEN — falsy-zero latency guard (2 sites: :537 fired,
+    :635 latent); correction candidates: explicit None-check
+    (x if x is not None else 9) or sentinel compare; requires bounded
+    r4 or owner disposition — NOT authorized in R42.
+  F-2-812/823/838/840 CLOSED-QUALIFIED preserved (VS-12 regression was
+    abort-suppressed in THIS occurrence — R41 evidence stands; the
+    closure matrices remain satisfied by their actual evidence).
+  F-2-836 OPEN-SIGNIFICANT; F-2-839/841 closed-reconciled; all preserved.
+REPORTING: 30 records/unique/one-class; case totals 1+1+35=37; creations
+~6 (launcher+harness+2 sup+2 wl); package accounting verified.

@@ -1,0 +1,35 @@
+{
+  "artifact": "c4c-checkpoint-and-membership-promotion",
+  "schema": "b3c-c4c-promotion/v1",
+  "created_utc": "2026-12-05T05:51:30Z",
+  "authorization": "DEC-C4C-03 — conditional governance membership promotion after successful merged-main verification; precondition satisfied (Stage C PASS, run 47481249582 all six executed+success)",
+  "technical_checkpoint_promotion": {
+    "new_accepted": {
+      "commit": "da6246a321524881a535f9c0bc7600a4021f9c80",
+      "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+      "pr": 223, "ci_run": 47481249582, "attempt": 1,
+      "accepted_utc": "2026-12-05T05:51:30Z"
+    },
+    "previous_accepted": {
+      "commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+      "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+      "pr": 222, "ci_run": 47457973110
+    },
+    "transition_authorization": "C-IV-C owner authorization §23-§32; exact-head merge-commit --match-head-commit verified"
+  },
+  "membership_promotion": {
+    "old": {"protected": 1997, "files": 20, "digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "collection": 4631, "gov_infra": 85},
+    "new": {"protected": 2190, "files": 23, "digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "collection": 4633, "gov_infra": 87},
+    "additions": {"count": 193, "files": ["tests/test_qualification_c1.py (43)", "tests/test_qualification_c2.py (54)", "tests/test_qualification_c3.py (96)"]},
+    "removals": 0, "renames": 0, "duplicates": 0,
+    "gq_additions": ["test_gq1_qualification_membership_admission", "test_gq2_qualification_negative_enforcement"],
+    "conditional_local_exceptions": "unchanged 6 approved (2 execbind symlink + 1 integrity reparse + 3 enrollment reparse/lock)",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b UNCHANGED",
+    "migration_head": "0030_u4",
+    "enrollment": 227, "qualification": "43/54/96 = 193",
+    "verification": "digests recomputed independently on merged-main blobs; all 2,190 members passed in both CI envs of run 47481249582"
+  },
+  "distinction": "accepted-main membership promotion recorded; this is mechanical governance admission — NOT actual operational qualification; no production trust or activation",
+  "no_backdating": "promotion timestamp is actual authoring time; accepted_utc = record time",
+  "preserved_history": "all prior checkpoints, recovery records, frozen candidates and evidence retained unchanged"
+}

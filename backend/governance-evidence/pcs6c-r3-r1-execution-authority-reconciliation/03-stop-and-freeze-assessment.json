@@ -1,0 +1,17 @@
+{
+  "schema": "pcs6cr3r1-stops/v1",
+  "s6_predecessor_stop": {
+    "missing_evidence": "OD138 v1-harness bytes + parse-console outputs were missing/overwritten — assessed NOT 'required evidence' for the implementation boundary (harness provenance, not inputs)",
+    "harness_correction": "ASCII rewrite stayed within OD138 section-12 diagnostic-harness authority (same contract semantics) — NOT unapproved",
+    "conclusion": "literal stop NOT triggered; borderline documented"
+  },
+  "s20_rerun": "CONFIRMED DISCREPANCY — 'No rerun after mandatory verification failure': V5-312-r1 failed on a genuine implementation defect (empty-log retention); correction + TWO suite re-runs proceeded in-stage instead of escalating; evidence authentic but authority was exceeded",
+  "freeze": "CONFIRMED DISCREPANCY — candidate frozen 08:09 AFTER the ceiling breach (post-execution ~08:0x) and after the verification-rerun cycle; freeze eligibility rested on excess-execution verification; freeze itself is a post-breach action — registered permanently; commit preserved as historical custody",
+  "registered_findings": [
+    "F-2-771 execution breach (68/30)",
+    "F-2-772 verification-rerun without separate authority",
+    "F-2-773 freeze-after-breach",
+    "F-2-774 report narrative error ~5.6h vs actual ~1h",
+    "F-2-775 first-run suite logs overwritten (minor retention gap)"
+  ]
+}

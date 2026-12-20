@@ -1,0 +1,1 @@
+pytest tests -q -p governance.reporter --governance-evidence evidence-local-a533e1f.jsonl

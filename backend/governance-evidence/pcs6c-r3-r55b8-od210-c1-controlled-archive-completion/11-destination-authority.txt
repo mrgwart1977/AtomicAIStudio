@@ -1,0 +1,43 @@
+=== CORRECTED DESTINATION AUTHORITY (§59-§65) ===
+
+PRIMARY: D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-complete-plaintext
+  Parent root: D:\AtomicAIStudio\EvidenceArchive (ABSENT —
+  re-verified now; create-only chain: EvidenceArchive→genroot→objects)
+  Volume D: serial 5E903D13, UniqueId \\?\Volume{39433d21-c59e-
+  415d-9f04-d6c07f3ec9ab}, NTFS label "DATA", free
+  100,405,420,032 B. Physical: Disk 0 WDC WD10EZEX-75WN4A1,
+  serial WD-WCC6Y2TSRHZ4, internal HDD.
+
+BACKUP (CORRECTED): E:\AtomicAIStudio\EvidenceBackup\
+  pcs6c-r3-complete-plaintext-backup
+  Parent root: E:\AtomicAIStudio\EvidenceBackup (ABSENT via
+  E:\AtomicAIStudio ABSENT — re-verified; create-only chain:
+  AtomicAIStudio→EvidenceBackup→genroot→objects)
+  Volume E: serial B656AADA, UniqueId \\?\Volume{cc860181-0000-
+  0000-0000-100000000000}, NTFS label "Externe", free
+  900,858,249,216 B. Physical: Disk 2 TOSHIBA External USB 3.0,
+  serial 20140714004838F.
+
+  Previously proposed E:\AtomicAIStudio\pcs6c-r3-complete-
+  plaintext-backup NOT AUTHORIZED — preserved as historical
+  (R55B8 files 09/10); superseded here.
+
+PHYSICAL INDEPENDENCE (§61): D=Disk0/E=Disk2 distinct devices
+verified via Get-Disk/Get-Partition mapping — topology matches
+admitted authority (C=Disk1 NVMe). Stop if drift at runtime:
+driver re-checks volume serials (5E903D13 / B656AADA) pre-write.
+
+CONTAINMENT (§62): exact roots/paths resolved above; reparse-
+point check on all ancestors (none); no ACL/config changes;
+no sync/sharing on either root; same-volume staging =
+objects\.tmp-<uuid>-<sha> + no-overwrite MoveFileExW finalize —
+no cross-volume finalization, no unrelated temp dirs, no
+deletion outside owned .tmp population.
+
+CORRECTED-PATH EFFECTS (§65): backup root +1 ancestor dir
+(EvidenceBackup) vs original proposal → dir-create class W2 = 4
+(was implicitly 1); totals reconciled in 10 (12,739 ≤ 12,740).
+Index serialization unchanged (relative-name only); metadata
+bytes already bind the CORRECTED path (execution-metadata.json
+backup_root field); temp identities derive from genroot —
+sealed via this package. Frozen inventories unmodified.

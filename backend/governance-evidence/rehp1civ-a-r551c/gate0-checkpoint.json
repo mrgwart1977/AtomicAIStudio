@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp1civ-a-r551c-gate0",
+ "schema": "rehp1civ-a-r551c-g0/v1",
+ "created_utc_observed": "2026-12-08T23:55:00Z",
+ "mode": "READ-ONLY — no test/collection/CI execution, no mutation",
+ "checkpoint": {
+  "successor_commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "successor_tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "successor_parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "ancestry": "7f88cbbc -> 10951e33 -> 0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a -> 075b2e943b078441140cea835d3f11c6eb159e32 -> 15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "rev_list_count_15367c35_to_HEAD": 4,
+  "15367c35_is_ancestor_of_HEAD": true,
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "worktree": "clean (0 porcelain incl. untracked)",
+  "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f (live ls-remote, unmoved)",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 — preserved, unreconciled",
+  "protected_baseline": 4905
+ },
+ "authority_recovery": {
+  "r55_charter": "zero-source charter ratified at gate0a-ratification.json (DEC-R551-01-45): R5.5-1 local verify -> R5.5-2 publication+PR CI -> R5.5-3 merge+merged-main -> R5.5-4 supersession+promotion+closure; integration-only, no implementation scope (D10)",
+  "od1_od10": "ratified subject to DEC-R551 qualifications; OD-7 = PR+exact-head merge, cumulative-tree acceptance as unit, merge parents [main,candidate tip], tree-equivalence required, max 1 push+1 PR+1 merge; OD-9 = three separate DECs (publication -> merge -> promotion); OD-8 = CI-authoritative verification",
+  "dec_d10": "R5.5 = integration-only; IV-A closure + IV-B separately held",
+  "c10_origin": "'C10 publication readiness' originates from DEC-R551-01-45 condition numbering — no literal 'C10' identifier exists in retained evidence; recoverable substance = the publication-readiness criterion gating R5.5-2. Recorded as authority-recovery limitation, not manufactured",
+  "v6_origin": "V6 = collection-only semantics (r550 gate0/preventive + r544r1 V1-V6 plan); never a full-suite execution credit"
+ },
+ "evidence_custody_verified": {
+  "rehp1civ-a-r544-r1": {"manifest": "107b984213cf03fb", "entries": 9, "receipt_match": true},
+  "rehp1civ-a-r544-r2": {"manifest": "838c99911cbcd934", "entries": 8, "receipt_match": true},
+  "rehp1civ-a-r550": {"manifest": "386c301113507b73", "entries": 11, "receipt_match": true},
+  "rehp1civ-a-r551": {"manifest": "cd6b02ebd673d951a2125301c89d5aa0c0d9c251b2049b872653225f9d60f3f6", "entries": 14, "receipt_match": true},
+  "rehp1civ-a-r551a": {"manifest": "99549242cb4ac976cb1641f16544457d5d30f911cd50b9e04c37605c2a7c9bbd", "entries": 11, "receipt_match": true},
+  "rehp1civ-a-r551b": {"manifest": "6bb3867d35b488390211a8ece849ebd1d4a7b4320c8bb7cccb24b22985bb500b", "entries": 10, "receipt_match": true},
+  "all_entries_byte_verified": true,
+  "aggregate": "63 entries across 6 separately-governed packages — namespaces not conflated"
+ },
+ "historical_failures_preserved": {
+  "r5_ci_48058253844": "backend-3.14 leg; test_export_cancel_terminates_and_preserves_sources; masked-exit precedence mechanism — FAILED forever",
+  "v5_r551": "4,931c/4,913p/1f/17s/exit1/1973.55s; test_composite_cancel_during_render_cleans_output; assert not out.exists(); observed-cancel cleanup-ordering — FAILED forever",
+  "classification": "partially overlapping (same adapter/function/domain, different mechanism) — ratified, unchanged"
+ },
+ "result": "PASS"
+}

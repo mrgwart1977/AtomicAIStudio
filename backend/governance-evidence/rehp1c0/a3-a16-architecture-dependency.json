@@ -1,0 +1,43 @@
+{
+  "artifact": "rehp1c0-a3-a16",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [4, 17],
+  "a3_alternatives": {
+    "A_extend_verifier": {
+      "desc": "Add AEC/TEI logic into governance/verify.py",
+      "independent_authority": "WEAK — acceptance logic lives inside the same enforcement engine it evaluates; J1-style input-contract error conflates verifier contract with acceptance contract; no separation of requirement supply",
+      "compat": "high reuse but couples release cycles; a verifier defect could mask an acceptance defect",
+      "determinism": "ok", "failure_isolation": "POOR", "dependency": "monolithic", "schema_evolution": "harder (shared file)", "testability": "ok", "migration": "none", "maintenance": "compounding complexity in security-critical file",
+      "verdict": "REJECTED — fails DEC-REHP-101 independent evaluation principle structurally"
+    },
+    "B_separate_representation": {
+      "desc": "Independent AEC/TEI modules with a new competing evidence format",
+      "independent_authority": "strong", "compat": "POOR — duplicates encoding/digest/publication; second evidence ledger risks violating DEC-REHP-102",
+      "determinism": "ok", "failure_isolation": "good", "dependency": "parallel duplication", "schema_evolution": "divergent", "testability": "ok", "migration": "re-encode historical evidence", "maintenance": "two truths",
+      "verdict": "REJECTED — creates competing acceptance-authority surface and duplicate primitives"
+    },
+    "C_shared_representation_pure_evaluators": {
+      "desc": "Shared UEM representation (extending existing canonical JSON/digest/publication primitives) with independent PURE AEC + TEI evaluator modules — no filesystem observation, no subprocess, no acceptance authority inside evaluators",
+      "independent_authority": "STRONG — requirements supplied independently (A4 contract); evaluators pure deterministic functions over supplied manifest+requirements; owner acceptance stays NOT_EVALUATED",
+      "compat": "reuses evidence_schema canonical encoding, publication primitives, digest anchors — no second ledger (DEC-REHP-102 satisfied)",
+      "determinism": "strong — pure functions, explicit inputs", "failure_isolation": "STRONG — evaluator crash/bug isolated; artifact custody separate", "dependency": "acyclic layered", "resource_bounds": "all bounds explicit in requirements+evaluator", "sensitive": "disclosure controls in UEM + evaluator never reads raw bytes beyond bounded measurement boundary", "schema_evolution": "versioned schema field, unknown-version refusal", "testability": "STRONG — pure functions unit-testable without fixtures on disk beyond staged inputs", "adoption": "no operational routing until separately accepted", "migration": "none for historical evidence (read-compat adapters)", "maintenance": "cohesive small modules",
+      "verdict": "RECOMMENDED"
+    },
+    "D_staged_implementation": {
+      "desc": "Implement C incrementally: manifest foundation first, then TEI, then AEC, then integrated synthetic acceptance — each separately authorized+verified",
+      "verdict": "RECOMMENDED as the implementation shape of C (see A20) — bounds each acceptance cycle; isolates regression growth; matches owner-review cadence; keeps ECG-PCT/1D unblocked"
+    },
+    "recommendation": "C implemented via D. No second acceptance ledger. Pure evaluators; observation boundary explicit."
+  },
+  "a16_dependency_structure": {
+    "graph_acyclic": {
+      "L0_shared_evidence_repr": "governance/evidence_schema.py (existing) + NEW uem.py (UEM schema constants, canonical encode reuse, record types, evidence classification enums) — depends only on evidence_schema",
+      "L1_bounded_observation": "NEW evidence_observe.py — bounded artifact measurement/enumeration (size, bounded digest via publication.sha256_file, existence classification); depends on publication + uem; no evaluation logic",
+      "L2_pure_evaluators": "NEW tei.py (temporal evaluation over supplied UEM) and aec.py (completeness/compliance/exception evaluation over supplied UEM + requirements) — depend on uem only; NO filesystem, NO subprocess, NO observation",
+      "L3_integrated": "NEW aec_eval.py orchestrator (loads UEM records, calls observers then pure evaluators, emits independent-dimension result) — depends on L1+L2"
+    },
+    "publication_reuse_boundary": "L1 and orchestrator may import publication primitives (create_temp/publish_final/verify_identity/sha256_file) — justified: identical create-only semantics required by P2/A6; duplicating them would create a second publication implementation (prohibited). ecg_runner/budget_ledger NOT imported (execution custody ≠ evidence custody).",
+    "isolation_scanner": "new modules under backend/governance/ are inside the a87 scan surface — they must not contain acquisition-foundation literals; no app imports (consistent with existing governance modules)",
+    "no_production_consumers": true, "no_workflow_adoption": true
+  }
+}

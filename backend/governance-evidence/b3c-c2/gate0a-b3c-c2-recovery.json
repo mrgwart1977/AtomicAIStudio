@@ -1,0 +1,54 @@
+{
+  "artifact": "gate0a-b3c-c2-recovery",
+  "authorization": "owner disposition 2026 — Option 1 controlled consumer registry evolution; supplements the C-II authorization; all non-amended requirements remain effective",
+  "accepted_main": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a",
+  "accepted_tree": "c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38",
+  "gate0_actual_state": {
+    "head_branch": "feat/u5d0b-b3c1-qualification-evaluator",
+    "head_commit": "64d4f3acc2b06b4014ead00baced5d0038eca8bd",
+    "origin_main": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a",
+    "tracked_working_tree": "clean — zero tracked modifications, zero staged entries",
+    "untracked_expected": [
+      "backend/app/domain/qualification_applicability.py",
+      "backend/tests/test_qualification_c2.py",
+      "backend/governance-evidence/",
+      "docs/a8-evidence/, docs/c1-evidence/, docs/c2-evidence/, evidence/ (pre-existing untracked evidence)"
+    ],
+    "c2_branch": "absent", "c2_commit": "absent", "c2_pr": "absent", "c2_ci": "absent"
+  },
+  "baselines": {
+    "collection": 4481, "c1_inventory": 43, "enrollment": 227,
+    "protected_membership": 1997, "protected_files": 20,
+    "governance_infrastructure": 85, "conditional_local": 6,
+    "migration_head": "0030_u4",
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "ruleset": 26991619
+  },
+  "original_uncommitted_source_identities": {
+    "app/domain/qualification_applicability.py": {"sha256": "ab0d56880df6d707adec8e077612145ae6b77c4c69ceca7ba9ff055543750312", "size": 17563},
+    "tests/test_qualification_c2.py": {"sha256": "07b4555c2add38accfea5a755822d5e23b56950b6dda207d68c24759b1a67147", "size": 17101}
+  },
+  "preserved_inert_evidence": {
+    "blocker": {"path": "governance-evidence/b3c-c2/blocker-c2-isolation-conflict.json", "sha256": "30aa1e5161c77aaa070bfb42fc7c2deacaafa62026d1ed16ce2d29c08c175b7c", "size": 4277},
+    "originals": [
+      {"path": "governance-evidence/b3c-c2/preserved-working-tree/original-qualification_applicability.txt", "sha256": "ab0d56880df6d707adec8e077612145ae6b77c4c69ceca7ba9ff055543750312", "size": 17563},
+      {"path": "governance-evidence/b3c-c2/preserved-working-tree/original-test_qualification_c2.txt", "sha256": "07b4555c2add38accfea5a755822d5e23b56950b6dda207d68c24759b1a67147", "size": 17101}
+    ],
+    "note": "inert .txt representation — not discoverable as *.py consumers by the isolation scanner"
+  },
+  "amended_source_boundary": {
+    "new": ["backend/app/domain/qualification_applicability.py", "backend/tests/test_qualification_c2.py"],
+    "modified": ["backend/tests/test_qualification_c1.py — restricted to exact two-path _QUAL_CONSUMERS extension only"],
+    "zero_other_tracked_modifications": true
+  },
+  "planned_resumption": [
+    "branch feat/u5d0b-b3c2-qualification-applicability from b5ddeca preserving working tree",
+    "registry extension (B1-B3)",
+    "B4 helper-reuse via explicit static import (documented internal dependency)",
+    "preserve strengthened result-integrity recompute + all A1-A12 safeguards",
+    "single implementation commit; formal A-G matrix once; push; PR; exact-head CI; custody"
+  ],
+  "mandatory_stop_conditions": ["material baseline/repository discrepancy", "need for additional source paths or C-I production modification", "scanner weakening need", "formal verification failure/timeout/cancellation", "governance violation", "canonical evidence failure"],
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

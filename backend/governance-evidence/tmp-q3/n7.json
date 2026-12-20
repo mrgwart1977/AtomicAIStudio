@@ -1,0 +1,15 @@
+{
+  "mode": "enforce",
+  "observations": [],
+  "result": "violations",
+  "violations": [
+    {
+      "code": "MALFORMED_EVIDENCE",
+      "detail": "line 1: bad schema/type"
+    },
+    {
+      "code": "MALFORMED_EVIDENCE",
+      "detail": "first record is not a header"
+    }
+  ]
+}

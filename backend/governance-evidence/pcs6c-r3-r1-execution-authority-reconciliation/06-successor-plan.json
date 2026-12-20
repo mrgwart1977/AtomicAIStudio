@@ -1,0 +1,34 @@
+{
+  "schema": "pcs6cr3r1-successor/v1",
+  "alternatives": {
+    "A": {
+      "name": "preserve candidate + separately-authorized re-verification",
+      "fit": "PREFERRED IF U2/U3 resolved by disposition or bounded correction",
+      "plan": {
+        "commands": [
+          "in AtomicAIStudio-r3 @ 859e505 (or its corrective successor): 3.14.7-venv python scripts/ci/test_ci_governance.py",
+          "3.12.16 python scripts/ci/test_ci_governance.py"
+        ],
+        "invocations": 2,
+        "nested_executions": "17 x 2 = 34 — ceiling must authorize >=34 (e.g., 40) with nested accounting; do NOT propose a 30 ceiling",
+        "additional_static": "V1/V2/V6/V7/V8 read-only verification (0 executions)",
+        "time_ceiling": "~2.5h (two 311s suites + verification)",
+        "stop": "any failure -> preserve state"
+      }
+    },
+    "B": {
+      "name": "bounded corrective successor",
+      "fit": "REQUIRED IF U2 (unredacted log tails) or U3 (pwsh qualification) judged material",
+      "scope": "+bounded ci.yml diff: byte-cap + redaction for err/out tails; test additions within authorized file"
+    },
+    "C": {
+      "name": "additional evidence recovery",
+      "fit": "NOT REQUIRED — all material evidence retained or honestly marked unavailable"
+    },
+    "D": {
+      "name": "candidate ineligible — replacement architecture",
+      "fit": "NOT indicated — no established defect in acceptance semantics"
+    }
+  },
+  "note": "a plan requiring 34 nested executions must carry a >=34 ceiling — proposing 30 would repeat the predecessor planning deficiency"
+}

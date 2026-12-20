@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "corrected_analytical_disposition": "28 PASS (FC-R2-01..19,21..28,30) / 1 FAIL (FC-R2-20 digest identity) / 1 BLOCKED (FC-R2-29 transaction readiness, dependent, not executed)",
+ "kind": "od98-gate-reconciliation/v1",
+ "note": "FC-R2-29 was readiness to execute the conditional transaction; with FC-R2-20 FAIL the transaction could not be attempted - BLOCKED not FAIL; OD98 Outcome C permanent; no promotion was authorized or attempted under OD98",
+ "original_arithmetic": "reported \"29 PASS / 1 FAIL\"; contained FC-R2-29 marked \"FAIL-derived\" - a non-exclusive status",
+ "original_preserved": "rehp2-formal-closure/final-acceptance-gate-ledger.json byte-exact (manifest c77d35b2)"
+}

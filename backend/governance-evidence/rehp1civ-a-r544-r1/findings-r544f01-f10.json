@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r544r1-findings",
+ "schema": "rehp1civ-a-r544r1-find/v1",
+ "created_utc_observed": "2026-12-09T03:20:00Z",
+ "R544-F01": "confirmed defect \u2014 stale session-bound cancel_requested under expire_on_commit=False; root cause observed at session.py:29; corrected via in-statement CASE read",
+ "R544-F02": "confirmed defect \u2014 missing durable cancel acknowledgment on integrity/unknown failure paths; corrected + FR-02 verified",
+ "R544-F03": "verified condition \u2014 no pending ORM mutations discarded; correction reads/writes via atomic UPDATE, fields committed post-transition",
+ "R544-F04": "verified condition \u2014 arbitration point = committing UPDATE; CASE read inside statement",
+ "R544-F05": "verified condition \u2014 UPDATE failure propagates -> _finalize_crash honest 'failed'; no silent False",
+ "R544-F06": "verified condition \u2014 terminal disposition + diagnostics consistent (FR-01/02 dynamic)",
+ "R544-F07": "verified condition \u2014 previously unreached cleanup scenario now exercised (FR-02C)",
+ "R544-F08": "verified condition \u2014 original freeze preserved (ccb5b491); successor freeze published; blobs bind LF-normalized frozen source",
+ "R544-F09": "verified condition \u2014 fresh V1-V6 all pass once each",
+ "R544-F10": "verified condition \u2014 R5.5 remains held; no progression authority exercised"
+}

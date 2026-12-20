@@ -1,0 +1,46 @@
+{
+  "schema": "pcs6cr3r6-recovery/v1",
+  "options": [
+    {
+      "alt": "A — correct/disable offending automation",
+      "assessment": "BLOCKED — mechanism not identified; cannot disable unknown actor",
+      "security": "n/a",
+      "cost": "low if identified",
+      "isolation": "strong",
+      "durability": "strong"
+    },
+    {
+      "alt": "B — scoped config correction/exclusion",
+      "assessment": "BLOCKED — no established mechanism to exclude",
+      "security": "unchecked",
+      "cost": "low",
+      "isolation": "partial",
+      "durability": "partial"
+    },
+    {
+      "alt": "C — dedicated isolated verification environment",
+      "assessment": "FEASIBLE-NOW — new dir + watcher + full-tree checkpoints already demonstrated to DETECT interference deterministically (OD144 worked as designed); actor is not blocked but is reliably observed",
+      "security": "unchanged",
+      "cost": "low",
+      "isolation": "observation-level only",
+      "durability": "detective not preventive"
+    },
+    {
+      "alt": "D — process-attribution tooling (procmon/sysmon/audit) + targeted capture",
+      "assessment": "REQUIRES separate authorization — installation/elevation prohibited in OD145",
+      "security": "host-wide driver",
+      "cost": "medium",
+      "isolation": "n/a",
+      "durability": "would yield CONFIRMED attribution"
+    },
+    {
+      "alt": "E — independent trusted verification host",
+      "assessment": "STRONGEST — removes shared-environment interference entirely",
+      "security": "highest",
+      "cost": "highest",
+      "isolation": "full",
+      "durability": "strong"
+    }
+  ],
+  "recommendation": "no remediation implemented (not authorized); option D→A preferred path (attribute, then correct), with C as interim detection and E as fallback"
+}

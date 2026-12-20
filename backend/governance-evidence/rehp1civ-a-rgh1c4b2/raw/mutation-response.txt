@@ -1,0 +1,29 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Cache-Control: private, max-age=60, s-maxage=60
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 13:43:21 GMT
+Etag: W/"976558811f0e266de3ceaf3e047519003520704ee4b5faa4e3c2e392073c6402"
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept, Authorization, Cookie, X-GitHub-OTP,Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Oauth-Scopes: 
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: iad
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: FC72:3431F4:668775:124F382:6B1AAC79
+X-Oauth-Client-Id: 178c6fc778ccc68e1d6a
+X-Oauth-Scopes: gist, read:org, repo, workflow
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 4993
+X-Ratelimit-Reset: 1796913771
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 7
+X-Xss-Protection: 0
+
+{"id":26991619,"name":"Atomic Dream Engine - Main Protection","target":"branch","source_type":"Repository","source":"mrgwart1977/AtomicAIStudio","enforcement":"active","conditions":{"ref_name":{"exclude":[],"include":["~DEFAULT_BRANCH"]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"pull_request","parameters":{"required_approving_review_count":0,"dismiss_stale_reviews_on_push":false,"required_reviewers":[],"require_code_owner_review":false,"require_last_push_approval":false,"required_review_thread_resolution":true,"require_extra_approval_for_unattributed_changes":true,"allowed_merge_methods":["merge","squash","rebase"]}},{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":true,"do_not_enforce_on_create":false,"required_status_checks":[{"context":"backend (3.12)","integration_id":15368},{"context":"backend (3.14)","integration_id":15368},{"context":"frontend","integration_id":15368},{"context":"tauri-check","integration_id":15368},{"context":"package","integration_id":15368},{"context":"changes","integration_id":15368},{"context":"governance-accept","integration_id":15368}]}}],"node_id":"RRS_lACqUmVwb3NpdG9yec5Wegj3zgGb3AM","created_at":"2026-11-10T18:13:07.806-05:00","updated_at":"2026-12-10T08:43:21.559-05:00","bypass_actors":[],"current_user_can_bypass":"never","_links":{"self":{"href":"https://api.github.com/repos/mrgwart1977/AtomicAIStudio/rulesets/26991619"},"html":{"href":"https://github.com/mrgwart1977/AtomicAIStudio/rules/26991619"}}}

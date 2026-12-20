@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1civ-b-publication-acceptance-decision",
+ "schema": "acceptance-decision/v1",
+ "authority": "DEC-REHP1C4BI-OD60",
+ "decision": "OUTCOME A",
+ "published_statement": "REHP-1C-IV-B PUBLICATION AND EXACT-HEAD PROVIDER VERIFICATION: PASS — ORIGINAL OD58 FAILURE PERMANENTLY PRESERVED — SEPARATE GUARDED INTEGRATION AUTHORIZATION REQUIRED.",
+ "fivb15_20": {
+  "F-IVB-15": "all 20 OD58/OD59 entries with bytes+digests in sealed manifests f0421fac / b14953af",
+  "F-IVB-16": "FFmpeg archive b0981aea… + exe fcdcbcb2… + 9-file inventory (OD59 fixture-provenance.json)",
+  "F-IVB-17": "exactly 33 authorized additions, 0 unauthorized, 0 removals, 0 renames, 0 duplicates — verified in A collect + both CI legs (4968 = 4935+33)",
+  "F-IVB-18": "publication ≠ integration/closure/promotion — separate authority preserved",
+  "F-IVB-19": "provider fixture readiness via workflow fetch-ffmpeg.ps1 (sha256-verified); 10-identify provider skip set distinguished from 17 local set",
+  "F-IVB-20": "OD58 Formal F failure permanently preserved as FAILED-QUALIFYING-INVOCATION"
+ },
+ "gr107_113": {
+  "GR-107": "publication-stage isolation — no integration/promotion inferred",
+  "GR-108": "provider env readiness predeclared independently (10-skip expectation vs 17 local)",
+  "GR-109": "full digests/bytes/timestamps/identities in evidence",
+  "GR-110": "original failure carried through publication (PR body + evidence chain)",
+  "GR-111": "synthetic merge 0532db2e parents+tree verified exact",
+  "GR-112": "semantic acceptance via raw ci-accept/v2 PASS + per-node evidence, not badge alone",
+  "GR-113": "33 authorized additions vs unauthorized (0) explicitly reconciled; projections vs authorities"
+ },
+ "final_preservation": {
+  "main": "23ba4f48f2531f3fbe250146eca6384fc59870a2 unchanged post-PR",
+  "checkpoint": "d156aca882f54819e6f54a46c8e4237f004cf446 / 48445112528; PR #244 + candidate 3871948 + docs branch preserved",
+  "original_worktree": "b6c84b28 +4 files / local main 3fecfeda — untouched",
+  "ruleset": "26991619 active; no settings mutation",
+  "holds": "IV-B merge/integration, merged-main verification, formal closure + baseline promotion, IV-D, remaining REHP, AEC-R13..15, C4/M4.1/C5/DeepSeek/G1-R1/RR-05/Req-4, worktree disposition, production/release/provider-AI/downloads/spending",
+  "track_a": "deferred; OD60 evidence added to future archive scope", "rgh1d": "open"
+ }
+}

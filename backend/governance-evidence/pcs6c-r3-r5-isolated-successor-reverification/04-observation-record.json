@@ -1,0 +1,14 @@
+{
+  "schema": "pcs6cr3r5-obs/v1",
+  "mechanism": "PS5.1 FileSystemWatcher (recursive, FileName/DirName/LastWrite/Size), owned proc PID 492, log 10-watch-events.log",
+  "coverage": "entire r3r5 worktree",
+  "observation_span": "17:48:47 start → ~18:26 terminate",
+  "initial_period": "~29 min pre-V6 with ZERO events",
+  "limitations": [
+    "event queue could overflow (none recorded — no ERROR-EVENT-LOST)",
+    "no process attribution (FileSystemWatcher doesn't report actor)",
+    "only this directory observed — actor's scope elsewhere unseen"
+  ],
+  "events_summary": "V6-suite pycache artifacts (untracked, expected) 18:17:56-18:18:00; **10 root-level tracked-file DELETES 18:18:32-33 during V6**; nothing else",
+  "loss": "none recorded"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "pcs6cr3r7-qual/v1",
+  "procmon64": {
+    "sha256": "29d4969de9fe274c1b89147612ecf7cf1df5e5ee3cb54daad6641fa9a64ff54f",
+    "signature": "Valid",
+    "subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "issuer": "CN=Microsoft Code Signing PCA 2024",
+    "thumbprint": "AB172913A2960A224809EE8A0C371CD47A079B72",
+    "file_version": "4.21"
+  },
+  "note": "locally computed digests distinguishable from any published reference; publisher identity established by Authenticode chain, not by hash"
+}

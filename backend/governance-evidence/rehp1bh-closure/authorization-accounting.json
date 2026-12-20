@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1bh-closure-authorization-accounting",
+ "schema": "rehp1bh-closure-accounting/v1",
+ "created_utc_observed": "2026-12-08T01:41:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1106..1145 (section 14 hard budget)",
+ "consumed_once": [
+  "1 read-only Gate 0 (gate0a-checkpoint.json gate0_* sections)",
+  "1 Gate 0A create-only checkpoint (gate0a-checkpoint.json)",
+  "1 bounded read-only Stage R (r1-r20-dispositions.json)",
+  "1 documentation candidate acceptance (candidate-acceptance.json)",
+  "1 ready transition: gh pr ready 235 exit 0 (merge-record.json M1)",
+  "1 exact-head merge: gh pr merge 235 --merge --match-head-commit 754ea47e exit 0 (merge-record.json M2-M3)",
+  "1 fresh merged-main CI observation: run 47954765231/1 (merged-main-run-association.json, stage-v-record.json)",
+  "read-only artifact retrieval: 3 artifacts + 2 job logs (stage-v-record.json V6)",
+  "1 unchanged-baseline checkpoint association (baseline-association.json)",
+  "1 H4 closure record (h4-closure.json)",
+  "1 consolidated REHP-1B-H closure record (consolidated-rehp1bh-closure.json)",
+  "create-only evidence + manifest ops (rehp1bh-closure/ dir)"
+ ],
+ "zero_budget_items_all_zero": [
+  "source/test/doc/workflow/dependency/config/migration/policy modifications: 0",
+  "new regression identities / local collection / local execution / verifier execution / diagnostic probes: 0",
+  "package acquisition / environment mutation / dependency changes / timeout changes: 0",
+  "new historical exception activation / candidate amendments / additional commits / additional pushes / force pushes: 0",
+  "ready-transition retries / merge retries / branch deletion / rollback / CI reruns or dispatches: 0",
+  "numerical baseline promotion / focused inventory evolution / credential or permission changes: 0",
+  "historical evidence deletion / finalized evidence overwrite / installer or application execution: 0",
+  "real provider calls / REHP-1C-IV implementation or readiness assessment: 0"
+ ],
+ "result": "AUTHORIZATION BUDGET COMPLIED - no unresolved unauthorized operation"
+}

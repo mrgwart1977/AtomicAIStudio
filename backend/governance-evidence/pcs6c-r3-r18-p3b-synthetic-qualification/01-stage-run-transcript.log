@@ -1,0 +1,53 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216165422
+Username: DOMINIC\pcs6verify
+RunAs User: DOMINIC\pcs6verify
+Configuration Name: 
+Machine: DOMINIC (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projects\atomic-ai-studio\.od157-sup\stage_and_run.ps1
+Process ID: 50136
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+identity: DOMINIC\pcs6verify elevated=False
+python: Python 3.12.16 sha256=246221B571E7A692A8B26818B628CAC4C163E836DE9897812EAEBC2A8E1EFA90
+destination exists - skipping copy, verifying against manifest (idempotent resume)
+staging verified: 11 files exact
+VS-05: verdict=REFUSED-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-11: verdict=REFUSED-CONTAINMENT result=PASS T1-T0=None T3-T2=None
+VS-17: verdict=REFUSED-IDENTITY result=PASS T1-T0=None T3-T2=None
+VS-24: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0016 T3-T2=None
+
+=== 4/37 PASS, abort=False origin=None launches=4 ===
+
+=== 4/37 PASS, abort=False origin=None launches=4 ===
+preliminary controls passed
+VS-01: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-02: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0008 T3-T2=0.016
+VS-03: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.015
+VS-04: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.0
+VS-05: verdict=REFUSED-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-06: verdict=STOP-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-07: verdict=STOP-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-08: verdict=STOP-INTEGRITY result=PASS T1-T0=0.002 T3-T2=None
+VS-09: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0014 T3-T2=0.016
+  containment: True
+VS-10: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.015
+  containment: True
+VS-11: verdict=REFUSED-CONTAINMENT result=PASS T1-T0=None T3-T2=None
+VS-12: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.015
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> $global:?
+True
+**********************
+Windows PowerShell transcript end
+End time: 20261216172453
+**********************

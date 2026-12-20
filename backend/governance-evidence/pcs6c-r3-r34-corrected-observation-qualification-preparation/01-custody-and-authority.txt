@@ -1,0 +1,15 @@
+OD173 / PCS-6C-R3-R34 — CUSTODY AND AUTHORITY VERIFICATION
+=========================================================
+OD172 namespace: backend/governance-evidence/pcs6c-r3-r33-owned-process-observation-correction/
+Expected manifest: a7f4261abd37f76573b7cd0bc725c94ccf6888ce95883821bd4f64096c6369e4, 10 entries.
+Result: VERIFIED 10/10 raw-byte identities (fresh recompute + diff).
+OD171 manifest 6b77ac57... preserved. OD170 341714f1... preserved.
+Cumulative arithmetic: 172/2,880 + 10 = 173 packages / 2,890 entries. VERIFIED.
+
+Corrected source seal re-verified: f955a2b989ea9fbf7540279230b72b5ae32723941c50d1e37229e792246291e5, 47,267 B — unchanged.
+Original predecessor cf725a71 (46,536 B) verified.
+
+Repository: origin/main 21c84a6c / fd4280cb / [7eeaff37, da358b4] / PR #253.
+Substantive: 7eeaff37 / d6e9db73 / PR #252 / 49453834993/1 / 5,285 / 394 /
+2,190+12 / d3b7d962 / 2026-12-15T04:11:37Z. Preserved.
+Candidate 55c0c230; b6c84b28; 3fecfeda; r3r5; cap.pml; staged 11; runtime 3,482 — untouched.

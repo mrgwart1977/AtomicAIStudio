@@ -1,0 +1,49 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "12-gate-ledger",
+ "schema": "gate-ledger/v2",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR15-01": "PASS",
+  "RR15-02": "PASS",
+  "RR15-03": "PASS",
+  "RR15-04": "PASS",
+  "RR15-05": "PASS",
+  "RR15-06": "PASS",
+  "RR15-07": "PASS",
+  "RR15-08": "ASSESSED",
+  "RR15-09": "PASS",
+  "RR15-10": "PASS",
+  "RR15-11": "PASS",
+  "RR15-12": "PASS",
+  "RR15-13": "PASS",
+  "RR15-14": "PASS",
+  "RR15-15": "PASS",
+  "RR15-16": "PASS",
+  "RR15-17": "PASS",
+  "RR15-18": "PASS",
+  "RR15-19": "PASS",
+  "RR15-20": "PASS",
+  "RR15-21": "PASS",
+  "RR15-22": "PASS",
+  "RR15-23": "PASS",
+  "RR15-24": "PASS",
+  "RR15-25": "PASS",
+  "RR15-26": "PASS",
+  "RR15-27": "PASS",
+  "RR15-28": "ASSESSED",
+  "RR15-29": "PASS",
+  "RR15-30": "PASS"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 28,
+  "ASSESSED": 2,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR15-08": "OD153 behavioral probes exceeded literal inspection authority - registered F-2-802",
+  "RR15-28": "P3 readiness assessed; residual interference reduced but SYSTEM/elevated deleter unmitigated; sync-RDCW disposition still needed"
+ },
+ "recorded": "2026-12-16T12:59:54.194002+00:00"
+}

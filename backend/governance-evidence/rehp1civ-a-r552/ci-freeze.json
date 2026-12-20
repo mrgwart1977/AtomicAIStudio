@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ-a-r552-ci-freeze",
+ "schema": "rehp1civ-a-r552-cf/v1",
+ "created_utc_observed": "2026-12-09T00:21:21Z",
+ "ACTIVATED": true,
+ "bound": {"commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0", "tree": "30ef95d450100372b6901bcd9339859fb0848df9", "base": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "branch": "fix/rehp1civa-r544-failure-arbitration"},
+ "authorized_remote_sequence": "push 7f88cbbc:refs/heads/fix/rehp1civa-r544-failure-arbitration (normal, non-force, creates absent ref) -> create exactly one PR (base main) -> pull_request event triggers the single authorized workflow run",
+ "tested_source_provenance": "pull_request event: github.sha = synthetic merge commit, parents [pull_request.base.sha=15367c35, pull_request.head.sha=7f88cbbc]; tested-identity verifier enforces this binding (ratified PR semantics); tested tree expected == 30ef95d4 content (ancestor-descendant merge); NOT direct head execution — classified as authorized synthetic-merge exact-head-equivalent evidence per governing contract",
+ "six_leg_expectations": {
+  "changes": {"expect": "conclusion success; backend=true frontend=false tauri=false package=false; Verify path classifier step passes"},
+  "backend (3.12)": {
+   "env_key": "ci-windows-py3.12", "runner": "windows-latest", "python": "3.12",
+   "expect": "conclusion success; governance manifest+policy+tested-identity+change-inventory enforce steps pass; pytest -q -p governance.reporter: collection 4,932; passed 4,922; failed 0; skipped 10 = exact identities below; exit 0; evidence JSONL verified + uploaded"
+  },
+  "backend (3.14)": {
+   "env_key": "ci-windows-py3.14", "runner": "windows-latest", "python": "3.14",
+   "expect": "conclusion success; same steps; collection 4,932; passed 4,922; failed 0; skipped 10 identical set; exit 0"
+  },
+  "frontend": {"expect": "conclusion skipped (path-filtered: no apps/desktop|scripts|workflow paths) — reported as skipped, never executed"},
+  "tauri-check": {"expect": "conclusion skipped (path-filtered)"},
+  "package": {"expect": "conclusion skipped (path-filtered)"}
+ },
+ "expected_skips_10": {
+  "basis": "authoritative merged-main CI evidence run 48058253844 attempt-2 backend-314 + attempt-1 backend-312 JSONL (identical 10-skip set, collection 4,917); +15 additive identities (14 c5b_export_cancel + 1 masked-exit) all non-skipping -> 4,932 total",
+  "list": [
+   "tests/test_c15_cli_detect.py::test_symlink_rejected — posix symlink coverage elsewhere",
+   "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected — posix ancestor symlink coverage elsewhere",
+   "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused — POSIX mode-bit check only",
+   "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch — xai not grantable in catalog",
+   "tests/test_m3.py::test_release_resolution_real_github — ATOMIC_TEST_NETWORK unset",
+   "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness — real-server env absent",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped — real-server env absent",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop — real-server env absent",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails — real-server env absent",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained — real-server env absent"
+  ],
+  "protected_skips": "ZERO expected — all 6 protected-approved skips are local-windows-py3.14-only; on ci-windows-* they must pass"
+ },
+ "correction_note": "r551b frozen skip record labeled tests/test_m3.py skip 'test_pinned_release_resolution' — authoritative identity is test_release_resolution_real_github (line 636 = skipif decorator of the real_github def); actual local observed identity unchanged, label corrected here",
+ "required_regressions": ["test_fr01_atomic_ordinary_failure_arbitration", "test_fr02_integrity_unknown_and_cleanup_precedence", "test_composite_cancel_during_render_cleans_output", "test_composite_masked_exit_cancel_cleans_output", "test_export_cancel_terminates_and_preserves_sources — must PASS on both backend legs"],
+ "mandatory_stop": "any unexpected run/job conclusion, failure, cancel, timeout, unexpected collection/skip/exit, provenance mismatch, extra triggered workflow, unexpected remote mutation",
+ "evidence_destination": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r552/",
+ "non_merge_non_promotion": "no merge, no promotion, no rerun, no dispatch"
+}

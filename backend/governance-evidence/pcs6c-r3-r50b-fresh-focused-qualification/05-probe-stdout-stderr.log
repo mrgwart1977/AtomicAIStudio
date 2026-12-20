@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Projects\atomic-ai-studio\.od190-prep\probe_r50a.py", line 194, in <module>
+    vec("V14-malformed-nondict", ["not-a-dict"], None, None,
+  File "C:\Projects\atomic-ai-studio\.od190-prep\probe_r50a.py", line 146, in vec
+    rec = {"id": vid, "events": events, "old_nviol": old_nviol(events),
+                                                     ^^^^^^^^^^^^^^^^^
+  File "C:\Projects\atomic-ai-studio\.od190-prep\probe_r50a.py", line 120, in old_nviol
+    return len([e for e in events if e.get("kind") == "violation"])
+                                     ^^^^^
+AttributeError: 'str' object has no attribute 'get'

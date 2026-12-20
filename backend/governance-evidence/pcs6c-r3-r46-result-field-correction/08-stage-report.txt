@@ -1,0 +1,10 @@
+R46 STAGE REPORT — BOUNDED RESULT-FIELD CORRECTION + STATIC ACCEPTANCE
+r5 .od186-prep/harness2_owned_observation_r5.py
+b051738e692bf9f51d5f7d296319d011cb869233e6415bcb7854967e6218cdff 47903B
+r4->r5: :396 -> 3 lines (verd load + verdict + diffs propagation) ONLY.
+cf725a71->r5: prior accepted corrections (helper 473-501, callsite
+594-596, predicates 539/637) + the new :396-398 propagation only.
+VS-15 expect :614 byte-identical; all prior corrections byte-identical.
+Zero executions/compiles/imports of any candidate.
+F-2-844 -> OPEN — STATICALLY CORRECTED, BEHAVIORAL QUALIFICATION PENDING.
+Outcome: STATIC ACCEPTANCE COMPLETE.

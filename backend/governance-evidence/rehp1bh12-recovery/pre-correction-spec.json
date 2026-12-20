@@ -1,0 +1,40 @@
+{
+ "artifact": "rehp1bh12-recovery-pre-correction-spec",
+ "schema": "rehp1bh12rec-precorr/v1",
+ "deliverables": [21, 22],
+ "created_utc_observed": "2026-12-07T00:50:00Z",
+ "timestamp_provenance": "machine-observed",
+ "corrections": [
+  {"id": "S1", "path": "backend/tests/test_governance_ecg.py",
+   "site": "TestEcgV2Hardening.test_v2_recovery_success_keeps_latch, after spec_r construction (~line 587)",
+   "mechanism": "R11 established: recovery spec digest differs -> unbound namespace -> correct LineageViolation",
+   "correction": "call _v2setup(tmp_path, spec_r) before ecg_runner.execute(spec_r) to bind+initialize the recovery spec's namespace under the existing root",
+   "behavioral_difference": "recovery execution proceeds through fence; cap-1 consumed; original stop latch preserved; spec_r2 replay refused",
+   "preserved_assertions": "all unchanged: rr exit 0, r3 REFUSED/StopEngaged, r4 REFUSED",
+   "expected_e3": "PASS"},
+  {"id": "S2", "path": "backend/governance/budget_ledger.py",
+   "site": "reserve() v2 branch before root_lock.acquire() (line ~746) AND launch_fence() before root_lock.acquire() (line ~855)",
+   "mechanism": "R12 established: missing lineage root dir -> raw FileNotFoundError during root-lock acquire instead of bounded LineageViolation",
+   "correction": "if not os.path.isdir(lineage.root_dir(root_real, lin['root_id'])): raise LineageViolation('lineage root missing: <root_id>') immediately before each root_lock acquisition",
+   "behavioral_difference": "missing/substituted root -> bounded LineageViolation; permission/contention/timeout/other-IO still surface via NamespaceLock semantics unchanged; no implicit init; no root adoption",
+   "preserved_assertions": "all unchanged; no new exception suppression",
+   "expected_e3": "PASS"},
+  {"id": "S3", "path": "backend/tests/test_governance_lineage.py",
+   "site": "TestSharedObligations.test_recovery_capability_scope_mismatch (lines 214-235)",
+   "mechanism": "R13 established: recovery field added post-_setup -> mutated digest unbound -> LineageViolation masks intended StopEngaged",
+   "correction": "move recovery={'recovery_capability': 'cap-other'} into the _v2spec construction (before _setup); delete post-setup mutation lines 232-233",
+   "behavioral_difference": "bound namespace now matches validated spec; covering stop engaged; cap-other scope namespace:ns-other mismatches actual ns -> intended StopEngaged refusal",
+   "preserved_assertions": "pytest.raises(StopEngaged) unchanged; invalid association preserved (cap-other still mismatched)",
+   "expected_e3": "PASS"}
+ ],
+ "rc_dispositions": {
+  "RC1_identity_stability": "no digest-affecting field changes; no identity rename/add/remove",
+  "RC2_intended_refusal": "S3 reaches the scoped-capability mismatch boundary; S2 reaches bounded lineage refusal",
+  "RC3_exception_precision": "only missing-root isdir precondition translated; all other OS/lock semantics preserved",
+  "RC4_no_implicit_init": "no root or namespace auto-created; fixture binding explicit via _v2setup",
+  "RC5_recovery_nonescalation": "stop latch, consumed budget, single-use capability, no implicit continuation preserved",
+  "RC6_byte_exact_preservation": "stopped bytes preserved+verified under stopped-sources/ before any correction"
+ },
+ "architecture_preservation": "R16 confirmed; zero changes to fence/locking/obligations/authority/nesting/headroom/input/expiry semantics",
+ "stage_p_disposition": "PASS"
+}

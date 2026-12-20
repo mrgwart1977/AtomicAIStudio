@@ -1,0 +1,83 @@
+{
+ "artifact": "rehp1bh12-h1-baseline-promotion",
+ "schema": "rehp1bh12h1-promotion/v1",
+ "created_utc_observed": "2026-12-07T02:10:00Z",
+ "merge": {
+  "commit": "3628aa21e121c2fc7973f65f677c9654e0b1d101",
+  "parents": [
+   "b6c84b28bbce53150eaa381ad47bf2139411a7ee",
+   "06be95b6150836b8340f0c25a7f10c76eda4c62b"
+  ],
+  "tree": "b980dfc45d46f72ad33587b4c1f514063174cdab",
+  "tree_eq_candidate": true,
+  "pr": 231,
+  "pr_state": "MERGED"
+ },
+ "merged_main_ci": {
+  "run": 47727033137,
+  "attempt": 1,
+  "event": "push",
+  "headSha": "3628aa21e121c2fc7973f65f677c9654e0b1d101",
+  "conclusion": "success",
+  "contexts": {
+   "changes": "success 146327577763",
+   "frontend": "success 146327657541",
+   "tauri-check": "success 146327657507",
+   "package": "success 146327657571",
+   "backend (3.12)": "success 146327657628 - 4807 passed/10 skipped 48:12",
+   "backend (3.14)": "success 146327657515 - 4807 passed/10 skipped 46:01"
+  }
+ },
+ "promoted_baseline": {
+  "backend_collection": 4817,
+  "ci_passed": 4807,
+  "ci_skipped": 10,
+  "local_passed": 4800,
+  "local_skipped": 17,
+  "combined_ecg_pub_h12h1": 87,
+  "tier2": 271,
+  "uem": 12,
+  "tei": 32,
+  "aec": 53,
+  "verifier_reporter": 87,
+  "qualification": 193,
+  "enrollment": 227,
+  "protected": 2190,
+  "protected_files": 23,
+  "local_exceptions": 6,
+  "migration": "0030_u4"
+ },
+ "family_allocation": "4 new identities allocated to test_governance_ecg.py Tier-2 family (TestStopRevocationLinearization); combined ECG/publication/H12/H1 83+4=87; no existing family count modified, no double-count",
+ "local_basis": "separately authorized F-R1 on immutable candidate 06be95b6, associated to merged-main via exact tree equivalence b980dfc4; NOT fresh post-merge local verification",
+ "artifacts": {
+  "312_zip": {
+   "id": 16021857316,
+   "bytes": 176206,
+   "sha256": "c79cbd2bc324991d6929490f652ccc048154a7f17f03bba5cd21f33cc0369bf5",
+   "extracted": {
+    "bytes": 2963976,
+    "sha256": "f0d393dc1fef50f3808d014460d44f2833e6248643110411cf1a1f20038ad3b8"
+   }
+  },
+  "314_zip": {
+   "id": 16022640248,
+   "bytes": 176206,
+   "sha256": "8330c7e023603e2f438531defd6b03558b735c476f17d2f9f464958dacfb66f8",
+   "extracted": {
+    "bytes": 2963976,
+    "sha256": "65c37180e5511b0a92b353a9c37d149ddc66166f21af2935e7558a7c3fa24a79"
+   }
+  },
+  "installer": {
+   "name": "atomic-dream-engine-nsis",
+   "id": 16020810195,
+   "bytes": 76718244,
+   "association": "package job 146327657571 run 47727033137 - identity recorded, not downloaded/executed"
+  }
+ },
+ "dependencies": {
+  "otel": "opentelemetry-api==1.45.3 both legs",
+  "drift": "none observed",
+  "timeouts": "75-min ceilings unchanged; durations 48:12/46:01 headroom ~27/29 min"
+ }
+}

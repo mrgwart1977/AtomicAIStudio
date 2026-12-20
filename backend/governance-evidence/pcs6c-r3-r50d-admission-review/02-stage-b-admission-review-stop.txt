@@ -1,0 +1,17 @@
+R50D STAGE-B ADMISSION REVIEW — MANDATORY STOP BEFORE STAGE C
+Two confirmed pre-admission defects under F-2-847 technical obligation,
+both matching OD193 S.53 stop conditions; zero session consumed.
+T5 — EXCEPTION-IDENTITY GATE INADEQUACY (S.23 stop):
+  vec() exc_expected branch: ok = (b_old[0]=="exception" and
+  b_new[0]=="exception" and subst[0]=="exception") — presence-only.
+  Any unrelated exception type from any leg satisfies the gate; the gate
+  cannot establish the required AttributeError-from-malformed-access
+  semantics. Recorded per-leg out strings carry type+message but are
+  never tested by the acceptance mechanism itself.
+T6 — NON-ATOMIC CHECKPOINT WRITE (S.25 stop):
+  persist(): open(OUT,"w") direct truncate-write per vector — a failed
+  subsequent write destroys the most recent valid checkpoint. S.25
+  prefers atomic replacement; confirmed material preservation defect.
+NO DRIVER MODIFICATION under OD193 (S.23: "Do not modify the driver").
+Stage C NOT ADMITTED; deterministic session authorization UNCONSUMED;
+zero governed executions this stage; staging/env never created.

@@ -1,0 +1,39 @@
+{
+ "successor_dir": "C:\\Projects\\atomic-ai-studio\\.od149-sup",
+ "env_dir": "C:\\Projects\\atomic-ai-studio\\.od149-sup-env",
+ "predecessor_dir": "C:\\Projects\\atomic-ai-studio\\.od148-sup — materialized read-only as corrective predecessor; NOT edited",
+ "permitted_files": {
+  "supervisor2.py": "corrected supervisor — stdhandle fix, runtime binding, native observer, job termination",
+  "harness2.py": "deadline hierarchy + fail-closed mandatory sequencing + latency T0-T3 instrumentation",
+  "sequencer.py": "nested qualification-sequencer control (VS-27)",
+  "make_fixtures.py": "fixture generator",
+  "workloads/*.py": "wl_normal, wl_long, wl_child, wl_tree, wl_touch, wl_io, wl_transient, wl_desc_io",
+  "build_evidence.py": "evidence assembler"
+ },
+ "corrections_authorized": [
+  "D1 stdhandle+output preservation",
+  "D2 deadline hierarchy+mandatory stop",
+  "D3 runtime identity binding",
+  "native ReadDirectoryChangesW observer",
+  "secondary periodic inventory",
+  "observer readiness+final drain",
+  "T0-T3 latency instrumentation",
+  "28-case qualification"
+ ],
+ "prohibited": [
+  "edits to .od148-sup*/protected worktrees",
+  "production repo changes",
+  "new deps/installs",
+  "elevation",
+  "new branch/commit"
+ ],
+ "budgets": {
+  "dev_workload_launches": 20,
+  "dev_case_invocations": 30,
+  "mandatory_workload_launches": 60,
+  "mandatory_case_invocations": 40,
+  "build_compile": 4,
+  "combined_workload": 80,
+  "mandatory_wall_min": 150
+ }
+}

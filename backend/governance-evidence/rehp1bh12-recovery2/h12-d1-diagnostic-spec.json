@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1bh12-recovery2-h12d1-spec",
+ "schema": "rehp1bh12rec2-diagspec/v1",
+ "deliverables": [23, 24],
+ "created_utc_observed": "2026-12-07T01:40:00Z",
+ "timestamp_provenance": "machine-observed",
+ "diagnostic_identity": "H12-D1",
+ "authorization": "DEC-REHP-336: exactly one diagnostic pytest invocation; not E4; not acceptance verification",
+ "node": "tests/test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch",
+ "node_resolution_method": "static source inspection - method defined in class TestEcgV2Hardening at tests/test_governance_ecg.py (~line 575); no collection invoked",
+ "executable": "backend/.venv/Scripts/python (project venv interpreter)",
+ "argv": "-m pytest tests/test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch -vv --tb=long",
+ "working_directory": "backend/",
+ "environment": "ambient shell; no secrets emitted; pytest default plugin set",
+ "output_custody": "stdout+stderr redirected to backend/governance-evidence/rehp1bh12-recovery2/h12-d1-output.txt (create-only); NO tail/head/grep/select filter on the sole stream",
+ "exit_custody": "direct process exit captured via 'cmd >file 2>&1; echo EXIT=$?' - $? is pytest's own exit status, not a downstream filter's",
+ "invocation_count": 1,
+ "source_association": "corrected stopped sources preserved at corrected-stopped-sources/; sha256 recorded before invocation",
+ "mandatory_stop_conditions": "section 19 adopted verbatim",
+ "stage_p2_disposition": "PASS"
+}

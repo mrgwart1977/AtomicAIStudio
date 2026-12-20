@@ -1,0 +1,32 @@
+{
+  "artifact": "rehp0final-r4-r5-r6-r7",
+  "schema": "rehp0final-r4567/v1",
+  "created_utc": "2026-12-05T14:36:00Z",
+  "R4_installer": {
+    "digest": "9435559fa806a4e54ed1d3b1f98fa88fb084407ae6399faebeb4072c6ad07384",
+    "digest_hex_chars": 64,
+    "structural_validity": "VALID 64-hex (DEC-REHP-15 upheld — not malformed)",
+    "association": "BYTE-LEVEL VERIFIED — actual retained installer bytes at ci-artifacts-merged-main-73aac41/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe hashed now: exact digest match, actual size 76,730,944 B matches accepted closure report",
+    "classes": {"actual_retained_bytes": "present and hashed", "archive_identity": "CI artifact atomic-dream-engine-nsis under run 47487901112", "extracted_identity": "the hashed file IS the extracted installer", "recorded_digest": "checkpoint-promotion.json recorded abbreviated 9435559fa806a4e5 + size 76730944 — consistent"},
+    "no_download_no_rebuild_no_install": true
+  },
+  "R5_incidents": {
+    "count": 18,
+    "classification": {"observed": 9, "resolved": 4, "closed_with_limitations": 3, "unresolved_or_bounded": 4, "no_invented_mechanisms": true},
+    "preserved": ["I2/I3 repeated+supplemental execution limitations", "I4 evidence custody limitation", "I11 dependency drift", "I14 temporal precision", "I15 evidence identity ambiguity", "I16 tracked checkpoint snapshot lag", "I8 CI cancellation/performance variability"],
+    "assessment_does_not_resolve_risk": true, "no_closures_reopened": true
+  },
+  "R6_checkpoint_authority": {
+    "resolution": "create-only promotion/closure records carry acceptance authority; AGENTS.md is authoritative for PROCEDURAL instructions; a tracked checkpoint value is a historical snapshot unless explicitly established otherwise; latest accepted checkpoint resolves via the established acceptance procedure + associated records",
+    "snapshot_lag_does_not_invalidate": "73aac41 remains the accepted checkpoint despite AGENTS.md line carrying da6246a-era snapshot (merged inside an immutable candidate that could not name its own merge — self-referential requirement explicitly avoided)",
+    "terminology_correction": "prior report's 'live-anchor file' phrasing for AGENTS.md is superseded: AGENTS.md anchors are snapshots; live authority = create-only records",
+    "no_tracked_edits": true
+  },
+  "R7_disposition": {
+    "result": "STOP — OWNER DISPOSITION REQUIRED",
+    "reason": "R1 classified C (existing create-only evidence overwritten in place during preparation). Under authorization §7 and §34, C/D/E classifications preserve findings and require explicit owner disposition before final REHP-0 acceptance or further readiness progression.",
+    "not_blanket_ratification": true,
+    "rehp1a_status": "NOT PROCEEDED — readiness work is gated on reconciliation passing; only the read-only reconciliation and preservation artifacts were produced",
+    "findings_preserved": "all actual findings recorded under rehp0-final/ including the permanent limitation"
+  }
+}

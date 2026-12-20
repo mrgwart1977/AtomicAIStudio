@@ -1,0 +1,73 @@
+{
+ "artifact": "rehp1bh3-ii-r2-gate0a",
+ "schema": "rehp1bh3iir2-gate0a/v1",
+ "created_utc_observed": "2026-12-07T17:30:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-786..810 (bounded final reconciliation + conditional Formal G)",
+ "accepted_checkpoint": {
+  "remote_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "tree": "af69b051f21119b0b8aaaf47619e59b754197df1",
+  "parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"],
+  "pr": 232,
+  "merged_main_ci": "47753651771/1",
+  "verified_via": "git ls-remote + git cat-file (fresh)"
+ },
+ "immutable_candidate": {
+  "commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "parent": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "branch": "impl/u5d0b-rehp-1b-h3-ii",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h3ii",
+  "files": ["backend/governance/ci_association.py", "backend/governance/temporal.py", "backend/governance/lineage.py", "backend/tests/test_governance_ci_association.py", "backend/tests/test_governance_temporal.py"],
+  "tracked_state": "clean except untracked backend/governance-evidence/ (expected)",
+  "remote_branch": "ABSENT (ls-remote empty) - never pushed",
+  "pr": "none", "ci_runs": "none"
+ },
+ "original_formal_f": {
+  "result": "4879 collected / 4861 passed / 17 skipped / 1 failed / exit 1 / 1985.55s",
+  "failed_identity": "tests/test_n1e_perf.py::test_detail_endpoint_1000_clips (2.0798s vs strict 2.0s)",
+  "canonical": "rehp1bh3-ii-local-evidence.jsonl sha256 be9e7d376684e05430b0d91f7d9d4bba5255aacecf755e9558000a093b37662a @3009272B (preserved, no successful-credit reassignment)"
+ },
+ "successful_fr1": {
+  "result": "4879 collected / 4862 passed / 17 skipped / 0 failed / exit 0 / 2244.40s",
+  "canonical": "rehp1bh3-ii-local-evidence-r1.jsonl sha256 ee63ea60faad3ecd0883d37ce69259d628f49ec59dc42ead1d1fd400470ca487 @3009272B",
+  "console": "formal-f-r1.txt sha256 0e8e00eef4d15b67999211a0bd145f425b4f144d7da9df3b3c945380e2e003fe @11587B"
+ },
+ "worktree_preservation": {
+  "h3i_stopped": "AtomicAIStudio HEAD b6c84b2; six preserved digests ALL MATCH (5dc41f17/1c8877df/6e21a4ac/85f70b99/e855ea48/2e51a862); expected stopped-state modifications present",
+  "h12h1": "06be95b6 clean",
+  "h3i_r3": "36b4c6e tracked-clean",
+  "local_main": "3fecfeda stale, non-authoritative, untouched"
+ },
+ "fingerprints": {
+  "recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sorted hash col+LF; pathbound='<hash> *<path>'+LF path-sorted (forward slashes)",
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH",
+  "note": "initial attempt used wrong file set; authoritative recipe recovered from rehp1bh3-i-acceptance/gate0a-checkpoint.json and re-verified"
+ },
+ "r1_custody": {
+  "manifest": "rehp1bh3-ii-r1/custody-manifest.json sha256 82b45f9d1e54d5f5d8fa06545e8bb6081b6f2d0e2fcbc6606c0e4a0d8d862e65 @5143B - 19/19 entries independently re-verified",
+  "receipt": "rehp1bh3-ii-r1/receipt.json sha256 2892b5a767fbb8199b5ccb2945e1529c0cfd4f2cfdd17295bae8c779f7bef124 - manifest identity consistent"
+ },
+ "invariants": {
+  "membership": "2190 nodes digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "policy": "disposition-policy/v2 digest d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b; 6 approved exceptions",
+  "ruleset": "26991619 'Atomic Dream Engine - Main Protection' enforcement=active",
+  "otel": "pin opentelemetry-api==1.45.3 (pyproject.toml:34); installed 1.45.2 dist-info mtime 2026-11-08 - DISCLOSED F116, env unchanged since",
+  "backend_ceilings": "timeout-minutes: 75 at ci.yml:91 (py3.12) and :169 (py3.14); others 5/10/15/30",
+  "migration_head": "0030_u4",
+  "ci_skip_identities": "10 exact verified on merged-main evidence (both legs identical): test_c15_cli_detect x2, test_c2b2a_validation_permit x2, test_m3, test_m4_2a x5",
+  "local_skip_identities": "17 exact verified from original F canonical (c15 x6, c2b2a x3, execbind x2, m3 x1, enrollment x3, integrity x1, s2 x1)"
+ },
+ "findings_registered": ["F116 local otel pin mismatch", "F117 recovery-gate interpretation", "F118 max simultaneous domain overhead", "F119 historical env provenance"],
+ "bounded_exceptions": ["DEC-787 capacity ratification (candidate-specific)", "DEC-790 bounded local env exception (otel 1.45.2)", "DEC-792/799 bounded recovery-gate + historical exception"],
+ "conditional_formal_g": {
+  "G1": "one non-force push 40863037->refs/heads/impl/u5d0b-rehp-1b-h3-ii",
+  "G2": "one draft PR targeting main",
+  "G3": "observe initial exact-head PR CI only",
+  "G4": "backend 3.12+3.14: 4879 collected / 4869 passed / 10 skipped / 0 failed / otel-api 1.45.3 / 75-min ceilings",
+  "G5": "retrieve+verify both backend canonical artifacts"
+ },
+ "prohibitions": "no source/test/candidate modification, no second push/PR/dispatch/rerun/ready/merge/promotion, no local execution, no env changes",
+ "gate0_result": "PASS - all listed identities verified fresh; r1 custody verified; no material discrepancy"
+}

@@ -1,0 +1,322 @@
+# qo_owned_observation_qualification_r2.py — R39 corrected driver (F-2-842).
+# Design C: independently controlled positive and negative integration
+# contexts with explicit lifecycle dependencies — dedicated integration
+# probe p4 (never shared with cleanup controls); negative leg runs on an
+# independently initialized CaseLedger so its abort latch cannot contaminate
+# the positive leg. QO-12 (static) is positioned before the integration legs
+# and all destructive operations. QO-10 cleanup is last and terminates only
+# p1 and p4. Invokes the ACTUAL sealed r3 owned_alive + begin_case/check/L.
+# Non-interfering: stubs are process-local attribute substitutions on the
+# imported module's kernel32 binding, restored in __exit__.
+import json, os, sys, time, subprocess, hashlib, importlib.util, types
+sys.dont_write_bytecode = True
+import ctypes, ctypes.wintypes as wt
+
+HARNESS = os.path.abspath(sys.argv[1])
+OUT = os.path.abspath(sys.argv[2])
+os.makedirs(OUT, exist_ok=True)
+sys.stdout = open(os.path.join(OUT, "driver-stdout.log"), "a", buffering=1)
+sys.stderr = sys.stdout
+
+spec = importlib.util.spec_from_file_location("hq", HARNESS)
+h = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(h)                      # import-safe (main() under __main__)
+h.ENV = OUT                                     # redirect ledger writes into OUT
+
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+kernel32.WaitForSingleObject.restype = wt.DWORD
+kernel32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+
+PROBE_CODE = "import time;time.sleep(30)"
+EXIT3_CODE = "import sys;sys.exit(3)"
+EXIT259_CODE = "import sys;sys.exit(259)"
+
+R = {"schema": "qo-r38/v2", "t": time.time(),
+     "harness": {"path": HARNESS,
+                 "sha256": hashlib.sha256(open(HARNESS, "rb").read()).hexdigest()},
+     "driver": {"path": os.path.abspath(__file__),
+                "sha256": hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()},
+     "runtime": {"exe": sys.executable, "version": sys.version.split()[0],
+                 "exe_sha256": hashlib.sha256(open(sys.executable, "rb").read()).hexdigest()},
+     "account": os.environ.get("USERNAME", "unknown"),
+     "creations": [], "controls": {}, "abort": None}
+
+for c in [f"QO-{i:02d}" for i in range(1, 13)]:
+    R["controls"][c] = {"state": "NOT-EXECUTED", "expect": None,
+                        "observed": None, "origin": None, "detail": []}
+
+STOP = [False]
+def abort(why):
+    if STOP[0]:
+        R.setdefault("abort_secondary", []).append(why)
+        return
+    STOP[0] = True
+    R["abort"] = {"reason": why, "t_mono": round(time.monotonic() - T0, 3)}
+
+def mark(cid, ok, origin, observed, expect, detail=None):
+    R["controls"][cid].update({"state": "PASS" if ok else "FAIL",
+                               "origin": origin, "observed": observed,
+                               "expect": expect})
+    if detail:
+        R["controls"][cid]["detail"] += detail
+    if not ok:
+        abort(f"{cid} unexpected failure: {observed!r} != {expect!r}")
+
+def creations(kind, p=None, ok=True, note=None):
+    R["creations"].append({"kind": kind, "ok": ok, "pid": getattr(p, "pid", None),
+                           "note": note, "t_mono": round(time.monotonic() - T0, 3)})
+
+def mk_probe(code, tag):
+    """Owned probe creation; budget accounting recorded."""
+    try:
+        p = subprocess.Popen([sys.executable, "-B", "-c", code])
+        creations("probe", p, True, tag)
+        return p
+    except Exception as e:
+        creations("probe", None, False, f"{tag}: {e!r}")
+        raise
+
+def wfso(p, ms=0):
+    return kernel32.WaitForSingleObject(wt.HANDLE(int(p._handle)), ms)
+
+class stub:
+    """Reversible monkeypatch of the module's kernel32 attr (process-local)."""
+    def __init__(self, name, fn):
+        self.name, self.fn = name, fn
+        self.saved = getattr(h.kernel32, name)
+    def __enter__(self):
+        setattr(h.kernel32, self.name, self.fn)
+        return self
+    def __exit__(self, *a):
+        setattr(h.kernel32, self.name, self.saved)
+
+def fake_sp(pid, handle):
+    return types.SimpleNamespace(pid=pid, _handle=handle)
+
+def main():
+    # ---- real owned probes (shared controls only — p4 is created later and
+    # dedicated to the integration controls, never consumed by cleanup before
+    # its required endpoints) -------------------------------------------------
+    creations("driver-host", types.SimpleNamespace(pid=os.getpid()),
+              True, "pythonw.exe driver process")
+    p4 = None        # dedicated integration probe; bound lazily at QO-11
+    p1 = mk_probe(PROBE_CODE, "QO-01/QO-03/QO-10")
+    time.sleep(0.3)   # bounded creation settle (recorded, not an observation wait)
+    p2 = mk_probe(EXIT3_CODE, "QO-02")
+    p3 = mk_probe(EXIT259_CODE, "QO-08")
+
+    # QO-01 — running owned child [REAL]
+    if not STOP[0]:
+        obs = h.owned_alive(p1)
+        mark("QO-01", obs == (True, "running"), "REAL",
+             obs, "(True,'running')")
+
+    # QO-02 — naturally terminated owned child, retained handle [REAL]
+    if not STOP[0]:
+        wfso(p2, 5000)                       # bounded wait for natural exit
+        obs = h.owned_alive(p2)
+        mark("QO-02", obs == (False, "terminated"), "REAL",
+             obs, "(False,'terminated')",
+             [f"pre-observation wait result recorded; exit poll={p2.poll()}"])
+
+    # QO-03 — non-interference: probe provably running AND untouched after
+    # the QO-01 observation [REAL]
+    if not STOP[0]:
+        still = wfso(p1, 0)
+        ok = (still == 0x102 and p1.poll() is None)
+        mark("QO-03", ok, "REAL",
+             {"post_obs_wfso": still, "poll": p1.poll()},
+             "WFSO=WAIT_TIMEOUT(0x102) and poll()=None after observation")
+
+    # QO-08 — actual exit code 259, signaled handle = TERMINATED [REAL]
+    if not STOP[0]:
+        wfso(p3, 5000)
+        obs = h.owned_alive(p3)
+        mark("QO-08", obs == (False, "terminated"), "REAL",
+             obs, "(False,'terminated')",
+             ["exit code 259 must not read as running; signaled handle is "
+              "authoritative termination evidence"])
+
+    # ---- injected controls (reversible stubs on h.kernel32) ------------------
+    # QO-04 — confirmed nonzero identity mismatch [INJECTED]
+    if not STOP[0]:
+        with stub("GetProcessId", lambda hh: p1.pid + 1):
+            obs = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        mark("QO-04", obs == (False, "identity-mismatch"), "INJECTED",
+             obs, "(False,'identity-mismatch')",
+             ["injected GetProcessId->pid+1; actual helper decision invoked"])
+
+    # QO-05 — identity-query failure incl. error availability [INJECTED]
+    if not STOP[0]:
+        with stub("GetProcessId", lambda hh: (ctypes.set_last_error(6), 0)[1]):
+            obs1 = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        with stub("GetProcessId", lambda hh: (ctypes.set_last_error(0), 0)[1]):
+            obs2 = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        ok = (obs1 == (False, "observation-failed-getprocessid-gle-6") and
+              obs2 == (False, "observation-failed-getprocessid-gle-0"))
+        mark("QO-05", ok, "INJECTED",
+             {"gle6": obs1, "gle0": obs2},
+             "0-return rejects; applicable GLE captured; unavailable->gle-0")
+
+    # QO-06 — WAIT_FAILED dual sentinel + valid classes [INJECTED]
+    if not STOP[0]:
+        outs = {}
+        with stub("GetProcessId", lambda hh: p1.pid):
+            with stub("WaitForSingleObject", lambda hh, ms: (ctypes.set_last_error(6), -1)[1]):
+                outs["signed_-1_gle6"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+            with stub("WaitForSingleObject", lambda hh, ms: (ctypes.set_last_error(0), 0xFFFFFFFF)[1]):
+                outs["unsigned_ffffffff_gle0"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+            with stub("WaitForSingleObject", lambda hh, ms: 0x102):
+                outs["timeout"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+            with stub("WaitForSingleObject", lambda hh, ms: 0):
+                outs["object_0"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        ok = (outs["signed_-1_gle6"] == (False, "observation-failed-waitfailed-gle-6") and
+              outs["unsigned_ffffffff_gle0"] == (False, "observation-failed-waitfailed-gle-0") and
+              outs["timeout"] == (True, "running") and
+              outs["object_0"] == (False, "terminated"))
+        mark("QO-06", ok, "INJECTED", outs,
+             "-1 and 0xFFFFFFFF -> waitfailed-gle-*; 0x102->running; 0->terminated",
+             ["injected values are NOT native observations — conversion "
+              "contract covered, native representation recorded separately"])
+
+    # QO-07 — unexpected native return rejection [INJECTED]
+    if not STOP[0]:
+        outs = {}
+        with stub("GetProcessId", lambda hh: p1.pid):
+            with stub("WaitForSingleObject", lambda hh, ms: 0x1234):
+                outs["r_0x1234"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+            with stub("WaitForSingleObject", lambda hh, ms: 2):
+                outs["r_2"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        ok = (outs["r_0x1234"] == (False, "observation-failed-waitresult-4660") and
+              outs["r_2"] == (False, "observation-failed-waitresult-2"))
+        mark("QO-07", ok, "INJECTED", outs,
+             "unexpected raw -> waitresult-<raw>, never WAIT_FAILED")
+
+    # QO-09 — missing/invalid/contradictory evidence [INJECTED+REAL-BOUNDARY]
+    if not STOP[0]:
+        outs = {}
+        outs["bad_handle"] = h.owned_alive(fake_sp(p1.pid, "not-a-handle"))
+        with stub("GetProcessId", lambda hh: p1.pid):
+            def boom(hh, ms):
+                raise RuntimeError("injected")
+            with stub("WaitForSingleObject", boom):
+                outs["wait_raises"] = h.owned_alive(fake_sp(p1.pid, int(p1._handle)))
+        ok = (outs["bad_handle"][0] is False and
+              outs["bad_handle"][1].startswith("observation-failed-") and
+              outs["wait_raises"] == (False, "observation-failed-RuntimeError"))
+        mark("QO-09", ok, "INJECTED", outs,
+             "invalid/contradictory evidence -> OBSERVATION_FAILED, fail-closed")
+
+    # QO-12 — original contract preservation [STATIC]
+    # Positioned before integration and cleanup: its evidence is the sealed
+    # source text, so it is lifecycle-independent and latch-safe here.
+    if not STOP[0]:
+        src = open(HARNESS, encoding="utf-8").read()
+        checks = {
+            "acceptance_expr": '"PASS" if (STOP_OK(r) and alive)' in src,
+            "no_os_kill_in_helper": "os.kill(" not in src.split("def owned_alive")[1].split("def sup_procs_alive")[0],
+            "helper_present": "def owned_alive(sp):" in src,
+            "call_site": "alive, obs_state = owned_alive(sp)" in src,
+        }
+        mark("QO-12", all(checks.values()), "STATIC", checks,
+             "STOP_OK+alive acceptance, helper present, call site bound, "
+             "no original query in observation path")
+
+    # QO-11 — failure propagation through actual integration [INTEGRATION]
+    # Design C isolation: p4 is a dedicated probe consumed only here; the
+    # positive leg uses the module ledger h.L (fresh — no prior check() call
+    # touched it); the negative leg runs on an independently initialized
+    # CaseLedger so its abort latch cannot suppress the positive result.
+    if not STOP[0]:
+        try:
+            p4 = mk_probe(PROBE_CODE, "QO-11 integration (dedicated)")
+            time.sleep(0.3)
+            L_pos = h.L                      # fresh ledger: untouched so far
+            denied = h.begin_case("VS-12")
+            res = h.L.mkres("VS-12")
+            res["verdict"] = "STOP-CONTAINED"
+            a, st = h.owned_alive(p4)
+            res["result"] = "PASS" if (str(res["verdict"]).startswith("STOP") and a) else "FAIL"
+            h.check(res, unrelated_alive=a, unrelated_observation=st)
+            pos = (denied is None and res["result"] == "PASS"
+                   and L_pos.state["VS-12"] == "PASS" and not L_pos.abort
+                   and a is True)
+            # negative: independently initialized ledger; non-STOP verdict
+            # with a genuinely RUNNING child proves verdict alone gates PASS
+            h.L = h.CaseLedger()
+            denied2 = h.begin_case("VS-12")
+            res2 = h.L.mkres("VS-12")
+            res2["verdict"] = "FAIL-CONTAINMENT"
+            a2, st2 = h.owned_alive(p4)
+            res2["result"] = "PASS" if (str(res2["verdict"]).startswith("STOP") and a2) else "FAIL"
+            h.check(res2, unrelated_alive=a2, unrelated_observation=st2)
+            neg = (denied2 is None and res2["result"] == "FAIL"
+                   and h.L.state["VS-12"] == "FAIL" and h.L.abort
+                   and h.L.abort_origin == "VS-12" and a2 is True)
+            mark("QO-11", pos and neg, "INTEGRATION",
+                 {"pos": {"result": res["result"], "alive": a, "obs": st,
+                          "state": L_pos.state["VS-12"], "abort": L_pos.abort},
+                  "neg": {"result": res2["result"], "alive": a2, "obs": st2,
+                          "abort": h.L.abort, "origin": h.L.abort_origin}},
+                 "real check(): STOP+RUNNING->PASS; non-STOP+RUNNING->FAIL+abort",
+                 ["result expression is contract-replicated (verified "
+                  "statically in QO-12); check()/L/begin_case are actual; "
+                  "legs isolated on independent CaseLedger instances"])
+        except Exception as e:
+            mark("QO-11", False, "INTEGRATION", repr(e), "no exception")
+
+    # QO-10 — safe owned cleanup [REAL]
+    # LAST control: terminates only the long-lived probes it must (p1, p4);
+    # short-lived probes already exited. Runs unconditionally — previously
+    # authorized cleanup must still execute on a latched abort, and it is the
+    # only control that may consume p1/p4.
+    try:
+        live = []
+        for p in (p1, p4):
+            if p is not None and wfso(p, 0) == 0x102:
+                live.append(p)
+        for p in live:
+            p.terminate()
+        for p in live:
+            wfso(p, 5000)
+        leftovers = [c["pid"] for c in R["creations"]
+                     if c.get("kind") == "probe" and c.get("pid") and wfso(next(
+                         q for q in (p1, p2, p3, p4) if q is not None and q.pid == c["pid"]), 0) == 0x102]
+        ok = not leftovers
+        mark("QO-10", ok, "REAL",
+             {"terminated": [p.pid for p in live], "leftovers": leftovers},
+             "bounded cleanup completes; zero owned processes remain")
+    except Exception as e:
+        mark("QO-10", False, "REAL", repr(e), "cleanup completes")
+
+    # ---- finalize -----------------------------------------------------------
+    done = [c for c, v in R["controls"].items() if v["state"] != "NOT-EXECUTED"]
+    passed = [c for c, v in R["controls"].items() if v["state"] == "PASS"]
+    for c, v in R["controls"].items():
+        if v["state"] == "NOT-EXECUTED":
+            v["detail"].append("unperformed — abort latch or ordering")
+    R["summary"] = {"executed": len(done), "passed": len(passed),
+                    "failed": len(done) - len(passed),
+                    "creations_total": len(R["creations"]),
+                    "creations_ok": sum(1 for c in R["creations"] if c["ok"]),
+                    "aborted": bool(R["abort"])}
+    fd = os.open(os.path.join(OUT, "qo-results.json"),
+                 os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    with os.fdopen(fd, "wb") as f:
+        f.write(json.dumps(R, indent=1).encode()); f.flush(); os.fsync(f.fileno())
+    sys.exit(0 if R["summary"]["failed"] == 0 else 1)
+
+T0 = time.monotonic()
+try:
+    main()
+except Exception as e:
+    R["fatal"] = repr(e)
+    R["summary"] = {"fatal": True}
+    try:
+        fd = os.open(os.path.join(OUT, "qo-results.json"),
+                     os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        with os.fdopen(fd, "wb") as f:
+            f.write(json.dumps(R, indent=1).encode()); f.flush(); os.fsync(f.fileno())
+    except Exception:
+        pass
+    sys.exit(2)

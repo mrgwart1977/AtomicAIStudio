@@ -1,0 +1,74 @@
+{
+  "schema": "u5d0b-rr06b-merged-main-custody/v1",
+  "run": {
+    "id": 47138868843,
+    "attempt": 1,
+    "event": "push",
+    "head_sha": "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29",
+    "conclusion": "success"
+  },
+  "tested_identity": {
+    "commit": "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29",
+    "tree": "b0d375453c74083fd60cda522915b1db9594a295",
+    "parents": [
+      "59007da9555a15bccc320fbb01016c8c426c140c",
+      "b8bf180455c124266e82b28e7243ea5ee7a547d2"
+    ]
+  },
+  "jobs": {
+    "changes": 144368516349,
+    "package": 144368779707,
+    "backend-312": 144368779791,
+    "frontend": 144368779832,
+    "tauri-check": 144368779835,
+    "backend-314": 144368779840
+  },
+  "artifacts": {
+    "backend-312": {
+      "id": 15746668115,
+      "archive_size": 162081,
+      "created": "2026-12-03T16:16:21Z",
+      "expires": "2027-03-03T15:28:00Z",
+      "file": "evidence-backend-312.jsonl",
+      "sha256": "4ce087873f6e958da9bd7ab3e5c24b22978d8b214441830943a76c9511bb069d",
+      "size": 2719823
+    },
+    "backend-314": {
+      "id": 15748702517,
+      "archive_size": 162083,
+      "created": "2026-12-03T16:21:13Z",
+      "expires": "2027-03-03T15:28:00Z",
+      "file": "evidence-backend-314.jsonl",
+      "sha256": "e8356d0e466e1cf3876f4b15c66c207778416d4dfce3c88676edba52d026c5a4",
+      "size": 2719823
+    }
+  },
+  "results": {
+    "collected": 4436,
+    "passed": 4426,
+    "skipped": 10,
+    "failed": 0,
+    "protected": {
+      "passed": 1770,
+      "skipped": 0
+    },
+    "enrollment": {
+      "executed": 227,
+      "passed": 227
+    },
+    "governance_infra": {
+      "executed": 83,
+      "passed": 83
+    },
+    "violations": 0
+  },
+  "governance_steps_executed": [
+    "manifest enforce",
+    "policy enforce",
+    "tested-identity enforce",
+    "evidence enforce",
+    "artifact upload"
+  ],
+  "change_inventory": "conditionally skipped on push event (PR-scoped); not claimed executed",
+  "recorded_utc": "2026-12-03T16:23:33.880219+00:00"
+}

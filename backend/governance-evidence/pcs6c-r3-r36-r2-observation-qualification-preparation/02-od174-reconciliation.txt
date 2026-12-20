@@ -1,0 +1,18 @@
+OD175 / PCS-6C-R3-R36 — OD174 RECONCILIATION + F-2-839 DISPOSITION
+=================================================================
+OD174 report/ledger/evidence verified. r2 d13548e4/47,744 B unchanged;
+immediate predecessor f955a2b9/47,267 B; cumulative cf725a71/46,536 B.
+One-hunk immediate correction (helper body) and two-hunk cumulative
+correction (helper + call site) verified against entry 06 dual-diff.
+Non-VS-12 preservation confirmed. Zero compile/import/exec/stage confirmed.
+F-2-838 static correction verified present (:483-486). Error-capture
+correction verified present (set_last_error/get_last_error at :482,:488-490).
+OD174 Outcome A preserved within static-preparation scope.
+
+F-2-839 DISPOSITION: RR34 authoritative table confirmed = 18 PASS +
+5 PASS-design + 1 BLOCKED + 1 FAIL + 1 NOT-ADMITTED + 3 NOT-EXECUTED +
+1 ASSESSED = 30; OD174 ledger = 29 PASS + 1 ASSESSED = 30. The append-only
+reconciliation evidence is complete and consistent.
+=> F-2-839 reconciliation obligation CLOSED (the accounting defect is fully
+   reconciled); the ORIGINAL narrative discrepancy is preserved permanently
+   in the OD173 record — no rewrite, no upgrade of historical outcomes.

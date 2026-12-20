@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp1c1rec-formal-g",
+  "schema": "rehp1c1rec-verif/v1",
+  "deliverables": [24],
+  "formal_g": {
+    "push": {"branch": "impl/u5d0b-rehp-1c-i-uem", "remote_head": "51142a78c9b2e987bbe39d3afaa29e8fce244241", "count": 1},
+    "pr": {"number": 227, "base": "09bf18d6edf1a831f1f74153cab580d648ccf8d0", "head": "51142a78c9b2e987bbe39d3afaa29e8fce244241", "draft_transitions": 0, "state": "open-not-merged"},
+    "tested_merge": {"sha": "f6dc84e8d2a1d56bdb8396d441cf711f54d6699a", "tree": "8eeb6f717bedd5d3504eae141b0593dafcc16296", "parents_ordered": ["09bf18d6edf1a831f1f74153cab580d648ccf8d0", "51142a78c9b2e987bbe39d3afaa29e8fce244241"], "tree_equiv_to_candidate": true},
+    "ci_run": {"id": 47567022510, "event": "pull_request", "attempt": 1, "workflow": "CI", "conclusion": "success", "url": "https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/47567022510"},
+    "contexts": {
+      "changes": {"job": 145820986540, "disposition": "executed-pass", "duration": "7s"},
+      "backend-3.12": {"job": 145821034966, "disposition": "executed-pass", "duration": "43m49s", "tests": "4682 passed, 10 skipped, 0 failed, exit 0", "collected": 4692, "env_key": "ci-windows-py3.12", "evidence_verify": "no-structural-failures, violations [], session_exitstatus 0, expect-commit f6dc84e8", "artifact": "governance-evidence-backend-312-47567022510-1"},
+      "backend-3.14": {"job": 145821034945, "disposition": "executed-pass", "duration": "54m30s", "tests": "4682 passed, 10 skipped, 0 failed, exit 0", "collected": 4692, "env_key": "ci-windows-py3.14", "evidence_verify": "no-structural-failures, violations [], session_exitstatus 0, expect-commit f6dc84e8", "artifact": "governance-evidence-backend-314-47567022510-1"},
+      "frontend": {"job": 145821035950, "disposition": "skipped-legitimate-path-filter", "executed": false},
+      "tauri-check": {"job": 145821036713, "disposition": "skipped-legitimate-path-filter", "executed": false},
+      "package": {"job": 145821036263, "disposition": "skipped-legitimate-path-filter", "executed": false}
+    },
+    "ci_skip_identities_10": [
+      "tests/test_c15_cli_detect.py::test_symlink_rejected",
+      "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "tests/test_m3.py::test_release_resolution_real_github",
+      "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+    ],
+    "ci_resolved_deps": {"fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "pydantic": "2.14.4", "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4", "sqlalchemy": "2.1.10", "starlette": "1.10.0", "drift_vs_rehp1b": "zero"},
+    "protected_dispositions": "2190/2190 passed on both legs (4682 passed + 10 unprotected skips = 4692); all 12 UEM, 47 ECG/pub, 87 verifier/reporter, 193 qualification, 227 enrollment passed; l91/x10/a87 passed; no governance violations",
+    "reruns": 0, "merge": "none - separate owner authorization required",
+    "log_sources": "gh run view --job 145821034966/145821034945 --log (full logs retained at C:\\Users\\gwart\\AppData\\Local\\Temp\\j312.log, j314.log)"
+  }
+}

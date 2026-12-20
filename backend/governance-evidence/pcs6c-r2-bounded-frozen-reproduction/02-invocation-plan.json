@@ -1,0 +1,67 @@
+{
+  "schema": "pcs6cr2-invocation-plan/v1",
+  "budgets": {
+    "frozen_build": 1,
+    "backend_process_launches_total": 20,
+    "exact_smoke_executions": 5,
+    "source_cold_processes": 5,
+    "frozen_cold_processes": 10,
+    "warm_per_cold": 2,
+    "component_invocations_total": 20,
+    "per_component_max": 3,
+    "http_deadline_s": 60,
+    "canonical_smoke_timeout_s": 15
+  },
+  "invocations": [
+    {
+      "id": "I1",
+      "kind": "build",
+      "cmd": "pyinstaller atomic-backend.spec --noconfirm",
+      "cwd": ".od138-work/src/backend",
+      "count": 1,
+      "evidence": "build-stdout/stderr + dist inventory + exe sha256"
+    },
+    {
+      "id": "I2",
+      "kind": "smoke-exact",
+      "cmd": "pwsh harness/smoke_exact.ps1 -Exe <built> -WorkDir <scratch>",
+      "count": 5,
+      "note": "verbatim maintained smoke semantics; only paths parametrized; catch{} limitation explicitly recorded; backend err/out harvested externally"
+    },
+    {
+      "id": "I3",
+      "kind": "source-cold",
+      "cmd": "AtomicAIStudio/backend/.venv/Scripts/python.exe -m app.main --port <eph> --token <tok> --data-dir <fresh>",
+      "cwd": ".od138-work/src/backend",
+      "count": 5,
+      "requests": "1 cold compat + <=2 warm, 60s diagnostic deadline"
+    },
+    {
+      "id": "I4",
+      "kind": "frozen-cold",
+      "cmd": "src/backend/dist/atomic-backend/atomic-backend.exe --port <eph> --token <tok> --data-dir <fresh>",
+      "count": 10,
+      "requests": "1 cold compat + <=2 warm, 60s diagnostic deadline"
+    },
+    {
+      "id": "I5",
+      "kind": "component",
+      "cmds": [
+        "powershell Get-CimInstance Win32_VideoController",
+        "nvidia-smi",
+        "vendor ffmpeg -version",
+        "in-process model_catalog.catalog() timing"
+      ],
+      "count": "<=20 total, <=3 each"
+    }
+  ],
+  "stop_conditions": [
+    "identity drift",
+    "build failure -> frozen path stops, evidence preserved",
+    "any launch error",
+    "resource exhaustion",
+    "isolation failure"
+  ],
+  "cleanup": "remove .od138-work/src + dist + runs after evidence retention; governed evidence sealed in namespace",
+  "no_adaptive_expansion": true
+}

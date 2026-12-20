@@ -1,0 +1,34 @@
+{
+ "schema": "pcs4d-fpcs409-reconciliation/v1",
+ "created_utc_observed": "2026-12-10T19:21:35Z",
+ "authority": "DEC-PCS4D-OD50 §7",
+ "authorized_command_literal": "gh pr merge 244 --merge --match-head-commit 38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+ "executed_command": "gh pr merge 244 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit 38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+ "additional_argument": "--repo mrgwart1977/AtomicAIStudio",
+ "contemporaneous_evidence": [
+  "rehp1civ-a-pcs4c/mandatory-stop-merge.json:16 (records executed command with --repo)",
+  "rehp1civ-a-pcs4cr1/pcs4cr1-record.json:52 (records executed command with --repo)"
+ ],
+ "evidence_class": "contemporaneous_execution_record",
+ "reconciliation": {
+  "repository_target": "mrgwart1977/AtomicAIStudio — exact intended repository",
+  "pr": 244,
+  "head_sha": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "merge_method": "merge commit (--merge)",
+  "issuances": 1,
+  "administrator_override": "absent",
+  "bypass": "absent",
+  "auto_merge": "absent",
+  "alternative_mechanism": "absent",
+  "branch_deletion": "absent (remote branch preserved at H)",
+  "operation_outcome": "merged; exit 0; 2026-12-10T17:37:41Z",
+  "actual_ancestry": "merge commit 23ba4f48 parents [c90ade78 (B), 3871948 (H)] — exact expected order",
+  "actual_tree": "2439e7fb — exact candidate tree T",
+  "unrelated_mutation": "absent"
+ },
+ "material_change_analysis": "The added --repo flag bound the command explicitly to the intended repository mrgwart1977/AtomicAIStudio. The local working-directory remote context already resolves to the same repository, so the argument changed command syntax only — not repository target, PR, head SHA, merge method, or outcome. No material change beyond explicit binding to the intended repository was introduced. This finding does NOT convert the deviation into compliance: the authorized command did not contain the argument.",
+ "literal_command_equality": false,
+ "od49_authorized_additional_argument": false,
+ "disposition": "F-PCS4-09 — BOUNDED EXACT-COMMAND AUTHORIZATION NONCOMPLIANCE PERMANENTLY RETAINED; ACTUAL TECHNICAL INTEGRATION ACCEPTED FOR PROSPECTIVE PROGRESSION UNDER OD50",
+ "notes": "Accepts resulting repository state. Does not retrospectively authorize the additional argument. Does not convert historical literal-command requirement into PASS. PCS-4C-R1 record unmodified; this is an additive qualification of its unqualified compliance assertion. No merge repetition, revert, or additional provider execution."
+}

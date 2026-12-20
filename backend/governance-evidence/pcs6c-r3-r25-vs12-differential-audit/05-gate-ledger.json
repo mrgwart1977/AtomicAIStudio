@@ -1,0 +1,49 @@
+{
+ "stage": "pcs6c-r3-r25",
+ "doc": "05-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR25-01": "PASS",
+  "RR25-02": "PASS",
+  "RR25-03": "PASS",
+  "RR25-04": "PASS",
+  "RR25-05": "PASS",
+  "RR25-06": "PASS",
+  "RR25-07": "PASS",
+  "RR25-08": "PASS",
+  "RR25-09": "PASS",
+  "RR25-10": "PASS",
+  "RR25-11": "PASS",
+  "RR25-12": "PASS",
+  "RR25-13": "PASS",
+  "RR25-14": "PASS",
+  "RR25-15": "PASS",
+  "RR25-16": "PASS",
+  "RR25-17": "PASS",
+  "RR25-18": "PASS",
+  "RR25-19": "PASS",
+  "RR25-20": "PASS",
+  "RR25-21": "PASS",
+  "RR25-22": "PASS",
+  "RR25-23": "PASS",
+  "RR25-24": "PASS",
+  "RR25-25": "PASS",
+  "RR25-26": "ASSESSED",
+  "RR25-27": "PASS",
+  "RR25-28": "PASS",
+  "RR25-29": "PASS",
+  "RR25-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 28,
+  "ASSESSED": 2,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR25-26": "mechanism unresolved; bounded instrumentation architecture justified (Outcome B)",
+  "RR25-30": "Outcome B"
+ },
+ "recorded": "2026-12-17T03:33:30.510392+00:00"
+}

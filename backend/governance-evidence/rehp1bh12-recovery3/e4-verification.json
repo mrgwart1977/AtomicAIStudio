@@ -1,0 +1,26 @@
+{
+ "artifact": "rehp1bh12-recovery3-e4",
+ "schema": "rehp1bh12rec3-e4/v1",
+ "deliverables": [
+  32,
+  33,
+  34
+ ],
+ "created_utc_observed": "2026-12-07T02:35:00Z",
+ "timestamp_provenance": "machine-observed",
+ "invocation": ".venv/Scripts/python -m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q",
+ "cwd": "backend/",
+ "shell": "bash exec 7fef73",
+ "collected": 83,
+ "passed": 83,
+ "skipped": 0,
+ "failed": 0,
+ "pytest_process_exit": 0,
+ "exit_custody": "direct $? capture; complete stdout+stderr redirected to file; no filter on sole stream",
+ "output_artifact": "e4-output.txt",
+ "output_bytes": 1355,
+ "output_sha256": "a4344538a743605d86a70c5d0a52137a80382e2f82cd8307559e7ec01d4ce638",
+ "source_association": "post-second-correction bytes; recovery3 correction inventory boundary PASS",
+ "duration_observed": "13.54s",
+ "result": "PASS"
+}

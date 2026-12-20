@@ -1,0 +1,23 @@
+diff --git a/docs/rgh1c4-n2-scenario.md b/docs/rgh1c4-n2-scenario.md
+new file mode 100644
+index 0000000..67855b4
+--- /dev/null
++++ b/docs/rgh1c4-n2-scenario.md
+@@ -0,0 +1,4 @@
++# RGH-1C4-C N2 scenario fixture
++
++Isolated negative candidate: classifier output-emission override.
++Not project documentation. Never merged.
+diff --git a/scripts/ci/classify.py b/scripts/ci/classify.py
+index 014e3bd..f54a977 100644
+--- a/scripts/ci/classify.py
++++ b/scripts/ci/classify.py
+@@ -213,7 +213,7 @@ def main(argv=None):
+     if a.github_output:
+         with open(a.github_output, "a", encoding="utf-8") as f:
+             for g in GROUPS:
+-                f.write(f"{g}={'true' if result['groups'][g] else 'false'}\n")
++                f.write(f"{g}=false\n")
+             f.write(f"status={result['status']}\n")
+     print(json.dumps(result["groups"], sort_keys=True), "status:", result["status"])
+     return 0

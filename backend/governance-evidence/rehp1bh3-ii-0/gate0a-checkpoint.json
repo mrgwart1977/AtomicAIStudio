@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1bh3-ii-0-gate0a",
+ "schema": "rehp1bh3ii0-gate0a/v1",
+ "created_utc_observed": "2026-12-07T07:10:00Z",
+ "authorization": "DEC-REHP-671..700 (owner message: H3-II-0 architecture readiness + accepted H3-I reconciliation + temporal custody + CI execution association assessment; READ-ONLY, no implementation)",
+ "accepted_checkpoint": {"main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"], "pr": 232, "merged_main_ci": "47753651771/1", "baseline": "4846 collection / 4836 ci-pass / 10 ci-skip / 4829 local-pass / 17 local-skip / 116 focused / 300 tier2 / 2190 protected / 23 files / 6 exceptions / 0030_u4"},
+ "historical_limitations": "E1-R3/E2-R3 recorded-only (bytes unavailable); post-stop Formal ops classified; original F failed preserved; F70-F87 preserved incl F84 gate-interpretation discrepancy; bounded exceptions DEC-602/623",
+ "findings_bound": ["F88 ci-timeout exposure", "F89 regression allocation", "F90 temporal association", "F91 preventive-vs-detective", "F92 authority non-replenishment", "F93 env prerequisite boundary"],
+ "boundaries": "one bounded read-only assessment; one gate0a; inspection snapshots as inert .txt (P4); zero source/test/doc mutation; zero pytest/collection/verifier/probe/CI; zero commit/push/PR/merge/promotion; no H3-II implementation",
+ "temporal_provenance": "machine-observed UTC this session; clock_domain system; uncertainty unknown",
+ "mandatory_stop": "any source/checkpoint/fingerprint discrepancy, normative conflict, capacity assumption unsupported, lock-ordering conflict, authority duplication, unsafe intermediate state, unauthorized execution, expanded-authority need",
+ "gate0_result": "PASS - remote main 6feb456 fresh-fetched exact; PR#232 MERGED; acceptance manifest 7f7bbd11 @2679B; r3-r1 d9fe26a3 + r3-r2 3bb613a0 manifests intact; original H3-I 6 files byte-exact; h12h1 06be95b6 clean; h3i-r3 worktree 36b4c6e clean; local main 3fecfeda stale untouched; fingerprints recomputed MATCH 586785c5/314212c7; membership 5aeb48be + policy d3b7d962 preserved (manifest/policy bytes identical to pre-merge); ruleset 26991619; otel-api 1.45.3; 2x75min ceilings; migration 0030_u4; all holds/non-activation preserved"
+}

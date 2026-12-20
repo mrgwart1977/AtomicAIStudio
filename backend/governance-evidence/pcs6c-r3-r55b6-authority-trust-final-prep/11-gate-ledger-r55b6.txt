@@ -1,0 +1,103 @@
+=== R55B6 GATE LEDGER (mechanically generated) ===
+Format: GATE | requirement | authority | workstream | disposition | evidence | dependency | blocking
+
+G01 remote-authority-match | OD208§4 | A | SAT | 01 | none | n/a
+G02 substantive-baseline-5285 | §4 | A | SAT | 01 | none | n/a
+G03 r55b5-pkg-15of15 | §3 | A | SAT | 01 | none | n/a
+G04 r55b4-pkg-16of16 | §3 | A | SAT | 01 | none | n/a
+G05 predecessor-chain | §3 | A | SAT | 01 | none | n/a
+G06 workspace-preserved | §5 | A | SAT | 01 | none | n/a
+G07 lineage-preserved | §5 | A | SAT | 01 | none | n/a
+G08 custody-checkpoints | §10 | A | SAT | 02 | none | n/a
+G09 variance-models | §11 | A | SAT | 02 | none | n/a
+G10 r55b5-contrib-15 | §12 | A | SAT | 02 | none | n/a
+G11 pop-separation-ctl | §13 | A | SAT | 02/10/11 | none | n/a
+
+G12 v3-identity | §14 | B | SAT | 04 | none | n/a
+G13 v3-repro-pair | §15 | B | SAT | 04/run1=run2 | none | n/a
+G14 boundary-reconcile | §16 | B | SAT | 02 | none | n/a
+G15 2996-vs-2971 | §17 | B | SAT | 02 | none | n/a
+G16 plus2-attribution | §18 | B | SAT | 02 | none | n/a
+G17 hist-attribution | §19 | B | SAT | 02/03 | none | n/a
+G18 v1-defect-closure | §20 | B | SAT | 04 | none | n/a
+G19 v2-defect-closure | §21 | B | SAT | 04 | none | n/a
+G20 v3-adoption | §28 | B | SAT | 04 | none | n/a
+G21 adoption-scope-bounded | §29 | B | SAT | 04 | none | n/a
+G22 static-carry-forward | §30 | B | SAT | 04 | none | n/a
+G23 zero-new-measurement | §31 | B | SAT-0 | 00 | none | n/a
+
+G24 ref-population-map | §22 | C | SAT | 03 | none | n/a
+G25 registry-27-verified | §23 | C | SAT | 03/05-reg | none | n/a
+G26 a3-transcription | §24.1 | C | SAT | 03 | none | n/a
+G27 manifest-self-state | §24.2 | C | SAT | 03 | none | n/a
+G28 aec-candidate | §24.3 | C | SAT | 03 | none | n/a
+G29 test-candidate | §24.4 | C | SAT | 03 | none | n/a
+G30 ten-intrinsic-preserved | §25 | C | SAT | 03 | none | n/a
+G31 zero-loss-supported | §26 | C | SAT | 03 | none | n/a
+G32 limitation-L1 | §27.1 | C | SAT | 03 | restriction-note | n/a
+G33 limitation-L2 | §27.2 | C | SAT | 03 | restriction-note | n/a
+G34 limitation-L3 | §27.3 | C | SAT | 03 | restriction-note | n/a
+
+G35 i5-eligible | §32 | D | SAT | 05 | owner-final | n/a
+G36 i6-closed-scoped | §33 | D | SAT | 05 | none | n/a
+G37 i7-open-bounded-nonblocking | §34-37 | D | SAT | 05 | conditions-met | reopening-triggers
+G38 i8-closed | §38 | D | SAT | 05 | none | n/a
+G39 i9-closed | §39-40 | D | SAT | 05 | none | n/a
+G40 i10-closed | §41-42 | D | SAT | 05 | none | n/a
+G41 substitution-rule | §42 | D | SAT | 05 | none | n/a
+
+G42 release-identity | §45 | E | SAT | 06 | none | n/a
+G43 archive-digest-127128b0 | §45 | E | SAT | 06 | none | n/a
+G44 sigsum-unverified-preserved | §46 | E | SAT | 06 | none | n/a
+G45 attestation-binding | §47 | E | SAT | 06 | none | n/a
+G46 gh-provenance | §48 | E | SAT | 06 | none | n/a
+G47 preexisting-provenance | §49 | E | SAT | 06 | chronology-limit | n/a
+G48 installed-identities | §50 | E | SAT | 06 | none | n/a
+G49 version-checks-preserved | §51 | E | SAT | 06 | none | n/a
+G50 optionB-acceptance | §52 | E | SAT | 06 | none | n/a
+G51 no-sigsum-verifier | §53 | E | SAT-0 | 06/00 | none | n/a
+
+G52 identity-deferred | §55-58 | F | SAT | 07 | none | n/a
+G53 recipient-gate-open | §58 | F | PO | 07 | exact-recipient | blocks-archive
+G54 gen1-frozen | §59-60 | F | SAT | 08 | none | n/a
+G55 gen2-verified | §61 | F | SAT | 08 | none | n/a
+G56 xgen-dedup-0 | §61 | F | SAT | 08 | none | n/a
+G57 supplemental-inv | §62-63 | F | SAT | 08/supp | r55b6-pending | n/a
+G58 tooling-retention | §64 | F | SAT | 08 | none | n/a
+G59 self-ref-boundary | §65 | F | SAT | 08 | post-seal-contrib | n/a
+G60 no-deletion | §66 | F | SAT-0 | 08 | none | n/a
+G61 pub-boundary | §67 | F | SAT | 08 | r56-review | n/a
+G62 dest-authority | §68 | F | SAT | 09 | none | n/a
+G63 phys-independence | §69 | F | SAT | 09 | none | n/a
+G64 readonly-dest | §70 | F | SAT | 09 | none | n/a
+G65 gen1-envelope | §71 | F | SAT | 09 | none | n/a
+G66 gen2-envelope | §72 | F | SAT | 09 | none | n/a
+G67 combined-envelope | §73 | F | SAT | 09 | none | n/a
+G68 per-object-ct | §74 | F | SAT | 09 | recipient-family-pending | n/a
+G69 index-inclusive | §75 | F | SAT | 09 | none | n/a
+G70 ops-classes | §76-77 | F | SAT | 09 | none | n/a
+G71 invocations-150 | §78 | F | SAT | 09 | none | n/a
+G72 supplemental-env | §79 | F | SAT | 09 | none | n/a
+G73 inv-ceiling-154 | §80 | F | SAT | 09 | none | n/a
+G74 capacity-model | §81 | F | SAT | 09 | none | n/a
+G75 duration-provisional | §82 | F | PROSP | 09 | unmeasured | n/a
+G76 failure-handling | §83 | F | SAT | 09 | none | n/a
+G77 seal-incomplete | §84-86 | F | PO | 09 | owner-gates | blocks-archive
+G78 r55c-preserved | §89 | F | SAT | - | future-auth | n/a
+G79 r56-preserved | §90 | F | SAT | - | future-auth | n/a
+G80 r57-preserved | §91 | F | SAT | - | future-auth | n/a
+G81 r58-preserved | §92 | F | SAT | - | future-auth | n/a
+G82 rehp4-unauthorized | §93 | F | SAT | - | none | n/a
+
+G83 zero-behavioral | §8 | Z | SAT-0 | 00 | none | n/a
+G84 zero-canonical-invoke | §31 | Z | SAT-0 | 00 | none | n/a
+G85 zero-tooling-ops | §8 | Z | SAT-0 | 00 | none | n/a
+G86 zero-identity | §56 | Z | SAT-0 | 00 | none | n/a
+G87 zero-encryption | §8 | Z | SAT-0 | 00 | none | n/a
+G88 zero-archive-writes | §8 | Z | SAT-0 | 00 | none | n/a
+G89 zero-repo-mutations | §8 | Z | SAT-0 | 00 | none | n/a
+G90 zero-provider/spend | §8 | Z | SAT-0 | 00 | none | n/a
+
+=== TOTALS: 90 gates — SAT 87 / PROSP 1 / PO 2 ===
+(90 = 11+12+11+7+10+31+8; 87+1+2=90 — mechanically counted;
+SAT-0 rows are SAT with zero-count)

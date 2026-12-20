@@ -1,0 +1,248 @@
+{
+ "schema": "ivb-requirements-traceability/v1",
+ "artifact": "ivb-requirements-traceability",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "identifier_note": "IV-R1..R20 are the original IV requirement identifiers (rehp1civ0/findings-register iv_requirement_mapping); IVB-P* below are PROPOSED planning identifiers only",
+ "requirements": [
+  {
+   "id": "IVB-P01",
+   "maps": "IV-R1+IV-P21 (AEC-R1/R24)",
+   "summary": "independent acceptance-requirements input: acceptance-requirements/v1 validated, digest-bound; evidence-embedded requirement fields refused; projection into aec-requirements/v1 slot (P2 reconciliation)",
+   "src": "stage-s S5; stage-d D1; stage-p P2",
+   "nodes": [
+    "TestRequirementsBinding::test_independent_binding",
+    "test_embedded_refused"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P02",
+   "maps": "IV-R2+IV-P23 (AEC-R2/R3/R25/R26, UEM-R13, F181)",
+   "summary": "expected-vs-observed inventory reconciliation: required/conditional/optional; REQUIRED_MISSING / CONDITIONAL_MISSING / unexpected-extra / duplicate / conflicting / manifest-set identity mismatch distinct findings — never count equivalence",
+   "src": "stage-o O1-O3; stage-d D2; S5 manifest_sets",
+   "nodes": [
+    "TestInventoryReconciliation (7 nodes)"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P03",
+   "maps": "IV-R3+IV-R9 (AEC-R8/R21, AEC-R28+ci_association)",
+   "summary": "execution occurrence + CI attempt accounting: unknown exit explicit; repeated-invocation reconciliation; inherited/cancelled/path-skipped CI dispositions never counted as executed",
+   "src": "stage-d D3; stage-s S3 supplied_records",
+   "nodes": [
+    "TestExecution::test_unknown_exit",
+    "TestCIAttempts (2)",
+    "TestCompliance::test_repeated_invocation"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P04",
+   "maps": "IV-R4+IV-P28 (AEC-R6/R17/R22/R30, S-A)",
+   "summary": "authorization-vs-technical independence: authority-declaration/v1 reconciliation; authorization_compliance nested dimension independent of technical result; success never launders violation",
+   "src": "stage-o O12; stage-s S4 integrated_dimensions + S7",
+   "nodes": [
+    "TestCompliance::test_success_with_violation",
+    "TestAcceptance::test_not_evaluated"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P05",
+   "maps": "IV-R5 (AEC-R18/R19)",
+   "summary": "mandatory-stop semantics: post-stop progression and post-stop candidate evidence produce findings; missing terminal receipt disclosed",
+   "src": "stage-d (stop dims); stage-t",
+   "nodes": [
+    "TestStop (2)",
+    "TestReceipt::test_missing_terminal"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P06",
+   "maps": "IV-R6 (TEI-R14+env-key)",
+   "summary": "environment-identity evaluation: asserted/observed/verified/transitioned classes; transitions form edges; stale readiness associations flagged; package-pin match alone never upgrades asserted->verified",
+   "src": "stage-s S6",
+   "nodes": [
+    "TestEnvironment::test_identity[transition]",
+    "test_identity[stale]"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P07",
+   "maps": "IV-R7+IV-P29 (AEC-R9)",
+   "summary": "exception isolation: scope predicates per occurrence; admissibility adjusted only; compliance history immutable; invalid exceptions refused",
+   "src": "stage-o O13",
+   "nodes": [
+    "TestException::test_scope[mismatch]",
+    "test_scope[valid_bounded]"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P08",
+   "maps": "IV-R8 (TEI-R1..R10/R13/R14)",
+   "summary": "temporal evaluation via verbatim tei.evaluate pass-through: ordering violations surfaced; uncertainty preserved — no temporal reinterpretation in L3",
+   "src": "stage-s S4 component_results.tei_result",
+   "nodes": [
+    "TestTemporal (2)"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P09",
+   "maps": "IV-R10 (AEC-R4/R27)",
+   "summary": "evidence availability classification: observed/recorded_only/restricted/unavailable distinct; inability to observe is not proof of absence (F1264)",
+   "src": "stage-s S4 observation_summary; stage-d D4/D5",
+   "nodes": [
+    "TestAvailability::test_missing_bytes",
+    "test_recorded_only",
+    "TestSensitive::test_restricted_class"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P10",
+   "maps": "IV-R11+IV-P24 (UEM-R18+B15)",
+   "summary": "evaluation bounds: input <=1MiB aggregate; findings <=2048; result <=256KiB; component caps; exhaustion -> REFUSED never truncated-complete",
+   "src": "stage-s S3/S4 bounds; stage-b B15",
+   "nodes": [
+    "covered via schema/bounds tests"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P11",
+   "maps": "IV-R12 (AEC-R12/R30)",
+   "summary": "non-authority: owner_acceptance hard-coded NOT_EVALUATED; acceptance-asserting inputs refused; result grants nothing",
+   "src": "stage-o O15; stage-s S4",
+   "nodes": [
+    "TestAcceptance::test_not_evaluated"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P12",
+   "maps": "IV-R13+IV-P22",
+   "summary": "observation-integrity integration: session consistency, conflicting observations, race_suspected/unverifiable classes; residual TOCTOU disclosed — no snapshot claim",
+   "src": "stage-o O6-O8; S4 observation_integrity",
+   "nodes": [
+    "TestEvidenceRecords::test_conflicting_records",
+    "TestComposite::test_contradictory"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P13",
+   "maps": "IV-R14+IV-P26 (sensitive-evidence R-S1..R-S9)",
+   "summary": "sensitive-evidence handling in evaluation: restricted classes honored; no raw restricted bytes in bundle; opaque refs + bounded_reason in findings/diagnostics",
+   "src": "stage-d D12 R-S rules; stage-o O9",
+   "nodes": [
+    "TestSensitive::test_restricted_class",
+    "TestDiagnostics::test_bounded_output"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P14",
+   "maps": "IV-R15 (strict-schema)",
+   "summary": "strict parsing: closed objects, duplicate keys rejected, no version coercion, malformed -> fail-closed Rejected/UNSUPPORTED_INPUT",
+   "src": "stage-s common_conventions; O9",
+   "nodes": [
+    "TestSchemaStrictness::test_invalid (2, shared with IV-A file)"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P15",
+   "maps": "IV-R16 (AEC-R11)",
+   "summary": "determinism: no time/env reads; equivalent inputs -> identical result_digest; sorted enumeration/serialization",
+   "src": "stage-o O11",
+   "nodes": [
+    "TestDeterminism::test_equivalent_inputs (shared class, evaluator-side cases)"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P16",
+   "maps": "IV-R17",
+   "summary": "bounded finding codes + opaque refs: no argv/env/abs paths/exception strings in diagnostics",
+   "src": "stage-d D7-D10; O9",
+   "nodes": [
+    "TestDiagnostics::test_bounded_output"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P17",
+   "maps": "IV-R18 (15-dim envelope)",
+   "summary": "aec_result embedded verbatim (no dimension reinterpretation); integrated_dimensions summarize without collapsing component dims; tei_result verbatim-or-null",
+   "src": "stage-s S4 sa_resolution",
+   "nodes": [
+    "structural across result tests"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P18",
+   "maps": "IV-R19+IV-P30 (AEC-R10/R32)",
+   "summary": "composite evaluation + finding merge: sorted (severity_rank, code, refs); conflicts preserved not collapsed; e2e happy path",
+   "src": "stage-o O14/O15; stage-t",
+   "nodes": [
+    "TestComposite::test_contradictory",
+    "TestFailure::test_contained",
+    "TestEndToEnd::test_happy_path",
+    "TestPublication::test_interrupted",
+    "TestRecovery::test_association_mismatch",
+    "TestArtifactAssociation (2)",
+    "TestDispositions::test_unexpected_skip"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P19",
+   "maps": "IV-R20",
+   "summary": "static bounds analysis: resource ceilings enforced by module code (static logical bounds; NOT OS guarantees) — B15 table applies",
+   "src": "stage-b-resources",
+   "nodes": [
+    "bound-related nodes"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  },
+  {
+   "id": "IVB-P20",
+   "maps": "OD-2/P1/P9",
+   "summary": "exact 2-file IV-B delta: NEW backend/governance/aec_eval.py (L3; imports only {evidence_observe,aec,tei,uem,evidence_schema}) + 33 N_B node additions inside existing test_governance_aec_eval.py; NO modification of any existing module; no execution-authority imports",
+   "src": "dependency-graph planned_additions + authority_boundaries",
+   "nodes": [
+    "all 33 N_B"
+   ],
+   "phase": "B-impl",
+   "class": "mandatory"
+  }
+ ],
+ "deferred_by_authority": "AEC-R13/R14/R15 registered-not-implemented (OD-7 PRESERVED); observer-side O4-O8 behavior owned by IV-A (accepted)",
+ "recommendations_vs_requirements": "all rows above map to ratified authority; no invented requirements"
+}

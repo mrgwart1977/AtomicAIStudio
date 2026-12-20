@@ -1,0 +1,21 @@
+=== MECHANICAL ADMISSION LEDGER (§89) — pre-execution ===
+S=satisfied P=prospective B=blocked F=failed N/A-with-authority
+
+G0 registration+predecessors+repo+workspace+device   S
+G1 custody reconciliation + i14 disposition          S
+G2 i13 acceptance + outcome correction + controls    S
+G3 inventory/driver/sensitivity/compilation          S
+G4 terminal architecture + closure boundary          S
+G5 numerical derivation + destination admission      S
+G6 final execution seal                              S → EXECUTE
+G7 primary supplemental exec+verify                  P
+G8 backup supplemental exec+verify                   P
+G9 terminal preservation+verify+receipts             P
+G10 final acceptance + completion seal               P
+
+Suppressed-by-design: none pending.
+Blocked: none.
+N/A: repeat base reconstruction (owner FALSE), additional
+compilation (FALSE), canonical v4 (FALSE), retries (0
+admitted), R56/57/58/REHP-4 (separate gates — not
+applicable under this authority).

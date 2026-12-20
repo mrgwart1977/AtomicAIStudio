@@ -1,0 +1,83 @@
+{
+  "schema": "pcs6cr1-alternatives/v1",
+  "push_path_alternatives": {
+    "A": {
+      "name": "retain full substantive qualification on all main pushes",
+      "assessment": "matches historical+committed architecture; maximal merged-main assurance; cost: every docs merge pays a full backend cycle (~25-30min) and failure surface (as just witnessed); OWNER PREFERENCE",
+      "required_contract": "exactly the committed contract — no workflow change required; requires only documentation describing that push events are never docs-gated"
+    },
+    "B": {
+      "name": "symmetric docs-only skipping on PR and push",
+      "assessment": "would gate pushes on classifier like PRs; weaker merged-main assurance (docs merge lands without full suite); saves CI minutes; requires changing the committed event short-circuit — governance-sensitive"
+    },
+    "C": {
+      "name": "separately governed docs qualification workflow",
+      "assessment": "third workflow class; added machinery for marginal benefit; highest scope"
+    }
+  },
+  "recovery_alternatives": [
+    {
+      "id": "A",
+      "name": "bounded local reproduction",
+      "use_when": "evidence insufficient (CURRENT STATE)",
+      "commands": [
+        "build frozen sidecar locally per scripts/build-sidecar.ps1",
+        "launch atomic-backend.exe with temp data-dir",
+        "time /health and /api/compatibility cold+warm",
+        "capture stderr/stdout + actual payload"
+      ],
+      "files": "none (scratch only)",
+      "resources": "local, ~1 run",
+      "expected": "first-hit latency decomposition + actual response shape",
+      "stops": "any non-reproduction anomaly",
+      "status": "PROPOSED — requires separate authorization"
+    },
+    {
+      "id": "B",
+      "name": "bounded corrective candidate (smoke hardening)",
+      "use_when": "root cause established as timeout-class",
+      "commands": [
+        "workflow edit: retry compat check bounded (e.g. up to 3x15s) + always dump stderr/stdout + record response status",
+        "optional backend warm-up request before assertion"
+      ],
+      "files": [
+        ".github/workflows/ci.yml (smoke step only)"
+      ],
+      "expected": "diagnostic-faithful smoke + resilience to cold-probe latency",
+      "stops": "any contract broadening",
+      "status": "PROPOSED — separately gated"
+    },
+    {
+      "id": "C",
+      "name": "controlled provider requalification",
+      "use_when": "only if owner accepts Alternative-A contract AND failure disposition (flaky vs defect) resolved",
+      "commands": [
+        "none — a NEW natural merged-main occurrence cannot be requested; would follow a future merge"
+      ],
+      "expected": "fresh occurrence evidence",
+      "stops": "no manual dispatch/rerun ever",
+      "status": "NOT AVAILABLE for this merge — occurrences are merge-bound"
+    },
+    {
+      "id": "D",
+      "name": "additional evidence acquisition",
+      "use_when": "if provider-retained logs exist beyond acquired set",
+      "commands": [
+        "none identified — backend stderr/stdout never uploaded"
+      ],
+      "status": "NOT AVAILABLE — evidence was never emitted"
+    },
+    {
+      "id": "E",
+      "name": "reporting-correction candidate (smoke message)",
+      "use_when": "independent of root cause",
+      "commands": [
+        "correct thrown message to actual failure class (timeout vs empty vs error)"
+      ],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "status": "bundles with B"
+    }
+  ]
+}

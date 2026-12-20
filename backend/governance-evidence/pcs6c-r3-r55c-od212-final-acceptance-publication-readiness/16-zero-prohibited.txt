@@ -1,0 +1,25 @@
+=== OD212 ZERO-PROHIBITED-OPERATION ACCOUNTING (§131-132) ===
+Actual OD212 counters — EVERY listed class = ZERO:
+base/supplemental reconstruction | archive payload
+rereads | archive dest writes | archive transfers/repairs
+| dir-tree materialization | canonical invocations/v4 |
+compilation | keygen/encrypt/decrypt | private-identity |
+tooling download/install/version/attestation | Sigsum |
+protected-root writes | unauthorized cleanup/overwrite |
+original deletion | retries | ECG inclusion | repo
+mutation | publication workspace | branch | staging |
+commit | push | PR | CI exec | integration | promotion |
+behavioral execution | provider calls | spending.
+  EACH = 0.
+
+Permitted ops (separately counted): manifest verifications
+(read), ls-remote (read-only ref query — no FETCH_HEAD
+write), archive file reads (receipts/termidx/ls/stat —
+read-only per §5), gh api ruleset read (read-only
+authority evidence §94), file writes = 18 members +
+manifest in admitted namespace only (+2 scratch script
+files earlier in .od210-work — admitted scratch).
+
+Historical nonzero counters preserved separately: i13 =
+2 unauthorized ops (OD211 stage); 9 owner invocations;
+NOT merged, NOT erased.

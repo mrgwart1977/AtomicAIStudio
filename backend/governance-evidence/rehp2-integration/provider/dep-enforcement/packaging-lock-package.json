@@ -1,0 +1,1 @@
+{"declared_but_absent":{"ci_only":[],"pkg_only":[]},"note":"packaging environment inventory is not frozen executable inventory, SBOM or build reproducibility proof","problems":[],"schema":"dep-drift/v1","surface":"packaging-vs-ci","verdict":"pass"}

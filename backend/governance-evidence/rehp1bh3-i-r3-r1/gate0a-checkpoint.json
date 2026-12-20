@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp1bh3-i-r3-r1-gate0a-checkpoint",
+ "schema": "rehp1bh3ir3r1-checkpoint/v1",
+ "created_utc_observed": "2026-12-07T03:24:00Z",
+ "timestamp_provenance": "machine-observed local->UTC during Gate-0 completion; single checkpoint write after reconciliation reads",
+ "authorization": "DEC-REHP-597..620 (bounded reconciliation + conditional single Formal F-R1; explicit owner grant)",
+ "accepted_main": "3628aa21e121c2fc7973f65f677c9654e0b1d101 (origin/main; tree b980dfc45d46f72ad33587b4c1f514063174cdab)",
+ "immutable_candidate": "36b4c6eba31cb037c12ae54f1275153d5c37fc83 (DEC-603 preserve; no amendment/reset/rebase/replacement/additional commits)",
+ "earliest_mandatory_stop": "E2-R3 failure (DEC-597) - NOT Formal F; all operations after E2-R3 classified post-stop",
+ "post_stop_operations": ["post-E2 _ns() correction (DEC-598 preserved, not retroactively authorized)", "candidate creation 36b4c6e (DEC-599 preserved, eligibility subject to reconciliation)", "Formal A-F progression (DEC-601 technical vs authorization dispositions separated)", "FFmpeg provisioning (DEC-606 post-stop, conditionally acceptable after verification)"],
+ "consumed_allowances": "DEC-567..596: 1 worktree+branch USED; 1 integration/correction batch USED; E1-R3 USED (112/116); conditional correction batch + E2-R3 USED (115/116); 1 candidate commit USED (post-stop); Formal A USED (4846 PASS); B USED (116 PASS); C USED (97 PASS); D USED (87 PASS); E x4 USED (all PASS); F USED (4828/17/1 FAIL); 1 FFmpeg provisioning USED (post-stop). NO REPLENISHMENT (DEC-616). Remaining: conditional historical exception x1, conditional F-R1 x1, unique evidence creation, report",
+ "findings_bound": ["F70 unauthorized post-E2 correction", "F71 premature candidate creation", "F72 Formal B substitution", "F73 post-stop formal progression", "F74 repeated environment prerequisite failure", "F75 post-stop provisioning", "F76 capacity derivation completeness", "F77 recovery/custody reporting completeness"],
+ "conditional_fr1": "exactly one invocation authorized (DEC-615) ONLY after Stage R all-pass + conditional historical exception established; frozen argv: <venv-python> -m pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1bh3-i-r3-local-evidence-r1.jsonl; expected 4846/4829/17/0 exit 0",
+ "prohibitions": "section 13 verbatim: zero source/test modifications, candidate amendments, additional commits, engineering invocations, supplemental diagnostics, additional collection, formal A-E repetition, FFmpeg provisioning repetition, dependency installs, downloads, executable probes, environment mutations, F-R2, retries, pushes, PRs, CI, workflow/timeout changes, merges, promotions, branch deletions, worktree removals, evidence deletions, finalized overwrites; Formal G held (DEC-617); all unrelated holds + non-activation preserved",
+ "mandatory_stops": "section 12 verbatim - any material discrepancy/evidence deficiency/unresolved prerequisite/F-R1 failure -> stop, bounded preservation+read-only observation+report only",
+ "chronology": "Gate0 verification 03:0x-03:2xZ observed; checkpoint create 03:24Z; Stage R reconciliation follows; F-R1 conditional"
+}

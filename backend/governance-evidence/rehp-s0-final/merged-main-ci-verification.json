@@ -1,0 +1,38 @@
+{
+  "artifact": "rehp-s0-final-merged-main-ci-verification",
+  "schema": "rehps0f-d67891011/v1",
+  "created_utc_observed": "2026-12-05T16:05:00Z",
+  "deliverables": [6, 7, 8, 9, 10, 11],
+  "run": {"id": 47532989052, "event": "push", "branch": "main", "head": "c66274ad88661d9a0b448e79fbf9ac30d24ac997", "attempt": 1, "status": "completed", "conclusion": "success"},
+  "six_contexts_all_executed_and_success": {
+    "changes": "completed/success 14:52:49-14:53:00",
+    "frontend": "completed/success 14:53:02-14:53:28",
+    "tauri-check": "completed/success 14:53:02-14:56:34",
+    "package": "completed/success 14:53:02-15:01:32",
+    "backend_3_12": "completed/success 14:53:03-15:49:05",
+    "backend_3_14": "completed/success 14:53:02-15:57:16"
+  },
+  "backend_canonical": {
+    "both": {"asserted_commit": "c66274ad", "asserted_tree": "1f8c55fd", "run_id": "47532989052", "attempt": "1", "collection": 4633, "call_passed": 4623, "skips": "10 (1 call-phase DeepSeek conditional + 9 setup-phase established unprotected)", "failures": 0, "pytest_exitstatus": 0, "session": "complete"},
+    "protected": "2190/2190 passed", "qualification": "193/193 (43+54+96)", "enrollment": "227/227", "governance_infra": "87/87",
+    "l91_x10_a87": "all passed",
+    "deepseek_skip": "test_arm_only_deepseek_no_generic_switch (established conditional)",
+    "enforcement_chain_312": "manifest-verify success; policy-verify success; tested-identity push-variant success (PR-variant correctly skipped on push); change-inventory skipped (push); evidence-verify success; upload success",
+    "governance_violations": 0,
+    "evidence_artifacts": {"evidence-backend-312.jsonl": "2845560 B", "evidence-backend-314.jsonl": "~2.85 MB", "archive_vs_extracted_distinguished": true}
+  },
+  "dependencies": {
+    "backend_312": {"fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3", "starlette": "1.10.0", "pydantic": "2.14.4", "httpx": "0.29.0", "pytest": "9.2.0"},
+    "backend_314": {"fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3", "starlette": "1.10.0", "pydantic": "2.14.4", "httpx": "0.29.0", "pytest": "9.2.0"},
+    "package_env": {"fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3"},
+    "otel_pin": "1.45.3 PRESERVED in all envs",
+    "drift_observation": "fastapi 0.165.1 -> 0.165.2 (floating >=0.115 range resolved a new PyPI patch release between accepted run 47487901112 and this run; explained, patch-level, non-material; all 4633 collected tests + full enforcement chain green in both envs)"
+  },
+  "packaging": {
+    "steps": "frozen-sidecar build, FFmpeg sha256-verified fetch (approved manifest), FFmpeg-staged fail-closed verify, fail-closed smoke, sidecar stage, NSIS installer build, upload — all success in job conclusion",
+    "installer": {"name": "Atomic Dream Engine_0.1.0_x64-setup.exe", "sha256": "7a0308a358c89f181cdd0a2dc7ae47abc5815e064b8a02907de39554de42f0aa", "size": 76725904, "note": "differs from 73aac41 installer (9435559f/76730944) — new build, expected"},
+    "no_production_activation": true
+  },
+  "timing": {"backend_312_dur_min": 56, "backend_314_dur_min": 64, "timeout_cap_min": 75, "headroom_min": [19, 11], "package_dur_min": 8.5, "no_root_cause_claimed_for_variability": true, "no_rerun": true, "no_timeout_change": true},
+  "stage_c_disposition": "PASS — fresh merged-main verification complete; proceed to Stage D promotion"
+}

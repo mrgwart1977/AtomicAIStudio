@@ -1,0 +1,66 @@
+{
+  "artifact": "rehp1a-source-boundaries-regression-acceptance",
+  "schema": "rehp1a-d27282930/v1",
+  "created_utc_observed": "2026-12-05T15:02:00Z",
+  "deliverables": [28, 29, 30],
+  "source_boundaries": {
+    "note": "proposed paths only — no files created; all under backend/governance/ + backend/tests/ following existing convention",
+    "REHP-1B_ECG": [
+      {"path": "backend/governance/ecg_spec.py", "new": true, "responsibility": "ecg-exec-spec schema + validation", "consumers": "ecg_runner, tests", "dep_dir": "depends on evidence_schema only", "protected": "Tier-2 (gov infra)", "isolation": "no app/ imports"},
+      {"path": "backend/governance/ecg_runner.py", "new": true, "responsibility": "execution custody: spec check -> spawn -> custody -> record", "consumers": "CI step / owner-invoked", "dep_dir": "subprocess + evidence_schema + ecg_spec", "protected": "Tier-2", "isolation": "cooperative wrapper"},
+      {"path": "backend/governance/budget_ledger.py", "new": true, "responsibility": "create-only execution records + budget counting", "consumers": "ecg_runner", "dep_dir": "evidence_schema + fs", "protected": "Tier-2"}
+    ],
+    "REHP-1C_AEC_TEI_MANIFEST": [
+      {"path": "backend/governance/aec.py", "new": true, "responsibility": "completeness checker + promotion/closure readiness", "consumers": "CI enforce step", "dep_dir": "evidence_schema + expected-deliverables spec", "protected": "Tier-2"},
+      {"path": "backend/governance/tei.py", "new": true, "responsibility": "timestamp provenance + ordering validation", "consumers": "aec + reporter", "dep_dir": "evidence_schema", "protected": "Tier-2"},
+      {"path": "backend/governance/acceptance_manifest.py", "new": true, "responsibility": "unified manifest assemble/validate/publish", "consumers": "aec + CI", "dep_dir": "evidence_schema + publication", "protected": "Tier-2"},
+      {"path": "backend/governance/publication.py", "new": true, "responsibility": "publication lifecycle + immutability + sensitive-evidence handling", "consumers": "all evidence writers", "dep_dir": "fs + evidence_schema", "protected": "Tier-2"}
+    ],
+    "REHP-1D_ENV_D2": [
+      {"path": "backend/governance/env_identity.py", "new": true, "responsibility": "env identity capture + D2 resolved-inventory artifact", "consumers": "ecg + manifest + CI", "dep_dir": "importlib.metadata + evidence_schema", "protected": "Tier-2"}
+    ],
+    "REHP-1E_INTEGRATION": [
+      {"path": "backend/tests/test_governance_ecg.py", "new": true, "responsibility": "ECG contract + refusal matrix", "protected": "gov-infra (87 class)"},
+      {"path": "backend/tests/test_governance_aec.py", "new": true, "responsibility": "AEC completeness + temporal", "protected": "gov-infra"},
+      {"path": "backend/tests/test_governance_manifest.py", "new": true, "responsibility": "manifest + assembly", "protected": "gov-infra"},
+      {"path": "backend/tests/test_governance_env.py", "new": true, "responsibility": "env identity + D2", "protected": "gov-infra"},
+      {"path": "backend/tests/test_governance_publication.py", "new": true, "responsibility": "publication lifecycle + immutability", "protected": "gov-infra"}
+    ],
+    "no_existing_protected_modified": "no protected-manifest node or Tier-2 enforcement file is modified; additions are NEW files only",
+    "existing_modified": "NONE required for 1B-1D scope; ci.yml changes deferred to separate authorized milestone"
+  },
+  "proposed_regression_inventory": {
+    "ecg_tests": "spec validation, budget refusal, exit-status capture, output custody, timeout/cancel dispositions, refusal matrix",
+    "aec_tests": "expected-vs-actual completeness, missing-mandatory fail-closed, archive-vs-extracted, exceptions",
+    "tei_tests": "timestamp provenance classes, monotonic duration, ordering, observed-vs-asserted, future-dated refusal",
+    "env_tests": "identity capture, resolved-inventory determinism, local-vs-ci distinction",
+    "manifest_tests": "assembly, self-digest exclusion, reference validation, schema-version refuse, correction-after-finalization",
+    "publication_tests": "draft designation, immutability boundary, overwrite refuse, conflict, interrupted publication",
+    "sab_tests": "parent binding, equivalent-tree-unauthorized-parent refuse, stale-main refuse",
+    "integration": "custody->evidence->completeness->manifest end-to-end",
+    "preservation": "all existing protected suites preserved — no weakening",
+    "isolation": "synthetic fs/lock/proc isolation consistent with existing convention",
+    "classification": "proposed tests are GOVERNANCE-INFRA class (like existing 87), not protected membership — no inventory evolution",
+    "not_collected_identities": "proposed names are design targets, not collected pytest ids"
+  },
+  "acceptance_procedures": {
+    "per_stage": {
+      "gate0": "verify checkpoint+inventories+fingerprints+PRs",
+      "gate0a": "create-only authorization checkpoint",
+      "pre_source_spec": "exact file-change list before implementation",
+      "source_boundary": "explicit authorized paths only",
+      "cevif": "per-authorization, not standing permission",
+      "candidate_freeze": "immutable candidate + exact-head",
+      "verification": "canonical CI evidence",
+      "exec_budget": "exact bounded invocation count",
+      "stop_conditions": "per-milestone",
+      "custody": "P1-P10",
+      "pr_verification": "exact-head",
+      "merge_auth": "separate",
+      "merged_main_verification": "fresh six-context CI",
+      "promotion": "checkpoint promotion",
+      "completion_vs_closure": "technical completion at merge; formal closure after closeout docs",
+      "no_standing_cevif": true, "no_auto_retry": true
+    }
+  }
+}

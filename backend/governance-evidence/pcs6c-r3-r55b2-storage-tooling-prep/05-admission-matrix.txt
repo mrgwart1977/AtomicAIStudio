@@ -1,0 +1,35 @@
+R55B2 FINAL ADMISSION MATRIX (SAT/ODR/PO/BLK)
+repo authority 21c84a6c (ls-remote clean) .................... SAT
+substantive 7eeaff37/5285/394/2190+12 ....................... SAT
+workspace b6c84b28 + ECG preserved .......................... SAT
+R55B1 package 7/7 re-verified ............................... SAT
+R52 acceptance preserved .................................... SAT
+41-parser attribution: boundary-exact; record-level residual 6
+  (unsealed recount parser) ................................. SAT w/ i7
+204 attribution: causal eras + checkpoint-span deltas ....... SAT
+F-2-849 i5 (CLOSED-RECONCILED supported) .................... SAT
+F-2-849 i6 registered (52-vs-55 reporting) .................. SAT
+F-2-849 i7 registered (unsealed recount parsers) ............ SAT
+frozen inventory + reconstruction mapping ................... SAT
+successor-retention model (gen-2 for R55B+) ................. SAT
+topology A owner-confirmed + technically verified ........... SAT
+C:=Disk1 NVMe / D:=Disk0 WD HDD / E:=Disk2 Toshiba USB ...... SAT
+physical independence: 3 distinct devices ................... SAT
+primary D:\AtomicAIStudio\EvidenceArchive suitability ....... SAT (read-only)
+backup E:\AtomicAIStudio\EvidenceBackup recommended ......... ODR
+capacity C:101.5/D:93.5/E:839 GB >= 2.65GB .................. SAT
+age v1.4.0 windows-amd64 provenance + proof asset ........... SAT
+tooling installation authorization (separate gate) .......... ODR
+installed executable verification (post-install) ............ ODR
+owner-operated identity setup instructions .................. SAT
+owner private-identity custody .............................. ODR
+owner independent recovery backup ........................... ODR
+exact public recipient ...................................... ODR
+corrected ciphertext bound <=1,942,790,000 B ................ SAT
+invocation accounting corrected to 137 ...................... SAT
+logical op ceiling 448 derived exactly ..................... SAT
+provisional duration <=60min ................................ SAT
+execution-seal structure (incomplete; pending fields listed). PO
+explicit archive-creation authorization ..................... ODR
+explicit encrypted-backup transfer authorization ............ ODR
+TOTALS: 30 rows -- SAT 21 / ODR 8 / PO 1

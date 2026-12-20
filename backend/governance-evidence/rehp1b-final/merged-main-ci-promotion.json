@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp1b-final-merged-main-ci-promotion",
+  "schema": "rehp1bf-c/v1",
+  "created_utc_observed": "2026-12-05T19:32:00Z",
+  "deliverables": [23, 24, 25, 26, 27],
+  "fresh_merged_main_ci": {
+    "run": 47553176064, "event": "push", "branch": "main", "head": "09bf18d6edf1a831f1f74153cab580d648ccf8d0", "attempt": 1, "conclusion": "success",
+    "all_six_executed": {
+      "changes": "success 18:21:07-18:21:15", "frontend": "success 18:21:18-18:21:40", "tauri-check": "success 18:21:18-18:25:33", "package": "success 18:21:18-18:27:21", "backend_3_12": "success 18:21:18-19:25:31 (64m)", "backend_3_14": "success 18:21:18-19:14:31 (53m)"
+    },
+    "no_rerun": true
+  },
+  "backend_canonical_both": {
+    "asserted": "09bf18d6 / 24472282 / run 47553176064 / att 1",
+    "collected": 4680, "passed": 4670, "skips": "10 established (9 setup + DeepSeek test_arm_only_deepseek_no_generic_switch)", "failures": 0, "pytest_exit": 0,
+    "new_ecg": "33/33", "new_pub": "14/14", "protected": "2190/2190", "qual": "193/193", "enroll": "227/227", "gov_infra": "87/87", "l91_x10_a87": "passed", "violations": 0,
+    "archive_vs_extracted": "governance-evidence-backend-{312,314}-47553176064-1 archives contain evidence-backend-*.jsonl extracted records"
+  },
+  "packaging": {
+    "steps_executed": "frozen sidecar build, FFmpeg sha256-verified fetch+staged fail-closed verify, fail-closed smoke, stage, NSIS build, upload — inside successful package job",
+    "installer": {"name": "Atomic Dream Engine_0.1.0_x64-setup.exe", "sha256": "5504ca39d5f598f3676eed34e47a4e04820a9af5e5b7724aaf7e936471545365", "size": 76725948, "byte_verified": true},
+    "no_install_no_activation": true
+  },
+  "dependencies": {"backend_312+314_and_package": {"fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "sqlalchemy": "2.1.10", "starlette": "1.10.0", "pydantic": "2.14.4", "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4"}, "drift_vs_accepted": "ZERO", "otel_pin": "preserved"},
+  "timing": {"b312_min": 64, "b314_min": 53, "cap_min": 75, "headroom_min": [11, 22], "package_min": 6, "no_root_cause": true, "cipr_preserved": true},
+  "stage_c_disposition": "PASS — all fresh merged-main acceptance conditions met",
+  "promotion": {
+    "prior_checkpoint": "c66274ad",
+    "promoted_commit": "09bf18d6edf1a831f1f74153cab580d648ccf8d0", "tree": "24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2",
+    "merge_parents": ["c66274ad", "449a11b"], "pr": 226, "ci": "47553176064 att1 six-executed success",
+    "promoted_inventories": {"collection": 4680, "ci_passed": 4670, "ci_skips": 10, "ecg": 33, "publication": 14, "new_combined": 47, "tier2_gov": 134, "qual": 193, "enroll": 227, "protected": 2190, "files": 23, "exceptions": 6, "migration": "0030_u4"},
+    "digests_unchanged": "membership 5aeb48be + policy d3b7d962; new nodes remain Tier-2; no protected admission",
+    "observed_promotion_timestamp": "2026-12-05T19:32:00Z", "no_backdating": true, "limitations_preserved": "all ratified historical limitations + J1 Class-B deviation"
+  }
+}

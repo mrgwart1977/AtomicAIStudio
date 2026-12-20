@@ -1,0 +1,35 @@
+{
+  "record": "od68-predeclared-supplementary-verification-plan",
+  "published_before_rerun": true,
+  "authority": "DEC-REHP1C4D-R-OD68 sections 10-12",
+  "literal_argv": "gh run rerun 48788096420 --repo mrgwart1977/AtomicAIStudio",
+  "prohibited": ["--failed", "--job", "--debug", "alternative API rerun", "manual dispatch", "new push", "additional rerun"],
+  "expected_occurrence": {
+    "run_id": 48788096420, "attempt": 2, "event": "push", "branch": "main",
+    "head": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "checkout_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "workflow_id": 411668112,
+    "check_suite": "recover actual - do not assume reuse of 131889589925",
+    "job_ids": "recover actual - do not assume attempt-1 job ids"
+  },
+  "expected_matrix": {
+    "all_seven_contexts": "changes, backend (3.12), backend (3.14), frontend, tauri-check, package, governance-accept - ALL actually execute and succeed under attempt 2",
+    "classifier": "push event: full execution regardless of doc-only paths",
+    "backend_each_leg": {"collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "errors": 0, "exit": 0, "canonical_set": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8", "mandatory": "32/32", "iv": "45/45", "frozen_skips": "exact 10-identity provider set"},
+    "aggregate": "ci-accept/v2 disposition PASS, failures [], bound run 48788096420 attempt 2"
+  },
+  "expected_artifacts_attempt2": ["classification-48788096420-2", "governance-accept-48788096420-2", "governance-evidence-backend-312-48788096420-2", "governance-evidence-backend-314-48788096420-2", "atomic-dream-engine-nsis"],
+  "mandatory_stops": [
+    "rerun argv fails or ambiguous result",
+    "no attempt 2 appears / attempt 3+ or foreign occurrence",
+    "head/tree/workflow/event drift",
+    "any context missing, skipped, cancelled or failed",
+    "backend counts differ from 4968/4958/10/0/0/exit0 on either leg",
+    "collection-set digest != f6b72fad",
+    "any mandatory/IV failure or new skip",
+    "ci-accept/v2 != PASS or cross-attempt substitution detected",
+    "expected attempt-2 artifact missing"
+  ],
+  "recurrence_policy": "second backend timeout or any failure => stop; no attempt 3; escalate bounded owner decision (120m candidate subject to separate authority)",
+  "original_preservation": "attempt 1 permanently cancelled/FAIL; no reclassification; provider latest-attempt status does not overwrite history"
+}

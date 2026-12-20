@@ -1,0 +1,34 @@
+=== SUCCESSOR CUSTODY CHECKPOINT (§149-§152) ===
+
+This package: manifest-defined members N = 20; physical
+files = 21 (20 members + manifest.txt). Semantic
+contribution = +20 under every applicable model (uniform
+manifest-member convention; physical manifest not an
+entry of itself).
+
+POST-SEAL CUSTODY (corrected boundary carried forward):
+  packages               215 (214 + 1)
+  historical ledger    3,310 (3,290 + 20)
+  reconciled           3,106 (3,086 + 20)
+  canonical v1 carry   3,100 (3,080 + 20)
+  canonical v2 carry   3,132 (3,112 + 20)
+  v3 provisional       3,134 (3,114 + 20)
+  v3 measured          2,996 (unchanged — through R55B4)
+NINE VARIANCES recomputed: 204|210|178|176|−26|−28|+32|
++34|+2 — ALL HOLD.
+
+REPORTED SEPARATELY (§151): package count 215 | manifest
+entries 20 | physical 21 | contribution +20 | manifest
+sha (see report §Z) | manifest verify 20/20 | gate-ledger
+rows 11 | admission-ledger rows 11 | supplemental retained
+2×(78+5) files / 1,761,603+1,761,602 B | terminal
+population 19 files/dest | receipts 2 | external
+completion record = THIS package (durable disposition:
+admitted successor custody + R56 publication candidate —
+separate gate).
+
+ARCHIVE STATE AFTER THIS STAGE:
+  D: base gen + pcs6c-r3-postseal-supplement-001
+  E: base gen + pcs6c-r3-postseal-supplement-001-backup
+  each supplemental gen = objects\(59+19) + supp-index +
+  supp-meta + term-index + term-receipt — COMPLETE.

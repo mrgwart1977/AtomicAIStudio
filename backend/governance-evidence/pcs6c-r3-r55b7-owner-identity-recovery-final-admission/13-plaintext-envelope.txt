@@ -1,0 +1,43 @@
+=== RECONCILED PLAINTEXT EXECUTION ENVELOPE (post-amendment) ===
+Supersedes the ciphertext envelope (file 07 + correction 09-C6) for
+execution purposes; prior figures preserved as superseded models.
+
+MODEL: byte-exact plaintext copies (no crypto overhead). Per-object
+bound = source bytes. Index objects = plaintext JSON, sealed max
+69,664 B each.
+
+POPULATIONS (frozen inventories, unchanged):
+gen-1   136 unique objects / 1,941,751,409 B + index <=69,664
+        => <= 1,941,821,073 B
+gen-2   12 objects / 54,745,038 B + index <=69,664
+        => <= 54,814,702 B
+suppl.  3 objects / 9,391,489 B + index <=69,664
+        => <= 9,461,153 B
+TOTAL per destination <= **2,007,076,928 B**
+(1,941,821,073 + 54,814,702 + 9,461,153 — verified)
+Both destinations <= 4,014,153,856 B total stored.
+
+OPERATION MODEL (1 op = 1 owned filesystem-object lifecycle step):
+per payload object per destination: tmp-copy + finalize = 2;
+index tmp-write + finalize = 2 per destination;
+generation dir + metadata + bounded cleanup classes unchanged.
+gen-1 580 | gen-2 64 | supplemental 22 => EXACT **666** logical
+operations (same class model; 'encrypt' class reclassified 'copy').
+ENCRYPTION INVOCATIONS: 0 (none exist, none authorized, none needed).
+Post-copy verification = read-only SHA-256 rehash: 151 payload + 3
+index objects per destination — verification reads, not invocations.
+Backup = byte-exact COPY from source objects (or verified copy from
+primary — same content either way; dedup identical).
+
+CAPACITY: D free 100,405,469,184 B vs peak ~2.02 GB (final+temp) —
+>49x margin. E free 900,858,257,408 B — >440x. Restoration requires
+no crypto tooling — file reads only.
+
+DURATION: ~30 min provisional operational limit (unmeasured; copy-
+only workload at HDD/USB3 speeds; not a demonstrated bound).
+
+EXECUTION SEAL: prerequisites SIMPLIFIED — outstanding now:
+1. Final post-seal inventory incorporation + owner acceptance.
+2. Explicit archive-creation authorization (copy model).
+3. Explicit backup-transfer authorization.
+Recipient/identity/recovery prerequisites: WITHDRAWN (file 12).

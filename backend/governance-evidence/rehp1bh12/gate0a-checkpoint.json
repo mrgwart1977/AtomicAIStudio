@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1bh12-gate0a-checkpoint",
+ "schema": "rehp1bh12-gate0a/v1",
+ "deliverables": [2, 3],
+ "created_utc_observed": "2026-12-06T23:05:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "instruction_title": "ATOMIC AI STUDIO - REHP-1B-H0-R1 OWNER ACCEPTANCE, FINAL ARCHITECTURE RATIFICATION, REQUIREMENT EVOLUTION AND CONDITIONAL REHP-1B-H12 ATOMIC SAFEGUARD FOUNDATION IMPLEMENTATION AUTHORIZATION",
+  "decisions": "DEC-REHP-286-310",
+  "scope": "conditional H12 implementation within exact 8-file boundary; E1/E2 engineering allowance; one immutable candidate; Formal A-G; one push/PR/normal CI attempt; no merge"
+ },
+ "accepted_checkpoint": {
+  "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+  "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+  "verified_origin_main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7 (fetched identical)",
+  "pr_229": "MERGED d7aba6c; ordered parents [309b25c, ec31cd1]",
+  "merged_main_ci": "47662118069 attempt 1; six contexts executed+passed",
+  "promotion": "Tier-2 231; membership 5aeb48be...; policy d3b7d962...",
+  "prior_custody": "rehp1c3-final cf7b8c00...; rehp1bh0 249daee7... (7 artifacts verified); rehp1bh0-r1 364bc636... (9 artifacts)"
+ },
+ "gate0": {
+  "worktree": "HEAD ec31cd1; zero tracked modifications",
+  "fingerprints_recomputed_now": "multiset 586785c5... MATCH; pathbound 314212c7... MATCH (14 untracked docs/{a8,c1,c2}-evidence files; accepted recipes)",
+  "ruleset": "26991619", "otel_pin": "1.45.3", "timeouts": "75 min", "migration": "0030_u4",
+  "contracts_non_activation": "10 units, 8 families, cached semantics, 5 declarations preserved",
+  "unrelated_holds": "section-34 holds preserved"
+ },
+ "ratified_architecture": "amended Alternative C (DEC-287); lineage-scoped launch fence (mechanism A, DEC-289); shared lineage (DEC-293); recovery+continuation (DEC-294); logical capacity + headroom (DEC-295/296); nested budgets (DEC-297); semantic consumption (DEC-298); expiry/revocation (DEC-299); compat/non-escalation (DEC-300); R33-R36/R38-R40 + R14/R17/R32 amendments ratified (DEC-301); R37->R33, R41->R32, R42->R14",
+ "file_boundary": {
+  "modify": ["backend/governance/ecg_spec.py","backend/governance/budget_ledger.py","backend/governance/ecg_runner.py","backend/tests/test_governance_ecg.py"],
+  "create": ["backend/governance/lineage.py","backend/governance/input_profile.py","backend/tests/test_governance_lineage.py","backend/tests/test_governance_input_profile.py"],
+  "forbidden": "publication.py, test_governance_publication.py, UEM/TEI/AEC, workflows, deps, migrations, manifests, policy, app source, tracked docs"
+ },
+ "verification_allowances": "E1 + at most one bounded correction + E2; no E3; Formal A-G exact sequence; one commit/push/PR/normal CI attempt",
+ "mandatory_stop_conditions": "section 33 adopted verbatim",
+ "procedures": "P1-P10 applied",
+ "pre_source_readiness": "REQUIRED before any source modification (DEC-303)"
+}

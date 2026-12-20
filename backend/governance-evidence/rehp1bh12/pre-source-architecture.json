@@ -1,0 +1,82 @@
+{
+ "artifact": "rehp1bh12-pre-source-architecture",
+ "schema": "rehp1bh12-presrc/v1",
+ "deliverables": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19],
+ "created_utc_observed": "2026-12-06T23:40:00Z",
+ "timestamp_provenance": "machine-observed",
+
+ "requirement_allocation": {
+  "ECG-R1_R3_R9_R10_R13_R14_R15_R16": "existing, preserved verbatim; v2 extends R14 with protected headroom (R14-amended)",
+  "ECG-R17_amended": "lineage.py: root init/binding, children association, shared scope; ledger: binding enforcement",
+  "ECG-R23_R24_R26_R27": "input_profile.py: C/E/O semantics, opaque identifiers, scope refusal, consumer binding",
+  "ECG-R28": "lineage stop records + fence engagement evaluation",
+  "ECG-R29_R34": "nested authority records + carved budgets; preparation operation class cannot spawn governed execution",
+  "ECG-R30_R31_R39": "recovery capability + exception association + separate continuation grants; no reset, no replenishment",
+  "ECG-R32_amended": "spec binds exact argv/executable for locally mediated commands (preventive portion); association records deferred to H3 (detective portion unchanged)",
+  "ECG-R33": "root->namespace ordered locks; fence critical section = {shared checks + consume + Popen + launch record}",
+  "ECG-R35": "expiry/revocation records evaluated at reserve AND fence linearization points",
+  "ECG-R36": "coverage statement embedded in module docs + evidence records",
+  "ECG-R38": "committed-reservation-without-terminal = unresolved obligation blocking scope (v2 only)",
+  "ECG-R40": "observation-point input re-hash inside fence; declared TOCTOU residual",
+  "ECG-R18_R20_R21_R22_PCT": "deferred/held - no H12 claim",
+  "ECG-R19": "existing disposition preserved"
+ },
+
+ "f1_durable_launch_obligation": "committed reservation IS the obligation: reservation committed without launch record AND without terminal = UNRESOLVED; no redundant family; crash between creation and launch-record publication leaves reservation+maybe-orphan = UNRESOLVED blocked",
+ "f2_stop_and_unresolved": "states: detection(event) != pending(publication in flight) != committed stop; absent stop + unresolved obligation = refuse; linearization = root-lock-held sections at reserve AND at fence",
+ "f3_lock_lifecycle": "root lock -> namespace lock fixed order; bounded waits; section boundaries: reserve-section {shared checks, reservation}, fence-section {shared checks, consume, Popen, launch record}; execution/cleanup unbound outside locks; indeterminate = UNRESOLVED",
+ "f4_shared_logical_capacity": "categories: published_bytes, temp_bytes, outstanding_output_commitments, mandatory_headroom_commitments, lineage_record_commitments, dir_entry_commitments; reservation->actual transitions replace projected with actual at finalize; no double counting (each artifact counted once in its class); aggregates bounded by total_evidence_bytes and dir_entries ceilings; physical exhaustion external",
+ "f5_budgets": "original/recovery/continuation budgets distinct; original consumed forever; recovery non-transitive single-use; continuation separately issued; no replenishment",
+ "f6_nested": "nested:{parent_exec_id, carved_budget} requires parent reservation exists AND sum carved <= parent declared nested_allowance; no double consumption (each counts in own namespace); no auto-refund",
+ "f7_expiry": "not_valid_after epoch vs declared clock domain + uncertainty_seconds; inside-uncertainty -> refuse; monotonic lineage publication order for rollback resistance; no trusted-time claim",
+ "f8_compat": "ecg-spec/v1 -> legacy path unchanged; v2 fields valid only under schema ecg-spec/v2; malformed authority fails closed; historical records readable but never credited with v2 guarantees",
+
+ "numeric_bounds": {
+  "lineage_depth": {"value": 8, "unit": "chain links", "rationale": "bounded audit depth for milestone-scale lineages", "boundary": "REFUSE"},
+  "lineage_children_per_root": {"value": 64, "unit": "records", "rationale": "bounded enumeration within lock", "boundary": "REFUSE"},
+  "lineage_records_per_root": {"value": 256, "unit": "records", "rationale": "stops+revocations+continuations+recoveries+children bounded", "boundary": "REFUSE"},
+  "recovery_capabilities_per_root": {"value": 64, "boundary": "REFUSE"},
+  "continuation_grants_per_root": {"value": 64, "boundary": "REFUSE"},
+  "nested_authority_depth": {"value": 4, "boundary": "REFUSE"},
+  "nested_allowance_default": {"value": 0, "rationale": "preparation ops cannot spawn governed execution unless explicitly declared (DEV-02 prevention)"},
+  "input_profile_max_identifiers": {"value": 10000, "rationale": "covers 4777-collection scale with headroom"},
+  "input_profile_identifier_bytes": {"value": 1024, "rationale": "opaque node ids are short strings; 1KiB generous bound"},
+  "mandatory_headroom_per_exec_bytes": {"value": 262144, "rationale": "4 x bounded-max record (4x65536): launch + terminal + receipt + stop/recovery association; derived, not arbitrary", "boundary": "subtracted from output-ceiling projection"},
+  "root_stop_headroom_bytes": {"value": 8192, "rationale": "one stop engagement record ~600B observed; 8KiB derived with margin", "boundary": "reserved at root init accounting"},
+  "clock_uncertainty_seconds": {"value": 3600, "boundary": "within-window expiry -> UNCERTAIN -> REFUSE"},
+  "unresolved_scan_bound": {"value": "existing dir_entries ceiling (10000)", "rationale": "reuse accepted bound"}
+ },
+
+ "exact_source_boundary": {
+  "modify": {"ecg_spec.py": "v2 schema + lineage/expiry/operation_class/nested/input_profile/stop_trigger/nested_allowance fields", "budget_ledger.py": "generalized lock path, lineage coordination, shared checks, launch fence, unresolved, recovery/continuation, headroom, reconciliation records", "ecg_runner.py": "v2 fence path, launch record, optional declared stop-trigger engagement", "test_governance_ecg.py": "additive extension only"},
+  "create": {"lineage.py": "root/child record model + loaders (leaf)", "input_profile.py": "pure semantic validation (leaf)", "test_governance_lineage.py": "", "test_governance_input_profile.py": ""},
+  "unchanged": "publication.py, test_governance_publication.py, all other files"
+ },
+
+ "frozen_regression_inventory_N_36": {
+  "test_governance_lineage.py (14)": [
+   "test_root_init_creates_descriptor","test_repeated_root_init_conflict","test_missing_root_v2_refused",
+   "test_child_association_binding","test_root_substitution_refused","test_corrupt_root_refused",
+   "test_lineage_children_bound","test_unrelated_root_new_lineage","test_revocation_blocks_reserve",
+   "test_expiry_refuses_reserve","test_clock_uncertainty_refuses","test_continuation_grant_covers_scope",
+   "test_recovery_capability_scope_mismatch","test_reconciliation_clears_unresolved"],
+  "test_governance_input_profile.py (12)": [
+   "test_profile_exact_intersection","test_wrong_scope_valid_digest_refused","test_duplicate_identifiers_detected",
+   "test_malformed_identifier_detected","test_space_bearing_ids_preserved","test_missing_membership_classified",
+   "test_spurious_membership_classified","test_consumer_binding_verified","test_observation_point_rehash_detects_mutation",
+   "test_profile_size_bounds","test_preparation_cannot_authorize_execution","test_normalization_domain_declared"],
+  "test_governance_ecg.py additive (10)": [
+   "test_v2_stop_latch_blocks_launch_after_restart","test_v2_stop_after_reservation_blocks_fence",
+   "test_v2_concurrent_launch_and_stop_serialized","test_v2_launch_record_published",
+   "test_v2_unresolved_blocks_scope_until_reconciled","test_v2_recovery_success_keeps_latch",
+   "test_v2_revocation_during_execution_prospective","test_v2_nested_without_allowance_refused",
+   "test_v2_input_mutation_refused_at_fence","test_v1_specs_unchanged_no_fence_no_lineage"],
+  "total_new": 36,
+  "expected_e1": "47 + 36 = 83 identities passed",
+  "preserved": "33 ECG + 14 publication + all 4777 identities"
+ },
+
+ "requirement_scenario_matrix": "all 21 H0-R1 fault scenarios mapped to the 36 identities + preserved existing coverage; matrix embodied in inventory names above",
+
+ "readiness_disposition": "PASS - requirements resolved; eight-file boundary sufficient; F1-F8 reconciled; capacity+headroom derived; lock/launch semantics explicit; compat safe; N=36 frozen; invocation plan frozen; no unresolved material architecture decision; four declared broader limitations bounded within synthetic scope"
+}

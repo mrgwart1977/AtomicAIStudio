@@ -1,0 +1,16 @@
+exec_id=c4b-int-d-tested-identity
+cmd=/c/Users/gwart/AppData/Local/Temp/rr07c-verify/Scripts/python.exe -m governance.verify tested-identity --repo .. --expect-checkout e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3 --expect-parent1 b49607276a2f9105a5f337c89fb3ae80f84fc25b
+head=e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3
+{
+  "mode": "tested-identity",
+  "observations": [],
+  "result": "no-structural-failures",
+  "tested_identity": {
+    "checkout": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "parent1": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "parent2": null,
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655"
+  },
+  "violations": []
+}
+EXIT=0

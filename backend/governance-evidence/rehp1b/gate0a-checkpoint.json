@@ -1,0 +1,17 @@
+{
+  "artifact": "rehp1b-gate0a-checkpoint",
+  "schema": "rehp1b-gate0a/v1",
+  "created_utc_observed": "2026-12-05T16:28:48Z",
+  "timestamp_provenance": "machine-observed at authoring",
+  "owner_authorization": "REHP-S0 FINAL ACCEPTANCE RATIFICATION AND REHP-1B EXECUTION CUSTODY GUARD AND PUBLICATION FOUNDATION IMPLEMENTATION AUTHORIZATION",
+  "decisions": "DEC-REHP-68..81 (S0 final acceptance; fastapi patch drift ratified nonblocking; OS-backed Windows locking no O_EXCL fallback; ECG-R13/R14/R15/R16 added; 15 ceilings accepted as ceilings; ~42-node design target; ECG-PCT mandatory pre-1E; six-file boundary; bounded CEVIF; impl+verify+one PR authorized, NO merge)",
+  "accepted_source": {"commit": "c66274ad88661d9a0b448e79fbf9ac30d24ac997", "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2", "pr": 225, "ci": "47532989052 att1"},
+  "environment": {"local": "existing approved backend venv (no new venv/installs)", "otel_pin": "1.45.3 preserved", "ci_refs": "fastapi 0.165.2, sqlalchemy 2.1.10 (ratified observation)"},
+  "source_boundary": ["backend/governance/ecg_spec.py", "backend/governance/ecg_runner.py", "backend/governance/budget_ledger.py", "backend/governance/publication.py", "backend/tests/test_governance_ecg.py", "backend/tests/test_governance_publication.py"],
+  "execution_budget": {"branch": 1, "files": 6, "cevif_e1": 1, "cevif_e2_max": 1, "commit": 1, "formal_a": 1, "formal_b": 1, "formal_c": 1, "formal_d": 1, "formal_e": "predeclared set", "formal_f": 1, "push": 1, "pr": 1, "formal_g": 1, "merge": 0},
+  "cevif": "DEC-REHP-80 bounded pre-freeze allowance: E1 both test files; conditional single correction cycle + E2 only on identified in-scope defect; no third invocation; non-replenishing",
+  "stop_conditions": ["checkpoint/candidate/parent discrepancy", "extra source path", "tracked modification outside boundary", "dependency need", "scanner conflict", "unsupported semantics needing expansion", "unbounded behavior", "CEVIF out-of-allowance failure", "post-freeze defect", "unexpected collection/test disposition", "governance violation", "digest/fingerprint discrepancy", "material dep drift", "CI failure", "retry/amend/rebase need", "scope expansion"],
+  "inventories": {"collection": 4633, "passed": 4623, "skips": 10, "protected": 2190, "files": 23, "gov_infra": 87, "exceptions": 6, "migration": "0030_u4", "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "gate0": "PASS — origin/main c66274ad tree 1f8c55fd; local main ancestor; tracked clean; PRs 225/224/223 MERGED 220 CLOSED; CI 47532989052 six-executed success; rehp-s0-final manifest 38e61a11/2102 verified 12 artifacts; multiset 586785c5 + pathbound 314212c7 MATCH; membership/policy anchors intact",
+  "unrelated_holds": ["REHP-1C..REHP-6", "ECG-PCT impl", "ECG operational adoption", "AEC/TEI", "CIPR", "D2-D8", "G1-R1", "b3-D qual", "b3-E", "M4.1", "C4", "C5", "DeepSeek B2b", "RR-05", "provider calls", "real acquisition/runtime", "trusted enrollment", "production publication/activation"]
+}

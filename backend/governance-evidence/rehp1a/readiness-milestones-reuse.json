@@ -1,0 +1,30 @@
+{
+  "artifact": "rehp1a-readiness-milestones-reuse",
+  "schema": "rehp1a-d1011/v1",
+  "created_utc_observed": "2026-12-05T14:50:00Z",
+  "deliverables": [10, 11],
+  "milestone_structure": {
+    "REHP-1A": {"scope": "architecture+contract readiness ONLY (this work)", "non_goals": "no implementation", "acceptance": "readiness report + owner disposition", "owner_decisions": "implementation authorization"},
+    "REHP-1B": {"scope": "ECG execution custody core — spec-bound identity, budget ledger, actual exit status, output custody, refusal paths", "depends": "REHP-1A acceptance + implementation authorization", "non_goals": "no sandbox/boundary claim, no shell-access prevention claim", "acceptance": "custody contract tests + refusal matrix pass", "class": "MANDATORY pre-qualification"},
+    "REHP-1C": {"scope": "AEC + temporal integrity + minimum unified manifest", "depends": "REHP-1B", "acceptance": "completeness checker blocks missing mandatory evidence; ordering validation works", "class": "MANDATORY pre-qualification"},
+    "REHP-1D": {"scope": "environment identity + D2 resolved dependency inventory artifact", "depends": "REHP-1B", "acceptance": "env contract captures interpreter/platform/resolved-inventory; inventory artifact deterministic", "class": "MANDATORY pre-qualification"},
+    "REHP-1E": {"scope": "integrated foundation verification + acceptance", "depends": "REHP-1B/C/D", "acceptance": "end-to-end custody->evidence->completeness->manifest validated", "class": "MANDATORY pre-qualification"},
+    "REHP-2": {"scope": "reproducible deps + compat control (D3/D4/D5/D6/D7)", "depends": "REHP-1D", "acceptance": "CI resolves from lock; drift detected; packaging==CI inventory", "class": "MANDATORY pre-qualification"},
+    "REHP-3": {"scope": "CIPR telemetry+analysis (no coverage cuts)", "depends": "REHP-1C temporal fields", "acceptance": "durations recorded; partitioning proposal evidence-backed", "class": "recommended incremental (high-priority status preserved)"},
+    "REHP-4": {"scope": "evidence retention + packaging provenance (incl. SBOM)", "depends": "REHP-2", "acceptance": "store retention + installer dep-set==tested set + SBOM attached", "class": "recommended; deferrable for pure qualification"},
+    "REHP-5": {"scope": "advanced acceptance-evidence integration", "depends": "REHP-1C manifest", "class": "recommended incremental"},
+    "REHP-6": {"scope": "consolidated REHP verification + closure", "depends": "all above", "class": "closure stage"},
+    "G1-R1": {"scope": "independent authority separation", "separately_gated": true, "class": "MANDATORY before trusted enrollment/qualification/production"}
+  },
+  "component_reuse": {
+    "governance_verify": "verify.py validation/failure-report machinery — reuse validate_* + _fail_report patterns",
+    "reporter": "reporter.py canonical JSONL record conventions — reuse record assembly + canonical evidence emission",
+    "evidence_schema": "evidence_schema.py canonical_json_bytes + digest + HEX64 + reason enumeration — reuse for new contracts",
+    "manifest_policy_enforcement": "protected_manifest+disposition_policy ratification model — reuse for new contract ratification semantics",
+    "process_execution": "existing subprocess usage patterns in build/validate scripts — ECG composes over the same Python subprocess+timing APIs; no new exec engine",
+    "filesystem_containment": "existing create-only dir conventions + evidence/ layout — reuse",
+    "digest_helpers": "sha256-canonical helpers in evidence_schema — reuse",
+    "packaging_verification": "existing fail-closed chain in ci.yml package job — reuse, no duplicate",
+    "create_only_procedures": "P1-P10 — extend, don't replace"
+  }
+}

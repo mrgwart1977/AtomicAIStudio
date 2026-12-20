@@ -1,0 +1,70 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "04-execution-accounting",
+ "schema": "accounting/v2",
+ "dev": {
+  "invocations": 11,
+  "workload_launches": 13,
+  "discarded_invalid_soaks": 4,
+  "builds": 0,
+  "soaks": {
+   "devq-quiet2": "600.0049s submitted=1 cancelled=1 PASS",
+   "devq-active2": "300.0016s submitted=597 completed=596 cancelled=1 outstanding_max=1 PASS"
+  },
+  "lifecycle_cycles": 10,
+  "note": "earlier overlapped-code soak runs (34.2s + 22.9s) discarded as evidence but counted"
+ },
+ "mandatory": {
+  "supervisor_invocations": 20,
+  "workload_launches": 16,
+  "unauthorized": 1,
+  "reruns": 0,
+  "duration_s": 1873,
+  "per_case": {
+   "VS-01": 1,
+   "VS-02": 1,
+   "VS-03": 1,
+   "VS-04": 1,
+   "VS-05": 0,
+   "VS-06": 1,
+   "VS-07": 1,
+   "VS-08": 0,
+   "VS-09": 1,
+   "VS-10": 1,
+   "VS-11": 1,
+   "VS-12": 1,
+   "VS-13": 1,
+   "VS-14": 1,
+   "VS-14B": 0,
+   "VS-15": 1,
+   "VS-16": 1,
+   "VS-17": 0,
+   "VS-18": 1,
+   "VS-19": 1
+  },
+  "classification": {
+   "suspended_never_resumed": [
+    "VS-11"
+   ],
+   "refused_no_launch": [
+    "VS-05",
+    "VS-14B",
+    "VS-17"
+   ],
+   "pre_launch_violation": [
+    "VS-08"
+   ],
+   "unauthorized": [
+    "VS-19"
+   ]
+  }
+ },
+ "combined": {
+  "launches": "29 + 4 discarded = 33/110",
+  "invocations": "31/100",
+  "builds": "0/4",
+  "elapsed": "~31min/180min"
+ },
+ "soak_methodology_limitations": "handle/thread deltas measured via process enumeration counts; hdelta=2 accounted to the two in-flight soak supervisors; no kernel-object pool counters - resource conclusions bounded to observable process/thread/handle deltas",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

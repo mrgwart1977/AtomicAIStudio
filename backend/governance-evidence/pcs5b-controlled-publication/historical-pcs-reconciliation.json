@@ -1,0 +1,42 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "branch_inventory": "all four remote branches persist by design (no cleanup authorized); tips unmodified since merge",
+ "kind": "historical-pcs-reconciliation/v1",
+ "method": "gh pr view (state+mergeCommit) + gh api compare base...tip (status=behind => ancestor); local shallow clone ancestry was unreliable (8539147b boundary root) - contributing cause of the OD100 discrepancy",
+ "pcs1": {
+  "ancestor_of_main": true,
+  "branch_tip": "07c1647ed6f23ef5b733a9353d122c3101d150f6",
+  "closure": "OD16",
+  "merge": "715d2cace74ce08a7596de74a34cf8dd0556f2a9",
+  "parents": "d9a137cd + 07c1647",
+  "pr": 238,
+  "state": "MERGED"
+ },
+ "pcs3": {
+  "ancestor_of_main": true,
+  "branch_tip": "073852797a4ca1a292ae4af4d6400b9fc1c7de51",
+  "closure": "OD40",
+  "merge": "c90ade784efd16a6026f295f9b689b058327e89d",
+  "parents": "d156aca8 + 0738527",
+  "pr": 240,
+  "state": "MERGED"
+ },
+ "pcs4": {
+  "ancestor_of_main": true,
+  "branch_tip": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "closure": "OD50",
+  "merge": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "parents": "c90ade78 + 3871948",
+  "pr": 244,
+  "state": "MERGED"
+ },
+ "rehp1civ_d": {
+  "ancestor_of_main": true,
+  "branch_tip": "c9229dc81794ce2b032236f7a94055a7e355db42",
+  "closure": "OD69 authoritative-closure-record/v1 (rehp1civ-d-acceptance/closure-record.json)",
+  "merge": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+  "parents": "0f73761c + c9229dc",
+  "pr": 246,
+  "state": "MERGED"
+ }
+}

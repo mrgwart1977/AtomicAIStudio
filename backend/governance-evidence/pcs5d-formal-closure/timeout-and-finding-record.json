@@ -1,0 +1,11 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "causal_limitations": "execution-duration variability observed; precise runner-speed causation NOT established; ~86min projection is linear estimate not measured; provider-internal diagnostics unavailable",
+ "facts": "configured ceiling 75min; 49157399437/1 backend-314 cancelled ~75m11s (Tests step ~74m10s); partial 4422 passed + 10 skipped = 4432/5138; provider-confirmed timeout; continuous progress; NO hang established",
+ "finding": "F-2-352 = recurring 75-minute backend-leg timeout-cancellation reliability risk - OPEN (originating authority DEC-PCS5C-R1-OD107; occurrences 48788096420/1 backend-312 and 49157399437/1 backend-314); success of attempt 2 does not close the risk; preferred prospective proposal: 75->90min under REHP-2-H3",
+ "historical_clarifications": [
+  "OD107 F-2-3xx placeholder -> resolved to F-2-352",
+  "OD107 tei.py 32 attribution -> report-only; authoritative table is f-pcs4-10 mandatory-identity-table"
+ ],
+ "kind": "timeout-clarification/v1"
+}

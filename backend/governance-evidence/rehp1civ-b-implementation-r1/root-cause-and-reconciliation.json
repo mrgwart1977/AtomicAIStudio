@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-root-cause",
+ "schema": "root-cause-record/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 sections 5-7",
+ "fivb09_mandatory_regression": {
+  "inventory": "backend/governance-evidence/rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json — 32 distinct nodeids",
+  "failed_node_membership": "YES — tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl is entry 20, category 'isolation', authority 'M4.0.1 bundled-FFmpeg'",
+  "od58_claim_corrected": "OD58 report said not-in-inventory — corrected additively in rehp1civ-b-implementation/od58-additive-correction.json",
+  "actual_od58_mandatory_result": "31/32 passed, 1 failed (this node)",
+  "tier1_distinction": "node is NOT in the 2190-node Tier-1 mechanical membership — separate authority, both preserved"
+ },
+ "fivb_root_cause": {
+  "established_mechanism": "DIRECTLY OBSERVED — app/domain/media/binaries.py resolution order (docstring L5-6, L23-31, L49-53): bundled first at <backend>/vendor/ffmpeg/bin/<exe>, PATH fallback via shutil.which. vendor/ffmpeg absent in IV-B worktree -> bundled check false -> winget ffmpeg-9.0.2-full_build found on PATH -> tool['source']=='path' -> test assertion 'bundled' fails. Raw evidence raw/F_full.txt (OD58 package) shows exactly this resolution.",
+  "candidate_causality": "SUPPORTED-INFERENCE of none — change-inventory (raw/E_changeinv.txt) proves the diff = exactly aec_eval.py (new) + test_governance_aec_eval.py (+437); neither binaries.py, test_m4_0_1.py nor vendor is touched; no causal path exists from the diff to ffmpeg resolution. Residual unproven exclusions: none material — identical interpreter/env elsewhere; environment difference = untracked fixture set only.",
+  "rgh1c3_relationship": "analogous environmental-fixture class but distinct mechanism — RGH-1C3 recovery concerned CI governance-enforcement invalid-green evidence, not a local worktree fixture absence",
+  "plan_defect": "GR-95 recorded — predeclared plan wrongly asserted 'FFmpeg fixture not required'"
+ },
+ "fivb14_observer_contract": {
+  "ratified_requirement": "optional observer orchestration where authorized by contract; permitted import evidence_observe is an allowance, not a mandate",
+  "actual_implementation": "evaluate_integrated consumes observer-produced records via the input's nullable 'observation' section (aec_eval-input/v1; _check_observation at governance/aec_eval.py:448; BOUNDS observation_records=4096; observe-record/v1 records). When observation is null the result discloses observation_inventory='unobservable'; when supplied, records are validated and projected. No filesystem/network/process access — observation is produced by the separately bounded read-only evidence_observe module by the caller, preserving pure-evaluation separation and TOCTOU disclosure (module docstring L24-30).",
+  "test_binding": "N_B nodes in tests/test_governance_aec_eval.py exercise supplied-observation and null-observation paths (45/45 pass in Formal B)",
+  "deficiency": "NONE material — contract satisfied via supplied-records orchestration boundary; no direct observer import required"
+ }
+}

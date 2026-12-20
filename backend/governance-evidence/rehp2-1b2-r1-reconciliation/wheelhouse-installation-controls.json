@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b2-r1-controls",
+ "schema": "rehp2-1b2-r1-controls/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-90",
+  "F-2-91",
+  "F-2-93"
+ ],
+ "stage_local": "fresh dest required; hard-link from qualified retained dir AFTER sha256 verify; unexpected/missing/digest-mismatch problems recorded",
+ "acquire_provider": "unexecuted; exclusive .part -> verify -> os.link atomic publish (no exists()+replace)",
+ "verify_wheelhouse": "every present file must be an approved artifact with matching digest; required artifacts enforced; unexpected files fail",
+ "scenario_evidence": "S81 plan identity; S82 stage-local; S83 archive safety (duplicate members, unsafe paths); S88 acquire synthetic seam; S90 collision atomic no-replace; interruption/mutation scenarios covered synthetically via seam",
+ "installation_commands": "pip install --no-index --find-links dep-wheelhouse --require-hashes -r requirements.txt then pip install --no-index --no-deps --no-build-isolation -e .",
+ "artifact_vs_distribution": "emitted requirements bind artifact sha256 per line; wheelhouse records carry filename+sha256+bytes per artifact - consumed-artifact identity established (F-2-93 satisfied at record level)",
+ "network_containment": "NOT claimed - offline property established by --no-index + local artifact staging only"
+}

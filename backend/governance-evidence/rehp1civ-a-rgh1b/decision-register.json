@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp1civ-a-rgh1b-decisions",
+ "schema": "rehp1civ-a-rgh1b-d/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "owner_decision_register": {
+  "OD-A_backup_destination": {"required": true, "options": ["external SSD/HDD", "private NAS", "private object storage w/ versioning+immutability"], "recommendation": "encrypted secondary + encrypted off-site per 3-2-1; ~1.2GB now, modest growth", "cost": "media/subscription per choice"},
+  "OD-B_actor_model": {"required": true, "recommendation": "no mandatory second human reviewer now; investigate dedicated GitHub-App implementation identity for future Devin separation; keep approvals=0 + procedural DEC records until then", "blocker": "Devin=owner OAuth — independent-approval technically unenforceable today"},
+  "OD-C_strict_checks": {"required": true, "recommendation": "ENABLE strict_required_status_checks_policy=true — compatible with frozen-candidate contract; stale candidates handled by authorized successor freeze", "tradeoff": "every base advance requires re-check of affected PRs"},
+  "OD-D_sha_pinning": {"required": true, "recommendation": "ENABLE sha_pinning_required=true — zero impact on current all-pinned workflow", "tradeoff": "none identified"},
+  "OD-E_aggregate_check": {"required": true, "recommendation": "APPROVE tracked implementation under separate bounded authorization (RGH-1C3) — closes skipped-required-check + classifier-miss edges", "tradeoff": "workflow complexity; maintenance"},
+  "OD-F_allowed_actions": {"required": true, "recommendation": "KEEP 'all' — no third-party actions in use; SHA pinning already enforced as policy; revisit on future third-party need", "tradeoff": "none"},
+  "OD-G_retention_recovery": {"required": true, "recommendation": "adopt proposed 3-2-1 + restore-verification spec + emergency-recovery procedure + config-snapshot cadence (monthly/per-milestone)", "tradeoff": "owner operational responsibility"},
+  "OD-H_sequencing": {"required": true, "recommendation": "order 1C1 -> 1C2 -> 1C3 -> 1C4 -> 1C5 -> 1D as proposed; each unit separately authorized", "tradeoff": "none"}
+ },
+ "freeze": {"proposal": "Alternative B+", "components": ["snapshot-and-correction.json", "proposal-b-plus.json", "decision-register.json"], "immutable": true, "implementation_authorized": false},
+ "residual_limitations": ["owner/Devin actor non-separation", "ruleset owner-editable (settings-level)", "candidate-controlled workflow edits (Tier-2 procedural)", "skipped-required-check satisfaction until aggregate check exists", "evidence backup not yet performed", "audit visibility limited on user repo"],
+ "result": "REGISTER COMPLETE — all eight categories prepared for owner decision"
+}

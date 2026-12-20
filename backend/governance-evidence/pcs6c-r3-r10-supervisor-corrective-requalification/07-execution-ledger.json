@@ -1,0 +1,29 @@
+{
+ "development": {
+  "supervisor_invocations": 13,
+  "workload_launches": 14,
+  "probe_invocations": 1
+ },
+ "mandatory": {
+  "case_invocations": 1,
+  "workload_launches": 0,
+  "note": "VS-01 died before any workload launch; VS-14B/VS-27 nested not reached"
+ },
+ "combined_workload": 14,
+ "ceilings": {
+  "dev_wl": 20,
+  "dev_case": 30,
+  "mand_wl": 60,
+  "mand_case": 40,
+  "combined": 80,
+  "build": 4
+ },
+ "actuals_within": true,
+ "elevated": 0,
+ "downloads": 0,
+ "procmon": 0,
+ "new_worktrees": 0,
+ "tracked_edits": 0,
+ "commits": 0,
+ "unrelated_terminated": 0
+}

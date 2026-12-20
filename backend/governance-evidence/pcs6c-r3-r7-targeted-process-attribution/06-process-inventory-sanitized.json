@@ -1,0 +1,5292 @@
+{
+  "schema": "pcs6cr3r7-procs/v1",
+  "count": 755,
+  "note": "command lines retained ONLY in access-controlled raw export",
+  "processes": [
+    {
+      "pid": 37976,
+      "ppid": 33572,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563556254905"
+    },
+    {
+      "pid": 33572,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418563555233362"
+    },
+    {
+      "pid": 35072,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418558743046650"
+    },
+    {
+      "pid": 27736,
+      "ppid": 13372,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416022807621"
+    },
+    {
+      "pid": 616,
+      "ppid": 44940,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418563603903096"
+    },
+    {
+      "pid": 44940,
+      "ppid": 0,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418563602055271"
+    },
+    {
+      "pid": 8504,
+      "ppid": 1508,
+      "name": "MsMpEng.exe",
+      "image": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26110.10-0\\MsMpEng.exe",
+      "created_100ns": "134418012296651426"
+    },
+    {
+      "pid": 1508,
+      "ppid": 0,
+      "name": "services.exe",
+      "image": "C:\\WINDOWS\\system32\\services.exe",
+      "created_100ns": "134415414029173206"
+    },
+    {
+      "pid": 7156,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415558733003314"
+    },
+    {
+      "pid": 24680,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416029413386"
+    },
+    {
+      "pid": 1572,
+      "ppid": 0,
+      "name": "lsass.exe",
+      "image": "C:\\WINDOWS\\system32\\lsass.exe",
+      "created_100ns": "134415414029559548"
+    },
+    {
+      "pid": 46052,
+      "ppid": 0,
+      "name": "OneDrive.Sync.Service.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Microsoft\\OneDrive\\26.218.1108.0006\\OneDrive.Sync.Service.exe",
+      "created_100ns": "134417965684422076"
+    },
+    {
+      "pid": 4,
+      "ppid": 0,
+      "name": "System",
+      "image": "System",
+      "created_100ns": "134415413960693457"
+    },
+    {
+      "pid": 1428,
+      "ppid": 0,
+      "name": "csrss.exe",
+      "image": "C:\\WINDOWS\\system32\\csrss.exe",
+      "created_100ns": "134415414026243904"
+    },
+    {
+      "pid": 44888,
+      "ppid": 37976,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563604756584"
+    },
+    {
+      "pid": 13308,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477702948205"
+    },
+    {
+      "pid": 42616,
+      "ppid": 0,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477642389053"
+    },
+    {
+      "pid": 30476,
+      "ppid": 28780,
+      "name": "AWCC.Background.Server.exe",
+      "image": "C:\\Program Files\\Alienware\\Alienware Command Center\\AWCC.Background.Server.exe",
+      "created_100ns": "134415415303176179"
+    },
+    {
+      "pid": 28780,
+      "ppid": 1508,
+      "name": "AWCC.Service.exe",
+      "image": "C:\\Program Files\\Alienware\\Alienware Command Center\\AWCC.Service.exe",
+      "created_100ns": "134415415271616473"
+    },
+    {
+      "pid": 38128,
+      "ppid": 0,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418559299122330"
+    },
+    {
+      "pid": 14240,
+      "ppid": 2920,
+      "name": "NahimicSvc32.exe",
+      "image": "C:\\WINDOWS\\SysWOW64\\NahimicSvc32.exe",
+      "created_100ns": "134415414480775298"
+    },
+    {
+      "pid": 3948,
+      "ppid": 33572,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563555960528"
+    },
+    {
+      "pid": 3104,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414037923636"
+    },
+    {
+      "pid": 2644,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414037294457"
+    },
+    {
+      "pid": 23192,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477664972568"
+    },
+    {
+      "pid": 5556,
+      "ppid": 0,
+      "name": "XboxService.exe",
+      "image": "C:\\Program Files\\XboxService\\x64\\XboxService.exe",
+      "created_100ns": "134415414461002743"
+    },
+    {
+      "pid": 21816,
+      "ppid": 2412,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414850895193"
+    },
+    {
+      "pid": 2412,
+      "ppid": 0,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414819664948"
+    },
+    {
+      "pid": 25812,
+      "ppid": 0,
+      "name": "lghub_agent.exe",
+      "image": "C:\\Program Files\\LGHUB\\lghub_agent.exe",
+      "created_100ns": "134415415057638645"
+    },
+    {
+      "pid": 13372,
+      "ppid": 0,
+      "name": "Explorer.EXE",
+      "image": "C:\\WINDOWS\\Explorer.EXE",
+      "created_100ns": "134415414490110527"
+    },
+    {
+      "pid": 45520,
+      "ppid": 44940,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563602388796"
+    },
+    {
+      "pid": 5968,
+      "ppid": 0,
+      "name": "GameInputRedistService.exe",
+      "image": "C:\\Program Files\\Microsoft GameInput\\x64\\GameInputRedistService.exe",
+      "created_100ns": "134415414460929625"
+    },
+    {
+      "pid": 30776,
+      "ppid": 28780,
+      "name": "OCControl.Service.exe",
+      "image": "C:\\Program Files\\Alienware\\Alienware Command Center\\OCControlService\\OCControl.Service.exe",
+      "created_100ns": "134415415318968345"
+    },
+    {
+      "pid": 29432,
+      "ppid": 1508,
+      "name": "XtuService.exe",
+      "image": "C:\\WINDOWS\\SysWOW64\\XtuService.exe",
+      "created_100ns": "134415415282413487"
+    },
+    {
+      "pid": 18616,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477698756263"
+    },
+    {
+      "pid": 23532,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418558744501825"
+    },
+    {
+      "pid": 19636,
+      "ppid": 3268,
+      "name": "ctfmon.exe",
+      "image": "C:\\WINDOWS\\system32\\ctfmon.exe",
+      "created_100ns": "134415414542643251"
+    },
+    {
+      "pid": 3268,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414038195195"
+    },
+    {
+      "pid": 3476,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414038686892"
+    },
+    {
+      "pid": 10000,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414064118004"
+    },
+    {
+      "pid": 38188,
+      "ppid": 13372,
+      "name": "Steam.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\Steam.exe",
+      "created_100ns": "134417323033840272"
+    },
+    {
+      "pid": 19528,
+      "ppid": 38188,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323038757622"
+    },
+    {
+      "pid": 26160,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323054337724"
+    },
+    {
+      "pid": 22844,
+      "ppid": 44888,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418563605682837"
+    },
+    {
+      "pid": 8768,
+      "ppid": 9908,
+      "name": "KNDBWM.exe",
+      "image": "C:\\WINDOWS\\System32\\drivers\\RivetNetworks\\Killer\\KNDBWM.exe",
+      "created_100ns": "134415414064942479"
+    },
+    {
+      "pid": 9908,
+      "ppid": 1508,
+      "name": "KNDBWMService.exe",
+      "image": "C:\\WINDOWS\\System32\\drivers\\RivetNetworks\\Killer\\KNDBWMService.exe",
+      "created_100ns": "134415414063749834"
+    },
+    {
+      "pid": 2056,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414037679910"
+    },
+    {
+      "pid": 49544,
+      "ppid": 0,
+      "name": "grep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\grep.exe",
+      "created_100ns": "134418559298965630"
+    },
+    {
+      "pid": 4268,
+      "ppid": 1508,
+      "name": "nordvpn-service.exe",
+      "image": "C:\\Program Files\\NordVPN\\nordvpn-service.exe",
+      "created_100ns": "134415414042026367"
+    },
+    {
+      "pid": 40868,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477656713297"
+    },
+    {
+      "pid": 25484,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416030585735"
+    },
+    {
+      "pid": 4004,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414040141594"
+    },
+    {
+      "pid": 5536,
+      "ppid": 1508,
+      "name": "KillerNetworkService.exe",
+      "image": "C:\\WINDOWS\\System32\\drivers\\RivetNetworks\\Killer\\KillerNetworkService.exe",
+      "created_100ns": "134415414044688060"
+    },
+    {
+      "pid": 2332,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415415394196672"
+    },
+    {
+      "pid": 12752,
+      "ppid": 2920,
+      "name": "NordVPN.exe",
+      "image": "C:\\Program Files\\NordVPN\\NordVPN.exe",
+      "created_100ns": "134415414464361047"
+    },
+    {
+      "pid": 2920,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414037558728"
+    },
+    {
+      "pid": 30252,
+      "ppid": 1508,
+      "name": "SearchIndexer.exe",
+      "image": "C:\\WINDOWS\\system32\\SearchIndexer.exe",
+      "created_100ns": "134416521658138593"
+    },
+    {
+      "pid": 2516,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414037170800"
+    },
+    {
+      "pid": 44016,
+      "ppid": 13372,
+      "name": "dnmultiplayerex.exe",
+      "image": "C:\\LDPlayer\\ldmutiplayer\\dnmultiplayerex.exe",
+      "created_100ns": "134416587546385383"
+    },
+    {
+      "pid": 30016,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418520411764383"
+    },
+    {
+      "pid": 29680,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418520873283553"
+    },
+    {
+      "pid": 5260,
+      "ppid": 2412,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414825881068"
+    },
+    {
+      "pid": 2836,
+      "ppid": 4,
+      "name": "MemCompression",
+      "image": "MemCompression",
+      "created_100ns": "134415414037497181"
+    },
+    {
+      "pid": 22928,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418467607908855"
+    },
+    {
+      "pid": 32984,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416031928774"
+    },
+    {
+      "pid": 4860,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414044054710"
+    },
+    {
+      "pid": 8492,
+      "ppid": 1768,
+      "name": "wmiprvse.exe",
+      "image": "C:\\WINDOWS\\system32\\wbem\\wmiprvse.exe",
+      "created_100ns": "134415414058197318"
+    },
+    {
+      "pid": 1768,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414033020305"
+    },
+    {
+      "pid": 1436,
+      "ppid": 3268,
+      "name": "ctfmon.exe",
+      "image": "C:\\WINDOWS\\system32\\ctfmon.exe",
+      "created_100ns": "134418563564749487"
+    },
+    {
+      "pid": 32508,
+      "ppid": 12316,
+      "name": "NGenuity2Helper.exe",
+      "image": "C:\\Program Files\\WindowsApps\\33C30B79.HyperXNGenuity_5.39.0.0_x64__0a78dr3hq0pvt\\Assets\\Native\\NGenuity2Helper.exe",
+      "created_100ns": "134415415809394370"
+    },
+    {
+      "pid": 12316,
+      "ppid": 0,
+      "name": "sihost.exe",
+      "image": "C:\\WINDOWS\\system32\\sihost.exe",
+      "created_100ns": "134415414462166510"
+    },
+    {
+      "pid": 4820,
+      "ppid": 1508,
+      "name": "UsbService64.exe",
+      "image": "C:\\Program Files (x86)\\ASUS\\Printer Utilities\\UsbService64.exe",
+      "created_100ns": "134415414044041389"
+    },
+    {
+      "pid": 37036,
+      "ppid": 0,
+      "name": "msedge.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "created_100ns": "134418479788210792"
+    },
+    {
+      "pid": 44416,
+      "ppid": 1508,
+      "name": "GamingServices.exe",
+      "image": "C:\\Program Files\\WindowsApps\\Microsoft.GamingServices_39.120.8001.0_x64__8wekyb3d8bbwe\\GamingServices.exe",
+      "created_100ns": "134418426774766707"
+    },
+    {
+      "pid": 42120,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477698165262"
+    },
+    {
+      "pid": 13036,
+      "ppid": 18616,
+      "name": "devin.exe",
+      "image": "c:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\resources\\app\\extensions\\windsurf\\devin\\bin\\devin.exe",
+      "created_100ns": "134418477898856222"
+    },
+    {
+      "pid": 19792,
+      "ppid": 37976,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563655980162"
+    },
+    {
+      "pid": 40820,
+      "ppid": 19792,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418563656257854"
+    },
+    {
+      "pid": 26504,
+      "ppid": 18616,
+      "name": "devin.exe",
+      "image": "c:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\resources\\app\\extensions\\windsurf\\devin\\bin\\devin.exe",
+      "created_100ns": "134418477898638706"
+    },
+    {
+      "pid": 34980,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477657973480"
+    },
+    {
+      "pid": 28668,
+      "ppid": 1508,
+      "name": "ServiceShell.exe",
+      "image": "C:\\Program Files (x86)\\Dell\\UpdateService\\ServiceShell.exe",
+      "created_100ns": "134416692836737746"
+    },
+    {
+      "pid": 47312,
+      "ppid": 0,
+      "name": "GoogleDriveFS.exe",
+      "image": "C:\\Program Files\\Google\\Drive File Stream\\135.0.1.0\\GoogleDriveFS.exe",
+      "created_100ns": "134417680776765920"
+    },
+    {
+      "pid": 42624,
+      "ppid": 18616,
+      "name": "devin.exe",
+      "image": "c:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\resources\\app\\extensions\\windsurf\\devin\\bin\\devin.exe",
+      "created_100ns": "134418477898737654"
+    },
+    {
+      "pid": 3940,
+      "ppid": 1508,
+      "name": "nordsec-threatprotection-service.exe",
+      "image": "C:\\Program Files\\NordVPN\\NordSec ThreatProtection\\nordsec-threatprotection-service.exe",
+      "created_100ns": "134415414039962665"
+    },
+    {
+      "pid": 2240,
+      "ppid": 4908,
+      "name": "nvcontainer.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NvContainer\\nvcontainer.exe",
+      "created_100ns": "134415414462012235"
+    },
+    {
+      "pid": 4908,
+      "ppid": 1508,
+      "name": "nvcontainer.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NvContainer\\nvcontainer.exe",
+      "created_100ns": "134415414044068518"
+    },
+    {
+      "pid": 3932,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414039953829"
+    },
+    {
+      "pid": 51024,
+      "ppid": 12316,
+      "name": "AnyDesk.exe",
+      "image": "C:\\Users\\gwart\\Downloads\\AnyDesk.exe",
+      "created_100ns": "134418170373007944"
+    },
+    {
+      "pid": 49120,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134417744611369674"
+    },
+    {
+      "pid": 34504,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134417744607780287"
+    },
+    {
+      "pid": 14524,
+      "ppid": 13408,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134415414497664023"
+    },
+    {
+      "pid": 13408,
+      "ppid": 0,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134415414481724635"
+    },
+    {
+      "pid": 34256,
+      "ppid": 1508,
+      "name": "OfficeClickToRun.exe",
+      "image": "C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe",
+      "created_100ns": "134416521366209265"
+    },
+    {
+      "pid": 492,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418562878343663"
+    },
+    {
+      "pid": 22960,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418562879971440"
+    },
+    {
+      "pid": 18112,
+      "ppid": 17300,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414524762949"
+    },
+    {
+      "pid": 17300,
+      "ppid": 0,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414517043931"
+    },
+    {
+      "pid": 9260,
+      "ppid": 37036,
+      "name": "msedge.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "created_100ns": "134418479793455315"
+    },
+    {
+      "pid": 14472,
+      "ppid": 37036,
+      "name": "msedge.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "created_100ns": "134418479794235092"
+    },
+    {
+      "pid": 19400,
+      "ppid": 37036,
+      "name": "msedge.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "created_100ns": "134418479793363498"
+    },
+    {
+      "pid": 12512,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414462827694"
+    },
+    {
+      "pid": 2732,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414458733992"
+    },
+    {
+      "pid": 43932,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418563804070568"
+    },
+    {
+      "pid": 30300,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418563804243722"
+    },
+    {
+      "pid": 27136,
+      "ppid": 37036,
+      "name": "msedge.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "created_100ns": "134418479792253407"
+    },
+    {
+      "pid": 41208,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418551808933568"
+    },
+    {
+      "pid": 43048,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418563818107784"
+    },
+    {
+      "pid": 852,
+      "ppid": 26504,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418477898768241"
+    },
+    {
+      "pid": 10188,
+      "ppid": 43048,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563818471709"
+    },
+    {
+      "pid": 47552,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418563819718914"
+    },
+    {
+      "pid": 30416,
+      "ppid": 47552,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563820556007"
+    },
+    {
+      "pid": 49264,
+      "ppid": 47552,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418563821069061"
+    },
+    {
+      "pid": 15156,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418563820595802"
+    },
+    {
+      "pid": 37536,
+      "ppid": 15156,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563821507002"
+    },
+    {
+      "pid": 22996,
+      "ppid": 15156,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418563821886260"
+    },
+    {
+      "pid": 23536,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418563822022072"
+    },
+    {
+      "pid": 13716,
+      "ppid": 23536,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563823158523"
+    },
+    {
+      "pid": 44476,
+      "ppid": 23536,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418563823595445"
+    },
+    {
+      "pid": 26612,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418563823267590"
+    },
+    {
+      "pid": 19680,
+      "ppid": 26612,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563824187704"
+    },
+    {
+      "pid": 19832,
+      "ppid": 26612,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418563824607489"
+    },
+    {
+      "pid": 5476,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418563825355595"
+    },
+    {
+      "pid": 5756,
+      "ppid": 5476,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418563826226309"
+    },
+    {
+      "pid": 34744,
+      "ppid": 5476,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563826665057"
+    },
+    {
+      "pid": 48092,
+      "ppid": 34744,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563827234307"
+    },
+    {
+      "pid": 11964,
+      "ppid": 48092,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418563827570086"
+    },
+    {
+      "pid": 5848,
+      "ppid": 34744,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563828511827"
+    },
+    {
+      "pid": 27620,
+      "ppid": 34744,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563828815168"
+    },
+    {
+      "pid": 43660,
+      "ppid": 5848,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418563828870995"
+    },
+    {
+      "pid": 45780,
+      "ppid": 27620,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418563829156517"
+    },
+    {
+      "pid": 25384,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418479338653777"
+    },
+    {
+      "pid": 28900,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415576821871008"
+    },
+    {
+      "pid": 29164,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418558757693023"
+    },
+    {
+      "pid": 33344,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416036388926"
+    },
+    {
+      "pid": 48796,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418296730446582"
+    },
+    {
+      "pid": 37440,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134417700315105640"
+    },
+    {
+      "pid": 34192,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102927170530"
+    },
+    {
+      "pid": 36940,
+      "ppid": 0,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102922289738"
+    },
+    {
+      "pid": 272,
+      "ppid": 4,
+      "name": "Registry",
+      "image": "Registry",
+      "created_100ns": "134415413935710119"
+    },
+    {
+      "pid": 42232,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477702718886"
+    },
+    {
+      "pid": 24500,
+      "ppid": 1768,
+      "name": "ApplePhotoStreams.exe",
+      "image": "C:\\Program Files\\WindowsApps\\AppleInc.iCloud_15.11.50.0_x64__nzyj5cx40ttqa\\iCloud\\ApplePhotoStreams.exe",
+      "created_100ns": "134415415852615774"
+    },
+    {
+      "pid": 1944,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414033717221"
+    },
+    {
+      "pid": 45484,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323049285288"
+    },
+    {
+      "pid": 30764,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102949215170"
+    },
+    {
+      "pid": 30904,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415415322215732"
+    },
+    {
+      "pid": 12896,
+      "ppid": 34744,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563911871172"
+    },
+    {
+      "pid": 660,
+      "ppid": 34744,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418563912105369"
+    },
+    {
+      "pid": 18276,
+      "ppid": 12896,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418563912128222"
+    },
+    {
+      "pid": 37844,
+      "ppid": 660,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418563912345637"
+    },
+    {
+      "pid": 34116,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323325637518"
+    },
+    {
+      "pid": 45848,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323047819737"
+    },
+    {
+      "pid": 46688,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323050408105"
+    },
+    {
+      "pid": 47688,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417333624267817"
+    },
+    {
+      "pid": 13180,
+      "ppid": 31396,
+      "name": "Dell.TechHub.Instrumentation.UserProcess.exe",
+      "image": "C:\\Program Files\\Dell\\DTP\\InstrumentationSubAgent\\Dell.TechHub.Instrumentation.UserProcess.exe",
+      "created_100ns": "134416692539166487"
+    },
+    {
+      "pid": 31396,
+      "ppid": 0,
+      "name": "Dell.TechHub.Instrumentation.SubAgent.exe",
+      "image": "C:\\Program Files\\Dell\\DTP\\InstrumentationSubAgent\\Dell.TechHub.Instrumentation.SubAgent.exe",
+      "created_100ns": "134416692493922527"
+    },
+    {
+      "pid": 4768,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414044012166"
+    },
+    {
+      "pid": 2704,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564025790827"
+    },
+    {
+      "pid": 4644,
+      "ppid": 2704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564026119333"
+    },
+    {
+      "pid": 47060,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564027237937"
+    },
+    {
+      "pid": 31680,
+      "ppid": 47060,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564027848409"
+    },
+    {
+      "pid": 13152,
+      "ppid": 47060,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564028191770"
+    },
+    {
+      "pid": 45140,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564027911417"
+    },
+    {
+      "pid": 37084,
+      "ppid": 45140,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564028611956"
+    },
+    {
+      "pid": 39356,
+      "ppid": 45140,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564028926084"
+    },
+    {
+      "pid": 44596,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564028886045"
+    },
+    {
+      "pid": 29608,
+      "ppid": 44596,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564029528898"
+    },
+    {
+      "pid": 38780,
+      "ppid": 44596,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564029856657"
+    },
+    {
+      "pid": 17508,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564029591060"
+    },
+    {
+      "pid": 24072,
+      "ppid": 17508,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564030279521"
+    },
+    {
+      "pid": 28112,
+      "ppid": 17508,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564030607848"
+    },
+    {
+      "pid": 10052,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564031261209"
+    },
+    {
+      "pid": 51048,
+      "ppid": 10052,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564031919793"
+    },
+    {
+      "pid": 42208,
+      "ppid": 10052,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564032272744"
+    },
+    {
+      "pid": 43248,
+      "ppid": 42208,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564032853751"
+    },
+    {
+      "pid": 43856,
+      "ppid": 43248,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418564033129480"
+    },
+    {
+      "pid": 2280,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414036449328"
+    },
+    {
+      "pid": 20792,
+      "ppid": 43856,
+      "name": "fltMC.exe",
+      "image": "C:\\Windows\\system32\\fltMC.exe",
+      "created_100ns": "134418564040155178"
+    },
+    {
+      "pid": 2960,
+      "ppid": 42208,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564042187739"
+    },
+    {
+      "pid": 39308,
+      "ppid": 42208,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564042428438"
+    },
+    {
+      "pid": 50132,
+      "ppid": 2960,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418564042450867"
+    },
+    {
+      "pid": 13052,
+      "ppid": 39308,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564042741887"
+    },
+    {
+      "pid": 4880,
+      "ppid": 1508,
+      "name": "warp-svc.exe",
+      "image": "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\warp-svc.exe",
+      "created_100ns": "134415414044061645"
+    },
+    {
+      "pid": 32940,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418562859749638"
+    },
+    {
+      "pid": 1316,
+      "ppid": 0,
+      "name": "csrss.exe",
+      "image": "C:\\WINDOWS\\system32\\csrss.exe",
+      "created_100ns": "134415414008249163"
+    },
+    {
+      "pid": 10012,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418564059411509"
+    },
+    {
+      "pid": 13972,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418564060098943"
+    },
+    {
+      "pid": 12648,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414463541321"
+    },
+    {
+      "pid": 11836,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418564072843818"
+    },
+    {
+      "pid": 12768,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134415414464465814"
+    },
+    {
+      "pid": 14660,
+      "ppid": 13408,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134415414497859118"
+    },
+    {
+      "pid": 5808,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414045136384"
+    },
+    {
+      "pid": 4416,
+      "ppid": 1508,
+      "name": "TeamViewer_Service.exe",
+      "image": "C:\\Program Files\\TeamViewer\\TeamViewer_Service.exe",
+      "created_100ns": "134416307870423018"
+    },
+    {
+      "pid": 8432,
+      "ppid": 1768,
+      "name": "wmiprvse.exe",
+      "image": "C:\\WINDOWS\\system32\\wbem\\wmiprvse.exe",
+      "created_100ns": "134415414051647920"
+    },
+    {
+      "pid": 4868,
+      "ppid": 1508,
+      "name": "KillerAnalyticsService.exe",
+      "image": "C:\\WINDOWS\\System32\\drivers\\RivetNetworks\\Killer\\KillerAnalyticsService.exe",
+      "created_100ns": "134415414044054800"
+    },
+    {
+      "pid": 23184,
+      "ppid": 1508,
+      "name": "SupportAssistAgent.exe",
+      "image": "C:\\Program Files\\Dell\\SupportAssistAgent\\bin\\SupportAssistAgent.exe",
+      "created_100ns": "134416692453498453"
+    },
+    {
+      "pid": 25984,
+      "ppid": 23184,
+      "name": "SupportAssistAppWire.exe",
+      "image": "C:\\Program Files\\Dell\\SupportAssistAgent\\bin\\SupportAssistAppWire.exe",
+      "created_100ns": "134418564510032996"
+    },
+    {
+      "pid": 14864,
+      "ppid": 25984,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564510411582"
+    },
+    {
+      "pid": 29352,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418564515885197"
+    },
+    {
+      "pid": 44628,
+      "ppid": 0,
+      "name": "Dell.TechHub.DataManager.SubAgent.exe",
+      "image": "C:\\Program Files\\Dell\\DTP\\DataManagerSubAgent\\Dell.TechHub.DataManager.SubAgent.exe",
+      "created_100ns": "134416692493389692"
+    },
+    {
+      "pid": 34404,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134416620530233458"
+    },
+    {
+      "pid": 29112,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418564540441737"
+    },
+    {
+      "pid": 17368,
+      "ppid": 17300,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414517838933"
+    },
+    {
+      "pid": 39628,
+      "ppid": 23184,
+      "name": "SupportAssistAppWire.exe",
+      "image": "C:\\Program Files\\Dell\\SupportAssistAgent\\bin\\SupportAssistAppWire.exe",
+      "created_100ns": "134418564546459934"
+    },
+    {
+      "pid": 23320,
+      "ppid": 39628,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564546621213"
+    },
+    {
+      "pid": 30768,
+      "ppid": 23184,
+      "name": "SupportAssistAppWire.exe",
+      "image": "C:\\Program Files\\Dell\\SupportAssistAgent\\bin\\SupportAssistAppWire.exe",
+      "created_100ns": "134418564550153661"
+    },
+    {
+      "pid": 22184,
+      "ppid": 30768,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564550221437"
+    },
+    {
+      "pid": 10752,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414076256418"
+    },
+    {
+      "pid": 50424,
+      "ppid": 42208,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564596976458"
+    },
+    {
+      "pid": 40436,
+      "ppid": 42208,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564597262473"
+    },
+    {
+      "pid": 2804,
+      "ppid": 50424,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418564597302935"
+    },
+    {
+      "pid": 2684,
+      "ppid": 40436,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564597625937"
+    },
+    {
+      "pid": 25624,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418564658956475"
+    },
+    {
+      "pid": 15036,
+      "ppid": 13408,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134415414499306384"
+    },
+    {
+      "pid": 16296,
+      "ppid": 13408,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134415414505101663"
+    },
+    {
+      "pid": 30116,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564701492915"
+    },
+    {
+      "pid": 11132,
+      "ppid": 30116,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564701912557"
+    },
+    {
+      "pid": 23200,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564703210809"
+    },
+    {
+      "pid": 7896,
+      "ppid": 23200,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564704088102"
+    },
+    {
+      "pid": 49288,
+      "ppid": 23200,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564704512794"
+    },
+    {
+      "pid": 50624,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564704119198"
+    },
+    {
+      "pid": 43896,
+      "ppid": 50624,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564704908432"
+    },
+    {
+      "pid": 43240,
+      "ppid": 50624,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564705265008"
+    },
+    {
+      "pid": 9428,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564705325698"
+    },
+    {
+      "pid": 1816,
+      "ppid": 9428,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564706106119"
+    },
+    {
+      "pid": 19468,
+      "ppid": 9428,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564706580659"
+    },
+    {
+      "pid": 13944,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564706131450"
+    },
+    {
+      "pid": 43308,
+      "ppid": 13944,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564707063048"
+    },
+    {
+      "pid": 25680,
+      "ppid": 13944,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564707390939"
+    },
+    {
+      "pid": 20856,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564708193407"
+    },
+    {
+      "pid": 22624,
+      "ppid": 20856,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564708975218"
+    },
+    {
+      "pid": 35704,
+      "ppid": 20856,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564709344270"
+    },
+    {
+      "pid": 11960,
+      "ppid": 35704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564709979042"
+    },
+    {
+      "pid": 22504,
+      "ppid": 35704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564710332827"
+    },
+    {
+      "pid": 23420,
+      "ppid": 11960,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418564710361866"
+    },
+    {
+      "pid": 41084,
+      "ppid": 22504,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564710666851"
+    },
+    {
+      "pid": 22740,
+      "ppid": 35704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564711394039"
+    },
+    {
+      "pid": 21000,
+      "ppid": 35704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564711657015"
+    },
+    {
+      "pid": 27048,
+      "ppid": 22740,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418564711684827"
+    },
+    {
+      "pid": 30472,
+      "ppid": 21000,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564712018437"
+    },
+    {
+      "pid": 42012,
+      "ppid": 0,
+      "name": "Dell.TechHub.Analytics.SubAgent.exe",
+      "image": "C:\\Program Files\\Dell\\DTP\\AnalyticsSubAgent\\Dell.TechHub.Analytics.SubAgent.exe",
+      "created_100ns": "134416692492678998"
+    },
+    {
+      "pid": 42096,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418546735349397"
+    },
+    {
+      "pid": 7576,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418564734364686"
+    },
+    {
+      "pid": 4804,
+      "ppid": 1508,
+      "name": "NordUpdateService.exe",
+      "image": "C:\\Program Files\\NordUpdater\\NordUpdateService.exe",
+      "created_100ns": "134415414044034901"
+    },
+    {
+      "pid": 47868,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564812279103"
+    },
+    {
+      "pid": 51120,
+      "ppid": 47868,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564812648435"
+    },
+    {
+      "pid": 9036,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564814116349"
+    },
+    {
+      "pid": 29136,
+      "ppid": 9036,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564814982171"
+    },
+    {
+      "pid": 30868,
+      "ppid": 9036,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564815388425"
+    },
+    {
+      "pid": 41724,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564815014999"
+    },
+    {
+      "pid": 23692,
+      "ppid": 41724,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564815884751"
+    },
+    {
+      "pid": 46288,
+      "ppid": 41724,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564816360113"
+    },
+    {
+      "pid": 38512,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564816331384"
+    },
+    {
+      "pid": 46000,
+      "ppid": 38512,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564817348878"
+    },
+    {
+      "pid": 21912,
+      "ppid": 38512,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564817775057"
+    },
+    {
+      "pid": 38284,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564817392469"
+    },
+    {
+      "pid": 39160,
+      "ppid": 38284,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564818200524"
+    },
+    {
+      "pid": 50056,
+      "ppid": 38284,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564818595644"
+    },
+    {
+      "pid": 47600,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564819416908"
+    },
+    {
+      "pid": 10660,
+      "ppid": 47600,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564820329974"
+    },
+    {
+      "pid": 35608,
+      "ppid": 47600,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564820734042"
+    },
+    {
+      "pid": 45652,
+      "ppid": 35608,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564821661551"
+    },
+    {
+      "pid": 6976,
+      "ppid": 45652,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418564822045767"
+    },
+    {
+      "pid": 19900,
+      "ppid": 6976,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418564829647305"
+    },
+    {
+      "pid": 50392,
+      "ppid": 19900,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564829942832"
+    },
+    {
+      "pid": 38948,
+      "ppid": 1768,
+      "name": "OpenConsole.exe",
+      "image": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\\OpenConsole.exe",
+      "created_100ns": "134418564830454228"
+    },
+    {
+      "pid": 41964,
+      "ppid": 1768,
+      "name": "WindowsTerminal.exe",
+      "image": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\\WindowsTerminal.exe",
+      "created_100ns": "134418564832106751"
+    },
+    {
+      "pid": 14220,
+      "ppid": 2920,
+      "name": "NahimicSvc64.exe",
+      "image": "C:\\WINDOWS\\system32\\NahimicSvc64.exe",
+      "created_100ns": "134415414480695442"
+    },
+    {
+      "pid": 1612,
+      "ppid": 4908,
+      "name": "nvcontainer.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NvContainer\\nvcontainer.exe",
+      "created_100ns": "134415414458255062"
+    },
+    {
+      "pid": 19684,
+      "ppid": 1768,
+      "name": "TextInputHost.exe",
+      "image": "C:\\WINDOWS\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe",
+      "created_100ns": "134415414602925438"
+    },
+    {
+      "pid": 1084,
+      "ppid": 0,
+      "name": "dwm.exe",
+      "image": "C:\\WINDOWS\\system32\\dwm.exe",
+      "created_100ns": "134415414034771846"
+    },
+    {
+      "pid": 13992,
+      "ppid": 2412,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414823313063"
+    },
+    {
+      "pid": 19184,
+      "ppid": 13372,
+      "name": "OneDrive.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe",
+      "created_100ns": "134415414793781038"
+    },
+    {
+      "pid": 20224,
+      "ppid": 1508,
+      "name": "DellSupportAssistRemedationService.exe",
+      "image": "C:\\Program Files\\Dell\\SARemediation\\agent\\DellSupportAssistRemedationService.exe",
+      "created_100ns": "134415415267841483"
+    },
+    {
+      "pid": 11792,
+      "ppid": 5556,
+      "name": "GameInputRawInputProxy.exe",
+      "image": "C:\\Program Files\\Microsoft GameInput\\x64\\GameInputRawInputProxy.exe",
+      "created_100ns": "134415414461647534"
+    },
+    {
+      "pid": 25216,
+      "ppid": 35608,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418564883971695"
+    },
+    {
+      "pid": 5208,
+      "ppid": 2412,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414825064856"
+    },
+    {
+      "pid": 23332,
+      "ppid": 0,
+      "name": "crashpad_handler.exe",
+      "image": "C:\\Program Files\\Google\\Drive File Stream\\134.0.1.0\\crashpad_handler.exe",
+      "created_100ns": "134415414889078681"
+    },
+    {
+      "pid": 22376,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564924233976"
+    },
+    {
+      "pid": 3796,
+      "ppid": 22376,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564924544864"
+    },
+    {
+      "pid": 36332,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564925817310"
+    },
+    {
+      "pid": 31636,
+      "ppid": 36332,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564926745370"
+    },
+    {
+      "pid": 35916,
+      "ppid": 36332,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564927199273"
+    },
+    {
+      "pid": 48276,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564926773323"
+    },
+    {
+      "pid": 6692,
+      "ppid": 48276,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564927589263"
+    },
+    {
+      "pid": 40280,
+      "ppid": 48276,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564927916777"
+    },
+    {
+      "pid": 9080,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564928084553"
+    },
+    {
+      "pid": 39448,
+      "ppid": 9080,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564928905024"
+    },
+    {
+      "pid": 50620,
+      "ppid": 9080,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564929350389"
+    },
+    {
+      "pid": 33172,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564928973176"
+    },
+    {
+      "pid": 6416,
+      "ppid": 33172,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564929892135"
+    },
+    {
+      "pid": 9096,
+      "ppid": 33172,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564930438581"
+    },
+    {
+      "pid": 35376,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564931314738"
+    },
+    {
+      "pid": 39884,
+      "ppid": 35376,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564932307473"
+    },
+    {
+      "pid": 14264,
+      "ppid": 35376,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564932912983"
+    },
+    {
+      "pid": 45116,
+      "ppid": 14264,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564933683016"
+    },
+    {
+      "pid": 22080,
+      "ppid": 45116,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418564934065722"
+    },
+    {
+      "pid": 33200,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102927554278"
+    },
+    {
+      "pid": 8636,
+      "ppid": 14264,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564945351349"
+    },
+    {
+      "pid": 48324,
+      "ppid": 14264,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564945813331"
+    },
+    {
+      "pid": 28280,
+      "ppid": 48324,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564946291496"
+    },
+    {
+      "pid": 35232,
+      "ppid": 8636,
+      "name": "cat.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+      "created_100ns": "134418564946417389"
+    },
+    {
+      "pid": 34312,
+      "ppid": 14264,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564946905685"
+    },
+    {
+      "pid": 21136,
+      "ppid": 14264,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564947176296"
+    },
+    {
+      "pid": 31008,
+      "ppid": 34312,
+      "name": "cat.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+      "created_100ns": "134418564947209485"
+    },
+    {
+      "pid": 26776,
+      "ppid": 21136,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418564947502537"
+    },
+    {
+      "pid": 33880,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564988327195"
+    },
+    {
+      "pid": 37632,
+      "ppid": 33880,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564988658954"
+    },
+    {
+      "pid": 24780,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564989714547"
+    },
+    {
+      "pid": 32064,
+      "ppid": 24780,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564990537878"
+    },
+    {
+      "pid": 42560,
+      "ppid": 24780,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564990989913"
+    },
+    {
+      "pid": 16636,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564990574418"
+    },
+    {
+      "pid": 40484,
+      "ppid": 16636,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564991428909"
+    },
+    {
+      "pid": 49432,
+      "ppid": 16636,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564991834748"
+    },
+    {
+      "pid": 9588,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564991838489"
+    },
+    {
+      "pid": 7136,
+      "ppid": 9588,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564992599324"
+    },
+    {
+      "pid": 21412,
+      "ppid": 9588,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564992990834"
+    },
+    {
+      "pid": 18744,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418564992672055"
+    },
+    {
+      "pid": 544,
+      "ppid": 18744,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564993527014"
+    },
+    {
+      "pid": 42428,
+      "ppid": 18744,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418564993912927"
+    },
+    {
+      "pid": 47704,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418564994651941"
+    },
+    {
+      "pid": 49772,
+      "ppid": 47704,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418564995488562"
+    },
+    {
+      "pid": 44548,
+      "ppid": 47704,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564995920157"
+    },
+    {
+      "pid": 44996,
+      "ppid": 44548,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418564996608985"
+    },
+    {
+      "pid": 46216,
+      "ppid": 44996,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418564996933411"
+    },
+    {
+      "pid": 32012,
+      "ppid": 2732,
+      "name": "consent.exe",
+      "image": "C:\\WINDOWS\\system32\\consent.exe",
+      "created_100ns": "134418565004024807"
+    },
+    {
+      "pid": 33468,
+      "ppid": 3268,
+      "name": "ctfmon.exe",
+      "image": "C:\\WINDOWS\\system32\\ctfmon.exe",
+      "created_100ns": "134418565006826566"
+    },
+    {
+      "pid": 32732,
+      "ppid": 12316,
+      "name": "iCloudHome.exe",
+      "image": "C:\\Program Files\\WindowsApps\\AppleInc.iCloud_15.11.50.0_x64__nzyj5cx40ttqa\\iCloud\\iCloudHome.exe",
+      "created_100ns": "134415415832239954"
+    },
+    {
+      "pid": 50800,
+      "ppid": 36940,
+      "name": "copilotapphost.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe",
+      "created_100ns": "134418102933252012"
+    },
+    {
+      "pid": 2620,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414037287486"
+    },
+    {
+      "pid": 34320,
+      "ppid": 46216,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565038894885"
+    },
+    {
+      "pid": 2464,
+      "ppid": 34320,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565039258432"
+    },
+    {
+      "pid": 43112,
+      "ppid": 44548,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565043542384"
+    },
+    {
+      "pid": 10420,
+      "ppid": 44548,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565043953828"
+    },
+    {
+      "pid": 8736,
+      "ppid": 43112,
+      "name": "cat.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+      "created_100ns": "134418565043979459"
+    },
+    {
+      "pid": 36304,
+      "ppid": 10420,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565044274777"
+    },
+    {
+      "pid": 17320,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134417323040823263"
+    },
+    {
+      "pid": 1700,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565065496724"
+    },
+    {
+      "pid": 43496,
+      "ppid": 1700,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565065844076"
+    },
+    {
+      "pid": 47372,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565067237141"
+    },
+    {
+      "pid": 12608,
+      "ppid": 47372,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565068001619"
+    },
+    {
+      "pid": 44572,
+      "ppid": 47372,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565068386309"
+    },
+    {
+      "pid": 32244,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565068028329"
+    },
+    {
+      "pid": 29252,
+      "ppid": 32244,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565068842372"
+    },
+    {
+      "pid": 47376,
+      "ppid": 32244,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565069284650"
+    },
+    {
+      "pid": 21688,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565069325518"
+    },
+    {
+      "pid": 3744,
+      "ppid": 21688,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565070237660"
+    },
+    {
+      "pid": 43956,
+      "ppid": 21688,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565070699516"
+    },
+    {
+      "pid": 22644,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565070372007"
+    },
+    {
+      "pid": 18756,
+      "ppid": 22644,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565071303447"
+    },
+    {
+      "pid": 34556,
+      "ppid": 22644,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565071679294"
+    },
+    {
+      "pid": 34940,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565072406451"
+    },
+    {
+      "pid": 15164,
+      "ppid": 34940,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565073299333"
+    },
+    {
+      "pid": 37260,
+      "ppid": 34940,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565073718119"
+    },
+    {
+      "pid": 36720,
+      "ppid": 37260,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565074674748"
+    },
+    {
+      "pid": 38236,
+      "ppid": 36720,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418565075284715"
+    },
+    {
+      "pid": 49028,
+      "ppid": 37260,
+      "name": "cat.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+      "created_100ns": "134418565095791548"
+    },
+    {
+      "pid": 26968,
+      "ppid": 25812,
+      "name": "logi_crashpad_handler.exe",
+      "image": "C:\\Program Files\\LGHUB\\logi_crashpad_handler.exe",
+      "created_100ns": "134415415097125256"
+    },
+    {
+      "pid": 27284,
+      "ppid": 0,
+      "name": "logi_crashpad_handler.exe",
+      "image": "C:\\Program Files\\LGHUB\\logi_crashpad_handler.exe",
+      "created_100ns": "134415415101591277"
+    },
+    {
+      "pid": 38768,
+      "ppid": 0,
+      "name": "Dell.CoreServices.Client.exe",
+      "image": "C:\\Program Files\\Dell\\TechHub\\Dell.CoreServices.Client.exe",
+      "created_100ns": "134416692493578602"
+    },
+    {
+      "pid": 13528,
+      "ppid": 22400,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418559298425428"
+    },
+    {
+      "pid": 22400,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418559297330354"
+    },
+    {
+      "pid": 456,
+      "ppid": 13528,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565261261933"
+    },
+    {
+      "pid": 35720,
+      "ppid": 22400,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418559298098567"
+    },
+    {
+      "pid": 45236,
+      "ppid": 456,
+      "name": "python.exe",
+      "image": "C:\\Python314\\python.exe",
+      "created_100ns": "134418565261594616"
+    },
+    {
+      "pid": 17824,
+      "ppid": 17300,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414522873722"
+    },
+    {
+      "pid": 29456,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565300333882"
+    },
+    {
+      "pid": 21748,
+      "ppid": 29456,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565300689470"
+    },
+    {
+      "pid": 22952,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565301962239"
+    },
+    {
+      "pid": 42812,
+      "ppid": 22952,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565302746849"
+    },
+    {
+      "pid": 45496,
+      "ppid": 22952,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565303210336"
+    },
+    {
+      "pid": 38372,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565302746980"
+    },
+    {
+      "pid": 45120,
+      "ppid": 38372,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565303599448"
+    },
+    {
+      "pid": 49552,
+      "ppid": 38372,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565303935521"
+    },
+    {
+      "pid": 22932,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565303906015"
+    },
+    {
+      "pid": 4508,
+      "ppid": 22932,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565304547572"
+    },
+    {
+      "pid": 40732,
+      "ppid": 22932,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565304839670"
+    },
+    {
+      "pid": 47924,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565304614745"
+    },
+    {
+      "pid": 10848,
+      "ppid": 47924,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565305270572"
+    },
+    {
+      "pid": 35860,
+      "ppid": 47924,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565305604059"
+    },
+    {
+      "pid": 43576,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565306153434"
+    },
+    {
+      "pid": 47496,
+      "ppid": 43576,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565306936063"
+    },
+    {
+      "pid": 44556,
+      "ppid": 43576,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565307263191"
+    },
+    {
+      "pid": 48592,
+      "ppid": 44556,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565307793578"
+    },
+    {
+      "pid": 35396,
+      "ppid": 44556,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565308116383"
+    },
+    {
+      "pid": 44420,
+      "ppid": 48592,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565308128537"
+    },
+    {
+      "pid": 46152,
+      "ppid": 35396,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565308367857"
+    },
+    {
+      "pid": 12696,
+      "ppid": 44556,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565308934138"
+    },
+    {
+      "pid": 42344,
+      "ppid": 12696,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565309249269"
+    },
+    {
+      "pid": 10332,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565328641424"
+    },
+    {
+      "pid": 33740,
+      "ppid": 10332,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565328939775"
+    },
+    {
+      "pid": 35868,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565330134927"
+    },
+    {
+      "pid": 21644,
+      "ppid": 35868,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565330839280"
+    },
+    {
+      "pid": 7288,
+      "ppid": 35868,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565331158907"
+    },
+    {
+      "pid": 38660,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565330860236"
+    },
+    {
+      "pid": 564,
+      "ppid": 38660,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565331503951"
+    },
+    {
+      "pid": 29792,
+      "ppid": 38660,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565331829460"
+    },
+    {
+      "pid": 48872,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565331895306"
+    },
+    {
+      "pid": 24584,
+      "ppid": 48872,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565332551960"
+    },
+    {
+      "pid": 11592,
+      "ppid": 48872,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565332861223"
+    },
+    {
+      "pid": 41368,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565332620190"
+    },
+    {
+      "pid": 42528,
+      "ppid": 41368,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565333272920"
+    },
+    {
+      "pid": 39284,
+      "ppid": 41368,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565333602979"
+    },
+    {
+      "pid": 20332,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565334334291"
+    },
+    {
+      "pid": 2632,
+      "ppid": 33572,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565335927654"
+    },
+    {
+      "pid": 13860,
+      "ppid": 33572,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565336165512"
+    },
+    {
+      "pid": 48188,
+      "ppid": 2632,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565336177648"
+    },
+    {
+      "pid": 46208,
+      "ppid": 13860,
+      "name": "grep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\grep.exe",
+      "created_100ns": "134418565336454330"
+    },
+    {
+      "pid": 25988,
+      "ppid": 37536,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565561577148"
+    },
+    {
+      "pid": 19348,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565562792725"
+    },
+    {
+      "pid": 22460,
+      "ppid": 19348,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565563592840"
+    },
+    {
+      "pid": 12028,
+      "ppid": 19348,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565563943240"
+    },
+    {
+      "pid": 36460,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565563618992"
+    },
+    {
+      "pid": 44024,
+      "ppid": 36460,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565564606139"
+    },
+    {
+      "pid": 15372,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565564629284"
+    },
+    {
+      "pid": 47304,
+      "ppid": 15372,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565565334683"
+    },
+    {
+      "pid": 1448,
+      "ppid": 15372,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565565638030"
+    },
+    {
+      "pid": 35996,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565565406206"
+    },
+    {
+      "pid": 10044,
+      "ppid": 35996,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565566080012"
+    },
+    {
+      "pid": 22224,
+      "ppid": 35996,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565566452192"
+    },
+    {
+      "pid": 50612,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565567046381"
+    },
+    {
+      "pid": 33560,
+      "ppid": 50612,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565567668050"
+    },
+    {
+      "pid": 34232,
+      "ppid": 50612,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565568019071"
+    },
+    {
+      "pid": 26496,
+      "ppid": 34232,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565568496059"
+    },
+    {
+      "pid": 23144,
+      "ppid": 34232,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565568759548"
+    },
+    {
+      "pid": 49636,
+      "ppid": 26496,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565568777639"
+    },
+    {
+      "pid": 19440,
+      "ppid": 23144,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565569067242"
+    },
+    {
+      "pid": 30180,
+      "ppid": 34232,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565569663233"
+    },
+    {
+      "pid": 49692,
+      "ppid": 34232,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565569946741"
+    },
+    {
+      "pid": 2988,
+      "ppid": 30180,
+      "name": "procmonc64.exe",
+      "image": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+      "created_100ns": "134418565569960895"
+    },
+    {
+      "pid": 21376,
+      "ppid": 49692,
+      "name": "sed.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sed.exe",
+      "created_100ns": "134418565570532504"
+    },
+    {
+      "pid": 25084,
+      "ppid": 47312,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680780651925"
+    },
+    {
+      "pid": 20136,
+      "ppid": 25084,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680785218898"
+    },
+    {
+      "pid": 18828,
+      "ppid": 25084,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680785584771"
+    },
+    {
+      "pid": 36428,
+      "ppid": 25084,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680785186335"
+    },
+    {
+      "pid": 38524,
+      "ppid": 25084,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680786410821"
+    },
+    {
+      "pid": 4916,
+      "ppid": 1508,
+      "name": "RtkAudUService64.exe",
+      "image": "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\realtekservice.inf_amd64_719a4f3eb3c3c65a\\RtkAudUService64.exe",
+      "created_100ns": "134415414044070868"
+    },
+    {
+      "pid": 23656,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102927125797"
+    },
+    {
+      "pid": 42736,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102940338235"
+    },
+    {
+      "pid": 22692,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565825453538"
+    },
+    {
+      "pid": 49184,
+      "ppid": 22692,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565825800796"
+    },
+    {
+      "pid": 40864,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565826991886"
+    },
+    {
+      "pid": 50940,
+      "ppid": 40864,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565827774992"
+    },
+    {
+      "pid": 38516,
+      "ppid": 40864,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565828099409"
+    },
+    {
+      "pid": 20940,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565827795227"
+    },
+    {
+      "pid": 23416,
+      "ppid": 20940,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565828458207"
+    },
+    {
+      "pid": 32688,
+      "ppid": 20940,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565828767428"
+    },
+    {
+      "pid": 42260,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565828811834"
+    },
+    {
+      "pid": 48724,
+      "ppid": 42260,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565829469858"
+    },
+    {
+      "pid": 39260,
+      "ppid": 42260,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565829770320"
+    },
+    {
+      "pid": 44256,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565829541457"
+    },
+    {
+      "pid": 47268,
+      "ppid": 44256,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565830223020"
+    },
+    {
+      "pid": 18260,
+      "ppid": 44256,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565830609129"
+    },
+    {
+      "pid": 42100,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565831319035"
+    },
+    {
+      "pid": 37956,
+      "ppid": 42100,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565831932611"
+    },
+    {
+      "pid": 19268,
+      "ppid": 42100,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565832282913"
+    },
+    {
+      "pid": 43464,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565832768106"
+    },
+    {
+      "pid": 4116,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565833009451"
+    },
+    {
+      "pid": 42148,
+      "ppid": 43464,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565833046823"
+    },
+    {
+      "pid": 20280,
+      "ppid": 4116,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565833296857"
+    },
+    {
+      "pid": 10040,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565838089646"
+    },
+    {
+      "pid": 33584,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565838293254"
+    },
+    {
+      "pid": 13348,
+      "ppid": 10040,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565838319559"
+    },
+    {
+      "pid": 44696,
+      "ppid": 33584,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565838581104"
+    },
+    {
+      "pid": 27552,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565841199156"
+    },
+    {
+      "pid": 45016,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565841458214"
+    },
+    {
+      "pid": 19540,
+      "ppid": 27552,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418565841498820"
+    },
+    {
+      "pid": 35400,
+      "ppid": 45016,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565841701551"
+    },
+    {
+      "pid": 13764,
+      "ppid": 18616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418482266738245"
+    },
+    {
+      "pid": 41716,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565842104378"
+    },
+    {
+      "pid": 51188,
+      "ppid": 19268,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565842318213"
+    },
+    {
+      "pid": 44568,
+      "ppid": 41716,
+      "name": "cat.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+      "created_100ns": "134418565842341380"
+    },
+    {
+      "pid": 38144,
+      "ppid": 51188,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565842580241"
+    },
+    {
+      "pid": 39300,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418565869222348"
+    },
+    {
+      "pid": 8884,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134415416024490326"
+    },
+    {
+      "pid": 37656,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418565870498970"
+    },
+    {
+      "pid": 45392,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418565884888466"
+    },
+    {
+      "pid": 19508,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414567429941"
+    },
+    {
+      "pid": 36580,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565909993034"
+    },
+    {
+      "pid": 13828,
+      "ppid": 36580,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565910300028"
+    },
+    {
+      "pid": 36216,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565911676033"
+    },
+    {
+      "pid": 7396,
+      "ppid": 36216,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565912484286"
+    },
+    {
+      "pid": 28968,
+      "ppid": 36216,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565912938336"
+    },
+    {
+      "pid": 17984,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565912516196"
+    },
+    {
+      "pid": 7620,
+      "ppid": 17984,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565913326754"
+    },
+    {
+      "pid": 1740,
+      "ppid": 17984,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565913647096"
+    },
+    {
+      "pid": 5248,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565913741626"
+    },
+    {
+      "pid": 41828,
+      "ppid": 5248,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565914487547"
+    },
+    {
+      "pid": 39328,
+      "ppid": 5248,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565914820348"
+    },
+    {
+      "pid": 32044,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565914515806"
+    },
+    {
+      "pid": 11108,
+      "ppid": 32044,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565915277389"
+    },
+    {
+      "pid": 33936,
+      "ppid": 32044,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565915689878"
+    },
+    {
+      "pid": 41076,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565916356161"
+    },
+    {
+      "pid": 11928,
+      "ppid": 41076,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565917089028"
+    },
+    {
+      "pid": 28632,
+      "ppid": 41076,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565917463133"
+    },
+    {
+      "pid": 35276,
+      "ppid": 28632,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565918122950"
+    },
+    {
+      "pid": 22628,
+      "ppid": 35276,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418565918463636"
+    },
+    {
+      "pid": 46924,
+      "ppid": 28632,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565919101379"
+    },
+    {
+      "pid": 44668,
+      "ppid": 46924,
+      "name": "wc.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\wc.exe",
+      "created_100ns": "134418565919868479"
+    },
+    {
+      "pid": 29808,
+      "ppid": 28632,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418565921246792"
+    },
+    {
+      "pid": 31356,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418565972500271"
+    },
+    {
+      "pid": 11716,
+      "ppid": 31356,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565972893417"
+    },
+    {
+      "pid": 36584,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565974029192"
+    },
+    {
+      "pid": 9072,
+      "ppid": 36584,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565974908444"
+    },
+    {
+      "pid": 15420,
+      "ppid": 36584,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565975319283"
+    },
+    {
+      "pid": 33824,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565974938034"
+    },
+    {
+      "pid": 45268,
+      "ppid": 33824,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565975626855"
+    },
+    {
+      "pid": 44684,
+      "ppid": 33824,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565975894710"
+    },
+    {
+      "pid": 37928,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565975997888"
+    },
+    {
+      "pid": 43472,
+      "ppid": 37928,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565976719188"
+    },
+    {
+      "pid": 10216,
+      "ppid": 37928,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565977124593"
+    },
+    {
+      "pid": 2492,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418565976793750"
+    },
+    {
+      "pid": 28680,
+      "ppid": 2492,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418565977626331"
+    },
+    {
+      "pid": 37612,
+      "ppid": 2492,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418565978015535"
+    },
+    {
+      "pid": 8340,
+      "ppid": 39308,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565979681420"
+    },
+    {
+      "pid": 40760,
+      "ppid": 8340,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418565980211099"
+    },
+    {
+      "pid": 34000,
+      "ppid": 40760,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418565980473185"
+    },
+    {
+      "pid": 16912,
+      "ppid": 51024,
+      "name": "AnyDesk.exe",
+      "image": "C:\\Users\\gwart\\Downloads\\AnyDesk.exe",
+      "created_100ns": "134418170385174383"
+    },
+    {
+      "pid": 47892,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418566604910765"
+    },
+    {
+      "pid": 23464,
+      "ppid": 32732,
+      "name": "iCloudPhotos.exe",
+      "image": "C:\\Program Files\\WindowsApps\\AppleInc.iCloud_15.11.50.0_x64__nzyj5cx40ttqa\\iCloud\\iCloudPhotos.exe",
+      "created_100ns": "134415415888880949"
+    },
+    {
+      "pid": 44440,
+      "ppid": 4416,
+      "name": "crashpad_handler.exe",
+      "image": "C:\\Program Files\\TeamViewer\\crashpad_handler.exe",
+      "created_100ns": "134416307874127455"
+    },
+    {
+      "pid": 39372,
+      "ppid": 1508,
+      "name": "MpDefenderCoreService.exe",
+      "image": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26110.10-0\\MpDefenderCoreService.exe",
+      "created_100ns": "134418012309970756"
+    },
+    {
+      "pid": 22736,
+      "ppid": 42616,
+      "name": "Devin.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Programs\\Devin\\Devin.exe",
+      "created_100ns": "134418477654897257"
+    },
+    {
+      "pid": 13824,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415415405792287"
+    },
+    {
+      "pid": 17832,
+      "ppid": 17300,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414522873997"
+    },
+    {
+      "pid": 17896,
+      "ppid": 17300,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134415414523588604"
+    },
+    {
+      "pid": 34092,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418569804076407"
+    },
+    {
+      "pid": 31296,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418569804271601"
+    },
+    {
+      "pid": 37204,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418570016349740"
+    },
+    {
+      "pid": 37248,
+      "ppid": 1768,
+      "name": "SoftLandingTask.exe",
+      "image": "C:\\WINDOWS\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SoftLandingTask\\SoftLandingTask.exe",
+      "created_100ns": "134418570018036802"
+    },
+    {
+      "pid": 2272,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418570168202026"
+    },
+    {
+      "pid": 26156,
+      "ppid": 1768,
+      "name": "BackgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\BackgroundTaskHost.exe",
+      "created_100ns": "134418570170792795"
+    },
+    {
+      "pid": 31196,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418570171937174"
+    },
+    {
+      "pid": 23620,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102925671251"
+    },
+    {
+      "pid": 28048,
+      "ppid": 47312,
+      "name": "crashpad_handler.exe",
+      "image": "C:\\Program Files\\Google\\Drive File Stream\\135.0.1.0\\crashpad_handler.exe",
+      "created_100ns": "134417680778157565"
+    },
+    {
+      "pid": 39420,
+      "ppid": 25084,
+      "name": "msedgewebview2.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe",
+      "created_100ns": "134417680780948811"
+    },
+    {
+      "pid": 4596,
+      "ppid": 8340,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418571980896706"
+    },
+    {
+      "pid": 35304,
+      "ppid": 4596,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418571981205455"
+    },
+    {
+      "pid": 8060,
+      "ppid": 8340,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418571981656954"
+    },
+    {
+      "pid": 12920,
+      "ppid": 8340,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418571981925649"
+    },
+    {
+      "pid": 39156,
+      "ppid": 8060,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418571981958640"
+    },
+    {
+      "pid": 28416,
+      "ppid": 8340,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418571982805387"
+    },
+    {
+      "pid": 32628,
+      "ppid": 28416,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418571983035298"
+    },
+    {
+      "pid": 44212,
+      "ppid": 8340,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418571983494423"
+    },
+    {
+      "pid": 23072,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418572020290058"
+    },
+    {
+      "pid": 31732,
+      "ppid": 23072,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572020586821"
+    },
+    {
+      "pid": 38232,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418572021832802"
+    },
+    {
+      "pid": 32096,
+      "ppid": 38232,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418572022532926"
+    },
+    {
+      "pid": 25524,
+      "ppid": 38232,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418572022904040"
+    },
+    {
+      "pid": 47664,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418572022559718"
+    },
+    {
+      "pid": 26944,
+      "ppid": 47664,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418572023233578"
+    },
+    {
+      "pid": 28600,
+      "ppid": 47664,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418572023559475"
+    },
+    {
+      "pid": 50996,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418572023613330"
+    },
+    {
+      "pid": 41560,
+      "ppid": 50996,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418572024251751"
+    },
+    {
+      "pid": 46644,
+      "ppid": 50996,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418572024528053"
+    },
+    {
+      "pid": 23776,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418572024310790"
+    },
+    {
+      "pid": 34996,
+      "ppid": 23776,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418572024962879"
+    },
+    {
+      "pid": 41988,
+      "ppid": 23776,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418572025359292"
+    },
+    {
+      "pid": 44460,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418572025934425"
+    },
+    {
+      "pid": 47956,
+      "ppid": 44460,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418572026588555"
+    },
+    {
+      "pid": 19352,
+      "ppid": 44460,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572026943032"
+    },
+    {
+      "pid": 42640,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572027485402"
+    },
+    {
+      "pid": 47752,
+      "ppid": 42640,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418572027747157"
+    },
+    {
+      "pid": 7772,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572028694104"
+    },
+    {
+      "pid": 42804,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572028918365"
+    },
+    {
+      "pid": 17028,
+      "ppid": 7772,
+      "name": "find.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+      "created_100ns": "134418572028952694"
+    },
+    {
+      "pid": 38752,
+      "ppid": 42804,
+      "name": "wc.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\wc.exe",
+      "created_100ns": "134418572029240272"
+    },
+    {
+      "pid": 45660,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572029793508"
+    },
+    {
+      "pid": 28156,
+      "ppid": 45660,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418572030035952"
+    },
+    {
+      "pid": 47784,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418572030432153"
+    },
+    {
+      "pid": 29148,
+      "ppid": 47784,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418572030665566"
+    },
+    {
+      "pid": 49428,
+      "ppid": 13824,
+      "name": "MoUsoCoreWorker.exe",
+      "image": "C:\\WINDOWS\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "created_100ns": "134418572488063212"
+    },
+    {
+      "pid": 39080,
+      "ppid": 2920,
+      "name": "msfeedssync.exe",
+      "image": "C:\\Windows\\system32\\msfeedssync.exe",
+      "created_100ns": "134418572505865365"
+    },
+    {
+      "pid": 18880,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414533358584"
+    },
+    {
+      "pid": 28540,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418573059473551"
+    },
+    {
+      "pid": 17456,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418573059471587"
+    },
+    {
+      "pid": 50332,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418573059503553"
+    },
+    {
+      "pid": 23164,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418573059597961"
+    },
+    {
+      "pid": 7208,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418573059619912"
+    },
+    {
+      "pid": 45476,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418573060698725"
+    },
+    {
+      "pid": 15916,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134415414506491910"
+    },
+    {
+      "pid": 49788,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418573089841511"
+    },
+    {
+      "pid": 28308,
+      "ppid": 1508,
+      "name": "Dell.D3.WinSvc.exe",
+      "image": "C:\\Program Files (x86)\\Alienware Digital Delivery Services\\Dell.D3.WinSvc.exe",
+      "created_100ns": "134415415265512334"
+    },
+    {
+      "pid": 45256,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418573112150533"
+    },
+    {
+      "pid": 42676,
+      "ppid": 2920,
+      "name": "MicrosoftEdgeUpdate.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\MicrosoftEdgeUpdate.exe",
+      "created_100ns": "134418573286751486"
+    },
+    {
+      "pid": 47180,
+      "ppid": 19528,
+      "name": "steamwebhelper.exe",
+      "image": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe",
+      "created_100ns": "134418573556987631"
+    },
+    {
+      "pid": 46356,
+      "ppid": 13408,
+      "name": "NVIDIA Overlay.exe",
+      "image": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe",
+      "created_100ns": "134418573815485239"
+    },
+    {
+      "pid": 22688,
+      "ppid": 2412,
+      "name": "Discord.exe",
+      "image": "C:\\Users\\gwart\\AppData\\Local\\Discord\\app-1.0.9273\\Discord.exe",
+      "created_100ns": "134415414868305104"
+    },
+    {
+      "pid": 44480,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418574411970556"
+    },
+    {
+      "pid": 2508,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418576317606399"
+    },
+    {
+      "pid": 12144,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418576318838706"
+    },
+    {
+      "pid": 40364,
+      "ppid": 26612,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418576831345238"
+    },
+    {
+      "pid": 24088,
+      "ppid": 19352,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418576831838559"
+    },
+    {
+      "pid": 22148,
+      "ppid": 24088,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418576832082564"
+    },
+    {
+      "pid": 19096,
+      "ppid": 37536,
+      "name": "head.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+      "created_100ns": "134418576832339318"
+    },
+    {
+      "pid": 26756,
+      "ppid": 19352,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418576832902390"
+    },
+    {
+      "pid": 45024,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418576834907232"
+    },
+    {
+      "pid": 47296,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418576836452945"
+    },
+    {
+      "pid": 15280,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418576858040184"
+    },
+    {
+      "pid": 40956,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418576874823218"
+    },
+    {
+      "pid": 34960,
+      "ppid": 40956,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418576875178836"
+    },
+    {
+      "pid": 23852,
+      "ppid": 21412,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418576877455504"
+    },
+    {
+      "pid": 41784,
+      "ppid": 21412,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418576877876486"
+    },
+    {
+      "pid": 47144,
+      "ppid": 35916,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418576878332748"
+    },
+    {
+      "pid": 45504,
+      "ppid": 35916,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418576878645673"
+    },
+    {
+      "pid": 45244,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418576878649085"
+    },
+    {
+      "pid": 36168,
+      "ppid": 45244,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418576879362821"
+    },
+    {
+      "pid": 14512,
+      "ppid": 45244,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418576879797571"
+    },
+    {
+      "pid": 19320,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418576879424920"
+    },
+    {
+      "pid": 37528,
+      "ppid": 19320,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418576880210813"
+    },
+    {
+      "pid": 5568,
+      "ppid": 19320,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418576880662546"
+    },
+    {
+      "pid": 46860,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418576881327429"
+    },
+    {
+      "pid": 40792,
+      "ppid": 46860,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418576882081260"
+    },
+    {
+      "pid": 6656,
+      "ppid": 46860,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418576882497549"
+    },
+    {
+      "pid": 3020,
+      "ppid": 6656,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418576883205373"
+    },
+    {
+      "pid": 43300,
+      "ppid": 3020,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418576883497651"
+    },
+    {
+      "pid": 50048,
+      "ppid": 36940,
+      "name": "copilotapp.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe",
+      "created_100ns": "134418102928107718"
+    },
+    {
+      "pid": 38080,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418578809683076"
+    },
+    {
+      "pid": 42636,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418579016363635"
+    },
+    {
+      "pid": 38140,
+      "ppid": 13824,
+      "name": "MoUsoCoreWorker.exe",
+      "image": "C:\\WINDOWS\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "created_100ns": "134418579448799067"
+    },
+    {
+      "pid": 24468,
+      "ppid": 1768,
+      "name": "BackgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\BackgroundTaskHost.exe",
+      "created_100ns": "134418579457189203"
+    },
+    {
+      "pid": 10084,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418579458238189"
+    },
+    {
+      "pid": 43624,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418579467564456"
+    },
+    {
+      "pid": 49336,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418579467853318"
+    },
+    {
+      "pid": 49984,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418579469259937"
+    },
+    {
+      "pid": 19668,
+      "ppid": 1508,
+      "name": "sppsvc.exe",
+      "image": "C:\\WINDOWS\\system32\\sppsvc.exe",
+      "created_100ns": "134418579475442711"
+    },
+    {
+      "pid": 34460,
+      "ppid": 1508,
+      "name": "TrustedInstaller.exe",
+      "image": "C:\\WINDOWS\\servicing\\TrustedInstaller.exe",
+      "created_100ns": "134418579539069503"
+    },
+    {
+      "pid": 13464,
+      "ppid": 1768,
+      "name": "TiWorker.exe",
+      "image": "C:\\WINDOWS\\winsxs\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.26100.10248_none_51ad9cac74a02bdd\\TiWorker.exe",
+      "created_100ns": "134418579539617385"
+    },
+    {
+      "pid": 40164,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418579659699847"
+    },
+    {
+      "pid": 30092,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418579659700543"
+    },
+    {
+      "pid": 46476,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418579659699576"
+    },
+    {
+      "pid": 35552,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418579675520545"
+    },
+    {
+      "pid": 37684,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418579833957630"
+    },
+    {
+      "pid": 28584,
+      "ppid": 1768,
+      "name": "wmiprvse.exe",
+      "image": "C:\\WINDOWS\\system32\\wbem\\wmiprvse.exe",
+      "created_100ns": "134418579965999917"
+    },
+    {
+      "pid": 51040,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418579967090800"
+    },
+    {
+      "pid": 44304,
+      "ppid": 49984,
+      "name": "wuaucltcore.exe",
+      "image": "C:\\WINDOWS\\uus\\AMD64\\wuaucltcore.exe",
+      "created_100ns": "134418579977899465"
+    },
+    {
+      "pid": 37848,
+      "ppid": 44304,
+      "name": "AM_Delta.exe",
+      "image": "C:\\WINDOWS\\SoftwareDistribution\\Download\\Install\\AM_Delta.exe",
+      "created_100ns": "134418579978747988"
+    },
+    {
+      "pid": 20112,
+      "ppid": 44304,
+      "name": "MpSigStub.exe",
+      "image": "C:\\WINDOWS\\system32\\MpSigStub.exe",
+      "created_100ns": "134418579979293444"
+    },
+    {
+      "pid": 18732,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415415414019545"
+    },
+    {
+      "pid": 20968,
+      "ppid": 1508,
+      "name": "SecurityHealthService.exe",
+      "image": "C:\\WINDOWS\\system32\\SecurityHealthService.exe",
+      "created_100ns": "134415414623644341"
+    },
+    {
+      "pid": 34292,
+      "ppid": 2920,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580396614708"
+    },
+    {
+      "pid": 43808,
+      "ppid": 34292,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580397453284"
+    },
+    {
+      "pid": 29616,
+      "ppid": 1508,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580398190344"
+    },
+    {
+      "pid": 44288,
+      "ppid": 29616,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580398526538"
+    },
+    {
+      "pid": 14072,
+      "ppid": 1508,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580399409083"
+    },
+    {
+      "pid": 28924,
+      "ppid": 14072,
+      "name": "updater.exe",
+      "image": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\160.0.8193.0\\updater.exe",
+      "created_100ns": "134418580399659013"
+    },
+    {
+      "pid": 50988,
+      "ppid": 2920,
+      "name": "msfeedssync.exe",
+      "image": "C:\\Windows\\system32\\msfeedssync.exe",
+      "created_100ns": "134418581790104236"
+    },
+    {
+      "pid": 45648,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418581804132911"
+    },
+    {
+      "pid": 40580,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418581804295474"
+    },
+    {
+      "pid": 13168,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414467309608"
+    },
+    {
+      "pid": 45156,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418582059720111"
+    },
+    {
+      "pid": 5268,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418582067569577"
+    },
+    {
+      "pid": 10780,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134415414076359139"
+    },
+    {
+      "pid": 10584,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418582143951307"
+    },
+    {
+      "pid": 26284,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418582145577375"
+    },
+    {
+      "pid": 31060,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418582468382646"
+    },
+    {
+      "pid": 28440,
+      "ppid": 13824,
+      "name": "MoUsoCoreWorker.exe",
+      "image": "C:\\WINDOWS\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "created_100ns": "134418582519506034"
+    },
+    {
+      "pid": 46316,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418582765090089"
+    },
+    {
+      "pid": 23232,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414880943623"
+    },
+    {
+      "pid": 38960,
+      "ppid": 23232,
+      "name": "sdbinst.exe",
+      "image": "C:\\WINDOWS\\System32\\sdbinst.exe",
+      "created_100ns": "134418583007726774"
+    },
+    {
+      "pid": 18304,
+      "ppid": 38960,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418583007870621"
+    },
+    {
+      "pid": 5352,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415415412322317"
+    },
+    {
+      "pid": 22648,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418583621963060"
+    },
+    {
+      "pid": 46884,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418584949539751"
+    },
+    {
+      "pid": 29860,
+      "ppid": 6656,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418585284003476"
+    },
+    {
+      "pid": 20164,
+      "ppid": 29860,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418585284650799"
+    },
+    {
+      "pid": 32424,
+      "ppid": 6656,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418585285053929"
+    },
+    {
+      "pid": 37436,
+      "ppid": 32424,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418585285314273"
+    },
+    {
+      "pid": 36240,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418585322657952"
+    },
+    {
+      "pid": 36204,
+      "ppid": 36240,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418585323184673"
+    },
+    {
+      "pid": 37664,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418585329335312"
+    },
+    {
+      "pid": 10540,
+      "ppid": 37664,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418585330076386"
+    },
+    {
+      "pid": 32496,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418585330106661"
+    },
+    {
+      "pid": 40744,
+      "ppid": 32496,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418585330747517"
+    },
+    {
+      "pid": 640,
+      "ppid": 32496,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418585332488817"
+    },
+    {
+      "pid": 10908,
+      "ppid": 37664,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418585332488833"
+    },
+    {
+      "pid": 40180,
+      "ppid": 22628,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418585333927622"
+    },
+    {
+      "pid": 29024,
+      "ppid": 22628,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418585334239912"
+    },
+    {
+      "pid": 21528,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418585334004838"
+    },
+    {
+      "pid": 51116,
+      "ppid": 21528,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418585334666297"
+    },
+    {
+      "pid": 48660,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418585335571854"
+    },
+    {
+      "pid": 36928,
+      "ppid": 48660,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418585336196468"
+    },
+    {
+      "pid": 29244,
+      "ppid": 48660,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418585336545850"
+    },
+    {
+      "pid": 8396,
+      "ppid": 29244,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418585337100690"
+    },
+    {
+      "pid": 14068,
+      "ppid": 8396,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418585337367189"
+    },
+    {
+      "pid": 8052,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418585341873296"
+    },
+    {
+      "pid": 19040,
+      "ppid": 12316,
+      "name": "iCloudDrive.exe",
+      "image": "C:\\Program Files\\WindowsApps\\AppleInc.iCloud_15.11.50.0_x64__nzyj5cx40ttqa\\iCloud\\iCloudDrive.exe",
+      "created_100ns": "134415415838205159"
+    },
+    {
+      "pid": 23752,
+      "ppid": 51024,
+      "name": "AnyDesk.exe",
+      "image": "C:\\Users\\gwart\\Downloads\\AnyDesk.exe",
+      "created_100ns": "134418170385100112"
+    },
+    {
+      "pid": 49684,
+      "ppid": 37036,
+      "name": "identity_helpe",
+      "image": "identity_helpe",
+      "created_100ns": "134418587804181793"
+    },
+    {
+      "pid": 12396,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418587804343328"
+    },
+    {
+      "pid": 32416,
+      "ppid": 13824,
+      "name": "MoUsoCoreWorker.exe",
+      "image": "C:\\WINDOWS\\uus\\AMD64\\MoUsoCoreWorker.exe",
+      "created_100ns": "134418587820500809"
+    },
+    {
+      "pid": 32888,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418588016405664"
+    },
+    {
+      "pid": 50556,
+      "ppid": 1768,
+      "name": "SoftLandingTask.exe",
+      "image": "C:\\WINDOWS\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SoftLandingTask\\SoftLandingTask.exe",
+      "created_100ns": "134418588017961706"
+    },
+    {
+      "pid": 14956,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134415414493988681"
+    },
+    {
+      "pid": 44604,
+      "ppid": 2920,
+      "name": "taskhostw.exe",
+      "image": "C:\\WINDOWS\\system32\\taskhostw.exe",
+      "created_100ns": "134418588170390563"
+    },
+    {
+      "pid": 13748,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418588174235494"
+    },
+    {
+      "pid": 22956,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418589494055653"
+    },
+    {
+      "pid": 22500,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418589495188419"
+    },
+    {
+      "pid": 46768,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418591059757301"
+    },
+    {
+      "pid": 41996,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418591059783413"
+    },
+    {
+      "pid": 3540,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418591059783453"
+    },
+    {
+      "pid": 12468,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418591059933247"
+    },
+    {
+      "pid": 46900,
+      "ppid": 1768,
+      "name": "HxTsr.exe",
+      "image": "C:\\Program Files\\WindowsApps\\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\\HxTsr.exe",
+      "created_100ns": "134418591060087696"
+    },
+    {
+      "pid": 32152,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418591061785622"
+    },
+    {
+      "pid": 26256,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418591062630642"
+    },
+    {
+      "pid": 24632,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418591063008366"
+    },
+    {
+      "pid": 39652,
+      "ppid": 2920,
+      "name": "msfeedssync.exe",
+      "image": "C:\\Windows\\system32\\msfeedssync.exe",
+      "created_100ns": "134418591114774945"
+    },
+    {
+      "pid": 25756,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591591953369"
+    },
+    {
+      "pid": 36676,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591619907457"
+    },
+    {
+      "pid": 51064,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591622506006"
+    },
+    {
+      "pid": 34828,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591633950311"
+    },
+    {
+      "pid": 7064,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591648002016"
+    },
+    {
+      "pid": 35512,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418591659984912"
+    },
+    {
+      "pid": 23936,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591666751983"
+    },
+    {
+      "pid": 18360,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591757238636"
+    },
+    {
+      "pid": 24212,
+      "ppid": 20224,
+      "name": "OSProfileCollector.exe",
+      "image": "C:\\Program Files\\Dell\\SARemediation\\agent\\OSProfileCollector.exe",
+      "created_100ns": "134418591770505175"
+    },
+    {
+      "pid": 2864,
+      "ppid": 24212,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418591770757339"
+    },
+    {
+      "pid": 44632,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591776879168"
+    },
+    {
+      "pid": 44800,
+      "ppid": 27736,
+      "name": "chrome.exe",
+      "image": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "created_100ns": "134418591930718825"
+    },
+    {
+      "pid": 51028,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\system32\\svchost.exe",
+      "created_100ns": "134418592412148490"
+    },
+    {
+      "pid": 42116,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418593804232083"
+    },
+    {
+      "pid": 40100,
+      "ppid": 37036,
+      "name": "identity_helper.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\159.0.4402.55\\identity_helper.exe",
+      "created_100ns": "134418593804375307"
+    },
+    {
+      "pid": 29408,
+      "ppid": 2920,
+      "name": "firefox.exe",
+      "image": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+      "created_100ns": "134418594052686269"
+    },
+    {
+      "pid": 8408,
+      "ppid": 29408,
+      "name": "firefox.exe",
+      "image": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+      "created_100ns": "134418594053202160"
+    },
+    {
+      "pid": 26092,
+      "ppid": 8408,
+      "name": "crashhelper.exe",
+      "image": "C:\\Program Files\\Mozilla Firefox\\crashhelper.exe",
+      "created_100ns": "134418594056975660"
+    },
+    {
+      "pid": 49216,
+      "ppid": 2920,
+      "name": "BackgroundDownload.exe",
+      "image": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\resources\\app\\ServiceHub\\Services\\Microsoft.VisualStudio.Setup.Service\\BackgroundDownload.exe",
+      "created_100ns": "134418594421991263"
+    },
+    {
+      "pid": 49008,
+      "ppid": 29244,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418596137762382"
+    },
+    {
+      "pid": 41340,
+      "ppid": 49008,
+      "name": "date.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+      "created_100ns": "134418596138043014"
+    },
+    {
+      "pid": 31372,
+      "ppid": 29244,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418596138514942"
+    },
+    {
+      "pid": 49744,
+      "ppid": 31372,
+      "name": "ls.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+      "created_100ns": "134418596138811582"
+    },
+    {
+      "pid": 15024,
+      "ppid": 29244,
+      "name": "powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "created_100ns": "134418596140429892"
+    },
+    {
+      "pid": 2160,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418596195840264"
+    },
+    {
+      "pid": 48064,
+      "ppid": 2160,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418596196238421"
+    },
+    {
+      "pid": 28424,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418596197301664"
+    },
+    {
+      "pid": 49916,
+      "ppid": 28424,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418596198026877"
+    },
+    {
+      "pid": 5040,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418596198058345"
+    },
+    {
+      "pid": 35588,
+      "ppid": 5040,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418596198750560"
+    },
+    {
+      "pid": 3772,
+      "ppid": 5040,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418596199071959"
+    },
+    {
+      "pid": 40988,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418596199107054"
+    },
+    {
+      "pid": 50948,
+      "ppid": 40988,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418596199777861"
+    },
+    {
+      "pid": 29184,
+      "ppid": 40988,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418596200100202"
+    },
+    {
+      "pid": 27800,
+      "ppid": 26504,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "created_100ns": "134418596199852482"
+    },
+    {
+      "pid": 9792,
+      "ppid": 27800,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418596200599324"
+    },
+    {
+      "pid": 23116,
+      "ppid": 27800,
+      "name": "git.exe",
+      "image": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "created_100ns": "134418596201034396"
+    },
+    {
+      "pid": 3488,
+      "ppid": 26504,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "created_100ns": "134418596201613568"
+    },
+    {
+      "pid": 28348,
+      "ppid": 3488,
+      "name": "conhost.exe",
+      "image": "C:\\WINDOWS\\system32\\conhost.exe",
+      "created_100ns": "134418596202247042"
+    },
+    {
+      "pid": 27396,
+      "ppid": 3488,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418596202631823"
+    },
+    {
+      "pid": 4512,
+      "ppid": 27396,
+      "name": "bash.exe",
+      "image": "C:\\Program Files\\Git\\bin\\..\\usr\\bin\\bash.exe",
+      "created_100ns": "134418596203164854"
+    },
+    {
+      "pid": 49512,
+      "ppid": 4512,
+      "name": "sleep.exe",
+      "image": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+      "created_100ns": "134418596203454284"
+    },
+    {
+      "pid": 12568,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418596459661442"
+    },
+    {
+      "pid": 47700,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418596459664760"
+    },
+    {
+      "pid": 26104,
+      "ppid": 1508,
+      "name": "svchost.exe",
+      "image": "C:\\WINDOWS\\System32\\svchost.exe",
+      "created_100ns": "134418596460141648"
+    },
+    {
+      "pid": 652,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418596460963380"
+    },
+    {
+      "pid": 25176,
+      "ppid": 1768,
+      "name": "backgroundTaskHost.exe",
+      "image": "C:\\WINDOWS\\system32\\backgroundTaskHost.exe",
+      "created_100ns": "134418596461605663"
+    },
+    {
+      "pid": 37952,
+      "ppid": 1768,
+      "name": "ms-teamsupdate.exe",
+      "image": "C:\\Program Files\\WindowsApps\\MSTeams_26334.1703.5459.7547_x64__8wekyb3d8bbwe\\ms-teamsupdate.exe",
+      "created_100ns": "134418596461184242"
+    },
+    {
+      "pid": 47852,
+      "ppid": 1768,
+      "name": "RuntimeBroker.exe",
+      "image": "C:\\Windows\\System32\\RuntimeBroker.exe",
+      "created_100ns": "134418596478096615"
+    }
+  ]
+}

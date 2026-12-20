@@ -1,0 +1,25 @@
+{
+ "schema": "pcs4d-post-closure-verification/v1",
+ "artifact": "rehp1civ-a-pcs4d",
+ "created_utc_observed": "2026-12-10T19:23:48Z",
+ "checks": {
+  "closure_record_exists": true,
+  "closure_record_complete": true,
+  "closure_record_sha256": "a5ebccbb9c2d3f8163701f155a93b02efcb7dacc4948b447768b7e102c8efaf6",
+  "closure_record_bytes": 12834,
+  "create_only_publication": true,
+  "historical_records_unchanged": "PCS-4A 1d9b7fec / PCS-4B 7754f669 / PCS-4C 8b03ef34 / PCS-4C-R1 b100fdf8 manifests byte-exact",
+  "repository_main_M_unchanged": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "tree_T_unchanged": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "candidate_branch_preserved": "docs/pcs4-governance-description-sync @ 3871948",
+  "pr_remains_merged": "PR #244 closed, merged 2026-12-10T17:38:38Z, merge_commit_sha 23ba4f48",
+  "seven_context_ruleset_unchanged": "ruleset 26991619 active, 7 required contexts @15368, bypass []",
+  "substantive_authority_unchanged": "d156aca8 / occurrence 48445112528/1 / baseline 4935",
+  "collected_baseline_unchanged": 4935,
+  "original_worktree_unchanged": "HEAD b6c84b28 on impl/u5d0b-rehp-1b-h3-i; 4 modified files 294+/68-; local main 3fecfeda not advanced",
+  "no_new_provider_occurrence": "latest main run remains 48606670980 success",
+  "no_unauthorized_mutation": true,
+  "subsequent_stages_inactive": true
+ },
+ "result": "POST-CLOSURE VERIFICATION PASS"
+}

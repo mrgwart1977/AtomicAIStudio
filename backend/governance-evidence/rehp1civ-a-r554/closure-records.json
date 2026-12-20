@@ -1,0 +1,59 @@
+{
+ "artifact": "rehp1civ-a-r554-closure",
+ "schema": "rehp1civ-a-r554-c/v1",
+ "created_utc_observed": "2026-12-09T02:51:20Z",
+ "r55_closure_matrix": {
+  "r550_architecture_charter": "accepted — zero-source DEC-D10, sub-stage plan D9, findings matrix D10 — SATISFIED",
+  "r551_stop": "V5-R551 observed-cancel regression — mandatory stop executed, evidence preserved — SATISFIED (historical status FAILED, preserved)",
+  "r551a_correction": "bounded 2-file correction (+2/-0 timeline_export cleanup call; +39/-0 new regression test) — committed 7f88cbbc — SATISFIED",
+  "r551b_verification": "fresh V1-V5 all green on successor — SATISFIED",
+  "r551c_readiness": "independent assessment PASS — SATISFIED",
+  "r552_publication": "branch pushed + PR #237 + PR CI green — SATISFIED",
+  "r553_integration": "exact-head merge d9a137cd + merged-main 48204783673 six legs green — SATISFIED",
+  "r554_dispositions": "F237 SUPERSEDED / F238 RESOLVED / RC-U closed-for-progression / F243 RELEASED / F264 preserved — SATISFIED",
+  "baseline_activation": "4,932 promoted baseline activated — SATISFIED",
+  "evidence_custody": "10 packages (9 historical + this) create-only, manifests+receipts — SATISFIED",
+  "authority_compliance": "all decisions within ratified authority; unauthorized-mutation count 0 — SATISFIED",
+  "permanent_limitations": "F264, req-4 inspection-only, C10 gap, RC-U historical-causation, +39 reconciliation — preserved",
+  "outstanding_obligations": "deferred (register below) — no blocker",
+  "r55_disposition": "FORMALLY CLOSED — the R5.5 recovery stage is complete; the historical V5-R551 execution remains FAILED permanently (track closed by supersession, execution not reclassified)"
+ },
+ "iva_closure_matrix": {
+  "contract": "REHP-1C-IV-A = the investigation-verification stage of REHP-1C: investigate R5 cancel-failure (F237), bound mechanism, correct, integrate, verify on merged main, disposition findings, promote baseline; IV-B (evaluator stage) is a separately-gated stage NOT within IV-A scope; REHP-1C–REHP-6 broader program remains separately gated (ROADMAP line 72)",
+  "criteria": {
+   "failure_investigated_and_bounded": "masked-exit precedence + observed-cancel cleanup-ordering mechanisms bounded (R5–R5.4.4) — SATISFIED",
+   "correction_accepted_and_integrated": "chain -> 7f88cbbc -> merge d9a137cd — SATISFIED",
+   "merged_main_verified": "run 48204783673 all-six-green, exact-head bound — SATISFIED",
+   "findings_dispositioned": "F237/F238/RC-U/F243 resolved per contracts; F264 permanent — SATISFIED",
+   "baseline_promoted": "4,905 -> 4,932 activated — SATISFIED",
+   "evidence_custody_complete": "10 packages, all manifests verified — SATISFIED",
+   "no_outstanding_iva_findings": "register clean — SATISFIED"
+  },
+  "iva_disposition": "FORMALLY CLOSED — all recoverable IV-A completion criteria satisfied; closure is of the IV-A stage only — IV-B, C4 human acceptance, production activation and the REHP-1C–REHP-6 sequence remain held pending separate owner authorization"
+ },
+ "residual_risk_register": [
+  "main branch unprotected — no repo-enforced required checks; procedural controls only (non-executing recommendation: future governance-hardening initiative — branch protection, required checks, rulesets, retention policy; no settings modified)",
+  "req-4 cancellation-arbitration coverage is inspection-only; future deterministic dynamic regression = separately-authorized hardening item (no test added)",
+  "F264 permanent missing-ffmpeg-diagnostic limitation — retained",
+  "RC-U historical root cause unestablished — retained",
+  "C10 literal authority-gap identifier unrecovered — retained",
+  "+39 vs +47 narrative reconciliation — retained as supplemental record",
+  "descriptive AGENTS.md checkpoint line (4438/1997-era in some worktrees, 4633/2190 in others) lags the promoted 4,932 collection — doc-only lag, mechanical anchors authoritative; sync requires bounded tracked-change authorization",
+  "masked-exit precedence remains a process-level hazard class — correction is local to governed sites; new future sites require the same pattern (design note, not a finding)"
+ ],
+ "deferred_obligations": [
+  "C4 — 47 human installer-acceptance checks (held; integration CI green does not satisfy)",
+  "M4.1 first real inference; C5; DeepSeek B2b live validation — held",
+  "G1 repository-configuration hardening + G1-R1 — held (prerequisite chain preserved)",
+  "production activation / provider calls / API expenditure — held",
+  "RR-05 — held",
+  "AGENTS.md descriptive-line sync — bounded doc authorization required",
+  "REHP-1C-IV-B and onward — separate stage authorizations"
+ ],
+ "authority_matrix": {
+  "this_decision": "DEC-R554-OD13", "prior_chain": "DEC-D10, OD-1..10, DEC-R551-01-45, DEC-R552-OD11, DEC-R553-OD12",
+  "preserved_stops": "R5.5-1 V5-R551 mandatory stop; original R5 failure stop — both preserved",
+  "unauthorized_mutations": 0, "unauthorized_executions": 0
+ },
+ "roadmap_recommendation": "non-executing — await owner roadmap decision; suggested sequence: (a) optional bounded doc-sync of AGENTS.md milestone line, (b) IV-B evaluator stage, (c) governance-hardening initiative (main protection), (d) REHP-1C–REHP-6 sequence per existing gating. No milestone auto-advances."
+}

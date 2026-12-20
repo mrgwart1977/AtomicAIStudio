@@ -1,0 +1,17 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "07-contract",
+ "schema": "arch/v1",
+ "assessment": "retained-handle-first observation for owned Popen children",
+ "states": {
+  "RUNNING": "valid WFSO TIMEOUT + (opt) STILL_ACTIVE on verified identity",
+  "TERMINATED": "valid signaled WFSO on verified identity",
+  "OBSERVATION_FAILED": "any API/query failure - NEVER treated as termination, NEVER satisfies survival",
+  "IDENTITY_MISMATCH": "GetProcessId != sp.pid or creation-time divergence",
+  "INDETERMINATE": "missing/contradictory evidence"
+ },
+ "api_ranking_for_owned_children": "retained-handle WFSO+GetExitCodeProcess (authoritative) > Popen.poll (wait+exitcode wrapper) > pid-based os.kill/OpenProcess (weakest - extra indirection, shown fallible)",
+ "separate_assessment": "non-owned processes (no retained handle): pid-based OpenProcess(QLI)+GLE is the only channel - failures must remain OBSERVATION_FAILED",
+ "pid_alive_callsites": "shared helper also used for supervisor liveness checks - a global replacement is NOT justified; smallest boundary = VS-12-style case-level contract only where an owned child must 'survive'",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

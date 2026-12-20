@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh-closure-f177-f180",
+ "schema": "rehp1bh-closure-findings/v1",
+ "created_utc_observed": "2026-12-08T01:54:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1110/1120/1134/1138 (section 11 register)",
+ "classification": "preventive acceptance controls - NOT demonstrated historical defects",
+ "dispositions": {
+  "F177": {
+   "title": "Immutable documentation candidate and frozen inventory identity control",
+   "disposition": "SATISFIED-PREVENTIVE",
+   "evidence": "candidate 754ea47e verified at commit/parent/tree/blob level before acceptance; zero amendment; branch head = candidate at every observation; merge bound via --match-head-commit"
+  },
+  "F178": {
+   "title": "Initial PR CI versus fresh merged-main execution distinction",
+   "disposition": "SATISFIED-PREVENTIVE",
+   "evidence": "PR run 47953257702 recorded as 1 executed (changes) + 5 classifier-authorized skips, explicitly not credited; merged-main run 47954765231 verified as all six actually executed success - no inherited results"
+  },
+  "F179": {
+   "title": "Formal closure effective-time integrity",
+   "disposition": "SATISFIED-PREVENTIVE",
+   "evidence": "closure records created only after merge 2026-12-08T00:33:12Z + verification run success ~01:31:43Z + baseline association; actual observed times recorded; no backdating; no artifact asserts closure before this point"
+  },
+  "F180": {
+   "title": "Technical closure versus operational adoption boundary",
+   "disposition": "SATISFIED-PREVENTIVE",
+   "evidence": "all closure records explicitly preserve operational adoption/qualification/trusted-enrollment/production-activation prerequisites; five non-activation declarations unchanged; ECG-PCT + G1-R1 remain mandatory gates"
+  }
+ }
+}

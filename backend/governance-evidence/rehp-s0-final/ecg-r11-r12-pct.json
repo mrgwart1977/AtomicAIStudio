@@ -1,0 +1,42 @@
+{
+  "artifact": "rehp1b-final-ecg-r11-r12-pct",
+  "schema": "rehps0f-d161718/v1",
+  "created_utc_observed": "2026-12-05T15:12:00Z",
+  "deliverables": [16, 17, 18],
+  "ECG_R11_terminal_publication": {
+    "sequence": ["1 commit execution reservation", "2 launch authorized child", "3 observe actual process disposition", "4 finalize available output artifacts", "5 verify actual output artifact identities", "6 publish terminal execution record", "7 verify terminal record", "8 issue associated receipt"],
+    "failure_modes": {"stdout_ok_stderr_fail": "stdout preserved; terminal records output_custody=PARTIAL + failed publication; no rerun", "output_missing": "declared missing not fabricated; custody=MISSING", "truncated": "PARTIAL + truncation flag", "restricted": "restricted-raw class with access limits; acceptance boundary honored", "digest_mismatch": "verification failure -> custody=FAILED", "terminal_conflict": "conflict disposition, original preserved", "crash_after_output_before_terminal": "outputs preserved; terminal INDETERMINATE; recovery authorization required", "terminal_without_required_outputs": "invalid — terminal must associate verified finalized output identities", "post_pub_verify_failure": "recorded conflict; no in-place correction"},
+    "preserve_all_published": true, "no_overwrite_delete_synthetic_rerun": true, "partial_vs_complete": true, "no_multi_file_atomicity_claim": "cross-file atomicity not claimed — each artifact independently finalized+verified"
+  },
+  "ECG_R12_resource_bounds": {
+    "fifteen_limits": [
+      {"name": "spec_size_bytes", "value": 65536, "unit": "B", "validation": "spec parse", "exhaustion": "REFUSE", "why": "bound spec complexity"},
+      {"name": "argv_count", "value": 256, "unit": "count", "validation": "spec", "exhaustion": "REFUSE", "why": "pathological arg lists"},
+      {"name": "arg_length", "value": 8192, "unit": "B", "validation": "spec", "exhaustion": "REFUSE", "why": "single-arg bound"},
+      {"name": "env_entries", "value": 256, "unit": "count", "validation": "spec", "exhaustion": "REFUSE", "why": "env scope bound"},
+      {"name": "env_value_length", "value": 8192, "unit": "B", "validation": "spec", "exhaustion": "REFUSE", "why": "env value bound"},
+      {"name": "metadata_depth", "value": 16, "unit": "depth", "validation": "spec/schema", "exhaustion": "REFUSE", "why": "nesting bound"},
+      {"name": "metadata_nodes", "value": 4096, "unit": "count", "validation": "schema", "exhaustion": "REFUSE", "why": "metadata size bound"},
+      {"name": "exec_budget", "value": 100, "unit": "invocations", "validation": "reservation", "exhaustion": "BUDGET_EXHAUSTED refuse", "why": "milestone-scale budget"},
+      {"name": "exec_timeout_seconds", "value": 5400, "unit": "s", "validation": "spec+runtime", "exhaustion": "TIMEOUT disposition", "why": ">75min CI leg"},
+      {"name": "lock_timeout_seconds", "value": 300, "unit": "s", "validation": "lock acquire", "exhaustion": "LOCK_TIMEOUT refuse", "why": "no deadlock"},
+      {"name": "stdout_bytes", "value": 10485760, "unit": "B", "validation": "custody", "exhaustion": "truncate+PARTIAL", "why": "10MiB output bound"},
+      {"name": "stderr_bytes", "value": 10485760, "unit": "B", "validation": "custody", "exhaustion": "truncate+PARTIAL", "why": "10MiB"},
+      {"name": "total_evidence_bytes", "value": 104857600, "unit": "B", "validation": "custody+publication", "exhaustion": "fail-closed", "why": "100MiB per-exec total"},
+      {"name": "dir_entries", "value": 10000, "unit": "count", "validation": "publication", "exhaustion": "conflict/refuse", "why": "namespace enumeration bound"},
+      {"name": "cleanup_seconds", "value": 60, "unit": "s", "validation": "cleanup", "exhaustion": "ORPHAN_RISK flag", "why": "bounded reap"}
+    ],
+    "additional_independent_bounds": {"temp_artifact_bytes": "covered by total_evidence_bytes", "finalized_artifact_bytes": "covered by total_evidence_bytes", "total_physical_storage": "deferred to evidence-store milestone (DEC-REHP-19/65)", "namespace_enumeration": "dir_entries", "lock_waiting": "lock_timeout_seconds", "process_termination": "cleanup_seconds", "output_collection": "stdout/stderr_bytes", "inherited_handle_retention": "bounded read timeout (covered under output bounds)"}
+  },
+  "ECG_PCT": {
+    "initial_boundary": "REHP-1B synthetic direct-child execution only — single child process, no descendant guarantees",
+    "unsupported_models": "multi-process trees, detached/daemon children, shell-spawned descendants — NOT supported in 1B",
+    "orphan_risk": "ORPHAN_RISK flag = cleanup uncertainty recorded; does NOT establish successful descendant cleanup",
+    "inherited_handles": "descendant-held pipes classified; bounded read",
+    "acceptance_restrictions": "1B tests use only synthetic direct children; no general engineering execution adoption",
+    "job_object_scope": "Windows Job Objects assessed in separately authorized work (assign-before-unrestricted-execution, descendant escape limits, bounded termination)",
+    "mandatory_before_1e": "ECG-PCT containment MUST be established and verified before REHP-1E operational adoption",
+    "no_containment_impl_no_diagnostic": true,
+    "no_general_readiness_claim": true
+  }
+}

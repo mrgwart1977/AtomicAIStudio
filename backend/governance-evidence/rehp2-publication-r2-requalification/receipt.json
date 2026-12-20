@@ -1,0 +1,13 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "byte_verification": "independent rewalk + rehash pending below",
+ "cumulative": {
+  "manifest_entries": 592,
+  "packages": 93
+ },
+ "entry_count": 39,
+ "kind": "receipt/v1",
+ "manifest_sha256": "17075da913dbe17ada9be52f46d8b1ee1e60f48eae7a35838c16b0069d7ea1ab",
+ "namespace": "backend/governance-evidence/rehp2-publication-r2-requalification/",
+ "seal": "2026-12-13T01:37:00Z"
+}

@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1bh3-i-r3-r2-gate0a-checkpoint",
+ "schema": "rehp1bh3ir3r2-checkpoint/v1",
+ "created_utc_observed": "2026-12-07T04:05:00Z",
+ "timestamp_provenance": "machine-observed local->UTC at Gate-0 completion",
+ "authorization": "DEC-REHP-621..644",
+ "gate0": {
+  "remote_main": "origin/main == 3628aa21e121c2fc7973f65f677c9654e0b1d101 (fresh fetch); tree b980dfc45d46f72ad33587b4c1f514063174cdab; ordered parents [b6c84b28bbce53150eaa381ad47bf2139411a7ee, 06be95b6150836b8340f0c25a7f10c76eda4c62b]",
+  "candidate": "36b4c6eba31cb037c12ae54f1275153d5c37fc83; tree af69b051f21119b0b8aaaf47619e59b754197df1; parent 3628aa21; six paths exact (4M+2A); lineage.py unchanged; r3 worktree 0 tracked modifications",
+  "local_main_ref": "3fecfedadc68 - STALE, non-authoritative (F81); no reset/sync performed",
+  "remote_state": "candidate branch absent; zero PRs for head",
+  "h3i_stopped_worktree": "byte-exact per prior re-hash (6 identities MATCH)",
+  "h12h1_worktree": "06be95b6 clean",
+  "r3r1_custody": "manifest d9fe26a3cda6775e MATCH reported prefix; receipt fe741e55; all 4 artifacts hashed",
+  "fingerprints": "recomputed multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH; pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH",
+  "digests": "membership 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a; policy d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b - both canonical MATCH",
+  "conditional_exceptions_6": "env.symlinks-not-permitted x2 execbind + env.symlink-privilege-unavailable x4 (1 integrity + 3 enrollment reparse/lock) under local-windows-py3.14",
+  "local_skips_17": "identical set recorded (gate0-verification r3-r1)",
+  "ci_skips_10": ["tests/test_c15_cli_detect.py::test_symlink_rejected","test_c15_cli_detect.py::test_symlinked_ancestor_rejected","test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused","test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch","test_m3.py::test_release_resolution_real_github","test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness","test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped","test_m4_2a.py::TestRealSdServer::test_real_graceful_stop","test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails","test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"],
+  "ruleset": "26991619 active", "otel": "1.45.3", "ceilings": "2x75min", "migration": "0030_u4",
+  "verdict": "GATE 0 PASS"
+ },
+ "binds": {"decs": "621-644", "findings": "F78-F83 (+F70-F77 preserved incl. F54 root-lock maintenance)", "regression_inventory": "N=29 = 26 original + 3 guard; collection 4846; Tier-2 gov-infra expected 300 subject to exact reconciliation", "allowances": "historical exception x1, push x1 (non-force), draft PR x1, initial applicable exact-head CI x1, read-only artifact retrieval, unique evidence", "prohibitions": "section 19 verbatim (no source/test edits, no local pytest/verifier/collection, no merge/promotion/ready-transition, no dispatch/rerun, no branch/worktree/evidence ops)", "stop_conditions": "section 18 verbatim"}
+}

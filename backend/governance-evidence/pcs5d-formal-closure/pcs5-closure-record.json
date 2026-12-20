@@ -1,0 +1,62 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "chronology": "OD100 preparation; OD101 stop; OD102 correction 1; OD103 stop; OD104 correction 2 + authority reconciliation; OD105 publication + PR qualification; OD106 integration Outcome B; OD107 supplementary Outcome A",
+ "created_as": "ONE COMPLETE authoritative create-only closure decision - components bind together, never activated separately",
+ "decision": "PCS-5 FORMALLY CLOSED - DOCUMENTATION SYNCHRONIZATION ACCEPTED - ACTIVE SUBSTANTIVE BASELINE UNCHANGED",
+ "effective_utc": "2026-12-13T23:30:00Z",
+ "evidence_identities": "package manifest sha256 6db3635f (OD107) + this manifest (see manifest.json)",
+ "gate_ledger": "30/30 PASS",
+ "historical_failures_preserved": [
+  "OD101 Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED",
+  "OD103 Outcome C + RP5-18/19 FAIL + RP5-30 BLOCKED",
+  "OD106 Outcome B",
+  "49157399437/1 cancelled",
+  "48788096420/1 unsuccessful + /2 qualifying",
+  "all REHP-2 and PCS-4 noncompliances"
+ ],
+ "integrated": {
+  "boundary": "AGENTS.md +4/-4, ROADMAP.md +3/-3 - documentation only",
+  "merge_commit": "a65e2291666c812c799b699c9255f8ba72ef2d2e",
+  "merged_at_utc": "2026-12-13T20:06:02Z",
+  "parents": [
+   "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+   "bf453298f7306cb19600782b6a7389c3bc16ef2a"
+  ],
+  "pr": 250,
+  "tree": "7705be962be612a47852caf4da2c4d070c0e0ca3"
+ },
+ "kind": "authoritative-closure-record",
+ "open_risk": "F-2-352 recurring 75-min backend-leg timeout risk remains OPEN for prospective engineering",
+ "program": "PCS-5 (documentation synchronization)",
+ "qualifying_occurrence": "49157399437/2 (all 7 contexts success; ci-accept/v2 PASS; qualification completed 2026-12-13T22:44:30Z)",
+ "remaining_holds": [
+  "REQ-2-08/D8",
+  "REQ-1D-10",
+  "ECG-PCT + G1/G1-R1",
+  "REHP-1E operational adoption",
+  "C4 (47 checks)",
+  "M4.1/C5",
+  "DeepSeek B2b",
+  "RR-05",
+  "Req-4",
+  "AEC-R13..15",
+  "Track A / S1-O / KC02/03 / BK01..10",
+  "independent encrypted recovery",
+  "RGH-1D integrated acceptance",
+  "production release / provider calls / unapproved downloads / spending / downstream implementation",
+  "REHP-2-H1..H3 prospective only (75->90min preferred proposal, not ratified)"
+ ],
+ "schema": "formal-closure/v1",
+ "substantive_authority": {
+  "activation": "DEC-REHP2-C-R1-OD99 @ 2026-12-13T17:41:54Z",
+  "baseline": 5138,
+  "checkpoint": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "digests": [
+   "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527",
+   "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b"
+  ],
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3",
+  "unchanged": true
+ },
+ "unsuccessful_occurrence": "49157399437/1 (cancelled backend-314 at configured 75-min ceiling; aggregate FAIL applicable-not-success:backend-314=cancelled) - permanently preserved"
+}

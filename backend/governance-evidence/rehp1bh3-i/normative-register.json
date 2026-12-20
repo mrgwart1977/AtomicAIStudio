@@ -1,0 +1,40 @@
+{
+ "artifact": "rehp1bh3-i-normative-register",
+ "schema": "rehp1bh3-i-register/v1",
+ "deliverables": [14,15,16,17,18,19,20,21,22,23],
+ "created_utc_observed": "2026-12-07T07:35:00Z",
+ "normative_text": {
+  "ECG-R45": "Each governed execution SHALL publish one immutable actual-process-exit observation record distinguishing creation failure, direct observed exit, wrapper/component exit, timeout, cancellation, termination and UNKNOWN; the record SHALL bind method, value or UNKNOWN state, observation time and sequence; observation SHALL be distinguished from durable publication.",
+  "ECG-R46": "Composed executions SHALL declare component identities with role and explicit authority references; a component role SHALL NOT establish execution authority; reporting components SHALL bind to a parent execution and consume no independent allowance.",
+  "ECG-R47": "Each governed invocation SHALL publish one immutable occurrence record binding execution identity, component, lineage root, namespace, authorization, reservation, operation class and allowance; a non-authoritative rebuildable index MAY be derived; the registry SHALL NOT constitute a competing authority ledger.",
+  "ECG-R48": "Launch linearization and terminal evidence coordination SHALL be separate bounded critical sections; the terminal section SHALL coordinate at namespace scope only, SHALL NOT hold any lock across process lifetime, and SHALL preserve the launch fence guarantee.",
+  "ECG-R49": "Custody records SHALL carry local causal sequence indices allocated under namespace coordination within (root,namespace,execution) domain; gaps SHALL be preserved; no universal or cross-domain ordering SHALL be claimed.",
+  "ECG-R50": "Targeted CI recovery invocations SHALL publish a preventive binding record before submission binding executable, argument identity, source run/attempt, authorized target job/workflow/tested commit/tree, authorization and single-use allowance. (H3-II)",
+  "ECG-R51": "Actual resulting CI attempt, job and evidence SHALL be recorded only by post-observation detective association; submission success SHALL NOT imply recovery success. (H3-II)",
+  "ECG-R52": "Cross-attempt acceptance eligibility SHALL require independently authorized non-transitive single-use records; no automatic inheritance. (H3-II)",
+  "ECG-R53": "Terminal evidence preservation for an already-authorized execution SHALL verify reservation and launch association and SHALL NOT establish new execution, recovery or continuation authority after stop engagement, expiry, revocation or unresolved-state engagement.",
+  "ECG-R54": "Subsequent observations, publications, acceptances and promotions SHALL associate to earlier records only through create-only association records; earlier immutable records SHALL NOT be mutated.",
+  "ECG-R55": "Terminal publication SHALL classify identical-existing (verified no-op), conflicting-existing (refused with discrepancy), missing (publish), partial-preparation and interrupted outcomes; replacement, overwrite and automatic retry are prohibited.",
+  "ECG-R56": "Actual process outcome SHALL be preserved independently of output capture, transformation and publication success; UNKNOWN SHALL remain a first-class outcome value."
+ },
+ "amendments": {
+  "ECG-R11-amend": "Output custody SHALL be represented by six orthogonal per-stream dimensions (completeness, termination, sensitivity, representation, availability, publication) with byte accounting {observed,retained,omitted|null,bound}; a single mutually-exclusive classification is non-conformant.",
+  "ECG-R6-ext": "Sensitive output custody SHALL classify sensitivity per stream at capture; restricted originals publish digest or metadata only; low-entropy sensitive digests SHALL be withheld.",
+  "TEI-ext": "Temporal fields {event,observed,declared,published}_utc + clock_domain + precision + uncertainty_s SHALL be supported; uncertainty unknown = null; values beyond representational ceiling remain representable; accepted time binds only via association records. (foundation H3-I; completion H3-II)",
+  "UEM-ext": "Independent evaluation SHALL cover H3 custody record families; artifact identity SHOULD distinguish archive/extracted/canonical/occurrence. (occurrence family in H3-I; quadruple H3-II)",
+  "AEC-scope-amend": "AEC evaluation scope SHALL extend to H3 record families without granting them acceptance authority. (H3-II)"
+ },
+ "P26_P33": {
+  "P26": "covered by F16 + S30/S46", "P27": "S24-S27 wording-clarified", "P28": "F18 derivation",
+  "P29": "v1/v2 discrimination S-family", "P30": "S34/S35 + withholding rule", "P31": "S48a-d",
+  "P32": "S31 + interruption dispositions", "P33": "foundation: independent-evaluator boundary declared; evaluator implementation held"
+ },
+ "record_schemas": {
+  "ecg-invocation-occurrence/v1": {"required": ["occurrence_id","exec_id","component_id","root_id","ns_id","authorization_id","authorization_digest","reservation_path","operation_class","allowance_id","observed_utc","sequence"], "bound": 65536, "dir": "occurrences"},
+  "ecg-exit-observation/v1": {"required": ["exec_id","method","value_state","observed_utc","sequence"], "optional": ["value","termination_kind"], "bound": 65536, "dir": "exit_observations"},
+  "ecg-output-capture/v1": {"required": ["exec_id","streams","sequence","observed_utc"], "stream_fields": ["completeness","termination","sensitivity","representation","availability","publication","observed_bytes","retained_bytes","omitted_bytes","bound_bytes","sha256","error"], "bound": 65536, "dir": "captures"},
+  "ecg-association/v1": {"required": ["association_id","subject","event_kind","event_utc","sequence"], "optional": ["uncertainty_s","source","note"], "bound": 65536, "dir": "associations"},
+  "ecg-terminal/v2": "v1 fields + custody:{occurrence,exit_observation,capture,sequence,terminal_scope}",
+  "ecg-component/v1": {"required": ["component_id","exec_id","role","authority","sequence"], "optional": ["parent_exec_id","reservation_path"], "bound": 65536, "dir": "components"}
+ }
+}

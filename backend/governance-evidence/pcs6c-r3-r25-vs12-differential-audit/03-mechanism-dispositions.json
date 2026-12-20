@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r25",
+ "doc": "03-m-dispositions",
+ "schema": "disposition/v1",
+ "M11_retained_handle_observation_defect": "NOT ESTABLISHED as a kill mechanism; retained handle exists but does not guarantee OpenProcess success - documented as contract limitation",
+ "M12_exception_swallowing_liveness": "ESTABLISHED - pid_alive collapses all exceptions+death to False; swallows exception type/errno/winerror (observation-contract defect, F-2-823)",
+ "M13_pre_cleanup_evidence_destruction": "ESTABLISHED - sp.terminate() executes after a False result regardless of whether False meant dead or denied; destroys exit status + last-error evidence",
+ "M14_cross_case_state_contamination": "NOT SUPPORTED - per-case fresh jobs/supervisors; no ownership path to probe (see 02)",
+ "M15_job_membership_inheritance": "NOT SUPPORTED - probe verified not member of supervisor job (OD162 in_same_job=False)",
+ "M16_false_positive_observation": "STRUCTURALLY POSSIBLE - dead-but-referenced object can still open -> True; not observed in evidence",
+ "M17_identity_pid_reuse": "NOT SUPPORTED - short window, retained identity checks available; no evidence",
+ "M18_timing_ordering_defect": "NOT SUPPORTED - observation ordering verified vs event stream (probe check at ~t2.3s post-termination)",
+ "summary": "the observed False is compatible with EITHER real termination OR denied-access false-negative; existing evidence cannot discriminate -> narrowest resolution = instrumented VS-12 block capturing exception fields + WFSO + GetExitCodeProcess + job membership BEFORE sp.terminate()",
+ "recorded": "2026-12-17T03:33:30.510392+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "artifact": "rehp1c2final-merge-evidence",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [28, 29],
+  "created_utc_observed": "2026-12-06T01:28:00Z",
+  "timestamp_provenance": "machine-observed",
+  "stage_b_preconditions_reconfirmed": {
+    "origin_main": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a",
+    "pr_head": "657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "pr_base": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a",
+    "pr_state": "OPEN/not-draft/MERGEABLE",
+    "required_checks": "changes pass; backend 3.12/3.14 pass; frontend/tauri-check/package path-skipped",
+    "tracked_cleanliness": "clean",
+    "candidate_immutable": true
+  },
+  "merge_invocation": {
+    "command": "gh pr merge 228 --merge --match-head-commit 657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "argv_exact": ["gh", "pr", "merge", "228", "--merge", "--match-head-commit", "657d7cd7ad130aaf47519cd5ed1c2128251a6573"],
+    "invocation_count": 1,
+    "process_exit": 0,
+    "exit_observed_directly": true,
+    "stdout_stderr": "(no output; empty success)",
+    "no_retry": true,
+    "no_admin_override": true,
+    "no_squash": true,
+    "no_rebase": true,
+    "no_branch_deletion": true
+  },
+  "merged_main_identity": {
+    "merge_commit": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "merge_tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "merge_tree_equals_candidate_tree": true,
+    "parent_first": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a",
+    "parent_first_equals_accepted_main": true,
+    "parent_second": "657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "parent_second_equals_candidate": true,
+    "diff_vs_accepted_main": ["A backend/governance/tei.py", "A backend/tests/test_governance_tei.py"],
+    "existing_tracked_modifications": 0,
+    "pr228_state": "MERGED",
+    "phase_branch_retained": "impl/u5d0b-rehp-1c-ii-tei",
+    "protected_membership_unchanged": true,
+    "policy_unchanged": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "blobs": {
+  "AGENTS.md": "52f2e38c3a15f1110b8c048d006f507d157916aa",
+  "ROADMAP.md": "25b9eeb21e3a19852662b806869f70cdbb799037"
+ },
+ "kind": "committed-document-verification/v2",
+ "verdict": "MATERIALLY CORRECT - zero incorrect closure/hold/adoption/milestone/baseline/digest/noncompliance assertions vs refreshed matrix",
+ "verified": [
+  "REHP-1B-H closed",
+  "REHP-1C parent closed OD77",
+  "IV program closed OD69",
+  "REHP-1D OD75",
+  "REHP-1E OD81 + adoption held",
+  "REHP-2 OD99",
+  "RGH-1C4 OD45",
+  "RGH-1C5 OD55 non-impl",
+  "RGH-1D open",
+  "PCS-1/2/3/4 closed",
+  "PCS-5 not closed",
+  "AEC-R13..15 deferred",
+  "all standing holds"
+ ]
+}

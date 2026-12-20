@@ -1,0 +1,90 @@
+{
+  "artifact": "rehp1civ-a-r544-design-readiness",
+  "schema": "rehp1civ-a-r544-design/v1",
+  "created_utc_observed": "2026-12-09T01:46:00Z",
+  "gate": "PASS — all guarantees resolved within the authorized boundary",
+
+  "D1_failure_inventory": {
+    "integrity_marked": [
+      "timeline_export.py:89 source AssetFile row missing (CL3 db inconsistency)",
+      "timeline_export.py:92 source file unavailable on disk (CL4)",
+      "timeline_export.py:105 _verify_bytes sha mismatch (CL4 source corruption)",
+      "timeline_export.py:418 output verification failure (CL3 produced-output integrity)"
+    ],
+    "ordinary_marked": [
+      "timeline_export.py:216 composite plan missing per-clip metadata (request/planning)",
+      "timeline_export.py:232 insufficient disk (resource condition)",
+      "timeline_export.py:269 no visible lane holds clips (empty plan)",
+      "timeline_export.py:288/376 argv bound exceeded (bounded-input rejection)",
+      "timeline_export.py:325 staged window render failed (subprocess nonzero after _cancel_preempts already ran)",
+      "timeline_export.py:402 export timed out",
+      "timeline_export.py:406 ffmpeg export failed (natural nonzero after _cancel_preempts)",
+      "timeline_export.py:408 ffmpeg produced no output (execution anomaly)"
+    ],
+    "unmarked_unknown": [
+      "timeline_export.py:205 probe failed (ambiguous: corrupt source vs env vs codec)",
+      "timeline_export.py:239 ffmpeg unresolvable (infrastructure)",
+      "OSError from link staging / write_text, unexpected exceptions, WorkerDeadError",
+      "engine: asset registration failure (publication integrity, CL3) — unchanged unconditional 'failed'",
+      "engine: asyncio.CancelledError shutdown — unchanged 'failed'"
+    ],
+    "engine_no_output": "'adapter finished without an output record' = ordinary engine-level failure — arbitrated for opt-in"
+  },
+
+  "D2_exception_classification": {
+    "mechanism": "exception attributes set at raise site: exc.integrity_failure=True / exc.ordinary_failure=True (same precedent as R5.4 JobCancelled.diagnostics); module helpers _ordinary(msg)/_integrity(msg) in timeline_export.py",
+    "precedence": "integrity marker wins if both set (defensive — classification cannot conceal integrity)",
+    "default": "unmarked = unknown materiality -> conservative unconditional 'failed' + retained diagnostics + cancel-acknowledgment in error when flag persisted",
+    "engine_infra": "WorkerDeadError -> unconditional 'failed'/'worker_dead' regardless of markers"
+  },
+
+  "D3_atomic_failure_arbitration": {
+    "mechanism": "opt-in only: single conditional UPDATE ... WHERE id=? AND status='running' VALUES(status=CASE WHEN cancel_requested THEN 'cancelled' ELSE 'failed' END, completed_at=...) — the persisted flag is read inside the same atomic statement; single-writer serialization vs request_cancel's conditional UPDATE",
+    "ordering": "guarded UPDATE executes BEFORE finish_attempt (whose internal commit then lands attempt outcome + fields atomically) — the R5.4.2 publication-before-arbitration lesson applied",
+    "rowcount_0": "defensive only (engine is sole terminal writer): refresh, honor persisted outcome, no overwrite",
+    "cancel_first": "flag committed before UPDATE -> CASE lands 'cancelled' + error='cancelled; superseded failure: {exc}'",
+    "failure_first": "UPDATE lands 'failed' -> later request_cancel reads 'terminal'",
+    "concurrent": "single-writer lock serializes; exactly one conditional transition wins",
+    "event_unset": "arbitration reads only persisted cancel_requested — event presence irrelevant (FA-10)",
+    "txn_failure": "UPDATE/commit exception propagates -> task crash -> _finalize_crash honest 'failed' — no false 'cancelled'",
+    "repeated_cancel": "request_cancel idempotent conditional UPDATE — unchanged",
+    "terminal_events": "single publish after final commit reflects committed status"
+  },
+
+  "D4_success_path_preservation": "R5.4.2 guarded 'succeeded' transition untouched: guard-before-publication, pending-asset rollback on loss, committed-output immutability, persisted-flag authority, event lifetime through commitment",
+
+  "D5_cleanup_feasibility": {
+    "mechanism": "_purge_work_dir returns list of residual paths instead of warns-only (warn retained); opt-in paths consume residue BEFORE terminal commit",
+    "materiality": "residue non-empty -> established recovery mechanism absent for terminal jobs (startup reconcile only re-purges non-terminal rows) -> CL1's 'recoverable through established safe cleanup mechanism' CANNOT be established -> residue is always CL2 unresolved -> material 'failed' with durable diagnostic in job.error",
+    "ordering": "purge BEFORE terminal commit on opt-in cancel/failure paths — no committed outcome is ever overwritten for a later cleanup incident (commitment limitation satisfied)",
+    "paths": "except JobCancelled (opt-in), except Exception (opt-in), guarded-arbitration cancel-wins branch",
+    "non_optin": "unchanged commit-then-purge order and warn-only residue handling",
+    "durable_diagnostic": "job.error carries 'cleanup residue: <n> file(s) retained' — not warning-only"
+  },
+
+  "D6_diagnostic_safety": "bounded str(exc) (adapter messages already bounded, ffmpeg tails pre-truncated to <=300 chars); cancel-ack suffix bounded; no exception serialization, no secrets, no unbounded output; API unchanged",
+
+  "D7_shared_compatibility": "preempt = getattr(adapter,'cancel_preempts_at_commit',False) gates every new branch; non-opt-in JobCancelled/exception/purge order byte-identical; no profile/base.py change; no global precedence change",
+
+  "D8_coverage": {
+    "FR-01": [
+      "opt-in ordinary-marked raise + cancel committed mid-window -> 'cancelled' + superseded diagnostic + no asset + event popped",
+      "opt-in ordinary-marked raise, no cancel -> 'failed'; later request_cancel -> 'terminal' (failure-first immutability)",
+      "opt-in ordinary raise + cancel committed + event popped from registry before raise -> 'cancelled' (persisted authority, event-unset)"
+    ],
+    "FR-02": [
+      "opt-in integrity-marked raise + cancel committed -> 'failed' (integrity precedence)",
+      "opt-in unmarked raise + cancel committed -> 'failed' conservative + cancel-ack in error",
+      "opt-in cancel-wins + un-unlinkable work-dir residue (Windows open-handle) -> 'failed' + durable cleanup diagnostic",
+      "non-opt-in ordinary-marked raise + cancel -> 'failed' unconditional (compat preserved)"
+    ],
+    "complementary": "ER-02 covers committed-success immutability; ER-03 acceptance transitions; ER-04 opt-in isolation; R5.4 8 identities cover adapter subprocess masking; 25+71 compat batches",
+    "sufficiency": "2 identities sufficient — each exercises multiple job instances sequentially with deterministic barriers"
+  },
+
+  "D9_gate": {
+    "file_boundary": ["app/domain/jobs.py", "app/adapters/timeline_export.py", "tests/test_c5b_export_cancel.py"],
+    "budgets": "implementation 1; freeze 1; V2/V3/V4/V5/V6 once each; commit 1; package 1",
+    "verdict": "PASS"
+  }
+}

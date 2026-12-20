@@ -1,0 +1,38 @@
+{
+  "schema": "pcs6cr3r7-findings/v1",
+  "new": [
+    {
+      "id": "F-2-784",
+      "title": "OD145 synthetic observation began ~105s before prospective plan seal",
+      "disposition": "permanent execution-precondition discrepancy",
+      "nature": "procedural"
+    },
+    {
+      "id": "F-2-785",
+      "title": "OD145 gate-ledger arithmetic inconsistent: reported 25P/5A but 6 assessed IDs enumerated",
+      "disposition": "permanent ledger defect; effective 6 assessed",
+      "nature": "ledger"
+    },
+    {
+      "id": "F-2-786",
+      "title": "OD141 manifest digest not reproducible from manifest.json bytes (recorded d3ccb0b0cd2f… vs actual d3ccb0b08a4b…); all 10 entries byte-verify — custody-metadata defect from documented post-E3 re-seal",
+      "disposition": "permanent; content custody intact",
+      "nature": "custody-metadata"
+    }
+  ],
+  "preserved": {
+    "F-2-766": "OPEN",
+    "F-2-768": "OPEN",
+    "F-2-777": "locally corrected",
+    "F-2-778": "OPEN",
+    "F-2-779": "observed-not-causal",
+    "F-2-780": "permanent",
+    "F-2-781": "demonstrated",
+    "F-2-782": "permanent",
+    "F-2-783": "permanent",
+    "102-execution": "actual",
+    "OD141-V6": "unsuccessful",
+    "OD144-V6": "ineligible",
+    "49464062375/1": "unsuccessful"
+  }
+}

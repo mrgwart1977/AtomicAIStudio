@@ -1,0 +1,50 @@
+=== EXACT SUPPLEMENTAL EXECUTION PROPOSAL (§99-§110) ===
+STATUS: PREPARED FOR OWNER EXECUTION ADMISSION —
+SUPPLEMENTAL WRITES AND TRANSFER NOT AUTHORIZED. (§110)
+
+POPULATION: source files 36 | logical mappings 36 | new
+unique objects 36 | dup-within 0 | base-object refs 0 |
+logical source bytes 1,614,366 | new payload bytes 1,614,366.
+
+DESTINATIONS (static prep only — verified READ-ONLY now,
+no dirs created):
+  D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001
+    (parent exists; root ABSENT — create-only; vol 5E903D13)
+  E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-postseal-supplement-001-backup
+    (parent exists; root ABSENT — create-only; vol B656AADA)
+  Devices distinct (Disk0/Disk2); no reparse; capacity trivial
+  (~1.7 MB vs ≥93 GB free each).
+
+EXACT OBJECTS:
+  supplemental index 9,204 B sha256
+    8309b2595d53fcc671affa7ef79bade71eb889aa8807b533fd47903e2aa536a1
+    (schema v1 — binds base index sha + base inventory sha +
+    both base gen ids + supplement id; 36 rows {sha,bytes,
+    refs[],layer:'supplement'}; byte-identical both dests)
+  supplemental metadata 802 B sha256
+    b6e46287510e81938b5a728eca86aefb93c96bf0b506f8d64212e72508f59dda
+  retained/dest = 1,614,366 + 9,204 + 802 = 1,624,372 B
+  combined retained = 3,248,744 B
+
+PROPOSED OP CLASSES (same admitted mechanics as base):
+  dir creates: D 2 (genroot+objects) + E 2 (genroot+objects) = 4
+  payload tmp-create 36×2 = 72 | finalize 72
+  index create 1×2 = 2 | metadata create 1×2 = 2
+  TOTAL WRITES = 152  (proposed ceiling)
+  verify reads: (36+1+1)×2 = 76
+  copy-time identity: source stat + inline sha per object = 36
+  peak temp/dest = largest file 841,122 B
+  peak occupancy/dest ≈ 1.63 MB + residue ≤0.84 MB
+  cleanup allowance: owned .tmp only (failure path)
+  DURATION ceiling: 300 s combined (1.7 MB — generous bound)
+  owned-staging: objects\.tmp-<uuid>-<sha>, same-volume,
+    no-overwrite finalize — identical contract to base driver.
+
+FUTURE ACCEPTANCE (§109): after supplemental execution,
+destination-local acceptance = supplemental index+metadata+
+36 objects verified per destination + logical mappings
+re-validated; base-generation integrity carried by THIS R55C
+acceptance (unchanged identities) — full base re-read only on
+integrity-trigger (digest/structure anomaly or owner-directed).
+Backup transfers copy primary supplemental bytes (byte-
+identical index/meta enforced by hash equality).

@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6b-aggregate/v1",
+  "contract": "ci-accept/v2",
+  "disposition": "PASS",
+  "run_id": "49463035541",
+  "run_attempt": "1",
+  "event": "pull_request",
+  "changes_required_success": true,
+  "failures": [],
+  "inapplicable_groups": {
+    "backend-312": "skipped/ok",
+    "backend-314": "skipped/ok",
+    "frontend": "skipped/ok",
+    "package": "skipped/ok",
+    "tauri-check": "skipped/ok"
+  },
+  "independent_groups": {
+    "backend": false,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "union_prerequisite_enforcement": "verified — legitimate skipped unions valid under classifier-bound inapplicability",
+  "artifact": "governance-accept-49463035541-1 (id 16843482070, 423 bytes)"
+}

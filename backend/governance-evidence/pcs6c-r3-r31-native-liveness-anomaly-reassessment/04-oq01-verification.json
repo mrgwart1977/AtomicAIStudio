@@ -1,0 +1,31 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "04-oq01-evidence",
+ "schema": "verify/v1",
+ "evidence_source": "oq-results.json ee064f28... + launcher state (entry 05/01 of OD169 pkg)",
+ "probe": {
+  "pid": 38292,
+  "cmd": "python.exe -B -c 'import time;time.sleep(20)'",
+  "creation": "default Popen, retained handle, driver-owned"
+ },
+ "O4_query": {
+  "fn": "pid_alive_vs12_obs (one os.kill(pid,0) invocation)",
+  "result": "EXCEPTION -> alive=False",
+  "exc": {
+   "type": "OSError",
+   "errno": 9,
+   "winerror": 6,
+   "str": "[WinError 6] The handle is invalid"
+  }
+ },
+ "bracket": {
+  "O3": "retained handle -> WAIT_TIMEOUT + STILL_ACTIVE (running)",
+  "O5": "retained handle -> WAIT_TIMEOUT + STILL_ACTIVE (running)"
+ },
+ "classification": "FALSE_NEGATIVE_OBSERVATION (correct per sealed decision table)",
+ "substitutions_active": "NONE during OQ-01 (no patches until OQ-04+)",
+ "identity": "O3/O4/O5 bound to same sp object/pid/handle; pid_match True at both brackets",
+ "support_assessment": "false-negative classification FULLY SUPPORTED for the observed interval; continuous survival beyond interval not claimed (probe terminated at cleanup after O5 - normal)",
+ "significance": "first captured proof that the governing query can fail with a handle-invalid error on a process the retained-handle evidence shows running - reproduces F-2-823's predicted failure mode; candidate mechanism for F-2-812 (NOT established)",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

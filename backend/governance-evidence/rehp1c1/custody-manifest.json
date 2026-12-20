@@ -1,0 +1,73 @@
+{
+  "schema": "rehp1c1-manifest/v1",
+  "artifact": "rehp1c1-custody-manifest",
+  "created_utc_observed": "2026-12-05T20:04:33Z",
+  "assembly": "programmatic",
+  "self_digest_excluded": true,
+  "artifact_count": 4,
+  "halted_stage": true,
+  "deliverable_mapping": {
+    "cevif-formal-evidence.json": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "gate0a-checkpoint.json": [
+      1
+    ],
+    "pre-source-spec.json": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "stop-preservation.json": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ]
+  },
+  "entries": [
+    {
+      "file": "cevif-formal-evidence.json",
+      "sha256": "a612fca388f3451b7925e70ce4f63d140b6350752e9aedaa2b219fd3acf20398",
+      "size_bytes": 4250
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "156f5dea36457f1ecdb36dd8c00144602b2f1f9429727966b10d61a2ba0a3e78",
+      "size_bytes": 4135
+    },
+    {
+      "file": "pre-source-spec.json",
+      "sha256": "ec13fea72ebcc7dea895968e204474f3a0871710c3ce83acbd5a07c27feffd11",
+      "size_bytes": 11528
+    },
+    {
+      "file": "stop-preservation.json",
+      "sha256": "ee4bfc558d5d9b3b06d331f9a06f13c896051fab14f9f5a8d10b634ead4fd3c5",
+      "size_bytes": 1971
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "dispositions": "29 PASS / 1 FAIL (FC-R2-20) / 0 PARTIAL; ledger sealed before activation; activation precondition (all-30-PASS) NOT met - promotion prohibited",
+ "gates": {
+  "FC-R2-01": {
+   "basis": "authority DEC-REHP2-C-OD98 complete: 24/24 sections + END marker received before start",
+   "verdict": "PASS"
+  },
+  "FC-R2-02": {
+   "basis": "fresh namespace backend/governance-evidence/rehp2-formal-closure/ created, no overwrite",
+   "verdict": "PASS"
+  },
+  "FC-R2-03": {
+   "basis": "cumulative governed custody 98 packages / 802 entries verified pre-seal (OD97 50, manifest a52ea997, byte-verify PASS; chain OD96 97/752 OD95 96/705 OD94 95/695 OD93 94/645 OD92 93/592)",
+   "verdict": "PASS"
+  },
+  "FC-R2-04": {
+   "basis": "OD97 manifest a52ea9978b97a5f70c674a5b8791e85259c08dbdb75474288c689c52993b8b89, receipt + byte-verify PASS",
+   "verdict": "PASS"
+  },
+  "FC-R2-05": {
+   "basis": "previous active authority preserved: checkpoint 1e300e38 / tree 4b872a5b / occurrence 48997762362/1 / baseline 5040; prior acceptance + promotion records immutable",
+   "verdict": "PASS"
+  },
+  "FC-R2-06": {
+   "basis": "live remote main = a67bafbc exactly (gh api verified at preflight; no advancement since OD97 seal)",
+   "verdict": "PASS"
+  },
+  "FC-R2-07": {
+   "basis": "single authorized invocation gh pr merge 249 --merge --match-head-commit ccac2f23... exit 0 at 16:07:12Z; M first parent 1e300e38, second ccac2f23; PR #249 MERGED 16:07:16Z; no retry/alternate/bypass/branch deletion",
+   "verdict": "PASS"
+  },
+  "FC-R2-08": {
+   "basis": "merge tree 22bcab7f == candidate tree exactly; cumulative 9-file boundary +3,657/-7 recovered",
+   "verdict": "PASS"
+  },
+  "FC-R2-09": {
+   "basis": "fresh push occurrence 49131992264/1 on main @ a67bafbc, naturally triggered, checkout tree 22bcab7f",
+   "verdict": "PASS"
+  },
+  "FC-R2-10": {
+   "basis": "all seven required contexts success + ci-accept/v2 semantic PASS (4 independent groups, push event); no skipped applicable context; no cross-occurrence aggregation",
+   "verdict": "PASS"
+  },
+  "FC-R2-11": {
+   "basis": "complete three-role enforcement on merged main: pip 26.3 identity, qualified resolver artifact, 39/39/38 wheels, hash+size verify, offline install, editable build, env identity bound, drift pass",
+   "verdict": "PASS"
+  },
+  "FC-R2-12": {
+   "basis": "D-PUB-1..4 corrections exercised on merged main: 0 unexpected/0 missing/0 .part residue; verify-wheelhouse pass all legs",
+   "verdict": "PASS"
+  },
+  "FC-R2-13": {
+   "basis": "D4 smoke v2 PASS both backend legs: middleware_reached, provider_call_count=1, correct job binding",
+   "verdict": "PASS"
+  },
+  "FC-R2-14": {
+   "basis": "backend-312 producer success; same-occurrence reference transfer bound to M/tree/run/attempt/producer job; actual packaging comparison PASS; expected-lock diagnostic separately pass",
+   "verdict": "PASS"
+  },
+  "FC-R2-15": {
+   "basis": "NSIS installer artifact produced (~76.7MB), retained, not released/distributed/installed",
+   "verdict": "PASS"
+  },
+  "FC-R2-16": {
+   "basis": "backend-312: 5128 passed/10 skipped/0 failed (3123.59s); backend-314: 5128/10/0 (3566.84s); 0 errors; 0 duplicate identities; exit 0 both",
+   "verdict": "PASS"
+  },
+  "FC-R2-17": {
+   "basis": "exact 10 provider skip node IDs recovered verbatim from both evidence jsonl records, identical both legs, all approved env-gated dispositions; zero protected CI skips",
+   "verdict": "PASS"
+  },
+  "FC-R2-18": {
+   "basis": "mandatory identities verified: historical 32 + IV45 + 1D42 + 1E30 + foundation30 + OD87-20 + OD89-20 + OD91-12 + OD93-16 all executed/pass-or-approved on both merged-main legs; dep_lock91+verifier79=170; no overlap-summing",
+   "verdict": "PASS"
+  },
+  "FC-R2-19": {
+   "basis": "collection-set reconciliation: merged-main collections (both legs, CI evidence) byte-identical to retained OD96/OD93 collections - set AND order equality verified programmatically",
+   "verdict": "PASS"
+  },
+  "FC-R2-20": {
+   "basis": "IDENTITY DISCREPANCY: authorized proposed digests 2b0e8b0d/a247e9bc do NOT equal ratified-recipe recomputation of retained collections. Ratified recipes (nodeid-set/order-lf-utf8/v1, no trailing newline, SHA-256) yield set=dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527 order=30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b. The recorded values are the file-bytes convention (sha256 of raw collected file = a247e9bc; sorted-lines-with-trailing-LF = 2b0e8b0d), first recorded at OD91 canonical-digests.json (5122: e237b387/188e4100, also file-bytes) and propagated through OD93/OD96/OD97 records into the authorization. Active 5040 baseline 8147b18e/30641d3f and intermediate 5090 bbedfaba/ec9fd93c + 5110 41191c28/3dcaaca2 all verify under the RATIFIED recipe - convention change began at OD91. Collection itself fully verified (5138 = baseline + exactly 98); only the recorded digest VALUES deviate",
+   "verdict": "FAIL"
+  },
+  "FC-R2-21": {
+   "basis": "exact +98 identity progression verified at identity level: 5040+30=5070 (foundation, canonical 5a839fb2) +20=5090 (OD87) +20=5110 (OD89) +12=5122 (OD91) +16=5138 (OD93); chain diffs computed: 5090->5110 +20/-0, 5110->5122 +12/-0, 5122->5138 +16/-0, 5090->5138 +48/-0; removing all 98 identified additions from the 5138 collection yields exactly 5040 nodes reproducing BOTH baseline digests under ratified recipes",
+   "verdict": "PASS"
+  },
+  "FC-R2-22": {
+   "basis": "Tier-1 ratified membership 2190+12 preserved (standalone manifest+policy --require-ratified PASS on merged-main occurrence); policy digest d3b7d962 unchanged; Tier-2 reconciled: 476+98=574 nodes / 16+1=17 files (all 98 additions are governance-infrastructure nodes; dep_lock.py test file is the +1 file); descriptive inventory only - no enforcement membership change",
+   "verdict": "PASS"
+  },
+  "FC-R2-23": {
+   "basis": "approved skip registry unchanged: 10 CI env-gated skips exact; 17 local skips exact (OD96 canonical 5121/17/0); no registry modification",
+   "verdict": "PASS"
+  },
+  "FC-R2-24": {
+   "basis": "REQ-2-01..07 each satisfied with exact implementation+evidence mapping on merged main; REQ-2-08 deferred under existing authority",
+   "verdict": "PASS"
+  },
+  "FC-R2-25": {
+   "basis": "F-2-01..220 + R2-S01..150 preserved; all permanent noncompliances preserved (OD85, OD87x2, failed occurrences 49034033651/1 + 49051317057/1, V7-a/b/c, OD94 noncompliance, original + corrected ledgers); F-2-221..235 registered incl. F-2-235 digest-convention defect",
+   "verdict": "PASS"
+  },
+  "FC-R2-26": {
+   "basis": "resource arithmetic corrected append-only: backend-312 job 3187s/4500s = 70.82% (corrects OD97 report 76%), headroom 1313s; backend-314 3641s headroom 859s; package 539s headroom 1261s; job-duration vs pytest-duration distinguished",
+   "verdict": "PASS"
+  },
+  "FC-R2-27": {
+   "basis": "ruleset 26991619 active: 7 required contexts @15368, strict checks, SHA-pinned actions, no bypass; A+ + AT-01..10 preserved",
+   "verdict": "PASS"
+  },
+  "FC-R2-28": {
+   "basis": "OD56 continuity reassessed: no new material evidence loss/corruption/storage failure/unauthorized modification; Track A deferred; RGH-1D open; independent encrypted recovery still unestablished (standing limitation, not new risk)",
+   "verdict": "PASS"
+  },
+  "FC-R2-29": {
+   "basis": "create-only promotion transaction NOT executed: FC-R2-20 fail prevents the \"all 30 PASS\" precondition; authorized digest identity is inconsistent with ratified-recipe recomputation; no promotion attempted",
+   "verdict": "FAIL-derived"
+  },
+  "FC-R2-30": {
+   "basis": "standing holds preserved: worktree b6c84b28 +4 files +294/-68, stale main 3fecfeda, all worktrees, integrated branch, all prior closures, all held items",
+   "verdict": "PASS"
+  }
+ },
+ "kind": "final-acceptance-gate-ledger/v1",
+ "seal": "machine-observed at package seal"
+}

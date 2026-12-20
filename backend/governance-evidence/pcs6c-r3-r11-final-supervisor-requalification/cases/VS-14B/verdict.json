@@ -1,0 +1,46 @@
+{
+ "verdict": "REFUSED-BUDGET",
+ "detail": "execution budget exhausted (1>=1)",
+ "events": [
+  {
+   "t": 0.000112,
+   "t_abs": 1797396530.9619,
+   "kind": "init",
+   "case": "VS-14B",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.000957,
+   "t_abs": 1797396530.9627416,
+   "kind": "runtime-verified",
+   "path": "C:\\Python314\\python.exe",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+   "version": "3.14.7"
+  },
+  {
+   "t": 0.017195,
+   "t_abs": 1797396530.978981,
+   "kind": "inventory-pre",
+   "n": 12,
+   "missing": 0
+  },
+  {
+   "t": 0.018148,
+   "t_abs": 1797396530.97993,
+   "kind": "observer-native-ready",
+   "mechanism": "ReadDirectoryChangesW-sync"
+  },
+  {
+   "t": 0.018412,
+   "t_abs": 1797396530.9801934,
+   "kind": "observe-start",
+   "min_seconds": 1.5
+  },
+  {
+   "t": 1.519012,
+   "t_abs": 1797396532.4807947,
+   "kind": "observe-complete",
+   "elapsed": 1.5006
+  }
+ ]
+}

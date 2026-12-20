@@ -1,0 +1,33 @@
+=== REPORTING CORRECTIONS + FINDING ASSESSMENT (§27-§30) ===
+
+C-1 ENVELOPE ARITHMETIC (§27): 1,188,992 B discrepancy fully
+  attributed = 208,992 B index objects + 980,000 B arithmetic
+  error in the R55B7 bound (correct value 2,006,096,928 B,
+  over-counted safe direction). Original report preserved
+  unchanged. Error NOT carried into this envelope (see 09:
+  attribution is exact 708,713 B, no arithmetic remainder).
+
+C-2 INVOCATION SPLIT (§28): 4/4/1 superseded by 5/3/1; total
+  9 unchanged. Preserved with correction.
+
+§29 FINDING-REGISTRATION ASSESSMENT:
+  C-2 is an occurrence-classification defect — adequately
+  represented inside i11's authority/reporting scope; NOT a
+  new finding (would duplicate).
+  C-1 is an envelope-arithmetic defect in agent-produced
+  bound composition — OUTSIDE i11's owner-operation scope.
+  Registered as NEW FINDING:
+    F-2-849 i12 — R55B7-era envelope arithmetic error
+    (980,000 B over-count; safe direction, no artifact
+    impact; originals preserved).
+    Disposition: CLOSED-RECONCILED — corrected value
+    established, permanent control = §30 mechanical
+    derivation (C3 class) applied to all envelope totals
+    henceforth. Nonblocking.
+  No concealed material discrepancy; no duplicate finding.
+
+§30 MECHANICAL DERIVATION: all counters in this package
+(custody, invocations, op classes, source/unique/dup
+populations, bytes, verification totals, gate-ledger and
+matrix totals) are derived from the structured inventory/
+occurrence populations, not transcribed.

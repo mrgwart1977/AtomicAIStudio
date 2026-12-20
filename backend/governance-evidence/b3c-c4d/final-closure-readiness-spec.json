@@ -1,0 +1,30 @@
+{
+  "artifact": "c4d-final-formal-closure-readiness-specification",
+  "schema": "b3c-c4d-finalclosure/v1",
+  "created_utc": "2026-12-05T06:19:40Z",
+  "status": "READINESS SPECIFICATION ONLY — no closure operation executed; every step requires separate explicit owner authorization",
+  "proposed_procedure": [
+    "1. final read-only closeout reconciliation",
+    "2. exact-head documentation merge (PR #224, head 3c2895968095d00d4412bba37ebd8f317921af81)",
+    "3. exact merged-main parent and tree verification (expected ordered parents [da6246a, 3c28959]; expected tree e453b1f8990aaba2d3f3be68d3cae9d8db52dae9)",
+    "4. one fresh normal main push-triggered CI workflow",
+    "5. all six required contexts actually executed successfully",
+    "6. both complete canonical backend sessions — required: 4633 collected; 4623 passed; 10 exact established unprotected skips (test_c15_cli_detect x2, test_c2b2a_validation_permit x2, test_m3 x1, TestRealSdServer x5); zero failures; actual pytest exit 0; all 193 qualification / 227 enrollment / 2190 protected / 87 governance-infrastructure nodes passed; l91, x10 and a87 passed; zero governance violations",
+    "7. fresh packaging verification",
+    "8. dependency and performance reconciliation (incl. otel-api 1.45.3 pin + sqlalchemy 2.1.10 CI identity)",
+    "9. exact unchanged governance membership (2190/5aeb48be) and policy (d3b7d962)",
+    "10. accepted checkpoint promotion",
+    "11. original PR #220 supersession — RECOMMENDED only after successful closeout merged-main verification and accepted checkpoint promotion (proposed text prepared in docs/u5d0b-b3c-consolidated-closeout.md §14)",
+    "12. consolidated b3-C formal closure declaration"
+  ],
+  "expected_identities": {
+    "candidate": "3c2895968095d00d4412bba37ebd8f317921af81",
+    "candidate_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+    "base": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "migration_head": "0030_u4"
+  },
+  "mandatory_stops": "accepted-checkpoint/membership/policy/fingerprint discrepancy; unexpected merged-main parents or tree; CI failure/cancellation/timeout; skipped backend leg on push; inventory drift; any need for correction",
+  "explicitly_not_done": ["no merge", "no checkpoint promotion", "no PR #220 modification", "no closure declaration", "no branch deletion"]
+}

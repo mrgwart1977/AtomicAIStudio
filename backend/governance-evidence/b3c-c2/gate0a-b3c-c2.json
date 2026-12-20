@@ -1,0 +1,8 @@
+{
+  "checkpoint": "gate0a-b3c-c2",
+  "authorization": "beta3-C-II synthetic qualification association and applicability — bounded implementation + exact-head verification",
+  "accepted_main": {"commit": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a", "tree": "c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38"},
+  "baselines": {"collection": 4481, "c1": 43, "enrollment": 227, "protected": 1997, "files": 20, "gov": 85, "disp": 6, "migration": "0030_u4", "membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "boundary": {"new_files": ["backend/app/domain/qualification_applicability.py", "backend/tests/test_qualification_c2.py"], "modified_files": [], "branch": "feat/u5d0b-b3c2-qualification-applicability", "strict_parent": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a"},
+  "stops": ["baseline mismatch", "K1-K3 blocker", "boundary overflow", "protected-test edit", "contract evolution needed", "verification failure"]
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": "rehp0-final-custody-manifest",
+  "schema": "rehp0-custody/v1",
+  "created_utc": "2026-12-05T15:12:00Z",
+  "note": "records all rehp0 artifact SHA-256 + byte sizes; does NOT contain its own digest — the manifest digest is reported in the delivery report outer receipt",
+  "owner_authorization": "DEC-REHP-01..12; Alternative C; read-only",
+  "accepted_checkpoint": "73aac41d5933d8cec96979aba284a55be461d6f1",
+  "artifacts": [
+    {"path": "gate0a-checkpoint.json", "sha256": "fdab741a5fc128a1f1f5f000cfb8044eb25233af017ebc5d92fd77a9585a7151", "bytes": 4190, "deliverables": [1]},
+    {"path": "a1-closure-reporting-reconciliation.json", "sha256": "a5e976f142d61d2008f13217b7aaadb5cc53347f91a54f3954595757deef2d37", "bytes": 3225, "deliverables": [2]},
+    {"path": "a2-architecture-inventory.json", "sha256": "0fd34b8b2493f4acbc393ce4a364c2cdb09136cdbd472f4814183600dc8b86eb", "bytes": 6699, "deliverables": [3]},
+    {"path": "a3-incident-inventory.json", "sha256": "19526845e65b8336f9cf07bead90980ec192a9fb3b1ed1500918c7fa80cda5bd", "bytes": 9879, "deliverables": [4]},
+    {"path": "a4-dependency-assessment.json", "sha256": "f520c320dc6db9bac8d4479c5b710d4b00bcb7143538b09667811531866b1953", "bytes": 4770, "deliverables": [5]},
+    {"path": "a5-a8-execution-evidence-assessments.json", "sha256": "16df4ed9e65b8336f9cf07bead90980ec192a9fb3b1ed1500918c7fa80cda5bd", "bytes": 8035, "deliverables": [6, 7, 8, 9]},
+    {"path": "a9-a12-acceptance-architecture.json", "sha256": "d612df969136e63a0c386629a22c3cab5305c3c9f1401df27a6df7aaa93b72de", "bytes": 6831, "deliverables": [10, 11, 12, 13]},
+    {"path": "a13-a16-environment-packaging-g1r1.json", "sha256": "5849cfb6a85f7a7a0a31dfa42494fd277e243174756061f721a0938ba5796981", "bytes": 6004, "deliverables": [14, 15, 16, 17]},
+    {"path": "a17-architecture-alternatives.json", "sha256": "2867aa2bb8163c193b2f78e40268e6417afa1743103518447698c912b3261332", "bytes": 3277, "deliverables": [18]},
+    {"path": "a18-implementation-roadmap.json", "sha256": "7f4fa7c76a70820a86bab34b2621880ff941238027dfc8d46bfe589a182a91ae", "bytes": 6824, "deliverables": [19]},
+    {"path": "a19-doc-sync-proposal.json", "sha256": "354b85a9d6ca85f233fb6e157c494d4b946ae701616bd7b1a8b9971765c5008f", "bytes": 2337, "deliverables": [20]},
+    {"path": "a20-integrated-recommendation.json", "sha256": "9c8b7d93a26fd16451f457f793a462ee5528ce00633e0865ee6b89056f6674de", "bytes": 3964, "deliverables": [21]},
+    {"path": "preservation-and-custody.json", "sha256": "f8b6171c96c1d59b500d13941c5764c25ad94d470b1582c3c9f48b1903ab7e6c", "bytes": 2107, "deliverables": [22]}
+  ],
+  "logical_deliverable_mapping": "23 logical deliverables -> 13 physical artifacts; several artifacts share multiple deliverables (explicitly mapped above); this manifest is deliverable 23",
+  "evidence_classes": "all artifacts are PROPOSALS/assessments, not established evidence; distinguished from actual retained bytes (closure artifacts, CI evidence, installer)",
+  "source_associations": "assessments reference retained evidence: b3c-c4d/ artifacts, ci.yml, pyproject.toml, governance modules, ci-budget.md, closure records, fingerprints"
+}

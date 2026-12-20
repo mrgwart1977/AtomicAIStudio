@@ -1,0 +1,82 @@
+{
+ "artifact": "rehp1bh12-recovery2-corrected-stopped-sources",
+ "schema": "rehp1bh12rec2-srcpreserve/v1",
+ "deliverable": 22,
+ "created_utc_observed": "2026-12-07T01:25:00Z",
+ "timestamp_provenance": "machine-observed",
+ "verification": "each copy independently re-hashed; original stopped-source set NOT overwritten",
+ "records": [
+  {
+   "path": "backend/governance/ecg_spec.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/governance__ecg_spec.py.txt",
+   "bytes": 16256,
+   "sha256": "792f43ca840f7fea99d12aed6deb293aebb1069c76798cd586825c28e78c06c1",
+   "baseline_blob": "7f98e351efc641c0a854e75dc82d2112b6b55aaf",
+   "prior_stopped_sha256": "792f43ca840f7fea99d12aed6deb293aebb1069c76798cd586825c28e78c06c1",
+   "changed_vs_prior_stop": false
+  },
+  {
+   "path": "backend/governance/budget_ledger.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/governance__budget_ledger.py.txt",
+   "bytes": 35599,
+   "sha256": "0b863bdf49161e8146e50cc13a18225cee37963f17c4d62368eeb2d71270d80f",
+   "baseline_blob": "811d07cd7887a53e6913cc47431d551d03d17004",
+   "prior_stopped_sha256": "aaf2d635691782a09ff36e79df384fc8ef9feb0b3d2f9d4c66b99141c65d0092",
+   "changed_vs_prior_stop": true
+  },
+  {
+   "path": "backend/governance/ecg_runner.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/governance__ecg_runner.py.txt",
+   "bytes": 18988,
+   "sha256": "e0c20e3546a07179f8c276e7ecd2d3c318e34e401038dba30b8c535e0e9749dc",
+   "baseline_blob": "f18f5b2190dbc654e4299525d35ba67b641520cb",
+   "prior_stopped_sha256": "e0c20e3546a07179f8c276e7ecd2d3c318e34e401038dba30b8c535e0e9749dc",
+   "changed_vs_prior_stop": false
+  },
+  {
+   "path": "backend/tests/test_governance_ecg.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/tests__test_governance_ecg.py.txt",
+   "bytes": 26629,
+   "sha256": "f0b972c44ce65eecd3294004fb4d9b4642fdf3ad392b7fbe2a88697fae4b5415",
+   "baseline_blob": "54a9de4bfc4b893b73f89247c6a150b85a31db95",
+   "prior_stopped_sha256": "961f28b12553252428cbe2e842009f815cdbe756650a432b83859f836dfa53e0",
+   "changed_vs_prior_stop": true
+  },
+  {
+   "path": "backend/governance/lineage.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/governance__lineage.py.txt",
+   "bytes": 13186,
+   "sha256": "f30ba6253fdc6531710738159660628d51d58ae69b7a7d2d2bd435ddfe1e1944",
+   "baseline_blob": "new-file-no-baseline",
+   "prior_stopped_sha256": "f30ba6253fdc6531710738159660628d51d58ae69b7a7d2d2bd435ddfe1e1944",
+   "changed_vs_prior_stop": false
+  },
+  {
+   "path": "backend/governance/input_profile.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/governance__input_profile.py.txt",
+   "bytes": 6260,
+   "sha256": "7cf6961f3650063ac26017c8fef3b02c93c20831066c5ecac30753a369e28982",
+   "baseline_blob": "new-file-no-baseline",
+   "prior_stopped_sha256": "7cf6961f3650063ac26017c8fef3b02c93c20831066c5ecac30753a369e28982",
+   "changed_vs_prior_stop": false
+  },
+  {
+   "path": "backend/tests/test_governance_lineage.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/tests__test_governance_lineage.py.txt",
+   "bytes": 9463,
+   "sha256": "f94e3fcb8c082cc7c58318550194cdd47ab4aab3af8e844b5bc9da031068e5a0",
+   "baseline_blob": "new-file-no-baseline",
+   "prior_stopped_sha256": "e35ccb2068ff73b0404f226266d1f336e9bf7e481ddd0a573894a9693ea45d15",
+   "changed_vs_prior_stop": true
+  },
+  {
+   "path": "backend/tests/test_governance_input_profile.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery2/corrected-stopped-sources/tests__test_governance_input_profile.py.txt",
+   "bytes": 4554,
+   "sha256": "8041fadc7a46060d47ad1a582a0ddda135a92b6f88fc5453a63357c8c28cf049",
+   "baseline_blob": "new-file-no-baseline",
+   "prior_stopped_sha256": "8041fadc7a46060d47ad1a582a0ddda135a92b6f88fc5453a63357c8c28cf049",
+   "changed_vs_prior_stop": false
+  }
+ ]
+}

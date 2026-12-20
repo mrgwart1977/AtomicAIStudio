@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp1bh12-acceptance-gate0a",
+ "schema": "rehp1bh12acc-gate0a/v1",
+ "deliverables": [1, 2],
+ "created_utc_observed": "2026-12-07T03:10:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "decisions": "DEC-REHP-366-384",
+  "prior": "DEC-REHP-286-310 exhausted; DEC-REHP-311-328 exhausted at E3; DEC-REHP-329-342 diagnostic consumed; DEC-REHP-343-365 correction+E4+Formal consumed",
+  "scope": "final read-only reconciliation (J1-J26) + AT MOST ONE exact-head merge of PR #230 + ONE normal fresh merged-main CI run + conditional baseline promotion + H12 technical completion record"
+ },
+ "accepted_checkpoint": {
+  "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+  "verified": "origin/main identical, NOT advanced; fingerprints recomputed MATCH; all section-3 inventories/digests/custody/holds preserved"
+ },
+ "authorized_candidate": {
+  "pr": 230, "head": "ac37dbeec7e523fb50e6afed74f887abdb162993",
+  "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9",
+  "base": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+  "state": "OPEN/MERGEABLE/CLEAN", "pr_ci": "47683023082 attempt 1 all-executed-green",
+  "tested_merge": "ecd7ad771e00df94dbae67b597728763b1712543"
+ },
+ "allowances": "J-reconciliation; ONE merge (match-head-commit); ONE fresh merged-main CI observation; ONE promotion; ONE completion record; zero other operations",
+ "mandatory_stop_conditions": "section 23 adopted verbatim"
+}

@@ -1,0 +1,73 @@
+{
+ "artifact": "rehp1bh-closure-stage-v-record",
+ "schema": "rehp1bh-closure-v/v1",
+ "created_utc_observed": "2026-12-08T01:45:00Z",
+ "timestamp_provenance": "GitHub API job timestamps authoritative",
+ "dec": "DEC-REHP-1126..1132 (Stage V)",
+ "v1_run_association": {
+  "run": "47954765231", "event": "push", "attempt": 1,
+  "head_sha": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 (exact merge commit)",
+  "tested_tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "created": "2026-12-08T00:33:15Z", "conclusion": "success",
+  "no_dispatch": true, "no_rerun": true
+ },
+ "v2_six_executed_contexts": {
+  "changes": {"job": 147101784172, "conclusion": "success", "start": "2026-12-08T00:33:18Z", "end": "2026-12-08T00:33:26Z", "duration": "8s"},
+  "frontend": {"job": 147101878014, "conclusion": "success", "start": "2026-12-08T00:33:29Z", "end": "2026-12-08T00:33:54Z", "duration": "25s"},
+  "tauri-check": {"job": 147101878129, "conclusion": "success", "start": "2026-12-08T00:33:30Z", "end": "2026-12-08T00:37:16Z", "duration": "3m46s"},
+  "package": {"job": 147101878238, "conclusion": "success", "start": "2026-12-08T00:33:30Z", "end": "2026-12-08T00:40:45Z", "duration": "7m15s"},
+  "backend_312": {"job": 147101878122, "conclusion": "success", "start": "2026-12-08T00:33:29Z", "end": "2026-12-08T01:31:43Z", "duration": "58m14s", "headroom_vs_75m": "16m46s"},
+  "backend_314": {"job": 147101878028, "conclusion": "success", "start": "2026-12-08T00:33:29Z", "end": "2026-12-08T01:26:25Z", "duration": "52m56s", "headroom_vs_75m": "22m04s"},
+  "all_six_actually_executed": true, "no_skipped_contexts": true
+ },
+ "v3_backend_canonicals": {
+  "backend_312": {
+   "file": "evidence-backend-312.jsonl",
+   "sha256": "e1b0293289acf0ecd2050ebb1a971ecabba88ab9772bc9dfba623794899ab6ed",
+   "bytes": 3028596, "structure": "header:1 collection:1 case:14706 session:1",
+   "collection": 4905, "passed": 4895, "skipped": 10, "failed": 0,
+   "session": "complete", "exitstatus": 0,
+   "asserted": {"commit": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96", "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6", "run": "47954765231", "attempt": "1", "job": "backend-312", "env_key": "ci-windows-py3.12"},
+   "protected_passed": 2190, "h4_passed": "26 of 26",
+   "skips_10_exact_established": true
+  },
+  "backend_314": {
+   "file": "evidence-backend-314.jsonl",
+   "sha256": "79510866971546805d99729f7d7b43f4b3f85f16956defabd9100ded63f86854",
+   "bytes": 3028596, "structure": "header:1 collection:1 case:14706 session:1",
+   "collection": 4905, "passed": 4895, "skipped": 10, "failed": 0,
+   "session": "complete", "exitstatus": 0,
+   "asserted": {"commit": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96", "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6", "run": "47954765231", "attempt": "1", "job": "backend-314", "env_key": "ci-windows-py3.14"},
+   "protected_passed": 2190, "h4_passed": "26 of 26",
+   "skips_10_exact_established": true,
+   "skip_sets_identical_across_legs": true
+  }
+ },
+ "v4_inventory_projections": {
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a unchanged",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b unchanged",
+  "projections_both_legs": {
+   "h4_core_175": "175/175 passed", "historical_149": "149/149 passed",
+   "expanded_329": "329/329 passed", "comprehensive_341": "341/341 passed",
+   "input_profile_12": "12/12 passed"
+  },
+  "digests_preserved": {"149": "02fdec2f...", "175": "22ef0691...", "329": "ec5e9bf1...", "341": "35b9ee9a..."},
+  "no_dedicated_focused_execution_claim": true
+ },
+ "v5_dependency_observations": {
+  "python": {"backend_312": "3.12.10", "backend_314": "3.14.10"},
+  "pytest": "9.2.0 both legs",
+  "fastapi": "0.165.2", "sqlalchemy": "2.1.10",
+  "opentelemetry_api": "1.45.3 confirmed in both job logs (opentelemetry-api==1.45.3 resolved+installed)",
+  "drift": "NONE - reconciles with accepted dependency observations",
+  "ceilings": "75-minute backend ceilings preserved; headroom 16m46s/22m04s"
+ },
+ "v6_artifact_custody": {
+  "backend_312": {"artifact_id": 16124052139, "archive": "16124052139.zip", "archive_sha256": "edcd04806000c0e6c41e385f792af2c0f8babd54cb1a468ae8567aa1dd92666f", "archive_bytes": 180500, "extracted": "evidence-backend-312.jsonl", "extracted_sha256": "e1b0293289acf0ecd2050ebb1a971ecabba88ab9772bc9dfba623794899ab6ed", "extracted_bytes": 3028596},
+  "backend_314": {"artifact_id": 16123384069, "archive": "16123384069.zip", "archive_sha256": "85855d5fc6a97bb15f8d6fa8fb56a39473489b53d9ceb38409f2153c9ceb9faf", "archive_bytes": 180501, "extracted": "evidence-backend-314.jsonl", "extracted_sha256": "79510866971546805d99729f7d7b43f4b3f85f16956defabd9100ded63f86854", "extracted_bytes": 3028596},
+  "nsis": {"artifact_id": 16120393818, "archive": "16120393818.zip", "archive_sha256": "0fbda23989cdf0c70dbe7a6bd6b1555cf0af5629b034b7650c382c1a6a434904", "archive_bytes": 76729360, "extracted": "Atomic Dream Engine_0.1.0_x64-setup.exe", "extracted_sha256": "8b99c9f87b726a4517a1af83ba1b506eb4cc1075abb4d650dc4e3af4b444d68a", "extracted_bytes": 76725073},
+  "job_logs": {"backend-312": "job-312.log sha256 15aabe87e647c927df7ad682769a32056d8a5f63f3ff3f8582fb601355d8aa72 @1385606B", "backend-314": "job-314.log sha256 2e6581e9cbdd701a5a04a4268b227d03aa8c791d6489ebf3d8ae32f1531081df @1386012B"},
+  "no_execution": "no installer or application execution performed"
+ },
+ "result": "ALL V1-V6 CONDITIONS PASS"
+}

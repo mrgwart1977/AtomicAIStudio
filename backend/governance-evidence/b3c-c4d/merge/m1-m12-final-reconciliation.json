@@ -1,0 +1,71 @@
+{
+  "artifact": "c4d-merge-m1-m12-final-reconciliation",
+  "schema": "b3c-c4d-merge-mrecon/v1",
+  "created_utc": "2026-12-05T06:16:00Z",
+  "method": "read-only retained-evidence + deterministic repo/API inspection; zero pytest, zero enumeration",
+  "M1_preparation_evidence": {
+    "result": "PASS — all seven physical artifacts verified",
+    "artifacts": [
+      {"file": "gate0a-precloseout-checkpoint.json", "sha256": "443fe522ab1c088d875c0674f55716202398ce2e3bf148b66ca60d08a6281dce", "size": 4295},
+      {"file": "r1-r15-consolidated-reconciliation.json", "sha256": "c714038346af3f2b0a39c4578c22ac0f50fd2a7184738512f70386a1900a7a9e", "size": 14155},
+      {"file": "pre-source-documentation-spec.json", "sha256": "5caa0d37a92411eb8122af9da106df5817cf1a8fb871cbdf5ae3f6e72955e939", "size": 4759},
+      {"file": "immutable-candidate-identity.json", "sha256": "803db086b41f640d15becb6cbe539b72865ca4af07bf1a58c7b906f31d32b2b4", "size": 2114},
+      {"file": "pr-ci-reconciliation.json", "sha256": "e03d576a11bddedde52c58fa3bbc243f304322d0fcbdae1abc833f1f43a6a0cd", "size": 1957},
+      {"file": "final-closure-readiness-spec.json", "sha256": "cf05de0d8dcfc98511e254a1ec09d20fe1939683d78a4473cf1f4e30d95ca031", "size": 2518},
+      {"file": "final-custody-manifest.json", "sha256": "f506d4bbf5db06ab609a53641884f706cca03f25247b17e28b7b6154648e424c", "size": 3886, "note": "manifest verified; per §40.20 the manifest correctly does not claim its own final digest — digest recorded here"}
+    ],
+    "sixteen_deliverables": "all 16 logical deliverables represented per manifest mapping (deliverable 11 doc-consistency = candidate-identity consistency_verification section + report §17)",
+    "no_prefix_inference": "all full 64-hex digests resolved from sha256sum, not inferred"
+  },
+  "M2_exact_boundary": {
+    "result": "PASS",
+    "parent": "da6246a321524881a535f9c0bc7600a4021f9c80", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+    "paths": [{"p": "docs/u5d0b-b3c-consolidated-closeout.md", "op": "A", "mode": "100644", "blob": "abe0038fdd5ccfd81ecc79ab6631711475136e3e", "size": 20841}, {"p": "ROADMAP.md", "op": "M", "mode": "100644", "old": "5974d801378bef19ce90392e2661e3e9152e0a91", "new": "283d006a5b2dbbeee63cd7408f6bac251289cf76", "size": 21487}, {"p": "CHANGELOG.md", "op": "M", "mode": "100644", "old": "7b54946691ddb06d661ef6cbf8e36ea1fb84e88e", "new": "73bd0ef0cc61654f22313d37ab8da148dae693b4", "size": 45994}, {"p": "AGENTS.md", "op": "M", "mode": "100644", "old": "e7811305becd6755bd781ddc1cd8a65667fb4419", "new": "a47ab705bde05aa6fe2edb6c3cb854b3e88360f0", "size": 12682}],
+    "diff": "+396/-10; zero source/test/dependency/governance/workflow/migration changes",
+    "content": "closeout doc contains all §27 required sections; AGENTS.md changes are anchor + procedural-pointer updates only"
+  },
+  "M3_ten_fingerprint_reconciliation": {
+    "result": "PASS — canonical grouping recovered from retained R3 record + closeout history; all ten units verified on origin/main",
+    "grouping": "eleven literal identifiers group into ten units: hwid:v1: + hwid:nv: form ONE unit (the hwid:nv/v1 contract family — single producer module hw_identity.py generating the v1 digest scheme and the nv token; device_bind.py consumes the token). Grouping recovered, not assumed — matches the R3 verified list and the B3.2-era 'ten established fingerprints' definition",
+    "procedure": "source-marker + producer-binding verification per established convention: fingerprints are input-derived values (no fixed literal); verification binds the exact PREFIX:vN: scheme and producing code location on accepted main; content-digest equality applies only to identity-family digests (e.g. canonical evidence digests verified elsewhere)",
+    "units": [
+      {"unit": 1, "canonical": "hw:v2:", "contract": "hw snapshot fingerprint", "source": "backend/app/domain/hw_snapshot.py:203", "expected": "hw:v2: prefix scheme present + producer", "actual": "MATCH on origin/main", "type": "source-marker"},
+      {"unit": 2, "canonical": "hwid:v1: + hwid:nv:", "contract": "hwid:nv/v1 hardware-identity family", "source": "backend/app/domain/hw_identity.py:60-61 (+ device_bind.py consumer)", "expected": "hwid:v1: digest scheme + hwid:nv: token prefix + atomic.hwidentity.v1|nvidia| fingerprint scheme", "actual": "MATCH on origin/main", "type": "source-marker + scheme"},
+      {"unit": 3, "canonical": "fpv1", "contract": "compat-verdict inputs fingerprint", "source": "backend/app/domain/compat_verdicts.py:179,552", "expected": "fpv1 inputs fingerprint", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 4, "canonical": "dep:v1:", "contract": "dependency-resolution fingerprint", "source": "backend/app/domain/dep_resolve.py:748", "expected": "dep:v1: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 5, "canonical": "pipe:v1:", "contract": "pipeline-def fingerprint", "source": "backend/app/domain/pipeline_defs.py:1307", "expected": "pipe:v1: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 6, "canonical": "pipectx:v1:", "contract": "pipeline-context fingerprint", "source": "backend/app/domain/pipeline_defs.py:1344", "expected": "pipectx:v1: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 7, "canonical": "pipeplan:v1:", "contract": "pipeline-plan fingerprint", "source": "backend/app/domain/pipeline_plan.py:745", "expected": "pipeplan:v1: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 8, "canonical": "piperesult:v1:", "contract": "pipeline-result fingerprint", "source": "backend/app/domain/pipeline_plan.py:761", "expected": "piperesult:v1: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 9, "canonical": "plan:v2:", "contract": "plan-preview fingerprint", "source": "backend/app/domain/plan_preview.py:384", "expected": "plan:v2: scheme", "actual": "MATCH", "type": "source-marker"},
+      {"unit": 10, "canonical": "planresult:v1:", "contract": "plan-result fingerprint", "source": "backend/app/domain/plan_preview.py:418", "expected": "planresult:v1: scheme", "actual": "MATCH", "type": "source-marker"}
+    ],
+    "eight_families_separately": "rref:v0 / racq:v0 / rgen:v0 / renroll:v0 / rtq:v1 / lcfg:v1 / hwid:nv/v1 / execbind:v1 — all preserved (family tokens verified on main)",
+    "cached_semantics": "identity_cached() + evidence_cached() preserved (hardware.py:434/452)",
+    "no_new_scheme": true, "no_pytest": true
+  },
+  "M4_limitation_completeness": {
+    "result": "PASS — all 18 required items present in the consolidated register (grouping permitted, no omission)",
+    "coverage": {
+      "c1_candidate_parent": "cat1", "c1_pr_readiness": "cat1", "c2_prelim_amendment": "cat2", "consumer_registry_collision": "cat2",
+      "failed_c3_candidates": "cat3", "c3_corrections_engineering": "cat3", "k1_evidence_limitations": "cat3", "platform_fs": "cat3 (simulated reparse/file allowlist)",
+      "simulated_vs_actual_reparse": "cat3", "observation_point_custody": "cat3", "synthetic_provenance": "cat3",
+      "c4b_dep_failure": "cat5", "rr07_residual_register": "cat6 (complete verbatim)", "j2b_repetition": "cat7",
+      "temporal_precision": "cat8", "dep_reproducibility": "cat9", "ci_perf_variability": "cat10", "unestablished_slowdown": "cat6+cat10"
+    },
+    "additional_preserved": "C-IV-A NON_AUTHORITATIVE proposals (cat4); b4iiia provenance; all previously ratified limitation categories retained",
+    "register_location": "closeout doc §11 verbatim-level + r1-r15 R12"
+  },
+  "M5_temporal": {"result": "PASS — R2 reconciliation verified; six timestamp classes distinguished; ordering established; ~4-min discrepancy + precision limitation preserved; no over-claiming, no backdating"},
+  "M6_cevif": {"result": "PASS — all twelve CEVIF rules documented in closeout doc §13; not standing permission (explicit), no retroactive authorization, no mechanical enforcement; AGENTS.md carries pointer rule"},
+  "M7_pr_ci": {"result": "PASS", "run": 47487232338, "event": "pull_request", "attempt": 1, "tested_merge": "1bdb5ba470a070258491861a4001254762d323da", "ordered_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"], "tree_eq": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9 ≡ candidate", "dispositions": "changes executed-success; frontend/tauri-check/package/backend-3.12/backend-3.14 legitimately path-skipped (not executed)"},
+  "M8_governance": {"result": "PASS — 2190 members / 23 files / 0 renames on main; qualification 43+54+96=193 verified via manifest membership + closeout; enrollment 227; gov-infra 87; 6 exceptions; membership 5aeb48be + policy d3b7d962 live anchors @L83/L190; 0030_u4 head; canonical evidence ci-artifacts-merged-main-da6246a/ recovered (backend-312/314 logs, governance-evidence dirs, package.log, NSIS artifact)"},
+  "M9_pr220": {"result": "PASS — OPEN head 699e34c branch feat/u5d0b-b3c4b-qualification-governance unchanged; failed CI 47395381228 preserved (1771 identical sets verified); supersession text in closeout §14 carries all required associations (699e34c->47395381228->RR-07->e2bdfa0->PR223->da6246a->47481249582->5aeb48be); no PR modification during Stage A"},
+  "M10_historical_nonactivation": {"result": "PASS — multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH; pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH (recipe: binary-format hash-*path lines, path-sorted, trailing newline); all five non-activation declarations present on main"},
+  "M11_improvements_holds": {"result": "PASS — D2-D8/ECG/AEC+Temporal-Evidence-Integrity/CIPR(high)/REHP/env-identity/baseline-portability/G1-R1 preserved as proposals+holds; otel pin obligation preserved (pyproject.toml:34 1.45.3); compatibility claim not broadened; no assessment/implementation"},
+  "M12_merge_readiness": {"result": "PASS", "pr224": "OPEN MERGEABLE/CLEAN head=3c28959 base=da6246a required-checks satisfied (mergeStateStatus CLEAN)", "expected_parents": ["da6246a", "3c28959"], "expected_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "closure_procedure_consistent": "final-closure-readiness-spec.json cf05de0d retained; 12-step procedure unchanged"},
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "ratified_nonblocking": ["R2/DEC-C4D-12 temporal precision limitation — mtimes corroborating not authoritative; ~4-min label discrepancy preserved"],
+  "new_material_discrepancies": "none",
+  "proceeds_to": "Stage B — pre-merge checkpoint + single exact-head merge invocation"
+}

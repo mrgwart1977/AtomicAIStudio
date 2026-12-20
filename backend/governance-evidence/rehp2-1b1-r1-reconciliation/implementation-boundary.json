@@ -1,0 +1,26 @@
+{
+ "artifact": "rehp2-1b1r1-boundary",
+ "schema": "rehp2-1b1r1-boundary/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "proposed_od87_boundary": {
+  "corrections": [
+   "dep_lock.py: ratified S34 precedence (established failure survives cancellation)",
+   "dep_lock.py: integrity-state wording/schema clarification (expected-declared/observed/verified-byte-match)",
+   "dep_lock.py: declared-difference channel (ambient+packaging extras -> declared_difference emitter)",
+   "dep_lock.py: source.index / artifact identity discrimination in drift (S31/S32)",
+   "dep_lock.py: unique editable identity + observation-allowance contract",
+   "dep_lock.py: __main__ CLI - emit-lock/emit-requirements/evaluate-drift/verify-artifact"
+  ],
+  "new_files": [
+   "backend/dep-locks/ci-windows-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.14.json",
+   "backend/dep-locks/ci-windows-package.json",
+   "backend/dep-locks/declared-ambient.json",
+   "backend/scripts/ or ci wheelhouse staging step definition"
+  ],
+  "workflow": ".github/workflows/ci.yml Tier-2: resolver-identity check -> wheelhouse stage+verify -> offline --require-hashes install -> project -e . --no-deps -> D4 smoke -> packaging equivalence (package leg) -> existing emit/enforcement unchanged",
+  "tests": "supplementary nodes for corrected contracts + new CLI paths (no count inflation)",
+  "preserved": "pyproject+pins untouched; REHP-1D/1E contracts unchanged; resolver not replaced"
+ }
+}

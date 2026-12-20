@@ -1,0 +1,20 @@
+{
+  "artifact": "u5d0b-b3c-c4a-readiness-and-decision-register",
+  "NON_AUTHORITATIVE": true,
+  "proposed_formal_matrix": {
+    "A": "full collection = 4631 + N_new_gov (0..2) - exact inventory reconcile",
+    "B": "qualification focused run: all 193 passed",
+    "C": "governance infrastructure: 85 + any authorized new nodes passed",
+    "D": "read-only verify: manifest (digest 5aeb48be, ratified), policy (d3b7d962 unchanged), tested-identity, change-inventory classes",
+    "E": "full local canonical: 4631+N collected, 4614+N passed, 17 skips, exit 0",
+    "F": "exact-head PR CI: both backends 4631+N collected, 4621+N passed, 10 skips"
+  },
+  "proposed_acceptance": "single immutable commit parented by then-accepted main; exact authorized boundary (2-3 files); membership 1997->2190, files 20->23, digest 80bedbab->5aeb48be, policy unchanged; all 85 gov identities + 193 qual + 2190 protected preserved; zero violations; C-IV-C separately gated",
+  "owner_decisions_required": [
+    "DECISION-1: ratify proposed membership digest 5aeb48be.. (non-authoritative until ratified)",
+    "DECISION-2: ratify 2-file minimum boundary vs include test_governance_verifier.py new regression nodes",
+    "DECISION-3: policy file untouched vs provenance annotation (digest unchanged either way)",
+    "DECISION-4: authorize C-IV-B implementation under CEVIF limits"
+  ],
+  "readiness": "READY for C-IV-B authorization - no material blocker, all evidence sufficient, zero deviations"
+}

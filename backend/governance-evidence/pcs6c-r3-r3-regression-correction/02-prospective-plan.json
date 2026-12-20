@@ -1,0 +1,46 @@
+{
+  "schema": "pcs6cr3r3-plan/v1",
+  "sealed_pre_edit_utc": "2026-12-15T15:35:00Z",
+  "boundary": {
+    "edits": [
+      "scripts/ci/test_ci_governance.py ONLY"
+    ],
+    "ci.yml": "MUST remain byte-identical to sealed 33add6aa"
+  },
+  "correction": {
+    "die-longline": "emit above-cap single line: new string('x', 5000000) + trailer (~5,000,018 bytes > 4,194,304) → genuinely truncated; S04 assertion becomes correct",
+    "die-belowcap": "new mode: single line 1,572,864 + trailer (~1,572,882 bytes < cap) → status 'ok'; new test_S04b asserts below-cap long-line preserved + not truncated",
+    "die-exactcap": "new mode: exactly 4,194,304 x-bytes (no trailer) → status 'ok' (cap is strict->); new test_S04c asserts exact-boundary byte fidelity (tail size == 4,194,304)"
+  },
+  "obligation_mapping": {
+    "S04/S09": "above-cap single line + truncation metadata",
+    "S04b": "below-cap long line",
+    "S04c": "exact-cap",
+    "S05": "multibyte",
+    "S06": "per-file ceiling",
+    "S07/S08/S09": "total ceiling+JSON",
+    "S10": "no raw fallback",
+    "S11": "missing-file",
+    "S12/S13": "unexpected-file+primary",
+    "S14": "exception fields",
+    "S01-03": "redaction",
+    "S15": "artifact contract"
+  },
+  "inventory": {
+    "behavioral_per_suite": 27,
+    "suite_invocations": 2,
+    "nested_total": 54,
+    "dev_planned": 3,
+    "ceilings": {
+      "dev": 4,
+      "mandatory": 60,
+      "total": 64
+    }
+  },
+  "stop_conditions": [
+    "any mandatory failure → immediate stop",
+    "ci.yml hash change → stop",
+    "boundary deviation → stop"
+  ],
+  "env_integrity": "monitor root-file presence at each phase; stop if boundary files affected"
+}

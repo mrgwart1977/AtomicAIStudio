@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1bh-closeout-stage-g-record",
+ "schema": "rehp1bh-closeout-stageg/v1",
+ "created_utc_observed": "2026-12-08T00:45:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events",
+ "dec": "DEC-REHP-1098..1100 (Stage G draft PR + initial CI observation)",
+ "push": {
+  "command": "git push -u origin impl/u5d0b-rehp-1b-h-closeout",
+  "count": 1,
+  "actual_direct_exit": 0,
+  "flags": "non-force; new branch; no force/lease/delete"
+ },
+ "draft_pr": {
+  "number": 235,
+  "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/235",
+  "state": "OPEN",
+  "isDraft": true,
+  "base": "main",
+  "head_branch": "impl/u5d0b-rehp-1b-h-closeout",
+  "head_oid": "754ea47e4ce542534d247a448da3d66fc3a7904e (EXACT immutable candidate)",
+  "mergeStateStatus": "CLEAN",
+  "count": 1
+ },
+ "initial_pr_ci": {
+  "run_id": "47953257702",
+  "event": "pull_request",
+  "attempt": 1,
+  "head_sha": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "created_at": "2026-12-08T00:23:18Z",
+  "status": "completed",
+  "conclusion": "success",
+  "executed_contexts": {"changes": "success (10s, job executed)"},
+  "classifier_authorized_skips": ["backend (3.12)", "backend (3.14)", "frontend", "package", "tauri-check"],
+  "unexpected": "ZERO - no unexpected skipped/failed/cancelled contexts; skips consistent with docs-only path classifier",
+  "backend_baseline_assertion": "not applicable - backend legs did not execute (classifier-authorized skip); if they had executed, 4905/10-skip/2190/otel-1.45.3 would have been required",
+  "no_dispatch_no_rerun": true
+ },
+ "no_ready_no_merge": "PR left OPEN draft; no ready transition; no merge; candidate returned for separate owner acceptance"
+}

@@ -1,0 +1,23 @@
+{
+  "record": "od66-artifact-custody-and-preservation",
+  "provider_artifacts": [
+    {"artifact_id": 16524671211, "name": "classification-48788096420-1", "zip_bytes": 372, "zip_sha256": "209aa407c6147a10ea983527e3a4e847b0a174a49c955d49bbb543bcac76c980", "member": "raw/classification-48788096420-1/classify-result.json", "retrieved_utc": "2026-12-11T14:19Z"},
+    {"artifact_id": 16527763019, "name": "governance-evidence-backend-314-48788096420-1", "zip_bytes": 182779, "zip_sha256": "4e84a539de5f8c37cbf8b206d09ea49daf3cf3ca774b4f3777fc8de411811b16", "member": "raw/governance-evidence-backend-314-48788096420-1/evidence-backend-314.jsonl (3,068,199 bytes)", "retrieved_utc": "2026-12-11T14:19Z"},
+    {"artifact_id": 16530036779, "name": "governance-accept-48788096420-1", "zip_bytes": 450, "zip_sha256": "4e234bc927b0d6a37c5229d301d26d837ea57fcc81f3195250a5c6b99f214ed8", "member": "raw/governance-accept-48788096420-1/accept-result.json (920 bytes, disposition FAIL)", "retrieved_utc": "2026-12-11T14:19Z"},
+    {"artifact_id": 16525031899, "name": "atomic-dream-engine-nsis", "zip_bytes": 76735308, "zip_sha256": "bb83dff3252b0de6fea31048d5c12fd6a5e05b6ab4fd25f9e7f10b5ea40000a3", "member": "raw/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe (76,731,022 bytes, sha256 80956baad28ed1ef3262ae359a501d4f58f480f28d2951e1d88fa64cc0d20cfb)", "retrieved_utc": "2026-12-11T14:19Z", "note": "retained, not installed/activated"}
+  ],
+  "missing_expected_artifact": "governance-evidence-backend-312-48788096420-1 - does not exist; job cancelled before verify/upload steps (documented, not an omission)",
+  "expiry": "provider retention ~90 days (artifacts observed unexpired at retrieval)",
+  "preservation": {
+    "remote_main": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b (merged - actual state preserved; NO rollback)",
+    "substantive_checkpoint": "0f73761c UNCHANGED - still the active substantive authority",
+    "baseline": "4,968 UNCHANGED; historical 4,905/4,932/4,935 preserved",
+    "tier1_tier2": "2,190+12 / 404-14 unchanged; policy/manifest/frozen skips unchanged",
+    "branches": "docs/rehp1civ-d-consolidated-closeout @ c9229dc preserved remote+local; impl/rehp1civ-b-aec-evaluator @ f7bb5514 preserved",
+    "original_worktree": "b6c84b28 + 4 modified files + untracked custody - untouched",
+    "prior_evidence": "OD65 PR artifacts + all 66 prior packages preserved",
+    "track_a": "OD66 evidence assigned to future archive scope",
+    "holds": "IV-D formal closure, REHP-1D, subsequent REHP, AEC-R13..15, C4(47), M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4, worktree disposition, Track A, RGH-1D, production, release, provider calls, downloads, spending - ALL HELD"
+  },
+  "recommendation_dispositions": "GR-71..166 preserved; GR-167..178 applied where reached (OD65 evidence complete; archive/member separation; live eligibility; literal argv; exact-head limits; actual ancestry/tree; fresh occurrence observed - FAILED; 7-context execution partial; collection reconciliation done for 3.14 only; installer retained not activated; checkpoint preserved; no recursive edits). GR-174 (all seven execute+success) NOT satisfied - recorded as blocker"
+}

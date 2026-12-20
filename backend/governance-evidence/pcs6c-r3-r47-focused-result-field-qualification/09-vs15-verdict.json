@@ -1,0 +1,15 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-modified",
+ "diffs": [
+  "c:\\projects\\atomic-ai-studio\\.od187-env\\vs15-r47\\cases\\vs-15\\fixtures\\fixture-08.txt"
+ ],
+ "term_latency_s": 0.0,
+ "first_violation": {
+  "vkind": "modified",
+  "path": "c:\\projects\\atomic-ai-studio\\.od187-env\\vs15-r47\\cases\\vs-15\\fixtures\\fixture-08.txt",
+  "t": 1.875,
+  "t_abs": 1797641930.585173
+ },
+ "events_count": 17
+}

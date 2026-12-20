@@ -1,0 +1,21 @@
+=== ACCEPTANCE LIMITATIONS (§127-§128) ===
+
+Final archive acceptance establishes ONLY the admitted
+plaintext content-retention + logical-reconstruction
+contract. It does NOT establish:
+  cryptographic confidentiality | WORM storage | immutable
+  hardware storage | full physical Windows restoration |
+  ACL restoration | timestamp restoration | disaster
+  recovery against every physical event | effective
+  published governance closure | PCS-6 closure | REHP-4
+  implementation authorization.
+
+63 absolute-path archival references (59 tooling + 4
+singletons) retain documented root-relocation
+requirements; physical dir-tree restoration unqualified
+and unauthorized.
+Cross-destination equality = digest-based, not literal
+byte-compare. Resolver independence = application-level,
+not OS denial. Sigsum PRESENT-UNVERIFIED.
+No claim that post-cutoff evidence was inside a pre-
+existing sealed population — boundary explicit in file 11.

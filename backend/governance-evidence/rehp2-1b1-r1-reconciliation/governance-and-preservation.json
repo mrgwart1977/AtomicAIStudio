@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b1r1-governance",
+ "schema": "rehp2-1b1r1-gov/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "preserved": {
+  "checkpoint": "1e300e38/4b872a5b unchanged",
+  "foundation": "5a839fb2/fb94e1a4 + blobs c023316e/4e60a617/9ce8cd40 intact",
+  "baselines": "5,040+8147b18e/30641d3f active; 5,070+0498d00b/2bbeba9e candidate unpromoted",
+  "ruleset": "26991619/7ctx@15368/A+/AT-01..10",
+  "worktrees": "dirty b6c84b28+294/-68+untracked; stale 3fecfeda; all branches",
+  "od56": "continuity valid; qualified artifacts in Track A archive scope",
+  "holds": "ECG-PCT,G1-R1,REQ-1D-10,AEC-R13..15,C4/47,M4.1,C5,DeepSeek B2b,RR-05,Req-4,REQ-2-08,D8,production/release/provider/spending"
+ },
+ "custody_distinction": "11 governed record entries + 51 retained wheel artifacts (transitively bound via artifact-inventory) - distinct populations",
+ "noncompliance_preserved": "OD85 incident permanently recorded; this package is prospective requalification, not retroactive acceptance"
+}

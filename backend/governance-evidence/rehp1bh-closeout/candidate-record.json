@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1bh-closeout-candidate-record",
+ "schema": "rehp1bh-closeout-candidate/v1",
+ "created_utc_observed": "2026-12-08T00:40:00Z",
+ "timestamp_provenance": "machine-observed UTC; git object identities authoritative",
+ "dec": "DEC-REHP-1096 (Stage C immutable documentation candidate)",
+ "candidate": {
+  "commit": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "parent": "9ca149498185522a21293b1df08e408f896c5565 (EXACT accepted base)",
+  "branch": "impl/u5d0b-rehp-1b-h-closeout",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1bh-closeout",
+  "message": "docs: REHP-1B-H consolidated closeout (H4 formal + consolidated technical closure) — closure-ready, not closed",
+  "tracked_file_inventory": [
+   {"path": "AGENTS.md", "op": "modified", "base_blob": "6526849e999de6e6994c016e63a329327d03daa9", "candidate_blob": "3eb7bb0951755c1392b28ed3850e6e2594a5fc0d", "delta": "+4/-4"},
+   {"path": "ROADMAP.md", "op": "modified", "base_blob": "c74a413604892b259e408982b5c6a397da731b30", "candidate_blob": "0c5eae5a227b7e06845c5b3ebb64e90ddf09ba53", "delta": "+3/-3"},
+   {"path": "CHANGELOG.md", "op": "modified", "base_blob": "0b399afc5a76564a6a1ca4fe42d7ba376f7ee387", "candidate_blob": "038c86e767caccbc0caa0c4c2e30c27a5928b3bc", "delta": "+27/-0"},
+   {"path": "docs/u5d0b-rehp-1b-h-consolidated-closeout.md", "op": "new", "candidate_blob": "08d6cdd9d2240920d8ab114cda2e7f71b276517b", "delta": "+163/-0"}
+  ],
+  "shortstat": "4 files changed, 197 insertions(+), 7 deletions(-)",
+  "clean_worktree_after_commit": true,
+  "immutability": "single commit; no amend/replacement/additional commits performed or authorized"
+ }
+}

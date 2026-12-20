@@ -1,0 +1,153 @@
+{
+  "schema": "pcs6cr3r1-gates/v1",
+  "gates": [
+    {
+      "id": "RR1-01",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-02",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-03",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-04",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-05",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-06",
+      "d": "PASS",
+      "n": "859e505/tree/parent/branch/clean/unpushed verified"
+    },
+    {
+      "id": "RR1-07",
+      "d": "PASS",
+      "n": "literal S6/S11/S20/S21/S22 recovered; no separate amendment exists"
+    },
+    {
+      "id": "RR1-08",
+      "d": "ASSESSED",
+      "n": "v1 harness + parse outputs = overwritten (known), not merely unavailable"
+    },
+    {
+      "id": "RR1-09",
+      "d": "ASSESSED",
+      "n": "S6 stop: NOT literally triggered — borderline interpretation preserved"
+    },
+    {
+      "id": "RR1-10",
+      "d": "ASSESSED",
+      "n": "continuation authority: absent for post-breach executions + reruns"
+    },
+    {
+      "id": "RR1-11",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-12",
+      "d": "PASS",
+      "n": "6 invocations + all nested accounted"
+    },
+    {
+      "id": "RR1-13",
+      "d": "ASSESSED",
+      "n": "direct 34 verified vs ledger 34 — consistent"
+    },
+    {
+      "id": "RR1-14",
+      "d": "ASSESSED",
+      "n": "nested 34 under suite runs; suite-run logs partially overwritten"
+    },
+    {
+      "id": "RR1-15",
+      "d": "ASSESSED",
+      "n": "breach at V4-r2 14th execution; planning deficiency at plan seal 07:23"
+    },
+    {
+      "id": "RR1-16",
+      "d": "ASSESSED",
+      "n": "elapsed ~1h under ceiling; report narrative error registered"
+    },
+    {
+      "id": "RR1-17",
+      "d": "ASSESSED",
+      "n": "zero-byte defect + correction + reruns — rerun-authority discrepancy"
+    },
+    {
+      "id": "RR1-18",
+      "d": "ASSESSED",
+      "n": "stops: none triggered mid-stage per reading; post-hoc discrepancies registered"
+    },
+    {
+      "id": "RR1-19",
+      "d": "ASSESSED",
+      "n": "freeze post-breach — authenticity preserved, eligibility deficient"
+    },
+    {
+      "id": "RR1-20",
+      "d": "ASSESSED",
+      "n": "OD139 ledger R3-29 deviation confirmed; R3-06/R3-10-R3-17 PASS remain accurate for content but execution-authority context qualifies them"
+    },
+    {
+      "id": "RR1-21",
+      "d": "PASS",
+      "n": "2-file boundary verified on actual diff"
+    },
+    {
+      "id": "RR1-22",
+      "d": "ASSESSED",
+      "n": "static contract assessment complete; U1-U4 unresolved obligations recorded"
+    },
+    {
+      "id": "RR1-23",
+      "d": "ASSESSED",
+      "n": "24 methods cover T01-T30; evidence authentic but not mandatory-acceptance-bound"
+    },
+    {
+      "id": "RR1-24",
+      "d": "ASSESSED",
+      "n": "only V5-*-r2 runs bind final content; both post-breach"
+    },
+    {
+      "id": "RR1-25",
+      "d": "ASSESSED",
+      "n": "redaction gap on log tails (U2); byte-vs-line bound (U1)"
+    },
+    {
+      "id": "RR1-26",
+      "d": "ASSESSED",
+      "n": "precedence verified; warn-path safe; U5 cleanup verified"
+    },
+    {
+      "id": "RR1-27",
+      "d": "PASS",
+      "n": "F-2-766/768/765/767 preserved; F-2-771..775 registered"
+    },
+    {
+      "id": "RR1-28",
+      "d": "ASSESSED",
+      "n": "successor plan A-dominant with >=34 ceiling requirement"
+    },
+    {
+      "id": "RR1-29",
+      "d": "PASS"
+    },
+    {
+      "id": "RR1-30",
+      "d": "ASSESSED",
+      "n": "Outcome B"
+    }
+  ],
+  "summary": {
+    "pass": 12,
+    "assessed": 18,
+    "fail": 0
+  }
+}

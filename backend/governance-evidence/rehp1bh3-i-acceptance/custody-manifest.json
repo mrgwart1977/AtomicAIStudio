@@ -1,0 +1,72 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-custody-manifest",
+ "schema": "rehp1bh3i-acceptance-custody/v1",
+ "created_utc_observed": "2026-12-07T06:25:00Z",
+ "authorization": "DEC-REHP-645..670",
+ "accepted_main_prior": "3628aa21e121c2fc7973f65f677c9654e0b1d101",
+ "merged_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+ "merged_tree": "af69b051f21119b0b8aaaf47619e59b754197df1",
+ "candidate": "36b4c6eba31cb037c12ae54f1275153d5c37fc83",
+ "pr": 232,
+ "ci_run": "47753651771/1",
+ "baseline": "4817 -> 4846 promoted",
+ "artifacts": [
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "20cb4135ed775c95f4f8ae020db360e3ddbc553b505742cf5c173bc6624d7b19",
+   "bytes": 3734
+  },
+  {
+   "path": "merge-record.json",
+   "sha256": "d5ceca516622e3498e307c9971596950ee4d582af0731b4deadba7ed34e10a78",
+   "bytes": 1809
+  },
+  {
+   "path": "promotion-record.json",
+   "sha256": "f570965e4fac818f1e21002375942486b42824b7213958fbc4b2ab66db5f9ddd",
+   "bytes": 1935
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "c2aac950287b4321ded2e97809775f51dc71e3d1af814c626a2d1197fdf28dfe",
+   "bytes": 8639
+  },
+  {
+   "path": "stage-v-record.json",
+   "sha256": "951c1339cfc00bb6497549a261ca3654793253b7b995f38ccd87916ccbbc8176",
+   "bytes": 5075
+  },
+  {
+   "path": "ci-artifacts/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "0ed43de60b9269a67fe5c028cb1f624b29836a9d15aa0371872d4a8cee29789f",
+   "bytes": 76717125
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-312.jsonl",
+   "sha256": "b7e0564dc71929134af0a27c115134a9b0453abb3ed3827c64e2591264a25c00",
+   "bytes": 2985249
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-314.jsonl",
+   "sha256": "b1289848724620ea6dfe102d012ab4fdc48d5079522003e17024bc388819f990",
+   "bytes": 2985249
+  },
+  {
+   "path": "ci-artifacts/gov-16033746564.zip",
+   "sha256": "9e12da4b4f9d82041f7b6d167fa67c795c8a7710abe4da9df431ac71fdd07620",
+   "bytes": 177607
+  },
+  {
+   "path": "ci-artifacts/gov-16034705880.zip",
+   "sha256": "ed1a74bee8b493aadeb4dfa0aadfb167c57dfa582463fd7dce9c8f3441b10207",
+   "bytes": 177608
+  },
+  {
+   "path": "ci-artifacts/pkg-16031861620.zip",
+   "sha256": "afb99c7bd5999379d98a9cce3a2540e6bcbb0b0bf49f4d262941c5794ce58cb2",
+   "bytes": 76721408
+  }
+ ],
+ "self_digest": "excluded - in outer receipt",
+ "deliverables": "all 45 mapped: gate0 verify inside gate0a(1-5)+checkpoint(6)+stage-r R1-R22 incl. exceptions/capacity/guard/inventory/coverage(7-24)+merge-record M1-M3(25-29)+stage-v-record contexts/canonical/pkg/deps(30-36)+promotion-record(37)+preservation/fingerprints/findings inside stage-r+gate0a(38-44)+manifest+receipt(45)"
+}

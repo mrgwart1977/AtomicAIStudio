@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-b-integration-merged-main-plan",
+ "schema": "merged-main-verification-plan/v1",
+ "created_utc_observed": "PREDECLARED-BEFORE-MERGE",
+ "authority": "DEC-REHP1C4BI-OD61",
+ "predeclared_immediately_before_merge": {
+  "remote_main": "23ba4f48f2531f3fbe250146eca6384fc59870a2 (fresh fetch verified)",
+  "pr": {"number": 245, "state": "OPEN", "head": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531", "base": "23ba4f48f2531f3fbe250146eca6384fc59870a2", "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN"},
+  "checks": "7 contexts satisfied on run 48702145113/1 (aggregate ci-accept/v2 PASS)",
+  "ruleset": "26991619 active on ~DEFAULT_BRANCH"
+ },
+ "authorized_merge_argv": "gh pr merge 245 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+ "expected_post_merge": {
+  "merge_commit_M": "actual (not assumed = synthetic 0532db2e)",
+  "parents": ["23ba4f48f2531f3fbe250146eca6384fc59870a2", "f7bb5514bce74fbcb38ca7c3f9a02407297fc531"],
+  "merged_main_tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "remote_main": "resolves to M; PR #245 merged+closed; candidate branch preserved"
+ },
+ "expected_occurrence": {
+  "event": "push", "branch": "main", "attempt": 1, "workflow": "CI (411668112)",
+  "head": "M", "checkout": "M", "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251"
+ },
+ "expected_contexts": "ALL SEVEN execute successfully on merged-main (established main-push behavior — runs 48606670980/48445112528 both executed all 7; changes computes groups over push range)",
+ "expected_backend_per_leg": {
+  "collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "errors": 0, "exit": 0,
+  "skips": "exact 10-identity frozen provider set",
+  "mandatory": "32/32 incl. bundled-binary isolation node",
+  "iv": "45/45 (33 N_B + 12 N_A)",
+  "reconciliation": "4935 + 33 = 4968; zero protected skips; zero unauthorized identities"
+ },
+ "expected_other_jobs": "frontend success; tauri-check success; package success (+installer artifact per existing authority); governance-accept semantic PASS (ci-accept/v2)",
+ "mandatory_stop": "identity/ancestry/tree/context/skip/count/evidence discrepancy -> STOP; no rerun/dispatch/rollback",
+ "zero_items": "no branch deletion, no admin, no auto, no rerun, no promotion, no rollback"
+}

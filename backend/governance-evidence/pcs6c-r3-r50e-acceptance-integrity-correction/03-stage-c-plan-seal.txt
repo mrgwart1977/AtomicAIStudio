@@ -1,0 +1,23 @@
+R50E STAGE-C CORRECTION PLAN SEAL (pre-successor)
+PREDECESSOR: probe_r50c.py 3e0c95dc...bd13a 12754B — preserved.
+SUBSTANTIVE r6: be144644...669515 48061B — untouched.
+CONFIRMED DEFECTS:
+  T5: exc_expected gate tests exception PRESENCE only (r50c :165-167) —
+      unrelated exception types/origins satisfy; acceptance cannot
+      establish mandatory exception semantics (S.23 stop).
+  T6: persist() open(OUT,"w") direct truncate-write — failed write destroys
+      last valid checkpoint (S.25 stop).
+DESIGN — Option C structured classification (owner-preferred):
+  leg() -> (kind, value, excinfo{exc_type,tb_file,tb_line,tb_name,msg}).
+  post_src compiled with synthetic filename "<r6-postcheck-667-672>" so
+  substantive exceptions carry r6-region provenance; bookkeeping legs carry
+  driver-file provenance. exc_ok() requires type==AttributeError AND
+  expected origin AND semantic cause "has no attribute 'get'" — no single
+  signal sufficient; V14 all three legs provenance-gated.
+  persist(): same-dir tmp + json.dump + flush + os.fsync + close +
+  os.replace atomic publication; failure -> owned tmp cleanup -> original
+  exception propagates; prior checkpoint always preserved.
+VECTORS: 23/17 unchanged; contexts isolated; extraction hunks untouched;
+  no substantive or vector-expectation change; no input sanitization.
+SUCCESSOR: .od190-prep/probe_r50e.py (identity post-diff).
+ZERO EXECUTIONS under R50E; ast.parse syntax check only.

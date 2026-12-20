@@ -1,0 +1,21 @@
+{
+  "record": "od64-immutable-candidate",
+  "branch": "docs/rehp1civ-d-consolidated-closeout",
+  "worktree": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-ivd-docs",
+  "commit": "c9229dc81794ce2b032236f7a94055a7e355db42",
+  "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+  "parent": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+  "parent_note": "exactly one direct parent = accepted remote main; exact-child commit, no amend/rebase after freeze",
+  "worktree_post_commit": "clean (0 porcelained entries)",
+  "diff_vs_parent": {
+    "files_changed": 3,
+    "insertions": 74,
+    "deletions": 5
+  },
+  "file_inventory": [
+    {"path": "docs/u5d0b-rehp-1c-iv-consolidated-closeout.md", "status": "created", "new_blob": "f56dbb3c601f657610edc57d354ab4d45cc86d51", "bytes": 9945},
+    {"path": "AGENTS.md", "status": "modified", "old_blob": "bef6f18f2ae2ee44d6b7368344797e781d7e86c9", "new_blob": "f774a343b29fb3c6c0338294c123dfb41146194f", "summary": "4 descriptive sentence updates; all operational instructions preserved byte-identical"},
+    {"path": "ROADMAP.md", "status": "modified", "old_blob": "32cb6b1b8222dd8e2c919a32c92423f7bfc6b2eb", "new_blob": "e6494ced52351a45e8f9201d9922b1f65de1f1d1", "summary": "single REHP-1C–REHP-6 milestone cell update"}
+  ],
+  "freeze": "candidate preserved unchanged; defects post-freeze require separate correction authority"
+}

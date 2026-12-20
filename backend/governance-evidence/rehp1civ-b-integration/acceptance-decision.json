@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-b-integration-acceptance-decision",
+ "schema": "acceptance-decision/v1",
+ "authority": "DEC-REHP1C4BI-OD61",
+ "decision": "OUTCOME A",
+ "published_statement": "REHP-1C-IV-B GUARDED INTEGRATION AND FRESH MERGED-MAIN VERIFICATION: PASS — ORIGINAL OD58 FAILURE PERMANENTLY PRESERVED — SEPARATE FORMAL ACCEPTANCE AND BASELINE PROMOTION AUTHORIZATION REQUIRED.",
+ "fivb21_26": {
+  "F-IVB-21": "OD60 artifact digests/bytes/retention in rehp1civ-b-publication custody",
+  "F-IVB-22": "OD60 push + pr-create argv/response within semantic authorization — verified",
+  "F-IVB-23": "OD60 eight-entry inventory sealed (manifest 6a9ae9c9)",
+  "F-IVB-24": "3.12 = CPython 3.12.10 ci-windows-py3.12; 3.14 = ci-windows-py3.14 (pytest 9.2.0) — recovered independently",
+  "F-IVB-25": "PR head/base/mergeability/checks/ruleset refreshed immediately pre-merge — all exact",
+  "F-IVB-26": "3 legitimate PR path-skips preserved; all 7 contexts executed+success on merged-main"
+ },
+ "gr114_122": {
+  "GR-114": "live head/base/governance preflight immediately before merge",
+  "GR-115": "exact literal argv executed verbatim, exit 0",
+  "GR-116": "post-merge ancestry+tree verified (parents ordered, tree bc5991fd)",
+  "GR-117": "fresh merged-main occurrence 48709067230/1 identified and bound",
+  "GR-118": "all seven contexts executed successfully on main",
+  "GR-119": "installer retained, not activated",
+  "GR-120": "repo advancement recorded; NO baseline promotion (4935 remains accepted)",
+  "GR-121": "complete artifact metadata incl. retention deadlines",
+  "GR-122": "no failure occurred; no rollback performed"
+ },
+ "preservation": {
+  "substantive_checkpoint": "d156aca882f54819e6f54a46c8e4237f004cf446 (superseded-in-time by merge M=0f73761c for this scope; prior checkpoint evidence preserved)",
+  "baseline": "4935 accepted — NOT promoted",
+  "original_worktree": "impl/u5d0b-rehp-1b-h3-i @ b6c84b28 +4 files / local main 3fecfeda — untouched",
+  "ruleset": "26991619 active; zero settings mutation",
+  "od58_failure": "permanently preserved as failed",
+  "holds": "formal IV-B closure, baseline promotion, IV-D, remaining REHP, AEC-R13..15, C4/47 checks, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, Req-4, worktree disposition, production/release/provider-AI/downloads/spending",
+  "track_a": "deferred; OD61 evidence added to future archive scope", "rgh1d": "open"
+ }
+}

@@ -1,0 +1,109 @@
+{
+  "artifact": "rehp1c2-custody-manifest",
+  "artifact_count": 9,
+  "assembly": "programmatic",
+  "created_utc_observed": "2026-12-06T01:15:00Z",
+  "custody_deliverable": 30,
+  "deliverable_coverage": "all 33 logical deliverables: entries carry 1-29,31-33; this manifest is deliverable 30",
+  "deliverable_mapping": {
+    "cevif-formal-evidence.json": [
+      21,
+      22,
+      23
+    ],
+    "findings-dispositions.json": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "gate0a-checkpoint.json": [
+      1,
+      2
+    ],
+    "pr-ci-verification.json": [
+      24,
+      25,
+      26
+    ],
+    "pre-source-spec.json": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "readiness-preservation.json": [
+      27,
+      28,
+      29,
+      31,
+      32,
+      33
+    ]
+  },
+  "entries": [
+    {
+      "file": "cevif-formal-evidence.json",
+      "sha256": "ec0843d05b0ebcdfb8d1c230973e4e162011e16149a459cdb373e3235a58ec1f",
+      "size_bytes": 5225
+    },
+    {
+      "file": "collected-nodeids-657d7cd.txt",
+      "sha256": "a677220c9208023172b69a90cc0faf2ded7ef9826f97d2fe6e1f7a9e6c0c8a65",
+      "size_bytes": 356478
+    },
+    {
+      "file": "collected-protected-nodeids-657d7cd.txt",
+      "sha256": "8a29e48f305acd39c3fb8c4a2ea96e7100cbdd04c211bc26380e0aa20e6f50f0",
+      "size_bytes": 171171
+    },
+    {
+      "file": "evidence-local-candidate-657d7cd.jsonl",
+      "sha256": "4e4dc78398dda4ae8a4fe91d637e3d7b52c9a39bd2e70751d206e81cc924c0f7",
+      "size_bytes": 2905261
+    },
+    {
+      "file": "findings-dispositions.json",
+      "sha256": "54327796015263ae8e1872926c5ecf4113b3090516651c3f5b12a399945958b4",
+      "size_bytes": 8890
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "8bed50a32e9ebda183e72cdfd87ce6924e212c6f2e137b8b637601f5e55a3d72",
+      "size_bytes": 4384
+    },
+    {
+      "file": "pr-ci-verification.json",
+      "sha256": "b923a0789b76c0a675874b0f492c1d8441fb6cb20cbde82006e546b0557efec6",
+      "size_bytes": 5908
+    },
+    {
+      "file": "pre-source-spec.json",
+      "sha256": "e6f6c127a1f765c255531f86ab13949f2d51d13aca12f68c3344834f91c097cd",
+      "size_bytes": 16195
+    },
+    {
+      "file": "readiness-preservation.json",
+      "sha256": "9afdd15f51543bf9997adba40b6ee8c36ab789475220129688ce741ddf23ca62",
+      "size_bytes": 4538
+    }
+  ],
+  "halted_stage": false,
+  "schema": "rehp1c2-manifest/v1",
+  "self_digest_excluded": true,
+  "supporting_evidence": [
+    "collected-nodeids-657d7cd.txt",
+    "collected-protected-nodeids-657d7cd.txt",
+    "evidence-local-candidate-657d7cd.jsonl"
+  ]
+}

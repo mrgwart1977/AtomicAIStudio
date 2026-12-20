@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "06-profile-automation",
+ "schema": "exposure/v1",
+ "profile": "not yet created; first-logon will materialize C:\\Users\\pcs6verify with default content only",
+ "exposure": {
+  "dev_agent_discovery": "new account has no agent configs; agents running as gwart cannot write protected dirs (verified deny) but CAN read root/run",
+  "startup_tasks_services": "account-specific startup = empty until first logon; machine-wide scheduled tasks/services still run as SYSTEM - unaffected boundary",
+  "sync_services": "no account-linked sync; G: Google Drive excluded by rule",
+  "endpoint_security": "Defender scans all volumes regardless - unchanged",
+  "admin_system": "full access retained - residual by design"
+ },
+ "no_automation_changes": true,
+ "no_defender_changes": true,
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

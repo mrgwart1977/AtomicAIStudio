@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1bh-closure-baseline-association",
+ "schema": "rehp1bh-closure-baseline/v1",
+ "created_utc_observed": "2026-12-08T01:52:00Z",
+ "timestamp_provenance": "machine-observed UTC; merge 2026-12-08T00:33:12Z and run completed ~2026-12-08T01:31:43Z GitHub-authoritative",
+ "dec": "DEC-REHP-1133 (Stage B)",
+ "type": "create-only checkpoint association - UNCHANGED baseline bound to verified documentation merge",
+ "merge": {
+  "pr": 235, "merge_commit": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+  "ordered_parents": ["9ca149498185522a21293b1df08e408f896c5565", "754ea47e4ce542534d247a448da3d66fc3a7904e"],
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "merged_at": "2026-12-08T00:33:12Z",
+  "verification_run": "47954765231/1 success"
+ },
+ "unchanged_accepted_baseline": {
+  "backend_collection": 4905,
+  "ci_passes_per_leg": 4895,
+  "ci_skips": 10,
+  "local_passes": 4888,
+  "local_skips": 17,
+  "accepted_h4_core_focused": 175,
+  "tier2_infrastructure": 359,
+  "h4_identities": 26, "h3ii_identities": 33, "h3i_identities": 29,
+  "uem": 12, "tei": 32, "aec": 53, "verifier_reporter": 87,
+  "qualification": 193, "enrollment": 227,
+  "protected_membership": 2190, "protected_files": 23,
+  "conditional_local_exceptions": 6,
+  "migration": "0030_u4",
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+ },
+ "focused_inventory_classifications_preserved": {"149": "historical H3-II", "175": "accepted H4 core", "329": "historical expanded", "341": "proposed comprehensive"},
+ "local_result_provenance": "historical second Formal F canonical cebcef4c under HX-05; no fresh local execution claim",
+ "explicit_non_effects": ["no numerical baseline promotion", "no regression membership evolution", "no tracked documentation modification", "no focused inventory evolution"]
+}

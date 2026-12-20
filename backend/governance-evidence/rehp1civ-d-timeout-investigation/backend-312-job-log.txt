@@ -1,0 +1,513 @@
+﻿2026-12-11T13:02:52.5669989Z Current runner version: '2.338.2'
+2026-12-11T13:02:52.5697086Z ##[group]Runner Image Provisioner
+2026-12-11T13:02:52.5697863Z Hosted Compute Agent
+2026-12-11T13:02:52.5698303Z Version: 20261207.648
+2026-12-11T13:02:52.5698765Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-11T13:02:52.5699344Z Build Date: 2026-12-07T12:11:09Z
+2026-12-11T13:02:52.5699859Z Worker ID: {a170e6e0-5066-4803-a80c-aa6c24a01a39}
+2026-12-11T13:02:52.5700378Z Region: westus2
+2026-12-11T13:02:52.5700803Z Cloud: Azure
+2026-12-11T13:02:52.5701201Z ##[endgroup]
+2026-12-11T13:02:52.5702318Z ##[group]Operating System
+2026-12-11T13:02:52.5702795Z Microsoft Windows Server 2025
+2026-12-11T13:02:52.5703255Z 10.0.26100
+2026-12-11T13:02:52.5703655Z Datacenter
+2026-12-11T13:02:52.5704048Z ##[endgroup]
+2026-12-11T13:02:52.5704460Z ##[group]Runner Image
+2026-12-11T13:02:52.5704917Z Image: windows-2025-vs2026
+2026-12-11T13:02:52.5705361Z Version: 20261207.335.1
+2026-12-11T13:02:52.5707215Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-11T13:02:52.5708605Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-11T13:02:52.5709362Z ##[endgroup]
+2026-12-11T13:02:52.5710282Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T13:02:52.5711901Z Contents: read
+2026-12-11T13:02:52.5712381Z Metadata: read
+2026-12-11T13:02:52.5712807Z ##[endgroup]
+2026-12-11T13:02:52.5714720Z Secret source: Actions
+2026-12-11T13:02:52.5715414Z Cache mode: write
+2026-12-11T13:02:52.5715989Z Prepare workflow directory
+2026-12-11T13:02:52.6057576Z Prepare all required actions
+2026-12-11T13:02:52.6123473Z Getting action download info
+2026-12-11T13:02:53.0539556Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T13:02:53.6364800Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-11T13:02:54.1338514Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-11T13:02:54.5544942Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T13:02:57.9021344Z Complete job name: backend (3.12)
+2026-12-11T13:02:59.0968018Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T13:02:59.0969190Z with:
+2026-12-11T13:02:59.0969476Z   repository: mrgwart1977/AtomicAIStudio
+2026-12-11T13:02:59.0973019Z   token: ***
+2026-12-11T13:02:59.0973259Z   ssh-strict: true
+2026-12-11T13:02:59.0973505Z   ssh-user: git
+2026-12-11T13:02:59.0973768Z   persist-credentials: true
+2026-12-11T13:02:59.0974048Z   clean: true
+2026-12-11T13:02:59.0974305Z   sparse-checkout-cone-mode: true
+2026-12-11T13:02:59.0974619Z   fetch-depth: 1
+2026-12-11T13:02:59.0974904Z   fetch-tags: false
+2026-12-11T13:02:59.0975147Z   show-progress: true
+2026-12-11T13:02:59.0975393Z   lfs: false
+2026-12-11T13:02:59.0975616Z   submodules: false
+2026-12-11T13:02:59.0975876Z   set-safe-directory: true
+2026-12-11T13:02:59.0976167Z   allow-unsafe-pr-checkout: false
+2026-12-11T13:02:59.0976732Z ##[endgroup]
+2026-12-11T13:02:59.2607339Z Syncing repository: mrgwart1977/AtomicAIStudio
+2026-12-11T13:02:59.2608637Z ##[group]Getting Git version info
+2026-12-11T13:02:59.2667844Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+2026-12-11T13:02:59.4393483Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T13:03:03.1293473Z git version 2.56.1.windows.2
+2026-12-11T13:03:03.1343378Z ##[endgroup]
+2026-12-11T13:03:03.1363490Z Temporarily overriding HOME='D:\a\_temp\4ffc4615-a17c-49f9-ae5b-69d49cbf49de' before making global git config changes
+2026-12-11T13:03:03.1374683Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T13:03:03.1379277Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-11T13:03:03.5927056Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+2026-12-11T13:03:03.5933162Z ##[group]Initializing the repository
+2026-12-11T13:03:03.5940813Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-11T13:03:04.1764011Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+2026-12-11T13:03:04.1807942Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-11T13:03:04.2334244Z ##[endgroup]
+2026-12-11T13:03:04.2334623Z ##[group]Disabling automatic garbage collection
+2026-12-11T13:03:04.2342631Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-11T13:03:04.2651012Z ##[endgroup]
+2026-12-11T13:03:04.2651358Z ##[group]Setting up auth
+2026-12-11T13:03:04.2661228Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T13:03:04.2976778Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T13:03:06.2983538Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T13:03:06.3310013Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T13:03:06.8279618Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T13:03:06.8625203Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-11T13:03:07.3353067Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-11T13:03:07.3698229Z ##[endgroup]
+2026-12-11T13:03:07.3698676Z ##[group]Fetching the repository
+2026-12-11T13:03:07.3710528Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e4dc7d6b5c48e73fe82c0b909517fd733aefb35b:refs/remotes/origin/main
+2026-12-11T13:03:10.5155626Z From https://github.com/mrgwart1977/AtomicAIStudio
+2026-12-11T13:03:10.5156281Z  * [new ref]         e4dc7d6b5c48e73fe82c0b909517fd733aefb35b -> origin/main
+2026-12-11T13:03:10.5198286Z ##[endgroup]
+2026-12-11T13:03:10.5199307Z ##[group]Determining the checkout info
+2026-12-11T13:03:10.5199786Z ##[endgroup]
+2026-12-11T13:03:10.5208803Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-11T13:03:10.5667998Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-11T13:03:10.5979839Z ##[group]Checking out the ref
+2026-12-11T13:03:10.5989490Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-11T13:03:11.3959278Z Switched to a new branch 'main'
+2026-12-11T13:03:11.4042312Z branch 'main' set up to track 'origin/main'.
+2026-12-11T13:03:11.4110197Z ##[endgroup]
+2026-12-11T13:03:11.4773070Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-11T13:03:11.5054919Z e4dc7d6b5c48e73fe82c0b909517fd733aefb35b
+2026-12-11T13:03:11.5472795Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-11T13:03:11.5473195Z with:
+2026-12-11T13:03:11.5473354Z   python-version: 3.12
+2026-12-11T13:03:11.5473531Z   cache: pip
+2026-12-11T13:03:11.5473712Z   cache-dependency-path: backend/pyproject.toml
+2026-12-11T13:03:11.5473945Z   check-latest: false
+2026-12-11T13:03:11.5475887Z   token: ***
+2026-12-11T13:03:11.5476710Z   update-environment: true
+2026-12-11T13:03:11.5476895Z   allow-prereleases: false
+2026-12-11T13:03:11.5477062Z   freethreaded: false
+2026-12-11T13:03:11.5477225Z ##[endgroup]
+2026-12-11T13:03:11.6813205Z ##[group]Installed versions
+2026-12-11T13:03:11.6983584Z (node:4388) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T13:03:11.6984529Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T13:03:11.6985020Z Successfully set up CPython (3.12.10)
+2026-12-11T13:03:11.6985723Z ##[endgroup]
+2026-12-11T13:03:15.4874325Z Cache hit for: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+2026-12-11T13:03:15.4971253Z (node:4388) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T13:03:16.7599861Z Received 37748736 of 69102409 (54.6%), 36.0 MBs/sec
+2026-12-11T13:03:17.1236244Z Received 69102409 of 69102409 (100.0%), 48.3 MBs/sec
+2026-12-11T13:03:17.1240209Z Cache Size: ~66 MB (69102409 B)
+2026-12-11T13:03:17.1278278Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/cdfced94-4d6d-4128-b542-9f5c408fe1ec/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-11T13:03:18.4281526Z Cache restored successfully
+2026-12-11T13:03:18.4323993Z Cache restored from key: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+2026-12-11T13:03:18.5579647Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-11T13:03:18.5580215Z with:
+2026-12-11T13:03:18.5580381Z   path: backend/vendor
+2026-12-11T13:03:18.5580677Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-11T13:03:18.5581037Z   enableCrossOsArchive: false
+2026-12-11T13:03:18.5581227Z   fail-on-cache-miss: false
+2026-12-11T13:03:18.5581407Z   lookup-only: false
+2026-12-11T13:03:18.5581563Z   save-always: false
+2026-12-11T13:03:18.5581709Z env:
+2026-12-11T13:03:18.5581913Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:18.5582308Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:18.5582674Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:18.5582987Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:18.5583343Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:18.5583583Z ##[endgroup]
+2026-12-11T13:03:18.6756494Z (node:4024) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T13:03:18.6757074Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T13:03:18.9621727Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-11T13:03:18.9728769Z (node:4024) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T13:03:20.2377734Z Received 67108864 of 141063339 (47.6%), 63.7 MBs/sec
+2026-12-11T13:03:21.1779711Z Received 141063339 of 141063339 (100.0%), 69.2 MBs/sec
+2026-12-11T13:03:21.1784338Z Cache Size: ~135 MB (141063339 B)
+2026-12-11T13:03:21.1820435Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/b70e562a-53e7-45e7-960b-9dc745382cc1/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+2026-12-11T13:03:21.5115754Z Cache restored successfully
+2026-12-11T13:03:21.5286624Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+2026-12-11T13:03:21.5585128Z ##[group]Run pip install -e ".[dev]"
+2026-12-11T13:03:21.5585466Z [36;1mpip install -e ".[dev]"[0m
+2026-12-11T13:03:21.6357783Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:21.6358099Z env:
+2026-12-11T13:03:21.6358338Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:21.6358702Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:21.6359062Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:21.6359379Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:21.6359687Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:21.6359939Z ##[endgroup]
+2026-12-11T13:03:24.3849907Z Obtaining file:///D:/a/AtomicAIStudio/AtomicAIStudio/backend
+2026-12-11T13:03:24.3880708Z   Installing build dependencies: started
+2026-12-11T13:03:26.5838320Z   Installing build dependencies: finished with status 'done'
+2026-12-11T13:03:26.5852996Z   Checking if build backend supports build_editable: started
+2026-12-11T13:03:27.1847741Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-11T13:03:27.1870230Z   Getting requirements to build editable: started
+2026-12-11T13:03:27.7939860Z   Getting requirements to build editable: finished with status 'done'
+2026-12-11T13:03:27.7965861Z   Preparing editable metadata (pyproject.toml): started
+2026-12-11T13:03:28.0967867Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-11T13:03:28.4405025Z Collecting fastapi>=0.115 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:28.6259175Z   Downloading fastapi-0.167.0-py3-none-any.whl.metadata (27 kB)
+2026-12-11T13:03:28.7184052Z Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:28.7282482Z   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-11T13:03:29.0422121Z Collecting sqlalchemy>=2.0.30 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.0445605Z   Using cached sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl.metadata (9.9 kB)
+2026-12-11T13:03:29.0753286Z Collecting alembic>=1.13 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.0776759Z   Using cached alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+2026-12-11T13:03:29.1692514Z Collecting pydantic>=2.7 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.1716184Z   Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-11T13:03:29.2007981Z Collecting pydantic-settings>=2.3 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.2045499Z   Using cached pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+2026-12-11T13:03:29.3314840Z Collecting psutil>=6.0 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.3338892Z   Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+2026-12-11T13:03:29.5248599Z Collecting pillow>=10.3 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.5271200Z   Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+2026-12-11T13:03:29.6392457Z Collecting httpx>=0.27 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.6415232Z   Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-11T13:03:29.7128888Z Collecting av>=13 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.7154657Z   Using cached av-19.0.2-cp312-abi3-win_amd64.whl.metadata (5.1 kB)
+2026-12-11T13:03:29.7417060Z Collecting opentelemetry-api==1.45.3 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.7439987Z   Using cached opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+2026-12-11T13:03:29.7764538Z Collecting pytest>=8.2 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.7788624Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-11T13:03:29.8151043Z Collecting pytest-asyncio>=0.23 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:29.8243360Z   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+2026-12-11T13:03:30.1528643Z Collecting ruff>=0.5 (from atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.1613730Z   Downloading ruff-0.17.7-py3-none-win_amd64.whl.metadata (21 kB)
+2026-12-11T13:03:30.2370536Z Collecting typing-extensions>=4.5.0 (from opentelemetry-api==1.45.3->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.2390931Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-11T13:03:30.2717951Z Collecting Mako (from alembic>=1.13->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.2768238Z   Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+2026-12-11T13:03:30.3067065Z Collecting starlette>=1.6.0 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.3087408Z   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-11T13:03:30.3333999Z Collecting anyio>=4.1.0 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.3359127Z   Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-11T13:03:30.3592921Z Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.3622959Z   Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-11T13:03:30.3838014Z Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.3856480Z   Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-11T13:03:30.4338722Z Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.115->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.4422241Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-11T13:03:30.4837872Z Collecting certifi (from httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.4861974Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-11T13:03:30.5098059Z Collecting httpcore==1.* (from httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.5120783Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-11T13:03:30.5395291Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.5416654Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-11T13:03:30.5696034Z Collecting annotated-types>=0.6.0 (from pydantic>=2.7->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:30.5716823Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-11T13:03:31.1609314Z Collecting pydantic-core==2.50.5 (from pydantic>=2.7->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.1631545Z   Using cached pydantic_core-2.50.5-cp312-cp312-win_amd64.whl.metadata (6.7 kB)
+2026-12-11T13:03:31.1869805Z Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.3->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.1890562Z   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-12-11T13:03:31.1953994Z Requirement already satisfied: colorama>=0.4 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest>=8.2->atomic-dream-engine-backend==0.1.0) (0.4.6)
+2026-12-11T13:03:31.2118658Z Collecting iniconfig>=2 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.2139491Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-11T13:03:31.2169371Z Requirement already satisfied: packaging>=24 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest>=8.2->atomic-dream-engine-backend==0.1.0) (26.4)
+2026-12-11T13:03:31.2363765Z Collecting pluggy<2,>=1.6 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.2421307Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-11T13:03:31.2700362Z Collecting pygments>=2.15 (from pytest>=8.2->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.2723029Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-11T13:03:31.2838215Z Requirement already satisfied: click>=7.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from uvicorn>=0.30->uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0) (8.5.1)
+2026-12-11T13:03:31.3211108Z Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.3261573Z   Using cached httptools-0.9.0-cp312-cp312-win_amd64.whl.metadata (3.7 kB)
+2026-12-11T13:03:31.3691755Z Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.3714079Z   Using cached pyyaml-6.0.4-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+2026-12-11T13:03:31.5635542Z Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.5659551Z   Using cached watchfiles-1.3.0-cp310-abi3-win_amd64.whl.metadata (5.0 kB)
+2026-12-11T13:03:31.6795035Z Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.6817728Z   Using cached websockets-17.4-cp312-cp312-win_amd64.whl.metadata (6.5 kB)
+2026-12-11T13:03:31.7385313Z Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->atomic-dream-engine-backend==0.1.0)
+2026-12-11T13:03:31.7408913Z   Using cached markupsafe-3.0.4-cp312-cp312-win_amd64.whl.metadata (2.8 kB)
+2026-12-11T13:03:31.7484192Z Using cached opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+2026-12-11T13:03:31.7498887Z Using cached alembic-1.20.1-py3-none-any.whl (270 kB)
+2026-12-11T13:03:31.7527015Z Using cached av-19.0.2-cp312-abi3-win_amd64.whl (28.2 MB)
+2026-12-11T13:03:31.8185706Z Downloading fastapi-0.167.0-py3-none-any.whl (161 kB)
+2026-12-11T13:03:31.8368512Z Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-11T13:03:31.8382495Z Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-11T13:03:31.8399049Z Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-11T13:03:31.8413774Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-11T13:03:31.8427863Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-11T13:03:31.8510810Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-11T13:03:31.8730376Z Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+2026-12-11T13:03:31.8778743Z Using cached psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+2026-12-11T13:03:31.8794111Z Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-11T13:03:31.8813214Z Using cached pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (2.3 MB)
+2026-12-11T13:03:31.8838082Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-11T13:03:31.8865010Z Using cached pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+2026-12-11T13:03:31.8879409Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-11T13:03:31.8897560Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-11T13:03:31.8912027Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-11T13:03:31.8926527Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-11T13:03:31.9016409Z Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+2026-12-11T13:03:31.9232777Z Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-12-11T13:03:31.9313856Z Downloading ruff-0.17.7-py3-none-win_amd64.whl (10.5 MB)
+2026-12-11T13:03:32.2435991Z    ---------------------------------------- 10.5/10.5 MB 36.3 MB/s  0:00:00
+2026-12-11T13:03:32.2465934Z Using cached sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl (2.5 MB)
+2026-12-11T13:03:32.2494160Z Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-11T13:03:32.2509037Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-11T13:03:32.2649147Z Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-11T13:03:32.2730751Z Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+2026-12-11T13:03:32.4399023Z Using cached httptools-0.9.0-cp312-cp312-win_amd64.whl (92 kB)
+2026-12-11T13:03:32.4414927Z Using cached pyyaml-6.0.4-cp312-cp312-win_amd64.whl (154 kB)
+2026-12-11T13:03:32.4431802Z Using cached watchfiles-1.3.0-cp310-abi3-win_amd64.whl (290 kB)
+2026-12-11T13:03:32.4462550Z Using cached websockets-17.4-cp312-cp312-win_amd64.whl (219 kB)
+2026-12-11T13:03:32.4477989Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-11T13:03:32.4492473Z Using cached mako-1.4.3-py3-none-any.whl (80 kB)
+2026-12-11T13:03:32.4507688Z Using cached markupsafe-3.0.4-cp312-cp312-win_amd64.whl (14 kB)
+2026-12-11T13:03:32.6221333Z Building wheels for collected packages: atomic-dream-engine-backend
+2026-12-11T13:03:32.6940537Z   Building editable for atomic-dream-engine-backend (pyproject.toml): started
+2026-12-11T13:03:33.0270600Z   Building editable for atomic-dream-engine-backend (pyproject.toml): finished with status 'done'
+2026-12-11T13:03:33.0324404Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-1at8cic1\overlay\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-11T13:03:33.0325101Z   !!
+2026-12-11T13:03:33.0325263Z   
+2026-12-11T13:03:33.0325459Z           ********************************************************************************
+2026-12-11T13:03:33.0325955Z           Please be careful with folders in your working directory with the same
+2026-12-11T13:03:33.0326319Z           name as your package as they may take precedence during imports.
+2026-12-11T13:03:33.0326625Z           ********************************************************************************
+2026-12-11T13:03:33.0326861Z   
+2026-12-11T13:03:33.0326991Z   !!
+2026-12-11T13:03:33.0327193Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-11T13:03:33.0356422Z   Created wheel for atomic-dream-engine-backend: filename=atomic_dream_engine_backend-0.1.0-0.editable-py3-none-any.whl size=3232 sha256=b1f631d5be9e8c592e6609a519f8b960b293967b4bc80bff7bdd639d70b48184
+2026-12-11T13:03:33.0357719Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-t8_5ril1\wheels\44\71\bd\7ffaf25d56a88999059c1ddecda203812bf505fd0f6380833c
+2026-12-11T13:03:33.0379809Z Successfully built atomic-dream-engine-backend
+2026-12-11T13:03:33.1170359Z Installing collected packages: websockets, typing-extensions, ruff, pyyaml, python-dotenv, pygments, psutil, pluggy, pillow, MarkupSafe, iniconfig, idna, httptools, h11, certifi, av, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, opentelemetry-api, Mako, httpcore, anyio, watchfiles, starlette, pytest-asyncio, pydantic, httpx, alembic, pydantic-settings, fastapi, atomic-dream-engine-backend
+2026-12-11T13:03:50.1369076Z 
+2026-12-11T13:03:50.1403486Z Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 atomic-dream-engine-backend-0.1.0 av-19.0.2 certifi-2026.11.20 fastapi-0.167.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.45.3 pillow-13.0.0 pluggy-1.7.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.0 pytest-9.2.0 pytest-asyncio-1.5.0 python-dotenv-1.2.4 pyyaml-6.0.4 ruff-0.17.7 sqlalchemy-2.1.10 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0 watchfiles-1.3.0 websockets-17.4
+2026-12-11T13:03:50.6228369Z ##[group]Run python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+2026-12-11T13:03:50.6229145Z [36;1mpython -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified[0m
+2026-12-11T13:03:50.6290589Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:50.6290910Z env:
+2026-12-11T13:03:50.6291155Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:50.6291554Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:50.6291920Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:50.6292516Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:50.6292834Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:50.6293089Z ##[endgroup]
+2026-12-11T13:03:50.9820701Z {
+2026-12-11T13:03:50.9821108Z   "mode": "manifest",
+2026-12-11T13:03:50.9821410Z   "observations": [],
+2026-12-11T13:03:50.9821988Z   "result": "no-structural-failures",
+2026-12-11T13:03:50.9822290Z   "violations": []
+2026-12-11T13:03:50.9822734Z }
+2026-12-11T13:03:51.1143765Z ##[group]Run python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified
+2026-12-11T13:03:51.1144475Z [36;1mpython -m governance.verify policy --policy governance/disposition_policy.json --require-ratified[0m
+2026-12-11T13:03:51.1204437Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:51.1204740Z env:
+2026-12-11T13:03:51.1204990Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.1205386Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:51.1205770Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.1206102Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.1206421Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.1206687Z ##[endgroup]
+2026-12-11T13:03:51.4425784Z {
+2026-12-11T13:03:51.4426164Z   "mode": "policy",
+2026-12-11T13:03:51.4426387Z   "observations": [],
+2026-12-11T13:03:51.4426615Z   "result": "no-structural-failures",
+2026-12-11T13:03:51.4426839Z   "violations": []
+2026-12-11T13:03:51.4427001Z }
+2026-12-11T13:03:51.5533293Z ##[group]Run python -m governance.verify tested-identity --repo .. --expect-checkout "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b"
+2026-12-11T13:03:51.5534093Z [36;1mpython -m governance.verify tested-identity --repo .. --expect-checkout "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b"[0m
+2026-12-11T13:03:51.5594585Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:51.5594897Z env:
+2026-12-11T13:03:51.5595134Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.5595497Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:51.5595863Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.5596584Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.5596899Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:51.5597146Z ##[endgroup]
+2026-12-11T13:03:51.9427050Z {
+2026-12-11T13:03:51.9427455Z   "mode": "tested-identity",
+2026-12-11T13:03:51.9427783Z   "observations": [],
+2026-12-11T13:03:51.9428068Z   "result": "no-structural-failures",
+2026-12-11T13:03:51.9428358Z   "tested_identity": {
+2026-12-11T13:03:51.9428652Z     "checkout": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+2026-12-11T13:03:51.9429100Z     "parent1": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+2026-12-11T13:03:51.9429473Z     "parent2": "c9229dc81794ce2b032236f7a94055a7e355db42",
+2026-12-11T13:03:51.9429825Z     "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be"
+2026-12-11T13:03:51.9430174Z   },
+2026-12-11T13:03:51.9430340Z   "violations": []
+2026-12-11T13:03:51.9430509Z }
+2026-12-11T13:03:52.0544272Z ##[group]Run scripts/fetch-ffmpeg.ps1
+2026-12-11T13:03:52.0544757Z [36;1mscripts/fetch-ffmpeg.ps1[0m
+2026-12-11T13:03:52.0612308Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:52.0612623Z env:
+2026-12-11T13:03:52.0612867Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.0613239Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:52.0613605Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.0613923Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.0614496Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.0614745Z ##[endgroup]
+2026-12-11T13:03:52.4383116Z ffmpeg already staged at D:\a\AtomicAIStudio\AtomicAIStudio\backend\vendor\ffmpeg\bin
+2026-12-11T13:03:52.4962482Z ##[group]Run python -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-backend-312.jsonl"
+2026-12-11T13:03:52.4963320Z [36;1mpython -m pytest tests -q -p governance.reporter --governance-evidence "governance-evidence/evidence-backend-312.jsonl"[0m
+2026-12-11T13:03:52.5023372Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T13:03:52.5023677Z env:
+2026-12-11T13:03:52.5023915Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.5024288Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-11T13:03:52.5024666Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.5025028Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.5025342Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-11T13:03:52.5025593Z ##[endgroup]
+2026-12-11T13:03:57.6731147Z C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+2026-12-11T13:03:57.6733777Z The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+2026-12-11T13:03:57.6735205Z 
+2026-12-11T13:03:57.6735404Z   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+2026-12-11T13:06:50.4246606Z ........................................................................ [  1%]
+2026-12-11T13:09:56.3786366Z ........................................................................ [  2%]
+2026-12-11T13:14:10.3627512Z ........................................................................ [  4%]
+2026-12-11T13:17:34.0778803Z ........................................................................ [  5%]
+2026-12-11T13:20:13.0215923Z ........................................................................ [  7%]
+2026-12-11T13:22:37.3732117Z ........................................................................ [  8%]
+2026-12-11T13:23:48.1796449Z ........................................................................ [ 10%]
+2026-12-11T13:25:20.4850062Z ........................................................................ [ 11%]
+2026-12-11T13:28:27.3078344Z ..s.............s....................................................... [ 13%]
+2026-12-11T13:30:08.3621177Z ........................................................................ [ 14%]
+2026-12-11T13:30:38.6939818Z ........................................................................ [ 15%]
+2026-12-11T13:32:10.3762736Z ........................................................................ [ 17%]
+2026-12-11T13:33:35.5753262Z ........................................................................ [ 18%]
+2026-12-11T13:34:02.5571695Z ........................................................................ [ 20%]
+2026-12-11T13:36:01.9270473Z ..................s.....................................s............... [ 21%]
+2026-12-11T13:36:52.5524621Z ........................................................................ [ 23%]
+2026-12-11T13:38:43.0416349Z ........................................................................ [ 24%]
+2026-12-11T13:40:14.6274659Z ........................................................................ [ 26%]
+2026-12-11T13:43:02.8535726Z ........................................................................ [ 27%]
+2026-12-11T13:45:05.3362882Z ........................................................................ [ 28%]
+2026-12-11T13:47:41.2854324Z ........................................................................ [ 30%]
+2026-12-11T13:47:56.5394136Z ........................................................................ [ 31%]
+2026-12-11T13:49:17.0293608Z ........................................................................ [ 33%]
+2026-12-11T13:49:47.3024489Z ........................................................................ [ 34%]
+2026-12-11T13:49:47.4043892Z ........................................................................ [ 36%]
+2026-12-11T13:49:47.5014053Z ........................................................................ [ 37%]
+2026-12-11T13:49:47.8703227Z ........................................................................ [ 39%]
+2026-12-11T13:51:29.5526195Z ........................................................................ [ 40%]
+2026-12-11T13:53:00.1888918Z ........................................................................ [ 42%]
+2026-12-11T13:53:54.2030445Z ........................................................................ [ 43%]
+2026-12-11T13:53:54.8423299Z ........................................................................ [ 44%]
+2026-12-11T13:54:10.1645225Z ........................................................................ [ 46%]
+2026-12-11T13:54:19.4924775Z ........................................................................ [ 47%]
+2026-12-11T13:54:28.4028773Z ........................................................................ [ 49%]
+2026-12-11T13:54:32.8352077Z ........................................................................ [ 50%]
+2026-12-11T13:54:49.2041893Z ........................................................................ [ 52%]
+2026-12-11T13:54:49.3071843Z ........................................................................ [ 53%]
+2026-12-11T13:56:56.8409150Z ........................................................................ [ 55%]
+2026-12-11T13:59:12.9982055Z .....................................................................s.. [ 56%]
+2026-12-11T14:01:14.0720441Z ........................................................................ [ 57%]
+2026-12-11T14:04:41.9651450Z ..........................sssss......................................... [ 59%]
+2026-12-11T14:06:27.6335212Z ........................................................................ [ 60%]
+2026-12-11T14:08:41.9289547Z ........................................................................ [ 62%]
+2026-12-11T14:10:39.9592810Z ........................................................................ [ 63%]
+2026-12-11T14:12:10.1357023Z ........................................................................ [ 65%]
+2026-12-11T14:13:51.1279899Z ........................................................................ [ 66%]
+2026-12-11T14:15:49.1753237Z ........................................................................ [ 68%]
+2026-12-11T14:17:30.1569908Z ........................................................................ [ 69%]
+2026-12-11T14:17:39.2891493Z ........................................................................ [ 71%]
+2026-12-11T14:17:40.8270670Z ........................................................................ [ 72%]
+2026-12-11T14:17:57.0843507Z Traceback (most recent call last):
+2026-12-11T14:17:57.0853516Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-11T14:17:57.0854295Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-11T14:17:57.0855187Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pytest\__main__.py", line 9, in <module>
+2026-12-11T14:17:57.0855973Z     raise SystemExit(_console_main())
+2026-12-11T14:17:57.0856380Z                      ^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0857214Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\config\__init__.py", line 286, in _console_main
+2026-12-11T14:17:57.0859688Z     code = _main(prog=_get_prog_name(sys.argv))
+2026-12-11T14:17:57.0860170Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0862185Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\config\__init__.py", line 262, in _main
+2026-12-11T14:17:57.0863190Z     ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+2026-12-11T14:17:57.0863787Z                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0864666Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+2026-12-11T14:17:57.0865390Z     return self._hookexec(
+2026-12-11T14:17:57.0865749Z            ^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0866501Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+2026-12-11T14:17:57.0867349Z     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+2026-12-11T14:17:57.0867979Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0869003Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+2026-12-11T14:17:57.0869850Z     raise exception
+2026-12-11T14:17:57.0870546Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+2026-12-11T14:17:57.0871322Z     res = hook_impl.function(*args)
+2026-12-11T14:17:57.0871714Z           ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0872517Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\main.py", line 380, in pytest_cmdline_main
+2026-12-11T14:17:57.0873308Z     return wrap_session(config, _main)
+2026-12-11T14:17:57.0873718Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0874461Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\main.py", line 368, in wrap_session
+2026-12-11T14:17:57.0875207Z     config.hook.pytest_sessionfinish(
+2026-12-11T14:17:57.0875973Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+2026-12-11T14:17:57.0876689Z     return self._hookexec(
+2026-12-11T14:17:57.0877075Z            ^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0877753Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+2026-12-11T14:17:57.0878633Z     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+2026-12-11T14:17:57.0879667Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0880632Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+2026-12-11T14:17:57.0881382Z     raise exception
+2026-12-11T14:17:57.0882105Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+2026-12-11T14:17:57.0882855Z     teardown.throw(exception)
+2026-12-11T14:17:57.0883687Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\logging.py", line 901, in pytest_sessionfinish
+2026-12-11T14:17:57.0884463Z     return (yield)
+2026-12-11T14:17:57.0884781Z             ^^^^^
+2026-12-11T14:17:57.0885516Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+2026-12-11T14:17:57.0886253Z     teardown.throw(exception)
+2026-12-11T14:17:57.0887102Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\terminal.py", line 992, in pytest_sessionfinish
+2026-12-11T14:17:57.0887896Z     result = yield
+2026-12-11T14:17:57.0888228Z              ^^^^^
+2026-12-11T14:17:57.0889143Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+2026-12-11T14:17:57.0889910Z     teardown.throw(exception)
+2026-12-11T14:17:57.0890934Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\warnings.py", line 104, in pytest_sessionfinish
+2026-12-11T14:17:57.0891696Z     return (yield)
+2026-12-11T14:17:57.0892026Z             ^^^^^
+2026-12-11T14:17:57.0892821Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+2026-12-11T14:17:57.0893605Z     res = hook_impl.function(*args)
+2026-12-11T14:17:57.0893992Z           ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0894794Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\runner.py", line 112, in pytest_sessionfinish
+2026-12-11T14:17:57.0895591Z     session._setupstate.teardown_exact(None)
+2026-12-11T14:17:57.0896400Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\runner.py", line 579, in teardown_exact
+2026-12-11T14:17:57.0897176Z     raise exceptions[0]
+2026-12-11T14:17:57.0897923Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\runner.py", line 568, in teardown_exact
+2026-12-11T14:17:57.0898648Z     fin()
+2026-12-11T14:17:57.0899276Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1235, in finish
+2026-12-11T14:17:57.0900038Z     raise exceptions[0]
+2026-12-11T14:17:57.0900717Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1225, in finish
+2026-12-11T14:17:57.0901456Z     fin()
+2026-12-11T14:17:57.0902198Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\fixtures.py", line 1083, in _teardown_yield_fixture
+2026-12-11T14:17:57.0903022Z     next(it)
+2026-12-11T14:17:57.0903670Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\tmpdir.py", line 343, in tmp_path
+2026-12-11T14:17:57.0904480Z     result_dict = request.node.stash[tmppath_result_key]
+2026-12-11T14:17:57.0904969Z                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2026-12-11T14:17:57.0905784Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\_pytest\stash.py", line 84, in __getitem__
+2026-12-11T14:17:57.0906517Z     return cast(T, self._storage[key])
+2026-12-11T14:17:57.0906907Z                    ~~~~~~~~~~~~~^^^^^
+2026-12-11T14:17:57.0907323Z KeyError: <_pytest.stash.StashKey object at 0x000002E2E32F0E60>
+2026-12-11T14:17:57.2090789Z ..............................................................!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-12-11T14:17:57.2091413Z C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\threading.py:355: KeyboardInterrupt
+2026-12-11T14:17:57.2091936Z (to show a full traceback on KeyboardInterrupt use --full-trace)
+2026-12-11T14:18:00.1507693Z ##[error]The operation was canceled.
+2026-12-11T14:18:00.2967132Z Post job cleanup.
+2026-12-11T14:18:00.6121611Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T14:18:00.6443004Z git version 2.56.1.windows.2
+2026-12-11T14:18:00.6505993Z Temporarily overriding HOME='D:\a\_temp\86e38fcf-490e-466f-999d-471d326e7581' before making global git config changes
+2026-12-11T14:18:00.6506974Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T14:18:00.6516722Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+2026-12-11T14:18:00.6873845Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T14:18:00.7187375Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T14:18:01.1771550Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T14:18:01.2040293Z http.https://github.com/.extraheader
+2026-12-11T14:18:01.2078769Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T14:18:01.2395894Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T14:18:01.7129503Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T14:18:01.7416802Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-11T14:18:02.2010676Z Cleaning up orphan processes
+2026-12-11T14:18:02.2212501Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

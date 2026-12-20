@@ -1,0 +1,21 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "04-interference-assessment",
+ "schema": "interference/v1",
+ "F-2-778": "OPEN - responsible process never identified",
+ "established_E1_E4": {
+  "target_set": "exactly 10 root tracked regular files (docs/license/readme/gitignore)",
+  "scope": "only the worktree under active execution; main + 26 inactive worktrees NEVER hit; .od* sibling dirs NEVER hit; untracked files skipped",
+  "timing": "active execution windows only; gaps 50min/8h; E4 live-captured 10 deletes in 862ms",
+  "inference": "Git-index-aware + activity-aware deleter; NOT established: same process, same cause, user-mode confinement"
+ },
+ "exposure_analysis": {
+  "L1_workspace": "a non-worktree plain source tree outside all worktrees departs from the observed target pattern (which hit only linked worktrees) - plausibly lower exposure, UNPROVEN",
+  "L2_volume": "device separation irrelevant to a user-mode deleter; D: still reduces accidental-discovery surface",
+  "L3_account": "standard-user + ACL denies other non-admin processes; does NOT stop an elevated or SYSTEM deleter, nor same-account agents",
+  "sync_services": "G: (Google Drive) excluded by rule; OneDrive/roaming paths excluded",
+  "endpoint_security": "Defender present - could quarantine/quarantine-scan but pattern (10 doc files, tracked-only, worktree-scoped) does not match known AV behavior"
+ },
+ "required": "prospective baseline-mutation observation + concurrent integrity detection remain mandatory; a clean initial inventory proves nothing about future noninterference",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

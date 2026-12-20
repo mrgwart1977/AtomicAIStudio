@@ -1,0 +1,22 @@
+R47 STAGE-E — ACTUAL RECONCILIATION
+STAGE C: probe pid 27048, 1 creation, exit 0, 12 vectors — all
+expected: nonPASS+nonempty->True(the fix via REAL json.load path);
+empty/missing/None->False; PASS+*->False; missing-verdict->
+KeyError->EVIDENCE-ERROR->False; malformed list->TypeError->
+EVIDENCE-ERROR->False; diffs="x"->True OUTSIDE-DOMAIN control
+(producer contract = list-of-paths; non-list unreachable in
+production — recorded, not a demonstrated false-positive);
+unreadable->FileNotFoundError->EVIDENCE-ERROR->False.
+STAGE D: launcher->harness 35008, EXITED 0, 5.015s. CASES_ONLY VS-15.
+VS-15 PASS: natural STOP-INTEGRITY + diffs=[fixture-08] ->
+res["diffs"] propagated :397-398 -> expect True -> ledger PASS.
+Roster 1 PASS + 36 NOT-EXECUTED (slice exclusion) = 37; abort=False.
+CUMULATIVE RESOURCES (per OD186 §23): probe 1 + launcher 1 + harness
+35008 + supervisor + workload = 5 total, <=5 envelope, zero survivors.
+F-2-844: ALL closure requirements satisfied — original failure,
+inherited root cause, structural unsatisfiability, bounded r5
+correction, static acceptance, source-bound deterministic propagation
+(real file path), missing/empty rejection, PASS-verdict rejection,
+exceptional controls, ACTUAL natural VS-15 scenario evidence incl.
+real diffs propagation, actual ledger PASS. Propose CLOSED-QUALIFIED
+(scoped; full-P3B regression remains separately outstanding).

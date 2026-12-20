@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1d1-acceptance",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T08:07:30Z",
+ "root": "backend/governance-evidence/rehp1d1-acceptance",
+ "note": "OD75 - formal technical acceptance + baseline promotion + authority-conditional closeout: REHP-1D formally accepted and closed (ratified scope only); substantive checkpoint promoted 0f73761c -> 8539147b (occurrence 48935595173/1); collected baseline promoted 4968 -> 5010 (canonical collection sha256 2d5444cf emitted-order recipe; sorted-set recipe 798a838e recorded); REQ-1D-01..09 satisfied, REQ-1D-10 deferred; Tier-1 unchanged; consolidated accounting mandatory 192/192 IV 270/270 env 241/241; six qualifying env records; three cross-occurrence comparisons equal; no downstream authorization",
+ "entries": [
+  {
+   "path": "gate0a-and-requirement-reconciliation.json",
+   "sha256": "9068154da7010ccf86e4ea70229d76c7cd04a79e8bec081503e8f40c92525036",
+   "bytes": 17038
+  },
+  {
+   "path": "promotion-and-closure-record.json",
+   "sha256": "6113bb50b6103e53ac67f94e69b5454885703baa268131d29f22a0e0fbc10e93",
+   "bytes": 8316
+  }
+ ]
+}

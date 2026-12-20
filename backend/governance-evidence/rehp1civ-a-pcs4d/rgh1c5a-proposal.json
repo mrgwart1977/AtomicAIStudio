@@ -1,0 +1,32 @@
+{
+ "schema": "rgh1c5a-proposal/v1",
+ "artifact": "rehp1civ-a-pcs4d",
+ "authority": "DEC-PCS4D-OD50 §34 — proposal only; RGH-1C5-A not activated",
+ "title": "Bounded read-only actor-separation feasibility assessment (proposal)",
+ "objective": "Assess prospective alternatives for separating the acting principal (merge/check-run actor) from owner authority, addressing the permanent candidate-controlled semantic trust limitation recorded under Alternative A+ (AT-09).",
+ "scope_to_assess": [
+  "Distinct least-privilege development principal (separate account or identity)",
+  "GitHub App or other supported scoped integration as the check/merge actor",
+  "Owner-controlled approval and merge authority retention",
+  "Existing personal-repository constraints (single-owner repo, no organization)",
+  "Compatibility with existing Alternative A+ procedural controls (AT-01..10)",
+  "Required permissions inventory (contents, checks, pull-requests, actions)",
+  "Credential custody and storage",
+  "Token lifetime, rotation and revocation procedure",
+  "Audit attribution quality (per-actor check-run/commit attribution)",
+  "Owner recovery path if the separate principal is lost/compromised",
+  "Cost and operational complexity",
+  "Compatibility with current seven-context ruleset 26991619",
+  "Potential deadlock conditions (e.g. single owner cannot approve own PR under future review requirements; app acting on behalf of owner)",
+  "Residual candidate-controlled workflow trust under each alternative"
+ ],
+ "explicitly_not_authorized": [
+  "Creating credentials, accounts, applications or collaborators",
+  "Installing GitHub Apps",
+  "Changing repository ownership or permissions",
+  "Modifying rulesets",
+  "Authorizing spending",
+  "Activating RGH-1C5-A or RGH-1C5"
+ ],
+ "outcome_requirement": "The assessment must permit a justified no-implementation outcome — i.e., conclude that no available alternative materially reduces the residual trust limitation at acceptable cost/complexity, if that is what the evidence supports."
+}

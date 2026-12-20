@@ -1,0 +1,45 @@
+=== EXACT 773,463-BYTE ATTRIBUTION + CAPACITY (§50,§57) ===
+
+Approved: payload 2,584,151,598 + headroom → max retained
+2,584,925,061/dest. Difference = 773,463 B decomposed EXACTLY:
+
+  index archive-index.jsonl      707,927 B (exact, sealed)
+  execution-metadata.json            786 B (exact, sealed)
+  declared unused metadata margin 64,750 B (65,536 max − 786)
+  ------------------------------------------
+                              773,463 B — FULLY ATTRIBUTED.
+No unclassified reserve. The 64,750 B is unused allowance
+inside the sealed metadata bound — NOT written bytes.
+
+EXACT RETAINED BYTES PER DESTINATION (deterministic):
+  2,584,151,598 + 707,927 + 786 = 2,584,860,311 B
+  ≤ 2,584,925,061 approved ✓
+COMBINED = 5,169,720,622 ≤ 5,169,850,122 ✓
+
+INDEX AUTHORITY (§51): schema pcs6cr3r55b8-archive-index/v1;
+JSONL, deterministic ordering (objects sorted by sha256, refs
+sorted); 707,927 B; sha256 67a39a984d62dc9bbcce2c2a3aadd8fd7b18cd5c92b239af6877138a6f1d2f22;
+header row binds source inventory sha 33142759db4f… +
+counts 3,182 objects / 3,926 logical refs; each row
+{sha256, bytes, refs[]} → reconstruction: ref ↦ objects/<sha256>.
+Sealed before execution; byte-identical at both destinations
+(backup copies primary's verified file).
+
+METADATA: pcs6cr3r55b8-od210c1-archive-metadata/v1; 786 B;
+sha256 b1bd3b923df4b58f81fdcffe4e2ec2e24aa3efd8dd19f4fad6ffdbb3d960274b;
+fixed sealed bytes (execution record lives in this package,
+not in the metadata object).
+
+CAPACITY (§57), per destination:
+  final retained            2,584,860,311 B
+  peak active temp             76,748,995 B (largest object,
+    .tmp coexists with final only during own window — not
+    double-counted against completed finals)
+  failure-containment residue ≤76,748,995 B (1 in-flight temp)
+  NTFS metadata overhead            ~4 MiB estimate (3,190
+    entries + dirs; not billed to retained bytes)
+  PEAK OCCUPANCY            ≈2,661,700,000 B
+  FREE: D 100,405,420,032 / E 900,858,249,216 → ≥37× margin.
+DURATION: 60 min combined, wall-epoch T0 shared via runstate
+(primary sets, backup reads); in-flight object at expiry:
+finish is NOT attempted — stop, delete own .tmp, report.

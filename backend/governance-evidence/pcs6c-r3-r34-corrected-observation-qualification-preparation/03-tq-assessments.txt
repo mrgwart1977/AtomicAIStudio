@@ -1,0 +1,85 @@
+OD173 / PCS-6C-R3-R34 — TQ-01..08 TECHNICAL RECONCILIATION (§12)
+================================================================
+Inspected object: sealed f955a2b9 (.od172-prep/harness2_owned_observation_r1.py),
+helper at :473-489, call site :582-584.
+
+TQ-01 CREATION IDENTITY — PASS.
+  Retained Popen._handle is bound at CreateProcess to the exact process
+  OBJECT — object identity, not numeric alias: even under pid recycling the
+  handle cannot resolve to a different process. GetProcessId(h)==sp.pid is
+  corroborating equality between the handle's object and the launch-recorded
+  pid. Process-object identity (handle) is primary; numeric PID equality is
+  the consistency check — requirement satisfied. Optional creation-time
+  corroboration is an enhancement, not a requirement. No omission.
+
+TQ-02 NATIVE IDENTITY FAILURE — *** MATERIAL DEFECT ***
+  Line 479: `if kernel32.GetProcessId(h) != sp.pid: return False,"identity-mismatch"`
+  GetProcessId returns 0 on API failure (invalid/inaccessible handle). The
+  implementation cannot distinguish:
+    (a) successful call returning a DIFFERENT pid  -> true IDENTITY_MISMATCH
+    (b) failed call returning 0                    -> identity evidence
+        UNAVAILABLE -> OBSERVATION_FAILED class, NOT a proven mismatch.
+  Current behavior reports (b) as "identity-mismatch" — an API failure is
+  reported as a proven mismatch. Both reject survival (fail-closed holds),
+  but the state tag violates the distinguishability contract and the
+  explicit TQ-02 prohibition. CONFIRMED BY SOURCE — not a review question.
+  REGISTERED AS F-2-838 (entry 04).
+
+TQ-03 NATIVE API BINDINGS — PASS.
+  kernel32 = ctypes.WinDLL("kernel32", use_last_error=True) (:20); helper
+  passes wintypes.HANDLE objects (pointer-width safe), consistent with the
+  file's existing raw-call convention (WFSO/GetExitCodeProcess at :169-177).
+  WFSO(h,0)->DWORD within int range; GetProcessId(h)->DWORD. CALLTYPE/
+  signature marshalling correct for both calls.
+
+TQ-04 NATIVE ERROR CAPTURE — PASS WITH NOTED GAP.
+  Return-value classification is exact (0x102/0x0/raw) and truthful. The
+  helper does NOT capture GLE on failure paths — evidence is thinner than
+  the r2/r3 instruments (raw code only, no GetLastError provenance).
+  Truthfulness satisfied; provenance enrichment is an improvement
+  opportunity — REVIEW QUESTION, not registered as defect (fail-closed and
+  distinguishable hold without it).
+
+TQ-05 OBSERVATION-STATE COMPLETENESS — PASS WITH NOTE.
+  Implemented paths produce: running / terminated / identity-mismatch /
+  observation-failed-<code|Type>. INDETERMINATE is never emitted — the
+  contract enumerates it as an allowed class, not a required outcome;
+  unreachable is acceptable. The identity-mismatch tag is polluted per
+  TQ-02 — folded into F-2-838 (single defect, not two).
+
+TQ-06 CLEANUP AND ACCEPTANCE ORDERING — PASS WITH NOTE.
+  Actual sequence: owned_alive(sp) -> PASS/FAIL -> check() -> sp.terminate().
+  Case-level acceptance does not verify the terminate() outcome — an
+  unchanged ORIGINAL property (cleanup result invisible to case result).
+  Complete-occurrence acceptance closes the gap by the zero-leftover
+  owned-process requirement (driver/roster level, designed into the
+  prospective qualification ledger). Case assertion vs complete-occurrence
+  acceptance distinguished as required.
+
+TQ-07 ACTUAL CALL-PATH QUALIFICATION — DESIGN COMPLETE (not executed).
+  Import-safety verified statically: harness main() under __main__ guard;
+  module level = constants + sha(sys.executable) + kernel32 bind + pure
+  in-memory CaseLedger init -> safe import, no import performed this stage.
+  Fault injection: monkeypatch attributes ON THE FILE'S kernel32 binding
+  (h.kernel32.GetProcessId = stub / h.kernel32.WaitForSingleObject = stub)
+  inside the driver's own process — invokes the ACTUAL sealed helper logic;
+  restored in finally. Integration: real check() + real CaseLedger state
+  ("VS-12" set RUNNING) + synthetic res input exercises the real transition/
+  abort/ledger path WITHOUT invoking run_case/supervisor — QO-11/12 bound
+  at call-path level; complete supervisor VS-12 case remains the separately
+  authorized next-stage occurrence (population boundary honored).
+
+TQ-08 NON-INTERFERENCE — PASS.
+  Helper body: GetProcessId + WaitForSingleObject(h,0) only. No os.kill,
+  GenerateConsoleCtrlEvent, TerminateProcess, Popen.terminate/kill,
+  signaling, group/job mutation; borrowed handle wrapped not closed.
+  Real controls designed: post-observation WFSO still TIMEOUT +
+  post-observation poll() still None + probe completes own lifecycle =>
+  observation provably inert.
+
+STOP DECISION (§12/§13): TQ-02 is a confirmed material deficiency whose
+correction requires a harness r2 successor — explicitly NOT authorized by
+this stage ("No corrective harness successor is authorized"). Proceeding
+to driver creation would bind qualification to a known-defective helper.
+=> HALT BEFORE EXECUTABLE ASSET CREATION. No driver or configuration was
+created. Outcome C.

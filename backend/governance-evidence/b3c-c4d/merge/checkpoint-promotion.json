@@ -1,0 +1,24 @@
+{
+  "artifact": "c4d-merge-checkpoint-promotion",
+  "schema": "b3c-c4d-promotion/v1",
+  "created_utc": "2026-12-05T07:23:20Z",
+  "promotion": {
+    "new_accepted_checkpoint": {"commit": "73aac41d5933d8cec96979aba284a55be461d6f1", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9"},
+    "previous_accepted_checkpoint": {"commit": "da6246a321524881a535f9c0bc7600a4021f9c80", "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655", "promoted_utc": "2026-12-05T05:51:30Z"},
+    "promoted_utc": "2026-12-05T07:23:20Z",
+    "pr": 224,
+    "merged_main_ci": {"run": 47487901112, "attempt": 1, "conclusion": "success", "all_six_contexts_executed": true},
+    "canonical_sessions": ["backend-312 job 145573759941 exit0 4623+10skip", "backend-314 job 145573759915 exit0 4623+10skip"],
+    "packaging_artifact": "Atomic Dream Engine_0.1.0_x64-setup.exe 76730944B sha256 9435559fa806a4e5",
+    "promotion_basis": "complete successful merged-main verification (Stage C PASS)"
+  },
+  "unchanged_inventories": {"collection": 4633, "qualification": 193, "enrollment": 227, "protected": 2190, "protected_files": 23, "gov_infra": 87, "exceptions": 6, "migration_head": "0030_u4"},
+  "unchanged_digests": {"membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "contract_preservation": "all ten fingerprint units + eight families + cached semantics verified on merged main",
+  "historical_fingerprint_preservation": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14"},
+  "non_activation_preservation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+  "no_manifest_or_policy_modification": true,
+  "no_new_qualification_admission": true,
+  "no_backdating": true,
+  "note": "this record promotes the ACCEPTED TECHNICAL CHECKPOINT (the documentation merge commit) — governance membership/policy/digests unchanged; the tracked AGENTS.md anchor line ('Accepted technical checkpoint: main da6246a…') intentionally retains its pre-promotion text inside the immutable closeout candidate; tracked synchronization is separately authorized work, not part of this promotion"
+}

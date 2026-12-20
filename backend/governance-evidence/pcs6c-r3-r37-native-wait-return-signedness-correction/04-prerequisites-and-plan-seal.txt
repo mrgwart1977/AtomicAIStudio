@@ -1,0 +1,32 @@
+OD176 / PCS-6C-R3-R37 — PROSPECTIVE PLAN SEAL (§16) — sealed before edit
+=======================================================================
+IMMEDIATE PREDECESSOR: .od174-prep/harness2_owned_observation_r2.py
+  d13548e412212423f35f89d6ab38c3826d76a7d228eea54f60c46981174bdf70 (47,744 B)
+CUMULATIVE AUTHORITIES: r1 f955a2b9 (47,267 B); cf725a71 (46,536 B)
+DESTINATION: .od176-prep/harness2_owned_observation_r3.py
+
+F-2-840 LOCATION: d13548e4 :495 `if r == 0xFFFFFFFF:` (dead under c_int).
+PERMITTED REGION: the WAIT_FAILED comparison EXPRESSION only (line :495).
+EXACT CORRECTION: `if r in (-1, 0xFFFFFFFF):` — explicit dual recognition
+  of signed -1 and unsigned 0xFFFFFFFF as the WAIT_FAILED sentinel;
+  routes both to the existing waitfailed-gle branch. NO unrelated result
+  normalization: all other raw values still -> waitresult-<raw>.
+
+STATE TABLE (preserved): RUNNING / TERMINATED / OBSERVATION_FAILED
+  (identity-failure, WAIT_FAILED, unexpected, exception) / IDENTITY_MISMATCH
+  (nonzero foreign pid only) / INDETERMINATE (reserved, unimplemented).
+ERROR CAPTURE (preserved): set_last_error(0) pre-call; get_last_error()
+  immediately after; gle carried into tags; no stale/fabricated codes.
+RETURN CONTRACT: (bool, str) unchanged; call site :592-594 untouched.
+NON-INTERFERENCE: unchanged (GetProcessId + WFSO(h,0) only).
+CLEANUP/TIMING/PROPAGATION: unchanged.
+
+BOUNDARY LIMITS: no shared-binding changes; no argtypes/restype; no new
+imports; no call-site change; no unrelated normalization; no extra assets.
+ACCEPTANCE: triple diff (r2->r3 = ONE line; r1->r3; cf725a71->r3) +
+line-level review + seal. No compile/import/exec/stage.
+QO MAPPING (prospective): QO-06 asserts BOTH injected forms (-1 and
+0xFFFFFFFF) route to waitfailed-gle-* with applicable GLE; injected vs
+native-observed kept distinct; other raw values -> waitresult-* asserted.
+MANDATORY STOPS: diff outside :495; need for shared-binding change ->
+return decision (none occurred).

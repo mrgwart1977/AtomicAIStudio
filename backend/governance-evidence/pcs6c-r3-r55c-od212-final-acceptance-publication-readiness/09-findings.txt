@@ -1,0 +1,23 @@
+=== FINDINGS REGISTER (§19-§24, §131-§132, GATE 2/3) ===
+
+i5 closure-eligible | i6 CLOSED | i7 OPEN bounded-
+nonblocking (preserved; not used as waiver) | i8 i9 i10
+i12 CLOSED-RECONCILED | i11 i13 i14 CLOSED-RECONCILED-
+HISTORICAL — ALL PRESERVED, none reopened.
+
+NEW — F-2-849 i15 REGISTERED:
+  class B ambiguous reporting-boundary presentation —
+  completion report presented bytes_copied (1,740,135 /
+  1,761,096) and retained totals (1,761,603/1,761,602)
+  without a published class bridge; both counters were
+  accurate at labeled boundaries; reconciliation is exact
+  (file 02). Disposition: CLOSED-RECONCILED-HISTORICAL;
+  original report preserved; successor correction here.
+  Materiality: none (member-level verification unaffected;
+  no missing objects — full roster sha-verified).
+
+Historical preserved: i13 (2 unauthorized ops, stop-and-
+return deviation, Outcome-G-class); 9 owner invocations
+(5/3/1); 208,992-B + 980,000-B reporting corrections;
+C1-C5 + P1-P6 binding. Historical counters NOT merged
+into OD212 actuals (file 17).

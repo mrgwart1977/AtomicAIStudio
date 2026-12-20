@@ -1,0 +1,82 @@
+{
+ "artifact": "rehp2-1b0-foundation-reconciliation",
+ "schema": "rehp2-1b0-reconciliation/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "candidate": {
+  "commit": "5a839fb2c9f573a7528f5956a60f8750e6549984",
+  "tree": "fb94e1a431b967f3c36f6ccf6157b7f115d6ad6c",
+  "parent": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "branch": "impl/rehp2-dependency-lock-foundation",
+  "blobs": {
+   "backend/governance/dep_lock.py": "c023316ef931d00035aa8e5a1938dbc2399b99fb",
+   "backend/governance/dep_pins.json": "4e60a617ec4db94d6ff4830c525d7f47393f1205",
+   "backend/tests/test_governance_dep_lock.py": "9ce8cd40b6377959cfbd34bc46129207c6b37889"
+  },
+  "boundary": "+1036/-0, exactly 3 new files, zero tracked modifications"
+ },
+ "canonical_occurrence": {
+  "command": "python -m pytest tests -q -rs (worktree backend/, venv python 3.14.7, env_key local-windows-py3.14)",
+  "bound_commit": "5a839fb2c9f573a7528f5956a60f8750e6549984",
+  "collected": 5070,
+  "passed": 5053,
+  "skipped": 17,
+  "failed": 0,
+  "errors": 0,
+  "exit": 0,
+  "duration_s": 1847.21,
+  "log_sha256": "dee50aeb (custodied in rehp2-1a-foundation)",
+  "skip_identities": [
+   "tests/test_c15_bridge.py:716 symlink creation unavailable",
+   "tests/test_c15_bridge.py:869 symlink creation unavailable",
+   "tests/test_c15_bridge.py:883 symlink creation unavailable",
+   "tests/test_c15_cli_detect.py:139 posix symlink check covered on CI linux",
+   "tests/test_c15_cli_detect.py:306 posix ancestor symlink covered on CI linux",
+   "tests/test_c15_watch_polling.py:354 symlinks unavailable on this host",
+   "tests/test_c2b2a_validation_permit.py:295 xai model not grantable in this catalog",
+   "tests/test_c2b2a_validation_permit.py:1086 symlinks unavailable (WinError 1314)",
+   "tests/test_c2b2a_validation_permit.py:1099 POSIX mode-bit check only",
+   "tests/test_execbind_u5d0.py:999 symlinks not permitted in this environment",
+   "tests/test_execbind_u5d0.py:1943 symlinks not permitted in this environment",
+   "tests/test_m3.py:636 real-network integration (ATOMIC_TEST_NETWORK=1)",
+   "tests/test_runtime_enrollment_u5d0b4.py:784 symlink privilege unavailable",
+   "tests/test_runtime_enrollment_u5d0b4.py:1716 symlink privilege unavailable",
+   "tests/test_runtime_enrollment_u5d0b4.py:2320 symlink privilege unavailable",
+   "tests/test_runtime_integrity_u5d0b.py:298 symlink privilege unavailable",
+   "tests/test_s2_upload_staging.py:227 symlink creation not permitted"
+  ],
+  "skip_reconciliation": "exactly the established 17 local skips; zero new/unexpected skips",
+  "occurrence_distinguishing": "development iterations (25+5 fails, repaired pre-freeze) vs targeted runs vs canonical are separate occurrences; only canonical 5a839fb2-bound occurrence carries acceptance weight; no aggregation performed"
+ },
+ "mandatory_outcomes": {
+  "derivation": "collected AND not-skipped AND zero-failure-run => passed in same occurrence; per-node derivation, no substitution inventory, no cross-occurrence aggregation",
+  "historical_mandatory_32": "32/32 collected, 0 skipped, 0 failed -> 32/32 PASSED",
+  "iv_45": "45/45 collected, 0 skipped, 0 failed -> 45/45 PASSED",
+  "environment_42": "42/42 collected, 0 skipped, 0 failed -> 42/42 PASSED",
+  "integrated_verify_30": "30/30 collected, 0 skipped, 0 failed -> 30/30 PASSED",
+  "dep_lock_30": "30/30 collected, 0 skipped, 0 failed -> 30/30 PASSED",
+  "skip_file_intersection": "none of the 169 nodes' files appear in the 9 skipped-source files"
+ },
+ "collection": {
+  "total": 5070,
+  "baseline": 5040,
+  "new": 30,
+  "removed": 0,
+  "renamed": 0,
+  "duplicates": 0,
+  "set_digest": "0498d00bdce15b82c56901fbbd0556e1be2eaef38324200cac2b8b0fdb33142e",
+  "order_digest": "2bbeba9edac928481c8688351777aa0675af18d5384ba7481f3fcfefb4a0de35",
+  "recipe": "nodeid-set-lf-utf8/v1 + nodeid-order-lf-utf8/v1 (no trailing newline)",
+  "baseline_preserved": "5,040 + 8147b18e/30641d3f unpromoted"
+ },
+ "tier_reconciliation": {
+  "tier1": "2,190+12 mechanical membership unchanged; manifest 5aeb48be policy d3b7d962",
+  "tier2_candidate": "506 nodes / 17 files (476/16 accepted + 30/1 new) - measured, descriptive",
+  "gov_executable": {
+   "authority_figure": "79 (descriptive, carried since OD57-era gate records; never mechanically enforced)",
+   "original_scope": "NOT RECOVERABLE from retained evidence - no manifest enumerates the 79-member population",
+   "measured_now": "governance/*.py modules: 20 (19 main + dep_lock.py); test_governance_* files: 17; verifier+reporter nodes: 87",
+   "disposition": "descriptive figure superseded by exact measured populations recorded herein; prior '79->80' note reconciled as +1 module / +30 nodes under any file-or-node reading; no mechanical authority affected"
+  }
+ }
+}

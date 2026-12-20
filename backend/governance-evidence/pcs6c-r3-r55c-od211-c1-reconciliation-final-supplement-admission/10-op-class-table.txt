@@ -1,0 +1,39 @@
+=== EXACT OPERATION-CLASS TABLE (§97-§103, derived) ===
+
+BASE POPULATIONS (per §97-§99):
+  dir creates/dest            2  (genroot + objects)
+  payload tmp-create/dest    59
+  payload finalize/dest      59
+  index direct-create/dest    1  (O_EXCL, no staging)
+  metadata direct-create/dest 1  (O_EXCL, no staging)
+  terminal-index create/dest  1
+  receipt create/dest         1
+  BASE TOTAL/dest           125 → both dests = 250
+  ...of which: primary sealed-create writes = 4
+              backup sealed-create writes    = 7 (idx+meta+termidx
+              = byte-copy creates ×3 + receipt ×1)
+  terminal objects ≤60/dest ×2 ops → ≤240 total
+  COMBINED WRITES ≤ 250 + 240 + ... = ≤491
+
+VERIFY-READ SETS (per §100): written-byte-class read-back —
+  payload tmp verify (59/dest) + terminal objects (≤60/dest)
+  + sealed-file verify (4 primary / 7 backup... via
+  destination-side read of copied sealed files =3 on backup +
+  index/meta/termidx/receipt reads) → ≤246 combined.
+  Local byte-copy staging reads (.od210-work) = source-class
+  reads, excluded from dest write accounting per base
+  conventions; reported separately at execution.
+
+SOURCE READS (§101): 59 payload sources stat+read (hash
+  during copy, single-pass) + ≤60 terminal sources +
+  runstate/receipt evidence copies → source-class only.
+
+ENUMERATIONS (§102): ≤8 dest-side dir lists + ≤4 source-side
+  package listings (bounded).
+
+AUTHORIZED EVIDENCE OUTPUTS (§103): ≤16 — runstates,
+  results JSONs, receipts, accounting file; all under
+  .od210-work + this package's successor dir only (P3).
+
+FAILURE PATHS: owned .tmp deletes only on verified-mismatch
+  abort; no retry; stop-and-return per P4.

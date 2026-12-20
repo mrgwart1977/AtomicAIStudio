@@ -1,0 +1,117 @@
+{
+  "artifact": "rr07d-l1-l10-reconciliation",
+  "created_utc": "2026-12-04T23:55:00Z",
+  "stage": "stage_a",
+  "L1_formal_b_deviation": {
+    "disclosed": "supplementary pytest -rs enumeration beyond the single pre-specified Formal B invocation",
+    "established_facts": {
+      "verbatim_command_line": "NOT retained in custody file (output-only custody; command echo absent)",
+      "actual_executable": "C:\\Users\\gwart\\AppData\\Local\\Temp\\rr07c-verify venv python -m pytest (same corrected env)",
+      "scope_evidence": "output covers exactly 227 enrollment nodes: 224 passed + 3 skipped => tests/test_runtime_enrollment_u5d0b4.py focused scope",
+      "tests_executed": "YES - actual test execution with -rs reporting flag, not collect-only",
+      "retained_exit_status": "EXIT=0 recorded in custody file",
+      "output_filtered": "NO - complete pytest output retained unfiltered",
+      "custody": "rr07c/formal-b-skips.txt sha256 9b0450a8a4a2c42df46372449f186f6331a707bf47cf350e5a10350a35ff3b14, 1958B",
+      "three_skips": "enrollment lines 784/1716/2320 'symlink privilege unavailable' - exact established conditional local dispositions"
+    },
+    "primary_formal_b_validity": "INDEPENDENT - primary invocation (rr07c/formal-b-qual-enroll.txt cf1c777c) recorded 417 passed + 3 skipped exit 0 covering 193 qual + 227 enroll before the supplemental ran",
+    "concealment_check": "none - supplemental itself shows 224 passed/3 skipped/0 failed; identical skip identities in both outputs; canonical Formal E independently re-verified all skip dispositions",
+    "modification_check": "zero - no test/source file changed; tracked diff remained exactly backend/pyproject.toml",
+    "classification": "over-budget second test execution, narrow enrollment scope, fully disclosed, non-blocking per DEC-RR07-22 ratification",
+    "budget_consumed": "1 additional enrollment-scope execution (227 nodes)"
+  },
+  "L2_sqlalchemy_drift": {
+    "inventories": {"a1_backend312": "sqlalchemy-2.1.9", "a1_backend314": "sqlalchemy-2.1.9", "a2_backend314": "sqlalchemy-2.1.10"},
+    "correction_verified": "opentelemetry-api==1.45.3 resolved in all three installs; fastapi 0.165.1 in all three",
+    "release_chronology": "PyPI upload timestamps: 2.1.9 = 2026-11-16T21:16:36Z; 2.1.10 = 2026-12-04T22:14:06Z (6s before attempt-2 Install step 22:14:29) - floating sqlalchemy>=2.0.30 declaration picked the new patch at resolve time",
+    "declaration": "backend/pyproject.toml sqlalchemy>=2.0.30 permits both",
+    "distinctions": {"package_version_identity": "2.1.9 vs 2.1.10 differ", "distribution_hash_identity": "not established", "declaration_compatibility": "both within declared range", "canonical_disposition_equivalence": "established - identical nodeid set, identical 10-skip set, zero failures, identical class pass results", "universal_behavioral_equivalence": "NOT claimed"},
+    "conclusion": "no difference in required canonical test dispositions or governance outcomes observed between the two successful environments; drift mechanism fully explained by upstream publication timing; ratified per DEC-RR07-23 for this verification only"
+  },
+  "L3_combined_manifest": {
+    "file": "rr07c/recovery/combined-cross-attempt-manifest.json sha256 233665c8836979d2654393b3ba5e68e423f648c36a82ab8b1ce6cf70d06620cc, 6327B - verified",
+    "contexts": {
+      "changes": "attempt1 executed success",
+      "package": "attempt1 executed success (artifact 15888206169)",
+      "backend_3.12": "attempt1 job 145345386014 executed success (artifact 15891457211)",
+      "backend_3.14": "attempt2 job 145402006469 executed success (artifact 15899917518)",
+      "frontend": "path-filtered skip - not executed",
+      "tauri-check": "path-filtered skip - not executed"
+    },
+    "cancelled_attempt1_314_preserved_as_cancelled": true,
+    "not_single_attempt": true,
+    "exception_scope": "this RR-07-C recovery only"
+  },
+  "L4_timing": {
+    "green_47370655947": {"pytest_312_s": 2784.94, "pytest_314_s": 2930.67, "tests_step": "46:38 / 49:03", "job_wall": "47:22 / 50:23"},
+    "rr07c_run": {"pytest_312_s": 3455.67, "pytest_314_a2_s": 4176.65, "a2_job_wall": "71:28", "a2_tests_step": "69:48", "a1_314": "cancelled at 75:12 job-wall, 62% progress"},
+    "headroom": "attempt-2 finished with ~3.5 min job-wall headroom under the 75-min ceiling",
+    "measurement_boundaries": "pytest-internal < tests-step < job-wall - all three reconciled, no reporting error",
+    "cause": "UNESTABLISHED - successful recovery does not demonstrate attempt-1 slowdown cause; no runner inference"
+  },
+  "L5_implementation_evidence": {
+    "k1_k6": "a8faf20d / PASS WITH EXPLICITLY RATIFIED PROCEDURAL LIMITATIONS; diagnostic class C (standalone FastAPI request-path), DiagB python exit unavailable ratified",
+    "toml_delta": "verified one-file opentelemetry-api==1.45.3 + rationale comment",
+    "install": "single planned invocation exit 0 (a4a996d2)",
+    "inventory": "5af4fb9f - otel 1.45.3 + fastapi 0.165.1",
+    "pip_check": "dc331dcc - no broken requirements",
+    "e1_smoke": "d34f031b - STATUS 200 exit 0",
+    "freeze": "2353cf19 - f07ff11 parent 2b799c7 tree a437555c blob-source equivalence",
+    "formal_a": "d606518d - collected 4631",
+    "formal_b": "cf1c777c - 417 passed + 3 established local skips exit 0",
+    "formal_c": "85781d5c - 85 passed exit 0",
+    "formal_d": "manifest 8c737439 / policy a724e77e / inventory 2e1fb1c1 - digests unchanged, no-structural-failures, pyproject.toml classified OTHER",
+    "formal_e_local_canonical": {"evidence": "fba15dee745d97a064f6770df842b95c9b4c6edd5e9bdd2c6f91794bd0973476 / 2845416B", "console": "c34c4cd6", "enforce": "f4668b34", "result": "4631 collected / 4614 passed / 17 exact established local skips / 0 failed / exit 0 / 32:52", "conditional_dispositions": "17 skips = 3 symlink-privilege enrollment + 14 other established local conditional/unprotected dispositions verified in canonical evidence"},
+    "pin_maintenance": "recorded - fastapi 0.165.x + otel-api >=1.46.0 incompatible; 1.45.3 known-good; retirement separately authorized"
+  },
+  "L6_canonical_backend": {
+    "attempt1_312": {"jsonl": "cf5ce0f8 / 2844294B", "collected": 4631, "passed": 4621, "skipped": 10, "failed": 0, "exit": 0, "classes": "193/227/1997/85 all passed", "l91_x10": "passed", "arm_only_deepseek": "skipped legitimate"},
+    "attempt2_314": {"jsonl": "b3d910e7 / 2844294B", "collected": 4631, "passed": 4621, "skipped": 10, "failed": 0, "exit": 0, "classes": "193/227/1997/85 all passed", "l91_x10": "passed", "arm_only_deepseek": "skipped legitimate"},
+    "equivalence": "identical nodeid sets; identical skip identity sets; only env/attempt header metadata differs",
+    "no_forced_skip_no_new_xfail_xpass": true,
+    "zero_governance_violations": true
+  },
+  "L7_recovery_execution": {
+    "command": "gh run rerun 47419842967 --job 145345385961 verbatim authorized form",
+    "exit_status": 0, "invocations": 1, "attempt_created": 2, "new_job": "145402006469",
+    "unexpected_reexec": "none - all other conclusions inherited with attempt-1 timestamps",
+    "original_attempt_preserved": true,
+    "evidence": "artifact 15899917518 zip 35596a02 (matches upload digest) jsonl b3d910e7",
+    "custody_manifest": "rr07c/recovery/custody-manifest.json sha256 7d25d1af679dc90564d64ee0b751ea85b6fd04958ace36a057c9fb5c4890f433, 3002B - verified",
+    "allowance": "exhausted - zero remaining"
+  },
+  "L8_source_packaging_boundary": {
+    "delta": "backend/pyproject.toml only (verified via git diff 2b799c7..f07ff11 --name-only)",
+    "rationale_comment": "present adjacent to pin, identifying verified incompatible combination",
+    "unchanged": "application source, qual/enroll source, tests, manifest, policy, verifier, reporter, workflows, packaging scripts, migrations, contracts",
+    "package_job": "attempt1 success ~9m7s; pip install -e . path; otel 1.45.3 + fastapi 0.165.1; frozen sidecar built; sidecar smoke passed; NSIS artifact 15888206169 (76,707,671B)",
+    "not_claimed": "C4 installed-application human acceptance"
+  },
+  "L9_governance_history": {
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5 unchanged",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b unchanged",
+    "protected_membership": "1997/20 unchanged; no evolution",
+    "gov_infra": "85 unchanged",
+    "ruleset": "26991619 active",
+    "required_contexts": "six defined in ci.yml",
+    "migration_head": "0030_u4",
+    "fingerprints": "multiset/pathbound MATCH (trailing-newline recipe)",
+    "branches_worktrees": "all retained incl. frozen C-IV-B",
+    "pr220": "OPEN 699e34c untouched",
+    "non_activation": "all five declarations preserved; no qualification/activation"
+  },
+  "L10_merge_readiness": {
+    "pr221": "OPEN, head f07ff11, base 2b799c7, non-draft, MERGEABLE, mergeStateStatus CLEAN",
+    "contexts": "changes pass / package pass / backend-312 pass / backend-314 pass(a2) / frontend skip / tauri-check skip - required contexts satisfied for merge gate",
+    "combined_acceptance": "explicit cross-attempt acceptance authorized + verified",
+    "independent_defect": "none unresolved",
+    "unratified_deviation": "none - Formal B ratified DEC-RR07-22, sqlalchemy DEC-RR07-23, diag limitations previously ratified",
+    "drift": "none - candidate immutable, base unchanged",
+    "merge_method": "merge commit only (--merge), exact-head guard (--match-head-commit f07ff11e3bec5af4c6b84ec87edb342cf6949ad2)",
+    "expected_parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "expected_merged_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "expected_push_ci": "fresh push event on main; push events execute all six jobs (path filter applies to pull_request only)"
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "limitations": ["Formal B over-budget enumeration (ratified)", "sqlalchemy 2.1.9->2.1.10 drift (ratified, this verification only)", "cancelled-attempt canonical absence (owner-accepted)", "DiagB exit-status/traceback custody (previously ratified)", "verbatim -rs command line not retained", "package-distribution hash + runner equivalence not established"]
+}

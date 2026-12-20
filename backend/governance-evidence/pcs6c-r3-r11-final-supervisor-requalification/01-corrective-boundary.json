@@ -1,0 +1,33 @@
+{
+ "successor_dir": "C:\\Projects\\atomic-ai-studio\\.od150-sup",
+ "env_dir": "C:\\Projects\\atomic-ai-studio\\.od150-sup-env",
+ "predecessor": "C:\\Projects\\atomic-ai-studio\\.od149-sup — materialized digest-verified, NOT edited",
+ "permitted_files": {
+  "supervisor2.py": "corrected async observer lifecycle + cancellation/drain + instrumentation (same filename, successor dir)",
+  "harness2.py": "case-state model, guarded finalization, supervisor job-ownership, deadline enforcement, always-write ledger",
+  "sequencer.py": "nested ledger/abort/finalization-failure controls",
+  "make_fixtures.py": "fixture generator",
+  "workloads/*.py": "wl_normal wl_long wl_child wl_tree wl_touch wl_io wl_desc_io",
+  "build_evidence.py": "evidence assembler"
+ },
+ "authorized_changes": [
+  "async I/O lifecycle (single outstanding read)",
+  "pending-op cancellation+drain",
+  "observer instrumentation (submitted/completed/cancelled/outstanding_max)",
+  "harness case-state model+guarded post-checks+complete ledger",
+  "harness job-ownership of supervisor (suspended->assign->resume)",
+  "deadline breach -> owned termination",
+  "development+supplemental controls"
+ ],
+ "invariants_preserved": "all RR11-17 invariants",
+ "budgets": {
+  "dev_wl": 30,
+  "dev_case": 45,
+  "mand_wl": 80,
+  "mand_case": 55,
+  "combined_wl": 110,
+  "combined_case": 100,
+  "build": 4,
+  "mand_wall_min": 180
+ }
+}

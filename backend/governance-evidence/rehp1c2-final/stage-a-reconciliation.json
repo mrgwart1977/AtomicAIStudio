@@ -1,0 +1,42 @@
+{
+  "artifact": "rehp1c2final-stage-a-reconciliation",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [2, 3, 4, 5],
+  "created_utc_observed": "2026-12-06T01:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "J1_original_authorization": {
+    "decisions": "DEC-REHP-153..168 reconciled via rehp1c2/gate0a-checkpoint.json owner_decisions record",
+    "execution_budgets": {
+      "new_files": 2, "existing_tracked_mods": 0, "branches": 1, "spec": 1,
+      "commits": 1, "amendments": 0, "rebase": 0, "cevif_e1": 1,
+      "correction_cycles": 1, "cevif_e2": 1, "formal_a": 1, "formal_b": 1,
+      "formal_c": 1, "formal_d": 1, "input_preparation": 1,
+      "manifest_verify": 1, "policy_verify": 1, "collection_verify": 1,
+      "change_inventory": 1, "formal_f": 1, "push": 1, "pr": 1,
+      "draft_to_ready": 1, "pr_ci": 1, "ci_reruns": 0, "merges": 0, "promotions": 0
+    },
+    "consumed": "2 files, 1 branch, 1 commit, E1=1, E2=0 (not needed), A=1, B=1, C=1, D=1, manifest=1, policy=1, change-inventory=1, F=1, push=1, pr=1, draft_to_ready=1, pr_ci=1, merges=0",
+    "over_budget_items": ["collection_verify consumed 2 (DEV-01)", "additional pytest --collect-only inside input_preparation (DEV-02)", "post-trigger continuation (DEV-03)"],
+    "mandatory_stop_triggers_identified": ["supplemental/additional pytest collection (earliest, DEV-02)", "unexpected verifier result - collection verify run1 exit 1 violations (DEV-01 trigger event)", "corrected-input repetition (prohibited class)"]
+  },
+  "J2_custody_completeness": {
+    "manifest": "rehp1c2/custody-manifest.json sha256 575e5a200a22fcced2f19972e71179d6910d6bf2cd1c63fa5c0a5062adc4948e, 2,774 B - BYTE VERIFIED",
+    "nine_artifacts": "gate0a-checkpoint, pre-source-spec, findings-dispositions, cevif-formal-evidence, pr-ci-verification, readiness-preservation (6 logical artifacts) + collected-nodeids, collected-protected-nodeids, evidence-local-candidate jsonl (3 supporting files) - all sha256/size matched manifest",
+    "deliverable_count_reconciliation": {
+      "reported": "33 logical deliverables",
+      "original_specification": "34-deliverable specification",
+      "resolution": "COUNTING CONVENTION established explicitly: the original enumeration listed items 1-33 and the physical custody-manifest document itself constitutes the 34th artifact-level deliverable (self-excluded digest recorded in outer receipt). Manifest covers all 33 enumerated items individually; no evidence absent",
+      "individual_deliverables": "1-2 gate0a; 3-7 pre-source-spec; 8-20 findings-dispositions; 21-23 cevif-formal-evidence; 24-26 pr-ci-verification; 27-29,31-33 readiness-preservation; 30 manifest (self)"
+    },
+    "absent_partial_unexecuted": "none absent; no invented hashes"
+  },
+  "J3_pre_source_architecture": {
+    "spec_publication": "pre-source-spec.json created 2026-12-05T23:05:43Z (file creation time)",
+    "source_creation": "tei.py created 2026-12-05T23:06:39Z - spec publication PRECEDED source creation by ~56s",
+    "test_creation": "test_governance_tei.py created 2026-12-05T23:08:09Z",
+    "accepted_architecture": "REHP-1C-0 alternative C via D: shared UEM representation + independent pure evaluators; TEI at L2 depends on uem only",
+    "uem_interfaces": "evidence_schema canonical/digest primitives + uem.CEILINGS constants consumed; no UEM schema fields redefined",
+    "boundary": "exactly backend/governance/tei.py + backend/tests/test_governance_tei.py; zero existing modifications"
+  },
+  "stage_a_section": "part 1 of 6"
+}

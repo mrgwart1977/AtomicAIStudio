@@ -1,0 +1,70 @@
+{
+ "artifact": "rehp1civ0-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T02:08:37Z",
+ "dec": "DEC-REHP-1193 (section 13)",
+ "dir": "rehp1civ0",
+ "entry_count": 12,
+ "entries": [
+  {
+   "path": "authorization-accounting.json",
+   "sha256": "6a714ebdb859c3a56b6b1ff6be6c6d7bbc6afc7845841b598620de86e66579f2",
+   "bytes": 1927
+  },
+  {
+   "path": "dependency-graph.json",
+   "sha256": "e8180733860abeca7982cdaa4f622c667e70b1436bffc99e949417a613c6a168",
+   "bytes": 3209
+  },
+  {
+   "path": "f181-corrective-association.json",
+   "sha256": "6c7320719a67533048a9abc7b63509ce7541d63069f4666097fc17e707faf11a",
+   "bytes": 3779
+  },
+  {
+   "path": "findings-register.json",
+   "sha256": "ab77a3c5ebb3b6dfe3733d6b3ebfcaafbd9ff56c97fccf3cc33c94e023f70a02",
+   "bytes": 4345
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "9703207121084f7c6b9bd2fd5d638163d56f87d91a9b417001af275fc66c6b53",
+   "bytes": 3589
+  },
+  {
+   "path": "source-census.json",
+   "sha256": "4a379e38795d4fce8c3c9e1e716660ffa6a3d70e77edf0d4728e2886da9d428e",
+   "bytes": 4851
+  },
+  {
+   "path": "stage-a-alternatives.json",
+   "sha256": "05a2973d305b6eade75602ab1df81940f1fcf5d0c55645fc015457f7913982db",
+   "bytes": 7066
+  },
+  {
+   "path": "stage-d-requirements.json",
+   "sha256": "62aaa840cd4fd18121229504c8e335095622634890db2717127df34401884e9b",
+   "bytes": 21083
+  },
+  {
+   "path": "stage-h-cases.json",
+   "sha256": "c58f32731b90eec84049d82127c19775eefcf3e5870273fcb25ec9296b7730c8",
+   "bytes": 9904
+  },
+  {
+   "path": "stage-p-implementation.json",
+   "sha256": "017fd012d5fcd5150d02a11c46d1eca7223b9a1003d47a5f8fc89c2e43c14ddd",
+   "bytes": 7415
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "63e9846f0e9b4af497adbc029bcd504e4d1db679867813e5b3da5ac487057eb0",
+   "bytes": 9270
+  },
+  {
+   "path": "stage-t-regression-inventory.json",
+   "sha256": "19ac67f71aa50c5a6c80ff060f8159a966114e50aa0a1e917c99bcf8cfb4d79d",
+   "bytes": 14243
+  }
+ ]
+}

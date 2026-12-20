@@ -1,0 +1,58 @@
+{
+  "artifact": "rr07e-merge-gate0a-checkpoint",
+  "created_utc": "2026-12-05T01:20Z",
+  "stage": "rr07e-merge-gate0a",
+  "owner_authorization": "U-5d-0b RR-07-E FINAL CLOSEOUT RECONCILIATION, EXACT-HEAD DOCUMENTATION MERGE, MERGED-MAIN VERIFICATION AND FORMAL RR-07 CLOSURE AUTHORIZATION",
+  "decisions": {
+    "DEC-RR07-39": "R1-R12 reconciliation + doc-only closeout preparation accepted; all ratified limitations preserved",
+    "DEC-RR07-40": "two-file doc boundary ratified (ROADMAP.md + CHANGELOG.md); AGENTS.md correctly unmodified",
+    "DEC-RR07-41": "M1-M10 read-only final reconciliation authorized; no tests/installs/diagnostics",
+    "DEC-RR07-42": "ONE normal merge-commit merge of PR #222 at exact candidate, only after Stage A success",
+    "DEC-RR07-43": "verification of the one fresh push workflow; all six contexts must actually execute and succeed",
+    "DEC-RR07-44": "checkpoint promotion only after complete merged-main verification",
+    "DEC-RR07-45": "formal closure of RR-07-A..E only after promotion; no backdating",
+    "DEC-RR07-46": "opentelemetry-api==1.45.3 retained; no pin/upgrade/retirement action",
+    "DEC-RR07-47": "fresh-integration-PR recommendation accepted in principle; no integration execution",
+    "DEC-RR07-48": "D2-D8/ECG/CIPR/REHP preserved; verification-environment identity recorded as proposed REHP requirement"
+  },
+  "accepted_premerge_checkpoint": {
+    "main": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "merged_pr": 221,
+    "merged_main_ci": "47448900963 attempt 1",
+    "inventories": "4631/43/54/96/193/227/1997/20/85/6/0030_u4",
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "authorized_candidate": {
+    "pr": 222,
+    "branch": "docs/u5d0b-rr07-closeout",
+    "commit": "00a5262dd2e4ea561682cca83f9c48210a0d10c3",
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "direct_parent": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "changed_paths": ["ROADMAP.md", "CHANGELOG.md"],
+    "expected_merge_parents": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+    "expected_merged_tree": "0a7888749b8a365408fea3130f42ecf75dd438ad"
+  },
+  "frozen_c4b": {"candidate": "699e34c25a49b2208fecf68b946a415a30ebc551", "pr": 220, "state": "OPEN unchanged", "failed_ci": "47395381228", "proposed_digest_unpromoted": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "proposed_inventories": "4633/193/2190/23/87"},
+  "gate0_verifications": {
+    "origin_main": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96 / tree a437555c MATCH",
+    "local_head": "00a5262d on docs/u5d0b-rr07-closeout; tracked tree+index clean; 18 untracked evidence files",
+    "pr221": "MERGED at e7e5b71 closed",
+    "pr222": "OPEN MERGEABLE head 00a5262d base main",
+    "pr220": "OPEN head 699e34c unchanged",
+    "candidate": "00a5262d parent e7e5b71 tree 0a788874; delta exactly ROADMAP.md + CHANGELOG.md (+13/-1)",
+    "ruleset": "26991619 Atomic Dream Engine - Main Protection active",
+    "backend_timeout": "timeout-minutes: 75 at ci.yml:91 and ci.yml:169 unchanged",
+    "pin_on_main": "backend/pyproject.toml opentelemetry-api==1.45.3 present",
+    "migration_head": "0030_u4 (backend/app/db/alembic/versions/0030_u4_compat_verdicts.py)",
+    "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH", "recipe": "sha256sum of 14 untracked docs/{a8,c1,c2}-evidence files; multiset=sorted hash column; pathbound=lines sorted by path; trailing newline present"},
+    "evidence_custody": "rr07a/rr07b/rr07c(+recovery)/rr07d/rr07e + all ci-artifacts-* + local-regression-* dirs present; rr07e prep artifacts (gate0a 27f355b5, r1r12 fba22767, doc-boundary 23b70c63, readiness f3274b66, manifest b11c00f4) present"
+  },
+  "m1_m10_scope": ["M1 prep custody", "M2 exact doc boundary", "M3 incident+limitation accuracy", "M4 compatibility scope+maintenance", "M5 exact-head PR verification", "M6 inventory+governance preservation", "M7 closure chronology distinction", "M8 future work+holds+REHP proposal", "M9 historical+frozen preservation", "M10 final merge readiness"],
+  "verification_requirements": "fresh push-event run on merge commit, attempt 1, all six contexts EXECUTED+success; both canonical sessions 4631/4621/10-exact-skips/exit0; deps otel-api 1.45.3 + fastapi 0.165.1 + sqlalchemy per accepted inventory; fresh packaging; zero gov violations",
+  "promotion_closure_criteria": "promotion only after Stage C PASS; formal closure only after promotion; no backdating",
+  "prohibited": ["squash/rebase merge", "admin bypass", "auto-merge", "branch deletion", "force push", "candidate substitution", "second merge invocation", "manual dispatch", "rerun", "workflow/timeout change", "dependency change", "source/doc edits", "membership evolution", "PR #220 modification", "C-IV-B integration", "provider calls", "production activation", "backdating"],
+  "stop_conditions": "per owner authorization section 38 verbatim; no retry/revert/amendment/recovery",
+  "chronology": ["rr07e closeout candidate 00a5262d frozen + PR #222 verified 2026-12-05T00:5xZ", "earlier duplicate pastes of this authorization discarded per owner instruction", "owner re-issued live RR-07-E final authorization", "Gate 0 passed", "Gate 0A recorded"]
+}

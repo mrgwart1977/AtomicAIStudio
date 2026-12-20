@@ -1,0 +1,29 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216181326
+Username: DOMINIC\pcs6verify
+RunAs User: DOMINIC\pcs6verify
+Configuration Name: 
+Machine: DOMINIC (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Projects\atomic-ai-studio\.od158-sup\stage_run3.ps1
+Process ID: 37812
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+identity: DOMINIC\pcs6verify elevated=False
+staged verified: 11 files exact
+{"LC-01": true, "LC-04": true, "LC-03": true, "LC-05": true, "LC-06": true, "LC-07": true, "LC-02": true, "LC-08": true}
+launcher qualified 8/8
+prelim launcher status: EXITED exit=0
+preliminary controls passed 4/4
+mandatory launcher status: EXITED exit=0
+**********************
+Windows PowerShell transcript end
+End time: 20261216184508
+**********************

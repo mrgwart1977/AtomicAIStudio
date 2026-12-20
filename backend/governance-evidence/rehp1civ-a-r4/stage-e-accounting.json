@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r4-accounting",
+ "schema": "rehp1civ-a-r4-acct/v1",
+ "created_utc_observed": "2026-12-08T14:35:00Z",
+ "exercised": {
+  "acceptance_record": 1,
+  "ready_transition": 1,
+  "merge": 1,
+  "evidence_package": 1
+ },
+ "zero_items": "all zero",
+ "repo_generated": "merged-main push CI triggers automatically - recorded not modified; behavioral verification NOT authorized here",
+ "outstanding": "merged-main behavioral verification requires separate owner authorization"
+}

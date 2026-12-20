@@ -1,0 +1,78 @@
+{
+  "artifact": "rehp1bh0r1-r18-r20",
+  "schema": "rehp1bh0r1-r1820/v1",
+  "deliverables": [20, 21, 22],
+  "created_utc_observed": "2026-12-06T21:25:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r18_compatibility_and_schema_evolution": {
+    "existing_authorization_compat": "ecg-spec/v1 specs remain valid: absent lineage/latch/profile fields -> legacy namespace-scoped behavior (v1 namespaces have no lineage_root -> namespace-scope obligations only)",
+    "existing_evidence_compat": "all existing reservation/terminal records remain valid evidence; their interpretation unchanged",
+    "new_record_versioning": "each new family carries explicit schema tag: lineage/v1, stop/v1, revocation/v1, continuation/v1, recovery-capability/v1, reconciliation/v1, profile/v1, ci-association/v1",
+    "canonical_identity_evolution": "content_digest recipe unchanged for v1 fields; v2 specs declare schema_version=ecg-spec/v2; digest covers all present fields (self-excluding convention preserved)",
+    "historical_interpretation": "historical records read under their declared schema version; NEVER re-interpreted as satisfying v2 guarantees (non-escalation)",
+    "missing_field": "absent optional field = feature absent (legacy behavior); absent required field = refuse",
+    "unknown_field": "refuse (existing strict convention preserved)",
+    "null_semantics": "null is not equivalent to absent: explicit null on a REQUIRED-typed field = refuse; null on optional = treat as absent (consistent with current validator)",
+    "migration": "none - additive schemas; existing namespaces continue under v1 semantics",
+    "non_escalation": "a v1 terminal record must never be cited as evidence of v2 latch/lineage/continuity guarantees; acceptance evaluators (AEC/UEM/TEI) version-check before crediting a guarantee",
+    "independent_acceptance": "acceptance criteria reference schema versions explicitly"
+  },
+
+  "r19_h12_implementation_proposal": {
+    "stage": "REHP-1B-H12 - Atomic Authorization, Semantic Input, Stop-Latch, Launch-Fence and Recovery Foundation",
+    "proposed_modified_files": [
+      {"path": "backend/governance/ecg_spec.py", "why": "ecg-spec/v2 additive fields: lineage {root_id,parent_auth_id,parent_digest}, expiry {not_valid_after}, operation_class, input_profile reference, nested authority declarations, recovery capability fields", "requirements": "R17-amended, R23/24/26/27, R34, R35"},
+      {"path": "backend/governance/budget_ledger.py", "why": "latch records + lineage-scope lock + launch-fence critical section + unresolved registry + revocation/expiry checks + recovery/continuation bypass evaluation + protected capacity headroom", "requirements": "R28, R30, R31, R33, R38, R39, R14-amended, R35"},
+      {"path": "backend/governance/ecg_runner.py", "why": "invoke fence (move Popen inside critical section via ledger-provided fence context); stop-trigger association on mandatory-stop dispositions; recovery-exception association in terminal records", "requirements": "R33, R28, R30"}
+    ],
+    "proposed_new_files": [
+      {"path": "backend/governance/lineage.py", "why": "shared lineage-root coordination: root init/binding/shared-state reads; leaf module (evidence_schema+stdlib); keeps ledger from absorbing cross-namespace logic", "requirements": "R17-amended, R33, R38, R39"},
+      {"path": "backend/governance/input_profile.py", "why": "pure semantic-input validation: C/E/O, opaque identifiers, scope, consumer binding, observation-point verification", "requirements": "R23/24/26/27, R40"},
+      {"path": "backend/tests/test_governance_lineage.py", "why": "lineage init/binding/substitution/replay scenarios", "requirements": "R17-amended"},
+      {"path": "backend/tests/test_governance_input_profile.py", "why": "profile validation scenarios", "requirements": "R23/24/26/27/R40"}
+    ],
+    "existing_test_files": [
+      {"path": "backend/tests/test_governance_ecg.py", "why": "extended with fence/latch/unresolved/recovery/expiry scenarios; ALL 33 existing identities preserved verbatim", "requirements": "R28/R33/R38/R39/R35"}
+    ],
+    "publication_py": "NO modification proposed - existing contract already provides non-replacing verified publication for new record families",
+    "test_governance_publication": "NO modification - 14 identities preserved",
+    "dependency_direction": "input_profile, lineage = leaves -> budget_ledger -> ecg_runner; ecg_spec independent leaf; publication untouched leaf",
+    "prohibited_dependencies": "no evaluator imports; no app/ imports; no production consumers; ecg_runner must not import acceptance logic",
+    "applicable_requirements": "R17-amended, R23-R31, R33-R35, R38-R40, R14-amended, R32-amended(partial: local command binding)",
+    "state_authority_models": "per R16 matrix + R4 authority model",
+    "locking_atomicity": "lineage root lock -> namespace lock, fixed order, bounded wait, launch fence inside both",
+    "proposed_regression_inventory": "~30-38 new identities across 3 test files (final count provisional pending scenario reconciliation during implementation planning)",
+    "existing_regression_preserved": "33 ECG + 14 publication identities preserved; no existing test modification beyond additive extension is anticipated - any discovered need triggers mandatory stop",
+    "engineering_allowance": "proposed: 2 bounded correction cycles for implementation-phase issues (matches precedent)",
+    "formal_verification_sequence": "focused new-identity regression -> full local backend collection -> PR CI -> merged-main CI",
+    "mandatory_stop_conditions": "P-procedures + any existing-test modification need + schema conflict + unexpected dependency",
+    "acceptance_criteria": [
+      "post-stop launch refusal across restart",
+      "fence: concurrent stop/launch serialized with recorded outcome",
+      "unresolved blocking until authorized reconciliation",
+      "recovery executes under capability only; continuation requires separate grant",
+      "semantic profile refuses wrong-scope input with valid digest",
+      "v1 specs unchanged behavior"
+    ],
+    "explicit_exclusions": ["no process-tree containment", "no GitHub invocation", "no operational routing", "no AEC/UEM/TEI changes", "no production consumers", "no schema migration"]
+  },
+
+  "r20_h3_h4_allocation": {
+    "moves_into_h12": [
+      {"responsibility": "protected terminal/stop/recovery headroom (R14-amended)", "justification": "the stop-latch's durability depends on guaranteed capacity for its own record; deferring headroom to H3 would let an H12 latch engagement fail on capacity - unsafe intermediate state (DEC-281-adjacent; owner explicitly warns against deferring critical crash-consistency deps)"},
+      {"responsibility": "unresolved-execution blocking registry", "justification": "launch fence depends on unresolved checks; separating them would let reservations proceed over unresolved state"}
+    ],
+    "h3_retained": [
+      "composed-operation exit custody (R25)",
+      "temporal provenance fields (event/observation/record/publication/declared + monotonic anchor + clock domain)",
+      "CI-recovery association records (R32 detective portion; preventive command binding lives in H12 spec fields)",
+      "remaining evidence-capacity refinements beyond headroom"
+    ],
+    "h4_retained": [
+      "integrated synthetic safeguard verification",
+      "cross-component consistency scenarios (ECG x publication x evaluator-adjacent observation)",
+      "technical closure readiness"
+    ]
+  }
+}

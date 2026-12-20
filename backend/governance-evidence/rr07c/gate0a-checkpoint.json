@@ -1,0 +1,28 @@
+{
+  "artifact": "rr07c-gate0a-implementation-checkpoint",
+  "created_utc": "2026-12-04T19:55:09.056323+00:00",
+  "authorization": "U-5d-0b RR-07-B acceptance + K1-K6 reconciliation + conditional RR-07-C implementation",
+  "decisions": {
+    "07": "causal findings accepted in recorded scope",
+    "08": "diag-B exit/traceback custody ratified as nonblocking historical limitation",
+    "09": "no diagnostic repetition",
+    "10": "correction ratified: opentelemetry-api==1.45.3 in backend/pyproject.toml",
+    "11": "RR-07 independent; C-IV-B candidate + PR220 untouched",
+    "12": "ECG tracked as future work only",
+    "13": "RR-07-D/E + integration separately gated"
+  },
+  "accepted_main": "2b799c7bfafda505c881b4970a9a367d0183c749 / 924773f18c285a333095bc43086562868525c30d; baseline 4631/1997/20/85; digests 80bedbab.. / d3b7d962..",
+  "frozen_candidate": "699e34c25a49b2208fecf68b946a415a30ebc551 / ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce; PR 220 OPEN unchanged; failed run 47395381228 jobs 145259530828+145259530886",
+  "stageA": "K1-K6 read-only reconciliation -> disposition required before Stage B",
+  "stageB": {
+    "boundary": "backend/pyproject.toml ONLY",
+    "delta": "add 'opentelemetry-api==1.45.3' to [project].dependencies + concise rationale comment",
+    "branch": "feat/u5d0b-rr07-dependency-compatibility from 2b799c7",
+    "cevif": "E1 once (TOML parse, inventory, pip check, one request-path smoke); no E2",
+    "freeze": "one immutable commit parent 2b799c7",
+    "formal": "A-E + F exact-head PR CI; expected 4631/4621/10 CI, 4614/17 local",
+    "prohibited": "no other tracked file; no lockfile; no telemetry disable; no monkeypatch; no test changes; no merge"
+  },
+  "stop_conditions": "any \u00a737 condition incl. exit-status ambiguity, unexpected resolved version, install failure, additional tracked file need",
+  "evidence_dir": "backend/governance-evidence/rr07c/"
+}

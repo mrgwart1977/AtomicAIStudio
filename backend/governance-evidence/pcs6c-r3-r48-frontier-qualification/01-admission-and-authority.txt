@@ -1,0 +1,12 @@
+R48 STAGE-A/B ADMISSION
+authority 21c84a6c / 7eeaff37 / custody R46 133c8692 9/9 + R47
+f800a266 14/14 re-verified (187/3026).
+candidate r5 b051738e/47903B; staging .od188-stage/ 10/10 identical;
+fresh ENV frontier-r48.
+SELECTION CASES_ONLY = exactly 21 unique ids VS-16..VS-36, order
+preserved; exclusions VS-01..VS-15+VS-14B (16); no VS-18 duplicate.
+F-2-844 CLOSED-QUALIFIED verified; F-2-845 OPEN non-blocking —
+cumulative-accounting control mandated (single interval from first
+governed creation; this occurrence began it).
+ENVELOPE <=80 (derived: launcher+harness+15 run_case x2 + VS-19 2 +
+seq nested ~18 + VS-32 10-cycle 20 + VS-35 2 ~74); deadline 600s.

@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r541-accounting",
+ "schema": "rehp1civ-a-r541-acct/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "exercised": {
+  "read_only_reconciliation": 1,
+  "matrix": 1,
+  "coverage_review": 1,
+  "proposal": 1,
+  "package": 1
+ },
+ "zero_items": "all zero",
+ "within_budget": true
+}

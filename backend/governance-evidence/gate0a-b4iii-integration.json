@@ -1,0 +1,51 @@
+{
+  "schema": "u5d0b-b4iii-gate0a-integration/v1",
+  "authorization": "\u03b23-B4-III-B CONTROLLED INTEGRATION AND VERIFICATION AUTHORIZATION (RR-06 ratification message)",
+  "accepted_main": {
+    "commit": "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29",
+    "tree": "b0d375453c74083fd60cda522915b1db9594a295"
+  },
+  "original_pr214": {
+    "commit": "a533e1fcccabca102aa1c631d7f4d5ab016112ce",
+    "tree": "8f1bf0597be4abffe74972af4489626b3f892ecf",
+    "branch": "feat/u5d0b-b4iii-protected-membership",
+    "state": "OPEN+DRAFT"
+  },
+  "proposed_ordered_parents": [
+    "a533e1fcccabca102aa1c631d7f4d5ab016112ce",
+    "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29"
+  ],
+  "expected_governance_boundary_vs_main": [
+    "backend/governance/protected_manifest.json",
+    "backend/governance/disposition_policy.json",
+    "backend/governance/evidence_schema.py",
+    "backend/tests/test_governance_verifier.py"
+  ],
+  "expected_enrollment_test_blob": "e84c58cdaf5c45c502d8287376d972113ceb413b",
+  "expected_enrollment_test_sha256": "f7cb3d12bd080755c7a601e344208dea3d8030405036df14af221e96f2d75da1",
+  "expected_production_module_blob": "e6c291e5f30c2e5176964eb9ace251bce82e6669",
+  "expected_production_module_sha256": "abe9cc53f92b28fcc26f45c32b43d74b949cc2e95a6c6bf9ad931306b266ecf4",
+  "expected_membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+  "expected_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+  "expected_inventories": {
+    "collection": 4438,
+    "enrollment": 227,
+    "governance_infra": 85,
+    "protected": 1997,
+    "protected_files": 20,
+    "exceptions": 6
+  },
+  "expected_tree_composition": "PR#214 four governance files byte-identical to a533e1f; enrollment test byte-identical to RR-06 corrected blob; all other files identical to accepted main",
+  "predetermined_matrix": {
+    "A": "collect-only inventories",
+    "B": "1x isolated l91",
+    "C": "1x enrollment file with -rs",
+    "D": "1x governance verifier+reporter (85)",
+    "E": "read-only enforcement verification",
+    "F": "1x full canonical regression",
+    "G": "1x fresh PR CI"
+  },
+  "evidence_root": "backend/governance-evidence/",
+  "stop_on_failure": "preserve evidence, halt, report; no rerun, no commit modification",
+  "created_utc": "2026-12-03T16:53:30.143725+00:00"
+}

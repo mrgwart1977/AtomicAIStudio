@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1bh12-recovery2-stage-m",
+ "schema": "rehp1bh12rec2-stageM/v1",
+ "deliverables": [25,26,27,28,29,30],
+ "created_utc_observed": "2026-12-07T01:45:00Z",
+ "timestamp_provenance": "machine-observed",
+ "h12_d1_invocation_record": {
+  "executable": "backend/.venv/Scripts/python", "interpreter": "CPython 3.14.7, pytest-9.2.0",
+  "argv": "-m pytest tests/test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch -vv --tb=long",
+  "cwd": "backend/", "collected": 1, "executed": 1,
+  "pytest_process_exit": 1, "exit_custody": "direct $? capture, no filter pipe",
+  "output_artifact": "h12-d1-output.txt", "output_bytes": 3273,
+  "output_sha256": "37f9e2c78373430f9cdd2679f2eab8b6bb69ab33c5aff0cc5734010c01287df4",
+  "source_association": "corrected-stopped-sources/test_governance_ecg.py sha256 f0b972c44ce65eec..."
+ },
+ "outcome": "A - failure reproduced",
+ "observed_failure": "assert rr['exit_code'] == 0 fails with exit_code None (test file line 590): recovery execution returned without process launch - a REFUSED disposition path inside execute()",
+ "findings": {
+  "M1": "ESTABLISHED boundary: spec_r reserve() succeeds (cap-1 bypass valid pre-consumption; ns_R bound; exec-1 terminal-resolved); launch_fence() re-invokes _shared_prechecks with exclude_exec=exec-r1; covering stop still present; recovery_consumed('cap-1') now returns True because reserve() committed the consumption marker for THIS operation; cap skipped; no continuation; StopEngaged raised inside fence -> execute() catches LedgerError -> dispositions.execution=REFUSED, exit_code=None. Mechanism: check-to-use self-invalidation across the reserve->fence linearization (capability consumed by the operation that is itself being fenced).",
+  "M2": "fixture now establishes all legitimate prerequisites: complete recovery spec before digest derivation, namespace bound+initialized, capability granted with correct scope/op/exec allowlist. No fixture defect remains.",
+  "M3": "recovery spec digest/ns_R correctly associated (register_child + init_namespace via _v2setup); bound before execute.",
+  "M4": "cap-1 binds correctly: covers_scope lineage covers ns_R; permitted_operation recovery; allowed_exec_ids contains exec-r1; single-use consumption correctly recorded by reserve().",
+  "M5": "unresolved obligations correctly classified: exec-1 carries a terminal record -> resolved; no obligation blocked spec_r.",
+  "M6": "budget continuity preserved: exec-1 consumption committed under ns_A; spec_r reserves under separate ns_R budget; no restoration or transfer.",
+  "M7": "failure concerns the intended NARROW recovery exception - the fence recheck treats own-consumption as disqualification; this is not a general stop bypass.",
+  "M8": "continuation separation unaffected: no continuation grant involved.",
+  "M9": "failure precedes launch/terminal publication for exec-r1 (reservation committed, then fence refused -> durable unresolved obligation for exec-r1 by design).",
+  "M10": "regression expectation correct per ratified semantics: scoped recovery execution must succeed while latch, budget and single-use remain enforced. Assertion not weakened.",
+  "M11": "classification: IMPLEMENTATION DEFECT (established). The launch fence's shared-state recheck cannot distinguish this operation's own committed consumption from replay consumption because recovery_consumed() returns only a boolean and _shared_prechecks skips any consumed capability.",
+  "M12": "proposed minimal correction (NOT implemented, separate authorization required): in _shared_prechecks, honor a consumption marker recorded BY spec['exec_id'] as valid bypass authority (own-consumption != replay). Two candidate sites: (a) extend lineage with a use-record lookup (e.g. recovery_use_record returning the consuming exec_id) and adjust the consumed check to skip only when consumed-by-other; or (b) propagate the committed reservation's bound recovery_capability identity into the fence's recheck via ownership/validated state. Either is a narrow budget_ledger.py (+optionally lineage.py) change inside the existing 8-file boundary; preserved assertions: all current expectations incl. exec-r2 replay REFUSED and exec-3 StopEngaged; required verification: separate owner-authorized correction + focused re-verification. NO broader architecture, boundary or inventory change needed."
+ },
+ "non_escalation_preserved": "original stop immutable; cap scoped+single-use; original budget consumed; no continuation authority implied; replay refused; missing/corrupt authority fails closed",
+ "remaining_limitations": ["E3 full traceback permanently unavailable (classified)", "E3 pytest exit status unknown (pipe custody gap, classified)"]
+}

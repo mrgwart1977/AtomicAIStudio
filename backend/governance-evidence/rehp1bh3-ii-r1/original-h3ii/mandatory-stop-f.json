@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1bh3-ii-mandatory-stop",
+ "schema": "rehp1bh3ii-stop/v1",
+ "created_utc_observed": "2026-12-07T11:35:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "authorization": "DEC-REHP-731..760",
+ "stop_classification": "Formal-F ordinary test failure with F allowance exhausted (zero F-R1 authorized) -> mandatory stop per DEC-759/section-18 'unexpected failure'",
+ "candidate_commit": "40863037f89ee03483e848b09278468d5b543f46",
+ "branch": "impl/u5d0b-rehp-1b-h3-ii",
+ "worktree": "AtomicAIStudio-h3ii",
+ "parent": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+ "formal_f": {
+  "invocation_id": "h3ii-formal-F",
+  "argv": ".venv python -m pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1bh3-ii-local-evidence.jsonl",
+  "exit_status": 1,
+  "result": "1 failed, 4861 passed, 17 skipped in 1985.55s (0:33:05); collection 4879 = 4861+1+17 consistent",
+  "failure": "tests/test_n1e_perf.py::test_detail_endpoint_1000_clips -> assert dt < 2.0, detail fetch took 2.080s (4.0% over a 2.0s wall-clock bound)",
+  "output": {"path": "formal-f-full.txt"},
+  "canonical_evidence": {"path": "../rehp1bh3-ii-local-evidence.jsonl", "records": 14636, "session_status": "complete", "exitstatus": 1, "failure_recorded": "call phase failed; setup/teardown passed"}
+ },
+ "failure_analysis": {
+  "protected": false,
+  "protected_membership_check": "nodeid absent from protected_manifest.json (grep confirmed)",
+  "relatedness": "zero overlap with the diff: candidate touches backend/governance/{ci_association,temporal,lineage}.py + 2 new test files; failing test exercises the N1e timeline detail endpoint (1000 clips) response latency - an orthogonal code path with no shared state",
+  "flake_assessment": "wall-clock perf assertion exceeded by 80ms (4%) on a loaded machine mid-suite; prior recorded history = pass in every observed leg (b3c-c1 local x3, c4b integration x3, ci-artifacts-0601b94 backend-314, merged-main 6feb456 backend-312/314 evidence); zero prior recorded failures",
+  "classification_options_not_adopted": "no unauthorized rerun performed (P6; F-R1 not authorized); failure NOT reclassified as skip/flake - recorded as an ordinary failure pending owner disposition"
+ },
+ "completed_legs": {
+  "gate0": "PASS", "stage_p": "PASS 24/24", "stage_w": "PASS (worktree+branch+ffmpeg 12 files verified)",
+  "E1": "exit 1 (capacity double-count defect)", "correction": "1 batch consumed", "E2": "149/149 PASS",
+  "formal_A": "4879 collected (=4846+33)", "formal_B": "149/149", "formal_C": "97/97", "formal_D": "87/87",
+  "formal_E": "4/4 no-structural-failures (manifest, policy, collection-projection 2190/2190, change-inventory 5 files all OTHER)",
+  "formal_F": "1 failed / 4861 passed / 17 skipped (17 = expected local skip count)"
+ },
+ "allowances_consumed": {"E1": 1, "correction_batch": 1, "E2": 1, "candidate_commit": 1, "formal_A": 1, "formal_B": 1, "formal_C": 1, "formal_D": 1, "formal_E": 4, "formal_F": 1, "push": 0, "draft_pr": 0, "pr_ci_observe": 0},
+ "preserved_state": "candidate commit 40863037f89ee03483e848b09278468d5b543f46 on branch impl/u5d0b-rehp-1b-h3-ii in worktree AtomicAIStudio-h3ii; no push; no PR; evidence under backend/governance-evidence/rehp1bh3-ii/ (untracked); no rollback/stash/amend",
+ "recommended_owner_options": [
+  "classify as unrelated timing flake and authorize proceeding to Formal G (push + draft PR + CI observe) on commit 4086303 - CI legs re-verify independently and this test is unprotected",
+  "authorize F-R1: one full-suite rerun (~33min) to obtain a second observation",
+  "authorize a bounded single-test diagnostic invocation (test_detail_endpoint_1000_clips alone) - cheapest second observation, does not reproduce suite-load conditions",
+  "hold H3-II; retain candidate worktree for later disposition"
+ ],
+ "note": "CI_DOMAIN_CAP refined 7,340,032 -> 7,405,568 during the authorized correction batch (see e1-e2-correction.json); stage-p-readiness.json retains the pre-correction figure by design (create-only evidence, no in-place edits)"
+}

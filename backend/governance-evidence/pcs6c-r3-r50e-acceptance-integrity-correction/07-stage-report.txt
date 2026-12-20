@@ -1,0 +1,15 @@
+R50E STAGE REPORT — DRIVER ACCEPTANCE-INTEGRITY STATIC ACCEPTANCE
+SUCCESSOR: .od190-prep/probe_r50e.py
+7ead2ee2d742e9403e417c42850c49a6d6d7c28a3e7c4ab09cfda6e2908ccec5
+14292B (+1538 vs r50c 12754B). Regions: +traceback import; post_src
+compiled "<r6-postcheck-667-672>" for provenance; leg() -> structured
+(kind,value,excinfo{type,tb_file,tb_line,tb_name,msg}); exc_ok() gate
+(type AND origin AND cause); persist() -> same-dir tmp + fsync +
+os.replace atomic publication with owned-tmp cleanup + propagation;
+vec() rec/exc_expected updated. Vectors/contexts/extraction unchanged.
+ast.parse syntax check ONLY — zero executions.
+F-2-847 TECH: T1/T2 exec-verified; T3/T4/T5/T6 statically corrected ->
+  OPEN, STATICALLY CORRECTED, BEHAVIORAL QUALIFICATION PENDING.
+  GOV: CLOSED-RECONCILED preserved.
+F-2-846: preserved OPEN — STATICALLY CORRECTED.
+OUTCOME: DRIVER ACCEPTANCE-INTEGRITY STATIC ACCEPTANCE COMPLETE.

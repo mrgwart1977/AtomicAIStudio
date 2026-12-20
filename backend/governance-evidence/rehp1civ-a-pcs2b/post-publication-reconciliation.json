@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ-a-pcs2b-reconciliation",
+ "schema": "rehp1civ-a-pcs2b-recon/v1",
+ "created_utc_observed": "2026-12-09T03:22:00Z",
+ "gate0": "PASS — all 17 checks (checkpoint, live remote main, baseline authority, candidate identity+ancestry, inventories, worktrees, Tier-1, custody, closures, dispositions, holds, authority)",
+ "publication": {
+  "command": "git push origin 07c1647ed6f23ef5b733a9353d122c3101d150f6:refs/heads/docs/pcs1-checkpoint-sync",
+  "result": "new branch created at exact candidate; remote main d9a137cd unchanged; no other refs mutated; zero workflow runs triggered by push (branches:[main])"
+ },
+ "pull_request": {"number": 238, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/238", "state": "OPEN", "head": "07c1647ed6f23ef5b733a9353d122c3101d150f6", "base": "d9a137cd979ce04de7c922af1fc6965727f097c8", "auto_merge": "not enabled"},
+ "ci_run": {
+  "id": 48219903583, "event": "pull_request", "head_sha": "07c1647", "conclusion": "success",
+  "run_count": "exactly 1 — matches freeze",
+  "jobs": {
+   "changes": {"id": 148017112583, "conclusion": "success", "outputs": "backend=false frontend=false tauri=false package=false — raw log preserved"},
+   "backend_312": "skipped (path predicate)", "backend_314": "skipped", "frontend": "skipped", "tauri_check": "skipped", "package": "skipped"
+  }
+ },
+ "tested_source": {"merge_ref": "pull/238/merge", "merge_commit": "6cbab6e6d25e031bb4c2f880d42a1f764c789761", "parents": ["d9a137cd", "07c1647"], "tree": "5c505cb3ba76336a6760c998f6dd1802723a769b — identical to candidate tree"},
+ "provenance_boundary": "only the changes job consumed the checkout; skipped jobs exercised nothing; no backend execution or fresh regression claimed; no execution credit transferred",
+ "reconciliation": {
+  "candidate_immutable": "07c1647 / 5c505cb3 unchanged",
+  "remote_main": "d9a137cd unchanged", "remote_branch": "07c1647 exact",
+  "inventory": "2 files / +6 / -6",
+  "original_worktree": "preserved — HEAD b6c84b28 on impl/u5d0b-rehp-1b-h3-i, same 4 modified files, unstaged",
+  "local_main": "3fecfeda preserved", "tier1": "unchanged", "baseline": "4,932 active / 4,905 preserved",
+  "closures": "R5.5 + IV-A preserved", "unauthorized_integration": "none"
+ },
+ "pcs2c_plan": {
+  "method": "gh pr merge 238 --merge --match-head-commit 07c1647ed6f23ef5b733a9353d122c3101d150f6",
+  "projected_parents": ["d9a137cd", "07c1647"], "projected_tree": "5c505cb3",
+  "projected_merged_main": "all six legs execute on push; backend 4,932c/4,922p/0f/10s each (prospective expectations only)",
+  "requires": "separate owner authorization; fresh freeze before activation"
+ },
+ "result": "PASS"
+}

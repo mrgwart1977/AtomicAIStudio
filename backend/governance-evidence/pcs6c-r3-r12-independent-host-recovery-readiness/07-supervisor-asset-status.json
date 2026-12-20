@@ -1,0 +1,34 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "07-supervisor-asset-status",
+ "schema": "asset-status/v1",
+ "sealed_source": {
+  "supervisor2.py": "25cb7a97667d99aea48526d030bfd721a39ab9257b21c610072c61c13d529baa",
+  "harness2.py": "9be30453a3b6342348a49b264106c83d59feef2ce873bf9c948a64261154102e",
+  "sequencer.py": "9bf992d65c5ee031198b9377b429382f9a73a260495a0668b985b42bb6432641",
+  "make_fixtures.py": "6ff83d37e49498ae373afd9aa36221bd717eb33c962d5d4f9f1d1af30706b802",
+  "runtime": {
+   "path": "C:\\Python314\\python.exe",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+   "version": "3.14.7 x64"
+  }
+ },
+ "disposition": "UNQUALIFIED engineering asset - preserved in .od150-sup; no deploy/execute/modify/package/transfer",
+ "demonstrated_technical_observations": [
+  "1800s monotonic observation",
+  "sync-RDCW detection T1-T0 1.2-2.5ms",
+  "owned-tree kill T3-T2 0.5-7.7ms",
+  "nested-job containment",
+  "refuse paths",
+  "KILL_ON_CLOSE propagation",
+  "CancelIoEx drain",
+  "observer-fail precedence"
+ ],
+ "unqualified_obligations": [
+  "full 36-case completion",
+  "mandatory-stop completeness",
+  "finalization robustness"
+ ],
+ "future_role": "assessed as a separately gated governance capability; NOT an assumed prerequisite for independent-host recovery alternatives (a trusted host may use its own proven harness)",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

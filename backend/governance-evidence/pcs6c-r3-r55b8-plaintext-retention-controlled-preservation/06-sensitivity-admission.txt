@@ -1,0 +1,36 @@
+=== PLAINTEXT SENSITIVITY ASSESSMENT (§39-§46) ===
+
+CORPUS: 3,926 files → 3,182 unique objects (see 07 inventory).
+
+SCAN 1 — live-credential patterns (age/PEM/OpenSSH private-key
+blocks, AKIA/GH tokens, JWT shapes, connection strings,
+"x-api-key", Authorization headers): ZERO hits in text corpus.
+SCAN 2 — format-name references "AGE-SECRET-KEY"/"PRIVATE KEY":
+6 hits — 4 seal docs (procedural text) + keygate-status.json +
+b1e-installation.json (format names, no key material). CLEAN.
+SCAN 3 — credential-shaped JSON/long literals: 3 hits inspected:
+  * pcs6c-r3-r14…/00-preparation-plan.json:10 — literal
+    "owner-entered privately via Read-Host -AsSecureString;
+    never disclosed/logged/transcribed" = procedural label,
+    not a secret. CLEAN.
+  * ci-artifacts-pr220…/backend-312/job-log.txt:94724,
+    backend-314/job-log.txt:94730 — "api_key":
+    "ds-live-key-42" = TEST FIXTURE literal from
+    backend/tests/test_c1_providers.py (the test asserts the
+    value is NOT leaked in responses). Synthetic, not a live
+    credential. CLEAN.
+
+DISCLOSED LIMITS:
+- Binary archives (zip/tar/atomicpkg/exe/media) not content-
+  scanned; they are sealed evidence objects whose bytes were
+  fixed at seal time with established provenance.
+- Pattern-based scanning cannot prove absence of all sensitive
+  material; it covers recognized credential/key/token shapes.
+- Personal-info review: paths/names are owner-machine-local
+  evidence of this qualification program — retained per
+  owner's own archive decision on owner hardware.
+
+ADMISSION CONCLUSION: **PASS** — the complete-retention corpus
+is admissible for plaintext archive on D:/E: under per-object
+SHA-256 verification. No required exclusions, redactions or
+deferrals identified.

@@ -1,0 +1,39 @@
+=== CONSOLIDATED 59-FILE INVENTORY DISPOSITION (§56-§64) ===
+
+FIXED POPULATION (Option B, cutoff = sealed R55C package):
+  R55B8 prep     15 entries / 16 physical
+  OD210-C1       19 entries / 20 physical
+  R55C/OD211     22 entries / 23 physical
+  TOTAL          56 entries / 59 physical (3 manifests incl.)
+
+MECHANICAL INVENTORY (13-consolidated-inventory-59.json,
+sha c23aa2221527535f554012a3183cbc638e6c7b57561b0d00008f248b07d015e0):
+  physical source files       59
+  mandatory logical mappings  59 (one ref per file)
+  unique content objects      59 — NO assumption; verified
+  new unique objects          59 (0 identical to any of the
+    3,182 base objects — exact sha comparison)
+  internal duplicates          0 groups / 0 extra refs
+  base-generation references   0
+  logical source bytes   1,673,602
+  new unique payload bytes 1,673,602
+  dup-byte savings               0 (internal) / 0 (base)
+
+Per-file: package, path, logical_ref, sha256, bytes, manifest
+membership (all), semantic class (file-entry record),
+mandatory retention (all YES), sensitivity disposition
+(ADMISSIBLE — program-generated text/json/jsonl evidence,
+same admitted class; NOT a blanket extension-PASS —
+per-file sha+provenance bound in the inventory), existing
+archive representation (NONE), required mapping
+(ref → objects/<sha256> in supplemental generation).
+
+SENSITIVITY (§63-§64): all 59 = this program's own sealed
+evidence lineage (txt/json/jsonl manifests, ledgers,
+inventories, indexes); produced under credential-exclusion
+constraints; no private identities/recovery secrets/ECG/
+personal material; no unresolved risk → plaintext ADMISSIBLE.
+No omissions; no redactions needed.
+
+§61: identical content may share CAS objects — none here;
+distinct historical identities remain independently mapped.

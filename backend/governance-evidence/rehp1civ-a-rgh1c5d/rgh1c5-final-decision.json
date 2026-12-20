@@ -1,0 +1,51 @@
+{
+ "schema": "rgh1c5-final-decision/v1",
+ "artifact": "rehp1civ-a-rgh1c5d",
+ "authority": "DEC-RGH1C5D-OD55 — final decision closure by owner-accepted non-implementation",
+ "created_utc_observed": "2026-12-10T21:33:40Z",
+ "namespace": "verified available",
+ "bound_authorities": [
+  "OD36",
+  "OD45",
+  "Alternative A+",
+  "AT-01..10",
+  "OD50-OD54",
+  "F-AS-01..29",
+  "RGH-1C5 chain",
+  "Track A"
+ ],
+ "gate_0_0a": "PASS — authority+namespace, 55/224 custody, identities M/tree/branch/PR244, ruleset 7@15368 active bypass-0, worktree b6c84b28+4/3fecfeda, OD54 partial+continuation custody byte-exact, owner Outcome N recorded, no provisioning/credential migration, Track A preserved, no stage activation",
+ "custody": {
+  "total": "55 packages / 224 entries",
+  "rehp1civ-a-rgh1c5b1a": "manifest c271efed4101d281d43cc6a772d5b89c8bb0a8af6103230d15d76a18b7d99beb — 4 entries, byte-exact",
+  "rehp1civ-a-rgh1c5b1a-cont": "manifest 88cb90e3fa548ab518afa738647e2eb9a99a0876f542275706d3f83dbf4252b8 — 3 entries, byte-exact"
+ },
+ "checkpoints": {
+  "O54-1": "RESOLVED — owner declined isolation",
+  "O54-2": "SUPERSEDED BY OUTCOME N",
+  "O54-3": "SUPERSEDED BY OUTCOME N",
+  "O54-4": "SUPERSEDED BY OUTCOME N",
+  "B1-B/B2/C1/C2": "not executed; superseded for this decision path — future reconsideration requires separate prospective authority"
+ },
+ "findings": {
+  "F-AS-26": "decision closure ≠ implementation acceptance — the dependency is satisfied by owner-accepted non-implementation, not by technical success",
+  "F-AS-27": "shared-principal limitation PERMANENT — same-session Devin may technically access owner authentication/capabilities beyond explicit authorization; A+ establishes neither independent credential custody nor mechanical principal separation (AT-10)",
+  "F-AS-28": "installed GitHub App inventory remains incomplete (unlistable via user token) — no exhaustive integration-principal exclusion claimed",
+  "F-AS-29": "Alternative G preserved as INACTIVE conditionally-designed architecture; PAT compatibility, owner-assisted PR behavior, artifact accessibility and independent integration remain empirically unverified",
+  "F-AS-01..25": "preserved as recorded"
+ },
+ "alternative_a_plus": "retained — AT-01..10 effective; 7-context ruleset active; strict checks, SHA pinning, mandatory PR, 0 reviews, conversation + unattributed-change requirements, merge methods, non-FF + deletion protection, bypass [], Actions policies unchanged; candidate-controlled workflow / same-provider spoofing / duplicate-context / bounded-cancellation limitations preserved",
+ "formal_disposition": "RGH-1C5 CLOSED BY OWNER-ACCEPTED NON-IMPLEMENTATION — ALTERNATIVE A+ RETAINED — ACTOR-SEPARATION DECISION DEPENDENCY SATISFIED",
+ "distinct_records": {
+  "actual_actor_separation": "NOT IMPLEMENTED",
+  "independent_credential_custody": "NOT ESTABLISHED",
+  "alternative_g": "INACTIVE",
+  "shared_principal_limitation": "PERMANENTLY ACKNOWLEDGED",
+  "rgh1d_actor_separation_dependency": "SATISFIED (by owner-accepted non-implementation)",
+  "rgh1d_integrated_acceptance": "NOT SATISFIED"
+ },
+ "track_a": "deferred — all pendings preserved; OD54+OD55 evidence in future archive scope; no secrets in evidence",
+ "subsequent_holds": "REHP-1C-IV-B, C4, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, Req-4 dynamic coverage, remaining REHP, production/release activation, external AI calls/spending — all separately authorized, none activated",
+ "stale_descriptive_note": "any stale documentation statements carried to a future separately-authorized documentation update; no milestone required",
+ "no_mutation": true
+}

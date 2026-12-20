@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-a-r550-gate0",
+ "schema": "rehp1civ-a-r550-g0/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "result": "PASS",
+ "accepted_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "main_reconciliation": "origin/main = 15367c35 = merge commit parents [5ef7a9ca, a4c63937] (r5 F232 record); local 'main' ref 3fecfeda is a stale pre-merge pointer — not authoritative, recorded not corrected; remote main has NOT advanced past candidate base",
+ "accepted_baseline": 4905,
+ "accepted_candidate": {
+  "commit": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9",
+  "parent": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "ancestry": "10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35 (merge-base ancestor verified)",
+  "worktree": "AtomicAIStudio-r544 @ fix/rehp1civa-r544-failure-arbitration — clean (0 porcelain)",
+  "local_only": true, "pushed": false, "pr": false, "merged": false
+ },
+ "acceptance_record": "rehp1civ-a-r544-r2/candidate-acceptance.json sha256 5bfc57e6 (2133B) — effective 2026-12-08T19:12:41Z",
+ "closures": {
+  "TA-B": "rehp1civ-a-r544-r2/tab-closure.json cf482c4e (1244B) — effective 2026-12-08T19:12:41Z",
+  "CL-D": "rehp1civ-a-r544-r2/cld-closure.json de964b04 (1159B) — effective 2026-12-08T19:12:41Z",
+  "TC-B": "retained authority: F336 FAILED-CONTRACT (C6-A6) resolved prospectively by R5.4.2 guarded transition + R5.4.4-R1 failure-side arbitration; F338 discharged"
+ },
+ "manifests": {
+  "r544r1": "107b984213cf03fb16fabb2b96a0a02ee6b1a5e32996ab4944c54a6e49eb942e (9 entries, receipt 3d487f61)",
+  "r544r2": "838c99911cbcd9340008bdbfc1302a252f67cf278d0816bdba13d520fef81dd3 (8 entries, receipt f820d4fd) — all entries byte-verified"
+ },
+ "original_failed_v2": "rehp1civ-a-r544/mandatory-stop-v2.json d9aa9358 — preserved, no success credit",
+ "freezes": {"original": "ccb5b491", "successor": "17f3de0e — preserved separately"},
+ "r5_stop": "effective — no rerun/repair/revert/reset/waiver of run 48058253844; blocked items remain gated",
+ "rc_u": "preserved — unresolved root cause of merged-main CI occurrence (see stage-u-rcu-stop.json)",
+ "cumulative_boundary": "3 files vs 15367c35, +975/-130 — jobs.py, timeline_export.py, test_c5b_export_cancel.py",
+ "regression_membership": "4,905 baseline; candidate collection 4,931 (+26 net, zero removals/renames/dups); V6 collection-only semantics preserved",
+ "protected": "2,190 manifest nodes + 12 N_A; policy d3b7d962 — unchanged",
+ "non_activation": "production_trust:false, execution_eligible:false, operational_qualification:unestablished, trusted_enrollment:unestablished, installation_publication:not_performed"
+}

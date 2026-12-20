@@ -1,0 +1,23 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "dep_lock70_reconciliation": "70 = prior 59 + 11 new nodes; +1 lifecycle statics node in verifier file => +12 total collection growth 5110->5122",
+ "families": {
+  "foundation30": 30,
+  "iv45": 45,
+  "od87_supplementary": 20,
+  "od89_supplementary": 20,
+  "od91_supplementary": 12,
+  "rehp1d42": 42,
+  "rehp1e30": 30
+ },
+ "findings": [
+  "F-2-144",
+  "F-2-147"
+ ],
+ "kind": "scenario-reconciliation/v1",
+ "lifecycle_statics": "1 node in test_governance_verifier (H7 extension + dedicated ordering test)",
+ "mandatory_32": "rehp1civ-a-pcs4d table, all pass (OD91)",
+ "r2_s111_121_executable": "dep_lock test nodes, executed+pass under OD91 canonical V7",
+ "r2_s122": "inventory-digest mismatch rejection: executable evidence in test_governance_dep_lock (validate_record recompute refusal path) + statics",
+ "r2_s124": "acquisition-limit: configuration constants + bounded-read enforcement executable nodes distinguished"
+}

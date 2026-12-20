@@ -1,0 +1,14 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "01-predecessor-reconciliation",
+ "schema": "recon/v1",
+ "od150_manifest": "raw-byte (CRLF on-disk a717e0f1) vs LF-canonical sealed digest c4dce8dc - convention-only; 72/72 contents verify",
+ "F-2-795": "mechanism confirmed (degenerate sync-return spin); corrective acceptance OUTSTANDING - qualification failed",
+ "F-2-796": "closure INCOMPLETE - same defect class recurred as F-2-799",
+ "F-2-797": "OPEN (harness inject-timing)",
+ "F-2-798": "permanent execution-authority discrepancy",
+ "F-2-799": "OPEN (finalization)",
+ "F-2-800": "permanent architectural-authority deviation",
+ "occurrences": "OD148/OD149/OD150 permanently unsuccessful - preserved",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

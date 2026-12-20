@@ -1,0 +1,37 @@
+{
+ "artifact": "rehp1bh3-0-custody-manifest",
+ "schema": "rehp1bh3-0-manifest/v1",
+ "created_utc_observed": "2026-12-07T04:50:00Z",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/architecture-assessment-a1-a28.json",
+   "bytes": 10721,
+   "sha256": "6eaea1a799ad5f7ef2d6876d666494e09dca1f1fb2855b80e308fe5bb6fea745"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/gate0a-checkpoint.json",
+   "bytes": 1209,
+   "sha256": "96e48265a779b53dc71fe0f9481668645bead8c365fa62e0056cbb5053cec5c1"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/h3-requirement-matrix.json",
+   "bytes": 4971,
+   "sha256": "089c14c599f07d203e6c9b759b76a20d745a49d16ca650967cde086a09bfcbcd"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/stage-r-acceptance-reconciliation.json",
+   "bytes": 4506,
+   "sha256": "7a188e901a3872f3608b6f01d7fa9edd910f6853e7b02463ce9ab8f1b497006c"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/ci-evidence/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "bytes": 76728752,
+   "sha256": "93537b3cea7951a7c0a97504a72ac5cf5b2f7ceb03353dc9063b618b584b7521"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0/ci-evidence/nsis-artifact.zip",
+   "bytes": 76733045,
+   "sha256": "f712c4af35cb9dafcb2539bfa74450fcbb9ce6d8fe404edb9c8c7b0458a91257"
+  }
+ ]
+}

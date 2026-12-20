@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1d1-acceptance-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T08:07:30Z",
+ "manifest_sha256": "9f0253c43df032d5e0b89b00195a5c4257ff7ef7b06a7c1361b2fd5a1c0bbb37",
+ "entry_count": 2,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 76,
+  "manifest_entries": 354
+ },
+ "track_a_archive_scope": true,
+ "outcome": "REHP-1D FORMALLY ACCEPTED AND CLOSED - promotion effective at sealed publication timestamp; no downstream implementation authorized"
+}

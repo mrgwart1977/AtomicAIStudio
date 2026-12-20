@@ -1,0 +1,95 @@
+{
+ "artifact": "rehp1civ-a-gate0a-checkpoint",
+ "schema": "rehp1civ-a-checkpoint/v1",
+ "created_utc_observed": "2026-12-08T07:05:00Z",
+ "dec": "DEC-REHP-1241-1295",
+ "stage": "gate0a",
+ "accepted_checkpoint": {
+  "remote_main": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "ordered_parents": [
+   "9ca14949",
+   "754ea47"
+  ],
+  "merged_pr": 235,
+  "ci_run": 47954765231,
+  "attempt": 1
+ },
+ "authority": {
+  "assessment": "REHP-1C-IV-0 (DEC-1146-1195), manifest ff603d38 @1989B/12",
+  "reconciliation": "REHP-1C-IV-0-R1 (DEC-1196-1240), manifest fc9219e4 @1697B/10",
+  "closure": "REHP-1B-H consolidated, manifest 847d4671 @3664B/22, effective 2026-12-08T01:38:00Z/01:39:00Z"
+ },
+ "baseline": {
+  "collection": 4905,
+  "ci_passes": 4895,
+  "ci_skips": 10,
+  "local_passes": 4888,
+  "local_skips": 17,
+  "focused": 175,
+  "tier2": 359,
+  "protected": 2190,
+  "protected_files": 23,
+  "exceptions": 6,
+  "migration": "0030_u4"
+ },
+ "conditional_ratification": {
+  "schemas": [
+   "observe-plan/v1",
+   "observe-record/v1",
+   "aec_eval-input/v1",
+   "aec_eval-result/v1",
+   "acceptance-requirements/v1",
+   "environment-identity/v1",
+   "authority-declaration/v1"
+  ],
+  "policy": "sensitive-evidence-policy/v1",
+  "numerical": "B15 table (F193-F195 conditions)",
+  "n45_digest": "b1a6de07b4db003e02c50a9cadd94dc78fa404834d46605c8d01b03cd31dd993",
+  "status": "INACTIVE until Stage P30"
+ },
+ "iv_a_boundary": {
+  "create": [
+   "backend/governance/evidence_observe.py",
+   "backend/tests/test_governance_aec_eval.py"
+  ],
+  "forbidden": [
+   "backend/governance/aec_eval.py",
+   "any existing tracked-file modification"
+  ]
+ },
+ "findings": [
+  "F193 cumulative work",
+  "F194 aggregate output",
+  "F195 retained bounds",
+  "F196 restricted metadata",
+  "F197 classification-first",
+  "F198 non-authority",
+  "F199 schema-id compat",
+  "F200 content binding",
+  "F201 observer testability",
+  "F202 env readiness"
+ ],
+ "env_prerequisites": {
+  "interpreter": "existing compliant 3.14.7 venv",
+  "editable": "no mutation; conftest sys.path resolution",
+  "ffmpeg": "not required"
+ },
+ "budgets": {
+  "corrections": "at most 1 ordinary (E2)",
+  "candidate": 1,
+  "push": 1,
+  "draft_pr": 1,
+  "ci": "initial natural only"
+ },
+ "holds": [
+  "IV-B",
+  "merge",
+  "promotion",
+  "closure",
+  "G1-R1",
+  "qualification",
+  "enrollment",
+  "production"
+ ]
+}

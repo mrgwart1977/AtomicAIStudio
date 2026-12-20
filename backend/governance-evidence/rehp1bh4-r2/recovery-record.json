@@ -1,0 +1,93 @@
+{
+ "artifact": "rehp1bh4-r2-recovery-record",
+ "schema": "rehp1bh4-r2-recovery/v1",
+ "created_utc_observed": "2026-12-08T04:20:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-961..990 Option 1; supersedes DEC-937 only re: target-vs-local dependency premise",
+
+ "stage_d": {
+  "D1": "PASS", "D2": "PASS - both stop manifests verified intact (7d70d56b, 7501b5b3)", "D3": "PASS - historical inventories re-observed", 
+  "D4": "DONE - F153 corrected premise recorded prospectively",
+  "D5": "PASS - historical versions re-verified: .venv fastapi 0.162.2/sqlalchemy 2.1.8/otel 1.45.2/pytest 9.2.0; ci-mirrors fastapi 0.162.4/sqlalchemy 2.1.8/otel 1.45.2/pytest 9.2.0 - unchanged",
+  "D6": "DONE - F154: directly-observed local (pip freeze x3 this occurrence); recorded-only CI deps (H3-II acceptance narrative); retained-verifiable CI evidence = interpreter+pytest only",
+  "D7": "DONE - F155: complete CI package inventory NOT retained; no equivalence claim; no new download",
+  "D8": "DONE - F159: no historical mandatory dependency requirement contradicted - H3-II ran under explicit otel-1.45.2 bounded exception; no fastapi/sqlalchemy mandatory version existed at those occurrences; local-vs-CI divergence is historical fact, not retroactive violation",
+  "D9": "PASS - pyproject @1d0647d verified; otel==1.45.3 pin preserved; zero dependency-file modification",
+  "D10": "FROZEN - py 3.14.7, fastapi 0.165.2, sqlalchemy 2.1.10, otel-api 1.45.3, pytest 9.2.0",
+  "D11": "PASS - C:\\Python314\\python.exe sha256 4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9 64bit re-verified",
+  "D12": "PASS - backend/.venv-h4 absent pre-creation; gitignored via .venv*/",
+  "D13": "DONE - bounded resolution executed: pip install --dry-run --ignore-installed --report resolution-report.json; closure = 38 distributions",
+  "D14": "DONE - ZERO additional adjustments required: resolution with historical-pinned transitives accepted cleanly; ONLY changes = the 3 authorized targets (fastapi 0.162.x->0.165.2, sqlalchemy 2.1.8->2.1.10, otel-api 1.45.2->1.45.3)",
+  "D15": "FROZEN - complete 38-distribution inventory, all exact versions, zero unresolved ranges (wheel-inventory.json)",
+  "D16": "PASS - all 38 wheels acquired from official PyPI, compatible tags (py3-none-any / cp314 / abi3-win_amd64); no source builds",
+  "D17": "PASS - hash-constrained: requirements-hashes.txt with --require-hashes + --no-index --find-links",
+  "D18": "DONE - invocations frozen & executed with direct exit custody",
+  "D19": "PASS - historical envs/worktrees/source/evidence unchanged",
+  "D20": "PASS - dependency reconciliation complete; this record supersedes failed Q9 inventory prospectively"
+ },
+
+ "stage_q_r2": {
+  "Q1-Q8": "carried forward PASS via verified unchanged prerequisites (recorded this occurrence)",
+  "Q9": "RECOVERED - proposed inventory under authorized targets: 38 distributions, only 3 authorized deltas vs historical; superseded DEC-937 premise recorded",
+  "Q10": "PASS - pip check clean post-install; resolution consistent",
+  "Q11-Q14": "PASS - acquisition/install/bootstrap/invocation plans executed as frozen",
+  "Q15": "PASS",
+  "Q16": "RECOVERED - all provisioning conditions satisfied; distinct recovery occurrence recorded here"
+ },
+
+ "stage_n": {
+  "N1": "PASS - ONE acquisition batch: pip download --only-binary :all: -> C:/Projects/atomic-ai-studio/h4-wheels (staging OUTSIDE backend/ to respect a87 scan convention); 38 wheels / 55,301,606B; per-artifact sha256 in wheel-inventory.json; provenance = official PyPI via pip",
+  "N2": "PASS - venv created: C:\\Python314\\python.exe -m venv backend/.venv-h4; pyvenv.cfg home=C:\\Python314, version 3.14.7, include-system-site-packages=false; bootstrap pip present, no upgrades",
+  "N3": "PASS - ONE install batch: .venv-h4 pip install --no-index --find-links h4-wheels --require-hashes -r requirements-hashes.txt; direct exit 0; 38/38 installed",
+  "N4": "PASS - validation: exe .venv-h4/Scripts/python.exe; py 3.14.7 64bit; fastapi 0.165.2 / sqlalchemy 2.1.10 / opentelemetry-api 1.45.3 / pytest 9.2.0 EXACT; pip check clean; 38-distribution freeze recorded (h4-installed-freeze.txt); no system package exposure",
+  "N5": "PASS - historical env freeze inventories re-observed identical to before-state; worktrees/fingerprints unchanged",
+  "N6": "ACCEPTED - provisioning complete"
+ },
+
+ "f158_environment_identity": {
+  "interpreter": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv-h4\\Scripts\\python.exe",
+  "python": "3.14.7 64bit (base C:\\Python314 sha256 4942b86a...)",
+  "distributions": 38,
+  "exact_targets": {"fastapi": "0.165.2", "sqlalchemy": "2.1.10", "opentelemetry-api": "1.45.3", "pytest": "9.2.0"},
+  "wheels_staging": "C:\\Projects\\atomic-ai-studio\\h4-wheels (38 wheels, hash inventory in wheel-inventory.json)",
+  "binding": "ALL remaining H4 invocations use this exact interpreter path - no PATH reliance (F150)"
+ },
+
+ "stage_r": {
+  "R1-R8": "PASS - checkpoint/worktrees/spec fcc09c66@7836/S01-S26/26 identities/coverage all re-verified unchanged",
+  "R9": "RECOVERED - P18 NEW OCCURRENCE: compliant env now exists (.venv-h4, otel 1.45.3); original P18 FAIL preserved in manifest 7d70d56b",
+  "R10": "DONE - F150 binding: interpreter = .venv-h4/Scripts/python.exe absolute",
+  "R11": "DONE - invocation reconciliation: selectors/scope unchanged; only interpreter path bound to .venv-h4 (original plan used placeholder .venv-ci-XXX)",
+  "R12": "PASS - FFmpeg source re-verified: 12 files / 155,397,139B / hashes per stage-p record; conditional copy plan preserved",
+  "R13": "PASS - branch + worktree paths still absent",
+  "R14-R16": "PASS - evidence destinations unique; correction budget unexercised; arithmetic 4905/4888+17/4895+10/175/359/26/2190 preserved",
+  "R17": "current P1-P24 below",
+  "R18": "RECOVERY COMPLETE -> ratification activation below"
+ },
+
+ "current_p1_p24": {
+  "P1-P17,P19-P23": "PASS (carried forward via verified-unchanged prerequisites; P17 paths absent; P19 FFmpeg verified; P20 invocations re-frozen with .venv-h4; P23 arithmetic frozen)",
+  "P18": "RECOVERED - compliant environment now available and validated",
+  "P24": "RECOVERED - all conditions satisfied"
+ },
+
+ "ratification_activation": {
+  "activated_utc_observed": "2026-12-08T04:20:00Z",
+  "items": ["H4-IVS/v1 specification (fcc09c66@7836B, IVS-01..19)", "S01-S26 scenario inventory", "N=26 regression freeze"],
+  "basis": "all P1-P24 satisfied via verified recovery occurrence; DEC-983",
+  "scope": "ratification of retained prospective spec ONLY - not historical recovery"
+ },
+
+ "findings": {
+  "F153": "corrected - DEC-937 premise prospectively corrected; original record preserved",
+  "F154": "dispositioned - provenance classes distinguished throughout",
+  "F155": "dispositioned - incomplete CI package inventory acknowledged; no equivalence claim",
+  "F156": "satisfied - zero transitive adjustments needed beyond 3 authorized targets",
+  "F157": "satisfied - PyPI-only acquisition + --require-hashes + --no-index install; per-artifact sha256",
+  "F158": "established - durable env identity record (this file)",
+  "F159": "satisfied - no retroactive authorization/compliance claim; historical mandatory requirements un-contradicted",
+  "F160": "active - failure attribution rules carried into E1/E2 (dep/env failures != test defects)"
+ },
+
+ "resumption": "CONDITIONALLY RESUMED - DEC-REHP-896..930 remaining authority (Stage W onward) available exactly once"
+}

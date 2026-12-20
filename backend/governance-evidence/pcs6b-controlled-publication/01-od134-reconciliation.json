@@ -1,0 +1,55 @@
+{
+  "schema": "pcs6b-od134-reconciliation/v1",
+  "mode": "append-only",
+  "items": [
+    {
+      "item": 1,
+      "topic": "gate-ledger filename",
+      "reconciliation": "OD134 report section 5 narrative referenced '01-gate-ledger'; the sealed manifest member is '00-gate-ledger.json' (verified 11/11 byte-exact). Naming-reference reconciliation only; content authoritative.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 2,
+      "topic": "full digests",
+      "reconciliation": "Recovered from sealed OD133 records: set 3a27b1e2919a230a71096789781ab8fe6c661a9a70bd117f84ade7b591e91964; order 288d08e5e5596588871d5d25723fdb81a5ee1d5f9e070bff2581f069b3882ff6; membership plan bd1c3d079d4a44be1a8b679adcfb6eb4103bf7af5e2d45b000cf580d5f07ca07; assigned shard populations 1,770/1,740/1,775 (digest prefixes 34288d98/f60da12d/3ced9793 per OD133).",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 3,
+      "topic": "candidate full-digest compliance",
+      "reconciliation": "Candidate carries abbreviated digests matching the established documentation contract (same 'prefix-ellipsis' convention as all prior checkpoint lines); full values anchored by this namespace and OD133 sealed records.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 4,
+      "topic": "recipe identifiers",
+      "reconciliation": "nodeid-set-lf-utf8/v1, nodeid-order-lf-utf8/v1, partition-sha256-be64modn/v1 all named verbatim in candidate.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 5,
+      "topic": "wheel inventories",
+      "reconciliation": "Candidate documents 39 backend wheels per shard, distinct from 38 package wheels, per OD134 section-14; authoritative counts preserved.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 6,
+      "topic": "OD133 custody-handling note",
+      "reconciliation": "Custody-handling note registered in OD133 (rehp3d-formal-closure/02-od132-reconciliation.json context): local flat-extraction collision of same-named artifact members; disposition: non-material handling note, closure validity unaffected.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 7,
+      "topic": "F-2-716 vs F-2-757",
+      "reconciliation": "F-2-716 = artifact-layout hazard class (flat -D member-name collisions); F-2-757 = performance-measurement finding; the OD133 scratch collision demonstrated the hazard class concretely. Cross-references in current docs consistent.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 8,
+      "topic": "obligation mapping",
+      "reconciliation": "OD134 sections 9-17 obligations mapped: checkpoint sync (AGENTS L38), canonical+partition (L38 + ROADMAP L50), mandatory/policy (L38/L39), CIPR arch+perf (L28 + ROADMAP L50/L72), findings (holds + ROADMAP), governance (unchanged G3 section), roadmap (L50/L72). All satisfied by frozen diff or unchanged authoritative text.",
+      "disposition": "RECONCILED"
+    }
+  ],
+  "conclusion": "No mandatory obligation missing from candidate; publication may proceed."
+}

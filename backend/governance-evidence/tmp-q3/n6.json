@@ -1,0 +1,11 @@
+{
+  "mode": "enforce",
+  "observations": [],
+  "result": "violations",
+  "violations": [
+    {
+      "code": "MISSING_EVIDENCE",
+      "detail": "governance-evidence/tmp-q3/nonexistent.jsonl: [Errno 2] No such file or directory: 'governance-evidence/tmp-q3/nonexistent.jsonl'"
+    }
+  ]
+}

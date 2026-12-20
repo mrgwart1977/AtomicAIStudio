@@ -1,0 +1,37 @@
+{
+  "record": "rehp1d0-authoritative-scope-recovery",
+  "authority": "DEC-REHP1D0-OD70 (read-only scope recovery + readiness assessment)",
+  "fc_ivd_55_57": {
+    "F-IVD-55": "authoritative effective closure UTC = receipt created_utc_observed 2026-12-11T20:22:55Z (sealed-package publication); the closure-record's effective_utc field '19:30:00Z' was a machine-observed authoring-time label taken before sealing - reconciled additively, no record modified",
+    "F-IVD-56": "OD69 2 entries: closure-record.json 5899B sha256 bc3fcdb5c3607f739ce50a931e87a07bbe8e6c9f6505591faa32e0da503d9d26; gate0a-and-reconciliation.json 4052B sha256 71f097db3480...; manifest 93b90dff...; receipt f556258c... @20:22:55Z",
+    "F-IVD-57": "OD68 '19:23Z' in my report = ordinary minute-rounding of sealed receipt 2026-12-11T19:22:31Z (31s -> rounds up); not a discrepancy - reconciled additively"
+  },
+  "originating_authority_chain": [
+    {"id": "rehp1a-d1011/v1 readiness-milestones-reuse", "path": "backend/governance-evidence/rehp1a/readiness-milestones-reuse.json", "scope": "REHP-1D = 'environment identity + D2 resolved dependency inventory artifact'; depends REHP-1B; acceptance = 'env contract captures interpreter/platform/resolved-inventory; inventory artifact deterministic'; class MANDATORY pre-qualification", "class": "ratified architecture"},
+    {"id": "rehp0-a1316/v1 A13", "path": "backend/governance-evidence/rehp0/a13-a16-environment-packaging-g1r1.json", "scope": "env identity dimensions: source commit+tree, interpreter, resolved deps, os, hardware, toolchain, config env_key, evidence binding; DOCUMENTED ENVIRONMENT EQUIVALENCE (not byte-exact repro); env-validation check recommended", "class": "accepted assessment deliverable"},
+    {"id": "rehp0-a4/v1 D2", "path": "backend/governance-evidence/rehp0/a4-dependency-assessment.json", "scope": "D2: record actual resolved pip-freeze-equivalent inventory as canonical artifact on every CI leg + packaging job + retained locally; compare across attempts; JSONL-adjacent create-only record; complexity low; reuses reporter/evidence conventions + ci artifact upload", "class": "accepted assessment deliverable"},
+    {"id": "ROADMAP REHP-1C-REHP-6 cell", "path": "ROADMAP.md", "scope": "REHP-1D identified as 'environment identity + D2 dependency inventory'; separately held", "class": "descriptive roadmap (non-authoritative for scope)"},
+    {"id": "1B-H closeout doc line 149", "path": "docs/u5d0b-rehp-1b-h-consolidated-closeout.md", "scope": "REHP-1D = 'environment readiness, dependency provenance and CER requirements' - descriptive; consistent with ratified scope", "class": "descriptive record"},
+    {"id": "IV-D closeout doc", "path": "docs/u5d0b-rehp-1c-iv-consolidated-closeout.md", "scope": "REHP-1D = 'environment identity and readiness' - next originating substantive dependency, separately held", "class": "descriptive record"}
+  ],
+  "dependency_reconciliation": {
+    "depends_on_REHP-1B": "REHP-1B (ECG core + shared publication foundation) technically complete via hardening chain H12/H12-H1/H3-I/H3-II/H4; consolidated REHP-1B-H formal closure remains a separate held parallel item (pending owner acceptance + docs merge) - recorded as dependency disposition note; owner-gated ordering already demonstrated by REHP-1C-IV proceeding on separate authorizations",
+    "downstream": "REHP-2 (reproducible deps D3-D7) depends on REHP-1D; REHP-1E depends on 1B/C/D; ECG-PCT precedes 1D per 1B-H closeout ordering note - preserved as sequencing observation for owner ordering decisions, not a self-executed block",
+    "broader_REHP-1C": "no outstanding broader REHP-1C requirement identified as prerequisite to REHP-1D implementation; IV closure does not itself satisfy 1D requirements",
+    "OD56": "conditional substantive-development eligibility preserved",
+    "RGH-1D": "open - independent",
+    "Track_A": "deferred - independent"
+  },
+  "requirement_matrix": [
+    {"id": "REQ-1D-01", "req": "env contract captures interpreter identity", "authority": "rehp1a-d1011 + A13", "existing": "evidence_schema.interpreter_identity() (implementation/version/platform/machine/pytest) emitted in every canonical header record", "disposition": "SATISFIED", "gap": "none for interpreter dimension"},
+    {"id": "REQ-1D-02", "req": "env contract captures platform identity", "authority": "rehp1a-d1011 + A13", "existing": "env_key (source-platform-pymajor.minor) + interpreter.platform/machine; CI fields run/attempt/job/sha", "disposition": "SATISFIED", "gap": "none for platform dimension"},
+    {"id": "REQ-1D-03", "req": "env contract captures resolved-inventory identity", "authority": "rehp1a-d1011", "existing": "NONE - no resolved-dep field in canonical records; deps recoverable only post-hoc from job logs", "disposition": "MISSING", "gap": "resolved_inventory field absent"},
+    {"id": "REQ-1D-04", "req": "D2 resolved inventory artifact on every CI backend leg", "authority": "rehp0-a4 D2", "existing": "none - ci.yml emits no pip-freeze artifact", "disposition": "MISSING", "gap": "no emit step + no artifact"},
+    {"id": "REQ-1D-05", "req": "D2 artifact on packaging job", "authority": "rehp0-a4 D2", "existing": "none", "disposition": "MISSING", "gap": "package job resolves independently; no inventory captured"},
+    {"id": "REQ-1D-06", "req": "local retention of inventory artifact", "authority": "rehp0-a4 D2", "existing": "none (historical b3c-c4c local-env-inventory.txt was ad-hoc)", "disposition": "MISSING", "gap": "no canonical local artifact convention"},
+    {"id": "REQ-1D-07", "req": "inventory artifact deterministic (canonical ordering + digest)", "authority": "rehp1a-d1011 acceptance", "existing": "machinery exists (canonical_json_bytes, sha256_file, strict_json_loads) but no artifact", "disposition": "MISSING", "gap": "contract + canonicalization not defined"},
+    {"id": "REQ-1D-08", "req": "compare inventories across attempts", "authority": "rehp0-a4 D2", "existing": "none (I11 was post-hoc log scraping - the motivating case)", "disposition": "MISSING", "gap": "no retained comparable artifact exists to compare"},
+    {"id": "REQ-1D-09", "req": "documented environment equivalence semantics (not byte-exact)", "authority": "A13", "existing": "local-vs-CI equivalence-class difference recorded (sqlalchemy 2.1.9/2.1.10); no contracted equivalence semantics", "disposition": "PARTIAL", "gap": "equivalence semantics descriptive only; contract should carry declared-vs-observed class"},
+    {"id": "REQ-1D-10", "req": "env-validation check before verification (interpreter+deps+tools at declared versions)", "authority": "A13 'validation' recommendation - NOT in ratified acceptance line", "existing": "none as contract; validate.ps1 documents toolchain discovery", "disposition": "UNRESOLVED", "gap": "recommended, not ratified - requires authority clarification whether in REHP-1D scope or deferred"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp1civ-a-r550r-preventive",
+ "schema": "rehp1civ-a-r550p/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "R55-P01": "proposed — R5.5 charter must be owner-ratified before ANY R5.5 execution; missing charter = missing authority, never inferred",
+ "R55-P02": "proposed — outstanding findings dispositioned individually by owner decision; no blanket waiver",
+ "R55-P03": "proposed — cumulative integration authority names the exact accepted head; acceptance of tip does not auto-certify predecessor occurrences",
+ "R55-P04": "verified safeguard — collection-only V6 explicitly separated from execution; continue the separation in all future verification records",
+ "R55-P05": "proposed — candidate dependency graph re-verified at every gate before integration ops",
+ "R55-P06": "proposed — environment+fixture readiness gate re-run inside the integration stage (editable binding, fixture sha256 fcdcbcb2, interpreter/pins)",
+ "R55-P07": "proposed — RC-U timing is an independent owner decision, never folded into another gate",
+ "R55-P08": "proposed — promotion eligibility requires fresh merged-main all-six-green + exact disposition reconciliation + separate DEC",
+ "R55-P09": "verified concern — backend-314 leg 1:08:23 vs 75-min ceiling (~6.5 min headroom); CIPR priority retained; no timeout/workflow changes",
+ "R55-P10": "proposed — IV-A progression records must reference the R5.5 chain explicitly (no silent carry-over)",
+ "R55-P11": "verified safeguard — all historical exceptions occurrence-bound (EA-B, failed V2, run 48058253844); no generalization",
+ "R55-P12": "verified safeguard — integration (git/CI ops) and implementation (source change) budgets always separately authorized",
+ "status": "registered, not activated"
+}

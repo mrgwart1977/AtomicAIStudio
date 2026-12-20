@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ-a-r544r2-tab-closure",
+ "schema": "rehp1civ-a-r544r2-closure/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "effective_closure_utc_observed": "2026-12-08T19:12:41Z",
+ "finding": "TA-B — ordinary failure overriding accepted cancellation at the except-Exception terminal write (FA-03/04)",
+ "technical_completion_reported": "2026-12-09T03:20:00Z (rehp1civ-a-r544-r1/tab-cld-disposition.json — reported, preserved separately)",
+ "closure_basis": "accepted candidate 10951e33: ordinary failure-terminal writes arbitrate atomically — adapter-marked ordinary AND engine no-output path land via CASE-bound conditional UPDATE; cancel-committed-first -> 'cancelled'+superseded diagnostic (FR-01A/01C dynamic), failure-committed-first -> terminal (FR-01B); integrity (FR-02A) and unknown-materiality (FR-02B) keep explicit 'failed' with persisted-cancel acknowledgment bound in-statement",
+ "bound_to_candidate": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "verification": "V1-R1..V6-R1 all PASS (verification-v1-v6.json 1ce030b7)",
+ "no_retroactive": "effective closure is this recorded time — not backdated",
+ "scope": "TA-B technical closure only — no broader R5 closure, no R5.5 activation"
+}

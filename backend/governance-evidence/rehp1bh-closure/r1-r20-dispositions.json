@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1bh-closure-r1-r20-dispositions",
+ "schema": "rehp1bh-closure-r/v1",
+ "created_utc_observed": "2026-12-08T01:10:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events",
+ "dec": "DEC-REHP-1106..1122 (Stage R final read-only acceptance reconciliation)",
+ "dispositions": {
+  "R1": {"d": "PASS", "ev": "remote main 9ca149498185522a21293b1df08e408f896c5565 (fresh ls-remote), tree 01d87df6, ordered parents [1d0647d,7c48da7]; baseline 4905/4895+10s/4888+17s/175/359/2190-23/6/0030_u4 unchanged; H4 acceptance manifest 60e4f08a @3807/17 re-hashed, receipt binds"},
+  "R2": {"d": "PASS", "ev": "PRs #230-234 exact associations re-verified: heads ac37dbee/06be95b6/36b4c6eb/40863037/7c48da73, merges b6c84b28/3628aa21/6feb456d/1d0647dd/9ca14949, exact-ordered parents, candidate-tree equivalence, branches preserved; 12 manifests + 104 entries re-hash"},
+  "R3": {"d": "PASS", "ev": "4777+36+4+29+33+26=4905; identity-level reconciliation retained: H4+26 verbatim ecg_hardening nodes, H3-II+33 ci_association+temporal, H3-I+29 custody+lineage, H12-H1+4 TestStopRevocationLinearization, H12+36 ECG families; protected 2190 unchanged throughout"},
+  "R4": {"d": "PASS", "ev": "closeout manifest 4fc4e7da @1877B/8 entries re-hashed (gate0a, r1-r24, stage-p, doc-inventory, stage-v, candidate, stage-g, accounting); receipt binds manifest_sha256+bytes"},
+  "R5": {"d": "PASS (F177)", "ev": "candidate 754ea47e4ce542534d247a448da3d66fc3a7904e tree e1586a3a parent 9ca14949 exact; remote branch head = candidate (ls-remote); clean worktree; PR #235 head association exact; zero mutation since creation"},
+  "R6": {"d": "PASS", "ev": "exactly 4 frozen doc files: AGENTS.md/ROADMAP.md/CHANGELOG.md modified + docs/u5d0b-rehp-1b-h-consolidated-closeout.md new; +197/-7 exact; base blobs 6526849e/c74a4136/0b399afc match Stage P; candidate blobs 3eb7bb09/0c5eae5a/038c86e7/08d6cdd9; zero source/test/workflow/dep/config/migration/policy changes"},
+  "R7": {"d": "PASS", "ev": "retained V1-V16 all pass (rehp1bh-closeout/stage-v-record.json sha-verified in manifest); association to exact candidate recorded; no new static correction or executable verification performed"},
+  "R8": {"d": "PASS", "ev": "requirement dispositions + findings F1-F176 preserved per retained records: IVS-01..19 implemented; registered/proposed/deferred/unsupported classes distinct; no unresolved reclassified; F176 reporting-only resolution preserved"},
+  "R9": {"d": "PASS", "ev": "all ratified historical exceptions preserved incl. HX-01..06 occurrence-scoped activations; zero new exception activation this authorization; no retroactive compliance"},
+  "R10": {"d": "PASS", "ev": "permanent limitations preserved: editable-install console, V-enumeration, E3/E1-R3/E2-R3 consoles, env provenance gaps, schema variance; original failures (H12 E1/E2/E3, H4 P18/P24, Q9/Q16, F-attempt1) preserved no-credit"},
+  "R11": {"d": "PASS", "ev": "four inventories exact digests: 149=02fdec2f, 175=22ef0691 (ratified), 329=ec5e9bf1, 341=35b9ee9a (proposed); 12 input_profile identities preserved inside 175"},
+  "R12": {"d": "PASS", "ev": "accepted local basis = historical second Formal F canonical cebcef4c@3029718B binds 7c48da7/01d87df6 under HX-05; no fresh post-merge local execution claim"},
+  "R13": {"d": "PASS (F178)", "ev": "run 47953257702 attempt 1 pull_request head 754ea47: changes EXECUTED success (job 147096584898); backend-312 147096705444 + backend-314 147096705221 + frontend 147096705545 + package 147096705558 + tauri-check 147096705844 all classifier-authorized SKIPPED; skipped contexts NOT credited as executable verification; tested-head/tree association = candidate commit/tree"},
+  "R14": {"d": "PASS", "ev": "documentation wording verified conditional: 'technically complete' + 'becomes effective only after separate owner acceptance, exact-head merge, fresh merged-main verification'; zero premature closure claim"},
+  "R15": {"d": "PASS (F179)", "ev": "no artifact represents closure as already effective; actual-time closure requirements frozen: effective only post merge+verification+baseline-association with machine-observed time, no backdating"},
+  "R16": {"d": "PASS (F180)", "ev": "operational prerequisites explicit everywhere: ECG-PCT unresolved, REHP-1C-IV/1D/1E/2-6 gated, G1-R1 mandatory pre-activation, all non-activation declarations + holds preserved; technical/formal closure != adoption"},
+  "R17": {"d": "PASS", "ev": "DEC-REHP-1066..1105 accounting verified: all authorized operations consumed exactly once; all zero-budget items zero; no unresolved unauthorized operation"},
+  "R18": {"d": "PASS", "ev": "REHP-1C-IV remains next separately gated milestone; ECG-PCT precedes REHP-1D + operational adoption; all unrelated holds preserved verbatim"},
+  "R19": {"d": "ACCEPTED", "ev": "R1-R18 all pass -> exact immutable documentation candidate 754ea47e4ce542534d247a448da3d66fc3a7904e ACCEPTED for the authorized merge operation; acceptance record published (candidate-acceptance.json); formal closure NOT activated"},
+  "R20": {"d": "FROZEN", "ev": "merge operands frozen: remote main 9ca14949; candidate 754ea47 tree e1586a3a; PR #235 OPEN draft CLEAN; 4-file boundary; initial CI 47953257702 association; remaining authority = 1 ready + 1 merge + 1 fresh merged-main observation + retrieval + 1 baseline association + 2 closure records"}
+ }
+}

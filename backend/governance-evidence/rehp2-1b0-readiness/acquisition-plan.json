@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp2-1b0-acquisition-plan",
+ "schema": "rehp2-1b0-acquisition/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "scope": "DOWNLOAD-ONLY artifact acquisition + digest recording; no installation, no build execution, no resolution",
+ "selections": "exact entry sets per rehp2-1b0-proposed-selections (40/40/40 minus editable project = 39 index-acquired per lock; 45 unique index names across all three surfaces)",
+ "approved_sources": [
+  "https://pypi.org/simple/<name>/ (metadata)",
+  "https://files.pythonhosted.org/ (artifact payloads)"
+ ],
+ "artifact_policy": "wheel-preferred matching interpreter/platform tags (win_amd64/py3.12/py3.14 or py3-none-any); sdist acquisition only with explicit per-entry approval; universal wheels acceptable across both interpreters where tags match",
+ "digest_provenance": "dual-provenance: computed sha256 of downloaded bytes AND PyPI JSON-API declared digests.sha256 - both recorded; mismatch -> mandatory stop",
+ "destinations": "quarantined staging dir outside every venv (e.g. %TEMP%/dep-acquisition-<id>/); artifacts never installed from quarantine; no writes into accepted environments",
+ "resource_bounds": "~45-60 artifact files, bounded <300MB total, single sequential session",
+ "network_boundary": "HTTPS GET to the two approved hosts only; no other hosts; no credentials; no paid services; no provider APIs",
+ "retry_interruption": "max 2 retries per artifact; interrupted partial -> .part quarantine then delete; no cross-session resume",
+ "fallback": "NONE - exact == versions only; unavailable locked version -> mandatory stop",
+ "builds": "no source-distribution builds; no build-backend execution",
+ "credentials": "none used, none disclosed",
+ "evidence": "dep-acquisition/v1 record per artifact {name,version,filename,size,sha256_computed,sha256_index_declared,url,verdict} + acquisition manifest + quarantine listing; create-only publication",
+ "stop_conditions": [
+  "hash mismatch",
+  "locked version unavailable",
+  "non-approved host",
+  "unexpected index response shape",
+  "any artifact without acceptable wheel requiring sdist",
+  "size anomaly vs index metadata"
+ ],
+ "out_of_scope": "installation, resolution, wheel building, execution"
+}

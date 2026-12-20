@@ -1,0 +1,3 @@
+{"control": "WA-01", "t": 1797469779.907274, "mono": 401986.687, "result": "PASS", "pid": 24608, "wait": 258, "creation_time": 134419433794010841}
+{"control": "WA-02", "t": 1797469779.9367182, "mono": 401986.718, "result": "PASS", "pid": 40748, "exit": 37, "gle": 0}
+{"control": "WA-03", "t": 1797469780.4412367, "mono": 401987.218, "result": "PASS", "pid": 30760, "before": true, "kill_return": "ok", "kill_exc": null, "after": true, "exit_code": 259, "exit_valid": true, "gle": 0, "discriminant": "alive"}

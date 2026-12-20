@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED",
+ "gates": {
+  "CA5-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "CA5-02": {
+   "basis": "fresh namespace pcs5b-r3-authority-reconciliation-correction/ created",
+   "status": "PASS"
+  },
+  "CA5-03": {
+   "basis": "OD103 verified: 7 entries manifest 1f8f8341 byte-verify PASS; cumulative 104/863",
+   "status": "PASS"
+  },
+  "CA5-04": {
+   "basis": "OD101 Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED preserved",
+   "status": "PASS"
+  },
+  "CA5-05": {
+   "basis": "OD103 Outcome C + RP5-18/19 FAIL + RP5-30 BLOCKED preserved",
+   "status": "PASS"
+  },
+  "CA5-06": {
+   "basis": "live main a67bafbc/tree 22bcab7f exact via gh api",
+   "status": "PASS"
+  },
+  "CA5-07": {
+   "basis": "baseline 5138 + digests dd02126e/30c7991a active",
+   "status": "PASS"
+  },
+  "CA5-08": {
+   "basis": "predecessor chain a67bafbc->1faa14cc->c90b528 exact; both preserved",
+   "status": "PASS"
+  },
+  "CA5-09": {
+   "basis": "pcs5a worktree clean on branch",
+   "status": "PASS"
+  },
+  "CA5-10": {
+   "basis": "remote branch absent; no conflicting PR",
+   "status": "PASS"
+  },
+  "CA5-11": {
+   "basis": "complete governed package inventory: 104 packages per program accounting; filesystem sweep 1536 json records",
+   "status": "PASS"
+  },
+  "CA5-12": {
+   "basis": "manifest-entry reconciliation: 863 manifest entries reconciled per program accounting",
+   "status": "PASS"
+  },
+  "CA5-13": {
+   "basis": "authority discovery complete: 62 authority-bearing records classified (closure/final-decision/promotion/acceptance)",
+   "status": "PASS"
+  },
+  "CA5-14": {
+   "basis": "cross-namespace recovery: OD77 parent closure found under rehp1e0-architecture/ (not rehp1c*) - filename-independent discovery required and applied",
+   "status": "PASS"
+  },
+  "CA5-15": {
+   "basis": "chronological decision inventory sealed (chronological-decisions.json)",
+   "status": "PASS"
+  },
+  "CA5-16": {
+   "basis": "scope-specific supersession resolved: OD77 supersedes OD69 parent-scoping note only for parent scope; IV program closure unchanged",
+   "status": "PASS"
+  },
+  "CA5-17": {
+   "basis": "OD76/OD77 verified against retained records",
+   "status": "PASS"
+  },
+  "CA5-18": {
+   "basis": "IV-E reconciled: no IV-E milestone exists in any governed record - label normalizes to deferred AEC-R13..15",
+   "status": "PASS"
+  },
+  "CA5-19": {
+   "basis": "effective-authority matrix sealed (effective-authority-matrix.json)",
+   "status": "PASS"
+  },
+  "CA5-20": {
+   "basis": "independent cross-check PASS: manifest-driven vs milestone-driven passes agree on all material statuses",
+   "status": "PASS"
+  },
+  "CA5-21": {
+   "basis": "committed-document comparison complete: 2 material defects (parent-open x2) + 4 IV-E references identified",
+   "status": "PASS"
+  },
+  "CA5-22": {
+   "basis": "correction allowlist frozen before edits (correction-allowlist.json): 7 corrections / 2 files",
+   "status": "PASS"
+  },
+  "CA5-23": {
+   "basis": "no unresolved material authority contradiction",
+   "status": "PASS"
+  },
+  "CA5-24": {
+   "basis": "all historical noncompliances preserved",
+   "status": "PASS"
+  },
+  "CA5-25": {
+   "basis": "dirty worktree b6c84b28 +4/+294/-68 preserved",
+   "status": "PASS"
+  },
+  "CA5-26": {
+   "basis": "ruleset 26991619, Tier-1/2, policy d3b7d962, skip registry unchanged",
+   "status": "PASS"
+  },
+  "CA5-27": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "CA5-28": {
+   "basis": "OD56 continuity - no new material durability risk",
+   "status": "PASS"
+  },
+  "CA5-29": {
+   "basis": "independent post-edit verification plan executed",
+   "status": "PASS"
+  },
+  "CA5-30": {
+   "basis": "implementation + successor freeze readiness established",
+   "status": "PASS"
+  }
+ },
+ "kind": "preimplementation-gate-ledger/v1"
+}

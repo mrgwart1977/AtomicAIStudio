@@ -1,0 +1,50 @@
+{
+ "artifact": "rehp1civ-b-implementation-formal-f-stop-record",
+ "schema": "verification-occurrence/v1",
+ "authority": "DEC-REHP1C4BI-OD58",
+ "classification": "FAILED-QUALIFYING-INVOCATION (preserved, never reclassified, never retried without explicit owner authorization)",
+ "candidate": {
+  "commit": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "parent": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "candidate_integrity": "unchanged since freeze; zero post-freeze modifications"
+ },
+ "invocation": {
+  "id": "Formal-F-full-canonical",
+  "cmd": "python -m pytest tests -q -rs",
+  "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb/backend",
+  "interpreter": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python (3.14.7, pytest 9.2.0)",
+  "process_exit_status": 1,
+  "duration_s": 1800.77,
+  "raw_evidence": "raw/F_full.txt"
+ },
+ "result": {
+  "collected": 4968,
+  "passed": 4950,
+  "skipped": 17,
+  "failed": 1,
+  "expected": "4968 collected / 4951 passed / 17 skipped / 0 failed",
+  "deviation": "1 unexpected failure"
+ },
+ "failure": {
+  "nodeid": "tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl",
+  "observed": "binaries.ffmpeg() resolved source='path' (winget ffmpeg-9.0.2-full_build on PATH)",
+  "expected_by_test": "source == 'bundled'",
+  "protected_membership": "NO — not in protected_manifest.json (2190 Tier-1 membership); not in the 32-node mandatory regression inventory",
+  "candidate_causality": "NONE — the authorized diff touches only backend/governance/aec_eval.py (new) and backend/tests/test_governance_aec_eval.py (+437 lines); test_m4_0_1.py, media binaries and ffmpeg resolution are untouched"
+ },
+ "root_cause": {
+  "mechanism": "bundled ffmpeg lives at backend/vendor/ffmpeg/bin/ffmpeg.exe, fetched by scripts/fetch-ffmpeg.ps1 and UNTRACKED in git; the isolated IV-B worktree (AtomicAIStudio-rehp1civb) contains no vendor/ ffmpeg, so the resolver fell back to PATH",
+  "environment_deviation": "plan declared 'FFmpeg fixture not required' — predeclared assumption was incorrect for this node",
+  "established_skip_set": "17 skips observed = the established local-windows-py3.14 approved/standard set; zero new skip identities"
+ },
+ "prior_invocations": {
+  "A_collection": "PASS — 4968 collected, exit 0",
+  "B_focused": "PASS — 45/45, exit 0",
+  "C_l2": "PASS — 97/97, exit 0",
+  "D_infra": "PASS — 87/87, exit 0",
+  "E_verifier": "PASS — manifest/policy/change-inventory exit 0, zero violations, inventory = exactly the 2 authorized files"
+ },
+ "disposition": "MANDATORY STOP per P15/P16 and DEC-REHP1C4BI-OD58 section 24/30 — no automatic repair, retry, rerun, amendment or reclassification; awaiting owner disposition",
+ "proposed_minimum_corrective_authorization": "copy the approved sha256-pinned FFmpeg build (backend/vendor/ffmpeg — same n9.0.2-48-lgpl-shared artifact as the main worktree) into the IV-B worktree backend/vendor/ as untracked env setup, then authorize exactly ONE supplementary Formal F invocation on the unchanged frozen candidate f7bb5514; the failed F occurrence remains preserved as failed evidence"
+}

@@ -1,0 +1,70 @@
+{
+ "artifact": "rehp1bh-closure-gate0a-checkpoint",
+ "schema": "rehp1bh-closure-gate0a/v1",
+ "created_utc_observed": "2026-12-08T01:05:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events",
+ "dec": "DEC-REHP-1106..1145 (Gate 0 + Gate 0A); builds on DEC-REHP-1066..1105",
+ "gate0_checkpoint": {
+  "remote_main": "9ca149498185522a21293b1df08e408f896c5565 (fresh ls-remote)",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86",
+  "ordered_parents": ["1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a", "7c48da7385852cbf592c4772ecd7e6fb660b8981"],
+  "pr234": "MERGED 2026-12-07T22:41:43Z merge_commit=9ca14949 branch preserved",
+  "merged_main_ci": "47936776375 attempt 1 push; all six contexts EXECUTED success",
+  "h4_acceptance_manifest": "60e4f08a136b3d52de45ec304ebcda42f0b6d8e11e8c01438ead226b509ff3d5 @3807B/17 re-hashed; all 17 entries re-hash; receipt binds",
+  "baseline": "4905 collection/4895+10s-CI-leg/4888+17s-local/175-focused/359-tier2/2190-protected-23-files/6-exceptions/0030_u4 - unchanged"
+ },
+ "gate0_membership_policy": {
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a RECOMPUTED (S.membership_digest, 2190 nodes)",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b RECOMPUTED (S.policy_digest, 6 exceptions)",
+  "ci_skips_10": "re-derived from merged-main canonical evidence-backend-312.jsonl: 4905 unique nodes, 10 skips = established set (normalized-match verified)",
+  "local_skips_17": "re-derived from local F canonical formal-f/canonical.jsonl cebcef4c: 4905 nodes, 17 skips = 6 protected + 11 non-protected established set"
+ },
+ "gate0_infrastructure": {
+  "ruleset": "26991619 ACTIVE",
+  "otel_pin": "opentelemetry-api==1.45.3 backend/pyproject.toml (at candidate tree)",
+  "backend_ceilings": "timeout-minutes 75 on both backend legs",
+  "migration_head": "0030_u4",
+  "contracts": "all contract families + five non-activation declarations preserved"
+ },
+ "gate0_fingerprints": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH (path-sorted recipe)",
+  "basis": "14 untracked docs/{a8,c1,c2}-evidence files"
+ },
+ "gate0_worktrees": {
+  "count": 9,
+  "preserved": "main @b6c84b2 (stopped H3-I), h12h1 @06be95b, h3i-r3 @36b4c6e, h3ii @4086303, h4 @7c48da7, rehp1bh-closeout @754ea47 (new closeout), rr01 @2b9fd86, pre-n1/pre-n3 detached",
+  "h3i_six_digests": "ALL MATCH (5dc41f17/1c8877df/6e21a4ac/85f70b99/e855ea48/2e51a862)"
+ },
+ "gate0_manifests": {
+  "count": 12,
+  "verified": "all 12 custody manifests byte-exact re-hashed; 104 retained entries re-hash exact, zero missing/mismatch (incl. all 45 acceptance-manifest entries across PRs 230-234)",
+  "closeout_candidate_manifest": "4fc4e7daa9e9fa9bda687ce6e28bb02f639e60585f416c2c423378d34234e255 @1877B/8 re-hashed; all 8 entries re-hash; receipt binds",
+  "h4_impl_worktree_manifest": "5ed78a12 @4169B/24 (receipt binds)"
+ },
+ "gate0_candidate": {
+  "commit": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "parent": "9ca149498185522a21293b1df08e408f896c5565 EXACT",
+  "boundary": "4 tracked files: AGENTS.md(3eb7bb09), ROADMAP.md(0c5eae5a), CHANGELOG.md(038c86e7), docs/u5d0b-rehp-1b-h-consolidated-closeout.md(08d6cdd9); +197/-7",
+  "base_blobs": ["6526849e", "c74a4136", "0b399afc"],
+  "clean_worktree": true,
+  "remote_head": "754ea47e = candidate (fresh ls-remote)",
+  "no_mutation": true
+ },
+ "gate0_pr235": {
+  "state": "OPEN", "isDraft": true, "base": "main",
+  "head": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "mergeStateStatus": "CLEAN",
+  "initial_ci": "47953257702 attempt 1 pull_request head 754ea47 success; changes job 147096584898 EXECUTED success; 5 classifier-authorized skips (backend-312 147096705444, backend-314 147096705221, frontend 147096705545, package 147096705558, tauri-check 147096705844)"
+ },
+ "preventive_controls": {
+  "F177": "candidate identity control - commit/parent/tree/blobs/boundary verified",
+  "F178": "PR-CI skips vs merged-main execution distinction - skipped PR contexts NOT credited as executable verification",
+  "F179": "closure effective-time integrity - closure only after merge+verification+baseline association; actual time recorded, no backdating",
+  "F180": "technical/formal closure != operational adoption/qualification/activation"
+ },
+ "remaining_holds": "REHP-1C-IV next gated; ECG-PCT/REHP-1D/REHP-1E/REHP-2-6/CIPR(high)/G1-R1(mandatory)/all section-13 holds preserved",
+ "budget": "Gate0+0A+StageR+candidate-acceptance+1 ready transition+1 exact-head merge+1 merged-main CI observation+artifact retrieval+1 baseline association+2 closure records+create-only evidence ops",
+ "gate0_result": "ALL CHECKS PASS - no mandatory-stop condition"
+}

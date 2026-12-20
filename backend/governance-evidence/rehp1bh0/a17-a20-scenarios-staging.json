@@ -1,0 +1,119 @@
+{
+  "artifact": "rehp1bh0-a17-a20",
+  "schema": "rehp1bh0-a17a20/v1",
+  "deliverables": [19, 20, 21, 22],
+  "created_utc_observed": "2026-12-06T17:40:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "a17_requirement_to_scenario_matrix": {
+    "convention": "coverage = existing test identity | proposed | deferred | unobservable-in-synthetic",
+    "scenarios": [
+      {"s": "launch after latched stop", "expected": "REFUSE stop_engaged", "req": "ECG-R28", "component": "budget_ledger.reserve", "observation": "refusal + latch record", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "process restart after latched stop", "expected": "REFUSE persists", "req": "ECG-R28", "component": "reserve", "observation": "fresh-process refusal", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "concurrent reservation vs stop engagement", "expected": "exactly one commits; outcome recorded either way", "req": "ECG-R28/R1/R9", "component": "NamespaceLock", "observation": "record ordering", "test": "concurrency regression", "coverage": "PROPOSED H2"},
+      {"s": "replayed authorization", "expected": "REFUSE duplicate/uncertain", "req": "ECG-R5/R15", "component": "reserve", "observation": "existing", "test": "existing", "coverage": "EXISTING (test_stored_reservation_not_reusable)"},
+      {"s": "alternate namespace attempts budget reset", "expected": "old exhaustion record persists; new namespace starts zero-budgeted; latch-scope refusal where declared", "req": "ECG-R10/R17/R28", "component": "namespace+lineage", "observation": "refusal records", "test": "regression", "coverage": "PROPOSED H1+H2"},
+      {"s": "exhausted original allowance", "expected": "REFUSE budget_exhausted; no implicit replenishment", "req": "ECG-R1/R31", "component": "reserve", "observation": "existing", "test": "existing+proposed", "coverage": "EXISTING + H2 recovery path"},
+      {"s": "incorrect recovery identity", "expected": "REFUSE recovery_binding_mismatch", "req": "ECG-R30/R31", "component": "reserve/recovery-check", "observation": "refusal", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "recovery operation outside scope", "expected": "REFUSE scope_mismatch", "req": "ECG-R30/R31", "component": "reserve", "observation": "refusal", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "reused recovery capability", "expected": "REFUSE duplicate (single-use exec binding)", "req": "ECG-R30/R15", "component": "reserve", "observation": "refusal", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "recovery failure", "expected": "terminal record; latch remains; budget consumed not refunded", "req": "ECG-R31/R3", "component": "runner+ledger", "observation": "records", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "recovery cancellation", "expected": "cancelled disposition; latch remains", "req": "ECG-R31", "component": "runner", "observation": "records", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "recovery success without general reset", "expected": "recovery completes; latch still ENGAGED for other ops; original budget still exhausted", "req": "ECG-R28/R31", "component": "reserve", "observation": "subsequent refusal", "test": "regression", "coverage": "PROPOSED H2 - KEY CASE"},
+      {"s": "incorrect semantic input scope (valid digest, wrong set)", "expected": "REFUSE input_scope_mismatch", "req": "ECG-R23/R24/R26/R27", "component": "profile validator", "observation": "refusal + scope record", "test": "regression", "coverage": "PROPOSED H1"},
+      {"s": "truncated opaque node identifiers", "expected": "malformed-identifier detection", "req": "ECG-R23", "component": "profile validator", "observation": "classified anomaly", "test": "regression", "coverage": "PROPOSED H1"},
+      {"s": "nested unauthorized invocation", "expected": "operation-class violation refuse / flag unobserved-descendant", "req": "ECG-R29", "component": "spec+ledger", "observation": "refusal/flag", "test": "regression", "coverage": "PROPOSED H2 (bounded); full containment DEFERRED ECG-PCT"},
+      {"s": "masked exit status", "expected": "each stage independently custodied; composed rules declared", "req": "ECG-R25", "component": "runner composed ops", "observation": "per-stage exits", "test": "regression", "coverage": "PROPOSED H3"},
+      {"s": "missing terminal evidence", "expected": "INDETERMINATE; no auto-retry", "req": "ECG-R3/R11", "component": "inspect", "observation": "existing", "test": "existing", "coverage": "EXISTING"},
+      {"s": "insufficient reserved capacity", "expected": "REFUSE capacity before launch", "req": "ECG-R14", "component": "ledger", "observation": "existing", "test": "existing", "coverage": "EXISTING + headroom extension H3"},
+      {"s": "corrupt latch state", "expected": "REFUSE uncertain (fail-closed)", "req": "ECG-R28", "component": "reserve", "observation": "refusal", "test": "regression", "coverage": "PROPOSED H2"},
+      {"s": "unavailable authority", "expected": "refuse; no online authority needed", "req": "ECG-R17", "component": "spec", "observation": "refusal", "test": "regression", "coverage": "PROPOSED H1"},
+      {"s": "timestamp discrepancy", "expected": "classified anomaly; ordering via publication+lineage not wall-clock", "req": "new temporal", "component": "evidence schema", "observation": "fields", "test": "regression", "coverage": "PROPOSED H3"},
+      {"s": "partial CI evidence", "expected": "coverage classification; never substituted", "req": "ECG-R32/AEC-R36", "component": "association record", "observation": "record", "test": "schema regression", "coverage": "PROPOSED H3"},
+      {"s": "incorrect targeted CI job", "expected": "association-record mismatch detected", "req": "ECG-R32", "component": "association", "observation": "detective only", "test": "regression", "coverage": "PROPOSED H3 - detective"},
+      {"s": "unexpected CI attempt", "expected": "mismatch vs authorized attempt detected", "req": "ECG-R32", "component": "association", "observation": "detective", "test": "regression", "coverage": "PROPOSED H3 - detective"},
+      {"s": "inherited context misclassification", "expected": "inherited vs newly-executed classified", "req": "ECG-R32/AEC-R37", "component": "association", "observation": "record", "test": "regression", "coverage": "PROPOSED H3"},
+      {"s": "unmediated execution outside coverage", "expected": "NO prevention claim; best-effort detection via evidence scan", "req": "new coverage inventory", "component": "n/a", "observation": "A15 inventory", "test": "n/a", "coverage": "UNOBSERVABLE-IN-SYNTHETIC / declared limitation"}
+    ]
+  },
+
+  "a18_staged_implementation_proposal": {
+    "recommendation": "owner-provisional H1..H4 allocation retained with one adjustment: R25 composed-operation exit provenance moved H1->H3 to keep H1 purely declarative (no runner changes in H1); all other dependencies align",
+    "H1_authorization_continuity_and_semantic_input": {
+      "objective": "lineage/revocation/expiry fields + semantic input profile + scope binding; pure declaration+validation stage",
+      "requirements": "ECG-R17 (representation portion), R23, R24, R26, R27; lineage-aware scope declarations for R28",
+      "source_files": ["backend/governance/ecg_spec.py (extend OPTIONAL fields + validation)", "backend/governance/input_profile.py (NEW - pure profile validator)", "backend/governance/budget_ledger.py (lineage/revocation record loading only)"],
+      "test_files": ["backend/tests/test_governance_ecg.py (extend)", "backend/tests/test_governance_input_profile.py (NEW)"],
+      "existing_modification_justification": "spec extension must live in ecg_spec validation to bind digests; ledger load-path extension needed to read new records",
+      "dependency_direction": "input_profile is a leaf (evidence_schema+stdlib); ecg_spec/ledger reference it",
+      "schema": "ecg-spec/v2 additive; ledger/v1 record-family additive",
+      "migration": "none - additive only", "compatibility": "v1 specs still validate (v1 profile absent -> legacy behavior)",
+      "regression_inventory": "~10-14 new identities (profile checks, lineage, revocation, expiry, namespace-reset refusal)",
+      "verification_allowance": "1 focused local regression + 1 formal full local + PR CI + merged-main CI",
+      "acceptance": "all new refusals demonstrated; no behavior change for v1 specs",
+      "stop_conditions": "per P-procedures; any existing-test modification need",
+      "exclusions": "no runner changes; no latch; no recovery mechanism"
+    },
+    "H2_stop_latch_and_recovery": {
+      "objective": "persistent latch + reservation linearization + scoped recovery capability",
+      "requirements": "ECG-R28 (critical, DEC-252), R29 (declared-scope portion), R30, R31; R18 partial",
+      "source_files": ["backend/governance/budget_ledger.py (latch records, engage/observe, reservation linearization, recovery-bypass check)", "backend/governance/ecg_runner.py (stop-trigger association only - no auto-termination)", "backend/governance/ecg_spec.py (recovery capability fields - if not landed in H1)"],
+      "test_files": ["backend/tests/test_governance_ecg.py (extend)"],
+      "justification": "latch must coordinate inside existing lock/reserve path - no alternative component",
+      "schema": "ledger/v2 record families: stop-latch, revocation, recovery-capability, latch-exception",
+      "migration": "none", "compatibility": "unlatched namespaces unaffected",
+      "regression_inventory": "~14-18 new identities (all latch/recovery/concurrency scenarios)",
+      "verification_allowance": "same pattern as H1 + one concurrency stress class",
+      "acceptance": "post-stop refusal survives restart; recovery-only-bypass proven; latch never cleared",
+      "stop_conditions": "any need to modify existing refusal semantics",
+      "exclusions": "no process-tree work; no auto-termination claim"
+    },
+    "H3_terminal_exit_ci": {
+      "objective": "composed-operation exit custody, temporal fields, CI-recovery association records",
+      "requirements": "ECG-R25, R32, R29 residual, new temporal provenance; AEC-R36/R37 adjacency",
+      "source_files": ["backend/governance/ecg_runner.py (composed ops)", "backend/governance/ci_recovery.py (NEW - association records only)", "backend/governance/evidence_schema.py (temporal fields additive)"],
+      "test_files": ["backend/tests/test_governance_ecg.py", "backend/tests/test_governance_ci_recovery.py (NEW)"],
+      "justification": "runner is the only custody owner; association is a leaf",
+      "schema": "terminal record additive fields; ci-association/v1",
+      "migration": "none", "compatibility": "additive",
+      "regression_inventory": "~10-14 new identities",
+      "verification_allowance": "same pattern",
+      "acceptance": "per-stage exit custody demonstrated; association records validate",
+      "exclusions": "NO GitHub invocation; NO workflow changes"
+    },
+    "H4_integrated_synthetic_verification": {
+      "objective": "end-to-end synthetic safeguard scenarios + technical closure",
+      "requirements": "integration of all H1-H3 requirements",
+      "source_files": ["none new beyond H1-H3 (integration-level tests only)"],
+      "test_files": ["backend/tests/test_governance_ecg_hardening.py (NEW)"],
+      "regression_inventory": "~8-12 composite scenario identities",
+      "verification_allowance": "full formal sequence",
+      "exclusions": "no operational routing; no adoption"
+    },
+    "note": "final regression counts deliberately provisional pending implementation-specific reconciliation (DEC-261 discipline)"
+  },
+
+  "a19_verification_cost": {
+    "stages": 4,
+    "focused_regressions": "~4 (one per stage)",
+    "formal_local_full": "~4",
+    "pr_ci_executions": "4 (one per stage, assuming 4 PRs)",
+    "merged_main_ci": "4",
+    "backend_runner_hours": "4 x (62m+52m) ~= 7.6h CI backend legs + ~8 local full runs (~50m each) ~= 6.7h",
+    "elapsed": "dominated by sequential stage gates",
+    "timeout_exposure": "existing 75-min backend ceiling already hit once (3.14 cancellation); each stage adds tests -> monitor; NO timeout change authorized/proposed",
+    "reduction_opportunities": "combine H1+H2 into one PR if owner permits a single larger diff (saves ~2 CI cycles); focused regressions exercise only new identities before formal runs; estimates only, not guarantees"
+  },
+
+  "a20_subsequent_integration_readiness": {
+    "rehp_1c_iv": "prerequisite safeguards: H1 (semantic input + scope), H2 (latch), H3 (exit custody) should ALL precede 1C-IV adoption since 1C-IV routes protected verification through ECG",
+    "evidence_observe": "consumes new record families read-only; holds preserved",
+    "ecg_pct": "remains separately gated; H2 nested-accounting does NOT claim containment",
+    "rehp_1d": "ECG-R21 filesystem classification unaffected",
+    "rehp_1e": "ECG-R22 + adoption boundary; H stages strengthen the pre-1E posture",
+    "gov_r1_g1_r1": "unchanged; G1-R1 still gates any authenticated-provenance claim",
+    "cipr": "high-priority roadmap, medium immediate urgency (DEC-262); H3 association model is CIPR-compatible",
+    "aec_preservations": "AEC-R13 observation responsibilities preserved; AEC-R14 finding-code limitation preserved; AEC-R38 schema-reachability input registered; the three schema-reachable optional-field guards remain a future separately-authorized correction - assessment input only",
+    "technical_vs_operational": "H stages are technical prerequisites; operational adoption additionally requires REHP-1E + G1-R1 + owner adoption authorization"
+  }
+}

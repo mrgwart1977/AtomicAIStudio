@@ -1,0 +1,56 @@
+{
+  "schema": "manifest/v1",
+  "namespace": "pcs6c-r3-r2-corrective-successor",
+  "entries": [
+    {
+      "path": "00-od140-reconciliation.json",
+      "sha256": "51e26f0c3f534296ce015906453da133f7b97418cea161d94b6f20fb25b94ba6",
+      "size": 1906
+    },
+    {
+      "path": "01-prospective-plan.json",
+      "sha256": "3ce568854be8a675ad33a2246019f792e5d14dacfee51261c72bcd8516277674",
+      "size": 2486
+    },
+    {
+      "path": "02-runtime-qualification.json",
+      "sha256": "73acad697a8641e8ee060b01a900d3a89713dc7666f40ace4a75cfb492acb36e",
+      "size": 502
+    },
+    {
+      "path": "03-execution-ledger.json",
+      "sha256": "e0a2cdf632b0dbbd958c8e7f9c61446b9676a052edf3900b9826c559d51ef526",
+      "size": 2129
+    },
+    {
+      "path": "04-source-seal.json",
+      "sha256": "721f5ba90eb4b969630f7304610ca7125db03fa2e5706579b748a2652be87700",
+      "size": 523
+    },
+    {
+      "path": "05-v6-verification-result.json",
+      "sha256": "adee3f315484374a11d2abb8849d41876372f20d65645148f623d59532631466",
+      "size": 835
+    },
+    {
+      "path": "06-boundary-diff.txt",
+      "sha256": "7078498b53f14947ce30277a6226c0836878c0a45bbc11c7193cf3d6f0dbaf3f",
+      "size": 150805
+    },
+    {
+      "path": "07-gate-ledger.json",
+      "sha256": "bec8e0b49626f18631bbb284f51321b29696fea8c61f7318cf35fd9ef1e69c6e",
+      "size": 1362
+    },
+    {
+      "path": "08-findings.json",
+      "sha256": "12dacb96c6871bd02802ca45ab8529c7c7e49753575a82732da5f9adedba06d4",
+      "size": 1266
+    },
+    {
+      "path": "09-candidate-state.json",
+      "sha256": "9910549fb5ae194c835a74bb11b5478852077a8bdf84df11470570e96b08292b",
+      "size": 550
+    }
+  ]
+}

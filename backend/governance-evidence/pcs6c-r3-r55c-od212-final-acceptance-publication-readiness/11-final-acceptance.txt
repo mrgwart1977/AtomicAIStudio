@@ -1,0 +1,35 @@
+=== FINAL ARCHIVE ACCEPTANCE PREDICATE (§78-§81, GATE 6) ===
+
+ 1 base preservation accepted          YES (OD210-C1 A)
+ 2 independent base reconstruction     YES (R55C COMPLETE-VERIFIED)
+ 3 supplemental primary supported      YES (file 10)
+ 4 backup independent supported        YES (file 10)
+ 5 completion package verifies         YES (20/20, 21 phys)
+ 6 successor custody reconciles        YES (file 01)
+ 7 i13+i14 dispositions                YES (file 09)
+ 8 C1-C5 + P1-P6 preserved             YES
+ 9 execution-phase bytes reconcile     YES — EXACT (file 02)
+10 op/read accounting reconciles       YES (file 03; +24-read
+    correction accounted, class unbounded-finite)
+11 compilation authority+disposition   YES (file 04, class A)
+12 terminal roster + prep coverage     YES — member-level (file 05)
+13 term-index + receipt identities     YES (full shas bound)
+14 post-cutoff evidence coverage       YES (file 06 — every
+    class has explicit disposition, none G)
+15 external-record custody + authority YES (file 07 — admitted
+    convention + demonstrated custody + stated residual)
+16 finite acyclic boundary             YES (file 08)
+17 independent durable copies          YES per admitted contract
+    (archive gens dual-device; stream custody for records)
+18 no unresolved material deficiency   NONE
+19 zero new prohibited ops in OD212    ZERO (file 17)
+=> ALL 19 CONDITIONS PASS.
+
+*** FINAL ARCHIVE ACCEPTANCE — ESTABLISHED ***
+Record: accepted plaintext content-retention + logical
+reconstruction contract for base + supplemental +
+terminal generations. Limitations preserved (§80 — no
+crypto confidentiality/WORM/restore/disaster-coverage/
+publication/PCS-6/REHP-4 claims).
+
+Gate 7 R56 readiness → PROCEEDS (§81).

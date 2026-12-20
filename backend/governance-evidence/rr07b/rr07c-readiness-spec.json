@@ -1,0 +1,41 @@
+{
+  "artifact": "rr07c-readiness-specification",
+  "created_utc": "2026-12-04T19:47:41.659840+00:00",
+  "status": "READY for separate owner authorization (causal verification complete)",
+  "implementation": {
+    "boundary": "backend/pyproject.toml \u2014 exactly ONE tracked file",
+    "change": "add 'opentelemetry-api==1.45.3' to [project].dependencies with concise adjacent rationale comment per existing TOML comment convention (cf. av/PyAV comment block)",
+    "covers": [
+      "CI 3.12 leg (pip install -e .[dev])",
+      "CI 3.14 leg (pip install -e .[dev])",
+      "local dev install",
+      "PyInstaller package job (pip install -e . + atomic-backend.spec)",
+      "NSIS installer path (via frozen sidecar)"
+    ],
+    "preserves": [
+      "protected manifest",
+      "disposition policy",
+      "governance anchors",
+      "qualification/enrollment source",
+      "all test identities",
+      "workflow",
+      "contracts",
+      "migration head 0030_u4"
+    ],
+    "collection_baseline_expected": 4631,
+    "no_new_test_nodes": true
+  },
+  "proposed_verification_matrix": [
+    "Gate 0: accepted state + RR-07-B evidence verification",
+    "Gate 0A: create-only implementation checkpoint",
+    "One-file boundary diff inspection (pyproject.toml only)",
+    "CEVIF: disposable-env resolve check (pip install -e . -> assert otel-api==1.45.3 resolved) + pip check + minimal request-path smoke (reuse diag-request.py.txt) \u2014 bounded executions TBD in authorization",
+    "Immutable freeze (parent = then-accepted main)",
+    "Formal A collection 4631 / B qualification 193 / C gov-infra 85 / D governance enforcement clean",
+    "Formal E full local canonical regression (expected 4,614 passed / 17 skips given unchanged test surface)",
+    "Formal F exact-head PR CI: BOTH backend legs green; 4,631 collected / 4,621 passed / 10 established skips incl. restoration of TestArm::test_arm_only_deepseek_no_generic_switch conditional skip (must return to legitimate skip \u2014 NOT forced)",
+    "Package/merged-main all six contexts green before promotion",
+    "No post-freeze amendment; no automatic retry"
+  ],
+  "integration_note": "after RR-07-D promotes corrected main M', C-IV-B controlled integration: fresh head on M' carrying exact 3-file delta of 699e34c; byte-exact blob verification of the 3 governance files; fresh full A-F; new PR (PR #220 head frozen on pre-fix main \u2014 retention technically impossible for merge; may be owner-closed as superseded); prior A-E evidence does not transfer"
+}

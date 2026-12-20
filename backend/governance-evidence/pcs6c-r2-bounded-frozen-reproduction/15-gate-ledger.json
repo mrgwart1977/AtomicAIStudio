@@ -1,0 +1,153 @@
+{
+  "schema": "pcs6cr2-gates/v1",
+  "gates": [
+    {
+      "id": "R2-01",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-02",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-03",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-04",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-05",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-06",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-07",
+      "d": "PASS",
+      "n": "all 4 findings preserved; F-2-769 added"
+    },
+    {
+      "id": "R2-08",
+      "d": "ASSESSED",
+      "n": "Alternative A ratified prospectively; contract documented"
+    },
+    {
+      "id": "R2-09",
+      "d": "PASS",
+      "n": "event-specific contract published"
+    },
+    {
+      "id": "R2-10",
+      "d": "PASS",
+      "n": "isolation established: git-archive source + scratch dirs + ephemeral ports + synthetic data"
+    },
+    {
+      "id": "R2-11",
+      "d": "PASS",
+      "n": "exact 21c84a6c source"
+    },
+    {
+      "id": "R2-12",
+      "d": "ASSESSED",
+      "n": "3.14.7 venv + PyInstaller 6.22.3; interpreter diff recorded"
+    },
+    {
+      "id": "R2-13",
+      "d": "PASS",
+      "n": "all inputs already local; zero downloads"
+    },
+    {
+      "id": "R2-14",
+      "d": "PASS",
+      "n": "plan sealed pre-execution"
+    },
+    {
+      "id": "R2-15",
+      "d": "PASS",
+      "n": "harness outside tracked tree; no production modification; no monkeypatch"
+    },
+    {
+      "id": "R2-16",
+      "d": "PASS",
+      "n": "1/1 build, exit 0, identity recorded"
+    },
+    {
+      "id": "R2-17",
+      "d": "ASSESSED",
+      "n": "5/5 exact-contract executions PASS — failure NOT reproduced; catch{} limitation confirmed empirically"
+    },
+    {
+      "id": "R2-18",
+      "d": "PASS",
+      "n": "5/5 source cold within 15s"
+    },
+    {
+      "id": "R2-19",
+      "d": "PASS",
+      "n": "10 warm source requests retained"
+    },
+    {
+      "id": "R2-20",
+      "d": "PASS",
+      "n": "10/10 frozen cold within 15s"
+    },
+    {
+      "id": "R2-21",
+      "d": "PASS",
+      "n": "20 warm frozen requests retained"
+    },
+    {
+      "id": "R2-22",
+      "d": "PASS",
+      "n": "12/20 component invocations; per-component <=3"
+    },
+    {
+      "id": "R2-23",
+      "d": "PASS",
+      "n": "status/payload/exception retained per request"
+    },
+    {
+      "id": "R2-24",
+      "d": "PASS",
+      "n": "err/out harvested for all trials incl. canonical smoke"
+    },
+    {
+      "id": "R2-25",
+      "d": "PASS",
+      "n": "env observations recorded"
+    },
+    {
+      "id": "R2-26",
+      "d": "ASSESSED",
+      "n": "local vs historical mechanism distinction maintained"
+    },
+    {
+      "id": "R2-27",
+      "d": "ASSESSED",
+      "n": "reconciliation sealed; no root-cause conversion"
+    },
+    {
+      "id": "R2-28",
+      "d": "ASSESSED",
+      "n": "A-H alternatives drafted; none implemented"
+    },
+    {
+      "id": "R2-29",
+      "d": "PASS"
+    },
+    {
+      "id": "R2-30",
+      "d": "ASSESSED",
+      "n": "Outcome B"
+    }
+  ],
+  "summary": {
+    "pass": 21,
+    "assessed": 9,
+    "fail": 0
+  }
+}

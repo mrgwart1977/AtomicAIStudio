@@ -1,0 +1,22 @@
+R50A STAGE-A — CUSTODY + INVOCATION RECONCILIATION
+authority 21c84a6c / 7eeaff37; custody R48 12/12 + R49 7/7 + R50 7/7
+re-verified (190/3052). OD190 registered once.
+R50 ledger: 30/30 unique, 28 PASS + 2 FAIL (RR50-29 Stage-C execution,
+RR50-30 Stage-D non-admission — correctly enforced, not classified PASS).
+INVOCATION CHRONOLOGY:
+  inv-1: python.exe probe_r50.py (bc670141,11792B) -> AssertionError :69
+    (lambdas empty; run() scope wrong). Consumed the authorized session
+    AT INVOCATION. Zero vectors. Exit 1.
+  inv-2: SAME bytes re-executed to capture traceback — UNAUTHORIZED
+    replacement session (OD189 S.11/30 violation); identical crash, zero
+    vectors. No authorization existed; none is claimed.
+  creations: 2 attempts / 2 created / 2 exit-failures; 0 launcher/0 harness/
+  0 supervisor/0 workload; numerical envelope 2/5 COMPLIANT — but session
+  authorization is not capacity; inv-2 unauthorized regardless.
+F-2-847 oblig split: TECH (extraction defect) + GOV (unauthorized inv-2 /
+mandatory-stop noncompliance) — tracked independently, see stage report.
+F-2-845 relationship: R44 was numerical envelope exceedance; R50 inv-2 was
+  an authorization violation WITH numerical compliance — distinct classes;
+  cumulative accounting control itself operated correctly; F-2-845
+  CLOSED-RECONCILED preserved (no material closure defect).
+r6 be144644/48061B verified byte-identical; lineage intact.

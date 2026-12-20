@@ -1,0 +1,107 @@
+{
+  "artifact": "u5d0b-b3c-c3-merged-main-canonical-custody",
+  "merge": {
+    "command": "gh pr merge 219 --merge --match-head-commit d103b39c545c92b2b48cb5b345a7984748b8b43c",
+    "exit": 0,
+    "merged_at": "2026-12-04T15:58:01Z",
+    "merge_commit": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "parents": [
+      "83a8fce024eb4251fff2e40c8719f1df7480999c",
+      "d103b39c545c92b2b48cb5b345a7984748b8b43c"
+    ],
+    "delta": [
+      "backend/app/domain/qualification_evidence.py",
+      "backend/tests/test_qualification_c1.py",
+      "backend/tests/test_qualification_c2.py",
+      "backend/tests/test_qualification_c3.py"
+    ]
+  },
+  "push_run": {
+    "id": 47370655947,
+    "event": "push",
+    "attempt": 1,
+    "head_sha": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "workflow": "CI",
+    "conclusion": "success",
+    "jobs": {
+      "changes": "success",
+      "frontend": "success",
+      "tauri-check": "success",
+      "package": "success",
+      "backend-312": {
+        "job": 145172438991,
+        "started": "2026-12-04T15:58:18Z",
+        "completed": "2026-12-04T16:45:40Z",
+        "pytest": "4621 passed, 10 skipped, 2784.94s",
+        "conclusion": "success"
+      },
+      "backend-314": {
+        "job": 145172439014,
+        "started": "2026-12-04T15:58:18Z",
+        "completed": "2026-12-04T16:48:41Z",
+        "pytest": "4621 passed, 10 skipped, 2930.67s",
+        "conclusion": "success"
+      }
+    }
+  },
+  "canonical": {
+    "collected": 4631,
+    "call_passed": 4621,
+    "skipped": 10,
+    "exit": 0,
+    "violations": 0,
+    "inventories": {
+      "c1": 43,
+      "c2": 54,
+      "c3": 96,
+      "qualification": 193,
+      "protected": 1997,
+      "enrollment": 227,
+      "gov_infra": 85,
+      "l91": "passed",
+      "x10": "passed"
+    },
+    "skip_identities": [
+      "test_c15_cli_detect.py::test_symlink_rejected",
+      "test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_symlink_arm_approval_refused NOTE: 3.14 evidence shows this node skipped at setup in both jobs; 3.12 call-skipped",
+      "test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "test_m3.py::test_release_resolution_real_github",
+      "test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+      "test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+      "test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+      "test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+      "test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+    ]
+  },
+  "artifacts": {
+    "backend-312": {
+      "artifact_id": 15863857032,
+      "name": "governance-evidence-backend-312-47370655947-1",
+      "expires": "2027-03-04T15:58:05Z",
+      "zip_sha256": "72a3e34d07b45da30ec5c245406ebd171367d82960e0ec15312a5525371784d3",
+      "zip_size": 168237,
+      "jsonl_sha256": "936cf4aeeb8cc11ffad9c72a81fd69675a021116979d8c74b9c2e56e9ba93b0f",
+      "jsonl_size": 2844294
+    },
+    "backend-314": {
+      "artifact_id": 15863431912,
+      "name": "governance-evidence-backend-314-47370655947-1",
+      "expires": "2027-03-04T15:58:05Z",
+      "zip_sha256": "5922c9aa1ece44a998a593e76443256c2338abe2d14a29911aeb920615721b43",
+      "zip_size": 168238,
+      "jsonl_sha256": "8a21adc689babdef10f1a9148f2cf87f8cc9669e45cac1d41ebc09ed7a3b559b",
+      "jsonl_size": 2844294
+    },
+    "nsis": {
+      "artifact_id": 15859336741,
+      "name": "atomic-dream-engine-nsis",
+      "size": 76717511,
+      "expires": "2026-12-18T16:06:13Z",
+      "note": "packaging artifact \u2014 excluded from backend canonical custody accounting"
+    }
+  },
+  "binding": "each evidence jsonl header asserts commit 2b799c7 + tree 924773f + env_key + run 47370655947 + attempt 1 + distinct ci_job; enforce-mode verify in each job: no-structural-failures, violations [], session_exitstatus 0"
+}

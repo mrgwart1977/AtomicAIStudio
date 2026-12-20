@@ -1,0 +1,336 @@
+{
+  "artifact": "r1-r5-closeout-reconciliation",
+  "reconciled_for": "docs/u5d0b-b4-rr06-consolidated-closeout",
+  "r1": {
+    "backend/governance/protected_manifest.json": {
+      "git_blob": "2f5c2268c00128cc25ba86bf92401d1456305c2f",
+      "sha256_lf": "cb80946bcc85e76a599ab624d16164942e132fad48e31be11e384702365c6063",
+      "size_lf": 172408
+    },
+    "backend/governance/disposition_policy.json": {
+      "git_blob": "e1ca49d441f2bafe04dc776acef261b59609d6ac",
+      "sha256_lf": "f9f5285831a3a0a0da6e5de1e80525d4afbf845362f159644fd008e2e1bcf725",
+      "size_lf": 4651
+    },
+    "backend/governance/evidence_schema.py": {
+      "git_blob": "3841401a48405b34e8db24daa7ee6d64e2158012",
+      "sha256_lf": "074b8acdebe9380a12610e5dc39a3f650fff129c0198871ecd1022517f5fb549",
+      "size_lf": 12705
+    },
+    "backend/tests/test_governance_verifier.py": {
+      "git_blob": "51566b4caba359b8dede3699f0232116680e4074",
+      "sha256_lf": "97c1d9a523d49471209edd05c0d0bbaecec9f62e3a7c2291f652a47de34376da",
+      "size_lf": 64209
+    },
+    "equality": "byte-identical across original candidate a533e1f, integrated candidate bd955ae, accepted main 02432a3",
+    "note": "sha256_lf is the git blob content digest (LF-normalized); working-tree CRLF checkout digests differ"
+  },
+  "r2": {
+    "local_canonical": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/canonical",
+      "sha256": "b26122e4d0b209e5f7d35f5680057ff8842ef30ca88f283d1cdea51911162326",
+      "size": 2722183
+    },
+    "local_console": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/console.log",
+      "sha256": "3c89a6085018c5da2965b1b9bbf83b81124e3f6a1fc921120fda5cf172886a8b",
+      "size": 11052
+    },
+    "local_verify": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/verify-result.json",
+      "sha256": "71d46e647331fc277d9d13e0885c4d374a3991fdec74b5b8e5400fca7c1af7f5",
+      "size": 685356
+    },
+    "local_command": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/command.txt",
+      "sha256": "4a576357a637a99fc85080203f8c8167a0a99d8da376bd59fe05712bd70787d5",
+      "size": 144
+    },
+    "local_commit": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/commit.txt",
+      "sha256": "031f09f764daa73da9efe4c51b579dca2478bcdf40d66fd69b19c603b86991af",
+      "size": 82
+    },
+    "local_start": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/start.txt",
+      "sha256": "beca57e8820b91daaf149f64f3f2b07ac473bf665c12ecc251a8adca6111445b",
+      "size": 21
+    },
+    "local_end": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/end.txt",
+      "sha256": "d2fec7b52a81b68b4282697b398a22b627240aeb1a6dd9e30bc956ce72097c29",
+      "size": 21
+    },
+    "local_exit": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/exit.txt",
+      "sha256": "194ff5bca66278888f0f00be5c7ca523d15098ece958b14952533811089f6106",
+      "size": 7
+    },
+    "local_environment": {
+      "path": "backend/governance-evidence/local-regression-bd955ae/environment.txt",
+      "sha256": "0186e5abf92e70e4b888423af2fe8ba382142a0f4d8d8e19198913215f324f3e",
+      "size": 36
+    },
+    "pr312_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/governance-evidence-backend-312-47163356900-1/evidence-backend-312.jsonl",
+      "sha256": "ba55a6dbc2b5a146d436e0f4789293b55aa1fc712852b6852294f1d642138dd6",
+      "size": 2721061
+    },
+    "pr314_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/governance-evidence-backend-314-47163356900-1/evidence-backend-314.jsonl",
+      "sha256": "338eb6dcd7d018801efd6191a662052f81cda110c08de104430374e8cd369da5",
+      "size": 2721061
+    },
+    "pr312_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/verify-312.json",
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    },
+    "pr314_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/verify-314.json",
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    },
+    "pr_custody": {
+      "path": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/custody.json",
+      "sha256": "4c617f3b0843c5eb4a22aa953c60bf07d2f79373d8bb562daad108afcbbfa6fa",
+      "size": 2400
+    },
+    "mm312_archive": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/raw/a-312.zip",
+      "sha256": "c28b65d364563eae5bf5d8ea498f1b715bb4c81883a3bd1fa95e73448e91ee74",
+      "size": 162142
+    },
+    "mm314_archive": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/raw/a-314.zip",
+      "sha256": "ba11cc499d12ac35c545a08bfd798431135a8eb4f87bf04c81d3296d77e137f5",
+      "size": 162142
+    },
+    "mm312_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/governance-evidence-backend-312-47184310267-1/evidence-backend-312.jsonl",
+      "sha256": "f9e2bc3247bfaa1006b12644e0ac5c59645b667c39ee804ce43fd0e7b70effb6",
+      "size": 2721061
+    },
+    "mm314_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/governance-evidence-backend-314-47184310267-1/evidence-backend-314.jsonl",
+      "sha256": "e41ae62bcecadf099e9d2460a36de0149584783d74f07ba0d9a9bf24155c8bc5",
+      "size": 2721061
+    },
+    "mm312_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/verify-312.json",
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    },
+    "mm314_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/verify-314.json",
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    },
+    "mm_custody": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-02432a3/custody.json",
+      "sha256": "320eaf4ababf121723ac1224ad2e1a87fa69cbd89da20adaced25c8039bec1b4",
+      "size": 2046
+    },
+    "rr06mm_custody": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/custody.json",
+      "sha256": "b00012f07616044696e4a3f2097fad4aa6b2f3722915d432ae0f034c89555a8a",
+      "size": 2049
+    },
+    "rr06mm312_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/governance-evidence-backend-312-47138868843-1/evidence-backend-312.jsonl",
+      "sha256": "4ce087873f6e958da9bd7ab3e5c24b22978d8b214441830943a76c9511bb069d",
+      "size": 2719823
+    },
+    "rr06mm314_canonical": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/governance-evidence-backend-314-47138868843-1/evidence-backend-314.jsonl",
+      "sha256": "e8356d0e466e1cf3876f4b15c66c207778416d4dfce3c88676edba52d026c5a4",
+      "size": 2719823
+    },
+    "rr06mm312_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/verify-312.json",
+      "sha256": "8bcf4d4b2aedb6d27b10b2cccf760981269620c7dd25139accbe35603e584d9d",
+      "size": 683751
+    },
+    "rr06mm314_verify": {
+      "path": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/verify-314.json",
+      "sha256": "8bcf4d4b2aedb6d27b10b2cccf760981269620c7dd25139accbe35603e584d9d",
+      "size": 683751
+    },
+    "pr214_artifact_backend-312": {
+      "recorded_in": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/custody.json",
+      "artifact_id": 15758209560,
+      "archive_size": 162142,
+      "created": "2026-12-03T18:31:30Z",
+      "expires": "2027-03-03T17:31:26Z",
+      "canonical_file": "evidence-backend-312.jsonl",
+      "canonical_sha256": "ba55a6dbc2b5a146d436e0f4789293b55aa1fc712852b6852294f1d642138dd6",
+      "canonical_size": 2720333,
+      "note": "zip archive not locally retained; identity recorded from custody manifest"
+    },
+    "pr214_artifact_backend-314": {
+      "recorded_in": "backend/governance-evidence/ci-artifacts-bd955ae-pr214/custody.json",
+      "artifact_id": 15758399680,
+      "archive_size": 162143,
+      "created": "2026-12-03T18:31:01Z",
+      "expires": "2027-03-03T17:31:26Z",
+      "canonical_file": "evidence-backend-314.jsonl",
+      "canonical_sha256": "338eb6dcd7d018801efd6191a662052f81cda110c08de104430374e8cd369da5",
+      "canonical_size": 2720333,
+      "note": "zip archive not locally retained; identity recorded from custody manifest"
+    },
+    "rr06mm_artifact_backend-312": {
+      "recorded_in": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/custody.json",
+      "artifact_id": 15746668115,
+      "archive_size": 162081,
+      "created": "2026-12-03T16:16:21Z",
+      "expires": "2027-03-03T15:28:00Z",
+      "canonical_file": "evidence-backend-312.jsonl",
+      "canonical_sha256": "4ce087873f6e958da9bd7ab3e5c24b22978d8b214441830943a76c9511bb069d",
+      "canonical_size": 2719823,
+      "note": "zip archive not locally retained; identity recorded from custody manifest"
+    },
+    "rr06mm_artifact_backend-314": {
+      "recorded_in": "backend/governance-evidence/ci-artifacts-merged-main-81643f9/custody.json",
+      "artifact_id": 15748702517,
+      "archive_size": 162083,
+      "created": "2026-12-03T16:21:13Z",
+      "expires": "2027-03-03T15:28:00Z",
+      "canonical_file": "evidence-backend-314.jsonl",
+      "canonical_sha256": "e8356d0e466e1cf3876f4b15c66c207778416d4dfce3c88676edba52d026c5a4",
+      "canonical_size": 2719823,
+      "note": "zip archive not locally retained; identity recorded from custody manifest"
+    }
+  },
+  "r3": {
+    "local_skip_nodes_extracted_17": [
+      "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_replaced_by_symlink_rejected",
+      "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_symlink_to_inside_also_rejected",
+      "tests/test_c15_bridge.py::TestWatchScan::test_symlinked_folder_and_symlinked_files_rejected",
+      "tests/test_c15_cli_detect.py::test_symlink_rejected",
+      "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "tests/test_c15_watch_polling.py::TestServicePolling::test_symlink_candidate_rejected_via_poll",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_symlink_arm_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+      "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+      "tests/test_m3.py::test_release_resolution_real_github",
+      "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+      "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+      "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+      "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+      "tests/test_s2_upload_staging.py::test_symlinks_never_deleted_or_followed"
+    ],
+    "protected_local_approved_6": [
+      {
+        "node": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+        "reason": "env.symlinks-not-permitted",
+        "env": "local-windows-py3.14"
+      },
+      {
+        "node": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+        "reason": "env.symlinks-not-permitted",
+        "env": "local-windows-py3.14"
+      },
+      {
+        "node": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+        "reason": "env.symlink-privilege-unavailable",
+        "env": "local-windows-py3.14"
+      },
+      {
+        "node": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+        "reason": "env.symlink-privilege-unavailable",
+        "env": "local-windows-py3.14"
+      },
+      {
+        "node": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+        "reason": "env.symlink-privilege-unavailable",
+        "env": "local-windows-py3.14"
+      },
+      {
+        "node": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+        "reason": "env.symlink-privilege-unavailable",
+        "env": "local-windows-py3.14"
+      }
+    ],
+    "unprotected_local_11": [
+      "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_replaced_by_symlink_rejected",
+      "tests/test_c15_bridge.py::TestWatchImportRevalidation::test_symlink_to_inside_also_rejected",
+      "tests/test_c15_bridge.py::TestWatchScan::test_symlinked_folder_and_symlinked_files_rejected",
+      "tests/test_c15_cli_detect.py::test_symlink_rejected",
+      "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "tests/test_c15_watch_polling.py::TestServicePolling::test_symlink_candidate_rejected_via_poll",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_symlink_arm_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "tests/test_m3.py::test_release_resolution_real_github",
+      "tests/test_s2_upload_staging.py::test_symlinks_never_deleted_or_followed"
+    ],
+    "unprotected_ci_10_each_leg": [
+      "tests/test_c15_cli_detect.py::test_symlink_rejected",
+      "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "tests/test_m3.py::test_release_resolution_real_github",
+      "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+    ],
+    "identity_equality": "local 6 approved + 11 unprotected verified against accepted historical evidence incl. c2b2a TestArm node; CI 10 identical across py3.12 and py3.14 legs"
+  },
+  "r4": {
+    "schema_fields": [
+      "dispositions",
+      "mode",
+      "observations",
+      "result",
+      "session_exitstatus"
+    ],
+    "schema_omits": [
+      "environment",
+      "commit",
+      "tree",
+      "run",
+      "attempt"
+    ],
+    "explanation": "verify-result bytes carry no execution identity; identical dispositions produce byte-identical results across environments and runs",
+    "association_basis": [
+      "exact canonical artifact",
+      "exact verify invocation (env-key/commit/run flags)",
+      "expected env/commit/tree/run/attempt",
+      "actual process exit status",
+      "custody manifest"
+    ],
+    "observed": {
+      "pr214": "verify-312.json == verify-314.json sha256 85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded (684062 B)",
+      "merged_main_02432a3": "verify-312.json == verify-314.json sha256 85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded (684062 B)",
+      "note": "PR and merged-main result files are also byte-identical to each other: identical 4438-node dispositions across both runs"
+    },
+    "limitation": "a verification-result file alone does not establish execution identity"
+  },
+  "r5": {
+    "path": "evidence/g3f245-55c3e81-local-py314/evidence-local-g3f245.jsonl",
+    "sha256": "863c714d4e6c9e1a427313f656e28347c6dfe6602788bc87eb28446ace1fa4cf",
+    "size": 2573576,
+    "mtime": "2026-11-30T20:22:36 (local)",
+    "custody_twin": {
+      "path": "backend/governance-evidence/evidence-local-g3f245.jsonl",
+      "sha256": "863c714d4e6c9e1a427313f656e28347c6dfe6602788bc87eb28446ace1fa4cf",
+      "size": 2573576,
+      "relation": "byte-identical"
+    },
+    "asserted": {
+      "commit": "55c3e81f97af6af9e0834d4f542909596f28e62d",
+      "tree": "163ca4c1794b0e480b2101d30450d8e748c9d1bd",
+      "env_key": "local-windows-py3.14",
+      "source": "local"
+    },
+    "session": "complete, exitstatus 0, 12608 lines",
+    "provenance": "canonical JSONL from historical local evidence run at commit 55c3e81 (merge main into feat/u5d0b-g3-governance-foundation, 2026-11-30); associated with an authorized historical local execution",
+    "fingerprint_set": "outside ratified 14-artifact docs-evidence set; separately inventoried per P10",
+    "source_isolation": "outside backend/ scan scope; no interference with test_a87/x10 mechanisms",
+    "disposition": "retained as-is; not deleted, renamed, relocated, modified or silently adopted"
+  }
+}

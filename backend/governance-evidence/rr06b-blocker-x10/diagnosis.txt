@@ -1,0 +1,33 @@
+BLOCKER DIAGNOSIS — RR-06-B focused verification (matrix B+C+D combined run)
+
+Failed node: tests/test_runtime_enrollment_u5d0b4.py::test_x10_exact_path_consumer_registry
+Exit status: 1. Totals: 1 failed, 306 passed, 3 skipped (112.92s).
+  - governance verifier + reporter suites: 83 collected, all passed.
+  - enrollment file: 227 nodes -> 223 passed, 3 environment-conditional skips
+    (identities match the established local dispositions), 1 failed (x10).
+
+Root cause (fully determined, environmental — NOT a candidate defect):
+  _enrollment_mention_hits() performs a filesystem rglob("*.py") rooted at
+  backend/ and flags any file outside _ENR_CONSUMERS containing the literal
+  "runtime_enrollment". The retained RR-06-A diagnostic harness
+  governance-evidence/rr06a-probes/probe-rr06a.py (untracked, sha256
+  d58d8909d5bb401cfc79554568f4eb9853b8025fa5eb80314d0b2192c306a368, 3069 B)
+  contains that literal and is therefore flagged.
+
+  The artifact is untracked: it does not enter any commit, so CI on a clean
+  checkout is unaffected. But every local full-suite/enrollment-file execution
+  at this working tree trips x10 identically, including the pending matrix E
+  canonical regression.
+
+Scope scan (replicated _enrollment_mention_hits over the live tree):
+  only hit = 'governance-evidence/rr06a-probes/probe-rr06a.py'.
+
+Why no self-remediation is available:
+  - The probe artifact is ratified RR-06-A evidence at a recorded custody path
+    (authorization section 10). Renaming/relocating it alters recorded custody.
+  - x10 and _ENR_CONSUMERS are outside the authorized one-test (l91) boundary.
+  - Editing the probe content changes its ratified sha256.
+  - .gitignore cannot help: the scan is filesystem-based, not git-based.
+
+Per section 27: verification is halted; evidence preserved; awaiting owner
+disposition before any further execution.

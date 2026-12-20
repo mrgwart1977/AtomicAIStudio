@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Projects\atomic-ai-studio\.od190-prep\probe_r50.py", line 69, in <module>
+    assert post_block is not None and lambdas.get("STOP_OK") and lambdas.get("IN_WINDOW")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

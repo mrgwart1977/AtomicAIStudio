@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-a-r3-f228",
+ "schema": "rehp1civ-a-r3-f228/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "candidate_diff": "backend/governance/evidence_observe.py + backend/tests/test_governance_aec_eval.py (backend-only)",
+ "executed": [
+  "changes 11s pass",
+  "backend (3.12) 49m58s pass",
+  "backend (3.14) 54m53s pass"
+ ],
+ "classifier_skipped": [
+  "frontend",
+  "tauri-check",
+  "package"
+ ],
+ "classification": "skips expected+authorized for backend-only diff; NOT represented as executed",
+ "disposition": "RECONCILED"
+}

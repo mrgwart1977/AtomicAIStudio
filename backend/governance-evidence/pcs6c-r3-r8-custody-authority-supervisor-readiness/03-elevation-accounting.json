@@ -1,0 +1,7 @@
+{
+  "schema": "pcs6cr3r8-elev/v1",
+  "literal_budget": "one qualified elevated diagnostic-tool execution session (OD146 section 22)",
+  "actual": "3 elevated procmonc64 invocations (session start, session list, session cleanup) each via separate owner UAC consent; 1 logical capture session",
+  "reconciliation": "within the intent (one capture) but exceeds the literal one-invocation reading; session-list and session-cleanup were control/shutdown ops not foreseen in the budget",
+  "finding": "F-2-789 (interpretation/boundary discrepancy; owner disposition required)"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "pcs6cr1-comparison/v1",
+  "prior_success": {
+    "run": "49453834993/1 (OD132)",
+    "package_job": 152243875673,
+    "build_frozen": "03:41:04->03:41:34 (30s)",
+    "smoke": "03:41:37->03:41:52 (15s) success"
+  },
+  "failed": {
+    "run": "49464062375/1",
+    "package_job": 152277972057,
+    "build_frozen": "04:57:55->04:58:29 (34s)",
+    "smoke": "04:58:33->04:58:52 (19s) failure"
+  },
+  "same_inputs": "identical code (docs-only delta), same lockfiles, same lock identities (dep-enforcement artifacts all present+succeed), same env-key, same pip 26.3 bootstrap",
+  "earliest_divergence": "the first /api/compatibility request inside the frozen backend exceeded its single 15s client timeout on the failed occurrence — earlier steps (resolver, wheelhouse, install, build, env-identity, drift, packaging equivalence, ffmpeg staging) all succeeded identically",
+  "environment_differences": "none evidenced; hosted-runner wall-clock variance is the only attested delta",
+  "evidence_gaps": "failed-occurrence backend stderr/stdout + actual response payload unretained; successful-occurrence backend logs equally unretained (no comparative payload exists)"
+}

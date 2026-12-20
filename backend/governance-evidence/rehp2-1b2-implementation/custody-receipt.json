@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp2-1b2-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "manifest_sha256": "ea6bc7e2782e59856bc7ddf19e643f2b57c641835fa0032d1865f6f5df208699",
+ "entry_count": 35,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 88,
+  "manifest_entries": 479
+ },
+ "outcome": "A - bounded implementation and local verification complete"
+}

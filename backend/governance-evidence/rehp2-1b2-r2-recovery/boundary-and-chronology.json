@@ -1,0 +1,30 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "chronology": [
+  "OD88 Outcome B accepted; combined B+C authorized",
+  "Stage A read-only reconciliation + bounded metadata retrieval",
+  "dep_lock contract + tests + workflow + locks implemented",
+  "development verification in fresh disposable envs",
+  "successor commit bd56b44 frozen",
+  "canonical R2C-V1..V8 executed on fresh canonical envs",
+  "package sealed create-only"
+ ],
+ "diff_arithmetic": {
+  "deletions": 43,
+  "files": 8,
+  "insertions": 882
+ },
+ "modified_files": [
+  "backend/governance/dep_lock.py",
+  "backend/tests/test_governance_dep_lock.py",
+  "backend/tests/test_governance_verifier.py",
+  ".github/workflows/ci.yml",
+  "backend/dep-locks/ci-windows-py3.12.json",
+  "backend/dep-locks/ci-windows-py3.14.json",
+  "backend/dep-locks/ci-windows-package-py3.12.json",
+  "backend/dep-locks/declared-ambient.json"
+ ],
+ "no_other_tracked_changes": true,
+ "schema": "r2-boundary/v1",
+ "untracked_residue_excluded": "backend/env-identity/ (pre-existing)"
+}

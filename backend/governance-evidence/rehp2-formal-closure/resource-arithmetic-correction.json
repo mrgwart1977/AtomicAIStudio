@@ -1,0 +1,12 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "correction": "OD97 report section 21 stated backend-312 \"3187s (76% of 75min cap)\" - CORRECTED append-only: 3187/4500 = 70.82%, headroom 1313s (OD97 original report preserved unchanged)",
+ "cumulative_evidence": "97/752 + 1 package/50 entries = 98/802 verified pre-seal; this package is the 99th",
+ "job_vs_pytest": "job durations (3187/3641/539s) distinguished from pytest durations (3123.59/3566.84s)",
+ "kind": "resource-arithmetic-correction/v1",
+ "verified": {
+  "backend-312": "3187s used / 4500s cap = 70.82% / 1313s headroom",
+  "backend-314": "3641s used / 4500s cap = 80.91% / 859s headroom",
+  "package": "539s used / 1800s cap = 29.94% / 1261s headroom"
+ }
+}

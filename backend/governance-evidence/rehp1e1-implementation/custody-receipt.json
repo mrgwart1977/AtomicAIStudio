@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1e1-implementation-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "manifest_sha256": "b31c0fa464cf0d659e766a92995d748f2db1a683ae1b8ba9dc20d579af2e3b27",
+ "entry_count": 11,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 79,
+  "manifest_entries": 372
+ },
+ "track_a_archive_scope": true,
+ "outcome": "REHP-1E BOUNDED INTEGRATED VERIFICATION IMPLEMENTATION + IMMUTABLE LOCAL CANDIDATE VERIFICATION - PASS within exact 2-file boundary; separate controlled publication + provider verification authorization required"
+}

@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1civ-a-r551a-correction",
+ "schema": "rehp1civ-a-r551a-corr/v1",
+ "created_utc_observed": "2026-12-08T19:50:00Z",
+ "diff": {
+  "app/adapters/timeline_export.py": "observed-cancel branch of _cancel_preempts: 'if r[\"cancelled\"]: raise JobCancelled()' -> 'if r[\"cancelled\"]: if cleanup is not None: cleanup(); raise JobCancelled()' (+2/-0) — mirrors masked-exit branch ordering exactly",
+  "tests/test_n1d_composite.py": "+47/-0 — one additive test test_composite_masked_exit_cancel_cleans_output (masked natural exit + accepted cancel -> JobCancelled + superseded_natural_exit==-9 diagnostics + output unlinked)"
+ },
+ "preserved": "observed-cancel classification, masked-exit classification + diagnostics, cancel precedence order, exception semantics, cleanup-error propagation (no suppression), single cleanup invocation per call site, source media + unrelated files untouched (cleanup lambdas unchanged), success path, non-cancel failure path, all caller contracts, existing failing test unchanged",
+ "coverage_matrix": {
+  "observed-cancel+partial-output->cleanup": "test_composite_cancel_during_render_cleans_output (existing, now passing)",
+  "masked-exit+partial-output->cleanup+diagnostics": "test_composite_masked_exit_cancel_cleans_output (new)",
+  "non-cancel failure semantics": "test_composite_ffmpeg_exit_failure_cleans_output (existing)",
+  "integrity/failure paths": "missing-source, hash-mismatch, probe-failure, insufficient-disk tests (existing)",
+  "cleanup invocation": "single lambda per call site, idempotent unlink(missing_ok=True); stage intermediates rescued by existing finally blocks",
+  "source-media/unrelated-output": "no cleanup lambda targets either — verified by call-site inspection"
+ },
+ "authorized_files": ["backend/app/adapters/timeline_export.py", "backend/tests/test_n1d_composite.py"],
+ "out_of_scope_files": "none modified"
+}

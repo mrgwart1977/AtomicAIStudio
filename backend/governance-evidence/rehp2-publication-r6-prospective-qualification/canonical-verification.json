@@ -1,0 +1,13 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "collection": {
+  "both_interpreters_identical": true,
+  "count": 5138,
+  "order": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9",
+  "set": "2b0e8b0d06f442fc34257ecd90e9ffeb1d8901703d39d5248b11f2775ef3737e"
+ },
+ "focused": "dep_lock 91 + verifier 79 = 170 pass; mandatory32 32/32 pass (py3.12)",
+ "kind": "canonical/v1",
+ "ratified_anchors": "manifest + policy --require-ratified no-structural-failures",
+ "v7": "see evidence-od96.jsonl + v7-out.txt"
+}

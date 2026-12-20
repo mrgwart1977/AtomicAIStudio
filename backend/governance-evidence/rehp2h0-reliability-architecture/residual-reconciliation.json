@@ -1,0 +1,23 @@
+{
+ "action_accounting": {
+  "breakdown": "checkout x6, cache x5, setup-node x3, setup-python x3, upload-artifact x3 - all full-40-char-SHA pinned; sha_pinning_required TRUE",
+  "clarification": "OD108 five pinned actions = distinct identities; uses occurrences = 20",
+  "distinct_action_identities": 5,
+  "total_uses_occurrences": 20
+ },
+ "authority": "DEC-REHP2H0-OD109",
+ "kind": "residual-reporting-reconciliation/v1",
+ "mandatory_union": {
+  "od108_clarification": "OD108 report said test_governance_tei.py for the 32 - report-only misattribution (coincidental 32-node count; tei nodes all pass, zero overlap with authoritative 32). Append-only clarification recorded; PCS-5 not reopened.",
+  "overlap": "ZERO - pairwise disjoint verified",
+  "population_entries": 247,
+  "populations": {
+   "iv45": "test_governance_aec_eval.py",
+   "mandatory_32": "f-pcs4-10 curated table; hosted across 7 files (14 test_c5b_export_cancel, 12 test_governance_input_profile, 2 test_n1d_composite, 1 each m4_0_1/n2e_review/c5b_export/governance_verifier)",
+   "rehp1d42": "test_governance_environment.py",
+   "rehp1e30": "test_governance_integrated_verify.py",
+   "rehp2_98": "dep_lock 91 + verifier 7"
+  },
+  "union_cardinality": 247
+ }
+}

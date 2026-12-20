@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp1bh4-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T02:10:00Z",
+ "dec": "DEC-REHP-896..930",
+ "stage_result": "MANDATORY STOP - Stage P P18 environment prerequisite unmet",
+ "entries": [
+  {
+   "path": "backend/governance-evidence/rehp1bh4/f139-corrective-association.json",
+   "bytes": 1468,
+   "sha256": "82ec951c089452f33cbeb795abc4b2ceec1fdfb9ee938652eb3324b37b287a67"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4/gate0a-checkpoint.json",
+   "bytes": 1918,
+   "sha256": "3a81cd107c49fa2b6dba56b6939c5ffbaac1d739edeca9694b30feee08502803"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4/stage-p-readiness.json",
+   "bytes": 9257,
+   "sha256": "4d77c26ecf1614b5d401829762ab94b0ade04063d6875008f1f7637edac9f526"
+  }
+ ],
+ "entry_count": 3
+}

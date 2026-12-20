@@ -1,0 +1,31 @@
+{
+ "schema": "ivb-phase-proposal/v1",
+ "artifact": "ivb-implementation-phase-proposal",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "strategy": "ratified OD-8 + P11: IV-B is ONE implementation stage — smallest coherent decomposition already owner-selected; IV-C verification folds into IV-B's verification cycle; IV-D closeout is a later documentation stage",
+ "phases": [
+  {
+   "phase": "IV-B-impl (proposed)",
+   "objective": "implement aec_eval.py + append 33 N_B nodes",
+   "reqs": "IVB-P01..P20",
+   "files": [
+    "backend/governance/aec_eval.py (NEW)",
+    "backend/tests/test_governance_aec_eval.py (MODIFY: +33 nodes)"
+   ],
+   "reuse": "aec, tei, uem, evidence_schema, evidence_observe",
+   "exclusions": "no existing-module edits; no schema value changes; no membership/policy/protected changes; no execution-authority imports",
+   "verification": "A-F family per P14 (collect, focused, protected-policy, full run, custody, local canonical) with pre-declared expectations",
+   "stops": "unexpected counts/skips/env-change/failure; schema deviation; import-boundary violation",
+   "owner_gate": "implementation DEC with exact file list + budget",
+   "deliverables": "immutable candidate + provider verification + integration + closure"
+  },
+  {
+   "phase": "IV-D (later)",
+   "objective": "documentation closeout + consolidated acceptance",
+   "status": "separately authorized, held"
+  }
+ ],
+ "no_artificial_division": true,
+ "separate_holds": "baseline promotion (projected collection 4,968 if all 33 qualify as collected; Tier-2 371+33=404) requires own ratification; focused-inventory inclusion deferred per stage-t note"
+}

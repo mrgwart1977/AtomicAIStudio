@@ -1,0 +1,19 @@
+{
+  "event": "pull_request",
+  "fallback_reasons": [],
+  "file_count": 3,
+  "files": [
+    "AGENTS.md",
+    "ROADMAP.md",
+    "docs/u5d0b-rehp-1c-iv-consolidated-closeout.md"
+  ],
+  "groups": {
+    "backend": false,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "schema": "ci-classify/v1",
+  "status": "ok",
+  "unknown_paths": []
+}

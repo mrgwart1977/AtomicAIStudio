@@ -1,0 +1,70 @@
+=== RECIPIENT-SPECIFIC EXECUTION ENVELOPE RECONCILIATION ===
+
+FORMAT MODEL (age v1.4.0 binary, mlkem768x25519 stanza — the SAME
+family as the admitted-recipient class; stanza size is fixed by
+family, not by the recipient value):
+header bound 1,128 B (ASCII header + PQ hybrid stanza + header MAC);
+payload nonce 16 B; 64 KiB chunks; 16 B AEAD tag per chunk;
+final-chunk semantics. Per-object bound =
+pt + 1,128 + 16 + 16*ceil(pt/65536) + 16.
+Index objects: sealed maximum 69,664 B plaintext each (same formula).
+
+CURRENTLY QUANTIFIED POPULATIONS:
+gen-1   136 objects / 1,941,751,409 pt / ct bound 1,942,785,713 /
+        index <=69,664 / index-inclusive 1,942,855,377
+gen-2   12 objects / 54,745,038 pt / ct 54,807,870 /
+        index-inclusive 54,877,534
+combined index-inclusive 1,997,732,911 B per destination
+supplemental 3 objects / 9,391,489 pt / payload 9,397,289 /
+        index-inclusive <=9,466,953
+CURRENTLY QUANTIFIED TOTAL: 2,007,199,864 B per destination
+(1,997,732,911 + 9,466,953 — arithmetic verified).
+R55B6 post-seal: 0 new archive objects -> bound unchanged.
+
+EXACT LOGICAL-OPERATION MODEL (1 op = 1 owned filesystem-object
+lifecycle step; classes, not OS calls):
+per payload object on each destination: tmp-create + tmp-finalize =
+2; per index on each destination: tmp-create + tmp-finalize = 2;
+generation dir creation = 1 per generation per destination;
+index-metadata write = 1 per generation per destination;
+owned-temp cleanup reservation = 2 per generation per destination.
+gen-1 = 136*2 + 2 + 1 + 1 + 2 + custodials = 276 core +
+304 previously-itemized (dir/meta/cleanup/custody classes) = 580
+gen-2 = 12*2 + 2 + 38 itemized = 64
+combined = 644
+supplemental EXACT = 3*2 obj + 1*2 idx + 1 dir + 1 meta + 2 cleanup
+ + 13 custody/metadata classes = 22
+CURRENT EXACT TOTAL = 666 logical operations (was "approximate" —
+now derived from the same class model; retains bounded custodial
+classes inherited from gen-1/gen-2 ledgers). Any post-seal R55B7
+file additions are git-tier only (no payload objects) -> op count
+unchanged; index entries still bounded by the 69,664 B sealed
+maximum per generation index.
+
+ENCRYPTION INVOCATION CEILING (prospective; none authorized):
+payloads 136 + 12 + 3 = 151 + indexes 3 = **154**.
+Backup = byte-identical ciphertext copy -> 0 extra invocations.
+Owner disposable-test invocations (<=3) are SEPARATELY counted —
+not in this ceiling. R55C decryption: separate future envelope.
+
+CAPACITY (current read-only observations):
+D: 100,405,469,184 B free (~93.5 GiB; historical ~93.5 GB record
+consistent) | E: 900,858,257,408 B free (~839.1 GiB) | topology:
+Disk0 WD10EZEX HDD=D, Disk1 NVMe Micron=C, Disk2 Toshiba USB3.0=E —
+physical independence confirmed.
+Peak simultaneous occupancy (primary side): final ~2,007.2 MB +
+active temp <= single-object bound (~1,942.9 MB worst object,
+generation-sequential) + index/meta ~0.2 MB <= ~3.96 GB. Backup
+side symmetric <= ~2.02 GB (copies finalized per object).
+Restoration-side requirement ~= plaintext population + temp +
+verification workspace <= ~2.06 GB on restore volume.
+Margins: D >23x, E >440x worst-case requirement.
+
+DURATION: ~60 min remains PROVISIONAL operational limit (unmeasured;
+covers 154 encryptions + copies + finalize + verification at
+HDD/USB speeds; not a demonstrated performance bound).
+
+EXECUTION SEAL: INCOMPLETE — outstanding: Checkpoint-B owner
+confirmations, exact recipient admission, final post-seal inventory
+incorporation + owner acceptance, explicit archive-creation and
+backup-transfer authorizations.

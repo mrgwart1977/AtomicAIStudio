@@ -1,0 +1,13 @@
+R43 STAGE REPORT — BOUNDED LATENCY-PREDICATE CORRECTION + STATIC ACCEPTANCE
+r4 = .od183-prep/harness2_owned_observation_r4.py
+sha256 2db425aac87a861cf7cae939bb636896dfe0e909e147bfccc788f3590575d133
+47824B (=47750 + 74). r3->r4 diff: EXACTLY 2 lines (:537 VS-02, :635
+VS-18), both `(x or 9) <= L` -> `x is not None and x <= L` (Option B).
+cf725a71->r4: prior accepted observation corrections (helper 473-499 +
+callsite 592-594) + the 2 new predicates only — nothing else.
+Zero `or 9` remaining. Observation helper + call site byte-identical to
+r3. Zero executions/compiles/imports of any candidate. Proposed next:
+DEC-PCS6CR3R44 focused predicate qualification (injected boundary
+evidence + roster-slice VS-02/VS-18 scenario verification) then
+separately-gated fresh complete P3B.
+Outcome: STATIC ACCEPTANCE COMPLETE.

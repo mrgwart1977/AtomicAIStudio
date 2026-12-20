@@ -1,0 +1,63 @@
+=== GOVERNANCE FINDING DISPOSITIONS ===
+
+F-2-849 i5 (245-entry historical discrepancy): CONTINUED-ELIGIBLE
+CLOSED-RECONCILED. Original 245-entry discrepancy, parser adjustment +
+204-entry convention variance, superseded interpretations and supported
+attribution preserved; irrecoverable components explicitly identified
+(original parser provenance); distinct variance models remain visible.
+Does not claim exact historical attribution.
+
+F-2-849 i6 (gate-count + 2,607-byte narrative discrepancies):
+CLOSED-RECONCILED — verified within original scope (R55B/R55B1
+transpositions, mechanical accounting, recurrence note). Scope not
+expanded; system not claimed defect-free.
+
+F-2-849 i7 (historical measurement-provenance deficiency):
+**OPEN — CONDITIONALLY NONBLOCKING, BOUNDED SCOPE** (owner-selected).
+All 10 conditions satisfied: deficiency precisely described; parser
+evidence preserved; irrecoverable portion evidence-supported; original
+counts + variance models visible; prospective canonical authority
+established (v3 adopted); mandatory evidence integrity independently
+established (0 loss); scope explicitly recorded (canonical adoption +
+static inventory/envelope prep + future stage admission eligibility —
+each future stage still separately authorized); no mandatory blocker
+overridden.
+REOPENING TRIGGERS preserved: new evidence loss, invalid dispositions,
+undermined canonical authority, recovered provenance, contradicting
+evidence, out-of-scope effect, independent policy requirement.
+NEVER closed/waived/erased. Does not authorize any future stage.
+
+F-2-849 i8 (47-vs-7 transposition): CLOSED-RECONCILED — corrective
+control effective (R55B5+R55B6 use mechanically counted ledgers,
+population separation: gates ≠ matrix rows ≠ manifest entries ≠
+packages ≠ semantic records; R55B5 demonstrated 15/74/61 populations
+distinct). Original defect permanently preserved.
+
+F-2-849 i9 (v2 second-invocation purpose deviation):
+CLOSED-RECONCILED — HISTORICAL DEVIATION PRESERVED. Chronology
+verified (draft e79e2e35 → defect → corrected 7a127ba5 → inv-2;
+ceiling met, purpose authority not). Permanent control verified +
+demonstrated: v3's pair ran under immutable-identity seal with
+mechanical pre-inv-2 equality check. No retrospective authorization.
+
+F-2-849 i10 (tooling proof-substitution deviation):
+CLOSED-RECONCILED — HISTORICAL DEVIATION PRESERVED. Required proof
+(Sigsum) unverified; GitHub attestation substituted without explicit
+owner admission; Option B now owner-accepted prospectively;
+PERMANENT CONTROL: any admitted authenticity/integrity/provenance
+mechanism that cannot be satisfied -> STOP before dependent execution;
+alternatives may be proposed (original requirement, why unsatisfied,
+alternative, trust assumptions, assurance, limitations, scope);
+explicit owner approval REQUIRED before substitution — numerical
+success/valid checksum/alternative verification/installed tool never
+authorizes substitution. No retrospective waiver.
+
+CANONICAL V1 DEFECT: CLOSED-RECONCILED-PROSPECTIVE (04).
+CANONICAL V2 TECHNICAL DEFECTS: CLOSED-RECONCILED-PROSPECTIVE (04).
+NEW MATERIAL FINDINGS: none discovered this stage (one R55B5
+narrative mislabel corrected in 02 — population counts unchanged;
+recorded as reporting-correction, not a new finding — i8-class
+covered by existing control).
+Historical preserved: F-2-845/847/848, i1-i4, pre-U3
+(F-2-778/766/768/797/799/795/796/352), OQ-01 FAIL, OQ-02..22
+NOT-EXECUTED.

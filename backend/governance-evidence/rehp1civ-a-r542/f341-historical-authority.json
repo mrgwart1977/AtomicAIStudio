@@ -1,0 +1,7 @@
+{
+ "artifact": "rehp1civ-a-r542-f341",
+ "schema": "rehp1civ-a-r542-f341/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "finding": "F341 \u2014 residual commitment discrepancy identified during R5.4 design-readiness, BEFORE implementation; disclosed in the R5.4 report and F308's residual qualifier. Continuation proceeded on disclosed-residual grounds; whether the design gate authorized that continuation is recorded as a procedural question \u2014 R5.4 completion wording requires the supplemental qualification now supplied (adapter-arbitration scope). No retrospective waiver; R5.4.2 is prospective.",
+ "local_verification_validity": "R5.4's V2-V5 outcomes remain technically valid for the boundaries exercised"
+}

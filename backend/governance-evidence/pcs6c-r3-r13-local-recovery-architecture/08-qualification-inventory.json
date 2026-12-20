@@ -1,0 +1,25 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "08-qualification-inventory",
+ "schema": "qual-inventory/v1",
+ "design_only": true,
+ "behavioral_evidence_required": [
+  "execution-gateway enforcement (no process creation outside gateway)",
+  "mandatory abort across custom/inline execution paths (F-2-798 regression)",
+  "observer readiness handshake",
+  "mutation detection T0-T3",
+  "observer failure + event-loss fail-closed",
+  "owned-process containment incl. descendants",
+  "timeout/cancellation + owned drain",
+  "no late workload launch after abort",
+  "no unrelated-process termination",
+  "complete result finalization after first-case failure (F-2-799 regression)",
+  "primary-failure precedence",
+  "create-only evidence preservation",
+  "exact source+runtime identity binding",
+  "no automatic restoration"
+ ],
+ "carried_vs_obligations": "all 36 OD150 VS identities remain applicable unless the owner explicitly consolidates; proposed consolidation of the 8 supplemental lifecycle cases into 4 would require prospective approval",
+ "not_executed": true,
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

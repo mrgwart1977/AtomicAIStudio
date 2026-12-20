@@ -1,0 +1,45 @@
+{
+  "schema": "rehp1b-manifest/v1",
+  "artifact": "rehp1b-custody-manifest",
+  "created_utc_observed": "2026-12-05T18:13:41Z",
+  "assembly": "programmatic (python directory scan)",
+  "self_digest_excluded": true,
+  "artifact_count": 7,
+  "entries": [
+    {
+      "file": "cevif-and-candidate.json",
+      "sha256": "9ba13055468e175eb6c12cd373e37440bbe2e11c3f9acbe2613dc0fc81a813e1",
+      "size_bytes": 1560
+    },
+    {
+      "file": "formal-a-f-verification.json",
+      "sha256": "482c71b9797c3646e6502035cbe19e117d8306103c48956c632a35be4c0723f5",
+      "size_bytes": 3132
+    },
+    {
+      "file": "formal-g-pr-ci.json",
+      "sha256": "f2bcecc55f5f8741740f9df4ca27c41ecbe9b55c01f392d1bf01c1dc54a29d18",
+      "size_bytes": 2150
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "c4fc2bc9915d6d67d8a3f2a4b69f01a4c1a54d350653d868f42f4d06c69beef1",
+      "size_bytes": 3131
+    },
+    {
+      "file": "implementation-records.json",
+      "sha256": "ee4695356f3f0fca4d2ddfd294239139f9e1efcfca655a3dc5b9595eb38f4c85",
+      "size_bytes": 5111
+    },
+    {
+      "file": "pre-source-specification.json",
+      "sha256": "be282d92ddfaad19af76891883d29596c728162577139f59653e922261f9f461",
+      "size_bytes": 8898
+    },
+    {
+      "file": "preservation-deviations-readiness.json",
+      "sha256": "463ac1c1e1100733e6f05f890480ff637b1b2c4e50043a718e19817b751047f7",
+      "size_bytes": 3550
+    }
+  ]
+}

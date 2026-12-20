@@ -1,0 +1,50 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "cumulative_boundary": "9 files, +3657/-7 (numstat recovered); no source changes since",
+ "kind": "integration-occurrence-reconciliation/v1",
+ "merge": {
+  "command": "gh pr merge 249 --merge --match-head-commit ccac2f23e528e829747b8075674d03044599a29a",
+  "executed_utc": "2026-12-13T16:07:12Z",
+  "exit": 0,
+  "first_parent": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "merge_commit": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "merged_utc": "2026-12-13T16:07:16Z",
+  "pr": 249,
+  "pr_state": "MERGED",
+  "second_parent": "ccac2f23e528e829747b8075674d03044599a29a",
+  "single_invocation": true,
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3",
+  "tree_equals_candidate_tree": true
+ },
+ "occurrence": {
+  "aggregate": "ci-accept/v2 PASS - changes prerequisite success, 4 independent groups true",
+  "branch": "main",
+  "conclusion": "success",
+  "contexts": {
+   "backend (3.12)": "success",
+   "backend (3.14)": "success",
+   "changes": "success",
+   "frontend": "success",
+   "governance-accept": "success",
+   "package": "success",
+   "tauri-check": "success"
+  },
+  "event": "push",
+  "head": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "job_durations_s": {
+   "backend-312": 3187,
+   "backend-314": 3641,
+   "changes": 8,
+   "frontend": 26,
+   "governance-accept": 12,
+   "package": 539,
+   "tauri-check": 197
+  },
+  "regression": {
+   "backend-312": "5138 collected/5128 passed/10 skipped/0 failed 3123.59s",
+   "backend-314": "5138/5128/10/0 3566.84s"
+  },
+  "run_attempt": "49131992264/1",
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3"
+ }
+}

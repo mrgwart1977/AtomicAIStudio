@@ -1,0 +1,127 @@
+{
+  "artifact": "rr07c-recovery-t1-t10-reconciliation",
+  "created_utc": "2026-12-04T22:10:00Z",
+  "stage": "stage_a_reconciliation",
+  "T1_prior_gates": {
+    "k1_k6": {"artifact": "rr07c/k1-k6-reconciliation.json", "sha256": "a8faf20d8aaacbfe0b26cb90d90f914fde5607537158c6448bb97e8909eed102", "bytes": 5140, "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED PROCEDURAL LIMITATIONS"},
+    "ratified_limitations": "Diagnostic B python exit status unavailable (pipeline-masked, ratified nonblocking); traceback custody partial (ratified); diagnostic classified standalone-FastAPI/framework-level (K3 class C) not full application-path",
+    "toml_delta": "backend/pyproject.toml: +opentelemetry-api==1.45.3 in [project].dependencies with adjacent rationale comment",
+    "install": {"artifact": "rr07c/install-console.txt", "sha256": "a4a996d2e9d2f973c920929ed6b827ac5df7eade27e6d04e1394a51e17555f47", "bytes": 10713, "exit": 0},
+    "isolated_env": "C:\\Users\\gwart\\AppData\\Local\\Temp\\rr07c-verify (fresh venv; py3.14; single planned pip install -e .[dev])",
+    "inventory": {"artifact": "rr07c/inv-verify.txt", "sha256": "5af4fb9fee772696a64f97b68c67f356282bfa1aa772b4036016699b0b80b3bc", "bytes": 758, "resolved": "opentelemetry-api 1.45.3, fastapi 0.165.1"},
+    "pip_check": {"artifact": "rr07c/pip-check.txt", "sha256": "dc331dccde9bbef205d6fadfc3bb62f225c5d99588540d094dbb72e2c3da8972", "bytes": 44, "result": "no broken requirements"},
+    "cevif_e1": {"smoke": "STATUS 200 exit 0 (rr07c/e1-smoke-console.txt d34f031b, 353B)", "toml_check": "rr07c/e1-toml-check.txt 6c03fb60, 43B"},
+    "freeze": {"artifact": "rr07c/installation-e1-freeze.json", "sha256": "2353cf1904443ea2a8b6652dac2cb084d26a80c0943ae68d49c7744b56d9e2df", "bytes": 1782, "frozen": "f07ff11 parent 2b799c7 tree a437555c; blob-source equivalence verified"},
+    "formal_a": {"artifact": "rr07c/formal-a-collect.txt", "sha256": "d606518db2808f96b9327d86c301adfde914131062955eaaaa6d83eb665c7f77", "bytes": 350078, "collected": 4631},
+    "formal_b": {"artifact": "rr07c/formal-b-qual-enroll.txt", "sha256": "cf1c777c8ca1b657995969bd1a65f1ebbee012df4150fb6940bf4c06e746123e", "bytes": 1775, "result": "417 passed, 3 skipped, exit 0 (193 qual + 227 enroll + 3 established local conditional skips)", "deviation": "supplementary -rs skip enumeration (formal-b-skips.txt 9b0450a8) disclosed as over-budget invocation"},
+    "formal_c": {"artifact": "rr07c/formal-c-gov.txt", "sha256": "85781d5cf46e5efb0caa742745df384b08f31ca5f2d54bdd1103c5a52f5a7391", "bytes": 1439, "result": "85 passed, exit 0"},
+    "formal_d": {"manifest": "rr07c/formal-d-manifest.txt 8c737439, 118B", "policy": "rr07c/formal-d-policy.txt a724e77e, 116B", "inventory": "rr07c/formal-d-change-inventory.txt 2e1fb1c1, 438B", "result": "no-structural-failures; digests unchanged; pyproject.toml classified OTHER"},
+    "formal_e": {"canonical": "rr07c/evidence-rr07c-f07ff11.jsonl fba15dee745d97a064f6770df842b95c9b4c6edd5e9bdd2c6f91794bd0973476, 2845416B", "console": "formal-e-console.txt c34c4cd6, 9511B", "enforce": "formal-e-enforce.txt f4668b34, 716324B", "result": "4631 collected / 4614 passed / 17 established local skips / 0 failed / exit 0 in 32:52; env local-windows-py3.14; otel 1.45.3 + fastapi 0.165.1 verified"},
+    "pin_maintenance": "recorded: fastapi 0.165.1 + otel-api >=1.46.0 incompatible (telemetry get_logger signature); pin 1.45.3 temporary; retirement requires separate authorization",
+    "ecg": "tracked as proposed future improvement only"
+  },
+  "T2_original_ci": {
+    "run": "47419842967", "attempt": 1, "event": "pull_request", "head": "f07ff11",
+    "tested_merge": "bc6e8369c902ca42f2645bacee04ec28e601e2b0", "parents": ["2b799c7", "f07ff11"], "tree": "a437555c == candidate tree",
+    "jobs": {
+      "changes": "success 20:33:51-20:34:10",
+      "package": "success 20:34:13-20:43:20",
+      "backend_3.12": "success 20:34:13-21:32:57 job 145345386014",
+      "backend_3.14": "cancelled 20:34:13-21:49:25 job 145345385961",
+      "frontend": "skipped (path filter) - NOT executed",
+      "tauri-check": "skipped (path filter) - NOT executed"
+    },
+    "conclusion": "cancelled"
+  },
+  "T3_python312_evidence": {
+    "job_id": "145345386014",
+    "pytest_summary": "4621 passed, 10 skipped, 11 warnings in 3455.67s (0:57:35)",
+    "collected": 4631, "passed": 4621, "skipped": 10, "failed": 0, "exit_status": 0,
+    "class_verification_from_extracted_canonical": {
+      "qualification_193_all_passed": true,
+      "enrollment_227_all_passed": true,
+      "protected_1997_present_and_passed": true,
+      "gov_infra_85_all_passed": true,
+      "l91_passed": true, "x10_passed": true
+    },
+    "arm_only_deepseek": "skipped - established legitimate CI skip restored (anomaly gone)",
+    "exact_10_skips": ["test_c15_cli_detect::test_symlink_rejected", "test_c15_cli_detect::test_symlinked_ancestor_rejected", "test_c2b2a_validation_permit::TestApprovalFilesystem::test_group_writable_approval_refused", "test_c2b2a_validation_permit::TestArm::test_arm_only_deepseek_no_generic_switch", "test_m3::test_release_resolution_real_github", "test_m4_2a::TestRealSdServer::test_no_model_startup_and_readiness", "test_m4_2a::TestRealSdServer::test_real_forced_exit_detected_and_reaped", "test_m4_2a::TestRealSdServer::test_real_graceful_stop", "test_m4_2a::TestRealSdServer::test_real_port_collision_fails", "test_m4_2a::TestRealSdServer::test_real_stdout_is_drained"],
+    "governance": "manifest/policy/tested-identity/change-inventory enforce all success; evidence verify no-structural-failures, violations []",
+    "resolved": {"opentelemetry_api": "1.45.3", "fastapi": "0.165.1", "python": "3.12.10", "pytest": "9.2.0"},
+    "artifact": {"id": "15891457211", "name": "governance-evidence-backend-312-47419842967-1", "zip_sha256": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3 (matches upload-step digest)", "jsonl_sha256": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b", "jsonl_bytes": 2844294, "header_asserted": "commit bc6e8369 tree a437555 env ci-windows-py3.12 run 47419842967 attempt 1 job backend-312"}
+  },
+  "T4_packaging": {
+    "job": "package success 20:34:13-20:43:20 (~9min)",
+    "scope": "pip install -e . (production leg); frozen PyInstaller sidecar build; sidecar smoke executed; NSIS packaging completed",
+    "artifact": {"id": "15888206169", "name": "atomic-dream-engine-nsis", "bytes": 76707671},
+    "classification": "packaging + frozen-sidecar smoke verified; NOT full installed-application human acceptance"
+  },
+  "T5_cancelled_314": {
+    "job_id": "145345385961",
+    "window": "job 20:34:13-21:49:25 (75:12); Tests step 20:35:04-21:49:22 (74:18)",
+    "timeout_config": "timeout-minutes: 75 (ci.yml backend-314)",
+    "termination": "KeyboardInterrupt in pytest; '##[error]The operation was canceled.' at 21:49:22",
+    "last_progress": "62% at 21:49:00; first progress 1% at 20:39:26",
+    "rate": "uniform ~57s per 1% (~46 tests); no stall detected; zero FAILED lines in retained output",
+    "canonical_evidence": "UNAVAILABLE - upload step conditioned on Tests completion; skipped",
+    "pytest_exit_status": "unavailable - not retained; NOT inferred",
+    "partial_log": "job-145345385961-backend-314.log sha256 cbe121c0c5f726139f03dc65b81b3d78fe2b5e0569af8c744a55cbc860635ffb, 77495B",
+    "resolved_before_tests": {"opentelemetry_api": "1.45.3", "fastapi": "0.165.1"},
+    "pre_test_steps_all_success": true
+  },
+  "T6_timing_reconciliation": {
+    "earlier_accepted_report": "3.12=46:24, 3.14=48:50 = pytest-internal durations (2784.94s / 2930.67s from green-run summary lines)",
+    "stop_report": "3.14=50:23 = full job wall time (15:58:18-16:48:41)",
+    "green_run_47370655947": {
+      "pytest_internal": {"312": "2784.94s (46:24)", "314": "2930.67s (48:50)"},
+      "tests_step": {"312": "15:58:55-16:45:33 = 46:38", "314": "15:59:31-16:48:34 = 49:03"},
+      "job_wall": {"312": "15:58:18-16:45:40 = 47:22", "314": "15:58:18-16:48:41 = 50:23"}
+    },
+    "discrepancy_resolution": "NO reporting error - three nested measurement boundaries (pytest-internal < Tests-step < job-wall). Earlier report quoted pytest-internal; stop report quoted job-wall.",
+    "this_run_47419842967": {
+      "pytest_internal_312": "3455.67s (57:35) = +24.1% vs green 3.12",
+      "tests_step_314": "74:18 at cancellation (62% progress) - projected ~115+min, explicitly a projection not a measurement",
+      "per_test_rate": "3.14 this run ~1.45s/test vs green 3.14 ~0.63s/test vs this run 3.12 ~0.75s/test"
+    },
+    "cause_classification": "UNESTABLISHED - runner hardware/contention/resource explanations are hypotheses only; no diagnostic evidence; per DEC-RR07-15 no infrastructure root cause claimed"
+  },
+  "T7_dependency_evidence": {
+    "backend_312": "pip install -e .[dev] success 34s; opentelemetry-api-1.45.3, fastapi-0.165.1 + 36-item installed list",
+    "backend_314": "pip install -e .[dev] success 34s; opentelemetry-api-1.45.3, fastapi-0.165.1 + 39-item installed list",
+    "apparent_diff_reconciled": "click-8.5.1, colorama-0.4.6, packaging-26.4 absent from 3.12 newly-installed list because ALREADY SATISFIED in pre-seeded runner env at identical versions (verified 'Requirement already satisfied' lines) - reporting artifact, not version divergence",
+    "package_version_equivalence": "established for all compared packages",
+    "package_distribution_hash_equivalence": "NOT established (hashes not part of retained evidence)",
+    "interpreter_equivalence": "not claimed (3.12.10 vs 3.14.10 - different by design)",
+    "runner_equivalence": "not established",
+    "pin_contribution_to_degradation": "NOT excluded - owner guidance honored: pin's possible contribution to slowdown not ruled out by retained evidence; mechanism remains unestablished"
+  },
+  "T8_custody": {
+    "formal_f_reconciliation": "rr07c/formal-f-reconciliation.json sha256 3b027b58a5095c3694559bf3ce87fb27a4b17958d603609ea48dc6f14c6793f8, 8175B - MATCHES reported",
+    "ci_artifacts": {
+      "job-145345385961-backend-314.log": "cbe121c0c5f726139f03dc65b81b3d78fe2b5e0569af8c744a55cbc860635ffb / 77495B",
+      "job-145345386014-backend-312.log": "3fae2350c09dfa486d524f87633b76030f6111ee75db6d241397384c517d9b5b / 2281883B",
+      "evidence-backend-312-15891457211.zip": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3 / 168226B",
+      "evidence-312-extracted/evidence-backend-312.jsonl": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b / 2844294B"
+    },
+    "local_canonical": "rr07c/evidence-rr07c-f07ff11.jsonl fba15dee / 2845416B",
+    "unavailable": ["3.14 canonical evidence artifact (never uploaded)", "3.14 pytest exit status", "3.14 complete dispositions", "3.14 failure/skip accounting beyond 62% progress"],
+    "all_prior_custody_intact": true
+  },
+  "T9_recovery_readiness": {
+    "cancelled_job_id_verified": "145345385961 (backend (3.14), conclusion cancelled)",
+    "mechanism": "gh run rerun 47419842967 --job 145345385961 (existing GitHub Actions targeted job rerun; creates attempt 2 on same run)",
+    "dependency_scope": "backend-314 needs: changes only; NO job depends on backend-314 => targeted rerun re-executes exactly one job; changes conclusion inherited not re-executed; frontend/tauri-check/package unaffected",
+    "expected": {"attempt": 2, "new_314_job_id": "assigned at rerun", "inherited": "changes/package/frontend/tauri-check/3.12 conclusions from attempt 1"},
+    "no_new_commit_no_dispatch_no_pr_event": true,
+    "readiness": "READY"
+  },
+  "T10_stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "limitations_carried": [
+    "3.14 attempt-1 canonical evidence absence (owner-accepted historical limitation, not verification substitute)",
+    "partial 3.14 log custody",
+    "package-hash and runner equivalence not established",
+    "performance degradation mechanism unestablished",
+    "Formal B supplementary -rs enumeration disclosed over-budget deviation"
+  ],
+  "historical_preservation": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH", "14_files_intact": true}
+}

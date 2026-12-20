@@ -1,0 +1,39 @@
+ADR-EVIDENCE-ARCHIVE-HYBRID-AM1 — encryption + key-custody amendment
+(OD202 E1C/E1D; supersedes ONLY the encryption/tool wording of the
+R55A ADR, which remains preserved unchanged)
+
+ENCRYPTION: age authenticated encryption — established age tool,
+public-recipient encryption (-r). NOT 7-Zip/GPG/restic/generic
+AES-256; no custom crypto. R55A's generic-AES wording is amended
+here (original ADR text preserved byte-for-byte).
+
+OPERATING MODEL: public-recipient encryption only. The creation
+agent receives ONLY the owner-approved public recipient string.
+Private identity: owner-generated (age-keygen), owner-held, owner-
+backed-up (independent physical recovery copy); NEVER supplied to
+Devin/ChatGPT/Git/reports/logs/env-dumps. R55C decryption runs
+under owner-controlled operation (owner decrypts or owner runs a
+bounded decryption procedure) — complete per-object plaintext-hash
+verification without private-material exposure.
+
+RECIPIENT ADMISSION (future gate): exact owner-approved recipient
+string; syntax + type verified; bound into the execution seal;
+owner confirms private identity exists + recovery arranged.
+Syntactic validity does NOT establish recoverability.
+
+OBJECT IDENTITIES: plaintext-id = SHA256(plaintext); ciphertext-id
+= SHA256(ciphertext) recorded post-encryption; identical plaintext
+twice-encrypted yields different ciphertext (age nonces) — backup
+= byte-copy of verified ciphertext (hash-comparable), not
+re-encryption.
+
+INDEX: internal (full mapping incl. ciphertext ids + recipient
+label) vs publication-safe (object ids + package + logical path +
+bytes only; no machine paths/credentials/private details).
+Internal index may itself be age-encrypted if it carries sensitive
+paths.
+
+AGE TOOLING: not yet confirmed present; required before creation:
+exact exe path, version, SHA-256, trusted distribution provenance,
+license, recipient-format support. Absent/unresolved -> separate
+tooling-approval owner decision. Do NOT invoke during preparation.

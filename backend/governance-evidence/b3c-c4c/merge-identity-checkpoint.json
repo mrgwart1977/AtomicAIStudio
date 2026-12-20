@@ -1,0 +1,24 @@
+{
+  "artifact": "c4c-merge-identity-checkpoint",
+  "schema": "b3c-c4c-merge/v1",
+  "created_utc": "2026-12-05T04:57:30Z",
+  "merge_command": "gh pr merge 223 --merge --match-head-commit e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+  "invoke_utc": "2026-12-05T04:56:32Z",
+  "merge_exit_status": 0,
+  "merge_commit": "da6246a321524881a535f9c0bc7600a4021f9c80",
+  "merged_at": "2026-12-05T04:56:36Z",
+  "ordered_parents": ["b49607276a2f9105a5f337c89fb3ae80f84fc25b", "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3"],
+  "merged_tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+  "tree_equals_candidate": true,
+  "delta_vs_previous_main": ["M backend/governance/evidence_schema.py", "M backend/governance/protected_manifest.json", "M backend/tests/test_governance_verifier.py"],
+  "blob_equivalence_to_original": {
+    "backend/governance/protected_manifest.json": "6fc765fe1f84970ebd6ece259ad38ebf83512e07",
+    "backend/governance/evidence_schema.py": "737653d7ad41a5c107c832b92068bbbe1aa7c5da",
+    "backend/tests/test_governance_verifier.py": "390900781da92af086d0ca139197b474cf0b8b7c"
+  },
+  "otel_correction": "pyproject.toml unchanged (not in delta); opentelemetry-api==1.45.3 preserved",
+  "pr223": "MERGED 2026-12-05T04:56:36Z",
+  "pr220": "OPEN head 699e34c unchanged",
+  "branch": "feat/u5d0b-b3c4b-controlled-integration retained locally and on origin at e2bdfa0; not deleted",
+  "baseline_promotion": "NOT yet — conditional on Stage C fresh merged-main verification"
+}

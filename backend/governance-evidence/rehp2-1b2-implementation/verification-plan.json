@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp2-1b2-verification-plan",
+ "schema": "rehp2-1b2-verify-plan/v1",
+ "created_utc_observed": "2026-12-12T19:35:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP2-1B2-OD87",
+ "occurrence_ids": {
+  "install": "od87-install-local-2026-12-12",
+  "canonical": "od87-canonical-r2b",
+  "env312": "env-ci-windows-py3.12",
+  "env314": "env-ci-windows-py3.14",
+  "envpkg": "env-ci-windows-package-py3.12"
+ },
+ "frozen_environments": "after successor commit: no env mutation except prospectively listed re-emission/evaluation steps",
+ "legs": {
+  "V1": "static boundary: successor commit/tree/parent/blob identities; authorized file boundary (dep_lock.py, test_governance_dep_lock.py, test_governance_verifier.py, ci.yml, dep-locks/*); YAML validity; ruff on changed files; a87/h9 protected-literal scans",
+  "V2": "full collection: pytest --collect-only on frozen worktree -> exact inventory + dual digests (nodeid-set-lf-utf8/v1, nodeid-order-lf-utf8/v1)",
+  "V3": "REHP-2 focused: test_governance_dep_lock.py (50 nodes) in canonical env",
+  "V4": "mandatory families: test_governance_tei.py(32) + test_governance_aec_eval.py(45) + test_governance_environment.py(42) + test_governance_integrated_verify.py(30) + test_governance_dep_lock.py(50) = 199 expected",
+  "V5": "isolated offline installation evidence: resolver verify, emit-requirements, stage+verify wheelhouse (retained artifacts), --no-index --require-hashes install, editable --no-build-isolation, env-identity re-emit bound to successor commit, drift evaluate - all three env roles",
+  "V6": "D4 smoke + evaluate, packaging comparison, synthetic negative controls (evaluate_smoke failure outcome; kw-only signature discrimination)",
+  "V7": "canonical full backend suite: env-ci-windows-py3.14 runs pytest tests -q -p governance.reporter --governance-evidence on frozen worktree; expect ~5,090 collected (5,070 + 20 new), 0 failures, established skips only",
+  "V8": "post-execution immutability: successor commit/tree unchanged, worktree clean of tracked changes, custody 87/444, main 1e300e38, envs intact"
+ },
+ "commands": {
+  "install": "python -m venv --without-pip; pip26.3 wheel bootstrap via sys.path zip (local retained wheel f3b60b20); dep_lock verify-resolver/emit-requirements/stage-wheelhouse/verify-wheelhouse; pip install --no-index --find-links <wh> --require-hashes -r req; pip install --no-index --no-deps --no-build-isolation -e .",
+  "canonical": "env314/Scripts/python.exe -m pytest tests -q -p governance.reporter --governance-evidence <path> (cwd=worktree/backend)"
+ },
+ "resource": {
+  "envs": 3,
+  "max_storage": "15 GiB",
+  "free_required": "20 GiB (have ~90 GiB)",
+  "canonical_window": "6h max"
+ },
+ "mandatory_stops": [
+  "authority discrepancy",
+  "artifact digest mismatch",
+  "unexpected network access",
+  "install failure",
+  "canonical test failure",
+  "custody discrepancy",
+  "missing interpreter/resolver"
+ ]
+}

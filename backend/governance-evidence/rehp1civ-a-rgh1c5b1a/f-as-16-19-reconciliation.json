@@ -1,0 +1,78 @@
+{
+ "schema": "rgh1c5b1a-fas-reconciliation/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1a",
+ "authority": "DEC-RGH1C5B1A-OD54 §7-10 (authorization text received truncated at §11 'Preserve'; checkpoint/remainder text unavailable)",
+ "created_utc_observed": "2026-12-10T21:20:20Z",
+ "F_AS_16": {
+  "owner_preference": "fine-grained PAT",
+  "scope_matrix": {
+   "resource_owner": "machine account",
+   "repository_selection": "ONLY the development fork (upstream is owned by a different resource owner and cannot be selected — machine account is not a collaborator)",
+   "permissions_required": {
+    "contents": "write (push dev branches, incl. commits touching .github/workflows in the fork — requires workflows:write as well)",
+    "workflows": "write (fork only — needed because dev branches may modify ci.yml; fine-grained equivalent of classic 'workflow' scope)",
+    "pull_requests": "write on the fork is harmless but NOT the mechanism for upstream PRs (upstream can't be selected)",
+    "metadata": "read (automatic)"
+   },
+   "account_permissions": "none required",
+   "expiration": "recommend ≤90 days (max 365)",
+   "revocation": "owner-side, machine-account security settings; instant",
+   "git_transport": "https basic-auth compatible (x-access-token)",
+   "layers_distinguished": "account-level access (machine acct can see all public) ≠ credential-level (PAT only reaches fork writes) ≠ repo-level (fork write, upstream none) ≠ endpoint compat (upstream write endpoints 403) ≠ git transport (https fine for fork push + public fetch)"
+  },
+  "no_upstream_write_anywhere": "PAT structure makes upstream write impossible at credential level — strictest credential boundary of all options",
+  "gh_oauth_not_equivalent": "gh CLI OAuth token carries full 'repo' scope = everything the account can reach (broad, not fork-scoped) — not interchangeable with fine-grained PAT; any OAuth/classic fallback requires separate owner acceptance"
+ },
+ "F_AS_17": {
+  "documented_limitation": "GitHub fine-grained PAT limitations explicitly list: contributing to public repos where the token owner is not a member; contributing as outside collaborator. POST /repos/{upstream}/pulls requires Pull requests:write ON THE UPSTREAM repo — the fork-scoped PAT cannot cover it (different resource owner, not selectable)",
+  "capability_verdict": {
+   "fork_branch_publication": "SUPPORTED (contents:write + workflows:write on fork)",
+   "cross_repo_pr_create": "NOT SUPPORTED by PAT — documented limitation",
+   "cross_repo_pr_update": "NOT SUPPORTED (writes to upstream)",
+   "pr_comments_on_upstream_pr": "NOT SUPPORTED (upstream write)",
+   "pr_metadata_read": "SUPPORTED (public read)",
+   "upstream_workflow_metadata": "SUPPORTED (public read)",
+   "upstream_artifact_retrieval": "SUPPORTED for public-repo artifacts via authenticated or unauthenticated download endpoints; fine-grained PAT read of unselected public repos supported; verify in bounded test",
+   "synthetic_merge_identity": "SUPPORTED (public read via git fetch pull/N/merge or API)",
+   "merged_main_identity": "SUPPORTED (public read)"
+  },
+  "resolution_options": {
+   "A_owner_assisted_pr": "RECOMMENDED — owner opens each upstream PR in the isolated browser (trivial: 'New pull request' → compare across forks → head = machineacct:branch). Consistent with G's owner-executed integration; no additional permission granted; adds owner workload per PR",
+   "B_alternative_narrow_auth": "none narrower exists",
+   "C_oauth_fallback": "machine-account gh OAuth login (repo scope) CAN create cross-repo PRs — requires separate owner acceptance; broadens credential to all repos the account touches",
+   "D_no_implementation": "available if owner-assisted PR unacceptable"
+  },
+  "bounded_test_designed": "post-provisioning read-only/authorized tests: PAT push to fork, PAT 403 on upstream write endpoints (metadata-verified, not mutation probes), artifact download, PR create attempt → expected 403 documented — separately authorized",
+  "no_upstream_collaborator_workaround": "upstream write will NOT be granted to bypass this — that would defeat Alternative G"
+ },
+ "F_AS_18": {
+  "corrected_order": [
+   "prospective migration authority",
+   "verified owner recovery access (isolated env working BEFORE changes)",
+   "agent quiescence",
+   "credential-mechanism inventory (no values)",
+   "approved dev credential available",
+   "remove/isolate owner auth from agent env",
+   "separately-authorized revocation of obsolete agent-reachable owner credentials",
+   "activate dev credential",
+   "read-only principal verification",
+   "effective isolation verification",
+   "owner recovery re-verification",
+   "controlled resumption"
+  ],
+  "notes": "dev credential activation AFTER owner-auth removal so no mixed-credential state; no agent dev ops during unresolved mixed state; no resumption before isolation verified; local logout != remote revocation; unrelated owner credentials untouched; owner recovery never removed"
+ },
+ "F_AS_19": {
+  "corrected": "no unauthorized-mutation probes even where denial expected — a wrong assumption yields a successful unauthorized operation",
+  "preferred": "read-only permission metadata, repo permission inspection, authenticated-principal verification, token-scope verification, documented boundaries, isolated synthetic tests, separately-authorized disposable-repo tests",
+  "live_negative_test_requirements": "exact target, exact operation, bounded consequences, explicit owner approval, defined expected denial, actual remote-outcome reconciliation, mandatory stop on unexpected success; destructive/irreversible probes prohibited",
+  "under_OD54": "no upstream push/merge/release/settings/ruleset probes"
+ },
+ "GR_54_58": {
+  "GR-54": "actual credential scope verified — PAT fork-only matrix established",
+  "GR-55": "cross-repo PR compatibility verified WITHOUT upstream write — documented limitation resolved via owner-assisted PR (A)",
+  "GR-56": "agent resumption gated on verified credential isolation (F-AS-18)",
+  "GR-57": "unsafe live probes prohibited (F-AS-19)",
+  "GR-58": "accidental staging of private evidence into public forks prohibited — F-AS-12 preflight carried forward"
+ }
+}

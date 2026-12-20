@@ -1,0 +1,16 @@
+{"control": "PD-01", "t": 1797468687.2694626, "mono": 400894.046, "pid": 48956, "ct": 134419422872654490, "parent": 34528, "self_in_job": true}
+{"control": "PD-01", "t": 1797468717.290582, "mono": 400924.062, "phase": "end", "alive_seq": [true, true, true, true, true, true, true, true], "exit": 0, "result": "PASS"}
+{"control": "PD-02", "t": 1797468717.3121254, "mono": 400924.093, "pid": 46616, "ready": "rdy", "handle_ct": 134419423172917032}
+{"control": "PD-02", "t": 1797468717.3141675, "mono": 400924.093, "phase": "end", "exit": 1, "result": "PASS"}
+{"control": "PD-03", "t": 1797468722.3177717, "mono": 400929.093, "pid": 10676, "alive_at_5s": true, "exit": 259}
+{"control": "PD-03", "t": 1797468722.3191926, "mono": 400929.093, "phase": "end", "exit": 1, "result": "PASS"}
+{"control": "PD-04", "t": 1797468724.0679643, "mono": 400930.843, "grandchild_alive": true, "result": "PASS"}
+{"control": "PD-05", "t": 1797468731.0760734, "mono": 400937.843, "probe_pid": 47568, "alive_3s": true, "alive_7s": true, "exit": 259, "result": "PASS"}
+{"control": "PD-06", "t": 1797468734.0810647, "mono": 400940.859, "inherit_alive": true, "nowindow_alive": true, "result": "PASS"}
+{"control": "PD-07", "t": 1797468734.0830622, "mono": 400940.859, "self_in_job": true, "probe_in_job": true, "result": "FAIL"}
+{"control": "PD-08", "t": 1797468735.1460955, "mono": 400941.921, "grandchild_pid": 34768, "parent_exited": true, "survived_parent_exit": true, "result": "PASS"}
+{"control": "PD-09", "t": 1797468736.1492076, "mono": 400942.921, "pid": 47228, "assigned": true, "dead": false, "result": "FAIL"}
+{"control": "PD-10", "t": 1797468737.155257, "mono": 400943.937, "target_dead": false, "sentinel_alive": true, "sentinel_in_job": true, "result": "FAIL"}
+{"control": "PD-11", "t": 1797468741.228917, "mono": 400948.0, "log": [{"kind": "probe", "pid": 2260, "ct": 1797468737.2112627}, {"kind": "job-assign", "ok": true, "wl": 45244}, {"kind": "probe-check", "alive": true, "exit": null}], "probe_survived_termination": true, "result": "PASS"}
+{"control": "PD-12", "t": 1797468743.234699, "mono": 400950.015, "pid": 24756, "creation_time_stable": true, "exit": 1, "result": "PASS"}
+{"control": "SWEEP", "t": 1797468743.9231882, "mono": 400950.703, "residual": true, "raw": "{\n    \"Count\":  4\n}"}

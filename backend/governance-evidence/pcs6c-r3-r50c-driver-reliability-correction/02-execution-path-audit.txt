@@ -1,0 +1,24 @@
+R50C STAGE-B — DRIVER EXECUTION-PATH + VECTOR-PATH AUDIT
+EXECUTION-PATH AUDIT (probe_r50a, read-only):
+  load/AST/extraction — VERIFIED WORKING (R50B execution: all asserts passed,
+    main() scope + unique vkind selection produced correct targets).
+  namespace binding — complete ({os,json,time,threading,ctypes,datetime,
+    hashlib,ENV}; L=CaseLedger() fresh per context).
+  vector construction/inputs — 23/17 preserved verbatim.
+  BOOKKEEPING — DEFECT (T3): old_nviol/new_nviol invoked UNGUARDED in the
+    rec dict literal (r50a :146-147), outside the try wrapping run_postcheck;
+    non-dict record -> AttributeError at :120 -> module-level crash -> V14-23
+    lost + results file never written.
+  extracted substantive path — correct (exec post_src with bound STOP_OK/
+    check; record->post-check->override->abort chain real).
+  result persistence — DEFECT-ADJACENT (T4/reliability): single write at
+    module end; any crash erases all completed-vector evidence.
+  summary/exit — reached only on full completion.
+VECTOR-PATH MATRIX (23 vectors): V01-V13,V15-V17 paths clean (dict records;
+  bookkeeping safe). V14 (non-dict) -> old_nviol raises, new_nviol raises,
+  extracted post-check raises at e.get("kind") — EXPECTED outside-domain
+  exception class; required: all three legs independently classified
+  exception. No other unguarded helper found (audit complete).
+EVALUATION INDEPENDENCE (S.20): bookkeeping is DIAGNOSTIC (old-formula delta
+  evidence); extracted post-check is the MANDATORY substantive leg; neither
+  may suppress the other. Option C implements independent guarded legs.

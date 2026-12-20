@@ -1,0 +1,30 @@
+{
+  "artifact": "rehp1c3rec-stage-s-e3",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [15, 16, 17, 18],
+  "created_utc_observed": "2026-12-05T21:52:00Z",
+  "timestamp_provenance": "machine-observed",
+  "stage_s_correction": {
+    "authorization": "DEC-REHP-214 - exactly one correction limited to the two established loop-variable optional-field guards in _check_artifact",
+    "before": {"sha256": "aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6", "bytes": 62767},
+    "after": {"sha256": "9bf86d409b11bae9d102b2441f7da926bdb9b6cf7c5a9c56e96b6a19d2df34fe", "bytes": 62767},
+    "actual_diff": "exactly 2 lines changed in _check_artifact, lines ~421/~424: 'if k in obj:' -> 'if obj.get(k) is not None:' on the (recorded_sha256, measured_sha256) digest loop and the (recorded_size_bytes, measured_size_bytes) integer loop; 2 insertions, 2 deletions, nothing else",
+    "scope_compliance": "no test modification, no other source change, no modification of the previous 34 sites, no refactor, no schema expansion, no new regression identities, exact non-null validation preserved",
+    "semantics": "explicit null resolves to the established absent default; non-null digests/sizes still receive exact _check_digest/_check_int validation; absent measurement is NOT treated as verified (recorded-only findings still emitted)"
+  },
+  "e3_authorization_association": "DEC-REHP-215 - separately authorized recovery invocation; NOT a third invocation under the original exhausted CEVIF allowance (E1+correction+E2 preserved); exactly one invocation authorized; no E4",
+  "e3_execution": {
+    "invocation": ".venv/Scripts/python -m pytest tests/test_governance_aec.py -q",
+    "cwd": "backend/",
+    "execution_identity": "E3 recovery verification, post-Stage-S corrected source sha256 9bf86d40",
+    "actual_process_exit": 0,
+    "exit_captured_directly": true,
+    "result": "53 passed, 1 warning in 0.15s",
+    "all_53_predeclared_identities": "executed and passed",
+    "failures": 0,
+    "unexpected_skips": 0,
+    "requirement": "53 passed + zero failures + exit 0 - SATISFIED"
+  },
+  "source_identity_verified": "E3 executed against corrected source sha256 9bf86d409b11bae9d102b2441f7da926bdb9b6cf7c5a9c56e96b6a19d2df34fe (exact post-correction bytes)",
+  "cevif_distinction": "original allowance remains permanently exhausted (E1 fail, correction, E2 fail preserved); E3 is the separate recovery authorization of DEC-215 - distinguishable invocation identity, separate budget, no retroactive reclassification"
+}

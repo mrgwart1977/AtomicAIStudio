@@ -1,0 +1,24 @@
+{
+  "record": "od64-static-semantic-review",
+  "scope": "read-only/static documentation review only; no test collection/execution, no build, no CI",
+  "checks": {
+    "permitted_file_boundary": "PASS - exactly 3 tracked files: new doc + AGENTS.md + ROADMAP.md; zero source/test/workflow/config changes",
+    "originating_content_coverage": "PASS - doc covers all 19 required content items (disposition, architecture, IV-A, IV-B, boundary, schemas, inventories, failures, publication/integration, checkpoint, baselines, mechanical authority, custody, limitations, non-activation, deferrals, holds, remaining conditions, next dependency)",
+    "authority_reference_accuracy": "PASS - P11/OD-1..OD-8/OD62/OD63/DEC references match sealed records",
+    "identity_digest_fidelity": "PASS - commit/tree/blob SHAs verified against git objects (c9229dc/4603a9ba; blobs f774a343/e6494ced/f56dbb3c; boundary blobs fb9cca65/89412b19/00bd7640)",
+    "historical_failure_disposition": "PASS - OD58 failure recorded as permanently failed with additive correction; no reclassification",
+    "unique_vs_repeated_accounting": "PASS - 45 unique identities vs 225 repeated outcomes explicitly distinguished; 160/160 mandatory",
+    "checkpoint_baseline_distinction": "PASS - substantive checkpoint 0f73761c vs repository-main advancement distinguished; doc stage requires no promotion",
+    "non_activation_language": "PASS - NOT_EVALUATED, no execution permission, no automatic acceptance",
+    "independent_holds": "PASS - REHP-1D, RGH-1D, Track A, AEC-R13..15, C4, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4 coverage, worktree disposition, production/release/provider/downloads/spending all held",
+    "ivd_pending_status": "PASS - no premature IV-D closure claim; 'prepared record, not an effective closure'",
+    "rehp1d_dependency": "PASS - named as next originating substantive dependency",
+    "agents_operational_instructions": "PASS - all command/workflow/approval-gate/mandatory-stop/protected-inventory text byte-identical; only 4 descriptive sentences updated",
+    "roadmap_scope": "PASS - single bounded cell update; unrelated stale REHP-1B statement unchanged (F-IVD-07 - deferred, not corrected)",
+    "credentials_sensitive_content": "PASS - none present",
+    "executable_technical_changes": "PASS - none (3 .md files only)",
+    "internal_evidence_references": "PASS - all referenced package dirs exist in custody",
+    "material_contradictions": "PASS - none found"
+  },
+  "disposition": "STATIC SEMANTIC REVIEW: ALL PASS"
+}

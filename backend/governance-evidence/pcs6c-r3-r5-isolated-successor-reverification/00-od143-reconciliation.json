@@ -1,0 +1,10 @@
+{
+  "schema": "pcs6cr3r5-od143-recon/v1",
+  "events": "E1/E2/E3 + restoration ledger R1/R2/R3 preserved",
+  "stage_accounting": "R1,R2 executed under OD141 authority; R3 under OD142; effective source: index (== HEAD blob content, verified by hash-object equivalence); documented, not silent",
+  "e3_window": "(09:42 seal, ~10:1x discovery) — in-run presence during V6/V7 indeterminate, not fabricated",
+  "dependency": "zero test dependence on the 10 root paths (static)",
+  "seal_scope": "full `git diff` digest == full-tree integrity at seal instant",
+  "eligibility": "content-eligible; F-2-780 process discrepancy → Path B selected",
+  "new_finding": "F-2-780 permanent; original reports unchanged; this file append-only clarification"
+}

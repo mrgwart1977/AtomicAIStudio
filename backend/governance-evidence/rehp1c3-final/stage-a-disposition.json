@@ -1,0 +1,24 @@
+{
+  "artifact": "rehp1c3-final-stage-a-disposition",
+  "schema": "rehp1c3final-stagea-dispo/v1",
+  "deliverables": [27],
+  "created_utc_observed": "2026-12-06T14:38:51Z",
+  "timestamp_provenance": "machine-observed",
+  "verdict": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "criteria": "all J1-J20 required findings established from retained evidence + fresh read-only GitHub/filesystem verification; zero pytest/verifier/CI invocations under this stage",
+  "nonblocking_limitations_within_established_scope": [
+    "original E1/E2 engineering failures and exhausted CEVIF allowance (preserved)",
+    "separately authorized successful E3 (DEC-215)",
+    "prospectively approved two-file allocation (DEC-208/221; earlier trigger NONE ESTABLISHED under complete-letter reconciliation)",
+    "original incomplete Python 3.14 CI execution (incomplete verification, preserved separately)",
+    "DEC-REHP-228 exact cross-attempt exception for run 47604111051 only",
+    "recorded-only historical evidence accurately classified (E1/E2 console output, correction mechanism)",
+    "declared-timestamp imprecision in stage-r record (ordering satisfied)",
+    "formal-a-e normalization-blind sha phrasing (corrected in J8)",
+    "L-a nonuniform strict-null semantics (3 reachable-not-exercised fail-closed sites)",
+    "L-b AEC-R14 structural-only distinction",
+    "abbreviated delivery-report omissions where complete retained evidence establishes the findings"
+  ],
+  "newly_ratified": "NONE - no new material procedural violation, material implementation defect or unresolved requirement ratified",
+  "merge_gate": "Stage B authorized: pre-merge verification then exactly one gh pr merge 229 --merge --match-head-commit ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"
+}

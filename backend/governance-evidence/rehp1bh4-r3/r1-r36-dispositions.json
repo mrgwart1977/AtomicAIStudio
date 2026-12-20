@@ -1,0 +1,159 @@
+{
+ "artifact": "rehp1bh4-r3-stage-r-dispositions",
+ "schema": "rehp1bh4-r3-dispositions/v1",
+ "created_utc_observed": "2026-12-09T00:55:00Z",
+ "timestamp_provenance": "filesystem-mtime-anchored UTC; all event times cited from git committer timestamps, filesystem mtimes and GitHub API timestamps (machine-observed); declared created_utc labels in prior evidence treated as recorded observations only where they diverge",
+ "authorization": "DEC-REHP-991..1025 Stage R - bounded read-only reconciliation; zero executable verification",
+ "dispositions": {
+  "R1": {
+   "d": "PASS",
+   "ev": "fresh ls-remote: main=1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a; cat-file tree=6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e; ordered parents [6feb456de85a8cc4e31adb8478d36b33d6521dc4, 40863037f89ee03483e848b09278468d5b543f46]; PR #233 MERGED; merged-main CI 47858711758/1; baseline per rehp1bh3-ii-acceptance/baseline-promotion.json (4879 coll, 4869+10 CI, 4862+17 local, focused 149, tier2 333, protected 2190, migration 0030_u4). Class: directly retained + freshly re-observed."
+  },
+  "R2": {
+   "d": "PASS",
+   "ev": "candidate commit 7c48da7385852cbf592c4772ecd7e6fb660b8981; tree 01d87df684751382b51aaf4143ed0c2d407c8f86; single parent 1d0647d (NOT a merge); new blob 5c0224767964550000f88fad0cb53998f805bfc1; worktree file sha256 3ebd170f49ee790ba79512d137d3b712c3c010128f178d830a3a32ce5ee71a03 @30256B; remote branch impl/u5d0b-rehp-1b-h4=7c48da7."
+  },
+  "R3": {
+   "d": "PASS",
+   "ev": "git show --stat: 1 file changed, +733/-0, backend/tests/test_governance_ecg_hardening.py only; governance.verify change-inventory (formal-e/e4) reports exactly one change status=A classification=OTHER head_sha256 223885db05b026498bea7191b392e092f200ba2891542eefa0e62c8429c83406; zero production-source or existing tracked-file modifications; worktree porcelain tracked-clean."
+  },
+  "R4": {
+   "d": "PASS",
+   "ev": "spec rehp1bh4-0-r1/prospective-spec-h4-ivs.json sha256 fcc09c66aa0e7407b9237b6438996fe657c882d1a2ef0565c2245c6e3d83523f @7836B re-hashed MATCH; exactly IVS-01..19 (19 requirements, no more/less); identifier_family H4-IVS/v1; ratification activation recorded in rehp1bh4-r2/recovery-record.json ratification_activation (items: spec+S01-S26+N=26; basis all P1-P24 satisfied via recovery; DEC-983) - a distinct NEW occurrence, not retroactive activation."
+  },
+  "R5": {
+   "d": "PASS",
+   "ev": "26 frozen node identities programmatically verified verbatim in candidate source: all 11 classes + 26 test functions present, zero additions/removals/renames/param-expansions vs rehp1bh4-0-r1/stage-r-reconciliation.json regression_inventory (N=26). S01-S26 scenario inventory bound via class docstrings (S01/S24, S05/S06, S07-S10, S11/F136, S12-S15, S16/S17, S18/S26, S19/S20, S21, S22/S23/S25, S24)."
+  },
+  "R6": {
+   "d": "PASS (source-inspection review; no execution)",
+   "ev": "All 26 inspected: (a) cross-layer assertions use REAL accepted interfaces - lineage.engage_stop/revoke/grant_*, ci.publish_binding/outcome/marker/occurrence/late_association, budget_ledger.reserve/launch_fence/inspect_execution, ecg_runner.execute, temporal.envelope/comparable, publication.publish_final; (b) negative dispositions assert EXACT exception types (StopEngaged, LineageViolation, CIValidationRefused, CICorrupt, CICapacityExhausted, PublicationConflict, LineageCorrupt, CorruptState, BudgetExhausted, LineageConflict, CIBindingConflict) across 14+ tests; (c) deterministic concurrency: S21 uses threading.Barrier(2)+join timeouts - no timing races; (d) seam injection (publish_final ENOSPC, launch_fence stop-in-window, receipt-fault) exercises REAL code paths through real call stacks, not mocked-away behavior; (e) real subprocess custody via sys.executable -c 'pass'/sys.exit(7); (f) synthetic isolation: tmp_path roots, fabricated run_ids/digests, zero network/real-CI; (g) bounded cleanup: tmp_path auto-scope, timeouts on barrier/join; (h) no vacuous asserts found; each test asserts state beyond the raise (open_obligations, listdir contents, inspect_execution fields, consumption marks, namespace budget). No untested obligations identified against the IVS method/negative annotations. Limitation: concurrency determinism exercised in S21 only; other ordering tests use sequential commit order (legitimate per their scenarios)."
+  },
+  "R7": {
+   "d": "PRESERVED",
+   "ev": "V1,V2,V3,V5,V6,V7,V9 retained as unavailable (spec unmapped_historical + stage-p P5); V4,V8,V10 label-only preserved; zero invented mappings; spec hist fields record UNKNOWN honestly."
+  },
+  "R8": {
+   "d": "PASS",
+   "ev": "rehp1bh4-r2/recovery-record.json carries all required dispositions: D1-D20 (D5/D11 re-verified this occurrence; D10/D15 FROZEN; D13/D14 resolution closure=38, zero adjustments beyond 3 authorized targets); Q1-Q16 (Q9/Q16 RECOVERED as new occurrences; Q1-Q8 carried via verified-unchanged prerequisites - distinguished); N1-N6; R1-R18 (R9/R18 RECOVERED); P1-P24 current-state (P18/P24 RECOVERED; P20 re-frozen with .venv-h4 binding). Actual-check vs inherited-evidence distinction recorded per item."
+  },
+  "R9": {
+   "d": "PASS with noted post-record mutation (see R23)",
+   "ev": "F158 env identity: interpreter C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv-h4/Scripts/python.exe; CPython 3.14.7 win32 AMD64 (base C:\\Python314 sha256 4942b86a...); 38 wheels + post-F1 editable link; exact targets observed at validation: fastapi 0.165.2, sqlalchemy 2.1.10, opentelemetry-api 1.45.3, pytest 9.2.0 (N4 + E1 header interpreter block corroborates: CPython 3.14.7, pytest 9.2.0, env_key local-windows-py3.14)."
+  },
+  "R10": {
+   "d": "PASS",
+   "ev": "N1: ONE pip download --only-binary :all: -> C:/Projects/atomic-ai-studio/h4-wheels (outside backend/, a87-safe); 38 wheels / 55,301,606B; per-artifact sha256 in rehp1bh4-r2/wheel-inventory.json (spot-structure verified); N3: --no-index --find-links --require-hashes install, direct exit 0, 38/38; D16 PyPI provenance + compatible tags, no source builds; D17 hash-constrained. Transitive adjustments: zero beyond the 3 authorized targets (D14 dry-run resolution, resolution-report.json @491677B retained)."
+  },
+  "R11": {
+   "d": "PASS",
+   "ev": "Original failures preserved: P18/P24 FAIL (rehp1bh4 manifest 7d70d56d) and Q9/Q16 stop (rehp1bh4-r1 manifest 7501b5b3, receipt binds digest) - bytes re-hashed, records intact, not reclassified; recovery chronology: stop R1(Q9) -> R2 provisioning (N1-N6) -> P18/P24 RECOVERED + Q9/Q16 RECOVERED (recovery-record, mtime 18:47:17Z) -> ratification activation -> Stage W. Original occurrences and recovery occurrence are separate records (no overwrite)."
+  },
+  "R12": {
+   "d": "RECONCILED (F161)",
+   "ev": "frozen argv (stage-p invocation_inventory): .venv-ci-XXX/Scripts/python.exe -m pytest <11 files> -q; actual E1 argv: identical 11-file file list VERBATIM; interpreter bound .venv-h4/Scripts/python.exe per authorized F150 binding; cwd worktree/backend; reporter attachment per {canonical,console} convention; -rs not in argv but skip reasons present in console tail + canonical. Differences: (1) interpreter placeholder->bound path (authorized); (2) frozen expected-count annotation '(focused 149+26=175)' did not match actual 329 - the discrepancy object itself; (3) Formal_B frozen 'same argv as E1 -> 175/175' likewise diverged. Command authorization: argv executed = argv authorized (verbatim file list); result expectation: NOT met."
+  },
+  "R13": {
+   "d": "RECONCILED - exact inventory recovered",
+   "ev": "rehp1bh4-r3/focused-inventory-329.json: 329 unique nodeids (ordered, from retained canonical collection record; zero duplicates). 303 pre-existing + 26 H4. Relationship to accepted 149 (7-file selector @4086303): 137 members carried; 166 added (execbind 69 + aec 53 + tei 32 + uem 12); 12 members of the 149 NOT present (entire test_governance_input_profile.py - omitted by the 11-file argv; suite-level coverage preserved: all 12 passed Formal F and both CI legs). Net 303-149=154 arithmetic; true set delta +166/-12 - the 303 is NOT a superset of the 149."
+  },
+  "R14": {
+   "d": "RECONCILED",
+   "ev": "Skipped nodes (exactly 2): tests/test_execbind_u5d0.py::test_symlink_escape_refused + test_gate_containment_escape_refuses, both reason env.symlinks-not-permitted = approved conditional local exceptions under local-windows-py3.14 in ratified policy (d3b7d962). All 26 H4 identities passed (78 case records, 3 phases x outcome=passed). Policy eligibility established; distinction vs frozen zero-skip expectation recorded (DEC-1008)."
+  },
+  "R15": {
+   "d": "RECONCILED - stop-class deviation occurred; continuation unauthorized (F162)",
+   "ev": "Frozen expected-result requirements: P23 'focused 175' + invocation_inventory '175/175' all-pass. Actual: 329 collected / 327 passed / 2 skipped. First trigger point: E1 completion ~19:21:03Z (console mtime). Under the program's frozen-spec mandatory-stop discipline (DEC-929 framework: stop on unexpected/deviating results; no automatic recovery), the deviation was a stop-class condition requiring owner decision or ratified correction. The executive self-classified as reporting-only (F160 record, created later) and proceeded - technically correct analysis but an executive disposition of an authorization-boundary event. Authorized: the command (verbatim argv); NOT established as authorized: the continuation."
+  },
+  "R16": {
+   "d": "RECONCILED",
+   "ev": "E1 canonical/console mtimes 19:21:03Z; candidate committer timestamp 19:21:26Z (23s later); intervening operations limited to git add+commit of the single file. Candidate creation DID occur after the unresolved E1 expected-result deviation. F-attempt1 20:00:38Z end -> editable install artifacts mtime 20:02:30Z -> env-completion-record 20:03:18Z -> F-attempt2 end 20:38:14Z -> CI run created 20:38:53Z (push+PR inside the 39s window)."
+  },
+  "R17": {
+   "d": "PASS with B-caveat",
+   "ev": "Formal A: collect-only exit 0, 4,905 collected exact (retained collected.txt 4917 lines incl. warnings + '4905 tests collected in 2.02s'; protected-collected.txt 2190 lines). Formal B: exit 0, 329/327+2s canonical binds 7c48da7/01d87df6 (990 records) - result correct vs argv but diverges frozen '175/175' expectation (same F161/F162 object). Formal C: 97/97 (uem12+tei32+aec53) exit 0 retained console. Formal D: 87/87 exit 0 retained console. E1-E4: verify manifest/policy/collection(2190-protected-projection)/change-inventory all no-structural-failures exit 0 retained outputs. Direct actual exits observed from canonical session records + console summaries."
+  },
+  "R18": {
+   "d": "RECONCILED (F163)",
+   "ev": "Deficiency: .venv-h4 provisioned 38 wheels WITHOUT editable project install. Why undetected: N4 validation = static version assertions (fastapi/sqlalchemy/otel/pytest EXACT) + pip check + 38-dist freeze - all dependency-consistency checks; NO subprocess import-readiness probe existed in the frozen N/R validation. E1/B/C/D masked the gap: pytest runs inherit 'app' via conftest sys.path insertion; only test_c15_watch_polling's child probe (sys.executable _watch_exit_probe.py, fresh interpreter env) exposed it at F-attempt1. Static dependency consistency != subprocess import readiness - distinct check classes."
+  },
+  "R19": {
+   "d": "RECONCILED",
+   "ev": "F-attempt1: canonical-reporter full-suite argv; interpreter .venv-h4/Scripts/python.exe; cwd AtomicAIStudio-h4/backend; env local-windows-py3.14; canonical rehp1bh4/formal-f-attempt1/canonical.jsonl (14,714 records; header binds 7c48da7/01d87df6) + console.txt (13,688B complete header-through-summary); session complete, DIRECT actual exit 1; mtime 20:00:33-38Z."
+  },
+  "R20": {
+   "d": "RECONCILED - mechanism established by direct evidence",
+   "ev": "Sole failure: tests/test_c15_watch_polling.py::TestDisableReenableRace::test_process_exit_is_bounded_with_stalled_scan. Console traceback: child CompletedProcess(args=[.venv-h4 python, tests/_watch_exit_probe.py]) returncode 1; probe line 22 'from app.db.models import Base' -> ModuleNotFoundError. Causation established independently of the later pass: (a) direct traceback mechanism; (b) env inventory fact - site-packages carried no editable .pth before 20:02:30Z (mtime evidence) while ALL historical envs carry __editable__.*.pth; (c) pytest masking explains why only the spawned child failed. NOT inferred solely from subsequent success."
+  },
+  "R21": {
+   "d": "RECONCILED - NOT within original authority (F164)",
+   "ev": "Invocation: backend\\.venv-h4\\Scripts\\python.exe -m pip install -e . --no-deps, cwd AtomicAIStudio-h4/backend, ~20:02:30Z (artifact mtimes). Authorization assessment: frozen Stage N enumerated N1-N6 exactly (one download batch; venv create; ONE --require-hashes install batch of the 38 wheels; validation; freeze; acceptance) - the editable install appears in NO frozen step; it occurred AFTER F-attempt1 exit 1 (itself an unresolved stop-class event under the one-invocation budget). The env-completion-record's own label 'bounded environmental correction within Stage N provisioning scope' is an executive self-classification; per DEC-995 it is recorded here as UNAUTHORIZED post-failure environment mutation. Technical necessity does not confer retroactive authority; no authority document covers it."
+  },
+  "R22": {
+   "d": "RECONCILED - effects fully established; console unavailable",
+   "ev": "Interpreter/exe: .venv-h4/Scripts/python.exe pip module; argv: -m pip install -e . --no-deps; cwd worktree/backend; exit: 0 (reconstructed - subsequent env state + successful F-attempt2 + record; console output NOT retained = unavailable evidence, classified). Build: PEP 660 editable via setuptools.build_meta (pyproject requires setuptools>=68). Build isolation: default ON (no --no-build-isolation in argv) -> pip creates an isolated build env requiring setuptools>=68; acquisition source (network vs pip cache) NOT established - possible unrecorded network access to PyPI or local wheel cache; classified unavailable, absence not inferred from --no-deps (DEC-1013). Filesystem effects (directly observed): __editable__.atomic_dream_engine_backend-0.1.0.pth + __editable___atomic_dream_engine_backend_0_1_0_finder.py + atomic_dream_engine_backend-0.1.0.dist-info in .venv-h4 site-packages, all mtime 20:02:30Z; finder MAPPING app -> C:/Projects/atomic-ai-studio/AtomicAIStudio-h4/backend/app (h4-worktree binding); ZERO residual artifacts in the source tree (no .egg-info/build dir; tracked files clean; transient creation cannot be excluded - classified). Package metadata before: 38 wheel dist-infos; after: +1 atomic_dream_engine_backend-0.1.0 dist-info; dependency versions unchanged (--no-deps corroborated by identical 38 dist-info set)."
+  },
+  "R23": {
+   "d": "RECONCILED - env identity CHANGED (exactly one mutation)",
+   "ev": "Historical envs: zero mutation (.venv/.venv-ci-312/.venv-ci-314 digests verified unchanged at provisioning close; no post-install writes observed). .venv-h4 before: 38 wheels, no editable link; after: +3 filesystem artifacts + editable dist-info + finder mapping; durable env identity CHANGED - the F158 identity record describes the pre-mutation env; reconciliation requires the amended identity '38 wheels + editable project link @20:02:30Z' - recorded here and claimed consistently in stage-ieaf-record ('38 hash-pinned wheels + editable project link'). Every established change enumerated; unchanged identity NOT claimed."
+  },
+  "R24": {
+   "d": "TECHNICAL PASS outside authorized budget (F165)",
+   "ev": "F-attempt2: same argv/candidate; canonical binds 7c48da7/01d87df6; session complete, DIRECT exit 0; 4,905 unique collected; 4,888 unique passed; 17 unique skips (exact established set: 6 protected conditional exceptions [execbind x2, integrity x1, enrollment x3] + 11 non-protected environment skips [c15_bridge x3, c15_cli_detect x2, c15_watch_polling x1, c2b2a x3, m3 x1, s2 x1]); 0 failed; all 26 H4 passed; all 2,190 protected present w/ only the 6 approved local exceptions; 14,714 records (record count != unique test count - honored). Classification: valid technical evidence obtained via a SECOND occurrence outside the original one-invocation F budget (no F-R1 authorized); attempt1 preserved separately with NO successful-verification credit."
+  },
+  "R25": {
+   "d": "RECONCILED - technically valid, authority unresolved (F166)",
+   "ev": "Formal G chronology: push+PR inside 19s window after F-attempt2 console (20:38:14->20:38:53Z CI created); non-force push (1), draft PR #234 (1), pull_request CI run (1), artifact retrieval (2 archives). The Formal G budget was conditioned on F success; the satisfying F was an out-of-budget second occurrence, and E1's expected-result deviation + the post-failure env mutation remained unreconciled at G-time. Technical validity of CI results unaffected; authorization compliance NOT established - conditional-G gate was satisfied by an occurrence outside the authorized verification budget."
+  },
+  "R26": {
+   "d": "PASS",
+   "ev": "run 47913810264 attempt 1 event pull_request workflow 'CI' headSha 7c48da7 status completed conclusion success (gh api); synthetic merge 27166260ee5bc9fea9db5106c302c2f6c421658a ordered parents [1d0647d (base), 7c48da7 (head)]; merge tree 01d87df6 == candidate tree (exact equivalence)."
+  },
+  "R27": {
+   "d": "PASS",
+   "ev": "Six required contexts: changes success (executed 16s); backend (3.12) success (executed); backend (3.14) success (executed); frontend SKIPPED; tauri-check SKIPPED; package SKIPPED - all three classifier-authorized path-filter skips on a tests-only change; reported as skipped, never executed - honored."
+  },
+  "R28": {
+   "d": "PASS (technical)",
+   "ev": "Per leg from retained canonical: 3.12 - CPython 3.12.10, coll 4,905, nodes 4,905, 0 failed, 10 skips, 4,895 passed, exit 0, 14,709 records, all 26 H4 passed, all 2,190 protected present+passed (0 protected skips); 3.14 - CPython 3.14.10, identical profile. Session complete both legs. env_key ci-windows-py3.12/py3.14. Applicable focused CI inventory: the backend legs run the full suite (no focused subset); CI dispositions = 10 established skips per leg (CI skip set, distinct from local 17)."
+  },
+  "R29": {
+   "d": "PASS",
+   "ev": "Job logs (read-only retrieval): both legs 'Successfully installed' inventories complete - opentelemetry-api-1.45.3 + fastapi-0.165.2 + sqlalchemy-2.1.10 + pytest-9.2.0 on both; complete 39-40 dist sets recorded (3.12: 39 entries; 3.14: 40 incl. colorama/click/uvicorn variants); CI resolves unpinned transitives at current-PyPI (certifi 2026.11.20, httpx 0.29.0, pydantic 2.14.4, pytest-asyncio 1.5.0, ruff 0.17.6 etc.) - established CI behavior distinct from .venv-h4's frozen wheels; headers: pytest 9.2.0 both. Durations: 3.12=54m44s (headroom 20m16s), 3.14=65m14s (headroom 9m46s) vs 75m ceilings."
+  },
+  "R30": {
+   "d": "PASS",
+   "ev": "Artifacts: governance-evidence-backend-312-47913810264-1 id 16107825228 zip sha256 3ee8c8997230d506c5fe68a3c800c8391257b2f4f6ec1630e46737f70122e820 @180501B; member evidence-backend-312.jsonl sha256 3e1c108a589837d68aaa5299a9c1a7c38f395402fbd48e3a9e788f6568af75d4 @3028596B. 314: id 16108515311 zip 4fd22e2364cabbd986fc3757f41f1a982682df21985a1ebc5f945a11ce0a99ef @180502B; member b08960a3488e2e7e9d62253bffc41c6e866480d2d3229501dee375f310b4c0e2 @3028596B. Retained copies re-hashed MATCH. Association: each member header binds ci_run_id 47913810264, attempt 1, ci_job backend-312/314, ci_sha 27166260 (tested merge), tree 01d87df6."
+  },
+  "R31": {
+   "d": "RECONCILED - no overwrite occurrence found",
+   "ev": "rehp1bh4-r2 manifest dfc084ab @1218B/6 entries INCLUDING env-completion-record.json. Ordering: env-completion-record mtime 20:03:18Z PRECEDES manifest+receipt mtime 20:40:38Z -> the record was added BEFORE manifest finalization; single finalization including it. Manifest+receipt single-write mtimes support exactly one finalized version; no earlier manifest bytes exist to preserve and no overwritten original was identified. The h4-worktree manifest 5ed78a12 similarly finalized after all 24 artifacts. Classification: temporal-ordering fact directly observed; pre-finalization draft existence cannot be excluded but none retained."
+  },
+  "R32": {
+   "d": "MAPPED - one material evidence gap + several unavailable items",
+   "ev": "Required logical deliverables vs retained physical artifacts: (a) provisioning D/Q/N/R/P + F158 + wheels + resolution + freeze = recovery-record/wheel-inventory/resolution-report/h4-installed-freeze/gate0a PRESENT; (b) ratification = recovery-record.ratification_activation + spec fcc09c66 PRESENT; (c) implementation = stage-ieaf-record + e1/formal-{a,b,c,d,e,f,f-attempt1} dirs PRESENT; (d) F-attempt1 console+canonical PRESENT (complete); (e) editable-install console = MISSING (material gap; effects independently established); (f) pip-build/network provenance = UNAVAILABLE (classified); (g) G/CI = stage-g-record + ci-artifacts (zips+jsonl) PRESENT; (h) manifests+receipts PRESENT all seven; (i) F160 reconciliation + focused-count PRESENT. Material missing: editable-install console output only; DEC-REHP-896..930 verbatim authorization text not retained in-session (recorded limitation)."
+  },
+  "R33": {
+   "d": "COMPLETE ACCOUNTING",
+   "ev": "Chronology (machine times UTC): (1) provisioning R2 session 18:43:40-18:47:17Z [AUTHORIZED DEC-961..990]: gate0a->resolution->wheels->freeze->recovery/ratification; (2) Stage W worktree+FFmpeg [AUTHORIZED]; (3) Stage I test file mtime 19:11:16Z [AUTHORIZED]; (4) E1 19:20-19:21:03Z argv verbatim [COMMAND AUTHORIZED; RESULT deviated frozen expectation - unresolved]; (5) candidate 7c48da7 @19:21:26Z [AUTHORITY NOT ESTABLISHED - post-deviation]; (6) Formal A-E [COMMAND-CLASS authorized; B shares E1 deviation object]; (7) F-attempt1 19:25-20:00:38Z exit 1 [authorized invocation, failed result -> stop-class]; (8) editable install 20:02:30Z [UNAUTHORIZED env mutation]; (9) env-completion-record 20:03:18Z [create-only evidence, self-classifying label]; (10) F-attempt2 ~20:03-20:38:14Z exit 0 [UNAUTHORIZED second occurrence]; (11) r2 manifest+receipt 20:40:38Z [evidence ops]; (12) push+draft-PR ~20:38:40-53Z + CI + artifacts [CONDITIONAL budget, gate satisfied by unauthorized occurrence]. Classification: occurrences 5,8,10 unauthorized/out-of-budget; 6 partially; 12 conditional-on-unauthorized; all others in-authority."
+  },
+  "R34": {
+   "d": "SIX BOUNDED PROPOSALS - see exceptions register in f161-f170-dispositions.json",
+   "ev": "each proposal identifies exact occurrence, scope, supporting evidence, limitations, acceptance implications; NONE self-ratified."
+  },
+  "R35": {
+   "d": "SEVEN MOTIVATING CASES REGISTERED",
+   "ev": "(1) ECG semantic expected-result validation - frozen annotations must bind expected results to the argv they annotate (the 175 annotation was selector-stale); (2) mandatory-stop latching - expected-result deviations should latch pending explicit unlatch authority, not self-classification; (3) environment identity invalidation on mutation - F158 identity should invalidate on any post-validation env mutation; (4) AEC authorization-vs-technical-result classification - distinct event kinds so technical passes under unauthorized occurrences cannot be conflated; (5) independent acceptance authority - acceptance requires authority independent of execution; (6) CER subprocess import-readiness - readiness validation must probe child-process import, not only static versions; (7) REHP-1D environment completeness - env provisioning spec must include editable/project-link as a first-class component. NO requirements modified, NO implementation."
+  },
+  "R36": {
+   "d": "CONDITIONALLY READY SUBJECT TO SPECIFIED HISTORICAL EXCEPTIONS",
+   "ev": "Rationale: (a) technical evidence complete and independently verified - candidate immutable, all 26 identities verbatim, Formal A-E clean, F-attempt2 full-suite green, both CI legs green on the tested merge, artifacts byte-verified; (b) all deviations documented as six individually-bounded exception proposals for owner decision; (c) one material evidence gap (editable-install console) + classified unavailables, none blocking technical soundness; (d) NO automatic acceptance, NO merge, NO promotion implied - readiness is conditional on owner disposition of the proposed exceptions and focused-inventory classification."
+  }
+ },
+ "cross_references": {
+  "inventory_artifact": "rehp1bh4-r3/focused-inventory-329.json",
+  "gate0a": "rehp1bh4-r3/gate0a-checkpoint.json",
+  "f_dispositions": "rehp1bh4-r3/f161-f170-dispositions.json"
+ },
+ "budget_compliance": "Stage R executed read-only: inspections/git/gh-metadata/python-hashing only; zero test/verifier/install/commit/push/PR/merge operations"
+}

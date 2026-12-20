@@ -1,0 +1,43 @@
+STAGE B — EXACT CUSTODY RECONCILIATION (OD206 §17–32)
+
+=== 47-vs-7 RESOLVED ===
+R55B3 report asserted +47 to custody counters; the package contains
+7 manifest-defined entries. Verified mechanically: canonical v2
+boundary delta through-r55b3 - through-r55b2 = 2,978 - 2,971 = +7
+records, matching the 7 manifest entries exactly. The 47-gate
+population was transposed into the custody-entry counters in the
+R55B3 narrative — report-field defect, not a measurement defect.
+Registered: F-2-849 INSTANCE 8 (reporting transposition; corrected
+mechanically; corrective control = generate custody counters from
+manifest-defined populations only — implemented in this package).
+Corrected R55B3 checkpoint: packages 206; historical ledger 3,156;
+previously-reconciled model 2,952; canonical-v1 model 2,946;
+canonical-v2 semantic model 2,978.
+Historical (erroneous) R55B3 assertions preserved unchanged:
+3,196 / 2,992 / 2,986.
+
+=== VARIANCE MODELS AT THROUGH-R55B3 (all distinct) ===
+historical(3,156) vs previously-reconciled(2,952) ......... 204
+historical(3,156) vs canonical-v1-model(2,946) ........... 210
+historical(3,156) vs canonical-v2-semantic(2,978) ........ 178
+prev-reconciled(2,952) vs canonical-v1(2,946) ............ 6
+prev-reconciled(2,952) vs canonical-v2(2,978) ........... -26
+canonical-v1(2,946) vs canonical-v2(2,978) ............. +32
+
+=== ORIGINAL 245-ENTRY DISCREPANCY (through-R54) ===
+ledger 3,124; original mechanical 2,879; reconciled 2,920;
+canonical-v1 2,914; canonical-v2-semantic 2,946.
+3,124-2,879=245; 2,920-2,879=41; 3,124-2,920=204;
+v2-vs-original: 2,946-2,879=67 (= +69 recovered artifact-map refs
+and +2 dictmap parity, -33 pseudo, -1 blocked, boundary-delta
+composition — see 03-attribution for exact per-class proof).
+
+=== HISTORICAL 204-ENTRY ATTRIBUTION ===
+Preserved from R55B2 sealed evidence: 51 embedded cumulative
+checkpoints (ordinals 21-198, ctime-monotonic); Era A ord 1-105
+undercounted ~590; convention switch ord 106-134 (+792); Era B
+stable ~200; net +204 exact. Package-level granularity: partially
+recoverable (era-level only); original parser provenance
+irrecoverable -> F-2-849 i7 remains OPEN (owner-selected).
+Stopping rule applied: no further unrestricted reconstruction;
+canonical v2 is the prospective authority.

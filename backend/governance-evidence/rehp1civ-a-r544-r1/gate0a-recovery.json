@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ-a-r544r1-gate0a",
+ "schema": "rehp1civ-a-r544r1-g0a/v1",
+ "created_utc_observed": "2026-12-09T02:40:00Z",
+ "binds": [
+  "DEC-R544R1-01..35",
+  "mandatory-stop-v2.json (original occurrence, unchanged)",
+  "frozen implementation fingerprints (preserved before correction)",
+  "HEAD 0f41c6ad parent for conditional candidate",
+  "one bounded correction + one successor freeze + one fresh V1-V6",
+  "mandatory-stop: no second correction, no rerun, no supplemental execution"
+ ]
+}

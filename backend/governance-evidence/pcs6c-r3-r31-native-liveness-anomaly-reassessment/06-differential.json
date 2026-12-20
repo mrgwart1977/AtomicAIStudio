@@ -1,0 +1,47 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "06-differential",
+ "schema": "diff-assess/v1",
+ "matrix": [
+  {
+   "occ": "OD150",
+   "ctx": "console-attached roster",
+   "vs12": "PASS"
+  },
+  {
+   "occ": "OD157",
+   "ctx": "console-attached roster (killed later mid-VS-13)",
+   "vs12": "PASS"
+  },
+  {
+   "occ": "OD158",
+   "ctx": "detached launcher roster",
+   "vs12": "FAIL"
+  },
+  {
+   "occ": "OD162",
+   "ctx": "detached launcher ISOLATED diag",
+   "vs12": "PASS"
+  },
+  {
+   "occ": "OD163",
+   "ctx": "detached launcher roster",
+   "vs12": "FAIL"
+  },
+  {
+   "occ": "OD169",
+   "ctx": "detached launcher, NO roster, NO supervisor, own probe",
+   "vs12_analog": "FAIL (FALSE_NEGATIVE)"
+  }
+ ],
+ "shared": "pcs6verify + 3.12.16 runtime + default-Popen probe + pid-based query in all six",
+ "differences": "console-attached vs detached; roster vs isolated; supervisor present vs absent",
+ "key_deductions": [
+  "OQ-01 establishes the anomaly occurs WITHOUT supervisor execution and WITHOUT roster context - preceding-case contamination refuted as necessary condition",
+  "OD162 (same account/detached/own-probe) PASSED -> anomaly is INTERMITTENT, not deterministically bound to detached context",
+  "pattern consistent with an environment/timing-dependent pid-query failure (F-2-836) rather than actual termination",
+  "does NOT retroactively establish F-2-836 as the F-2-812 cause; external termination still not established either"
+ ],
+ "ambient_job": "IsProcessInJob=True under both accounts (uncharacterized; no handle obtainable); membership != causation",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

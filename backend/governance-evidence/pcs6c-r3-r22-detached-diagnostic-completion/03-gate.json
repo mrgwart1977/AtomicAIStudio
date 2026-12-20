@@ -1,0 +1,7 @@
+{
+ "wa": true,
+ "launcher_props": true,
+ "cleanup": false,
+ "vs12_admitted": false,
+ "stop": "cleanup-not-verified"
+}

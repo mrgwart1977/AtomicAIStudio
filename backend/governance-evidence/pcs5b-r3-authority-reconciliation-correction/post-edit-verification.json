@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "kind": "post-edit-semantic-verification/v1",
+ "method": "complete re-audit of both resulting files against effective-authority-matrix (not correction list); regex sweeps for remains-open/IV-E/pending-formal/closure-pending all zero",
+ "residual_holds_verified": "only genuine holds remain asserted",
+ "results": {
+  "closed_as_held": 0,
+  "closed_as_open": 0,
+  "closed_as_pending": 0,
+  "cross_document": "PASS",
+  "held_as_completed": 0,
+  "incorrect_adoption": 0,
+  "incorrect_baseline_digest": 0,
+  "noncompliance_erasure": 0,
+  "nonexistent_milestone_refs": 0,
+  "unresolved_material": 0
+ }
+}

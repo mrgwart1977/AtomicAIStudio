@@ -1,0 +1,123 @@
+{
+ "custody_chain_verified": {
+  "pcs6c-r3-r9-verification-supervisor-qualification": {
+   "entries": 13,
+   "manifest_sha256": "2aea165c1f8a62a6ce9d79ae0022246ae778dba74bba922130e9d3874648634c",
+   "result": "13/13 MATCH"
+  },
+  "pcs6c-r3-r8-custody-authority-supervisor-readiness": {
+   "entries": 9,
+   "manifest_sha256": "abdc5d366238d8d5826f298b763b9a39b9375b0d9ce839645fb188b85de5f3fc",
+   "result": "9/9 MATCH"
+  },
+  "pcs6c-r3-r7-targeted-process-attribution": {
+   "entries": 11,
+   "manifest_sha256": "db231fce51320027743b7cf44b51539656269466fd29b5810a92d05529cb1ea8",
+   "result": "11/11 MATCH"
+  },
+  "pcs6c-r3-r6-filesystem-interference-investigation": {
+   "entries": 11,
+   "manifest_sha256": "fafe5c08",
+   "result": "11/11 MATCH"
+  },
+  "pcs6c-r3-r5-isolated-successor-reverification": {
+   "entries": 12,
+   "manifest_sha256": "37eb5375",
+   "result": "12/12 MATCH"
+  },
+  "pcs6c-r3-r4-publication-readiness-reconciliation": {
+   "entries": 9,
+   "manifest_sha256": "2aada861",
+   "result": "9/9 MATCH"
+  },
+  "pcs6c-r3-r3-regression-correction": {
+   "entries": 10,
+   "manifest_sha256": "25108b23",
+   "result": "10/10 MATCH"
+  },
+  "pcs6c-r3-r2-corrective-successor": {
+   "entries": 10,
+   "manifest_sha256": "d3ccb0b08a4b6c68b4e78dce36302b9a24a7aa52da1b860333c79cf2d8b68774",
+   "result": "10/10 MATCH resolved identity"
+  },
+  "pcs6c-r3-r1-execution-authority-reconciliation": {
+   "entries": 9,
+   "manifest_sha256": "f0d80588",
+   "result": "9/9 MATCH"
+  }
+ },
+ "live_authority": "origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 re-verified; candidate 55c0c230 tree 00c1d237 parent 859e505 intact",
+ "r3r5_pycache": {
+  "creation": "2026-12-15T18:17:56 local",
+  "contents": "governance/*.cpython-312.pyc + scripts/ci/*.cpython-312.pyc",
+  "assessment": "predates OD148 stage; consistent with earlier-stage Python 3.12 imports of governance/ci modules inside r3r5; untracked only, no tracked-file restoration; reconciled, preserved unmodified"
+ },
+ "d1_chronology": {
+  "defect_origin": "supervisor.py STARTUPINFO dwFlags=1 present from initial implementation",
+  "final_source_write": "2026-12-15T21:53:18",
+  "final_dev_execution": "2026-12-15T21:53:35 (dev5d)",
+  "env_source_seal": "2026-12-15T21:53:48",
+  "first_mandatory_invocation": "2026-12-15T21:53:51 (VS-01)",
+  "vs13_failure_recorded": "2026-12-15T21:59:39",
+  "first_d1_observation": "post-run analysis ~22:2x — wl-stdout.log 0 bytes",
+  "known_before_mandatory": false,
+  "declared_in_final_seal": true,
+  "note": "D1 was NOT known before mandatory qualification began — no violation of the known-unsatisfied-requirement prohibition; the defect existed undetected. Dev correction authority was legally exhausted at seal+mandatory-start; discovery came after."
+ },
+ "stop_reconciliation": {
+  "vs01_supervisor_launch": "21:53:51 (authorized — first case, in-flight)",
+  "vs01_harness_timeout_recorded": "~21:58:52 (p.wait 300s) — FIRST unexpected mandatory failure record",
+  "subsequent_supervisor_invocations_after_failure": "VS-02..VS-20 + VS-14B = 19 launches (all after the recorded failure)",
+  "vs01_inflight_workload_launch": "22:23:51 — wl_normal launched by the still-running abandoned supervisor; continuation of in-flight execution, not a new case launch; recorded for completeness",
+  "vs13_failure_recorded": "~21:59:39 — second failure; subsequent launches subsumed by first violation",
+  "harness_behavior": "OD148 harness lacked fail-closed sequencing — continued the case roster regardless",
+  "established_discrepancy": "F-2-790"
+ },
+ "runtime_reconciliation": {
+  "sealed_label": "Python 3.12.16 (uv Roaming) — INCORRECT",
+  "actual": {
+   "path": "C:\\Python314\\python.exe",
+   "version": "3.14.7",
+   "arch": "x64 WindowsPE",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+   "size": 106208,
+   "invocation": "PATH-resolved `python`"
+  },
+  "uv_31216_available": {
+   "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+   "size": 91648,
+   "used": false
+  },
+  "d3": "prospective runtime identity mislabeled at seal; corrected in OD148 evidence"
+ },
+ "accounting_reconciliation": {
+  "dev": {
+   "supervisor_invocations": 8,
+   "workload_launches": 6,
+   "note": "dev5b suspended-created counts as launch; dev5c/5d refused pre-launch"
+  },
+  "mandatory": {
+   "supervisor_invocations": 21,
+   "workload_launches": 20,
+   "nested": "VS-09=2 (wl_child->wl_long), VS-10=3 (wl_tree->wl_child->wl_long)",
+   "suspended_never_resumed": [
+    "VS-11"
+   ],
+   "refused_prelaunch": [
+    "VS-05",
+    "VS-14B",
+    "VS-17"
+   ],
+   "stopped_prelaunch": [
+    "VS-08"
+   ]
+  },
+  "all_countable_included": true
+ },
+ "od146_stop_registration": {
+  "question": "whether the previously required finding registration was omitted",
+  "answer": "the believed-discrepancy continuation was documented (OD147 ns 01-od146-custody-stop-reconciliation.json, digest-verified unmodified) but no formal F-2-xxx identifier was assigned — registering now as F-2-791 append-only",
+  "od147_package_unmodified": true
+ },
+ "progression_gate": "evidence integrity established; failed artifact preserved; no concealed operation; no protected-env mutation target; no retrospective waiver — conditions satisfied"
+}

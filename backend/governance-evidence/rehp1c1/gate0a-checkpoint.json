@@ -1,0 +1,33 @@
+{
+  "artifact": "rehp1c1-gate0a-checkpoint",
+  "schema": "rehp1c1-gate0a/v1",
+  "deliverables": [1],
+  "created_utc_observed": "2026-12-05T21:05:00Z",
+  "timestamp_provenance": "machine-observed at authoring",
+  "owner_authorization": "REHP-1C-0 ARCHITECTURE ACCEPTANCE AND REHP-1C-I UNIFIED EVIDENCE MANIFEST FOUNDATION IMPLEMENTATION AUTHORIZATION",
+  "decisions": "DEC-REHP-109..123: C+D ratified; four-stage decomposition; exactly two new files (uem.py + test_governance_uem.py); UEM-R11..R22 adopted; TEI-R11/R12 + AEC-R13..R15 prospective; ceilings are max bounds not simultaneous capacities; domain-separated identities + content-vs-occurrence; Tier-2 only; ~10-node design target with exact N pre-source; bounded CEVIF (E1, conditional single correction + E2); ECG-PCT post-1C-IV pre-1D; docs deferred; no merge/promotion/completion",
+  "accepted_source": {
+    "commit": "09bf18d6edf1a831f1f74153cab580d648ccf8d0",
+    "tree": "24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2",
+    "pr": 226,
+    "ci": "47553176064 att1",
+    "rehp1b_candidate": "449a11b50a9f9a93e47595ff058b7aa376b5a5ac"
+  },
+  "architecture_acceptance": "REHP-1C-0 accepted; manifest 65fbb349993e58c74918b02a82fc92e69c5ac4d70232fd3180f188e7956e5a3e/2932 verified; full normative specs resolved in rehp1c0 artifacts",
+  "exact_source_boundary": "create-only: backend/governance/uem.py + backend/tests/test_governance_uem.py; zero existing tracked modifications",
+  "execution_budget": {"e1": 1, "correction_cycle": "at most 1", "e2": "at most 1 conditional", "formal_a": 1, "formal_b": 1, "formal_c": 1, "formal_d": 1, "formal_e_ops": "each authorized op once", "formal_f": 1, "push": 1, "pr": 1, "pr_ci": 1, "reruns": 0, "merges": 0, "amends": 0, "rebases": 0, "supplemental": 0},
+  "cevif": "E1 complete focused run; if fails and defect wholly in-boundary: one bounded correction + E2 once; no E3; expires at freeze; output+exit preserved",
+  "formal_sequence": "A collection (4680+N) -> B UEM file N/N -> C ECG+pub 47/47 -> D verifier 87/87 -> E manifest/policy/collection(membership-subset input)/change-inventory each once -> F full canonical (4663+N, 17 established local skips, exit 0) -> G PR CI (3 executed contexts expected: changes + backend 3.12 + backend 3.14; frontend/tauri-check/package path-skipped)",
+  "stop_conditions": "per section 41 incl. checkpoint/fingerprint/membership discrepancy, extra source path, existing-source modification need, schema deviation, CEVIF exhaustion, formal failure, missing exit, CI failure, evidence conflict, authorization expansion need",
+  "gate0_result": {
+    "origin_main": "09bf18d6edf1a831f1f74153cab580d648ccf8d0 tree 24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2 EXACT",
+    "local": "HEAD 449a11b on retained impl/u5d0b-rehp-1b-ecg; local main 3fecfed ancestor; tracked clean; untracked = preserved evidence/ci-artifact dirs",
+    "prs": "223/224/225/226 MERGED; 220 CLOSED preserved",
+    "rehp1c0_manifest": "65fbb349993e58c74918b02a82fc92e69c5ac4d70232fd3180f188e7956e5a3e/2932 verified — 12 physical artifacts, 30 logical deliverables",
+    "installer": "recorded-identity-only limitation preserved (5504ca39/76725948); no bytes on this machine",
+    "ruleset": "26991619 active", "otel": "opentelemetry-api==1.45.3", "timeouts": "75-min backend", "migration": "0030_u4",
+    "fingerprints": "multiset 586785c5 MATCH; pathbound 314212c7 MATCH"
+  },
+  "inventories": {"collection": 4680, "ci_passed": 4670, "ci_skips": 10, "local_skips": 17, "ecg": 33, "pub": 14, "tier2": 134, "qual": 193, "enroll": 227, "protected": 2190, "files": 23, "exceptions": 6, "migration": "0030_u4", "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "unrelated_holds": ["REHP-1C-II/III/IV impl", "ECG-PCT", "ECG-R17/18/20/21/22", "ECG/UEM/AEC/TEI operational adoption", "REHP-1D..6", "CIPR", "D2-D8", "G1-R1", "b3-D", "b3-E", "M4.1", "C4", "C5", "DeepSeek B2b", "RR-05", "provider calls", "real acquisition/runtime", "trusted enrollment", "production publication/activation"]
+}

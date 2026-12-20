@@ -1,0 +1,18 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "06-workspace-architecture",
+ "schema": "workspace/v1",
+ "design_only": true,
+ "placement": "D:\\pcs6-verify\\ (internal fixed HDD, separate device from OS volume, outside all repo trees, agent dirs, sync dirs, evidence namespaces and .od*-sup*)",
+ "structure": {
+  "D:\\pcs6-verify\\src": "materialized candidate tree (plain copy/bundle-extract - NOT a linked worktree, per interference pattern avoidance)",
+  "D:\\pcs6-verify\\run": "execution outputs",
+  "D:\\pcs6-verify\\evidence": "create-only evidence out",
+  "D:\\pcs6-verify\\inv": "pre/post inventories"
+ },
+ "inventories": "complete tracked + untracked + ignored-content sha256 inventory before AND after execution; index state captured",
+ "integrity": "concurrent integrity detection (observer) MANDATORY during execution - not replaced by pre/post inventories",
+ "no_auto_restore": true,
+ "not_created": true,
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

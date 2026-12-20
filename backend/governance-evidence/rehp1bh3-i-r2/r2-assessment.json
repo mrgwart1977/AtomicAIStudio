@@ -1,0 +1,79 @@
+{
+ "artifact": "rehp1bh3-i-r2-assessment",
+ "schema": "rehp1bh3-i-r2-assess/v1",
+ "created_utc_observed": "2026-12-07T10:30:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "R2-01_normative_authority": {
+  "ratified_text": "rehp1bh0-r1/r1-r2-launch-coordination.json, R2 mechanism A (RATIFIED): 'hold the coordination lock continuously from final latch/obligation check through subprocess.Popen return; publish launch-observation record inside the same critical section' AND 'concurrent_stop: stop engagement needs the same lock -> strictly ordered: either stop commits first (launch refused inside section) or launch commits first'. Guarantee: 'no covered process is created while its lineage-scope latch is committed-ENGAGED at section entry'.",
+  "note": "the ratified architecture text expressly assigns lock participation to stop publication; implementation omits it"
+ },
+ "R2-02_authority_conflict": {
+  "verdict": "B-TENDING-MATERIAL: the ratified mechanism description ('stop engagement needs the same lock -> strictly ordered') is violated by implementation (engage_stop lineage.py:207-231 acquires no lock). The literal guarantee 'committed-ENGAGED at section entry' is met by precheck semantics, but the ratified DESIGN requires commit-time serialization so that a stop can never become committed between check and create. DEC-REHP-477 owner preference confirms the stronger reading: ordinary covered process creation must not occur after committed engagement. CLASSIFICATION: confirmed architectural discrepancy (implementation weaker than ratified mechanism), NOT mere ambiguity - flagged for H12-H1 proposal; literal-guarantee ambiguity ALSO returned for owner resolution.",
+  "owner_resolution_needed": "whether 'at section entry' literal wording or 'no creation after committed engagement' intent governs"
+ },
+ "R2-03_source_mechanism": "launch_fence budget_ledger.py:898-944 root->prechecks->ns->consume->create()->publish->release; engage_stop lineage.py:207-231 uncoordinated _publish_record; interval (enumeration,Popen-return) real; possible interleaving: stop commits post-enumeration pre-create -> covered creation after committed stop; no dynamic reproduction performed",
+ "R2-04_stop_matrix": {
+  "rows": [
+   ["before reservation","blocked at reserve prechecks","correct"],
+   ["during reservation","visible at enumeration->refused; else ordered post-reservation","correct-ordering"],
+   ["after reservation before fence","blocked at fence prechecks","correct"],
+   ["after precheck before creation","commits durably; creation proceeds","INTERLEAVING: ordered post-launch, physically post-stop-commit"],
+   ["during creation","same interval","same"],
+   ["after creation before launch-record","launch already committed; stop orders after","correct-ordering"],
+   ["during execution","prospective only; never terminates running child","correct (declared limitation)"],
+   ["during terminal publication","evidence preservation unaffected","correct"],
+   ["during recovery execution","recovery-scoped launch same enumeration path; stop-vs-recovery ordering identical","consistent"],
+   ["during continuation execution","continuation grant vs stop: grant checked in prechecks","consistent"],
+   ["during unresolved state","unresolved blocks scope at precheck","correct"]
+  ]
+ },
+ "R2-05_revocation": "revoke() lineage.py:234-253 also uncoordinated publish; same interleaving class: revocation committed between precheck and create does not prevent that launch. Ratified mechanism text names only stop-lock interlock; revocation presumably intended identical treatment -> SAME discrepancy class; independent finding",
+ "R2-06_expiry": "expiry checked at precheck enumeration via not_valid_after + uncertainty_seconds<=3600 (clock-observation threshold at admission); a launch passing precheck before expiry legitimately precedes it; expiry cannot 'commit' mid-flight (clock is monotonic threshold) -> NO analogous defect; filesystem locking irrelevant to time semantics (correctly unclaimed)",
+ "R2-07_unresolved": "unresolved obligations enumerated at prechecks under root lock; engage/unresolved marking is part of precheck state; concurrent launch orders at enumeration; no auto-refund/retry/reconciliation (preserved)",
+ "R2-08_recovery_continuation": "own-consumption marker ownership verified in _shared_prechecks (H12-D1-established mechanism); single-use LaunchOwnership nonce; lineage-scope; continuation grants prospective only; all preserved",
+ "R2-09_alternatives": {
+  "A_amend_to_precheck": "codifies weaker guarantee; conflicts with DEC-477 preference; REJECTED unless owner resolves authority to (A)",
+  "B_lock_serialized_stop": "engage_stop/revoke acquire SHORT root-lock hold around publish; stop committing during fence hold waits for release -> physically impossible for a covered creation to occur after committed engagement; smallest delta preserving stronger guarantee; reentrancy: no internal caller holds root lock while engaging (verified: engage called only from runner post-finalize unlocked + direct callers); RECOMMENDED for H12-H1",
+  "C_two_phase_stop": "request record then coordinated commit; added complexity, two records per stop; unnecessary for single-writer stops; not preferred",
+  "D_independent_mediator": "out of scope; later milestone",
+  "comparison_axes": "B wins on normative compliance + responsiveness (bounded wait) + minimal implementation scope; lock-ordering unchanged (root-only leaf for stop publisher); crash mid-publish -> absent record = not engaged (consistent); lock_timeout bounded 300s ceiling"
+ },
+ "R2-10_locks": "preferred B: engage_stop/revoke acquire root_lock (single lock, top of hierarchy - cannot violate root->ns ordering since it never subsequently acquires ns); non-reentrant NamespaceLock safe (no reentry path); timeout bounded; section duration = one bounded record publish (~ms); interrupted -> absent record; failure -> error surfaces (never silently engaged)",
+ "R2-11_responsiveness": "states: requested (external intent), committed (durable record), observed (precheck enumeration), enforced (refusal). Under B: commit delays max section+wait bound; stop NEVER described committed before durable; running processes never auto-terminated (declared limitation preserved)",
+ "R2-12_h12_h1_proposal": {
+  "requirement": "proposed ECG-R33-amend text: 'Committed stop and revocation publication SHALL serialize against the launch fence through the root coordination lock; a covered process SHALL NOT be created after its applicable committed engagement.'",
+  "paths": ["backend/governance/lineage.py (engage_stop+revoke acquire root lock)","backend/governance/budget_ledger.py (root_lock_path reuse; documentation)","backend/tests/test_governance_ecg.py (additive: stop-during-fence determinism, revocation analog)"],
+  "regression": "existing 83 focused identities preserved; proposed new ~3-5 identities (provisional, not frozen)",
+  "verification": "one focused invocation + one full Formal-equivalent under separate authorization",
+  "safe_state": "records schema unchanged; stops during execution unaffected; v1 path untouched",
+  "non_guarantees": "still no running-process termination, no external-actor prevention, cooperative model only"
+ },
+ "R2-13_headroom": "post-reservation mandatory classes: launch+exit-obs+capture+terminal+receipt=5 + lineage-association slot=6 -> 393216. reserve-scope (reservation+occurrence+components<=16) rides +8192 slack ONLY IF components aggregate <=~7000B. temps sequential <=64K; concurrent serialized; dir +6/exec; retained lineage-scope bounded separately; NO double counting; no physical guarantee",
+ "R2-14_components_bound": "4096B aggregate bound: NOT enforced anywhere (verified statically - validation bounds list<=16 only). REQUIRED but unenforced -> F36 confirmed precondition. Proposed semantics: reject spec when canonical_encode(components)>4096 -> reserve-scope total <=~5.5K<8192 slack. Boundary: at-bound accepted, over-bound SpecRejected. NOT IMPLEMENTED",
+ "R2-15_P34": "H3-P34 'mandatory-record capacity precondition enforcement' maps to ECG-R14 (capacity accounting) + R11-amend; normative text proposal: 'Headroom sufficiency SHALL depend only on bounds enforced at spec validation; unenforced preconditions SHALL be reported as unsatisfied obligations, never as sufficiency.' No new ECG ID invented (folds into ECG-R14-amend proposal, pending ratification)",
+ "R2-16_stageR_compliance": "Stage R reported PASS with the capacity obligation flagged - under strict precondition discipline P4 should have been marked CONDITIONAL-PENDING (guard unenforced) rather than 'sufficient...adopted'; classify as readiness-reporting deficiency. Stage S proceeded on a conditional capacity state -> F37 premature continuation ESTABLISHED (procedural; test-only correction could not repair the precondition). Earliest required stop: E1 exit-4 (custody defect); subsequent ops classified individually; technical validity vs compliance distinguished",
+ "R2-17_regression_inventory": "frozen 20+6 vs delivered 25+1 = 26; node identities: 25 in test_governance_execution_custody.py + 1 TestEcgV2CustodyIntegration in test_governance_ecg.py (enumerated in h3-i-r1 stage-r); classification: regression-allocation deviation (procedural), all 4813 accepted identities preserved; owner disposition required",
+ "R2-18_e3r1": "re-hashed: 3433B sha256 c815282725ff3651b40f6f1f40dd9c7030d64cd753a3805d2b6d9f0deac8cd99 MATCH; direct EXIT=1 marker; 109 coll/108 pass/1 fail; complete NameError traceback; failing node exact; allowances consumed",
+ "R2-19_static_review": "corrected test requires 'time' (time.time/sleep/deadline) - MISSING import is the ONLY statically apparent defect: threading/os/sys/pathlib ops valid; sys.argv[1]/[2] correct for -c; barrier semantics sound; bounded waits present; assertions preserve original intent + strengthen (child-alive proof, latch persistence); static review != dynamic proof",
+ "R2-20_static_checklist": "PREFLIGHT PROCEDURE (no execution): (1) every argv path exists via os.path.isfile; (2) executable exists; (3) every module referenced in edited/NEW test files appears in its import block (static name-scan); (4) frozen argv matches authorized invocation text char-for-char; (5) new-node identities enumerated from source match frozen N; (6) evidence destination dir unique + creatable; (7) exit-capture mechanism = direct $? to file, no pipes; (8) expected totals written pre-invocation",
+ "R2-21_f32": "deliverable map: H3-I 56 logical -> checkpoint/readiness/register/e1/e2/stop manifest+session report; H3-I-R1 -> gate0a/stage-r/preservation/e3r1/stop manifest; conditional absent items marked; no reconstruction",
+ "R2-22_integration_proposal": "H12-H1 first, then H3-I recovery: overlap = budget_ledger.py only (H12-H1: none-or-minor; H3-I: headroom+occurrence). Procedure: (1) land H12-H1 on main via own bounded flow; (2) rebase/re-apply the six-file H3-I delta onto new base via patch files preserved here (inert .txt copies + inventory); (3) conflict surface: budget_ledger hunks disjoint (headroom constant+reserve-tail vs lineage-internal change in lineage.py - zero true overlap since H12-H1 primary path is lineage.py); (4) re-verify preservation by hash; (5) new readiness+E-sequence under fresh authorization; candidate isolation: new branch from post-H12-H1 main",
+ "R2-23_alternatives": {
+  "A_hold_for_h12h1": "RECOMMENDED: H12-H1 (stop-lock serialization) lands first; then H3-I recovery applies preserved delta + components-bound guard + import fix in one controlled implementation",
+  "B_amend_and_recover": "weaker semantics - rejected absent owner resolution to (A)",
+  "C_capacity+import_only": "insufficient - leaves F34 unresolved",
+  "D_restart": "discards preserved work unnecessarily",
+  "prerequisites": "owner resolves R2-02 wording-vs-intent; ratify ECG-R33-amend; authorize H12-H1 implementation; then authorize combined H3-I recovery (delta re-apply + components guard + import + new verification sequence)"
+ },
+ "R2-24_dispositions": {
+  "F33": "CONFIRMED source interleaving (static; not dynamically reproduced)",
+  "F34": "CONFIRMED implementation discrepancy vs ratified mechanism + residual guarantee-wording ambiguity for owner",
+  "F35": "revocation shares discrepancy; expiry distinct (clock-threshold, no defect); unresolved consistent",
+  "F36": "CONFIRMED missing precondition (4096B guard unenforced; 8192 slack relationship established)",
+  "F37": "ESTABLISHED premature continuation (capacity conditional + F24 unresolved at Stage-S time)",
+  "F38": "CONFIRMED test-authoring defect (missing import time) - only statically apparent correction",
+  "F39": "F32 mapping complete; conditional/absent classified",
+  "F40": "three static-preparation defects (argv, import, guard-miss) -> checklist procedure in R2-20",
+  "overall": "H3-I NOT recovery-ready: H12-H1 disposition + components guard + owner resolution of R2-02 are prerequisites"
+ }
+}

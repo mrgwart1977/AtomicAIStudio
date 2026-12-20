@@ -1,0 +1,74 @@
+{
+  "schema": "pcs6cr3r2-ledger/v1",
+  "stop_latch": "ENGAGED — mandatory verification failure in V6",
+  "invocations": [
+    {
+      "id": "V3-parscheck-1",
+      "type": "non-smoke",
+      "result": "PARSE-OK"
+    },
+    {
+      "id": "V4-S-dev-r1",
+      "type": "unittest -k test_S",
+      "executions": 8,
+      "result": "9/10 pass; S04 timeout 300s"
+    },
+    {
+      "id": "dbg1-console",
+      "type": "block-derived diagnostic",
+      "executions": 1,
+      "result": "completed"
+    },
+    {
+      "id": "dbg-pipe",
+      "type": "block-derived diagnostic",
+      "executions": 1,
+      "result": "hung>300s — isolated PS5.1 Get-Content giant-line stall"
+    },
+    {
+      "id": "dbg2-nodump",
+      "type": "block-derived diagnostic",
+      "executions": 1,
+      "result": "4.2s — confirmed dump-path involvement"
+    },
+    {
+      "id": "dbg3-instrumented",
+      "type": "block-derived diagnostic",
+      "executions": 1,
+      "result": "stalled after sanitized-tail header print"
+    },
+    {
+      "id": "t1-getcontent-probe",
+      "type": "non-smoke construct probe",
+      "executions": 0,
+      "result": "HANG 60s — PS5.1 Get-Content -Tail on 1.5MB single line under pipes"
+    },
+    {
+      "id": "t2-readalltext-probe",
+      "type": "non-smoke construct probe",
+      "executions": 0,
+      "result": "0.5s rc0 — replacement construct safe"
+    },
+    {
+      "id": "V4-S-dev-r2",
+      "type": "unittest -k test_S",
+      "executions": 8,
+      "result": "9/10 pass; S04 still hung (dump fix insufficient — Get-Content object retained)"
+    },
+    {
+      "id": "V6-mandatory-312",
+      "type": "full scripts/ci suite, python 3.12.16",
+      "executions": 25,
+      "result": "135/136 — FAIL test_S04_S09_long_single_line: expected 'truncated' in log_tails, got 'err=ok out=empty' (1.57MB < 4MiB cap; assertion defect)"
+    }
+  ],
+  "accounting": {
+    "dev_smoke_executions": 20,
+    "dev_ceiling": 20,
+    "mandatory_executions": 25,
+    "mandatory_ceiling": 60,
+    "total": 45,
+    "total_ceiling": 80
+  },
+  "post_latch": "no further execution, no edits, no rerun, no freeze"
+}

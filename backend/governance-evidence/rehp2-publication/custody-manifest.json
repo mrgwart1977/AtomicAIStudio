@@ -1,0 +1,78 @@
+{
+ "authority": "DEC-REHP2-P-OD90",
+ "entries": [
+  {
+   "bytes": 1106,
+   "file": "binding-and-applicability.json",
+   "sha256": "281f6f15cf23684db9f3aaa5f041445f5956dee1b27ced0295e4a13d741b03e1"
+  },
+  {
+   "bytes": 813,
+   "file": "candidate-identity.json",
+   "sha256": "485f89df3fcf5d44206eacb3394cdf898a33f3cbc805ed5ca8958f338f06af2a"
+  },
+  {
+   "bytes": 680,
+   "file": "canonical-reconciliation.json",
+   "sha256": "e1a97e2d5ccadef31bc542a87263a3795856008f97a155f24cd7395fefac4128"
+  },
+  {
+   "bytes": 2975,
+   "file": "findings-and-governance.json",
+   "sha256": "25f2abe200e7d750b2cd34279ae24805b95f3bd8e96fc2572ad32eaefde15168"
+  },
+  {
+   "bytes": 367,
+   "file": "governance-preflight.json",
+   "sha256": "67696e07a339fc9c738225fcc7b8e3b4e5479b6556d99588d340a0554f613965"
+  },
+  {
+   "bytes": 5209,
+   "file": "prepublication-gates.json",
+   "sha256": "e7ed235841c25d290437ba3d3af0bf8bcbe91add9273549b1f73ed25c44801df"
+  },
+  {
+   "bytes": 940,
+   "file": "preservation-and-outcome.json",
+   "sha256": "cccb5122f3eabe744a808082b3d702d2cacd25b2b96b82b285d443f82c455aea"
+  },
+  {
+   "bytes": 585,
+   "file": "provider-envelope.json",
+   "sha256": "6ce8b3995a9d3519858d61ccf5999b7272b644f44b83707f2bcdfbef95ede851"
+  },
+  {
+   "bytes": 1499,
+   "file": "provider-failure-analysis.json",
+   "sha256": "da36c378df540c5d4e2c7aa8cdf18cd1667df947d53dfc3a1a5ccf80a7d89541"
+  },
+  {
+   "bytes": 9261,
+   "file": "provider-failure-excerpt-backend-312.log",
+   "sha256": "53e084dd0b59ca960204dce5eb20d0936dacbbf0c0c3e71037990eff5113b28a"
+  },
+  {
+   "bytes": 7100,
+   "file": "provider-failure-excerpt-package.log",
+   "sha256": "14bb60b97329fcd38763aaad141229bca8fd0fa1c4b2152c120cb3de58138135"
+  },
+  {
+   "bytes": 25392,
+   "file": "provider-occurrence-raw.json",
+   "sha256": "e3b9f94b1267d1bfe196baf0082be5634503039176da071356b1d0b7cd39cbb7"
+  },
+  {
+   "bytes": 591,
+   "file": "publication-chronology.json",
+   "sha256": "8373f056e5d728530baece937274f888d6b6b1975d77a7796f5151f42ede4231"
+  },
+  {
+   "bytes": 567,
+   "file": "resolver-authority.json",
+   "sha256": "48252ae3f03db56dc0e88c1586f30473883511da4c35690efa921e1a8b473140"
+  }
+ ],
+ "entry_count": 14,
+ "package": "rehp2-publication",
+ "schema": "evidence-manifest/v1"
+}

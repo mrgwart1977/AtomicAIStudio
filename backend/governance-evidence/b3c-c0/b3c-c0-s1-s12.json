@@ -1,0 +1,381 @@
+{
+  "S10_hw_device": {
+    "distinctions": [
+      "single_gpu",
+      "multi_gpu",
+      "heterogeneous_gpus",
+      "per_device_memory",
+      "runtime_flavor",
+      "cpu_fallback",
+      "model_partitioning",
+      "distributed_execution",
+      "config_specific"
+    ],
+    "reuse": "hwid:nv/v1 + lcfg:v1 as declared evidence inputs",
+    "rules": [
+      "result scoped to device/configuration does not apply to another",
+      "no combined-VRAM assumption",
+      "synthetic topology = declared evidence only, no probes/benchmarks/scheduling"
+    ]
+  },
+  "S11_schema": {
+    "boundary": "internal spec only; NO new public contract; rtq:v1 and renroll:v0 not extended; no migration",
+    "internal_structures": [
+      "profile",
+      "policy",
+      "criterion",
+      "evidence_item",
+      "subject_association",
+      "attempt",
+      "evaluation_result",
+      "applicability_observation",
+      "evidence_record"
+    ],
+    "versioning": "versioned internal literals; unknown version => UNSUPPORTED_VERSION refusal"
+  },
+  "S12_isolation": {
+    "established": "a87-family test recursively scans backend/ for production import of synthetic modules; x10 consumer registry; per-module allowlists",
+    "proposal": [
+      "new qualification modules isolation test with test-only consumer allowlist",
+      "no production importer",
+      "no inference/scheduling/launch/install/activation dependency",
+      "if an accepted allowlist must change => exact change identified for separate owner review; never under spec authorization"
+    ]
+  },
+  "S1_identity": {
+    "canonicalization": "sorted keys, LF, exact types, finite-only numerics, no self-referential digests",
+    "collision": "same key different bytes => CONTENT_CONFLICT refusal; never overwrite",
+    "content_vs_authenticity": "content identity is not authenticity; synthetic issuer class only",
+    "duplicates": "identical canonical bytes republished => idempotent no-op",
+    "equality": "canonical bytes equal => identical identity",
+    "layers": {
+      "L1_subject": {
+        "absent_markers": {
+          "enrollment_instance_id": "not_enrolled",
+          "hwid_context": "unbound"
+        },
+        "contract": "qual-subject/v0",
+        "excluded": [
+          "attempt_id",
+          "observed_at",
+          "wallclock",
+          "record digests"
+        ],
+        "fields": [
+          "rref_digest",
+          "generation_id",
+          "enrollment_instance_id",
+          "profile_id",
+          "hwid_context"
+        ],
+        "note": "attempt identifiers never change subject identity"
+      },
+      "L2_attempt": {
+        "contract": "qual-attempt/v0",
+        "fields": [
+          "attempt_id (caller-unique per invocation)",
+          "requested_by context"
+        ],
+        "note": "recorded in evidence record for chronology; excluded from subject and result identity"
+      },
+      "L3_result": {
+        "contract": "qual-result/v0",
+        "excluded": [
+          "attempt_id",
+          "non-substantive timestamps",
+          "custody fields"
+        ],
+        "fields": [
+          "subject_key",
+          "outcome_dimensions(S2)",
+          "per_criterion[]",
+          "reasons[]",
+          "policy_digest",
+          "profile_digest",
+          "evaluator_version"
+        ],
+        "note": "timestamps enter identity only when declared substantive inputs"
+      },
+      "L4_record": {
+        "contract": "qual-record/v0",
+        "fields": [
+          "subject_key",
+          "result_key",
+          "attempt_id",
+          "observation_context",
+          "published_at",
+          "issuer=synthetic"
+        ],
+        "note": "record digest over content excluding itself"
+      }
+    }
+  },
+  "S2_result_semantics": {
+    "deterministic_precedence": "hard criterion failure > evidence invalid > incomplete > stale > uncertain > satisfied; unknown/limited never conceals a known hard block (U-5a resolver pattern)",
+    "dimensions": {
+      "criteria_outcome": [
+        "satisfied",
+        "not_satisfied",
+        "partially_evaluated"
+      ],
+      "current_applicability": [
+        "applicable",
+        "not_applicable",
+        "uncertain",
+        "superseded"
+      ],
+      "evaluation_status": [
+        "not_evaluated",
+        "evaluated",
+        "refused",
+        "cancelled"
+      ],
+      "evidence_validity": [
+        "valid",
+        "incomplete",
+        "invalid",
+        "stale",
+        "inconsistent",
+        "association_uncertain"
+      ]
+    },
+    "forbidden_combinations": [
+      "criteria_outcome=satisfied AND evidence_validity in {incomplete,invalid,inconsistent}",
+      "applicability=applicable AND enrollment basis not effective",
+      "evaluation_status=refused AND criteria_outcome=satisfied",
+      "evaluation_status=cancelled AND criteria_outcome=satisfied"
+    ],
+    "guarantee": "synthetic satisfaction never establishes actual qualification or execution eligibility",
+    "per_criterion_state": [
+      "satisfied",
+      "failed",
+      "not_evaluated",
+      "unknown"
+    ],
+    "reason_model": "stable sorted reason codes, bounded accumulation",
+    "simultaneous_cases": {
+      "cancelled + partial criteria": "status=cancelled, criteria_outcome=partially_evaluated",
+      "hard fail + incomplete evidence": "criteria_outcome=not_satisfied, evidence_validity=incomplete \u2014 both recorded; failure not hidden",
+      "historical satisfied + revoked enrollment": "result historical satisfied; applicability=not_applicable",
+      "historical satisfied + uncertain applicability": "applicability=uncertain",
+      "invalid + stale": "evidence_validity=invalid (precedence); staleness recorded as reason"
+    },
+    "summary_state": "deterministic fold of the four dimensions"
+  },
+  "S3_profile_policy": {
+    "association": "profile_digest + policy_digest bound into result identity; synthetic issuer class only; no authenticated policy authority; no G1-R1 advance; no real model profiles",
+    "rules": [
+      "profile AND policy required non-empty for satisfaction",
+      "missing mandatory criterion => not_satisfied + reason",
+      "duplicate criterion => refusal DUPLICATE_CRITERION",
+      "unknown criterion => refusal UNKNOWN_CRITERION",
+      "unsupported version => refusal UNSUPPORTED_VERSION",
+      "caller-supplied weaker policy cannot substitute the governed policy_digest",
+      "evidence cannot override policy",
+      "profile applicability scoped by runtime family/flavor/capability digest"
+    ]
+  },
+  "S4_authority": {
+    "rule": "applicability=applicable requires the required authority association; missing/unrelated => applicability=uncertain or not_applicable, never silent applicable; renroll:v0 semantics reused read-only; no new event types; no authority registry; no trusted authority",
+    "states": [
+      "required",
+      "optional",
+      "explicitly_absent",
+      "unrelated",
+      "malformed",
+      "uncertain",
+      "revoked"
+    ]
+  },
+  "S5_separation": {
+    "C-I_excludes": [
+      "filesystem publication",
+      "db mutation",
+      "enrollment mutation",
+      "hardware probing",
+      "runtime launch",
+      "model loading",
+      "network",
+      "production integration"
+    ],
+    "C-I_ships": [
+      "normalize_inputs",
+      "pure_evaluate",
+      "result structure",
+      "explanation foundation"
+    ],
+    "dependency_direction": "normalize -> evaluate -> associate -> record; publication separate; no cycles",
+    "operations": [
+      "normalize_inputs",
+      "pure_evaluate",
+      "associate_subject_evidence",
+      "build_record",
+      "publish_record (C-III, separately authorized)",
+      "verify_observed_evidence",
+      "assess_applicability"
+    ]
+  },
+  "S6_idempotency": {
+    "no_exactly_once_claim": true,
+    "no_overwrite": true,
+    "no_silent_adoption": true,
+    "rules": [
+      "identical bytes retry => no-op accept",
+      "same inputs different attempt => same result_key, distinct record_key",
+      "same attempt_id different content => refusal ATTEMPT_CONTENT_CONFLICT",
+      "existing record unexpected bytes => refusal; no overwrite",
+      "different subjects identical outcomes => distinct subject_key; no dedupe loss",
+      "concurrent identical record => atomic single-create; loser no-ops",
+      "concurrent distinct records => independent",
+      "interrupted pre-commit => no record",
+      "interrupted post-commit => immutable record"
+    ]
+  },
+  "S7_bounds": [
+    {
+      "bound": "profile canonical bytes",
+      "enforce": "normalize",
+      "refusal": "BOUND_PROFILE",
+      "unit": "B",
+      "value": 65536
+    },
+    {
+      "bound": "criteria per profile",
+      "enforce": "normalize",
+      "refusal": "BOUND_CRITERIA_COUNT",
+      "value": 64
+    },
+    {
+      "bound": "evidence items",
+      "enforce": "normalize",
+      "refusal": "BOUND_EVIDENCE_ITEMS",
+      "value": 256
+    },
+    {
+      "bound": "metadata depth",
+      "enforce": "normalize",
+      "refusal": "BOUND_METADATA_DEPTH",
+      "value": 8
+    },
+    {
+      "bound": "metadata nodes",
+      "enforce": "normalize",
+      "refusal": "BOUND_METADATA_NODES",
+      "value": 512
+    },
+    {
+      "bound": "string characters",
+      "enforce": "normalize",
+      "refusal": "BOUND_STRING",
+      "value": 4096
+    },
+    {
+      "bound": "encoded string bytes",
+      "enforce": "normalize",
+      "refusal": "BOUND_STRING_BYTES",
+      "value": 16384
+    },
+    {
+      "bound": "integer magnitude",
+      "enforce": "normalize",
+      "refusal": "BOUND_INTEGER",
+      "value": "2**53-1"
+    },
+    {
+      "bound": "floats",
+      "enforce": "normalize",
+      "refusal": "BOUND_FLOAT",
+      "value": "reject non-finite; finite only where schema-declared"
+    },
+    {
+      "bound": "canonical input bytes",
+      "enforce": "normalize",
+      "refusal": "BOUND_INPUT",
+      "value": 262144
+    },
+    {
+      "bound": "evaluation work",
+      "enforce": "evaluate",
+      "refusal": "BOUND_WORK",
+      "value": "bounded by criteria x evidence items x bounded ops"
+    },
+    {
+      "bound": "findings",
+      "enforce": "evaluate",
+      "refusal": "BOUND_FINDINGS",
+      "value": 1024
+    },
+    {
+      "bound": "reasons",
+      "enforce": "evaluate",
+      "refusal": "BOUND_REASONS",
+      "value": 512
+    },
+    {
+      "bound": "result canonical bytes",
+      "enforce": "record",
+      "refusal": "BOUND_RESULT",
+      "value": 65536
+    },
+    {
+      "bound": "evidence record bytes",
+      "enforce": "publish (C-III)",
+      "refusal": "BOUND_RECORD",
+      "value": 131072
+    },
+    {
+      "bound": "aggregate storage (C-III)",
+      "enforce": "publish",
+      "refusal": "BOUND_CAPACITY",
+      "value": 67108864
+    },
+    {
+      "bound": "directory entries inspected",
+      "enforce": "publish",
+      "refusal": "BOUND_DIR",
+      "value": 4096
+    },
+    {
+      "bound": "temporary records",
+      "enforce": "publish",
+      "refusal": "BOUND_CAPACITY",
+      "value": "accounted within aggregate storage"
+    }
+  ],
+  "S7_note": "proposed spec numbers; representation accounting only - no RSS guarantee; enrollment limits not blindly mirrored",
+  "S8_freshness": {
+    "context_fields": [
+      "evaluation_time (caller-supplied)",
+      "evidence_observed_at",
+      "policy_version",
+      "observation_source",
+      "clock_uncertainty"
+    ],
+    "rules": [
+      "pure evaluator never reads wall clock",
+      "missing timestamps => incomplete/uncertain classification",
+      "future timestamps => invalid classification",
+      "explicit validity intervals only",
+      "generation/enrollment/hwid/device/config/dependency change => stale or inconsistent trigger",
+      "age != validity != expiration != uncertainty != applicability",
+      "no arbitrary expiration defaults; timestamp does not authenticate an observation"
+    ]
+  },
+  "S9_concurrency": {
+    "cancelled_mid_evaluation": "status=cancelled; partial criteria => partially_evaluated",
+    "cancelled_post_commit": "record immutable",
+    "cancelled_pre_publication": "no record",
+    "concurrent_publication": "per S6",
+    "mid_evaluation_transitions": {
+      "authority changed": "same",
+      "config changed": "same",
+      "enrollment revoked|invalidated|superseded": "applicability=uncertain or re-observe; historical criteria outcome preserved",
+      "hardware changed": "same"
+    },
+    "no_continuous_custody_claim": true,
+    "no_enrollment_lock_redesign": true,
+    "no_global_lock": true,
+    "observation_boundary": "a result captures one observation point; association-input change requires re-observation"
+  },
+  "artifact": "b3c-c0-s1-s12-specification"
+}

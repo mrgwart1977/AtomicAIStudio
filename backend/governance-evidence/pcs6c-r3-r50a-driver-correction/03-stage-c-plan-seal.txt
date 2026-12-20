@@ -1,0 +1,30 @@
+R50A STAGE-C CORRECTION PLAN SEAL (pre-successor)
+DEFECTIVE DRIVER: .od190-prep/probe_r50.py bc6701410e1b0c0c4b9fb6428ea14228bf9aad8f4d7ae1ec47ea2e8cd3f96808 11792B — preserved byte-for-byte.
+SUBSTANTIVE r6: be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515 48061B — untouched.
+CONFIRMED DEFECTS (extraction-target audit):
+  D1 scope: lambdas STOP_OK/IN_WINDOW (:519-520) and ALL case bodies incl.
+     VS-20 post-check (:667-672) live inside main(), not run() — the driver
+     searched run() body -> empty lambdas -> assert at :69.
+  D2 ambiguity: 'r["result"] != "NOT-EXECUTED"' matches 11 If nodes
+     (:566,576,592,602,622,667,677,686,732,741,750); original walk kept the
+     LAST match (:750 = a different case's post-check) — would have silently
+     extracted the wrong block had D1 not fired first.
+CORRECTION (bounded, 2 hunks):
+  H1: FunctionDef selection "run" -> "main" (+ run_body->main_body rename).
+  H2: post-block selection -> candidates filtered on test containing the
+      NOT-EXECUTED guard AND node segment containing 'e.get("vkind")'
+      (unique to the VS-20 cardinality block); assert exactly 1 candidate.
+EXTRACTION-TARGET AUDIT (all targets):
+  LEGAL_STATES/LEGAL_TRANSITIONS/FULL_ROSTER(+VS-14B insert) — module Assign/
+  Expr, unique by name. CaseLedger ClassDef :41 unique. write_ledger :203,
+  check :447, _end_case :230 — unique FunctionDefs. STOP_OK/IN_WINDOW — Assign
+  in main() unique by name. post-block — unique via H2. ACT_NAMES not defined
+  in harness (lives in supervisor) — collected-if-present, not required.
+DEPENDENCY AUDIT: extracted set needs {os,json,time,threading,ctypes,
+  datetime,hashlib} + ENV global (probe supplies) + L=CaseLedger() + r
+  (fabricated record) — all bound; no unmet dependency; check()->
+  override->abort->write_ledger chain intact. IN_WINDOW unused by vectors
+  (extracted for completeness). base_res fabricates only the record SHAPE.
+VECTOR INVENTORY: unchanged (23 vectors / 17 classes + pos/neg legs).
+SUCCESSOR: .od190-prep/probe_r50a.py (identity assigned post-diff).
+ZERO EXECUTIONS under R50A; successor syntax-parsed only (ast.parse, no exec).

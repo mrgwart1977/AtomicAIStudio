@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1bh12-recovery2-gate0a",
+ "schema": "rehp1bh12rec2-gate0a/v1",
+ "deliverables": [1, 2],
+ "created_utc_observed": "2026-12-07T01:20:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "decisions": "DEC-REHP-329-342",
+  "prior_authority": "DEC-REHP-286-310 (exhausted); DEC-REHP-311-328 (recovery allowance exhausted at E3)",
+  "scope": "read-only second reconciliation + corrected stopped-source preservation + AT MOST ONE H12-D1 diagnostic invocation (single node only) + bounded static M1-M12 assessment; NO correction, NO E4, NO commit/candidate/push/PR/CI/Formal A-G"
+ },
+ "accepted_checkpoint": {
+  "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+  "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+  "verified": "origin/main fetched identical; HEAD impl/u5d0b-rehp-1b-h12 = d7aba6c exact parent; 4 tracked modifications + 4 untracked new files; fingerprints recomputed MATCH (multiset 586785c5, pathbound 314212c7)",
+  "inventories_digests_holds": "all section-3 inventories/digests/contracts/holds preserved as accepted"
+ },
+ "exhausted_allowances": "E1 + correction + E2 (original); correction-batch + E3 (first recovery); both permanently consumed",
+ "new_allowance": "H12-D1: ONE diagnostic invocation, node tests/test_governance_ecg.py::TestEcgV2Hardening::test_v2_recovery_success_keeps_latch ONLY; complete stdout+stderr file custody; direct process-exit capture",
+ "mandatory_stop_conditions": "section 19 adopted verbatim"
+}

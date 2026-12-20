@@ -1,0 +1,24 @@
+=== FINITE ACYCLIC RETENTION PROOF (§63-§65, GATE 5) ===
+
+ACTUAL DEPENDENCY DAG (every edge → already-established
+artifact or an explicitly bounded final record):
+  original evidence files (workspace)
+    → supp objects (D:,E:) → supp-index → supp-metadata
+  prep package (sealed C1 files)
+    → terminal objects (D:,E:) → terminal-index (D:,E:)
+    → terminal-receipt (D:,E:)   [LAST writes; attest
+      only completed sets — truthful causal order]
+  ALL execution/seal/matrix evidence
+    → N1 completion package (sealed, admitted successor
+      namespace — external completion record)
+    → OD212 package (this record — same E-class stream;
+      retains N1 verification + reconciliation facts)
+  receipts contain no self-digest, no future-fact claims;
+  no manifest includes itself; no cycle exists.
+FINAL CUTOFF: terminal enumeration at execution; N1/OD212
+packages are post-cutoff external records — not claimed
+inside earlier sealed populations.
+FINITE TERMINATION: receipts terminate per-generation;
+external records terminate via admitted stream+publication
+gate — NO endless supplemental cycle created or required
+(§64 both completeness AND termination established).

@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1bh4-acceptance-f176-corrective-association",
+ "schema": "corrective-association/v1",
+ "created_utc_observed": "2026-12-07T22:37:32Z",
+ "timestamp_provenance": "filesystem-mtime-anchored UTC",
+ "dec": "DEC-REHP-1044 (F176)",
+ "discrepancy": "the REHP-1B-H4-R3 delivery report and rehp1bh4-r3/gate0a-checkpoint.json field name 'h4_stop_7d70d56d' abbreviated the original H4 mandatory-stop manifest digest as prefix '7d70d56d'; the authoritative full digest is '7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0' (8th hex char 'b', not 'd')",
+ "verification": {
+  "method": "direct byte re-hash of backend/governance-evidence/rehp1bh4/custody-manifest.json",
+  "actual_sha256": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0",
+  "actual_bytes": 826,
+  "authoritative_expected": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B/3 entries",
+  "result": "EXACT MATCH"
+ },
+ "classification": "reporting-only transcription typo in the abbreviated prefix label; the full digest embedded in the same R3 artifacts was correct throughout; manifest bytes unchanged and authoritative",
+ "resolution": "corrective association published create-only; no evidence overwrite; original R3 bytes preserved verbatim",
+ "corrected_reference": "rehp1bh4/custody-manifest.json sha256 7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B, 3 entries (original H4 mandatory stop at Stage-P/P18, DEC-REHP-896..930 occurrence)",
+ "label_correction": "created_utc_observed corrected to machine-observed filesystem-mtime-anchored UTC prior to custody sealing; earlier label carried an authoring offset; also applies to rehp1bh4-r3/ labels (declared ~2d ahead of mtimes) - mtimes authoritative"
+}

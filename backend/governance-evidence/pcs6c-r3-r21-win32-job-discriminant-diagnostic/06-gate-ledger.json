@@ -1,0 +1,52 @@
+{
+ "stage": "pcs6c-r3-r21",
+ "doc": "06-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR21-01": "PASS",
+  "RR21-02": "PASS",
+  "RR21-03": "PASS",
+  "RR21-04": "PASS",
+  "RR21-05": "PASS",
+  "RR21-06": "PASS",
+  "RR21-07": "PASS",
+  "RR21-08": "PASS",
+  "RR21-09": "PASS",
+  "RR21-10": "ASSESSED",
+  "RR21-11": "PASS",
+  "RR21-12": "PASS",
+  "RR21-13": "PASS",
+  "RR21-14": "PASS",
+  "RR21-15": "PASS",
+  "RR21-16": "PASS",
+  "RR21-17": "PASS",
+  "RR21-18": "PASS",
+  "RR21-19": "PASS",
+  "RR21-20": "PASS",
+  "RR21-21": "ASSESSED",
+  "RR21-22": "PASS",
+  "RR21-23": "ASSESSED",
+  "RR21-24": "ASSESSED",
+  "RR21-25": "ASSESSED",
+  "RR21-26": "ASSESSED",
+  "RR21-27": "PASS",
+  "RR21-28": "PASS",
+  "RR21-29": "PASS",
+  "RR21-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 23,
+  "ASSESSED": 7,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR21-10": "residual OD159 sleepers unverifiable beyond expiry (limitation)",
+  "RR21-21": "any-job membership real; machine-wide identity unproven",
+  "RR21-23/24/25": "WA-04..08 not executed under pcs6verify (sign-in consumed); gwart-side identical-binary results preserved as supplementary only",
+  "RR21-26": "M10 established; M9 refuted on runtime; F-2-812 proximate cause still open",
+  "RR21-30": "Outcome C"
+ },
+ "recorded": "2026-12-17T01:17:41.549431+00:00"
+}

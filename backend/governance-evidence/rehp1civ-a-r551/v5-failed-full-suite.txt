@@ -1,0 +1,160 @@
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\.venv-r544\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+.............................................s..........ss.............. [ 11%]
+..s.............s...................s................................... [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+..................s...................................s.s............... [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+..........................................s............................. [ 40%]
+........s............................................................... [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+.................................s...................................... [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+....F................................................................... [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+.......................s...........................................s.... [ 86%]
+..........................s............................................. [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........s............................................................... [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+............................s......                                      [100%]
+================================== FAILURES ===================================
+______________ test_composite_cancel_during_render_cleans_output ______________
+
+client = <starlette.testclient.TestClient object at 0x0000000027808C00>
+tmp_path = WindowsPath('C:/Users/gwart/AppData/Local/Temp/pytest-of-gwart/pytest-1950/test_composite_cancel_during_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000000025CFC2F0>
+
+    def test_composite_cancel_during_render_cleans_output(client,
+                                                        tmp_path,
+                                                        monkeypatch):
+        """Cancelled ffmpeg \u2192 JobCancelled, output unlinked, no asset."""
+        import asyncio, threading
+        pid = make_project(client)["id"]
+        edl = _v2_edl_for(client, pid, tmp_path)
+        cancel = threading.Event()
+        ad = _adapter(client)
+        from app.domain.media import supervise
+        real_run = supervise.run
+    
+        def fake_run(argv, timeout_s=0, cancel=None):
+            out = Path(argv[-1])
+            out.write_bytes(b"partial render")
+            return {"cancelled": True, "timed_out": False, "exit": None,
+                    "output_tail": ""}
+    
+        monkeypatch.setattr(supervise, "run", fake_run)
+        # Pre-seed the encoder cache — h264_encoder() would otherwise call
+        # the fake runner and cache a bogus pick for later real renders.
+        from app.domain.media import binaries
+        ff = binaries.ffmpeg()
+        if ff:
+            monkeypatch.setitem(tx._ENCODER_CACHE, ff["path"],
+                                "libopenh264")
+        # Probes: real ffprobe on garbage bytes fails — fake probe instead.
+        monkeypatch.setattr(
+            "app.adapters.timeline_export.engine.probe",
+            lambda p, cancel=None: {"ok": True, "codec": "h264",
+                                    "width": 320, "height": 240, "fps": 24,
+                                    "audio": []})
+        from app.adapters.base import JobCancelled
+        h = _handle(client, edl, tmp_path, cancel=cancel)
+        with pytest.raises(JobCancelled):
+            asyncio.run(_drain(ad.run(h)))
+        out = tmp_path / "j1-export.mp4"
+>       assert not out.exists()  # partial output removed — no phantom
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert not True
+E        +  where True = exists()
+E        +    where exists = WindowsPath('C:/Users/gwart/AppData/Local/Temp/pytest-of-gwart/pytest-1950/test_composite_cancel_during_r0/j1-export.mp4').exists
+
+tests\test_n1d_composite.py:427: AssertionError
+============================== warnings summary ===============================
+.venv-r544\Lib\site-packages\fastapi\testclient.py:1
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\.venv-r544\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_c15_cli_detect.py::test_detect_is_a_command_not_automatic
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\tests\test_c15_cli_detect.py:178: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).count() == 0
+
+tests/test_c15_cli_detect.py::test_detect_is_a_command_not_automatic
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\tests\test_c15_cli_detect.py:183: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).count() == 0
+
+tests/test_c15_cli_detect.py::test_audit_minimization_no_paths
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\tests\test_c15_cli_detect.py:233: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cli_detect%")).order_by(
+
+tests/test_c2_cloud_mock.py::test_audit_minimization_no_prompt_or_secrets
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\tests\test_c2_cloud_mock.py:378: SADeprecationWarning: Type object <class 'sqlalchemy.sql.sqltypes.JSON'> does not include operator 'like_op' in its operator classes.  Using built-in operators (not including custom or overridden operators) outside of a type's stated operator classes is deprecated and will raise InvalidRequestError in a future release
+    AuditEvent.payload_json.like("%cloud%")).order_by(
+
+tests/test_c2_package_security.py::test_duplicate_zip_member_refused
+  C:\Python314\Lib\zipfile\__init__.py:1730: UserWarning: Duplicate name: 'files/x'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+tests/test_n1a_tracks.py::test_migration_backfill_realistic_pre_n1
+tests/test_n1a_tracks.py::test_migration_genuine_pre_n1_release_db
+tests/test_n1a_tracks.py::test_migration_raw_ddl_stamped_db
+tests/test_n1a_tracks.py::test_migration_idempotent_backfill
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\.venv-r544\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output
+1 failed, 4913 passed, 17 skipped, 10 warnings in 1973.55s (0:32:53)

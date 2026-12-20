@@ -1,0 +1,22 @@
+{
+  "schema": "pcs6cr1-authority/v1",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "origin_main": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "main_tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "ordered_parents": [
+    "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+    "da358b48983f279afa13f79fd9e7bcceea96c396"
+  ],
+  "pr_253": "MERGED",
+  "branch": "docs/pcs6-rehp3-sync retained",
+  "substantive_authority": {
+    "checkpoint": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+    "pr": 252,
+    "occurrence": "49453834993/1",
+    "baseline": 5285,
+    "mandatory": 394,
+    "activation": "2026-12-15T04:11:37Z",
+    "rehp3": "formally closed",
+    "cipr10": "MET"
+  }
+}

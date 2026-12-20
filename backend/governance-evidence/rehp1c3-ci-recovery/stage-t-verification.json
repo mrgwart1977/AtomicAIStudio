@@ -1,0 +1,154 @@
+{
+  "schema": "rehp1c3-ci-recovery/stage-t-v1",
+  "stage": "T",
+  "recorded_at": "2026-12-06T06:20:00Z",
+  "authorization": "DEC-REHP-219-232 (Option B: exactly one targeted rerun of job 145938763838 in run 47604111051)",
+  "run": {
+    "id": 47604111051,
+    "event": "pull_request",
+    "head_branch": "impl/u5d0b-rehp-1c-iii-aec",
+    "head_sha": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "run_attempt": 2,
+    "run_started_at": "2026-12-06T05:11:13Z",
+    "updated_at": "2026-12-06T06:11:46Z",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "execution_scope": {
+    "re_executed_jobs": [
+      {
+        "id": 145963008475,
+        "name": "backend (3.14)",
+        "conclusion": "success",
+        "started_at": "2026-12-06T05:11:18Z",
+        "completed_at": "2026-12-06T06:11:45Z",
+        "duration": "1h0m27s",
+        "runner": "GitHub Actions 1000002667",
+        "labels": ["windows-latest"]
+      }
+    ],
+    "inherited_contexts": [
+      {"id": 145963010189, "name": "backend (3.12)", "conclusion": "success", "evidence_window": "2026-12-06T03:36:37Z-04:28:16Z (attempt-1 execution timestamps preserved; not re-executed)"},
+      {"id": 145963034723, "name": "changes", "conclusion": "success", "evidence_window": "2026-12-06T03:36:25Z-03:36:34Z (attempt-1 execution timestamps preserved; not re-executed)"},
+      {"id": 145963009498, "name": "frontend", "conclusion": "skipped", "note": "path-classifier skip; skip record inherited (attempt-1 timestamp 03:36:34Z)"},
+      {"id": 145963009898, "name": "tauri-check", "conclusion": "skipped", "note": "path-classifier skip; skip record inherited (attempt-1 timestamp 03:36:34Z)"},
+      {"id": 145963009903, "name": "package", "conclusion": "skipped", "note": "path-classifier skip; skip record inherited (attempt-1 timestamp 03:36:34Z)"}
+    ],
+    "scope_verdict": "exactly one job re-executed (backend 3.14); all other contexts inherited, not re-executed; no workflow, timeout, dependency, source or test modification"
+  },
+  "identity_binding": {
+    "checkout_fetch": "+3ed734a5c518ad7a6429a134163cffadf6dd1ba1:refs/remotes/pull/229/merge",
+    "checkout_head": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1 (Merge ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b into 309b25cb7808c613726931366121c270dc5b7f7c)",
+    "tested_identity_enforce": {
+      "expect_checkout": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+      "expect_parent1": "309b25cb7808c613726931366121c270dc5b7f7c",
+      "expect_parent2": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+      "result": "passed"
+    },
+    "evidence_verify_enforce": {
+      "expect_commit": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+      "expect_job": "backend-314",
+      "expect_run": "47604111051",
+      "expect_attempt": "2",
+      "expect_env_key": "ci-windows-py3.14",
+      "result": "no-structural-failures",
+      "session_exitstatus": 0,
+      "violations": [],
+      "observations": []
+    },
+    "pre_tests_enforce_steps": "manifest / policy / tested-identity / change-inventory all passed on the recovery leg before Tests"
+  },
+  "tests_result": {
+    "step_outcome": "4767 passed, 10 skipped, 11 warnings in 3566.02s (0:59:26)",
+    "failed": 0,
+    "errors": 0,
+    "comparison_to_attempt1": "attempt 1 was cancelled by the preserved 75-minute timeout mid-Tests at 3505 passed/10 skipped/0 failed (4445.80s, ~72% of 4777); attempt 2 completed the full suite within the unchanged ceiling"
+  },
+  "artifact": {
+    "name": "governance-evidence-backend-314-47604111051-2",
+    "artifact_id": 15973257759,
+    "size_in_bytes": 174503,
+    "uploaded_zip_sha256": "53472deaff9abf96d41d1f10cf5afc3d9683d9d35be03070c534c90f5889ef67",
+    "member_file": "evidence-backend-314.jsonl",
+    "preserved_as": "backend/governance-evidence/rehp1c3-ci-recovery/evidence-backend-314-attempt2.jsonl",
+    "member_sha256": "1d62c858f06237bc7b96ed35aa4ea3836a00f2794ca3375ddb07149c869b9a56",
+    "member_bytes": 2936480
+  },
+  "canonical_evidence_verification": {
+    "schema": "governance-evidence/v2",
+    "record_counts": {"header": 1, "collection": 1, "case": 14322, "session": 1},
+    "header_assertions": {
+      "commit": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+      "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+      "env_key": "ci-windows-py3.14",
+      "source": "ci",
+      "ci_run_id": "47604111051",
+      "ci_attempt": "2",
+      "ci_job": "backend-314",
+      "ci_sha": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1"
+    },
+    "interpreter": {"implementation": "CPython", "version": "3.14.10", "platform": "win32", "machine": "AMD64", "pytest": "9.2.0"},
+    "collection": {"status": "complete", "count": 4777, "nodeids": 4777},
+    "case_coverage": "case nodeids set == collection nodeids set (4777/4777); phase records setup 4777 / call 4768 / teardown 4777",
+    "derived_dispositions": {"passed": 4767, "skipped": 10, "failed": 0},
+    "skipped_nodeids": [
+      "tests/test_c15_cli_detect.py::test_symlink_rejected",
+      "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+      "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+      "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+      "tests/test_m3.py::test_release_resolution_real_github",
+      "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+      "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+    ],
+    "skip_classification": "the same 10 established env-gated skips as the 3.12 leg and attempt-1 partial evidence; all are environment/resource-dependent skips (symlink privilege, approval-fs, real-network/real-server), not protected-disposition exceptions (those apply only to local-windows-py3.14)",
+    "aec_identities": "all 53 tests/test_governance_aec.py::test_a01..a53 identities present in collection and case records and in the passed set",
+    "session": {"status": "complete", "exitstatus": 0}
+  },
+  "cross_attempt_manifest": {
+    "rule": "DEC-REHP-228: exact non-transitive association; valid for this run/candidate/merge/job only",
+    "candidate_head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "tested_merge": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+    "merge_parents_ordered": ["309b25cb7808c613726931366121c270dc5b7f7c", "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"],
+    "merge_tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "attempts": [
+      {
+        "attempt": 1,
+        "contexts": {
+          "changes": {"job": 145938710629, "conclusion": "success"},
+          "backend_312": {"job": 145938763843, "conclusion": "success", "tests": "4767 passed / 10 skipped / 0 failed in 3029.13s", "evidence": "governance-evidence-backend-312-47604111051-1 (preserved sha256 8154323acc8159f68101d9c89d47fcf962bd0c2a55b53d25c3d2770b6420e306)"},
+          "backend_314": {"job": 145938763838, "conclusion": "cancelled", "cause": "timeout-minutes 75 reached mid-Tests", "partial_tests": "3505 passed / 10 skipped / 0 failed at cancellation (4445.80s, ~72%)", "classification": "incomplete verification — no pass/fail outcome attributed (DEC-224)"}
+        }
+      },
+      {
+        "attempt": 2,
+        "contexts": {
+          "changes": {"inherited_from": "attempt 1"},
+          "backend_312": {"inherited_from": "attempt 1"},
+          "backend_314": {"job": 145963008475, "conclusion": "success", "tests": "4767 passed / 10 skipped / 0 failed in 3566.02s", "evidence": "governance-evidence-backend-314-47604111051-2 (preserved sha256 1d62c858f06237bc7b96ed35aa4ea3836a00f2794ca3375ddb07149c869b9a56)"}
+        }
+      }
+    ],
+    "combined_context_coverage": "changes=success(a1), backend-3.12=success(a1), backend-3.14=success(a2), frontend/tauri-check/package=skipped-by-path-classifier — every required context has exactly one authoritative outcome associated to merge 3ed734a / candidate ec31cd1",
+    "non_transitivity_notice": "this association is valid only for run 47604111051, candidate ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b, merge 3ed734a5c518ad7a6429a134163cffadf6dd1ba1 and the listed job identities; it confers no standing on any other run, attempt or context"
+  },
+  "dependency_observations": {
+    "python": "3.14.10 (hostedtoolcache)",
+    "resolved_versions": {
+      "fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4", "pytest": "9.2.0",
+      "sqlalchemy": "2.1.10", "starlette": "1.10.0", "uvicorn": "0.55.0"
+    },
+    "identity_with_312_leg": "identical resolved versions to the attempt-1 3.12 leg and attempt-1 3.14 partial install; ratified pin opentelemetry-api==1.45.3 confirmed"
+  },
+  "timing_observations": {
+    "job_window": "2026-12-06T05:11:18Z - 06:11:45Z (1h0m27s)",
+    "tests_duration_s": 3566.02,
+    "timeout_ceiling_min": 75,
+    "margin_min": "~14.5 below ceiling at job end",
+    "attempt1_comparison": "attempt-1 Tests consumed 4445.80s for ~72% before the timeout kill; attempt-2 runner completed the identical suite in 3566.02s — runner performance variance, not a change in scope or content"
+  },
+  "disposition": "PASS — recovery attempt 2 executed exactly the authorized scope on the authorized tested identity, produced canonical complete evidence (session exitstatus 0, zero failures, complete 4777 collection coverage), and the combined two-attempt record gives every required context exactly one authoritative outcome bound to merge 3ed734a / candidate ec31cd1"
+}

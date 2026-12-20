@@ -1,0 +1,108 @@
+{
+ "artifact": "rehp1bh12-recovery3-candidate-formal",
+ "schema": "rehp1bh12rec3-candidate/v1",
+ "deliverables": [
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "created_utc_observed": "2026-12-07T02:50:00Z",
+ "timestamp_provenance": "machine-observed",
+ "candidate": {
+  "commit": "ac37dbeec7e523fb50e6afed74f887abdb162993",
+  "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9",
+  "parent": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+  "files": 8,
+  "frozen": true
+ },
+ "formal_a": {
+  "collection": "formal-a-collection.txt",
+  "collected": 4813,
+  "unique": true,
+  "additions": 36,
+  "protected_present": 2190,
+  "exit": 0
+ },
+ "formal_b": {
+  "output": "formal-b.txt",
+  "passed": 83,
+  "skipped": 0,
+  "failed": 0,
+  "exit": 0
+ },
+ "formal_c": {
+  "output": "formal-c.txt",
+  "passed": 97,
+  "skipped": 0,
+  "failed": 0,
+  "exit": 0
+ },
+ "formal_d": {
+  "output": "formal-d.txt",
+  "passed": 87,
+  "skipped": 0,
+  "failed": 0,
+  "exit": 0
+ },
+ "formal_e": {
+  "manifest": "exit 0 no-structural-failures",
+  "policy": "exit 0 no-structural-failures",
+  "collection": {
+   "prepared": "formal-e-collected.txt",
+   "sha256": "10c8af9cf16ceb242e18dfb568e9a63ba7c340092078d651d2bb1287a09f7ee9",
+   "bytes": 171171,
+   "O": 2190,
+   "E_minus_C": 0,
+   "exit": 0
+  },
+  "change_inventory": "exit 0 no-structural-failures (4 modifications + 4 additions vs base)"
+ },
+ "formal_f": {
+  "output": "formal-f.txt",
+  "collected": 4813,
+  "passed": 4796,
+  "skipped": 17,
+  "failed": 0,
+  "exit": 0,
+  "duration_s": 1896.95
+ },
+ "formal_g": {
+  "pr": 230,
+  "run": 47683023082,
+  "attempt": 1,
+  "tested_merge": "ecd7ad771e00df94dbae67b597728763b1712543",
+  "merge_parents": [
+   "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+   "ac37dbeec7e523fb50e6afed74f887abdb162993"
+  ],
+  "backend_312": {
+   "job": 146188250211,
+   "result": "4803 passed, 10 skipped, 0 failed",
+   "duration_s": 3842.5
+  },
+  "backend_314": {
+   "job": 146188250159,
+   "result": "4803 passed, 10 skipped, 0 failed",
+   "duration_s": 3823.21
+  },
+  "changes": "success",
+  "skipped_contexts": [
+   "frontend",
+   "package",
+   "tauri-check"
+  ],
+  "conclusion": "success"
+ },
+ "dependencies": "no changes; opentelemetry-api 1.45.3 pin preserved; timeouts 75min; migration 0030_u4",
+ "fingerprints_final": "multiset MATCH; pathbound MATCH",
+ "contracts_non_activation": "10 units, 8 families, 5 declarations preserved; synthetic execution != runtime activation"
+}

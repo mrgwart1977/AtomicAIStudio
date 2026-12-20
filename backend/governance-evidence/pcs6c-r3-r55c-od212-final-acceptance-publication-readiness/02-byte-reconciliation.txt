@@ -1,0 +1,56 @@
+=== EXECUTION-PHASE BYTE RECONCILIATION (GATE 3,
+§33-§39, §45) ===
+
+COUNTING CONVENTION (sealed driver, unchanged):
+`bytes_copied` = bytes moved through the OWNED-STAGING
+class (copy_object: tmp-create+inline-hash+tmp-verify+
+no-overwrite finalize). Direct-create writes (create_bytes:
+O_EXCL sealed artifact create) are counted in WRITES but
+NOT in bytes_copied — consistent class boundary in both
+occurrences (L100-134 vs L137-148).
+
+PRIMARY (stats=78 staged objects = 59 payload + 19 term):
+  staged bytes  = 1,673,602 + 66,533 = 1,740,135
+  direct-create = idx 15,093 + meta 1,002 + termidx 4,866
+                  + receipt 507 = 21,468
+  1,740,135 + 21,468 = 1,761,603 = FINAL RETAINED ✓ EXACT.
+  Remaining-attribution 20,961 = idx 15,093 + meta 1,002 +
+    termidx 4,866 — the three direct-create artifacts
+    (receipt = the other 507).
+
+BACKUP (stats=81 staged = 59 payload + idx + meta +
+termidx + 19 term — backup stages sealed files as verified
+byte-copies):
+  staged bytes = 1,673,602+15,093+1,002+4,866+66,533
+               = 1,761,096
+  direct-create = receipt 506 only.
+  1,761,096 + 506 = 1,761,602 = FINAL RETAINED ✓ EXACT.
+
+DISPOSITION: reporting-only. Both counters accurate at
+their labeled class boundaries (runstate field name =
+bytes_copied; retained totals separately reported). The
+20,961/506 deltas = phase/class boundary, not missing
+retained content — member-level verification is the
+independent check (78/78 objects sha-verified per dest +
+5 sealed files verified + population enumeration exact).
+NO missing objects, NO unauthorized ops, NO unaccounted
+material bytes (§39 not triggered).
+
+FINDING (§24/§38): the completion report presented both
+boundaries without a published bridge → class B ambiguous
+reporting-boundary presentation (same class as i14; labels
+correct, decomposition omitted). REGISTERED F-2-849 i15 —
+CLOSED-RECONCILED-HISTORICAL. Originals preserved; this
+file is the successor correction. No archive rewrite.
+
+PER-PHASE LEDGER (§37; S=consumed-src W=staged-writes
+T=tmp R=retained V=verify-reads):
+  PRIMARY: payload S 1,673,602 / W 118 / T transient
+    / R 1,673,602 / V 59 | idx+meta S 16,095 / W 2 /
+    R 16,095 / V 2 | term S 66,533×2(double-read L222+copy)
+    / W 38 / R 66,533 / V 19 | termidx W1 R4,866 V1 |
+    receipt W1 R507 V1 → R total 1,761,603.
+  BACKUP: payload S 1,673,602 / W 118 / R same / V 59 |
+    idx+meta+termidx staged S 20,961 / W 6 / R 20,961 /
+    V 3 | term S 66,533 / W 38 / R / V 19 | receipt
+    W1 R506 V1 → R total 1,761,602.

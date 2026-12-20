@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh4-acceptance-receipt",
+ "created_utc_observed": "2026-12-07T23:58:30Z",
+ "dec": "DEC-REHP-1026..1065",
+ "disposition": "ACCEPTANCE COMPLETE - PR #234 merged (9ca14949) via exact-head merge; fresh merged-main CI 47936776375 all six executed+success; conditional baseline promotion EXERCISED 4879->4905; REHP-1B-H4 technically complete; no consolidated REHP-1B-H closure; non-activation preserved",
+ "entry_count": 17,
+ "manifest_bytes": 3807,
+ "manifest_sha256": "60e4f08a136b3d52de45ec304ebcda42f0b6d8e11e8c01438ead226b509ff3d5",
+ "schema": "custody-receipt/v1"
+}

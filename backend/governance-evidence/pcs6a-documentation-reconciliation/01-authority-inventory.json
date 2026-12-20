@@ -1,0 +1,195 @@
+{
+  "schema": "pcs6a-authority-inventory/v1",
+  "substantive_checkpoint": {
+    "commit": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+    "tree": "d6e9db73ee5d3269cab35670d7c0e87f5e395d2f",
+    "parents": [
+      "dead9e0f",
+      "0a682bb"
+    ],
+    "integrated_pr": 252,
+    "qualifying_occurrence": "49453834993/1",
+    "protected_population": 5285,
+    "mandatory_regression_inventory": 394,
+    "activation_utc": "2026-12-15T04:11:37Z",
+    "origin_main_live": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd"
+  },
+  "canonical_collection": {
+    "population": 5285,
+    "set_digest": "3a27b1e2919a230a71096789781ab8fe6c661a9a70bd117f84ade7b591e91964",
+    "order_digest": "288d08e5e5596588871d5d25723fdb81a5ee1d5f9e070bff2581f069b3882ff6",
+    "recipes": [
+      "nodeid-set-lf-utf8/v1",
+      "nodeid-order-lf-utf8/v1"
+    ],
+    "additions": {
+      "total": 105,
+      "cipr_foundation": 51,
+      "union_provenance": 32,
+      "n3_migration": 22
+    },
+    "removals": 0,
+    "renames": 0
+  },
+  "partition": {
+    "recipe": "partition-sha256-be64modn/v1",
+    "n": 3,
+    "plan_digest": "bd1c3d079d4a44be1a8b679adcfb6eb4103bf7af5e2d45b000cf580d5f07ca07",
+    "shards": [
+      1770,
+      1740,
+      1775
+    ]
+  },
+  "mandatory_inventory": {
+    "total": 394,
+    "historical": 247,
+    "rehp2h": 42,
+    "cipr_foundation": 51,
+    "union_provenance": 32,
+    "n3_migration": 22,
+    "combined_pass_dispositions": 1576
+  },
+  "tier1_membership": {
+    "nodes": 2190,
+    "files": 23,
+    "manifest_sha256": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "note": "plus 12 conditional-exception nodes (2190+12)",
+    "enforcement": "mechanical"
+  },
+  "policy": {
+    "id": "disposition-policy/v2",
+    "sha256_prefix": "d3b7d962",
+    "local_approved_skips": 6,
+    "provider_approved_skips": 10
+  },
+  "collection_outcome_per_interpreter": {
+    "collected": 5285,
+    "passed": 5275,
+    "approved_provider_skips": 10
+  },
+  "tier2_governance_tests": {
+    "nodes": 721,
+    "files": 21,
+    "source": "counted from retained 5,285 canonical collection (coll_venv.txt, 5,285 nodeid lines)"
+  },
+  "ci_architecture": {
+    "backend_shard_jobs": 6,
+    "interpreter_union_jobs": 2,
+    "fixed_jobs": 5,
+    "total_job_instances": 13,
+    "required_contexts": 7,
+    "required_context_names": [
+      "changes",
+      "frontend",
+      "tauri-check",
+      "package",
+      "backend (3.12)",
+      "backend (3.14)",
+      "governance-accept"
+    ],
+    "union_jobs_carry_required_context_names": true,
+    "shard_job_names": [
+      "backend (3.12) shard 0",
+      "backend (3.12) shard 1",
+      "backend (3.12) shard 2",
+      "backend (3.14) shard 0",
+      "backend (3.14) shard 1",
+      "backend (3.14) shard 2"
+    ]
+  },
+  "performance": {
+    "metric": "classifier successful completion -> interpreter-union successful completion per interpreter",
+    "objective": "<=35m00s",
+    "od131_pr_49446948906_1": {
+      "py312": "22m37s",
+      "py314": "24m42s"
+    },
+    "od132_main_49453834993_1": {
+      "py312": "22m02s",
+      "py314": "27m34s"
+    },
+    "cipr10": "MET (4/4 chains across 2/2 N=3 occurrences)",
+    "od126_n2_not_met": [
+      "36m49s",
+      "41m35s"
+    ],
+    "observed_concurrency": "eight-job concurrency observed; no future capacity guarantee"
+  },
+  "dependencies": {
+    "wheels_per_shard": 39,
+    "package_wheels": 38,
+    "pip_bootstrap": "26.3",
+    "install": "offline + editable",
+    "d4_designated_per_interpreter": 1,
+    "d4_call_count": 1,
+    "reference_transfer": "dep-ref-transfer/v1",
+    "packaging": "PASS x2",
+    "aggregate": "ci-accept/v2 PASS x2"
+  },
+  "findings": {
+    "closed": [
+      "F-2-591",
+      "F-2-627",
+      "F-2-628",
+      "F-2-716",
+      "F-2-757",
+      "F-2-760"
+    ],
+    "satisfied": [
+      "GR-1573"
+    ],
+    "unused_identifier": [
+      "F-2-758"
+    ],
+    "open_residual": [
+      "F-2-352 residual timeout monitoring (mitigation provider-verified)"
+    ],
+    "permanently_preserved": [
+      "F-2-626",
+      "F-2-646",
+      "F-2-676",
+      "F-2-677",
+      "F-2-717",
+      "F-2-759",
+      "F-2-761",
+      "F-2-762",
+      "F-2-763",
+      "F-2-764",
+      "GR-1574",
+      "OD124 occurrence 49359407597/1",
+      "OD126 N=2 occurrence 49401848712/1"
+    ]
+  },
+  "governance": {
+    "ruleset": 26991619,
+    "required_contexts": 7,
+    "strict_checks": true,
+    "sha_pinning": "35 uses / 5 actions",
+    "bypass": "none",
+    "limitations": [
+      "shared-principal",
+      "candidate-controlled workflow",
+      "standalone aggregate evaluator limitation",
+      "no independent actor separation claim"
+    ]
+  },
+  "historical_checkpoints": [
+    {
+      "commit_prefix": "a67bafbc",
+      "collection": 5138,
+      "digests": [
+        "dd02126e",
+        "30c7991a"
+      ]
+    },
+    {
+      "commit_prefix": "dead9e0f",
+      "collection": 5180,
+      "digests": [
+        "7a0d503b",
+        "ca5d4980"
+      ]
+    }
+  ]
+}

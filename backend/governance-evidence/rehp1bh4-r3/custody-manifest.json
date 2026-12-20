@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh4-r3-custody-manifest",
+ "created_utc_observed": "2026-12-09T01:05:00Z",
+ "dec": "DEC-REHP-991..1025",
+ "entries": [
+  {
+   "bytes": 12587,
+   "path": "backend/governance-evidence/rehp1bh4-r3/f161-f170-dispositions.json",
+   "sha256": "2805a356cc73f443b7153c1a2a72d30da81b371264372326c2e7eab9e691e645"
+  },
+  {
+   "bytes": 65768,
+   "path": "backend/governance-evidence/rehp1bh4-r3/focused-inventory-329.json",
+   "sha256": "f014abfb5f6c23d27595eebc9236d1709c14b5afface72bc5b21a88778bda37a"
+  },
+  {
+   "bytes": 8085,
+   "path": "backend/governance-evidence/rehp1bh4-r3/gate0a-checkpoint.json",
+   "sha256": "dc1aa254955efe7a9f6ebdf6457907fe6afce0f7ee9afcedd80e084702f984c8"
+  },
+  {
+   "bytes": 24982,
+   "path": "backend/governance-evidence/rehp1bh4-r3/r1-r36-dispositions.json",
+   "sha256": "76354a496362ae44165f1343448b3f6d2ae433e93633d266a4c4e289b5ea8114"
+  }
+ ],
+ "entry_count": 4,
+ "schema": "custody-manifest/v1",
+ "timestamp_provenance": "programmatic assembly - digests measured, not transcribed"
+}

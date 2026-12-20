@@ -1,0 +1,96 @@
+=== CANONICAL V3 — PREPARATION, SEAL, BOUNDED MEASUREMENT ===
+
+SOURCE: custody_canon_v3.py — sha256
+ebb1688e8f12881c82bb26126ba0d04faeda9c49d0268f530ccbc5cfe7b48edb,
+18,219 B. Inert copy sealed as canon-custody-v3.py.txt (P4 convention).
+Interpreter: D:\pcs6-verify\runtime\python312\python.exe
+(sha 246221b571e7a692…, 91,648 B). Stdlib only (os,re,json,hashlib,sys);
+no network/subprocess/exec/eval; sole write = OUT_DIR/argv result file.
+py_compile PASS; AST static-safety CLEAN.
+
+V2->V3 BOUNDED DIFF (regions changed):
+1. Resolution chain — added schema-defined bases: package-root
+   (top-level dir of manifest) + declared `namespace` segments
+   ("a/ + b/") resolved repo-relative; digest corroboration mandatory:
+   candidate with declared-digest mismatch is never silently accepted —
+   flagged digest_mismatch + next candidate tried; else missing.
+   Ambiguous multi-hit recorded with all candidates.
+2. external_ci class — entry dicts with artifact_id and/or
+   downloaded:false / upload-only identities -> CI-hosted references,
+   never missing (fixes artifact_id-as-path defect: v2 line 67).
+3. placeholder class — sha256-keyed field with non-digest annotation ->
+   placeholder (2 recovered; identities preserved).
+4. non_manifest class — manifest-named files whose content is an
+   operational log (no TXTREC, EXEC_LOG signature) -> non_manifest,
+   replacing the unsupported-blocker on rr07c formal-d + b3c d-manifest.
+5. incomplete class — sha-keyed field present without digest or
+   annotation -> incomplete record (0 found).
+6. Expanded counters (manifest_entry_records, semantic_file_records,
+   placeholders, incomplete, external_ci, resolved_verified,
+   resolved_local, external_verified, external_unverified,
+   digest_mismatch, ambiguous, non_manifest, ...).
+7. Boundary added: through-r55b4.
+8. Determinism: sorted dir traversal (dns.sort()) + dedup candidate
+   order.
+Unchanged: TXTREC grammar, pseudo detection, entry/provenance split,
+unclassified strictness, unmanifested/referenced-path computation,
+through-r54..r55b3 boundaries, interpreter, corpus root.
+
+EXECUTION SEAL: source ebb1688e/18,219 B; interpreter 246221b5…;
+corpus governance-evidence/ through-r55b4 (frozen, excludes own package);
+args: single output filename; cwd .od207-work; outputs canon-v3-run1.json
+/ canon-v3-run2.json; no schema/disposition registry input consumed
+(registry is evidence-side per OD207 §54); stop conditions: exit!=0,
+source/schema/input change, envelope breach.
+
+INVOCATION 1: exit 0; output canon-v3-run1.json 3,924,622 B;
+records 2,948/2,950/2,953/2,959/2,966/2,973/2,980/2,996
+(r54/r55/r55a/r55b/r55b1/r55b2/r55b3/r55b4).
+ACCEPTANCE: exit 0 + complete output + identical identities +
+no unresolved mandatory schema + no concealed loss -> admitted inv 2.
+MECHANICAL IDENTITY CHECK (pre-inv-2): source sha, interpreter sha,
+corpus, args — all equal. PASS.
+INVOCATION 2: exit 0; output canon-v3-run2.json 3,924,622 B;
+IDENTICAL records; result sha256 d840d47fd44e1c175c43f469127bac3a7626c5253c0216dbe7345e1f67f0788a BOTH runs — BYTE-EQUAL deterministic payloads.
+REPRODUCIBILITY: EXACT — first true same-build/same-input
+reproducibility pair in the canonical program.
+
+SEMANTIC RESULTS @through-r55b2 (v2-comparable):
+records 2,973 (declared, incl. 2 placeholders) /
+semantic_file_records 2,971 (= v2 exactly — independent cross-check
+anchor) / file_refs 2,973 / prov 14 / placeholders 2 / external_ci 5 /
+resolved_verified 2,948 / external_verified 10 / missing 10 /
+digest_mismatch 4 / pseudo 0 / non_manifest 2 / blocked 0 /
+unclassified 0 / unsupported 0 / ambiguous 0 / unmanifested 753 /
+unique_referenced_paths 2,958.
+@through-r55b4: records 2,996 / semantic_file_records 2,994 /
+missing 10 / files 3,725 / unique_contents 3,009 /
+unique_objects_gt1mb 138 / manifests 259 / dirs 286.
+
+INDEPENDENT SEMANTIC CROSS-CHECK (non-circular):
+- 83-field population: 14 prov recovered exactly (prov=14 both runs).
+- placeholders=2 match the two known annotation dicts.
+- external_ci=5: rr07a ci-artifacts-pr220 backend-312/314 + 2
+  artifact_ids + nsis — each individually verified.
+- missing-10: all dispositioned A/C/F in registry; zero genuine loss.
+- semantic_file_records 2,971 == v2's corrected measurement exactly.
+- Boundary deltas: +16 across r55b3->r55b4 == R55B4 manifest N=16.
+
+RESIDUAL LIMITATIONS (disclosed, conservative direction):
+- 6 refs flagged missing while verified-present externally
+  (ns-ancestor + sibling-workspace bases not admitted); dispositions
+  recorded in registry with manual sha corroboration.
+- Multi-state records flagged on first sha field.
+- v3 semantic authority: ELIGIBLE-PENDING-OWNER (all OD207 §71 criteria
+  met: sealed provenance, static acceptance, two identical-build
+  invocations, byte-equal reproducibility, cross-check, no concealed
+  loss, explicit classification of every population, disclosed
+  limitations) — owner acceptance remains separate.
+
+CANON V1/V2 DEFECT DISPOSITIONS:
+- v1 semantic defect: CLOSED-RECONCILED-PROSPECTIVE now supported by an
+  actual qualified successor (v3) — final prospective closure is the
+  owner's acceptance decision.
+- v2 package-root/placeholder/blocked/artifact_id defects: corrected in
+  v3 — eligible for CLOSED-RECONCILED-PROSPECTIVE upon v3 acceptance.
+- F-2-849 instance 7: OPEN — PRESERVED (owner-selected).

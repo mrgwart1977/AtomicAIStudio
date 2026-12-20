@@ -1,0 +1,28 @@
+=== PROTECTED AUTHORITY PRESERVATION (§X report item X;
+§84, §129-§134) ===
+
+BASE ARCHIVES: D:\…pcs6c-r3-complete-plaintext and
+E:\…pcs6c-r3-complete-plaintext-backup — untouched,
+read-only; 0 base rereads (supplemental has 0 base refs).
+Workspace HEAD b6c84b28 + 4 modified + untracked set —
+unchanged (git status re-verified post-execution).
+Remote origin/main 21c84a6c — no drift, no advancement.
+Baseline 5,285 | PCS-6 BLOCKED | REHP-4 UNAUTHORIZED.
+
+FINDINGS (§129): i5 closure-eligible | i6 CLOSED | i7 OPEN
+bounded-nonblocking (not closed, not used as waiver) |
+i8/i9/i10/i12 CLOSED-RECONCILED | i11/i13
+CLOSED-RECONCILED-HISTORICAL | NEW i14
+CLOSED-RECONCILED-HISTORICAL (reporting-boundary
+presentation; corrected, file 02).
+
+Canonical v3 preserved (measured 2,996; no invocation).
+Option B tooling trust preserved; Sigsum
+PRESENT-UNVERIFIED; zero tooling ops.
+
+SEALED PREDECESSOR PACKAGES: all re-verified this stage
+(prep 18/18, R55C 22/22, OD210-C1 19/19, R55B8 15/15);
+0 unexpected files; no member touched. Terminal source
+dir = OD211-C1 prep package — enumerated read-only; its
+19 files were SOURCE-READ only (source-consumption class),
+never written.

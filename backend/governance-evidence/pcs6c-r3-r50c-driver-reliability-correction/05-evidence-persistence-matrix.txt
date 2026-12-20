@@ -1,0 +1,14 @@
+R50C EVIDENCE-PERSISTENCE DECISION MATRIX (static)
+situation                          | persisted state          | classification
+success per vector                 | vector rec + complete=F  | partial evidence
+expected negative-control          | same                     | partial evidence
+expected outside-domain exception  | same (all legs recorded) | partial evidence
+unexpected vector mismatch         | rec persisted (ok=False) | failed-complete session
+unexpected bookkeeping failure     | leg classified, rec ok   | evidence preserved
+unexpected substantive failure     | rec persisted (ok=False) | failed-complete session
+crash between vectors              | prior recs + complete=F  | incomplete session
+crash before any vector            | mechanism-only results   | incomplete session
+all vectors + legs complete        | complete=T + summary     | complete session
+RULES: persist() after EVERY vector (bounded checkpoint); complete flag
+  False until summary; remaining vectors absent = NOT-EXECUTED; history
+  never overwritten (unique OUT path per stage prep dir).

@@ -1,0 +1,45 @@
+{
+  "artifact": "rehp1c3rec-preservation",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [31, 34, 35, 36],
+  "created_utc_observed": "2026-12-05T22:15:00Z",
+  "timestamp_provenance": "machine-observed",
+  "dependency_and_environment": {
+    "otel_api": "1.45.3 (pinned, unchanged)",
+    "installations": "none", "dependency_resolution_changes": "none",
+    "workflows": "unchanged", "timeouts_75min": "unchanged", "cipr_diagnostics": "none",
+    "local_env": ".venv python + pytest unchanged; observed equivalence is not reproducibility",
+    "durations_observed": {"E3": "0.15s", "FormalA_collection": "3.04s", "FormalB": "0.13s", "FormalC": "9.82s", "FormalD": "26.48s"}
+  },
+  "historical_preservation": {
+    "multiset_fingerprint": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+    "pathbound_fingerprint": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+    "recomputed_at_gate0": "MATCH both (prior session; no pytest/verifier repetition this gate)",
+    "original_rehp1c3_stopped_source": "preserved byte-exact under rehp1c3-recovery/ as .preserved (inert) copies; original rehp1c3/ artifacts unchanged",
+    "e1_e2_evidence": "invocations/exits/results/failure-mechanisms retained in rehp1c3/stop-preservation.json and reconciled in stage-r-reconciliation.json",
+    "all_prior_evidence_branches_candidates_limitations": "preserved; no cleanup; no historical rewriting"
+  },
+  "contract_and_non_activation": {
+    "fingerprint_units": 10, "contract_families": 8, "migration_head": "0030_u4",
+    "production_trust": false, "execution_eligible": false,
+    "operational_qualification": "unestablished", "trusted_enrollment": "unestablished",
+    "installation_publication": "not_performed",
+    "cached_identity_evidence_semantics": "preserved",
+    "no_actual_qualification": true, "no_production_activation": true
+  },
+  "actual_deviations_and_limitations": [
+    {"id": "orig-file-count", "class": "owner-instruction inconsistency (reconciled)", "desc": "DEC-192 instructed 'exactly two' new paths while retained a19 allocated three to 1C-III; disclosed pre-source in architecture-reconciliation.json, resolved to the pure-evaluator subset within the authorized count, evidence_observe.py deferred to 1C-IV; DEC-208 now prospectively approves the identical allocation; not claimed as original procedural compliance beyond the disclosure basis"},
+    {"id": "orig-cevif-exhaustion", "class": "preserved original history", "desc": "E1 exit1 51p/2f, one bounded correction (34 optional-field guards), E2 exit1 52p/1f; allowance permanently exhausted; recovery under separate DEC-204..218 authority - E3 is a distinct separately-authorized invocation, not a third original-allowance invocation"},
+    {"id": "L-a-nonuniform-null", "class": "nonblocking disclosed limitation", "desc": "three unexercised 'if k in obj' loop sites (exec input/expected scope ~547, post_trigger/reserved ~568, verification-input scope refs ~761) retain strict-null rejection while corrected fields accept null-as-absent; outside DEC-214 scope; AEC-R35 registered to reconcile this semantics class"},
+    {"id": "L-b-r14-interpretive", "class": "nonblocking disclosed limitation", "desc": "AEC-R14 vacuity distinction implemented structurally (malformed REFUSED / authorized-empty disclosed / acceptance impossible) - no dedicated INSUFFICIENT_REQUIREMENTS finding code; disclosed interpretation"},
+    {"id": "L-c-no-precorrection-snapshot", "class": "permanent evidence limitation", "desc": "pre-correction source bytes unavailable (never committed, no copy taken); reconciliation relied on retained E1/E2 records + stopped source"},
+    {"id": "L-d-console-bytes", "class": "permanent evidence limitation", "desc": "E1/E2 raw console output not separately retained; invocations/exits/results/mechanisms preserved in stop-preservation.json"},
+    {"id": "forward-dated-labels", "class": "carried limitation", "desc": "machine-observed timestamps follow the established forward-dated environment convention"}
+  ],
+  "remaining_owner_decisions": [
+    "separate explicit owner authorization for final acceptance review, exact-head merge, fresh merged-main verification and conditional checkpoint promotion (ZERO merges this stage)",
+    "whether the three unexercised strict-null loop sites (L-a) require a future authorized normalization pass",
+    "whether AEC-R14's structural vacuity distinction (L-b) is ratified or requires a dedicated finding",
+    "ratification of ECG-R31/AEC-R34/AEC-R35 dispositions at separate architecture reconciliation"
+  ]
+}

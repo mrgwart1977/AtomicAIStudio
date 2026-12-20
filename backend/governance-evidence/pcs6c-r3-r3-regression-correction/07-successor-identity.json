@@ -1,0 +1,14 @@
+{
+  "schema": "pcs6cr3r3-successor/v1",
+  "commit": "55c0c2301cb4ea33b703d08bedfcfac651057401",
+  "tree": "00c1d2373553d6bb9ed20f8620558f8a304aaf2e",
+  "sole_parent": "859e505264145cd441d85e7ba56a6776aced813c",
+  "branch": "fix/pcs6-smoke-diagnostic-fidelity-r2",
+  "worktree": "AtomicAIStudio-r3r2",
+  "immediate_diff": "2 files +310/-29",
+  "cumulative_vs_main": "ci.yml + test file only",
+  "content_binding": "committed blobs sha256 == sealed file digests (33add6aa, f8a8d842)",
+  "clean_state": true,
+  "no_push": true,
+  "no_amend": true
+}

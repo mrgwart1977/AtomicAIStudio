@@ -1,0 +1,66 @@
+{
+  "schema": "manifest/v1",
+  "namespace": "pcs6c-r3-r5-isolated-successor-reverification",
+  "entries": [
+    {
+      "path": "00-od143-reconciliation.json",
+      "sha256": "29bda334d968bdbeeb756ac467bbb4daf8e6f4987d713fab38a4f24b0835f815",
+      "size": 746
+    },
+    {
+      "path": "01-prospective-plan.json",
+      "sha256": "7709ba4fa5efe7d2a7a5c70601ff4d9fc1d5093fa495b642063c77b28dbfeba2",
+      "size": 1850
+    },
+    {
+      "path": "02-tree-inventory.json",
+      "sha256": "ce78b9d2dd7ba52ec77e38a80b68e9aa31e0e899b16ee38f0a614153ce4245ef",
+      "size": 92737
+    },
+    {
+      "path": "03-runtime-qualification.json",
+      "sha256": "6e842f78b8881a9882d90793416c0a0b8de38ecc68bbe4368c2d75b7b5917494",
+      "size": 263
+    },
+    {
+      "path": "04-observation-record.json",
+      "sha256": "6825b4f775100f3fa1a95ee88f35cd8d46842084149d545234497e079bf79f24",
+      "size": 753
+    },
+    {
+      "path": "05-integrity-checkpoints.json",
+      "sha256": "3ab773a4f5ad58496863628e42e983407e0a6c47170d050e1a4cbe5b4cff150b",
+      "size": 580
+    },
+    {
+      "path": "06-execution-ledger.json",
+      "sha256": "d7fba9470a85ca3cfc8d915a7ae80e2ab6e8c265e63c26bae23dfc5e6d513f00",
+      "size": 585
+    },
+    {
+      "path": "07-v6-result.json",
+      "sha256": "1022350e158e69f5500b8d714fce44062f60eb399fdd28561037a13d3eefe7dd",
+      "size": 374
+    },
+    {
+      "path": "08-findings.json",
+      "sha256": "5a3f3826cb86c068f2a2bde25affe9be9d50aea316ca3d16b7e265eb3283c31a",
+      "size": 761
+    },
+    {
+      "path": "09-gate-ledger.json",
+      "sha256": "b9c34f0d3a702bdaf82f754f7f7ba42396a6ba78795fe9e2278e040878256306",
+      "size": 1106
+    },
+    {
+      "path": "10-watch-events.log",
+      "sha256": "bfa4628da32ec173c74a6a5aee106b51244af34bf4f6b8fba7ec8e96a536dfca",
+      "size": 6036
+    },
+    {
+      "path": "11-v6-312.log",
+      "sha256": "ffd4b135c37e170cf34dbe92ff5f7df4584adcbdb7999de325522b6312a81aa3",
+      "size": 20988
+    }
+  ]
+}

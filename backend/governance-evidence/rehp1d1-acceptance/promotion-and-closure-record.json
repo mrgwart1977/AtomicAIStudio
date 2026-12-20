@@ -1,0 +1,65 @@
+{
+ "artifact": "rehp1d1-acceptance-promotion-and-closure",
+ "schema": "promotion-and-closure/v1",
+ "authority": "DEC-REHP1D1-F-OD75",
+ "created_as": "ONE COMPLETE authoritative create-only promotion-and-closure decision - components bind together, never activated separately",
+ "decision": {
+  "formal_rehp_1d_closure": "REHP-1D FORMALLY ACCEPTED AND CLOSED - environment identity contract (env-identity/v1) + deterministic resolved dependency inventory (resolved-inventory/v1) requirements satisfied; REQ-1D-10 explicitly deferred as unratified (owner OD-1D-01 Alternative A); scope limited to ratified REHP-1D - REHP-1C parent/RGH-1D/REHP-1E/REHP-2 NOT closed",
+  "originating_scope": "rehp1a-d1011/v1 (env contract captures interpreter/platform/resolved-inventory; inventory artifact deterministic; MANDATORY pre-qualification) + rehp0-a1316/v1 A13 (identity dimensions + documented environment equivalence, not byte-exact) + rehp0-a4/v1 D2 (resolved inventory artifact every CI leg + packaging job + local retention + compare across attempts) + OD70 ten-requirement matrix; OD-1D-01 (REQ-1D-10 deferred) + OD-1D-02 (fail-closed retention + 4th file)",
+  "requirement_dispositions": "REQ-1D-01..09 individually SATISFIED (see gate0a-and-requirement-reconciliation.json); REQ-1D-10 DEFERRED by owner decision - compatible with closure: never in ratified acceptance line",
+  "substantive_checkpoint": {
+   "previous_active": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc (occurrence 48709067230/1, tree bc5991fd) - preserved permanently, superseded as active",
+   "new_active": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+   "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+   "ordered_parents": [
+    "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "e60e9ce5631fce7538398d714a452c140e63b37e"
+   ],
+   "mergedAt": "2026-12-12T05:19:39Z",
+   "qualifying_occurrence": "48935595173/1 (push, main, all 7 contexts success, ci-accept/v2 PASS, run#627, suite 132293721922)"
+  },
+  "collected_baseline": {
+   "previous": "4968 (canonical set sha256 f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8, sorted-nodeid-lines recipe)",
+   "new_accepted": 5010,
+   "canonical_collection_sha256": "2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180",
+   "canonicalization": "sha256 over LF-joined emitted-order nodeids of the retained canonical collection record - identical on all four provider legs; DEC-proposed value. Historical canonical-set recipe (sorted lines) applied to the same set = 798a838e097912ebffe4441de9b82677f7ddbce2f480956bfdcbf57650879db1 - recorded for cross-recipe continuity; identical underlying identity set",
+   "reconciliation": "4968 + 42 authorized env-identity nodes = 5010; exact set diff verified (added 42 test_governance_environment.py nodes, removed 0); 31 OD71 + 11 OD72 env identities preserved; byte-identical nodeid lists across OD73+OD74 all four legs",
+   "historical": "4905 / 4932 / 4935 / 4968 preserved immutably"
+  },
+  "tier_distinctions": {
+   "tier1": "2,190 mechanical membership + 12 N_A - UNCHANGED (manifest 5aeb48be, policy d3b7d962, no policy/manifest/skip mutation)",
+   "tier2_descriptive": "404/14 -> 446/15 (new test_governance_environment.py; +42 env nodes, no removals)",
+   "governance_executable": "79 - unchanged",
+   "frozen_provider_skips": "10 exact identities - unchanged",
+   "established_local_skips": "17 exact identities - unchanged",
+   "note": "collected-baseline promotion is NOT a Tier-1 policy expansion"
+  },
+  "consolidated_verification": {
+   "OD71_local_9b2f481a": "4999/4982/17/0 exit0; mandatory 32, IV 45, env 31 qualifying",
+   "OD72_local_e60e9ce": "5010/4993/17/0 exit0; mandatory 32, IV 45, env 42 qualifying",
+   "OD73_PR_48915284345": "legs 312+314 each 5010/5000/10/0 exit0; each mandatory 32, IV 45, env 42",
+   "OD74_main_48935595173": "legs 312+314 each 5010/5000/10/0 exit0; each mandatory 32, IV 45, env 42",
+   "totals": "mandatory 192/192; ratified IV 270/270; environment 241/241 - per-occurrence accounting, never a fictitious single run"
+  },
+  "environment_acceptance": {
+   "records": "six qualifying env-identity/v1 records (3 OD73 ids 16593490311/16592614094/16591036519; 3 OD74 ids 16602960436/16602022166/16600157198), complete inventories, independent check PASS x6 with externally supplied bindings",
+   "comparisons": "3 cross-environment (OD73) + 3 same-job cross-occurrence (OD74) - OD74 all equal under A13 documented-equivalence basis; zero dependency drift PR->merged-main; documented equivalence class only",
+   "positive_provider_evidence": "actual emission/check/upload steps observed on all 6 surfaces",
+   "negative_path": "missing-file error semantics verified statically + by workflow definition; no empirical negative provider experiment - limitation preserved",
+   "same_run_cross_attempt": "no attempt-2 occurrence exists - limitation preserved (F-1D-55)"
+  },
+  "historical_limitations": "OD58 Formal F permanently FAILED preserved; OD66 attempt-1 permanent failure + OD68 supplementary acceptance; superseded 9d140454; OD73 predeclaration discrepancy (sealed OD72 record carried incorrect frontend-skip expectation; corrected pre-push, disclosed, actual stronger); GR-95-style defects and prior procedural items preserved unmodified",
+  "od56_residual_disposition": "bounded residual-risk acceptance remains valid: no evidence loss/custody corruption/storage failure/material drift (605-entry rescan, 0 mismatches); Track A deferred; archive scope extended to this package",
+  "effective_scope": "REHP-1D ratified scope only - NO promotion of Tier-1 membership, no production activation, no release, no operational adoption, no downstream implementation",
+  "timestamps": {
+   "record_authoring_utc_observed": "2026-12-12T08:06:53Z",
+   "package_publication_utc_observed": "sealed at custody-manifest creation (see custody-receipt.json created_utc_observed)",
+   "activation_verification_utc_observed": "byte-verification performed post-seal (receipt byte_verification PASS)",
+   "effective_closure": "sealed-package publication timestamp (F-IVD-55 precedent: receipt created_utc_observed is the authoritative effective time) - not backdated"
+  },
+  "independent_holds": "RGH-1D open; REHP-1B-H formal closure held; ECG-PCT mandatory pre-adoption gate; REQ-1D-10 deferred; REHP-1E and REHP-2 held; broader REHP-1C not inferred; AEC-R13..15; C4 (47 human checks); M4.1; C5; DeepSeek B2b; G1/G1-R1; RR-05; Req-4 dynamic coverage; original worktree disposition; Track A durability; production/release/external provider calls/downloads/spending; actor separation closed by owner-accepted non-implementation",
+  "gr_327_346": "incorporated: authority-completeness verification; fresh-namespace; chain-custody; live-identity+no-advancement; PR integration identity; originating-scope recovery (OD70-OD74 chain); authority+verification chronology; schema-identity additive reconciliation; full artifact custody; cross-attempt requirement class distinction (capability+retention+actual comparison vs non-mandatory empirical attempt-2); inventory-authority distinction (Tier-2 descriptive vs Tier-1 mechanical); originating-only closure requirements (no analogy import); requirement-by-requirement dispositions (no inference from green CI); single create-only promotion+closure mechanism; downstream ordering without self-authorization; consolidated per-occurrence accounting; canonicalization exactness + serialization disclosure; environment contract acceptance without overclaim; comparison honesty (no forced equivalence); historical-limitation preservation; conditional authoritative promotion bound to all gates"
+ },
+ "activation_verification": "publication of this record inside the sealed rehp1d1-acceptance package constitutes activation per the create-only mechanism; subsequent existence+digest verification is the activation check",
+ "published_statement": "REHP-1D FORMALLY ACCEPTED AND CLOSED - ENVIRONMENT IDENTITY AND DETERMINISTIC RESOLVED DEPENDENCY INVENTORY REQUIREMENTS SATISFIED WITH EXPLICIT REQ-1D-10 DEFERRAL - SUBSTANTIVE CHECKPOINT PROMOTED TO 8539147B - 5,010-NODE COLLECTED BASELINE ACTIVATED - TIER-1 POLICY UNCHANGED - OPERATIONAL ADOPTION AND DOWNSTREAM IMPLEMENTATION SEPARATELY HELD."
+}

@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1civ-a-r543-class",
+ "schema": "rehp1civ-a-r543-cls/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "EA": "EA-B \u2014 historical procedural discrepancy: V2 stop clause engaged, work continued under implementation budget; final binding valid",
+ "TA": "TA-B \u2014 ordinary failure can still override accepted cancellation at the except-Exception terminal write (FA-03/04)",
+ "CL": "CL-D \u2014 warn-only purge materiality unresolved; owner decision required",
+ "CR": "CR-B \u2014 minimum-sufficient supplemental correction required (TA-B fix) + owner disposition on CL-D"
+}

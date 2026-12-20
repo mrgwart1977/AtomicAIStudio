@@ -1,0 +1,27 @@
+{
+ "attempt": 1,
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "conclusion": "success",
+ "contexts": {
+  "backend (3.12)": "success",
+  "backend (3.14)": "success",
+  "changes": "success",
+  "frontend": "success",
+  "governance-accept": "success",
+  "package": "success",
+  "tauri-check": "success"
+ },
+ "event": "pull_request",
+ "head": "ccac2f23e528e829747b8075674d03044599a29a",
+ "kind": "occurrence/v1",
+ "run_id": 49070977239,
+ "synthetic_merge": {
+  "commit": "d9af2da64c9fe5102273e47e62e1033218287d9b",
+  "parents": [
+   "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+   "ccac2f23e528e829747b8075674d03044599a29a"
+  ],
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3",
+  "tree_equals_successor_tree": true
+ }
+}

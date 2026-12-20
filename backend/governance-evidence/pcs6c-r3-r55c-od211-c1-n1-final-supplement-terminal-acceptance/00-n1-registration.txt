@@ -1,0 +1,21 @@
+=== OD211-C1-N1 REGISTRATION (§1-§5, GATE 0) ===
+Registered once. Bound to owner decision OD211-C1-N1
+(AMEND AND ADMIT — EXECUTE ONLY AFTER ALL MANDATORY
+CONDITIONS PASS) + OD211-C1 + OD211 + OD210-C1 + OD210 +
+all predecessor authority. Owner decision text preserved
+in-thread; no retrospective approval inferred for
+historical unauthorized operations.
+
+Admitted execution scope: ONE primary supplemental
+occurrence + ONE independent backup occurrence + finite
+bounded terminal sequence + one sealed completion package.
+Numerical admission (§68-§77): retained/dest ≤10,098,785 B;
+combined ≤20,197,570 B; logical writes ≤491; verify-reads
+≤246; duration ≤300 s combined (shared T0); retries 0;
+occurrences 1+1. Ceilings = maximum limits, no unclassified
+reserve, no reuse of consumed predecessor authority.
+
+Zero canonical/crypto/behavioral/tooling invocations; no
+repository mutation/publication/integration/promotion/
+provider calls/spending. R56/R57/R58 separately gated;
+REHP-4 UNAUTHORIZED.

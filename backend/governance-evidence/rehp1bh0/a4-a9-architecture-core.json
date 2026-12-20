@@ -1,0 +1,175 @@
+{
+  "artifact": "rehp1bh0-a4-a9",
+  "schema": "rehp1bh0-a4a9/v1",
+  "deliverables": [6, 7, 8, 9, 10, 11],
+  "created_utc_observed": "2026-12-06T17:10:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "a4_cross_component_reconciliation": {
+    "boundaries": {
+      "ECG": "execution custody - authorization validation, reservation, launch ownership, lifecycle, output custody, terminal evidence, stop latch (proposed); NO acceptance authority (DEC-51, DEC-257)",
+      "publication": "shared create-only publication primitive used by ECG and evidence producers; no acceptance/activation authority",
+      "UEM": "pure evaluation of upgrade-eligibility evidence; consumes ECG-produced evidence read-only; never invoked by ECG",
+      "TEI": "pure temporal-evidence inspection/evaluation; consumes records read-only; proposed temporal-provenance fields consumed by TEI, never defined by TEI",
+      "AEC": "pure evaluation of attempt/evidence coverage; observes ECG terminal records and CI evidence; AEC-R13 observation responsibilities preserved",
+      "GOV_R1": "repository governance anchor (manifest/policy verification); ECG does not modify it; ECG terminal records may cite it",
+      "G1_R1": "owner-authentication/trust-root responsibility - OPEN, separately held; ECG may reference authorization identities but must not claim authenticated provenance until G1-R1 establishes it",
+      "ECG_PCT": "process-tree containment - separately gated; nested-accounting H-scope work must not claim tree containment",
+      "REHP_1C_IV": "protected-verification adoption stage - consumes H-stage outputs (semantic input profile, exit custody, stop latch) as prerequisites",
+      "REHP_1D": "filesystem classification (ECG-R21) - consumer of ECG platform boundary data, not a dependency of H stages",
+      "REHP_1E": "compliance evidence (ECG-R22) + adoption/integration boundary",
+      "CIPR": "CI resilience/timeout program - high-priority roadmap, medium immediate urgency (DEC-262); H-stage CI recovery design references it, does not implement it",
+      "evidence_retention": "create-only custody under backend/governance-evidence/; H-stage adds no new retention rule"
+    },
+    "prohibited_dependency_directions": [
+      "ECG must never invoke UEM/TEI/AEC for self-acceptance (DEC-257)",
+      "evidence producer must not define its own acceptance requirements",
+      "UEM/TEI/AEC remain pure evaluators - no new execution authority",
+      "no circular authority: stop latch may be read by evaluators but its state transitions are governed only by ECG reservation authority + scoped recovery"
+    ]
+  },
+
+  "a5_architecture_alternatives": {
+    "A_procedural_only": {
+      "description": "continue instructions + retrospective reconciliation only",
+      "prevention": "none - all 1C incidents occurred under procedural control",
+      "detection": "retrospective only",
+      "complexity": "zero",
+      "crash_consistency": "n/a", "concurrency": "n/a", "windows": "n/a",
+      "bypass_resistance": "none", "owner_authority": "manual", "evidence_independence": "unchanged",
+      "backward_compat": "full", "adoption_prereqs": "none", "verification_cost": "zero",
+      "migration_risk": "zero", "verdict": "REJECTED - demonstrated ineffective (INC-1C1/1C2 series)"
+    },
+    "B_cooperative_no_latch": {
+      "description": "extend ECG with semantic profiles + auth continuity but no persistent stop coordination",
+      "prevention": "partial - input/invocation classes prevented; post-stop continuation NOT prevented",
+      "detection": "reservation/terminal records",
+      "complexity": "medium",
+      "crash_consistency": "no stop state", "concurrency": "existing lock", "windows": "compatible",
+      "bypass_resistance": "same cooperative boundary", "owner_authority": "form-validated", "evidence_independence": "preserved",
+      "backward_compat": "spec-version additive", "adoption_prereqs": "none", "verification_cost": "medium",
+      "migration_risk": "low", "verdict": "REJECTED as sufficient - fails DEC-252 mandatory-stop mandate; may remain as an internal stage boundary"
+    },
+    "C_integrated_latch_in_cooperative_ecg": {
+      "description": "persistent authorization+reservation+stop-latch+scoped recovery inside existing cooperative ECG boundary",
+      "prevention": "high within cooperative boundary: input scope, budget, post-stop launch, replayed/reused authority",
+      "detection": "latch record + terminal records + inspect read-only observation",
+      "complexity": "medium-high (one new state artifact family + reservation-ordering change)",
+      "crash_consistency": "latch durable like reservation records; kernel lock release preserved; engage-before-publish ordering analyzed in A7",
+      "concurrency": "serialized under existing NamespaceLock - no new lock family required",
+      "windows": "compatible (same msvcrt/link primitives)",
+      "bypass_resistance": "unchanged cooperative limit - honestly declared",
+      "owner_authority": "lineage + digest binding; authenticated provenance still gated on G1-R1",
+      "evidence_independence": "preserved - latch record is evidence, acceptance still external",
+      "backward_compat": "spec-version + ledger-schema additive; unlatched namespaces unaffected",
+      "adoption_prereqs": "1C-IV consumes; G1-R1 for provenance claims",
+      "verification_cost": "2-3 focused regressions + 1 PR CI + 1 merged-main CI",
+      "migration_risk": "low - additive schema, no existing artifact semantics change",
+      "verdict": "RECOMMENDED"
+    },
+    "D_external_mediation": {
+      "description": "stronger external execution mediation + independent authority enforcement",
+      "prevention": "highest in theory",
+      "detection": "strong",
+      "complexity": "very high (OS integration, service/ACL/credential work, new attack surface)",
+      "crash_consistency": "requires new subsystems", "concurrency": "new mediation layer", "windows": "feasible but costly",
+      "bypass_resistance": "strongest but requires operational adoption prerequisites not yet held (G1-R1, enrollment)",
+      "owner_authority": "would still require G1-R1 trust root", "evidence_independence": "new boundary questions",
+      "backward_compat": "breaking", "adoption_prereqs": "REHP-1E + operational adoption - not currently feasible",
+      "verification_cost": "very high", "migration_risk": "high",
+      "verdict": "REJECTED for H - not currently feasible (DEC: do not assume); retained as long-horizon direction"
+    },
+    "recommendation": "Alternative C, staged as H1..H4; B's components are absorbed as H1. D deferred to post-adoption roadmap."
+  },
+
+  "a6_persistent_stop_latch": {
+    "model": {
+      "latch_identity": "stop-<namespace_id>-<stop_seq> under reservations namespace; create-only published record",
+      "stop_reason": "bounded enumerated reason + free-text bounded detail (e.g. mandatory_stop, budget_terminal_failure, owner_directive)",
+      "triggering_execution": "exec_id of triggering execution OR 'external' for owner-issued stop",
+      "trigger_provenance": "terminal-record digest association when internally triggered",
+      "authorization_scope": "bound to namespace (auth_id+content_digest); a latch covers the authorization lineage, not one exec_id",
+      "state": "UNSET -> ENGAGED(latched) -> [engaged permanently]; recovery is a SEPARATE capability, never a transition that clears the latch",
+      "transitions": "engage (inside namespace lock, published+verified before release); no disengage transition exists; observe (read-only outside lock)"
+    },
+    "never_cleared_by": [
+      "process restart", "alternate exec_id", "alternate authorization namespace", "repeated preparation",
+      "successful unrelated execution", "historical ratification", "recovery success alone"
+    ],
+    "process_restart_behavior": "latch is a committed evidence record - survives restart by construction; reservation path checks it inside the lock",
+    "concurrent_access": "engagement serialized under NamespaceLock; readers outside lock may observe stale UNSET - acceptable because every launch re-checks inside the lock at the linearization point",
+    "crash_consistency": {
+      "crash_during_engage": "partial record -> UNCERTAIN -> treated as engaged-adjacent: reserve() refuses on uncertain latch state (fail-closed)",
+      "crash_after_engage": "committed record persists - next reservation refuses",
+      "corrupt_latch": "unparseable latch record -> refuse (consistent with corrupted-reservation policy)"
+    },
+    "recovery_authority_relationship": "recovery capability grants a bounded bypass for exactly one authorized exec_id lineage; the latch record is never deleted/reset - bypass is recorded as an exception record associated to both latch and recovery authorization",
+    "terminal_evidence": "stop engagement publishes its own record; a refused launch still emits a terminal-refusal record (bounded)",
+    "historical_preservation": "latch events are ordinary create-only evidence - no overwrite"
+  },
+
+  "a7_atomic_reservation_and_stop_coordination": {
+    "linearization_points_inside_namespace_lock": [
+      "1 revalidate namespace identity (existing _load_namespace)",
+      "2 observe latch state (NEW - read latch records; ENGAGED or UNCERTAIN -> refuse unless valid scoped-recovery bypass)",
+      "3 enumerate committed reservations + capacity projection (existing)",
+      "4 duplicate/budget checks (existing)",
+      "5 publish + verify reservation record (existing)",
+      "6 release lock -> launch"
+    ],
+    "ordering_rationale": "latch check MUST be inside the lock before reservation publish; checking outside/before the lock admits a race where stop engages between check and reservation",
+    "concurrent_stop_vs_reservation": {
+      "case_stop_first": "stop engages+commits first; reservation sees ENGAGED -> refused; guarantee: no launch after committed latch",
+      "case_reservation_first": "reservation commits first; stop engages after; the already-launched/already-reserved execution is NOT retroactively terminated by the latch - declared non-guarantee",
+      "case_simultaneous": "lock serializes - exactly one wins; outcome is whichever commits first; both are recorded"
+    },
+    "pre_launch_guarantees": "no covered execution launches while latch ENGAGED at its reservation linearization point",
+    "already_running": "latch engagement does NOT terminate a running child - owner/agent must honor stop procedurally; latch guarantees no NEW launches (DEC: do not claim otherwise)",
+    "deadlock_analysis": "single lock family (per-namespace) - no lock ordering introduced; stop engagement uses the same bounded wait; abandoned lock -> kernel release (existing R9); no new deadlock class",
+    "abandoned_operations": "reservation committed then crash before launch -> existing INDETERMINATE + no auto-refund semantics unchanged; latch adds no new abandonment class",
+    "os_backed_locking": "existing msvcrt mechanism preserved verbatim"
+  },
+
+  "a8_authorization_lineage_and_continuity": {
+    "model": {
+      "authority_identity": "locally-asserted authority id (form-validated) - NOT authenticated provenance (G1-R1 open)",
+      "authorization_identity": "existing authorization_id",
+      "canonical_digest": "existing content_digest (self-excluding) extended with lineage fields",
+      "parent_authorization": "optional parent_auth_id + parent_digest - forms a lineage chain for supersession/recovery",
+      "scope": "operation class + exact allowed_operations list (e.g. collect, verify, prepare, publish) bound to input profile",
+      "candidate_binding": "existing candidate triple + tested-merge binding where applicable",
+      "input_binding": "NEW - input profile reference (A9) bound into digest",
+      "invocation_budget": "existing max_invocations + NEW per-operation-class sub-budgets",
+      "expiry": "NEW not_valid_after (declared wall-clock + optional monotonic anchor); expiry is refused not auto-extended",
+      "revocation": "NEW - a revocation record under the namespace; checked at reservation linearization; revocation is create-only",
+      "single_use": "per-exec_id single-use exists (R15); recovery capabilities carry their own single-use exec binding",
+      "recovery_authorization": "child lineage entry naming original auth + scope (A11)",
+      "replay_prevention": "exec_id uniqueness + consumed reservations + revocation/latch checks inside lock",
+      "namespace_continuity": "namespace binds id+digest; changing auth_id creates a NEW namespace - budgets do NOT carry over automatically (anti-reset); lineage is the controlled, recorded way to relate namespaces"
+    },
+    "key_invariant": "changing authorization identifier neither replenishes consumed budgets (new namespace starts empty-budgeted but the OLD namespace's exhaustion record persists) nor evades a latched stop (latch is lineage-aware: an ancestor-descendant relationship binds recovery scope; a fresh unrelated auth_id is refused for the same protected scope where latch scope is declared)",
+    "limitation": "lineage-aware latch enforcement across namespaces requires the latch record to declare its scope (e.g. 'all descendants of auth X for scope S'); an attacker-authored wholly-unrelated namespace can still launch OUTSIDE the declared scope - cooperative boundary honesty",
+    "assertions_vs_authentication": "all authority fields are form-validated local assertions; independent owner authentication claims remain gated on G1-R1 - no cryptographic provenance is claimed",
+    "g1r1_dependencies": "authenticated owner identity; revocation trust; true anti-rollback authority (ECG-R18 residual)"
+  },
+
+  "a9_semantic_input_preparation": {
+    "profile_model": {
+      "profile_id": "declared per authorization - e.g. 'protected-membership-collection'",
+      "expected_input_scope": "E - the independently accepted expected membership set (e.g. manifest node ids)",
+      "actual_observation": "C - the retained observed collection bound as an input artifact identity (digest + provenance record)",
+      "exact_output": "O = C intersect E - computed and recorded, never silently substituted for C",
+      "opaque_node_ids": "node identifiers treated as opaque strings - no whitespace/tokenization interpretation; exact-match membership only",
+      "checks": [
+        "duplicate detection within C", "malformed identifier detection (schema-level)", "missing membership (E - O nonempty -> classify)",
+        "spurious membership (C - E nonempty -> classify)", "canonical identity of the input artifact (declared normalization domain - raw vs canonical)",
+        "input preparation provenance record (who/what produced C, when, under which authorization)",
+        "independent validation: profile validator is a pure function over {C identity, E identity} - no execution side effects",
+        "observation-point integrity: provenance recorded at observation point; continuous custody not claimed"
+      ],
+      "anti_substitution_rule": "a valid full-suite collection file digest does NOT satisfy a protected-subset profile - scope is semantic, not merely file identity (INC-1C2-DEV01)",
+      "preparation_vs_execution": "profile validation is a declared operation class; it must not itself launch a collection or verification - preparing is not executing (INC-1C2-DEV02 pattern)"
+    },
+    "design_inputs": "INC-1C1-input-scope, INC-1C1-truncated-nodeids, INC-1C2-DEV01, INC-1C2-unauthorized-corrected-input, INC-1C3-normalization-identity"
+  }
+}

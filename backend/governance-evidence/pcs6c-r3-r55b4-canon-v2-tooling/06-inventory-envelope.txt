@@ -1,0 +1,65 @@
+STAGE H/I — FROZEN INVENTORY + CORRECTED ENVELOPE (OD206 §77–99)
+
+=== GEN-1 VERIFIED (frozen, unchanged) ===
+01-prospective-inventories.json sha256 4104bbfb3bff0a5ea32539f5b
+30abe4f39f9ea07a2672cb423df84d6f839ea06; boundary through-R55A:
+files 3,677 / 1,999,870,749 B; git tier 3,540 / 54,938,133 B;
+archive tier 137 / 1,944,932,616 B; unique objects 136 /
+1,941,751,409 B; dedup pair rehp2 od93 == od96 3,181,207 B;
+1,944,932,616 - 3,181,207 = 1,941,751,409 EXACT.
+
+=== GEN-2 SUPPLEMENTAL (05-gen2-inventory.json, sealed here) ===
+Boundary: through-R55B3 + OD206 canon/tooling artifacts (R55B4's
+own package excluded — no self-reference).
+48 files / 102,883,273 B / 48 unique objects / 0 duplicates.
+Classification: archive-eligible objects 12 / 54,745,038 B
+(release zip 20,272,849 + .proof 1,921 + sigsum policy 1,339 +
+sigsum pubkey 162 + LICENSE 2,975 + 7 installed members
+32,568,992 — the retained tooling recovery set); git-tier /
+identity-recorded 36 / 48,138,235 B (package+c canon artifacts +
+gh.exe identity-recorded only — standard vendor binary, not an
+archive object, not a publication candidate).
+
+=== CIPHERTEXT MODEL (age binary format, exact) ===
+Per object: header <=4,096 B (covers mlkem768x25519 hybrid stanza
+~1.6–1.7 KB + armor-less binary header + MAC line) + 16 B payload
+nonce + plaintext + 16 B tag per 64 KiB chunk (ceil; >=1 chunk).
+No custom crypto; bounds only (no encryption performed).
+GEN-1: 136 objects, plaintext 1,941,751,409 -> aggregate bound
+1,942,785,713 B (margin 14,287 B under the historical
+1,942,800,000 estimate — sufficient, preserved not replaced).
+GEN-2: 12 objects, plaintext 54,745,038 -> bound 54,807,870 B.
+Encrypted internal index: <=64 KiB plaintext bound -> <=69,664 B
+per generation (4096+16+65,536+16); provisional pending exact
+index schema field — unresolved seal item.
+
+=== INDEX-OVERLAP + OPERATION CLASSES (logical file ops) ===
+The 137-class counts payload objects ONLY; index ops are separate
+purposes: internal-index create+finalize (primary+backup),
+publication-safe index, generation manifests — no double count.
+GEN-1 ceiling 580 = dir14+pt137+pf137+bt137+bf137+idx<=10+tmp<=8.
+GEN-2 ceiling 64 = dir<=4+pt13+pf13+bt13+bf13+idx<=4+tmp<=4.
+Combined ONLY if single execution scope authorized: <=644.
+Future invocations: gen-1 137 (136+index) + gen-2 13 (12+index)
+= 150 total if both authorized; excludes tooling/owner/R55C.
+
+=== CAPACITY + TOPOLOGY (reverified read-only) ===
+D: 93.5 GB free after tooling (+~0.06 GB); E: 839 GB; C: 101.5 GB.
+Peak primary requirement: ciphertext ~2.00 GB + temp same-volume
+overlap <=2x final -> ~4.1 GB << 93.5 GB. Backup E: ~2.0 GB.
+Duration: <=60 min provisional (unmeasured; no benchmarks run).
+Temp paths (prospective, NOT created):
+D:\AtomicAIStudio\EvidenceArchive\.gen-1\tmp\ ,
+E:\AtomicAIStudio\EvidenceBackup\.gen-1\tmp\ (+ .gen-2 analogues).
+Physical device binding preserved: D=Disk0 WDC, E=Disk2 Toshiba
+USB, C=Disk1 Micron NVMe (letters insufficient alone).
+
+=== PROSPECTIVE EXECUTION SEAL — INCOMPLETE (not approved) ===
+Bound so far: authorities + gen-1 inventory + gen-2 inventory +
+installed tool identities + dest roots + device IDs + temp
+architecture + op/byte/invocation classes.
+UNRESOLVED MANDATORY FIELDS: exact public recipient (age1pq1…),
+owner private-identity custody confirmation, independent recovery
+confirmation, historical-limitation (i7) disposition, internal-
+index plaintext bound, explicit archive-creation authorization,
+explicit backup-transfer authorization.

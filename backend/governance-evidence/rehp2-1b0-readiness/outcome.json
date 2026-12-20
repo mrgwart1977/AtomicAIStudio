@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp2-1b0-outcome",
+ "schema": "rehp2-1b0-outcome/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "selected_outcome": "A - acquisition readiness established",
+ "rationale": "all mandatory foundation findings reconciled; no material defect established (declared-difference channel, source_mismatch emitter, parser verification are deferred-scope additive work, not defects); exact selections + packaging contract + acquisition plan + future boundary prepared",
+ "limitations": [
+  "read-only assessment; zero mutations/executions/acquisitions",
+  "all selections PROPOSED not activated; integrity unavailable pending acquisition",
+  "cancellation-precedence ambiguity documented for owner decision (inconclusive+recorded vs fail)",
+  "gov-exec 79 scope unrecoverable - descriptive figure superseded by measured values",
+  "build-isolation deps remain resolver-floating (declared limitation)"
+ ],
+ "minimum_next_authorization": "OD85: controlled dependency acquisition (ratify selections + sources + plan) OR direct OD83-B implementation (locks + dep_lock.py additive changes + ci.yml Tier-2 + verification cycle)"
+}

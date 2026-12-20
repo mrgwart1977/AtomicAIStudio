@@ -1,0 +1,29 @@
+{
+  "schema": "pcs6cr3r6-findings/v1",
+  "new": [
+    {
+      "id": "F-2-782",
+      "title": "OD144 pre-V6 observation ~28-29min < required 30min",
+      "disposition": "permanent execution-precondition discrepancy (registered; V6 already acceptance-ineligible on other grounds)",
+      "nature": "procedural"
+    },
+    {
+      "id": "F-2-783",
+      "title": "Immediate-stop architectural deficiency: watcher not connected to live supervisor; V6 continued ~315s post-E4",
+      "disposition": "permanent; drives §20 supervisor design",
+      "nature": "architectural"
+    }
+  ],
+  "preserved": {
+    "F-2-766": "OPEN",
+    "F-2-768": "OPEN",
+    "F-2-777": "locally corrected",
+    "F-2-778": "OPEN",
+    "F-2-779": "observed-not-causal",
+    "F-2-780": "permanent",
+    "F-2-781": "demonstrated",
+    "102-execution": "actual",
+    "OD141-V6 + 49464062375/1": "permanently unsuccessful",
+    "OD144-V6": "acceptance-ineligible"
+  }
+}

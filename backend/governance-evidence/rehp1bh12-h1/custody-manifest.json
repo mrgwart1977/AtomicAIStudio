@@ -1,0 +1,73 @@
+{
+ "artifact": "rehp1bh12-h1-custody-manifest",
+ "schema": "rehp1bh12h1-manifest/v1",
+ "created_utc_observed": "2026-12-07T12:05:00Z",
+ "disposition": "MANDATORY STOP - Formal F failure (environment prerequisite)",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/e2-output.txt",
+   "bytes": 1384,
+   "sha256": "9ce71bd72b358051f653bc808cb37afb2cacabf6790a9f85cf7ba2d71bd77343"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/engineering-and-candidate.json",
+   "bytes": 3687,
+   "sha256": "ac991f20f1e8881e82b320e07d1fb9f95c3ddf555c3c336c6d5131d77221889c"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-a-collection.txt",
+   "bytes": 365700,
+   "sha256": "15874f3e82e62ccb21a7a8e70ed4784cc02d17a58ab9da2c9cb256b4c9032e71"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-b.txt",
+   "bytes": 1384,
+   "sha256": "d9adf6d1e9aadaba64ff015a70a2169fa910b63f7611c1bacc7445dd38f2604b"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-c.txt",
+   "bytes": 1383,
+   "sha256": "a91dec8729ba5471e0346c2acc5b2cb206b58f424b9dd5b610c0e058e57294d7"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-d.txt",
+   "bytes": 1384,
+   "sha256": "f9cbecf7ae431a420266f66493168b0b52722e6ccec3830d226934c2bb09dccc"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-e-o-nodeids.txt",
+   "bytes": 171171,
+   "sha256": "8a29e48f305acd39c3fb8c4a2ea96e7100cbdd04c211bc26380e0aa20e6f50f0"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-e1-manifest.txt",
+   "bytes": 111,
+   "sha256": "e260bd5d69c5a0fcfd276714cf9e4f426a89d150974192254ab395e896f8b01a"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-e2-policy.txt",
+   "bytes": 109,
+   "sha256": "577b047a5e82edb75a68c3e04bd97e549e54cfc5f2cbcc41bde4b9fd052f391d"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-e3-collection.txt",
+   "bytes": 113,
+   "sha256": "b38cdf3bb2763ad1d68db7fd23441b6cb295611ca1ba857b13b193f9957c094a"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-e4-change-inventory.txt",
+   "bytes": 1047,
+   "sha256": "da6cc231c7fd06e1607060c1e331899cad86967e78d2151be1cb5890be6d1830"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/formal-f-full.txt",
+   "bytes": 12103,
+   "sha256": "d768e6e1f15d61c5566632c643ad82ad7c5ffaa77be516a5353c26b227db0c9b"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1/gate0a-and-readiness.json",
+   "bytes": 5383,
+   "sha256": "281cd38eeb52d10abf0f43722a01b194248e88a56a6914d74f9ff66857b90552"
+  }
+ ]
+}

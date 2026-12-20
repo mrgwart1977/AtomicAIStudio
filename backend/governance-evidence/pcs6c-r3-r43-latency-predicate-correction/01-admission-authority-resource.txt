@@ -1,0 +1,19 @@
+R43 ADMISSION + EXACT R42 RESOURCE RECONCILIATION
+authority 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253/49464062375-1
+substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+custody R41 d5ff952e 10/10 + R42 fa4f9420 10/10 re-verified (182/2966)
+EXACT R42 RESOURCE ACCOUNTING (actual, evidence-derived — corrects the
+earlier "~6" approximation):
+  launcher creations 1 (pid 19348) / harness 1 (pid 13564)
+  supervisor creations 2 (VS-01 43468, VS-02 30648)
+  workload creations 2 (wl_long inside each sup job)
+  probe creations 0 (unrelated-proc stage never reached)
+  total attempts 6 / successes 6 / failures 0 / survivors 0
+ENVELOPE CLARIFICATION: "~85-110" was a prospective ESTIMATE derived from
+  the full-roster script launch paths, NOT a numeric hard ceiling; the
+  sealed plan's operative bound was "script-defined launch paths only,
+  gateway-counted" + 3600s launcher deadline. Actual 6 < estimate because
+  the genuine abort truncated the roster after 2 cases. Compliant with
+  the operative plan; no hard numeric ceiling existed to exceed.
+  Timing: 1815.344s <= 3600s bound; VS-01 1801.47s <= 1920s case bound.
+  No unauthorized creation; no resource finding required.
