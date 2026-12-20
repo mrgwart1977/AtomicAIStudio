@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp2-1b0-future-boundary",
+ "schema": "rehp2-1b0-boundary/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "existing_foundation_files": [
+  "backend/governance/dep_lock.py",
+  "backend/governance/dep_pins.json",
+  "backend/tests/test_governance_dep_lock.py"
+ ],
+ "proposed_new_files": [
+  "backend/dep-locks/ci-windows-py3.12.json",
+  "backend/dep-locks/ci-windows-py3.14.json",
+  "backend/dep-locks/ci-windows-package.json",
+  "backend/dep-locks/declared-ambient.json (ambient runner-tool exclusion set + packaging declared ci_only/pkg_only - feeds evaluate_drift declared-difference channel)"
+ ],
+ "proposed_modifications": [
+  "backend/governance/dep_lock.py - additive: declared-difference input channel (ambient/extras -> declared_difference class, currently defined-but-unemitted), __main__ CLI for emit-installer/emit-lock/evaluate-drift, optional requirements-file emission; NO semantic removal",
+  ".github/workflows/ci.yml - install-from-lock + D4 smoke step + packaging equivalence step (Tier-2 ratified modification)",
+  "backend/tests/test_governance_dep_lock.py - supplementary nodes for new coverage (or new test file - owner choice)"
+ ],
+ "prohibited_unchanged": "pyproject.toml untouched; existing pins preserved; no dep version changes; no resolver replacement",
+ "scenario_map": {
+  "covered_by_S01_30": "S31 partial (conflicting source - schema carries source.index but no observed-side comparison), S33 adjacent (verified-vs-declared distinction covered S21/S22), S34 mapped (cancellation precedence recorded), S36 S03-covered, S37 S20-adjacent, S38 S25/27-adjacent, S39 S24-covered, S43 S19-adjacent, S44/S45 S12-covered, S46 env-key binding S24-adjacent, S48 S14/S30-adjacent, S49 S29-covered",
+  "outstanding_executable": "S31/S32 (observed-source/artifact duplicate fields), S34 (if fail-precedence ratified), S35 (real parser), S40 (unauthorized source index check in drift), S41/S42/S47 (acquisition), S46 (wrong-reference binding), S50 (live install+reconcile) - all OD83-B+ scope",
+  "policy": "no test-count inflation; supplementary nodes only for genuinely new contracts"
+ }
+}

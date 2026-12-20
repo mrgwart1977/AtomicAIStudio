@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-a-r550-stage-p",
+ "schema": "rehp1civ-a-r550-p/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "P1_prereq_matrix": {
+  "R5.5 charter ratification": "needs OD-1",
+  "outstanding findings": "needs OD-2..OD-5",
+  "RC-U timing": "needs OD-6",
+  "integration": "needs OD-7 + OD-8 + OD-9",
+  "promotion": "needs post-merge evidence + OD-9",
+  "r55 implementation": "needs OD-10 + charter"
+ },
+ "P2_finding_dispositions": "F237: supersede via fresh merged-main (stays FAILED occurrence); F238: auto-resolve on fresh green; F243: keep until fresh green; F264: permanent limitation record — all pending owner",
+ "P3_rcu_timing": "decide at/after fresh merged-main verification — recommend resolved-by-supersession if green, else permanent limitation",
+ "P4_charter": "ratify proposed integration-stage charter (stage-a-charter.json) or name actual intended scope",
+ "P5_integration_authority": "push + PR + exact-head merge — separate DEC each",
+ "P6_verification_authority": "fresh merged-main CI observation (+ optional authorized local spot-verify pre-push)",
+ "P7_publication": "one push + one PR, exact-head bound",
+ "P8_merge": "one merge commit, exact-head guarded, base re-verified immediately before",
+ "P9_promotion": "conditional on fresh merged-main green + disposition reconciliation + separate DEC",
+ "P10_r55_implementation": "NOT READY to charter beyond integration scope — owner must name any additional scope",
+ "P11_sequence": "charter ratify -> findings disposition -> integration (push/PR/CI) -> merge -> merged-main verify -> promotion gate -> IV-A final progression -> IV-B readiness",
+ "P12_classifications": {
+  "outstanding_finding_disposition": "READY SUBJECT TO SEPARATE OWNER AUTHORIZATION",
+  "rcu_timing_decision": "READY SUBJECT TO SEPARATE OWNER AUTHORIZATION (decision, not execution)",
+  "r55_charter_ratification": "READY SUBJECT TO SEPARATE OWNER AUTHORIZATION",
+  "controlled_integration": "CONDITIONALLY READY SUBJECT TO IDENTIFIED PREREQUISITES (OD-7/8/9)",
+  "candidate_publication": "CONDITIONALLY READY (requires integration DEC)",
+  "merge": "CONDITIONALLY READY (requires publication + fresh PR CI)",
+  "baseline_promotion": "CONDITIONALLY READY (F243: requires fresh merged-main green + separate DEC)",
+  "r55_implementation": "NOT READY — no complete charter in retained authority; owner must define scope",
+  "iv_a_progression": "CONDITIONALLY READY (post-integration + promotion)",
+  "iv_b_progression": "NOT READY — IV-A recovery incomplete; implementation held"
+ }
+}

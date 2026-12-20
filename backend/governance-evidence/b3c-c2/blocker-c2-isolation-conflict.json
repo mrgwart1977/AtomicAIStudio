@@ -1,0 +1,36 @@
+{
+  "artifact": "b3c-c2-blocker-report",
+  "status": "BLOCKED — pre-verification, before candidate freeze/commit/push/PR",
+  "blocker": "Frozen C-I source-isolation consumer registry cannot admit the authorized C-II module path without a prohibited modification or a prohibited isolation bypass",
+  "mechanism": {
+    "c1_test": "tests/test_qualification_c1.py::_QUAL_CONSUMERS + _qual_mention_hits() scans backend/**/*.py for literal tokens {'app.domain.qualification', 'app/domain/qualification', 'import qualification'}; any file outside the frozenset containing a token fails test_exact_consumer_registry",
+    "collision": "the authorized C-II module path 'app.domain.qualification_applicability' contains 'app.domain.qualification' as a literal prefix substring; likewise 'app/domain/qualification_applicability' and 'import qualification_applicability'. ANY static import/reference to the C-II module in test_qualification_c2.py inevitably trips the C-I scan",
+    "empirical": "C-II suite executed once pre-candidate: 43 tests pass; suite-wide run shows tests/test_qualification_c1.py::TestIsolation::test_exact_consumer_registry FAILED — c2 test file flagged as unauthorized consumer"
+  },
+  "options_evaluated": {
+    "modify_c1_allowlist": "adds two paths to _QUAL_CONSUMERS — REQUIRES editing tests/test_qualification_c1.py, explicitly prohibited by authorization section 11",
+    "self_contained_module": "ADOPTED — module rewritten with byte-identical duplicated pure helpers; no app.domain.qualification import in the module; C-I scan passes on the module. Insufficient alone: the TEST file must still import the module by literal dotted path",
+    "fabricated_fixtures": "ADOPTED — c2 tests fabricate qual-result/v0 fixtures via the C-II algorithms with pinned canonical vectors from the real C-I evaluator (no c1 import); removes c1-import need but not the module-path literal",
+    "importlib/__import__/getattr-bypass": "REJECTED — dynamic/indirect import defeats the static scan; prohibited by the established a87/x10 isolation rules and section 26",
+    "alternative_module_name": "REJECTED — authorized filename is fixed (qualification_applicability.py); any *applicability* suffix under the qualification package still contains the C-I prefix token"
+  },
+  "stop_conditions_met": [
+    "existing source modification required (C-I consumer frozenset)",
+    "existing isolation-test adaptation required (prohibited by section 11; separate owner authorization needed per H8/S12)",
+    "pre-implementation gate section 27 fails: 'no existing source modification is required' is false"
+  ],
+  "state_preserved": {
+    "candidate": "not committed; branch feat/u5d0b-b3c2-qualification-applicability not created",
+    "working_tree": "two new untracked files exist (qualification_applicability.py, test_qualification_c2.py) + create-only artifacts under governance-evidence/b3c-c2/",
+    "accepted_main": "b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a unchanged",
+    "no_ci_run": true, "no_pr": true, "no_merge": true
+  },
+  "implementation_state": {
+    "module": "self-contained, complete, 43/43 C-II tests pass locally (one focused run)",
+    "strengthened_integrity": "result integrity verifies recomputed qual-result/v0 identity — any substantive field tamper invalidates identity",
+    "requirement_derivation": "hw/config required-ness derived from subject absent markers; explicit not_required on required association downgraded to uncertain",
+    "precedence": "superseded > definitive block > criteria-not-satisfied > uncertain > applicable"
+  },
+  "recommended_disposition": "separate narrow owner authorization to add the two C-II paths {'app/domain/qualification_applicability.py', 'tests/test_qualification_c2.py'} to the _QUAL_CONSUMERS frozenset in tests/test_qualification_c1.py — a mechanical two-line addition preserving scan semantics and consistent with how _ENR_CONSUMERS admits each module's own file+test",
+  "nonblocking_alternative": "authorize C-II as the sole exception: rename the C-II module outside the 'qualification' prefix (e.g. 'applicability.py') — avoids all three C-I tokens without any c1 edit; deviates from the authorized filename and would need owner ratification"
+}

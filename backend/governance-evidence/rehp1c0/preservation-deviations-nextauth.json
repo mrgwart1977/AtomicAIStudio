@@ -1,0 +1,27 @@
+{
+  "artifact": "rehp1c0-preservation-deviations-nextauth",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [26, 27, 28, 29],
+  "historical_preservation": {
+    "fingerprints": "multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH; pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH (14 untracked docs/{a8,c1,c2}-evidence artifacts)",
+    "evidence_sets": "rehp-s0-final (manifest 38e61a11/2102), rehp1b (b60b95c2/1423), rehp1b-final (5d96a0c4/1425) all verified intact",
+    "branches_candidates": "impl/u5d0b-rehp-1b-ecg + candidate 449a11b retained; no cleanup",
+    "ratified_limitations": "all preserved incl. J1 Class-B permanent deviation, REHP-0 Classification-C/a3-digest/forward-dated labels/unretained bytes"
+  },
+  "contract_nonactivation": {
+    "fingerprint_units": 10, "contract_families": 8, "migration_head": "0030_u4",
+    "flags": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+    "no_qualification": true, "no_activation": true
+  },
+  "actual_deviations_and_limitations": {
+    "installer_bytes": "installer recorded identity 5504ca39/76725948 carried from prior byte-verification; actual retained bytes NOT present on this machine — explicitly distinguished (recorded-identity-only classification exercised)",
+    "inventory_precision": "proposed regression identities (~37) are PROPOSED names; actual collection counts deferred to implementation milestones",
+    "read_only_scope": "no pytest/verifier/diagnostic execution occurred; all findings derive from static source inspection + retained records",
+    "assessment_limitations": ["CI dep inventory for 47553176064 verified from job logs during prior stage (carried forward)", "no live re-derivation of backend evidence archives in this stage", "architecture findings are design-level; no runtime behavior claimed"]
+  },
+  "proposed_next_owner_authorization": {
+    "recommendation": "authorize REHP-1C-I (unified evidence manifest foundation) as first implementation milestone per a21 procedure — create-only backend/governance/uem.py + test_governance_uem.py at anchor 09bf18d6",
+    "conditions": ["bounded CEVIF allowance only if separately granted", "exact-head merge conditional on acceptance", "Tier-2 membership treatment", "all section-34 stops apply"],
+    "awaiting": "separate explicit owner authorization; no implementation under this assessment"
+  }
+}

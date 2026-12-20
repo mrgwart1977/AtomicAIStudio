@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "controls_added_od91": [
+  "bounded reads during acquisition (previously ceilings evaluated post-download only)",
+  "metadata size ceiling"
+ ],
+ "implemented": {
+  "aggregate_ceiling": "MAX_WHEELHOUSE_BYTES = 2GiB cumulative",
+  "approved_hosts": [
+   "pypi.org (metadata)",
+   "files.pythonhosted.org (payload)"
+  ],
+  "artifact_ceiling": "MAX_ARTIFACT_BYTES = 512MiB, bounded read cap+1, abort before .part staging",
+  "metadata_ceiling": "MAX_METADATA_BYTES = 16MiB, bounded read cap+1, abort before staging",
+  "partial_file_behavior": "no partial artifact ever present at final path; interrupted acquire leaves no publish (S109)",
+  "resolver_ceiling": "exact artifact_bytes+1 bounded read; len!=expected or digest mismatch refuses",
+  "staging": "exclusive .part (O_EXCL) -> verify sha256 -> archive safety -> atomic no-replace os.link publish; failure unlinks partial",
+  "transport_timeout_s": 60
+ },
+ "job_timeouts_min": {
+  "backend": 75,
+  "package": 30
+ },
+ "kind": "acquisition-controls/v1"
+}

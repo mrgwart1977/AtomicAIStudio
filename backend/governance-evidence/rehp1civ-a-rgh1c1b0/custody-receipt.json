@@ -1,0 +1,10 @@
+{
+  "artifact": "rehp1civ-a-rgh1c1b0-receipt",
+  "schema": "evidence-custody-receipt/v1",
+  "created_utc_observed": "2026-12-09T12:45:34Z",
+  "manifest_sha256": "b0d56d5f0c5fdfa50ec823debb5b596209486a8799bdbc3729be3741a33b2405",
+  "self_digest_excluded": true,
+  "entry_count": 1,
+  "verification": "all entries byte-verified at publication",
+  "disposition": "PREPARATION COMPLETE WITH BLOCKERS \u2014 age tool unavailable; Stage B1 inactive"
+}

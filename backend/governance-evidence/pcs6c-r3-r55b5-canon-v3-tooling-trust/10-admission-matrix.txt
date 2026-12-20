@@ -1,0 +1,76 @@
+=== FINAL STRUCTURED ADMISSION MATRIX (unique prerequisite identities, one classification each) ===
+
+SAT = satisfied; ODR = owner decision required; PO = prerequisite outstanding; BLOCKED; NA-AUTH = not applicable with authority.
+
+WS-A authority/reconciliation:
+A-01 remote main authority 21c84a6c+tree+parents+PR253: SAT
+A-02 substantive authority 7eeaff37/5,285/d3b7d962: SAT
+A-03 R55B4 package 16/16 manifest 0ec01fc6: SAT
+A-04 predecessor chain R54..R55B4 n/n: SAT
+A-05 protected qualification lineage: SAT
+A-06 workspace+ECG preservation: SAT
+A-07 R52+existing dispositions: SAT
+A-08 corrected R55B3/R55B4 custody + variance models: SAT
+A-09 v2 invocation-authority reconciliation (i9 registered): SAT
+A-10 exact semantic attribution (83/69/67/14/33/8): SAT
+A-11 39-field supersession: SAT
+A-12 missing-ref dispositions (27 population, 0 loss): SAT
+A-13 historical 204-entry variance bounds (bounded reconstruction): SAT
+A-14 historical-limitation formal assessment: ODR (owner disposition of irrecoverable parser provenance)
+
+WS-B canonical v3:
+B-01 v1 preservation (c5697422…f08b59, no mod/reexec): SAT
+B-02 both v2 builds + outputs preserved: SAT
+B-03 v3 correction architecture (bounded scope): SAT
+B-04 exact v2->v3 source diff: SAT
+B-05 static safety acceptance: SAT
+B-06 static semantic review: SAT
+B-07 source seal ebb1688e/18,219 B: SAT
+B-08 frozen input boundary through-r55b4: SAT
+B-09 interpreter identity 246221b5: SAT
+B-10 resource envelope (1 pass/boundary, 2 procs max): SAT
+B-11 invocation 1 (exit 0, complete): SAT
+B-12 invocation-1 acceptance: SAT
+B-13 mechanical identity check pre-inv-2: SAT
+B-14 invocation 2 identical-build (exit 0): SAT
+B-15 deterministic reproducibility byte-equal d840d47f: SAT
+B-16 independent semantic cross-check: SAT
+B-17 residual limitations disclosed (3): SAT
+B-18 canonical v3 authority eligibility: ODR (owner acceptance)
+
+WS-C tooling trust (read-only):
+C-01 release identity + checksum authority 127128b0: SAT
+C-02 archive integrity verified: SAT
+C-03 pre-existing archive provenance (B1E-R2-01): SAT (limitation: exact original download chronology unrecorded)
+C-04 nested v1.4.0\age\ provenance: SAT (historical install, excluded)
+C-05 Sigsum proof: PO (no verifier authorized; requirements documented)
+C-06 GitHub attestation verified (sealed evidence): SAT
+C-07 attestation policy adequacy (exact digest/repo/tag/workflow/commit/tlog): SAT
+C-08 gh.exe identity d303d8ac… v2.103.3: SAT
+C-09 historical installation admission (i10 registered): SAT (assessed; deviation registered)
+C-10 installed exe integrity (9524968f/79a2c0a7): SAT
+C-11 version-verification preservation: SAT
+C-12 tooling trust disposition recommendation (Option B): ODR
+C-13 owner identity deferral: SAT (not progressed)
+
+WS-D retention/envelope:
+D-01 gen-1 inventory preserved 4104bbfb: SAT
+D-02 gen-1 dedup verified: SAT
+D-03 gen-2 inventory verified (48/102,883,273): SAT
+D-04 cross-generation dedup (0 overlap): SAT
+D-05 supplemental retention contribution (R55B4+R55B5): SAT (provisional until seal)
+D-06 successor-generation boundary (no gen-1 reopen): SAT
+D-07 index-inclusive ciphertext bounds: SAT
+D-08 gen-1 margin correction (55,377 over payload-only): SAT
+D-09 580/64 operation classification: SAT
+D-10 index-overlap resolution: SAT
+D-11 invocation ceiling ~154: SAT
+D-12 capacity D:/E: vs requirement: SAT
+D-13 storage roots + same-volume temp architecture: SAT
+D-14 source-integrity controls: SAT
+D-15 prospective seal completeness: PO (recipient/inventory/trust/authority outstanding)
+D-16 publication-candidate restrictions: SAT (no publication)
+
+Totals: 61 prerequisites — SAT 56 / ODR 3 / PO 2 / BLOCKED 0 / NA-AUTH 0.
+(mechanically counted: A=14(13 SAT,1 ODR) + B=18(17 SAT,1 ODR) +
+ C=13(11 SAT,1 ODR,1 PO) + D=16(15 SAT,1 PO); 56+3+2=61)

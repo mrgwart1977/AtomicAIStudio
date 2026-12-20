@@ -1,0 +1,30 @@
+{
+  "artifact": "rr07c-recovery-custody-manifest",
+  "created_utc": "2026-12-04T23:40:00Z",
+  "namespace": "backend/governance-evidence/rr07c/recovery/ + ci-artifacts-pr221-f07ff11/attempt2/",
+  "recovery_artifacts": {
+    "recovery/gate0a-checkpoint.json": {"sha256": "2eb70a97e02e4bdb384d83ee0910b2985f7b8b800efdf6001e69dcb2b3b48893", "bytes": 6468},
+    "recovery/t1-t10-reconciliation.json": {"sha256": "4fdd9bd9ad77cebac2d7bb64722e13d67b82907803e50276d2e3832ddf8ff951", "bytes": 12380},
+    "recovery/recovery-execution-spec.json": {"sha256": "5391354e64f4fd1efcd6ba9a56afdc46702de2db6b760e68ce492a0d13487168", "bytes": 1622},
+    "recovery/rerun-console.txt": {"sha256": "3d5c12768fa6a851f46228a619192c623efa56f2164bd86317c1a8221ec4d6f3", "bytes": 13, "content": "RERUN_EXIT=0"},
+    "recovery/combined-cross-attempt-manifest.json": {"sha256": "233665c8836979d2654393b3ba5e68e423f648c36a82ab8b1ce6cf70d06620cc", "bytes": 6327}
+  },
+  "attempt2_ci_evidence": {
+    "attempt2/job-145402006469-backend-314-a2.log": {"sha256": "1a51f6b45a2ad0c063c9d2115892f9b7899fcaccf5a1dec63e9151fecf482639", "bytes": 2284070},
+    "attempt2/evidence-backend-314-a2-15899917518.zip": {"sha256": "35596a027461ac49538e685f226c68a143dca42c413908f08353e38043cce1c7", "bytes": 168227, "matches_upload_digest": true},
+    "attempt2/evidence-314-a2-extracted/evidence-backend-314.jsonl": {"sha256": "b3d910e7a9426042289ac5324df28b578d9a853389298a16b46facd8d6647043", "bytes": 2844294},
+    "attempt2/inv-a2-314.txt": {"sha256": "e983da42f7264b8aa2589db52f35e5aaddc36f423887451f2f0f02f5b1d6baf4", "bytes": 654}
+  },
+  "prior_custody_verified_unchanged": {
+    "rr07c/formal-f-reconciliation.json": "3b027b58a5095c3694559bf3ce87fb27a4b17958d603609ea48dc6f14c6793f8 / 8175B",
+    "rr07c/evidence-rr07c-f07ff11.jsonl": "fba15dee745d97a064f6770df842b95c9b4c6edd5e9bdd2c6f91794bd0973476 / 2845416B",
+    "job-145345385961-backend-314.log": "cbe121c0c5f726139f03dc65b81b3d78fe2b5e0569af8c744a55cbc860635ffb / 77495B",
+    "job-145345386014-backend-312.log": "3fae2350c09dfa486d524f87633b76030f6111ee75db6d241397384c517d9b5b / 2281883B",
+    "evidence-backend-312-15891457211.zip": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3 / 168226B",
+    "evidence-312-extracted/evidence-backend-312.jsonl": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b / 2844294B"
+  },
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"},
+  "frozen_preserved": {"pr220_head": "699e34c25a49b2208fecf68b946a415a30ebc551 OPEN untouched", "candidate_f07ff11": "immutable; zero post-freeze amendment"},
+  "execution_budget": {"targeted_reruns_authorized": 1, "targeted_reruns_consumed": 1, "command_exit": 0, "resulting_job": "145402006469 attempt 2 success"},
+  "manifest_self": "identity of this file recorded in delivery report text"
+}

@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "08-static",
+ "schema": "review/v2",
+ "method": "py_compile + diff + byte-compare (compilation deviation F-2-806 registered)",
+ "digests": {
+  "harness2.py": "cf725a71677424bce2c38c01fdb5971060e490f29ea4849dc42e21300431a444",
+  "sequencer.py": "e6f7b4a0637d3060ca5efcd484cab5ec6f5713a1073b381036a51a53122fe24d (unchanged from OD155)",
+  "supervisor2.py": "25cb7a97667d99aea48526d030bfd721a39ab9257b21c610072c61c13d529baa (byte-identical OD150)",
+  "workloads": "7/7 byte-identical"
+ },
+ "diff_scope": "185-line diff vs OD155 harness; sequencer unchanged; boundary respected",
+ "no_execution": "no harness/supervisor/workload/pytest/pytest-collection executions",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

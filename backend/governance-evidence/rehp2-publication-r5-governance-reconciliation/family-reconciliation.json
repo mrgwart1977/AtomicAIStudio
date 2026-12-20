@@ -1,0 +1,36 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "cumulative_diff": {
+  "deletions": 7,
+  "files": 9,
+  "files_list": [
+   ".github/workflows/ci.yml",
+   "backend/dep-locks/ci-windows-package-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.14.json",
+   "backend/dep-locks/declared-ambient.json",
+   "backend/governance/dep_lock.py",
+   "backend/governance/dep_pins.json",
+   "backend/tests/test_governance_dep_lock.py",
+   "backend/tests/test_governance_verifier.py"
+  ],
+  "immediate": "4 files +368/-20",
+  "insertions": 3657
+ },
+ "dep_lock_file": {
+  "evolution": "70 (OD92-era family set) -> 81 (OD93 pre-change) -> 91 (+10 S126..135)",
+  "nodes": 91
+ },
+ "families": "IV45 / REHP-1D42 / REHP-1E30 / foundation30 / dep_lock / verifier preserved",
+ "findings": [
+  "F-2-187",
+  "F-2-186"
+ ],
+ "kind": "family-reconciliation/v1",
+ "mandatory32": "PCS4-D set preserved; 32/32 pass in canonical py3.12 (vendor staged)",
+ "preserved": "locks content-pinned not modified semantically; dep_pins/ambient added not altered; pyproject/runtime/emitter/classifier/evaluator untouched",
+ "verifier_file": {
+  "evolution": "prior sets 84/90/164 are historical scope designations; current file 79 nodes; combined dep_lock+verifier = 170 nodes (the earlier \"170\" figure)",
+  "nodes": 79
+ }
+}

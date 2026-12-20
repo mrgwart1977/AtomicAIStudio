@@ -1,0 +1,56 @@
+=== FINAL STATIC INVENTORY RECONCILIATION ===
+
+GEN-1 (frozen, sha 4104bbfb verified): 3,677 files / 1,999,870,749 B;
+git-candidates 3,540; archive-eligible 137 physical / 136 unique
+objects / 1,941,751,409 B; dup pair od93/od96 3,181,207 B preserved
+(both logical paths, reconstruction mappings intact).
+
+GEN-2 (frozen, through-R55B3 + od206 artifacts): 48 files /
+102,883,273 B / 48 unique; 12 archive objects / 54,745,038 B;
+cross-generation overlap vs gen-1: zero.
+
+SUPPLEMENTAL (through-R55B5 + R55B6 post-seal reconciliation):
+Previously frozen: 34 files / 32 unique / 3 archive objects /
+9,391,489 B (canon-v2-draft-run1 2,057,531 + canon-v2-result
+3,409,336 + canon-v3-run1 3,924,622; run2 dedup'd; sealed
+canon-custody-v3.py.txt dedups scratch custody_canon_v3.py —
+the second dedup pair; 30 git-tier unique).
+R55B6 POST-SEAL CONTRIBUTION: 14 physical files, all <=13,661 B,
+all git-candidate tier, ZERO new archive-eligible objects. Unique
+content: 14 new objects (supplemental-inventory.json copy shares
+bytes with the out-of-boundary scratch twin but is a new logical
+retention object — no in-boundary dedup).
+New supplemental totals: 48 files / 46 unique / 3 archive objects /
+9,391,489 B archive-eligible.
+No overlap with gen-1/gen-2 verified (new package dirs only).
+
+ACYCLIC RETENTION BOUNDARY (R55B7 self-reference rule):
+1. Frozen source inventory = gen-1 + gen-2 + supplemental through
+   R55B6 post-seal (above) — sealed basis.
+2. R55B7 pre-seal files: all package files except manifest.txt —
+   added to prospective inventory at next boundary as enumerated
+   new git-candidate objects.
+3. R55B7 manifest.txt + any post-seal contributions: PENDING —
+   incorporated only through the post-seal rule below.
+4. Later archive-execution evidence: separate successor retention.
+No unrestricted future-file allowance.
+
+POST-SEAL INCORPORATION RULE (binds any future archive execution):
+verify sealed R55B7 manifest -> exact physical enumeration ->
+exact classification -> exact content identity -> exact duplicate
+reconciliation -> exact index updates -> exact operation+invocation+
+capacity recalculation -> EXPLICIT OWNER ACCEPTANCE of final
+execution inventory -> execution authorization binds that inventory.
+
+TOOLING RETENTION: release archive 127128b0, official digest,
+attestation, Sigsum proof (unverified)+key+policy, 8 installed
+members+LICENSE, nested-historical subtree note, gh.exe identity,
+format docs — all retained; no secrets retained.
+
+OD209 OWNER-CONFIRMATION RETENTION: only nonsecret confirmations +
+exact public recipient + deterministic test definition (38-byte
+string + expected sha256 ed640ad4…d03dc5). Excluded: private/
+recovery identities, private paths, secrets, transcripts, test
+ciphertext/plaintext artifacts themselves (not evidence).
+PUBLICATION: all git-candidate classifications prospective; G-C10
+per-file review deferred; archive classification != publication.

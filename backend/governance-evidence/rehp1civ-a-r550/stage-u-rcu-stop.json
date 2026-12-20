@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1civ-a-r550-stage-u",
+ "schema": "rehp1civ-a-r550-u/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "U1_identity": "RC-U — unresolved root cause of merged-main CI failure occurrence (run 48058253844, backend-314): assert 'failed'=='cancelled' at test line 484, cancel POST 200 while status='running'",
+ "U2_purpose": "classify the F237 occurrence: confirmed application defect vs demonstrated-but-unproven mechanism vs transient infrastructure",
+ "U3_evidence": "rehp1civ-a-r51/root-cause-analysis.json (exclusions + consistent mechanism), rehp1civ-a-r52/recovery.json + classification.json, rehp1civ-a-r53/contract-discrepancy.json (DC-05a/b + DC-06 demonstrated)",
+ "U4_unresolved": "whether the masked-cancel mechanism fired in the original occurrence — decisive ffmpeg error text absent (F264); flake-rate unbounded (reproduction budget never authorized)",
+ "U5_vs_candidate": "the accepted candidate implements the A+ contract for the demonstrated mechanism class (masked natural exits honor accepted cancel; guarded arbitration) — RC-U concerns the historical occurrence, not candidate correctness",
+ "U6_vs_integration": "no technical block — candidate supersedes the failing code path; fresh merged-main CI exercises the same identity under the new implementation",
+ "U7_vs_r55": "resolution NOT required before R5.5 charter/integration; recommended decision point = at/after fresh merged-main verification",
+ "U8_vs_iv": "no IV-A observer-scope or IV-B evaluator dependency; C5b-export domain finding carried as limitation",
+ "U9_r5_stop": "original R5 stop (rehp1civ-a-r5/mandatory-stop.json): no rerun/repair/revert/reset/waiver of run 48058253844; blocked items — final disposition wording, F243 promotion, merged-main behavioral closure — remain gated; fresh merged-main run (post-integration) is a NEW occurrence, not a rerun",
+ "U10_timing_matrix": {
+  "before_integration": "NOT required — historical occurrence cannot be re-proven regardless",
+  "before_publication": "NOT required",
+  "before_baseline_promotion": "required in substance: fresh merged-main green + owner record classifying RC-U as (a) resolved-by-supersession or (b) permanent limitation — recommended (a) conditional on green",
+  "decision": "OD-6"
+ }
+}

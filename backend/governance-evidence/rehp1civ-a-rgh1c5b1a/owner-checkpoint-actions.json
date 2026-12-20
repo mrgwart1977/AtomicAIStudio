@@ -1,0 +1,31 @@
+{
+ "schema": "rgh1c5b1a-owner-actions/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1a",
+ "created_utc_observed": "2026-12-10T21:20:20Z",
+ "checkpoint_1_before_any_provisioning": [
+  "Select owner isolation environment (recommended: existing smartphone/tablet or second machine browser; separate OS user acceptable per F-AS-08 checklist)",
+  "Verify owner GitHub login + MFA on the isolated environment BEFORE any agent-side change",
+  "Decide: machine account email/identity (owner-controlled; do not share codes in chat)"
+ ],
+ "checkpoint_2_provisioning_steps": [
+  "Register the machine account personally (ToS acceptance, email verification, CAPTCHA — human steps cannot be delegated)",
+  "Enable MFA + store recovery codes in owner custody",
+  "Fork mrgwart1977/AtomicAIStudio from the machine account (or owner side if preferred)",
+  "Create fine-grained PAT on machine account: resource owner = machine account, repository = fork only, permissions contents:write + workflows:write (+pull_requests:read), expiration ≤90d",
+  "Deliver PAT to agent environment via owner-chosen secure channel (never into governed evidence/chat)",
+  "Do NOT install apps, invite collaborators, or change any upstream setting"
+ ],
+ "checkpoint_3_post_provisioning_readonly": [
+  "Agent-side read-only verification: authenticated principal = machine account (gh api /user), fork exists, remotes configured (fork push-enabled, upstream fetch-only)",
+  "Inspect installed apps on owner side (names only)"
+ ],
+ "explicitly_not_authorized": [
+  "credential activation in agent env beyond fork-scope git/gh use",
+  "credential migration per F-AS-18 (separate stage B1-B)",
+  "revocation of existing owner token (separately authorized at migration)",
+  "settings/ruleset/workflow changes",
+  "upstream PR creation by agent",
+  "merges",
+  "spending"
+ ]
+}

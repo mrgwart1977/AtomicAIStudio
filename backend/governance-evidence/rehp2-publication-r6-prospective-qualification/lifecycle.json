@@ -1,0 +1,11 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "d4": "middleware_reached provider_call_count=1 both backend legs",
+ "drift": "pass x3",
+ "env_records": "source=local, commit+tree bound via --repo qt worktree",
+ "kind": "lifecycle/v1",
+ "legs": "backend-312 x14 + backend-314 x14 + package x14",
+ "packaging": "actual comparison verdict pass; expected-lock diagnostic pass",
+ "part_residue": 0,
+ "result": "42/42 records exit-0 on first-pass (compare-packaging invoked correctly without CI-only flags)"
+}

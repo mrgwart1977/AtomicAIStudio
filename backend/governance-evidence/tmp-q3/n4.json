@@ -1,0 +1,12 @@
+{
+  "mode": "tested-identity",
+  "observations": [],
+  "result": "no-structural-failures",
+  "tested_identity": {
+    "checkout": "29e3df7638eed2832943b8e242bc20431e66bc85",
+    "parent1": "55c3e81f97af6af9e0834d4f542909596f28e62d",
+    "parent2": null,
+    "tree": "da2f3b9eca142490f8df558d27d818132a9ac7eb"
+  },
+  "violations": []
+}

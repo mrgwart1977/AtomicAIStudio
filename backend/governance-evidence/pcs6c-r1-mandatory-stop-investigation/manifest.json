@@ -1,0 +1,78 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6c-r1-mandatory-stop-investigation",
+  "authorization": "DEC-PCS6CR1-OD137",
+  "sealed_utc": "2026-12-15T07:05:00Z",
+  "entries": [
+    {
+      "path": "00-gate-ledger.json",
+      "size": 5941,
+      "sha256": "7b3a5d7c2ea1e14d66fe8ddaf82f6cacfe32c660535f4d8d0efc507cdfb99828"
+    },
+    {
+      "path": "01-actual-authority.json",
+      "size": 679,
+      "sha256": "1bdc98ba07ea90336a6a72954c7d628f660c4e5db418323a2583b4c9e6c8e345"
+    },
+    {
+      "path": "02-topology-reconciliation.json",
+      "size": 1352,
+      "sha256": "dee175cec082c008b92279c6a3a9f909be1a129981aac5e0598da840c9eec181"
+    },
+    {
+      "path": "03-chronology.json",
+      "size": 1698,
+      "sha256": "5456f3f3b63bd9cf3dd49bca3460eeae57f5650122430f36a18df0abb0a2376d"
+    },
+    {
+      "path": "04-push-path-contract.json",
+      "size": 1536,
+      "sha256": "11611bbda719805acd0cbbb252293597d4fd8681363c90b2faec9d169245b1f1"
+    },
+    {
+      "path": "05-historical-and-gate-deficiency.json",
+      "size": 1945,
+      "sha256": "265892cdc876417a5d9de5a12561f178e0a7ec22acf6123da5e43e8bf6e5a9ab"
+    },
+    {
+      "path": "06-package-failure-evidence.json",
+      "size": 1493,
+      "sha256": "6b6075219fca13758af4dd9291daad5317de7b4c4a83cf7c11b64ffc16668e49"
+    },
+    {
+      "path": "07-source-analysis.json",
+      "size": 1331,
+      "sha256": "92de4de9a90da9c44827d2be488f44ee028d4d102942a9f2bcc97a587cac8bfa"
+    },
+    {
+      "path": "08-comparison.json",
+      "size": 1178,
+      "sha256": "7493f4d93c18ccae9171797a3881463cbc0f91f61f607b0410d2fbd90048e604"
+    },
+    {
+      "path": "09-hypotheses.json",
+      "size": 4326,
+      "sha256": "3f83726e3a516414aee5ed6ca19602b2413b1a711c1ab3aaf885b51cb322ff0f"
+    },
+    {
+      "path": "10-findings.json",
+      "size": 1963,
+      "sha256": "560e276b96abb096100c4424be82016a76252c5905d0485a0b94618cfc471bb8"
+    },
+    {
+      "path": "11-alternatives.json",
+      "size": 3515,
+      "sha256": "6236a6dc41bfde2c9aca6b247899e5b94513c43b63f66c32152c54e3315033d0"
+    },
+    {
+      "path": "12-invocation-ledger.json",
+      "size": 1483,
+      "sha256": "b7dbd864a96b5510109214d78e5817873f13663ef69ffd0e46568e2b487abd77"
+    },
+    {
+      "path": "13-standing-holds.json",
+      "size": 554,
+      "sha256": "4f3331572994ec3f71213eda48b22f1aaa79d15606256f391dd2e4b74c0c122c"
+    }
+  ]
+}

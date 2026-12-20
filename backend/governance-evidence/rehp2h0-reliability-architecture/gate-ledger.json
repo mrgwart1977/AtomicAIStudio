@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED",
+ "gates": {
+  "H0-01": {
+   "basis": "authority complete 24/24 + END",
+   "status": "PASS"
+  },
+  "H0-02": {
+   "basis": "fresh namespace rehp2h0-reliability-architecture created",
+   "status": "PASS"
+  },
+  "H0-03": {
+   "basis": "OD108 verified: 8 entries incl. pcs5-closure-record.json, manifest cc13c41a, byte-verify PASS; cumulative 109/930",
+   "status": "PASS"
+  },
+  "H0-04": {
+   "basis": "live main a65e2291 tree 7705be96",
+   "status": "PASS"
+  },
+  "H0-05": {
+   "basis": "substantive a67bafbc + baseline 5138 under OD99",
+   "status": "PASS"
+  },
+  "H0-06": {
+   "basis": "digests dd02126e/30c7991a + recipes preserved",
+   "status": "PASS"
+  },
+  "H0-07": {
+   "basis": "PCS-5 closure record verified effective (DEC-PCS5D-OD108)",
+   "status": "PASS"
+  },
+  "H0-08": {
+   "basis": "freshness: zero new decisions since OD108",
+   "status": "PASS"
+  },
+  "H0-09": {
+   "basis": "mandatory union reconciled: 247 entries = 247 deduplicated union, pairwise disjoint verified (not assumed); authoritative-32 = f-pcs4-10 table across 7 files; OD108 tei.py attribution clarified",
+   "status": "PASS"
+  },
+  "H0-10": {
+   "basis": "action accounting reconciled: 5 distinct action identities x 20 uses: occurrences, all full-SHA pinned (clarifies OD108 five-actions phrasing)",
+   "status": "PASS"
+  },
+  "H0-11": {
+   "basis": "H1 evidence recovered: OD96 harness-source + 30 trials (spawn processes, ns-release barrier, overlap 0.1-1.5ms, both winner orders all groups, exactly-1-winner + loser-part-preserved); OD93-95 chain recovered",
+   "status": "PASS"
+  },
+  "H0-12": {
+   "basis": "production primitive inventoried: dep_lock._publish_atomic:847 + publication.publish_final:137 + all callers",
+   "status": "PASS"
+  },
+  "H0-13": {
+   "basis": "concurrency regression design: deterministic barrier-release, both winner orders via offset scheduling + retry-bounded trials",
+   "status": "PASS"
+  },
+  "H0-14": {
+   "basis": "staging ownership + injected cleanup failure design specified (caller-owned .part; unlink-failure injection via monkeypatch)",
+   "status": "PASS"
+  },
+  "H0-15": {
+   "basis": "windows feasibility: spawn-context mp (OD96-proven), hard links supported on NTFS workspaces, no symlink needed",
+   "status": "PASS"
+  },
+  "H0-16": {
+   "basis": "H2 defect recovered: F-2-235 = OD91 raw-file-byte digest conflated with ratified nodeid recipes (od91-corrected-digests.json); 8 OD99 recomputations + 5040 reconstruction + exact +98 recovered",
+   "status": "PASS"
+  },
+  "H0-17": {
+   "basis": "recipe inventory: canonical_set_sha256 + collection_order_sha256 (integrated_verify.py:423/432) implement ratified recipes; membership_digest (evidence_schema.py:243) is separate JSON-array family; reporter emits asserted digests",
+   "status": "PASS"
+  },
+  "H0-18": {
+   "basis": "known-answer fixture design: independent expected digests computed by hand-verifiable literals, fixed small nodeid sets",
+   "status": "PASS"
+  },
+  "H0-19": {
+   "basis": "negative controls: trailing-LF, CRLF, duplicates, whitespace, raw-file substitution, permutation, disagreement, baseline reconstruction",
+   "status": "PASS"
+  },
+  "H0-20": {
+   "basis": "H3 evidence recovered: F-2-352 + both cancellation occurrences + 75-min config + comparison durations",
+   "status": "PASS"
+  },
+  "H0-21": {
+   "basis": "timeout inventory: ci.yml backend-312 L91 + backend-314 L169 timeout-minutes 75; other legs 5/10/15/30",
+   "status": "PASS"
+  },
+  "H0-22": {
+   "basis": "proposed boundary: 75->90 both backend legs only; all other settings/tests/contexts/enforcement preserved",
+   "status": "PASS"
+  },
+  "H0-23": {
+   "basis": "aggregate preservation: ci-accept fail-closed unchanged; no retry/masking/reduction",
+   "status": "PASS"
+  },
+  "H0-24": {
+   "basis": "runtime assessment: observed 48-70min successes, 2x 75m cancellations; 90min = +20% ceiling, worst-case +15min runner-minutes per leg",
+   "status": "PASS"
+  },
+  "H0-25": {
+   "basis": "allowlist: 4 proposed paths (2 new test files + ci.yml + test_governance_verifier.py workflow assertions)",
+   "status": "PASS"
+  },
+  "H0-26": {
+   "basis": "36-requirement acceptance matrix complete w/ evidence, controls, environment, stop conditions",
+   "status": "PASS"
+  },
+  "H0-27": {
+   "basis": "sequence: HA implementation -> HB publication -> HC integration -> HD acceptance, each separately authorized",
+   "status": "PASS"
+  },
+  "H0-28": {
+   "basis": "governance/worktree/durability preserved",
+   "status": "PASS"
+  },
+  "H0-29": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "H0-30": {
+   "basis": "readiness: bounded implementation ready for separate authorization",
+   "status": "PASS"
+  }
+ },
+ "kind": "architecture-gate-ledger/v1"
+}

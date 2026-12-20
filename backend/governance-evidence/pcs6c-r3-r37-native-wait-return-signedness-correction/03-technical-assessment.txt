@@ -1,0 +1,35 @@
+OD176 / PCS-6C-R3-R37 — TQ-01..12 + NATIVE RETURN-CONVERSION ASSESSMENT (§13)
+============================================================================
+Inspected: sealed r2 d13548e4, helper :473-499, call site :592-594.
+
+TQ-01..08 (re-reconciled vs r2): all prior dispositions stand; F-2-838
+  correction verified in place (:483-486 split); cleanup/lifetime/propagation
+  preserved.
+TQ-09 argument conversion: PASS — wintypes.HANDLE (c_void_p subclass)
+  pointer-width safe; literal 0 timeout -> DWORD 0.
+TQ-10 return normalization: CONFIRMED DEFECT F-2-840 — no restype => c_int
+  signed marshalling; real WAIT_FAILED arrives as -1; `r == 0xFFFFFFFF`
+  dead branch; WAIT_FAILED mislabeled waitresult--1; designed gle-tag path
+  unreachable; synthetic 0xFFFFFFFF would mask. WAIT_FAILED native DWORD
+  bit pattern verified = 0xFFFFFFFF (all-ones DWORD); signed c_int view = -1.
+TQ-11 error availability: PASS — use_last_error=True binding (:20);
+  set_last_error(0) before each call; get_last_error() immediately after;
+  no stale attribution; zero capture = unavailable, not fabricated.
+TQ-12 domain: PASS — complete supported domain classified by the four
+  active states; INDETERMINATE accepted as RESERVED contract state
+  (owner-accepted this stage; not implemented, no artificial branch).
+
+MINIMAL-CORRECTION SUFFICIENCY ASSESSMENT:
+  The complete confirmed deficiency is the WAIT_FAILED comparison on the
+  signed-marshalled return. Explicit dual recognition
+  `r in (-1, 0xFFFFFFFF)` resolves it exactly: signed -1 (actual c_int
+  path) and unsigned 0xFFFFFFFF (DWORD-normalized or literal-injected)
+  both route to waitfailed-gle-*. Other unexpected results (any other
+  value) remain UN-normalized -> waitresult-<raw> preserved. No other
+  material deficiency confirmed. Minimal correction SUFFICIENT —
+  boundary holds, no stop.
+
+CORRECTIVE PREREQUISITES — ALL SATISFIED: predecessor identities;
+complete assessment; defect inventory {F-2-840}; signedness design;
+state table; error-capture preservation; narrow boundary; contract
+preservation; non-interference; propagation; cleanup; QO mapping.

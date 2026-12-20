@@ -1,0 +1,38 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "02-runtime-plan",
+ "schema": "runtime-plan/v1",
+ "python312": {
+  "source": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none (entire distribution dir - managed copy, NOT profile copy)",
+  "dest": "D:\\pcs6-verify\\runtime\\python312",
+  "exe_digest": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "method": "owner-elevated robocopy of the exact distribution tree; digest re-verification of python.exe at destination"
+ },
+ "python314": {
+  "path": "C:\\Python314\\python.exe",
+  "digest": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "access": "systemwide Users ReadAndExecute - usable in place"
+ },
+ "pwsh7": {
+  "version": "7.7.1",
+  "asset": "PowerShell-7.7.1-win-x64.zip",
+  "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip",
+  "published_sha256": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48",
+  "expected_bytes": 115465936,
+  "verification": "archive sha256 vs published + pwsh.exe Authenticode signature check post-extract",
+  "dest": "D:\\pcs6-verify\\runtime\\pwsh7",
+  "scope": "portable extract only - no MSI, no PATH, no system changes",
+  "staged": {
+   "path": ".od153-sup\\dl\\PowerShell-7.7.1-win-x64.zip",
+   "actual_sha256": "8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"
+  }
+ },
+ "runtime_acl": "runtime dirs: pcs6verify Modify, gwart ReadAndExecute (+Deny-Modify consistent with protected set: runtime joins deny set since it feeds verification)",
+ "launch_roster": "python312 --version + path/imports/subprocess checks; python314 --version + imports; pwsh7 version+json+stdout/stderr+exit-code probes; ps5.1 basic; total <=20 launches",
+ "stop_conditions": "any digest mismatch, unexpected version/arch, signature failure, unexpected import failure -> stop",
+ "recorded": "2026-12-16T12:49:13.005467+00:00",
+ "owner_scripts": {
+  "prepare_pcs6_p2.ps1": "af3e1bc8ed312e0248e64954eb62ba8bb0d1289a505d947c663287896be255f9",
+  "probe_pcs6_p2.ps1": "5ea8bf8774881194e2dc3130328b268aef9769d1d064a5be2845044aed0cdcac"
+ }
+}

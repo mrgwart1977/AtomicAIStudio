@@ -1,0 +1,56 @@
+{
+  "schema": "rehp1c1rec-manifest/v1",
+  "artifact": "rehp1c1-recovery-custody-manifest",
+  "created_utc_observed": "2026-12-05T21:40:29Z",
+  "assembly": "programmatic",
+  "self_digest_excluded": true,
+  "artifact_count": 7,
+  "halted_stage": false,
+  "deliverable_mapping": {
+    "gate0a-checkpoint.json": [1],
+    "stage-r-reconciliation.json": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "ratification-and-stagep.json": [16, 17, 18, 20, 21, 22],
+    "prepared-protected-input.txt": [19],
+    "formal-f-evidence.json": [23, 25],
+    "formal-g-evidence.json": [24],
+    "closure-preservation.json": [26, 27, 28, 29, 30],
+    "custody-manifest.json": [31]
+  },
+  "entries": [
+    {
+      "file": "closure-preservation.json",
+      "sha256": "902b60ce5d801559832940dbe8bba97b857cca23f21f09d73f0668b5498212d7",
+      "size_bytes": 4860
+    },
+    {
+      "file": "formal-f-evidence.json",
+      "sha256": "73540eb0dbbd850a579a9505d382c3992609d3c416a1d4c40192d33488d1d2db",
+      "size_bytes": 3535
+    },
+    {
+      "file": "formal-g-evidence.json",
+      "sha256": "7b617614bd8f60e9b1461df1926685a3381d033dfd9e1af89dbe3bf56e2e91e4",
+      "size_bytes": 3654
+    },
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "cf4b6c0bde25eb4085c3a890a9ac0bddd9c11fedbfa1e84cd9a7cefa5a3337a3",
+      "size_bytes": 3287
+    },
+    {
+      "file": "prepared-protected-input.txt",
+      "sha256": "c6fc8a6263633f51150a76871e3e47957d112bdb27edee72001341f36117bc25",
+      "size_bytes": 168981
+    },
+    {
+      "file": "ratification-and-stagep.json",
+      "sha256": "85cf4e220862aa21fcf3002e130593a9fc3ec248acebdbf71c95bcabc0015e75",
+      "size_bytes": 3908
+    },
+    {
+      "file": "stage-r-reconciliation.json",
+      "sha256": "03887275ac30e572c4ef5edc93603c2877d8e1d0fd4e365b4d7ec20d98dcd5e8",
+      "size_bytes": 7030
+    }
+  ]
+}

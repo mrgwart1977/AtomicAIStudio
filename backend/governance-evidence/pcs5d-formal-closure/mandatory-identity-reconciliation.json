@@ -1,0 +1,13 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "kind": "mandatory-identity-reconciliation/v1",
+ "od107_clarification": "OD107 attributed the 32-node population to test_governance_tei.py - REPORT-ONLY MISATTRIBUTION (coincidental count equality; tei.py also holds exactly 32 nodes, all passing). Append-only clarification: the authoritative mandatory-32 is the curated cross-cutting table rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json (32 nodeids across 9 categories: rollback, governance-isolation, concurrency, isolation, failure-arbitration, cancellation-isolation, cancellation, masked-outcome, governance).",
+ "populations": {
+  "iv_45": "test_governance_aec_eval.py: 45/45 passed both legs",
+  "mandatory_32": "f-pcs4-10 table: all 32 present + per-node PASSED on both attempt-2 legs",
+  "rehp1d_42": "test_governance_environment.py: 42/42 passed both legs",
+  "rehp1e_30": "test_governance_integrated_verify.py: 30/30 passed both legs",
+  "rehp2_98": "dep_lock 91 (s01-s30 + s71-s121 + s126-s135) + verifier 7 (s136-s141 + test_r2_od91_workflow_lifecycle_prerequisites) = 98/98 passed both legs; s122-s125 never assigned - matches named-range origin"
+ },
+ "totals": "population entries 247 verified; 0 missing / 0 substituted identities; disjointness not assumed"
+}

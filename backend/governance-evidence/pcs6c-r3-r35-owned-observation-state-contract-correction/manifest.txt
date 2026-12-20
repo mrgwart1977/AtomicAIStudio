@@ -1,0 +1,8 @@
+70a7859e781974165a39697269c226dc33bcc7cedb6ad2bf876a289cf4eb998e  01-custody-and-authority.txt  985
+c6484048ab20eeed400dcb7e43478881eece54bb42adcaf35469ff46d2065cff  02-od173-reconciliation-and-ledger-correction.txt  2008
+306fceb9dee449126cbc6846f520aa0b0c50ac2f332fd378591d29f4daecb2bd  03-tq-api-and-state-contract.txt  3659
+c33c2c2c7d3ae64e7389e0ebd187eacd0ce4e17aa54ee07abd2035fba6c3ea12  04-prerequisites-and-plan-seal.txt  4778
+d13548e412212423f35f89d6ab38c3826d76a7d228eea54f60c46981174bdf70  05-harness2-owned-observation-r2.source.txt  47744
+c05de4493ec2fc3f642b029a663e95ce5f92a4090c24ca0e0adad4084671af02  06-dual-diff.txt  2853
+c12cf4f33ba559532cf26af57c6b1a851efa665975696ff2b3963cb005d64d12  07-static-acceptance.txt  2525
+53ef1aaa9d3c7cab9c51b3add7054ad94852b7bba64a9ba23b35d4c34f8418b9  08-stage-report.txt  2394

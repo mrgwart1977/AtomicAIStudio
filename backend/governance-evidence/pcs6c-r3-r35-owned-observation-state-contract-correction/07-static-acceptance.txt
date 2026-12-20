@@ -1,0 +1,42 @@
+OD174 / PCS-6C-R3-R35 — STATIC ACCEPTANCE RECORD (RR35-27)
+=========================================================
+Method: non-executing line-level review + dual diff verification.
+Zero compilation, py_compile, imports, execution, staging.
+
+SUCCESSOR: .od174-prep/harness2_owned_observation_r2.py
+  sha256 d13548e412212423f35f89d6ab38c3826d76a7d228eea54f60c46981174bdf70
+  size 47,744 B  (r1 47,267 B; delta +477 B confined to helper body)
+
+IMMEDIATE DIFF r1->r2 (entry 06): single hunk :474-497, owned_alive body
+  only. F-2-838 correction present: hid==0 -> observation-failed-
+  getprocessid-gle-<gle>; hid!=sp.pid -> identity-mismatch (proven only);
+  identity gate precedes wait acceptance — fail-closed preserved.
+CUMULATIVE DIFF cf725a71->r2: two hunks — helper def (:473-499) and VS-12
+  call site (:592/:594). ALL other lines byte-identical — non-VS-12 case
+  bodies, gateway, ledger, supervisor launch/wait/close, workloads,
+  cleanup, timing preserved.
+
+CONTRACT VERIFICATION:
+  Native signatures/bindings — raw-call convention w/ wintypes.HANDLE,
+    pointer-safe, consistent with file (:20 use_last_error binding). PASS
+  Error capture — set_last_error(0) before each native call; get_last_error
+    immediately after; private-copy mechanism valid; no stale-error
+    attribution; distinctions: return/error/unavailable/exception/raw. PASS
+  Decision table — total function; RUNNING iff hid==pid && TIMEOUT;
+    TERMINATED iff hid==pid && OBJECT_0; WAIT_FAILED->waitfailed-gle-*;
+    raw->waitresult-*; 0-return->getprocessid-gle-*; exception->ExcType;
+    INDETERMINATE unreachable (documented, reserved). PASS
+  F-2-838 — statically corrected: 0-return never reaches mismatch tag. PASS
+  Non-interference — GetProcessId+WFSO(h,0) only; no signaling/termination/
+    mutation; borrowed handle never closed; no fresh pid query; no sleep/
+    retry/unbounded wait; no new access rights; :162 TerminateProcess is
+    pre-existing supervisor-path code outside the helper (byte-identical).
+    PASS
+  Survival/propagation — only RUNNING->True; PASS rule STOP_OK+RUNNING
+    preserved; unrelated_observation tag flows to check() unchanged;
+    sp.terminate() cleanup preserved; no timing change. PASS
+  Residual scan — no operational pid_alive/os.kill/GenerateConsoleCtrlEvent
+    in observation path. PASS
+
+SEALED: d13548e412212423f35f89d6ab38c3826d76a7d228eea54f60c46981174bdf70 /
+47,744 B — STATICALLY ACCEPTED. No behavioral acceptance claimed.

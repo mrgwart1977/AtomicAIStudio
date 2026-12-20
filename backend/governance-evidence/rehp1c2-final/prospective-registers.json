@@ -1,0 +1,23 @@
+{
+  "artifact": "rehp1c2final-prospective-registers",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [26, 27],
+  "created_utc_observed": "2026-12-06T01:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "ecg_r26_r30": {
+    "ECG-R26": {"title": "exact input-artifact binding", "rationale": "DEV-01: verifier invoked against complete-but-wrong-scope input file", "incidents": ["REHP-1C-II DEV-01", "REHP-1C-I Formal-E malformed input"], "status": "REGISTERED prospectively; no implementation", "proposed_milestone": "ECG-PCT", "dependencies": "invocation record schema; input binding field", "authorization": "requires separate implementation authorization"},
+    "ECG-R27": {"title": "pre-invocation semantic validation", "rationale": "content hash alone did not establish scope suitability; semantic check before reservation/launch", "incidents": ["REHP-1C-II DEV-01"], "status": "REGISTERED; no implementation", "proposed_milestone": "ECG-PCT", "dependencies": "scope-declaration vocabulary; refusal path", "authorization": "separate authorization"},
+    "ECG-R28": {"title": "latched mandatory-stop state", "rationale": "DEV-03: covered invocations proceeded after first trigger; latched state prevents covered continuations while preserving read-only evidence ops", "incidents": ["REHP-1C-II DEV-03", "REHP-1C-I delayed stop"], "status": "REGISTERED; no implementation", "proposed_milestone": "ECG-PCT", "dependencies": "authorization-scoped state representation; covered-invocation classification", "authorization": "separate authorization; no automatic clearing/replenishment"},
+    "ECG-R29": {"title": "nested execution-budget accounting", "rationale": "DEV-02: a pytest collection embedded inside a permitted preparation step escaped the top-level invocation budget", "incidents": ["REHP-1C-II DEV-02"], "status": "REGISTERED; no implementation", "proposed_milestone": "ECG-PCT", "dependencies": "containment/observation scope (bounded, not universal descendant observation)", "authorization": "separate authorization"},
+    "ECG-R30": {"title": "recovery authorization binding", "rationale": "recovery must carry separate authority bound to original execution identity; no retroactive authorization", "incidents": ["REHP-1C-I mandatory-stop recovery (DEC-REHP-124..137)", "REHP-1C-II DEV-03"], "status": "REGISTERED; no implementation", "proposed_milestone": "ECG-PCT", "dependencies": "authorization/reservation/invocation association (TEI-R14 family)", "authorization": "separate authorization"}
+  },
+  "aec_r19_r23": {
+    "AEC-R19": {"title": "post-stop execution classification", "rationale": "represented execution events after a mandatory-stop trigger need independent identification/classification", "incidents": ["REHP-1C-II DEV-03"], "status": "REGISTERED; no implementation", "proposed_milestone": "REHP-1C-III AEC", "dependencies": "temporal event records + authorization scope binding", "authorization": "separate"},
+    "AEC-R20": {"title": "independent verification-input derivation", "rationale": "evaluate whether supplied input derives from observed evidence and expected scope; expected membership != observed membership", "incidents": ["REHP-1C-II DEV-01"], "status": "REGISTERED; no implementation", "proposed_milestone": "REHP-1C-III AEC", "dependencies": "evidence-provenance records", "authorization": "separate"},
+    "AEC-R21": {"title": "complete invocation inventory reconciliation", "rationale": "reconcile top-level + subordinate invocations vs execution budgets; incomplete-observation limits preserved", "incidents": ["REHP-1C-II DEV-02"], "status": "REGISTERED; no implementation", "proposed_milestone": "REHP-1C-III AEC", "dependencies": "invocation inventory records", "authorization": "separate"},
+    "AEC-R22": {"title": "technical evidence vs authorization compliance", "rationale": "independent dispositions for technical success, evidence completeness, authorization compliance, owner admissibility", "incidents": ["REHP-1C-II whole-stage classification"], "status": "REGISTERED; no implementation", "proposed_milestone": "REHP-1C-III AEC", "dependencies": "multi-dimension result model", "authorization": "separate"},
+    "AEC-R23": {"title": "recurring procedural deviation detection", "rationale": "represent/evaluate explicitly associated historical recurrence without inventing shared root cause", "incidents": ["REHP-1B J1", "REHP-1C-I D/E", "REHP-1C-II DEV-01..03"], "status": "REGISTERED; no implementation", "proposed_milestone": "REHP-1C-III AEC", "dependencies": "incident-association vocabulary", "authorization": "separate"}
+  },
+  "no_implementation": true,
+  "ecg_r19_preserved": "existing implemented disposition unmodified"
+}

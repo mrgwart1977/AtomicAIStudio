@@ -1,0 +1,22 @@
+R50E EXCEPTION ACCEPTANCE-INTEGRITY MATRIX (static)
+leg outcome                                   | classification | vector verdict
+expected type + expected origin + expected    | expected       | exc_expected leg
+cause (AttributeError, r6/driver origin, .get | exception      | contributes ok
+access)                                       |                |
+expected type + unrelated origin              | unrelated      | exc_ok False -> FAIL
+expected type + unrelated cause               | unrelated      | exc_ok False -> FAIL
+unexpected exception type                     | unexpected     | exc_ok False -> FAIL
+missing dependency (NameError/ImportError)    | infrastructure | exc_ok False -> FAIL
+unrelated infrastructure AttributeError       | fails origin/  | exc_ok False -> FAIL
+                                              | cause test     |
+expected exception absent (returns value)     | expectation    | exc_ok False -> FAIL
+                                              | violated       |
+expected normal result                        | value leg      | compared to exp_*
+unexpected normal result                      | mismatch       | ok False -> FAIL
+mandatory subst leg skipped                   | n/a            | impossible: legs
+                                              |                | independent
+exc-classification mechanism itself fails     | infrastructure | propagates, partial
+                                              |                | evidence persisted
+PROVENANCE: subst leg compiled "<r6-postcheck-667-672>" -> tb_file identifies
+  the extracted r6 region; bookkeeping legs -> tb_file identifies driver.
+  exc_ok requires ALL THREE: type AND origin AND cause (not any one alone).

@@ -1,0 +1,102 @@
+{
+ "artifact": "rehp1bh4-r3-gate0a",
+ "schema": "rehp1bh4-r3-gate0a/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "timestamp_provenance": "filesystem-mtime-anchored (machine clock UTC); declared created_utc labels in prior H4 evidence observed to diverge from mtimes - mtimes treated as authoritative ordering",
+ "authorization": "DEC-REHP-991..1025 - Alternative B bounded read-only reconciliation; ONE Gate 0 + ONE Gate 0A + ONE Stage R + create-only evidence under rehp1bh4-r3/; ZERO installs/env mutation/test execution/verifier runs/F-R1/commits/pushes/PR transitions/merges/CI reruns/promotions",
+ "bound_authorizations": [
+  "DEC-REHP-896..930 (H4 implementation)",
+  "DEC-REHP-931..960 (H4-R1)",
+  "DEC-REHP-961..990 (H4-R2 Option 1 resumption)",
+  "DEC-REHP-866..895 (H4-0-R1 ratification foundation)"
+ ],
+ "gate0_accepted_checkpoint": {
+  "remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a VERIFIED via fresh ls-remote",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e VERIFIED",
+  "ordered_parents": [
+   "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+   "40863037f89ee03483e848b09278468d5b543f46"
+  ],
+  "pr233": "MERGED",
+  "merged_main_ci": "47858711758 attempt 1",
+  "baseline": "collection 4879; ci 4869+10/leg; local 4862+17; focused 149; tier2 333; protected 2190/23 files; 6 conditional exceptions; migration 0030_u4"
+ },
+ "gate0_candidate_preservation": {
+  "commit": "7c48da7385852cbf592c4772ecd7e6fb660b8981 VERIFIED (cat-file)",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86 VERIFIED",
+  "parent": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a VERIFIED single parent",
+  "tracked_change_boundary": "exactly one file backend/tests/test_governance_ecg_hardening.py blob 5c0224767964550000f88fad0cb53998f805bfc1 +733 lines; file sha256 3ebd170f49ee790ba79512d137d3b712c3c010128f178d830a3a32ce5ee71a03 @30256B",
+  "remote_branch": "impl/u5d0b-rehp-1b-h4 = 7c48da7 VERIFIED via ls-remote",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h4 tracked-clean (porcelain: only ?? backend/governance-evidence/)",
+  "pr234": "OPEN draft CLEAN; base main; head 7c48da7 VERIFIED via gh pr view",
+  "mutation": "none observed"
+ },
+ "gate0_manifest_chain": {
+  "h3ii_acceptance_a5495ff4": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5 @rehp1bh3-ii-acceptance/custody-manifest.json - 6/6 entries re-hashed MATCH",
+  "h4_0_e717c5f2": "e717c5f26bd4733afb0534e93a8196c482515823008c87604731d58399ca3e42 @rehp1bh4-0/custody-manifest.json - 26/26 entries re-hashed MATCH",
+  "h4_0_r1_24f9964d": "24f9964d8c6a438b7e79a9b23fef73ac3986f739f64dfdbc40f1fd8f5445ef82 @rehp1bh4-0-r1/custody-manifest.json - 10/10 entries re-hashed MATCH",
+  "h4_stop_7d70d56d": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @rehp1bh4/custody-manifest.json (main worktree) @826B/3 entries VERIFIED",
+  "h4_r1_stop_7501b5b3": "7501b5b35e521be09d27ebc2d21b3a8d74b26ae393de687fe85b4fba6eaa099c @rehp1bh4-r1/custody-manifest.json @636B/2 entries VERIFIED (Q9 stop occurrence)",
+  "h4_r2_dfc084ab": "dfc084ab9de16361853311d252b0ef5ffb0121e5ccfb88a8485c598e891fca1e @rehp1bh4-r2/custody-manifest.json @1218B/6 entries VERIFIED (full digest recovered - not inferred)",
+  "h4_impl_5ed78a12": "5ed78a12 (rehp1bh4/ in h4 worktree) @4169B/24 entries VERIFIED - full digest in h4-worktree receipt",
+  "receipts": "outer receipts verified where present (rehp1bh4-r1 receipt binds 7501b5b3; rehp1bh4-r2 receipt binds dfc084ab + disposition)"
+ },
+ "gate0_fingerprints": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH (14 untracked docs/{a8,c1,c2}-evidence; sorted-hash-column+LF+trailing-newline)",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH (path-sorted '<sha256> *<path>' lines+LF+trailing-newline; hash-first sort yields different value - recipe distinction recorded)"
+ },
+ "gate0_protected_invariants": {
+  "membership": "2190 nodes; membership_sha256 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a RECOMPUTED MATCH (json.dumps(sorted(membership),compact) recipe)",
+  "policy": "policy_digest d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b RECOMPUTED MATCH via S.policy_digest(policy_canonical) - 6 approved exceptions all local-windows-py3.14 conditional",
+  "exceptions_6": [
+   "tests/test_execbind_u5d0.py::test_symlink_escape_refused env.symlinks-not-permitted",
+   "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses env.symlinks-not-permitted",
+   "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused env.symlink-privilege-unavailable",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused env.symlink-privilege-unavailable",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused env.symlink-privilege-unavailable",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused env.symlink-privilege-unavailable"
+  ]
+ },
+ "gate0_infrastructure": {
+  "ruleset": "26991619 'Atomic Dream Engine - Main Protection' target=branch enforcement=active VERIFIED via gh api",
+  "otel_pin": "opentelemetry-api==1.45.3 pyproject.toml:34 VERIFIED",
+  "ceilings": "backend job timeout-minutes 75 x2 (workflow lines 91,169) VERIFIED",
+  "migration": "head 0030_u4 (app/db/alembic/versions/0030_u4_compat_verdicts.py; down_revision 0029_u3) VERIFIED",
+  "contracts": "rref:v0/racq:v0/rgen:v0/rtq:v1/lcfg:v1/hwid:nv/v1/execbind:v1 preserved; no contract file touched by candidate (diff boundary = 1 test file)",
+  "non_activation": "production_trust false / execution_eligible false / operational_qualification unestablished / trusted_enrollment unestablished / installation_publication not_performed - preserved (no contract/module change)"
+ },
+ "gate0_h3i_stopped_worktree": {
+  "main_worktree_head": "b6c84b2 (impl/u5d0b-rehp-1b-h3-i, stopped-state uncommitted)",
+  "six_digests": {
+   "backend/governance/budget_ledger.py": "5dc41f17@37545 MATCH",
+   "backend/governance/ecg_runner.py": "1c8877df@25121 MATCH",
+   "backend/governance/ecg_spec.py": "6e21a4ac@18208 MATCH",
+   "backend/governance/execution_custody.py": "85f70b99@12334 MATCH (untracked, present)",
+   "backend/tests/test_governance_ecg.py": "e855ea48@27513 MATCH",
+   "backend/tests/test_governance_execution_custody.py": "2e51a862@18905 MATCH (untracked, present)"
+  },
+  "expected_state": "4 tracked modifications + 2 new untracked = preserved stop state per rehp1bh3-i/mandatory-stop-e2.json; digest basis rehp1bh4-0/gate0a-checkpoint.json"
+ },
+ "gate0_other_worktrees": {
+  "h3ii": "prior record: HEAD=40863037 tracked-clean",
+  "h12h1": "prior record: 06be95b6 clean",
+  "h3i_r3": "prior record: 36b4c6e tracked-clean",
+  "note": "read-only classification: h3i stopped-state re-hashed directly (6/6 MATCH); other worktrees carried via prior verified records"
+ },
+ "gate0_pr_ci_identity": {
+  "run": "47913810264 attempt 1 event pull_request workflow 'CI' headSha 7c48da7 conclusion success completed VERIFIED",
+  "synthetic_merge": "27166260ee5bc9fea9db5106c302c2f6c421658a parents [1d0647d, 7c48da7] ordered base+head VERIFIED; tree 01d87df6 identical to candidate tree VERIFIED",
+  "jobs": {
+   "changes": "146958103021 success 20:38:58-20:39:14Z",
+   "backend-312": "146958327552 success 20:39:17-21:34:01Z (54m44s, 20m16s headroom)",
+   "backend-314": "146958327460 success 20:39:17-21:44:31Z (65m14s, 9m46s headroom)",
+   "frontend": "146958332516 skipped",
+   "tauri-check": "146958331458 skipped",
+   "package": "146958331493 skipped"
+  }
+ },
+ "findings_scope": "F161-F170 reconciliation per Stage R; gate0 itself PASS - no checkpoint/candidate/manifest/fingerprint/invariant discrepancy",
+ "gate0_result": "PASS",
+ "prohibitions_active": "read-only inspection + GitHub metadata retrieval + create-only evidence only; mandatory stops per DEC-1023 armed",
+ "next": "Stage R read-only reconciliation R1-R36 + F161-F170 + exceptions + readiness"
+}

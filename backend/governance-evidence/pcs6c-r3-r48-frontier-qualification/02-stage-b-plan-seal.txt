@@ -1,0 +1,28 @@
+R48 STAGE-B PLAN SEAL — sealed before the single frontier occurrence.
+
+AUTHORITIES 21c84a6c / 7eeaff37 / custody 187/3026.
+CANDIDATE r5 b051738e.../47903B — qualified (VS-15 correction + all
+prior corrections); sealed.
+GOVERNANCE: F-2-844 CLOSED-QUALIFIED verified (all matrix rows);
+F-2-845 OPEN — non-blocking determination: corrective control
+(cumulative accounting from first governed creation) applied in R47
+and mandated for R48; permanent historical record preserved.
+SELECTION: CASES_ONLY="VS-16,...,VS-36" — exactly 21 unique ids, roster
+order preserved (native split(",")); exclusions = VS-01..VS-15 + VS-14B
+(16 cases); NO VS-18 duplicate; no VS-15/VS-01 inclusion.
+DEPENDENCIES: zero cross-case prerequisites (verified audit);
+sequencer cases 27/34/36 use staged e6f7b4a0.
+STAGING .od188-stage/ 10/10 byte-identical (b051738e/25cb7a97/e6f7b4a0
+/7 workloads); fresh ENV frontier-r48; detached console + launcher
+ab473dd7 + python.exe 246221b5.
+CUMULATIVE ENVELOPE (single interval, first governed creation onward):
+launcher 1 + harness 1 + run_case sups/wls 15x2=30 + VS-19 2 +
+sequencer nested ~18 + VS-32 10-cycle 20 + VS-35 2 = ~74 script-path
+creations -> bound <=80 gateway-visible + job-internal workload
+children (workload-defined). VS-32's loop is the dominant path.
+TIMING: dominant cases VS-29 60s observe + VS-35 ~62s + VS-32 ~10s +
+VS-26 ~5s + sequencers ~10s each + ~15 x ~3s ~ 170s estimated;
+launcher deadline 600s hard bound.
+ACCEPTANCE: 21 PASS + 16 slice-excluded expected; fresh VS-18
+regression mandatory; abort->suppress remaining per taxonomy.
+STOPS: any FAIL->abort / envelope breach / identity mismatch.

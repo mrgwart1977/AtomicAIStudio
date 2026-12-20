@@ -1,0 +1,60 @@
+{
+ "artifact": "rehp1civ0-r1-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T02:22:03Z",
+ "dec": "DEC-REHP-1237 (section 15)",
+ "dir": "rehp1civ0-r1",
+ "entry_count": 10,
+ "entries": [
+  {
+   "path": "authorization-accounting.json",
+   "sha256": "d81a501505feb663250238ff58e7be4d95b87220145761d25710ab53009bef5d",
+   "bytes": 1382
+  },
+  {
+   "path": "findings-and-ratification.json",
+   "sha256": "caae9bd742f1b562eec4c650b914aa23a1a1038bb5ad6f9b6a079afebc69e37f",
+   "bytes": 4388
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "1796f63607f76e92781c0b6dc1de5aee07c9808c3d8bacaa0e6b9869c946be75",
+   "bytes": 2273
+  },
+  {
+   "path": "stage-b-resources.json",
+   "sha256": "b989e4d94f2e8b5ea1e811b916b8de669fdf031e2ea09d98192da9d7fbd64496",
+   "bytes": 6580
+  },
+  {
+   "path": "stage-d-sensitive.json",
+   "sha256": "340e47398464f56d822d602bd0d3dc632fcdafa48fd460bb8315430a2a6defe7",
+   "bytes": 3688
+  },
+  {
+   "path": "stage-o-and-mappings.json",
+   "sha256": "56a1b2ac4a2978d7294487b5f1adb5e917696c2e00acf0f2ed0ec072cf9e0019",
+   "bytes": 6713
+  },
+  {
+   "path": "stage-p-implementation.json",
+   "sha256": "031a27bfa6df8f1a943626aaea0a4b8049f10a1a127b8d17d4dddb1e86750c28",
+   "bytes": 4889
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "0d3d32bc6196be8debeba64af778476a2a4e0727419c4ed1d5470f893502d903",
+   "bytes": 2683
+  },
+  {
+   "path": "stage-s-schemas.json",
+   "sha256": "b3e3856e4d8bd3ec8c8a489344bbc33e15d3601e0e5780e9e38b7c03b80059a3",
+   "bytes": 21709
+  },
+  {
+   "path": "stage-t-inventory.json",
+   "sha256": "e25c1a6f9fabc53ca9c09c1f0cc58a5d2fb9c49f56d3cba75ff9e199a1500a4b",
+   "bytes": 6075
+  }
+ ]
+}

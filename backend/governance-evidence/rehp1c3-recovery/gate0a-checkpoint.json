@@ -1,0 +1,62 @@
+{
+  "artifact": "rehp1c3rec-gate0a-checkpoint",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [1, 2],
+  "created_utc_observed": "2026-12-05T21:40:00Z",
+  "timestamp_provenance": "machine-observed",
+  "owner_authorization": "REHP-1C-III mandatory-stop reconciliation, architectural disposition, bounded optional-field correction, separately authorized E3 verification and conditional implementation delivery authorization",
+  "decisions": "DEC-REHP-204..218: mandatory stop accepted; original CEVIF allowance permanently exhausted, no reset, no retrospective authorization; stopped source preserved byte-exact; three-file-vs-two-file architectural discrepancy reconciled (DEC-207/208, prospective); evidence_observe.py deferred to 1C-IV (DEC-208/209); bounded AEC-R13..R15 definition recovery required (DEC-210/211); static review of 34-site correction (DEC-212); remaining failure mechanism confirmation (DEC-213); at most one correction limited to the two established loop guards (DEC-214); exactly one separately authorized E3 (DEC-215), no E4; conditional continuation -> immutable commit + unconsumed Formal A-G (DEC-216); prospective ECG-R31/AEC-R34/AEC-R35 registered, no implementation (DEC-217); hard boundary - no merge/promotion/adoption/qualification/activation (DEC-218)",
+  "accepted_checkpoint": {
+    "main": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "accepted_pr": 228,
+    "accepted_merged_main_ci": "47592706242",
+    "backend_collection": 4724, "backend_ci_passed": 4714, "backend_ci_skips": 10,
+    "local_passed": 4707, "local_skips": 17,
+    "ecg": 33, "publication": 14, "uem": 12, "tei": 32,
+    "existing_verifier_reporter": 87, "tier2_governance": 178,
+    "qualification": 193, "enrollment": 227,
+    "protected_membership": 2190, "protected_files": 23,
+    "conditional_local_exceptions": 6, "migration": "0030_u4",
+    "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "rehp1c2_final_custody_manifest": "3d1c9324797214d42fa449e1e5a09b80a7e3b045fc5996ddc02debe66d9de0f4",
+    "rehp1c2_final_custody_size": 4547
+  },
+  "gate0_reconciliation": {
+    "origin_main": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "branch": "impl/u5d0b-rehp-1c-iii-aec",
+    "HEAD": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "parent_relationship": "branch HEAD == accepted main; no implementation commit",
+    "implementation_commits": 0, "pushes": 0, "prs": 0, "formal_ag_invocations": 0,
+    "tracked_modifications": "none (git diff HEAD empty); exactly two untracked new files = the authorized implementation boundary",
+    "untracked_source": {
+      "backend/governance/aec.py": "sha256 aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6 (62767 B, stopped post-correction state)",
+      "backend/tests/test_governance_aec.py": "sha256 c00b589ed6daf258c2c55e2cd7c6c2210f512106cff8b047c2db876ebaedd9ad (25535 B)"
+    },
+    "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH both (prior session)"},
+    "otel_api_pin": "1.45.3", "backend_timeouts_75min": "preserved", "ruleset_26991619": "preserved",
+    "no_pytest_or_verifier_invocation_this_gate": true
+  },
+  "original_exhausted_cevif_allowance": {
+    "E1": {"exit": 1, "result": "51 passed, 2 failed", "failed": ["test_a26", "test_a34"]},
+    "correction": "34 optional-field guards -> None-means-absent (literal-pattern replace; missed loop-variable sites)",
+    "E2": {"exit": 1, "result": "52 passed, 1 failed", "failed": ["test_a34"]},
+    "status": "PERMANENTLY EXHAUSTED - preserved, not reset"
+  },
+  "stopped_source_identities": {
+    "aec.py_sha256": "aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6",
+    "aec.py_bytes": 62767,
+    "test_sha256": "c00b589ed6daf258c2c55e2cd7c6c2210f512106cff8b047c2db876ebaedd9ad",
+    "test_bytes": 25535,
+    "preservation_copies": "stopped-aec.py.preserved + stopped-test_governance_aec.py.preserved under this directory (byte-exact, sha-verified, inert extension per P4)",
+    "pre_correction_snapshot": "UNAVAILABLE - files were never committed and no pre-correction copy was taken; recorded as honest limitation, not fabricated"
+  },
+  "conditional_recovery_stages": ["Stage R1 architecture reconciliation", "Stage R2 AEC-R13..R15 definition recovery", "Stage R3 custody preservation", "Stage R4 static review of 34-site correction", "Stage R5 remaining-failure confirmation", "Stage R disposition", "conditional Stage S (<= one correction, two loop guards)", "conditional separately-authorized E3", "conditional immutable commit", "conditional Formal A-G", "conditional push/PR/exact-head CI"],
+  "exact_correction_boundary": "aec.py _check_artifact: two loop-variable optional-field guards (digest loop line ~421, size loop line ~424) 'if k in obj' -> 'if obj.get(k) is not None'; no other source change; no test change",
+  "separate_e3_allowance": "exactly one focused pytest tests/test_governance_aec.py -q; required 53 passed, exit 0; NOT a third invocation under the exhausted allowance; no E4",
+  "remaining_formal_ag_budgets": "A:1 collection (4777 expected), B:1 (53), C:1 combined (91), D:1 combined (87), E:1 each of manifest/policy/protected/change-inventory, F:1 canonical (4760+17skips), G:1 push+1 PR+1 exact-head CI attempt (4767+10skips both legs)",
+  "mandatory_stop_conditions": "checkpoint discrepancy, missing architecture authority, unresolved R13-R15, unreconciled procedural deviation, missing failure evidence, custody discrepancy, defective 34-site correction, unestablished failure mechanism, correction beyond two guards, test modification, new regression identities, unexpected E3 result, masked exit, unexpected invocation/modification/collection, governance violation, candidate/PR/CI discrepancy, fingerprint discrepancy, dependency discrepancy, need for retry",
+  "preservation_requirements": "P1-P10; create-only artifacts under rehp1c3-recovery/; original rehp1c3/ artifacts unchanged; stopped source preserved with inert extensions; no cleanup; no overwrite"
+}

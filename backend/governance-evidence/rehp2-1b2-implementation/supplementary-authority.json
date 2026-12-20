@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp2-1b2-supplementary-authority",
+ "schema": "rehp2-1b2-supp/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "resolution": "WITHIN AUTHORITY",
+ "justification": [
+  "OD86 section 10 authorized 'local reading, hashing and non-executing archive inspection only' under a single identified retained-artifact verification occurrence (verify-od86-retained-...)",
+  "OD86 section 13 separately required evaluation of all relevant Requires-Dist records incl. requested extras and transitive closure",
+  "closure-analysis-od86 was a separately identified local read-only metadata evaluation: no external access, no package import, no installation, no execution of artifact code",
+  "the initial in-occurrence closure evaluation flagged 3 artifacts under a defective per-env extras model; the corrected per-package extras model evaluated the SAME retained bytes against the SAME authorized criteria",
+  "a separately identified occurrence is not automatically separately authorized - but this analysis is the required section-13 evaluation itself, re-executed with the defect corrected; the flags were evaluator false-negatives, not material artifact verification failures (all digests/metadata/safety/applicability checks passed)",
+  "no mandatory-stop trigger engaged: stop conditions were digest mismatch, missing artifact, unsafe archive, undeclared applicable dependency unresolved, or network/source violation - none occurred; the corrected analysis resolved all flagged deps as non-applicable"
+ ],
+ "noncompliance_preserved": "OD85 mandatory-stop correction+resumption remains a permanent execution noncompliance; this reconciliation does not extend to it"
+}

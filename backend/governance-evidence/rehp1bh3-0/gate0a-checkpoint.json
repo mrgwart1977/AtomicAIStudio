@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh3-0-gate0a",
+ "schema": "rehp1bh3-0-gate0a/v1",
+ "deliverables": [1, 2],
+ "created_utc_observed": "2026-12-07T04:15:00Z",
+ "timestamp_provenance": "machine-observed",
+ "owner_authorization": {
+  "decisions": "DEC-REHP-385-404",
+  "prior": "DEC-REHP-286-310 / 311-328 / 329-342 / 343-365 / 366-384 all exhausted or consumed",
+  "scope": "bounded read-only H12 acceptance reconciliation (R1-R12, F1-F7) + conditional H3-0 read-only architecture assessment (A1-A28) + create-only evidence; NO implementation/test/verifier/CI invocation"
+ },
+ "accepted_checkpoint": {
+  "main": "b6c84b28bbce53150eaa381ad47bf2139411a7ee", "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9",
+  "parents": ["d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "ac37dbeec7e523fb50e6afed74f887abdb162993"],
+  "pr": 230, "state": "MERGED", "merged_main_ci": "47690971399 attempt 1 all-six-executed-pass",
+  "verified": "origin/main identical; fingerprints recomputed MATCH over exact 14-file inventory; all section-3 digests/manifests preserved"
+ },
+ "allowances": "R1-R12 reconciliation; A1-A28 assessment; create-only publication only",
+ "mandatory_stop_conditions": "section 15 adopted verbatim"
+}

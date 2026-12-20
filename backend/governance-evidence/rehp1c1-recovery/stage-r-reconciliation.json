@@ -1,0 +1,68 @@
+{
+  "artifact": "rehp1c1rec-stage-r",
+  "schema": "rehp1c1rec-verif/v1",
+  "deliverables": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "R1_original_custody": {
+    "manifest": "e9e68a888c06bc0a1e14111140db5d78a769452ff582e86389a56121035edced / 1405 B verified",
+    "physical": "4 artifacts + manifest resolved (gate0a, pre-source-spec, cevif-formal-evidence, stop-preservation)",
+    "classes": "all entries actual retained complete bytes; self-digest excluded; deliverable mappings valid",
+    "no_reconstruction": true
+  },
+  "R2_architecture_presource": {
+    "inventory": "exactly 12 UEM nodes (u01-u12) per pre-source spec; boundary 2 files; spec published 21:10Z before source creation",
+    "uem_disposition": "19 implemented; R8 structurally represented; observation/measurement/result bounds deferred to 1C-III/IV; TEI-R11/R12 + AEC-R13..15 registered no-impl",
+    "spec_vs_reality": "consistent — no incompatible schema decision found"
+  },
+  "R3_candidate": {
+    "commit": "51142a78c9b2e987bbe39d3afaa29e8fce244241", "tree": "8eeb6f717bedd5d3504eae141b0593dafcc16296", "parent": "09bf18d6",
+    "files": "exactly 2 new (+1009/-0): uem.py 621 lines, test_governance_uem.py 388 lines; zero existing modifications",
+    "purity": "uem.py imports evidence_schema only; no subprocess/fs-write/app imports; publication exercised test-side only (u01 compat assertion on tmp dir)"
+  },
+  "R4_cevif": {
+    "E1": "pytest tests/test_governance_uem.py -v -> 11 pass/1 fail (u05); mechanism: fixture occurrence collision (a1+a2 same content+exec_ref -> identical occurrence_id, correctly detected); one 1-line correction (distinct exec_refs); E2 -> 12/12 exit 0; E2-source == candidate bytes; CEVIF exhausted"
+  },
+  "R5_formal_abc": {"A": "4692 collected exit 0", "B": "12/12 exit 0", "C": "47/47 exit 0; no removed/renamed/dup identities", "candidate_association": "worktree == 51142a7 bytes"},
+  "R6_formal_d_first": {
+    "command": "pytest tests/test_governance_verifier.py -q", "scope": "verifier file only",
+    "result": "72 passed, exit 0 (observed summary '72 passed'; process exit reported by shell 0)",
+    "reason_72": "authorization wording named 'verifier regression file' while expectation 87 required the established combined verifier+reporter scope — wording ambiguity, execution was a legitimate narrower-scope invocation, not an error in the tests",
+    "chronology": "after C (47/47), before combined run"
+  },
+  "R7_formal_d_second": {
+    "command": "pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q",
+    "result": "87 passed, exit 0 (observed '87 passed' + shell exit 0)",
+    "no_source_change_between": true, "candidate_association": "51142a7",
+    "identities": "72 verifier + 15 reporter = 87 established inventory (precedent: rehp1b formal-a-f-verification.json records same combined command)",
+    "ratification_status": "criteria 1-15 evaluable -> see ratification matrix"
+  },
+  "R8_manifest_policy": {
+    "manifest": "verify manifest --require-ratified -> no-structural-failures exit 0; anchor 5aeb48be enforced",
+    "policy": "verify policy --require-ratified -> no-structural-failures exit 0; anchor d3b7d962 enforced"
+  },
+  "R9_input_preparation_mechanism": {
+    "prep_commands": "python heredoc: members=set(manifest.membership); collected lines filtered 'tests/'+'::'; subset=[n for n in collected if n in members] where collected used line.split(' ')[0]",
+    "defect": "split(' ')[0] truncated nodeids at the FIRST embedded space (inside param brackets); truncated ids failed membership check -> silently dropped, never written",
+    "malformed_input": {"path": "C:\\Users\\gwart\\AppData\\Local\\Temp\\rehp1c1-collected-subset.txt", "sha256": "a90e2412fbeac88d962293bc04051da93105d672f5d192f2e78a3de3ea87742c", "bytes": 167944, "lines": 2177, "unique": 2177, "all_valid_members": true, "spurious": 0},
+    "independent_reconciliation": "E=2190 unique; C=4692 unique (retained Formal A output, full-line parse); O=C∩E=2190; E-O empty; all 13 space-bearing identities fully explained by the split defect; NO unexplained membership discrepancy",
+    "thirteen_affected": ["test_devbind_u5d0b.py::test_parent_empty_member_refuses[ ,GPU-x]", "test_devbind_u5d0b.py::test_parent_malformed_refuses[not a uuid]", "test_devbind_u5d0b.py::test_parent_numeric_ordinals_refuse[ 2 ]", "test_hwid_u5d0b.py::test_smi_bus_id_rejects_malformed[00000000:1B:00.0 extra]", "test_runtime_acquisition_u5d0b3b2.py::test_a48_traversal_refused[.. /x]", "test_runtime_acquisition_u5d0b3b2.py::test_a55_trailing_dot_or_space_refused[note.txt  ]", "test_runtime_acquisition_u5d0b3b2.py::test_a55_trailing_dot_or_space_refused[sd.exe ]", "test_runtime_integrity_u5d0b.py::test_member_name_unsafe_refuses[  ]", "test_runtime_integrity_u5d0b.py::test_member_name_unsafe_refuses[ con.txt]", "test_runtime_integrity_u5d0b.py::test_member_name_unsafe_refuses[name ]", "test_runtime_reference_u5d0b3b2.py::test_r22_unsafe_member_path[  pad.dll]", "test_runtime_reference_u5d0b3b2.py::test_r24_trailing_dot_space[ trail.dll ]", "test_runtime_reference_u5d0b3b2.py::test_r24_trailing_dot_space[x.dll ]"]
+  },
+  "R10_first_collection_invocation": {
+    "pipeline": "verify collection --collected-file <malformed> | tail -3; echo EXIT_COLL=$?",
+    "observed": "tail showed JSON tail fragment; downstream exit 0 (tail's)",
+    "actual_verifier_exit": "UNKNOWN — masked by pipeline (permanent limitation, DEC-REHP-130); consistent report would have shown 13 MISSING_PROTECTED -> exit 1 but that is INFERRED, not recorded as observed",
+    "output_completeness": "truncated by tail — not full"
+  },
+  "R11_second_collection_invocation": {
+    "command": "verify collection --collected-file <same malformed input>",
+    "reason": "inspection of unexpected-appearing success; an unauthorized repetition (J1-shape)",
+    "result": "13 MISSING_PROTECTED violations -> actual verifier exit 1 (report 'violations'); full output captured via python json parse",
+    "input_identity": "same malformed file a90e2412 (reused)",
+    "verifier_behavior": "consistent with supplied input — correct refusal of 2,177/2,190; NOT a source defect"
+  },
+  "R12_chronology": {
+    "inventory": ["E1 (authorized, failed)", "correction (authorized)", "E2 (authorized, pass)", "commit 51142a7 (freeze)", "A collect 4692", "B 12/12", "C 47/47", "D#1 verifier-only 72 (incorrect-scope)", "D#2 combined 87 (authorized-scope)", "E manifest ok", "E policy ok", "prep (malformed)", "E collection #1 (masked exit UNKNOWN, bad input)", "E collection #2 (unauthorized repetition, exit 1, bad input)", "STOP"],
+    "first_stop_point": "Formal D first invocation already satisfied 'unexpected formal verification result' (72 != expected 87) — stop should have engaged there; actual stop engaged at E collection failure",
+    "never_invoked": ["change-inventory (until recovery)", "formal F", "push/PR/CI"],
+    "no_rewriting": true
+  }
+}

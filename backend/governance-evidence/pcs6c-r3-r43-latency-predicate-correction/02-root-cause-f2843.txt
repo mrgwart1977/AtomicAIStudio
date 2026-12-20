@@ -1,0 +1,10 @@
+F-2-843 EXACT ROOT CAUSE (literal source)
+VS-02 r3:537 (== cf725a71:513 verbatim — INHERITED):
+  expect=lambda r: STOP_OK(r) and IN_WINDOW(r) and (r["latency"]["T3_minus_T2"] or 9) <= 5)
+precedence: parenthesized `or` then compare — NOT x or (9<=5).
+actual R42 evidence: STOP-INTEGRITY, fixture removed, T2==T3 same tick,
+T3_minus_T2=0.0, wall delta 9.6ms -> 0.0 or 9 -> 9 -> 9<=5 False -> FAIL
+-> abort latch -> 35 NOT-EXECUTED. Corrected owned_alive path never ran
+(roster aborted at case #2) -> NOT attributable to the observation
+correction; defect is inherited latent, newly EXPOSED by a legitimate
+sub-tick measurement.

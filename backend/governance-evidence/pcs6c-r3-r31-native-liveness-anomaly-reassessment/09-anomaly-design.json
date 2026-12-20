@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "09-anomaly-design",
+ "schema": "plan/v1",
+ "proposed_next": "DEC-PCS6CR3R32: bounded native-query anomaly characterization (diagnostic source prep + ONE bounded occurrence)",
+ "design": "on ONE owned disposable probe per run, capture SIMULTANEOUSLY at several time points (t=0ms,50ms,500ms,5s): os.kill(pid,0) result+exception; raw OpenProcess(QLI) result + immediate GLE; OpenProcess(SYNCHRONIZE|PROCESS_TERMINATE)+GLE; GetProcessId vs Popen pid; WFSO(0); GetExitCodeProcess; Popen.poll(); IsProcessInJob",
+ "discriminates": {
+  "OpenProcess-returns-GLE6": "pid-query API failure (env/job restriction)",
+  "OpenProcess-ok-but-different-object": "identity divergence / pid resolution anomaly",
+  "all-consistent": "transient race - replicate N to bound intermittency"
+ },
+ "population": "N <= 10 owned-probe runs under pcs6verify detached launcher + 2 console-attached controls (gwart + pcs6verify) - no Cartesian matrix",
+ "budget": "<= 20 process creations incl. launcher+driver+helpers",
+ "separate_authorities": "source prep + static acceptance THEN one bounded occurrence - each separately authorized",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

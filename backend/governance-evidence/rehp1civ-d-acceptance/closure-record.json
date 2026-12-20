@@ -1,0 +1,66 @@
+{
+  "record": "rehp1civ-d-formal-closure-record",
+  "schema": "authoritative-closure-record/v1",
+  "authority": "DEC-REHP1C4D-F-OD69 (formal IV-D acceptance and consolidated closeout)",
+  "effective_utc": "2026-12-11T19:30:00Z (machine-observed at sealing)",
+  "authorized_closure_scope": {
+    "closed": ["REHP-1C-IV-D (consolidated closeout-documentation stage)", "consolidated REHP-1C-IV program (IV-0 assessment, IV-A observer, IV-B evaluator, IV-D closeout docs)"],
+    "not_closed": ["broader REHP-1C parent program", "REHP-1D (next substantive dependency - HELD)", "RGH-1D (open)", "any other milestone"]
+  },
+  "originating_authority_chain": {
+    "p11": "rehp1civ0-r1 stage-p: IV-C folds into IV-B verification; IV-D = later closeout docs",
+    "staged_alternative_d": "OD-1..OD-8 ratified (boundary, S1-S7 schemas, B15, R-S1..R-S9, 45-node inventory, AEC-R13..15 deferral, two-candidate staging)",
+    "iv_contracts": "IV-R1..R20, O1..O15, S1..S7, B15, R-S1..R-S9",
+    "inventory": "45-node ratified inventory (12 N_A + 33 N_B, digest b1a6de07)",
+    "scope_recoveries": "OD57 IV-B scope; OD63 IV-D scope",
+    "predecessor_closures": "IV-A formally closed (merge d9a137cd via PR #237, CI 48204783673); IV-B formally closed (merge 0f73761c via PR #245, CI 48709067230, OD62 promotion record 520988dd)"
+  },
+  "merged_document_binding": {
+    "path": "docs/u5d0b-rehp-1c-iv-consolidated-closeout.md",
+    "blob": "f56dbb3c601f657610edc57d354ab4d45cc86d51",
+    "bytes": 9945,
+    "sha256": "392ce96dd73a416aac38617ade90989ad5bca3afefd3219190334d6b70263173",
+    "on_main_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "content": "identical to accepted OD64 candidate; 19/19 content items; prepared-record wording honored (effective closure is established by THIS record, not by the document)"
+  },
+  "candidate_and_integration": {
+    "candidate": "c9229dc81794ce2b032236f7a94055a7e355db42 (tree 4603a9ba, parent 0f73761c)",
+    "pr": 246,
+    "merge_commit": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "ordered_parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "c9229dc81794ce2b032236f7a94055a7e355db42"],
+    "merge_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "branch_preserved": "docs/rehp1civ-d-consolidated-closeout @ c9229dc (remote+local)"
+  },
+  "verification_occurrences": {
+    "od65_pr": "48786927774/1 pull_request - success (docs-only: 2 executed + 5 legitimate skips; ci-accept/v2 PASS)",
+    "od66_merged_main": "48788096420/1 push - PERMANENTLY UNSUCCESSFUL: cancelled (backend-312 job timeout 75m); ci-accept/v2 FAIL [applicable-not-success:backend-312=cancelled]; never reclassified",
+    "od67": "bounded investigation - job-timeout mechanism established; runner-variance supported inference; causation unresolved-by-design",
+    "od68_supplementary": "48788096420/2 push - QUALIFYING: all 7 contexts executed+success; ci-accept/v2 PASS attempt-bound; accepted for progression under prospective OD68 authority"
+  },
+  "verification_accounting": {
+    "backend_legs_od68": "each leg 4968/4958/10/0/0/exit0; canonical set f6b72fad exact on both",
+    "mandatory": "OD59 32 + OD60 64 + OD61 64 + OD66-314 32 + OD68 64 = 256/256",
+    "iv": "OD59 45 + OD60 90 + OD61 90 + OD66-314 45 + OD68 90 = 360/360",
+    "unique_identities": "32 mandatory + 45 IV (12 N_A + 33 N_B) - unchanged",
+    "individual_vs_workflow": "individual leg successes counted as outcomes only; occurrence-level acceptance requires coherent workflow PASS - OD66 remains failed at occurrence level"
+  },
+  "technical_boundary": {
+    "files": {
+      "backend/governance/evidence_observe.py": "fb9cca65f80bbaf47eb839e4ad3f155031ba57b3",
+      "backend/governance/aec_eval.py": "89412b190aa359e5a4590c0b01304246bbc18c9e",
+      "backend/tests/test_governance_aec_eval.py": "00bd76404be38808482a29bbb59ddb3280a5bfb3"
+    },
+    "identical_on": "substantive tree bc5991fd AND doc tree 4603a9ba",
+    "contracts": "input-supplied observation; nullable bounded observation; verbatim L2 delegation; B15; projection+sanitization; integrated dimensions; merged findings; coverage disclosure; provenance+digest; determinism within boundaries; import boundary; TOCTOU disclosure; owner_acceptance=NOT_EVALUATED - evaluator remains non-authoritative"
+  },
+  "preserved_authorities": {
+    "substantive_checkpoint": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc (tree bc5991fd, occurrence 48709067230/1) - UNCHANGED",
+    "collected_baseline": "4968 (sha256 f6b72fad...) - UNCHANGED; historical 4905/4932/4935 preserved",
+    "tier1_tier2": "2190+12 N_A; 404/14; gov-exec 79; policy d3b7d962; manifest 5aeb48be; frozen skips unchanged - NO PROMOTION",
+    "native_governance": "ruleset 26991619, 7 contexts @15368, strict checks, SHA pinning, empty bypass, A+/AT-01..10"
+  },
+  "historical_limitations_preserved": ["R5 merged-main failure", "V5-R551", "R5.5 supersessions + RC-U", "F264", "historical authorization noncompliance", "OD58 permanent original failure (mandatory 31/32, fixture absence)", "OD59 separate supplementary", "OD66 permanent attempt-1 cancellation", "OD67 unresolved timeout causation", "AT-10 workflow-trust", "shared-principal", "actor-separation non-implementation", "incomplete durability/recovery", "TOCTOU", "OD56 conditional residual-risk"],
+  "residual_risk_check": "PERFORMED - no new material risk, evidence loss or authority drift detected; merged-main now has qualifying verification (OD68); OD66 cancellation preserved as limitation; doc-content accuracy verified; AGENTS operational integrity preserved",
+  "closure_mechanism": "this create-only record + sealed package manifest - no implicit activation elsewhere; effective closure attaches to this record's sealed publication",
+  "disposition": "REHP-1C-IV-D FORMALLY ACCEPTED AND CLOSED; CONSOLIDATED REHP-1C-IV CLOSEOUT EFFECTIVE"
+}

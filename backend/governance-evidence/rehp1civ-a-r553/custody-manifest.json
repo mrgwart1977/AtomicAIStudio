@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1civ-a-r553-manifest",
+ "schema": "rehp1civ-a-r553-manifest/v1",
+ "created_utc_observed": "2026-12-09T02:20:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r553/",
+ "entries": [
+  {
+   "path": "integration-decision-and-gate.json",
+   "sha256": "68e281bad06b607fce900da32e4e375ddc63bbd78870a49198362d5102a51c35",
+   "bytes": 2242
+  },
+  {
+   "path": "merged-main-ci-freeze.json",
+   "sha256": "6da8aea81b73195f897cc1635973bfab5be2e8851432e2db55b8a91c4e33c661",
+   "bytes": 4182
+  },
+  {
+   "path": "post-integration-reconciliation.json",
+   "sha256": "32ac3f30fca2a3d36359f358dc6a7405c06a863f9f9656436d7393873e771a61",
+   "bytes": 2690
+  },
+  {
+   "path": "r554-proposal.json",
+   "sha256": "968f18eeda80805edb0e924a5c14c167371fc9084c157deccad1efda6f7d7a42",
+   "bytes": 2428
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-312-48204783673-1.jsonl",
+   "sha256": "08764ec6ae619fad9b81bcd1065179bc07c54aaaea2bb9dedf89224bd5301829",
+   "bytes": 3045343
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-314-48204783673-1.jsonl",
+   "sha256": "63ff9c85500a5616c79ef2566f7b4150f0b2441bd0e4503bffff136634ade6c4",
+   "bytes": 3045343
+  }
+ ],
+ "entry_count": 6
+}

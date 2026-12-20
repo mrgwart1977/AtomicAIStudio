@@ -1,0 +1,21 @@
+R51 FINDING-REGISTER DISPOSITIONS (OD196 / DEC-PCS6CR3R51)
+F-2-848 (NEW — qualification vector-inventory discrepancy):
+  Origin: stage-b-plan-seal.txt:9 "VECTORS: 23 total" — miscount at first
+  seal authoring (R50 prep), propagated verbatim through every subsequent
+  seal and report. All four driver artifacts contain exactly 21 vec()
+  calls covering all 17 required classes; zero obligations omitted.
+  Stage B/D admissions verified the identity-bound driver artifact.
+  DISPOSITION: CLOSED-RECONCILED — permanent discrepancy record;
+  corrected authoritative count = 21 for future qualification accounting.
+F-2-846 (event cardinality): CLOSED-QUALIFIED — deterministic 21/21,
+  natural dual-observer reproduction (removed+secondary-inventory-diff
+  = nviol 1), production-path PASS R50F, fresh VS-20 PASS R51.
+F-2-847 (driver defects T1-T6): CLOSED — technical CLOSED-QUALIFIED
+  (all six behaviorally qualified at R50F, failure paths statically
+  verified) + governance CLOSED-RECONCILED (R50D); permanent R50
+  unauthorized-second-invocation record preserved.
+F-2-845: preserved CLOSED-RECONCILED (R50F 6/6 compliant; R51 envelope
+  compliant — no relation to R44 exceedance).
+Preserved: F-2-843/844/812/823/838/840/842 CLOSED-QUALIFIED;
+F-2-839/841 CLOSED-RECONCILED; F-2-836 OPEN-SIGNIFICANT;
+U3 OPEN; PCS-6 BLOCKED; baseline 5,285 unchanged.

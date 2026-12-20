@@ -1,0 +1,51 @@
+{
+ "artifact": "rehp1civ-b-publication-provider-acceptance",
+ "schema": "provider-verification-record/v1",
+ "authority": "DEC-REHP1C4BI-OD60 sections 15-17",
+ "occurrence": {
+  "run_id": "48702145113", "attempt": 1, "event": "pull_request",
+  "workflow": "CI", "workflow_id": "411668112",
+  "head_sha": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "check_suite_id": "131658625692",
+  "url": "https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/48702145113"
+ },
+ "synthetic_merge": {
+  "merge_commit": "0532db2e78e533336bc8b3beb01b26974d4e9b85",
+  "parents": ["23ba4f48f2531f3fbe250146eca6384fc59870a2", "f7bb5514bce74fbcb38ca7c3f9a02407297fc531"],
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "reconciliation": "parents = base+head; tree == candidate tree exactly (GR-111 PASS)"
+ },
+ "seven_context_matrix": {
+  "changes": "success (executed — ci-classify/v1 ok, 2 files, backend group only)",
+  "backend (3.12)": "success (executed)",
+  "backend (3.14)": "success (executed)",
+  "frontend": "skipped (legitimate — not applicable per classifier)",
+  "tauri-check": "skipped (legitimate)",
+  "package": "skipped (legitimate)",
+  "governance-accept": "success (executed — ci-accept/v2 disposition PASS, failures [], run/attempt bound 48702145113/1)"
+ },
+ "backend_legs": {
+  "backend-312": {"env": "ci-windows-py3.12 (CPython 3.12.10, pytest 9.2.0)", "collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "exit": 0, "mandatory": "32/32 pass", "iv_nodes": "45/45 pass"},
+  "backend-314": {"env": "ci-windows-py3.14 (pytest 9.2.0)", "collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "exit": 0, "mandatory": "32/32 pass", "iv_nodes": "45/45 pass"},
+  "skip_identities": [
+   "tests/test_c15_cli_detect.py::test_symlink_rejected",
+   "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+   "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+   "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+   "tests/test_m3.py::test_release_resolution_real_github",
+   "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+   "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+  ],
+  "skip_reconciliation": "identical 10-identity established provider set on both legs; zero new/unapproved skips; zero protected skips"
+ },
+ "enforcement_evidence": "header asserted commit 0532db2e/tree bc5991fd bound to ci_run_id 48702145113 attempt 1; manifest+policy --require-ratified PASS; tested-identity PASS (parents bound); change-inventory PASS; FFmpeg fetch sha256-verified; evidence-enforce PASS; collection complete",
+ "artifact_custody": {
+  "classification-48702145113-1": {"artifact_id": 16482158178, "size_bytes": 352, "file": "classify-result.json", "sha256": "89c4c9d359bca334a7d5c384843558a635208c8f9273c99c387d3621165bb0d0", "retention_days": 90},
+  "governance-accept-48702145113-1": {"artifact_id": 16484820890, "size_bytes": 430, "file": "accept-result.json", "sha256": "f846d82e329a9372bb7b99129dfea3fc85fba0ece56d4e48f9f8bf7e56c13a1c"},
+  "governance-evidence-backend-312-48702145113-1": {"artifact_id": 16484124604, "size_bytes": 182784, "file": "evidence-backend-312.jsonl", "sha256": "faf980d541c01a79b67e81ebc27600ff34cfe49f707195420e18b74b35dd1232"},
+  "governance-evidence-backend-314-48702145113-1": {"artifact_id": 16484865292, "size_bytes": 182784, "file": "evidence-backend-314.jsonl", "sha256": "6016e773d5141ed7d6c7cb1da5adfe861e285074228a0a0f3d6b841c52a071bd"}
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "record": "od66-predeclared-merged-main-verification-plan",
+  "published_before_merge": true,
+  "authority": "DEC-REHP1C4D-OD66 sections 10-11",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "merge": {
+    "literal_argv": "gh pr merge 246 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit c9229dc81794ce2b032236f7a94055a7e355db42",
+    "expected_merge_commit": {
+      "ordered_parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "c9229dc81794ce2b032236f7a94055a7e355db42"],
+      "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+      "note": "M must NOT be assumed equal to PR synthetic merge 4bd7790c; ancestry verified post-merge"
+    }
+  },
+  "merged_main_occurrence": {
+    "event": "push", "branch": "main", "head": "actual merge commit M",
+    "checkout_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "workflow_id": 411668112, "attempt": 1,
+    "attribution": "push caused by the authorized merge; run 48786927774 (PR event) is NEVER reused"
+  },
+  "expected_matrix_all_execute": {
+    "changes": "EXECUTES success (push event: classifier push-variant records tested-identity; no PR gating)",
+    "backend (3.12)": "EXECUTES success - event!=pull_request gate passes",
+    "backend (3.14)": "EXECUTES success",
+    "frontend": "EXECUTES success",
+    "tauri-check": "EXECUTES success",
+    "package": "EXECUTES success",
+    "governance-accept": "EXECUTES success - ci-accept/v2 PASS, failures [], all five technical jobs applicable/success, run/attempt-bound"
+  },
+  "expected_backend_per_leg": {
+    "collected": 4968, "passed": 4958, "skipped": 10, "failed": 0, "errors": 0, "exit": 0,
+    "canonical_set_sha256": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8",
+    "mandatory_32": "all pass on both legs",
+    "iv_45": "all pass on both legs (12 N_A + 33 N_B)",
+    "frozen_skips": "exact established 10-identity provider set; zero new approvals; zero protected skips",
+    "ffmpeg": "approved sha256-pinned fixture fetched via scripts/fetch-ffmpeg.ps1 (manifest digest bound)",
+    "enforcement": "manifest/policy/tested-identity/push-binding/evidence steps all PASS; canonical backend evidence archives uploaded"
+  },
+  "expected_artifacts": ["classification-<run>-1", "governance-accept-<run>-1", "backend py3.12 canonical evidence archive", "backend py3.14 canonical evidence archive", "installer (NSIS) artifact"],
+  "mandatory_stops": [
+    "merge argv fails or merge commit ancestry/tree mismatches",
+    "no fresh push occurrence attempt 1 on main at M",
+    "any required context missing/skipped/failed",
+    "backend counts differ from 4968/4958/10/0/0/exit0 on either leg",
+    "collection-set digest differs from f6b72fad",
+    "any mandatory/IV identity fails, any new/unapproved skip",
+    "ci-accept/v2 disposition != PASS or malformed artifact",
+    "expected artifact missing"
+  ],
+  "no_local_verification": "no local test collection/execution; provider evidence only"
+}

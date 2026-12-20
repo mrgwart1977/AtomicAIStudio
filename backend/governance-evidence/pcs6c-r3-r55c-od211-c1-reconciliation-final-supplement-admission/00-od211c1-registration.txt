@@ -1,0 +1,20 @@
+=== OD211-C1 REGISTRATION ===
+Registered once. Bound to OD211 + OD210-C1 + OD210 + all
+predecessor authority. No retrospective approval inferred.
+
+Owner selections (§2): R55C technical reconstruction
+CONDITIONALLY ACCEPTED; OD210-C1 Outcome A PRESERVED; i13
+registration APPROVED + conditional closure APPROVED; P1-P6
+BINDING (effective upon this registration); supplemental scope
+OPTION B = 59 physical files; original 36-file proposal
+PRESERVED; revised envelope prep AUTHORIZED; terminal
+architecture APPROVED IN PRINCIPLE; primary/backup creation
+CONDITIONALLY AUTHORIZED — EXECUTION NOT ADMITTED; numerical
+envelope requires explicit owner admission before ANY
+supplemental/terminal destination write; no repeat base
+reconstruction; no physical restoration; canonical/crypto/
+behavioral/publication/integration/promotion all FALSE.
+
+This package = authorized governance-evidence writes (P1-P6
+applied: all writes target the admitted new successor
+namespace only; protected-root registry in 06).

@@ -1,0 +1,82 @@
+R38 STAGE-B PROSPECTIVE PLAN SEAL — sealed 2026-12-19 before any execution.
+
+AUTHORITY (re-verified Stage A)
+  origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 tree fd4280cb
+  parents [7eeaff37, da358b4] PR #253; preserved occurrence 49464062375/1
+  substantive 7eeaff37/d6e9db73/PR #252/49453834993-1/5285/394/2190+12/
+  d3b7d962/2026-12-15T04:11:37Z
+  OD176 evidence acd85f35 verified 9/9 (177/2919 cumulative)
+
+CANDIDATE (sealed, immutable)
+  .od176-prep/harness2_owned_observation_r3.py
+  sha256 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a
+  47750 B; predecessors r2 d13548e4 / r1 f955a2b9 / cf725a71 preserved
+
+QUALIFICATION ARTIFACTS (admitted, bounded)
+  driver .od177-prep/qo_owned_observation_qualification.py
+  sha256 cd5425e3cb580682fb0b203cf14e36681162db553aaf768061cdc96a7d5f6f0a
+  14096 B — purpose: invoke actual owned_alive + actual begin_case/check/L
+  dependencies: r3 harness (import, no bytecode), runtime pythonw.exe,
+  3 owned probes; permitted use: one R38 occurrence only
+
+HOST + RUNTIME (statically admitted)
+  D:\pcs6-verify\runtime\python312\pythonw.exe
+  sha256 da3619599a88ea75e15ae743bb8a544f432035a717b46dd3533605eca65bdee1
+  90112 B, PE subsystem 2 (GUI/windowless), member of accepted 3.12.16
+  runtime; python.exe 246221b5 91648 B subsystem 3 preserved as workload
+  runtime (no substitution). Evidence emission: qo-results.json
+  (O_EXCL+fsync) + qualification-results.json (write_ledger via h.ENV) +
+  exit status (0/1/2). pythonw stdout/stderr reassigned to driver-stdout.log.
+
+INVOCATION (the single authorized occurrence)
+  pythonw.exe -B .od177-prep\qo_owned_observation_qualification.py
+    .od176-prep\harness2_owned_observation_r3.py
+    .od177-run\occurrence-01
+  account: gwart (non-elevated console). 1 driver process.
+
+PROCESS BUDGET (ceiling 20, cumulative)
+  predicted creations: driver-host 1 + probes 3 (p1 sleep30, p2 exit3,
+  p3 exit259) = 4 total / 20 ceiling. No retries; failure = stop.
+
+QO MAPPING + EXPECTED CLASSIFICATION + ORIGIN
+  QO-01 REAL      p1 alive -> (True,"running")
+  QO-02 REAL      p2 natural exit -> (False,"terminated")
+  QO-03 REAL      post-observation WFSO=0x102 & poll=None (non-interference)
+  QO-04 INJECTED  GetProcessId->pid+1 -> (False,"identity-mismatch")
+  QO-05 INJECTED  GetProcessId->0 gle6 -> getprocessid-gle-6;
+                  gle0 -> getprocessid-gle-0 (unavailable-error)
+  QO-06 INJECTED  WFSO->-1 gle6 -> waitfailed-gle-6;
+                  WFSO->0xFFFFFFFF gle0 -> waitfailed-gle-0;
+                  WFSO->0x102 -> running; WFSO->0 -> terminated
+  QO-07 INJECTED  WFSO->0x1234 -> waitresult-4660; WFSO->2 -> waitresult-2
+  QO-08 REAL      p3 exit 259 -> (False,"terminated")
+  QO-09 INJECTED+REAL-BOUNDARY invalid handle -> observation-failed-ValueError;
+                  WFSO raises -> observation-failed-RuntimeError
+  QO-10 REAL      p1.terminate + signaled; zero leftover owned probes
+  QO-11 INTEGRATION real begin_case/check/L: STOP+running -> PASS (no abort);
+                  non-STOP verdict + running -> FAIL + abort latch
+  QO-12 STATIC    acceptance expr 'PASS" if (STOP_OK(r) and alive)' present;
+                  owned_alive present; call site bound; no os.kill( in helper
+
+NATIVE vs INJECTED: all INJECTED controls use reversible attribute stubs on
+  h.kernel32 (process-local, restored in __exit__); injected values are never
+  reported as native behavior. QO-11 result expression is contract-replicated
+  (STOP_OK+alive); check()/L/begin_case are actual code paths.
+FULL VS-12 behavioral acceptance: NOT claimed — separately gated.
+
+STOP CONDITIONS (any -> halt, no repair): authority drift, identity mismatch,
+  custody failure, creation failure, unexpected control outcome (abort latch),
+  exception, budget exceedance, leftover owned process.
+
+TIMING: bounded — probes sleep<=30s, wait timeouts <=5000ms, no retries,
+  no unbounded waits; total expected <60s.
+
+CLEANUP: p1.terminate() inside QO-10; on fatal path probes are owned by the
+  exiting driver process and die with it (children not detached); WFSO
+  verification recorded.
+
+EVIDENCE DESTINATIONS (create-only)
+  .od177-run/occurrence-01/qo-results.json, qualification-results.json,
+  driver-stdout.log
+OUTCOME: PASS requires 12/12 controls + budget<=4 + clean reconciliation.
+SEALED — no post-seal expansion.

@@ -1,0 +1,48 @@
+{
+ "chronology": [
+  "23:0x harness2 main() started; deadline hierarchy active",
+  "VS-01 supervisor launched ~23:0x:0x (observe=1800s required)",
+  "VS-01 t=29.27s: observer-error err=1450 ERROR_NO_SYSTEM_RESOURCES (pending-read accumulation)",
+  "VS-01 t=38.26s: observe-abort observer-dead -> STOP-OBSERVER (unexpected mandatory failure #1)",
+  "harness ABORT=True -> VS-02..VS-28 recorded NOT-EXECUTED (fail-closed sequencing PROVEN — the OD148-F-2-790 defect is corrected)",
+  "VS-13 post-check raised FileNotFoundError (unguarded read on NOT-EXECUTED case) — harness exited without writing qualification-results.json — F-2-796",
+  "all evidence preserved: VS-01 events.jsonl/verdict.json/config + console log"
+ ],
+ "case_dispositions": {
+  "VS-01": "FAIL STOP-OBSERVER(1450)",
+  "VS-02": "NOT-EXECUTED",
+  "VS-03": "NOT-EXECUTED",
+  "VS-04": "NOT-EXECUTED",
+  "VS-05": "NOT-EXECUTED",
+  "VS-06": "NOT-EXECUTED",
+  "VS-07": "NOT-EXECUTED",
+  "VS-08": "NOT-EXECUTED",
+  "VS-09": "NOT-EXECUTED",
+  "VS-10": "NOT-EXECUTED",
+  "VS-11": "NOT-EXECUTED",
+  "VS-12": "NOT-EXECUTED",
+  "VS-13": "NOT-EXECUTED",
+  "VS-14": "NOT-EXECUTED",
+  "VS-15": "NOT-EXECUTED",
+  "VS-16": "NOT-EXECUTED",
+  "VS-17": "NOT-EXECUTED",
+  "VS-18": "NOT-EXECUTED",
+  "VS-19": "NOT-EXECUTED",
+  "VS-20": "NOT-EXECUTED",
+  "VS-14B": "NOT-EXECUTED",
+  "VS-21": "NOT-EXECUTED",
+  "VS-22": "NOT-EXECUTED",
+  "VS-23": "NOT-EXECUTED",
+  "VS-24": "NOT-EXECUTED",
+  "VS-25": "NOT-EXECUTED",
+  "VS-26": "NOT-EXECUTED",
+  "VS-27": "NOT-EXECUTED",
+  "VS-28": "NOT-EXECUTED"
+ },
+ "mandatory_verdict": "FAILED at first case — VS-01",
+ "positive_evidence": [
+  "fail-closed roster abort executed correctly (19+9 cases never launched)",
+  "supervisor failed closed on real observer error — observer-failure precedence over acceptance worked",
+  "runtime binding + workload identity verified in-flight before failure"
+ ]
+}

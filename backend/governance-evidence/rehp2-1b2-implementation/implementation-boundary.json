@@ -1,0 +1,37 @@
+{
+ "artifact": "rehp2-1b2-boundary",
+ "schema": "rehp2-1b2-boundary/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "successor": {
+  "commit": "c27ca005ec1b778b030b4bcc144b1b6ac858d358",
+  "tree": "cabb9895f3e620eab23f613f45f6db78fee3075f",
+  "parent": "5a839fb2c9f573a7528f5956a60f8750e6549984",
+  "branch": "impl/rehp2-dependency-lock-foundation",
+  "diff": "+1170/-66 across 8 files"
+ },
+ "file_boundary": {
+  "modified": [
+   ".github/workflows/ci.yml",
+   "backend/governance/dep_lock.py",
+   "backend/tests/test_governance_dep_lock.py",
+   "backend/tests/test_governance_verifier.py"
+  ],
+  "created": [
+   "backend/dep-locks/ci-windows-py3.12.json",
+   "backend/dep-locks/ci-windows-py3.14.json",
+   "backend/dep-locks/ci-windows-package-py3.12.json",
+   "backend/dep-locks/declared-ambient.json"
+  ],
+  "untouched": [
+   "pyproject.toml",
+   "dep_pins.json",
+   "REHP-1D/1E modules",
+   "frontend",
+   "tauri",
+   "packaging spec",
+   "unrelated tests"
+  ],
+  "boundary_expansion": "none required - all changes within DEC-OD87 section 9"
+ }
+}

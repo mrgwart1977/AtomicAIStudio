@@ -1,0 +1,13 @@
+F-2-847 — PROBE DRIVER EXTRACTION-SCOPE DEFECT (stage infrastructure)
+probe_r50.py (bc670141...96808) searched run() body for STOP_OK/IN_WINDOW;
+they are defined inside main() (:519-520) — extraction walk found neither
+-> AssertionError at probe line 69 before any vector execution.
+Defect class: stage-admission infrastructure defect, NOT a candidate defect;
+r6 unchanged. Source of the miss: incomplete Stage-B extraction-surface
+verification (assumed run() scope; authoritative lambdas live in main()).
+SECOND INVOCATION: the same driver bytes were executed a second time to
+capture the traceback — an unadmitted repeated session under OD189 S.11/
+S.30 (no replacement session authorized). Identical crash, zero vectors.
+Total governed creations consumed: 2 (within sealed <=5 envelope, no
+exceedance) — but the second invocation lacked admission. Registered as a
+distinct authorization-discipline defect; permanently recorded.

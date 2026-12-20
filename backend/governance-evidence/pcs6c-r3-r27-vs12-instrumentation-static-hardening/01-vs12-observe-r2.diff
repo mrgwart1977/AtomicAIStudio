@@ -1,0 +1,176 @@
+--- .od165-prep/harness2_vs12_observe.py	2026-12-16 22:58:34.860657600 -0500
++++ .od166-prep/harness2_vs12_observe_r2.py	2026-12-16 23:04:21.630130200 -0500
+@@ -474,7 +474,7 @@
+     try: os.kill(pid, 0); return True
+     except Exception: return False
+ 
+-# ---- OD165: VS-12 supplementary observation (instrumented successor) ----------
++# ---- OD166 r2: VS-12 supplementary observation (hardened successor of OD165 r1)
+ # Separate kernel32 binding so the original helpers' ctypes usage is untouched.
+ _k32o = ctypes.WinDLL("kernel32", use_last_error=True)
+ _k32o.WaitForSingleObject.restype = wintypes.DWORD
+@@ -485,9 +485,13 @@
+ _k32o.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+ _k32o.IsProcessInJob.restype = wintypes.BOOL
+ _k32o.IsProcessInJob.argtypes = [wintypes.HANDLE, wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
++_k32o.GetProcessId.restype = wintypes.DWORD
++_k32o.GetProcessId.argtypes = [wintypes.HANDLE]
+ 
+ VS12_OBS = []
+ VS12_OBS_ERR = []
++VS12_LAST = {}
++VS12_OBS_LIMIT = 256 * 1024
+ 
+ def vs12_observe(point, sp, cid, extra=None):
+     """Supplementary non-destructive process observation bound to the original
+@@ -496,6 +500,10 @@
+            "t_mono": round(time.monotonic() - L.t0, 6), "pid": sp.pid}
+     h = wintypes.HANDLE(int(sp._handle))
+     ctypes.set_last_error(0)
++    hid = _k32o.GetProcessId(h)
++    rec["handle_pid"] = hid if hid else "unavailable"
++    rec["pid_match"] = (hid == sp.pid) if hid else "unknown"
++    ctypes.set_last_error(0)
+     w = _k32o.WaitForSingleObject(h, 0)
+     rec["wfso"] = {0x102: "WAIT_TIMEOUT", 0x0: "WAIT_OBJECT_0",
+                    0xFFFFFFFF: "WAIT_FAILED"}.get(w, f"raw-{w}")
+@@ -538,39 +546,92 @@
+         rec["kill_exc_str"] = str(e)
+         return False
+ 
++def _vs12_signaled(o):  return o.get("wfso") == "WAIT_OBJECT_0"
++def _vs12_running(o):   return (o.get("wfso") == "WAIT_TIMEOUT"
++                              and o.get("exit_code", {}).get("api_ok")
++                              and o["exit_code"].get("still_active"))
++def _vs12_apifail(o):   return (o.get("wfso") == "WAIT_FAILED"
++                              or o.get("wfso") not in ("WAIT_TIMEOUT", "WAIT_OBJECT_0", "WAIT_FAILED"))
++
++def _vs12_classify(alive, qrec, o3, o5):
++    """Bracketed decision table (OD166): O3 pre-query + O5 post-query observations
++    surrounding the single governing O4 query. Never alters the assertion result."""
++    if o3.get("pid_match") is False or o5.get("pid_match") is False:
++        return "IDENTITY_MISMATCH", {"o3_pid_match": o3.get("pid_match"),
++                                     "o5_pid_match": o5.get("pid_match")}
++    if _vs12_apifail(o3) or _vs12_apifail(o5):
++        return "API_FAILURE", {"o3_wfso": o3.get("wfso"), "o5_wfso": o5.get("wfso")}
++    if not o3 or not o5:
++        return "INDETERMINATE", {"o3": bool(o3), "o5": bool(o5)}
++    if alive is True:
++        if _vs12_running(o3) and _vs12_running(o5):
++            return "CONSISTENT_POSITIVE", {}
++        if _vs12_signaled(o3) and _vs12_signaled(o5):
++            return "FALSE_POSITIVE_OBSERVATION", {}
++        return "PROCESS_TRANSITION", {"o3": o3.get("wfso"), "o5": o5.get("wfso")}
++    if qrec.get("kill_result") == "exception":
++        if _vs12_running(o3) and _vs12_running(o5):
++            return "FALSE_NEGATIVE_OBSERVATION", {"exc_winerror": qrec.get("kill_exc_winerror")}
++        if _vs12_signaled(o3) and _vs12_signaled(o5):
++            return "CONFIRMED_TERMINATION", {"exit_code": o5.get("exit_code", {})}
++        return "PROCESS_TRANSITION", {"o3": o3.get("wfso"), "o5": o5.get("wfso")}
++    return "INDETERMINATE", {"query": qrec.get("kill_result")}
++
++def _vs12_write(path, rec):
++    """Exclusive-create + fsync + bounded (256KiB) create-only evidence record."""
++    data = json.dumps(rec, indent=1).encode()
++    if len(data) > VS12_OBS_LIMIT:
++        return False, None, f"exceeds-{VS12_OBS_LIMIT}"
++    try:
++        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
++        with os.fdopen(fd, "wb") as f:
++            f.write(data); f.flush(); os.fsync(f.fileno())
++        return True, hashlib.sha256(data).hexdigest(), None
++    except Exception as e:
++        return False, None, repr(e)
++
++def _vs12_rec(cid, sp, rec):
++    rec.update({"source_sha256": sha(__file__), "case": cid, "pid": sp.pid,
++                "occurrence": {"env": os.path.basename(ENV.rstrip("\\/")), "case": cid,
++                               "pid": sp.pid, "t": time.time()}})
++    return rec
++
+ def vs12_checkpoint(cid, sp, alive, rec_q):
+-    """O6 durable pre-cleanup evidence checkpoint + supplementary classification.
++    """O6 durable pre-cleanup evidence checkpoint + bracketed classification.
+     Never alters the governing assertion result."""
+     o = [x for x in VS12_OBS if x.get("case") == cid]
+-    last = o[-1] if o else {}
+-    ec = last.get("exit_code", {})
+-    if alive is True:
+-        cls = ("CONSISTENT_POSITIVE" if last.get("wfso") == "WAIT_TIMEOUT"
+-               else "FALSE_POSITIVE_OBSERVATION" if last.get("wfso") == "WAIT_OBJECT_0"
+-               else "INDETERMINATE")
+-    elif rec_q.get("kill_result") == "exception":
+-        if last.get("wfso") == "WAIT_TIMEOUT" and ec.get("still_active"):
+-            cls = "FALSE_NEGATIVE_OBSERVATION"
+-        elif last.get("wfso") == "WAIT_OBJECT_0" and ec.get("api_ok") and not ec.get("still_active"):
+-            cls = "CONFIRMED_TERMINATION"
+-        elif last.get("wfso") == "WAIT_OBJECT_0":
+-            cls = "PROCESS_TRANSITION"
+-        elif last.get("wfso") == "WAIT_FAILED":
+-            cls = "API_FAILURE"
+-        else:
+-            cls = "INDETERMINATE"
+-    else:
+-        cls = "INDETERMINATE"
+-    rec = {"classification": cls, "alive": alive, "query": rec_q,
+-           "observations": VS12_OBS, "case": cid, "t": time.time()}
++    o3 = next((x for x in reversed(o) if x.get("point") == "O3-pre-assertion"), {})
++    o5 = next((x for x in reversed(o) if x.get("point") == "O5-post-assertion"), {})
++    cls, detail = _vs12_classify(alive, rec_q, o3, o5)
++    o1 = next((x for x in o if x.get("point") == "O1-probe-created"), {})
++    rec = _vs12_rec(cid, sp, {"schema": "vs12-obs/v2", "stage": "pre-cleanup",
++        "classification": cls, "class_detail": detail, "alive": alive, "query": rec_q,
++        "probe_identity": {"pid": sp.pid, "creation_time": o1.get("creation_time"),
++                           "handle_pid": o1.get("handle_pid")},
++        "observations": o})
+     path = os.path.join(ENV, "cases", cid, "vs12-observation.json")
+-    try:
+-        os.makedirs(os.path.dirname(path), exist_ok=True)
+-        json.dump(rec, open(path, "w"), indent=1)
+-    except Exception as e:
+-        VS12_OBS_ERR.append({"case": cid, "evidence_write_error": repr(e)})
++    ok, dig, err = _vs12_write(path, rec)
++    VS12_LAST["pre"] = {"ok": ok, "digest": dig, "err": err}
++    if not ok:
++        VS12_OBS_ERR.append({"stage": "pre-cleanup", "case": cid, "error": err})
+     return cls
+ 
++def vs12_final(cid, sp, cleanup_err):
++    """Separate create-only final record: O7-O9, cleanup result, acceptance."""
++    o = [x for x in VS12_OBS if x.get("case") == cid and
++         x.get("point") in ("O5-post-assertion", "O8-post-cleanup")]
++    pre = VS12_LAST.get("pre") or {"ok": False, "digest": None, "err": "no-pre-cleanup"}
++    diag_ok = not VS12_OBS_ERR and cleanup_err is None and pre.get("ok") is True
++    rec = _vs12_rec(cid, sp, {"schema": "vs12-final/v1", "stage": "final",
++        "pre_cleanup": pre, "post_observations": o, "cleanup_err": cleanup_err,
++        "errors": VS12_OBS_ERR, "diagnostic_ok": diag_ok})
++    path = os.path.join(ENV, "cases", cid, "vs12-final.json")
++    ok, dig, err = _vs12_write(path, rec)
++    VS12_LAST["final"] = {"ok": ok, "digest": dig, "err": err}
++    if not ok:
++        VS12_OBS_ERR.append({"stage": "final", "case": cid, "error": err})
++    return diag_ok
++
+ def sup_procs_alive(cid):
+     out = external_run(cid, "sup-probe", ["powershell", "-NoProfile", "-Command",
+         "Get-CimInstance Win32_Process | Where-Object {$_.CommandLine -match 'supervisor2.py' -and $_.CommandLine -notmatch 'CimInstance'} | Select-Object ProcessId | ConvertTo-Json"],
+@@ -672,10 +733,16 @@
+             cls = vs12_checkpoint("VS-12", sp, alive, qrec)
+             r["result"] = "PASS" if (STOP_OK(r) and alive) else "FAIL"
+             check(r, unrelated_alive=alive, vs12_classification=cls,
+-                  vs12_obs_errors=VS12_OBS_ERR)
+-            sp.terminate()
+-            time.sleep(0.3)
++                  vs12_diagnostic_ok=not VS12_OBS_ERR,
++                  vs12_obs_errors=list(VS12_OBS_ERR))
++            cleanup_err = None
++            try:
++                sp.terminate()
++            except Exception as e:
++                cleanup_err = repr(e)
++            _k32o.WaitForSingleObject(wintypes.HANDLE(int(sp._handle)), 2000)
+             vs12_observe("O8-post-cleanup", sp, "VS-12")
++            vs12_final("VS-12", sp, cleanup_err)
+     if "VS-13" in todo:
+         r = run_case("VS-13", {"workload_cmdline": wl("wl_io.py", "120")},
+                      inject={"after": "resumed", "delay": 0.3, "action": "delete", "target": fx("VS-13", 7)},

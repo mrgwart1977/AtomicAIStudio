@@ -1,0 +1,258 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6c-r2-bounded-frozen-reproduction",
+  "authorization": "DEC-PCS6CR2-OD138",
+  "sealed_utc": "2026-12-15T08:10:00Z",
+  "entries": [
+    {
+      "path": "00-pre-execution-authority.json",
+      "size": 1064,
+      "sha256": "12d8046b23e414e4e01527b9c08b589be1a99f20fd9473af6c98a6ed26e15241"
+    },
+    {
+      "path": "01-environment-preflight.json",
+      "size": 1939,
+      "sha256": "e0064a48a1616bd6a11d41d5a87ccd038bdeaa4512e34c3aaa3ce231be40e1a4"
+    },
+    {
+      "path": "02-invocation-plan.json",
+      "size": 2155,
+      "sha256": "0baed076e042ce2dca6d9442edefc1f7ea889e220226c0b2eed4f8a9f8599450"
+    },
+    {
+      "path": "03-build-identity.json",
+      "size": 650,
+      "sha256": "31eb050739713568eff899aaeb8beef35be01e5fd3794ec46239503d0a80a761"
+    },
+    {
+      "path": "06-trial-summary.json",
+      "size": 1473,
+      "sha256": "cc618d4d282d4cdaa21a2441efdfde4d73256085465617977e7b919a17b8b0ff"
+    },
+    {
+      "path": "08-environment-comparison.json",
+      "size": 1037,
+      "sha256": "3d3ab1214a7b1337aa6525dc62914cb2a8b69eb7de51f22a3f3a63abb4f1e2de"
+    },
+    {
+      "path": "09-hypothesis-reconciliation.json",
+      "size": 1592,
+      "sha256": "45a1d90bc984e50a326e1e22fa23c62dae5d7a78b123253f12c3ae819b7a208a"
+    },
+    {
+      "path": "10-findings-update.json",
+      "size": 952,
+      "sha256": "9a624489d9bd6edd50e9083d87c93b73702a67bf342852c5c4d722db4ee52258"
+    },
+    {
+      "path": "11-corrective-proposals.json",
+      "size": 3261,
+      "sha256": "545142691fb22bd6cedb2222a47b61e2303ceb0f55ff2dbd8cc748ca02deaf9d"
+    },
+    {
+      "path": "12-invocation-ledger.json",
+      "size": 1664,
+      "sha256": "6c0e78f9b6ed91ffb01d562228b51444ef1a2d4cb0b4c1910b8d6c6ee89c22ba"
+    },
+    {
+      "path": "13-cleanup-accounting.json",
+      "size": 484,
+      "sha256": "8ddbf8963ee7175e5b2b41f232b12c2e4e4ead3e077671bc8b96614bc9945b36"
+    },
+    {
+      "path": "14-standing-holds.json",
+      "size": 453,
+      "sha256": "69a5e9f84468637b9a459f9a2101c52b32cf04bd76bdc2862fd6e035509136d6"
+    },
+    {
+      "path": "15-gate-ledger.json",
+      "size": 3068,
+      "sha256": "6a01a91b2d9c8b3d75dca00bee4a0aadf9db89a0ca672ad621006b7522a6e162"
+    },
+    {
+      "path": "build-stderr.log",
+      "size": 14720,
+      "sha256": "f2ea968093a2531613182773fca92203c9f19f4270ea70ced1dd64edcf2fd48e"
+    },
+    {
+      "path": "build-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "component-probes.json",
+      "size": 3956,
+      "sha256": "7957aefd9bba5fe07d57246826996906cf51c31c07c15e4ad5d08a3600732ac2"
+    },
+    {
+      "path": "harness-driver.py",
+      "size": 3761,
+      "sha256": "3474e7d8bc7d9b982dad5187398667ecd16fe0fae96dafa81c19c72356e1deca"
+    },
+    {
+      "path": "harness-smoke_exact.ps1",
+      "size": 1638,
+      "sha256": "0af5a1e22277e15c13d5c3b651759a280fccdc534c39b51911726a7d6bbb6dab"
+    },
+    {
+      "path": "trials/frz-cold-1-err.log",
+      "size": 5877,
+      "sha256": "7df80a2755f5539d4db5c5e2dbacd8810f7e58f04f941d4ccc83f41b692f351e"
+    },
+    {
+      "path": "trials/frz-cold-1-out.log",
+      "size": 269,
+      "sha256": "ae3839b07045727062a022620a0de15622596438db787251ca88ca9f681c71e3"
+    },
+    {
+      "path": "trials/frz-cold-1.json",
+      "size": 14736,
+      "sha256": "26ac62955f7f1edf0330729f97cb4ef2fe2ab68e83dfc7c23add233bd6298dae"
+    },
+    {
+      "path": "trials/frz-cold-10.json",
+      "size": 14739,
+      "sha256": "dc3367e9fdaf27b929ded82d810151f51e1113dc00cd38a20122a2df46d620ac"
+    },
+    {
+      "path": "trials/frz-cold-2.json",
+      "size": 14736,
+      "sha256": "b99fcc797521974cde37f5f579134c2ccec766d06d67f6d7ba15ffe5150385be"
+    },
+    {
+      "path": "trials/frz-cold-3.json",
+      "size": 14736,
+      "sha256": "41e8c1cdc8a874b728ba58ba137413a5ff4fb0eecf72882b5672340487136e98"
+    },
+    {
+      "path": "trials/frz-cold-4.json",
+      "size": 14735,
+      "sha256": "704767c8cb7cc0f1ac12119471e30c922c485dc78ee8ece13c6c6812468d991a"
+    },
+    {
+      "path": "trials/frz-cold-5.json",
+      "size": 14735,
+      "sha256": "4dba7052c34d7c1fb38a3f6c0d0b234271ee54eb0a13c1c15a431c95e0c736f8"
+    },
+    {
+      "path": "trials/frz-cold-6.json",
+      "size": 14734,
+      "sha256": "d7d4f4a8bc9071bc176a2fdd03745269864806f37f912eb50d2e708c12a72924"
+    },
+    {
+      "path": "trials/frz-cold-7.json",
+      "size": 14736,
+      "sha256": "895a1019c9584a886376e94fbc90cb2bd1aedf6b42b4b2c5d0826c09876bf6ac"
+    },
+    {
+      "path": "trials/frz-cold-8.json",
+      "size": 14736,
+      "sha256": "18146c28788278ab76b8fe9ceac56568401027e729d140c78366765cdf3ef9b8"
+    },
+    {
+      "path": "trials/frz-cold-9.json",
+      "size": 14735,
+      "sha256": "7a2782b8a21fee0b3fc9f2ecfe0bdc46e08274db91c0eb16ec0a94c5575a21c1"
+    },
+    {
+      "path": "trials/smoke-exact-1-console.log",
+      "size": 12,
+      "sha256": "162ed71977ff795610c579925516b7fd108f4ddb338ee45bae2c3ba9d65e490b"
+    },
+    {
+      "path": "trials/smoke-exact-1-err.log",
+      "size": 5878,
+      "sha256": "794eb469c81b52ca2e93b90c41c3aa8ab42a186b083575087e670931904e2554"
+    },
+    {
+      "path": "trials/smoke-exact-1-out.log",
+      "size": 129,
+      "sha256": "d058961d9b4db4c5e753d10f528302d1c9ad99964f58e998d0fb640a624de9a2"
+    },
+    {
+      "path": "trials/smoke-exact-2-console.log",
+      "size": 12,
+      "sha256": "162ed71977ff795610c579925516b7fd108f4ddb338ee45bae2c3ba9d65e490b"
+    },
+    {
+      "path": "trials/smoke-exact-2-err.log",
+      "size": 5878,
+      "sha256": "98171da0c293284da329950b3d7c1e783f05c7874dd7f2c02e80e6e84c46f4a2"
+    },
+    {
+      "path": "trials/smoke-exact-2-out.log",
+      "size": 129,
+      "sha256": "ca923fb07f5c946d359b1e6c9502b0a539b5396e066c9d6ffbe9a64415f7288c"
+    },
+    {
+      "path": "trials/smoke-exact-3-console.log",
+      "size": 12,
+      "sha256": "162ed71977ff795610c579925516b7fd108f4ddb338ee45bae2c3ba9d65e490b"
+    },
+    {
+      "path": "trials/smoke-exact-3-err.log",
+      "size": 5878,
+      "sha256": "0314b22670b8baa04757aee4bded132657b7406e640c0bdc890fc77c693c9163"
+    },
+    {
+      "path": "trials/smoke-exact-3-out.log",
+      "size": 129,
+      "sha256": "b5933e7bddfda260d0dcdb52b421e15170c9a29bddb84ec9e022c22b7c155594"
+    },
+    {
+      "path": "trials/smoke-exact-4-console.log",
+      "size": 12,
+      "sha256": "162ed71977ff795610c579925516b7fd108f4ddb338ee45bae2c3ba9d65e490b"
+    },
+    {
+      "path": "trials/smoke-exact-4-err.log",
+      "size": 5878,
+      "sha256": "037624fd93cada9d518f9cc9ffff84e97878ac83b2c9aa19f08e8cc91b5191ce"
+    },
+    {
+      "path": "trials/smoke-exact-4-out.log",
+      "size": 129,
+      "sha256": "5673f01ec685ad941be0a4c38884cb8e4f276358baba570f39dd84a37512bf99"
+    },
+    {
+      "path": "trials/smoke-exact-5-console.log",
+      "size": 12,
+      "sha256": "162ed71977ff795610c579925516b7fd108f4ddb338ee45bae2c3ba9d65e490b"
+    },
+    {
+      "path": "trials/smoke-exact-5-err.log",
+      "size": 5878,
+      "sha256": "ba9847778457a8d45ca1c6172a61233f6826b58bdb3ee1295e512c8933a9e4ea"
+    },
+    {
+      "path": "trials/smoke-exact-5-out.log",
+      "size": 129,
+      "sha256": "95eebbb977d88ca2aed2ed72191c0f7b28c306d0b86580aea5043fa501470059"
+    },
+    {
+      "path": "trials/src-cold-1.json",
+      "size": 14747,
+      "sha256": "ca4b8705336cb4cebdcc18bedbb82da48286ed297792645eb338f2a2f8c3efc3"
+    },
+    {
+      "path": "trials/src-cold-2.json",
+      "size": 14747,
+      "sha256": "e8c98c3540e01120aa70f7cebbaf190f3891994dc294a6037f348c67e5b5ae53"
+    },
+    {
+      "path": "trials/src-cold-3.json",
+      "size": 14748,
+      "sha256": "b89a1f0098b62b5c26c3424c87a21fd257b1faa718e144479b1c34fac82d3b93"
+    },
+    {
+      "path": "trials/src-cold-4.json",
+      "size": 14748,
+      "sha256": "110e0c92280eaee39007c7172bae7dacb2497bf71f202cb8e792da11dff3aaca"
+    },
+    {
+      "path": "trials/src-cold-5.json",
+      "size": 14744,
+      "sha256": "a8790c7fc17c146a4af4a5e6d54c9e46b0bd012010c26838e350cc63eea4d09f"
+    }
+  ]
+}

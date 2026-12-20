@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp2-1b2-lock-identities",
+ "schema": "rehp2-1b2-locks/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "locks": {
+  "ci-windows-py3.12": {
+   "file_sha256": "8c0bccd7c779fa15dd3a398c20efcc1a70c80c9390261fdad79c5c1057eb2de3",
+   "bytes": 16849,
+   "lock_sha256": "4025e7eedf8994d50affb2de58982bef5904e7434a5dd811cf9cbec2ad59dbf5"
+  },
+  "ci-windows-py3.14": {
+   "file_sha256": "b652676df4a7d1427cfab043c0ac892d4edea5637a8c05bd7fd29d7d0db01f00",
+   "bytes": 16849,
+   "lock_sha256": "c38bfe9de1292631f702c8c5ea63b5be52a5d1429154680e7325361e4a32496e"
+  },
+  "ci-windows-package-py3.12": {
+   "file_sha256": "de744c085359d8d7708c0d039828cab4287e12fb627fe24cba644ab747ef2e09",
+   "bytes": 16552,
+   "lock_sha256": "a824d1ae752b0ba4d276938b913f574177732b99202340a585529873b2c64d93"
+  },
+  "declared-ambient": {
+   "file_sha256": "5a569b6bb34c64b3d46198c335a89c2a67c0d3953cde5f608cde52c14b62c221",
+   "bytes": 877
+  }
+ },
+ "arithmetic": "backend envs: 40 entries = 38 wheel + 1 editable (observation_allowance) + 1 setuptools bootstrap; package: 39 = 38 wheel + 1 editable; unique identities enforced",
+ "inventories": {
+  "env-ci-windows-py3.12": {
+   "inventory_sha256": "07310619c3ec664a1ec7b430f61cdf5e5fa53d89c9844ee028b3b310ed91b218",
+   "count": 41
+  },
+  "env-ci-windows-py3.14": {
+   "inventory_sha256": "07310619c3ec664a1ec7b430f61cdf5e5fa53d89c9844ee028b3b310ed91b218",
+   "count": 41
+  },
+  "env-ci-windows-package-py3.12": {
+   "inventory_sha256": "056740fdd14e3cd9af30d4f464fca538047aa776f5617f92e6f0882d7b5ac35e",
+   "count": 40
+  }
+ }
+}

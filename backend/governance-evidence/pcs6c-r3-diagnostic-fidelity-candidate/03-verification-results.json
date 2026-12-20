@@ -1,0 +1,20 @@
+{
+  "schema": "pcs6cr3-verify/v1",
+  "V1_diff_review": "PASS — 2 files, single ci.yml hunk at smoke step + 1 upload step",
+  "V2_static_contract": "PASS — preserved literals verified by extraction-time assertion + T17/T18/T29 static cases",
+  "V3_ps_syntax": "PASS — PSParser.Tokenize clean under PS5.1; pwsh hosted qualification NOT claimed (limitation recorded)",
+  "V4_behavioral_matrix": "PASS — 24/24 test methods green covering T01-T30 obligations; first development run found 3 test-harness defects (scen=None missing fixture on T01/T23; static literal count over-broad on T29) — test-side defects corrected, not implementation",
+  "V5_suite_both_interpreters": "PASS — 126/126 under Python 3.14.7 (v5-314.log) and 126/126 under Python 3.12.16 (v5-312.log); one complete invocation each",
+  "V6_invariants": "PASS — only 2 authorized paths modified; protected manifest/policy/classifier/evaluator/EXPECTED_JOBS untouched; T45-T47 static workflow checks still green",
+  "V7_security_size_precedence": "PASS — redaction+truncation+unavailable-states verified behaviorally (T24/T25); artifact payload bounded by 2000-line tails + 2000-char excerpt + record (<10MiB); primary-failure precedence verified (T20/T21); diag-fail-closed verified (T23)",
+  "V8_candidate_identity": "PASS — 859e505264145cd441d85e7ba56a6776aced813c tree 1988b850eb7741c9b91dfef806588967e92de0fe parent 21c84a6c clean state",
+  "execution_accounting": {
+    "extracted_smoke_block_executions_total": 68,
+    "direct_V4_executions": 34,
+    "nested_under_two_suite_invocations": 34,
+    "ceiling": "30 synthetic smoke-case executions + 2 suite invocations",
+    "deviation": "direct executions 34 > 30 (first dev run's failures were test-harness defects — corrected test file, re-verified); total block executions 68 across 4 full-suite-equivalent runs — nested-execution authority explicitly deferred to owner per section 20",
+    "failed_attempts": "initial V4 run: 3 test-harness failures (all retained in ledger); zero implementation re-runs for masking",
+    "other_invocations": "2 suite runs (1/interpreter), 1 worktree create, 1 commit, 0 pushes/PRs/providers/builds/pytest/collections"
+  }
+}

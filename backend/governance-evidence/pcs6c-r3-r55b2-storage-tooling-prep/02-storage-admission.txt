@@ -1,0 +1,28 @@
+STORAGE ADMISSION (read-only verified; zero writes)
+
+PHYSICAL DEVICE MAP (Get-Disk/Get-PhysicalDisk, exit 0):
+  Disk 1  NVMe Micron 2300 1024GB SSD (RAID bus)  -> C: (934.9GB,
+        101.5GB free, NTFS) -- source corpus volume
+  Disk 0  WDC WD10EZEX-75WN4A1 931.5GB HDD (RAID) -> D: (931.4GB,
+        93.5GB free, NTFS) -- proposed primary
+  Disk 2  TOSHIBA External USB 3.0 931.5GB (USB)  -> E: (931.5GB,
+        839.0GB free, NTFS) -- attached external backup device
+INDEPENDENCE: THREE DISTINCT PHYSICAL DEVICES verified by unique
+physical-disk identities (separate serials recorded internally;
+redacted in publication-safe evidence). C:/D: are NOT partitions
+of one disk. Source, primary and backup occupy 3 independent
+failure domains -- maximum attainable for this architecture.
+
+PRIMARY: D:\AtomicAIStudio\EvidenceArchive -- D:\AtomicAIStudio
+exists (plain Directory, no reparse/junction), EvidenceArchive
+does NOT exist (no conflict), 93.5GB free >> required ~2.6GB.
+Read-only suitability: SUITABLE. Write-admission still future.
+RECOMMENDED BACKUP ROOT (owner approval required):
+  E:\AtomicAIStudio\EvidenceBackup (Disk2 USB Toshiba, 839GB free,
+  physically independent of C:/D:, eligible for offline retention).
+TEMP WORKSPACE (proposed): D:\AtomicAIStudio\EvidenceArchive\
+  .gen-<id>\tmp -- same volume as primary for atomic publish;
+  peak ~2.1GB; bounded cleanup owned by the authorized occurrence.
+CAPACITY (fresh read-only): need <=2.6GB primary + <=2.6GB backup
+  incl reserve; available 93.5GB / 839GB -- SATISFIED. 100GB
+  planning allowance preserved as recommendation.

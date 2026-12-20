@@ -1,0 +1,15 @@
+{
+ "canonical_envs": {
+  "env-ci-windows-package-py3.12": "cpython-3.12.16 (uv), pip 26.3, 38 wheels + editable",
+  "env-ci-windows-py3.12": "cpython-3.12.16 (uv), pip 26.3 bootstrapped from qualified wheel, 39 wheels + editable",
+  "env-ci-windows-py3.14": "C:\\Python314, pip 26.3 bootstrapped from qualified wheel, 39 wheels + editable"
+ },
+ "dev_envs_distinct": "od89/envs/* (development) vs od89/canonical/envs/* (canonical) - no reuse",
+ "inventories": {
+  "backend": "07310619c3ec664a1ec7b430f61cdf5e5fa53d89c9844ee028b3b310ed91b218",
+  "package": "056740fdd14e3cd9af30d4f464fca538047aa776f5617f92e6f0882d7b5ac35e"
+ },
+ "schema": "r2-env-provisioning/v1",
+ "storage": "od89 aggregate 1.2 GiB <= 20 GiB cap; 96 GiB free >= 25",
+ "window": "canonical cycle well under 6h cap"
+}

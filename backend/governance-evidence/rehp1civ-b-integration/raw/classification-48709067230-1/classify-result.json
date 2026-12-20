@@ -1,0 +1,18 @@
+{
+  "event": "push",
+  "fallback_reasons": [],
+  "file_count": 2,
+  "files": [
+    "backend/governance/aec_eval.py",
+    "backend/tests/test_governance_aec_eval.py"
+  ],
+  "groups": {
+    "backend": true,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "schema": "ci-classify/v1",
+  "status": "ok",
+  "unknown_paths": []
+}

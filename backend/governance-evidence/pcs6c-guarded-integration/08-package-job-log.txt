@@ -1,0 +1,679 @@
+package	UNKNOWN STEP	﻿2026-12-15T04:57:05.4222907Z Current runner version: '2.338.2'
+package	UNKNOWN STEP	2026-12-15T04:57:05.4262180Z ##[group]Runner Image Provisioner
+package	UNKNOWN STEP	2026-12-15T04:57:05.4263423Z Hosted Compute Agent
+package	UNKNOWN STEP	2026-12-15T04:57:05.4264285Z Version: 20261207.648
+package	UNKNOWN STEP	2026-12-15T04:57:05.4265303Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+package	UNKNOWN STEP	2026-12-15T04:57:05.4266503Z Build Date: 2026-12-07T12:11:09Z
+package	UNKNOWN STEP	2026-12-15T04:57:05.4267963Z Worker ID: {e78bccbd-9eb5-4b98-9fba-55ee360700f5}
+package	UNKNOWN STEP	2026-12-15T04:57:05.4269128Z Region: eastus2
+package	UNKNOWN STEP	2026-12-15T04:57:05.4270061Z Cloud: Azure
+package	UNKNOWN STEP	2026-12-15T04:57:05.4270924Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:05.4274079Z ##[group]Operating System
+package	UNKNOWN STEP	2026-12-15T04:57:05.4275353Z Microsoft Windows Server 2025
+package	UNKNOWN STEP	2026-12-15T04:57:05.4276325Z 10.0.26100
+package	UNKNOWN STEP	2026-12-15T04:57:05.4277180Z Datacenter
+package	UNKNOWN STEP	2026-12-15T04:57:05.4278002Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:05.4278848Z ##[group]Runner Image
+package	UNKNOWN STEP	2026-12-15T04:57:05.4279996Z Image: windows-2025-vs2026
+package	UNKNOWN STEP	2026-12-15T04:57:05.4280982Z Version: 20261207.335.1
+package	UNKNOWN STEP	2026-12-15T04:57:05.4283570Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+package	UNKNOWN STEP	2026-12-15T04:57:05.4286520Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+package	UNKNOWN STEP	2026-12-15T04:57:05.4288330Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:05.4290099Z ##[group]GITHUB_TOKEN Permissions
+package	UNKNOWN STEP	2026-12-15T04:57:05.4293201Z Contents: read
+package	UNKNOWN STEP	2026-12-15T04:57:05.4294096Z Metadata: read
+package	UNKNOWN STEP	2026-12-15T04:57:05.4294901Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:05.4298367Z Secret source: Actions
+package	UNKNOWN STEP	2026-12-15T04:57:05.4299867Z Cache mode: write
+package	UNKNOWN STEP	2026-12-15T04:57:05.4301162Z Prepare workflow directory
+package	UNKNOWN STEP	2026-12-15T04:57:05.4652931Z Prepare all required actions
+package	UNKNOWN STEP	2026-12-15T04:57:05.4701128Z Getting action download info
+package	UNKNOWN STEP	2026-12-15T04:57:05.7653520Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+package	UNKNOWN STEP	2026-12-15T04:57:05.9000819Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+package	UNKNOWN STEP	2026-12-15T04:57:06.0467732Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+package	UNKNOWN STEP	2026-12-15T04:57:06.1959172Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+package	UNKNOWN STEP	2026-12-15T04:57:06.3769774Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+package	UNKNOWN STEP	2026-12-15T04:57:06.7422964Z Complete job name: package
+package	UNKNOWN STEP	2026-12-15T04:57:06.9262632Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+package	UNKNOWN STEP	2026-12-15T04:57:06.9263902Z with:
+package	UNKNOWN STEP	2026-12-15T04:57:06.9264349Z   repository: mrgwart1977/AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:06.9268084Z   token: ***
+package	UNKNOWN STEP	2026-12-15T04:57:06.9268478Z   ssh-strict: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9268867Z   ssh-user: git
+package	UNKNOWN STEP	2026-12-15T04:57:06.9269266Z   persist-credentials: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9269738Z   clean: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9270131Z   sparse-checkout-cone-mode: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9270599Z   fetch-depth: 1
+package	UNKNOWN STEP	2026-12-15T04:57:06.9270993Z   fetch-tags: false
+package	UNKNOWN STEP	2026-12-15T04:57:06.9271399Z   show-progress: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9271811Z   lfs: false
+package	UNKNOWN STEP	2026-12-15T04:57:06.9272182Z   submodules: false
+package	UNKNOWN STEP	2026-12-15T04:57:06.9272577Z   set-safe-directory: true
+package	UNKNOWN STEP	2026-12-15T04:57:06.9273038Z   allow-unsafe-pr-checkout: false
+package	UNKNOWN STEP	2026-12-15T04:57:06.9273718Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:07.0754303Z Syncing repository: mrgwart1977/AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:07.0756385Z ##[group]Getting Git version info
+package	UNKNOWN STEP	2026-12-15T04:57:07.0757085Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+package	UNKNOWN STEP	2026-12-15T04:57:07.1662899Z [command]"C:\Program Files\Git\bin\git.exe" version
+package	UNKNOWN STEP	2026-12-15T04:57:07.4705902Z git version 2.56.1.windows.2
+package	UNKNOWN STEP	2026-12-15T04:57:07.4759514Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:07.4782946Z Temporarily overriding HOME='D:\a\_temp\c7295923-28d8-400a-8ad1-120797bb6a30' before making global git config changes
+package	UNKNOWN STEP	2026-12-15T04:57:07.4789094Z Adding repository directory to the temporary git global config as a safe directory
+package	UNKNOWN STEP	2026-12-15T04:57:07.4794777Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:07.5434785Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+package	UNKNOWN STEP	2026-12-15T04:57:07.5441036Z ##[group]Initializing the repository
+package	UNKNOWN STEP	2026-12-15T04:57:07.5449920Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:07.6240033Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+package	UNKNOWN STEP	2026-12-15T04:57:07.6284048Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:07.6903393Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:07.6904368Z ##[group]Disabling automatic garbage collection
+package	UNKNOWN STEP	2026-12-15T04:57:07.6912333Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+package	UNKNOWN STEP	2026-12-15T04:57:07.7275036Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:07.7276536Z ##[group]Setting up auth
+package	UNKNOWN STEP	2026-12-15T04:57:07.7287262Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+package	UNKNOWN STEP	2026-12-15T04:57:07.7652388Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+package	UNKNOWN STEP	2026-12-15T04:57:09.1342871Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+package	UNKNOWN STEP	2026-12-15T04:57:09.1711494Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+package	UNKNOWN STEP	2026-12-15T04:57:09.7339676Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+package	UNKNOWN STEP	2026-12-15T04:57:09.7738473Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+package	UNKNOWN STEP	2026-12-15T04:57:10.3417988Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+package	UNKNOWN STEP	2026-12-15T04:57:10.3802138Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:10.3802649Z ##[group]Fetching the repository
+package	UNKNOWN STEP	2026-12-15T04:57:10.3819037Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +21c84a6ce0ac582be22a2eb2e8159cf813cd3564:refs/remotes/origin/main
+package	UNKNOWN STEP	2026-12-15T04:57:12.1122268Z From https://github.com/mrgwart1977/AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:57:12.1123122Z  * [new ref]         21c84a6ce0ac582be22a2eb2e8159cf813cd3564 -> origin/main
+package	UNKNOWN STEP	2026-12-15T04:57:12.1162807Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:12.1163561Z ##[group]Determining the checkout info
+package	UNKNOWN STEP	2026-12-15T04:57:12.1168297Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:12.1178195Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+package	UNKNOWN STEP	2026-12-15T04:57:12.1732006Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+package	UNKNOWN STEP	2026-12-15T04:57:12.2113121Z ##[group]Checking out the ref
+package	UNKNOWN STEP	2026-12-15T04:57:12.2123156Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+package	UNKNOWN STEP	2026-12-15T04:57:12.7917660Z Switched to a new branch 'main'
+package	UNKNOWN STEP	2026-12-15T04:57:12.8007399Z branch 'main' set up to track 'origin/main'.
+package	UNKNOWN STEP	2026-12-15T04:57:12.8624691Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:12.8630330Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+package	UNKNOWN STEP	2026-12-15T04:57:12.8973897Z 21c84a6ce0ac582be22a2eb2e8159cf813cd3564
+package	UNKNOWN STEP	2026-12-15T04:57:12.9416322Z ##[group]Run New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null
+package	UNKNOWN STEP	2026-12-15T04:57:12.9417407Z ^[[36;1mNew-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity | Out-Null^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:12.9967836Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:12.9968300Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:13.4961951Z ##[group]Run $m = "success"
+package	UNKNOWN STEP	2026-12-15T04:57:13.4962313Z ^[[36;1m$m = "success"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4962530Z ^[[36;1m$u = "success"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4963541Z ^[[36;1m$rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_shard_index = 0; transfer_job = "backend-312-union"; producer_result = $m; union_result = $u; run_id = "49464062375"; run_attempt = "1"; commit = "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4964883Z ^[[36;1mif ($m -eq "skipped" -and $u -eq "skipped") {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4965292Z ^[[36;1m  # backend-312 not applicable this occurrence (e.g. a src-tauri-only^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4965769Z ^[[36;1m  # PR): no producer inventory exists, so the actual-reference check^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4966260Z ^[[36;1m  # is conditionally inapplicable and the expected-lock diagnostic^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4966756Z ^[[36;1m  # remains enforced. Recorded explicitly - never a silent fallback.^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4967516Z ^[[36;1m  $rec.note = "producer and union skipped; actual-reference check inapplicable"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4968124Z ^[[36;1m  $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4968582Z ^[[36;1m  exit 0^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4968752Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4969104Z ^[[36;1m$rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4969854Z ^[[36;1mif ($u -ne "success") { Write-Error "backend-312-union result: '$u' - union-verified reference unavailable (matrix: $m)"; exit 1 }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.4970744Z ^[[36;1mif ($m -ne "success") { Write-Error "backend-312 matrix result: '$m' while union reported success - contradictory occurrence"; exit 1 }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:13.5039494Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:13.5039846Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:13.9558869Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+package	UNKNOWN STEP	2026-12-15T04:57:13.9559328Z with:
+package	UNKNOWN STEP	2026-12-15T04:57:13.9559516Z   python-version: 3.12
+package	UNKNOWN STEP	2026-12-15T04:57:13.9559725Z   cache: pip
+package	UNKNOWN STEP	2026-12-15T04:57:13.9559949Z   cache-dependency-path: backend/pyproject.toml
+package	UNKNOWN STEP	2026-12-15T04:57:13.9560252Z   check-latest: false
+package	UNKNOWN STEP	2026-12-15T04:57:13.9562457Z   token: ***
+package	UNKNOWN STEP	2026-12-15T04:57:13.9562651Z   update-environment: true
+package	UNKNOWN STEP	2026-12-15T04:57:13.9562877Z   allow-prereleases: false
+package	UNKNOWN STEP	2026-12-15T04:57:13.9563079Z   freethreaded: false
+package	UNKNOWN STEP	2026-12-15T04:57:13.9563264Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:14.1237822Z ##[group]Installed versions
+package	UNKNOWN STEP	2026-12-15T04:57:14.1449398Z (node:5672) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-15T04:57:14.1450650Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-15T04:57:14.1452498Z Successfully set up CPython (3.12.10)
+package	UNKNOWN STEP	2026-12-15T04:57:14.1453341Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:16.4006914Z Cache hit for: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+package	UNKNOWN STEP	2026-12-15T04:57:16.4130529Z (node:5672) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+package	UNKNOWN STEP	2026-12-15T04:57:16.9058050Z Received 69102409 of 69102409 (100.0%), 146.4 MBs/sec
+package	UNKNOWN STEP	2026-12-15T04:57:16.9059909Z Cache Size: ~66 MB (69102409 B)
+package	UNKNOWN STEP	2026-12-15T04:57:16.9089288Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/e659af05-18e5-4f08-b9e1-ea31ed14f2f3/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+package	UNKNOWN STEP	2026-12-15T04:57:17.8606858Z Cache restored successfully
+package	UNKNOWN STEP	2026-12-15T04:57:17.8651181Z Cache restored from key: setup-python-Windows-x64-python-3.12.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+package	UNKNOWN STEP	2026-12-15T04:57:18.0070991Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+package	UNKNOWN STEP	2026-12-15T04:57:18.0071435Z with:
+package	UNKNOWN STEP	2026-12-15T04:57:18.0071625Z   path: backend/vendor
+package	UNKNOWN STEP	2026-12-15T04:57:18.0071985Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+package	UNKNOWN STEP	2026-12-15T04:57:18.0072416Z   enableCrossOsArchive: false
+package	UNKNOWN STEP	2026-12-15T04:57:18.0072657Z   fail-on-cache-miss: false
+package	UNKNOWN STEP	2026-12-15T04:57:18.0072880Z   lookup-only: false
+package	UNKNOWN STEP	2026-12-15T04:57:18.0073080Z   save-always: false
+package	UNKNOWN STEP	2026-12-15T04:57:18.0073252Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:18.0073505Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:18.0073982Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:18.0074448Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:18.0074844Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:18.0075297Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:18.0075608Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:18.1436208Z (node:7364) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-15T04:57:18.1436935Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-15T04:57:18.3327984Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+package	UNKNOWN STEP	2026-12-15T04:57:18.3468159Z (node:7364) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+package	UNKNOWN STEP	2026-12-15T04:57:19.3264124Z Received 141063339 of 141063339 (100.0%), 143.9 MBs/sec
+package	UNKNOWN STEP	2026-12-15T04:57:19.3268133Z Cache Size: ~135 MB (141063339 B)
+package	UNKNOWN STEP	2026-12-15T04:57:19.3335044Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/88492e76-54b3-47ed-ab8b-743bdc4ef577/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+package	UNKNOWN STEP	2026-12-15T04:57:19.8140577Z Cache restored successfully
+package	UNKNOWN STEP	2026-12-15T04:57:19.8356936Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+package	UNKNOWN STEP	2026-12-15T04:57:19.8697645Z ##[group]Run scripts/fetch-ffmpeg.ps1
+package	UNKNOWN STEP	2026-12-15T04:57:19.8698246Z ^[[36;1mscripts/fetch-ffmpeg.ps1^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:19.8798739Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:19.8799406Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:19.8799711Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:19.8800242Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:19.8800759Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:19.8801225Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:19.8801686Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:19.8802039Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:20.3417441Z ffmpeg already staged at D:\a\AtomicAIStudio\AtomicAIStudio\backend\vendor\ffmpeg\bin
+package	UNKNOWN STEP	2026-12-15T04:57:20.4098332Z ##[group]Run python -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-package-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-package.json"
+package	UNKNOWN STEP	2026-12-15T04:57:20.4099846Z ^[[36;1mpython -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-package-py3.12.json --dest dep-resolver --out "dep-run/resolver-acquire-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:20.4176790Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:20.4177187Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:20.4177490Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:20.4178018Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:20.4179036Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:20.4179517Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:20.4180037Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:20.4180394Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:21.7807014Z acquire-resolver: pass
+package	UNKNOWN STEP	2026-12-15T04:57:21.9338719Z ##[group]Run python -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-package-py3.12.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-package.json"
+package	UNKNOWN STEP	2026-12-15T04:57:21.9340563Z ^[[36;1mpython -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-package-py3.12.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:21.9415276Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:21.9415671Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:21.9415972Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:21.9416504Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:21.9417025Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:21.9417479Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:21.9418164Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:21.9418540Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:22.3524946Z verify-resolver-artifact: pass
+package	UNKNOWN STEP	2026-12-15T04:57:22.4848296Z ##[group]Run python -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl
+package	UNKNOWN STEP	2026-12-15T04:57:22.4849036Z ^[[36;1mpython -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:22.4919398Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:22.4919752Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:22.4920028Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:22.4920509Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:22.4920967Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:22.4921389Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:22.4922620Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:22.4923180Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:24.5303323Z Processing .\dep-resolver\pip-26.3-py3-none-any.whl
+package	UNKNOWN STEP	2026-12-15T04:57:24.5832496Z pip is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+package	UNKNOWN STEP	2026-12-15T04:57:24.8929479Z ##[group]Run python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-package.json"
+package	UNKNOWN STEP	2026-12-15T04:57:24.8930569Z ^[[36;1mpython -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:24.9003263Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:24.9003633Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:24.9003910Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:24.9004391Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:24.9004859Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:24.9005262Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:24.9005663Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:24.9005991Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:25.3101100Z verify-resolver: pass
+package	UNKNOWN STEP	2026-12-15T04:57:25.4387384Z ##[group]Run python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-package-py3.12.json --out "dep-run/requirements-package.txt"
+package	UNKNOWN STEP	2026-12-15T04:57:25.4388578Z ^[[36;1mpython -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-package-py3.12.json --out "dep-run/requirements-package.txt"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:25.4463857Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:25.4464212Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:25.4464491Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.4464960Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:25.4465454Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.4465891Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.4466293Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.4466668Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:25.9591581Z ##[group]Run python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-package.json"
+package	UNKNOWN STEP	2026-12-15T04:57:25.9593652Z ^[[36;1mpython -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:25.9663194Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:25.9663540Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:25.9663819Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.9664281Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:25.9664734Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.9665144Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.9665542Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:25.9665887Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:34.4317849Z acquire-wheelhouse: pass
+package	UNKNOWN STEP	2026-12-15T04:57:34.5747728Z ##[group]Run python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-package.json"
+package	UNKNOWN STEP	2026-12-15T04:57:34.5749117Z ^[[36;1mpython -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-package-py3.12.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:34.5822891Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:34.5823259Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:34.5823551Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:34.5824019Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:34.5824483Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:34.5824886Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:34.5825321Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:34.5825652Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:35.0544798Z verify-wheelhouse: pass
+package	UNKNOWN STEP	2026-12-15T04:57:35.1845639Z ##[group]Run pip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-package.txt"
+package	UNKNOWN STEP	2026-12-15T04:57:35.1846626Z ^[[36;1mpip install --no-index --find-links dep-wheelhouse --require-hashes -r "dep-run/requirements-package.txt"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:35.1917856Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:35.1918226Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:35.1918496Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:35.1918961Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:35.1919413Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:35.1919815Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:35.1920252Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:35.1920578Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:36.5906167Z Looking in links: dep-wheelhouse
+package	UNKNOWN STEP	2026-12-15T04:57:36.6224980Z Processing .\dep-wheelhouse\alembic-1.20.1-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 1))
+package	UNKNOWN STEP	2026-12-15T04:57:36.6277812Z Processing .\dep-wheelhouse\altgraph-0.17.5-py2.py3-none-any.whl (from -r dep-run/requirements-package.txt (line 2))
+package	UNKNOWN STEP	2026-12-15T04:57:36.6315168Z Processing .\dep-wheelhouse\annotated_doc-0.0.7-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 3))
+package	UNKNOWN STEP	2026-12-15T04:57:36.6349456Z Processing .\dep-wheelhouse\annotated_types-0.8.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 4))
+package	UNKNOWN STEP	2026-12-15T04:57:36.6384802Z Processing .\dep-wheelhouse\anyio-4.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 5))
+package	UNKNOWN STEP	2026-12-15T04:57:36.6424697Z Processing .\dep-wheelhouse\av-19.1.0-cp312-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 6))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7047727Z Processing .\dep-wheelhouse\certifi-2026.11.20-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 7))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7080025Z Requirement already satisfied: click==8.5.1 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 8)) (8.5.1)
+package	UNKNOWN STEP	2026-12-15T04:57:36.7084557Z Requirement already satisfied: colorama==0.4.6 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 9)) (0.4.6)
+package	UNKNOWN STEP	2026-12-15T04:57:36.7094326Z Processing .\dep-wheelhouse\fastapi-0.168.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 10))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7182322Z Processing .\dep-wheelhouse\h11-0.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 11))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7218649Z Processing .\dep-wheelhouse\httpcore-1.0.9-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 12))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7267835Z Processing .\dep-wheelhouse\httptools-0.9.0-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 13))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7303373Z Processing .\dep-wheelhouse\httpx-0.29.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 14))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7346602Z Processing .\dep-wheelhouse\idna-3.22-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 15))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7387589Z Processing .\dep-wheelhouse\mako-1.4.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 16))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7432821Z Processing .\dep-wheelhouse\markupsafe-3.0.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 17))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7465569Z Processing .\dep-wheelhouse\opentelemetry_api-1.45.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 18))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7497097Z Requirement already satisfied: packaging==26.4 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from -r dep-run/requirements-package.txt (line 19)) (26.4)
+package	UNKNOWN STEP	2026-12-15T04:57:36.7505809Z Processing .\dep-wheelhouse\pefile-2024.8.26-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 20))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7540674Z Processing .\dep-wheelhouse\pillow-13.0.0-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 21))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7738193Z Processing .\dep-wheelhouse\psutil-7.2.2-cp37-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 22))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7809175Z Processing .\dep-wheelhouse\pydantic-2.14.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 23))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7909607Z Processing .\dep-wheelhouse\pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 24))
+package	UNKNOWN STEP	2026-12-15T04:57:36.7989501Z Processing .\dep-wheelhouse\pydantic_settings-2.16.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 25))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8030250Z Processing .\dep-wheelhouse\pyinstaller-6.22.3-py3-none-win_amd64.whl (from -r dep-run/requirements-package.txt (line 26))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8126662Z Processing .\dep-wheelhouse\pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 27))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8209428Z Processing .\dep-wheelhouse\python_dotenv-1.2.4-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 28))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8257941Z Processing .\dep-wheelhouse\pywin32_ctypes-0.2.3-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 29))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8291991Z Processing .\dep-wheelhouse\pyyaml-6.0.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 30))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8328530Z Processing .\dep-wheelhouse\setuptools-84.2.1-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 31))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8431388Z Processing .\dep-wheelhouse\sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 32))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8589109Z Processing .\dep-wheelhouse\starlette-1.10.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 33))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8631424Z Processing .\dep-wheelhouse\typing_extensions-4.16.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 34))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8667692Z Processing .\dep-wheelhouse\typing_inspection-0.4.5-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 35))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8698889Z Processing .\dep-wheelhouse\uvicorn-0.56.0-py3-none-any.whl (from -r dep-run/requirements-package.txt (line 36))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8742089Z Processing .\dep-wheelhouse\watchfiles-1.3.0-cp310-abi3-win_amd64.whl (from -r dep-run/requirements-package.txt (line 37))
+package	UNKNOWN STEP	2026-12-15T04:57:36.8780948Z Processing .\dep-wheelhouse\websockets-17.4-cp312-cp312-win_amd64.whl (from -r dep-run/requirements-package.txt (line 38))
+package	UNKNOWN STEP	2026-12-15T04:57:37.1052773Z Installing collected packages: altgraph, websockets, typing-extensions, setuptools, pyyaml, pywin32-ctypes, python-dotenv, pyinstaller-hooks-contrib, psutil, pillow, pefile, markupsafe, idna, httptools, h11, certifi, av, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pyinstaller, pydantic-core, opentelemetry-api, mako, httpcore, anyio, watchfiles, starlette, pydantic, httpx, alembic, pydantic-settings, fastapi
+package	UNKNOWN STEP	2026-12-15T04:57:51.8980281Z 
+package	UNKNOWN STEP	2026-12-15T04:57:51.9024671Z Successfully installed alembic-1.20.1 altgraph-0.17.5 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 av-19.1.0 certifi-2026.11.20 fastapi-0.168.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 mako-1.4.3 markupsafe-3.0.4 opentelemetry-api-1.45.3 pefile-2024.8.26 pillow-13.0.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 python-dotenv-1.2.4 pywin32-ctypes-0.2.3 pyyaml-6.0.4 setuptools-84.2.1 sqlalchemy-2.1.10 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0 watchfiles-1.3.0 websockets-17.4
+package	UNKNOWN STEP	2026-12-15T04:57:52.0901277Z ##[group]Run pip install --no-index --no-deps --no-build-isolation -e .
+package	UNKNOWN STEP	2026-12-15T04:57:52.0901884Z ^[[36;1mpip install --no-index --no-deps --no-build-isolation -e .^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:52.0975685Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:52.0976057Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:52.0976359Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:52.0976838Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:52.0977305Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:52.0977711Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:52.0978117Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:52.0978445Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:53.5495229Z Obtaining file:///D:/a/AtomicAIStudio/AtomicAIStudio/backend
+package	UNKNOWN STEP	2026-12-15T04:57:53.5522964Z   Checking if build backend supports build_editable: started
+package	UNKNOWN STEP	2026-12-15T04:57:53.9029156Z   Checking if build backend supports build_editable: finished with status 'done'
+package	UNKNOWN STEP	2026-12-15T04:57:53.9057512Z   Preparing editable metadata (pyproject.toml): started
+package	UNKNOWN STEP	2026-12-15T04:57:54.3264090Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+package	UNKNOWN STEP	2026-12-15T04:57:54.3340991Z Building wheels for collected packages: atomic-dream-engine-backend
+package	UNKNOWN STEP	2026-12-15T04:57:54.3367466Z   Building editable for atomic-dream-engine-backend (pyproject.toml): started
+package	UNKNOWN STEP	2026-12-15T04:57:54.8348962Z   Building editable for atomic-dream-engine-backend (pyproject.toml): finished with status 'done'
+package	UNKNOWN STEP	2026-12-15T04:57:54.8397003Z   C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+package	UNKNOWN STEP	2026-12-15T04:57:54.8398279Z   !!
+package	UNKNOWN STEP	2026-12-15T04:57:54.8398617Z   
+package	UNKNOWN STEP	2026-12-15T04:57:54.8399023Z           ********************************************************************************
+package	UNKNOWN STEP	2026-12-15T04:57:54.8399741Z           Please be careful with folders in your working directory with the same
+package	UNKNOWN STEP	2026-12-15T04:57:54.8400462Z           name as your package as they may take precedence during imports.
+package	UNKNOWN STEP	2026-12-15T04:57:54.8401091Z           ********************************************************************************
+package	UNKNOWN STEP	2026-12-15T04:57:54.8401579Z   
+package	UNKNOWN STEP	2026-12-15T04:57:54.8401804Z   !!
+package	UNKNOWN STEP	2026-12-15T04:57:54.8402156Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+package	UNKNOWN STEP	2026-12-15T04:57:54.8435055Z   Created wheel for atomic-dream-engine-backend: filename=atomic_dream_engine_backend-0.1.0-0.editable-py3-none-any.whl size=3232 sha256=6d6ddd6aded194448aabc862794420e717d33b8aca2297cd38cebcd7c13b5669
+package	UNKNOWN STEP	2026-12-15T04:57:54.8437470Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-ierkwjb0\wheels\44\71\bd\7ffaf25d56a88999059c1ddecda203812bf505fd0f6380833c
+package	UNKNOWN STEP	2026-12-15T04:57:54.8461548Z Successfully built atomic-dream-engine-backend
+package	UNKNOWN STEP	2026-12-15T04:57:54.8692259Z Installing collected packages: atomic-dream-engine-backend
+package	UNKNOWN STEP	2026-12-15T04:57:54.9002122Z Successfully installed atomic-dream-engine-backend-0.1.0
+package	UNKNOWN STEP	2026-12-15T04:57:55.1038243Z ##[group]Run pyinstaller atomic-backend.spec --noconfirm
+package	UNKNOWN STEP	2026-12-15T04:57:55.1038740Z ^[[36;1mpyinstaller atomic-backend.spec --noconfirm^[[0m
+package	UNKNOWN STEP	2026-12-15T04:57:55.1116153Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:57:55.1116518Z env:
+package	UNKNOWN STEP	2026-12-15T04:57:55.1116797Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:55.1117253Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:57:55.1117720Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:55.1118141Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:55.1118574Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:55.1118898Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:57:55.7772002Z 226 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+package	UNKNOWN STEP	2026-12-15T04:57:55.7774942Z 226 INFO: Python: 3.12.10
+package	UNKNOWN STEP	2026-12-15T04:57:55.7998916Z 248 INFO: Platform: Windows-2025Server-10.0.26100-SP0
+package	UNKNOWN STEP	2026-12-15T04:57:55.7999510Z 248 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:57:57.6389880Z 2087 INFO: Module search paths (PYTHONPATH):
+package	UNKNOWN STEP	2026-12-15T04:57:57.6391016Z ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts\\pyinstaller.exe',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6391529Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6391959Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6392327Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6392683Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6393096Z  'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6393580Z  '__editable__.atomic_dream_engine_backend-0.1.0.finder.__path_hook__',
+package	UNKNOWN STEP	2026-12-15T04:57:57.6393985Z  'D:\\a\\AtomicAIStudio\\AtomicAIStudio\\backend']
+package	UNKNOWN STEP	2026-12-15T04:57:57.8938352Z 2342 INFO: Appending 'datas' from .spec
+package	UNKNOWN STEP	2026-12-15T04:57:57.8956396Z 2344 INFO: checking Analysis
+package	UNKNOWN STEP	2026-12-15T04:57:57.8958011Z 2344 INFO: Building Analysis because Analysis-00.toc is non existent
+package	UNKNOWN STEP	2026-12-15T04:57:57.8960222Z 2344 INFO: Looking for Python shared library...
+package	UNKNOWN STEP	2026-12-15T04:57:57.8961129Z 2344 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+package	UNKNOWN STEP	2026-12-15T04:57:57.8961932Z 2344 INFO: Running Analysis Analysis-00.toc
+package	UNKNOWN STEP	2026-12-15T04:57:57.8962474Z 2344 INFO: Target bytecode optimization level: 0
+package	UNKNOWN STEP	2026-12-15T04:57:57.8963005Z 2344 INFO: Initializing module dependency graph...
+package	UNKNOWN STEP	2026-12-15T04:57:57.8996136Z 2348 INFO: Initializing module graph hook caches...
+package	UNKNOWN STEP	2026-12-15T04:57:57.9254777Z 2374 INFO: Analyzing modules for base_library.zip ...
+package	UNKNOWN STEP	2026-12-15T04:57:58.9394118Z 3389 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:00.3740962Z 4823 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:00.6004024Z 5049 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:01.9424258Z 6390 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:02.4919067Z 6941 INFO: Caching module dependency graph...
+package	UNKNOWN STEP	2026-12-15T04:58:02.5366255Z 6984 INFO: Analyzing D:\a\AtomicAIStudio\AtomicAIStudio\backend\sidecar_entry.py
+package	UNKNOWN STEP	2026-12-15T04:58:02.5509395Z 7000 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:03.0345239Z 7483 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:03.2092329Z 7658 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:03.4511603Z 7899 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:04.2911495Z 8740 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:04.4899769Z 8939 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:04.4906244Z 8939 INFO: SetuptoolsInfo: initializing cached setuptools info...
+package	UNKNOWN STEP	2026-12-15T04:58:05.1754016Z 9624 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:05.3276678Z 9777 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:05.5284943Z 9977 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:06.3222588Z 10770 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:07.0420505Z 11491 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:07.5782364Z 12027 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2085937Z 15658 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2088198Z 15658 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+package	UNKNOWN STEP	2026-12-15T04:58:11.2141572Z 15664 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2250767Z 15674 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2511085Z 15699 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2514106Z 15699 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+package	UNKNOWN STEP	2026-12-15T04:58:11.2628622Z 15711 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.2631312Z 15711 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+package	UNKNOWN STEP	2026-12-15T04:58:11.4049374Z 15853 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:11.4191157Z 15867 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.7492345Z 16199 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:11.7507268Z 16199 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.7579189Z 16207 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:11.7582190Z 16207 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+package	UNKNOWN STEP	2026-12-15T04:58:12.8801001Z 17329 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+package	UNKNOWN STEP	2026-12-15T04:58:12.8803218Z 17329 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+package	UNKNOWN STEP	2026-12-15T04:58:13.2675427Z 17716 INFO: Processing standard module hook 'hook-mako.codegen.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:13.7423008Z 18190 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:14.9924827Z 19441 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:16.8523100Z 21301 INFO: Processing standard module hook 'hook-opentelemetry.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:17.5043728Z 21952 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:17.6756269Z 22124 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:17.7809956Z 22230 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:18.1115570Z 22560 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:18.2901205Z 22739 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:19.6079399Z 24057 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0667274Z 25515 INFO: Analyzing hidden import 'uvicorn.__main__'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0672628Z 25515 INFO: Analyzing hidden import 'uvicorn.lifespan'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0677393Z 25517 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0690091Z 25517 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0742226Z 25523 INFO: Analyzing hidden import 'uvicorn.loops'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0746775Z 25523 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0756964Z 25523 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0776890Z 25527 INFO: Analyzing hidden import 'uvicorn.loops.zuvloop'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0787041Z 25528 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0797090Z 25529 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0807807Z 25530 INFO: Analyzing hidden import 'uvicorn.workers'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0848442Z 25534 INFO: Analyzing hidden import 'websockets.__main__'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0923369Z 25542 INFO: Analyzing hidden import 'websockets.auth'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0974734Z 25545 INFO: Analyzing hidden import 'websockets.connection'
+package	UNKNOWN STEP	2026-12-15T04:58:21.0982457Z 25547 INFO: Analyzing hidden import 'websockets.legacy.client'
+package	UNKNOWN STEP	2026-12-15T04:58:21.1130817Z 25561 INFO: Analyzing hidden import 'websockets.sync'
+package	UNKNOWN STEP	2026-12-15T04:58:21.1136073Z 25563 INFO: Analyzing hidden import 'websockets.sync.client'
+package	UNKNOWN STEP	2026-12-15T04:58:21.1707661Z 25619 INFO: Analyzing hidden import 'websockets.sync.router'
+package	UNKNOWN STEP	2026-12-15T04:58:21.1919442Z 25641 INFO: Analyzing hidden import 'websockets.trio'
+package	UNKNOWN STEP	2026-12-15T04:58:21.1923893Z 25641 INFO: Analyzing hidden import 'websockets.trio.client'
+package	UNKNOWN STEP	2026-12-15T04:58:21.2490666Z 25698 INFO: Analyzing hidden import 'websockets.trio.router'
+package	UNKNOWN STEP	2026-12-15T04:58:21.2665000Z 25715 INFO: Analyzing hidden import 'app.domain.device_bind'
+package	UNKNOWN STEP	2026-12-15T04:58:21.2917733Z 25740 INFO: Analyzing hidden import 'app.domain.firstrun_watchdog'
+package	UNKNOWN STEP	2026-12-15T04:58:21.3119280Z 25760 INFO: Analyzing hidden import 'app.domain.qualification'
+package	UNKNOWN STEP	2026-12-15T04:58:21.3242927Z 25773 INFO: Analyzing hidden import 'app.domain.qualification_applicability'
+package	UNKNOWN STEP	2026-12-15T04:58:21.3334175Z 25781 INFO: Analyzing hidden import 'app.domain.qualification_evidence'
+package	UNKNOWN STEP	2026-12-15T04:58:21.3523514Z 25802 INFO: Analyzing hidden import 'app.domain.runtime_acquisition'
+package	UNKNOWN STEP	2026-12-15T04:58:21.4588125Z 25908 INFO: Analyzing hidden import 'app.domain.runtime_enrollment'
+package	UNKNOWN STEP	2026-12-15T04:58:21.6070107Z 26056 INFO: Analyzing hidden import 'app.domain.runtime_integration'
+package	UNKNOWN STEP	2026-12-15T04:58:21.6247459Z 26074 INFO: Processing module hooks (post-graph stage)...
+package	UNKNOWN STEP	2026-12-15T04:58:21.9776895Z 26426 WARNING: Hidden import "tzdata" not found!
+package	UNKNOWN STEP	2026-12-15T04:58:22.2669206Z 26715 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:22.5497904Z 26998 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:22.9177794Z 27367 WARNING: Hidden import "pysqlite2" not found!
+package	UNKNOWN STEP	2026-12-15T04:58:22.9180479Z 27367 WARNING: Hidden import "MySQLdb" not found!
+package	UNKNOWN STEP	2026-12-15T04:58:23.0359433Z 27485 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+package	UNKNOWN STEP	2026-12-15T04:58:23.4354934Z 27885 INFO: Performing binary vs. data reclassification (54 entries)
+package	UNKNOWN STEP	2026-12-15T04:58:23.4486507Z 27896 INFO: Looking for ctypes DLLs
+package	UNKNOWN STEP	2026-12-15T04:58:23.5166010Z 27966 INFO: Analyzing run-time hooks ...
+package	UNKNOWN STEP	2026-12-15T04:58:23.5238561Z 27972 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+package	UNKNOWN STEP	2026-12-15T04:58:23.5266097Z 27976 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+package	UNKNOWN STEP	2026-12-15T04:58:23.5286109Z 27978 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+package	UNKNOWN STEP	2026-12-15T04:58:23.5308432Z 27980 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+package	UNKNOWN STEP	2026-12-15T04:58:23.5534716Z 28001 INFO: Creating base_library.zip...
+package	UNKNOWN STEP	2026-12-15T04:58:23.5755921Z 28023 INFO: Looking for dynamic libraries
+package	UNKNOWN STEP	2026-12-15T04:58:25.0431573Z 29492 INFO: Extra DLL search directories (AddDllDirectory): []
+package	UNKNOWN STEP	2026-12-15T04:58:25.0432497Z 29492 INFO: Extra DLL search directories (PATH): []
+package	UNKNOWN STEP	2026-12-15T04:58:26.2354436Z 30685 INFO: Warnings written to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\warn-atomic-backend.txt
+package	UNKNOWN STEP	2026-12-15T04:58:26.3934074Z 30842 INFO: Graph cross-reference written to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\xref-atomic-backend.html
+package	UNKNOWN STEP	2026-12-15T04:58:26.4399802Z 30889 INFO: checking PYZ
+package	UNKNOWN STEP	2026-12-15T04:58:26.4400424Z 30889 INFO: Building PYZ because PYZ-00.toc is non existent
+package	UNKNOWN STEP	2026-12-15T04:58:26.4401475Z 30889 INFO: Building PYZ (ZlibArchive) D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\PYZ-00.pyz
+package	UNKNOWN STEP	2026-12-15T04:58:28.2033395Z 32651 INFO: Building PYZ (ZlibArchive) D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\PYZ-00.pyz completed successfully.
+package	UNKNOWN STEP	2026-12-15T04:58:28.2511513Z 32700 INFO: checking PKG
+package	UNKNOWN STEP	2026-12-15T04:58:28.2512139Z 32700 INFO: Building PKG because PKG-00.toc is non existent
+package	UNKNOWN STEP	2026-12-15T04:58:28.2513128Z 32700 INFO: Building PKG (CArchive) atomic-backend.pkg
+package	UNKNOWN STEP	2026-12-15T04:58:28.2723083Z 32721 INFO: Building PKG (CArchive) atomic-backend.pkg completed successfully.
+package	UNKNOWN STEP	2026-12-15T04:58:28.2735061Z 32723 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+package	UNKNOWN STEP	2026-12-15T04:58:28.2736237Z 32723 INFO: checking EXE
+package	UNKNOWN STEP	2026-12-15T04:58:28.2736771Z 32723 INFO: Building EXE because EXE-00.toc is non existent
+package	UNKNOWN STEP	2026-12-15T04:58:28.2737357Z 32723 INFO: Building EXE from EXE-00.toc
+package	UNKNOWN STEP	2026-12-15T04:58:28.2738356Z 32723 INFO: Copying bootloader EXE to D:\a\AtomicAIStudio\AtomicAIStudio\backend\build\atomic-backend\atomic-backend.exe
+package	UNKNOWN STEP	2026-12-15T04:58:28.2764679Z 32724 INFO: Copying icon to EXE
+package	UNKNOWN STEP	2026-12-15T04:58:28.2788543Z 32728 INFO: Copying 0 resources to EXE
+package	UNKNOWN STEP	2026-12-15T04:58:28.2789603Z 32728 INFO: Embedding manifest in EXE
+package	UNKNOWN STEP	2026-12-15T04:58:28.2817766Z 32730 INFO: Appending PKG archive to EXE
+package	UNKNOWN STEP	2026-12-15T04:58:28.2895603Z 32738 INFO: Fixing EXE headers
+package	UNKNOWN STEP	2026-12-15T04:58:28.3880689Z 32837 INFO: Building EXE from EXE-00.toc completed successfully.
+package	UNKNOWN STEP	2026-12-15T04:58:28.3907452Z 32839 INFO: checking COLLECT
+package	UNKNOWN STEP	2026-12-15T04:58:28.3908738Z 32839 INFO: Building COLLECT because COLLECT-00.toc is non existent
+package	UNKNOWN STEP	2026-12-15T04:58:28.3911225Z 32839 INFO: Building COLLECT COLLECT-00.toc
+package	UNKNOWN STEP	2026-12-15T04:58:29.1717810Z 33621 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+package	UNKNOWN STEP	2026-12-15T04:58:29.1762589Z 33625 INFO: Build complete! The results are available in: D:\a\AtomicAIStudio\AtomicAIStudio\backend\dist
+package	UNKNOWN STEP	2026-12-15T04:58:29.4272896Z ##[group]Run python -m governance.environment emit --out "env-identity/env-package-49464062375-1.json" --commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --run "49464062375" --attempt "1" --job "package" && python -m governance.environment check --record "env-identity/env-package-49464062375-1.json" --expect-commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --expect-run "49464062375" --expect-attempt "1" --expect-job "package" --expect-env-key "ci-windows-py3.12"
+package	UNKNOWN STEP	2026-12-15T04:58:29.4276267Z ^[[36;1mpython -m governance.environment emit --out "env-identity/env-package-49464062375-1.json" --commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --run "49464062375" --attempt "1" --job "package" && python -m governance.environment check --record "env-identity/env-package-49464062375-1.json" --expect-commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --expect-run "49464062375" --expect-attempt "1" --expect-job "package" --expect-env-key "ci-windows-py3.12"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:29.4356564Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:29.4356918Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:29.4357211Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:29.4357699Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:29.4358166Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:29.4358586Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:29.4358990Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:29.4359317Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:30.0226561Z env-identity emitted: env-identity/env-package-49464062375-1.json inventory=0ef58109435c6474ac23fc4bb966de9bb138ab9304a158a39ee935dd872a82aa
+package	UNKNOWN STEP	2026-12-15T04:58:30.1443733Z env-identity check PASS: env-identity/env-package-49464062375-1.json
+package	UNKNOWN STEP	2026-12-15T04:58:30.3133599Z ##[group]Run python -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-package-py3.12.json --env-key ci-windows-package-py3.12 --inventory "env-identity/env-package-49464062375-1.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-package.json"
+package	UNKNOWN STEP	2026-12-15T04:58:30.3137623Z ^[[36;1mpython -m governance.dep_lock evaluate-drift --lock dep-locks/ci-windows-package-py3.12.json --env-key ci-windows-package-py3.12 --inventory "env-identity/env-package-49464062375-1.json" --resolver-from-inventory --ambient dep-locks/declared-ambient.json --out "dep-run/drift-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:30.3238879Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:30.3239468Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:30.3239932Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:30.3240756Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:30.3241603Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:30.3242323Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:30.3243394Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:30.3243961Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:30.7264754Z evaluate-drift: pass
+package	UNKNOWN STEP	2026-12-15T04:58:30.8961799Z ##[group]Run $b64 = "eyJiaW5kaW5nIjp7ImNpX2F0dGVtcHQiOiIxIiwiY2lfam9iIjoiYmFja2VuZC0zMTIiLCJjaV9ydW5faWQiOiI0OTQ2NDA2MjM3NSIsImNvbW1pdCI6IjIxYzg0YTZjZTBhYzU4MmJlMjJhMmViMmU4MTU5Y2Y4MTNjZDM1NjQiLCJzaGFyZCI6eyJjb3VudCI6MywiaW5kZXgiOjB9LCJzb3VyY2UiOiJjaSIsInRyZWUiOiJmZDQyODBjYmY0OTc5OGFmYWU1ZjVhN2FkY2Q5ODU4NGRiMDFiMjZkIn0sImNsYXNzZXMiOnsiYmluZGluZyI6ImFzc2VydGVkIiwiaW50ZXJwcmV0ZXIiOiJvYnNlcnZlZCIsInBsYXRmb3JtIjoib2JzZXJ2ZWQiLCJyZXNvbHZlZF9pbnZlbnRvcnkiOiJvYnNlcnZlZCJ9LCJlbnZfa2V5IjoiY2ktd2luZG93cy1weTMuMTIiLCJpbnRlcnByZXRlciI6eyJpbXBsZW1lbnRhdGlvbiI6IkNQeXRob24iLCJtYWNoaW5lIjoiQU1ENjQiLCJwbGF0Zm9ybSI6IndpbjMyIiwicHl0ZXN0IjoiOS4yLjAiLCJ2ZXJzaW9uIjoiMy4xMi4xMCJ9LCJsaW1pdGF0aW9ucyI6WyJEaXN0cmlidXRpb24gbmFtZXMgYW5kIHZlcnNpb25zIGRvIG5vdCBlc3RhYmxpc2ggcGFja2FnZS1maWxlIGludGVncml0eSwgY29tcGxldGUgZGVwZW5kZW5jeSBwcm92ZW5hbmNlIG9yIHN1cHBseS1jaGFpbiBhdHRlc3RhdGlvbi4iLCJUaGUgaW5zdGFsbGVkIGRpc3RyaWJ1dGlvbiBpbnZlbnRvcnkgb2YgdGhlIGNvbGxlY3RpbmcgaW50ZXJwcmV0ZXIgaXMgbm90IHRoZSBkZXBlbmRlbmN5IGNvbnRlbnQgb2YgYW55IGZyb3plbiBleGVjdXRhYmxlIG9yIGluc3RhbGxlci4iLCJNYXRjaGluZyBpbnZlbnRvcmllcyBhbG9uZSBkbyBub3QgZXN0YWJsaXNoIGZ1bGwgZW52aXJvbm1lbnQgZXF1aXZhbGVuY2U7IGludGVycHJldGVyIGFuZCBwbGF0Zm9ybSBpZGVudGl0aWVzIGFyZSBjb21wYXJlZCBzZXBhcmF0ZWx5IGFuZCBlcXVpdmFsZW5jZSBpcyBuZXZlciBpbmZlcnJlZC4iLCJCaW5kaW5nIGZpZWxkcyBhcmUgYXNzZXJ0ZWQsIG5vdCBpbmRlcGVuZGVudGx5IHZlcmlmaWVkOyBpbnRlcnByZXRlciwgcGxhdGZvcm0gYW5kIGludmVudG9yeSBmaWVsZHMgYXJlIG9ic2VydmVkIGJ5IHRoZSBleGVjdXRpbmcgaW50ZXJwcmV0ZXIuIl0sInBsYXRmb3JtIjp7Im1hY2hpbmUiOiJBTUQ2NCIsInJlbGVhc2UiOiIyMDI1U2VydmVyIiwic3lzdGVtIjoiV2luZG93cyJ9LCJyZWNvcmRfc2hhMjU2IjoiODAyNDFiZTMzYmZmZmNjYTRjZWZkNDY1NGI5MDQxNWU4MjcwZGVmN2ZmMjg0MGM5YTQ3NzFlYTliNTg1NzE0ZCIsInJlc29sdmVkX2ludmVudG9yeSI6eyJjb21wbGV0ZW5lc3MiOiJjb21wbGV0ZSIsImNvbmZsaWN0aW5nX2R1cGxpY2F0ZXMiOltdLCJjb3VudCI6NDYsImVudHJpZXMiOlt7Im5hbWUiOiJhbGVtYmljIiwibmFtZV9yZXBvcnRlZCI6ImFsZW1iaWMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIwLjEifSx7Im5hbWUiOiJhbm5vdGF0ZWQtZG9jIiwibmFtZV9yZXBvcnRlZCI6ImFubm90YXRlZC1kb2MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjAuNyJ9LHsibmFtZSI6ImFubm90YXRlZC10eXBlcyIsIm5hbWVfcmVwb3J0ZWQiOiJhbm5vdGF0ZWQtdHlwZXMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjguMCJ9LHsibmFtZSI6ImFueWlvIiwibmFtZV9yZXBvcnRlZCI6ImFueWlvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4xNi4wIn0seyJuYW1lIjoiYXJnY29tcGxldGUiLCJuYW1lX3JlcG9ydGVkIjoiYXJnY29tcGxldGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIzLjguMCJ9LHsibmFtZSI6ImF0b21pYy1kcmVhbS1lbmdpbmUtYmFja2VuZCIsIm5hbWVfcmVwb3J0ZWQiOiJhdG9taWMtZHJlYW0tZW5naW5lLWJhY2tlbmQiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjEuMCJ9LHsibmFtZSI6ImF2IiwibmFtZV9yZXBvcnRlZCI6ImF2Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMTkuMS4wIn0seyJuYW1lIjoiY2VydGlmaSIsIm5hbWVfcmVwb3J0ZWQiOiJjZXJ0aWZpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMjAyNi4xMS4yMCJ9LHsibmFtZSI6ImNsaWNrIiwibmFtZV9yZXBvcnRlZCI6ImNsaWNrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiOC41LjEifSx7Im5hbWUiOiJjb2xvcmFtYSIsIm5hbWVfcmVwb3J0ZWQiOiJjb2xvcmFtYSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuNC42In0seyJuYW1lIjoiZmFzdGFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJmYXN0YXBpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNjguMCJ9LHsibmFtZSI6ImZpbGVsb2NrIiwibmFtZV9yZXBvcnRlZCI6ImZpbGVsb2NrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4zLjMifSx7Im5hbWUiOiJoMTEiLCJuYW1lX3JlcG9ydGVkIjoiaDExIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNi4wIn0seyJuYW1lIjoiaHR0cGNvcmUiLCJuYW1lX3JlcG9ydGVkIjoiaHR0cGNvcmUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjAuOSJ9LHsibmFtZSI6Imh0dHB0b29scyIsIm5hbWVfcmVwb3J0ZWQiOiJodHRwdG9vbHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjkuMCJ9LHsibmFtZSI6Imh0dHB4IiwibmFtZV9yZXBvcnRlZCI6Imh0dHB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4yOS4wIn0seyJuYW1lIjoiaWRuYSIsIm5hbWVfcmVwb3J0ZWQiOiJpZG5hIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4yMiJ9LHsibmFtZSI6ImluaWNvbmZpZyIsIm5hbWVfcmVwb3J0ZWQiOiJpbmljb25maWciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjMuMSJ9LHsibmFtZSI6Im1ha28iLCJuYW1lX3JlcG9ydGVkIjoiTWFrbyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNC4zIn0seyJuYW1lIjoibWFya3Vwc2FmZSIsIm5hbWVfcmVwb3J0ZWQiOiJNYXJrdXBTYWZlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4wLjQifSx7Im5hbWUiOiJvcGVudGVsZW1ldHJ5LWFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJvcGVudGVsZW1ldHJ5LWFwaSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNDUuMyJ9LHsibmFtZSI6InBhY2thZ2luZyIsIm5hbWVfcmVwb3J0ZWQiOiJwYWNrYWdpbmciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi40In0seyJuYW1lIjoicGlsbG93IiwibmFtZV9yZXBvcnRlZCI6InBpbGxvdyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEzLjAuMCJ9LHsibmFtZSI6InBpcCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXAiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi4zIn0seyJuYW1lIjoicGlweCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4xOS4zIn0seyJuYW1lIjoicGxhdGZvcm1kaXJzIiwibmFtZV9yZXBvcnRlZCI6InBsYXRmb3JtZGlycyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTQuOSJ9LHsibmFtZSI6InBsdWdneSIsIm5hbWVfcmVwb3J0ZWQiOiJwbHVnZ3kiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjcuMCJ9LHsibmFtZSI6InBzdXRpbCIsIm5hbWVfcmVwb3J0ZWQiOiJwc3V0aWwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI3LjIuMiJ9LHsibmFtZSI6InB5ZGFudGljIiwibmFtZV9yZXBvcnRlZCI6InB5ZGFudGljIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi4xNC40In0seyJuYW1lIjoicHlkYW50aWMtY29yZSIsIm5hbWVfcmVwb3J0ZWQiOiJweWRhbnRpY19jb3JlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi41MC41In0seyJuYW1lIjoicHlkYW50aWMtc2V0dGluZ3MiLCJuYW1lX3JlcG9ydGVkIjoicHlkYW50aWMtc2V0dGluZ3MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjE2LjQifSx7Im5hbWUiOiJweWdtZW50cyIsIm5hbWVfcmVwb3J0ZWQiOiJQeWdtZW50cyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMjEuMCJ9LHsibmFtZSI6InB5dGVzdCIsIm5hbWVfcmVwb3J0ZWQiOiJweXRlc3QiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI5LjIuMCJ9LHsibmFtZSI6InB5dGVzdC1hc3luY2lvIiwibmFtZV9yZXBvcnRlZCI6InB5dGVzdC1hc3luY2lvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS41LjAifSx7Im5hbWUiOiJweXRob24tZG90ZW52IiwibmFtZV9yZXBvcnRlZCI6InB5dGhvbi1kb3RlbnYiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIuNCJ9LHsibmFtZSI6InB5eWFtbCIsIm5hbWVfcmVwb3J0ZWQiOiJQeVlBTUwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI2LjAuNCJ9LHsibmFtZSI6InJ1ZmYiLCJuYW1lX3JlcG9ydGVkIjoicnVmZiIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuMTcuNyJ9LHsibmFtZSI6InNldHVwdG9vbHMiLCJuYW1lX3JlcG9ydGVkIjoic2V0dXB0b29scyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6Ijg0LjIuMSJ9LHsibmFtZSI6InNxbGFsY2hlbXkiLCJuYW1lX3JlcG9ydGVkIjoiU1FMQWxjaGVteSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMS4xMCJ9LHsibmFtZSI6InN0YXJsZXR0ZSIsIm5hbWVfcmVwb3J0ZWQiOiJzdGFybGV0dGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjEwLjAifSx7Im5hbWUiOiJ0eXBpbmctZXh0ZW5zaW9ucyIsIm5hbWVfcmVwb3J0ZWQiOiJ0eXBpbmdfZXh0ZW5zaW9ucyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTYuMCJ9LHsibmFtZSI6InR5cGluZy1pbnNwZWN0aW9uIiwibmFtZV9yZXBvcnRlZCI6InR5cGluZy1pbnNwZWN0aW9uIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC40LjUifSx7Im5hbWUiOiJ1c2VycGF0aCIsIm5hbWVfcmVwb3J0ZWQiOiJ1c2VycGF0aCIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuOS4yIn0seyJuYW1lIjoidXZpY29ybiIsIm5hbWVfcmVwb3J0ZWQiOiJ1dmljb3JuIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC41Ni4wIn0seyJuYW1lIjoid2F0Y2hmaWxlcyIsIm5hbWVfcmVwb3J0ZWQiOiJ3YXRjaGZpbGVzIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4zLjAifSx7Im5hbWUiOiJ3ZWJzb2NrZXRzIiwibmFtZV9yZXBvcnRlZCI6IndlYnNvY2tldHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxNy40In1dLCJpZGVudGljYWxfZHVwbGljYXRlcyI6W10sInNjaGVtYSI6InJlc29sdmVkLWludmVudG9yeS92MSIsInNoYTI1NiI6Ijk5OTgyZWU1MDNlYWYwOTg4NzM5ZTM5YmFmOWE3MGE0ZmI3MDRjZDFhZTk0YmI2ZDk4NzU1MTdlMmY5NmNhZjgifSwic2NoZW1hIjoiZW52LWlkZW50aXR5L3YxIn0K"
+package	UNKNOWN STEP	2026-12-15T04:58:30.9704873Z ^[[36;1m$b64 = "eyJiaW5kaW5nIjp7ImNpX2F0dGVtcHQiOiIxIiwiY2lfam9iIjoiYmFja2VuZC0zMTIiLCJjaV9ydW5faWQiOiI0OTQ2NDA2MjM3NSIsImNvbW1pdCI6IjIxYzg0YTZjZTBhYzU4MmJlMjJhMmViMmU4MTU5Y2Y4MTNjZDM1NjQiLCJzaGFyZCI6eyJjb3VudCI6MywiaW5kZXgiOjB9LCJzb3VyY2UiOiJjaSIsInRyZWUiOiJmZDQyODBjYmY0OTc5OGFmYWU1ZjVhN2FkY2Q5ODU4NGRiMDFiMjZkIn0sImNsYXNzZXMiOnsiYmluZGluZyI6ImFzc2VydGVkIiwiaW50ZXJwcmV0ZXIiOiJvYnNlcnZlZCIsInBsYXRmb3JtIjoib2JzZXJ2ZWQiLCJyZXNvbHZlZF9pbnZlbnRvcnkiOiJvYnNlcnZlZCJ9LCJlbnZfa2V5IjoiY2ktd2luZG93cy1weTMuMTIiLCJpbnRlcnByZXRlciI6eyJpbXBsZW1lbnRhdGlvbiI6IkNQeXRob24iLCJtYWNoaW5lIjoiQU1ENjQiLCJwbGF0Zm9ybSI6IndpbjMyIiwicHl0ZXN0IjoiOS4yLjAiLCJ2ZXJzaW9uIjoiMy4xMi4xMCJ9LCJsaW1pdGF0aW9ucyI6WyJEaXN0cmlidXRpb24gbmFtZXMgYW5kIHZlcnNpb25zIGRvIG5vdCBlc3RhYmxpc2ggcGFja2FnZS1maWxlIGludGVncml0eSwgY29tcGxldGUgZGVwZW5kZW5jeSBwcm92ZW5hbmNlIG9yIHN1cHBseS1jaGFpbiBhdHRlc3RhdGlvbi4iLCJUaGUgaW5zdGFsbGVkIGRpc3RyaWJ1dGlvbiBpbnZlbnRvcnkgb2YgdGhlIGNvbGxlY3RpbmcgaW50ZXJwcmV0ZXIgaXMgbm90IHRoZSBkZXBlbmRlbmN5IGNvbnRlbnQgb2YgYW55IGZyb3plbiBleGVjdXRhYmxlIG9yIGluc3RhbGxlci4iLCJNYXRjaGluZyBpbnZlbnRvcmllcyBhbG9uZSBkbyBub3QgZXN0YWJsaXNoIGZ1bGwgZW52aXJvbm1lbnQgZXF1aXZhbGVuY2U7IGludGVycHJldGVyIGFuZCBwbGF0Zm9ybSBpZGVudGl0aWVzIGFyZSBjb21wYXJlZCBzZXBhcmF0ZWx5IGFuZCBlcXVpdmFsZW5jZSBpcyBuZXZlciBpbmZlcnJlZC4iLCJCaW5kaW5nIGZpZWxkcyBhcmUgYXNzZXJ0ZWQsIG5vdCBpbmRlcGVuZGVudGx5IHZlcmlmaWVkOyBpbnRlcnByZXRlciwgcGxhdGZvcm0gYW5kIGludmVudG9yeSBmaWVsZHMgYXJlIG9ic2VydmVkIGJ5IHRoZSBleGVjdXRpbmcgaW50ZXJwcmV0ZXIuIl0sInBsYXRmb3JtIjp7Im1hY2hpbmUiOiJBTUQ2NCIsInJlbGVhc2UiOiIyMDI1U2VydmVyIiwic3lzdGVtIjoiV2luZG93cyJ9LCJyZWNvcmRfc2hhMjU2IjoiODAyNDFiZTMzYmZmZmNjYTRjZWZkNDY1NGI5MDQxNWU4MjcwZGVmN2ZmMjg0MGM5YTQ3NzFlYTliNTg1NzE0ZCIsInJlc29sdmVkX2ludmVudG9yeSI6eyJjb21wbGV0ZW5lc3MiOiJjb21wbGV0ZSIsImNvbmZsaWN0aW5nX2R1cGxpY2F0ZXMiOltdLCJjb3VudCI6NDYsImVudHJpZXMiOlt7Im5hbWUiOiJhbGVtYmljIiwibmFtZV9yZXBvcnRlZCI6ImFsZW1iaWMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIwLjEifSx7Im5hbWUiOiJhbm5vdGF0ZWQtZG9jIiwibmFtZV9yZXBvcnRlZCI6ImFubm90YXRlZC1kb2MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjAuNyJ9LHsibmFtZSI6ImFubm90YXRlZC10eXBlcyIsIm5hbWVfcmVwb3J0ZWQiOiJhbm5vdGF0ZWQtdHlwZXMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjguMCJ9LHsibmFtZSI6ImFueWlvIiwibmFtZV9yZXBvcnRlZCI6ImFueWlvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4xNi4wIn0seyJuYW1lIjoiYXJnY29tcGxldGUiLCJuYW1lX3JlcG9ydGVkIjoiYXJnY29tcGxldGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIzLjguMCJ9LHsibmFtZSI6ImF0b21pYy1kcmVhbS1lbmdpbmUtYmFja2VuZCIsIm5hbWVfcmVwb3J0ZWQiOiJhdG9taWMtZHJlYW0tZW5naW5lLWJhY2tlbmQiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjEuMCJ9LHsibmFtZSI6ImF2IiwibmFtZV9yZXBvcnRlZCI6ImF2Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMTkuMS4wIn0seyJuYW1lIjoiY2VydGlmaSIsIm5hbWVfcmVwb3J0ZWQiOiJjZXJ0aWZpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMjAyNi4xMS4yMCJ9LHsibmFtZSI6ImNsaWNrIiwibmFtZV9yZXBvcnRlZCI6ImNsaWNrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiOC41LjEifSx7Im5hbWUiOiJjb2xvcmFtYSIsIm5hbWVfcmVwb3J0ZWQiOiJjb2xvcmFtYSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuNC42In0seyJuYW1lIjoiZmFzdGFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJmYXN0YXBpIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNjguMCJ9LHsibmFtZSI6ImZpbGVsb2NrIiwibmFtZV9yZXBvcnRlZCI6ImZpbGVsb2NrIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiNC4zLjMifSx7Im5hbWUiOiJoMTEiLCJuYW1lX3JlcG9ydGVkIjoiaDExIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4xNi4wIn0seyJuYW1lIjoiaHR0cGNvcmUiLCJuYW1lX3JlcG9ydGVkIjoiaHR0cGNvcmUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjAuOSJ9LHsibmFtZSI6Imh0dHB0b29scyIsIm5hbWVfcmVwb3J0ZWQiOiJodHRwdG9vbHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjkuMCJ9LHsibmFtZSI6Imh0dHB4IiwibmFtZV9yZXBvcnRlZCI6Imh0dHB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC4yOS4wIn0seyJuYW1lIjoiaWRuYSIsIm5hbWVfcmVwb3J0ZWQiOiJpZG5hIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4yMiJ9LHsibmFtZSI6ImluaWNvbmZpZyIsIm5hbWVfcmVwb3J0ZWQiOiJpbmljb25maWciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjMuMSJ9LHsibmFtZSI6Im1ha28iLCJuYW1lX3JlcG9ydGVkIjoiTWFrbyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNC4zIn0seyJuYW1lIjoibWFya3Vwc2FmZSIsIm5hbWVfcmVwb3J0ZWQiOiJNYXJrdXBTYWZlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMy4wLjQifSx7Im5hbWUiOiJvcGVudGVsZW1ldHJ5LWFwaSIsIm5hbWVfcmVwb3J0ZWQiOiJvcGVudGVsZW1ldHJ5LWFwaSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuNDUuMyJ9LHsibmFtZSI6InBhY2thZ2luZyIsIm5hbWVfcmVwb3J0ZWQiOiJwYWNrYWdpbmciLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi40In0seyJuYW1lIjoicGlsbG93IiwibmFtZV9yZXBvcnRlZCI6InBpbGxvdyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEzLjAuMCJ9LHsibmFtZSI6InBpcCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXAiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyNi4zIn0seyJuYW1lIjoicGlweCIsIm5hbWVfcmVwb3J0ZWQiOiJwaXB4Iiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4xOS4zIn0seyJuYW1lIjoicGxhdGZvcm1kaXJzIiwibmFtZV9yZXBvcnRlZCI6InBsYXRmb3JtZGlycyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTQuOSJ9LHsibmFtZSI6InBsdWdneSIsIm5hbWVfcmVwb3J0ZWQiOiJwbHVnZ3kiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjcuMCJ9LHsibmFtZSI6InBzdXRpbCIsIm5hbWVfcmVwb3J0ZWQiOiJwc3V0aWwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI3LjIuMiJ9LHsibmFtZSI6InB5ZGFudGljIiwibmFtZV9yZXBvcnRlZCI6InB5ZGFudGljIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi4xNC40In0seyJuYW1lIjoicHlkYW50aWMtY29yZSIsIm5hbWVfcmVwb3J0ZWQiOiJweWRhbnRpY19jb3JlIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMi41MC41In0seyJuYW1lIjoicHlkYW50aWMtc2V0dGluZ3MiLCJuYW1lX3JlcG9ydGVkIjoicHlkYW50aWMtc2V0dGluZ3MiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIyLjE2LjQifSx7Im5hbWUiOiJweWdtZW50cyIsIm5hbWVfcmVwb3J0ZWQiOiJQeWdtZW50cyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMjEuMCJ9LHsibmFtZSI6InB5dGVzdCIsIm5hbWVfcmVwb3J0ZWQiOiJweXRlc3QiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI5LjIuMCJ9LHsibmFtZSI6InB5dGVzdC1hc3luY2lvIiwibmFtZV9yZXBvcnRlZCI6InB5dGVzdC1hc3luY2lvIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS41LjAifSx7Im5hbWUiOiJweXRob24tZG90ZW52IiwibmFtZV9yZXBvcnRlZCI6InB5dGhvbi1kb3RlbnYiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjIuNCJ9LHsibmFtZSI6InB5eWFtbCIsIm5hbWVfcmVwb3J0ZWQiOiJQeVlBTUwiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiI2LjAuNCJ9LHsibmFtZSI6InJ1ZmYiLCJuYW1lX3JlcG9ydGVkIjoicnVmZiIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjAuMTcuNyJ9LHsibmFtZSI6InNldHVwdG9vbHMiLCJuYW1lX3JlcG9ydGVkIjoic2V0dXB0b29scyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6Ijg0LjIuMSJ9LHsibmFtZSI6InNxbGFsY2hlbXkiLCJuYW1lX3JlcG9ydGVkIjoiU1FMQWxjaGVteSIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjIuMS4xMCJ9LHsibmFtZSI6InN0YXJsZXR0ZSIsIm5hbWVfcmVwb3J0ZWQiOiJzdGFybGV0dGUiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxLjEwLjAifSx7Im5hbWUiOiJ0eXBpbmctZXh0ZW5zaW9ucyIsIm5hbWVfcmVwb3J0ZWQiOiJ0eXBpbmdfZXh0ZW5zaW9ucyIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjQuMTYuMCJ9LHsibmFtZSI6InR5cGluZy1pbnNwZWN0aW9uIiwibmFtZV9yZXBvcnRlZCI6InR5cGluZy1pbnNwZWN0aW9uIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC40LjUifSx7Im5hbWUiOiJ1c2VycGF0aCIsIm5hbWVfcmVwb3J0ZWQiOiJ1c2VycGF0aCIsInN0YXR1cyI6Im9rIiwidmVyc2lvbiI6IjEuOS4yIn0seyJuYW1lIjoidXZpY29ybiIsIm5hbWVfcmVwb3J0ZWQiOiJ1dmljb3JuIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC41Ni4wIn0seyJuYW1lIjoid2F0Y2hmaWxlcyIsIm5hbWVfcmVwb3J0ZWQiOiJ3YXRjaGZpbGVzIiwic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMS4zLjAifSx7Im5hbWUiOiJ3ZWJzb2NrZXRzIiwibmFtZV9yZXBvcnRlZCI6IndlYnNvY2tldHMiLCJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIxNy40In1dLCJpZGVudGljYWxfZHVwbGljYXRlcyI6W10sInNjaGVtYSI6InJlc29sdmVkLWludmVudG9yeS92MSIsInNoYTI1NiI6Ijk5OTgyZWU1MDNlYWYwOTg4NzM5ZTM5YmFmOWE3MGE0ZmI3MDRjZDFhZTk0YmI2ZDk4NzU1MTdlMmY5NmNhZjgifSwic2NoZW1hIjoiZW52LWlkZW50aXR5L3YxIn0K"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:31.0078820Z ^[[36;1mif (-not $b64) { Write-Error "empty backend-312-union reference output - union-verified producer evidence unavailable"; exit 1 }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:31.0079724Z ^[[36;1m[IO.File]::WriteAllBytes("ref-env-identity/reference-env-identity.json", [Convert]::FromBase64String($b64))^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:31.0153697Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:31.0154058Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:31.0154324Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.0154783Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:31.0155237Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.0155671Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.0156078Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.0156391Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:31.4631799Z ##[group]Run python -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-package-49464062375-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --expect-run "49464062375" --expect-attempt "1" --producer-job backend-312 --expect-shard-index 0 --expect-shard-count 3 --out "dep-run/packaging-package.json"
+package	UNKNOWN STEP	2026-12-15T04:58:31.4635462Z ^[[36;1mpython -m governance.dep_lock compare-packaging --reference-inventory "ref-env-identity/reference-env-identity.json" --pkg-inventory "env-identity/env-package-49464062375-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --expect-commit "21c84a6ce0ac582be22a2eb2e8159cf813cd3564" --expect-run "49464062375" --expect-attempt "1" --producer-job backend-312 --expect-shard-index 0 --expect-shard-count 3 --out "dep-run/packaging-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:31.4711786Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:31.4712148Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:31.4712423Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.4712896Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:31.4713366Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.4713773Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.4714206Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:31.4714544Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:31.9059045Z compare-packaging: pass
+package	UNKNOWN STEP	2026-12-15T04:58:32.0643431Z ##[group]Run python -m governance.dep_lock compare-packaging --reference-lock dep-locks/ci-windows-py3.12.json --pkg-inventory "env-identity/env-package-49464062375-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --out "dep-run/packaging-lock-package.json"
+package	UNKNOWN STEP	2026-12-15T04:58:32.0645700Z ^[[36;1mpython -m governance.dep_lock compare-packaging --reference-lock dep-locks/ci-windows-py3.12.json --pkg-inventory "env-identity/env-package-49464062375-1.json" --declared dep-locks/declared-ambient.json --env-key ci-windows-package-py3.12 --out "dep-run/packaging-lock-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:32.0725166Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:32.0725540Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:32.0725808Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.0726284Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:32.0726806Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.0727228Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.0727625Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.0727939Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:32.4833858Z compare-packaging: pass
+package	UNKNOWN STEP	2026-12-15T04:58:32.6128648Z ##[group]Run $ff = "backend/dist/atomic-backend/_internal/ffmpeg/bin"
+package	UNKNOWN STEP	2026-12-15T04:58:32.6129222Z ^[[36;1m$ff = "backend/dist/atomic-backend/_internal/ffmpeg/bin"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:32.6129721Z ^[[36;1mif (-not ((Test-Path "$ff/ffmpeg.exe") -and (Test-Path "$ff/ffprobe.exe"))) {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:32.6130209Z ^[[36;1m  throw "frozen build missing bundled ffmpeg/ffprobe"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:32.6130522Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:32.6201337Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:32.6201767Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:32.6202043Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.6202529Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:32.6202987Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.6203414Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.6203924Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:32.6204246Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:33.0353692Z ##[group]Run $d = New-Item -ItemType Directory -Force "$env:TEMP\atomic-smoke-$PID"
+package	UNKNOWN STEP	2026-12-15T04:58:33.0354764Z ^[[36;1m$d = New-Item -ItemType Directory -Force "$env:TEMP\atomic-smoke-$PID"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0355443Z ^[[36;1m$err = "$d\err.log"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0356371Z ^[[36;1m$p = Start-Process "backend/dist/atomic-backend/atomic-backend.exe" `^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0357258Z ^[[36;1m  -ArgumentList "--port 8899 --token smoketok --data-dir `"$d`"" `^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0358182Z ^[[36;1m  -PassThru -RedirectStandardError $err -RedirectStandardOutput "$d\out.log"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0358934Z ^[[36;1m$ok = $false^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0359388Z ^[[36;1mfor ($i = 0; $i -lt 90 -and -not $p.HasExited; $i++) {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0359910Z ^[[36;1m  try {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0360456Z ^[[36;1m    $h = Invoke-RestMethod "http://127.0.0.1:8899/health" -TimeoutSec 3^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0361134Z ^[[36;1m    if ($h) { $ok = $true; break }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0361663Z ^[[36;1m  } catch { Start-Sleep -Seconds 1 }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0362111Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0362410Z ^[[36;1m$compat = $false^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0362763Z ^[[36;1mif ($ok) {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0363076Z ^[[36;1m  try {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0363601Z ^[[36;1m    $r = Invoke-RestMethod "http://127.0.0.1:8899/api/compatibility" `^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0364411Z ^[[36;1m      -Headers @{ 'X-Atomic-Token' = 'smoketok' } -TimeoutSec 15^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0365092Z ^[[36;1m    if ($r.models.Count -gt 0) { $compat = $true }^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0365866Z ^[[36;1m  } catch {}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0366644Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0367130Z ^[[36;1mStop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0367734Z ^[[36;1mif (-not $ok) {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0368191Z ^[[36;1m  Write-Output "----- frozen backend stderr -----"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0368866Z ^[[36;1m  Get-Content $err -Tail 50 -ErrorAction SilentlyContinue^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0369663Z ^[[36;1m  throw "frozen backend failed its /health check — see stderr above"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0370290Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0370583Z ^[[36;1mif (-not $compat) {^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0371302Z ^[[36;1m  throw "frozen backend healthy but /api/compatibility empty — adapter registry incomplete"^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0372084Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:33.0468383Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-15T04:58:33.0468966Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:33.0469405Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:33.0470314Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:33.0471135Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:33.0471837Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:33.0472544Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:33.0473115Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:52.1151086Z ^[[31;1mException: ^[[0mD:\a\_temp\dfb02d67-47c2-4630-9dd9-a52c747bae51.ps1:29^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:52.1152889Z ^[[31;1m^[[0m^[[36;1mLine |^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:52.1154566Z ^[[31;1m^[[0m^[[36;1m^[[36;1m  29 | ^[[0m   ^[[36;1mthrow "frozen backend healthy but /api/compatibility empty — adapte^[[0m …^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:52.1156326Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m     | ^[[31;1m   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:52.1158045Z ^[[31;1m^[[0m^[[36;1m^[[36;1m^[[0m^[[36;1m^[[0m^[[36;1m^[[31;1m^[[31;1m^[[36;1m     | ^[[31;1mfrozen backend healthy but /api/compatibility empty — adapter registry incomplete^[[0m
+package	UNKNOWN STEP	2026-12-15T04:58:52.1413904Z ##[error]Process completed with exit code 1.
+package	UNKNOWN STEP	2026-12-15T04:58:52.1642241Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	UNKNOWN STEP	2026-12-15T04:58:52.1642704Z with:
+package	UNKNOWN STEP	2026-12-15T04:58:52.1642933Z   name: dep-enforcement-package-49464062375-1
+package	UNKNOWN STEP	2026-12-15T04:58:52.1643239Z   path: backend/dep-run/
+package	UNKNOWN STEP	2026-12-15T04:58:52.1643460Z   if-no-files-found: error
+package	UNKNOWN STEP	2026-12-15T04:58:52.1643680Z   retention-days: 90
+package	UNKNOWN STEP	2026-12-15T04:58:52.1643877Z   compression-level: 6
+package	UNKNOWN STEP	2026-12-15T04:58:52.1644069Z   overwrite: false
+package	UNKNOWN STEP	2026-12-15T04:58:52.1644272Z   include-hidden-files: false
+package	UNKNOWN STEP	2026-12-15T04:58:52.1644490Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:52.1644741Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:52.1645206Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:52.1645659Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:52.1646093Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:52.1646615Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:52.1646943Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:52.3808983Z (node:6268) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-15T04:58:52.3810308Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-15T04:58:52.3916919Z With the provided path, there will be 10 files uploaded
+package	UNKNOWN STEP	2026-12-15T04:58:52.3923661Z Artifact name is valid!
+package	UNKNOWN STEP	2026-12-15T04:58:52.3925911Z Root directory input is valid!
+package	UNKNOWN STEP	2026-12-15T04:58:52.6084233Z Beginning upload of artifact content to blob storage
+package	UNKNOWN STEP	2026-12-15T04:58:52.6521543Z (node:6268) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+package	UNKNOWN STEP	2026-12-15T04:58:52.6770539Z Uploaded bytes 9895
+package	UNKNOWN STEP	2026-12-15T04:58:52.6930094Z Finished uploading artifact content to blob storage!
+package	UNKNOWN STEP	2026-12-15T04:58:52.6931844Z SHA256 digest of uploaded artifact zip is 7fb9687953010fcf594ea5d57597df6ab82e7d708fb4dc3b6231ca72ce9a6ba1
+package	UNKNOWN STEP	2026-12-15T04:58:52.6934294Z Finalizing artifact upload
+package	UNKNOWN STEP	2026-12-15T04:58:53.0109832Z Artifact dep-enforcement-package-49464062375-1.zip successfully finalized. Artifact ID 16845138435
+package	UNKNOWN STEP	2026-12-15T04:58:53.0111363Z Artifact dep-enforcement-package-49464062375-1 has been successfully uploaded! Final size is 9895 bytes. Artifact ID is 16845138435
+package	UNKNOWN STEP	2026-12-15T04:58:53.0122181Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49464062375/artifacts/16845138435
+package	UNKNOWN STEP	2026-12-15T04:58:53.0447524Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	UNKNOWN STEP	2026-12-15T04:58:53.0448453Z with:
+package	UNKNOWN STEP	2026-12-15T04:58:53.0448704Z   name: environment-identity-package-49464062375-1
+package	UNKNOWN STEP	2026-12-15T04:58:53.0449131Z   path: backend/env-identity/env-package-49464062375-1.json
+package	UNKNOWN STEP	2026-12-15T04:58:53.0449486Z   if-no-files-found: error
+package	UNKNOWN STEP	2026-12-15T04:58:53.0449720Z   retention-days: 90
+package	UNKNOWN STEP	2026-12-15T04:58:53.0449951Z   compression-level: 6
+package	UNKNOWN STEP	2026-12-15T04:58:53.0450164Z   overwrite: false
+package	UNKNOWN STEP	2026-12-15T04:58:53.0450388Z   include-hidden-files: false
+package	UNKNOWN STEP	2026-12-15T04:58:53.0458934Z env:
+package	UNKNOWN STEP	2026-12-15T04:58:53.0459420Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:53.0460274Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+package	UNKNOWN STEP	2026-12-15T04:58:53.0461102Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:53.0461854Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:53.0462636Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+package	UNKNOWN STEP	2026-12-15T04:58:53.0463226Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-15T04:58:53.2537338Z (node:8008) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-15T04:58:53.2538114Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-15T04:58:53.2596213Z With the provided path, there will be 1 file uploaded
+package	UNKNOWN STEP	2026-12-15T04:58:53.2601794Z Artifact name is valid!
+package	UNKNOWN STEP	2026-12-15T04:58:53.2604187Z Root directory input is valid!
+package	UNKNOWN STEP	2026-12-15T04:58:53.4829834Z Beginning upload of artifact content to blob storage
+package	UNKNOWN STEP	2026-12-15T04:58:53.5036036Z (node:8008) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+package	UNKNOWN STEP	2026-12-15T04:58:53.5250234Z Uploaded bytes 1681
+package	UNKNOWN STEP	2026-12-15T04:58:53.5398552Z Finished uploading artifact content to blob storage!
+package	UNKNOWN STEP	2026-12-15T04:58:53.5400340Z SHA256 digest of uploaded artifact zip is bc7a9314117814a85a84a277c2702aabb4a6a73cb923d1fe45eaa0540cc7f827
+package	UNKNOWN STEP	2026-12-15T04:58:53.5402985Z Finalizing artifact upload
+package	UNKNOWN STEP	2026-12-15T04:58:53.8712781Z Artifact environment-identity-package-49464062375-1.zip successfully finalized. Artifact ID 16845347464
+package	UNKNOWN STEP	2026-12-15T04:58:53.8714965Z Artifact environment-identity-package-49464062375-1 has been successfully uploaded! Final size is 1681 bytes. Artifact ID is 16845347464
+package	UNKNOWN STEP	2026-12-15T04:58:53.8726159Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49464062375/artifacts/16845347464
+package	UNKNOWN STEP	2026-12-15T04:58:53.9110608Z Post job cleanup.
+package	UNKNOWN STEP	2026-12-15T04:58:54.1093108Z [command]"C:\Program Files\Git\bin\git.exe" version
+package	UNKNOWN STEP	2026-12-15T04:58:54.1501436Z git version 2.56.1.windows.2
+package	UNKNOWN STEP	2026-12-15T04:58:54.1572754Z Temporarily overriding HOME='D:\a\_temp\5559f035-c596-49c5-864d-664b69db115a' before making global git config changes
+package	UNKNOWN STEP	2026-12-15T04:58:54.1574061Z Adding repository directory to the temporary git global config as a safe directory
+package	UNKNOWN STEP	2026-12-15T04:58:54.1584565Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+package	UNKNOWN STEP	2026-12-15T04:58:54.1975049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+package	UNKNOWN STEP	2026-12-15T04:58:54.2370135Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+package	UNKNOWN STEP	2026-12-15T04:58:54.8025698Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+package	UNKNOWN STEP	2026-12-15T04:58:54.8362119Z http.https://github.com/.extraheader
+package	UNKNOWN STEP	2026-12-15T04:58:54.8410934Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+package	UNKNOWN STEP	2026-12-15T04:58:54.8792902Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+package	UNKNOWN STEP	2026-12-15T04:58:55.4571270Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+package	UNKNOWN STEP	2026-12-15T04:58:55.4947080Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+package	UNKNOWN STEP	2026-12-15T04:58:56.0891691Z Cleaning up orphan processes
+package	UNKNOWN STEP	2026-12-15T04:58:56.1470273Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

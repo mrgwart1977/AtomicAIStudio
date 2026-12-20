@@ -1,0 +1,26 @@
+{
+ "artifact": "rehp1civ-a-r551b-post-execution-reconciliation",
+ "schema": "rehp1civ-a-r551b-per/v1",
+ "created_utc_observed": "2026-12-08T23:35:00Z",
+ "candidate_at_delivery": {"commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0", "tree": "30ef95d450100372b6901bcd9339859fb0848df9", "worktree": "clean (0 porcelain)"},
+ "results": {
+  "V1-1B": {"expected": "4,932 ids, exit 0", "actual": "4,932 collected, exit 0, 2.13s; FR01+FR02+both regression identities present", "artifact": "v1b-collection.txt", "verdict": "PASS"},
+  "V2-1B": {"expected": "70 passed, 0 failed, exit 0", "actual": "70 passed, exit 0, 46.79s", "artifact": "v2b-focused.txt", "verdict": "PASS"},
+  "V3-1B": {"expected": "87 passed, 0 failed, exit 0", "actual": "87 passed, exit 0, 30.13s", "artifact": "v3b-governance.txt", "verdict": "PASS"},
+  "V4-1B": {"expected": "3 verifier invocations exit 0; inventory == 4 authorized files", "actual": "manifest/policy/change-inventory all exit 0, no-structural-failures; inventory exactly {timeline_export.py M, jobs.py M, test_c5b_export_cancel.py A, test_n1d_composite.py M}", "artifacts": ["v4b-manifest.txt","v4b-policy.txt","v4b-change-inventory.txt"], "verdict": "PASS"},
+  "V5-1B": {"expected": "4,932 collected; 4,915 passed; 0 failed; 17 skipped (frozen identities); exit 0", "actual": "4,915 passed, 17 skipped, 0 failed, exit 0, 2094.10s; 4,915+17=4,932 reconciles V1 collection; all 17 skip identities match frozen list exactly", "artifact": "v5b-full-suite.txt", "verdict": "PASS"}
+ },
+ "skip_reconciliation": "17/17 expected identities observed with expected reasons (6 protected-approved + 11 non-protected env); zero unexpected skips",
+ "regression_results": {
+  "test_composite_cancel_during_render_cleans_output": "PASSED (was the V5-R551 failure — now passes on successor source)",
+  "test_composite_masked_exit_cancel_cleans_output": "PASSED (new additive deterministic test)",
+  "test_export_cancel_terminates_and_preserves_sources": "PASSED (historical R5 CI-failed test passes locally on successor)",
+  "test_fr01_atomic_ordinary_failure_arbitration": "PASSED",
+  "test_fr02_integrity_unknown_and_cleanup_precedence": "PASSED"
+ },
+ "protected_baseline": "4,905 baseline unchanged; protected manifest digest enforced via --require-ratified exit 0; no protected removal/rename/weakening",
+ "immutability": "HEAD/tree/worktree verified before ops, during monitoring, post-V5 and at publication — unchanged",
+ "each_once": "all frozen ops executed exactly once, in order; no retry/repair/supplement",
+ "not_credited": "V6 full-suite success claim NOT extended to CI/merged-main context; C10 publication readiness NOT reached (requires separate authority)",
+ "overall": "ALL FROZEN OPERATIONS PASS — zero deviations"
+}

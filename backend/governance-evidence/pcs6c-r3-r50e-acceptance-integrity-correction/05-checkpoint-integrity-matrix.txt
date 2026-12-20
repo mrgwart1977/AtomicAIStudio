@@ -1,0 +1,17 @@
+R50E CHECKPOINT-INTEGRITY DECISION MATRIX (static)
+situation                          | prior checkpoint      | tmp artifact    | classification
+first successful checkpoint        | n/a -> published      | replaced        | partial evidence
+successful subsequent checkpoint   | preserved till replace| replaced        | partial evidence
+serialization failure              | PRESERVED (no replace)| removed, exc    | incomplete kept
+tmp creation/write failure         | PRESERVED             | removed, exc    | incomplete kept
+flush/fsync/close failure          | PRESERVED             | removed, exc    | incomplete kept
+os.replace failure                 | PRESERVED             | removed, exc    | incomplete kept
+tmp cleanup also fails             | PRESERVED             | orphaned tmp,   | incomplete kept +
+                                   |                       | original exc    | cleanup diagnostic
+crash after earlier checkpoints    | PRESERVED (complete=F)| n/a             | incomplete session
+complete session                   | all recs + complete=T | replaced        | complete evidence
+final persist failure              | prior checkpoint kept | removed, exc    | incomplete kept
+RULES: same-directory tmp (same filesystem), flush+fsync before replace,
+  single replace, no retries, failure propagates, only owned tmp cleaned.
+WINDOWS: os.replace atomic same-volume rename; handle closed via context
+  manager before replace; no destination sharing used by driver.

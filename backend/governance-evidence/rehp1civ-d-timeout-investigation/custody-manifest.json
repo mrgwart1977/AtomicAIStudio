@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1civ-d-timeout-investigation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T18:02:44Z",
+ "root": "backend/governance-evidence/rehp1civ-d-timeout-investigation",
+ "note": "OD67 investigation - 3.12 job cancelled at 75m timeout while Tests executing (~72%); uniform ~1.9x slowdown vs sibling 3.14 (supported inference: hosted-runner variance, not certified); zero observed test failures; full-rerun recovery assessed coherent; original occurrence permanently cancelled",
+ "entries": [
+  {
+   "path": "backend-312-job-log.txt",
+   "sha256": "fc0c43aabc7723e0b30895b06fa5a43294de2962c9f09cdd7aa9bc887fd46efb",
+   "bytes": 50411
+  },
+  {
+   "path": "backend-314-job-log.txt",
+   "sha256": "96e13f528cdc2f0d077d663dc86ed05d9a12498b7fd21bf5c17e9def699e4fdf",
+   "bytes": 1403118
+  },
+  {
+   "path": "governance-accept-log.txt",
+   "sha256": "ae88584ccce5654824d3be81b7567d74ea32ac57d302c9e6456bf38d98461108",
+   "bytes": 31403
+  },
+  {
+   "path": "investigation-record.json",
+   "sha256": "b89181a79b23b64fda544fa2c713ed28386cede75673f47a6e4fc7e3254e8c42",
+   "bytes": 6795
+  },
+  {
+   "path": "preservation-and-recommendations.json",
+   "sha256": "a75b95b5bae2e5857593a56b0c00407a9bb2f798279c62a0ba730855e26cc36e",
+   "bytes": 3086
+  },
+  {
+   "path": "recovery-alternatives-and-readiness.json",
+   "sha256": "f0ad54727338b8a971e0c45059b67ecf9f71e93f5986a075c58b88cf827b0f6b",
+   "bytes": 4695
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "accounting": "apparent six-vs-seven = different allowlists across different correction cycles; OD104 corrected 2 material defects + 4 imprecise references via 7 frozen corrections - all applied, zero unauthorized",
+ "authority": "DEC-PCS5B-R4-OD105",
+ "kind": "allowlist-reconciliation/v1",
+ "od102_allowlist": "6 corrections C1-C6 covering 5 statements",
+ "od104_allowlist": "7 corrections D1-D7: D1+D5 parent-open fixes (AGENTS:28, ROADMAP:50); D2+D4 IV-E normalization (AGENTS:28,48); D3 closed-list update (AGENTS:26); D6+D7 IV-E normalization + parent-closure statement (ROADMAP:50,72)",
+ "verification": "each correction has exact old/new text + source authority + preserved holds in correction-allowlist.json (OD104 package)"
+}

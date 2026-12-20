@@ -1,0 +1,143 @@
+507 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.9
+507 INFO: Python: 3.14.7
+542 INFO: Platform: Windows-11-10.0.26300-SP0
+542 INFO: Python environment: C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv
+4771 INFO: Module search paths (PYTHONPATH):
+['C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Scripts\\pyinstaller.exe',
+ 'C:\\Python314\\python314.zip',
+ 'C:\\Python314\\DLLs',
+ 'C:\\Python314\\Lib',
+ 'C:\\Python314',
+ 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv',
+ 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages',
+ '__editable__.atomic_ai_studio_backend-0.1.0.finder.__path_hook__',
+ 'C:\\Projects\\atomic-ai-studio\\.od138-work\\src\\backend']
+5536 INFO: Appending 'datas' from .spec
+5539 INFO: checking Analysis
+5539 INFO: Building Analysis because Analysis-00.toc is non existent
+5539 INFO: Looking for Python shared library...
+5539 INFO: Using Python shared library: C:\Python314\python314.dll
+5539 INFO: Running Analysis Analysis-00.toc
+5539 INFO: Target bytecode optimization level: 0
+5539 INFO: Initializing module dependency graph...
+5550 INFO: Initializing module graph hook caches...
+5599 INFO: Analyzing modules for base_library.zip ...
+8517 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9433 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9766 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9939 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+9968 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14168 INFO: Caching module dependency graph...
+14195 INFO: Analyzing C:\Projects\atomic-ai-studio\.od138-work\src\backend\sidecar_entry.py
+14225 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15291 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15456 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15882 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15901 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16645 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16650 INFO: SetuptoolsInfo: initializing cached setuptools info...
+18510 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19082 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19606 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+21063 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22865 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29321 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29322 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+29342 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29388 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29464 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29466 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+29486 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29488 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+29690 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29731 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30208 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30210 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30230 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30232 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+32087 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+32088 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+32883 INFO: Processing standard module hook 'hook-mako.codegen.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33211 INFO: Processing standard module hook 'hook-pygments.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+36945 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+39176 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+43146 INFO: Processing standard module hook 'hook-opentelemetry.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+44490 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+44804 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+44953 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+45807 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+46098 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+48176 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+50774 INFO: Analyzing hidden import 'uvicorn.__main__'
+50778 INFO: Analyzing hidden import 'uvicorn.lifespan'
+50778 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+50786 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+50801 INFO: Analyzing hidden import 'uvicorn.loops'
+50802 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+50808 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+50822 INFO: Analyzing hidden import 'uvicorn.loops.zuvloop'
+50827 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+50835 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+50841 INFO: Analyzing hidden import 'uvicorn.workers'
+50854 INFO: Analyzing hidden import 'websockets.__main__'
+50895 INFO: Analyzing hidden import 'websockets.auth'
+50919 INFO: Analyzing hidden import 'websockets.connection'
+50925 INFO: Analyzing hidden import 'websockets.legacy.client'
+50951 INFO: Analyzing hidden import 'websockets.sync'
+50951 INFO: Analyzing hidden import 'websockets.sync.client'
+51057 INFO: Analyzing hidden import 'websockets.sync.router'
+51101 INFO: Analyzing hidden import 'websockets.trio'
+51101 INFO: Analyzing hidden import 'websockets.trio.client'
+51201 INFO: Analyzing hidden import 'websockets.trio.router'
+51237 INFO: Analyzing hidden import 'app.domain.device_bind'
+51275 INFO: Analyzing hidden import 'app.domain.firstrun_watchdog'
+51310 INFO: Analyzing hidden import 'app.domain.qualification'
+51334 INFO: Analyzing hidden import 'app.domain.qualification_applicability'
+51352 INFO: Analyzing hidden import 'app.domain.qualification_evidence'
+51385 INFO: Analyzing hidden import 'app.domain.runtime_acquisition'
+51535 INFO: Analyzing hidden import 'app.domain.runtime_enrollment'
+51731 INFO: Analyzing hidden import 'app.domain.runtime_integration'
+51757 INFO: Processing module hooks (post-graph stage)...
+52372 WARNING: Hidden import "tzdata" not found!
+52981 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+58174 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+59038 WARNING: Hidden import "pysqlite2" not found!
+59039 WARNING: Hidden import "MySQLdb" not found!
+59233 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+60112 INFO: Performing binary vs. data reclassification (54 entries)
+60331 INFO: Looking for ctypes DLLs
+60414 INFO: Analyzing run-time hooks ...
+60422 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+60433 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+60441 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+60454 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+60482 INFO: Creating base_library.zip...
+60501 INFO: Looking for dynamic libraries
+63487 INFO: Extra DLL search directories (AddDllDirectory): []
+63487 INFO: Extra DLL search directories (PATH): []
+64772 INFO: Warnings written to C:\Projects\atomic-ai-studio\.od138-work\src\backend\build\atomic-backend\warn-atomic-backend.txt
+64897 INFO: Graph cross-reference written to C:\Projects\atomic-ai-studio\.od138-work\src\backend\build\atomic-backend\xref-atomic-backend.html
+64975 INFO: checking PYZ
+64975 INFO: Building PYZ because PYZ-00.toc is non existent
+64975 INFO: Building PYZ (ZlibArchive) C:\Projects\atomic-ai-studio\.od138-work\src\backend\build\atomic-backend\PYZ-00.pyz
+65858 INFO: Building PYZ (ZlibArchive) C:\Projects\atomic-ai-studio\.od138-work\src\backend\build\atomic-backend\PYZ-00.pyz completed successfully.
+65902 INFO: checking PKG
+65902 INFO: Building PKG because PKG-00.toc is non existent
+65902 INFO: Building PKG (CArchive) atomic-backend.pkg
+65941 INFO: Building PKG (CArchive) atomic-backend.pkg completed successfully.
+65942 INFO: Bootloader C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+65942 INFO: checking EXE
+65942 INFO: Building EXE because EXE-00.toc is non existent
+65942 INFO: Building EXE from EXE-00.toc
+65942 INFO: Copying bootloader EXE to C:\Projects\atomic-ai-studio\.od138-work\src\backend\build\atomic-backend\atomic-backend.exe
+66017 INFO: Copying icon to EXE
+66052 INFO: Copying 0 resources to EXE
+66052 INFO: Embedding manifest in EXE
+66084 INFO: Appending PKG archive to EXE
+66134 INFO: Fixing EXE headers
+66342 INFO: Building EXE from EXE-00.toc completed successfully.
+66344 INFO: checking COLLECT
+66344 INFO: Building COLLECT because COLLECT-00.toc is non existent
+66344 INFO: Building COLLECT COLLECT-00.toc
+67056 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+67059 INFO: Build complete! The results are available in: C:\Projects\atomic-ai-studio\.od138-work\src\backend\dist

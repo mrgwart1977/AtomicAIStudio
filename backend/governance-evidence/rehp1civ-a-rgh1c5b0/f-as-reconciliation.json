@@ -1,0 +1,101 @@
+{
+ "schema": "rgh1c5b0-fas-reconciliation/v1",
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "authority": "DEC-RGH1C5B0-OD52 §7-13",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "F_AS_01": {
+  "correction": "OD51 implied required_reviews=1 establishes merge-authority separation. Corrected precisely:",
+  "enforceable_boundary": "A distinct dev collaborator + required_approving_review_count=1 mechanically prevents UNAPPROVED integration (dev cannot self-approve; platform rule). It does NOT prevent the dev collaborator from merging AFTER owner approval — the merge endpoint requires contents:write, which the collaborator holds for branch publication.",
+  "owner_only_merge_execution": "NOT enforceable on a personal-account repository while the dev principal holds write: GitHub provides no per-actor merge restriction for collaborators; 'Restrict who can push' / per-actor push restrictions are organization-only (docs: public repos of Free orgs + all repos of Team/GHEC orgs). Owner-only merge execution is mechanically achievable ONLY by (a) organization + push restriction, or (b) Alternative G — dev principal holds zero upstream write.",
+  "layers": {
+   "separate_authentication": "achievable",
+   "separate_attribution": "achievable",
+   "independent_approval": "owner-only (platform self-approval ban)",
+   "unapproved_integration_prevention": "mechanical via required_reviews>=1",
+   "post_approval_merge_by_dev": "NOT preventable under personal-repo collaborator model",
+   "owner_only_merge": "requires G (no upstream write) or org push restriction"
+  },
+  "disposition": "OD51 conclusion corrected additively; original assessment unmodified"
+ },
+ "F_AS_02": {
+  "matrix": "see capability-matrix-corrected.json",
+  "key_corrections": [
+   "A personal-repo collaborator (write) CAN: push dev branches, create/update PRs, dispatch/rerun/cancel workflows, modify workflows, create/edit/delete releases and tags, merge approved PRs, publish packages, read artifacts/logs, manage issues. Check RUNS are app-only but commit STATUSES are writable (statuses:write).",
+   "A collaborator CANNOT: change settings, rulesets, collaborators, visibility, delete the repo, rename default branch, or retrieve Actions secret VALUES (secrets are write-only; none exist today — gh secret list returned empty).",
+   "Indirect secret exposure: NOT absent — a collaborator who can modify workflows could exfiltrate secrets IF any are configured (currently zero). Workflow-mediated exposure is a contingent capability, not a current one; direct secret-value retrieval remains impossible.",
+   "Review authority: collaborator reviews count for required approvals only if required on OTHERS' PRs; self-approval impossible."
+  ],
+  "unknown_recorded": "GitHub App installation inventory on this repo not listable via user OAuth token (403) — recorded as unknown, not confirmed absent"
+ },
+ "F_AS_03": {
+  "requirement": "Agent must not be able to obtain or reuse owner authentication",
+  "current_state": "Owner gho_ OAuth token lives in Windows Credential Manager under the same unrestricted OS account the agent operates in — agent-reachable → NOT independent custody",
+  "options_assessed": {
+   "separate_windows_standard_user": "defensible IF owner creds exist only under the owner profile; adds heavy dev-environment friction for local tools",
+   "isolated_vm": "defensible; high setup+ops cost; owner needs own env for approvals anyway",
+   "separate_physical_device": "defensible and cheapest credible boundary — owner performs approvals/merges from a separate device or browser profile; owner credential never enters the agent environment",
+   "remote_dev_environment": "supported path unknown (Devin Cloud uses different auth); local CLI remains local-credential-based",
+   "owner_only_browser": "sufficient for the approval/merge path under Alt G — owner merges via web UI on a separate device/browser; no CLI credential needed in agent env"
+  },
+  "recommended_boundary": "Owner authentication lives outside the agent environment (separate device/browser profile, or separate OS user for owner-side tasks); agent environment contains ONLY the dev-principal credential. Windows keychain holding an owner token in the agent's OS account = automatic failure of this requirement.",
+  "residual": "Host administrator (the human) can always extract either credential — residual accepted; recovery = rotate dev cred; process/user boundary protects against agent automation, not against the human operator",
+  "mandatory_prerequisite": "credential isolation is REQUIRED before claiming effective actor separation — without it, only procedural separation exists"
+ },
+ "F_AS_04": {
+  "policy": "GitHub ToS §B: a person may maintain ONE free personal account PLUS one free machine account 'used exclusively for running a machine' — a human accepts terms on its behalf and is responsible for its actions",
+  "compliant_paths": [
+   "Machine account (one allowed): automated dev principal operated by automation — POLICY-COMPLIANT for Alt C/G",
+   "Second ordinary personal account for the same human: NOT compliant",
+   "GitHub App: preferred per GitHub guidance for automation; compliant"
+  ],
+  "devin_compatibility": "Devin CLI has no supported scoped GitHub integration; it inherits local git/gh credentials — any credential in the environment is used as-is (mechanically compatible, officially unsupported)",
+  "sources": [
+   "docs.github.com site-policy/github-terms/github-terms-of-service §B (eff. 2026-04-27)",
+   "docs.github.com repositories/.../permission-levels-for-a-personal-account-repository",
+   "docs.github.com repositories/.../available-rules-for-rulesets",
+   "docs.github.com pull-requests/.../approving-a-pull-request-with-required-reviews (self-approval ban; apps/Copilot reviews do not satisfy)"
+  ],
+  "retrieved_utc": "2026-12-10T20:03:25Z"
+ },
+ "F_AS_05": {
+  "alternative_G": "isolated fork-based development",
+  "upstream_access": "ZERO — dev principal holds no upstream write/admin; equivalent to an external contributor on a public repo",
+  "mechanics_verified": {
+   "allow_forking": true,
+   "fork_pr_workflow_approval": "approval_policy = all_external_contributors — EVERY fork-PR workflow run requires owner 'Approve and run' (strongest available gate; real per-run workload)",
+   "github_token": "read-only on PR runs (default_workflow_permissions=read; can_approve_pull_request_reviews=false)",
+   "secrets_on_fork_prs": "none available (platform) — and zero repo secrets exist today",
+   "workflow_file": "pull_request runs execute the PR's merged workflow version — a fork CAN modify ci.yml for its own PR run; candidate-controlled workflow trust limitation PERSISTS (owner diff review remains boundary)",
+   "required_checks": "fork-PR check runs post to the base PR head @15368 — all 7 required contexts satisfied identically",
+   "artifacts": "stored on base repo run; readable on public repo by any authenticated user — dev evidence retrieval unaffected",
+   "synthetic_merge_tree": "same pull/N/merge mechanics — exact tree reconciliation unaffected",
+   "owner_merge": "only actors with upstream write can merge → owner-only merge is MECHANICAL, no required-review delta needed",
+   "required_reviews_under_G": "NOT required — dev cannot merge at all; required_approving_review_count may remain 0 → no self-approval deadlock for owner-authored PRs",
+   "public_visibility": "fork is public; dev work visible (repo already public)"
+  },
+  "stronger_than_C": "YES for upstream integration isolation: C leaves dev able to merge post-approval; G makes dev unable to merge at all while adding zero deadlock and zero ruleset delta. Trade-off: all branches live in the fork; per-run approval workload; upstream-branch publish requires owner.",
+  "disposition": "viable — strongest mechanical isolation available on a personal repo"
+ },
+ "F_AS_06": {
+  "recovery_model": {
+   "owner_authored_changes": "under G (reviews=0): owner-authored PR merges normally — no deadlock; under C (reviews=1): owner-authored PR cannot be approved by owner → requires separately-authorized ruleset adjustment or dev-authored PR path",
+   "dev_principal_unavailable": "upstream unaffected; owner can always author+merge directly (G) — zero lockout",
+   "dev_credential_revoked": "owner revokes collaborator/installation/token; upstream unaffected; rotate and re-issue under separate authorization",
+   "app_unavailable": "app path optional; G uses a machine account not an app — no app dependency",
+   "fork_unavailable": "owner can delete/recreate; upstream unaffected; dev branches preserved on dev side or re-pushable",
+   "required_review_deadlock": "G avoids entirely (reviews stay 0); C requires documented owner ruleset-edit recovery — separately authorized",
+   "ci_outage_or_required_check_missing": "fail closed; merges impossible until checks green — desired",
+   "ruleset_drift": "read-only snapshot verification (AT-07) at checkpoints",
+   "emergency_governance_correction": "owner retains full admin — can edit ruleset, remove collaborator, delete fork link; all recovery mutations separately authorized"
+  },
+  "no_standing_bypass": true,
+  "no_routine_governance_disable": true
+ },
+ "F_AS_07": {
+  "confirmed_monetary": "$0 for G, C, B (free machine account, free rulesets on public repo, free GitHub App, free fork, Actions free on public repos)",
+  "org_path": "E: free org (standard roles) / Team $4/user/mo / GHEC ~$21/user/mo (GitHub.com list pricing, Dec 2026)",
+  "equipment": "existing devices suffice — owner approval can run in a browser on a separate device; no new hardware required",
+  "workload": "G adds per-run workflow approval + owner executes every merge; C adds owner approval per merge; B adds key custody",
+  "unknowns": "Devin Cloud-side integration costs unknown; future Actions minutes charges unknown if repo goes private; pricing source dates: GitHub pricing pages retrieved Dec 2026 — provisional, not guaranteed"
+ }
+}

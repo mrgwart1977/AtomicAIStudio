@@ -1,0 +1,33 @@
+{
+  "record": "rehp1d1-verification-outcomes",
+  "candidate": {
+    "commit": "9b2f481a8e4411ce036f4e2eba104207d8c132c4",
+    "tree": "fd767f89ff50c9f4fbe2b39df5290fe96e1cdd41",
+    "parent": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "branch": "impl/rehp1d-environment-identity",
+    "diff": "3 files +853/-0",
+    "blobs": {
+      "backend/governance/environment.py": "new (contract)",
+      "backend/tests/test_governance_environment.py": "new (31 nodes)",
+      ".github/workflows/ci.yml": "+39/-0"
+    },
+    "superseded_pre_verification": "9d1404545126f6537ce260e53397e011fd734d06 (env path + warn-mode correction pre-V7)"
+  },
+  "v_results": {
+    "V1_static": "PASS - ruff clean both new files; ci.yml YAML parses; boundary exactly 3 files; no prohibited literal (runtime_acquisition absent); --mode enforce count still 2; strict-upload count still 2; upload-blocks count still 2",
+    "V2_collection": "PASS - 4,999 collected = 4,968 accepted + 31 new env-identity nodes; zero unexpected removals/additions",
+    "V3_new_tests": "PASS - 31/31 environment contract tests",
+    "V4_related": "PASS - evidence-schema-adjacent governance batch: reporter/verifier/ci_association/environment/aec/aec_eval/ecg/ecg_hardening/execution_custody/input_profile/lineage/publication/tei/temporal/uem = 435/435",
+    "V5_governance_verifier": "PASS - verifier+reporter+ci_association included above; h7 statics preserved",
+    "V6_manifest_policy": "PASS - manifest --require-ratified + policy --require-ratified no-structural-failures; digests 5aeb48be/d3b7d962 unchanged",
+    "V7_canonical_local": "PASS - python -m pytest tests -q -rs: 4,999 collected; 4,982 passed; 17 skipped (established local+provider skip set); 0 failed; exit 0; 30m55s; cwd AtomicAIStudio-rehp1d/backend; shared venv interpreter (local-windows-py3.14); all 32 mandatory + 45 IV identities pass (within 4,982; skips are the established non-new set)",
+    "V8_reconciliation": "PASS - clean tracked state; 3-file boundary; candidate immutable; original worktree untouched"
+  },
+  "development_checks_predeclared": [
+    "pytest tests/test_governance_environment.py -q (iterative; 3 failures fixed: test-helper source default, validate-call placement)",
+    "ruff check (iterative; ISC004/BLE001/SIM118/I001/F401 fixed)",
+    "python -m governance.environment emit/check devcheck (FileNotFoundError on missing dir fixed via makedirs; PASS: 46 dists, digest 010ff639)",
+    "pytest governance batch after ci.yml path+warn correction (h7 statics restored to PASS)"
+  ],
+  "tier2_projection": "404 -> 435 (31 new nodes in test_governance_environment.py); Tier-1 2,190+12 unchanged; policy/manifest unchanged; baseline NOT promoted"
+}

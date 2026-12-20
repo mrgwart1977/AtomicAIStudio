@@ -1,0 +1,56 @@
+{
+  "schema": "manifest/v1",
+  "namespace": "pcs6c-r3-r3-regression-correction",
+  "entries": [
+    {
+      "path": "00-f2778-environment-integrity.json",
+      "sha256": "efee543bf3a41cfacfe7e680968e326e1b3b2132e2d2d037874aebee814bfcc2",
+      "size": 1440
+    },
+    {
+      "path": "01-od141-reconciliation.json",
+      "sha256": "08aef4bfc12c652b90eb03aae3f89e21c49cd872a19f0265b276dcac02b0f98a",
+      "size": 1240
+    },
+    {
+      "path": "02-prospective-plan.json",
+      "sha256": "21f301a554efb4699831c33557733702211a6616b3fa635cd161c4f4f92a18ec",
+      "size": 1675
+    },
+    {
+      "path": "03-runtime-qualification.json",
+      "sha256": "779f7058c3ba08b4d0499a6a7cdad234c74b84a8d8178bba6e1ad5dee9c87405",
+      "size": 404
+    },
+    {
+      "path": "04-execution-ledger.json",
+      "sha256": "5b8136bb6153cff5d4f29d9af13c64cce875b2dc61b46e8a8f6370c4cb87e6de",
+      "size": 1090
+    },
+    {
+      "path": "05-source-seal.json",
+      "sha256": "6ff672ffdb2dfb82e6dcb3d8d682c0ccfc1e8c21563c850a1a83c977ea627faa",
+      "size": 405
+    },
+    {
+      "path": "06-verification-results.json",
+      "sha256": "bac22d1e034a5b49e50612652583f5352faf7e6d3f3b8367107506e40fd2ead4",
+      "size": 644
+    },
+    {
+      "path": "07-successor-identity.json",
+      "sha256": "425b0a0f329a534ddb1501e878030fb9b03760fc12ed93ca83f11ef10766b03a",
+      "size": 546
+    },
+    {
+      "path": "08-gate-ledger.json",
+      "sha256": "c08f1cb48b6d9c48bd0f1da76e9fd68c8e1977550fbfc8ec43a6d4951d37c2d9",
+      "size": 1311
+    },
+    {
+      "path": "09-findings-disposition.json",
+      "sha256": "d906f720400250ce6e35675e97ad24fd22909629c949c88fcf43e5b78d6f98eb",
+      "size": 583
+    }
+  ]
+}

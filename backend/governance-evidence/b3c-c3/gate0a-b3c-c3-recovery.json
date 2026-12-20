@@ -1,0 +1,38 @@
+{
+  "artifact": "gate0a-b3c-c3-recovery",
+  "authorization": "owner Option-2 bounded recovery: preserve original failed candidate; fresh corrected branch from accepted main; F1/F2 corrections + H5 regressions; fresh A-G",
+  "accepted_main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "accepted_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "original_failed_candidate": {
+    "commit": "bdf0e3fec7b7114ec98dcea367e4b5f7cdda4867",
+    "tree": "56cc3169e0441201b71e8b2d7324a71f124026f6",
+    "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+    "branch": "feat/u5d0b-b3c3-qualification-evidence (local, retained)",
+    "remote_refs": "none — ls-remote confirms no b3c3 ref exists on origin; no push, no PR, no CI",
+    "boundary": "1370 insertions, 0 deletions across exactly 4 tracked paths"
+  },
+  "gate0_verification": {
+    "origin_main": "83a8fce",
+    "local_head": "bdf0e3f on feat/u5d0b-b3c3-qualification-evidence",
+    "tracked_tree": "clean; index empty; no stash",
+    "original_candidate": "commit+tree+parent verified verbatim",
+    "ruleset": "26991619 (preserved)", "migration": "0030_u4",
+    "note": "remote-absence is current state; combined with operation history (no push executed, no PR created, no CI run observed) it is consistent with never-pushed; not independently provable historically"
+  },
+  "baselines": {"collection": 4535, "c1": 43, "c2": 54, "enrollment": 227, "protected": 1997, "files": 20, "gov_infra": 85, "conditional": 6, "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "original_stage_a": "gate0a-b3c-c3.json (sha 48a7d057ff62...) + stage-a-spec.json (sha 44ea6cd8c5f2...) retained and preserved",
+  "original_matrix": {"A": "EXECUTED_ONCE PASS 4608=4535+73", "B": "EXECUTED_ONCE FAIL 54/19", "C-G": "not executed"},
+  "defects": {
+    "F1": "fixture defect — _result in test_qualification_c3.py omits profile_id (C-II adapter requirement, cf. test_qualification_c2.py:78) -> KeyError at fixture construction, 54 nodes",
+    "F2": "validation defect — _verify_result_integrity can raise KeyError/TypeError through _validate_record on malformed input, escaping controlled refusal in publish/read/reconcile paths"
+  },
+  "smoke_disclosure": "pre-freeze non-pytest smoke executions disclosed in stop report; full H6 chronology in h1-h7-recovery-reconciliation.json; classified preliminary diagnostic, not counted toward formal matrix",
+  "correction_boundary": "delta vs original candidate touches ONLY qualification_evidence.py (F2 guard) and test_qualification_c3.py (F1 fixture + H5 tests); c1/c2 registry extensions byte-identical to frozen candidate",
+  "fresh_candidate": "new branch feat/u5d0b-b3c3-qualification-evidence-recovery from 83a8fce; original 4-path delta transferred non-destructively (git checkout bdf0e3f -- paths); corrections applied; one commit parented by 83a8fce; no amendment after freeze",
+  "h1_h10_safeguards": "H1 preserve original evidence; H2 reconcile failure; H3 fixture parity vs accepted schema (profile_id='prof-synth-1', not placeholder); H4 narrow exception translation (KeyError/TypeError->RESULT_INVALID, no blanket handler, no process-control catches); H5 dedicated negative regressions preserving all 73 nodes; H6 smoke accurately classified; H7 Stage A architecture preserved; H8 fresh branch+candidate; H9 fresh A-G once; H10 stop discipline",
+  "verification_scope": "fresh A-G on corrected candidate only; original A/B evidence remains historical; no diagnostic rerun of original",
+  "mandatory_stop_conditions": "material discrepancy, unresolved smoke disposition, additional independent defect, broader correction need, production-source change, registry evolution, architecture contradiction, verification failure, timeout, cancellation, governance violation",
+  "evidence_paths": "backend/governance-evidence/b3c-c3/ (all unique create-only)",
+  "chronology": "Gate0 pass -> Gate0A+reconciliation artifacts -> recovery branch -> corrections -> static review -> freeze -> fresh A-F -> push -> PR -> CI G -> report",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

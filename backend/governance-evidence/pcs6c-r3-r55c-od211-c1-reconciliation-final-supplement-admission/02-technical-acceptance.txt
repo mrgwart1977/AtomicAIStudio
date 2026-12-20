@@ -1,0 +1,42 @@
+=== R55C TECHNICAL ACCEPTANCE + OD210-C1 PRESERVATION (GATE 1,
+§15-§27) ===
+
+TECHNICAL RESULTS (sealed OD211 evidence, verified):
+  PRIMARY RECONSTRUCTION COMPLETE — VERIFIED: 3,184 reads /
+    2,584,860,311 B / 3,926 maps / 744 dups / 29.4 s
+  BACKUP RECONSTRUCTION COMPLETE — VERIFIED: same coverage /
+    67.5 s combined
+  Combined: 6,368 reads / 5,169,720,622 B / 7,852 mappings /
+    1,488 dups / 67.5 s ≤ 900 | archive writes 0 |
+    materialization 0 | failures 0 | retries 0.
+  Results digests: primary fdc1790f…, backup eb8c3407…
+  (carried from OD211/10,11).
+
+EVIDENCE-OUTPUT ACCOUNTING (§17): authorized evidence writes
+18 (9+9, within O1 ≤64). The unauthorized stray-file
+create+delete is EXCLUDED from authorized counts and reported
+separately as i13 (see 04) — not concealed in O1.
+
+INDEPENDENCE QUALIFICATION (§18): resolver enforcement =
+APPLICATION-LEVEL path-prefix containment inside each driver
+occurrence (open_content asserts GENROOT prefix) — NOT
+OS-level access denial, NOT physical denial; physical-device
+independence is a separate established property (Disk0/Disk2).
+Both resolvers could not resolve foreign content by
+construction; verified by 0 foreign opens in either run.
+TRUST AUTHORITY (§19): comparisons used trusted sealed
+expected identities (inventory 33142759…, index 67a39a98…,
+metadata b1bd3b9…) — not self-declared archive digests alone.
+CROSS-DESTINATION (§20): digest-based equality — preserved,
+not literal byte-compare.
+ABSOLUTE REFS (§21): 63 (59 tooling + 4 singletons) —
+archival identities; future materialization requires
+root-relocation map <drive>:\→<root>\<drive>\; indexes
+unmodified; restoration unqualified + unauthorized.
+
+OD210-C1 (§24-§27): OUTCOME A — ACCEPTED, preserved.
+Operation classes reconciled (payload 12,728 tmp+finalize;
+dirs 7; index/meta 2+2 O_EXCL direct = 12,739 ≤ 12,740);
+copy-time identity + temp/final mechanism + read coverage
+verified from seal + runstate; authority consumed — no
+headroom reuse.

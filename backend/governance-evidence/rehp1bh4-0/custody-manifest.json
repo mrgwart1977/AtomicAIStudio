@@ -1,0 +1,194 @@
+{
+ "schema": "custody-manifest/v1",
+ "artifact": "rehp1bh4-0-custody-manifest",
+ "assembled_utc_observed": "2026-12-07T17:47:12Z",
+ "authorization": "DEC-REHP-836..865 (read-only assessment)",
+ "accepted_checkpoint": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a tree 6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e parents [6feb456,40863037]",
+ "logical_deliverables_51": "mapped: gate0a-checkpoint covers deliverables 1-6; accepted-src snapshots cover 7-8; stage-a-assessment covers 9-50 (A1-A40 dispositions incl. H4 authority, normative inventory, interfaces, lifecycle, all assessments, adversarial, invariants, alternatives, boundary, allocation, staging, F123-F130, decisions, readiness); this manifest+receipt = 51",
+ "snapshot_source_method": "git show <commit>:<path> > .txt - byte-identical to committed blobs by construction",
+ "self_digest": "excluded",
+ "entries": [
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "fa23aaf1114b99631563a0ca67e1bf9b8411b4db922d1e0122eca8701845cc2d",
+   "bytes": 6392,
+   "role": "gate0a",
+   "note": "acceptance+assessment checkpoint DEC-836..865"
+  },
+  {
+   "path": "stage-a-assessment.json",
+   "sha256": "f82fbd4f37a07d0e999457c9d5ac872618cdacb9d82e9cf1fe1738ba1dfde3e6",
+   "bytes": 43045,
+   "role": "stage-a",
+   "note": "A1-A40 dispositions + F123-F130 + invariants + adversarial + alternatives + boundary + allocation + staging + decisions + readiness"
+  },
+  {
+   "path": "accepted-src/aec.py.txt",
+   "sha256": "df11bee8973fe15a7b22dadfcfae021267a39d75bf24f00185c2a5674e7858cc",
+   "bytes": 61349,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/budget_ledger.py.txt",
+   "sha256": "f60d2599f0ed85fce569d66c04b210056b2f46680eee0a6f5c1d20c751e28127",
+   "bytes": 36921,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/ci_association.py.txt",
+   "sha256": "e37ac7346318c531a087aec1fdef1e0e522a3266c8c1636f100b71cfa08c1c4a",
+   "bytes": 38130,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/ecg_runner.py.txt",
+   "sha256": "d1852f19fe496f7fed7dbe435dc571db9d34e846c9f38545ca47b02a650a0316",
+   "bytes": 24487,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/ecg_spec.py.txt",
+   "sha256": "41951dee51c9ac9079e9f5a2479ad8a1db252d0c081a674c333247fff4c8c33c",
+   "bytes": 18279,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/evidence_schema.py.txt",
+   "sha256": "3e96a26bb4c908039ed0e9e2861034ff2d8e8af6a4de7a0668141940791f9f65",
+   "bytes": 13151,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/execution_custody.py.txt",
+   "sha256": "6d24ce4e391246986610a04f2cb9e2d55db5695292eda1919c659617bc86cf67",
+   "bytes": 12006,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/input_profile.py.txt",
+   "sha256": "2767480ee6b6a4a8a2cb34861151a6185ec77032a46104ecf30e6ef52759f40a",
+   "bytes": 6089,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/lineage.py.txt",
+   "sha256": "74fb3ad3194ede201c0158d88914c5dcd404d0bb22ad7866beaea3a35710c4aa",
+   "bytes": 22863,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/publication.py.txt",
+   "sha256": "60eeb5f8877c831a4386f02bd6c8e12b32bb8d6ce881f76517e4eece70c94cdf",
+   "bytes": 7014,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/reporter.py.txt",
+   "sha256": "8da17830fdc945d7efde10f63428bd3ae268a04b6c4c043018a95d05e3196c2f",
+   "bytes": 7837,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/tei.py.txt",
+   "sha256": "b27f2a8920658d9da2a9d8ea91865c709f8cd4601bb871f8fb985813ffab0652",
+   "bytes": 35913,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/temporal.py.txt",
+   "sha256": "5569c6054579f0b11851f5536104ede45313322f8c8e0b5848af1ceeba862d4a",
+   "bytes": 3477,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_aec.py.txt",
+   "sha256": "b12a11bb87e96d5dfa0cf0faec3edf558ac2814d7c6350bedeb9739189fb437a",
+   "bytes": 24866,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_ci_association.py.txt",
+   "sha256": "7de995b189402427b66b7e6778d0dd17e7be9ec304d6058a2075bf84cd9a32b7",
+   "bytes": 19758,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_ecg.py.txt",
+   "sha256": "f5f25e111eb1bdcadedf118712dda46e3d73b11a4579092421f6cb56566dcd34",
+   "bytes": 32812,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_execution_custody.py.txt",
+   "sha256": "3424da84bf552ee17d90fcd0cf61d9ab4fe3fe6cbc70f1e9a03ee2613be8fd37",
+   "bytes": 20850,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_lineage.py.txt",
+   "sha256": "3a8de30dcf58364a74d87081a70020d7145c6d120e56f45686620335f86bd45a",
+   "bytes": 9217,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_publication.py.txt",
+   "sha256": "7b72990c8ab275e05a3022f92b6d3e9ef53fac7f9b647efa9442fa7e7693f9e0",
+   "bytes": 9886,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_tei.py.txt",
+   "sha256": "77bc94136569c42e935d6642c2af8d7c78b19efc19a7725415638544358b86d3",
+   "bytes": 25630,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_temporal.py.txt",
+   "sha256": "efa461d1e953d43c93f2339849e256086c57da7aa738e05d7861b908421abbb6",
+   "bytes": 2245,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/test_governance_uem.py.txt",
+   "sha256": "19e90603a14644f40afdbe93d85949380c03a9f62fdcfdbfcc86cb3023c9af0f",
+   "bytes": 18603,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/uem.py.txt",
+   "sha256": "108a65f9b925c368381440724d53faf3f1df76a2869646123906755ecd33e926",
+   "bytes": 24384,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  },
+  {
+   "path": "accepted-src/verify.py.txt",
+   "sha256": "83784831a46412f76fb0c9163f053ef8e3d25e3ef64776139d3bfa4a79c63400",
+   "bytes": 37351,
+   "role": "source-snapshot",
+   "note": "inert .txt snapshot = git show output of accepted commit 1d0647d (tree 6ca6de62) - byte-identical by construction"
+  }
+ ]
+}

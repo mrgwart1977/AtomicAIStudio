@@ -1,0 +1,20 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "09-p3b-plan",
+ "schema": "p3b-plan/v2",
+ "roster": "37 identities preserved",
+ "thresholds": {
+  "T1-T0_ms": 500,
+  "T2-T1_ms": 250,
+  "T3-T2_s": 5
+ },
+ "clock_rule": "acceptance requires clock_agreement; T2-T1/T3-T2 monotonic-only",
+ "account": "pcs6verify",
+ "runtime": "D:\\pcs6-verify\\runtime\\python312 (now fully byte-equivalent)",
+ "staged_sources": ".od156-harness successor tree (transfer mechanism TBD in P3B authority)",
+ "abort_ledger": "complete mandatory",
+ "reruns": 0,
+ "late_launches": 0,
+ "executed": false,
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

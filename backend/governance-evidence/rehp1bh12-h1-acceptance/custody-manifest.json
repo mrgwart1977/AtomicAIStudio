@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1bh12-h1-acceptance-manifest",
+ "schema": "rehp1bh12h1acc-manifest/v1",
+ "created_utc_observed": "2026-12-07T02:12:00Z",
+ "disposition": "H12-H1 TECHNICALLY COMPLETE - merge 3628aa21, merged-main CI 47727033137 all six success, baseline 4817",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/gate0a-stage-r.json",
+   "bytes": 4226,
+   "sha256": "f6df7b154fb168ccf44afa5e3b806dcfdc35b866818b2815c9e728b8c2d06b5a"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/promotion-record.json",
+   "bytes": 2775,
+   "sha256": "f892eb1cb43b95b47555c4bb78f42f9d56f3b1b1f4fbd0b7062a48a70149b385"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/ci-artifacts/gov-16021857316.jsonl",
+   "bytes": 2963976,
+   "sha256": "f0d393dc1fef50f3808d014460d44f2833e6248643110411cf1a1f20038ad3b8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/ci-artifacts/gov-16021857316.zip",
+   "bytes": 176206,
+   "sha256": "c79cbd2bc324991d6929490f652ccc048154a7f17f03bba5cd21f33cc0369bf5"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/ci-artifacts/gov-16022640248.jsonl",
+   "bytes": 2963976,
+   "sha256": "65c37180e5511b0a92b353a9c37d149ddc66166f21af2935e7558a7c3fa24a79"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-acceptance/ci-artifacts/gov-16022640248.zip",
+   "bytes": 176206,
+   "sha256": "8330c7e023603e2f438531defd6b03558b735c476f17d2f9f464958dacfb66f8"
+  }
+ ]
+}

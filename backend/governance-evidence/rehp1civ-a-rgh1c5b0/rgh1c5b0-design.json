@@ -1,0 +1,52 @@
+{
+ "schema": "rgh1c5b0-design/v1",
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "authority": "DEC-RGH1C5B0-OD52 — bounded actor-separation architecture design, effective-permission reconciliation, isolated-fork feasibility and conditional provisioning readiness",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "bound_authorities": [
+  "OD36",
+  "OD40-OD50",
+  "OD51",
+  "RGH-1C4 closure",
+  "Alternative A+",
+  "AT-01..10",
+  "PCS-4 closure",
+  "F-PCS4-01..13",
+  "AS-01..23",
+  "GP-01..07",
+  "Track A"
+ ],
+ "gate_0_0a": "PASS — all 18 requirements verified live",
+ "historical_custody": "51 packages / 208 entries; rgh1c5a manifest 7b025966 byte-exact; all 4 entries verified",
+ "findings": {
+  "F-AS-01..07": "see f-as-reconciliation.json"
+ },
+ "corrected_capability_matrix": "capability-matrix-corrected.json",
+ "alternatives_a_g": "alternatives-a-g-comparison.json",
+ "target_architectures": "target-architectures.json",
+ "verification_scenarios": "verification-scenarios.json",
+ "B0_07_integration_procedure": "Owner-controlled: explicit authorization → exact repo/head/base binding → tree reconciliation → occurrence identity → 7 contexts → aggregate PASS → regression identity check → live preflight → exact literal argv → single operation → remote-outcome reconciliation → merged-main verification → create-only evidence → mandatory stop on deviation. Under G: owner is BOTH approver and merge executor (mechanical). Under C: owner approves; dev or owner executes merge (residual disclosed).",
+ "B0_08_evidence_access": "All evidence artifacts (PR metadata, check runs, runs, logs, classification/backend/acceptance/installer artifacts, identities, context attribution) live on the BASE repo and are readable by any authenticated user on a public repo — dev principal retrieves without upstream write. Owner assistance unnecessary; burden zero under G.",
+ "B0_10_migration_sequence": [
+  "owner approves architecture",
+  "owner establishes independent auth environment (separate device/profile)",
+  "provision machine account + fork (separately authorized)",
+  "agent env re-authed to dev credential",
+  "owner credential removed from agent env",
+  "read-only identity/capability verification",
+  "separately-authorized bounded positive/negative tests",
+  "(no ruleset change under G)",
+  "preserve 7-context governance",
+  "final acceptance",
+  "emergency recovery plan standing"
+ ],
+ "B0_11_config_deltas": "G: ZERO repo settings/ruleset/workflow deltas — only dev-side provisioning (account+fork+credential isolation). C: ruleset required_approving_review_count 0→1 + require_last_push_approval →true. B: app registration + installation + token plumbing.",
+ "B0_15_workload": "G: owner approves each fork-PR workflow run (first+every run for external contributor) + executes every merge — highest per-item owner clicks but simplest mental model and strongest boundary. C: owner approves each merge (review) — moderate. B: same as C + key maintenance.",
+ "B0_20_recommendation": "OUTCOME G — isolated fork-based development via a policy-compliant machine account is viable and materially improves upstream authority separation: mechanical owner-only integration, zero ruleset delta, zero deadlock, $0 monetary cost, existing repo settings already optimal (fork approval all_external_contributors, read-only GITHUB_TOKEN, allow_forking). Residuals disclosed: candidate-controlled workflow trust unchanged, same-provider spoofing unchanged, owner executes all merges + approves all runs (workload), credential isolation still mandatory.",
+ "B0_21_provisioning_proposal": "Next authorization (separate): create ONE machine account (dev principal), fork AtomicAIStudio, provision dev credential, re-auth agent env to dev credential, REMOVE owner gh session from agent env, read-only verify attribution, and optionally relocate owner-side approvals to a separate device/browser profile. Explicitly prohibited inside that stage: settings/ruleset changes, merges, spending.",
+ "mandatory_design_decision": "RGH-1C5-B0 BOUNDED ARCHITECTURE DESIGN: PASS — OWNER ARCHITECTURE DECISION REQUIRED.",
+ "acceptance_boundary": "Design ≠ provisioned configuration ≠ verified enforcement; no actor separation exists yet; RGH-1C5 remains open pending owner disposition",
+ "track_a": "deferred — archive scope includes OD52 evidence",
+ "subsequent_stages": "all held",
+ "no_mutation": true
+}

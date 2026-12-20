@@ -1,0 +1,90 @@
+{
+ "artifact": "rehp1e1-integration",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T17:21:34Z",
+ "root": "backend/governance-evidence/rehp1e1-integration",
+ "note": "OD80 - REHP-1E guarded integration + fresh merged-main verification: IG-E1-01..30 all PASS; literal exact-head merge -> actual M 1e300e38 parents [8539147b,4697b225] tree 4b872a5b; natural push 48997762362/1 ALL 7 contexts executed+success incl. aggregate ci-accept/v2 PASS; both backend legs 5040/5030/10skips/0fail with mandatory 32/32, IV 45/45, new 30/30 and dual digests 8147b18e/30641d3f; 3 env records validated; 8 artifacts custodied incl. installer (custody-only); accepted checkpoint 8539147b + baseline 5010 preserved unpromoted; formal acceptance+promotion require separate authorization",
+ "entries": [
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "194f072b415087781a25d6af771899f61aa51feca43b11f1faf23da748fdb818",
+   "bytes": 5727
+  },
+  {
+   "path": "merge-command-and-identity.json",
+   "sha256": "c15dddeb3202b29d6ca1e3d97a407f964d51a324c8cec3744d0cc5afad1e2f40",
+   "bytes": 1745
+  },
+  {
+   "path": "merged-main-verification.json",
+   "sha256": "ec861d1a5cdc85f54c6c5489e243c9cb4c6856eaac466ab8827f4104cac8b214",
+   "bytes": 6200
+  },
+  {
+   "path": "artifact-custody.json",
+   "sha256": "4332085ab5308e2266ae5322a27b3f661210ac9541af06c07a83e69450043c80",
+   "bytes": 4184
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "0754d706a3ca74313ec7a56200c7938b368c623ea1c4825a05ff3ceb89339513",
+   "bytes": 3172
+  },
+  {
+   "path": "artifacts/16629410058.zip",
+   "sha256": "f74b2b0b83fd694a952a765a34d2e27fc0bea052c244f48f934445ccea7e7224",
+   "bytes": 1616,
+   "artifact_id": "16629410058",
+   "artifact_name": "environment-identity-backend-314-48997762362-1"
+  },
+  {
+   "path": "artifacts/16629275229.zip",
+   "sha256": "6687d9ca4195c7ee45438cf0250afe86966bee756ff9192d6b2a956d99f5064d",
+   "bytes": 415,
+   "artifact_id": "16629275229",
+   "artifact_name": "governance-accept-48997762362-1"
+  },
+  {
+   "path": "artifacts/16628762485.zip",
+   "sha256": "86eea4dc84e00ec76ebda733c7c5eedbdd9908f5d26d0babcd4e2569fef8d86d",
+   "bytes": 185755,
+   "artifact_id": "16628762485",
+   "artifact_name": "governance-evidence-backend-314-48997762362-1"
+  },
+  {
+   "path": "artifacts/16628608017.zip",
+   "sha256": "41511e21243d419663d6f31275be037f1553f910ddaa76678caaacab4eb3ae04",
+   "bytes": 185754,
+   "artifact_id": "16628608017",
+   "artifact_name": "governance-evidence-backend-312-48997762362-1"
+  },
+  {
+   "path": "artifacts/16628094663.zip",
+   "sha256": "bc8955bf6f1710724ba62abfeaca3adcbb2e190a20c3b9f4f4b110acbb16e105",
+   "bytes": 1686,
+   "artifact_id": "16628094663",
+   "artifact_name": "environment-identity-backend-312-48997762362-1"
+  },
+  {
+   "path": "artifacts/16626837456.zip",
+   "sha256": "5a754e58f391566886e82f7f141131855f16105a99e34e9e29caeef04c659ffa",
+   "bytes": 1686,
+   "artifact_id": "16626837456",
+   "artifact_name": "environment-identity-package-48997762362-1"
+  },
+  {
+   "path": "artifacts/16625994822.zip",
+   "sha256": "b114d9ec948ef27662408c9a4451caf224a854501dc4d503f305e5f478b0d4f6",
+   "bytes": 353,
+   "artifact_id": "16625994822",
+   "artifact_name": "classification-48997762362-1"
+  },
+  {
+   "path": "artifacts/16625854974.zip",
+   "sha256": "c6c4430a9da51d021dcbbdc555e8d328b7b693eda580885d956505fec7450849",
+   "bytes": 76748995,
+   "artifact_id": "16625854974",
+   "artifact_name": "atomic-dream-engine-nsis"
+  }
+ ]
+}

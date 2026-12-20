@@ -1,0 +1,63 @@
+{
+ "artifact": "rehp1bh3-i-r3-r2-custody-manifest",
+ "schema": "rehp1bh3ir3r2-custody/v1",
+ "created_utc_observed": "2026-12-07T05:00:00Z",
+ "authorization": "DEC-REHP-621..644",
+ "accepted_main": "3628aa21e121c2fc7973f65f677c9654e0b1d101",
+ "candidate": "36b4c6eba31cb037c12ae54f1275153d5c37fc83",
+ "pr": 232,
+ "ci_run": "47744944397/1",
+ "artifacts": [
+  {
+   "path": "formal-g-record.json",
+   "sha256": "c470886c0001ecfd8d5cc86405cd3009fe984a2a97b234c6167fd3ea21c96dba",
+   "bytes": 4029
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "99dee62a5a33c5416c29038fc4552db43231b10ccf3554c43cb59d7acf27149b",
+   "bytes": 3224
+  },
+  {
+   "path": "stage-r-reconciliation.json",
+   "sha256": "246f59871650952b56a9499251924b21c5d5b3c613008fb95d7690b5a16b497b",
+   "bytes": 9699
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-312.jsonl",
+   "sha256": "281c95c25b9b3969f315312d8cc70aebad2dfaa08926c414009582bb1aea06c4",
+   "bytes": 2985249
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-314.jsonl",
+   "sha256": "55d929ce779c9793ba93656c3c7a5a155cbb5ba41053f3062c14772b2c4ae808",
+   "bytes": 2985249
+  },
+  {
+   "path": "ci-artifacts/gov-16029583713.zip",
+   "sha256": "5f268d42f16d005a1e6a82d0ae5567c34c93a3e7ea7a671a380d397c3e789c03",
+   "bytes": 177608
+  },
+  {
+   "path": "ci-artifacts/gov-16029729138.zip",
+   "sha256": "233bc38a0c016d04c736826207edd43b9e732f5f11caa45220ec5e235742954e",
+   "bytes": 177607
+  }
+ ],
+ "external_retained": [
+  {
+   "path": "AtomicAIStudio-h3i-r3/backend/governance-evidence/rehp1bh3-i-r3-local-evidence.jsonl",
+   "sha256": "987708dffb23f9cb757884a033006af8285489fc4ccef3597672366944062a32",
+   "bytes": 2986371,
+   "class": "failed-F canonical - preserved without credit"
+  },
+  {
+   "path": "AtomicAIStudio-h3i-r3/backend/governance-evidence/rehp1bh3-i-r3-local-evidence-r1.jsonl",
+   "sha256": "8d05ff1b55acb5b200756522774d29fee00a054dfba938f9810af09d6c755fdd",
+   "bytes": 2986371,
+   "class": "F-R1 canonical - successful"
+  }
+ ],
+ "self_digest": "excluded - in outer receipt",
+ "deliverables": "all 39 mapped: gate0(1-4)+checkpoint(5)+R4-R20 inside stage-r-reconciliation(6-22)+push/pr/ci inside formal-g-record(23-31)+preservation+fingerprints+findings inside stage-r+gate0a(32-37)+report(38)+manifest+receipt(39)"
+}

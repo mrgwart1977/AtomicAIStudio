@@ -1,0 +1,55 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar1-record",
+ "schema": "rehp1civ-a-rgh1c3ar1/v1",
+ "created_utc_observed": "2026-12-09T19:30:00Z",
+ "decision_identity": "DEC-RGH1C3AR1-OD27 — final-candidate verification evidence reconciliation (namespace verified; bound to DEC-RGH1C2-OD25 -> DEC-RGH1C3A-OD26; candidate 14f7867/tree 2a235916 frozen; NO retrospective waiver)",
+ "gate0": "PASS — remote main 715d2cac unchanged; candidate 14f7867 parent 715d2cac intact; 26 packages/109 entries zero-mismatch incl. rgh1c3a manifest 7103f211; worktree b6c84b28 + 4 digests preserved; local main 3fecfeda; ruleset strict=true, sha_pinning=true, 6 contexts @15368, bypass=[], governance-accept NOT required",
+ "execution_chronology": [
+  {"seq": 1, "designation": "development", "what": "classify.py/evaluate.py/test_ci_governance.py/ci.yml/test-ci-paths.ps1 authored; harness fixes (ne() signature, T08 expectation, scripts/ci->package in both engines, --files-json mode, ps1 expectations)", "result": "49 unittest OK; ps1 green", "source_state": "pre-candidate working tree"},
+  {"seq": 2, "designation": "verification", "what": "V1/V2 yaml+action inventory; V8 diff; V9 worktree; V10 custody 25/108; V11 live settings", "result": "PASS", "source_state": "pre-candidate working tree"},
+  {"seq": 3, "designation": "verification", "what": "V6 pytest --collect-only", "result": "4,932 = baseline", "source_state": "pre-candidate working tree"},
+  {"seq": 4, "designation": "MANDATORY ACCEPTANCE BATCH (V7)", "what": "python -m pytest tests -q — full backend regression, working dir backend/ of impl worktree, env local-windows-py3.14 (venv 3.14.7 borrowed from original worktree)", "result": "FAILED — exit 1; 4,912 passed / 3 failed / 17 skipped in 1822.99s", "failed_identities": ["tests/test_governance_verifier.py::test_h7_workflow_enforcement_statics", "tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl", "tests/test_n2e_review.py::test_render_v2_cancel_cleans_up"], "source_state": "NON-CANDIDATE-IDENTICAL — during the 30-min run three tracked files were edited: evaluate.py (retrieval_failed dead-code fix), ci.yml (status output declaration added), test_ci_governance.py (50th test added); ci.yml at execution additionally contained 2x 'if-no-files-found: error' later removed"},
+  {"seq": 5, "designation": "correction", "what": "ci.yml: 2x 'if-no-files-found: error' replaced by dedicated 'test -s' assert steps (h7 statics count restored to frozen 2); backend/vendor/ mirrored from original worktree (untracked env asset, zero source/test bytes)", "result": "applied", "source_state": "post-correction working tree = final candidate bytes"},
+  {"seq": 6, "designation": "isolated retest", "what": "pytest on the 3 failed node IDs only", "result": "3 passed in 3.25s — on candidate-identical ci.yml bytes + env-corrected vendor", "source_state": "post-correction working tree"},
+  {"seq": 7, "designation": "verification", "what": "test_ci_governance.py (50) + test-ci-paths.ps1", "result": "green on final bytes", "source_state": "post-correction working tree"},
+  {"seq": 8, "designation": "freeze", "what": "commit 14f7867 (parent 715d2cac) + evidence package", "result": "candidate frozen; NO post-freeze complete regression exists", "source_state": "frozen"}
+ ],
+ "F_CI01": {
+  "q1_designated_acceptance_contained_failures": "YES — V7 exited 1 with 3 failures",
+  "q2_exit_status": 1,
+  "q3_three_isolated_were_failures_in_that_execution": "YES",
+  "q4_development_iteration": "NO contemporaneous development designation — run was launched and designated as the mandatory V7 acceptance batch; it predated candidate freeze and overlapped live implementation edits",
+  "q5_excluded_tests": "none — all 4,932 collected identities executed in the batch; no test was excluded and run separately as part of the batch",
+  "q6_fresh_full_run_after_corrections": "NONE — only the 3-node isolated retest + the two CI-governance suites",
+  "q7_counts_exit_source_bytes": "isolated retest: 3 passed, exit 0, on candidate-identical ci.yml bytes; T-suite: 50 passed, exit 0, on final bytes; ps1: green on final bytes",
+  "q8_v7_pass_by_combination": "YES — the report combined failed-run passes (4,912) with isolated retest passes (3) into an unqualified PASS",
+  "q9_combination_authority": "NONE — the combination had no authority and was explicitly prohibited",
+  "q10_failed_occurrences_preserved": "YES — the 3 failed node identities, signatures and counts are preserved here and in rgh1c3a-record",
+  "verdict": "FAIL — the reported V7 PASS is RESCINDED; the mandatory acceptance execution failed; no qualifying complete final regression execution exists"
+ },
+ "isolated_cases": {
+  "A_h7": {"node": "tests/test_governance_verifier.py::test_h7_workflow_enforcement_statics", "cause": "candidate-caused — new artifact uploads added 2 'if-no-files-found: error' literals -> frozen static count 4 != 2", "correction": "replaced with dedicated 'test -s' assert steps; zero test bytes changed", "subsequent": "isolated retest PASS on candidate-identical ci.yml bytes", "post_correction_full_run": "NONE"},
+  "B_ffmpeg": {"node": "tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl", "cause": "environmental — isolated worktree lacked untracked backend/vendor/ffmpeg asset; resolver fell back to PATH ffmpeg (source='path' != 'bundled')", "correction": "backend/vendor/ mirrored from original worktree (untracked asset); zero source/test byte change; no new skip approval", "subsequent": "isolated retest PASS in corrected environment", "post_correction_full_run": "NONE"},
+  "C_n2e": {"node": "tests/test_n2e_review.py::test_render_v2_cancel_cleans_up", "cause": "UNESTABLISHED — cancel POST raced job terminal state -> 409 != 200 (timing-sensitive); root cause NOT established; successful isolated retest does not prove transient cause", "correction": "none — no source/test/env change", "subsequent": "isolated retest PASS", "limitation": "flake classification unproven; no equivalence to previously closed cancellation failures inferred; PRESERVED as open limitation"},
+ },
+ "F_CI02": {
+  "v7_byte_binding": "FAILED — V7 did NOT execute on source+test bytes identical to frozen candidate: evaluate.py, ci.yml and test_ci_governance.py differed mid-run; ci.yml further corrected post-run. backend/ bytes WERE candidate-identical (candidate touches no backend path)",
+  "retest_byte_binding": "the 3-node retest ran on post-correction tree = candidate-identical bytes for all files those tests touch (ci.yml for h7; vendor env for ffmpeg; backend for n2e)",
+  "suite_level_credit": "NOT ESTABLISHED — no complete batch ever ran on the frozen candidate bytes"
+ },
+ "T_mapping": "46 labeled test_T## methods + 4 auxiliary (test_unknown_status, test_dispatch, test_aggregate_condition, test_status_output_declared) = 50; T12 (truncated inventory) and T37 (wrong run/attempt identity) have NO dedicated test identity — T37 inherently provider-side; recorded as coverage limitation, not waived",
+ "F_CI03": "PASS (inspection) — needs: [changes, backend-312, backend-314, frontend, tauri-check, package] are internal job IDs; names 'backend (3.12)'/'backend (3.14)' literal jobs preserved; evaluator binds needs.backend-312/314.result — no matrix display-name used as dependency; both legs independently observable; provider-side check-context + needs-result verification remains RGH-1C3-B (CIH-18/19)",
+ "CIH_16_23": {
+  "CIH-16": "REQUIRED — exact final-candidate source+test byte binding for any acceptance execution: V7 FAILS this binding",
+  "CIH-17": "SATISFIED — failed-occurrence + retest chronology preserved herein",
+  "CIH-18": "PROSPECTIVE — actual GitHub-visible check-context verification (RGH-1C3-B)",
+  "CIH-19": "PROSPECTIVE — actual individual backend needs-result verification (RGH-1C3-B)",
+  "CIH-20": "PROSPECTIVE — documentation-only skip-path provider verification",
+  "CIH-21": "PROSPECTIVE — applicable-job failure/skip rejection provider verification",
+  "CIH-22": "PROSPECTIVE — aggregate check spoofing/duplicate-context assessment",
+  "CIH-23": "PROSPECTIVE — candidate-controlled workflow-change review"
+ },
+ "outcome": "C — MANDATORY STOP: the designated mandatory acceptance execution (V7 full backend regression, exit 1, 3 failures) failed and the required stop was not observed; the reported V7 PASS — produced by prohibited multi-execution combination — is rescinded; original failed occurrence preserved; prospective corrective authority required",
+ "corrective_authority_boundary": "minimum qualifying scope for a future separate authorization: exactly one fresh COMPLETE backend regression (4,932 nodes) executed on the frozen-candidate worktree bytes (14f7867/tree 2a235916, env incl. mirrored vendor/) + the two CI-governance suites (50 unittest + ps1); read-only V-items (V6/V9/V10/V11) need no re-run; ZERO source/test/workflow changes; NO new skips approved",
+ "historical_preservation": "26 packages intact incl. unamended rgh1c3a; baselines 4,932/4,905; Tier-1 authorities; worktree b6c84b28 + 4 digests; local main 3fecfeda; all closures; Track-A deferral + BK-01..10 + interim SPOF; subsequent stages NOT activated"
+}

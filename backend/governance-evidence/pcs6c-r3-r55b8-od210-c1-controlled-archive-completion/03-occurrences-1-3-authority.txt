@@ -1,0 +1,45 @@
+=== OCCURRENCES 1–3 BOUNDED AUTHORITY ASSESSMENT (§22) ===
+Basis: owner-attested transcripts preserved in R55B7 package
+(05-owner-operation-seal.txt, 10-owner-seal-v2.txt,
+11-checkpoint-b-attempt1.txt).
+
+OCC 1 — keygen, attempt-1:
+  Applicable authority: OD209 §8 admitted ceiling (keygen ≤1).
+  Purpose ceiling: 1 — invocation #1 in bounds.
+  Security-boundary prerequisite: isolated, non-Devin-readable
+    identity location. ACTUAL STATUS: NOT ESTABLISHED — ran
+    under gwart session; no isolated location existed.
+  Previous failure/stop: none (first occurrence).
+  Admission status: ceiling-admitted; PREREQUISITE UNSATISFIED
+    at invocation time — had it succeeded, the artifact would
+    have violated the isolation boundary.
+  Result: FAILED at argument/path parsing (literal "<…>"
+    placeholder) — no key material produced, prerequisite
+    violation mooted by failure.
+  Evidence: transcript. Remaining uncertainty: none material.
+
+OCC 2 — encrypt, attempt-1:
+  Authority: OD209 §8 (encrypt ≤1). Ceiling: in bounds.
+  Prerequisites: valid isolated identity→recipient + admitted
+    input. ACTUAL: NO valid identity existed (occ-1 failed);
+    recipient/input args were literal placeholders.
+  Admission: ceiling-admitted; PREREQUISITE UNSATISFIED.
+  Result: FAILED at argument validation. No artifact.
+  Evidence: transcript. Uncertainty: none material.
+
+OCC 3 — decrypt, attempt-1:
+  Authority: OD209 §8 (decrypt ≤1). Ceiling: in bounds.
+  Prerequisites: admitted identity + produced ciphertext.
+    ACTUAL: NEITHER existed (occ-1, occ-2 failed).
+  Admission: ceiling-admitted; PREREQUISITE UNSATISFIED.
+  Result: FAILED at input validation. No artifact.
+  Evidence: transcript. Uncertainty: none material.
+
+ASSESSMENT: occurrences 1–3 sat within the numerical ceiling
+but are NOT compliant — the security-boundary prerequisite
+(no isolated identity location; no valid identity/recipient/
+ciphertext chain) was unsatisfied at each invocation. Failure
+before material creation prevented artifact-level violation.
+Recorded as historical discrepancy, distinct from the occ 4–9
+unadmitted-authority class. Total admitted-ceiling exhaustion
+by attempt-1 (3/3) made every subsequent occurrence unadmitted.

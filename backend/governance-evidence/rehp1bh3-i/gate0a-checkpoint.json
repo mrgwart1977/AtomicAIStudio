@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp1bh3-i-checkpoint",
+ "schema": "rehp1bh3-i-checkpoint/v1",
+ "deliverables": [3],
+ "created_utc_observed": "2026-12-07T07:00:00Z",
+ "timestamp_provenance": "machine-observed local->UTC; uncertainty unknown",
+ "authorization": "DEC-REHP-426..451 (supersedes earlier incomplete draft; no allowance combination)",
+ "accepted_checkpoint": {"main": "b6c84b28bbce53150eaa381ad47bf2139411a7ee", "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9", "parents": ["d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "ac37dbeec7e523fb50e6afed74f887abdb162993"], "pr": 230, "ci": "47690971399/1"},
+ "gate0": "PASS - all manifests+artifacts+fingerprints+canonical digests verified; worktree clean; zero stashes",
+ "architecture": "Alternative C ratified as DIRECTION (not per-field approval); H3-I/H3-II separate",
+ "new_allowances": {"E1": 1, "correction_batch": "0-1 conditional", "E2": "0-1 conditional", "E3": 0, "commit": 1, "push": 1, "draft_pr": 1, "initial_ci": 1, "formal_A_D": "1 each", "formal_E": "4 invocations", "formal_F": 1},
+ "exhausted_prior_allowances": "all H12 E1-E4 + formal + CI allowances consumed; not reusable",
+ "binds": ["h3-0-r1 manifest 1f5242f6", "F16-F23 reconciliation", "P26-P33", "P1-P24 readiness gate"],
+ "prohibitions": "per section 22; H3-II/H4/consolidated-closure/adoption/qualification/activation all prohibited",
+ "mandatory_stops": "per section 18"
+}

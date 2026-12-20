@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ-d-scope-doc-inventory",
+ "schema": "doc-discrepancy/v1",
+ "authority": "DEC-REHP1C4D-OD63 section 16",
+ "fivb38_stale_inventory": [
+  {
+   "file": "AGENTS.md",
+   "stale": "milestone-state: 'REHP-1C-IV-A formally closed ... REHP-1C-IV-B onward ... remain held' (held-work list also names REHP-1C-IV-B onward)",
+   "authoritative_replacement": "REHP-1C-IV-B formally closed (PR #245, merge 0f73761c, run 48709067230, baseline promoted 4,935->4,968, Tier-2 371->404, checkpoint 0f73761c); REHP-1C-IV-D (closeout docs) pending; REHP-1C-IV-E onward per program + REHP-1D/E/2-6 remain held",
+   "conflict": "NOT material authority conflict — descriptive lag only; mechanical anchors (manifest/policy/baseline records) are authoritative"
+  },
+  {
+   "file": "AGENTS.md",
+   "stale": "checkpoint line: 'Accepted technical checkpoint ... d156aca8 ... baseline 4935' and 'collection 4935'",
+   "authoritative_replacement": "checkpoint 0f73761c / merged-main CI 48709067230 / collection 4968 / Tier-2 404",
+   "conflict": "descriptive only — live authority is the newest promotion record, not the line"
+  },
+  {
+   "file": "ROADMAP.md line 71",
+   "stale": "'REHP-1B | ... separately gated — no implementation'",
+   "authoritative_replacement": "REHP-1B-H chain technically complete (H12/H12-H1/H3-I/H3-II/H4, PRs #230-234); consolidated formal closure pending",
+   "conflict": "pre-existing staleness, unrelated to IV-D"
+  },
+  {
+   "file": "ROADMAP.md line 72",
+   "stale": "'REHP-1C–REHP-6 ... all separately gated' (no sub-stage detail)",
+   "authoritative_replacement": "REHP-1C-IV family: IV-0 accepted, IV-A+IV-B formally closed, IV-D closeout docs pending; REHP-1D/1E/2-6 still separately gated",
+   "conflict": "descriptive granularity lag"
+  }
+ ],
+ "next_originating_dependency": {
+  "item": "REHP-1D (environment identity + readiness) — per ROADMAP line 72 ordering ('environment identity + D2 dependency inventory' follows the IV foundation) and stage-d requirement D6 note 'REHP-1D env readiness remains separate'",
+  "status": "HELD — separately gated; prerequisites: IV-D closeout + owner authorization; no scope recovery authorized here",
+  "also_held_parallel": "REHP-1B-H consolidated closeout doc merge; RGH-1C5 actor separation; RGH-1D integrated acceptance; Track A durability"
+ }
+}

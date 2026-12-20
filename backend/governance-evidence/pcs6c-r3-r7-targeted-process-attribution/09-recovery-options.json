@@ -1,0 +1,26 @@
+{
+  "schema": "pcs6cr3r7-recovery/v1",
+  "options": [
+    {
+      "alt": "A — correct identified automation",
+      "status": "STILL BLOCKED — actor never appeared under observation; cannot correct unidentified mechanism"
+    },
+    {
+      "alt": "B — narrow config correction",
+      "status": "BLOCKED — same"
+    },
+    {
+      "alt": "C — isolated env + watcher/checkpoints",
+      "status": "detection-only, demonstrated working"
+    },
+    {
+      "alt": "D — additional targeted attribution",
+      "status": "REQUIRES REPRODUCING the correlated context: the only common denominator of E1-E4 is stage execution activity incl. test runs — a second capture session DURING authorized test execution is the discriminating path (needs separate authority permitting that activity)"
+    },
+    {
+      "alt": "E — independent trusted host",
+      "status": "strongest; unaffected by this host's unknown actor"
+    }
+  ],
+  "recommendation": "if attribution remains mandatory: authorize ONE further bounded procmonc64 capture overlapping authorized verification-class activity (option D-variant); otherwise option E removes the unknown-actor variable entirely"
+}

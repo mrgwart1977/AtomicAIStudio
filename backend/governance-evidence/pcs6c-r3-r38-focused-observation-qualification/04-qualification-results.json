@@ -1,0 +1,486 @@
+{
+  "roster_size": 37,
+  "pass": 0,
+  "executed": 1,
+  "abort": true,
+  "abort_origin": "VS-12",
+  "launches": [],
+  "transition_history": [
+    {
+      "case": "VS-12",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-12",
+      "from": "RUNNING",
+      "to": "FAIL",
+      "reason": "post-check override",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-01",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-02",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-03",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-04",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-05",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-06",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-07",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-08",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-09",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-10",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-11",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-13",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-14",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-14B",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-15",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-16",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-17",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-18",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-19",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-20",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-21",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-22",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-23",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-24",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-25",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-26",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-27",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-28",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-29",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-30",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-31",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-32",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-33",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-34",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-35",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    },
+    {
+      "case": "VS-36",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 0.438
+    }
+  ],
+  "legal_states": [
+    "ABORTED",
+    "EVIDENCE-ERROR",
+    "FAIL",
+    "NOT-EXECUTED",
+    "PASS",
+    "QUEUED",
+    "RUNNING"
+  ],
+  "results": [
+    {
+      "case": "VS-01",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-02",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-03",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-04",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-05",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-06",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-07",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-08",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-09",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-10",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-11",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-12",
+      "state": "FAIL",
+      "reason": "post-check override",
+      "record": {
+        "case": "VS-12",
+        "state": "RUNNING",
+        "verdict": "FAIL-CONTAINMENT",
+        "result": "FAIL",
+        "unexpected": true,
+        "detail": null,
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null,
+        "unrelated_alive": false,
+        "unrelated_observation": "terminated"
+      }
+    },
+    {
+      "case": "VS-13",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-14",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-14B",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-15",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-16",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-17",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-18",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-19",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-20",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-21",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-22",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-23",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-24",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-25",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-26",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-27",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-28",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-29",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-30",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-31",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-32",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-33",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-34",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-35",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    },
+    {
+      "case": "VS-36",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12"
+    }
+  ]
+}

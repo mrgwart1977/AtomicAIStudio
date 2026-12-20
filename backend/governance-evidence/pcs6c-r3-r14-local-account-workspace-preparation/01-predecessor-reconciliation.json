@@ -1,0 +1,18 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "01-predecessor-reconciliation",
+ "schema": "recon/v1",
+ "od151_178_verification": {
+  "method_split": "6 packages / 128 entries manifest.txt byte-verified; 5 packages / 50 entries manifest.json(v1)-enumerated (entries counted from schema, verified in their own stages)",
+  "total": 178
+ },
+ "od150_manifest": {
+  "raw_on_disk": "a717e0f184bc4bf8784b27e8ee03904d9ec8d8cd1a956250effe820fe8d2a62b",
+  "lf_canonical": "c4dce8dc0360b26b4530501070d8fd52575debb14b6a3df2fa69feb6f8001dbc",
+  "relationship": "VERIFIED - on-disk file contains CRLF; sealed digest computed on LF-normalized bytes; no custody loss"
+ },
+ "od152_gates": "report references cited RR12-style obligations; actual ledger used RR13-01..30 - stage-numbered convention, satisfied '30 unique IDs'; classified reporting convention, not authority discrepancy",
+ "od152_namespace": "pcs6c-r3-r13-local-recovery-architecture = 14 entries, manifest 57ba4a7c, verified 14/14",
+ "od148_149_150": "preserved unsuccessful; VS roster reconciliation carried (18 PASS / 1 FAIL / 1 unauthorized / 17 NOT-EXECUTED + VS-14B subordinate PASS)",
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

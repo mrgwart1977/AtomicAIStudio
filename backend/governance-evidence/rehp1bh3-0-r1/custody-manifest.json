@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1bh3-0-r1-custody-manifest",
+ "schema": "rehp1bh3-0-r1-manifest/v1",
+ "created_utc_observed": "2026-12-07T06:20:00Z",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0-r1/accounting-and-preservation.json",
+   "bytes": 3553,
+   "sha256": "304c15ec6ae110c16f48b7fb8f34e5251630e5770dd21e5b4a6200900c882196"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0-r1/f8-f15-reconciliation.json",
+   "bytes": 6807,
+   "sha256": "d45316c1883d641851e60daad0a2d2ae2b3b54b05022e506e6fa9643de6ed251"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0-r1/gate0a-checkpoint.json",
+   "bytes": 2986,
+   "sha256": "0c165e81deeae1387e6e34e9a3e1bc44faa082f499c9ed23b252d042a07bb936"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0-r1/r1-r26-assessment.json",
+   "bytes": 13890,
+   "sha256": "2c81574c33780451c671b0e69b2ba698dabd2cd6978cbabbb9881d38e588fc5c"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-0-r1/requirement-evolution.json",
+   "bytes": 10094,
+   "sha256": "e405a46ab8967ec65806cb5854b4ab2f18b86cc3c0862a604c49cdcf6fc0d6f8"
+  }
+ ]
+}

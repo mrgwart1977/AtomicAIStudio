@@ -1,0 +1,40 @@
+=== HISTORICAL COMPILATION RECONCILIATION (§67-§71, GATE 4) ===
+
+ESTABLISHED FACTS (existing evidence; no recompile):
+  invocation: 1 × py-compile of the sealed driver during
+    OD211-C1 prep (exact command string not separately
+    logged — recorded as "compiled"; evidentiary
+    limitation stated)
+  input: od211c1_supp_driver.py 10,009 B sha 01e19fc1…
+  exit: 0; interpreter: CPython 3.12 (pyc tag cpython-312)
+  artifact: .od210-work\__pycache__\od211c1_supp_driver.
+    cpython-312.pyc — 17,185 B, mtime matches sealing
+    window (20:49); SAME convention for earlier drivers
+    (od210c1 .pyc 14,367 B @20:19; od211_recon .pyc
+    13,626 B @20:36)
+  actual writes: 1 scratch file; prep-phase accounting
+    did not enumerate it — accounted NOW.
+
+ORIGINAL AUTHORITY (§69): .od210-work was the admitted
+bounded scratch workspace under OD211-C1 prep authority —
+the same namespace+mechanics class as the executed
+evidence-builder scripts (supp59_inventory.py,
+build_supp_index2.py, etc.) whose runs produced the
+sealed artifacts. Static source compilation = syntax/
+bytecode validation; NOT governed behavioral execution
+under the controlling definition (no behavioral system
+submission, no driver run); NOT an unauthorized write
+(owned scratch namespace); NOT archive destination.
+
+RETENTION DISPOSITION (§70): A — authorized transient
+scratch, nonmandatory retention. The .pyc is a
+derivation artifact (source is the sealed evidence);
+not execution evidence of the driver itself (driver
+execution evidence = runstates+results, separately
+retained). Artifact PRESERVED — no deletion performed.
+Compilation authority+disposition RECONCILE → reported
+historical accounting accepted. No new finding (the
+scratch-namespace write was admitted; omission from the
+prep package roster is correct — scratch artifacts were
+never manifest members). Additional compilation this
+stage: 0.

@@ -1,0 +1,26 @@
+{
+ "artifact": "rehp1civ-a-r4-acceptance",
+ "schema": "rehp1civ-a-r4-acceptance/v1",
+ "created_utc_observed": "2026-12-08T14:15:00Z",
+ "dec": "DEC-REHP-R4-01",
+ "authority": "owner explicit candidate acceptance",
+ "candidate": {
+  "commit": "a4c639370cb65a96dd1726ab97fe90494b44422f",
+  "tree": "d261c1897f7cb31cbd4e948526fa0a1746d06f84",
+  "parent": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96"
+ },
+ "base": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+ "pr": 236,
+ "ci_run": 47993157747,
+ "attempt": 1,
+ "r2_manifest": "f915f328ac1f453cbc5578943bdc7f658403733e5b4176742640311e87a16481",
+ "r3_manifest": "f03236035a54c459f4574b81ac504e3f959bcf5eb3fb7b597c0a0bf8b2372e10",
+ "findings": "F223-F230 individually satisfied",
+ "inventories": {
+  "baseline": 4905,
+  "candidate": 4917,
+  "authorized_additions": 12
+ },
+ "he": "HE-IV-A-01/02/03 occurrence-bound preserved",
+ "limitations": "acceptance != baseline promotion/closure/adoption/qualification/production"
+}

@@ -1,0 +1,9 @@
+{
+ "artifact": "rehp1bh3-ii-0-r1-outer-receipt",
+ "schema": "rehp1bh3ii0r1-receipt/v1",
+ "created_utc_observed": "2026-12-07T08:51:00Z",
+ "manifest_sha256": "adb770a6899ecb5913c38fb7eaa19ee113dc586f65fc2a862579136b5cdfd28a",
+ "manifest_bytes": 1306,
+ "artifact_count": 3,
+ "result": "Gate0 PASS + Gate0A + F94 RESOLVED-B (accepted stop/revocation root.lock serialization verified; corrective association published; original report preserved) + R1-R36 dispositioned + complete capacity derivation 1,835,008B + exact 5-file boundary + N=33 exact + single-stage recommended + R36 CONDITIONALLY READY; ZERO source/test mutations, ZERO executions, ZERO pushes/PRs/CI; read-only honored"
+}

@@ -1,0 +1,27 @@
+{
+  "artifact": "rehp0-gate0a-checkpoint",
+  "schema": "rehp0-gate0a/v1",
+  "created_utc": "2026-12-05T14:18:15Z",
+  "owner_authorization": "CONSOLIDATED b3-C FORMAL CLOSURE RATIFICATION AND REHP-0 RELEASE ENGINEERING HARDENING ARCHITECTURE ASSESSMENT AUTHORIZATION",
+  "decisions": {
+    "DEC-REHP-01": "consolidated b3-C closure ratified at 2026-12-05T07:25:10Z; record preserved; no reopening",
+    "DEC-REHP-02": "checkpoint 73aac41 ratified; no governance inventory evolution",
+    "DEC-REHP-03": "PR #220 close-as-superseded ratified (no merge/branch deletion); candidate+failed CI+branch+evidence preserved",
+    "DEC-REHP-04": "read-only reconciliation of chronology terminology, installer identity, evidence identities; no artifact modification",
+    "DEC-REHP-05": "Alternative C selected — coordinated REHP assessment before actual operational qualification; REHP-0 only",
+    "DEC-REHP-06": "no implementation/source/workflow/install/diagnostic/pytest",
+    "DEC-REHP-07": "assess unified machine-readable acceptance evidence manifest; prefer reuse",
+    "DEC-REHP-08": "additional areas: Accepted Checkpoint Authority, Acceptance State Consistency, Evidence Retention/Recoverability, Clean Environment Reproduction, Verification Cost/Scalability",
+    "DEC-REHP-09": "risk-based prioritization; REHP not automatic prerequisite to all AI filmmaking development",
+    "DEC-REHP-10": "G1-R1 preserved as mandatory prerequisite before trusted enrollment/operational qualification/production activation; no credential/permission/ruleset change",
+    "DEC-REHP-11": "assess documentation checkpoint discrepancy; propose smallest synchronization; no tracked edits",
+    "DEC-REHP-12": "assessment + prioritized proposal only; implementation requires separate authorization"
+  },
+  "accepted_checkpoint": {"main": "73aac41d5933d8cec96979aba284a55be461d6f1", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "pr": 224, "mmci": 47487901112, "attempt": 1, "promoted": "2026-12-05T07:23:20Z", "closure": "2026-12-05T07:25:10Z", "previous": "da6246a321524881a535f9c0bc7600a4021f9c80"},
+  "accepted_inventories": {"collection": 4633, "ci_passed": 4623, "established_skips": 10, "qual_c1": 43, "qual_c2": 54, "qual_c3": 96, "qual_total": 193, "enrollment": 227, "protected": 2190, "protected_files": 23, "gov_infra": 87, "exceptions": 6, "migration_head": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "scope": "read-only REHP-0 architecture assessment covering A1-A20 deliverables; no implementation",
+  "authorized_operations": "repo source inspection, local evidence inspection, repo/PR/CI metadata inspection, retained-artifact hashing, governance inventory reconciliation without pytest, create-only assessment evidence",
+  "execution_restrictions": "0 tracked edits/commits/branches/PRs/merges/pytest/enumerations/diagnostics/benchmarks/dep-installs/venvs/dep-resolution/lockfiles/CI-execs/workflow-changes/timeout-changes/package-builds/credential-changes/permission-changes/ruleset-changes/evidence-deletion/artifact-modification; no inventory evolution/promotion/reopening/provider-calls/qualification/activation",
+  "mandatory_stops": "all Section-33 conditions adopted; first unsatisfied condition halts + bounded disposition request",
+  "gate0_actuals": {"origin_main": "73aac41d5933d8cec96979aba284a55be461d6f1", "local_branch": "docs/u5d0b-b3c-consolidated-closeout, clean tracked tree", "pr224": "MERGED", "pr223": "MERGED", "pr220": "CLOSED mergedAt=null head=699e34c branch retained on remote", "pr221_222": "MERGED e7e5b71/b496072", "closures": "b3-C consolidated (formal 07:25:10Z), RR-07, B4+RR-06 all effective; RR-05 held", "anchors": "5aeb48be@L83 / d3b7d962@L190", "manifest": "2190/23/0-renames", "ruleset": "26991619 active six contexts", "timeouts": "75-min backend", "otel": "1.45.3", "migration": "0030_u4", "fingerprints": "multiset+pathbound MATCH", "custody": "complete b3c-*/rr07*/b4iii*/ci-artifacts-* incl merged-main-73aac41", "chronology": "gate0 verified 2026-12-05T14:17-18Z"}
+}

@@ -1,0 +1,81 @@
+OD174 / PCS-6C-R3-R35 — CORRECTIVE PREREQUISITES + PROSPECTIVE PLAN SEAL
+=======================================================================
+Sealed BEFORE any edit (§15/§17 ordering). No post-seal expansion.
+
+IMMEDIATE PREDECESSOR: .od172-prep/harness2_owned_observation_r1.py
+  sha256 f955a2b989ea9fbf7540279230b72b5ae32723941c50d1e37229e792246291e5 (47,267 B)
+CUMULATIVE AUTHORITY: .od156-harness/harness2.py cf725a71... (46,536 B)
+DESTINATION: .od174-prep/harness2_owned_observation_r2.py
+
+CONFIRMED DEFECT INVENTORY:
+  F-2-838 — GetProcessId 0-return (API failure) indistinguishable from true
+    nonzero mismatch -> mislabeled "identity-mismatch". REQUIRED split.
+  TQ-04 review gap promoted for co-correction (authorized by §1 "complete
+    native error-capture reconciliation in the same bounded stage"): capture
+    applicable native error on failure paths via ctypes.get_last_error()
+    (valid mechanism — kernel32 bound with use_last_error=True at :20 gives
+    a private saved copy; set_last_error(0) before each call prevents stale
+    last-error attribution).
+
+NATIVE API SIGNATURES (raw-call convention, matching file at :20/169-177;
+  no argtypes needed — wintypes.HANDLE marshals pointer-width safe; returns
+  fit c_int):
+  DWORD GetProcessId(HANDLE h)        -> 0 on failure (GLE applies)
+  DWORD WaitForSingleObject(HANDLE h, DWORD ms)
+    -> 0x0 OBJECT_0 / 0x102 TIMEOUT / 0xFFFFFFFF FAILED (GLE) / other raw
+
+COMPLETE OBSERVATION-STATE DECISION TABLE (total function over outcomes):
+  GetProcessId -> 0                : OBSERVATION_FAILED
+                     tag "observation-failed-getprocessid-gle-<gle>"
+  GetProcessId -> nonzero != pid   : IDENTITY_MISMATCH  (proven mismatch only)
+  GetProcessId -> == sp.pid        : proceed to wait
+  WFSO -> 0x102 WAIT_TIMEOUT       : RUNNING      -> (True, "running")
+  WFSO -> 0x0   WAIT_OBJECT_0      : TERMINATED   -> (False,"terminated")
+  WFSO -> 0xFFFFFFFF WAIT_FAILED   : OBSERVATION_FAILED
+                     tag "observation-failed-waitfailed-gle-<gle>"
+  WFSO -> any other raw value      : OBSERVATION_FAILED
+                     tag "observation-failed-waitresult-<r>"
+  any Python exception             : OBSERVATION_FAILED
+                     tag "observation-failed-<ExcType>"
+  INDETERMINATE — PROVABLY UNREACHABLE under this total function: every
+    (identity,wait,exception) outcome maps to a specific class; no input
+    produces insufficient/contradictory evidence requiring INDETERMINATE.
+    DISPOSITION FOR OWNER: retain INDETERMINATE as a reserved contract class
+    (future ambiguity), unreachable in this implementation — no artificial
+    branch added (per §14 prohibition).
+
+RETURN CONTRACT: (bool, str) unchanged — alive + state tag. Only RUNNING
+  yields True; VS-12 call site :582-584 UNCHANGED (no result-field
+  adaptation needed — tag vocabulary extends compatibly).
+
+NON-INTERFERENCE: unchanged — GetProcessId + WFSO(h,0) only; no os.kill/
+  GenerateConsoleCtrlEvent/TerminateProcess/Popen.terminate-kill/signaling/
+  group/job mutation; borrowed handle never closed; no new access rights;
+  no sleeps/retries/respawns/unbounded waits; no fresh pid query.
+
+PERMITTED REGIONS (diff budget):
+  R1: owned_alive helper body ONLY (:473-489 in r1 -> expanded body, same
+      location). Identity split + set_last_error/get_last_error capture.
+      No call-site change, no new imports (ctypes already imported :12).
+  Everything else byte-identical to r1 (=> cumulative diff vs cf725a71
+  remains exactly: helper def + VS-12 call site).
+
+SAFETY CONTRACT: unchanged (endpoint sampled survival, STOP_OK+RUNNING).
+CLEANUP/TIMING: unchanged (sp.terminate() post-check; no added sleeps).
+FAILURE PROPAGATION: unchanged check() path + unrelated_observation tag.
+
+STATIC ACCEPTANCE: dual diff — immediate r1->r2 (one hunk expected) and
+  cumulative cf725a71->r2 (two hunks, helper+call-site); non-VS-12 byte
+  preservation; contract conformance; then sha256+size seal. No compile/
+  import/exec/staging.
+
+PROSPECTIVE QO MAPPING (non-executable):
+  F-2-838 split -> QO-04 mismatch (nonzero foreign pid) vs QO-05 identity
+    failure (0-return) now have DISTINCT injected outcomes to assert.
+  WFSO GLE capture -> QO-06 asserts waitfailed-gle-* tag carries real GLE.
+  Unexpected return -> QO-07 asserts waitresult-<raw> tag.
+  Launcher host: managed pythonw.exe designated for future detached QO
+    execution (static compatibility to be verified next stage; F-2-837
+    class caution recorded); python.exe remains workload/probe runtime.
+MANDATORY STOPS: diff outside R1; shared-binding alteration need (none —
+  no argtypes added); new defect -> register+stop (none expected).

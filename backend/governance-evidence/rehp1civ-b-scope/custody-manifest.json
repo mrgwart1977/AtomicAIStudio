@@ -1,0 +1,63 @@
+{
+ "artifact": "rehp1civ-b-scope",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "root": "backend/governance-evidence/rehp1civ-b-scope",
+ "entries": [
+  {
+   "path": "ivb-authority-recovery.json",
+   "sha256": "e37bd872de25ea8a7c447e36b713380f48bbee55e504113d24e59354d4ac6465",
+   "bytes": 3600
+  },
+  {
+   "path": "ivb-bounded-technical-design.json",
+   "sha256": "51f7ab5257e2c50b1c7721e208f58a7d28ea9e86100105d43f87604317fc15f5",
+   "bytes": 3430
+  },
+  {
+   "path": "ivb-current-implementation-inventory.json",
+   "sha256": "49378ae77dc719b550b9f44e6058d71385d01e483a3dbe2f16f2f6803bc70373",
+   "bytes": 2306
+  },
+  {
+   "path": "ivb-dependency-reconciliation.json",
+   "sha256": "5501275cc5e4f7610d6294d9e78b02b43deb8f7b94f56135f87937023393898d",
+   "bytes": 2596
+  },
+  {
+   "path": "ivb-gap-analysis.json",
+   "sha256": "faf592ccac03f502536bf8cbfc3a6880cc40f93e52329ceb07e2f90ea11fcc27",
+   "bytes": 1288
+  },
+  {
+   "path": "ivb-historical-finding-applicability.json",
+   "sha256": "0db4addc9d5af0f8cc1147b0331e6943291dc015c43f0cbb014a31faec345c3d",
+   "bytes": 1546
+  },
+  {
+   "path": "ivb-implementation-phase-proposal.json",
+   "sha256": "1be6d3e7b1bc947ae366758b77d427647d91f141bd59902a5f8d45caf4818fa1",
+   "bytes": 1711
+  },
+  {
+   "path": "ivb-preservation-verification.json",
+   "sha256": "d8b550be1c1750c42f424872279c8e8400405381d471fc0260dab4349b68a05c",
+   "bytes": 2322
+  },
+  {
+   "path": "ivb-readiness-decision.json",
+   "sha256": "7489cd2e1c12aa2285c24b42399a723d635647eadd5adba0f942e064d384a2f6",
+   "bytes": 1317
+  },
+  {
+   "path": "ivb-requirements-traceability.json",
+   "sha256": "4e4caeacbd9ea3e2a5b4d9375845e9c6bc54c804a81e48335e9e6ae44dae49e4",
+   "bytes": 9472
+  },
+  {
+   "path": "ivb-verification-plan.json",
+   "sha256": "81aad8738fb18fb26409fd8571da6aa049453a114dbac3e1a31aa0e774e9a94b",
+   "bytes": 1570
+  }
+ ]
+}

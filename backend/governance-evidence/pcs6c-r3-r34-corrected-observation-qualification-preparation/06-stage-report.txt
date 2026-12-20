@@ -1,0 +1,35 @@
+OD173 / PCS-6C-R3-R34 — CONDENSED STAGE RECORD
+=============================================
+Authority: DEC-PCS6CR3R34-OD173 (24 sections). Class: reconciliation +
+dependency disposition + TQ-01..08 technical reconciliation + conditional
+preparation. HALTED at TQ-02 — zero executable assets created.
+
+RETIREMENTS (owner-ratified, preserved, not PASS-converted): DQ/CQ
+characterization; D1–D5 anomaly-investigation; r3 OQ-01..22 as prerequisite.
+New-lineage required: QO qualification -> corrected VS-12-only -> fresh P3B.
+
+TQ RESULTS: TQ-01/03/05/06/07/08 satisfied (notes recorded); TQ-04 pass with
+review-question gap (no GLE capture — truthful raw codes retained); TQ-02
+*** MATERIAL DEFECT *** -> F-2-838: GetProcessId failure indistinguishable
+from true mismatch — API failure mislabeled "identity-mismatch"; fail-closed
+preserved, evidentiary contract violated. Correction requires an
+UNAUTHORIZED harness r2 successor -> halt before asset creation.
+
+CREATED: zero executables, zero configurations, zero acquisitions,
+zero executions/imports/compilation/staging/sign-ins. ~10 KiB evidence.
+
+FINDINGS: F-2-838 registered OPEN; F-2-812/823/836 OPEN (823 structural
+mismatch established + correction prepared pending successor); F-2-825..832
+historical deficiencies pending; F-2-824/833/834/835/837 permanent; F-2-778
+and all other findings preserved; no unconfirmed questions registered.
+
+OUTCOME: C — the correction/qualification boundary requires explicit owner
+architecture decision: authorize a minimal harness r2 successor implementing
+the F-2-838 split-class correction (entry 04, ~4-line change inside
+owned_alive only), OR accept the sealed r1 with documented evidentiary
+conflation (NOT recommended — violates ratified state contract).
+
+MINIMUM NEXT AUTHORIZATION: DEC-PCS6CR3R35 — bounded r2 corrective-successor
+preparation + static acceptance (same predecessor cf725a71; r1's two regions
+plus the F-2-838 split; optional GLE enrichment), then re-run of this
+stage's QO preparation under a separate gate.

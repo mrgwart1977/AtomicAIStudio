@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-04T19:34:31.945874+00:00",
+  "artifact": "R6 dependency declaration and installation-path assessment",
+  "declarations": {
+    "primary": "backend/pyproject.toml [project].dependencies \u2014 only Python dependency declaration; ALL specifiers unbounded (fastapi>=0.115 etc.)",
+    "dev_extra": "[project.optional-dependencies].dev: pytest/pytest-asyncio/ruff",
+    "requirements_txt": "none",
+    "constraints_file": "none",
+    "lockfile": "none (Python); JS/Rust lockfiles exist (package-lock.json, Cargo.lock) but are unrelated"
+  },
+  "otel_chain": "opentelemetry-api is TRANSITIVE via fastapi>=0.115 -> fastapi 0.165.1 requires_dist 'opentelemetry-api>=1.44.0' (core dependency, no extra marker, no upper bound); 1.46.0 admissible",
+  "install_paths": [
+    {
+      "path": "CI backend 3.12 leg",
+      "cmd": "pip install -e \".[dev]\"",
+      "file": ".github/workflows/ci.yml:~106",
+      "python": "3.12",
+      "cache": "actions/setup-python pip cache keyed on backend/pyproject.toml"
+    },
+    {
+      "path": "CI backend 3.14 leg",
+      "cmd": "pip install -e \".[dev]\"",
+      "file": ".github/workflows/ci.yml:~184",
+      "python": "3.14"
+    },
+    {
+      "path": "CI package job -> frozen sidecar",
+      "cmd": "pip install -e . pyinstaller && pyinstaller atomic-backend.spec",
+      "file": ".github/workflows/ci.yml:~320",
+      "note": "PyInstaller atomic-backend.spec -> frozen atomic-backend shipped via Tauri/NSIS; SAME unpinned resolution; package job was path-skipped on PR220 but would break identically on a main build today"
+    },
+    {
+      "path": "local dev",
+      "cmd": "pip install -e .[dev]",
+      "note": ".venv (3.14), .venv-ci-312, .venv-ci-314 pinned historically to fastapi 0.162.x/otel 1.45.2"
+    }
+  ],
+  "findings": {
+    "why_otel": "fastapi 0.165.x made opentelemetry-api a CORE (non-optional) dependency for built-in telemetry",
+    "consistency_312_314": "both legs resolved identically (same pip, same index state)",
+    "ci_only_fix_exposure": "a CI-only constraint (env var/pip arg) would leave packaging + local-dev installs exposed to the same breakage",
+    "project_dep_fix": "a direct constraint in [project].dependencies is honored by ALL install paths since every path installs the project itself",
+    "packaged_builds": "same correction covers frozen sidecar because spec build installs the project"
+  },
+  "no_modification": "assessment only; no file modified"
+}

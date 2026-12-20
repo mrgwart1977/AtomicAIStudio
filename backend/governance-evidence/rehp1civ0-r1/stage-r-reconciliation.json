@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1civ0-r1-stage-r",
+ "schema": "rehp1civ0-r1-r/v1",
+ "created_utc_observed": "2026-12-08T04:55:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [5, 6],
+ "dispositions": {
+  "R1": {"d": "RECOVERED", "ev": "rehp1c0/a19-a22 + a3-a16 + rehp1c3/architecture-reconciliation retained; shape C+D, L1->L2->L3, L2 uem-only deps, a22 bootstrap; no substitute for retained authority used"},
+  "R2": {"d": "RECOVERED", "ev": "7 proposed schemas from rehp1civ0/stage-p-implementation p8: observe-plan/v1, observe-record/v1, aec_eval-input/v1, aec_eval-result/v1, acceptance-requirements/v1, environment-identity/v1, authority-declaration/v1 - disclosed in stage-s-schemas.json"},
+  "R3": {"d": "RECOVERED", "ev": "proposed observe-bounds/v1 values (files<=4096, dirs<=1024, depth<=16, file<=256MiB, aggregate<=2GiB, traversal<=65536) + inherited uem.CEILINGS/aec.BOUNDS - exact table in stage-b-resources.json"},
+  "R4": {"d": "RECOVERED", "ev": "restricted-evidence proposal (metadata-only, no restricted-byte hashing, prohibited low-entropy digests) - exact policy in stage-d-sensitive.json"},
+  "R5": {"d": "RECOVERED", "ev": "45 scenarios T-01..T-45 from rehp1civ0/stage-t; exact node inventory reconciliation in stage-t-inventory.json"},
+  "R6": {"d": "RECONCILED", "ev": "3-file boundary feasible: evidence_observe.py(L1), aec_eval.py(L3), test_governance_aec_eval.py(integrated tests); schema proposals are design data inside source modules, not separate files - no fourth file needed"},
+  "R7": {"d": "RECONCILED", "ev": "dependency graph verified: L2 evaluators depend only on evidence_schema+uem; planned additions keep invariant (observe->publication+uem; aec_eval->observe+aec+tei+uem+evidence_schema; NO execution-authority imports)"},
+  "R8": {"d": "RECONCILED", "ev": "IV-R1..20 mapped to AEC-R*/TEI-R*/UEM-R* + new schema responsibilities (see iv-mappings.json); no IV-R identifier activated"},
+  "R9": {"d": "RECONCILED", "ev": "IV-P21..P30 each mapped to IV-R*/existing requirements + schema/dim responsibility (iv-mappings.json); no permanent identifiers created"},
+  "R10": {"d": "RECONCILED", "ev": "AEC-R13/14/15 preserved registered-not-implemented (no retained definitions, not invented); GOV-R1/G1-R1/ECG-PCT/1D/1E/CIPR deferred unchanged"},
+  "R11": {"d": "RECONCILED", "ev": "20 historical cases re-mapped to exact schema contracts (stage-h-reconciliation.json); 3 partial-detectability limitations preserved verbatim"},
+  "R12": {"d": "READY", "ev": "architecture contract reconciliation ready for owner ratification package; zero blocking discrepancy; remaining items = owner decisions not defects"}
+ }
+}

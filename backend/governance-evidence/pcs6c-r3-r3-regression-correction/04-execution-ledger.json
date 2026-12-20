@@ -1,0 +1,43 @@
+{
+  "schema": "pcs6cr3r3-ledger/v1",
+  "stop_latch": "armed — never triggered",
+  "invocations": [
+    {
+      "id": "V4-dev",
+      "type": "unittest S04/S04b/S04c",
+      "executions": 3,
+      "result": "3/3 PASS in 19.4s"
+    },
+    {
+      "id": "V6-mandatory-312",
+      "type": "full suite, 3.12.16",
+      "executions": 27,
+      "result": "138/138 OK in 362.266s",
+      "log": ".od142-work/v6-312.log"
+    },
+    {
+      "id": "V7-mandatory-314",
+      "type": "full suite, 3.14.7",
+      "executions": 27,
+      "result": "138/138 OK in 363.057s",
+      "log": ".od142-work/v7-314.log"
+    }
+  ],
+  "accounting": {
+    "dev": 3,
+    "dev_ceiling": 4,
+    "mandatory_nested": 54,
+    "mandatory_ceiling": 60,
+    "total": 57,
+    "total_ceiling": 64,
+    "suites": 2
+  },
+  "fixture_sizes": {
+    "die-longline": "5,000,017 bytes (>4,194,304 -> truncated)",
+    "die-belowcap": "1,572,881 bytes (<cap -> ok)",
+    "die-exactcap": "4,194,304 bytes (==cap -> ok, tail==cap)",
+    "die-big": "~4,915,200",
+    "die-bothbig": "~9,830,400",
+    "die-multi": "~2,400,017 utf-8"
+  }
+}

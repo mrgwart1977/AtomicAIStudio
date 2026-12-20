@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ-a-pcs2d-closure",
+ "schema": "rehp1civ-a-pcs2d/v1",
+ "created_utc_observed": "2026-12-09T04:34:02Z",
+ "decision_identity": "DEC-PCS2D-OD16 — PCS-2D final acceptance + formal PCS closure owner decision (OD namespace; bound to DEC-R554-OD13, DEC-PCS2B-OD14, DEC-PCS2C-OD15; unused identifier verified)",
+ "binding_checkpoint": {
+  "integrated_docs_main": "715d2cace74ce08a7596de74a34cf8dd0556f2a9 / tree 5c505cb3ba76336a6760c998f6dd1802723a769b / parents [d9a137cd, 07c1647]",
+  "remote_main_live": "715d2cac — unmoved post-merge",
+  "pr238": "MERGED 2026-12-09T03:31:01Z", "branch": "docs/pcs1-checkpoint-sync @ 07c1647 preserved",
+  "local_main": "3fecfeda preserved", "merged_main_run": "48221476031 att1 all-six-success"
+ },
+ "custody_14_packages": "93 manifest entries, all manifests+receipts byte-verified, zero mismatches",
+ "closure_gate": "ALL 20 CHECKS PASS",
+ "pcs_reconciliation": {
+  "pcs1": "AGENTS.md labeled-snapshot sync +4/-4, commit 6ae1d1a — accepted",
+  "pcs2a": "ROADMAP.md next-milestone sync +2/-2, commit 07c1647, combined freeze — accepted",
+  "pcs2b": "publication + PR #238 + docs-only PR CI (1 executed / 5 path-skipped) — accepted",
+  "pcs2c": "exact-head merge 715d2cac + merged-main 48221476031 six-legs success — accepted",
+  "pcs2d": "this record — completed",
+  "integrated_inventory": "exactly AGENTS.md + ROADMAP.md, +6/-6, zero other tracked files — synchronized on integrated main"
+ },
+ "baseline_state": {
+  "active_baseline": "4,932 collected identities (DEC-R554-OD13, activated 2026-12-09T02:51:20Z)",
+  "substantive_checkpoint": "d9a137cd979ce04de7c922af1fc6965727f097c8 / 30ef95d4 — UNCHANGED by docs merge",
+  "docs_checkpoint": "715d2cac — documentation-synchronized repository main; NOT a new substantive baseline",
+  "previous_baseline": "4,905 preserved immutable",
+  "tier1": "membership 2190+12 N_A digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a + policy d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b — unchanged",
+  "merged_main_evidence": "both backend legs 4,932c/4,922p/0f/10s, exit 0, case-set==collection-set, frozen 10-skip set, zero protected skips, all 5 mandatory identities pass"
+ },
+ "original_worktree": "preserved — HEAD b6c84b28 on impl/u5d0b-rehp-1b-h3-i, same 4 unstaged modifications; no PCS content transferred",
+ "FORMAL_CLOSURE": {
+  "PCS_INITIATIVE": "FORMALLY CLOSED 2026-12-09T04:34:02Z — post-closure checkpoint synchronization complete on integrated main",
+  "not_closed": "R5.5/IV-A not reopened (they remain closed from R5.5-4); this closure is of the PCS initiative only — no broader program closure claimed"
+ },
+ "residual_limitations": [
+  "main unprotected (RGH-1 candidate)", "Tier-2 371 count statically derived",
+  "original-worktree authorship/chronology unestablished", "F264 permanent",
+  "RC-U historical causation unestablished", "C10 authority gap",
+  "req-4 inspection-only", "cancellation precedence hazard class", "stale local main preserved"
+ ],
+ "deferred_obligations": "RGH-1A/1B/1C/1D, IV-B, C4 (47 checks), M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4 dynamic coverage, production/release activation, provider validation/spending, REHP-1C-IV-B through REHP-6 — ALL PRESERVED, none activated",
+ "rgh1a_recommendation": "non-executing — future assessment: protection/rulesets vs GitHub plan availability, required PRs+checks, path-skip vs aggregate-status compatibility, review requirements, force-push/deletion restrictions, admin bypass, token permissions, retention, owner recovery, prescribed-merge compatibility, push-event verification + failure containment",
+ "result": "PASS — PCS FORMALLY CLOSED"
+}

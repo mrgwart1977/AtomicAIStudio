@@ -1,0 +1,67 @@
+{
+ "artifact": "rehp1bh3-ii-0-custody-manifest",
+ "schema": "rehp1bh3ii0-custody/v1",
+ "created_utc_observed": "2026-12-07T07:35:00Z",
+ "authorization": "DEC-REHP-671..700",
+ "accepted_main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+ "baseline": "4846",
+ "artifacts": [
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "cf049daf839004bb16f863e84e62b22b0891a935c75514b353919e602f1164f7",
+   "bytes": 2358
+  },
+  {
+   "path": "stage-a-assessment.json",
+   "sha256": "608508a9357cc60b30ec86ce143c122563e19afac885d39b704da474b679d127",
+   "bytes": 29439
+  },
+  {
+   "path": "inspection/aec.py.txt",
+   "sha256": "df11bee8973fe15a7b22dadfcfae021267a39d75bf24f00185c2a5674e7858cc",
+   "bytes": 61349
+  },
+  {
+   "path": "inspection/budget_ledger.py.txt",
+   "sha256": "f60d2599f0ed85fce569d66c04b210056b2f46680eee0a6f5c1d20c751e28127",
+   "bytes": 36921
+  },
+  {
+   "path": "inspection/ecg_runner.py.txt",
+   "sha256": "d1852f19fe496f7fed7dbe435dc571db9d34e846c9f38545ca47b02a650a0316",
+   "bytes": 24487
+  },
+  {
+   "path": "inspection/ecg_spec.py.txt",
+   "sha256": "41951dee51c9ac9079e9f5a2479ad8a1db252d0c081a674c333247fff4c8c33c",
+   "bytes": 18279
+  },
+  {
+   "path": "inspection/execution_custody.py.txt",
+   "sha256": "6d24ce4e391246986610a04f2cb9e2d55db5695292eda1919c659617bc86cf67",
+   "bytes": 12006
+  },
+  {
+   "path": "inspection/lineage.py.txt",
+   "sha256": "c243a9ad933ef56ef07a6457325cb00bfb9cb39ca8273e14f1b5ff25ec6a6285",
+   "bytes": 20473
+  },
+  {
+   "path": "inspection/publication.py.txt",
+   "sha256": "60eeb5f8877c831a4386f02bd6c8e12b32bb8d6ce881f76517e4eece70c94cdf",
+   "bytes": 7014
+  },
+  {
+   "path": "inspection/tei.py.txt",
+   "sha256": "b27f2a8920658d9da2a9d8ea91865c709f8cd4601bb871f8fb985813ffab0652",
+   "bytes": 35913
+  },
+  {
+   "path": "inspection/uem.py.txt",
+   "sha256": "108a65f9b925c368381440724d53faf3f1df76a2869646123906755ecd33e926",
+   "bytes": 24384
+  }
+ ],
+ "self_digest": "excluded - in outer receipt",
+ "deliverables": "all 43 mapped: gate0(1-2)+gate0a(3)+inspection snapshots + stage-a dispositions covering A1-A36 interfaces/architecture/normative/P-matrix/29-alloc/CI model/identities/synthetic-merge/enforcement/triggers/recovery/inheritance/outcomes/exit/temporal/clock/sequence/association/acceptance/exceptions/artifacts/availability/sensitive/publication/resources/locks/evaluators/env/incidents/scenarios/alternatives/boundary/amendments/budget(4-39)+F88-F93(40)+readiness(41)+owner-decisions(42)+manifest+receipt(43)"
+}

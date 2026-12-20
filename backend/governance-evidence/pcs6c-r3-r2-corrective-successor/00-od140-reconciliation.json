@@ -1,0 +1,48 @@
+{
+  "schema": "pcs6cr3r2-od140-recon/v1",
+  "authorization": "DEC-PCS6CR3R2-OD141",
+  "execution_count_reconciliation": {
+    "od139_report_claimed": "direct 34 + nested 34 = 68 total",
+    "od140_enumeration_implied": "6 invocations x 17 = 102",
+    "verified_actual": {
+      "runs": [
+        {
+          "id": "V4-r1",
+          "executions": 17
+        },
+        {
+          "id": "V4-r2",
+          "executions": 17
+        },
+        {
+          "id": "V5-314-r1",
+          "executions": 17,
+          "note": "pre-fix full suite"
+        },
+        {
+          "id": "V5-312-r1",
+          "executions": 17,
+          "note": "failed run"
+        },
+        {
+          "id": "V5-314-r2",
+          "executions": 17
+        },
+        {
+          "id": "V5-312-r2",
+          "executions": 17
+        }
+      ],
+      "verified_total": 102,
+      "direct": 34,
+      "nested": 68,
+      "evidence": "conversation-run chronology: each of the 6 invocations executed all 17 behavioral methods; first V5-314 run occurred BEFORE the retention fix (its output was the 126/126 that preceded the 312 discovery)"
+    },
+    "correction": "OD139's '68 total' was an ARITHMETIC UNDERCOUNT — actual = 102 (34 direct + 68 nested); authorized 30, excess = 72; breach point unchanged (V4-r2 14th execution); F-2-771 severity corrected upward append-only",
+    "bounds": "lower=102 upper=102 — no missing runs"
+  },
+  "f_2_774_reconciliation": "OD139 report '~5.6h' vs mtime-anchored ~1h00m elapsed — narrative error confirmed, no time breach",
+  "u4_recovered": "candidate does not record truncation metadata for exception_message (only response_excerpt carries truncation flags) — corrected in this successor",
+  "f_2_776_register": "U1 line-vs-byte bound; U2 unredacted log tails; U3 pwsh-unqualified; U4 exception-message truncation flag missing",
+  "no_new_discrepancies_beyond_disposition": true
+}

@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp2-1b2-installation",
+ "schema": "dep-run/v1",
+ "created_utc_observed": "2026-12-12T20:09:17Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "occurrence": "od87-install-local-2026-12-12",
+ "resolver_bootstrap": {
+  "method": "python -m venv --without-pip; pip 26.3 installed from locally retained cache wheel via zip-import self-install; pip --version verified == 26.3 in all 3 envs; no external acquisition, no upgrade/downgrade of preinstalled resolvers",
+  "wheel_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+  "wheel_source": "local pip http-v2 cache body (retained local artifact)"
+ },
+ "environments": {
+  "env-ci-windows-py3.12": "CPython 3.12.16 (Astral) + pip 26.3; 39 wheels + editable; drift pass; d4 pass",
+  "env-ci-windows-py3.14": "CPython 3.14 + pip 26.3; 39 wheels + editable; drift pass; d4 pass",
+  "env-ci-windows-package-py3.12": "CPython 3.12.16 + pip 26.3; 38 wheels + editable; drift pass; packaging-equivalence pass"
+ },
+ "controls": "no external index (--no-index), no unrestricted resolution (exact --require-hashes), no sdist fallback (wheel-only wheelhouse), no build isolation (--no-build-isolation with locked setuptools), no direct URLs, no unapproved selection",
+ "pip_config": "no PIP_* env vars set; pip config list empty",
+ "network": "zero - all artifacts staged via os.link from OD85 retained custody",
+ "negative_controls": [
+  "evaluate_smoke fabricated failure outcome -> fail",
+  "kw-only synthetic signature positional call -> TypeError",
+  "real OTel accepts fastapi positional binding (ProxyLogger)"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "pcs6cr3r3-runtime/v1",
+  "powershell": "5.1 local only; pwsh-7 still ABSENT (rechecked) — U3 remains explicit provider obligation; F-2-779 reproduction conditions preserved; not claimed as historical root cause",
+  "python": {
+    "3.12": "cpython-3.12.16-windows-x86_64-none (uv Roaming)",
+    "3.14": "3.14.7 backend/.venv"
+  },
+  "fixture_compiler": "OS-bundled csc.exe v4.0.30319"
+}

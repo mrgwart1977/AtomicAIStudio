@@ -1,0 +1,63 @@
+{
+ "artifact": "rehp1bh3-i-r1-custody-manifest",
+ "schema": "rehp1bh3-i-r1-manifest/v1",
+ "created_utc_observed": "2026-12-07T09:25:00Z",
+ "note": "MANDATORY-STOP manifest",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/e3r1-output.txt",
+   "bytes": 3433,
+   "sha256": "c815282725ff3651b40f6f1f40dd9c7030d64cd753a3805d2b6d9f0deac8cd99"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/gate0a-checkpoint.json",
+   "bytes": 1464,
+   "sha256": "f604d3a966036a2748faee8d6f083ad01c96d32eff647e72e295151477ce1abf"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/mandatory-stop-e3r1.json",
+   "bytes": 2105,
+   "sha256": "214b7ec29dbd9a3d63c5a5cd038c4a3ae1e51ee69647aa4d4ffab9dbf2bc257f"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stage-r-reconciliation.json",
+   "bytes": 8266,
+   "sha256": "60428bcde4534847440c8ed856faefd3f443a62de8f260b456bbe67fb8e0ab09"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/budget_ledger.py.txt",
+   "bytes": 37545,
+   "sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/ecg_runner.py.txt",
+   "bytes": 25121,
+   "sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/ecg_spec.py.txt",
+   "bytes": 18208,
+   "sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/execution_custody.py.txt",
+   "bytes": 12334,
+   "sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/preservation-inventory.json",
+   "bytes": 2255,
+   "sha256": "32c347d0dc733404efc532dbdb8f29db533999d96ec1fe8c98212a9b44e5c512"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/test_governance_ecg.py.txt",
+   "bytes": 27513,
+   "sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r1/stopped-src/test_governance_execution_custody.py.txt",
+   "bytes": 16728,
+   "sha256": "9ce8e50c716381c4c624a869e822bf3a66389ad18f1390ad852fcfd07e772318"
+  }
+ ]
+}

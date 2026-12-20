@@ -1,0 +1,83 @@
+{
+ "artifact": "rehp1bh4-stage-p",
+ "schema": "rehp1bh4-stage-p/v1",
+ "created_utc_observed": "2026-12-08T02:05:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-896..930 Stage P - ALL P1-P24 required before branch/worktree/test-source creation",
+
+ "dispositions": {
+  "P1": "PASS - remote main 1d0647d fresh-verified; tree 6ca6de62; parents verified; baseline 4879",
+  "P2": "PASS - worktrees (h3ii 4086303, six H3-I digests, h12h1 06be95b6, h3i-r3 36b4c6e, stale state b6c84b2/impl-h3-i) + fingerprints 586785c5/314212c7 + manifests re-verified this session",
+  "P3": "PASS (F139 RECONCILED) - actual binding verified: gate0a/stage-r/corrective artifacts all bind DEC-REHP-866..895; discrepancy reporting-only -> corrective association published create-only",
+  "P4": "PASS - 28-file inventory verified: 15 modules + 13 test files; 24 original + 4 supplemental snapshots all sha-verified",
+  "P5": "PASS - V1,V2,V3,V5,V6,V7,V9 unavailable-preserved; V4,V8,V10 label-only-preserved; 4 static-only scenarios verbatim; no unsupported V assignments",
+  "P6": "PASS - spec bytes bound: prospective-spec-h4-ivs.json sha256 fcc09c66aa0e7407b9237b6438996fe657c882d1a2ef0565c2245c6e3d83523f @7836B; exactly IVS-01..19",
+  "P7": "PASS - all 19 IVS requirements exercise existing accepted interfaces only; no new authority semantics, no production functionality, no schema changes",
+  "P8": "PASS - retained S01..S20 (sha-bound source f82fbd4f stage-a-assessment.json) + proposed S21..S26 distinct; inventory identity bound",
+  "P9": "PASS - 26 node identities recovered verbatim from stage-r regression_inventory; no parametrized expansion; no additions/removals/renames",
+  "P10": "PASS - mapping: IVS->S->identities consistent (S21->IVS-16, S22->IVS-15, S23->IVS-17, S24->IVS-18, S25->IVS-19, S26->IVS-14; V-origin scenarios mapped only where supported; V1/2/3/5/6/7/9 remain UNKNOWN)",
+  "P11": "PASS - proposed tests call real ecg_spec/ecg_runner/budget_ledger/execution_custody/lineage/publication/ci_association/temporal APIs on synthetic namespaces; no source-string or constant-only assertions; fault injection via publish-failure seams preserving behavior under test",
+  "P12": "PASS - barrier/event/monkeypatched-lock designs (stage-r fixture_design) satisfy F143; no sleep-only ordering; bounded waits",
+  "P13": "PASS - synthetic bounds preserved: 393216/4096/4/1835008/7405568/8/16/7143425; tmp_path-only pressure; no real disk exhaustion; no physical reservation claim",
+  "P14": "PASS - env characterization fits inside frozen N=26 (S11 characterization only); no new identity",
+  "P15": "PASS - accepted/promoted refused-without-source tests assert NO authority grant; no REHP-1C-IV",
+  "P16": "PASS - one-file boundary sufficient: backend/tests/test_governance_ecg_hardening.py",
+  "P17": "PASS - branch impl/u5d0b-rehp-1b-h4 absent remotely (ls-remote empty); C:/Projects/atomic-ai-studio/AtomicAIStudio-h4 path absent; no historical worktree reuse",
+  "P18": "FAIL - NO already-available compliant environment. Inventory: backend/.venv (py3.14.7) otel 1.45.2; backend/.venv-ci-312 (py3.12.16) otel 1.45.2; backend/.venv-ci-314 (py3.14.7) otel 1.45.2; system C:/Python314 otel 1.45.0 (no pytest/sqlalchemy); Astral CPython3.12.16 bare; no conda; no cached 1.45.3 wheel (uv cache has 1.45.2 only). DEC-913 requires 1.45.3; H3-II 1.45.2 exception does not extend; installation/mutation prohibited. MANDATORY STOP",
+  "P19": "PASS - bundled vendor/ffmpeg present: 12 files / 155,397,139B exact; all 12 sha256 recorded; no symlinks/reparse; vendor/ is gitignored so worktree WILL need the DEC-914 conditional copy - plan frozen in ffmpeg_copy_plan",
+  "P20": "DRAFTED (frozen for record; not executable) - see invocation_inventory",
+  "P21": "READY - unique occurrence IDs + distinct canonical/console destinations under rehp1bh4/ reserved; direct-exit custody via subprocess capture (no pipelines)",
+  "P22": "FROZEN - correction allowance: test-implementation defects only within the single new file; excludes production-source defect/auth/env/evidence failures",
+  "P23": "FROZEN - collection 4905, local 4888+17, CI 4895+10, focused 175, tier2 359, h4 26, protected 2190",
+  "P24": "FAIL - P18 unsatisfied -> Stage P FAILS -> conditional ratification NOT activated; N=26 NOT frozen as ratified; STOP before Stage W"
+ },
+
+ "environment_inventory": {
+  "backend/.venv": {"py": "3.14.7", "otel": "1.45.2", "pytest": "present", "note": "H3-II bounded exception - NOT extendable to H4"},
+  "backend/.venv-ci-312": {"py": "3.12.16", "otel": "1.45.2", "pytest": "9.2.0", "fastapi": "0.162.4", "sqlalchemy": "2.1.8"},
+  "backend/.venv-ci-314": {"py": "3.14.7", "otel": "1.45.2", "pytest": "9.2.0", "fastapi": "0.162.4", "sqlalchemy": "2.1.8"},
+  "C:/Python314": {"py": "3.14", "otel": "1.45.0", "pytest": "absent", "sqlalchemy": "absent"},
+  "astral_3.12.16": "bare interpreter - no deps",
+  "searched": "all venvs under C:/Projects/atomic-ai-studio (find maxdepth 6), system installs via py -0, uv cache (1.45.2 only), pip cache, conda (absent)"
+ },
+
+ "ffmpeg_inventory": {
+  "location": "backend/vendor/ffmpeg (gitignored)",
+  "files": 12, "total_bytes": 155397139,
+  "sha256": {
+   "backend/vendor/ffmpeg/bin/avcodec-63.dll": "2c8f1b8e5dde2883627f86e8250c34e9e61f63f75ab363d1f4f3ba9981dccdc1",
+   "backend/vendor/ffmpeg/bin/avdevice-63.dll": "01c2bbf6f67bf6cf68c025955a104177ff96edd4323a47d65d151045b5cbaf40",
+   "backend/vendor/ffmpeg/bin/avfilter-12.dll": "83045a99e07991c72abdf641ca7853d568eb7e85f445b7eb519eeb52626881dd",
+   "backend/vendor/ffmpeg/bin/avformat-63.dll": "c9650e190c515b6fe7e02decf38585e87a7868ff16cedbe9d0d0ec46f2278444",
+   "backend/vendor/ffmpeg/bin/avutil-61.dll": "a6830ec0e47a531c9e0737f86d0e0b5ffd69266fe4fa902259294005599b912c",
+   "backend/vendor/ffmpeg/bin/ffmpeg.exe": "fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b",
+   "backend/vendor/ffmpeg/bin/ffprobe.exe": "813f890c064b9423c2c48f2f419dbd432572ba46669be073dba84ac76d80651d",
+   "backend/vendor/ffmpeg/bin/swresample-7.dll": "5ae661fc1809a899147deae2bdcffb9955735d00857042e1df5c5fb9427efe8c",
+   "backend/vendor/ffmpeg/bin/swscale-10.dll": "0426d02aa28383bfc3f804b7ad87b857851178258ef3df400d42a25a533c46ab",
+   "backend/vendor/ffmpeg/licenses/BUILDCONF.txt": "ae4eeea8bf0fd81ddea1099ec1a91df69f4cfee529c58fe39dfbaba1bb9c4d8d",
+   "backend/vendor/ffmpeg/licenses/LICENSE.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+   "backend/vendor/ffmpeg/licenses/NOTICE.txt": "fc48d88e91a556cad0fa8fded93c5d2edb78c633be55ab1774ba382a04c385ce"
+  },
+  "manifest_archive_sha256": "b0981aea79d223dd78e769ce3c9106e4b3f62f56464e243537e8976d957bb2a6 (n9.0.2-48-gd4070a14ce win64-lgpl-shared-9.0)",
+  "symlinks": "none (regular files verified)",
+  "copy_plan": "DEC-914 conditional: robocopy-style recursive file copy of backend/vendor/ffmpeg -> worktree backend/vendor/ffmpeg with per-file sha256 re-verification post-copy"
+ },
+
+ "invocation_inventory": {
+  "E1_E2": "frozen argv: .venv-ci-XXX/Scripts/python.exe -m pytest tests/test_governance_ecg_hardening.py tests/test_governance_ci_association.py tests/test_governance_ecg.py tests/test_governance_execution_custody.py tests/test_governance_aec.py tests/test_governance_tei.py tests/test_governance_uem.py tests/test_governance_lineage.py tests/test_governance_publication.py tests/test_governance_temporal.py tests/test_execbind_u5d0.py -q (focused 149+26=175); cwd worktree/backend; evidence rehp1bh4/e1/{canonical,console}",
+  "Formal_A": "pytest --collect-only full suite -> exact 4905",
+  "Formal_B": "same argv as E1 -> 175/175",
+  "Formal_C": "compat selector (established 97-node focused-compat set)",
+  "Formal_D": "verifier/reporter selector -> 87",
+  "Formal_E_x4": "the 4 established governance.verify checks (manifest, policy, projection, protected projection) - exact frozen argv as previously established",
+  "Formal_F": "established canonical reporter invocation full suite -> 4905/4888/17"
+ },
+
+ "bounded_provisioning_proposal": {
+  "recommendation": "One new isolated venv OR upgrade one existing CI-mirror venv to opentelemetry-api==1.45.3 under separate explicit authorization (dependency mutation is OUTSIDE this DEC). Options: (a) create backend/.venv-h4 (py3.14.7) via uv sync/pip install with exact locked deps incl. otel 1.45.3 - RECOMMENDED (immutable env, no mutation of the two CI mirrors which must stay 1.45.2 for historical reproducibility); (b) upgrade .venv-ci-314 in place - NOT recommended (mutates an established reproducibility environment). Estimated wheel: opentelemetry-api 1.45.3 is on PyPI (published; verify hash at install time). Requires network access to PyPI - separate authorization gate.",
+  "blocked_until": "explicit owner authorization for dependency installation/provisioning",
+  "not_performed": "no venv created, no package installed, no env mutated"
+ },
+
+ "final": "STAGE P FAILED AT P18 (environment prerequisite) -> MANDATORY STOP per DEC-929/DEC-913 -> no branch, no worktree, no test source, no execution. All other dispositions PASS/READY and remain valid pending environment provisioning."
+}

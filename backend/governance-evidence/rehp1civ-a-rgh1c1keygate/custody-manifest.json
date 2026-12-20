@@ -1,0 +1,14 @@
+{
+  "artifact": "rehp1civ-a-rgh1c1keygate",
+  "schema": "evidence-custody-manifest/v1",
+  "created_utc_observed": "2026-12-09T13:14:54Z",
+  "root": "backend/governance-evidence/rehp1civ-a-rgh1c1keygate",
+  "entries": [
+    {
+      "path": "keygate-status.json",
+      "sha256": "9078c78e0eca77a2db51897763e6e2f44972a09ce19cd13e6cd1659b134642d6",
+      "bytes": 3624
+    }
+  ],
+  "entry_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "artifact": "rehp-s0-gate0a-checkpoint",
+  "schema": "rehps0-gate0a/v1",
+  "created_utc_observed": "2026-12-05T14:47:00Z",
+  "timestamp_provenance": "process-local clock read at authoring (observed), not estimated",
+  "owner_authorization": "REHP-1A ARCHITECTURE ACCEPTANCE, REHP-S0 DOCUMENTATION SYNCHRONIZATION AND REHP-1B BOUNDED IMPLEMENTATION SPECIFICATION AUTHORIZATION",
+  "decisions": "DEC-REHP-39..55 (1A acceptance; doc-sync first separate PR; ECG-R1..R8; publication.py in 1B boundary; configurable engineering evidence root; independent disposition dimensions; synthetic non-activating initial deployment; Tier-2 classification; deferred lock tooling; separate merge+implementation authorization)",
+  "accepted_checkpoint": "73aac41d5933d8cec96979aba284a55be461d6f1",
+  "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+  "inventories": {"collection": 4633, "passed": 4623, "skips": 10, "protected": 2190, "files": 23, "gov_infra": 87, "exceptions": 6, "migration": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "scope": "Stage A reconciliation+acceptance; Stage B docs-only branch+commit+push+PR+exact-head CI (NO merge); Stage C amended REHP-1B spec (spec only)",
+  "execution_budget": {"doc_implementations": 1, "branches": 1, "commits": 1, "pushes": 1, "prs": 1, "pr_ci_runs": 1, "merges": 0},
+  "restrictions": "exactly 3 doc paths; no source/test/workflow/dep/membership/policy/migration changes; no amendment/rebase/correction; no pytest/diagnostics/installs/CI-reruns; no merges",
+  "stop_conditions": ["checkpoint discrepancy", "missing 1A evidence", "new custody discrepancy", "fingerprint/inventory/protection change", "wrong candidate parent", "extra doc path", "doc inconsistency", "unexpected CI disposition", "need for amendment/ECG-impl/diagnostics/scope-expansion"],
+  "gate0_result": "PASS — origin/main 73aac41; HEAD on docs/u5d0b-b3c-consolidated-closeout @3c28959; local main 3fecfed ancestor; tracked clean; PRs 224/223 MERGED 220 CLOSED; fingerprints MATCH; ruleset active; timeouts+pin+migration intact",
+  "chronology": {"gate0_observed": "2026-12-05T14:46:02Z", "checkpoint_observed": "2026-12-05T14:47:00Z"}
+}

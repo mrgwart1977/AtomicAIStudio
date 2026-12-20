@@ -1,0 +1,42 @@
+{
+  "artifact": "b3c-c3-formal-verification-failure",
+  "candidate": {
+    "commit": "bdf0e3fec7b7114ec98dcea367e4b5f7cdda4867",
+    "tree": "56cc3169e0441201b71e8b2d7324a71f124026f6",
+    "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+    "branch": "feat/u5d0b-b3c3-qualification-evidence",
+    "boundary": "2 new files + 2x2-line registry extensions, 1370 insertions, parent verified == accepted main"
+  },
+  "matrix_execution": {
+    "A_collection": {"status": "EXECUTED_ONCE", "result": "4608 collected = 4535 + 73 new C-III nodes; N=73", "exit": 0},
+    "B_focused_c3": {"status": "EXECUTED_ONCE", "result": "54 failed, 19 passed, 6.04s", "exit": 1},
+    "C_c1_c2_compat": "NOT EXECUTED (stop on B failure)",
+    "D_gov_infra_85": "NOT EXECUTED (collection-only: 85 confirmed)",
+    "E_governance_verify": "NOT EXECUTED",
+    "F_full_canonical": "NOT EXECUTED",
+    "G_pr_ci": "NOT EXECUTED (no push performed)"
+  },
+  "root_cause": {
+    "defect": "tests/test_qualification_c3.py::_result fixture (line 79-105) omits top-level 'profile_id' present in the accepted C-II fixture (test_qualification_c2.py:78)",
+    "mechanism": "C-II adapter _result_key (qualification_applicability.py:107) indexes result['profile_id']; missing key raises KeyError during fixture construction -> all 54 tests building _result/_record fail; the 19 that never touch fixtures pass",
+    "error_signature": "KeyError: 'profile_id' at app/domain/qualification_applicability.py:107",
+    "affected": "54 of 73 C-III nodes",
+    "module_correctness_evidence": "pre-freeze smoke (direct API calls, not pytest) with profile_id-carrying result: published/verified_existing/ATTEMPT_CONFLICT/coexist/reconcile-foreign-orphan-lock/CONTENTION/3-way-race legal outcomes all correct; pinned vectors cross-validated (subject c3cf33a6 & result 9d96772c match accepted C-I/C-II constants; record c75f3333 matches module output byte-exactly)"
+  },
+  "secondary_exposure_discovered": {
+    "finding": "_verify_result_integrity can raise KeyError/TypeError (not Refusal) when an embedded result lacks adapter-required fields (profile_id) or carries hostile types",
+    "impact": "qualification_evidence._validate_record would let an uncaught exception escape publish_record/read_record/reconcile_namespace on malformed-record input instead of returning a controlled refusal/corrupt outcome",
+    "required_fix": "wrap _verify_result_integrity(rec['result']) in try/except (KeyError, TypeError) -> _refuse('RESULT_INVALID') — 3 lines in the module",
+    "fixture_fix": "add 'profile_id': 'prof-synth-1' to _result fixture — 1 line in the test"
+  },
+  "pre_freeze_static_review_performed": ["all 6 consumer-registries simulated clean against real tree", "no forbidden literals in module", "py_compile all touched files", "ruff: only UP031 (%-format, matches accepted style)", "vectors independently derived and cross-checked", "functional smoke exercised publication/read/reconcile/contention/cancel/race"],
+  "missed_by_review": "fixture field parity with accepted C-II _result (profile_id) — not exercised because smoke built its own ad-hoc result with profile_id present",
+  "stop_conditions_triggered": ["formal verification failure on frozen candidate"],
+  "actions_taken_post_failure": "diagnosis only; NO retry, NO amendment, NO corrective commit, NO push",
+  "owner_disposition_options": [
+    "authorize a corrective amendment to the frozen candidate (equivalent to the C-II precedent) — requires explicit ratification",
+    "authorize abandonment of bdf0e3f and a fresh Stage B candidate from 83a8fce with the two one-line corrections",
+    "other owner direction"
+  ],
+  "state_preserved": "branch retains frozen commit bdf0e3f; working tree tracked-clean; Stage A artifacts + this artifact in backend/governance-evidence/b3c-c3/"
+}

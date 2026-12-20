@@ -1,0 +1,17 @@
+{"t": 6.3e-05, "t_abs": 1797396500.9128463, "kind": "init", "case": "VS-09", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.000926, "t_abs": 1797396500.913706, "kind": "runtime-verified", "path": "C:\\Python314\\python.exe", "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9", "version": "3.14.7"}
+{"t": 0.011091, "t_abs": 1797396500.9238725, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.012059, "t_abs": 1797396500.9248524, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.012243, "t_abs": 1797396500.9250207, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.512953, "t_abs": 1797396502.4257312, "kind": "observe-complete", "elapsed": 1.5007}
+{"t": 1.521729, "t_abs": 1797396502.4345376, "kind": "launched-suspended", "pid": 49008}
+{"t": 1.522573, "t_abs": 1797396502.4353535, "kind": "contained", "pid": 49008}
+{"t": 1.522674, "t_abs": 1797396502.43545, "kind": "resumed", "pid": 49008}
+{"t": 1.823461, "t_abs": 1797396502.7362447, "kind": "job-members", "pids": [49008, 7564]}
+{"t": 5.885394, "t_abs": 1797396506.7981842, "kind": "fs-event", "action": "removed", "path": "fixture-04.txt"}
+{"t": 5.885469, "t_abs": 1797396506.798261, "kind": "violation", "vkind": "removed", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt"}
+{"t": 5.885505, "t_abs": 1797396506.7982805, "kind": "stop-latch", "reason": "fixture-removed"}
+{"t": 5.885584, "t_abs": 1797396506.7983606, "kind": "observer-shutdown", "submitted": 1, "completed": 1, "cancelled": 0, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 5.891842, "t_abs": 1797396506.8046203, "kind": "terminated", "latency_s": 0.00014, "remaining": []}
+{"t": 6.044592, "t_abs": 1797396506.9573755, "kind": "violation", "vkind": "secondary-inventory-diff", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt"}
+{"t": 6.394253, "t_abs": 1797396507.3070347, "kind": "inventory-post", "diffs": 1}

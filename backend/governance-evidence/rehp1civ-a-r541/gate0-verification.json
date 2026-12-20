@@ -1,0 +1,23 @@
+{
+ "artifact": "rehp1civ-a-r541-gate0",
+ "schema": "rehp1civ-a-r541-g0/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "result": "PASS",
+ "candidate": {
+  "commit": "075b2e943b078441140cea835d3f11c6eb159e32",
+  "tree": "d355b2eac15102b57de184d782bee427452a7e10",
+  "parent": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "branch": "fix/rehp1civa-r54-export-cancellation",
+  "remote_branch": "absent (0 refs)",
+  "pr": "absent",
+  "worktree": "clean except untracked gitignored evidence dir"
+ },
+ "r54_allowlist_reverified": {
+  "backend/app/adapters/timeline_export.py": "+57/-12",
+  "backend/app/domain/jobs.py": "+13/0",
+  "backend/tests/test_c5b_export_cancel.py": "+125 new"
+ },
+ "manifests": "R2-R5.4 receipts verified; r54 manifest a6b2a5e1...",
+ "baseline": "4,905 authoritative; 4,917 unpromoted; 4,925 candidate",
+ "read_only": "no source/test/env/fixture modification; no execution"
+}

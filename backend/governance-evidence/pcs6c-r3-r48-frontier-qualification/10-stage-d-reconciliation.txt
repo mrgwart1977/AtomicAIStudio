@@ -1,0 +1,29 @@
+R48 STAGE-D — ACTUAL RECONCILIATION
+launcher->harness 38688, EXITED 0, elapsed 20.015s.
+RESULTS: VS-16/17/18/19 PASS + VS-20 expect-PASS->post-check FAIL ->
+abort -> VS-21..VS-36 suppressed (16 selected-suppressed + 16
+slice-excluded = 32 NOT-EXECUTED). Terminal: 4 PASS + 1 FAIL + 32 NE.
+launches=6 (5 supervisor + 1 diagnostic); cumulative creations
+~13 <=80; zero survivors; 20.015s <= 600s.
+FRESH VS-18 REGRESSION OBTAINED: STOP-INTEGRITY, T1-T0=0.0026<=0.5,
+clock_agreement — PASS under corrected predicate.
+
+F-2-846 ROOT CAUSE (inherited cf725a71 :642-643 identical)
+VS-20 post-check :668-669:
+  nviol = len([e for e in events if kind=="violation"]); ... nviol == 1
+Supervisor contract is DUAL-OBSERVER (supervisor2.py :5 ReadDirectory
+ChangesW primary + periodic integrity inventory secondary at 0.5s :265).
+Every persistent-delete case emits TWO violation records: primary
+"removed" + "secondary-inventory-diff" — verified in VS-02/09/10/12/13/
+16/18 actual evidence (all identical 2-record pattern). nviol==1 is
+structurally unsatisfiable for delete-inject cases — same consumer-vs-
+producer-schema class as F-2-844; never fired (VS-20 always suppressed
+upstream in prior occurrences). Not an r5 regression.
+SIBLING CHECK: VS-23 :693 + VS-33 :783 use any(violation) — satisfied
+by 2 records; nviol==1 is the SOLE equality-count site. Single defect.
+CORRECTION (prospective, NOT authorized): count primary-only —
+kind=="violation" and vkind != "secondary-inventory-diff" — or >=1;
+requires owner disposition.
+CLASSIFICATION: INCOMPLETE FRONTIER — genuine abort at VS-20; abort
+semantics + suppression taxonomy correct; 4/21 PASS + 16 suppressed +
+16 excluded.

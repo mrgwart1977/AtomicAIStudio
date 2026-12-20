@@ -1,0 +1,243 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "entries": [
+  {
+   "bytes": 524,
+   "path": "canonical-verification.json",
+   "sha256": "1dd6af4f3717febb0124b3081bc720e8c5bb86ac81f9200410249e3ba810e507"
+  },
+  {
+   "bytes": 3181207,
+   "path": "canonical/evidence-od96.jsonl",
+   "sha256": "a4f7ab3a05c8bbba63a8c6f55a5255814d3e0967c0734c272c0dbe95bf8a1083"
+  },
+  {
+   "bytes": 11952,
+   "path": "canonical/v7-out.txt",
+   "sha256": "1ba5bc00a4e5e7ec321881fba4e986ad8c817f406883442517193adfc6e8530c"
+  },
+  {
+   "bytes": 387931,
+   "path": "collected-312.txt",
+   "sha256": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9"
+  },
+  {
+   "bytes": 387931,
+   "path": "collected-314.txt",
+   "sha256": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9"
+  },
+  {
+   "bytes": 852,
+   "path": "concurrency-qualification.json",
+   "sha256": "115e2c6310e95c80c87c2ae1e94a474c6dd3aa8596e2da57457aefae87a81179"
+  },
+  {
+   "bytes": 5752,
+   "path": "concurrency/harness-source.txt",
+   "sha256": "71b955b0103fb4e1e87ec37c5974cdd3620488b183cb96019d16dd8541eaf03b"
+  },
+  {
+   "bytes": 28118,
+   "path": "concurrency/trials.jsonl",
+   "sha256": "009d3fdce156666c711421d25c2a82c29de15d0c52e0ae364abc6ab1d1f19434"
+  },
+  {
+   "bytes": 1127,
+   "path": "execution-plan.json",
+   "sha256": "04bc69d9792cb85158c73a59ad1fbe815d713d951f1e656a911561f802bf02cb"
+  },
+  {
+   "bytes": 592,
+   "path": "findings.json",
+   "sha256": "14039e391c8feca86174bf04a0d859f4d3f9707b5d07649a9875d09efa06fb3f"
+  },
+  {
+   "bytes": 1798,
+   "path": "gate-ledger.json",
+   "sha256": "048108afbc45e1cb70bcaf8e81383ff4d8d300e6369ace8458756028fb21f6c2"
+  },
+  {
+   "bytes": 9886,
+   "path": "lifecycle-results.json",
+   "sha256": "676a6426cd364e81dc600afcc4ac46ed7ed1b907991866a5a544d3d995a8acb5"
+  },
+  {
+   "bytes": 506,
+   "path": "lifecycle.json",
+   "sha256": "57db71d7f9fd160d44a2bc1afa6f86749f4d4127b5d393ba4324b141134264b5"
+  },
+  {
+   "bytes": 313,
+   "path": "lifecycle/backend-312/dep-run/d4-smoke-backend-312.json",
+   "sha256": "aedebfe7f402e64598f23929e9e290c1bd426dad1e376fbdd5b58bfa72cb8ead"
+  },
+  {
+   "bytes": 215,
+   "path": "lifecycle/backend-312/dep-run/d4-verdict-backend-312.json",
+   "sha256": "b0a1ef0abc2e1067b5f78b4314d7294de186ef92db250974c08f9d3fb6cbf1c5"
+  },
+  {
+   "bytes": 247,
+   "path": "lifecycle/backend-312/dep-run/drift-backend-312.json",
+   "sha256": "45493e3a70abc010ec7c46f150a25b8d3a5b5c617f7aabaa3ca2891f0fa3efa8"
+  },
+  {
+   "bytes": 3758,
+   "path": "lifecycle/backend-312/dep-run/requirements-backend-312.txt",
+   "sha256": "18e15afadc1952c7b4bc9a7cbf984c2b6ea11879c2cad72c3d82c360c80b5c0a"
+  },
+  {
+   "bytes": 320,
+   "path": "lifecycle/backend-312/dep-run/resolver-acquire-backend-312.json",
+   "sha256": "cb03f30776cb9b549166d0699f300807425d2e398b5129dc981827b95106fa34"
+  },
+  {
+   "bytes": 440,
+   "path": "lifecycle/backend-312/dep-run/resolver-artifact-backend-312.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 170,
+   "path": "lifecycle/backend-312/dep-run/resolver-backend-312.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 7579,
+   "path": "lifecycle/backend-312/dep-run/wheelhouse-backend-312.json",
+   "sha256": "fec4ee7370704aca960b810a2593a2102cf19a13bae093a79003bf89cb0c5301"
+  },
+  {
+   "bytes": 5691,
+   "path": "lifecycle/backend-312/dep-run/wheelhouse-verify-backend-312.json",
+   "sha256": "4cf516895cc74f1d7d89b2cebf772f63dd4bfa62a89bfab19e5166da3b1725a8"
+  },
+  {
+   "bytes": 4810,
+   "path": "lifecycle/backend-312/env-identity/env-backend-312-local-od96.json",
+   "sha256": "745645d7c4b0c5f77c4afeb86d50df5f45e3c35a2a0b3cce2c913e147c7eaa2e"
+  },
+  {
+   "bytes": 313,
+   "path": "lifecycle/backend-314/dep-run/d4-smoke-backend-314.json",
+   "sha256": "999ccc29cd87d6d5a6fdecc518321ccdcb9e0b8ae9472300ae580e86274833d8"
+  },
+  {
+   "bytes": 215,
+   "path": "lifecycle/backend-314/dep-run/d4-verdict-backend-314.json",
+   "sha256": "b0a1ef0abc2e1067b5f78b4314d7294de186ef92db250974c08f9d3fb6cbf1c5"
+  },
+  {
+   "bytes": 247,
+   "path": "lifecycle/backend-314/dep-run/drift-backend-314.json",
+   "sha256": "87b0f5193773e59dbbfeb53061dbe4d6342a407699856a9fee53c2f8e6ce4367"
+  },
+  {
+   "bytes": 3758,
+   "path": "lifecycle/backend-314/dep-run/requirements-backend-314.txt",
+   "sha256": "7a7c981398309a4bf6ba38ad161cccdb971273431846e7addd8512bccbc68d3f"
+  },
+  {
+   "bytes": 320,
+   "path": "lifecycle/backend-314/dep-run/resolver-acquire-backend-314.json",
+   "sha256": "cb03f30776cb9b549166d0699f300807425d2e398b5129dc981827b95106fa34"
+  },
+  {
+   "bytes": 440,
+   "path": "lifecycle/backend-314/dep-run/resolver-artifact-backend-314.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 170,
+   "path": "lifecycle/backend-314/dep-run/resolver-backend-314.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 7579,
+   "path": "lifecycle/backend-314/dep-run/wheelhouse-backend-314.json",
+   "sha256": "f45f3730ca9f42263489c7c421cebfb7be10247be344dada04afdd2eef4baf61"
+  },
+  {
+   "bytes": 5691,
+   "path": "lifecycle/backend-314/dep-run/wheelhouse-verify-backend-314.json",
+   "sha256": "613dba94aeaf5fe7be105fb35b6d240461461439bfc79de8d29f9c1d5907993a"
+  },
+  {
+   "bytes": 4809,
+   "path": "lifecycle/backend-314/env-identity/env-backend-314-local-od96.json",
+   "sha256": "b2408f25ed406593c6b2b382d05b9bda1aebd403899ab7cc51897d4298e003ce"
+  },
+  {
+   "bytes": 255,
+   "path": "lifecycle/package/dep-run/drift-package.json",
+   "sha256": "125db99a44885bde8a31c5bde5aa35ad5b6dba99aea967444eb1cfac51466652"
+  },
+  {
+   "bytes": 391,
+   "path": "lifecycle/package/dep-run/packaging-lock-package.json",
+   "sha256": "cdc5b8b27ee65f98f2297b9f9041781f29b834711b4e69d531d9b22cae257959"
+  },
+  {
+   "bytes": 892,
+   "path": "lifecycle/package/dep-run/packaging-package.json",
+   "sha256": "a1e185aba3a06137622513c9d9a9c7c14f63bc9da2459441cc8206c91f8b64b6"
+  },
+  {
+   "bytes": 209,
+   "path": "lifecycle/package/dep-run/reference-producer-package.json",
+   "sha256": "b73ca9719269cc30188f416906dc534ce0d1963544016c17b73f775e836b1bf9"
+  },
+  {
+   "bytes": 3694,
+   "path": "lifecycle/package/dep-run/requirements-package.txt",
+   "sha256": "a69f222864954f0823e3e204cbe087b5089c317624ea6c6b7e95ceaeb6924283"
+  },
+  {
+   "bytes": 320,
+   "path": "lifecycle/package/dep-run/resolver-acquire-package.json",
+   "sha256": "cb03f30776cb9b549166d0699f300807425d2e398b5129dc981827b95106fa34"
+  },
+  {
+   "bytes": 440,
+   "path": "lifecycle/package/dep-run/resolver-artifact-package.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 170,
+   "path": "lifecycle/package/dep-run/resolver-package.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 7453,
+   "path": "lifecycle/package/dep-run/wheelhouse-package.json",
+   "sha256": "d6db458bee9f86d3ba05ce673d4575dee280133dc959249750807ab1b2a248f6"
+  },
+  {
+   "bytes": 5587,
+   "path": "lifecycle/package/dep-run/wheelhouse-verify-package.json",
+   "sha256": "0bad10da7b4658767a1c3657db2585016498fafd8d8679f271312d6ef0247899"
+  },
+  {
+   "bytes": 4789,
+   "path": "lifecycle/package/env-identity/env-package-local-od96.json",
+   "sha256": "ce091c39700de7b36b4d98001520c8ede0905d4e0dd6ed942ea9add57b3222f6"
+  },
+  {
+   "bytes": 589,
+   "path": "noncompliance-preservation.json",
+   "sha256": "fa82e2cb9e0746a1a7017d3f9cdd3d171572d5a94b02cbdb9b7c55e4c52c6e33"
+  },
+  {
+   "bytes": 271,
+   "path": "preservation.json",
+   "sha256": "0b622915aad9f97ec533cccf5702e4aafb223a1cc27be2757d1ecd75889757bd"
+  },
+  {
+   "bytes": 723,
+   "path": "provider-reuse.json",
+   "sha256": "38c83f00a2e88f05b5cb1b5540be3f49461401123a19da7006b99bd2d527a72e"
+  }
+ ],
+ "kind": "manifest/v1",
+ "namespace": "backend/governance-evidence/rehp2-publication-r6-prospective-qualification/",
+ "seal": "2026-12-13T10:10:00Z"
+}

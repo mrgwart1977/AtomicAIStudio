@@ -1,0 +1,38 @@
+FINDING DISPOSITIONS (OD206 §21,29–32 + preserved set)
+
+F-2-849 i5 (recording-vs-reconciled custody): CONTINUED ELIGIBLE
+  for CLOSED-RECONCILED — zero missing evidence under v2; matched-
+  boundary arithmetic exact; v2 semantic classification supports
+  the reconciled model. Preserved as locally recorded; no change.
+F-2-849 i6 (R55B narrative 52-vs-56 gates + 2,607B): closure
+  VERIFIED for its recorded scope; NOTE — the i8 transposition
+  shows the broader reporting-control weakness persisted in the
+  R55B3 report: recurrence recorded, i6's specific historical
+  scope stays closed; the strengthened control (114) is in place.
+F-2-849 i7 (unsealed historical parsers): PRESERVED OPEN —
+  owner-selected; v2 success does NOT close it; original parser
+  identity/invocation provenance remain unrecoverable; residual
+  now bounded at component level (26-record net undercount vs
+  recorded model) but not parser-attributed.
+F-2-849 i8 — REGISTERED: R55B3 report transposed the 47-gate
+  ledger population into custody-entry counters (+47 asserted vs
+  +7 actual manifest-defined entries; signed discrepancy +40).
+  Root cause: hand-authored narrative totals, not generated from
+  manifest populations. Corrective control: mechanical counters
+  from manifest-defined entries only (this package). Disposition:
+  CLOSED-RECONCILED-PROSPECTIVE pending owner review.
+Canonical v1 semantic defect — REGISTERED + DISPOSITIONED:
+  extension-only manifest classification; json_obj counted on key
+  presence not digest presence; META key-name ban masked 69 real
+  file refs; pseudo-lines conflated with records; missing-refs
+  conflated with pseudo-lines. Disposition: CLOSED-RECONCILED-
+  PROSPECTIVE via canon v2; v1 immutable.
+Preserved unchanged: F-2-845, F-2-847, F-2-848, F-2-849 i1–i4,
+  F-2-778, F-2-766, F-2-768, F-2-797, F-2-799, F-2-795, F-2-796,
+  F-2-352, OQ-01 FAIL, OQ-02..22 NOT-EXECUTED, all failed/
+  incomplete qualification occurrences, static-only limitations,
+  fourteen OQ qualified + eight authorized-static dispositions,
+  U3 locally-recorded CLOSED-BY-SUPERSESSION.
+R55B3 outcome classification recorded: OUTCOME C (canonical
+  measurement/reconciliation blocked under v1) — conditional
+  acceptance per OD206 §1; original report preserved unchanged.

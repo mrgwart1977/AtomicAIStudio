@@ -1,0 +1,74 @@
+{
+ "authority": "DEC-PCS5C-OD106",
+ "entries": [
+  {
+   "bytes": 76741539,
+   "path": "atomic-dream-engine-nsis-49157399437.zip",
+   "sha256": "98f7a3166a9410fd2ea23abb679d588a15204461961fb91fd327f3b1f24f5725"
+  },
+  {
+   "bytes": 1123,
+   "path": "backend-312-verification.json",
+   "sha256": "12e6a03b96c67589317d2c705db79045a9acc8dc0d983816e99852b11aafd856"
+  },
+  {
+   "bytes": 337,
+   "path": "classification-49157399437-1.zip",
+   "sha256": "f1cba5069efcc2cbbb1134273095b76915e2ebca20ee9eaf91855f754c0d7287"
+  },
+  {
+   "bytes": 9359,
+   "path": "dep-enforcement-backend-312-49157399437-1.zip",
+   "sha256": "cfd4078df140f72fcaa11dbd548f5d6cb477bdca6b3b5d746b653b9e039af1c1"
+  },
+  {
+   "bytes": 9862,
+   "path": "dep-enforcement-package-49157399437-1.zip",
+   "sha256": "30d67d0a4ea0c3da691dd7d0aacffec05c8a51c3900092f89d7673de703ea1ce"
+  },
+  {
+   "bytes": 1695,
+   "path": "environment-identity-backend-312-49157399437-1.zip",
+   "sha256": "c390d117734750db35bb6154c1f84976499282fc77ff50e1152c5549575453c3"
+  },
+  {
+   "bytes": 1682,
+   "path": "environment-identity-package-49157399437-1.zip",
+   "sha256": "bfc6608c1f91ba926573b3dacdf5ea14ac837baf8024a54ad41962c1564a8c43"
+  },
+  {
+   "bytes": 3775,
+   "path": "gate-ledger.json",
+   "sha256": "7d1272ee1ce594e31dc8baac2c82b3c26a8968a2f122fb0b27312b3283cb542e"
+  },
+  {
+   "bytes": 450,
+   "path": "governance-accept-49157399437-1.zip",
+   "sha256": "1b84291fb4145e78383b95ab02dd9ad7136e3fea34fd678bfb6c7ef3eba7207f"
+  },
+  {
+   "bytes": 189488,
+   "path": "governance-evidence-backend-312-49157399437-1.zip",
+   "sha256": "4bd8028bf33ed668d3536bb3fffa527bb2a02648a8b4f86f07b1a12a04b92e95"
+  },
+  {
+   "bytes": 935,
+   "path": "merge-record.json",
+   "sha256": "94d8ddf79fd2ee91578aba00ad9f1dc9b09b73819419f7618264d31479dfc669"
+  },
+  {
+   "bytes": 1053,
+   "path": "occurrence-identity.json",
+   "sha256": "39be78486115047d2e2c220fd786513e41acafd025b63c5058f43838d1131adf"
+  },
+  {
+   "bytes": 804,
+   "path": "preservation-and-disposition.json",
+   "sha256": "ec7eee224ab131782f337af3eaf30922fda1c26ff0f7e64ec6c2ee15b41518c4"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "B - merge executed+verified; merged-main occurrence 49157399437/1 cancelled (backend-314 75min); mandatory stop",
+ "package": "pcs5c-guarded-integration",
+ "seal": "2026-12-13T21:40:00Z"
+}

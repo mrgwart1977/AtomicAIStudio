@@ -1,0 +1,23 @@
+{
+  "artifact": "rehp0final-preservation-and-custody",
+  "schema": "rehp0final-preserve/v1",
+  "created_utc": "2026-12-05T14:38:00Z",
+  "gate0_results": {
+    "origin_main": "73aac41d5933d8cec96979aba284a55be461d6f1 MATCH",
+    "local_state": "HEAD on docs/u5d0b-b3c-consolidated-closeout @3c28959 (the merged candidate); local main 3fecfed is an ANCESTOR of origin/main (behind, not diverged); tracked tree clean; only untracked evidence dirs",
+    "prs": "#224 MERGED / #223 MERGED / #220 CLOSED not merged (head 699e34c, branch+failed CI preserved)",
+    "ci": "47487901112 completed/success attempt=1",
+    "closures": "consolidated b3-C 07:25:10Z; B4/RR-06/RR-07 closed; RR-05 held",
+    "inventories": "2190 nodes/23 files digest 5aeb48be VERIFIED (recomputed from manifest); policy digest d3b7d962 VERIFIED; 6 exceptions; migration head 0030_u4",
+    "ruleset": "26991619 active ('Atomic Dream Engine - Main Protection')",
+    "timeouts": "75-min backend timeouts at ci.yml:91,169 intact",
+    "otel_pin": "opentelemetry-api==1.45.3 pyproject.toml:34 intact",
+    "fingerprints": "multiset 586785c5... MATCH; pathbound 314212c7... MATCH (14 untracked docs/{a8,c1,c2}-evidence files)",
+    "no_corrective_action": true
+  },
+  "historical_preservation": "all 14 artifacts + g3f245 twin + branches/worktrees + failed+successful candidates + all closures + PR220 evidence + RR-05 held — no destructive cleanup",
+  "contract_preservation": "ten fingerprint units + eight families + cached semantics + migration 0030_u4",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+  "boundary_honored": "zero tracked edits/commits/branches/PRs/merges/pytest/enumerations/diagnostics/benchmarks/installs/resolution/venvs/locks/CI/workflow/timeout/package/credential/permission/ruleset changes/deletions/finalized-overwrites",
+  "note": "this session DID discover a pre-existing P2 deviation within rehp0/ (R1=C); no new deviation introduced by this reconciliation — all rehp0-final/ artifacts are fresh create-only writes"
+}

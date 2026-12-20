@@ -1,0 +1,79 @@
+{
+  "artifact": "b3c-architecture-assessment",
+  "scope": "assessment-only; source-established findings vs proposed architecture distinguished",
+  "established_source": {
+    "contracts": {
+      "rref:v0": "runtime_reference.py \u2014 isolated pure validation/resolution; canonical digests, provenance classification, approval binding, lifecycle, active-reference resolution; no IO/network/production reads",
+      "racq:v0": "runtime_acquisition.py \u2014 isolated verified acquisition + multi-archive extraction; synthetic transports; sha256-bound",
+      "rgen:v0": "runtime_installation.py \u2014 versioned synthetic installation generations; create-only publication, failure-safe uncertain handling; no selection/enrollment/execution",
+      "renroll:v0": "runtime_enrollment.py \u2014 explicit authority-bound enrollment ledger (runtime-enroll/events); append-only create-only events, deterministic bounded fold replay, lifecycle ops enroll/revoke/invalidate/supersede, permit-bound, terminal-withdrawal reservation",
+      "rtq:v1": "runtime_integrity.py \u2014 integrity evidence substrate (RTQ_VERSION/CONTRACT); produces rtq:v1 record per runtime tree via manifest_digest/measure_members; evidence_classes() kept strictly separate; trust classes include observed_first_use/unverified_claim (consumed by device_bind); qualification FOUNDATION, not qualification itself",
+      "lcfg:v1": "device_bind.py \u2014 candidate launch configuration / physical-device binding; pure validation, no activation; validates rtq:v1 association to its generation (_RTQ_ACCEPTED_TRUST)",
+      "execbind:v1": "app/adapters/inference.py \u2014 execution binding; binding_required + valid binding dict \u2192 pinned",
+      "hwid:nv/v1": "hardware identity contract (device_bind/test_hwid_u5d0b family)",
+      "B3.4": "runtime_integration.py \u2014 in-process acquisition\u2192installation coordinator; no public contract, no persistence",
+      "U-4a": "runtime_caps.py \u2014 declarative model\u2194runtime capability claims, grade tested, evidence-derived",
+      "U-5a": "runtime_resolver.py \u2014 advisory resolver; Finding{severity: block|unknown|limited}; _aggregate deterministic ordering block>unknown>limited; per-candidate emit; reusable evaluation-semantics pattern"
+    },
+    "tiers": {
+      "t1": "1,997 protected membership (manifest 80bedbab\u2026); now includes 227-node enrollment inventory",
+      "t2": "85 governance-infra tests"
+    },
+    "constraints": [
+      "isolated synthetic modules, no production importers (a87/x10 enforce)",
+      "P1-P10 effective",
+      "13-step owner-gated evolution",
+      "G1-R1 open",
+      "non-activation five declarations",
+      "Windows-first fs model",
+      "bounded everywhere"
+    ]
+  },
+  "proposed": {
+    "semantics_states": [
+      "qualification_not_evaluated",
+      "qualification_evidence_incomplete",
+      "synthetic_criteria_satisfied",
+      "synthetic_criteria_not_satisfied",
+      "qualification_evidence_invalid",
+      "qualification_evidence_stale",
+      "qualification_evidence_inconsistent",
+      "qualification_association_uncertain",
+      "subject_not_eligible_for_evaluation"
+    ],
+    "alternative_recommendation": "D \u2014 independent deterministic evaluator + separately associated bounded synthetic evidence records (owner preliminary preference adopted as recommendation)",
+    "alternative_rationale": {
+      "A": "rejected-insufficient: no custody/replay, can't distinguish never-evaluated vs evidence-stale",
+      "B": "rejected-deferred: full ledger (lock, publication, capacity, fold, recovery) is unjustified cost for synthetic scope; keep as future option",
+      "C": "rejected: conflates enrollment event semantics with qualification; schema/capacity churn on accepted renroll:v0",
+      "D": "evaluator produces content-addressed evidence records bound to exact subject identities; enrollment ledger untouched; adequate custody via bounded evidence records + digest association without a second ledger"
+    },
+    "subject_identity": {
+      "required": [
+        "runtime_reference digest",
+        "runtime generation (rgen) identity",
+        "enrollment instance identity (or explicit not-enrolled marker)",
+        "qualification profile identity",
+        "evaluation attempt identity (per-invocation, not subject)",
+        "evidence digest"
+      ],
+      "optional": [
+        "authority association (context only)",
+        "hardware/device association (profile-scoped)",
+        "acquisition identity (provenance only)"
+      ],
+      "inappropriate": [
+        "production trust fields",
+        "durable authority registry refs",
+        "permit reuse (evidence not a permit)"
+      ]
+    },
+    "decomposition": [
+      "B3-C-0 architecture ratification",
+      "B3-C-I profiles+criteria+deterministic evaluator",
+      "B3-C-II exact enrollment/runtime/hardware association+applicability",
+      "B3-C-III evidence custody/lifecycle/concurrency per selected architecture",
+      "B3-C-IV governance admission+consolidated acceptance"
+    ]
+  }
+}

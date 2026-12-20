@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1civ0-r1-findings-and-ratification",
+ "schema": "rehp1civ0-r1-fr/v1",
+ "created_utc_observed": "2026-12-08T06:30:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [30, 31, 32],
+ "findings": {
+  "preserved": "F1-F185 unchanged",
+  "F186": {"item": "exact seven-schema disclosure", "class": "reconciled reporting issue -> preventive requirement", "disposition": "RESOLVED by stage-s-schemas.json complete field-level contracts; activation still requires owner ratification"},
+  "F187": {"item": "numerical observation bounds", "class": "preventive requirement", "disposition": "exact table in stage-b-resources.json; proposed values UNRATIFIED; inherited vs proposed distinguished"},
+  "F188": {"item": "sensitive evidence policy", "class": "preventive requirement", "disposition": "sensitive-evidence-policy/v1 proposed in stage-d-sensitive.json D12; default-deny + allowlist + digest prohibition"},
+  "F189": {"item": "scenario count vs node inventory", "class": "reconciled reporting issue", "disposition": "45 scenarios -> 45 nodes via 40 functions (5 parametrized); exact inventory + digest b1a6de07 recorded; no count assumption"},
+  "F190": {"item": "independent observation scope + completeness", "class": "preventive requirement", "disposition": "observe-plan expected_scope is independent authority (O1); discovery never defines requirements"},
+  "F191": {"item": "evaluation result binding + non-authority", "class": "preventive requirement", "disposition": "input_digest+requirements_digest+schema_set provenance binding (S-B); owner_acceptance=NOT_EVALUATED hard-coded"},
+  "F192": {"item": "staged implementation + verification budget", "class": "unresolved architecture question", "disposition": "two-candidate strategy recommended (P11); single-candidate alternative disclosed; owner decision required"}
+  },
+ "owner_ratification_package": {
+  "OD-1_alternative": {"decision": "Alternative D (staged C)", "status": "SELECTED by owner DEC-1198", "consequences": "matches retained architecture; two authorization cycles", "pre_source": true},
+  "OD-2_boundary": {"decision": "exact 3-file boundary", "status": "APPROVED IN PRINCIPLE DEC-1199; reconciled feasible (R6/P1)", "alternatives": "split observer test file (rejected: unnecessary 4th file)", "pre_source": true},
+  "OD-3_schemas": {"decision": "ratify all seven contracts verbatim from stage-s-schemas.json (observe-plan/v1, observe-record/v1, aec_eval-input/v1, aec_eval-result/v1, acceptance-requirements/v1, environment-identity/v1, authority-declaration/v1)", "alternatives": "ratify subset / amend fields / reject", "recommendation": "ratify all seven - mutually dependent", "consequences": "new schema authorities enter Tier-2 scope; versioning discipline applies", "uncertainty": "field-level adjustments may emerge during implementation (stop condition)", "pre_source": true},
+  "OD-4_resources": {"decision": "ratify stage-b-resources.json B15 table", "alternatives": "adjust values", "recommendation": "ratify as proposed - conservative + inherited-aligned", "consequences": "bounds become ratified limits", "pre_source": true},
+  "OD-5_sensitive": {"decision": "ratify sensitive-evidence-policy/v1 D12 rules R-S1..R-S9", "alternatives": "amend allowlist/policy", "recommendation": "ratify - default-deny is safest", "pre_source": true},
+  "OD-6_regression": {"decision": "ratify N=45 node inventory + digest b1a6de07", "alternatives": "trim/extend scenarios", "recommendation": "ratify - complete IV-R/IV-P coverage", "consequences": "projected 4,950/4,940/4,933/404 on acceptance", "pre_source": true},
+  "OD-7_deferred": {"decision": "AEC-R13/R14/R15 remain registered-not-implemented", "status": "PRESERVED", "pre_source": false},
+  "OD-8_implementation": {"decision": "authorize staged implementation: IV-A evidence_observe.py (+ observer test portion), then IV-B aec_eval.py + remaining tests; separate immutable candidate + full verification per stage", "alternatives": "single combined candidate", "recommendation": "two-stage (P11)", "consequences": "two DEC cycles; contained correction risk", "uncertainty": "per-stage test-file split decision", "pre_source": true}
+ },
+ "final_readiness": "READY FOR OWNER CONTRACT RATIFICATION - all contracts, limits, policies and staging returned self-contained; NO activation performed"
+}

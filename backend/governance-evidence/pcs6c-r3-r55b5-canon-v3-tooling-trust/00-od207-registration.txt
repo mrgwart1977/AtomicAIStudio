@@ -1,0 +1,19 @@
+=== PCS-6C-R3-R55B5 / OD207 REGISTRATION ===
+Registered once. Predecessor: R55B4 (Outcome D conditionally accepted).
+Authorized successor: PCS-6C-R3-R55B5 — canonical semantic completion +
+execution-authority reconciliation + official tooling trust disposition.
+
+Authorization boundary (OD207):
+- Canonical v3 bounded preparation + static acceptance: AUTHORIZED.
+- Canonical v3 measurement: MAX 2 identical-build identical-input sealed
+  invocations. Consumed: 2/2 (both successful, byte-identical payload).
+- Canonical v1/v2 modification or reexecution: NOT AUTHORIZED — none occurred.
+- Workstream C read-only: no downloads, installs, verifier runs, repeated
+  attestations or version checks — none occurred.
+- Owner identity setup DEFERRED — not requested, not progressed.
+- Archive creation/encryption/destination writes/backup transfer/publication:
+  NOT AUTHORIZED — zero occurrences.
+- Installed age v1.4.0: PRESERVED (no reinstall/repair/relocation/version
+  re-check).
+- Zero governed behavioral executions. Baseline 5,285 unchanged. PCS-6
+  blocked. REHP-4 unauthorized.

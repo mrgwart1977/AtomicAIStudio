@@ -1,0 +1,21 @@
+R50B STAGE-C FAILURE — THIRD DRIVER DEFECT (F-2-847 technical obligation)
+Admitted session consumed AT INVOCATION (per R50A control): 
+python.exe probe_r50a.py, first-invocation diagnostics captured
+(stdout+stderr+exit via tee/PIPESTATUS — R50A procedure worked, no
+second invocation required or performed).
+EXTRACTION SUCCEEDED: main() scope fix + vkind-discriminated unique
+selection both passed all asserts; V01..V13 executed (in-memory only).
+CRASH at V14-malformed-nondict (:194 -> :146 -> :120): the driver's own
+BOOKKEEPING helper old_nviol() calls e.get on the non-dict record OUTSIDE
+the try/except that guards only run_postcheck() — AttributeError propagates
+to module level, kills session before V14's expected-exception path and
+before V15-V17 + propagation legs. probe-results.json never written ->
+zero persisted vector results (13 executed, lost).
+DEFECT CLASS: bookkeeping-ordering defect — unguarded helper invoked on
+outside-domain input before the guarded evaluation point. NOT a candidate
+defect (r6 unchanged); NOT an extraction defect (both R50A hunks verified
+working — extraction produced correct scope + unique block).
+Session result: FAILED-INCOMPLETE. Stage D NOT ADMITTED (S.34/35).
+RESOURCE: 3 creations consumed / <=7 sealed (2 inspections + 1 session);
+  envelope compliant; exactly 1 session consumed — authorization honored;
+  no replacement invoked.

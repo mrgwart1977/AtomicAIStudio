@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1civ-a-pcs2c-post-integration",
+ "schema": "rehp1civ-a-pcs2c-pi/v1",
+ "created_utc_observed": "2026-12-09T04:25:00Z",
+ "actual_merge": {
+  "M": "715d2cace74ce08a7596de74a34cf8dd0556f2a9",
+  "parents": ["d9a137cd979ce04de7c922af1fc6965727f097c8", "07c1647ed6f23ef5b733a9353d122c3101d150f6"],
+  "tree": "5c505cb3ba76336a6760c998f6dd1802723a769b",
+  "matches_freeze": true,
+  "note": "M != synthetic PR merge 6cbab6e6 — actual integration commit used throughout"
+ },
+ "remote_state": {"main": "715d2cac", "pr238": "MERGED", "candidate_branch": "07c1647 preserved", "integrated_delta": "AGENTS.md +4/-4 + ROADMAP.md +2/-2 = +6/-6"},
+ "merged_main_run": {
+  "id": 48221476031, "attempt": 1, "event": "push", "branch": "main", "head": "715d2cac", "conclusion": "success",
+  "run_count": "exactly 1",
+  "jobs": {
+   "changes": "success (executed)",
+   "backend_312": "success — asserted commit 715d2cac/tree 5c505cb3, env ci-windows-py3.12, collection 4,932 complete, 4,922 passed / 0 failed / 10 skipped, exit 0, case-set == collection-set",
+   "backend_314": "success — identical, env ci-windows-py3.14",
+   "frontend": "success (executed)", "tauri_check": "success (executed)", "package": "success (executed)"
+  },
+  "skip_set": "exact frozen 10-identity set on both legs (test_c15_cli_detect x2, test_c2b2a group_writable_approval + arm_only_deepseek, test_m3::test_release_resolution_real_github, test_m4_2a::TestRealSdServer x5); zero protected skips; zero new approvals",
+  "mandatory_identities": "FR01 pass, FR02 pass, observed-cancel test_composite_cancel_during_render_cleans_output pass, masked-exit test_composite_masked_exit_cancel_cleans_output pass, test_c5b_export.py::test_export_cancel_terminates_and_preserves_sources pass — both legs",
+  "baseline_set": "4,932 collection identities == case-set exactly -> zero added/removed/renamed/duplicates vs activated baseline"
+ },
+ "provenance": "checkout = actual merge commit on main (push event); NOT the PR synthetic merge; evidence JSONLs bind asserted commit+tree+run+attempt",
+ "preservation": {"original_worktree": "preserved (b6c84b28 impl/u5d0b-rehp-1b-h3-i, same 4 unstaged modifications)", "local_main": "3fecfeda", "candidate_branch": "preserved", "baseline": "4,932 active, unchanged by docs merge", "tier1": "unchanged", "closures": "R5.5 + IV-A preserved", "failed_occurrences": "both permanently FAILED"},
+ "pcs2d_readiness": "technical prerequisites satisfied — publication + integration + merged-main evidence complete; PCS-2D closure is a separate owner decision",
+ "result": "PASS"
+}

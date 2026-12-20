@@ -1,0 +1,138 @@
+{
+ "authority": "DEC-REHP2-P-OD90",
+ "findings": [
+  {
+   "id": "F-2-116",
+   "status": "resolved",
+   "subject": "all binding dimensions covered explicitly or transitively; report omissions vs implementation distinguished"
+  },
+  {
+   "id": "F-2-117",
+   "status": "resolved",
+   "subject": "conditional inapplicability for skipped producers is the implemented, explicitly-recorded disposition consistent with OD89 authorization"
+  },
+  {
+   "id": "F-2-118",
+   "status": "resolved",
+   "subject": "job-output transport verified; bounded, rejected-if-empty, strict-parse materialization"
+  },
+  {
+   "id": "F-2-119",
+   "status": "resolved",
+   "subject": "291 = 187 listed + verifier72 + tei32"
+  },
+  {
+   "id": "F-2-120",
+   "status": "resolved",
+   "subject": "ratified manifest/policy --require-ratified evidence retained"
+  },
+  {
+   "id": "F-2-121",
+   "status": "resolved",
+   "subject": "V7 arithmetic verified 5110/5093/17/0"
+  },
+  {
+   "id": "F-2-122",
+   "status": "resolved",
+   "subject": "resolver artifact authority verified byte-exact"
+  },
+  {
+   "id": "F-2-123",
+   "status": "resolved",
+   "subject": "provider envelope bounded to approved hosts and exact artifact population"
+  },
+  {
+   "id": "F-2-124",
+   "status": "resolved",
+   "subject": "ruleset 26991619 live; 7 contexts; no bypass"
+  },
+  {
+   "id": "F-2-125",
+   "status": "open-blocking",
+   "subject": "initial provider occurrence failed: dep-run/ and env-identity/ directories never created on CI checkout (D-PUB-1) + package producer step workdir ordered before checkout (D-PUB-2); correction requires new owner authorization"
+  }
+ ],
+ "governance_records": [
+  {
+   "id": "GR-726",
+   "note": "remote branch absent before push; no conflicting PR"
+  },
+  {
+   "id": "GR-727",
+   "note": "synthetic merge c6d3f805 parents verified 1e300e38+bd56b44"
+  },
+  {
+   "id": "GR-728",
+   "note": "run 49034033651 attempt 1 = sole authorized occurrence"
+  },
+  {
+   "id": "GR-729",
+   "note": "fail-closed chain worked: producer gate, required uploads, aggregate"
+  },
+  {
+   "id": "GR-730",
+   "note": "defects are correctness bugs in new workflow/CLI out paths, not contract violations of locked semantics"
+  },
+  {
+   "id": "GR-731",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-732",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-733",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-734",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-735",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-736",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-737",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-738",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-739",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-740",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-741",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-742",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-743",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-744",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-745",
+   "note": "reserved"
+  }
+ ],
+ "schema": "r2p-findings/v1"
+}

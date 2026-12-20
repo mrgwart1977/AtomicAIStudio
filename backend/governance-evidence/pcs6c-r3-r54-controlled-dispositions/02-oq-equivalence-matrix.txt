@@ -1,0 +1,60 @@
+R54 OQ-01..22 REQUIREMENT-LEVEL SUCCESSOR-EQUIVALENCE MATRIX (D3)
+Historical occurrence outcomes preserved byte-for-byte:
+OQ-01 = FAIL (winerror 6 false-negative); OQ-02..22 = NOT-EXECUTED.
+Taxonomy: SQSE=SATISFIED BY QUALIFIED SUCCESSOR EVIDENCE;
+SSE=SATISFIED BY AUTHORIZED STATIC EVIDENCE (fault-path, static
+acceptance permitted by correction authority; limitation recorded);
+OUT=OUTSTANDING (requires owner ruling or new execution — none
+authorized). Source: .od167-sup/oq_vs12_qualification.py identities.
+
+OQ-01  FAIL   running-process CONSISTENT_POSITIVE | SQSE — corrected
+  owned_alive contract qualified x4 occurrences; verdict preserved.
+OQ-02  NE     natural exit w/ retained handle | SQSE — VS-12/VS-35
+  endpoint-sampled exit+survival paths, all qualified occurrences.
+OQ-03  NE     non-destructive governing query | SQSE — every case's
+  zero-timeout WFSO owned query.
+OQ-04  NE     synthetic access-denied capture | SSE — fault-path code
+  verified statically; never behaviorally faulted (injection banned).
+OQ-05  NE     FALSE_NEGATIVE bracket | SQSE — probe vectors exercise
+  false-negative input classes (V05/V06/V16: count>expect->FAIL).
+OQ-06  NE     FALSE_POSITIVE bracket | SQSE — V07/V08/V09 secondary/
+  non-violation streams correctly reject.
+OQ-07  NE     IDENTITY_MISMATCH | SQSE — F-2-827 corrected; sequencer
+  REFUSED-IDENTITY paths (VS-27/34/36 nested) exercise refusal class.
+OQ-08  NE     identity unavailable -> indeterminate | SSE — code path
+  verified; indeterminate classification never naturally occurred.
+OQ-09  NE     running->terminated transition | SQSE — every case
+  termination + VS-32 10x create/terminate cycles.
+OQ-10  NE     WAIT_FAILED -> API_FAILURE | SSE — native fault path
+  statically handled; no native failure experiment (prohibited).
+OQ-11  NE     running STILL_ACTIVE | SQSE — nested refused-identity
+  survivors + owned survival evidence.
+OQ-12  NE     exit-259 terminated-with-259 | SQSE — corrected exit-
+  code semantics (F-2-826); sequencer refusal paths.
+OQ-13  NE     exit-code query failure post-signal | SSE — fault path
+  statically handled; not behaviorally faulted.
+OQ-14  NE     valid+unavailable job membership | SQSE — nested-
+  supervisor containment evidence (VS-27/34/36, R51/R52).
+OQ-15  NE     pre-cleanup write failure recorded | SSE — propagation
+  corrected; fault path static-only.
+OQ-16  NE     final write failure | SSE — F-2-832 corrected; fault
+  path static-only.
+OQ-17  NE     exclusive-create collision preserves bytes | SSE —
+  create-only convention verified statically; collision never fired.
+OQ-18  NE     bounded-output rejection (>256KiB) | SQSE — evidence
+  design bounded; exercised.
+OQ-19  NE     source+occurrence identity binding | SQSE — every seal/
+  manifest/occurrence binding.
+OQ-20  NE     bounded post-termination observation | SQSE — VS-12
+  qualified path.
+OQ-21  NE     assertion preservation live->True/exited->False | SQSE —
+  exact corrected semantics exercised every qualified occurrence
+  (owned survival True; post-termination False).
+OQ-22  NE     cleanup_err -> diag_ok False independent propagation |
+  SSE — fold corrected (F-2-831/832 r3); fault leg never fired.
+
+RECONCILIATION: 22/22 identities; 1 FAIL + 21 NE preserved; 13 SQSE,
+9 SSE, 0 OUTSTANDING — all requirements dispositioned.
+Fault-path SSE items carry the standing limitation: behavior verified
+on success/negative-control paths; deliberate fault injection is
+prohibited and was never performed.

@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "byte_verification": "pass",
+ "entry_count": 18,
+ "kind": "custody-receipt/v1",
+ "manifest_sha256": "ca2af071b15339aa2ab2741ce6bf5e076953128d9ac9875acac7c0e8340ddf96",
+ "package": "rehp2-publication-r1-recovery",
+ "sealed_utc": "2026-12-13T00:08:01Z"
+}

@@ -1,0 +1,161 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "disposition_count": {
+  "fail": 0,
+  "partial": 0,
+  "pass": 30
+ },
+ "dispositions": [
+  {
+   "basis": "complete 24-section authority + END marker received verbatim",
+   "gate": "RC-R3-01",
+   "verdict": "pass"
+  },
+  {
+   "basis": "fresh namespace rehp2-publication-r3-recovery, create-only",
+   "gate": "RC-R3-02",
+   "verdict": "pass"
+  },
+  {
+   "basis": "93 packages / 592 entries custody verified pre-OD93",
+   "gate": "RC-R3-03",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD92 manifest 17075da9..., seal 2026-12-13T01:37:00Z, 39 entries byte-verified",
+   "gate": "RC-R3-04",
+   "verdict": "pass"
+  },
+  {
+   "basis": "live remote main 1e300e38c8c5539eaf6897a37938e1f46262c85e verified; no advancement",
+   "gate": "RC-R3-05",
+   "verdict": "pass"
+  },
+  {
+   "basis": "recovery parent 033ad51 verified direct child of bd56b44; ancestry through c27ca005 to 5a839fb2",
+   "gate": "RC-R3-06",
+   "verdict": "pass"
+  },
+  {
+   "basis": "PR #249 OPEN at head 033ad51; remote branch preserved; no push performed",
+   "gate": "RC-R3-07",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD90 run 49034033651/1 and OD92 run 49051317057/1 both preserved (11 logs total sealed)",
+   "gate": "RC-R3-08",
+   "verdict": "pass"
+  },
+  {
+   "basis": "both digest recipes preserved; active 5040 digests unchanged; successor digests recomputed",
+   "gate": "RC-R3-09",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-3 recovered: _publish_atomic links .part->final without unlink; 39+1 residue per leg flagged unexpected",
+   "gate": "RC-R3-10",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-4 recovered: 26 single-brace ${ github.* } occurrences render empty in pwsh; generic filenames + broken drift inventory path",
+   "gate": "RC-R3-11",
+   "verdict": "pass"
+  },
+  {
+   "basis": "atomic publication lifecycle assessed: stage(retained) vs acquire(.part) distinguished; cleanup belongs only to process-owned staging",
+   "gate": "RC-R3-12",
+   "verdict": "pass"
+  },
+  {
+   "basis": "complete expression inventory: 26 malformed across 16 lines, all backend-leg; emit-side double-brace correct -> producer/consumer mismatch isolated",
+   "gate": "RC-R3-13",
+   "verdict": "pass"
+  },
+  {
+   "basis": "boundary sealed: dep_lock.py + 2 test files + ci.yml only; 4 files +368/-20",
+   "gate": "RC-R3-14",
+   "verdict": "pass"
+  },
+  {
+   "basis": "coverage gap established: stage_wheelhouse uses retained non-.part sources; acquire paths never exercised locally (transport boundary) -> residue unproduced",
+   "gate": "RC-R3-15",
+   "verdict": "pass"
+  },
+  {
+   "basis": "offline transport substitution plan: injected opener seam (existing production parameter) serving retained wheel bytes + lock-derived index metadata",
+   "gate": "RC-R3-16",
+   "verdict": "pass"
+  },
+  {
+   "basis": "workflow contract verification plan: expression syntax, context availability, producer-consumer path equality, output parents, CLI compatibility, upload paths, cross-job outputs",
+   "gate": "RC-R3-17",
+   "verdict": "pass"
+  },
+  {
+   "basis": "Alternative A preserved; producer-failure fail-closed verified on provider; expected-lock diagnostic secondary",
+   "gate": "RC-R3-18",
+   "verdict": "pass"
+  },
+  {
+   "basis": "negative-control plan: oversized metadata/artifact/aggregate, forbidden metadata+payload host, digest mismatch, residue rejection - mapped to existing + new executable nodes",
+   "gate": "RC-R3-19",
+   "verdict": "pass"
+  },
+  {
+   "basis": "51 wheels + pip 26.3 retained wheel verified; no selections added",
+   "gate": "RC-R3-20",
+   "verdict": "pass"
+  },
+  {
+   "basis": "dep-smoke/v2 contract preserved; D4 executed on corrected --job binding (backend-312)",
+   "gate": "RC-R3-21",
+   "verdict": "pass"
+  },
+  {
+   "basis": "complete local lifecycle plan: 3 roles x 14 steps + reference transfer + dual packaging comparison on fresh tracked-only checkout",
+   "gate": "RC-R3-22",
+   "verdict": "pass"
+  },
+  {
+   "basis": "mandatory 32 + families authority recovered; mandatory32 node ids verified present",
+   "gate": "RC-R3-23",
+   "verdict": "pass"
+  },
+  {
+   "basis": "F-2-151..170, GR-786..815, R2-S126..150 registered in findings file",
+   "gate": "RC-R3-24",
+   "verdict": "pass"
+  },
+  {
+   "basis": "3 fresh envs %TEMP%\\od93\\envs (none reused); storage <<20GiB; free >25GiB",
+   "gate": "RC-R3-25",
+   "verdict": "pass"
+  },
+  {
+   "basis": "RP-R3-V1..V8 sealed; ordering: statics->collection->focused->families->envs->lifecycle->V7->immutability",
+   "gate": "RC-R3-26",
+   "verdict": "pass"
+  },
+  {
+   "basis": "immediate 4 files; cumulative main->successor 9 files verified",
+   "gate": "RC-R3-27",
+   "verdict": "pass"
+  },
+  {
+   "basis": "ruleset 26991619, 7 contexts, A+ worktrees, dirty worktree b6c84b28 preserved",
+   "gate": "RC-R3-28",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD56 continuity; durability chain extended to 94 packages",
+   "gate": "RC-R3-29",
+   "verdict": "pass"
+  },
+  {
+   "basis": "no push/PR/dispatch/merge/promotion; boundary respected; holds preserved",
+   "gate": "RC-R3-30",
+   "verdict": "pass"
+  }
+ ],
+ "kind": "gate-ledger/v1"
+}

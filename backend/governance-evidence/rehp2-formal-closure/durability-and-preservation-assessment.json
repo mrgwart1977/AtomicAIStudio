@@ -1,0 +1,10 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "evidence_custody": "dirty-worktree custody in main worktree backend/governance-evidence/ preserved; independent encrypted recovery remains UNESTABLISHED (standing limitation)",
+ "holds": "ECG-PCT, G1/G1-R1, REQ-1D-10, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Req-4 dynamic coverage, REQ-2-08, D8, Track A, RGH-1D integrated acceptance - all preserved",
+ "kind": "durability-preservation-assessment/v1",
+ "no_new_risk": "no NEW material durability risk identified - but REHP-2 itself remains open (not closed)",
+ "od56_continuity": "reassessed - no new material evidence loss, corruption, storage failure or unauthorized modification observed",
+ "ruleset": "26991619 active, 7 contexts @15368, SHA-pinned, no standing bypass",
+ "worktrees": "original dirty worktree b6c84b28 (+4 files +294/-68), stale main 3fecfeda, rehp2 worktree @ccac2f2, od96 git worktree, all historical worktrees preserved; no cleanup performed"
+}

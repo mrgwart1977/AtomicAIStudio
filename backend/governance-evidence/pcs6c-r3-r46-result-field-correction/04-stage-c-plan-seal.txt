@@ -1,0 +1,49 @@
+R46 STAGE-C CORRECTION PLAN SEAL — sealed before r5 creation.
+
+PREDECessor (immutable): .od183-prep/harness2_owned_observation_r4.py
+  2db425aa.../47824B   SUCCESSOR: .od186-prep/harness2_owned_observation_r5.py
+
+VERIFIED ROOT CAUSE (F-2-844, inherited cf725a71 :396/:590 identical)
+  :395-397 (r4):  res["verdict"] = json.load(open(verdict.json))["verdict"]
+  loads the whole authoritative record but projects ONLY "verdict" —
+  res NEVER carries "diffs". VS-15 expect :614 (== cf725a71:590):
+    r["verdict"] != "PASS" and len(r.get("diffs") or []) > 0
+  -> None or [] -> len 0 -> unsatisfiable. Field audit of ALL expects:
+  verdict x17, latency x2, diffs x1 — diffs is the SOLE never-populated
+  consumer reference; no producer path exists (mkres, custom cases,
+  run_case assignments audited). Confirmed STRUCTURALLY unsatisfiable.
+
+OPTION B (owner-selected) — propagate authoritative diffs through the
+existing result-construction mechanism, using the ALREADY-LOADED record:
+  :395-397 replace:
+    try:
+        verd = json.load(open(os.path.join(outd, "verdict.json")))
+        res["verdict"] = verd["verdict"]
+        res["diffs"] = verd.get("diffs")
+    except Exception as e:
+        ...  (unchanged EVIDENCE-ERROR path)
+  One read (no second source); missing diffs -> None -> consumer or []
+  -> reject (missing != evidence); empty [] -> reject; verdict-missing
+  -> KeyError inside try -> EVIDENCE-ERROR (unchanged exception path);
+  unreadable file -> EVIDENCE-ERROR (unchanged).
+
+VERDICT-RECORD CONTRACT: producer supervisor2.py; diffs = authoritative
+list of changed-fixture path strings; nonempty = real integrity
+evidence; [] = none; absent = missing.
+
+TRUTH TABLE (VS-15 post-correction; expect unchanged)
+  verdict=STOP-INTEGRITY diffs=[p]  -> T and T -> PASS   (intended accept)
+  verdict=STOP-INTEGRITY diffs=[]   -> T and F -> FAIL   (empty rejects)
+  verdict=STOP-INTEGRITY diffs=None -> T and F -> FAIL   (missing rejects)
+  verdict=PASS diffs=[p]            -> F -> FAIL         (PASS can't satisfy !=PASS)
+  verdict=PASS diffs absent         -> F -> FAIL
+  verdict.json unreadable           -> EVIDENCE-ERROR -> FAIL (unchanged)
+  verdict key absent                -> KeyError->EVIDENCE-ERROR -> FAIL (unchanged)
+  diffs non-list truthy             -> len>0 accept — outside producer
+     contract (authoritative list); same trust-boundary class as prior.
+
+PRESERVED: expect :614 verbatim; helper/call-site; both latency
+predicates; roster/ledger/abort/cleanup; all other bytes.
+DIFF EXPECTATION: :395-396 -> ~4 lines in the else-try block ONLY.
+STATIC ACCEPTANCE: read-only diff/grep; NO compile/import/execution.
+STOPS: unexpected diff region / helper touch / extra sibling.

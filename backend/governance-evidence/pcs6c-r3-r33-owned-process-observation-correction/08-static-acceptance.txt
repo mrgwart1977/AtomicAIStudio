@@ -1,0 +1,40 @@
+OD172 / PCS-6C-R3-R33 — STATIC ACCEPTANCE RECORD (RR33-27)
+=========================================================
+Method: non-executing line-level review + exact diff verification.
+Zero compilation, py_compile, imports or execution.
+
+SUCCESSOR: .od172-prep/harness2_owned_observation_r1.py
+  sha256 f955a2b989ea9fbf7540279230b72b5ae32723941c50d1e37229e792246291e5
+  size 47,267 bytes (predecessor 46,536 B; delta +731 B = the two regions)
+
+EXACT DIFF (entry 07) — verified confined to sealed regions:
+  R1 :473-475 -> :473-489 : pid_alive def REMOVED (verified unused —
+    single call site); owned_alive def ADDED in the same helper region.
+  R2 :568/:570 -> :582/:584 : VS-12 call site —
+    alive,obs_state = owned_alive(sp); check() gains
+    unrelated_observation=obs_state evidence field.
+  ALL other lines byte-identical (single 2-hunk diff; no other case body,
+  helper, gateway, ledger, timing or cleanup path touched).
+  sp.terminate() preserved verbatim. No new imports (wintypes/kernel32
+  already bound at :11-12,:20).
+
+CONTRACT VERIFICATION:
+  Observation API allow-list honored: GetProcessId + WaitForSingleObject(h,0)
+  only — no os.kill, GenerateConsoleCtrlEvent, TerminateProcess, Popen
+  terminate/kill, signaling, group/job mutation, fresh pid accessibility
+  query, new sleep, retry, unbounded wait. PASS
+  Identity: GetProcessId(h)!=sp.pid -> identity-mismatch -> non-success. PASS
+  RUNNING iff WAIT_TIMEOUT + valid identity; TERMINATED on WAIT_OBJECT_0;
+  WAIT_FAILED/unknown/exception -> observation-failed-* -> non-success;
+  invalid handle -> GetProcessId 0 -> mismatch -> non-success. PASS
+  STILL_ACTIVE not read; exit code not governing; signaled handle =
+  termination regardless of code (WFSO path). PASS
+  Borrowed Popen handle wrapped in wintypes.HANDLE — never closed; no
+  independently acquired handles exist to close. PASS
+  Failure propagation: check() unchanged; unrelated_observation recorded as
+  evidence datum; PASS iff STOP_OK and RUNNING — original assertion shape
+  preserved, no weakening of the VS-12 contract. PASS
+  Residual scan: zero operational pid_alive/os.kill/GenerateConsoleCtrlEvent
+  references (docstring mention only). PASS
+
+SEALED: f955a2b9... / 47,267 B — STATICALLY ACCEPTED.

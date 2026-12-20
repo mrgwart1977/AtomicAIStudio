@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-gate0a",
+ "schema": "rehp1bh3i-acceptance-gate0a/v1",
+ "created_utc_observed": "2026-12-07T05:20:00Z",
+ "authorization": "DEC-REHP-645..670 (owner message: exact-head acceptance, merge, fresh merged-main verification, conditional baseline promotion)",
+ "accepted_main": {"sha": "3628aa21e121c2fc7973f65f677c9654e0b1d101", "tree": "b980dfc45d46f72ad33587b4c1f514063174cdab", "parents": ["b6c84b28bbce53150eaa381ad47bf2139411a7ee", "06be95b6150836b8340f0c25a7f10c76eda4c62b"], "baseline": "4817 collection / 4807 ci-pass / 10 ci-skip / 4800 local-pass / 17 local-skip / 87 focused / 271 tier2 / 2190 protected / 23 files / 6 exceptions / 0030_u4"},
+ "candidate": {"sha": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "parent": "3628aa21e121c2fc7973f65f677c9654e0b1d101", "branch": "impl/u5d0b-rehp-1b-h3-i-r3", "six_paths": ["backend/governance/budget_ledger.py", "backend/governance/ecg_runner.py", "backend/governance/ecg_spec.py", "backend/governance/execution_custody.py", "backend/tests/test_governance_ecg.py", "backend/tests/test_governance_execution_custody.py"], "additions": 29, "collection": 4846},
+ "pr": {"number": 232, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/232", "state": "OPEN", "isDraft": true, "merged": false, "base": "main", "head_sha": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN"},
+ "formal_g": {"run": "47744944397", "attempt": 1, "event": "pull_request", "head": "36b4c6eba31cb037c12ae54f1275153d5c37fc83", "synthetic_merge": "54b7321d4e84af0aa92763af6966940e6080b2ad", "conclusion": "success"},
+ "prior_exceptions": "DEC-REHP-602/623 bounded historical evidence exceptions; F70-F83 preserved incl. recorded-only E1-R3/E2-R3 evidence, post-stop Formal A-F classification, original failed F without credit",
+ "new_findings_bound": ["F84 recovery-gate interpretation", "F85 phase-record vs unique-node distinction", "F86 synthetic merge association", "F87 CI performance variability/CIPR"],
+ "allowances": {"reconciliation": "one bounded read-only", "gate0a": "this create-only checkpoint", "ready_transition": "one conditional (gh pr ready 232)", "merge": "one conditional merge-commit (gh pr merge 232 --merge --match-head-commit 36b4c6eba31cb037c12ae54f1275153d5c37fc83)", "merged_main_ci": "one fresh push-event execution", "evidence": "read-only artifact retrieval", "promotion": "one conditional 4817->4846"},
+ "prohibitions": "no source/test/candidate/doc changes; no squash/rebase/auto-merge/admin-bypass/branch-deletion; no dispatch/rerun; no retry; no local pytest/verifier/collection; no baseline promotion before Stage V; no H3-II/H4/closure/adoption/qualification/activation",
+ "mandatory_stop": "any material discrepancy, unauthorized op, failed verification, unexpected PR/remote/CI state, dependency drift",
+ "temporal_provenance": "all times machine-observed this session (UTC); gate0 checks 05:1xZ",
+ "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sorted hash col+LF; pathbound='<hash> *<path>'+LF path-sorted"},
+ "ruleset": "26991619 active", "otel": "1.45.3", "ceilings": "75min backend x2", "migration": "0030_u4",
+ "non_activation": ["production_trust:false", "execution_eligible:false", "operational_qualification:unestablished", "trusted_enrollment:unestablished", "installation_publication:not_performed"],
+ "holds": "all DEC-670 section-14 holds preserved incl. original-H3I and H12-H1 worktree non-mutation"
+}

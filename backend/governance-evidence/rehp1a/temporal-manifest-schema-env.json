@@ -1,0 +1,47 @@
+{
+  "artifact": "rehp1a-temporal-manifest-schema-env",
+  "schema": "rehp1a-d18192021/v1",
+  "created_utc_observed": "2026-12-05T14:56:00Z",
+  "deliverables": [18, 19, 20, 21],
+  "temporal_evidence_integrity": {
+    "utc_representation": "ISO-8601 Z, sub-second optional",
+    "provenance": "every timestamp carries a SOURCE class: observed_process_local | observed_external_workflow | authoring_assertion | planned | fs_metadata",
+    "observed_vs_asserted": "observed (measured at event) vs asserted (authored later) — never conflate",
+    "clock_uncertainty": "declared uncertainty bound; no false precision",
+    "monotonic_duration": "monotonic-clock deltas for durations, immune to wall-clock adjustment",
+    "associations": "process/workflow/evidence events cross-associated via ids",
+    "chronology_verification": "promotion/closure/acceptance ordering validated prospectively",
+    "backdating_prevention": "no manually-estimated label satisfies a mandatory observed-event requirement",
+    "fs_mtime_not_authoritative": true,
+    "no_historical_rewrite": true
+  },
+  "minimum_unified_manifest": {
+    "schema_id": "acceptance-manifest/v1",
+    "fields": {"authorization_id": "owner authorization", "source_checkpoint": "accepted sha+tree", "candidate": "commit+tree", "tested": "commit+tree", "env_ref": "env identity", "exec_refs": "execution identities", "dep_inventory_ref": "D2 ref", "ci_refs": "run/attempt/job", "evidence_refs": "regression+packaging", "expected_vs_actual": "dispositions", "temporal": "observed timestamps", "limitations": "explicit", "owner_exceptions": "explicit"},
+    "encoding": "canonical (reuse canonical_json_bytes)",
+    "digest": "sha256 over canonical encoding; SELF-DIGEST EXCLUDED from content",
+    "bounded": "fixed field set; no free-form narrative",
+    "reference_validation": "each ref resolvable to an artifact; dangling -> invalid",
+    "version_compat": "schema version field; unknown-version refuse",
+    "composition": "extends/composes evidence_schema family; NO second ledger, NO competing authority"
+  },
+  "schema_evolution": {
+    "version_ids": "explicit schema field on every artifact",
+    "supported_versions": "validator carries supported-set",
+    "unknown_version": "REFUSE (fail-closed)",
+    "forward_compat": "unknown optional fields tolerated within known version; unknown versions refused",
+    "backward": "old artifacts remain valid under their own version semantics",
+    "canonical_stability": "canonical encoding deterministic+stable",
+    "historical_preservation": "old artifacts NEVER rewritten to new schema",
+    "migration": "non-destructive derived representation, not rewrite",
+    "regression_protection": "old-version validation tests preserved"
+  },
+  "env_identity_D2": {
+    "schema_id": "env-identity/v1",
+    "fields": {"interpreter": "python impl+version", "platform": "OS+arch", "resolved_packages": "D2 inventory ref (name==version pairs, sorted)", "toolchain": "node/rust/pyinstaller where relevant", "config": "env_key + declared config", "source": "commit+tree", "hardware": "GPU-dependence declaration"},
+    "local_vs_ci": "distinct env identities; SQLAlchemy local 2.1.9 vs CI 2.1.10 ratified difference preserved",
+    "collection_no_install": "inventory from importlib.metadata of the EXISTING env — no installation, no resolution",
+    "deterministic_identity": "sorted (name,version) pairs -> canonical encode -> sha256",
+    "no_resolution_no_lock": true
+  }
+}

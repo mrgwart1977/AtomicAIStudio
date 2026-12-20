@@ -1,0 +1,70 @@
+{
+  "checkpoint": "gate0a-b4rr06-closeout-recovery",
+  "authorization": "owner blocker-disposition + single targeted merged-main verification recovery authorization (Alternative A)",
+  "created_utc": "2026-12-03T23:12:06.047537+00:00",
+  "actual_main": {
+    "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+    "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b",
+    "parents": [
+      "02432a3bead4e7f2faa490e7626233d6b46eaaee",
+      "673822f371095a80b720a6d263360cb3480ccbe4"
+    ],
+    "merged_utc": "2026-12-03T21:47:25Z"
+  },
+  "last_accepted_checkpoint": {
+    "commit": "02432a3bead4e7f2faa490e7626233d6b46eaaee",
+    "tree": "9635236ff032354c4b9d4eb40bdb63c1e895546f",
+    "ci": 47184310267
+  },
+  "original_run": {
+    "id": 47210418637,
+    "event": "push",
+    "branch": "main",
+    "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+    "attempt": 1,
+    "outcomes": {
+      "changes": "success 144626000184",
+      "frontend": "success 144626130002",
+      "tauri-check": "success 144626130027",
+      "package": "success 144626130046",
+      "backend-3.12": "success 144626129933 (49m41s)",
+      "backend-3.14": "cancelled 144626129960 (75m15s, timeout-minutes:75)"
+    }
+  },
+  "recovery_alternative": "A \u2014 one targeted rerun of cancelled backend (3.14) job 144626129960 within run 47210418637",
+  "execution_scope": "single gh run rerun --job 144626129960; expected attempt 2; unchanged 75-minute timeout; unchanged workflow/tests/source",
+  "t1_t5": [
+    "T1 exact job identities",
+    "T2 cancellation chronology",
+    "T3 attempt-1 py3.12 canonical custody",
+    "T4 cross-attempt acceptance model",
+    "T5 doc LF/CRLF identity"
+  ],
+  "expected_attempt": 2,
+  "verification_matrix": [
+    "gate0/0a",
+    "t1-t5",
+    "pre-recovery gate",
+    "targeted rerun",
+    "canonical download+enforce",
+    "custody",
+    "combined manifest",
+    "promotion",
+    "closure"
+  ],
+  "evidence_paths_original": [
+    "governance-evidence/ci-artifacts-merged-main-d159496-attempt1/"
+  ],
+  "evidence_paths_recovery": [
+    "governance-evidence/ci-artifacts-merged-main-d159496-recovery/"
+  ],
+  "chronology_note": "recorded-local; not independently authenticated",
+  "stop_on_failure": [
+    "identity mismatch",
+    "timeout/cancel/failure of recovery",
+    "incomplete canonical",
+    "enforcement failure",
+    "scope exceedance",
+    "hash mismatch"
+  ]
+}

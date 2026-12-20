@@ -1,0 +1,57 @@
+=== R56 PUBLICATION READINESS — READ-ONLY ASSESSMENT
+(GATE 7, §82-§97) ===
+
+AUTHORITY BASE (§84): expected publication base =
+remote main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 —
+verified live read-only this stage; NO DRIFT. Substantive
+authority 7eeaff37 preserved.
+
+WORKSPACE REQUIREMENTS (§85-§86): future R56 MUST use a
+clean exact-head workspace (fresh clone/worktree at
+21c84a6c) — NOT the historical workspace b6c84b28 (which
+stays protected: 4 modified + untracked sets, custody
+lineage, scratch artifacts — untouched). No broad
+staging; explicit allowlist only; no git add -A.
+
+BRANCH PROTECTION (§94) — LIVE read-only verified:
+ruleset 26991619 "Atomic Dream Engine - Main Protection"
+ACTIVE; rules: deletion-protect + non_fast_forward +
+pull_request + required_status_checks; REQUIRED CONTEXTS
+= 7: changes, frontend, tauri-check, package,
+backend (3.12), backend (3.14), governance-accept.
+NOTE: earlier evidence enumerated 6 workflow jobs —
+ruleset currently requires a SEVENTH context
+"governance-accept"; R56/R57 must satisfy all 7 actual
+current contexts (no waiver, no substitution).
+
+INVENTORY BOUNDARY (§88-§89): candidate base population
+= backend/governance-evidence/** full stream (all
+predecessor packages incl. N1+OD212) + mandated governance
+documents — the historical ~3,540 Git-candidate figure is
+PROSPECTIVE, not cleared; final allowlist under R56.
+Archive-only evidence (D:/E: objects, sealed local
+paths): publish references (generation + sha + size +
+verification status), not private paths (§90).
+Exclusions: modified substantive files, unrelated ECG,
+ci-artifacts-* binaries unless separately cleared,
+execution_custody.py (substantive), tooling artifacts.
+
+GOVERNANCE DOCS (§92): F-2-825…832 + F-2-836 + OQ01 +
+OQ successor dispositions + U3 supersession + canonical
+adoption + retention architecture + F-2-849 register
+(i5-i15) + final archive acceptance — publish as-is;
+no historical alteration. U3 = local CLOSED-BY-
+SUPERSESSION pending publication; PCS-6 BLOCKED (§93).
+
+G-C10 (§87,§89): final per-file publication-safety review
+of the candidate boundary = MANDATORY R56 execution-
+admission condition; existing sensitivity evidence covers
+retention-class admission, not publication clearance;
+no unreviewed file is publication-cleared.
+
+CLASSIFICATION (§96): B — CONDITIONALLY READY.
+Remaining bounded conditions: (1) G-C10 per-file review;
+(2) clean exact-head workspace; (3) final allowlist
+freeze; (4) 7-context CI; (5) R56 owner authorization.
+No material deficiency blocks — all conditions are the
+standard bounded R56 admission set.

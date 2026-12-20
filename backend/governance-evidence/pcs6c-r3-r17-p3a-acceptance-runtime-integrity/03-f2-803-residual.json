@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "03-f2-803",
+ "schema": "recon/v2",
+ "disposition": "RATIFIED permanent historical deviation (owner DEC-PCS6CR3R17-OD156 1)",
+ "task": {
+  "name": "pcs6aclfix",
+  "principal": "SYSTEM",
+  "level": "highest",
+  "lifecycle": "create->run->delete",
+  "residual_query": "schtasks /query -> not found; System32\\Tasks\\pcs6aclfix absent (non-elevated read)"
+ },
+ "residual_state": "3 runtime-dir ACLs explicit-only no-deny (verified live); transcripts retained; no other residual detected via non-elevated inspection",
+ "limitation": "elevated-only inspection surfaces (registry task cache) not covered; bounded risk accepted",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

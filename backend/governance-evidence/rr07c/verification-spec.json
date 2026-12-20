@@ -1,0 +1,50 @@
+{
+  "artifact": "rr07c-dependency-verification-specification",
+  "created_utc": "2026-12-04T19:55:25.569587+00:00",
+  "toml_delta": {
+    "file": "backend/pyproject.toml",
+    "location": "[project].dependencies list, adjacent comment",
+    "add_line": "    \"opentelemetry-api==1.45.3\",",
+    "comment": "# Compatibility pin: fastapi 0.165.x telemetry (_asgi.py) calls opentelemetry._logs.get_logger positionally; otel-api 1.46.0 made those params keyword-only -> TypeError on every request (PR #220 CI run 47395381228). Verified RR-07-B. Retire only after verified upstream fix.",
+    "no_other_changes": true
+  },
+  "verification_env": {
+    "name": "%TEMP%\rr07c-verify (new isolated venv; .venv/.venv-ci-312/.venv-ci-314 untouched)",
+    "python": "C:\\Python314\\python.exe 3.14.7",
+    "installer": "bundled pip 26.2.1",
+    "package_source": "PyPI",
+    "bootstrap": "py -3.14 -m venv (documented bootstrap op)",
+    "install_budget": "ONE planned invocation: python -m pip install -e \".[dev]\" from repo backend/ on the recovery branch (resolves fastapi>=0.115 -> latest; otel-api forced ==1.45.3 by new pin); no upgrade ops"
+  },
+  "n1_resolution": {
+    "assert": "pip list shows opentelemetry-api==1.45.3 AND fastapi==0.165.1; pip check exit 0; complete freeze inventory retained"
+  },
+  "cevif_e1": {
+    "ops": [
+      "tomllib parse of backend/pyproject.toml",
+      "pip list --format=freeze inventory",
+      "pip check",
+      "one request-path smoke: env python governance-evidence/rr07b/diag-request.py.txt (bare FastAPI request \u2014 same proven probe; counts as the single bounded smoke op)",
+      "git diff --stat boundary check (exactly 1 tracked file)",
+      "git status non-mutation check"
+    ],
+    "executions": "as listed; each once, direct invocation, full output to create-only files"
+  },
+  "n3_custody": "every evidence command: direct exec (no tail/head/grep on primary output), stdout+stderr written to create-only files, explicit echo of child exit code to a separate custody line",
+  "formal": {
+    "env": "the rr07c-verify venv IS the corrected project env for local formal matrix (genuinely satisfies corrected declaration)",
+    "A": "pytest --collect-only -q -> 4631",
+    "B": "qualification+enrollment focused",
+    "C": "gov-infra 85",
+    "D": "manifest/policy/tested-identity/change-inventory verify",
+    "E": "full canonical ~36min expected 4614/17 env local-windows-py3.14",
+    "F": "push + one PR + exact-head CI; both legs 4621/10 incl. restored arm_only_deepseek skip"
+  },
+  "expected": {
+    "install": "success; otel-api==1.45.3",
+    "smoke": "STATUS 200 exit 0",
+    "formal": "all green"
+  },
+  "resources": "venv ~hundreds MB; formal E ~36min; CI ~55min",
+  "stops": "any \u00a737 condition"
+}

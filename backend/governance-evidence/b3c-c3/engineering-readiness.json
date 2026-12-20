@@ -1,0 +1,22 @@
+{
+  "artifact": "b3c-c3-engineering-readiness",
+  "corrections": {
+    "F3": "payload 34x'x'*4000: chars<=4096, bytes<=16384, nodes~80<=512, depth~4<=8, groups 1<=8, canon ~139K >131072 and <262144 — BOUND_RECORD isolated; independent preconditions asserted in test",
+    "F4": "mkdir(exist_ok=True) + unconditional post-observation revalidation (islink/reparse/is_dir); FileExistsError on non-directory falls through to CONTAINMENT; read paths never create",
+    "J6": "no other check-then-create site; lock/tmp are atomic O_EXCL by design"
+  },
+  "e1_engineering_execution": {
+    "identity": "E1-b3c-c3-recovery2",
+    "command": "python -m pytest tests/test_qualification_c3.py -q",
+    "env": "backend/.venv python 3.14, Windows, working tree on feat/u5d0b-b3c3-qualification-evidence-recovery2 (uncommitted)",
+    "base": "83a8fce; working tree = a8f9145 delta + F3/F4/J7/J8 corrections",
+    "pre_source_sha256": "governance-evidence/b3c-c3/engineering/e1-pre-source-ids.txt sha 49aeb6b8b34bf99beece2f24edfbfcbea3036e9680e3de69c7ae7c3574628b4c",
+    "console_sha256": "593e759bf9d5f2dfc7284a2ffa4c8b687d40f67b9d6de63ae68e8fe3dd3e2a5e (1354 bytes)",
+    "result": "96 passed, 0 failed, 3.22s, exit 0",
+    "classification": "preliminary engineering verification — NOT formal acceptance; does not substitute for A-G",
+    "e2_required": false
+  },
+  "static_review": "py_compile both files; ruff: only UP031 (%-format, consistent with accepted disposition); correction delta vs a8f9145 = +169/-7 confined to module+c3 test; c1/c2 registry lines byte-identical",
+  "readiness_decision": "PASSED — all J-gate conditions met: J1-J8 reconciled, corrections complete, E1 passed, all 86 original nodes + 10 new regression nodes passed, F1/F2 preserved, boundary preserved, no unresolved defect, no architecture change, no governance violation",
+  "expected_inventory": "N=96; A collection expected 4631"
+}

@@ -1,0 +1,2 @@
+.venv/Scripts/python -m pytest tests/test_runtime_enrollment_u5d0b4.py tests/test_governance_verifier.py tests/test_governance_reporter.py -q 2>&1 | tail -4
+(combined focused execution: matrix items B+C+D in one pytest invocation)

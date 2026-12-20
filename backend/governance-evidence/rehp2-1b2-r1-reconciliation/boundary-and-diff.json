@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp2-1b2-r1-boundary",
+ "schema": "rehp2-1b2-r1-boundary/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-77",
+  "F-2-85"
+ ],
+ "deviation": {
+  "authorized": "backend/dep-locks/ci-windows-package.json",
+  "actual": "backend/dep-locks/ci-windows-package-py3.12.json",
+  "authority_for_deviation": "none recorded",
+  "determination": "historical boundary noncompliance - preserved permanently; content itself within authorized file class; all code/workflow/ambient references consistently use the actual name",
+  "prospective_options": [
+   "ratify retention of descriptive actual name (discriminates interpreter binding; zero-reference-break)",
+   "bounded rename to authorized name + update 5 workflow/ambient references"
+  ]
+ },
+ "diff_arithmetic": {
+  "immediate_5a839fb2_to_c27ca005": {
+   "files": 8,
+   "insertions": 1170,
+   "deletions": 66
+  },
+  "cumulative_1e300e38_to_c27ca005": {
+   "files": 9,
+   "insertions": 2146,
+   "deletions": 6,
+   "note": "includes foundation commit's dep_pins.json +12 and dep_lock.py net-new 1249"
+  },
+  "prohibited_surfaces_intact": [
+   "pyproject.toml unchanged",
+   "dep_pins.json unchanged since foundation",
+   "no REHP-1D/1E module changes",
+   "no runtime/frontend/tauri changes",
+   "no wheel binaries committed"
+  ]
+ },
+ "reference_check": {
+  "package_leg_env_key": "--expect-env-key ci-windows-py3.12 on package leg is CORRECT: environment.emit derives env_key from interpreter (ci-windows-py3.12 for py3.12 provider job); lock-level env_key ci-windows-package-py3.12 is a distinct role-scoped lock key - no defect"
+ }
+}

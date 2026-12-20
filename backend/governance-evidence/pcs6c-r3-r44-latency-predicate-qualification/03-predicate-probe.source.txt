@@ -1,0 +1,78 @@
+import ast, json, os, math, sys
+
+SRC = r"C:\Projects\atomic-ai-studio\.od183-prep\harness2_owned_observation_r4.py"
+OUT = r"C:\Projects\atomic-ai-studio\.od184-prep\predicate-results.json"
+src = open(SRC, "r", encoding="utf-8").read()
+tree = ast.parse(src)
+
+helpers = {}
+expects = {}
+for node in ast.walk(tree):
+    if isinstance(node, ast.Assign):
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id in ("STOP_OK", "IN_WINDOW"):
+                helpers[t.id] = ast.get_source_segment(src, node.value)
+    if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant):
+        cid = node.args[0].value
+        if cid in ("VS-02", "VS-18"):
+            for kw in node.keywords:
+                if kw.arg == "expect":
+                    expects[cid] = ast.get_source_segment(src, kw.value)
+
+assert helpers["STOP_OK"] == 'lambda r: str(r.get("verdict", "")).startswith("STOP")'
+assert helpers["IN_WINDOW"] == 'lambda r: (r.get("T0_mutation") or {}).get("within_window") is True'
+assert 'is not None' in expects["VS-02"] and ' or 9' not in expects["VS-02"]
+assert 'is not None' in expects["VS-18"] and ' or 9' not in expects["VS-18"]
+assert "<= 5" in expects["VS-02"] and "<= 0.5" in expects["VS-18"]
+
+ns = {k: eval(v) for k, v in helpers.items()}
+compiled = {c: eval("(" + e + ")", dict(ns)) for c, e in expects.items()}
+
+def fixture(case, value, absent=False):
+    lat = {"T1_minus_T0": 0.3, "T3_minus_T2": 0.3, "clock_agreement": True}
+    key = "T3_minus_T2" if case == "VS-02" else "T1_minus_T0"
+    if absent:
+        del lat[key]
+    else:
+        lat[key] = value
+    return {"verdict": "STOP-INTEGRITY", "T0_mutation": {"within_window": True},
+            "latency": lat, "events": []}
+
+def vectors(case):
+    L = 5.0 if case == "VS-02" else 0.5
+    below = math.nextafter(L, -math.inf); above = math.nextafter(L, math.inf)
+    return [("None-missing", None, "missing-reject"), ("zero", 0.0, "accept"),
+            ("neg-zero", -0.0, "accept"), ("small-pos", 0.01, "accept"),
+            ("int-zero", 0, "accept"), ("below-thr", below, "accept"),
+            ("at-thr", L, "accept-inclusive"), ("above-thr", above, "reject"),
+            ("excessive", 60.0 if case == "VS-02" else 9.0, "reject"),
+            ("str-empty-OOD", "", "OOD-control"), ("list-empty-OOD", [], "OOD-control"),
+            ("bool-False-OOD", False, "OOD-boundary")]
+
+results = []
+for case in ("VS-02", "VS-18"):
+    for name, val, cls in vectors(case):
+        rec = {"case": case, "vector": name, "input": repr(val), "type": type(val).__name__,
+               "class": cls}
+        try:
+            rec["actual"] = bool(compiled[case](fixture(case, val)))
+            rec["exception"] = None
+        except Exception as e:
+            rec["actual"] = None
+            rec["exception"] = type(e).__name__ + ": " + str(e)
+        results.append(rec)
+    rec = {"case": case, "vector": "key-absent-OOD", "input": "<absent>",
+           "type": "absent", "class": "OOD-control"}
+    try:
+        rec["actual"] = bool(compiled[case](fixture(case, None, absent=True)))
+        rec["exception"] = None
+    except Exception as e:
+        rec["actual"] = None
+        rec["exception"] = type(e).__name__ + ": " + str(e)
+    results.append(rec)
+
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump({"probe_pid": os.getpid(), "host": sys.executable,
+               "extracted": {"helpers": helpers, "expects": expects}, "results": results},
+              f, indent=2)
+print("probe", os.getpid(), "vectors", len(results))

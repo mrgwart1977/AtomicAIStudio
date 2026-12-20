@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "classification": "static workflow inspection + actual local command execution + synthetic substitution for provider acquisition; NOT provider execution, NOT the full Actions scheduler",
+ "init": "actual pwsh New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity",
+ "kind": "clean-checkout-verification/v1",
+ "method": "git archive HEAD + uncommitted candidate files -> %TEMP%\\od91\\clean (tracked files only, no .git, no untracked dirs)",
+ "negative": "dep_lock verify-lock --out dep-run/x.json -> REFUSED exit 3 'output destination parent absent ... workflow lifecycle initialization required' (pre-fix code crashed FileNotFoundError exit 1)",
+ "offline_sequence": [
+  "verify-lock pass",
+  "verify-resolver-artifact pass (qualified wheel)",
+  "emit-requirements pass",
+  "stage-wheelhouse pass (retained wheels)",
+  "verify-wheelhouse pass"
+ ],
+ "pre_state": "dep-run, env-identity, dep-resolver, dep-wheelhouse, ref-env-identity verified absent"
+}

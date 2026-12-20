@@ -1,0 +1,17 @@
+{
+ "ancestry": "a67bafbc -> 1faa14cc -> c90b528 -> bf45329 (linear)",
+ "author_metadata": "mrgwart1977 - preserved; shared-principal limitation applies",
+ "authority": "DEC-PCS5B-R3-OD104",
+ "blob_verification": "PASS - hash-object equality vs verified precommit contents",
+ "commit": "bf453298f7306cb19600782b6a7389c3bc16ef2a",
+ "committed_blobs": {
+  "AGENTS.md": "52f2e38c3a15f1110b8c048d006f507d157916aa",
+  "ROADMAP.md": "25b9eeb21e3a19852662b806869f70cdbb799037"
+ },
+ "kind": "frozen-successor/v1",
+ "matrix_recheck": "committed blobs consistent with effective-authority matrix",
+ "no_amend_rebase_push": true,
+ "parent": "c90b528d5eff1b3c3aebf939ff0e82fd3a965430",
+ "tree": "7705be962be612a47852caf4da2c4d070c0e0ca3",
+ "worktree": "clean post-commit"
+}

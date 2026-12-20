@@ -1,0 +1,51 @@
+OD172 / PCS-6C-R3-R33 — PROSPECTIVE FOCUSED QUALIFICATION DESIGN (RR33-28)
+=========================================================================
+NON-EXECUTABLE design only — NO driver source, NO configuration this stage.
+Bound to the ACTUAL corrected helper (owned_alive) and VS-12 call path in
+f955a2b9. Real native controls vs controlled synthetic fault injection are
+distinguished. OQ failures/unperformed controls preserved; ZERO credit
+transferred from instrumentation r3.
+
+QO-01 RUNNING owned child — real control: create owned probe, observe ->
+   expect (True,"running") + RUNNING class.
+QO-02 NATURALLY TERMINATED child — real control: owned child exits on its
+   own before observation (short self-exit) -> expect TERMINATED -> False.
+QO-03 NON-INTERFERENCE + survival preservation — real control: probe still
+   running AND untouched after observation (subsequent WFSO still TIMEOUT;
+   probe completes its own lifecycle) — observation must not signal.
+QO-04 IDENTITY-MISMATCH rejection — synthetic fault: stale/mismatched
+   pid-vs-handle binding injected -> non-success, "identity-mismatch".
+QO-05 IDENTITY observation failure — synthetic fault: identity query fails/
+   unavailable -> non-success, distinguishable tag.
+QO-06 WAIT_FAILED rejection — synthetic fault: WFSO returns 0xFFFFFFFF ->
+   "observation-failed-4294967295" -> non-success.
+QO-07 UNEXPECTED native result — synthetic fault: unmapped WFSO value ->
+   observation-failed-<raw> -> non-success.
+QO-08 EXIT CODE 259 — real control: owned child exits with code 259 ->
+   signaled handle -> TERMINATED -> False (259 is not "still running").
+QO-09 MISSING/CONTRADICTORY evidence — synthetic fault: contradictory
+   identity/wait evidence -> INDETERMINATE/non-success -> FAIL closed.
+QO-10 SAFE owned cleanup — real control: post-observation terminate() of
+   the owned probe completes; handle not closed by observer; no orphan.
+QO-11 FAILURE PROPAGATION — real control: non-RUNNING state -> VS-12
+   result FAIL + abort latch + unrelated_observation tag preserved.
+QO-12 ORIGINAL CONTRACT PRESERVATION — real control: the VS-12 post-case
+   survival assertion operates at the identical point/semantics as the
+   original (endpoint sample after complete lifecycle).
+
+STRUCTURE: helper-level controls QO-01..10 + call-path integration
+controls QO-11..12 (driving the corrected VS-12 block in a bounded VS-12-
+only roster occurrence). Population: <=20 governed creations including
+driver/helper/probes.
+
+D1 DEPENDENCY REASSESSMENT: the withdrawn characterization occurrence +
+D1 (detached rerun) were predicated on understanding/reproducing the
+anomaly. With the mechanism recovered at source level and the corrected
+observation being context-independent (retained handle, no console
+dependence), D1's original purpose is moot — BUT no automatic waiver:
+fresh complete P3B under the corrected harness produces the roster evidence
+D1 would have. RETURNED AS EXPLICIT OWNER DECISION (entry 10/report §22).
+
+FULL-P3B STRATEGY: (1) focused QO qualification of the corrected
+helper+path -> (2) bounded VS-12-only roster occurrence -> (3) fresh
+complete P3B under f955a2b9 successor (new lineage, no credit transfer).

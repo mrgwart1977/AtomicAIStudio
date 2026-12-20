@@ -1,0 +1,36 @@
+=== CONSOLIDATED OWNER ADMISSION REQUEST (GATE-5, §76) ===
+
+Per OD210 §17/§19: limits changed since the directive was
+issued — a single consolidated decision request is returned
+BEFORE any destination write. No writes have occurred.
+
+REQUESTED NUMERICAL ADMISSIONS (both destinations sequential,
+primary then backup, each separately verified):
+
+A. RETAINED BYTES: ≤2,584,925,061 B per destination
+   (≤5,169,850,122 B total written).
+B. WRITE OPS: ≤12,740 total (6,370 per destination:
+   3,182×2 payload + index 2 + metadata 1 + gen-dir 1 +
+   owned-temp cleanup 2).
+C. VERIFY READS: ≤6,368 total (3,184 per destination).
+D. DURATION: ≤60 minutes provisional.
+E. DESTINATIONS: exact roots in file 10 (create-only).
+F. STAGING: <root>\.staging-<uuid> per destination; only
+   permitted deletions = owned staging residue on success.
+G. INVOCATIONS: canonical 0 / crypto 0 (hard) / behavioral 0.
+H. FAILURE CLASS: on any verify mismatch or I/O fault —
+   stop, preserve residue, report; NO retry, NO overwrite,
+   NO partial-second-pass without new admission.
+
+SEPARATE RATIFICATION ASKED IN SAME REPLY:
+I. i11 disposition — ratify CLOSED-RECONCILED-HISTORICAL
+   classification + permanent controls C1-C5 (file 05).
+J. Reporting-defect acknowledgment — 980,000 B arithmetic
+   error and keygen/encrypt split correction (files 04/08);
+   originals preserved unmodified.
+K. Order ratification — primary archive first, backup only
+   after primary verified (default per OD210 §19-§20;
+   confirm or amend).
+
+If any bound is insufficient for owner intent, return amended
+numbers; this stage will re-seal the envelope, not proceed.

@@ -1,0 +1,32 @@
+OD172 / PCS-6C-R3-R33 — OD171 RECONCILIATION + BEHAVIORAL-ADMISSION WITHDRAWAL
+=============================================================================
+OD171 report/ledger/source/evidence: complete, verified, preserved unchanged.
+Outcome A preserved within its original static-preparation scope.
+
+RECOVERED IDENTITIES (preserved unchanged, inert):
+  posixmodule capture a772127cab4c8296dfe93fcab27bddf64df1bd0129b4579b57eb058e2069b8ae (460,929 B)
+  diagnostic d141a6ee0c4d017aef04fdb75c70b800007ee4c800e164c50ce1e036bb6bf7a9 (8,171 B)
+  cfg        3f00a9c8db016f1a5e12889cda58f9700e1ae041b4501ae174471548c498e458 (282 B)
+
+ZERO BEHAVIORAL EXECUTIONS verified: no diagnostic/cfg/process was run,
+imported, compiled, staged or transferred. The .od171-prep assets remain inert
+preparation artifacts; no occurrences, results or sign-ins exist for them.
+
+OWNER DISPOSITION (RR33-10): behavioral admission WITHHELD and the proposed
+DQ-01..10 + CQ-01..02 characterization occurrence EXPLICITLY SUPERSEDED and
+WITHDRAWN from the prospective roadmap. Reason recorded: the original-query
+track (Track A) would have invoked os.kill(pid,0) — recovered as a
+GenerateConsoleCtrlEvent console-control dispatch, NOT a non-interfering
+liveness observation. Invoking it intentionally on owned probes (even to
+measure it) is a console signaling operation, not an observation; it cannot
+lawfully serve as the baseline for qualification, and its success path could
+deliver a control event (potential interference, unproven — no harm is
+registered or claimed). No event delivery or harm is asserted.
+This withdrawal is NOT an executed qualification failure — it is a
+source-preparation admission decision. No replacement characterization
+occurrence is authorized.
+
+RR32 affected-gate reconciliation (append-only): RR32-24 population and
+RR32-28 finite endpoint described a characterization occurrence that is now
+superseded; the RR32 records stand as static-preparation evidence only — no
+gate is overwritten. OD169/OD170 records preserved.

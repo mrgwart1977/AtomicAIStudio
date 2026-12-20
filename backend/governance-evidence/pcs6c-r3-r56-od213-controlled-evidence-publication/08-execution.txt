@@ -1,0 +1,63 @@
+=== R56 EXECUTION RECORD (§93-§120, POST-WRITE) ===
+
+WORKSPACE (Gate 4): C:\Projects\atomic-ai-studio\AtomicAIStudio-r56-pub
+— fresh dir (verified absent pre-creation); git init +
+fetch --depth 1 origin 21c84a6c (NOT worktree — zero writes
+to protected repo b6c84b28); checkout -b
+pcs6c-r3-r56-evidence-publication FETCH_HEAD.
+Exact head verified from raw commit object:
+  21c84a6ce0ac582be22a2eb2e8159cf813cd3564
+  tree fd4280cbf49798afae5f5a7adcd98584db01b26d
+  parents 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd +
+          da358b48983f279afa13f79fd9e7bcceea96c396
+  (%P empty only via shallow graft; cat-file confirms both)
+Working tree clean, 0 modified/untracked at base.
+core.autocrlf=false configured before staging.
+
+MATERIALIZATION (Gate 5): .od210-work\materialize.py —
+3,774/3,774 copied create-only (open 'xb', fail-if-exists),
+source sha256+size verified vs allowlist AND dest bytes
+verified vs source; 0 errors. Historical source workspace
+read-only throughout.
+
+STAGING ANOMALY (§94 event record — resolved in-envelope):
+generic .gitignore line 18 '*.log' (Node/build rule,
+predates evidence tree; remote has 0 files under
+backend/governance-evidence/) ignored 242 allowlist .log
+files. git check-ignore --stdin -v over the exact allowlist:
+exactly 242 matches, all pattern '*.log', zero other rules
+hit. Resolution: 'git add -f --pathspec-from-file' — the
+force flag overrides ONLY the ignore mechanism; staged set
+remains exactly the 3,774 allowlist paths (no expansion,
+no substitution). Evidence intent: these console/CI .log
+transcripts were authored for publication; every one was
+G-C10-dispositioned A-publish. No allowlist change; no
+freeze violation.
+
+STAGED-TREE VERIFICATION (§100): delta vs HEAD =
+3,774 entries all 'A'; zero M/D/R/T/U; zero allowlist
+paths pre-existing at HEAD; all 3,774 staged blob sha1 ==
+git hash-object(source bytes) — byte-exact, no EOL/
+filter mutation. Total tracked 4,632 = 858 base + 3,774.
+
+COMMIT (1/1): 6d4d73f8909d2e232f194bc4d24218d87ff09c97
+tree 702b4f15770ddfedb47b1dd1ece6cf3fe3c2735a
+parent 21c84a6c — EXACT-HEAD (§105). Message bound to
+evidence publication. Author/committer: Devin bot identity
++ Co-Authored-By trailer. Clean tree post-commit.
+
+PUSH (1/1): git push -u origin pcs6c-r3-r56-evidence-
+publication — new branch only; no force, no main, no tag,
+no delete. Remote ack clean; ls-remote head =
+6d4d73f8 exact.
+
+PR (1/1): #254 OPEN — base 21c84a6c / head 6d4d73f8,
+mergeable. Title+body bound to evidence stream + 7-context
+test plan. No reviewers requested, no auto-merge, no merge
+action — PR observes CI only.
+
+ENVELOPE ACTUALS TO DATE: workspace 1 | branch 1 | copies
+3,774 | sha checks ~7,600 | staging 2 (first add refused
+ignored logs — same logical op, corrected with -f) |
+diff inspections 3 | commit 1 | push 1 | PR 1 — all within
+bound.

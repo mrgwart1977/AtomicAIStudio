@@ -1,0 +1,8 @@
+{
+  "producer_result": "success",
+  "run_id": "49070977239",
+  "schema": "dep-ref-producer/v1",
+  "producer_job": "backend-312",
+  "commit": "d9af2da64c9fe5102273e47e62e1033218287d9b",
+  "run_attempt": "1"
+}

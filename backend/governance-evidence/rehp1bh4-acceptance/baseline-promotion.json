@@ -1,0 +1,43 @@
+{
+ "artifact": "rehp1bh4-baseline-promotion",
+ "schema": "baseline-promotion/v1",
+ "authorization": "DEC-REHP-1062..1064 conditional baseline promotion - exercised after successful Stage V (all V1-V9 checks pass, stage-v-record.json)",
+ "promoted_utc_observed": "2026-12-07T23:55:00Z",
+ "timestamp_provenance": "machine-observed UTC; recorded AFTER fresh merged-main verification completed 2026-12-07T23:40:11Z UTC (last job) / run conclusion success",
+ "promotion_evidence_record_only": true,
+ "no_tracked_documentation_change": true,
+ "accepted_merged_main": "9ca149498185522a21293b1df08e408f896c5565",
+ "merged_tree": "01d87df684751382b51aaf4143ed0c2d407c8f86",
+ "merge_parents": ["1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a", "7c48da7385852cbf592c4772ecd7e6fb660b8981"],
+ "pr": 234,
+ "merged_at_utc": "2026-12-07T22:41:43Z",
+ "fresh_merged_main_ci": "47936776375 attempt 1 push; all six contexts EXECUTED success",
+ "promotion": {
+  "backend_collection": {"from": 4879, "to": 4905},
+  "ci_passes_per_backend_leg": {"from": 4869, "to": 4895},
+  "local_passes": {"from": 4862, "to": 4888},
+  "combined_focused_identities": {"from": 149, "to": 175},
+  "tier2_governance_infrastructure": {"from": 333, "to": 359},
+  "new_regression_allocation": {"ecg_hardening": 26, "total": 26}
+ },
+ "preserved": {
+  "ci_skips": 10, "local_skips": 17,
+  "conditional_protected_local_exceptions": 6,
+  "protected_identities": 2190, "protected_files": 23,
+  "qualification": 193, "enrollment": 227,
+  "uem": 12, "tei": 32, "aec": 53, "verifier_reporter": 87,
+  "migration": "0030_u4",
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+  "protected_membership_note": "26 H4 nodes are Tier-2 governance infrastructure (tests/test_governance_ecg_hardening.py) - NOT protected members; membership manifest + policy unchanged and mechanically enforced on merged main"
+ },
+ "focused_inventory_status": {
+  "accepted": "h4_core_175 = union(historical_149, h4_26) ratified exact membership inventory (R20/DEC-1036), digest 22ef069119f88b7e27b5bdd95a2ada13627eb69d89d47ce0bbd9e51c4259017c",
+  "proposed_not_accepted": ["expanded_329 (ec5e9bf1)", "comprehensive_341 (35b9ee9a)"],
+  "omitted_input_profile_12": "recovered exact; pass verified local + CI + merged-main; registered for future inventory consideration"
+ },
+ "local_verification_basis": "successful candidate Formal F-attempt2 (4888+17s/0f) executed on candidate worktree under editable-install environment (pip install -e . --no-deps @20:02:30Z, otel-api 1.45.3), associated with accepted merged main via exact tree equivalence 01d87df6 - NOT a fresh post-merge local verification",
+ "merged_main_verification_basis": "fresh push-event CI run 47936776375 on actual merge commit 9ca14949: all six contexts executed+success; both backend canonicals header-verified (commit/tree/run/attempt/job), collection 4905, 4895+10s/0f per leg, all 2190 protected present, 26 H4 nodes passed both legs, otel-api==1.45.3 confirmed in both leg logs",
+ "technical_completion": "REHP-1B-H4 technically complete - no consolidated REHP-1B-H closure",
+ "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"}
+}

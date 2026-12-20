@@ -1,0 +1,23 @@
+{
+  "schema": "pcs6cr1-package-failure/v1",
+  "occurrence": "49464062375/1",
+  "job": "package",
+  "job_id": 152277972057,
+  "failed_step": {
+    "n": 24,
+    "name": "Smoke frozen backend (fail closed — catches missing prod deps)",
+    "started": "2026-12-15T04:58:33Z",
+    "failed": "2026-12-15T04:58:52Z",
+    "duration_s": 19.07
+  },
+  "script_contract": "/health polled up to 90x(3s+1s); then ONE Invoke-RestMethod /api/compatibility TimeoutSec=15; compat = ($r.models.Count -gt 0); catch{} swallows all errors; throws 'adapter registry incomplete' on $compat=false",
+  "observed": "health check succeeded; compat path failed at ~19s total step time",
+  "response_representation": "UNRESOLVED — Invoke-RestMethod threw (timeout or HTTP error); the payload/status was discarded by catch{}; cannot distinguish empty-list vs error vs timeout from the script contract alone",
+  "timing_inference": "19.07s total is consistent with ~4s health-poll + 15s request-timeout expiry; a fast HTTP 500 or empty payload would have completed in ~4-6s — the timing signature favors request-timeout over error/empty response",
+  "missing_evidence": [
+    "frozen backend stderr (err.log) — script dumps it only on health failure, not compat failure",
+    "frozen backend stdout (out.log) — never inspected",
+    "the actual /api/compatibility HTTP status + payload — discarded by catch{}",
+    "backend application logs — emitted to stderr, lost with the TEMP data-dir on the runner"
+  ]
+}

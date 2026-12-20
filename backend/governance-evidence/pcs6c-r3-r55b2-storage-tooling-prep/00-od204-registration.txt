@@ -1,0 +1,11 @@
+OD204 REGISTRATION (exactly once; OD201-OD203 binding)
+R55B1 re-verified: manifest b56b1f9fa18a87614fb51f1292150c0d4ce1a
+06f6c375bb32081104a45511942 — 7/7 PASS. Predecessors R54/R55/
+R55A/R55B re-verified 4/4, 2/2, 3/3, 6/6.
+Zero: behavioral executions, tool downloads/installs/invocations,
+key gen, private-identity access, archive creation, encryption,
+destination writes, transfers, publication.
+AUTHORIZED-AND-PERFORMED administrative inspection (read-only):
+  Get-Disk, Get-Partition, Get-Volume, Get-PhysicalDisk (1 run),
+  Test-Path x2, Get-Item attributes x2, directory listings x3.
+  All exit 0. No write/repair/reconfigure operations.

@@ -1,0 +1,34 @@
+{
+  "record": "od64-gate0a",
+  "authorization": "DEC-REHP1C4D-OD64 (Option B: consolidated closeout doc + bounded AGENTS/ROADMAP descriptive sync)",
+  "timestamp_utc": "machine-observed via evidence pipeline below",
+  "gate0": {
+    "owner_authority": "complete 22-section authorization received incl. END OF AUTHORIZATION marker",
+    "namespaces": "branch docs/rehp1civ-d-consolidated-closeout and worktree AtomicAIStudio-ivd-docs available; evidence dir rehp1civ-d-documentation created fresh (create-only)"
+  },
+  "dc_ivd_checks": {
+    "DC-IVD-01": "PASS - complete owner authority (22/22 sections)",
+    "DC-IVD-02": "PASS - candidate + evidence namespaces verified available",
+    "DC-IVD-03": "PASS - 64 packages / 284 manifest entries custody verified",
+    "DC-IVD-04": "PASS - remote main 0f73761c17b4fad6cd7771f7cced53fc0dafc1cc / tree bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+    "DC-IVD-05": "PASS - active substantive checkpoint 0f73761c (occurrence 48709067230/1)",
+    "DC-IVD-06": "PASS - baseline 4,968 / sha256 f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8",
+    "DC-IVD-07": "PASS - Tier-1 2190+12 N_A unchanged; Tier-2 404/14",
+    "DC-IVD-08": "PASS - OD62 activation record digest 520988dd... inside sealed manifest 1c7d6118",
+    "DC-IVD-09": "PASS - OD63 manifest d4d4b536 byte-verified",
+    "DC-IVD-10": "PASS - P11 'IV-D = later closeout docs' recovered (rehp1civ0-r1 stage-p + OD57)",
+    "DC-IVD-11": "PASS - IV-A closed (d9a137cd/PR237) and IV-B closed (0f73761c/PR245)",
+    "DC-IVD-12": "PASS - three-file boundary on tree: fb9cca65 / 89412b19 / 00bd7640",
+    "DC-IVD-13": "PASS - 45-node IV inventory b1a6de07 + 32-node mandatory inventory",
+    "DC-IVD-14": "PASS - existing evidence sufficiency (225/225 IV, 160/160 mandatory qualifying)",
+    "DC-IVD-15": "PASS - permitted scope exactly 3 tracked docs files",
+    "DC-IVD-16": "PASS - original dirty worktree impl/u5d0b-rehp-1b-h3-i @ b6c84b28 intact (4 modified + untracked evidence/custody files)",
+    "DC-IVD-17": "PASS - Alternative A+ native governance (ruleset 26991619, 7 contexts @15368)",
+    "DC-IVD-18": "PASS - OD56 residual-risk continuity (Track A deferred, evidence assigned to archive scope)",
+    "DC-IVD-19": "PASS - Track A deferred; RGH-1D open",
+    "DC-IVD-20": "PASS - all independent holds preserved",
+    "DC-IVD-21": "PASS - no unauthorized source/operational changes (docs-only)",
+    "DC-IVD-22": "PASS - publication/integration remain separately held"
+  },
+  "disposition": "ALL PASS - authoring authorized"
+}

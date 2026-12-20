@@ -1,0 +1,31 @@
+{
+ "new_findings": [
+  {
+   "id": "F-2-790",
+   "desc": "OD148 mandatory-stop violation: harness lacked fail-closed sequencing — after VS-01's HARNESS-ERROR record (~21:58:52) all subsequent case supervisor invocations (19) and workload launches proceeded; VS-13's later recorded failure likewise did not stop the roster",
+   "status": "permanent",
+   "basis": "literal OD148 §20 stop-on-first-unexpected-failure requirement"
+  },
+  {
+   "id": "F-2-791",
+   "desc": "OD146 continue-decision under believed unresolved custody discrepancy lacked a formal finding identifier — documented in OD147 ns but unregistered; established append-only registration",
+   "status": "permanent-registered-append-only"
+  },
+  {
+   "id": "F-2-792",
+   "desc": "OD148-D1 genuine implementation defect: dwFlags=STARTF_USESHOWWINDOW instead of STARTF_USESTDHANDLES — workload stdio not redirected to designated logs",
+   "status": "permanent — corrected in successor; original artifact preserved"
+  },
+  {
+   "id": "F-2-793",
+   "desc": "OD148-D2 harness deadline defect: run_case wait cap 300s < required 1800s observation — HARNESS-ERROR false-FAIL on a correctly executing supervisor",
+   "status": "permanent — corrected in successor"
+  },
+  {
+   "id": "F-2-794",
+   "desc": "OD148-D3 prospective runtime identity mislabeled (sealed 3.12.16, executed 3.14.7)",
+   "status": "permanent — corrected binding in successor"
+  }
+ ],
+ "preserved": "F-2-766/768/778 OPEN; F-2-777 corrected; F-2-770..776/779..785 preserved; F-2-786 resolved; F-2-787/788/789 permanent; OD141-V6, OD144-V6, OD148 mandatory qualification, 49464062375/1 unsuccessful/ineligible"
+}

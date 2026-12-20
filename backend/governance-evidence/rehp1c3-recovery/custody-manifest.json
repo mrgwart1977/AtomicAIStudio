@@ -1,0 +1,93 @@
+{
+  "manifest": "rehp1c3-recovery-custody/v1",
+  "program": "U-5d-0b REHP-1C-III mandatory-stop recovery",
+  "authorization": "DEC-REHP-204-218",
+  "generated_at": "2026-12-06T04:55:00Z",
+  "generated_by": "devin-session",
+  "git": {
+    "branch": "impl/u5d0b-rehp-1c-iii-aec",
+    "base": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "pr": 229,
+    "tested_merge": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+    "tested_merge_parents": [
+      "309b25cb7808c613726931366121c270dc5b7f7c",
+      "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"
+    ],
+    "tested_merge_tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f"
+  },
+  "candidate_files": {
+    "backend/governance/aec.py": "df11bee8973fe15a7b22dadfcfae021267a39d75bf24f00185c2a5674e7858cc",
+    "backend/tests/test_governance_aec.py": "b12a11bb87e96d5dfa0cf0faec3edf558ac2814d7c6350bedeb9739189fb437a"
+  },
+  "ci_run": {
+    "run_id": "47604111051",
+    "attempt": 1,
+    "event": "pull_request",
+    "triggered_at": "2026-12-06T03:36:21Z",
+    "conclusion": "cancelled",
+    "jobs": {
+      "changes": {"job_id": "145938710629", "conclusion": "success", "duration_s": 9},
+      "backend (3.12)": {
+        "job_id": "145938763843",
+        "conclusion": "success",
+        "duration_s": 3099,
+        "tests": {"passed": 4767, "skipped": 10, "failed": 0, "duration_s": 3029.13},
+        "governance_enforce": ["manifest", "policy", "tested-identity", "change-inventory", "evidence"],
+        "evidence_artifact": "governance-evidence-backend-312-47604111051-1"
+      },
+      "backend (3.14)": {
+        "job_id": "145938763838",
+        "conclusion": "cancelled",
+        "duration_s": 4514,
+        "cause": "job timeout-minutes=75 reached during Tests step; pytest KeyboardInterrupt at 4445.80s",
+        "tests_partial": {"passed": 3505, "skipped": 10, "failed": 0, "duration_s": 4445.80, "progress_pct": 72},
+        "governance_enforce_completed": ["manifest", "policy", "tested-identity", "change-inventory"],
+        "governance_enforce_not_run": ["evidence verify", "evidence upload"],
+        "note": "cancelled by infrastructure timeout; zero test failures observed"
+      },
+      "package": {"job_id": "145938764674", "conclusion": "skipped", "cause": "path classifier: backend-only change"},
+      "tauri-check": {"job_id": "145938765034", "conclusion": "skipped", "cause": "path classifier: backend-only change"},
+      "frontend": {"job_id": "145938765133", "conclusion": "skipped", "cause": "path classifier: backend-only change"}
+    },
+    "single_attempt": true,
+    "rerun_authorized": false
+  },
+  "artifacts": {
+    "architecture-disposition.json": {"sha256": "abdb9bd23cea4323d8afbdf3cf8cdeef313520d73065f29b398e49d856b7b703", "bytes": 9700, "role": "Stage R1 architecture discrepancy reconciliation + DEC-208 ratification record"},
+    "formal-a-e.json": {"sha256": "7ab6ff66bd76c8dcc323582d776077988cc166d3fcb7a913710a936064766b8f", "bytes": 4059, "role": "Formal A-E verification record"},
+    "formalA-collection.txt": {"sha256": "69995a9bdda4905a4dd93576b24649152602d8d257cebc8013212cb47538ade1", "bytes": 361610, "role": "Formal A full collection output (4777 unique)"},
+    "formalB-aec.txt": {"sha256": "7d6bdfa9f4c1eb78bdea98fd057a53449a1bcae52f6484ea7d8d5481e8585331", "bytes": 1273, "role": "Formal B AEC-file invocation (53/53 exit 0)"},
+    "formalC-foundation.txt": {"sha256": "b85f7303efc79e7e4e0ff7f9e8eef392bc43d5cdc78217b9adea0f1877fa195b", "bytes": 1354, "role": "Formal C combined governance files (91/91 exit 0)"},
+    "formalD-infra.txt": {"sha256": "4a4590fcbe74f9234d66e004c3962611baa0b05ceeb2acfcea80c4b5a9dc88b9", "bytes": 1355, "role": "Formal D invocation (87/87 exit 0)"},
+    "formalE-protected-input.txt": {"sha256": "ad74b9c14063447daeb6dbf91090364f14b5d74aae443ddcf0aca15bf162793f", "bytes": 168981, "role": "Formal E protected input O=C intersect E (2190 entries)"},
+    "formalF-canonical.txt": {"sha256": "4ea0e89fe286349d50ae92a36180c436b2dd6b308bbb41aba8103030d809c3a3", "bytes": 11457, "role": "Formal F full canonical run (4760 passed/17 skipped/0 failed, exit 0, 1906.51s)"},
+    "gate0a-checkpoint.json": {"sha256": "1101be19e118dcd5e72db9436c712912055ab34e52269facad3226e595399ebc", "bytes": 6428, "role": "Gate 0A checkpoint under recovery custody"},
+    "preservation.json": {"sha256": "143167123bffe82d0805327663fb2ee7901fc0f0e17a90d3c8b346e6d95a1e08", "bytes": 4636, "role": "Stage R3 stopped-source preservation record"},
+    "prospective-registers.json": {"sha256": "248fa0daacafffd980d8406e65c69756bcd5d93561937f769ffe95276666236e", "bytes": 2124, "role": "DEC-217 prospective requirements register"},
+    "stage-r-reconciliation.json": {"sha256": "aa0d3eef6d9509fa77564105b8767a399f68738bcb505e969a30d531c0a66902", "bytes": 11513, "role": "Stage R2/R4/R5 reconciliation + disposition (PASS)"},
+    "stage-s-e3.json": {"sha256": "a74e5196f874f4a3adb02962748713c5a9a3e0e4ab8c277c8fb67fd48f63e456", "bytes": 2567, "role": "Stage S two-guard correction + E3 (53/53 exit 0)"},
+    "stopped-aec.py.preserved": {"sha256": "aad403748ae401f9e3502f9db6f79868b109062e7632995fd51c8e4f938f50e6", "bytes": 62767, "role": "Byte-exact stopped aec.py source (pre-correction)"},
+    "stopped-test_governance_aec.py.preserved": {"sha256": "c00b589ed6daf258c2c55e2cd7c6c2210f512106cff8b047c2db876ebaedd9ad", "bytes": 25535, "role": "Byte-exact stopped test source (pre-correction)"},
+    "ci-job-312-145938763843.log": {"sha256": "2b162968b831b9b6d2df3d163a124e8fa0b38f876ee9fff330bce798020f2b8e", "bytes": null, "role": "Full job log: backend 3.12 (success)"},
+    "ci-job-314-145938763838.log": {"sha256": "206e0565382db1b959dfda20dbcc59b6470f13a4dcc8c4aec50c28c4346c4184", "bytes": null, "role": "Full job log: backend 3.14 (cancelled at 75-min job timeout, 0 test failures)"},
+    "ci-job-changes-145938710629.log": {"sha256": "3de05a12f839ff16cacbbcd78e6d67980fe88e339a0b008fc91698a73ce6baeb", "bytes": null, "role": "Full job log: changes (success)"},
+    "ci-artifact-312/evidence-backend-312.jsonl": {"sha256": "8154323acc8159f68101d9c89d47fcf962bd0c2a55b53d25c3d2770b6420e306", "bytes": 2936480, "role": "Downloaded CI evidence artifact backend-312; header binds commit 3ed734a/tree 0976b3d env ci-windows-py3.12 run 47604111051 attempt 1; collection complete count=4777; session complete exitstatus=0"}
+  },
+  "boundary_accounting": {
+    "reconciliation": 1,
+    "preservation_ops": 1,
+    "definition_recovery": 1,
+    "static_review": 1,
+    "corrections": 1,
+    "e3_invocations": 1,
+    "immutable_commits": 1,
+    "formal_verifications": "A-F",
+    "pushes": 1,
+    "prs": 1,
+    "pr_ci_attempts": 1,
+    "e4_invocations": 0,
+    "test_modifications": 0,
+    "merges": 0
+  }
+}

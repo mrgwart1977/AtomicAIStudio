@@ -1,0 +1,53 @@
+{
+ "artifact": "rehp1civ-a-r541-matrix",
+ "schema": "rehp1civ-a-r541-ec/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "EC-01": {
+  "outcome": "cancelled before dispatch or observed-cancel",
+  "evidence": "dynamic (R5.3 DC-05a + V2) + source"
+ },
+ "EC-02": {
+  "outcome": "conforming \u2014 JobCancelled + diagnostics",
+  "evidence": "dynamic (V2 test_masked_natural_failure)"
+ },
+ "EC-03": {
+  "outcome": "conforming \u2014 JobCancelled, no publish, cleanup",
+  "evidence": "dynamic (V2 test_masked_natural_success + cleanup)"
+ },
+ "EC-04": {
+  "outcome": "accepted cancel IGNORED \u2014 done yield proceeds, engine commits succeeded + cancel_requested=True",
+  "evidence": "potentially reachable discrepancy \u2014 source inspection only; no arbitration exists between check_cancel (416) and yield (417)"
+ },
+ "EC-05": {
+  "outcome": "accepted cancel IGNORED \u2014 larger window (generator exit -> _register_asset -> commit 528); event already popped at 484, 'cancelling' returned on stale 'running' read",
+  "evidence": "potentially reachable discrepancy \u2014 source inspection; the dominant residual window"
+ },
+ "EC-06": {
+  "outcome": "no half-published output (asset rows + status in one transaction) but accepted cancel ignored",
+  "evidence": "source-level transaction guarantee + TC-B residual"
+ },
+ "EC-07": {
+  "outcome": "cannot produce output-without-terminal \u2014 single transaction",
+  "evidence": "source-level transaction guarantee"
+ },
+ "EC-08": {
+  "outcome": "'terminal' returned, committed success immutable",
+  "evidence": "source-level (195-196 early return) + existing job tests"
+ },
+ "EC-09": {
+  "outcome": "'terminal' returned, committed failure immutable",
+  "evidence": "source-level"
+ },
+ "EC-10": {
+  "outcome": "cleanup exceptions propagate to 'failed' (not silenced); purge_work_dir failures surface only as log warnings \u2014 partial visibility (F289/F310)",
+  "evidence": "source inspection + V2 cleanup-invocation test"
+ },
+ "EC-11": {
+  "outcome": "idempotent \u2014 repeated request_cancel converges to 'cancelling'/'terminal' without double mutation",
+  "evidence": "source inspection"
+ },
+ "EC-12": {
+  "outcome": "publish follows commit (529); but 'cancelling' reply can contradict a concurrently committed 'succeeded' \u2014 caller-facing inconsistency",
+  "evidence": "source inspection; stale-read acceptance"
+ }
+}

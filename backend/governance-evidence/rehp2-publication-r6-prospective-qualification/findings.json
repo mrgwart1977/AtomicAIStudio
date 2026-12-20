@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "governance": "GR-856..875 incorporated",
+ "kind": "findings/v1",
+ "registered": {
+  "F-2-196": "resolved",
+  "F-2-197": "resolved",
+  "F-2-198": "resolved",
+  "F-2-199": "resolved",
+  "F-2-200": "resolved",
+  "F-2-201": "resolved",
+  "F-2-202": "resolved",
+  "F-2-203": "resolved",
+  "F-2-204": "resolved",
+  "F-2-205": "resolved"
+ },
+ "scenarios": "R2-S01..150 preserved; qualification scenarios separately identified; external harness coverage NOT tracked regression (future tracked addition recommended under separate authority)"
+}

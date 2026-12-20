@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-outer-receipt",
+ "schema": "rehp1bh3i-acceptance-receipt/v1",
+ "created_utc_observed": "2026-12-07T06:26:00Z",
+ "manifest_sha256": "7f7bbd119316944cc075672e1d2bdd575ab4c49250e1b32782f39838475f5190",
+ "manifest_bytes": 2679,
+ "artifact_count": 11,
+ "result": "Gate0 PASS + Gate0A + Stage R R1-R22 PASS + F84-F87 dispositioned + M1 ready exit0 + M2 merge exit0 + M3 identity verified (6feb456, parents [3628aa21,36b4c6e], tree af69b051) + Stage V run 47753651771 all-six-executed-success + V6 artifacts verified + Stage P baseline 4817->4846 promoted; all allowances consumed exactly once; zero unauthorized operations",
+ "preserved": "original H3-I worktree byte-exact uncommitted; h12h1 worktree 06be95b6 clean; local main stale untouched; branch impl/u5d0b-rehp-1b-h3-i-r3 preserved; all F1-F87 + prior deviations preserved"
+}

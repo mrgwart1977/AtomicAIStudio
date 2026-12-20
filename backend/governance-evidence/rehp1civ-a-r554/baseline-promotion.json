@@ -1,0 +1,56 @@
+{
+ "artifact": "rehp1civ-a-r554-baseline",
+ "schema": "rehp1civ-a-r554-bp/v1",
+ "created_utc_observed": "2026-12-09T02:51:20Z",
+ "contract_recovery": {
+  "definition": "the 'protected baseline' in this program = the owner-accepted collected identity set (count bound to an accepted checkpoint), per r55-readiness P14 'baseline 4,905 -> promotion only after merged-main verification, as separate owner gate'; the mechanically-enforced protected MEMBERSHIP (manifest 2,190 + 12 N_A, digest-enforced) is a distinct Tier-1 subset and is NOT changed by this promotion (membership evolution is separately owner-gated)",
+  "promotion_mechanism": "create-only owner-ratified baseline record under the established evidence/decision publication mechanism — no tracked repo mutation required; descriptive AGENTS.md line is non-mechanical documentation (update = deferred obligation, separate bounded authorization)",
+  "supports_4932": "YES — 4,905 + 27 additive authorized identities = 4,932 collected identity set; promotion contract satisfied"
+ },
+ "identity_set_reconciliation": {
+  "previous_accepted_on_main": {"checkpoint": "15367c35", "collection": 4917, "evidence": "run 48058253844 att2 backend-314 collection record"},
+  "merged_main": {"commit": "d9a137cd", "collection": 4932, "evidence": "run 48204783673 backend-314+312 collection records (identical)"},
+  "exact_diff": {"added": 15, "removed": 0, "renamed": 0, "duplicates": 0, "added_identities": [
+   "tests/test_c5b_export_cancel.py::test_er01_cancel_accepted_in_commit_window_wins",
+   "tests/test_c5b_export_cancel.py::test_er02_committed_success_beats_late_cancel",
+   "tests/test_c5b_export_cancel.py::test_er03_atomic_acceptance_transitions",
+   "tests/test_c5b_export_cancel.py::test_er04_non_optin_precedence_unchanged",
+   "tests/test_c5b_export_cancel.py::test_flag_unset_success_passthrough",
+   "tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration",
+   "tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence",
+   "tests/test_c5b_export_cancel.py::test_masked_cancel_invokes_cleanup",
+   "tests/test_c5b_export_cancel.py::test_masked_natural_failure_yields_cancel_with_diagnostics",
+   "tests/test_c5b_export_cancel.py::test_masked_natural_success_yields_cancel",
+   "tests/test_c5b_export_cancel.py::test_masked_timeout_yields_cancel",
+   "tests/test_c5b_export_cancel.py::test_no_cancel_event_passthrough",
+   "tests/test_c5b_export_cancel.py::test_no_cancel_failure_returns_result",
+   "tests/test_c5b_export_cancel.py::test_observed_cancel_raises_plain_jobcancelled",
+   "tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output"]},
+  "vs_baseline_4905": "4,905 + 12 previously-merged-unpromoted (a4c63937, verified at 4,917 collection) + 15 candidate-added = 4,932; every transition authorized (R5.4.1 merge, R5.4/R5.4.2/R5.4.4-R1 chain, R5.5-1A additive)",
+  "aggregate_only_caution": "set equality verified by exact nodeid diff, not counts"
+ },
+ "skip_policy_reconciliation": {
+  "merged_main_skips": "10 identities per backend leg, sets identical (frozen match verified)",
+  "protected_membership_of_skips": "all 10 are NON-protected-tier collection members; their env-dependent dispositions are governed by the existing evidence-verifier contract (unclassified env skips accepted for non-protected nodes)",
+  "protected_approved_6": "remain approved ONLY under local-windows-py3.14; on ci-windows-* they executed and PASSED — no policy change",
+  "newly_protected_identities": "NONE added to Tier-1 manifest — digest 5aeb48be + policy d3b7d962 unchanged; the 27 new collection identities are suite members, not manifest members",
+  "future_skip_contract": "PUBLISHED — under the promoted 4,932 baseline: the 10 env-skip identities may skip on ci-windows-* per environment predicates; protected-tier members continue requiring pass-or-ratified-skip; any new skip approval requires separate owner ratification; zero new approvals created",
+  "no_silent_exclusion": "the 10 skipped identities remain members of the 4,932 collection — not excluded to preserve a zero-skip narrative"
+ },
+ "promotion_gate": {
+  "gate0": "PASS", "merged_main_identity": "d9a137cd/30ef95d4", "custody": "80 entries verified",
+  "fresh_evidence": "run 48204783673 bound", "promotion_authority": "recovered P14 + this DEC",
+  "f237": "SUPERSEDED", "f238": "RESOLVED", "rc_u": "DISPOSITIONED", "f243": "RELEASED",
+  "permanent_limitations": "preserved", "existing_baseline": "preserved immutable",
+  "identity_eligibility": "exact +27 additive verified", "skip_policy": "compatible",
+  "activation_mechanism": "create-only baseline record (this file)",
+  "result": "ALL PASS — activation authorized by DEC-R554-OD13"
+ },
+ "activation": {
+  "ACTIVATED": true,
+  "previous_baseline": {"identity": "4,905 collected identities", "checkpoint": "73aac41d-era accepted baseline preserved immutable as historical authority"},
+  "promoted_baseline": {"identity": "4,932 collected identities", "bound_commit": "d9a137cd979ce04de7c922af1fc6965727f097c8", "bound_tree": "30ef95d450100372b6901bcd9339859fb0848df9", "bound_evidence": "run 48204783673 att1 both backend legs", "membership": "protected manifest 2,190 + 12 N_A UNCHANGED (digest 5aeb48be…5a, policy d3b7d962…9b)"},
+  "effective": "2026-12-09T02:51:20Z by DEC-R554-OD13 — single authoritative baseline; no dual-active ambiguity; previous baseline immutable historical record",
+  "pending_doc_sync": "descriptive AGENTS.md milestone line reflects older checkpoint — tracked doc update requires separate bounded authorization (deferred obligation, does not affect mechanical anchors)"
+ }
+}

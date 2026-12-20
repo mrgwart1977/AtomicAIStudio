@@ -1,0 +1,2 @@
+end: observed immediately before custody creation; run duration 112.92s per pytest summary.
+start: end minus 112.92s (approximate; exact start timestamp was not pre-captured — disclosed limitation).

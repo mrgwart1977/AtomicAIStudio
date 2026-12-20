@@ -1,0 +1,26 @@
+{
+  "artifact": "rehp1b-formal-a-f-verification",
+  "schema": "rehp1b-formal/v1",
+  "created_utc_observed": "2026-12-05T17:30:00Z",
+  "deliverables": [22, 23, 24, 25, 26, 27],
+  "formal_a_collection": {"command": "pytest tests --collect-only -q", "collected": 4680, "expected": "4633+47", "new_identities": "all 47 predeclared identities present exactly", "protected_preserved": 2190, "gov_infra_preserved": 87, "no_removals_renames_dupes": true},
+  "formal_b_ecg": {"command": "pytest tests/test_governance_ecg.py -q", "result": "33 passed", "exit_status": 0, "unexpected_skip_xfail_xpass_fail": 0},
+  "formal_c_publication": {"command": "pytest tests/test_governance_publication.py -q", "result": "14 passed", "exit_status": 0, "actual_concurrency": "cross-process lock contention + threaded publication contention + subprocess git fixture (real platform behavior); fault injection only for post-publish verify failure (classified simulated)"},
+  "formal_d_existing_gov": {"command": "pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q", "result": "87 passed", "exit_status": 0, "no_modifications_no_weakening": true},
+  "formal_e": {
+    "manifest": {"command": "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified", "exit": 0, "result": "no-structural-failures"},
+    "policy": {"command": "python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified", "exit": 0, "result": "no-structural-failures"},
+    "collection": {"command": "python -m governance.verify collection --manifest protected_manifest.json --collected-file <2190-node membership subset extracted from Formal A output>", "exit": 0, "result": "no-structural-failures", "note": "initial invocation fed full 4680-node file (wrong input contract, UNAUTHORIZED_ADDITION violations); corrected to membership subset — invocation input fix, recorded transparently"},
+    "change_inventory": {"command": "python -m governance.verify change-inventory --base c66274ad --head HEAD", "exit": 0, "result": "no-structural-failures", "classifications": "all six files OTHER (Tier-2)"},
+    "digests_unchanged": "membership 5aeb48be + policy d3b7d962 anchors enforced by verifiers",
+    "separate_exit_statuses": true
+  },
+  "formal_f": {
+    "command": "pytest tests -q -rs", "exit_status": 0, "duration_s": 2008.55,
+    "collected": 4680, "passed": 4663, "skipped": 17, "failed": 0,
+    "expectation": "4616+47 passed; exactly established 17 local skips",
+    "skips": "17 established local identities: symlink-privilege (execbind x2, enrollment x3, integrity x1, c2b2a x1, c15 x4, s2 x1), posix-only (x1), real-network (x1), model-catalog (x1)",
+    "new_nodes": "all 47 passed", "protected": "2190 passed (incl. 6 conditional exceptions handled per policy)", "qualification": "193", "enrollment": "227", "gov_infra": "87", "l91_x10_a87": "passed", "governance_violations": 0
+  },
+  "dependency_env": {"local": "existing approved .venv, no installs/resolutions", "otel_pin": "1.45.3 preserved", "ci_comparison_pending": "Formal G"}
+}

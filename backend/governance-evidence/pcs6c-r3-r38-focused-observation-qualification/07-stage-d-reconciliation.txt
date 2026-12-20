@@ -1,0 +1,86 @@
+R38 STAGE-D RECONCILIATION — post-occurrence evidence verification.
+
+OCCURRENCE (single authorized, completed — no rerun permitted)
+  2026-12-18T07:51 local; account gwart (non-elevated console);
+  driver host pythonw.exe pid 50828; exit status 1.
+  Outputs (create-only, .od177-run/occurrence-01/):
+    qo-results.json 5656 B; qualification-results.json 12763 B;
+    driver-stdout.log 0 B (zero stray emission — clean pythonw execution).
+
+RESOURCE ACCOUNTING (actual, from occurrence ledger)
+  creations attempted 4 / successful 4 / failed 0.
+  driver-host 1 (pid 50828); probes 3 (pid 15908 sleep30; pid 14004 exit3;
+  pid 45556 exit259). Cumulative 4 <= 20 ceiling. No retries, no replacement
+  attempts, no additional sessions. Post-occurrence system scan: zero
+  surviving pythonw/QO probe processes; all probes exited (2 natural, 1
+  authorized terminate — QO-10 wait=0, leftovers=[]).
+
+QO RECONCILIATION (actual)
+  QO-01 PASS  REAL   (True,"running") — owned-alive on live retained handle
+  QO-02 PASS  REAL   (False,"terminated") — natural exit(3), poll=3 recorded
+  QO-03 PASS  REAL   post-obs WFSO=258(0x102)+poll=None — non-interference
+  QO-04 PASS  INJ    GetProcessId->pid+1 -> (False,"identity-mismatch")
+  QO-05 PASS  INJ    0-return: gle-6 -> getprocessid-gle-6 (F-2-838 branch);
+                     gle-0 -> getprocessid-gle-0 (unavailable-error distinct)
+  QO-06 PASS  INJ    -1->waitfailed-gle-6; 0xFFFFFFFF->waitfailed-gle-0
+                     (BOTH sentinels — F-2-840 correction behaviorally proven);
+                     0x102->running; 0x0->terminated
+  QO-07 PASS  INJ    0x1234->waitresult-4660; 2->waitresult-2 (raw preserved)
+  QO-08 PASS  REAL   exit 259 -> (False,"terminated") — signaled handle
+                     authoritative; 259 not confused with STILL_ACTIVE
+  QO-09 PASS  INJ    bad handle -> observation-failed-ValueError;
+                     WFSO raise -> observation-failed-RuntimeError
+  QO-10 PASS  REAL   terminate+signaled; zero leftover owned probes
+  QO-11 FAIL  INTEG  ** DRIVER-ORDERING DEFECT (F-2-842) **
+                     Sequence ran QO-10 (terminate p1) BEFORE QO-11 ->
+                     owned_alive(p1)=(False,"terminated") -> alive=False.
+                     Actual check() correctly rejected: STOP+not-running
+                     CANNOT PASS -> FAIL + post-check-override transition +
+                     abort latch (origin VS-12) + 36 roster cases NOT-EXECUTED.
+                     Contract-upholding behavior VERIFIED on the exercised
+                     path; the intended positive STOP+RUNNING->PASS leg was
+                     unobtained because the running-child evidence had been
+                     consumed by cleanup ordering. NOT a candidate defect.
+  QO-12 PASS-STATIC  in-occurrence leg NOT-EXECUTED (driver abort latch);
+                     requirement satisfied statically in Stage D review:
+                     acceptance expr at :593 verbatim; owned_alive present;
+                     call site bound; zero os.kill(/GenerateConsoleCtrlEvent(/
+                     .terminate( in helper; dual sentinel at :495.
+
+NATIVE vs INJECTED
+  REAL: QO-01,02,03,08,10 (native API + real process lifecycle).
+  INJECTED: QO-04,05,06,07,09 (reversible process-local stubs; restored).
+  INTEGRATION: QO-11 (actual begin_case/check/CaseLedger/write_ledger —
+  result expression contract-replicated per sealed plan).
+  Injected values never described as native; native conversion of
+  WAIT_FAILED through real ctypes marshalling remains separately gated with
+  the VS-12 occurrence.
+
+FINDINGS
+  F-2-842 NEW OPEN — R38 driver ordering defect: cleanup control consumed
+    the running-child evidence before the integration control. Occurrence
+    evidence honest; fail-closed + abort-latch contracts demonstrated as
+    designed. Corrected driver + fresh bounded occurrence requires
+    separate owner authorization.
+  F-2-838 proposed CLOSED-QUALIFIED — corrected getprocessid-gle-* branch
+    exercised behaviorally (gle-6 and gle-0); helper-level acceptance met.
+    VS-12-level acceptance remains under F-2-812 scope (not auto-closed).
+  F-2-840 proposed CLOSED-QUALIFIED — both sentinel representations routed
+    to waitfailed-gle-* with real captured-GLE labels through the actual
+    r3 comparison; conversion contract behaviorally met at helper level.
+  F-2-812/823 OPEN — corrected observation implementation qualified at
+    helper+bounded-integration scope; full VS-12 occurrence outstanding.
+  F-2-836/825..832/824/833/834/835/837 preserved unchanged.
+  F-2-839/841 CLOSED-RECONCILED preserved.
+
+REPORTING CONTROL
+  Gate ledger 08-gate-ledger.txt: 30 records, 30 unique ids,
+  28 PASS + 1 FAIL + 1 PASS-STATIC = 30 — mechanically verified (awk
+  recomputation). QO accounting: 12 controls, 10 PASS + 1 FAIL +
+  1 PASS-STATIC(in-occurrence NOT-EXECUTED) = 12.
+
+OUTCOME CLASSIFICATION
+  INCOMPLETE OCCURRENCE — mandatory stop applied; not a success outcome.
+  10/12 controls qualified on actual evidence; contract upheld on all
+  exercised paths; positive-integration leg and in-occurrence QO-12
+  outstanding under F-2-842 pending separately-authorized re-occurrence.

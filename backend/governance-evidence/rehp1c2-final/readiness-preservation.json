@@ -1,0 +1,40 @@
+{
+  "artifact": "rehp1c2final-readiness-preservation",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [37, 38, 39],
+  "created_utc_observed": "2026-12-06T02:35:00Z",
+  "timestamp_provenance": "machine-observed",
+  "subsequent_readiness": {
+    "REHP-1C-III": {"interfaces": "TEI evaluation scope + AEC prospective register (R19-R23) + ECG R26-R30 as design inputs", "prerequisites": "separate owner authorization; TEI accepted on main", "deferred": "AEC implementation; operational adoption", "owner_decisions": "scope of first AEC milestone; whether ECG-R28 latch precedes or follows AEC"},
+    "REHP-1C-IV": {"interfaces": "consolidated REHP-1C closeout candidate", "prerequisites": "1C-III acceptance; owner decision on consolidated closure", "deferred": "all", "owner_decisions": "closure structure"},
+    "ECG-PCT": {"interfaces": "execution-budget/reservation/invocation model incl. R26-R30 inputs", "prerequisites": "owner authorization; TEI/UEM/ECG accepted on main", "deferred": "implementation", "owner_decisions": "containment scope for nested accounting"},
+    "REHP-1D": {"prerequisites": "REHP-1C program completion; owner authorization", "deferred": "all"},
+    "REHP-1E": {"prerequisites": "REHP-1D; owner authorization", "deferred": "all"},
+    "GOV-R1": {"prerequisites": "owner authorization", "deferred": "implementation"},
+    "G1-R1": {"prerequisites": "G1 repository-config gate + owner authorization", "deferred": "implementation; prerequisite for operational adoption"},
+    "prospective_register": "ECG-R26..R30 + AEC-R19..R23 included (see prospective-registers.json)"
+  },
+  "historical_preservation": {
+    "multiset_fingerprint": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 (recomputed Gate 0: MATCH)",
+    "pathbound_fingerprint": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 (recomputed Gate 0: MATCH)",
+    "preserved_items": ["REHP-0 Classification-C limitation", "historical digest-recording defect", "forward-dated authoring labels", "unretained historical bytes", "RR-06 limitations", "RR-07 limitations", "REHP-1B J1", "REHP-1C-I Formal D/E deviations", "REHP-1C-I permanently UNKNOWN first verifier exit", "REHP-1C-II DEV-01", "REHP-1C-II DEV-02", "REHP-1C-II DEV-03", "original + subsequent verification evidence incl. failed run1", "invalid-green run 46552851863", "failed run 46213955568"],
+    "no_cleanup": true,
+    "no_rewriting": true
+  },
+  "contract_non_activation": {
+    "fingerprint_units": 10,
+    "contract_families": 8,
+    "migration_head": "0030_u4",
+    "flags": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+    "no_qualification": true,
+    "no_production_activation": true
+  },
+  "final_deviations_and_limitations": [
+    "DEV-01: permanently registered; ratified bounded historical nonblocking limitation; repetition remains unauthorized",
+    "DEV-02: permanently registered; masked pytest exit inside prep pipeline permanently UNKNOWN; set-equality established vs canonical evidence",
+    "DEV-03: permanently registered; earliest trigger = DEV-02 invocation; all post-trigger operations individually classified",
+    "recurring procedural deviation family across 1B/1C-I/1C-II established; no shared implementation defect",
+    "local-vs-CI skip asymmetry (17 vs 10) is the ratified conditional-exception set",
+    "watch-client network interruption during observation only; no effect on CI run"
+  ]
+}

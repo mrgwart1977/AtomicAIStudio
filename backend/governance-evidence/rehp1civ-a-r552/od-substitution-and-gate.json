@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-a-r552-decision-gate",
+ "schema": "rehp1civ-a-r552-dg/v1",
+ "created_utc_observed": "2026-12-09T00:21:21Z",
+ "decision_identity": "DEC-R552-OD11 — new owner decision under DEC-R551-01-45 governance (OD-1..OD-10 namespace extended; no historical identifier reused)",
+ "od7_tip_substitution": {
+  "predecessor_tip_preserved": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "prospective_tip": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "scope": "R5.5-2 publication candidate + proposed subsequent integration plan only",
+  "preserved": "OD-7 cumulative-tree unit + merge-parent ordering [main, tip]; OD-9 separate DECs; DEC-D10 integration-only; zero-source charter; all finding/promotion restrictions; no retrospective modification of prior records"
+ },
+ "gate0_checkpoint": {
+  "successor_commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "successor_tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "ancestry": "linear 4-commit chain over 15367c35 (075b2e94->0f41c6ad->10951e33->7f88cbbc)",
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "worktree": "clean (0 porcelain)",
+  "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 preserved",
+  "immediate_inventory": "timeline_export.py +2/-0; test_n1d_composite.py +39/-0",
+  "cumulative_inventory": "timeline_export.py, jobs.py, test_c5b_export_cancel.py, test_n1d_composite.py — all authorized",
+  "protected_baseline": 4905,
+  "result": "PASS"
+ },
+ "custody_verification": {
+  "rehp1civ-a-r544-r1": "107b9842… 9 entries OK", "rehp1civ-a-r544-r2": "838c9991… 8 entries OK",
+  "rehp1civ-a-r550": "386c3011… 11 entries OK", "rehp1civ-a-r551": "cd6b02eb… 14 entries OK",
+  "rehp1civ-a-r551a": "99549242… 11 entries OK", "rehp1civ-a-r551b": "6bb3867d… 10 entries OK",
+  "rehp1civ-a-r551c": "73aa5350ab73eb025c6163a51729ec5210f53f5014648fabd410d9fdb9936811 5 entries OK",
+  "total": "68 manifest entries, all byte-verified"
+ },
+ "historical_failures_preserved": ["run 48058253844 att1 backend-3.14 test_export_cancel_terminates_and_preserves_sources FAILED", "V5-R551 4913p/1f/17s/exit1 test_composite_cancel_during_render_cleans_output", "partially-overlapping classification"],
+ "c10_gap": "preserved — no literal C10 identifier in retained evidence; prospective authority supplied by this DEC, not manufactured",
+ "remote_preflight": {
+  "repo": "mrgwart1977/AtomicAIStudio default=main",
+  "remote_branch": "fix/rehp1civa-r544-failure-arbitration — ABSENT (ls-remote returned no ref; creation by exact-tip push permitted)",
+  "prs_for_branch": "none open or closed",
+  "main_protection": "none (no required checks/reviews/rulesets; no merge queue; no auto-merge surface)",
+  "result": "PASS"
+ },
+ "ci_authority_recovery": {
+  "workflow": ".github/workflows/ci.yml blob cd5d2349087ba2e7de6702da71826a752f6d152a — unchanged in candidate (0 .github files in cumulative diff)",
+  "triggers": "push:[main] | pull_request | workflow_dispatch — candidate-branch push triggers NOTHING; PR creation triggers exactly one pull_request run",
+  "six_legs": ["changes (ubuntu-latest)", "backend (3.12) (windows-latest)", "backend (3.14) (windows-latest)", "frontend (ubuntu-latest)", "tauri-check (windows-latest)", "package (windows-latest)"],
+  "path_filters": "PR diff = backend-only -> frontend/tauri/package expected SKIPPED (path-filtered, reported as skipped never executed); backend=true; changes always runs",
+  "result": "PASS"
+ }
+}

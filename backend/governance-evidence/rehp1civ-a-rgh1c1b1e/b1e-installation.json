@@ -1,0 +1,61 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1b1e-installation",
+ "schema": "rehp1civ-a-rgh1c1b1e/v1",
+ "created_utc_observed": "2026-12-09T14:30:00Z",
+ "decision_identity": "DEC-RGH1C1B1E-OD22 — B1-E verified installation + PQ key ceremony + synthetic recovery (namespace verified; bound to DEC-R554-OD13 → DEC-RGH1C1B1P-OD21)",
+ "gate0": "PASS — remote main 715d2cac; 20 governed packages / 103 manifest entries zero-mismatch; worktree b6c84b28 preserved; local main 3fecfeda; ruleset 26991619 unchanged",
+ "BE01_config": "native age post-quantum recipient encryption approved; release v1.4.0 selected per owner (PQ-by-default; v1.3.2 fallback requires separate approval)",
+ "BE02_asset": {
+  "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip",
+  "downloaded_utc": "2026-12-09T14:26:00Z",
+  "bytes": 20272849,
+  "published_sha256": "127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+  "computed_sha256": "127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+  "digest_result": "EXACT MATCH vs official expanded_assets listing AND owner-stated expectation"
+ },
+ "BE03_proof": {
+  "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip.proof",
+  "bytes": 1921,
+  "published_sha256": "b126e9c46afc129590843203abe6774d81a4e973fc4d46bc835a1b00f6a68737",
+  "computed_sha256": "b126e9c46afc129590843203abe6774d81a4e973fc4d46bc835a1b00f6a68737",
+  "digest_result": "EXACT MATCH",
+  "sigsum_verification": "UNAVAILABLE — no sigsum/sigsum-verify tooling, no Go toolchain; SIGSUM.md-verifiable transparency proof EXISTS but cannot be independently verified without tooling",
+  "provenance_limitation": "asset+proof digest match is publisher-ENDORSED integrity evidence via HTTPS official-repo channel only; no independent transparency-log binding established; binaries unsigned (no Authenticode). NOT executed — returned for owner acceptance per §8"
+ },
+ "BE05_installation": {
+  "download_dir": "D:\\AtomicAIStudio-Tools\\age\\_download\\",
+  "install_dir": "D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\",
+  "device": "Disk 0 WDC WD10EZEX HDD — independent of primary source (Disk 1 NVMe)",
+  "member_inspection": "PASS — 8 members (7 exe + LICENSE + dir), zero traversal/absolute/link entries",
+  "executables_sha256": {
+   "age.exe": "9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7",
+   "age-keygen.exe": "79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43",
+   "age-inspect.exe": "729e5dd4e04d785e51a9cd72f383478479252163cfccb0abbf600362a0630ba0",
+   "age-plugin-tag.exe": "f8eb449cb749fe63863c3fac7ba779512a2e6cc077188bf498979347c78d5608",
+   "age-plugin-pq.exe": "43ae9aaa4437b97a9e91ae61a40f9130ca3c6b0bcca93e38563da9977d59fc6e",
+   "age-plugin-batchpass.exe": "949325cafa2088f946be21631af0c12d021367b9011ec7bac541426b50df6d3b",
+   "age-plugin-tagpq.exe": "cdfabe7ef7e1c0aeadf67b195a4c7f681b4129ac490d88f7f7f38421f6f1b8af"
+  },
+  "binaries_executed": false,
+  "windows_security": "no protections modified; no unblocking applied; if Windows refuses execution -> stop + owner review"
+ },
+ "BP06_keyceremony_instructions": [
+  "1. After owner accepts provenance: run D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\age-keygen.exe in owner context",
+  "2. age-keygen v1.4.0 generates a POST-QUANTUM identity by default (ML-KEM; recipient format `age1mlkem…`-family — confirm against v1.4.0 docs); verify the printed 'Public key:' prefix is the PQ format, not legacy `age1` (X25519-only recipient is also `age1…` — distinguish by checking identity header comment 'AGE-SECRET-KEY-1MZKEM…'-style vs 'AGE-SECRET-KEY-1…')",
+  "3. Save identity file in owner-chosen secure location outside repo/staging (e.g. D:\\AtomicAIStudio-Keys\\); apply owner-only ACL",
+  "4. Store independent sealed recovery copy (owner password manager / offline medium)",
+  "5. Verify recipient via age-keygen -y <identity-file>",
+  "6. Supply ONLY the public recipient to Devin",
+  "7. For restore verification: owner runs `age -d -i <identity-file>` decryption in trusted context; Devin never receives the private identity"
+ ],
+ "BE06_pipeline": "frozen Git Bash mechanism: set -o pipefail; tar -cf - -T <list> | age.exe -r <recipient> -o <archive>; PIPESTATUS captured immediately post-pipeline; verified in S1-S12 before evidence use; bsdtar System32 reconfirm at smoke test",
+ "BE05_inventory_prep": "final cutoff rule: inventory tool writes to a path EXCLUDED from the source enumeration set (outside backend/governance-evidence); stale-self-entry problem of Stage A acknowledged + not repeated",
+ "storage_arrangement": "owner-accepted prospective targets: staging D:\\atomic-evidence-staging\\, restore D:\\atomic-evidence-restore\\, secondary E:\\AtomicAIStudio-Evidence\\ — NOT created during B1-E",
+ "dispositions": {"BE01":"COMPLETE","BE02":"COMPLETE (digest match)","BE03":"EXECUTION BLOCKED — sigsum provenance unverifiable, owner decision required","BE04":"PRESERVED","BE05":"SPEC FROZEN","BE06":"SPEC FROZEN (verify in smoke)","BE07":"PENDING OWNER GATE","BE08":"PENDING","B1E1":"PARTIAL — downloaded+verified+extracted, binaries NOT executed","B1E2":"OWNER GATE PENDING","B1E3":"NOT ACTIVATED","ED16":"PREPARATION COMPLETE"},
+ "outstanding_owner_decisions": [
+  "(1) accept provenance limitation (digest-match-only) OR authorize sigsum verification tooling",
+  "(2) execute owner key ceremony and supply public recipient",
+  "(3) approve synthetic-fixture directory writes D:\\AtomicAIStudio-Tools\\age\\_verification\\",
+  "(4) confirm staging/restore/secondary paths for eventual B1"
+ ]
+}

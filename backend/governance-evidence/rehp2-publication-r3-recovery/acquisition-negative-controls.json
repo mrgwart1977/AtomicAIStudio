@@ -1,0 +1,17 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "kind": "acquisition-negative-controls/v1",
+ "limits_preserved": "metadata 16MiB, artifact 512MiB, aggregate 2GiB, resolver declared-bytes, 60s transport",
+ "mapping": {
+  "aggregate_limit_rejection": "test_r2_s121 (wheelhouse aggregate cap) - executable",
+  "digest_mismatch_rejection": "test_r2_s132 (new) + test_r2_s88 - executable",
+  "forbidden_metadata_host": "test_r2_s133 (new) - executable",
+  "forbidden_payload_host_redirect": "test_r2_s134 (new) - executable",
+  "interrupted_acquire": "test_r2_s109 - executable",
+  "oversized_artifact_rejection": "test_r2_s119 (artifact cap) - executable",
+  "oversized_metadata_rejection": "test_r2_s120 (metadata cap) - executable",
+  "oversized_resolver": "test_r2_s117/s118 - executable",
+  "unexpected_residue_rejection": "test_r2_s131 (new) - executable"
+ },
+ "od92_overstatement_corrected": "OD92 recorded positive acquisition as observing controls; negative enforcement is now separately evidenced - positive acquisition alone never proves negative controls"
+}

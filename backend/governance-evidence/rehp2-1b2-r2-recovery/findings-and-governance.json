@@ -1,0 +1,184 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "findings": [
+  {
+   "id": "F-2-101",
+   "status": "resolved",
+   "subject": "OD88 manifest count overstatement (35 actual vs 36 reported); receipt entry_count 35 authoritative"
+  },
+  {
+   "id": "F-2-102",
+   "status": "resolved",
+   "subject": "OD88 gate partition arithmetic error: actual 24/3/3 vs reported 27/2/4; per-gate ledger authoritative"
+  },
+  {
+   "id": "F-2-103",
+   "status": "resolved",
+   "subject": "filename ci-windows-package-py3.12.json ratified prospectively"
+  },
+  {
+   "id": "F-2-104",
+   "status": "resolved",
+   "subject": "resolver observed-only integrity superseded: official index-declared digest f3b60b20 == retained bytes"
+  },
+  {
+   "id": "F-2-105",
+   "status": "resolved",
+   "subject": "controlled bootstrap contract sealed and locally executed"
+  },
+  {
+   "id": "F-2-106",
+   "status": "resolved",
+   "subject": "build_bootstrap orthogonal role implemented; setuptools legitimate on package leg"
+  },
+  {
+   "id": "F-2-107",
+   "status": "resolved",
+   "subject": "actual packaging reference transfer implemented (job outputs, zero new actions)"
+  },
+  {
+   "id": "F-2-108",
+   "status": "resolved",
+   "subject": "occurrence binding enforced: commit/run/attempt/producer-job + negatives verified"
+  },
+  {
+   "id": "F-2-109",
+   "status": "resolved",
+   "subject": "dep-smoke/v2 actual FastAPI middleware path executed; historical seam preserved"
+  },
+  {
+   "id": "F-2-110",
+   "status": "resolved",
+   "subject": "shared count clarified: 33 wheels + editable = 34 identities; declared-ambient corrected"
+  },
+  {
+   "id": "F-2-111",
+   "status": "resolved",
+   "subject": "acquire-wheelhouse CLI confirmed present; OD87 report command list incomplete"
+  },
+  {
+   "id": "F-2-112",
+   "status": "resolved",
+   "subject": "package-leg env-key is interpreter-derived ci-windows-py3.12; ambient applied via explicit pkg_env_key role key"
+  },
+  {
+   "id": "F-2-113",
+   "status": "preserved",
+   "subject": "79-executable figure remains descriptive historical, never mechanically enforced"
+  },
+  {
+   "id": "F-2-114",
+   "status": "resolved",
+   "subject": "authoritative mandatory 32 = PCS4-D table; TEI coincidental-count conflation corrected"
+  },
+  {
+   "id": "F-2-115",
+   "status": "open",
+   "subject": "provider-side execution of reference transfer and resolver acquisition remains unexecuted by design (provider held)"
+  }
+ ],
+ "governance_records": [
+  {
+   "id": "GR-701",
+   "note": "download-artifact NOT added; job outputs chosen to stay within approved action set"
+  },
+  {
+   "id": "GR-702",
+   "note": "package job needs backend-312; producer result enforced before any packaging check"
+  },
+  {
+   "id": "GR-703",
+   "note": "skipped-producer path emits dep-ref-producer/v1 record; conditional inapplicability is explicit and evidenced"
+  },
+  {
+   "id": "GR-704",
+   "note": "ambient exclusions now applied to BOTH sides of actual comparison (reference env_key and package role key)"
+  },
+  {
+   "id": "GR-705",
+   "note": "wheel-path self-install refused by pip on Windows; -m pip form is the sanctioned offline bootstrap and was sealed"
+  },
+  {
+   "id": "GR-706",
+   "note": "H7 statics extended for resolver chain, transfer and dual compare-packaging modes"
+  },
+  {
+   "id": "GR-707",
+   "note": "dev vs canonical envs segregated under od89/; no OD87 env reused as qualifying"
+  },
+  {
+   "id": "GR-708",
+   "note": "no new wheel payload download under OD89; metadata-only retrieval honored (1/3 requests, 6,671 B <= 10 MiB)"
+  },
+  {
+   "id": "GR-709",
+   "note": "CRLF-mangling pitfall in generated nodeid files documented (P-series authoring discipline)"
+  },
+  {
+   "id": "GR-710",
+   "note": "cumulative packages reach 90; manifest entries derive from actual manifests"
+  },
+  {
+   "id": "GR-711",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-712",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-713",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-714",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-715",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-716",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-717",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-718",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-719",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-720",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-721",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-722",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-723",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-724",
+   "note": "reserved"
+  },
+  {
+   "id": "GR-725",
+   "note": "reserved"
+  }
+ ],
+ "holds": "REQ-2-08 deferred; Track A deferred incl. newly qualified resolver + recovery evidence; RGH-1D open; ECG-PCT, G1-R1, REQ-1D-10, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Requirement-4 dynamic coverage, D8 holds preserved",
+ "schema": "r2-findings/v1"
+}

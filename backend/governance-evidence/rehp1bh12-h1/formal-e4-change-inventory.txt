@@ -1,0 +1,29 @@
+{
+  "changes": [
+    {
+      "base_sha256": "7f7d2b68f606d2bb29314fa5850d984be62841439acab8903fdfc37f328931d8",
+      "classification": "OTHER",
+      "head_sha256": "9590ed2aaf50bcda029f1d5559bca16edbdba702eefb36dff84cb8293c8ece91",
+      "path": "backend/governance/budget_ledger.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "1a1083799f1582046a28a057cd7a5cd7ac1d6dfefbca5451b16d6fe6f96a2b9d",
+      "classification": "OTHER",
+      "head_sha256": "c243a9ad933ef56ef07a6457325cb00bfb9cb39ca8273e14f1b5ff25ec6a6285",
+      "path": "backend/governance/lineage.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "8c7110993750556024a08d77ea33cb12fa404a5b2d5dfae773131e11df3408fa",
+      "classification": "OTHER",
+      "head_sha256": "d31995ad99175ad7eecaa5d9e6e6d70b2ae881b122019a9e79c45178d19fbd3b",
+      "path": "backend/tests/test_governance_ecg.py",
+      "status": "M"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

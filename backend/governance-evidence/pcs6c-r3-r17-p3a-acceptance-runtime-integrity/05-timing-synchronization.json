@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "05-timing",
+ "schema": "timing/v1",
+ "clock_sources": {
+  "harness": "time.time() wall + time.monotonic()",
+  "supervisor": "log() records t (monotonic rel) + t_abs (wall)"
+ },
+ "cross_process": "T1-T0 wall delta corroborated by mono estimate: (violation.t - anchor.t) - scheduled_delay - sched_jitter; agreement required <=150ms (clock_agreement flag)",
+ "internal_deltas": "T2-T1 and T3-T2 now computed from supervisor monotonic t fields (wall-independent)",
+ "vs18": "observe-start anchor + 0.6s delay inside 1.5s window; poll granularity ~20ms; bounded 20s deadline; within_window verified",
+ "vs28": "observe-complete anchor + 0.2s delay inside declared 3.0s drain window; deterministic post-window coverage",
+ "assessment": "unchanged supervisor interface SUFFICES - events.jsonl supplies both clocks; no supervisor edit needed",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

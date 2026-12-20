@@ -1,0 +1,13 @@
+{
+  "schema": "rehp1c3-ci-recovery/custody-receipt-v1",
+  "recorded_at": "2026-12-06T06:26:00Z",
+  "custody_dir": "backend/governance-evidence/rehp1c3-ci-recovery/",
+  "manifest": {
+    "file": "custody-manifest.json",
+    "sha256": "b00be95f8b1a8c23d0c424621943e4df8133c495b74dbf6516daeca807c800ef",
+    "bytes": 2987,
+    "entries": 6
+  },
+  "statement": "All Stage R/S/T records, the attempt-2 job log, and the canonical attempt-2 backend-3.14 evidence artifact are preserved create-only under the directory above; the manifest binds their exact sha256 identities and byte sizes. Attempt-1 custody remains under backend/governance-evidence/rehp1c3-recovery/ (manifest af5142cf12828e33af0c69c60c067f87b713841ed6667f0beb4644e2579e6e62).",
+  "program_state": "Recovery complete — combined two-attempt CI record for merge 3ed734a / candidate ec31cd1 is green with canonical evidence. No merge performed; acceptance, exact-head merge and merged-main verification remain held pending separate owner authorization."
+}

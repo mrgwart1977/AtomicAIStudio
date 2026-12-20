@@ -1,0 +1,69 @@
+{
+  "created_utc": "2026-12-04T19:39:19.907508+00:00",
+  "artifact": "R10-R12 reproducibility assessment, RR-07 sequencing, C-IV-B integration",
+  "d1_d8": {
+    "D1_immediate_constraint": {
+      "existing": "none",
+      "gap": "unbounded transitive dep broke deterministically",
+      "recommendation": "RR-07-C: direct pin opentelemetry-api==1.45.3",
+      "priority": "IMMEDIATE"
+    },
+    "D2_resolved_inventory_retention": {
+      "existing": "job logs only (ephemeral)",
+      "gap": "no retained pip freeze artifact per CI run",
+      "recommendation": "archive pip freeze output as CI artifact (cheap, high value)",
+      "priority": "immediate-follow-up"
+    },
+    "D3_reproducible_resolution": {
+      "existing": "none - no lockfile/constraints",
+      "gap": "floating resolution nondeterminism",
+      "recommendation": "constraints or lockfile architecture (uv/pip-tools) - SEPARATE architecture decision, not emergency",
+      "priority": "deferred"
+    },
+    "D4_early_smoke": {
+      "existing": "package-job smoke exists but path-filtered",
+      "gap": "no pre-suite fast dependency smoke on backend legs",
+      "recommendation": "minimal import+request smoke step before 50-min suites (fail-fast canary)",
+      "priority": "near-term"
+    },
+    "D5_controlled_updates": {
+      "existing": "ad-hoc",
+      "recommendation": "documented dependency-update procedure with canary resolve",
+      "priority": "deferred"
+    },
+    "D6_dev_ci_packaging_consistency": {
+      "existing": "same pyproject across paths - partial",
+      "gap": "no version equality guarantee across legs",
+      "recommendation": "shared resolved-inventory check or lockfile",
+      "priority": "deferred"
+    },
+    "D7_security_pin_retirement": {
+      "existing": "none",
+      "recommendation": "track upstream fastapi/otel fix; scheduled retirement of emergency pin",
+      "priority": "near-term"
+    },
+    "D8_provenance_sbom": {
+      "existing": "none",
+      "recommendation": "generated SBOM for packaged backend in release pipeline",
+      "priority": "deferred"
+    },
+    "windows_packaging_note": "frozen sidecar + future hardware-specific AI runtime envs make reproducible resolution MORE valuable - D3/D8 directly serve the installer story"
+  },
+  "rr07_phases": {
+    "A": "this assessment (read-only)",
+    "B": "bounded controlled causal verification (spec in r8 artifact)",
+    "C": "dependency compatibility implementation - 1 file (backend/pyproject.toml); CEVIF: resolve-to-freeze check in disposable env + focused request-path smoke; then immutable freeze + formal matrix incl. both CI envs",
+    "D": "separately authorized acceptance, exact-head merge, fresh merged-main all-six-context verification",
+    "E": "closeout + C-IV-B integration readiness",
+    "d_plus_e_single_authorization": "feasible only if owner explicitly authorizes both in one directive; keep separate for acceptance-separation conservatism unless owner prefers consolidation",
+    "acceptance_requirements": "full canonical green in BOTH CI envs on exact-head PR + all six merged-main contexts actually executing green before baseline promotion; no retry"
+  },
+  "c4b_integration": {
+    "pattern": "controlled integration, NOT amendment/rebase - preserved C-III precedent",
+    "preserved_candidate": "699e34c25a49b2208fecf68b946a415a30ebc551 immutable; tree ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce; branch retained; PR #220 retained unchanged during RR-07",
+    "integration_shape": "after RR-07-D promotes corrected main M-prime, create integration commit/PR carrying the candidate's exact 3-file delta on M-prime (fresh head, parent=M-prime); integrated tree must verify byte-exact on the 3 governance files vs the frozen candidate blobs",
+    "pr220": "CANNOT serve as the integration PR (head frozen at 699e34c parented on pre-fix main); a NEW PR on the integrated head is required; PR #220 may be closed by owner authorization as superseded - not merged",
+    "verification": "fresh full formal A-F on integrated candidate - prior A-E evidence does NOT transfer; failed F evidence never combined with later success to claim original pass",
+    "ratified_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a remains valid for the proposed transition - membership content unchanged"
+  }
+}

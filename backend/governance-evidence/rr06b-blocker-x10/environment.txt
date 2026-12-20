@@ -1,0 +1,3 @@
+env: local-windows-py3.14 (backend/.venv)
+tested commit: b8bf180455c124266e82b28e7243ea5ee7a547d2 (tree b0d375453c74083fd60cda522915b1db9594a295)
+working tree: untracked RR-06-A probe artifacts present under governance-evidence/rr06a-probes/

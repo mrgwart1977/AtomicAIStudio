@@ -1,0 +1,40 @@
+{
+  "artifact": "c4b-integration-gate0a",
+  "created_utc": "2026-12-05T02:30Z",
+  "owner_authorization": "U-5d-0b RR-07 CONSOLIDATED FORMAL CLOSURE RATIFICATION AND B3-C-IV-B CONTROLLED GOVERNANCE INTEGRATION AUTHORIZATION",
+  "decisions": {
+    "DEC-RR07-49": "RR-07-A..E + consolidated formal closure ratified subject to chronology verification; 12-item limitation register preserved",
+    "DEC-RR07-50": "accepted doc-closeout main ratified; no membership evolution",
+    "DEC-C4B-01": "Alternative C selected: fresh integration branch+PR with exact original delta; PR #220 not updated",
+    "DEC-C4B-02": "one integration commit directly parented by accepted main; exact original 3 blobs; no reimplementation",
+    "DEC-C4B-03": "original candidate/branch/PR #220/failed CI preserved; no supersession under this authorization",
+    "DEC-C4B-04": "original ratified C-IV-A proposal retained unmodified; no new identities/removals/renames/exceptions",
+    "DEC-C4B-05": "bounded Formal A-E matrix + one normal initial exact-head PR-CI; no additional test allowance",
+    "DEC-C4B-06": "otel-api==1.45.3 retained; verify resolved inventories; no pin change",
+    "DEC-C4B-07": "NO merge of integration PR; C-IV-C separately gated",
+    "DEC-C4B-08": "D2-D8/ECG/CIPR(high-priority)/REHP preserved; on another timeout -> bounded stop, no diagnostics"
+  },
+  "accepted_checkpoint": {"main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b", "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad", "merged_pr": 222, "merged_main_ci": "47457973110 attempt 1", "rr07_formal_closure": "2026-12-05T02:12Z"},
+  "original_candidate": {"commit": "699e34c25a49b2208fecf68b946a415a30ebc551", "parent": "2b799c7bfafda505c881b4970a9a367d0183c749", "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce", "pr": 220, "failed_ci": "47395381228 (conclusion=failure, head=699e34c)"},
+  "original_proposal": {"membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "inventories": "4633/43/54/96/193/227/2190/23/87/6/0030_u4", "policy_digest_unchanged": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "original_three_file_delta": {
+    "backend/governance/protected_manifest.json": {"old": "2f5c2268c00128cc25ba86bf92401d1456305c2f", "new": "6fc765fe1f84970ebd6ece259ad38ebf83512e07", "current_main": "2f5c2268c00128cc25ba86bf92401d1456305c2f"},
+    "backend/governance/evidence_schema.py": {"old": "3841401a48405b34e8db24daa7ee6d64e2158012", "new": "737653d7ad41a5c107c832b92068bbbe1aa7c5da", "current_main": "3841401a48405b34e8db24daa7ee6d64e2158012"},
+    "backend/tests/test_governance_verifier.py": {"old": "51566b4caba359b8dede3699f0232116680e4074", "new": "390900781da92af086d0ca139197b474cf0b8b7c", "current_main": "51566b4caba359b8dede3699f0232116680e4074"},
+    "note": "current main versions == pre-C-IV-B versions for all three paths — zero overlap with intervening accepted changes"
+  },
+  "i1_i12_scope": "closure chronology, closure custody, original auth+source, proposal reconciliation, impl semantics, failure classification, accepted-main delta, integration feasibility, env readiness, verification expectations, PR preservation, historical/contract/non-activation",
+  "integration_boundary": "exactly 3 authorized paths; exact original blobs; branch feat/u5d0b-b3c4b-controlled-integration from b496072",
+  "verification_budget": "1 pip check (nonmutating) + Formal A collect + B qual + C gov + D nonmutating matrix + E canonical regression + 1 push + 1 PR + 1 initial PR-CI",
+  "gate0_verifications": {
+    "origin_main": "b496072/0a788874 MATCH", "local_head": "00a5262d on docs/u5d0b-rr07-closeout; tracked clean; untracked evidence only",
+    "prs": "221 MERGED, 222 MERGED at b496072, 220 OPEN 699e34c unchanged",
+    "closure_custody": "rr07e/merge/ 9 artifacts present", "failed_ci": "47395381228 failure on 699e34c",
+    "proposal_artifacts": "b3c-c4a/ 9 files + b3c-c4b/ impl evidence + ci-artifacts-pr220-699e34c/{backend-312,314}",
+    "pin": "opentelemetry-api==1.45.3 on main", "ruleset": "26991619 active", "timeouts": "2x 75min", "migration": "0030_u4",
+    "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"}
+  },
+  "prohibited": ["merge", "checkpoint promotion", "membership promotion", "PR#220 modification", "branch deletion", "rerun", "dispatch", "amendment", "rebase", "extra tests", "supplemental enumerations", "package install", "new venv", "dep change", "workflow/timeout change", "source correction", "provider calls", "production activation"],
+  "stop_conditions": "per authorization section 47 verbatim",
+  "chronology": ["rr07 formally closed 2026-12-05T02:12Z on b496072 after merged-main CI 47457973110", "owner issued C-IV-B integration authorization", "Gate 0 passed"]
+}

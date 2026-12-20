@@ -1,0 +1,12 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "ci_emission": "env-identity/env-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}.json (double-brace, correctly interpolated)",
+ "conclusion": "emitter-validator compatible; no provider incompat established",
+ "emitter": "governance.environment emit --commit --run --attempt --job --env-key (unchanged outside boundary)",
+ "fabricated_binding_rejection": "local emit --job on source=local record rejected: local-source records must not carry CI job fields - over-bound fabrication correctly refused",
+ "finding": "F-2-141 resolved",
+ "kind": "emitter-validator-compatibility/v1",
+ "limitation": "no provider env-identity record was emitted in run 49051317057 (legs failed before emit step); compatibility established statically + on retained local records",
+ "schema_identity": "provider records pass strict E.validate_record: schema allowlist, required repository/commit/run/attempt/job bindings, interpreter+platform, canonical inventory ordering, completeness, resolved_inventory.sha256 + record_sha256 recomputation",
+ "tree_binding": "provider records carry binding.tree=None (CI emit does not pass --tree); _hex40_or_none permits; local records carry tree"
+}

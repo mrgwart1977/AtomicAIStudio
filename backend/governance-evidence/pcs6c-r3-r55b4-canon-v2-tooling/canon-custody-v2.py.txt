@@ -1,0 +1,258 @@
+# canonical-custody/v2 — deterministic read-only custody measurement.
+# Input: governance-evidence root. Output: canon-v2-result.json.
+# No network, no subprocess, no writes outside OUT_DIR. Deterministic order.
+# v2 corrections vs v1:
+#  - content-aware manifest format classification (JSON sniff for .txt,
+#    explicit blocked class for JSON-looking-but-malformed content).
+#  - schema-defined entry semantics: entry maps, entry dicts and
+#    path-keyed digest maps are file-entry records; provenance digest
+#    fields are a separate population; no key-name ban substitutes.
+#  - pseudo-lines (non-record lines inside manifest-named files) are a
+#    separate counter, never entry records.
+#  - unresolved references split from pseudo-lines.
+import os, re, json, hashlib, sys
+
+ROOT = r"C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence"
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+BOUNDARIES = {
+    "through-r54": "pcs6c-r3-r54-controlled-dispositions",
+    "through-r55": "pcs6c-r3-r55-publication-readiness",
+    "through-r55a": "pcs6c-r3-r55a-custody-archive-architecture",
+    "through-r55b": "pcs6c-r3-r55b-archive-preparation",
+    "through-r55b1": "pcs6c-r3-r55b1-final-admission-prep",
+    "through-r55b2": "pcs6c-r3-r55b2-storage-tooling-prep",
+    "through-r55b3": "pcs6c-r3-r55b3-canonical-custody",
+}
+HEX = re.compile(r"^[0-9a-fA-F]{64}$")
+TXTREC = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(\S+)")
+SHA_KEY = re.compile(r"^(.*_)?sha256$", re.I)
+DIGESTISH = re.compile(r"(sha256|digest|hash|checksum)$", re.I)
+PROV_KEYS = {
+    "multiset", "pathbound", "path_bound", "membership_sha256",
+    "proposed_membership_digest", "applies_to_digest",
+    "current_manifest_json_bytes_sha256",
+}
+PROV_NAME = re.compile(r"(commit|tree|parent|_id$|^id$|signature|seal|multiset|pathbound|path_bound|invocation|run_id|attempt)$|_digest$", re.I)
+DESCRIPTOR = {
+    "path", "file", "name", "filename", "size", "bytes", "artifact_id",
+    "role", "content", "downloaded", "matches_upload_digest",
+}
+PATHKEY = re.compile(r"[/\\]|\.\w+$| ")
+
+
+def _pathy(k):
+    return bool(PATHKEY.search(k))
+
+
+def _is_entry_dict(o):
+    """Dict holding a file-digest field plus a file-descriptor field."""
+    if not isinstance(o, dict):
+        return False
+    has_digest = any(isinstance(v, str) and HEX.match(v)
+                     and SHA_KEY.match(k) and k not in PROV_KEYS
+                     for k, v in o.items())
+    return has_digest and bool(DESCRIPTOR & set(o.keys()))
+
+
+def _walk(o, ctx, rec):
+    """rec: mutable record sink; ctx: enclosing map key or None."""
+    if isinstance(o, dict):
+        if _is_entry_dict(o):
+            ref = None
+            for k in ("path", "file", "name", "filename"):
+                if isinstance(o.get(k), str):
+                    ref = o[k]
+                    break
+            if ref is None:
+                ref = o.get("artifact_id") if isinstance(o.get("artifact_id"), str) else ctx
+            rec["records"] += 1
+            for k, v in o.items():
+                if isinstance(v, str) and HEX.match(v):
+                    if k in PROV_KEYS or PROV_NAME.search(k) and not SHA_KEY.match(k):
+                        rec["prov"] += 1
+                    elif SHA_KEY.match(k) or DIGESTISH.search(k):
+                        rec["filerefs"] += 1
+                    else:
+                        rec["uncl"].append(["entrydict-field", ctx, k])
+            if ref is not None:
+                rec["refs"].append(ref)
+            else:
+                rec["refs"].append(None)
+            return
+        for k, v in o.items():
+            if isinstance(v, str) and HEX.match(v):
+                if k in PROV_KEYS or PROV_NAME.search(k):
+                    rec["prov"] += 1
+                elif _pathy(k):
+                    rec["records"] += 1
+                    rec["filerefs"] += 1
+                    rec["refs"].append(k)
+                else:
+                    rec["uncl"].append(["dict-hex", ctx, k])
+            else:
+                _walk(v, k, rec)
+    elif isinstance(o, list):
+        for v in o:
+            if isinstance(v, str) and HEX.match(v):
+                rec["uncl"].append(["list-hex", ctx, v[:12]])
+            else:
+                _walk(v, ctx, rec)
+
+
+def measure(boundary_dir):
+    dirs = sorted(d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)))
+    tb = os.path.getctime(os.path.join(ROOT, boundary_dir))
+    sel = [d for d in dirs if os.path.getctime(os.path.join(ROOT, d)) <= tb]
+    c = {"dirs": len(sel), "files": 0, "bytes": 0, "manifests": 0,
+         "manifest_txt": 0, "manifest_json": 0, "manifest_json_in_txt": 0,
+         "records": 0, "file_refs": 0, "prov": 0, "pseudo": 0,
+         "missing": 0, "external": 0, "unresolved": 0,
+         "unclassified": 0, "unsupported": 0,
+         "over1mb": 0, "git_tier": 0, "git_bytes": 0,
+         "arch_tier": 0, "arch_bytes": 0, "unique_contents": 0,
+         "dup_contents": 0, "unmanifested": 0,
+         "entry_count_mismatch": 0}
+    seen = {}
+    detail = {"unclassified": [], "missing": [], "external": [],
+              "pseudo_files": {}, "blocked": [],
+              "entry_count_mismatches": [], "refset": set()}
+    for d in sel:
+        for dp, _, fns in os.walk(os.path.join(ROOT, d)):
+            for fn in sorted(fns):
+                fp = os.path.join(dp, fn)
+                low = fn.lower()
+                sz = os.path.getsize(fp)
+                h = hashlib.sha256(open(fp, "rb").read()).hexdigest()
+                c["files"] += 1
+                c["bytes"] += sz
+                if h in seen:
+                    c["dup_contents"] += 1
+                else:
+                    seen[h] = fp
+                if sz > 1_000_000:
+                    c["over1mb"] += 1
+                    c["arch_tier"] += 1
+                    c["arch_bytes"] += sz
+                else:
+                    c["git_tier"] += 1
+                    c["git_bytes"] += sz
+                if "manifest" not in low:
+                    continue
+                if low.endswith(".txt"):
+                    raw = open(fp, errors="ignore").read()
+                    stripped = raw.lstrip()
+                    if stripped.startswith("{") or stripped.startswith("["):
+                        try:
+                            j = json.loads(raw)
+                        except Exception:
+                            c["unsupported"] += 1
+                            detail["blocked"].append([fp[len(ROOT)+1:], "json-looking-malformed"])
+                            continue
+                        c["manifests"] += 1
+                        c["manifest_txt"] += 1
+                        c["manifest_json_in_txt"] += 1
+                        rec = {"records": 0, "filerefs": 0, "prov": 0,
+                               "uncl": [], "refs": []}
+                        _walk(j, None, rec)
+                        _fold(c, detail, rec, fp, dp)
+                    else:
+                        c["manifests"] += 1
+                        c["manifest_txt"] += 1
+                        npseudo = 0
+                        for l in raw.splitlines():
+                            m = TXTREC.match(l)
+                            if m:
+                                c["records"] += 1
+                                c["file_refs"] += 1
+                                _resolve(c, detail, m.group(2).strip(), fp, dp)
+                            elif len(l.split()) >= 2:
+                                npseudo += 1
+                        if npseudo:
+                            c["pseudo"] += npseudo
+                            detail["pseudo_files"][fp[len(ROOT)+1:]] = npseudo
+                elif low.endswith(".json"):
+                    c["manifests"] += 1
+                    c["manifest_json"] += 1
+                    try:
+                        j = json.load(open(fp, errors="ignore"))
+                    except Exception:
+                        c["unsupported"] += 1
+                        detail["blocked"].append([fp[len(ROOT)+1:], "json-malformed"])
+                        continue
+                    rec = {"records": 0, "filerefs": 0, "prov": 0,
+                           "uncl": [], "refs": []}
+                    _walk(j, None, rec)
+                    if isinstance(j, dict) and isinstance(j.get("entry_count"), int):
+                        if j["entry_count"] != rec["records"]:
+                            c["entry_count_mismatch"] += 1
+                            detail["entry_count_mismatches"].append(
+                                [fp[len(ROOT)+1:], j["entry_count"], rec["records"]])
+                    _fold(c, detail, rec, fp, dp)
+    c["unique_contents"] = len(seen)
+    c["unique_objects_gt1mb"] = sum(1 for h, fp in seen.items()
+                                  if os.path.getsize(fp) > 1_000_000)
+    c["unique_referenced_paths"] = len(detail["refset"])
+    manifested = set(detail["refset"])
+    allfiles = set()
+    for d in sel:
+        for dp, _, fns in os.walk(os.path.join(ROOT, d)):
+            for fn in fns:
+                allfiles.add(os.path.normpath(os.path.join(dp, fn)))
+    c["unresolved"] = c["missing"] + c["external"]
+    c["unmanifested"] = len(allfiles - manifested)
+    detail["refset"] = sorted(detail["refset"])
+    return {"counters": c, "detail": detail}
+
+
+BASES = None
+
+
+def _resolve(c, detail, ref, fp, dp):
+    global BASES
+    if BASES is None:
+        BASES = [ROOT, os.path.dirname(ROOT), os.path.dirname(os.path.dirname(ROOT))]
+    if os.path.exists(os.path.join(dp, ref)):
+        detail["refset"].add(os.path.normpath(os.path.join(dp, ref)))
+        return
+    for b in BASES:
+        if os.path.exists(os.path.join(b, ref)):
+            c["external"] += 1
+            detail["refset"].add(os.path.normpath(os.path.join(b, ref)))
+            detail["external"].append([fp[len(ROOT)+1:], ref])
+            return
+    c["missing"] += 1
+    detail["missing"].append([fp[len(ROOT)+1:], ref])
+
+
+def _fold(c, detail, rec, fp, dp):
+    c["records"] += rec["records"]
+    c["file_refs"] += rec["filerefs"]
+    c["prov"] += rec["prov"]
+    for r in rec["uncl"]:
+        c["unclassified"] += 1
+        detail["unclassified"].append([fp[len(ROOT)+1:]] + r)
+    for ref in rec["refs"]:
+        if ref is None:
+            c["missing"] += 1
+            detail["missing"].append([fp[len(ROOT)+1:], "<no-path-key>"])
+            continue
+        _resolve(c, detail, ref, fp, dp)
+
+
+
+
+def main():
+    out = {"schema": "canon-custody/v2", "boundaries": {}}
+    for b, d in BOUNDARIES.items():
+        if os.path.isdir(os.path.join(ROOT, d)):
+            out["boundaries"][b] = measure(d)
+    out_name = sys.argv[1] if len(sys.argv) > 1 else "canon-v2-result.json"
+    p = os.path.join(OUT_DIR, out_name)
+    json.dump(out, open(p, "w"), indent=1, sort_keys=True)
+    print(json.dumps({b: out["boundaries"][b]["counters"]["records"]
+                      for b in out["boundaries"]}))
+    print("result sha256:", hashlib.sha256(open(p, "rb").read()).hexdigest())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

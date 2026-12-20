@@ -1,0 +1,98 @@
+{
+  "schema": "governance-evidence-manifest/v1",
+  "namespace": "backend/governance-evidence/pcs6c-guarded-integration",
+  "authorization": "DEC-PCS6C-OD136",
+  "sealed_utc": "2026-12-15T06:35:00Z",
+  "entries": [
+    {
+      "path": "00-gate-ledger.json",
+      "size": 5679,
+      "sha256": "dea122a4b29b4361247366c9e228572f01a4ee785b0a38d72f1f7fbb0195b4f8"
+    },
+    {
+      "path": "01-od135-reconciliation.json",
+      "size": 2583,
+      "sha256": "73ac7842c184733e31832c68383362069326ef7f144c7ae6f5a963598b0274dd"
+    },
+    {
+      "path": "02-merge-preflight.json",
+      "size": 1012,
+      "sha256": "37f86c7c2071529b6aeaac699d0cce1151802ddca7dad26b6aea4c2c1ba37b8e"
+    },
+    {
+      "path": "03-merge-invocation.json",
+      "size": 464,
+      "sha256": "408f32bb8ddc15e1de9b50753943aea7e785b42b0301ab0dd4a21fca293ac23e"
+    },
+    {
+      "path": "04-merged-main-identity.json",
+      "size": 574,
+      "sha256": "baa5f9970fbb437f5368e1637967e87449d805707a1082fd6f0608581ea8d94f"
+    },
+    {
+      "path": "05-occurrence-identity.json",
+      "size": 348,
+      "sha256": "ea603d172ee3d7f4babc8546ef89986b6d5541f416806fc7f73fd9882a3e8f0f"
+    },
+    {
+      "path": "05b-run-record.json",
+      "size": 285,
+      "sha256": "1d87b025e86483d8c61ba5e420b43cc934ac2ff9f0d240259505e4587694b549"
+    },
+    {
+      "path": "06-jobs-raw.json",
+      "size": 37143,
+      "sha256": "2fef7ee3f248008551a631c1f61735af8f7891aff70bee79d3a95291e5c46f3d"
+    },
+    {
+      "path": "07-artifacts-inventory.json",
+      "size": 17516,
+      "sha256": "3def31d13a279a0d7eafde2260e924be240c409218966fc3b2966db6cba682ef"
+    },
+    {
+      "path": "08-package-job-log.txt",
+      "size": 101760,
+      "sha256": "a88d54fb5ea2c4f7796830344514393f9d936593b771ebc9e56e329971ec3d59"
+    },
+    {
+      "path": "09-classify-result.json",
+      "size": 294,
+      "sha256": "7491d4709c86b86f3d8effd5661594a34a54e6e7802a31aeff207ac699c4c5f9"
+    },
+    {
+      "path": "10-accept-result.json",
+      "size": 912,
+      "sha256": "2af3baeff749b9422ecd1b3aea7f46b24875c1039f6999c28b69373dc18b33cf"
+    },
+    {
+      "path": "11-classifier-qualification.json",
+      "size": 765,
+      "sha256": "528a06e6c40068d3710999852e4573ab90c79563da442d0053cb7b3ae61f54bc"
+    },
+    {
+      "path": "12-job-context-inventory.json",
+      "size": 1723,
+      "sha256": "f08b3842985352740d01577e67a3b080f447ba8921fecf9c919b475d8bfa2034"
+    },
+    {
+      "path": "13-aggregate-acceptance.json",
+      "size": 661,
+      "sha256": "39ca69ee8a15df7eaebf6906383fc0bb7cc5438035463c34f60dc0f76726b234"
+    },
+    {
+      "path": "14-mandatory-stop.json",
+      "size": 1069,
+      "sha256": "314813c81fa85a230c080b44712261e68f7967f23d652df41d24891f61f29ad6"
+    },
+    {
+      "path": "15-invocation-ledger.json",
+      "size": 1616,
+      "sha256": "814a9ff3061b5787ea31cdb46962e8689f942acdfb7e79aa8627a961394cdf0e"
+    },
+    {
+      "path": "16-standing-holds.json",
+      "size": 796,
+      "sha256": "aa3f9223055737d47a0a76dd20303617eaed893a9d1946b7549d6f43df0bdde2"
+    }
+  ]
+}

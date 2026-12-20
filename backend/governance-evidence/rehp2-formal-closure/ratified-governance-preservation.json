@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "kind": "ratified-governance-preservation/v1",
+ "no_policy_mutation": "zero manifest/policy/skip-registry/anchor modification performed or needed",
+ "policy": "disposition-policy/v2 d3b7d962... ratified digest unchanged; --require-ratified PASS",
+ "skip_registry": "approved skip registry unchanged: 10 CI env-gated + 17 local; zero protected CI skips/xfails",
+ "tier1": "2190+12 mechanically enforced membership preserved; standalone manifest --require-ratified PASS on merged main; membership digest 5aeb48be unchanged",
+ "tier2": "574 nodes / 17 files current == 476+98 / 16+1 - exact reconciliation (all 98 additions are governance-infrastructure tests; test_governance_dep_lock.py is the +1 file); descriptive inventory only"
+}

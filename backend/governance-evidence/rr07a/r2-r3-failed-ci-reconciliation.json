@@ -1,0 +1,85 @@
+{
+  "created_utc": "2026-12-04T19:34:10.728237+00:00",
+  "artifact": "R2+R3 failed CI accounting and unexpected-skip reconciliation",
+  "run": {
+    "id": 47395381228,
+    "event": "pull_request",
+    "attempt": 1,
+    "tested_merge_commit": "f2d8ab84401b2fe573a29174a1381e14525c8f32",
+    "tested_merge_tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "tree_equals_candidate": true,
+    "jobs": {
+      "changes": "success",
+      "frontend": "skipped",
+      "tauri-check": "skipped",
+      "package": "skipped",
+      "backend-3.12": {
+        "id": 145259530828,
+        "conclusion": "failure"
+      },
+      "backend-3.14": {
+        "id": 145259530886,
+        "conclusion": "failure"
+      }
+    }
+  },
+  "per_environment": {
+    "collected": 4633,
+    "passed": 2853,
+    "failed": 1771,
+    "skipped": 9,
+    "session_exitstatus": 1
+  },
+  "structural_completeness": {
+    "records": {
+      "header": 1,
+      "collection": 1,
+      "case": 13890,
+      "session": 1
+    },
+    "note": "both canonical sessions structurally COMPLETE; failures are test failures, not evidence-structural failures",
+    "case_records": "4633 setup + 4624 call + 4633 teardown = 13890"
+  },
+  "failure_set": {
+    "count": 1771,
+    "identical_across_envs": true,
+    "sorted_nodeid_sha256": "b33f43e4676d97cf64cc541b4b65be4951955fceb3a3ecf444fb48ce05ee0152",
+    "exception": {
+      "class": "TypeError",
+      "message": "get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given",
+      "origin": "site-packages/fastapi/telemetry/_asgi.py:332 -> _logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL)",
+      "phase": "call-phase only (0 setup, 0 teardown failures)"
+    }
+  },
+  "protected_accounting": {
+    "membership": 2190,
+    "passed": 2017,
+    "failed": 173,
+    "unprotected": {
+      "total": 2443,
+      "passed": 836,
+      "failed": 1598,
+      "skipped": 9
+    }
+  },
+  "cohorts": {
+    "qualification_193": "193/193 passed",
+    "enrollment_227": "227/227 passed",
+    "gov_infra_87": "87/87 passed",
+    "l91": "1/1 passed",
+    "x10": "1/1 passed"
+  },
+  "downstream_enforcement": {
+    "verify_step": "executed in enforce mode; failed with 'enforcement requires pytest exitstatus 0, got 1' \u2014 correct gate behavior on nonzero session exit",
+    "upload_step": "succeeded; both evidence artifacts uploaded",
+    "tested_identity_step": "skipped (normal PR-leg conditioning)"
+  },
+  "r3_unexpected_skip": {
+    "node": "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+    "expected": "conditional runtime skip (green runs: skip when cloud.live.enable returns !=200, 'xai model not grantable in this catalog')",
+    "observed": "setup passed / call FAILED (TypeError) / teardown passed",
+    "mechanism": "pytest skip at tests/test_c2b2a_validation_permit.py:294-295 evaluates AFTER the client request returns; the get_logger TypeError propagated through TestClient (raise_server_exceptions) before status-code check executed -> failure instead of skip",
+    "classification": "SECONDARY MANIFESTATION of the same dependency incompatibility \u2014 not an independent defect; skip condition never evaluated",
+    "no_action": "test untouched; restoration of skip expected only when dependency compatibility restored"
+  }
+}

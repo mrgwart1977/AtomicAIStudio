@@ -1,0 +1,8 @@
+=== R55C RECONSTRUCTION EXECUTION RECORDS ===
+
+Driver sha256 (sealed):
+599679deccfc1f1d87e3ab4d7f3411932d0555545420a5453a22ca26a6809894
+(.od210-work\od211_recon_driver.py, 8,576 B — static review in 08)
+
+ADMISSION: R55C RECONSTRUCTION ADMITTED — recorded pre-
+execution per §67 (envelope + seal + prerequisites complete).

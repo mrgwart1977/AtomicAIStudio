@@ -1,0 +1,9 @@
+{
+ "stage": "pcs6c-r3-r20",
+ "doc": "04-f2-812",
+ "schema": "disposition/v1",
+ "finding": "F-2-812 remains OPEN as safety-relevant; mechanism = M3 (ambient job - environmental anomaly affecting all processes) + M8 (proximate cause of the specific probe death unresolved)",
+ "NOT_attributed": "not attributed to supervisor (boundary verified clean), not attributed to probe defect (creation path verified identical to OD150), not attributed to environmental interference without qualification",
+ "recommended": "bounded follow-up: replicate PD-09 with KILL_ON_CLOSE flag (isolate the nested-job variable); query ambient job limits via QueryInformationJobObject(ExtendedLimit) to characterize it; identify ambient-job creator (elevated inspection) - separate authority needed",
+ "recorded": "2026-12-17T00:55:16.378704+00:00"
+}

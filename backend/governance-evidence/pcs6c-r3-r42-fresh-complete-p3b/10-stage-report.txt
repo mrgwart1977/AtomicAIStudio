@@ -1,0 +1,11 @@
+R42 STAGE REPORT — FRESH COMPLETE P3B OCCURRENCE
+Single authorized full-roster occurrence (37 cases, no CASES_ONLY):
+VS-01 PASS (1801s observe); VS-02 FAIL -> F-2-843 falsy-zero latency guard
+(`T3_minus_T2 or 9` -> 9 on a real 0.0-tick termination; inherited from
+cf725a71, identical at original :513; sibling latent site VS-18 :635) ->
+genuine abort -> 35 cases NOT-EXECUTED (suppression taxonomy correct).
+Outcome: INCOMPLETE OCCURRENCE — not a P3B acceptance; not a candidate
+regression (corrected observation path unexercised). Ledger
+27 PASS + 2 FAIL + 1 ASSESSED = 30.
+Next: owner disposition on F-2-843 (bounded r4 predicate correction or
+equivalent) then separately-gated fresh P3B.

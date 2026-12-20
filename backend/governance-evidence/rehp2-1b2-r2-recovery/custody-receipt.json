@@ -1,0 +1,12 @@
+{
+ "byte_verification": "pass",
+ "cumulative": {
+  "packages": 90
+ },
+ "entry_count": 26,
+ "manifest_entries": 26,
+ "manifest_sha256": "f6093a229b6ec2c8dec8769889be4b9e63024f6047e6d65e871a73493e3d5fa9",
+ "package": "rehp2-1b2-r2-recovery",
+ "schema": "evidence-receipt/v1",
+ "sealed_utc": "2026-12-12T22:16:51Z"
+}

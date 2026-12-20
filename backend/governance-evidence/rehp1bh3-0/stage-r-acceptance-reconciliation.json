@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1bh3-0-stage-r",
+ "schema": "rehp1bh3-0-stageR/v1",
+ "deliverables": [3,4,5,6,7,8,9,10,11,12,13,14],
+ "created_utc_observed": "2026-12-07T04:20:00Z",
+ "timestamp_provenance": "machine-observed",
+ "findings": {
+  "R1": "F1 PASS: merged-main b6c84b28 tree 89d2d66 parents [d7aba6c, ac37dbe] exact; PR#230 MERGED; CI 47690971399 attempt 1 all six contexts executed+passed.",
+  "R2": "F2 PASS: J9-J14 retained - own-consumption requires marker-set-exact + schema/cap/exec/ns match + reservation capability binding; exec_id alone not authority; replay/expiry/revocation/stop preserved.",
+  "R3": "F3 CLARIFIED: original 12 scenarios exact mapping = DIRECT {1 own-first-launch, 2 different-exec replay, 9 expiry+revocation (two tests one scenario), 10 recovery-without-continuation incl. latch} = 4 scenario-entries (6 mechanism-level tests); INDIRECT {4 terminal reuse, 6 auth mismatch, 7 lineage mismatch} = 3; STATIC-ONLY {3 same-exec dup launch, 5 missing reservation assoc, 8 corrupt/conflicting markers, 11 crash post-consumption, 12 concurrent consumption} = 5. Prior report's '6 direct/3 indirect/4 static' decomposed scenario 9 into two mechanisms and split scenario 10 - a decomposition/reporting inconsistency, NOT a missing scenario or coverage gap. Corrected by this create-only association; original report preserved.",
+  "R4": "F4-adjacent intended-refusal PASS: scope-mismatch boundary = capability covers_scope check in _shared_prechecks (actual enforcement established); dynamic per-node evidence deferred to H4 (preserved obligation).",
+  "R5": "H4-V1..V10 mapping preserved verbatim; all deferred dynamic obligations outstanding; architecture inspection does not discharge them.",
+  "R6": "F4 package evidence BYTE-VERIFIED: archive 'nsis-artifact.zip' 76,733,045 B sha256 f712c4af35cb9dafcb2539bfa74450fcbb9ce6d8fe404edb9c8c7b0458a91257 (artifact 16005127032 'atomic-dream-engine-nsis'); extracted installer 'Atomic Dream Engine_0.1.0_x64-setup.exe' 76,728,752 B sha256 93537b3cea7951a7c0a97504a72ac5cf5b2f7ceb03353dc9063b618b584b7521; retained under rehp1bh3-0/ci-evidence/; merged-main association: run 47690971399 job package 146213187663. The earlier-reported 76,733,045 B was the ARCHIVE, not the installer - now distinguished and both hashed; no install/launch.",
+  "R7": "F5 deliverable mapping: 47 logical deliverables -> gate0a-checkpoint {1,2}, final-reconciliation {3-29}, baseline-promotion-and-completion {30-41}, custody-manifest {47}, ci-evidence zips {35,36,37}; deliverables 33,34,38,39 carried inside baseline-promotion record; 42-46 inside final-reconciliation (fingerprints/contracts/accounting/decisions) + session report; applicability dispositions explicit; physical count (5 files + 2 archives) != logical completeness - mapping verified.",
+  "R8": "acceptance manifest verified: 5 artifacts all sha256+size match, self-digest excluded, receipt sha 4855c620 (1155 B).",
+  "R9": "F6 TERMINOLOGY CORRECTED: job-level durations - PR 3.12=3908s, 3.14=3882s (headroom vs 4500s = 592s/618s ~9.9/10.3 min); merged-main 3.12=2947s, 3.14=~3060s (headroom ~1553s/~1440s ~25.9/24 min). Earlier 'tighter headroom' wording was INCORRECT: merged-main jobs had MORE headroom than PR jobs (shorter job durations); prior sentence mislabeled session-vs-job comparison. Create-only correction recorded; no causation claim; CIPR retained.",
+  "R10": "F7 chronology (UTC): merge invocation ~19:20, merged 19:21:42, CI run created ~19:21-19:22 (jobs start 19:22:00), backend jobs complete 20:11:07 (3.12) / ~20:13:00 (3.14), package complete ~19:30:45, canonical evidence observed/downloaded ~20:15, promotion declared 03:45 machine-observed-local (clock-domain: machine clock, cross-domain label difference preserved), manifest ~03:50. Event vs observation vs declared distinguished; no reconstruction of unavailable precision.",
+  "R11": "final fingerprint recomputation at acceptance = MATCH (multiset/pathbound); distinct from this Gate-0 recomputation (also MATCH); original manifests unchanged.",
+  "R12": "H3-0 ELIGIBILITY: PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS"
+ },
+ "limitations": ["E3 exit UNKNOWN + traceback unavailable (P1/P5)", "H12-D1 diagnostic-only", "4 static-only coverage scenarios -> H4-V1..V10 deferred", "package installer hashed now; earlier report had archive-level only", "CI canonical evidence: archives byte-verified; job-log text recorded-only", "promotion timestamps machine-observed local-domain"]
+}

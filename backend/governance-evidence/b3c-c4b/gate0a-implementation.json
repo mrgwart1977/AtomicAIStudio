@@ -1,0 +1,38 @@
+{
+  "artifact": "u5d0b-b3c-c4b-gate0a-implementation-checkpoint",
+  "chronology": "post-C-IV-A-acceptance, pre-implementation",
+  "owner_authorization": "C-IV-B ratified qualification membership evolution, bounded governance implementation, CEVIF and exact-head verification",
+  "decisions": {
+    "DEC-C4B-01": "Alternative C: admit all 193 exact qualification identities",
+    "DEC-C4B-02": "ratified membership digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "DEC-C4B-03": "max three-file boundary incl. two governance regressions (spec gate)",
+    "DEC-C4B-04": "disposition policy byte-for-byte preserved",
+    "DEC-C4B-05": "bounded CEVIF (1xE1, <=1 bounded correction, <=1 E2)",
+    "DEC-C4B-06": "no merge/promotion under C-IV-B"
+  },
+  "accepted_checkpoint": {
+    "main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d"
+  },
+  "baseline": {
+    "collection": 4631,
+    "qualification": 193,
+    "protected": 1997,
+    "protected_files": 20,
+    "gov_infra": 85,
+    "conditional": 6
+  },
+  "digests": {
+    "existing_membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "ratified_proposed_membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy_unchanged": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "gate0": "verified: origin/main=2b799c7 tree 924773f; tracked-clean; branch feat/u5d0b-b3c4b-qualification-governance absent; all nine C-IV-A artifacts sha-verified; policy blob e1ca49d4 wt 2dc85208 blob-content f9f52858 (4757B CRLF/4651B LF)",
+  "boundary": [
+    "backend/governance/protected_manifest.json",
+    "backend/governance/evidence_schema.py",
+    "backend/tests/test_governance_verifier.py"
+  ],
+  "safeguards": "N1 independent expectation; N2 exactly 2 regressions GQ1/GQ2; N3 policy byte preservation; N4 isolation preservation; N5 change-inventory classes; N6 ratification provenance",
+  "stop_conditions": "boundary insufficiency; spec-gate failure; E1 material defect; E2 failure; any formal A-F failure; digest/policy/identity discrepancy"
+}

@@ -1,0 +1,8 @@
+{"kind": "env", "t": 1797472904.6493266, "mono": 405111.421, "pid": 23292, "session": "pcs6verify"}
+{"kind": "probe-created", "t": 1797472904.655843, "mono": 405111.437, "pid": 43568, "creation_time": 134419465046511607, "parent_pid": 23292, "flags": "default (Popen, console-attached to parent session)", "in_any_job": true}
+{"kind": "probe-state-pre-supervisor", "t": 1797472905.4567108, "mono": 405112.234, "alive": true}
+{"kind": "workload-assigned", "t": 1797472905.4596534, "mono": 405112.234, "wl_pid": 24752, "job_valid": true, "koc_set": false, "assign_ok": true, "assign_err": 24, "wl_in_job": true, "probe_in_same_job": false}
+{"kind": "owned-termination", "t": 1797472908.064511, "mono": 405114.843, "term_ret": true, "term_err": 24, "wl_dead": true, "wl_exit": 97, "probe_alive_at_check": true}
+{"kind": "probe-observations", "t": 1797472917.57334, "mono": 405124.343, "n": 23, "all_alive": true, "tail": [[9.11, true], [9.61, true], [10.11, true], [10.61, true], [11.11, true], [11.61, true]]}
+{"kind": "final", "t": 1797472917.57334, "mono": 405124.343, "probe_alive_end": true, "probe_exit": 259, "workload_dead": true}
+{"kind": "result", "t": 1797472917.574488, "mono": 405124.343, "verdict": "PASS"}

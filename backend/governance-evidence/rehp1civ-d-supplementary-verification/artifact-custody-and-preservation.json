@@ -1,0 +1,24 @@
+{
+  "record": "od68-artifact-custody-and-preservation",
+  "attempt2_artifacts": [
+    {"artifact_id": 16555746716, "name": "classification-48788096420-2", "zip_bytes": 372, "zip_sha256": "9e618d8225312532c7eb22cddaeb78b4eddb291ff1f059e930d2d3cb917e8257", "member": "raw/classification-48788096420-2/classify-result.json", "expires": "~2027-03-11", "retrieved_utc": "2026-12-11T19:21Z"},
+    {"artifact_id": 16559872835, "name": "governance-accept-48788096420-2", "zip_bytes": 417, "zip_sha256": "6ef3660142f72cd5da1bcebef0f36c8ccbf1b88cc57bdd829f6e231da51a0764", "member": "raw/governance-accept-48788096420-2/accept-result.json", "retrieved_utc": "2026-12-11T19:21Z"},
+    {"artifact_id": 16561625488, "name": "governance-evidence-backend-312-48788096420-2", "zip_bytes": 182777, "zip_sha256": "0577951cb9cc5cb433a123c135217265e910e98e6b4215d6a7c9b179cac16db1", "member": "raw/governance-evidence-backend-312-48788096420-2/evidence-backend-312.jsonl", "retrieved_utc": "2026-12-11T19:21Z"},
+    {"artifact_id": 16562255459, "name": "governance-evidence-backend-314-48788096420-2", "zip_bytes": 182779, "zip_sha256": "db4bb179c2078e74abd0dc67eea714e628f012209eda9a80ac1d2261f69732fb", "member": "raw/governance-evidence-backend-314-48788096420-2/evidence-backend-314.jsonl", "retrieved_utc": "2026-12-11T19:21Z"},
+    {"artifact_id": 16556113048, "name": "atomic-dream-engine-nsis", "zip_bytes": 76752246, "zip_sha256": "00da026d47b96f6b498fc26b3b3fe92a3f1c7c7599adc10365a63a46cf0decf7", "member": "raw/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe (76,747,957 bytes, sha256 9887e92efbfce7feb96f4d46ef44c10be8db3d3226daedf440721d69727d8b81)", "retrieved_utc": "2026-12-11T19:21Z", "note": "retained, not installed/activated; attempt-1 installer preserved separately in rehp1civ-d-integration"}
+  ],
+  "attempt1_artifacts_preserved": "all OD66 attempt-1 artifacts (classification, backend-314 evidence, govaccept-FAIL, NSIS) preserved in rehp1civ-d-integration; absent backend-312 attempt-1 evidence remains a permanent recorded limitation - NOT substituted (attempt-2 312 evidence is distinct supplementary evidence)",
+  "cross_attempt": "NO substitution - all qualifying attempt-2 evidence bound to run 48788096420/attempt 2",
+  "recommendation_dispositions": "GR-71..194 preserved; GR-195..210 incorporated (prospective supplementary eligibility; preserve failed-attempt evidence; one literal rerun; actual 7-context attempt-2 execution; no failed-job-only/cross-attempt substitution; exact checkout/run/attempt binding; independent hosted environments; attempt-specific custody; bounded timing extrapolation; timeout sufficiency vs margin; mandatory stop on failure (not triggered); recurrence escalation (not triggered); preserve individually qualifying history; latest-status != permanent history; checkpoint/baseline preserved; separate closure without recursive edits)",
+  "final_preservation": {
+    "remote_main": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b (unchanged by OD68 - no ref advancement)",
+    "substantive_checkpoint": "0f73761c + occurrence 48709067230/1 UNCHANGED (supplementary verification does not promote)",
+    "baseline": "4,968 + historical 4,905/4,932/4,935 unchanged",
+    "inventories": "Tier-1 2190+12; Tier-2 404/14; gov-exec 79; mandatory 32; IV 45 (12+33); manifest/policy/frozen skips unchanged",
+    "branches_worktrees": "docs/rehp1civ-d-consolidated-closeout@c9229dc; impl/rehp1civ-b-aec-evaluator@f7bb5514; original worktree b6c84b28 + 4 modified + staged/unstaged + untracked custody; stale main 3fecfeda",
+    "governance": "ruleset 26991619; 7 contexts @15368; strict checks; SHA pinning; empty bypass; A+/AT-01..10; OD56",
+    "historical_failures": "OD58 formal-F failure + OD66 attempt-1 cancellation permanently preserved",
+    "track_a": "OD68 evidence assigned to future archive scope",
+    "holds": "formal IV-D closure, REHP-1D, subsequent REHP, AEC-R13..15, C4(47), M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4, worktree disposition, production, release, provider calls, downloads, spending - ALL HELD"
+  }
+}

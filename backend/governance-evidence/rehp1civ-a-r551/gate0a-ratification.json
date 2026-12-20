@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r551-gate0a",
+ "schema": "rehp1civ-a-r551-g0a/v1",
+ "created_utc_observed": "2026-12-08T19:30:00Z",
+ "decisions_bound": "DEC-R551-01-45",
+ "od_ratifications": "OD-1..OD-10 ratified subject to DEC-R551-02/04/06/07/08/09-11/13/14/21-25/34/38 qualifications",
+ "r55_charter": "newly ratified zero-source controlled integration+verification milestone (NOT a recovered historical charter): R5.5-1 ratification+local verification -> R5.5-2 publication+PR CI -> R5.5-3 merge+merged-main -> R5.5-4 supersession+promotion+closure; only R5.5-1 authorized now",
+ "candidate": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "r5_stop": "effective; narrow prospective exception = readiness+verification ops herein only",
+ "zero_source": "0 production, 0 test, 0 new identities, 0 schema/migration",
+ "mandatory_stop": "any unexpected result, discrepancy, mutation or missing prerequisite",
+ "remaining_holds": "all §15 holds preserved"
+}

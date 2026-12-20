@@ -1,0 +1,24 @@
+R50 STAGE-B PLAN SEAL (pre-execution)
+CANDIDATE: r6 be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515
+  48061B, staged verbatim .od190-stage/harness.py (verified above).
+DRIVER: .od190-prep/probe_r50.py — AST get_source_segment extraction of the
+  actual r6 post-check block (:667-671: NOT-EXECUTED guard, nviol corrected
+  count, result assign, check() call) + real machinery (CaseLedger,
+  LEGAL_TRANSITIONS, LEGAL_STATES, ACT_NAMES, write_ledger, check, STOP_OK,
+  IN_WINDOW, FULL_ROSTER+insert) exec'd in isolated ns; no candidate import.
+VECTORS: 23 total (17 required classes): V01..V17-class coverage incl.
+  5 primary-subtype vectors + malformed non-dict (exception-expected).
+  Positive leg: 1 primary+1 secondary -> PASS, no override, no abort.
+  Negative leg: 2 primary -> FAIL -> post-check override + set_abort +
+  36-case roster suppression; old-formula delta (2 vs 1) recorded.
+  Expected-negative-control rejection = qualification evidence.
+RUNTIMES: probe+Stage-D host python.exe 246221b5; launcher ab473dd7;
+  supervisor 25cb7a97; sequencer e6f7b4a0 staged; 7 workloads pinned.
+SCENARIO: CASES_ONLY="VS-20"; expected 1 PASS + 36 slice-excluded,
+  no abort. inject=delete persistent-diff, supervisor dual-observer.
+STAGING: .od190-stage 10 artifacts verified; ENV .od190-env/vs20-r50 fresh.
+ENVELOPE (cumulative, single interval, Stage C+D): probe 1 + launcher 1 +
+  harness 1 + supervisor 1 + workload 1 = max 5 creations; attempts<=5.
+TIMING: probe ~2s observed-class bound 60s; Stage D launcher deadline 120s
+  (VS-20 ~5s actual-class); no window shortening.
+STOP: any vector miss, propagation failure, identity drift, VS-20 FAIL.

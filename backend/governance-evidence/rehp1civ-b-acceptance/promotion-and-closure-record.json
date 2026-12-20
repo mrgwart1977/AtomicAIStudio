@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1civ-b-acceptance-promotion-and-closure",
+ "schema": "promotion-and-closure/v1",
+ "authority": "DEC-REHP1C4BI-OD62",
+ "created_as": "ONE COMPLETE authoritative create-only promotion-and-closure decision (R5.5-4 / RGH-1C3-D mechanism) — components bind together, never activated separately",
+ "decision": {
+  "formal_iv_b_closure": "REHP-1C-IV-B FORMALLY ACCEPTED AND CLOSED — AEC integrated evaluator (aec_eval L3) + 33 ratified N_B nodes delivered and verified on accepted main; IV-D separately held",
+  "substantive_checkpoint": {
+   "previous_active": "d156aca882f54819e6f54a46c8e4237f004cf446 (occurrence 48445112528/1) — preserved permanently, superseded as 'active'",
+   "new_active": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+   "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+   "qualifying_occurrence": "48709067230/1 (push, main, all 7 contexts success, ci-accept/v2 PASS)"
+  },
+  "collected_baseline": {
+   "previous": "4935 (historical 4932, 4905 preserved)",
+   "new_accepted": 4968,
+   "canonical_set_sha256": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8",
+   "reconciliation": "4935 + 33 authorized N_B = 4968; cross-occurrence byte-identical across OD59-local + OD60-312 + OD60-314 + OD61-312 + OD61-314; 0 unauthorized adds/removals/renames/dupes"
+  },
+  "tier2_descriptive": {
+   "previous": "371 identities / 14 files",
+   "new_accepted": "404 identities / 14 files",
+   "reconciliation": "exact +33 N_B identities in tests/test_governance_aec_eval.py; verified from canonical collection set"
+  },
+  "unchanged_authorities": "Tier-1 mechanical membership 2190 + 12 N_A; protected_manifest + disposition_policy ratified digests unchanged; governance exec inventory 79; frozen skip approvals unchanged; mandatory 32-node inventory unchanged",
+  "historical_failure": "OD58 Formal F permanently FAILED — preserved; never reclassified",
+  "evaluator_boundary": "owner_acceptance literal NOT_EVALUATED; evaluator non-authoritative; no execution eligibility/provider/production inference",
+  "remaining_holds": "IV-D; remaining REHP; AEC-R13..15; C4 (47 human checks); M4.1; C5; DeepSeek B2b; G1/G1-R1; RR-05; Req-4 dynamic coverage; original worktree disposition; Track A durability; RGH-1D; production/release; external AI provider calls; downloads; spending",
+  "gr123_132": "all incorporated: checkpoint-vs-chronology, cross-occurrence equality, collected/Tier-1/Tier-2 separation, single complete decision, permanent failure preservation, artifact custody, evaluator non-authoritativeness, IV-B≠IV-D, no partial activation, proportionate doc-sync (stale notes: ROADMAP.md/AGENTS.md IV-B 'held' descriptors now stale — documentation sync requires separate PCS authorization; NOT edited)"
+ },
+ "activation_verification": "publication of this record constitutes activation per the create-only mechanism; subsequent verification of existence+digest is the activation check",
+ "published_statement": "REHP-1C-IV-B FORMALLY ACCEPTED AND CLOSED — SUBSTANTIVE CHECKPOINT AND 4,968-NODE COLLECTED BASELINE PROMOTED — TIER-2 DESCRIPTIVE INVENTORY ACCEPTED — ORIGINAL OD58 FAILURE PERMANENTLY PRESERVED — IV-D SEPARATELY HELD."
+}

@@ -1,0 +1,13 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "collected": 5122,
+ "kind": "canonical-digests/v1",
+ "order_sha256": "188e4100a5511dab7d48329d00fd4261c38381ff1c56b982ede4b1853259a1ee",
+ "recipes": [
+  "nodeid-set-lf-utf8/v1",
+  "nodeid-order-lf-utf8/v1"
+ ],
+ "reconciliation_vs_bd56b44": "+12 (R2-S111..121 dep_lock + lifecycle statics node), -0",
+ "set_sha256": "e237b387063af1d8cd25836aafac3b276d9097a9705b861821648683e4c8c957",
+ "unique": 5122
+}

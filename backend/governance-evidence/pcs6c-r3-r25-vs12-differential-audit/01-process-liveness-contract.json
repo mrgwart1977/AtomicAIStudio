@@ -1,0 +1,19 @@
+{
+ "stage": "pcs6c-r3-r25",
+ "doc": "01-liveness",
+ "schema": "audit/v1",
+ "distinguished": [
+  "object existence",
+  "process identity",
+  "execution state",
+  "accessibility",
+  "terminal exit state"
+ ],
+ "implementation": "harness2.py:239-241 pid_alive = try: os.kill(pid,0); return True except Exception: return False",
+ "cpython_3_12_16": "os.kill(pid,0) -> existence check via OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION) (post-gh-128932 semantics; WA-03 verified non-destructive)",
+ "structural_finding": "for a child whose retained Popen handle persists, the kernel process object exists even after termination -> OpenProcess should succeed even on a dead child -> True. A False therefore requires OpenProcess to FAIL: death with object gone (requires handle loss) OR access denied / API failure. The check cannot distinguish (a) real termination from (b) denied/failed access.",
+ "contract_defect": "False covers true-exit, access-denied, invalid-pid and any swallowed exception identically -> F-2-823 registered (observation-contract defect, separate from F-2-812)",
+ "false_positive": "dead child with surviving object -> True (false 'alive') possible in principle",
+ "false_negative": "live child with denied OpenProcess -> False (false 'dead') plausible - discriminating evidence destroyed by immediate sp.terminate() (line 318)",
+ "recorded": "2026-12-17T03:33:30.510392+00:00"
+}

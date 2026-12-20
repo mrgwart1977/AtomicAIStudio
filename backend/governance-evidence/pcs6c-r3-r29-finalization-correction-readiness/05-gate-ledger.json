@@ -1,0 +1,48 @@
+{
+ "stage": "pcs6c-r3-r29",
+ "doc": "05-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR29-01": "PASS",
+  "RR29-02": "PASS",
+  "RR29-03": "PASS",
+  "RR29-04": "PASS",
+  "RR29-05": "PASS",
+  "RR29-06": "PASS",
+  "RR29-07": "PASS",
+  "RR29-08": "PASS",
+  "RR29-09": "PASS",
+  "RR29-10": "PASS",
+  "RR29-11": "PASS",
+  "RR29-12": "PASS",
+  "RR29-13": "PASS",
+  "RR29-14": "PASS",
+  "RR29-15": "PASS",
+  "RR29-16": "PASS",
+  "RR29-17": "PASS",
+  "RR29-18": "PASS",
+  "RR29-19": "PASS",
+  "RR29-20": "PASS",
+  "RR29-21": "PASS",
+  "RR29-22": "PASS",
+  "RR29-23": "PASS",
+  "RR29-24": "PASS",
+  "RR29-25": "PASS",
+  "RR29-26": "PASS",
+  "RR29-27": "PASS",
+  "RR29-28": "PASS",
+  "RR29-29": "PASS",
+  "RR29-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 29,
+  "ASSESSED": 1,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR29-30": "Outcome A - no behavioral execution; qualification credit not implied"
+ },
+ "recorded": "2026-12-17T14:04:28.552271+00:00"
+}

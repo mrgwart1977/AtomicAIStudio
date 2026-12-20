@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp2-1b2-r1-lock-inventory",
+ "schema": "rehp2-1b2-r1-locks/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-78"
+ ],
+ "identity_sets": {
+  "ci-windows-py3.12": {
+   "entries": 40,
+   "wheels": 39,
+   "editable": 1,
+   "file_sha256_prefix": "8c0bccd7"
+  },
+  "ci-windows-py3.14": {
+   "entries": 40,
+   "wheels": 39,
+   "editable": 1,
+   "file_sha256_prefix": "b652676d"
+  },
+  "ci-windows-package-py3.12": {
+   "entries": 39,
+   "wheels": 38,
+   "editable": 1,
+   "file_sha256_prefix": "de744c08"
+  }
+ },
+ "partition": {
+  "shared_wheels": 33,
+  "ci_only_wheels": [
+   "iniconfig",
+   "pluggy",
+   "pygments",
+   "pytest",
+   "pytest-asyncio",
+   "ruff"
+  ],
+  "pkg_only_wheels": [
+   "altgraph",
+   "pefile",
+   "pyinstaller",
+   "pyinstaller-hooks-contrib",
+   "pywin32-ctypes"
+  ],
+  "editable": "atomic-dream-engine-backend 0.1.0 (role=direct, install_mode=editable, integrity=not_applicable, observation_allowance identical_duplicates_max=2)",
+  "resolver": "lock.resolver = {name:pip, version:26.3} - separate field, excluded from expected entries"
+ },
+ "reconciliation_notes": [
+  "OD87 report statement 'Each lock: 39 verified wheel entries + 1 editable' is imprecise: pkg lock = 38 wheels + 1 editable",
+  "declared-ambient note 'shared 34' counts the editable project; wheel-only shared = 33",
+  "role granularity gap: no build-bootstrap role class; setuptools role inconsistent (direct vs transitive) across locks for identical artifact; editable carries role=direct discriminated only by install_mode - separated-identity requirement partially satisfied (resolver field distinct; editable distinguishable)"
+ ],
+ "blocking_identity_issues": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "pcs6a-od133-reconciliation/v1",
+  "mode": "append-only; no sealed OD133 evidence modified",
+  "items": [
+    {
+      "item": 1,
+      "topic": "F-2-716 vs F-2-757 relationship",
+      "reconciliation": "F-2-716 (artifact layout — flat -D download member-name collisions across same-named artifact members) is the artifact-handling hazard class; F-2-757 (performance/measurement integrity) is the performance finding. The OD133 scratch flat-extraction collision demonstrated the F-2-716/F-2-757 hazard class concretely: same-named env/dep members overwrote across shard artifacts (last-writer=shard-2); per-artifact re-extraction recovered all records verified by binding fields. Documentation cross-references corrected only in current-authority statements; no historical record altered.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 2,
+      "topic": "Scratch overwrite behavior and custody distinction",
+      "reconciliation": "Actual behavior preserved: authorized gh run download -D caused overwrites in scratch copies only; governed bytes never altered; per-artifact copies retained as authoritative alongside collided copies.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 3,
+      "topic": "Custody-handling note identity",
+      "reconciliation": "One custody-handling note registered during OD133 (local flat-extraction collision handling); classified as a handling note, not a material discrepancy — closure validity unaffected.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 4,
+      "topic": "F-2-758",
+      "reconciliation": "Preserved as unused identifier; no finding invented or reclassified into it.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 5,
+      "topic": "Combined promotion-and-closure record",
+      "reconciliation": "rehp3d-formal-closure/11-promotion-and-closure-record.json (promotion-and-closure/v1) confirmed as the established create-only activation authority; no replacement record created.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 6,
+      "topic": "Installer retention",
+      "reconciliation": "Provider-retained NSIS installer identity referenced by identity only; local evidence custody holds reference records, not installer bytes.",
+      "disposition": "RECONCILED"
+    }
+  ],
+  "conclusion": "No material new discrepancy affects closure validity; REHP-3 closure stands; no reopening."
+}

@@ -1,0 +1,38 @@
+=== GOVERNANCE + HISTORICAL FINDINGS (§18-§28) ===
+
+Findings preserved: i5 closure-eligible; i6 CLOSED; i7 OPEN
+bounded-nonblocking (NOT closed; not used to disregard
+mandatory evidence); i8/i9/i10 CLOSED-RECONCILED;
+i11 CLOSED-RECONCILED-HISTORICAL — ACCEPTED (below);
+i12 CLOSED-RECONCILED — ACCEPTED; v1/v2 defects CLOSED-
+RECONCILED-PROSPECTIVE.
+
+i11 ACCEPTANCE BASIS (§20-§25): corrected 5/3/1=9 chronology
+preserved (4/4/1 superseded). §21 occ-1..3 verification —
+from sealed R55B8/04 + OD210-C1/03 ledgers:
+  occ-1 keygen: within aggregate ceiling (1st of admitted ≤3/
+    per-purpose ≤1); security-boundary prerequisite NOT
+    ESTABLISHED at invocation; failed at placeholder args →
+    no material; latent prerequisite violation preserved.
+  occ-2 encrypt: in-ceiling position; prerequisites (valid
+    recipient + input) absent; failed at arg validation.
+  occ-3 decrypt: in-ceiling position; prerequisites (identity
+    + ciphertext) absent; failed at input validation.
+  → "ceiling-admitted" ≠ compliant: all three were purpose-
+    prerequisite-unsatisfied at invocation; violations
+    preserved, not waived by count position.
+  occ 4-9: manual repeated attempts WITHOUT per-attempt
+    admission (automatic retries 0); rescope not retroactive.
+  Security boundary NOT ESTABLISHED; 2 compromised identities;
+  3rd unadmitted; 0 successful encrypt/decrypt; 0 admitted
+  crypto artifacts; no private-identity access made or needed.
+  C1-C5 exact sealed definitions verified in OD210-C1/04 —
+  binding, unmodified; no harness implementation/test.
+i11 = CLOSED-RECONCILED-HISTORICAL — accepted, conditions met.
+
+i12 ACCEPTANCE (§26): 208,992 + 980,000 = 1,188,992 verified;
+original report preserved; control = mechanical derivation.
+
+§27 invocation-reporting correction: superseded 4/4/1 covered
+within i11 (verified — no duplicate finding manufactured).
+§28 mechanical derivation preserved across all counters.

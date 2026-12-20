@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh3-i-mandatory-stop",
+ "schema": "rehp1bh3-i-stop/v1",
+ "deliverables": [34,35,36,37,38,39,52],
+ "created_utc_observed": "2026-12-07T08:10:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "stop_classification": "E2 ordinary test failure with allowance exhausted -> mandatory stop per sections 9/18",
+ "e1": {
+  "invocation_id": "h3i-e1", "exit_status": 4,
+  "classification": "invocation-custody defect: frozen argv named nonexistent path tests/test_governance_ecg_publication.py; zero tests collected; no evidence of test outcomes; pytest usage error, actual exit 4 observed directly",
+  "output": {"path": "e1-output.txt", "bytes": 1270, "sha256": "9f02ba331261cab24fe1435180c57a473b224098d56e0e578cfa3c18e85871ed"},
+  "correction_applied": "argv correction only (test_governance_ecg_publication.py -> test_governance_publication.py); zero source changes; consumed the single conditional correction allowance"
+ },
+ "e2": {
+  "invocation_id": "h3i-e2", "exit_status": 1,
+  "cmd": ".venv\\Scripts\\python -m pytest tests/test_governance_execution_custody.py tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q --tb=long",
+  "result": "109 collected; 108 passed; 1 failed in 20.32s",
+  "failure": "tests/test_governance_execution_custody.py::TestPostAuthorityAndLocking::test_stop_engagement_during_running_process -> assert r['exit_code'] == 0 got None",
+  "output": {"path": "e2-output.txt", "bytes": 2780, "sha256": "8241e8ae30a8a7f9428d72711ead160f0e2dc08e24faed57c6ec18d8c6fd752a", "completeness": "complete (header through summary + EXIT marker, no pipes)"},
+  "mechanism_established": "test-authoring race: engage thread may commit the stop BEFORE execute() completes reserve(); reservation REFUSED -> early return with exit_code None. Both orderings are legitimate under the accepted launch linearization (stop committed before the fence's precheck enumeration wins). The assertion exit_code==0 required the process to win the race unconditionally - too strict. Implementation mechanism not implicated: refusal path is correct; custody preservation under refusal verified by sibling tests.",
+  "implementation_status": "all 5 frozen paths implemented (4 modified + 2 new + 1 additive test); N=26 delivered (25 custody-file + 1 additive-ecg); worktree holds UNCOMMITTED implementation on branch impl/u5d0b-rehp-1b-h3-i; no candidate commit (engineering PASS not achieved)"
+ },
+ "allowances_consumed": {"E1": 1, "correction_batch": 1, "E2": 1, "E3": 0, "commit": 0, "push": 0, "draft_pr": 0, "ci": 0, "formal_A_G": 0},
+ "preserved_state": "branch impl/u5d0b-rehp-1b-h3-i with uncommitted implementation changes (budget_ledger/ecg_runner/ecg_spec/test_governance_ecg modified; execution_custody.py + test_governance_execution_custody.py new untracked); no rollback, no stash, no commit",
+ "recommended_owner_options": [
+  "authorize bounded second correction: accept both legitimate orderings in the failing test (assert stop durable + exit_code in (0,None) with custody-verified branch) OR deterministic mid-run engagement (engage after launch-record observed)",
+  "authorize revised test semantics + single E3-equivalent invocation",
+  "hold H3-I and retain implementation worktree for later disposition"
+ ]
+}

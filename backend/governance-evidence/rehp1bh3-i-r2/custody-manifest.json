@@ -1,0 +1,52 @@
+{
+ "artifact": "rehp1bh3-i-r2-custody-manifest",
+ "schema": "rehp1bh3-i-r2-manifest/v1",
+ "created_utc_observed": "2026-12-07T10:40:00Z",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/gate0a-checkpoint.json",
+   "bytes": 978,
+   "sha256": "202dc36e628f933e6475a11b3c141c81769951d8a02ebc233fee3741e2d0bfbd"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/r2-assessment.json",
+   "bytes": 13070,
+   "sha256": "63c1f8311bb7481aec20a01466fdaa7695819d5bf600cc4718fc8ea513bd7392"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/budget_ledger.py.txt",
+   "bytes": 37545,
+   "sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/ecg_runner.py.txt",
+   "bytes": 25121,
+   "sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/ecg_spec.py.txt",
+   "bytes": 18208,
+   "sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/execution_custody.py.txt",
+   "bytes": 12334,
+   "sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/preservation-inventory.json",
+   "bytes": 2305,
+   "sha256": "13b92b7c03312de27e7e00d7e75b1f49b91552cf7789d13090500a62d1046702"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/test_governance_ecg.py.txt",
+   "bytes": 27513,
+   "sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh3-i-r2/stopped-sources/test_governance_execution_custody.py.txt",
+   "bytes": 18905,
+   "sha256": "2e51a862c4f21da49bd6dd7770d86487b228d3917228917146259760b792e374"
+  }
+ ]
+}

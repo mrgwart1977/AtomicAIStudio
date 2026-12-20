@@ -1,0 +1,196 @@
+{
+  "artifact": "rehp1c1final-custody-manifest",
+  "schema": "rehp1c1final-verif/v1",
+  "deliverables": [
+    33
+  ],
+  "created_utc_observed": "2026-12-05T22:57:02Z",
+  "timestamp_provenance": "machine-observed (Get-Date).ToUniversalTime()",
+  "scope": "backend/governance-evidence/rehp1c1-final create-only artifacts + referenced external canonical evidence",
+  "self_digest_exclusion": "manifest sha256 recorded only in outer receipt, never inside manifest",
+  "artifacts": [
+    {
+      "file": "gate0a-checkpoint.json",
+      "sha256": "ecb472d59327ddfecf90a769fe955118f2b9e31402895b53be6646621f83ddbc",
+      "bytes": 3990,
+      "deliverables": [
+        1
+      ]
+    },
+    {
+      "file": "promotion-completion.json",
+      "sha256": "f0b7144412626351554a4f37e9db9abf837f4f13ec790b923f089d2a0e6bbe05",
+      "bytes": 3665,
+      "deliverables": [
+        25,
+        26
+      ]
+    },
+    {
+      "file": "readiness-preservation.json",
+      "sha256": "6831b3b6444d66e8562a9e5e8f9a7dcab78c8d808024b676d6a4a1aa35a58129",
+      "bytes": 7324,
+      "deliverables": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "file": "stage-a-reconciliation.json",
+      "sha256": "839516a55dda8574aff291673634e79b9b9b6f25663faa3bd86d25b3f97fc001",
+      "bytes": 7853,
+      "deliverables": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "file": "stage-b-merge-evidence.json",
+      "sha256": "bcf9bf2d5b6957dffce46a025475f71b045b923a711805b67a6d9a7107ac7ee3",
+      "bytes": 2475,
+      "deliverables": [
+        18,
+        19
+      ]
+    },
+    {
+      "file": "stage-c-verification.json",
+      "sha256": "7693aa73e3ade2925ad79e352bde42a6fd9fc146cbf4b92d81049f0db3195fca",
+      "bytes": 8956,
+      "deliverables": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    }
+  ],
+  "deliverable_map": {
+    "1": [
+      "gate0a-checkpoint.json"
+    ],
+    "2": [
+      "stage-a-reconciliation.json"
+    ],
+    "3": [
+      "stage-a-reconciliation.json"
+    ],
+    "4": [
+      "stage-a-reconciliation.json"
+    ],
+    "5": [
+      "stage-a-reconciliation.json"
+    ],
+    "6": [
+      "stage-a-reconciliation.json"
+    ],
+    "7": [
+      "stage-a-reconciliation.json"
+    ],
+    "8": [
+      "stage-a-reconciliation.json"
+    ],
+    "9": [
+      "stage-a-reconciliation.json"
+    ],
+    "10": [
+      "stage-a-reconciliation.json"
+    ],
+    "11": [
+      "stage-a-reconciliation.json"
+    ],
+    "12": [
+      "stage-a-reconciliation.json"
+    ],
+    "13": [
+      "stage-a-reconciliation.json"
+    ],
+    "14": [
+      "stage-a-reconciliation.json"
+    ],
+    "15": [
+      "stage-a-reconciliation.json"
+    ],
+    "16": [
+      "stage-a-reconciliation.json"
+    ],
+    "17": [
+      "stage-a-reconciliation.json"
+    ],
+    "18": [
+      "stage-b-merge-evidence.json"
+    ],
+    "19": [
+      "stage-b-merge-evidence.json"
+    ],
+    "20": [
+      "stage-c-verification.json"
+    ],
+    "21": [
+      "stage-c-verification.json"
+    ],
+    "22": [
+      "stage-c-verification.json"
+    ],
+    "23": [
+      "stage-c-verification.json"
+    ],
+    "24": [
+      "stage-c-verification.json"
+    ],
+    "25": [
+      "promotion-completion.json"
+    ],
+    "26": [
+      "promotion-completion.json"
+    ],
+    "27": [
+      "readiness-preservation.json"
+    ],
+    "28": [
+      "readiness-preservation.json"
+    ],
+    "29": [
+      "readiness-preservation.json"
+    ],
+    "30": [
+      "readiness-preservation.json"
+    ],
+    "31": [
+      "readiness-preservation.json"
+    ],
+    "32": [
+      "readiness-preservation.json"
+    ],
+    "33": [
+      "custody-manifest.json (self; digest excluded per self-digest-exclusion, recorded in outer receipt)"
+    ]
+  },
+  "external_evidence": {
+    "ci_artifacts_312": "ci-artifacts-merged-main-69881aa/governance-evidence-backend-312-47574414814-1/evidence-backend-312.jsonl sha256 99af3c16e8c94ab410aa6264271a93f4840e5b17bb5024e0cfcc5c1d1ae47b96 bytes 2884647",
+    "ci_artifacts_314": "ci-artifacts-merged-main-69881aa/governance-evidence-backend-314-47574414814-1/evidence-backend-314.jsonl sha256 3179244173f85045740922290808d1d70e7c34ce6ed954255a5185d1c89af352 bytes 2884647",
+    "installer": "ci-artifacts-merged-main-69881aa/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe sha256 2171e0ab326e70b044063a2c1fc2a0bcd7029d7c3f1282d5f2a9e5492ea01796 bytes 76722740",
+    "job_logs": "retained locally at TEMP job312.log/job314.log (observational, not canonical custody)"
+  },
+  "unexecuted_conditional_deliverables": "none - all conditional deliverables executed under Stage A PASS + Stage C PASS",
+  "independent_verification": "artifact identities assembled programmatically via sha256 over actual bytes; deliverable map derived from artifact-declared mappings"
+}

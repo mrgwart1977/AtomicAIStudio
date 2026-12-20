@@ -1,0 +1,17 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "09-pwsh7-plan",
+ "schema": "pwsh7/v1",
+ "design_only": true,
+ "current_state": "pwsh7 ABSENT on workstation (verified - no Program Files install, no Store package)",
+ "future_acquisition": {
+  "source": "github.com/PowerShell/PowerShell official MSI (owner-approved version, e.g. latest stable LTS)",
+  "verification": "MSI Authenticode signature + published SHA256 digest match",
+  "scope": "per-machine or per-user MSI",
+  "admin": "per-machine requires elevation; per-user does not",
+  "cost": "zero (OSS)"
+ },
+ "u3_obligation": "local pwsh7 behavioral qualification is separable from any remaining hosted-CI acceptance obligation - both preserved, neither waived",
+ "not_executed": true,
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

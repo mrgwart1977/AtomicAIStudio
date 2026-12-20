@@ -1,0 +1,76 @@
+{
+  "checkpoint": "gate0a-b4rr06-consolidated-closeout",
+  "authorization": "U-5d-0b beta3-B4 and RR-06 consolidated formal closure documentation authorization (owner message)",
+  "created_utc": "2026-12-03T21:27:10.454979+00:00",
+  "accepted_main": {
+    "commit": "02432a3bead4e7f2faa490e7626233d6b46eaaee",
+    "tree": "9635236ff032354c4b9d4eb40bdb63c1e895546f",
+    "parents": [
+      "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29",
+      "bd955ae4939bfcaf282072f73df866687b6612ca"
+    ],
+    "merged_main_ci": {
+      "run": 47184310267,
+      "attempt": 1
+    }
+  },
+  "proposed_branch": "docs/u5d0b-b4-rr06-consolidated-closeout",
+  "authorized_boundary": [
+    "AGENTS.md",
+    "ROADMAP.md",
+    "docs/u5d0b-b4-rr06-consolidated-closeout.md"
+  ],
+  "digests": {
+    "membership_sha256": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_sha256": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "baselines": {
+    "backend_collection": 4438,
+    "enrollment_inventory": 227,
+    "protected_membership": 1997,
+    "protected_files": 20,
+    "governance_infrastructure": 85,
+    "conditional_local_dispositions": 6,
+    "migration_head": "0030_u4"
+  },
+  "milestones": {
+    "b4i": "technically complete",
+    "b4ii": "technically complete",
+    "b4iiia": "ratified",
+    "b4iiib": "accepted",
+    "b4iiic": "technically complete",
+    "rr06a": "technically complete",
+    "rr06b": "technically complete"
+  },
+  "reconciliation_scope": "R1 complete file identities; R2 execution evidence; R3 skip inventories; R4 verification-result association; R5 newly discovered evidence",
+  "verification_matrix": {
+    "A": "Gate0/0A",
+    "B": "R1-R5",
+    "C": "documentation completeness/consistency",
+    "D": "exact 3-file boundary",
+    "E": "baseline/manifest/policy/anchor/contract preservation (read-only)",
+    "F": "markdown/reference/diff consistency",
+    "G": "one docs PR CI"
+  },
+  "expected_ci": {
+    "changes": "executed-success",
+    "frontend": "docs-path-skip",
+    "tauri_check": "docs-path-skip",
+    "package": "docs-path-skip",
+    "backend_312": "docs-path-skip",
+    "backend_314": "docs-path-skip"
+  },
+  "evidence_paths": [
+    "governance-evidence/gate0a-b4rr06-closeout.json",
+    "governance-evidence/r1-r5-closeout-reconciliation.json"
+  ],
+  "chronology_note": "recorded-local chronology; not independently authenticated",
+  "stop_on_failure": [
+    "hash mismatch",
+    "identity mismatch",
+    "unauthorized source difference",
+    "unapproved disposition",
+    "material custody failure",
+    "unexpected tracked modification"
+  ]
+}

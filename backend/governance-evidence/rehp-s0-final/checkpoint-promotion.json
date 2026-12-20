@@ -1,0 +1,21 @@
+{
+  "artifact": "rehp-s0-final-checkpoint-promotion",
+  "schema": "rehps0f-d12/v1",
+  "created_utc_observed": "2026-12-05T16:06:00Z",
+  "deliverables": [12],
+  "promoted_checkpoint": {
+    "accepted_merged_main_commit": "c66274ad88661d9a0b448e79fbf9ac30d24ac997",
+    "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2",
+    "ordered_merge_parents": ["73aac41d5933d8cec96979aba284a55be461d6f1", "6e9da61c1c66dbfca158f8238ca85745f57fb8d3"],
+    "pr": 225,
+    "fresh_merged_main_ci": {"run": 47532989052, "attempt": 1, "conclusion": "success", "all_six_executed": true},
+    "backend_sessions": "backend-312 and backend-314 canonical (4633 collected / 4623 passed / 10 established skips / exit 0, both)",
+    "packaging_verified": "NSIS installer 7a0308a3... / 76725904 B",
+    "promotion_timestamp_observed": "2026-12-05T16:06:00Z"
+  },
+  "inventories_preserved": {"collection": 4633, "passed": 4623, "skips": 10, "protected": 2190, "files": 23, "gov_infra": 87, "exceptions": 6, "migration": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "no_governance_evolution": true,
+  "no_backdating": true,
+  "note": "This create-only record carries current checkpoint authority. Tracked AGENTS.md checkpoint remains an explicitly labeled historical snapshot.",
+  "limitations_carried": ["Classification-C permanent nonblocking", "a3 recorded-digest defect", "forward-dated labels", "fastapi patch drift observed+explained"]
+}

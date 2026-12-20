@@ -1,0 +1,56 @@
+{
+  "artifact": "b3c-c3-stage-a-specification",
+  "coverage": "consolidated Stage A deliverables 1-16 per section 30",
+  "R1_architecture_reconciliation": {
+    "reusable_principles": "D+ injection model, exact-type _norm custody, domain-separated _digest identities, Refusal classification, NON_ACTIVATION table, _verify_result_integrity (C-II), isolated-consumer-registry isolation pattern, create-only evidence discipline",
+    "not_copied": "enrollment ledger architecture (mutable ledger + permits) — explicitly rejected; C-III is a bounded create-only content-addressed record namespace, not a ledger; no applicability evaluation reused as runtime service",
+    "filesystem_lessons": "B3.3/B4: check every ancestor component for reparse/symlink, exclusive-create semantics, bounded reads independent of stat, fail-closed on unsupported FS"
+  },
+  "R2_residual_limitations_carried": ["substring-prefix scanner sensitivity", "file-level allowlist granularity", "thin-adapter dependency", "shared-algorithm fixture caveat", "self-consistent fabricated content = consistency not provenance", "C-II amendment ratification history", "original-timeout causation unestablished", "stored records are NOT authenticated issuance — embedded digests establish content consistency only"],
+  "Q1_registry_preflight": {
+    "QUAL_CONSUMERS_final": ["app/domain/qualification.py", "tests/test_qualification_c1.py", "app/domain/qualification_applicability.py", "tests/test_qualification_c2.py", "app/domain/qualification_evidence.py", "tests/test_qualification_c3.py"],
+    "APP_CONSUMERS_final": ["app/domain/qualification_applicability.py", "tests/test_qualification_c2.py", "tests/test_qualification_c1.py", "app/domain/qualification_evidence.py", "tests/test_qualification_c3.py"],
+    "other_registries": "no changes — zero token collision with runtime_acquisition/runtime_enrollment/runtime_integration; new files must never contain those literals",
+    "exact_diffs": {"test_qualification_c1.py": "+2 frozenset entries", "test_qualification_c2.py": "+2 frozenset entries"}
+  },
+  "Q2_imported_symbols": {
+    "from_app_domain_qualification": ["EVALUATOR_VERSION", "NON_ACTIVATION", "MAX_INPUT_BYTES", "MAX_INT", "MAX_REASONS", "Refusal", "_ABSENT", "_NOT_ENROLLED", "_canon", "_digest", "_norm", "_refuse", "_subject_key"],
+    "from_app_domain_qualification_applicability": ["_verify_result_integrity"],
+    "stdlib": ["json", "os", "pathlib — filesystem publication surface; justification: C-III is an actual bounded filesystem operation (unlike pure C-I/C-II); os imports confined to publication/retrieval paths"],
+    "direction": "C-III -> C-II -> C-I strictly; no reverse/cycle; no mutable state exposure (dict(NON_ACTIVATION) copies); no C-I/C-II source modification"
+  },
+  "Q3_Q4_identity_and_record_schema": {
+    "four_layers": {
+      "1_subject": "qual-subject/v0 via _subject_key(subject) — rref_digest, generation_id, enrollment_instance_id|not_enrolled, profile_id, hwid_context|unbound, lcfg_context|unbound",
+      "2_attempt": "qual-attempt/v0 via _digest over {subject_key, attempt_seq:int>=1, attempt_label:str|absent, evaluator} — caller-supplied seq+label, bounded",
+      "3_result": "qual-result/v0 — embedded historical result; result_key recomputed via C-II _verify_result_integrity (structural+enum+recomputed-identity)",
+      "4_record": "qual-record/v0 via _digest over ALL record fields EXCLUDING record_key itself (no recursive self-digest)"
+    },
+    "record_fields": {"contract": "qual-record/v0", "schema_version": "'v0' only, others refused", "evidence_class": "fixed 'synthetic'", "subject": "canonical fields, must recompute to subject_key", "subject_key": "digest", "attempt": "{attempt_seq, attempt_label?}", "attempt_key": "digest", "result": "embedded qual-result/v0 (validated)", "result_key": "must equal recomputed identity", "profile_digest": "copied from result", "policy_id": "copied from result", "observation_context": "optional bounded dict — supplied historical observation notes, not authenticated", "non_activation": "exact five fields", "record_key": "post-commit computed"},
+    "unknown_fields": "rejected (closed schema)",
+    "equality_conflict": "same attempt_key+same record_key = same logical record; same attempt_key+different record_key = attempt conflict (one attempt, divergent records); record_key binds attempt so attempts can never collide on record_key alone"
+  },
+  "Q5_provenance": "matching digest = internal content consistency only; stored record never asserts actual C-I execution time, trusted issuance, real runtime measurement, operational qualification or policy authorization; classification always 'synthetic'; G1-R1 open",
+  "Q6_publication_protocol": {
+    "namespace": "{root}/qual-records/{attempt_hex}--{record_hex}.json + .{record_hex}.tmp + .lock — flat bounded dir",
+    "steps": ["normalize+validate schema/subject/attempt", "verify result integrity (C-II)", "recompute subject_key/attempt_key/result_key/record_key consistency", "capacity preflight (dir entries<=4096, aggregate+record+tmp <= 67108864)", "attempt-conflict scan (same attempt prefix, different record suffix -> ATTEMPT_CONFLICT)", "cancel ckpt1", "acquire .lock via exclusive create (single bounded attempt -> CONTENTION on FileExistsError)", "write .tmp exclusive + flush + fsync", "cancel ckpt2 -> rm tmp + release lock -> cancelled_before_commit", "target existence check under lock: identical bytes -> verified_existing; different -> CONFLICT refusal (never overwrite)", "COMMIT: os.link(tmp,final) exclusive atomic create (fails closed if exists/unsupported FS) then os.unlink(tmp)", "post-commit bounded re-read + recompute -> published | committed_unconfirmed", "cancel ckpt3 -> committed + post_commit_cancel flag", "release .lock"],
+    "logical_commit_point": "successful os.link return — content appears complete-or-absent",
+    "refusal_classes": "SCHEMA_UNSUPPORTED, REQUIRED_FIELD, UNKNOWN_FIELD, SUBJECT_MISMATCH, RESULT_INVALID (via C-II), ATTEMPT_CONFLICT, CONTENTION, CONFLICT, CAPACITY, UNSUPPORTED_FS, TRAVERSAL, CANCELLED_BEFORE_COMMIT, INPUT_NOT_MAPPING, BOUND_*"
+  },
+  "Q7_cancellation": {"checkpoints": ["before_temp (cancelled, nothing written)", "before_commit (temp removed, cancelled_before_commit)", "after_commit (committed stands; post_commit_cancel reported — never deleted)"], "no_exactly_once_claim": true, "no_rollback_after_commit": true},
+  "Q8_containment": {
+    "checks": "root resolved abspath+realpath; every component root->ns->file: is-directory + not os.path.islink + not reparse (win32 st_file_attributes & FILE_ATTRIBUTE_REPARSE_POINT=0x400, absent attr -> 0); '..' components refused; record names are module-generated hex — only root is caller-controlled; cross-volume link refused (same splitdrive); unsupported attr platform -> fail closed only for the reparse check on non-Windows (islink still applied)",
+    "simulated_vs_actual": "pure helper _unsafe_component(name)/_reparse_flag(attrs) tested directly (simulated); real-dir containment tested on tmp_path (actual, no privilege needed)"
+  },
+  "Q9_Q10_bounds": {
+    "inherited_C0_C1": "MAX_META_DEPTH=8, MAX_META_NODES=512, MAX_STRING_CHARS=4096, MAX_STRING_BYTES=16384, MAX_INT=2^53-1, finite floats, MAX_INPUT_BYTES=262144, MAX_REASONS=512, WORK_BUDGET=4194304 — via imported C-I constants",
+    "c3_specific": "MAX_RECORD_BYTES=131072 (canonical record file, enforced before write AND on read independent of stat), MAX_AGGREGATE_BYTES=67108864 (projected committed+tmp+existing), MAX_DIR_ENTRIES=4096 (namespace listing bound), MAX_OBS_GROUPS=8 (observation_context), MAX_ATTEMPTS_PER_SUBJECT=256 (scan bound)"
+  },
+  "Q11_concurrency": {"mechanism": "exclusive-create .lock only — serializes same-process threads and cross-process publications at OS level", "legal_outcomes": "exactly one of: published | verified_existing | ATTEMPT_CONFLICT | CONTENTION | refused-class; stale .lock after process death = persistent CONTENTION surfaced by reconciliation (no auto-recovery, operator action)", "no": ["global lock", "ledger mutation", "distributed-lock claim", "continuous custody", "unbounded retry"]},
+  "Q12_Q13_retrieval": {"read_record": "validate key format -> containment -> bounded read (reject >MAX_RECORD_BYTES pre-read, then parse-bounded) -> required/unknown-field -> recompute record_key + result integrity + non_activation -> status verified|absent|corrupt|unsupported_version|foreign|orphan_temp|attempt_conflict|inaccessible — observational only, no repair/adoption/delete/mutation", "reconcile_namespace": "bounded listing classifying committed|orphan_tmp|foreign|lock_present|corrupt — report-only", "immutability": "committed records never rewritten by lifecycle changes; current applicability stays a C-II concern over supplied observations"},
+  "Q14_test_matrix": "~55 nodes: 4 fixed vectors; publish/idempotent/attempt-conflict/distinct-attempt; tamper/fabricated-consistency; schema/version/field refusals; bounds (record size, aggregate capacity via direct helper, dir entries, malformed JSON, unsupported types, cyclic); traversal+reparse (simulated) + real-dir containment; foreign/orphan/lock observation; concurrency via threading.Barrier (same-attempt same-record, conflicting, distinct); cancellation x3 checkpoints; retrieval verified/absent/corrupt; historical-vs-applicability; isolation (registry+decoys+forbidden-token); non-activation x2",
+  "Q15_freeze": "complete static review incl. scanner-token self-collision check BEFORE the single commit — learned from C-II amendment history",
+  "Q16": "non_activation on every result/refusal path; publication != production installation publication",
+  "Q1_Q16_disposition_matrix": {"Q1": "preflight complete, admissions exact", "Q2": "reuse inventory fixed", "Q3": "four-layer identity specified", "Q4": "attempt-prefixed filenames + bounded scan; no ledger", "Q5": "consistency-not-provenance boundary fixed", "Q6": "tmp+link atomic commit specified", "Q7": "3-checkpoint cancellation", "Q8": "full-component containment", "Q9": "bounds table fixed", "Q10": "physical projection accounting", "Q11": "exclusive-create lock semantics", "Q12": "read-only retrieval+reconcile", "Q13": "immutable history / supplied-observation applicability", "Q14": "scenario matrix fixed", "Q15": "static-review-before-freeze", "Q16": "five declarations all paths"},
+  "readiness_decision": "PASSED — all readiness conditions met; boundary: 2 new + 2 registry-only modifications; no production-source change, no new contract, no ledger, no additional dependency, all verification achievable on this platform"
+}

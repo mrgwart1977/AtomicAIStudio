@@ -1,0 +1,39 @@
+{
+  "artifact": "rehp1b-amended-spec-publication",
+  "schema": "rehps0-d14-18-19-22/v1",
+  "created_utc_observed": "2026-12-05T15:06:00Z",
+  "deliverables": [14, 18, 19, 22],
+  "ECG_R2_publication_contract": {
+    "primitive": "non-replacing atomic publication — propose hardlink-based create-only publish: write bounded temp file in same dir -> validate -> os.link(temp,dest) (refuses if dest exists — non-replacing) -> verify dest bytes -> unlink temp. os.link is atomic namespace publication without replacement semantics; equivalent supported mechanism (e.g. O_EXCL+rename where no-replace guaranteed) permitted if os.link unavailable",
+    "fallback_prohibition": "NO overwrite-capable rename, os.replace, destination-deletion or direct finalized-file writes as fallback; unsupported semantics fail closed",
+    "requirements": ["prospective draft designation", "bounded temp artifact", "same-filesystem for link semantics", "validation before publication", "containment + reparse-point checks (no symlink/junction dest)", "non-replacing atomic publish", "finalized verification", "explicit disposition", "corrective-artifact association"],
+    "assessments": {"existing_destination": "os.link EEXIST -> conflict refused", "concurrent_same_name": "one wins link, other conflict -> refused not overwritten", "existing_substitution": "dest already exists -> refuse", "symlink_junction_substitution": "reparse-point check refuses", "unsupported_fs": "link unsupported -> fail closed, no fallback", "cross_volume": "link requires same volume -> refuse", "disk_exhaustion": "temp write fails -> failed publication preserved", "interrupted": "orphan temp cleaned on next op; dest incomplete impossible (link is atomic)", "temp_cleanup": "temp unlinked after verified publish", "post_pub_verify_failure": "dest mismatched -> conflict recorded, NOT corrected in place"},
+    "atomic_vs_durability": "namespace atomicity (all-or-nothing visible name) is NOT power-loss durability — declared boundary"
+  },
+  "ECG_R6_sensitive_evidence": {
+    "prelaunch": "custody validation BEFORE child launch — env allowlist, argv secret-pattern scan, output destination declared",
+    "env_handling": "only declared-safe env vars captured; sensitive excluded by default",
+    "argv_sensitivity": "args scanned for secret-like patterns; flagged -> restricted handling",
+    "restricted_raw": "full output retained access-limited",
+    "derived_redacted": "shareable copy with redaction metadata {redacted, reason, span-classes} — never claimed byte-identical",
+    "output_destination": "declared evidence root only",
+    "safe_failure": "unsafe custody -> refuse before launch",
+    "error_report_sensitivity": "error paths scanned too",
+    "no_real_creds_in_fixtures": true, "synthetic_sentinels": "test fixtures use synthetic secret-like sentinel values",
+    "no_exhaustive_detection_claim": true,
+    "no_silent_raw_rewrite": true
+  },
+  "ECG_R7_resource_bounds": {
+    "proposed_limits": {"spec_size_bytes": 65536, "argv_count": 256, "arg_length": 8192, "env_entries": 256, "env_value_length": 8192, "metadata_depth": 16, "metadata_nodes": 4096, "exec_budget": 100, "exec_timeout_seconds": 5400, "lock_timeout_seconds": 300, "stdout_bytes": 10485760, "stderr_bytes": 10485760, "total_evidence_bytes": 104857600, "dir_entries": 10000, "cleanup_seconds": 60},
+    "rationale": "bounds bound any single execution's custody footprint while accommodating real backend/log output (10MiB/100MiB totals); spec/metadata bounds prevent pathological specs; budget 100 covers milestone-scale budgets; timeout 5400 > CI 75min leg; lock 300s prevents deadlock; cleanup 60s bounded reap",
+    "exhaustion": "each limit has declared disposition: refuse (spec/env/argv), truncate+PARTIAL classification (output), fail-closed (locks/timeouts), conflict (dir entries)"
+  },
+  "bootstrap_independent_verification": {
+    "rule": "unaccepted ECG candidate is NOT the authoritative verifier of its own correctness",
+    "verification": "established independent procedures + P1-P10 for formal acceptance",
+    "synthetic_children": "ECG may run authorized synthetic test children inside regression tests",
+    "no_global_routing": "do NOT route all dev commands through unaccepted candidate",
+    "no_workflow_no_production": true,
+    "adoption_boundary": "prepared for REHP-1E integrated verification"
+  }
+}

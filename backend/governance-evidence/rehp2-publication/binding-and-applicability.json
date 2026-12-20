@@ -1,0 +1,20 @@
+{
+ "applicability": {
+  "note": "OD89 authorized explicit handling of inapplicable producers; no silent fallback",
+  "producer_failed_cancelled": "fail closed before packaging verification",
+  "producer_skipped": "explicit dep-ref-producer/v1 record; actual check conditionally inapplicable; lock diagnostic still enforced"
+ },
+ "binding_dimensions": {
+  "commit": "explicit --expect-commit github.sha",
+  "completeness_outcome": "needs.backend-312.result == 'success' gate + strict record shape",
+  "interpreter_platform": "transitive via producer's enforced environment check --expect-env-key",
+  "inventory_digest": "full entry-level comparison (stronger than digest equality)",
+  "lock_digest": "transitive via producer's enforced evaluate-drift vs exact lock",
+  "producer_job": "explicit --producer-job backend-312 vs binding.ci_job",
+  "repository": "transitive via run+commit binding",
+  "run_attempt": "explicit --expect-attempt github.run_attempt",
+  "run_id": "explicit --expect-run github.run_id",
+  "tree": "carried in record binding; implied by commit hash"
+ },
+ "schema": "r2p-binding/v1"
+}

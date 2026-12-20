@@ -1,0 +1,23 @@
+{
+ "schema": "rgh1c5b1a-cont-record/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1a-cont",
+ "authority": "DEC-RGH1C5B1A-OD54 continuation — truncation recovery, partial evidence acceptance and checkpoint-controlled provisioning",
+ "created_utc_observed": "2026-12-10T21:31:30Z",
+ "continuation_gate": "PASS — identities, 54/221 custody, ruleset 7/bypass-0/active, worktree b6c84b28+4, local main 3fecfeda, no unexpected provisioning/credential ops/occurrences",
+ "partial_package": "rehp1civ-a-rgh1c5b1a sealed: manifest c271efed4101d281d43cc6a772d5b89c8bb0a8af6103230d15d76a18b7d99beb, 4 entries, preserved byte-for-byte",
+ "findings": {
+  "F-AS-16..19": "in sealed partial package",
+  "F-AS-20..25": "f-as-20-25-reconciliation.json"
+ },
+ "checkpoints": "o54-checkpoint-dispositions.json",
+ "principal_inventory": "owner mrgwart1977 sole collaborator; 0 invitations/deploy-keys/webhooks; installed apps UNKNOWN (unlistable) — claim D remains open; claims A-C supportable-in-design but moot",
+ "upstream_governance": "ruleset 26991619 unchanged — 7 contexts @15368, reviews 0, strict, bypass []",
+ "outcome": "OUTCOME N — IMPLEMENTATION NOT RECOMMENDED BY OWNER DECISION: retain Alternative A+ as standing actor-separation control; shared-principal limitation permanently disclosed under AT-10; RGH-1C5 actor-separation implementation abandoned at owner discretion",
+ "rgh1d_dependency_note": "per established terms, an explicitly owner-accepted no-implementation outcome may satisfy the actor-separation decision dependency for RGH-1D — owner acceptance recorded here",
+ "a_plus_standing": "Alternative A+ and AT-01..10 remain fully effective; seven-context governance unchanged; substantive/mechanical authorities unchanged; candidate-controlled workflow / same-provider / duplicate-context limitations retained",
+ "migration_readiness": "moot — no migration; OD55 never activated",
+ "historical_findings": "all preserved incl. F-PCS4-01..13, F-AS-01..25, OD51-OD53 records; no rescission",
+ "track_a": "deferred; OD54 partial + continuation evidence in future archive scope",
+ "subsequent_stages": "all held; no RGH-1C5-B1-B/B2/C1/C2/D activation",
+ "no_mutation": true
+}

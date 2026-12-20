@@ -1,0 +1,40 @@
+{
+  "artifact": "rehp1bh0-gate0a-checkpoint",
+  "schema": "rehp1bh0-gate0a/v1",
+  "deliverables": [1, 2],
+  "created_utc_observed": "2026-12-06T16:45:00Z",
+  "timestamp_provenance": "machine-observed",
+  "owner_authorization": {
+    "instruction_title": "ATOMIC AI STUDIO - REHP-1C-III OWNER ACKNOWLEDGEMENT AND REHP-1B-H0 EXECUTION CUSTODY GUARD SAFEGUARD HARDENING ARCHITECTURE ASSESSMENT AUTHORIZATION",
+    "decisions": "DEC-REHP-248-263",
+    "scope": "bounded read-only architecture assessment + create-only evidence publication; no implementation branch required"
+  },
+  "accepted_checkpoint": {
+    "main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "verified_origin_main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7 (fetched; identical)",
+    "pr_229": {"state": "MERGED", "merge_commit": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "ordered_parents": ["309b25cb7808c613726931366121c270dc5b7f7c", "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"]},
+    "merged_main_ci": {"run": 47662118069, "attempt": 1, "conclusion": "success", "six_contexts": "changes/frontend/tauri-check/package/backend-3.12/backend-3.14 all executed and passed"},
+    "backend_evidence": {"b312": "c5c75cd2d9dc231404d842b921bc130414f445624c14b7986c94ed31029594d7 (2,936,480 B)", "b314": "ac0fbdb3945b3268a59b7f0e724f4d45752934e58f781e2b9b2afe889a19ae6b (2,936,480 B)"},
+    "promotion": "rehp1c3-final promotion record; Tier-2 = 231; membership 5aeb48be... and policy d3b7d962... unchanged",
+    "final_custody_manifest": "cf7b8c00ec839ca5f8612dd93ecb8beefbe372de1cb02e016bba865837aff962 (3,416 B, 10 physical entries / 45 logical deliverables)",
+    "inventories": "collection 4777 / CI 4767+10 / local 4760+17 / ECG 33 / pub 14 / UEM 12 / TEI 32 / AEC 53 / ver-rep 87 / tier2 231 / qual 193 / enr 227 / protected 2190 in 23 files / 6 conditional local exceptions / migration 0030_u4"
+  },
+  "gate0_verifications": {
+    "worktree": "HEAD=ec31cd1; zero tracked modifications; untracked evidence dirs only",
+    "ruleset": "26991619 active",
+    "otel_pin": "opentelemetry-api==1.45.3",
+    "backend_timeouts": "timeout-minutes: 75 on both legs",
+    "migration": "0030_u4",
+    "historical_fingerprints": "multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 + pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 (recorded, prior recomputation MATCH)",
+    "contracts_non_activation": "10 fingerprint units, 8 contract families, cached identity/evidence semantics, all five non-activation declarations preserved",
+    "unrelated_holds": "all section-32 holds preserved"
+  },
+  "permitted": [
+    "read-only static source inspection (ecg_spec.py, ecg_runner.py, budget_ledger.py, publication.py, tests, retained evidence)",
+    "create-only JSON artifacts under backend/governance-evidence/rehp1bh0/"
+  ],
+  "prohibited": "per section 35: zero source/test/doc modifications, zero pytest/collection/verifier/diagnostic/benchmark invocations, zero commits/pushes/PRs/merges/CI triggers, zero credential/permission changes, zero promotions/deletions/overwrites",
+  "mandatory_stop_conditions": "section 31 adopted verbatim; preserve actual evidence; no automatic recovery",
+  "procedures": "P1-P10 applied"
+}

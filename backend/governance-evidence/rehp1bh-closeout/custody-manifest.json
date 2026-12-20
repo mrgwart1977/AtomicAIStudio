@@ -1,0 +1,50 @@
+{
+ "artifact": "rehp1bh-closeout-custody-manifest",
+ "created_utc_observed": "2026-12-08T00:24:30Z",
+ "dec": "DEC-REHP-1066..1105",
+ "entries": [
+  {
+   "bytes": 3090,
+   "path": "backend/governance-evidence/rehp1bh-closeout/authorization-accounting.json",
+   "sha256": "9c726c59546659403e43d3064c460727d3e64374681d9b162723f73fcbad1306"
+  },
+  {
+   "bytes": 1731,
+   "path": "backend/governance-evidence/rehp1bh-closeout/candidate-record.json",
+   "sha256": "03488be7a1834be44d21ef7015aae90ecf00b0fde7e5e8e632f18bd234bf7e4e"
+  },
+  {
+   "bytes": 1911,
+   "path": "backend/governance-evidence/rehp1bh-closeout/documentation-change-inventory.json",
+   "sha256": "47e3e5700b171cb2d7236caf317164ff816ff4754cd1be522fc8b5870a8ae456"
+  },
+  {
+   "bytes": 6660,
+   "path": "backend/governance-evidence/rehp1bh-closeout/gate0a-checkpoint.json",
+   "sha256": "c375e11d0d8d4269f207cbacdbea87336e490d571253a570bc68aace095c1a9d"
+  },
+  {
+   "bytes": 9179,
+   "path": "backend/governance-evidence/rehp1bh-closeout/r1-r24-dispositions.json",
+   "sha256": "4d849d64f177feafb2978fa628c02ca72607a2c202894100461b9feac887a66b"
+  },
+  {
+   "bytes": 1764,
+   "path": "backend/governance-evidence/rehp1bh-closeout/stage-g-record.json",
+   "sha256": "7535eaeec757b582ce790e4c53119b784593c3795ec79e2d4d012cc2624e3435"
+  },
+  {
+   "bytes": 4464,
+   "path": "backend/governance-evidence/rehp1bh-closeout/stage-p-documentation-freeze.json",
+   "sha256": "4f3465d937c4db9b7ac4207fd7c00d08097ef244c73d492b9ffbeb2d83fa6cb2"
+  },
+  {
+   "bytes": 3841,
+   "path": "backend/governance-evidence/rehp1bh-closeout/stage-v-record.json",
+   "sha256": "8ed14ff82bcf9f69698d730a17aa844f6986facf72a7d682582f5b29ec1d6f85"
+  }
+ ],
+ "entry_count": 8,
+ "schema": "custody-manifest/v1",
+ "timestamp_provenance": "programmatic assembly - digests measured, not transcribed"
+}

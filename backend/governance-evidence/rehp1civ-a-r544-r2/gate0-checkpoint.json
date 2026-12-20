@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-r544r2-gate0",
+ "schema": "rehp1civ-a-r544r2-g0/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "result": "PASS",
+ "accepted_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "accepted_baseline": 4905,
+ "r5_stop": "original R5 mandatory stop preserved — effective",
+ "rc_u": "preserved",
+ "immutable_candidates": {
+  "r54": {"commit": "075b2e943b078441140cea835d3f11c6eb159e32", "tree": "d355b2eac15102b57de184d782bee427452a7e10"},
+  "r542": {"commit": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a", "tree": "ac737f79838f97c967cd24ee6e6c3758af101cfc"},
+  "r544r1": {"commit": "10951e334456855e9e1a6eb42d0f008bd6f85f3d", "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9"}
+ },
+ "candidate_head": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "ordered_ancestry": ["10951e334456855e9e1a6eb42d0f008bd6f85f3d", "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a", "075b2e943b078441140cea835d3f11c6eb159e32", "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f"],
+ "ancestor_check": "git merge-base --is-ancestor 15367c35 HEAD -> true",
+ "worktree": "AtomicAIStudio-r544 @ fix/rehp1civa-r544-failure-arbitration — clean (0 porcelain entries)",
+ "remote_publication": "none — branch absent on origin (0 refs); no PR; no merge",
+ "original_evidence": "rehp1civ-a-r544/: owner-disposition 83734e89 (1847B), design-readiness 3fc4c8a9 (7192B), source-freeze ccb5b491 (2156B), mandatory-stop-v2 d9aa9358 (2664B) — all byte-verified",
+ "recovery_evidence": "rehp1civ-a-r544-r1/ manifest 107b984213cf03fb16fabb2b96a0a02ee6b1a5e32996ab4944c54a6e49eb942e (1592B, 9 entries) + receipt 3d487f61 (312B) — all 9 entries byte-verified",
+ "frozen_fingerprints": {
+  "original": {"jobs.py": "65e9f507", "timeline_export.py": "2278283d", "test": "a0adf410"},
+  "corrected": {"jobs.py": "24946de0", "timeline_export.py": "2278283d", "test": "a0adf410"}
+ },
+ "verification_inventories": "original V2 failed occurrence preserved (no success credit); fresh V1–V6-R1 each exactly once, all recorded with actual exit statuses",
+ "protected_membership": "2,190 manifest nodes + 12 N_A retained — unchanged; policy digest d3b7d962 unchanged",
+ "non_activation": "production_trust:false, execution_eligible:false, operational_qualification:unestablished, trusted_enrollment:unestablished, installation_publication:not_performed"
+}

@@ -1,0 +1,72 @@
+{
+  "artifact": "u5d0b-b3c-c4a-disposition-policy-assessment",
+  "NON_AUTHORITATIVE": true,
+  "existing_policy": {
+    "schema": "disposition-policy/v2",
+    "status": "ratified",
+    "default_disposition": "pass",
+    "exception_count": 6,
+    "exceptions": [
+      {
+        "nodeid": "tests/test_execbind_u5d0.py::test_symlink_escape_refused",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlinks-not-permitted"
+      },
+      {
+        "nodeid": "tests/test_execbind_u5d0.py::test_gate_containment_escape_refuses",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlinks-not-permitted"
+      },
+      {
+        "nodeid": "tests/test_runtime_integrity_u5d0b.py::test_reparse_point_refused",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlink-privilege-unavailable"
+      },
+      {
+        "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlink-privilege-unavailable"
+      },
+      {
+        "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlink-privilege-unavailable"
+      },
+      {
+        "nodeid": "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused",
+        "environments": [
+          "local-windows-py3.14"
+        ],
+        "disposition": "skipped",
+        "reason": "env.symlink-privilege-unavailable"
+      }
+    ],
+    "authoritative_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "local_vs_ci": "all six exceptions are local-windows-py3.14 conditional skips; none in CI; unprotected skips are policy-independent observables",
+  "qualification_disposition": "all 193 qualification nodes call-passed in all five retained canonical sessions - zero skips/xfails/xpasses/errors; ZERO new conditional exceptions required; no speculative exceptions created",
+  "proposed_policy": {
+    "semantic_change": "NONE - canonical policy representation (approved_exceptions + default_disposition + schema) unchanged; enforcement fields do not reference membership",
+    "proposed_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b (UNCHANGED - derived from policy_canonical() semantics, not asserted)",
+    "metadata_options": [
+      "option-1 no file change (minimum boundary, recommended)",
+      "option-2 provenance annotation referencing C-IV-B authorization - POLICY_CHANGE classification, digest unchanged since provenance excluded from canonical; requires explicit owner ratification"
+    ]
+  },
+  "no_broadening": "no wildcard, no new exception, no weakened exact-match, no reinterpretation of any failure"
+}

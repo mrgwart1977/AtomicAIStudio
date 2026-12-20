@@ -1,0 +1,20 @@
+{
+ "acquisition_plan": "acquire-resolver -> verify-resolver-artifact -> -m pip offline bootstrap -> verify-resolver -> emit-requirements -> acquire-wheelhouse -> verify-wheelhouse -> offline hash-enforced install -> editable build",
+ "approved_hosts": [
+  "pypi.org",
+  "files.pythonhosted.org"
+ ],
+ "artifact_population": {
+  "backend": 39,
+  "backend314": 39,
+  "package": 38,
+  "resolver": 1
+ },
+ "resource_bounds": {
+  "backend_timeout_min": 75,
+  "exact_locked_artifact_set": true,
+  "no_unbounded_resolution": true,
+  "package_timeout_min": 30
+ },
+ "schema": "r2p-envelope/v1"
+}

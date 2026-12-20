@@ -1,0 +1,34 @@
+{
+  "schema": "pcs6cr2-hyprecon/v1",
+  "reconciliation": [
+    {
+      "id": "H2",
+      "od137": "SUPPORTED",
+      "od138": "STRONGLY-SUPPORTED-LOCALLY-CONFIRMED-STRUCTURE",
+      "detail": "single-shot 15s + catch{} seam confirmed real; cold path does real subprocess work (~2.7s); local env did not produce >15s — mechanism is plausible-runner-condition-dependent, NOT reproduced"
+    },
+    {
+      "id": "H7",
+      "od137": "PLAUSIBLE-ENABLING",
+      "od138": "PLAUSIBLE-UNVERIFIED",
+      "detail": "local box absent hosted-runner contention; the ~5.5x slowdown needed to exceed 15s is consistent with cold VM+Defender scanning but unproven"
+    },
+    {
+      "id": "H8",
+      "od137": "CONFIRMED-DESIGN",
+      "od138": "CONFIRMED-REPRODUCED",
+      "detail": "exact smoke ran 5x: catch{} still discards all diagnostics; the failure message misattributes models->registry"
+    },
+    {
+      "id": "H1-H6,H9,H10",
+      "od138": "NO NEW LOCAL EVIDENCE; contradicted-by-local-success only in mechanism-magnitude, not class",
+      "detail": "frozen packaging/materials identical in both builds; local success does not exonerate a runner-conditioned packaging/env defect"
+    }
+  ],
+  "classification": {
+    "historical_root_cause": "NOT ESTABLISHED",
+    "local_reproducible_mechanism": "NOT REPRODUCED (0/20 launches failed)",
+    "strongly_supported": "timeout-boundary design vulnerability (single 15s shot + swallowed diagnostics)",
+    "missing_evidence": "backend stderr/out + actual response for the failed occurrence — permanently unrecoverable for 49464062375"
+  }
+}

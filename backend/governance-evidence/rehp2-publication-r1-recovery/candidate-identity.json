@@ -1,0 +1,20 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "branch": "impl/rehp2-dependency-lock-foundation",
+ "commit": "033ad51f563f9bbe47c3e5f48d49ffafd8691fc4",
+ "diff": {
+  "deletions": 20,
+  "files": 4,
+  "insertions": 343
+ },
+ "files": [
+  ".github/workflows/ci.yml",
+  "backend/governance/dep_lock.py",
+  "backend/tests/test_governance_dep_lock.py",
+  "backend/tests/test_governance_verifier.py"
+ ],
+ "frozen_before_canonical": true,
+ "kind": "candidate-identity/v1",
+ "parent": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+ "tree": "459d31597d6aadff6cb4d06f7baf92d7df3b9bcc"
+}

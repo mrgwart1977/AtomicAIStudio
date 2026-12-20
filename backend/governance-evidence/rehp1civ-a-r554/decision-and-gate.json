@@ -1,0 +1,25 @@
+{
+ "artifact": "rehp1civ-a-r554-decision-gate",
+ "schema": "rehp1civ-a-r554-dg/v1",
+ "created_utc_observed": "2026-12-09T02:51:20Z",
+ "decision_identity": "DEC-R554-OD13 — promotion+closure owner decision under DEC-R551-01-45 governance (OD namespace continued; no identifier reused)",
+ "authorizes": "F237 supersession, criterion-based F238 resolution, RC-U resolution-by-supersession, F243 dependency-ordered release, baseline promotion to 4,932 collection set, formal R5.5 closure, IV-A closure subject to criterion satisfaction, evidence publication",
+ "does_not_authorize": "source/test/workflow changes, test/CI execution, tracked-repo changes, new milestones, production/release",
+ "authority_recovery": "original R5.5-4 authority = charter sub-stage 4 'supersession+promotion+closure' (gate0a D9) + OD-2/3/4/6 finding dispositions + U9/U10 + r55-readiness P14 promotion contract; prospective detail supplied by this DEC, distinguished from historical requirements; no manufactured records",
+ "gate0": {
+  "merged_main": "d9a137cd979ce04de7c922af1fc6965727f097c8 / tree 30ef95d450100372b6901bcd9339859fb0848df9 / parents [15367c35, 7f88cbbc]",
+  "successor": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0 parent 10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "pr237": "MERGED (mergeCommit d9a137cd)",
+  "remote_main": "d9a137cd — live-verified, unmoved post-merge",
+  "remote_branch": "fix/rehp1civa-r544-failure-arbitration @ 7f88cbbc preserved",
+  "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 preserved",
+  "worktree": "clean (0 porcelain)",
+  "cumulative_inventory": "4 authorized files; blobs timeline_export.py d58fd578, jobs.py (chain), test_c5b_export_cancel.py (A), test_n1d_composite.py bf3e377e",
+  "baseline": "existing protected collection baseline 4,905; protected membership 2,190+12 N_A digest-enforced",
+  "result": "PASS"
+ },
+ "custody_9_packages": "all 9 manifests+receipts verified, 80 entries, zero mismatches",
+ "merged_main_evidence_reverified": "run 48204783673 att1 push on d9a137cd: 6/6 success; both backend JSONLs: 4,932 complete / 4,922 passed / 0 failed / 10 skips (frozen set exact); asserted tree 30ef95d4; 5 mandatory identities pass both legs; zero protected skips under existing baseline",
+ "historical_failures": "run 48058253844 att1 (masked-exit precedence) + V5-R551 (observed-cancel cleanup-ordering) preserved FAILED permanently; partially-overlapping classification unchanged",
+ "result": "PASS"
+}

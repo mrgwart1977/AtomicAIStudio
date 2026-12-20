@@ -1,0 +1,18 @@
+{
+ "artifact": {
+  "byte_match": true,
+  "bytes": 1950951,
+  "expected_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+  "filename": "pip-26.3-py3-none-any.whl",
+  "observed_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+ },
+ "metadata": {
+  "bytes": 6671,
+  "of_max": 3,
+  "request": "https://pypi.org/pypi/pip/26.3/json",
+  "request_number": 1,
+  "status": 200
+ },
+ "schema": "r2p-resolver/v1",
+ "separation": "bootstrap tool (bundled pip) vs qualified wheel vs installed resolver identity distinguished"
+}

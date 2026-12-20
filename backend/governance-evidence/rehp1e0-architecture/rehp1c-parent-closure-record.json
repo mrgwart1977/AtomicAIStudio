@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1c-parent-closure-record",
+ "schema": "authoritative-closure-record/v1",
+ "created_utc_observed": "2026-12-12T13:39:04Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "authority": "DEC-REHP1E0-OD77 / owner decision OD-E0-02 Outcome B",
+ "outcome": "B - parent closure required; all originating prerequisites already satisfied; closed via this create-only authoritative record using existing qualifying evidence only",
+ "effective_utc": "2026-12-12T13:39:04Z (effective at sealed package publication)",
+ "determination": "originating program convention requires per-milestone formal closure; the OD69 IV-D closure record explicitly listed 'broader REHP-1C parent program' as NOT closed; no authority establishes that parent closure is unnecessary; therefore a distinct closure act was required and all prerequisites were already satisfied",
+ "closed_scope": {
+  "closed": [
+   "REHP-1C parent milestone (d1011: AEC + temporal integrity + minimum unified manifest; MANDATORY pre-qualification; depends REHP-1B)",
+   "REHP-1C-I UEM representation layer - PR #227 merged 2026-12-05 (uem.py: canonical_bytes, record_identity, manifest_digest, occurrence_identity)",
+   "REHP-1C-II temporal evidence integrity evaluator - PR #228 merged 2026-12-05 (tei.py/temporal.py)",
+   "REHP-1C-III AEC pure completeness evaluator + 53 regression identities - PR #229 merged 2026-12-06",
+   "REHP-1C-IV program - formally closed 2026-12-11T19:30:00Z (OD69, authoritative-closure-record/v1): IV-A observer #237 d9a137cd, IV-B evaluator #245 0f73761c, IV-D docs #246 e4dc7d6b"
+  ],
+  "acceptance_evidence": "d1011 acceptance criteria demonstrated: completeness checker blocks missing mandatory evidence (AEC + aec_eval ratified with N_A 12 + N_B 33 inventories + evidence-enforce CI step); ordering validation works (TEI ratified #228); minimum unified manifest (UEM #227); all merges exact-head with fresh merged-main verification",
+  "not_closed": [
+   "REHP-1E",
+   "REHP-2..6",
+   "ECG-PCT",
+   "G1-R1",
+   "RGH-1D",
+   "REQ-1D-10 (deferred)",
+   "any production/operational claim",
+   "any other milestone"
+  ]
+ },
+ "boundary": "no documentation commit executed or required by OD-E0-02; no verification re-execution; qualifying evidence = existing merged-main verification + OD69 closure + ratified inventories; descriptive doc drift (ROADMAP/AGENTS staleness) remains scheduled for a later PCS cycle",
+ "non_activation": {
+  "production_trust": false,
+  "execution_eligible": false,
+  "operational_qualification": "unestablished",
+  "trusted_enrollment": "unestablished",
+  "installation_publication": "not_performed"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-PCS5C-OD106",
+ "backend_314": "CANCELLED before evidence emission - no qualifying backend-314 evidence exists for this occurrence; not reclassified",
+ "collection": "5138 identities, complete, ZERO duplicates",
+ "digests": {
+  "order": "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+  "recipe": "nodeid-*-lf-utf8/v1 LF-join no trailing newline - independently recomputed EXACT",
+  "set": "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527"
+ },
+ "dispositions": "5128 passed / 10 skipped / 0 failed / 0 errors / exitstatus 0; setup-skips 9 + call-skip 1 accounted; zero protected-node skips",
+ "header_binding": "commit a65e2291, tree 7705be96, run 49157399437/1, env ci-windows-py3.12, CPython 3.12.10 win32 AMD64 pytest 9.2.0",
+ "kind": "backend-leg-verification/v1",
+ "leg": "backend-312 (the only completed backend leg)",
+ "mandatory_identities": "32+45+42+30+98 populations verified present via exact canonical set-digest match",
+ "rehp2_enforcement": "dep-enforcement + environment-identity artifacts custodied for backend-312 and package legs"
+}

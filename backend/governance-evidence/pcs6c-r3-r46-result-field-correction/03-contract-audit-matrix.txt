@@ -1,0 +1,31 @@
+BOUNDED PRODUCER-TO-CONSUMER AUDIT — all 37 cases, frontier VS-16..VS-36
+FIELD INVENTORY (source-verified counts, unit=expect-expression):
+verdict x17, latency x2, diffs x1 + helper-mediated T0_mutation/events.
+PRODUCER COVERAGE:
+  res["verdict"] <- :392(DEADLINE-BREACH self) or :396(verdict.json) OK
+  res["T0_mutation"] <- :388 run_inject OK; events <- :402 OK;
+  latency <- :422-431 OK; custom fields self-set by each custom case;
+  nested <- sequencer contract (VS-27/34/36, e6f7b4a0 staged);
+  res["diffs"] <- NOWHERE (F-2-844, corrected in r5).
+FRONTIER SATISFIABILITY (static):
+  VS-16 still-missing post-check + STOP_OK/IN_WINDOW — satisfiable
+  VS-17 REFUSED-IDENTITY (poisoned sha256) — satisfiable (refusal path)
+  VS-18 corrected predicate + clock_agreement — satisfiable (R44 PASS)
+  VS-19 custom KILL-TEST workload_tree_dead — self-produced, satisfiable
+  VS-20 nviol==1 + STOP_OK — events produced, satisfiable
+  VS-21 PASS verdict + stdout/stderr io markers — satisfiable
+  VS-22 STOP_OK + descendant stdout — satisfiable
+  VS-23 STOP_OK+IN_WINDOW+violation-event — satisfiable
+  VS-24 STOP_OK+IN_WINDOW — satisfiable
+  VS-25 REFUSED-IDENTITY (poisoned runtime.sha) — satisfiable
+  VS-26 DEADLINE-BREACH (hang workload, wl_bound_s=3) — self-set path
+  VS-27/34/36 nested seq dict (case3_not_launched/complete_ledger/
+    primary_failure_preserved) — sequencer-produced keys; contract-bound
+  VS-28 verdict!=PASS + IN_WINDOW — satisfiable (unlike VS-15's diffs)
+  VS-29/30/31 PASS + observer-stats .get(defaults): missing->default->
+    conservative FAIL — fail-CLOSED direction (correct pattern)
+  VS-32 cycle-test self-counted handles/threads — satisfiable
+  VS-33 burst 300 + violation-event — satisfiable
+  VS-35 OWNERSHIP-TIMEOUT rc/fields self-set — satisfiable
+RESULT: VS-15/diffs is the ONLY never-populated consumer field; zero
+  additional confirmed defects; frontier statically satisfiable.

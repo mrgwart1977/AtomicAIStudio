@@ -1,0 +1,33 @@
+{
+  "schema": "pcs6cr2-preflight/v1",
+  "interpreter": {
+    "local_qualified": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv (Python 3.14.7, ratified local-windows-py3.14 env, PyInstaller 6.22.3)",
+    "alternative": "uv CPython 3.12.16 (unused — patch-diff vs CI 3.12.10, no advantage)",
+    "ci_reference": "windows-2025 + setup-python 3.12.10"
+  },
+  "declared_difference": "local frozen build uses 3.14.7 interpreter + locally installed wheel set vs CI 3.12.10 + freshly resolved locked wheels — recorded environment difference per section 17; mechanism under test (cold hardware.probe subprocess latency) is not interpreter-version sensitive",
+  "ffmpeg": "vendor/ffmpeg/bin+licenses copied from main worktree staged n9.0.2 win64-lgpl-shared-9.0; manifest-pinned",
+  "build_command": "maintained: backend/.venv/Scripts/pyinstaller atomic-backend.spec --noconfirm (cwd=src/backend)",
+  "spec_datas": [
+    "app/db/alembic -> backend_res/alembic",
+    "vendor/ffmpeg/bin -> ffmpeg/bin",
+    "vendor/ffmpeg/licenses -> ffmpeg/licenses"
+  ],
+  "spec_hiddenimports": "collect_submodules(uvicorn|websockets|app) + email_validator + httptools + watchfiles; excludes pytest/pytest_asyncio/ruff/tkinter/av",
+  "smoke_contract": {
+    "args": "--port 8899 --token smoketok --data-dir <d>",
+    "health": "90 x (3s timeout + 1s sleep)",
+    "compat": "ONE Invoke-RestMethod TimeoutSec=15 + X-Atomic-Token header; $r.models.Count -gt 0; catch{} swallows all",
+    "fail_msg": "frozen backend healthy but /api/compatibility empty — adapter registry incomplete"
+  },
+  "free_disk_bytes": 79333806080,
+  "os": "Windows 11 Home 10.0.26300",
+  "cpu": "11th Gen Intel Core i7-11700F",
+  "isolation": {
+    "workdir": "C:/Projects/atomic-ai-studio/.od138-work/",
+    "loopback": "127.0.0.1 ephemeral ports",
+    "data": "fresh synthetic data-dir per cold trial",
+    "no_user_projects": true,
+    "cleanup_owner": "this stage"
+  }
+}

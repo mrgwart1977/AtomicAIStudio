@@ -1,0 +1,40 @@
+=== FINAL STATIC INVENTORY + RETENTION ===
+
+GEN-1 (frozen, sha 4104bbfb verified): 3,677 files / 1,999,870,749 B;
+git-candidates 3,540 / 54,938,133 B; archive-eligible 137 /
+1,944,932,616 B; unique objects 136 / 1,941,751,409 B. Dedup pair
+od93/od96 3,181,207 B verified (both logical paths preserved;
+1,944,932,616−3,181,207=1,941,751,409 ✓). Boundary frozen — no
+successor material folded in.
+
+GEN-2 (sealed, boundary through-R55B3 + od206 artifacts): 48 files /
+102,883,273 B / 48 unique; 12 archive objects / 54,745,038 B;
+covers R55B–R55B3 packages + all tooling (zip/proof/key/policy/
+8 members/LICENSE) + v2 source+runs + attestation + gh.exe.
+Cross-generation overlap vs gen-1: 0.
+
+SUPPLEMENTAL (through-R55B5 + pending-R55B6;
+supplemental-inventory.json): 34 files / 13,476,378 B / 32 unique /
+9,533,537 B unique. Archive-eligible unique objects: 3 /
+9,391,489 B — canon-v2-draft-run1.json (2,057,531), canon-v2-result.json
+(3,409,336), canon-v3-run1.json (3,924,622; run2 byte-identical →
+dedup). Git-tier remainder ~31 files. Each item carries path/bytes/
+sha256/package/role/tier/dup/sensitivity/pub_review fields;
+classification uses role+content, not blanket size threshold.
+R55B6 package: self-reference avoided — excluded from its own sealed
+inventory; its post-seal contribution is a pending recorded dependency
+(manifest-defined entries + manifest; enumerated separately at the
+next boundary). No blanket allowance introduced.
+
+TOOLING RETENTION: release archive (127128b0), official digest,
+attestation evidence, Sigsum proof (unverified), sigsum key+policy,
+8 installed members + LICENSE + nested-historical subtree note,
+gh.exe identity — all retained for long-term recoverability; no
+secrets; future decryptability not behaviorally demonstrated.
+
+PUBLICATION BOUNDARY: Git-candidate = prospective only; per-file
+security+redistribution review mandatory before R56; G-C10
+requirement preserved; archive classification ≠ publication approval.
+
+NO DELETION: zero source deletion/relocation/migration; originals
+preserved regardless of inventory membership.

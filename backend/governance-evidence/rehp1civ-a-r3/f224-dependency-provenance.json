@@ -1,0 +1,11 @@
+{
+ "artifact": "rehp1civ-a-r3-f224",
+ "schema": "rehp1civ-a-r3-f224/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "frozen_inventory": "39 packages, expected hashes from PyPI index metadata, all 39 acquired wheels sha256-verified (wheel-custody.json)",
+ "interpreter": "local 3.14.7 (C:/Python314) vs CI 3.14.10/3.12.10 - NO equivalence claim; difference documented, within authorized boundary (env_key local-windows-py3.14 semantics)",
+ "editable_association": "finder->AtomicAIStudio-rehp1civa/backend/app verified",
+ "historical_env": "dist-infos unchanged vs R1 inventory (0.162.2/2.1.8/1.45.2) - preserved",
+ "disposition": "RECONCILED"
+}

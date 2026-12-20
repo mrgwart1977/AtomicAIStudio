@@ -1,0 +1,24 @@
+=== OWNER DISPOSITION REQUEST (terminal) ===
+
+R56 executed fully inside the admitted envelope; outcome
+negative on infrastructure grounds only. Owner decisions
+now required — none taken autonomously:
+
+D1 — i17 disposition: the 3.14-leg failure is a provider
+     post-action cache error with all enforceable steps
+     green. Options: (a) authorize a bounded re-campaign
+     (new push/PR or admin-accepted re-run — separate
+     authorization); (b) accept branch-level remote custody
+     as the publication completion for the retained stream;
+     (c) hold.
+
+D2 — PR #254 + branch pcs6c-r3-r56-evidence-publication:
+     retained as evidence. Deletion, merge, close, or
+     re-push each require explicit authorization.
+
+D3 — Successor custody for THIS package + any successor
+     stage (R57/R58 remain separately gated; nothing here
+     authorizes them).
+
+Baseline 5,285 unchanged. PCS-6 BLOCKED. REHP-4
+UNAUTHORIZED. Stage terminal report follows the manifest.

@@ -1,0 +1,43 @@
+=== EXACT REVISED NUMERICAL PROPOSAL (§82-§92) ===
+STATUS: PREPARED FOR FINAL OWNER NUMERICAL ADMISSION —
+EXECUTION NOT AUTHORIZED. (§92)
+
+EXACT SUPPLEMENTAL POPULATION:
+  physical sources 59 | logical mappings 59 | new unique
+  objects 59 | internal dups 0 | base-object refs 0 |
+  payload bytes 1,673,602
+  index     15,093 B sha256 2ce7e92f28559736248df374d92a62cac69f744547e237560dbbbafb0ddeef9f
+  metadata   1,002 B sha256 8f0a6bc9bb35f114050c24cbd588fe5f80c9c2f85e07a277c5ea24b8692b3a2a
+  supplemental retained/dest = 1,689,697 B (exact)
+
+TERMINAL CLASS (bounded prospective):
+  evidence files ≤60 / ≤8,388,608 B (this package's files,
+    enumerated at execution)
+  terminal-index.jsonl ≤16,384 B (deterministic rows)
+  terminal-receipt.json ≤4,096 B/dest (index-exempt member)
+  RETAINED/DEST ≤ 1,689,697 + 8,388,608 + 16,384 + 4,096
+              = 10,098,785 B | COMBINED ≤ 20,197,570 B
+
+WRITE OPS (logical dest-side ops):
+  dir creates        4 (genroot+objects per dest)
+  payload tmp+final  236 (59×2×2)
+  sealed creates    11 (pri idx+meta+termidx+receipt=4;
+    bak idx+meta+termidx via copy 2each + receipt 1 = 7)
+  terminal objects  ≤240 (≤60×2×2)
+  TOTAL ≤491  (actual ≈300 with T≈24)
+VERIFY READS: payload tmp-verify 118 + termobj ≤120 +
+  sealed-verifies 8 → ≤246
+SOURCE-IDENTITY: stat+inline hash per copied object ≤238
+ENUMERATIONS: ≤8 | evidence outputs ≤16 | owned .tmp
+  deletes: failure-path only
+PEAK TEMP ≤841,122 B | PEAK OCCUPANCY/dest ≈10.1 MB+residue
+DURATION ≤300 s COMBINED monotonic (shared T0; ~10.5 MB I/O
+  — bound derived from content volume, not transposed 300 s)
+RETRIES 0 | occurrences 1+1.
+
+PROCEDURE (§89): driver v2 od211c1_supp_driver.py sha256
+01e19fc147f7e3cf3e0fdb78591f82096a936e60c8c284fd9da888e159898819
+(10,009 B) — static review: no retry/overwrite/delete-of-
+non-staging path; resolver asserts sources; P2-equivalent
+preflight (serial+absent+reparse+capacity); same-volume
+staging; no-overwrite finalize; per-op ceiling enforcement.

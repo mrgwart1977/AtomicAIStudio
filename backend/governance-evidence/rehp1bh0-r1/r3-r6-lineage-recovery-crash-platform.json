@@ -1,0 +1,86 @@
+{
+  "artifact": "rehp1bh0r1-r3-r6",
+  "schema": "rehp1bh0r1-r36/v1",
+  "deliverables": [5, 6, 7, 8],
+  "created_utc_observed": "2026-12-06T20:05:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r3_shared_lineage_coordination": {
+    "model": {
+      "lineage_root_identity": "lineage_root_id = immutable create-only record at lineage/<root>/ containing {root_id, initial_authorization_binding (auth_id+content_digest), declared_scope, created_*}; root_id is a unique preallocated identifier, NOT derived from any single auth_id so auth-id changes cannot silently fork the root",
+      "root_initialization_authority": "first spec declaring a lineage_root_id under owner authorization initializes it (assertion-level; authenticated root init is a G1-R1 dependency)",
+      "parent_binding": "each child authorization declares {lineage_root_id, parent_auth_id, parent_digest}; binding verified at namespace init and recorded",
+      "child_binding": "a child namespace's descriptor carries lineage_root_id + parent reference; the root record enumerates known children via create-only child-association records",
+      "shared_stop_scope": "stop records live at lineage scope (lineage/<root>/stops/); a latch engagement covers every namespace bound to the root whose scope intersects the stop's declared scope",
+      "shared_unresolved_obligations": "unresolved-execution registry at lineage scope; a namespace-local unresolved record also blocks lineage-siblings when scope intersects",
+      "budget_inheritance": "budgets NEVER auto-inherit across auth_ids; each authorization carries its own budget; lineage relationship is recorded, not inherited",
+      "additional_budget_authority": "a new authorization (child) MAY carry fresh budget under the same root - but it cannot resume a stopped/unresolved scope without recovery or continuation authority (R4); budget != scope-clearance",
+      "recovery_capability_association": "recovery capabilities are lineage records bound to {root, original scope, named exec or scope class}",
+      "continuation_authority_association": "continuation grants are lineage records (R4)",
+      "missing_lineage": "v1 specs without lineage fields -> legacy namespace-scoped behavior (compat, R18); v2 specs naming a root missing its init record -> REFUSE",
+      "corrupt_lineage": "unparseable root/child records -> REFUSE (fail-closed)",
+      "namespace_substitution": "root canonical path + digest binding as per R10 conventions; a child claiming a different root id is a different lineage entirely - not a bypass of THIS root's latch but a new scope (declared limitation)",
+      "replay": "root/child/latch/continuation records are exec-unique create-only; replayed records collide -> conflict refuse"
+    },
+    "locking_model": {
+      "locks": "one lineage-scope lock (lineage/<root>/root.lock) + existing per-namespace locks",
+      "order": "FIXED: root lock BEFORE namespace lock; release reverse",
+      "reservation_critical_section": "root lock -> namespace lock -> {shared stop/revocation/expiry/unresolved checks + namespace budget/duplicate/capacity} -> reservation publish -> release namespace -> release root",
+      "launch_fence_section": "root lock -> namespace lock -> {shared checks again + launch record publish} -> release namespace -> release root (R2 mechanism A)",
+      "contention": "root lock serializes all launches within a lineage - bounded wait + LOCK_TIMEOUT; acceptable since sections are short and lineage scale is small"
+    },
+    "invariants": [
+      "changing auth_id creates a new child namespace but NOT a new root - the old scope's latch/unresolved/exhaustion records remain reachable via shared lineage scope",
+      "an unrelated root created by an unrestricted actor defines a new lineage - it cannot be PREVENTED cooperatively; detection via lineage inventory + owner review (declared boundary, DEC-269 final paragraph)"
+    ]
+  },
+
+  "r4_recovery_and_continuation": {
+    "distinguished_entities": {
+      "original_authorization": "the stopped authorization - immutable",
+      "original_consumed_budget": "committed reservations - never refunded",
+      "immutable_historical_stop": "latch record - never deleted or transitioned away",
+      "scoped_recovery_authority": "lineage-child record: {root, parent=original auth, scope=stopped scope ref, purpose, permitted operation, exact budget, exec binding, expiry}",
+      "recovery_execution": "runs under the recovery capability; produces ordinary terminal evidence flagged recovery=true",
+      "recovery_evidence": "terminal records associated to both the latch (exception) and the recovery capability",
+      "independent_recovery_evaluation": "UEM/TEI/AEC evaluate recovery evidence - ECG never evaluates it (DEC-257)",
+      "prospective_continuation_authority": "a SEPARATE lineage-child authorization record: {root, parent, continuation_of=stopped scope, exact new scope, budget, expiry, issued_after_stop=true} - the ONLY mechanism that resumes normal governed execution in that scope"
+    },
+    "rules": [
+      "recovery success does NOT authorize normal execution - the latch remains ENGAGED; post-recovery governed ops still refuse",
+      "the stopped scope remains historically stopped forever - the record is immutable",
+      "a legitimate successor scope exists only via a separately issued continuation grant naming the stopped scope",
+      "a continuation grant does not erase the latch: the latch stays ENGAGED and the continuation record declares which scope class it supersedes; reservations check BOTH (latch engaged + no covering continuation/recovery -> refuse)",
+      "no unrestricted reset, no historical erasure, no implicit budget replenishment"
+    ],
+    "lookup_rule_at_fence": "permit = (latch UNSET) OR (recovery capability matching this exact exec/scope) OR (continuation grant covering this scope issued after latch engagement); everything evaluated inside the fenced critical section"
+  },
+
+  "r5_crash_consistent_unresolved_execution": {
+    "interruption_windows": [
+      {"between": "reservation and launch", "state": "reservation committed, no launch record", "classification": "UNRESOLVED"},
+      {"between": "launch record and process-outcome evidence", "state": "launch committed, no outcome", "classification": "UNRESOLVED (child possibly running/orphaned)"},
+      {"between": "process exit and outcome evidence", "state": "exit occurred, terminal absent", "classification": "UNRESOLVED"},
+      {"between": "mandatory-stop detection and stop publication", "state": "detector crashed mid-publish", "classification": "UNCERTAIN latch - treated as engaged-adjacent (fail-closed)"},
+      {"between": "terminal publication and verification", "state": "publish outcome unknown", "classification": "UNRESOLVED publication"},
+      {"between": "recovery reservation and recovery completion", "state": "recovery reservation committed, no terminal", "classification": "UNRESOLVED recovery"}
+    ],
+    "blocking_rule": {
+      "statement": "a committed reservation or launch record lacking its required terminal disposition marks the lineage scope UNRESOLVED; subsequent governed operations intersecting that scope REFUSE until an independently authorized reconciliation record resolves it",
+      "absence_of_stop": "absence of a published stop record does NOT imply permission - unresolved obligations block equally (DEC-271)",
+      "reconciliation": "reconciliation record = create-only lineage record {resolves=<reservation/launch ref>, disposition=classified, authority=independently issued, evidence refs}; published under the same lock discipline",
+      "no_auto": "no automatic refund, retry, resolution or recovery"
+    }
+  },
+
+  "r6_platform_guarantees": {
+    "windows": "OS-backed msvcrt byte-range locking + os.link non-replacing publication = full coordination semantics available - the reference platform",
+    "posix": {
+      "correction_to_h0": "H0's 'POSIX best-effort' wording is amended: EXECUTION paths are fail-closed, not best-effort. If the required coordination primitives (byte-range lock semantics, non-replacing link) are unavailable or unverifiable on the platform, execute() MUST REFUSE - best-effort applies ONLY to read-only observation (inspect_execution) and ancillary metadata, never to execution-authority enforcement (DEC-272)",
+      "publication_compatibility": "os.link exists on POSIX but semantics on unusual filesystems are unverified -> refuse on failure, never substitute an overwrite-capable mechanism",
+      "process_containment": "direct-child only on both platforms; Job Objects are Windows-specific - POSIX has no declared containment beyond direct child"
+    },
+    "environmental_assumptions": "NTFS volume, local filesystem (no network FS semantics claimed), no concurrent non-ECG writers in evidence root, single-machine scope",
+    "no_fallback": "unsupported-platform execution refuses; there is no degraded execution mode"
+  }
+}

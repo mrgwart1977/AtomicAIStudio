@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ0-r1-stage-d-sensitive",
+ "schema": "rehp1civ0-r1-d/v1",
+ "created_utc_observed": "2026-12-08T05:45:00Z",
+ "timestamp_provenance": "machine-observed; proposal only",
+ "deliverables": [16, 17],
+ "dispositions": {
+  "D1_classification": {
+   "classes": ["open", "restricted"],
+   "default": "open ONLY for paths under declared evidence namespaces; restricted for anything matching prohibited list or outside declared scope (default-deny ambiguity)",
+   "declaration": "observe-plan sensitivity_policy: restricted_paths[] + prohibited_digest_paths[]; class assigned at observation, recorded on observe-record"
+  },
+  "D2_default_deny": "raw restricted bytes are NEVER read into results or diagnostics; restricted measurement is metadata-only; if bytes must be verified, explicit owner-approved digest-permit path required (none currently proposed)",
+  "D3_allowed_metadata": {
+   "allowlist": ["name (basename)", "kind (file|dir)", "size_bytes", "mtime_iso8601", "presence", "containment_ok"],
+   "forbidden": ["raw content", "content digest (when prohibited)", "extended attributes", "ACL/owner data", "embedded strings", "encoding details"],
+   "rule": "metadata allowlist is EXHAUSTIVE; unlisted field absent means not permitted"
+  },
+  "D4_restricted_representation": "observe-record: {availability_class: restricted, sensitivity_class: restricted, recorded_metadata: allowlist-only, digest_disclosed: false, measurement: null}",
+  "D5_redacted_representation": "when a path/identity must be referenced in findings but is sensitive: ref uses opaque artifact index (a[n]) or plan-relative ID, never raw restricted path",
+  "D6_prohibited_digest": "low-entropy-content digests prohibited: sha256 of restricted bytes never emitted; rule: restricted class OR prohibited_digest_paths -> digest_disclosed=false even if file was readable; prevents hash-of-secret as oracle",
+  "D7_safe_paths": "diagnostics emit repo-relative normalized paths ONLY for open class; restricted paths -> opaque refs; absolute paths, UNC, userprofile segments never emitted",
+  "D8_safe_command_env": "no command argv, env vars, tokens, headers in diagnostics or records; authority-declaration references operations by id only",
+  "D9_exception_sanitization": "internal exceptions -> bounded_reason text class (bounded_reason normalization); OS error strings reduced to stable reason codes (PATH_ESCAPE/REPARSE_REFUSED/PERMISSION_REFUSED); raw OSError text never emitted verbatim",
+  "D10_diag_bounds": "findings<=2048, reason<=4096B each (B10/B11); refs<=64 per finding; total diagnostic surface inside result<=256KiB",
+  "D11_evidentiary_honesty": "restriction is DISCLOSED: coverage_disclosure lists restricted-scope as unsupported/unevaluated explicitly; never silent omission presented as coverage",
+  "D12_policy": {
+   "name": "sensitive-evidence-policy/v1 (proposed)",
+   "rules": [
+    "R-S1 default-deny: unlisted ambiguous path classes -> restricted",
+    "R-S2 restricted bytes never read for measurement",
+    "R-S3 metadata allowlist only {name,kind,size_bytes,mtime_iso8601,presence,containment_ok}",
+    "R-S4 digest_disclosed=false for restricted or prohibited-digest paths",
+    "R-S5 restricted paths -> opaque refs in findings",
+    "R-S6 no argv/env/token/header strings anywhere",
+    "R-S7 OS error text -> stable reason codes",
+    "R-S8 restriction explicitly disclosed in coverage (never silent)",
+    "R-S9 no real secrets in tests - fixtures use synthetic restricted markers"
+   ],
+   "fallback": "any policy uncertainty -> treat as restricted + RESTRICTED_EVIDENCE finding"
+  }
+ },
+ "contains_no_real_secrets": true
+}

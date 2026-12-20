@@ -1,0 +1,47 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1b1er1-provenance",
+ "schema": "rehp1civ-a-rgh1c1b1er1/v1",
+ "created_utc_observed": "2026-12-09T14:50:00Z",
+ "decision_identity": "DEC-RGH1C1B1ER1-OD23 — publisher provenance resolution + controlled B1-E resumption (namespace verified; bound to OD13 → OD22; original B1-E blocked occurrence preserved unmodified)",
+ "gate0": "PASS — remote main 715d2cac; 21 packages / 104 entries zero-mismatch; worktree b6c84b28 preserved; local main 3fecfeda; ruleset 26991619",
+ "PV01_original_stop": "PRESERVED — original asset+proof+extraction+digests+manifest 18b6152f intact; blocked disposition not rewritten",
+ "PV02_trust_root": {
+  "approach": "C — verified official Go toolchain + authenticated pinned Sigsum module",
+  "go": "go1.27.4 windows-amd64 (released 2026-11-10; latest go1.27.5 released 2026-12-08 rejected as <7 days old); official go.dev/dl; published sha256 178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e — EXACT MATCH; 15,659 members zero unsafe; installed D:\\AtomicAIStudio-Tools\\go\\",
+  "sigsum_tools": "sigsum.org/sigsum-go/cmd/sigsum-verify + sigsum-policy @ v0.14.1 pinned (SIGSUM.md example pinned v0.13.1; v0.14.1 = current stable); retrieved via Go module proxy + sum.golang.org checksum DB (defaults intact); built to D:\\AtomicAIStudio-Tools\\sigsum\\bin\\; sigsum-verify.exe sha256 a9157dce…6d88 (v0.14.1 build)",
+  "remaining_trust_assumptions": "go.dev published digest via HTTPS; Go checksum-DB (sum.golang.org) transparency for module bytes; publisher key file transcribed from official FiloSottile/age SIGSUM.md via HTTPS; policy bytes from checksum-verified module source (builtin policy file, Sigsum-project-vetted)"
+ },
+ "PV04_policy": {
+  "name": "sigsum-generic-2025-1 (Sigsum-project-maintained)",
+  "source": "checksum-verified module source sigsum-go@v0.14.1 pkg/policy/builtin/sigsum-generic-2025-1.builtin-policy (embedded-builtin bytes; Windows embed.FS path bug in named lookup worked around by -p file flag — same verified bytes)",
+  "logs": ["seasalp.glasklar.is (0ec7e168…)", "ginkgo.tlog.mullvad.net (f00c1596…)"],
+  "witnesses": ["witness.glasklar.is", "witness.mullvad.net", "tillitis.se/tillitis-witness-1"],
+  "quorum": "2-of-3 witness cosignature required",
+  "publisher_keys": "two ssh-ed25519 keys from official SIGSUM.md (AAAAC3…RHZG, AAAAC3…ZEZFS) — distinct from owner encryption recipient"
+ },
+ "PV05_verification": {
+  "command": "sigsum-verify.exe -k age-sigsum-key.pub -p sigsum-generic-2025-1.policy age-v1.4.0-windows-amd64.zip.proof < age-v1.4.0-windows-amd64.zip",
+  "result": "EXIT 0 — publisher signature + transparency-log inclusion + witness-quorum cryptographically VERIFIED",
+  "note": "v0.13.1 build also installed earlier (unused for this verification; retained in _download boundary, harmless)"
+ },
+ "PV06_reconciliation": "every extracted member byte-compared vs verified archive: ZERO mismatches, ZERO extras; previously recorded exe digests confirmed (age.exe 9524968f…, age-keygen.exe 79a2c0a7…)",
+ "PV07_security": "all Windows protections untouched; no unblocking; binaries executed post-verification without refusal",
+ "PV_controlled_exec": {
+  "age.exe": "--version → v1.4.0; sha256 9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7",
+  "age-keygen.exe": "--version → v1.4.0; sha256 79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43",
+  "PQ_support": "CONFIRMED — age-keygen default generates hybrid ML-KEM-768 + X25519; -pq=false is the explicit legacy opt-out; recipient format age1pq…; -y derives recipients from identity; -o never overwrites",
+  "plugin_dependency": "PQ decryption requires bundled age-plugin-pq.exe — MUST remain co-located with age.exe (or on PATH) at decrypt time; document in owner instructions"
+ },
+ "PV08_keyceremony": [
+  "1. Verify the two files exist together: D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\age-keygen.exe (and keep age-plugin-pq.exe beside age.exe)",
+  "2. In your own trusted terminal run: D:\\AtomicAIStudio-Tools\\age\\v1.4.0\\age\\age-keygen.exe -o <your-secure-dir>\\age-identity.txt  (no -pq flag → default PQ hybrid; do NOT pass -pq=false)",
+  "3. The tool prints 'Public key: age1pq…' to stderr — copy ONLY that string",
+  "4. Restrict ACL on the identity file to owner-only; store a sealed recovery copy in your password manager / offline medium",
+  "5. Confirm recipient derivation: age-keygen.exe -y <identity-file> → must equal the supplied recipient",
+  "6. Send Devin only the age1pq… recipient",
+  "7. For smoke-test + restore decryption, you run: age.exe -d -i <identity-file> … in your trusted context (Devin never touches the identity)"
+ ],
+ "PV09_status": "owner key gate PENDING — synthetic S1–S12 not yet executed (fixture writes D:\\AtomicAIStudio-Tools\\age\\_verification\\ reconfirmed authorized, unique subdir per execution)",
+ "dispositions": {"PV01":"COMPLETE","PV02":"COMPLETE","PV03":"COMPLETE","PV04":"COMPLETE","PV05":"COMPLETE — exit 0","PV06":"COMPLETE","PV07":"COMPLETE","PV08":"INSTRUCTIONS ISSUED","PV09":"OWNER GATE PENDING","PV10":"COMPLETE","B1E1":"COMPLETE — installation+provenance VERIFIED","B1E2":"OWNER GATE","B1E3":"NOT ACTIVATED","ED16":"PREPARATION COMPLETE"},
+ "disposition": "INSTALLATION AND PUBLISHER PROVENANCE VERIFIED — awaiting owner-controlled post-quantum key ceremony"
+}

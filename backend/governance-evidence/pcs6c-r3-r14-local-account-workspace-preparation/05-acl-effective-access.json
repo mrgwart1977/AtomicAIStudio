@@ -1,0 +1,15 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "05-acl-effective-access",
+ "schema": "acl/v1",
+ "final_acl_per_dir": "explicit-only (inheritance disabled): SYSTEM Full, Administrators Full, pcs6verify Modify, gwart ReadAndExecute; + Deny-Modify on gwart for src/evidence/inv",
+ "effective_tests_gwart_nonelevated": {
+  "write_all_5_paths": "DENIED (verified by actual write attempts)",
+  "list_root_run": "allowed",
+  "list_src_evidence_inv": "DENIED",
+  "get_acl_src_evidence_inv": "DENIED non-elevated"
+ },
+ "deviation": "Deny-Modify ACE denies the read components inside Modify as well - gwart effective result on src/evidence/inv is FULL denial, stricter than planned 'deny-write-only'. Owner recovery preserved via Administrators-Full/elevation and the readable run/ export path. Registered F-2-801.",
+ "static_vs_behavioral": "ACL inspection static; behavioral tests limited to non-elevated gwart writes; pcs6verify-side behavioral access requires first sign-in - OUTSTANDING obligation",
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

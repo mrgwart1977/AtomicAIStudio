@@ -1,0 +1,17 @@
+=== FINAL OWNER DISPOSITION REQUEST (§165 AB) ===
+
+Outcome A is established (file 17). Owner requested:
+accept the completed result and stop.
+
+Requested disposition: ACCEPTANCE of
+  OD211-C1-N1 — final numerical admission, controlled
+  supplemental and terminal preservation, final archive
+  acceptance — as completed evidence, subject to owner
+  review of this sealed package.
+
+No further action initiated: R56/R57/R58 remain
+separately gated; REHP-4 unauthorized; PCS-6 blocked;
+i7 open bounded-nonblocking; all held-work classes
+preserved.
+
+STOP.

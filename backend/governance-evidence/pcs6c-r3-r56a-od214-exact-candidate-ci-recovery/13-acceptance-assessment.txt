@@ -1,0 +1,43 @@
+=== SEPARATE ACCEPTANCE DIMENSIONS (§113-§120, GATE 6) ===
+
+Per §119 — reported independently, not collapsed:
+
+1. BASE ARCHIVE ACCEPTANCE (§113-§114): preserved —
+   OD210-C1 accepted; 3,182 objects + index + metadata /
+   2,584,860,311 B per destination; combined
+   5,169,720,622 B; independent reconstruction counters
+   preserved; no rereads/repeat. ACCEPTED (inherited).
+2. SUPPLEMENTAL+TERMINAL (§115): preserved — 59+19
+   objects/dest; 1,761,603+1,761,602 retained; indices/
+   receipts bound; 327 writes/164 verify-reads/185
+   source-reads/12.47s; i16 disposition governs. ACCEPTED.
+3. BRANCH-LEVEL DURABLE CUSTODY (§35-§38): 40/40 records
+   dual-domain verified — ACCEPTED within contract;
+   limitations preserved; R56 package = pending single-
+   copy exposure (explicit residual).
+4. FINAL ARCHIVE ACCEPTANCE (§117): predicates reconcile —
+   base + reconstruction + supplemental/terminal accepted;
+   read-authority dispositioned (i16); external convention
+   supported; durable custody actual for the external
+   records; finite successor convention valid; no
+   unresolved material authority/integrity deficiency.
+   **ACCEPTED.**
+5. HISTORICAL R56 PUBLICATION (§34): ACCEPTED.
+6. HISTORICAL R56 CI: NEGATIVE — PRESERVED (§7).
+7. R56A SUCCESSOR CI (§95): REJECTED — predicate failed
+   (backend (3.14) + governance-accept contexts failed on
+   attempt 2). Outcome D applies.
+8. CONTROLLED PUBLICATION ACCEPTANCE (§118): PARTIAL —
+   publication + G-C10 + candidate content + historical
+   authority + branch custody all accepted; SUCCESSOR
+   REQUIRED CI NOT satisfied → the integrated acceptance
+   predicate fails. Remaining blocker: py3.14-leg check
+   contexts (i17).
+9. i17: OPEN — deterministic recurrence now established
+   (file 12).
+10. R57 READINESS (§120): NOT READY — required contexts
+    cannot be satisfied on the immutable candidate under
+    the unchanged workflow while the deterministic py3.14
+    post-action failure persists. Precise blocker: i17 —
+    workflow/runner interaction on 3.14 legs; resolution
+    requires separately gated infrastructure scope.

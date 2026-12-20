@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "04-py312-inventory",
+ "schema": "inventory/v1",
+ "method": "fresh live inventory both trees (OD154 original count 3481 re-confirmed)",
+ "src": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none",
+ "dst": "D:\\pcs6-verify\\runtime\\python312",
+ "src_files": 3481,
+ "dst_files": 3481,
+ "reparse_points": "none observed",
+ "equivalence": {
+  "missing": 0,
+  "extra": 0,
+  "differing": 0,
+  "equiv": true,
+  "python_exe_src": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "python_exe_dst": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90"
+ },
+ "conclusion": "CURRENT complete byte-equivalence established (all 3481 relative paths, sizes, sha256); historical equivalence assumed from copy method",
+ "runtime_generated": "none observed in destination",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

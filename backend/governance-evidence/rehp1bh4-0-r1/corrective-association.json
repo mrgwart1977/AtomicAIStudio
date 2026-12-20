@@ -1,0 +1,23 @@
+{
+ "artifact": "rehp1bh4-0-r1-corrective-association",
+ "schema": "corrective-association/v1",
+ "created_utc_observed": "2026-12-08T00:20:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-874 (F133) - create-only corrective association; original report preserved unmodified",
+ "subject": {
+  "family": "assessment-report",
+  "id": "rehp1bh4-0-stage-a-assessment",
+  "sha256": "f82fbd4f37a07d0e999457c9d5ac872618cdacb9d82e9cf1fe1738ba1dfde3e6",
+  "path": "backend/governance-evidence/rehp1bh4-0/stage-a-assessment.json",
+  "delivery": "H4-0 integrated safeguard architecture readiness report, conclusion string 'AUTHORITATIVE H4 AND H4-V1–V10 RESPONSIBILITIES RECOVERED AND ASSESSED'"
+ },
+ "event_kind": "associated",
+ "correction": {
+  "classification": "reporting overstatement, not a production-source defect",
+  "corrected_statement": "The authoritative H4 STAGE SCOPE was recovered (rehp1bh0/a17-a20 H4_integrated_synthetic_verification + DEC-428 sequencing + H12-acceptance registration). COMPLETE historical H4-V1..V10 member enumeration was NOT established: the set was registered as a set at H12 acceptance; only the labels V4 (interrupted transition), V8 (terminal publication under pressure) and V10 (integrated budget accounting) are recoverable with source associations. Individual normative text for the remaining seven members is UNAVAILABLE in retained evidence after one bounded authorized search.",
+  "assessment_validity": "The A33 PARTIAL disposition inside the original report already disclosed the gap; the outer conclusion phrase overstated recovery completeness. No assessment finding, architecture recommendation or capacity/lock/authority analysis is invalidated. Original CONDITIONALLY READY disposition preserved.",
+  "no_retroactive_availability_claim": "Any definitions recovered or ratified later are NEW recovery/ratification events, not retroactive availability at H4-0 time"
+ },
+ "source": {"family": "owner-authorization", "id": "DEC-REHP-866..895"},
+ "note": "F133 - preserve original bytes; corrections by association only"
+}

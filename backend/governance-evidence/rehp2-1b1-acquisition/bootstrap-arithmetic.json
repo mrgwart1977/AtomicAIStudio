@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp2-1b1-bootstrap-arithmetic",
+ "schema": "rehp2-1b1-arith/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "sources": {
+  "env-backend-312": "07099badf01010179cdfbec5e92fdeb92ea2dbd9c8675e9b21e6a8e1a384d053 artifact 16628094663 run 48997762362/1",
+  "env-backend-314": "84f72d1b5ee354d2780b50243a5e2b8a614fa3471d143b099a58ab7b4154fb52 artifact 16629410058",
+  "env-package": "23b71660aae32e93219ec0ae0739760c6eceaed8f2bef6c2ef14568edb6f6432 artifact 16626837456"
+ },
+ "raw_counts": {
+  "backend-312": "46 entries/45 unique + editable dup",
+  "backend-314": "41/40 + dup",
+  "package": "46/45 + dup"
+ },
+ "lock_arithmetic": {
+  "backend-312": "40 proposed entries = 33 shared-with-package + 6 ci_only + 1 duplicated editable-project entry (mirrors observed x2)",
+  "backend-314": "40 proposed entries = 39 unique (identical name/version set to 312 + editable dup entry)",
+  "package": "40 proposed entries = 33 shared + 6 pkg_only + 1 editable dup",
+  "shared_312_314": "39 unique names identical sets, identical versions",
+  "reconciliation_F2_30_31": "resolved: shared=33 unique names; 40-6=34 = 33 shared + atomic-backend duplicate entry; every count explained by exact identity"
+ },
+ "ambient": {
+  "names": [
+   "argcomplete",
+   "filelock",
+   "pipx",
+   "platformdirs",
+   "userpath"
+  ],
+  "authority": "runner-image pipx toolchain on windows-latest (312 legs only); env-specific explicit exclusions, no wildcard"
+ },
+ "resolver": "pip 26.3 on all legs - tooling identity, not a locked distribution",
+ "project": "atomic-dream-engine-backend 0.1.0 editable x2 per inventory - local identity, never externally acquired"
+}

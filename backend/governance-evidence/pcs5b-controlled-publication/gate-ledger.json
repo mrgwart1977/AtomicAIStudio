@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "dispositions": "27 PASS / 2 FAIL (PB5-19, PB5-20) / 1 BLOCKED (PB5-28) - mutually exclusive; publication NOT attempted",
+ "gates": {
+  "PB5-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "PB5-02": {
+   "basis": "fresh namespace pcs5b-controlled-publication/ created",
+   "status": "PASS"
+  },
+  "PB5-03": {
+   "basis": "cumulative custody 101/838 verified (OD100 8 entries, manifest ebd60b86, byte-verify PASS)",
+   "status": "PASS"
+  },
+  "PB5-04": {
+   "basis": "OD99 activation verified: promotion record present, 5138 activated 2026-12-13T17:41:54Z",
+   "status": "PASS"
+  },
+  "PB5-05": {
+   "basis": "live main a67bafbc exact via gh api; no advancement",
+   "status": "PASS"
+  },
+  "PB5-06": {
+   "basis": "baseline 5138 + corrected digests dd02126e/30c7991a active",
+   "status": "PASS"
+  },
+  "PB5-07": {
+   "basis": "frozen candidate 1faa14cc/8aba5e3d intact - unmodified",
+   "status": "PASS"
+  },
+  "PB5-08": {
+   "basis": "direct parent a67bafbc verified",
+   "status": "PASS"
+  },
+  "PB5-09": {
+   "basis": "isolated worktree pcs5a clean",
+   "status": "PASS"
+  },
+  "PB5-10": {
+   "basis": "two-file boundary AGENTS+4/-4 ROADMAP+2/-2 exact",
+   "status": "PASS"
+  },
+  "PB5-11": {
+   "basis": "F-2-251 clarification preserved",
+   "status": "PASS"
+  },
+  "PB5-12": {
+   "basis": "PCS-1/2 recovered: PR #238 MERGED, merge 715d2cac (parents d9a137cd+07c1647), closure OD16; ancestor of main via compare status=behind",
+   "status": "PASS"
+  },
+  "PB5-13": {
+   "basis": "PCS-3 recovered: PR #240 MERGED, merge c90ade78 (parents d156aca8+0738527), closure OD40; ancestor of main",
+   "status": "PASS"
+  },
+  "PB5-14": {
+   "basis": "PCS-4 recovered: PR #244 MERGED, merge 23ba4f48 (parents c90ade78+3871948), closure OD50; ancestor of main",
+   "status": "PASS"
+  },
+  "PB5-15": {
+   "basis": "REHP-1C-IV-D consolidated docs recovered: PR #246 MERGED, merge e4dc7d6b (parents 0f73761c+c9229dc), closure OD69 authoritative-closure-record/v1",
+   "status": "PASS"
+  },
+  "PB5-16": {
+   "basis": "remote tips: pcs1 07c1647, pcs3 0738527, pcs4a 3871948, rehp1civ-d c9229dc - each equals its merged candidate (second parent of merge) and is ancestor of main",
+   "status": "PASS"
+  },
+  "PB5-17": {
+   "basis": "branch-existence vs integration distinguished: retained remote branches are preserved post-merge tips, not unmerged candidates",
+   "status": "PASS"
+  },
+  "PB5-18": {
+   "basis": "F-2-261 established: OD100 report \"unmerged\" characterization was incorrect - all four candidates integrated and milestones closed; discrepancy is report-level only; shallow-clone ancestry artifacts identified as contributing cause",
+   "status": "PASS"
+  },
+  "PB5-19": {
+   "basis": "frozen candidate content materially incorrect: retains THREE stale closure assertions - (1) REHP-1B-H \"consolidated formal closure pending\" but rehp1bh-closure-final/v1 record exists (PR #235 closeout merge 5ef7a9ca) = formally closed; (2) REHP-1C-IV-D \"pending formal acceptance\" but OD69 closure record exists (merge e4dc7d6b via PR #246) = formally closed; (3) \"RGH-1C4 required-check transition\" listed held but DEC-RGH1C4D-OD45 closure record exists = formally closed",
+   "status": "FAIL"
+  },
+  "PB5-20": {
+   "basis": "candidate correction required - the synchronization itself was incomplete; corrected successor needs separate authorization",
+   "status": "FAIL"
+  },
+  "PB5-21": {
+   "basis": "original dirty worktree b6c84b28 +4 files +294/-68 preserved",
+   "status": "PASS"
+  },
+  "PB5-22": {
+   "basis": "ruleset 26991619 active, 7 contexts @15368, SHA-pinned, no bypass; A+/AT-01..10 preserved",
+   "status": "PASS"
+  },
+  "PB5-23": {
+   "basis": "Tier-1 2190+12; policy d3b7d962; skip registry unchanged",
+   "status": "PASS"
+  },
+  "PB5-24": {
+   "basis": "OD56 continuity: no new material durability risk",
+   "status": "PASS"
+  },
+  "PB5-25": {
+   "basis": "remote branch docs/pcs5-post-rehp2-sync verified absent (ls-remote empty)",
+   "status": "PASS"
+  },
+  "PB5-26": {
+   "basis": "no conflicting PR exists (gh pr list --head ... empty)",
+   "status": "PASS"
+  },
+  "PB5-27": {
+   "basis": "CI applicability rules recovered: path classifier governs docs-only PRs - changes+governance-execute; backend/frontend/tauri/package legitimately skipped",
+   "status": "PASS"
+  },
+  "PB5-28": {
+   "basis": "publication command readiness moot - execution prohibited by PB5-19/20 failures",
+   "status": "BLOCKED"
+  },
+  "PB5-29": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "PB5-30": {
+   "basis": "publication authority complete - failure is semantic, not authority",
+   "status": "PASS"
+  }
+ },
+ "kind": "prepublication-gate-ledger/v1"
+}

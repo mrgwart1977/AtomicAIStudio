@@ -1,0 +1,16 @@
+{
+ "new_findings": [
+  {
+   "id": "F-2-795",
+   "desc": "OD149 supervisor2 observer defect: pending ReadDirectoryChangesW reissued on every WAIT_TIMEOUT -> pending-read accumulation -> ERROR_NO_SYSTEM_RESOURCES(1450) ~29s into quiet observation — caused mandatory VS-01 failure",
+   "status": "permanent — correction designed, requires separate authorization"
+  },
+  {
+   "id": "F-2-796",
+   "desc": "OD149 harness2 post-checks unguarded for NOT-EXECUTED cases — FileNotFoundError crash after correct roster abort; qualification-results.json not written (records reconstructed from console+case dirs)",
+   "status": "permanent — tooling defect"
+  }
+ ],
+ "carried": "F-2-790 (OD148 stop violation), F-2-791 (OD146 unregistered believed-discrepancy continuation), F-2-792/793/794 (D1/D2/D3); F-2-766/768/778 OPEN; F-2-770..789 chain preserved",
+ "positive_correction_evidence": "OD148's F-2-790 stop-sequencing defect is demonstrably corrected: mandatory roster aborted on first unexpected failure with all subsequent cases NOT-EXECUTED"
+}

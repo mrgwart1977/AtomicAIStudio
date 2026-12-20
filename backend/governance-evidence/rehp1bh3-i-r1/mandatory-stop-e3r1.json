@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1bh3-i-r1-mandatory-stop",
+ "schema": "rehp1bh3-i-r1-stop/v1",
+ "created_utc_observed": "2026-12-07T09:20:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "stop_classification": "E3-R1 failed -> allowances exhausted -> mandatory stop (DEC-451/466/469)",
+ "e3_r1": {
+  "invocation_id": "h3i-e3-r1", "exit_status": 1,
+  "argv": ".venv\\Scripts\\python -m pytest tests/test_governance_execution_custody.py tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q --tb=long",
+  "preflight": "all 5 paths + executable + cwd statically validated (sizes+sha256 prefixes recorded); test_governance_publication.py confirmed existent",
+  "result": "109 collected; 108 passed; 1 failed in 19.58s",
+  "failure": "test_stop_engagement_during_running_process -> NameError: name 'time' is not defined at line 349 (parent bounded-wait loop uses time.time/time.sleep; file imports lack 'import time')",
+  "output": {"path": "e3r1-output.txt", "bytes": 3433, "sha256": "c815282725ff3651b40f6f1f40dd9c7030d64cd753a3805d2b6d9f0deac8cd99", "completeness": "complete capture, direct exit, no pipes"},
+  "mechanism": "correction-authoring defect: deterministic-barrier correction added time.time/time.sleep references without the module import. One-line fix (import time) exists but NO correction allowance remains (single test-only batch + single E3-R1 both consumed). All 108 sibling tests passed; implementation mechanism not implicated."
+ },
+ "allowances": {"correction_batch": "CONSUMED (test-only edit applied)", "e3_r1": "CONSUMED (exit1)", "further_correction": 0, "e4": 0, "candidate": 0, "formal": 0, "push_pr_ci": 0},
+ "preserved_state": "branch impl/u5d0b-rehp-1b-h3-i; uncommitted implementation + corrected test in worktree; six byte-exact stopped-source .txt copies preserved pre-correction; no rollback/stash/commit",
+ "owner_options": ["authorize one bounded second correction (import time) + one re-verification invocation", "hold H3-I pending consolidated disposition"]
+}

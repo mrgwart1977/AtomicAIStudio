@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1civ-a-r541-findings",
+ "schema": "rehp1civ-a-r541-find/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "F322": "satisfied \u2014 candidate/branch/custody verified, read-only",
+ "F323": "satisfied \u2014 R5.4 authority reconciled; wording qualification recorded, no retro-certification",
+ "F324": "satisfied \u2014 residual identified at design-readiness, before implementation; disclosed in report",
+ "F325": "satisfied \u2014 acceptance = cancel_requested commit on unsynchronized status read",
+ "F326": "satisfied \u2014 check_cancel at 416 is the final adapter observation",
+ "F327": "satisfied \u2014 terminal commit at jobs.py:528 with no cancel arbitration",
+ "F328": "satisfied \u2014 output publication atomic with terminal commit",
+ "F329": "FAILED-CONTRACT \u2014 no shared synchronization between acceptance and commitment",
+ "F330": "discrepancy \u2014 post-check cancel reachable and ignored (EC-04)",
+ "F331": "discrepancy \u2014 post-yield cancel reachable and ignored (EC-05)",
+ "F332": "satisfied \u2014 output/status atomic; stale 'cancelling' reply is the inconsistency",
+ "F333": "partially satisfied \u2014 8/8 adapter-level; engine boundary unexercised (structurally unreachable from adapter seam)",
+ "F334": "satisfied \u2014 bounded diagnostics, payload-free compat preserved",
+ "F335": "partially satisfied \u2014 cleanup failure visibility gap stands",
+ "F336": "FAILED-CONTRACT \u2014 TC-B residual; A+/C6-A not completely satisfied (C6-A6 unmet at commit boundary)",
+ "F337": "satisfied \u2014 bounded opt-in supplemental proposal prepared",
+ "F338": "BLOCKED \u2014 R5.5 not authorizable while TC-B stands",
+ "F339": "satisfied \u2014 all historical evidence/status preserved",
+ "F340": "satisfied \u2014 manifest + receipt, accounting within budget",
+ "reconciled": "F300/301/302/313 re-scoped to adapter arbitration (supplemental finding, historical dispositions unchanged); F308/310/319 carried as residual/partial/blocked",
+ "r5_register": [
+  "F237 FAILED",
+  "F238 partial",
+  "F243 BLOCKED",
+  "F264 blocked",
+  "RC-U preserved"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "digest_reconciliation": {
+  "active_5040": {
+   "order": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+   "set": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "status": "REVERIFIED by recomputation on reconstructed baseline subset"
+  },
+  "classification": "historical record defect; preserved permanently; corrected digests reported, NOT promoted (promotion requires separate owner authority naming the corrected values)",
+  "defect_origin": "OD91 canonical-digests.json (rehp2-publication-r1-recovery): recorded 5122 digests e237b387/188e4100 are the same file-bytes convention (verified: raw file bytes sha256 == 188e4100); OD87 5090 (bbedfaba/ec9fd93c) and OD89 5110 (41191c28/3dcaaca2) and 5040 baseline all verify under the RATIFIED recipe - convention changed at OD91 and propagated through OD93/OD96/OD97 records and the owner authorization",
+  "enforcement_impact": "none - collection digests are informational records, not mechanically enforced anchors (manifest/policy anchors unaffected); the defect is a reporting-evidence defect, not a collection or enforcement defect",
+  "ratified_recipes": {
+   "order": "nodeid-order-lf-utf8/v1: emitted order, LF-joined, UTF-8, NO trailing newline, SHA-256",
+   "set": "nodeid-set-lf-utf8/v1: codepoint-sorted unique ids, LF-joined, UTF-8, NO trailing newline, SHA-256"
+  },
+  "recomputed_true_5138": {
+   "order": "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+   "set": "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527",
+   "status": "identical across od93 local canonical (312+314), od96 worktree canonical, sealed package copies, and both merged-main CI evidence collection records (49131992264/1) - cross-occurrence byte-identical"
+  },
+  "recorded_proposed_5138": {
+   "convention": "FILE-BYTES variant (trailing LF): sha256(raw collected-314.txt bytes)=a247e9bc... == recorded order; sha256(sorted lines each LF-terminated)=2b0e8b0d == recorded set",
+   "order": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9",
+   "set": "2b0e8b0d06f442fc34257ecd90e9ffeb1d8901703d39d5248b11f2775ef3737e",
+   "status": "DOES NOT MATCH ratified recipes"
+  }
+ },
+ "identity_progression": {
+  "arithmetic": "5040+30=5070+20=5090+20=5110+12=5122+16=5138",
+  "direct_verification": "retained collections diffed: 5090->5110 +20/-0; 5110->5122 +12/-0; 5122->5138 +16/-0; 5090->5138 +48/-0; foundation30 recorded at OD85/86-era canonical (5a839fb2, 5070 collected)",
+  "retention_proof": "5138 collection minus the 98 identified additions = exactly 5040 nodes reproducing BOTH ratified baseline digests (8147b18e/30641d3f) - all previous identities retained, 0 removals, 0 renames, 0 duplicates"
+ },
+ "kind": "baseline-addition-digest-reconciliation/v1"
+}

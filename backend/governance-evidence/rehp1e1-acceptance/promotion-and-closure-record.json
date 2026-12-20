@@ -1,0 +1,68 @@
+{
+ "artifact": "rehp1e1-acceptance-promotion-and-closure",
+ "schema": "promotion-and-closure/v1",
+ "authority": "DEC-REHP1E1-F-OD81",
+ "created_as": "ONE COMPLETE authoritative create-only promotion-and-closure decision - components bind together, never activated separately",
+ "decision": {
+  "formal_rehp_1e_closure": "REHP-1E FORMALLY ACCEPTED AND CLOSED - integrated verification composition contract (integrated-verify-input/v1 -> integrated-verify-result/v1) requirements satisfied; REQ-1E-01..10 + IV-S01..22 individually satisfied; scope limited to ratified REHP-1E - ECG-PCT/G1-R1/RGH-1D/REHP-2 NOT closed",
+  "originating_scope": "rehp1a-d1011 lineage (REHP-1E 'integrated foundation verification + acceptance'; acceptance 'end-to-end custody->evidence->completeness->manifest validated'; MANDATORY pre-qualification) + OD77 sealed architecture + OD78 owner-ratified REQ-1E-01..10/IV-S01..22 + F-1E-01..44 findings; REQ-1D-10 remains deferred (OD-1D-01)",
+  "substantive_checkpoint": {
+   "previous_active": "8539147b168d52544f3468e0699c12bf9ae0c1af (occurrence 48935595173/1, tree a9491c38) - preserved permanently, superseded as active",
+   "new_active": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+   "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+   "ordered_parents": [
+    "8539147b168d52544f3468e0699c12bf9ae0c1af",
+    "4697b22528422b025e784c10a43b22c470c79556"
+   ],
+   "mergedAt": "2026-12-12T16:28:43Z",
+   "qualifying_occurrence": "48997762362/1 (push, main, all 7 contexts executed+success, ci-accept/v2 PASS)"
+  },
+  "collected_baseline": {
+   "previous": "5010 (canonical set 798a838e097912ebffe4441de9b82677f7ddbce2f480956bfdcbf57650879db1 nodeid-set-lf-utf8/v1; order 2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180 nodeid-order-lf-utf8/v1) - preserved immutably",
+   "new_accepted": 5040,
+   "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "canonical_set_recipe": "nodeid-set-lf-utf8/v1 (unique node identities, duplicate rejection, codepoint sort, UTF-8, LF join, no trailing newline, SHA-256)",
+   "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+   "collection_order_recipe": "nodeid-order-lf-utf8/v1 (exact emitted order, duplicate rejection, UTF-8, LF join, no trailing newline, SHA-256)",
+   "order_digest_binding": "activated order digest bound to qualifying occurrence 48997762362/1 backend-312 emitted collection sequence (custodied member evidence-backend-312.jsonl sha256 bfb3163c2198400839deb659b53450fbaac60075a24eb704c3e7fa361a2df0aa; identical emitted order on all 4 provider legs and E1-V7 local collection)",
+   "identity_inventory": "exact 5040-node inventory custodied inside collection record of evidence-backend-312/314.jsonl members (rehp1e1-integration/artifacts/) - identical set on all 5 acceptance occurrences",
+   "reconciliation": "5010 accepted identities + 30 new (all tests/test_governance_integrated_verify.py) = 5040; 0 removals/renames/duplicates; canonical identity-set equality across E1-V7 + 4 provider legs",
+   "historical": "4905 / 4932 / 4935 / 4968 / 5010 preserved immutably; OD75 original digest activation + OD77 additive reconciliation + OD80 computation-side discrepancy preserved",
+   "prohibited_intermediate_values": "dbf02727... and 6df95587... preserved as incorrect trailing-newline computations - NEVER canonical digests"
+  },
+  "tier_distinctions": {
+   "tier1": "2,190 mechanical membership + 12 N_A - UNCHANGED (manifest 5aeb48be, policy d3b7d962)",
+   "tier2_descriptive": "446/15 -> 476/16 ACCEPTED (+30 nodes, +1 file test_governance_integrated_verify.py)",
+   "governance_executable": "79 - unchanged",
+   "frozen_provider_skips": "10 exact identities - unchanged",
+   "established_local_skips": "17 exact identities - unchanged",
+   "note": "baseline promotion is NOT a Tier-1 policy expansion; descriptive Tier-2 growth is not new Tier-1 enforcement"
+  },
+  "consolidated_verification": {
+   "OD78_E1-V7_local": "5040/5023/17/0 exit0; mandatory 32, IV 45, 1E 30 qualifying",
+   "OD79_PR_48991031786": "legs 312+314 each 5040/5030/10/0; each mandatory 32, IV 45, 1E 30",
+   "OD80_main_48997762362": "legs 312+314 each 5040/5030/10/0; each mandatory 32, IV 45, 1E 30",
+   "totals": "historical mandatory 160/160; ratified IV 225/225; REHP-1E 150/150 - per-occurrence accounting, never a fictitious single run",
+   "supplementary": "E1-V5 reporter-emission (distinct local occurrence) - supplementary evidence only"
+  },
+  "environment_acceptance": {
+   "records": "five qualifying env-identity/v1 records (OD79 ids 16625717467/16625529622; OD80 ids 16628094663/16629410058/16626837456), complete inventories, independent check PASS x5 with externally supplied bindings; member digests recorded in gate record",
+   "comparisons": "2 same-job cross-occurrence (312 + 314): environment identity dimensions equal; only occurrence binding.commit differs (synthetic 2e5ab3c0 vs merge 1e300e38) - expected occurrence difference recorded under documented-equivalence scope; no complete-record-equality claim",
+   "limits": "no machine equivalence, independent actor attestation, or SBOM completeness claimed; packaging interpreter inventory is not frozen executable inventory"
+  },
+  "artifact_custody": "14 logical provider artifacts custodied (6 OD79 under rehp1e1-publication + 8 OD80 under rehp1e1-integration); installer member sha256 bbffe43e... retained verification-custody only - no installation/release/activation",
+  "historical_limitations": "OD58 Formal F permanently FAILED preserved; superseded candidates preserved; OD73 predeclaration discrepancy precedent preserved; OD80 intermediate digest discrepancy preserved as computation-side; E1-V5 supplementary classification preserved; synthetic fixture limitation preserved",
+  "od56_residual_disposition": "bounded residual-risk acceptance remains valid: fresh rescan consistent (governed 81/396 pre-seal), no custody corruption/material drift; Track A deferred; archive scope extended to this package",
+  "effective_scope": "REHP-1E ratified scope only - NO Tier-1 membership promotion, no production activation, no release, no operational adoption, no downstream implementation",
+  "timestamps": {
+   "record_authoring_utc_observed": "2026-12-12T17:38:54Z",
+   "package_publication_utc_observed": "sealed at custody-manifest creation (see custody-receipt.json created_utc_observed)",
+   "activation_verification_utc_observed": "byte-verification performed post-seal (receipt byte_verification PASS)",
+   "effective_closure": "sealed-package publication timestamp (OD75 precedent: receipt created_utc_observed is the authoritative effective time) - not backdated"
+  },
+  "independent_holds": "RGH-1D open; ECG-PCT + G1-R1 mandatory operational adoption gates; REQ-1D-10 deferred; REHP-2 held (minimum next dependency - separate originating authority required); AEC-R13..15; C4 (47 human checks); M4.1; C5; DeepSeek B2b; RR-05; Req-4 dynamic coverage; original worktree disposition; Track A durability; production/release/external provider calls/downloads/spending; descriptive documentation sync held; branch cleanup held",
+  "gr_465_484": "incorporated (see gate0a-and-requirement-reconciliation.json)"
+ },
+ "activation_verification": "publication of this record inside the sealed rehp1e1-acceptance package constitutes activation per the create-only mechanism; subsequent existence+digest verification is the activation check",
+ "published_statement": "REHP-1E FORMALLY ACCEPTED AND CLOSED - RATIFIED INTEGRATED VERIFICATION REQUIREMENTS SATISFIED - SUBSTANTIVE CHECKPOINT PROMOTED TO 1E300E38 - 5,040-NODE COLLECTED BASELINE ACTIVATED UNDER RATIFIED DUAL-DIGEST GOVERNANCE - TIER-1 POLICY UNCHANGED - ECG-PCT AND G1-R1 OPERATIONAL ADOPTION GATES PRESERVED - DOWNSTREAM IMPLEMENTATION SEPARATELY HELD."
+}

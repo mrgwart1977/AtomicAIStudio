@@ -1,0 +1,55 @@
+{
+  "schema": "pcs6a-change-plan/v1",
+  "boundary": {
+    "allowed_files": [
+      "AGENTS.md",
+      "ROADMAP.md"
+    ],
+    "max_files": 2,
+    "max_commits": 1,
+    "parent": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd"
+  },
+  "stale_sites": [
+    {
+      "file": "AGENTS.md",
+      "line": 26,
+      "issue": "completed-milestone enumeration ended at REHP-2; missing REHP-2-H and REHP-3"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 28,
+      "issue": "release-engineering state ended at REHP-2; 'REHP-3-6, CIPR' listed as held"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 38,
+      "issue": "accepted checkpoint line showed a67bafbc/5,138 (two promotions stale: REHP-2H promotion never synced); Tier-2 count stale (574/17); mandatory 394 inventory absent"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 48,
+      "issue": "held work listed 'REHP-3-6, CIPR'; completed list ended at REHP-2"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 53,
+      "issue": "Tier-2 governance-test count '87' doubly stale"
+    },
+    {
+      "file": "ROADMAP.md",
+      "line": 50,
+      "issue": "paragraph ended at REHP-2 digests; 'REHP-3-6' gated; 'CIPR... remain separately gated' stale"
+    },
+    {
+      "file": "ROADMAP.md",
+      "line": 72,
+      "issue": "REHP-1C-REHP-6 row missing REHP-2-H and REHP-3 closures; 'REHP-3-6 remain separately held'"
+    }
+  ],
+  "planned_edits": "Append REHP-2-H and REHP-3 closure entries following existing sentence patterns; update checkpoint snapshot to 7eeaff37/5,285 with ratified digests, N=3 plan, 394 mandatory; update held-work tail to REHP-4-6; preserve all historical records verbatim",
+  "non_goals": [
+    "no rewrite of historical milestone records containing superseded values",
+    "no substantive/policy/workflow/dependency change",
+    "no new tracked files"
+  ]
+}

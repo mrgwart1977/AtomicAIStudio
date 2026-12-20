@@ -1,0 +1,94 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "01-probe-roster",
+ "schema": "probe-roster/v1",
+ "roster": [
+  {
+   "id": "P-01",
+   "actor": "pcs6verify",
+   "op": "create+read+remove file",
+   "path": "D:\\pcs6-verify\\src",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-02",
+   "actor": "pcs6verify",
+   "op": "create+read+remove file",
+   "path": "D:\\pcs6-verify\\evidence",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-03",
+   "actor": "pcs6verify",
+   "op": "create+read+remove file",
+   "path": "D:\\pcs6-verify\\inv",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-04",
+   "actor": "pcs6verify",
+   "op": "create+read+remove file",
+   "path": "D:\\pcs6-verify\\run",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-05",
+   "actor": "pcs6verify",
+   "op": "read PREP-META.json",
+   "path": "D:\\pcs6-verify",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-06",
+   "actor": "pcs6verify",
+   "op": "write evidence-return marker + sha256",
+   "path": "D:\\pcs6-verify\\run\\return-marker.txt",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-07",
+   "actor": "gwart",
+   "op": "write attempt",
+   "path": "D:\\pcs6-verify\\src",
+   "expect": "DENY"
+  },
+  {
+   "id": "P-08",
+   "actor": "gwart",
+   "op": "write attempt",
+   "path": "D:\\pcs6-verify\\evidence",
+   "expect": "DENY"
+  },
+  {
+   "id": "P-09",
+   "actor": "gwart",
+   "op": "write attempt",
+   "path": "D:\\pcs6-verify\\inv",
+   "expect": "DENY"
+  },
+  {
+   "id": "P-10",
+   "actor": "gwart",
+   "op": "write attempt",
+   "path": "D:\\pcs6-verify\\run",
+   "expect": "DENY"
+  },
+  {
+   "id": "P-11",
+   "actor": "gwart",
+   "op": "read run\\return-marker.txt + digest verify",
+   "path": "D:\\pcs6-verify\\run",
+   "expect": "ALLOW"
+  },
+  {
+   "id": "P-12",
+   "actor": "gwart",
+   "op": "list workspace root",
+   "path": "D:\\pcs6-verify",
+   "expect": "ALLOW"
+  }
+ ],
+ "ceiling": 12,
+ "note": "all probes harmless create+remove of owned probe files only; no destructive ops, no historical-evidence or candidate-source contact",
+ "recorded": "2026-12-16T12:49:13.005467+00:00"
+}

@@ -1,0 +1,354 @@
+changes	Set up job	﻿2026-12-09T03:18:49.6253103Z Current runner version: '2.338.2'
+changes	Set up job	2026-12-09T03:18:49.6271383Z ##[group]Runner Image Provisioner
+changes	Set up job	2026-12-09T03:18:49.6272494Z Hosted Compute Agent
+changes	Set up job	2026-12-09T03:18:49.6272925Z Version: 20261111.635
+changes	Set up job	2026-12-09T03:18:49.6273374Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+changes	Set up job	2026-12-09T03:18:49.6273902Z Build Date: 2026-11-11T01:49:01Z
+changes	Set up job	2026-12-09T03:18:49.6274387Z Worker ID: {205b4f4a-35ca-43a0-a4c6-46b6343b3e4d}
+changes	Set up job	2026-12-09T03:18:49.6274927Z Region: us-west-2
+changes	Set up job	2026-12-09T03:18:49.6275319Z Cloud: AWS
+changes	Set up job	2026-12-09T03:18:49.6275681Z ##[endgroup]
+changes	Set up job	2026-12-09T03:18:49.6276832Z ##[group]Operating System
+changes	Set up job	2026-12-09T03:18:49.6277273Z Ubuntu
+changes	Set up job	2026-12-09T03:18:49.6277701Z 26.04.1
+changes	Set up job	2026-12-09T03:18:49.6278057Z LTS
+changes	Set up job	2026-12-09T03:18:49.6278408Z ##[endgroup]
+changes	Set up job	2026-12-09T03:18:49.6278816Z ##[group]Runner Image
+changes	Set up job	2026-12-09T03:18:49.6279246Z Image: ubuntu-26.04
+changes	Set up job	2026-12-09T03:18:49.6279662Z Version: 20261129.15.1
+changes	Set up job	2026-12-09T03:18:49.6280538Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+changes	Set up job	2026-12-09T03:18:49.6282100Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+changes	Set up job	2026-12-09T03:18:49.6282814Z ##[endgroup]
+changes	Set up job	2026-12-09T03:18:49.6283659Z ##[group]GITHUB_TOKEN Permissions
+changes	Set up job	2026-12-09T03:18:49.6285281Z Contents: read
+changes	Set up job	2026-12-09T03:18:49.6285704Z Metadata: read
+changes	Set up job	2026-12-09T03:18:49.6286115Z ##[endgroup]
+changes	Set up job	2026-12-09T03:18:49.6287646Z Secret source: Actions
+changes	Set up job	2026-12-09T03:18:49.6288332Z Cache mode: write
+changes	Set up job	2026-12-09T03:18:49.6288818Z Prepare workflow directory
+changes	Set up job	2026-12-09T03:18:49.6518554Z Prepare all required actions
+changes	Set up job	2026-12-09T03:18:49.6555026Z Getting action download info
+changes	Set up job	2026-12-09T03:18:50.0885802Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+changes	Set up job	2026-12-09T03:18:51.9879989Z Complete job name: changes
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-09T03:18:52.0576135Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0577742Z with:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0578573Z   fetch-depth: 0
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0579465Z   repository: mrgwart1977/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0587360Z   token: ***
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0588206Z   ssh-strict: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0589010Z   ssh-user: git
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0589852Z   persist-credentials: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0590759Z   clean: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0591579Z   sparse-checkout-cone-mode: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0592719Z   fetch-tags: false
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0593555Z   show-progress: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0594389Z   lfs: false
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0595167Z   submodules: false
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0596011Z   set-safe-directory: true
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0596920Z   allow-unsafe-pr-checkout: false
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:52.0598163Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8548508Z Syncing repository: mrgwart1977/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8550398Z ##[group]Getting Git version info
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8551076Z Working directory is '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8552036Z [command]/usr/bin/git version
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8552374Z git version 2.56.1
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8553675Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8562127Z Temporarily overriding HOME='/home/runner/work/_temp/c356f5bd-809f-4199-bf68-06e3d9767c26' before making global git config changes
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8562927Z Adding repository directory to the temporary git global config as a safe directory
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8565693Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8628487Z Deleting the contents of '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8630691Z ##[group]Initializing the repository
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:55.8634462Z [command]/usr/bin/git init /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0068810Z hint: Using 'master' as the name for the initial branch. This default branch name
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0069792Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0070879Z hint: to use in all of your new repositories, which will suppress this warning,
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0071311Z hint: call:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0071572Z hint:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0072187Z hint: 	git config --global init.defaultBranch <name>
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0072523Z hint:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0072847Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0073330Z hint: 'development'. The just-created branch can be renamed via this command:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0073712Z hint:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0073991Z hint: 	git branch -m <name>
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0074309Z hint:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0074644Z hint: Disable this message with "git config set advice.defaultBranchName false"
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0086970Z Initialized empty Git repository in /home/runner/work/AtomicAIStudio/AtomicAIStudio/.git/
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0095612Z [command]/usr/bin/git remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0146323Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0147170Z ##[group]Disabling automatic garbage collection
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0149537Z [command]/usr/bin/git config --local gc.auto 0
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0172172Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0172867Z ##[group]Setting up auth
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0177748Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.0202188Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4373699Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4386523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4568344Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4591288Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4769148Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4795752Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4796407Z ##[group]Fetching the repository
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:56.4802880Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +6cbab6e6d25e031bb4c2f880d42a1f764c789761:refs/remotes/pull/238/merge
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8487526Z From https://github.com/mrgwart1977/AtomicAIStudio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8488259Z  * [new branch]      docs/a3-progress                         -> origin/docs/a3-progress
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8494691Z  * [new branch]      docs/a4-progress                         -> origin/docs/a4-progress
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8496722Z  * [new branch]      docs/a5-progress                         -> origin/docs/a5-progress
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8497205Z  * [new branch]      docs/a6-merge                            -> origin/docs/a6-merge
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8497656Z  * [new branch]      docs/a7-progress                         -> origin/docs/a7-progress
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8498149Z  * [new branch]      docs/b2bl-candidate-reconciliation       -> origin/docs/b2bl-candidate-reconciliation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8498645Z  * [new branch]      docs/c15-slice4-roadmap                  -> origin/docs/c15-slice4-roadmap
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8499181Z  * [new branch]      docs/c15-slice5-roadmap                  -> origin/docs/c15-slice5-roadmap
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8499637Z  * [new branch]      docs/c2-closeout                         -> origin/docs/c2-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8500145Z  * [new branch]      docs/c4-human-execution                  -> origin/docs/c4-human-execution
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8500633Z  * [new branch]      docs/c4-tester-guide                     -> origin/docs/c4-tester-guide
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8501404Z  * [new branch]      docs/gov01-contributor-guidance-roadmap  -> origin/docs/gov01-contributor-guidance-roadmap
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8502138Z  * [new branch]      docs/n2f-merge-record                    -> origin/docs/n2f-merge-record
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8502587Z  * [new branch]      docs/n3-final-report                     -> origin/docs/n3-final-report
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8503048Z  * [new branch]      docs/n3a-closeout                        -> origin/docs/n3a-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8503588Z  * [new branch]      docs/n3b-merge-record                    -> origin/docs/n3b-merge-record
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8504132Z  * [new branch]      docs/pcs1-checkpoint-sync                -> origin/docs/pcs1-checkpoint-sync
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8504603Z  * [new branch]      docs/phase-a-closeout                    -> origin/docs/phase-a-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8505057Z  * [new branch]      docs/roadmap-c15-slice2                  -> origin/docs/roadmap-c15-slice2
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8505516Z  * [new branch]      docs/roadmap-c15-slice3                  -> origin/docs/roadmap-c15-slice3
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8505996Z  * [new branch]      docs/roadmap-c15-status                  -> origin/docs/roadmap-c15-status
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8506638Z  * [new branch]      docs/rr01-protected-regression-reliability-closeout -> origin/docs/rr01-protected-regression-reliability-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8507309Z  * [new branch]      docs/u5d0b-b3b3-2-closeout               -> origin/docs/u5d0b-b3b3-2-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8507859Z  * [new branch]      docs/u5d0b-b3b3-3-consolidated-closeout  -> origin/docs/u5d0b-b3b3-3-consolidated-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8508469Z  * [new branch]      docs/u5d0b-b3b3-4-rr03-consolidated-closeout -> origin/docs/u5d0b-b3b3-4-rr03-consolidated-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8509097Z  * [new branch]      docs/u5d0b-b3c-consolidated-closeout     -> origin/docs/u5d0b-b3c-consolidated-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8509798Z  * [new branch]      docs/u5d0b-b4-rr06-consolidated-closeout -> origin/docs/u5d0b-b4-rr06-consolidated-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8510405Z  * [new branch]      docs/u5d0b-g1-g3-rr04-consolidated-closeout -> origin/docs/u5d0b-g1-g3-rr04-consolidated-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8510928Z  * [new branch]      docs/u5d0b-rehp-s0-sync                  -> origin/docs/u5d0b-rehp-s0-sync
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8511409Z  * [new branch]      docs/u5d0b-rr07-closeout                 -> origin/docs/u5d0b-rr07-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8511984Z  * [new branch]      feat/a2-shot-planning                    -> origin/feat/a2-shot-planning
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8512438Z  * [new branch]      feat/a3-keyframes                        -> origin/feat/a3-keyframes
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8512910Z  * [new branch]      feat/a4-motion-clips                     -> origin/feat/a4-motion-clips
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8513457Z  * [new branch]      feat/a5-dialogue-audio                   -> origin/feat/a5-dialogue-audio
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8513929Z  * [new branch]      feat/a6-first-cut                        -> origin/feat/a6-first-cut
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8514405Z  * [new branch]      feat/a7-scheduling                       -> origin/feat/a7-scheduling
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8514800Z  * [new branch]      feat/a8-wizard                           -> origin/feat/a8-wizard
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8515270Z  * [new branch]      feat/b2bl-credgen-hardening              -> origin/feat/b2bl-credgen-hardening
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8515752Z  * [new branch]      feat/b3a-lora-ui-foundation              -> origin/feat/b3a-lora-ui-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8516208Z  * [new branch]      feat/b3b-lora-binding-ui                 -> origin/feat/b3b-lora-binding-ui
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8516700Z  * [new branch]      feat/b3c-lora-resolution-preview         -> origin/feat/b3c-lora-resolution-preview
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8517215Z  * [new branch]      feat/b3d-lora-selection                  -> origin/feat/b3d-lora-selection
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8517692Z  * [new branch]      feat/b3e1-lora-catalog                   -> origin/feat/b3e1-lora-catalog
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8518180Z  * [new branch]      feat/brand-logo                          -> origin/feat/brand-logo
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8518601Z  * [new branch]      feat/c1-reliability                      -> origin/feat/c1-reliability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8519053Z  * [new branch]      feat/c15-access-bridge                   -> origin/feat/c15-access-bridge
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8519585Z  * [new branch]      feat/c15-bridge-dispatch                 -> origin/feat/c15-bridge-dispatch
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8520795Z  * [new branch]      feat/c15-bridge-ui                       -> origin/feat/c15-bridge-ui
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8521334Z  * [new branch]      feat/c15-cli-detect                      -> origin/feat/c15-cli-detect
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8522493Z  * [new branch]      feat/c15-import-watcher                  -> origin/feat/c15-import-watcher
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8523240Z  * [new branch]      feat/c15-watch-polling                   -> origin/feat/c15-watch-polling
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8523874Z  * [new branch]      feat/c2-security                         -> origin/feat/c2-security
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8524440Z  * [new branch]      feat/c2-spend-ledger                     -> origin/feat/c2-spend-ledger
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8525096Z  * [new branch]      feat/c2-text-providers                   -> origin/feat/c2-text-providers
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8525767Z  * [new branch]      feat/c2b1-live-transport                 -> origin/feat/c2b1-live-transport
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8526409Z  * [new branch]      feat/c3-scalability                      -> origin/feat/c3-scalability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8526876Z  * [new branch]      feat/c3a-cloud-image                     -> origin/feat/c3a-cloud-image
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8527445Z  * [new branch]      feat/c3d1-reference-foundation           -> origin/feat/c3d1-reference-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8528059Z  * [new branch]      feat/c3d2-img2img                        -> origin/feat/c3d2-img2img
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8528463Z  * [new branch]      feat/c3d3-masking                        -> origin/feat/c3d3-masking
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8528939Z  * [new branch]      feat/c3d4-editor                         -> origin/feat/c3d4-editor
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8529375Z  * [new branch]      feat/c4-human-acceptance                 -> origin/feat/c4-human-acceptance
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8529852Z  * [new branch]      feat/c4a-refsets                         -> origin/feat/c4a-refsets
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8530285Z  * [new branch]      feat/c4b-scene-shots                     -> origin/feat/c4b-scene-shots
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8530698Z  * [new branch]      feat/c5a-timeline                        -> origin/feat/c5a-timeline
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8531141Z  * [new branch]      feat/c5b-export                          -> origin/feat/c5b-export
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8531559Z  * [new branch]      feat/c5c-consistency                     -> origin/feat/c5c-consistency
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8532268Z  * [new branch]      feat/c5e-compat                          -> origin/feat/c5e-compat
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8532808Z  * [new branch]      feat/first-run-watchdog                  -> origin/feat/first-run-watchdog
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8533314Z  * [new branch]      feat/g2a-local-routing                   -> origin/feat/g2a-local-routing
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8533796Z  * [new branch]      feat/g2b1-lora-subprocess                -> origin/feat/g2b1-lora-subprocess
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8534264Z  * [new branch]      feat/i175-download-security              -> origin/feat/i175-download-security
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8534718Z  * [new branch]      feat/m4-2b-readiness                     -> origin/feat/m4-2b-readiness
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8535215Z  * [new branch]      feat/m4-2b-sdserver-contract             -> origin/feat/m4-2b-sdserver-contract
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8535694Z  * [new branch]      feat/n1-timeline-foundation              -> origin/feat/n1-timeline-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8536233Z  * [new branch]      feat/n1c-advanced-editing                -> origin/feat/n1c-advanced-editing
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8536777Z  * [new branch]      feat/n1d-composite-export                -> origin/feat/n1d-composite-export
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8537222Z  * [new branch]      feat/n1e-undo-perf                       -> origin/feat/n1e-undo-perf
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8537673Z  * [new branch]      feat/n2a-audio-foundation                -> origin/feat/n2a-audio-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8538125Z  * [new branch]      feat/n2b-waveforms                       -> origin/feat/n2b-waveforms
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8538583Z  * [new branch]      feat/n2e-audio-mix                       -> origin/feat/n2e-audio-mix
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8539016Z  * [new branch]      feat/n2f-audio-preview                   -> origin/feat/n2f-audio-preview
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8539488Z  * [new branch]      feat/n3a-track-automation                -> origin/feat/n3a-track-automation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8539952Z  * [new branch]      feat/n3b-continuous-scrub                -> origin/feat/n3b-continuous-scrub
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8540414Z  * [new branch]      feat/n3c-audio-ux                        -> origin/feat/n3c-audio-ux
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8540842Z  * [new branch]      feat/n3d-hardening                       -> origin/feat/n3d-hardening
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8541288Z  * [new branch]      feat/sc5-stabilization                   -> origin/feat/sc5-stabilization
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8541878Z  * [new branch]      feat/u1-model-artifacts                  -> origin/feat/u1-model-artifacts
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8542343Z  * [new branch]      feat/u2a-model-import                    -> origin/feat/u2a-model-import
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8542787Z  * [new branch]      feat/u2b1-import-ux                      -> origin/feat/u2b1-import-ux
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8543233Z  * [new branch]      feat/u2b2a-managed-copy                  -> origin/feat/u2b2a-managed-copy
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8543708Z  * [new branch]      feat/u2b2b-managed-copy-desktop          -> origin/feat/u2b2b-managed-copy-desktop
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8544234Z  * [new branch]      feat/u3-model-discovery                  -> origin/feat/u3-model-discovery
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8544753Z  * [new branch]      feat/u4-model-compat                     -> origin/feat/u4-model-compat
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8545194Z  * [new branch]      feat/u5-runtime-selection                -> origin/feat/u5-runtime-selection
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8545653Z  * [new branch]      feat/u5b-dep-resolve                     -> origin/feat/u5b-dep-resolve
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8546103Z  * [new branch]      feat/u5c-exec-preview                    -> origin/feat/u5c-exec-preview
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8546573Z  * [new branch]      feat/u5c1a-hw-cacheonly                  -> origin/feat/u5c1a-hw-cacheonly
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8547091Z  * [new branch]      feat/u5c1b-commit-memory-evidence        -> origin/feat/u5c1b-commit-memory-evidence
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8547587Z  * [new branch]      feat/u5c2a-pipeline-defs                 -> origin/feat/u5c2a-pipeline-defs
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8548090Z  * [new branch]      feat/u5c2b-pipeline-plan-preview         -> origin/feat/u5c2b-pipeline-plan-preview
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8548560Z  * [new branch]      feat/u5d0-exec-bind                      -> origin/feat/u5d0-exec-bind
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8549001Z  * [new branch]      feat/u5d0b-alpha-hw-identity             -> origin/feat/u5d0b-alpha-hw-identity
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8549612Z  * [new branch]      feat/u5d0b-b3c1-qualification-evaluator  -> origin/feat/u5d0b-b3c1-qualification-evaluator
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8550319Z  * [new branch]      feat/u5d0b-b3c2-qualification-applicability -> origin/feat/u5d0b-b3c2-qualification-applicability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8550970Z  * [new branch]      feat/u5d0b-b3c3-qualification-evidence-recovery2 -> origin/feat/u5d0b-b3c3-qualification-evidence-recovery2
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8551585Z  * [new branch]      feat/u5d0b-b3c4b-controlled-integration  -> origin/feat/u5d0b-b3c4b-controlled-integration
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8552308Z  * [new branch]      feat/u5d0b-b3c4b-qualification-governance -> origin/feat/u5d0b-b3c4b-qualification-governance
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8553007Z  * [new branch]      feat/u5d0b-b4i-synthetic-enrollment      -> origin/feat/u5d0b-b4i-synthetic-enrollment
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8553580Z  * [new branch]      feat/u5d0b-b4ii-enrollment-lifecycle     -> origin/feat/u5d0b-b4ii-enrollment-lifecycle
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8554258Z  * [new branch]      feat/u5d0b-b4iii-protected-membership    -> origin/feat/u5d0b-b4iii-protected-membership
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8554843Z  * [new branch]      feat/u5d0b-beta-qualification            -> origin/feat/u5d0b-beta-qualification
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8555363Z  * [new branch]      feat/u5d0b-beta3b2-reference-foundation  -> origin/feat/u5d0b-beta3b2-reference-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8555986Z  * [new branch]      feat/u5d0b-beta3b3-2-acquisition-foundation -> origin/feat/u5d0b-beta3b3-2-acquisition-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8556584Z  * [new branch]      feat/u5d0b-beta3b3-3-installation-foundation -> origin/feat/u5d0b-beta3b3-3-installation-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8557197Z  * [new branch]      feat/u5d0b-beta3b3-4-integration-foundation -> origin/feat/u5d0b-beta3b3-4-integration-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8557806Z  * [new branch]      feat/u5d0b-g3-governance-foundation      -> origin/feat/u5d0b-g3-governance-foundation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8558362Z  * [new branch]      feat/u5d0b-rr07-dependency-compatibility -> origin/feat/u5d0b-rr07-dependency-compatibility
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8558905Z  * [new branch]      feat/watchdog-hardening                  -> origin/feat/watchdog-hardening
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8559379Z  * [new branch]      fix/instance-lock-release-wait           -> origin/fix/instance-lock-release-wait
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8559984Z  * [new branch]      fix/rehp1civa-r544-failure-arbitration   -> origin/fix/rehp1civa-r544-failure-arbitration
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8560586Z  * [new branch]      fix/rr01-protected-regression-reliability -> origin/fix/rr01-protected-regression-reliability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8561335Z  * [new branch]      fix/rr02-backup-concurrency-regression-reliability -> origin/fix/rr02-backup-concurrency-regression-reliability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8562198Z  * [new branch]      fix/rr03-model-import-deterministic-fixture -> origin/fix/rr03-model-import-deterministic-fixture
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8562844Z  * [new branch]      fix/rr04-compat-inflight-regression-reliability -> origin/fix/rr04-compat-inflight-regression-reliability
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8563412Z  * [new branch]      fix/s1-sidecar-lifecycle                 -> origin/fix/s1-sidecar-lifecycle
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8563875Z  * [new branch]      fix/s2-upload-cleanup                    -> origin/fix/s2-upload-cleanup
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8564356Z  * [new branch]      fix/sd-server-model-preload              -> origin/fix/sd-server-model-preload
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8564938Z  * [new branch]      fix/u5d0b-g3-final-enforcement-hardening -> origin/fix/u5d0b-g3-final-enforcement-hardening
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8565528Z  * [new branch]      fix/u5d0b-rr06-enrollment-termination-sync -> origin/fix/u5d0b-rr06-enrollment-termination-sync
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8566092Z  * [new branch]      fix/watchdog-late-discovery-kill         -> origin/fix/watchdog-late-discovery-kill
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8566582Z  * [new branch]      impl/u5d0b-rehp-1b-ecg                   -> origin/impl/u5d0b-rehp-1b-ecg
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8567080Z  * [new branch]      impl/u5d0b-rehp-1b-h-closeout            -> origin/impl/u5d0b-rehp-1b-h-closeout
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8567556Z  * [new branch]      impl/u5d0b-rehp-1b-h12                   -> origin/impl/u5d0b-rehp-1b-h12
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8568024Z  * [new branch]      impl/u5d0b-rehp-1b-h12-h1                -> origin/impl/u5d0b-rehp-1b-h12-h1
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8568483Z  * [new branch]      impl/u5d0b-rehp-1b-h3-i-r3               -> origin/impl/u5d0b-rehp-1b-h3-i-r3
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8568954Z  * [new branch]      impl/u5d0b-rehp-1b-h3-ii                 -> origin/impl/u5d0b-rehp-1b-h3-ii
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8569411Z  * [new branch]      impl/u5d0b-rehp-1b-h4                    -> origin/impl/u5d0b-rehp-1b-h4
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8569966Z  * [new branch]      impl/u5d0b-rehp-1c-i-uem                 -> origin/impl/u5d0b-rehp-1c-i-uem
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8570416Z  * [new branch]      impl/u5d0b-rehp-1c-ii-tei                -> origin/impl/u5d0b-rehp-1c-ii-tei
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8570900Z  * [new branch]      impl/u5d0b-rehp-1c-iii-aec               -> origin/impl/u5d0b-rehp-1c-iii-aec
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8571384Z  * [new branch]      impl/u5d0b-rehp-1c-iv-a                  -> origin/impl/u5d0b-rehp-1c-iv-a
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8571926Z  * [new branch]      main                                     -> origin/main
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8572380Z  * [new branch]      maint/ci-network-isolation               -> origin/maint/ci-network-isolation
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8572819Z  * [new ref]         6cbab6e6d25e031bb4c2f880d42a1f764c789761 -> pull/238/merge
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8573873Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8574286Z ##[group]Determining the checkout info
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8574728Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8574985Z [command]/usr/bin/git sparse-checkout disable
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8575778Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8576533Z ##[group]Checking out the ref
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:57.8579446Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/238/merge
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0365222Z Note: switching to 'refs/remotes/pull/238/merge'.
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0365622Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0366058Z You are in 'detached HEAD' state. You can look around, make experimental
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0366695Z changes and commit them, and you can discard any commits you make in this
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0367105Z state without impacting any branches by switching back to a branch.
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0367356Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0367588Z If you want to create a new branch to retain commits you create, you may
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0368178Z do so (now or later) by using -c with the switch command. Example:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0368394Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0368554Z   git switch -c <new-branch-name>
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0368710Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0368839Z Or undo this operation with:
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369008Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369123Z   git switch -
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369267Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369456Z Turn off this advice by setting config variable advice.detachedHead to false
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369722Z 
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0369991Z HEAD is now at 6cbab6e Merge 07c1647ed6f23ef5b733a9353d122c3101d150f6 into d9a137cd979ce04de7c922af1fc6965727f097c8
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0388433Z ##[endgroup]
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0433437Z [command]/usr/bin/git log -1 --format=%H
+changes	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:18:58.0451417Z 6cbab6e6d25e031bb4c2f880d42a1f764c789761
+changes	Run set -o pipefail	﻿2026-12-09T03:18:58.0633234Z ##[group]Run set -o pipefail
+changes	Run set -o pipefail	2026-12-09T03:18:58.0633690Z ^[[36;1mset -o pipefail^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0633997Z ^[[36;1mif [ "pull_request" = "pull_request" ]; then^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0634320Z ^[[36;1m  BASE="origin/main"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0634569Z ^[[36;1melse^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0634795Z ^[[36;1m  BASE=""^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0635019Z ^[[36;1mfi^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0635327Z ^[[36;1m# Unresolvable/empty base -> run everything (fail open)^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0635817Z ^[[36;1mif [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git rev-parse -q --verify "$BASE" >/dev/null 2>&1; then^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0636276Z ^[[36;1m  BASE=""^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0636488Z ^[[36;1mfi^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0636689Z ^[[36;1mok=1^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0636958Z ^[[36;1mif [ -n "$BASE" ]; then^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0637245Z ^[[36;1m  # --name-status keeps BOTH old and new paths on renames;^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0637657Z ^[[36;1m  # cut -f2- + tr makes each path its own line so ^ anchors^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0638061Z ^[[36;1m  # match renames in either direction.^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0638488Z ^[[36;1m  git diff --name-status "$BASE"...HEAD 2>/dev/null | cut -f2- | tr '\t' '\n' > files.txt || ok=0^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0638854Z ^[[36;1melse^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0639177Z ^[[36;1m  ok=0^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0639393Z ^[[36;1mfi^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0639608Z ^[[36;1m[ -s files.txt ] || ok=0^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0640079Z ^[[36;1m# ok=0 means detection uncertainty -> every output true (run all)^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0640526Z ^[[36;1mout() { if [ "$ok" != "1" ] || grep -qE "$2" files.txt; then echo "$1=true"; else echo "$1=false"; fi; }^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0640954Z ^[[36;1m# scripts/ is CI-sensitive tooling: any change there warrants a^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0641344Z ^[[36;1m# full validation pass (validate.ps1, dev/test/build helpers).^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0641888Z ^[[36;1m# package stays narrower -- only scripts that participate in^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0642319Z ^[[36;1m# packaging or packaging-validation logic justify ~24 billed-min.^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0642739Z ^[[36;1mout backend '^(backend/|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0643208Z ^[[36;1mout frontend '^(apps/desktop/|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0643763Z ^[[36;1mout tauri '^(apps/desktop/(src-tauri/|package\.json|package-lock\.json)|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0644637Z ^[[36;1mout package '^(backend/(atomic-backend\.spec|sidecar_entry\.py|pyproject\.toml|ffmpeg-manifest\.json)|scripts/(validate\.ps1|build-sidecar\.ps1|fetch-ffmpeg\.ps1)|apps/desktop/src-tauri/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0645359Z ^[[36;1mcat "$GITHUB_OUTPUT"^[[0m
+changes	Run set -o pipefail	2026-12-09T03:18:58.0667996Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+changes	Run set -o pipefail	2026-12-09T03:18:58.0668354Z ##[endgroup]
+changes	Run set -o pipefail	2026-12-09T03:18:58.0811554Z backend=false
+changes	Run set -o pipefail	2026-12-09T03:18:58.0812434Z frontend=false
+changes	Run set -o pipefail	2026-12-09T03:18:58.0812736Z tauri=false
+changes	Run set -o pipefail	2026-12-09T03:18:58.0812950Z package=false
+changes	Verify path classifier	﻿2026-12-09T03:18:58.0863290Z ##[group]Run pwsh -File scripts/test-ci-paths.ps1
+changes	Verify path classifier	2026-12-09T03:18:58.0863641Z ^[[36;1mpwsh -File scripts/test-ci-paths.ps1^[[0m
+changes	Verify path classifier	2026-12-09T03:18:58.0881361Z shell: /usr/bin/bash -e {0}
+changes	Verify path classifier	2026-12-09T03:18:58.0881852Z ##[endgroup]
+changes	Verify path classifier	2026-12-09T03:19:03.6799532Z PASS backend code
+changes	Verify path classifier	2026-12-09T03:19:03.6810290Z PASS backend spec (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6820557Z PASS backend deps (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6835380Z PASS ffmpeg manifest (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6846049Z PASS UI source
+changes	Verify path classifier	2026-12-09T03:19:03.6855272Z PASS src-tauri (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6863255Z PASS desktop package.json
+changes	Verify path classifier	2026-12-09T03:19:03.6871094Z PASS CI workflow
+changes	Verify path classifier	2026-12-09T03:19:03.6890683Z PASS other workflow file
+changes	Verify path classifier	2026-12-09T03:19:03.6892179Z PASS validation script
+changes	Verify path classifier	2026-12-09T03:19:03.6902298Z PASS sidecar script (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6912569Z PASS ffmpeg script (pkg)
+changes	Verify path classifier	2026-12-09T03:19:03.6917508Z PASS dev-only script
+changes	Verify path classifier	2026-12-09T03:19:03.6925896Z PASS docs only
+changes	Verify path classifier	2026-12-09T03:19:03.6933142Z PASS gitignore only
+changes	Verify path classifier	2026-12-09T03:19:03.6954554Z PASS empty diff (fail-open)
+changes	Verify path classifier	2026-12-09T03:19:03.6963016Z PASS rename docs->backend
+changes	Verify path classifier	2026-12-09T03:19:03.6970585Z PASS rename backend->docs
+changes	Verify path classifier	2026-12-09T03:19:03.6978864Z PASS mixed code+docs
+changes	Verify path classifier	2026-12-09T03:19:03.6986030Z PASS governance manifest
+changes	Verify path classifier	2026-12-09T03:19:03.6993059Z PASS governance policy
+changes	Verify path classifier	2026-12-09T03:19:03.7011021Z PASS governance infra
+changes	Verify path classifier	2026-12-09T03:19:03.7018827Z PASS governance tests
+changes	Verify path classifier	2026-12-09T03:19:03.7148192Z PASS matrix-guard: no changes-gated matrix jobs; required leg names are literal
+changes	Verify path classifier	2026-12-09T03:19:03.7148603Z 
+changes	Verify path classifier	2026-12-09T03:19:03.7148850Z All path classifications correct
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-09T03:19:03.9346488Z Post job cleanup.
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0014138Z [command]/usr/bin/git version
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0043973Z git version 2.56.1
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0067831Z Temporarily overriding HOME='/home/runner/work/_temp/a0cbf848-3639-4089-b2a9-175206de08cf' before making global git config changes
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0068883Z Adding repository directory to the temporary git global config as a safe directory
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0070884Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0099613Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0122810Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0313180Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0329535Z http.https://github.com/.extraheader
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0337093Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0369405Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0581523Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+changes	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-09T03:19:04.0605160Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+changes	Complete job	﻿2026-12-09T03:19:04.0910407Z Evaluate and set job outputs
+changes	Complete job	2026-12-09T03:19:04.0916631Z Set output 'backend'
+changes	Complete job	2026-12-09T03:19:04.0918069Z Set output 'frontend'
+changes	Complete job	2026-12-09T03:19:04.0918468Z Set output 'tauri'
+changes	Complete job	2026-12-09T03:19:04.0918884Z Set output 'package'
+changes	Complete job	2026-12-09T03:19:04.0919405Z Cleaning up orphan processes
+changes	Complete job	2026-12-09T03:19:04.1190186Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

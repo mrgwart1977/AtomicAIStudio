@@ -1,0 +1,30 @@
+=== OD202 OD209-C1 ENCRYPTION RESCOPE — EXACT RECOVERY ===
+
+Amendment authority: owner-directed rescope (OD209 attempt-3),
+recorded R55B7 file 12-encryption-rescope-amendment.txt.
+Exact amended requirement (recovered verbatim):
+
+  "The age-encryption requirement ratified under OD202 /
+  OD209-C1 is REMOVED. Archive model becomes PLAINTEXT:
+  every admitted object is written to the destination as
+  unencrypted bytes, with per-object SHA-256 verification
+  against the admitted inventory after write."
+
+Consequences (all reconciled in R55B7, carried here):
+  - Key/recipient workstreams NA-RESCOPED (4 matrix rows).
+  - Generated identities (2 compromised-readable + 1 isolated)
+    moot; owner may delete — deletion NOT performed here
+    (evidence-deletion FALSE).
+  - All 9 historical invocation results superseded as
+    execution-model events but RETAINED as audit history
+    (§26 no retrospective waiver).
+  - i11 remains OPEN and is carried into this stage's
+    assessment (see 05).
+  - OD209-C1 plaintext fixtures: no longer required for
+    archive construction; retained as evidence objects in the
+    complete-retention corpus.
+  - Verification model: SHA-256 per-object digest equality
+    inventory↔destination copy — replaces decrypt-compare.
+
+No encryption/decryption invocations are required OR PERMITTED
+under this stage. Invocation ceiling for crypto: 0 (hard).

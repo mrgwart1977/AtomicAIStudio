@@ -1,0 +1,25 @@
+{
+ "schema": "custody-receipt/v1",
+ "artifact": "rehp1bh3-ii-acceptance-outer-receipt",
+ "issued_utc_observed": "2026-12-07T16:56:10Z",
+ "authorization": "DEC-REHP-811..835",
+ "custody_dir": "backend/governance-evidence/rehp1bh3-ii-acceptance/",
+ "manifest": {
+  "path": "custody-manifest.json",
+  "sha256": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5",
+  "bytes": 3410,
+  "self_digest": "excluded",
+  "entries": 6,
+  "independent_verification": "PASS"
+ },
+ "key_identities": {
+  "candidate": "40863037f89ee03483e848b09278468d5b543f46",
+  "merge_commit": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a (remote main, verified post-merge)",
+  "pr": "#233 MERGED 2026-12-07T15:49:04Z",
+  "main_run": "47858711758/1 all six contexts success",
+  "ci_312_canonical": "5d46607ba16c4e55d97b143a738ff4d735c92f895d081491ff4648563a5cdbbe @3008150B",
+  "ci_314_canonical": "6afc9b91985cf3dc66789463e4a9f593a82a67fa21d5151a250ad7274fff40d3 @3008150B",
+  "installer_exe": "cea581d28984c7af52488b35ec46a506d9749564426c1874f67c48025355a1c1 @76724309B"
+ },
+ "statement": "acceptance reconciliation + exact-head merge + fresh merged-main verification + baseline promotion complete; candidate branch and all worktrees preserved; awaiting separate owner direction"
+}

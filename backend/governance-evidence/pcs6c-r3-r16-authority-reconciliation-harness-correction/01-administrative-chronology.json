@@ -1,0 +1,48 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "01-administrative-chronology",
+ "schema": "recon/v1",
+ "od153_elevated_invocations": [
+  {
+   "op": "prepare_pcs6_p1.ps1 v1",
+   "effect": "aborted at New-LocalUser (48-char Description); zero state change",
+   "sealed": true,
+   "stop": false
+  },
+  {
+   "op": "prepare_pcs6_p1.ps1 v2",
+   "effect": "account+dirs+ACLs created; left Users-membership + inherited-grant gaps",
+   "sealed": true,
+   "stop": false
+  },
+  {
+   "op": "tighten_pcs6_p1.ps1",
+   "effect": "Users membership, explicit-only ACLs; produced F-2-801 stricter deny",
+   "sealed": true,
+   "stop": false
+  }
+ ],
+ "od153_admin_sessions": 2,
+ "ceiling": "one session stated; second session owner-executed - F-2-802 adjacent deviation, registered",
+ "od153_probes": "5 write probes + 2 reads by dev agent exceeded literal inspection authority - F-2-802 registered append-only",
+ "od154_elevated_invocations": [
+  {
+   "op": "prepare_pcs6_p2.ps1",
+   "effect": "dirs+copy+extract done; ACL step denied (inherited deny propagation)",
+   "partial": true
+  },
+  {
+   "op": "fix_pcs6_p2_acl.ps1",
+   "effect": "takeown ok; Set-Acl still denied; zero ACL change",
+   "partial": true
+  },
+  {
+   "op": "schtasks create/run/delete pcs6aclfix",
+   "effect": "SYSTEM one-shot repair; explicit ACLs applied; task deleted",
+   "partial": false
+  }
+ ],
+ "owner_controlled_signins": 2,
+ "mandatory_stops_triggered": "none during stages; discrepancies registered prospectively",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

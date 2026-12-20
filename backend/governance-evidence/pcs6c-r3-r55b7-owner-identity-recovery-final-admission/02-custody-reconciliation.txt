@@ -1,0 +1,32 @@
+=== R55B6 SEMANTIC CONTRIBUTION + CUSTODY RECONCILIATION ===
+
+R55B6 PACKAGE (pcs6c-r3-r55b6-authority-trust-final-prep):
+14 physical files; 13 manifest-defined entries (manifest.txt excluded
+from entry count, retained as physical file). All 13 entries are
+digest-bearing file-entry records (12 txt + 1 json) — no provenance-
+only, placeholder, external-CI or non-file references.
+EXACT SEMANTIC CONTRIBUTION = +13 → canonical v3 carry-forward
+through R55B6 = 2,996 + 15 + 13 = **3,024**
+STATICALLY VERIFIED SUCCESSOR CONTRIBUTION — NOT FRESH CANONICAL
+MEASUREMENT.
+
+CHECKPOINTS (post-R55B6, pre-R55B7): packages 209 / ledger 3,200 /
+reconciled 2,996 / v1 carry 2,990 / v2 carry 3,022 / v3 measured
+2,996@r55b4 / v3 carry 3,024@r55b6.
+NINE VARIANCE MODELS (verified):
+3,200−2,996=204 | 3,200−2,990=210 | 3,200−3,022=178 |
+3,200−3,024=176 | 2,996−3,022=−26 | 2,996−3,024=−28 |
+3,022−2,990=+32 | 3,024−2,990=+34 | 3,024−3,022=+2.
+
+PRESERVED RECONCILIATIONS:
+2,971@r55b2 + 2 rr07a nodigest-CI + 7 (R55B3) + 16 (R55B4) = 2,996
+(counter semantics vs boundary axes kept distinct).
++2 attribution: rr07a\retained_failure_evidence
+ci-artifacts-pr220-699e34c/backend-312 + backend-314 — composite
+"sha256 <hex> / <B>" strings + artifact_id; v3 external_ci class;
+superseded "placeholders" narrative preserved.
+
+CANONICAL AUTHORITY PRESERVED: v3 source ebb1688e…/18,219 B;
+pair byte-equal d840d47f…/3,924,622 B ×2; adopted prospective
+custody-measurement authority; L1-L3 residual limits bounded.
+Zero additional invocations.

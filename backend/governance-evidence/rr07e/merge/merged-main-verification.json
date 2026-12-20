@@ -1,0 +1,24 @@
+{
+  "artifact": "rr07e-merged-main-verification",
+  "created_utc": "2026-12-05T02:10Z",
+  "run": {"id": 47457973110, "event": "push", "branch": "main", "head": "b49607276a2f9105a5f337c89fb3ae80f84fc25b", "attempt": 1, "conclusion": "success"},
+  "contexts_all_executed_and_successful": {
+    "changes": {"job": 145476134550, "wall": "10s"},
+    "frontend": {"job": 145476210248, "wall": "17s"},
+    "tauri-check": {"job": 145476210255, "wall": "2:44"},
+    "package": {"job": 145476210292, "wall": "5:41"},
+    "backend (3.12)": {"job": 145476210333, "wall": "65:55", "pytest_internal_s": 3894.53, "headroom_vs_75min": "~9:05"},
+    "backend (3.14)": {"job": 145476210271, "wall": "45:17", "pytest_internal_s": 2663.85, "headroom_vs_75min": "~29:43"}
+  },
+  "canonical_sessions": {
+    "backend-312": {"evidence": "governance-evidence-backend-312-47457973110-1/evidence-backend-312.jsonl sha256=6c0a2ad751b178759df1c6818ed3353def5f0ea4d4401e9687d608ebf5098536 (2,844,294B); artifact 15908213944 zip-digest f9dd7353…", "commit": "b496072", "tree": "0a788874", "py": "3.12.10", "pytest": "9.2.0", "collected": 4631, "call_passed": 4621, "skipped": 10, "failed": 0, "exitstatus": 0},
+    "backend-314": {"evidence": "governance-evidence-backend-314-47457973110-1/evidence-backend-314.jsonl; artifact 15907427738 zip-digest a1645378…", "commit": "b496072", "tree": "0a788874", "py": "3.14.10", "pytest": "9.2.0", "collected": 4631, "call_passed": 4621, "skipped": 10, "failed": 0, "exitstatus": 0}
+  },
+  "exact_skip_identities_both_envs": ["test_c15_cli_detect::test_symlink_rejected", "test_c15_cli_detect::test_symlinked_ancestor_rejected", "test_c2b2a_validation_permit::TestApprovalFilesystem::test_group_writable_approval_refused", "test_c2b2a_validation_permit::TestArm::test_arm_only_deepseek_no_generic_switch", "test_m3::test_release_resolution_real_github", "test_m4_2a::TestRealSdServer x5"],
+  "subset_verification": {"C-I": "43/43", "C-II": "54/54", "C-III": "96/96", "qualification": "193/193", "enrollment": "227/227 (test_runtime_enrollment_u5d0b4.py)", "protected": "1997/1997 manifest members in run, all passed, none skipped", "gov_infra": "85/85 (70 verifier + 15 reporter)", "l91": "passed", "x10": "passed", "no_unexpected_skip_xfail_xpass": true},
+  "governance": "4 enforce records per job, all no-structural-failures, violations[] empty in all 8",
+  "dependencies": "otel-api==1.45.3 + fastapi-0.165.1 + sqlalchemy-2.1.10 in BOTH envs — identical to accepted RR-07-D inventory; no new drift",
+  "packaging": {"install": "pin resolved via pip install -e .", "smoke": "frozen sidecar fail-closed /health + /api/compatibility non-empty passed (job proceeded past both throw guards)", "nsis": "Atomic Dream Engine_0.1.0_x64-setup.exe 73.16MiB; artifact 15906566706 zip sha256=0b96e75c50ce1bbab19c75038df9046d8abd85ef002bcd04cb4e69ec59446ddc (upload digest verified in log); extracted exe sha256=b2404d3b25abceae73f45dff62cba1c427f7a267102e4d6ac286e67a9364d431"},
+  "performance_comparison": {"prev_accepted_main": "312:2784.94s / 314:2930.67s", "rr07d_merged_main": "312:2846.81s / 314:3017.12s", "this_run": "312:3894.53s / 314:2663.85s", "note": "3.14 healthy (faster than baseline); 3.12 was the slow leg this run (~37% over baseline, ~9min headroom) — leg-flip consistent with disclosed unestablished-cause pattern; CIPR remains high-priority; no timeout occurred; mechanism NOT established"},
+  "stage_c_disposition": "PASS"
+}

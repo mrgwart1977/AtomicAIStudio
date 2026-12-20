@@ -1,0 +1,131 @@
+{
+ "artifact": "rehp1bh4-acceptance-stage-r-dispositions",
+ "schema": "rehp1bh4-acceptance-dispositions/v1",
+ "created_utc_observed": "2026-12-07T22:40:16Z",
+ "timestamp_provenance": "filesystem-mtime-anchored UTC",
+ "authorization": "DEC-REHP-1026..1065 Stage R - final read-only acceptance reconciliation; zero executable verification",
+ "carried_evidence": "rehp1bh4-r3/ artifacts preserved as primary evidence; this stage re-verifies and extends without overwrite",
+ "dispositions": {
+  "R1": {
+   "d": "PASS",
+   "ev": "fresh ls-remote this session: main=1d0647d tree=6ca6de62 parents[6feb456,40863037] PR233 merged CI47858711758/1; baseline 4879 per accepted promotion record"
+  },
+  "R2": {
+   "d": "PASS",
+   "ev": "candidate 7c48da7385852cbf592c4772ecd7e6fb660b8981/tree 01d87df6/parent 1d0647d; one-file boundary; blob 5c022476; file sha256 3ebd170f @30256B; +733 lines; remote branch=7c48da7; PR#234 OPEN draft CLEAN"
+  },
+  "R3": {
+   "d": "PASS",
+   "ev": "H4-IVS/v1 spec fcc09c66@7836B re-hashed MATCH; 19 requirements IVS-01..19; S01-S26 via class docstrings; all 26 nodeids verbatim in source (programmatic: 11 classes + 26 defs all present); R3 source-review associations (rehp1bh4-r3/r1-r36-dispositions R5/R6) carried"
+  },
+  "R4": {
+   "d": "PRESERVED",
+   "ev": "V1,V2,V3,V5,V6,V7,V9 unavailable-preserved (spec unmapped_historical); V4,V8,V10 label-only; zero invented mappings"
+  },
+  "R5": {
+   "d": "RESOLVED reporting-only (F176)",
+   "ev": "direct byte re-hash: rehp1bh4/custody-manifest.json sha256 = 7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B/3 EXACT MATCH authoritative; the R3 report's '7d70d56d' was a prefix transcription typo; create-only corrective association published (f176-corrective-association.json)"
+  },
+  "R6": {
+   "d": "PASS",
+   "ev": "original P18/P24 FAIL (manifest 7d70d56b) + Q9/Q16 stop (manifest 7501b5b3) intact, bytes re-hashed, no reclassification; recovery recorded as separate later occurrence"
+  },
+  "R7": {
+   "d": "PASS",
+   "ev": "rehp1bh4-r2 provisioning evidence complete: D1-D20/Q1-Q16/N1-N6/R1-R18/P1-P24 in recovery-record; authorized targets exactly fastapi 0.165.2 + sqlalchemy 2.1.10 + otel-api 1.45.3 + pytest 9.2.0; 38-wheel PyPI+hash inventory; resolution-report retained"
+  },
+  "R8": {
+   "d": "ELIGIBLE (HX-01)",
+   "ev": "exact frozen argv (11 files, verbatim in invocation_inventory) = actual E1 + Formal B argv; actual 329-node inventory recovered exact (focused-inventories.json); original expected-result discrepancy '175/175' vs '329/327+2s' established; expected result NOT redefined retrospectively"
+  },
+  "R9": {
+   "d": "ELIGIBLE (HX-02)",
+   "ev": "exact two nodes: test_execbind_u5d0::test_symlink_escape_refused + test_gate_containment_escape_refuses; reason env.symlinks-not-permitted both; approved conditional local exceptions in ratified policy d3b7d962; occurrence scope = E1 + Formal B only"
+  },
+  "R10": {
+   "d": "ELIGIBLE (HX-03)",
+   "ev": "chronology machine-verified: E1 end 19:21:03Z -> candidate 7c48da7 committer 19:21:26Z (23s); Formal A-E during same unresolved window; scope = exact candidate creation + exact Formal A-E occurrences; unresolved stop condition PRESERVED as historical violation (no retroactive compliance)"
+  },
+  "R11": {
+   "d": "PRESERVED",
+   "ev": "F-attempt1: canonical binds 7c48da7/01d87df6; 4,905 coll; session complete exit 1; sole failure test_c15_watch_polling child-probe app-import (direct traceback); console 13,688B complete; preserved separate under formal-f-attempt1/; NO successful-verification credit (DEC-1010 held)"
+  },
+  "R12": {
+   "d": "ELIGIBLE (HX-04)",
+   "ev": "invocation .venv-h4 pip install -e . --no-deps, cwd AtomicAIStudio-h4/backend, ~20:02:30Z artifact mtimes; supported effects: __editable__ pth + finder + dist-info, finder MAPPING app->h4-worktree/backend/app; env = .venv-h4 (38 wheels + link); project source = h4 worktree backend; console unavailable per F173; NO inference of absent network/build-isolation/build-deps/hooks from --no-deps (DEC-1030)"
+  },
+  "R13": {
+   "d": "RECORDED (F173)",
+   "ev": "unavailable evidence: editable-install console bytes; direct process exit not separately retained (reconstructed exit 0 from env state + subsequent success - classification 'reconstructed association'); known effects: 3 site-packages artifacts + dist-info metadata + app mapping + no dep-version change; unknown effects: pip console content, build-isolation acquisition source (network-vs-cache), transient source-tree artifacts, packaging-hook execution - none inferred"
+  },
+  "R14": {
+   "d": "RECONCILED (F174)",
+   "ev": "before-install identity: .venv-h4 = CPython 3.14.7 + 38 frozen wheels, no editable link (E1 ~19:20Z, Formal B, Formal F-attempt1 supported THIS identity); after-install identity: 38 wheels + editable project link @20:02:30Z (F-attempt2 supported THIS identity); A-E verify invocations occurred in the between-window (identity transition at 20:02:30Z is the bound; A-E evidence timestamps precede it - bound accordingly); NO unchanged-environment claim across the install"
+  },
+  "R15": {
+   "d": "ELIGIBLE (HX-05)",
+   "ev": "F-attempt2 technical evidence verified: 4,905 unique collected; 4,888 unique passed; 17 exact established local skips (MATCH accepted set); 0 failed; session complete; actual exit 0; candidate 7c48da7/tree 01d87df6 bound; all 2,190 protected accounted (6 approved local skips only); all 26 H4 passed; 14,714 records"
+  },
+  "R16": {
+   "d": "ELIGIBLE (HX-06)",
+   "ev": "existing occurrences: non-force push (1) of branch impl/u5d0b-rehp-1b-h4=7c48da7; draft PR #234 (1); initial pull_request CI run 47913810264/1; artifact retrieval (2 archives byte-verified); original authorization violation preserved unmodified"
+  },
+  "R17": {
+   "d": "ACTIVATED x6",
+   "ev": "R8-R16 eligibility all satisfied -> HX-01..HX-06 activated individually at actual machine time ~22:40Z 2026-12-07 (mtime-anchored); each occurrence-scoped per DEC-1027..1032; activation records in hx-activation-and-findings.json; NO retroactive compliance claim; exceptions do NOT establish original authorization (DEC-1033)"
+  },
+  "R18": {
+   "d": "PASS (F171)",
+   "ev": "exact sets verified: historical 149 (7-file selector @4086303 from retained formal-a collection) intersect expanded 329 = exactly 137; historical omissions = 12 (all input_profile); additional pre-existing = 166 (aec53+tei32+uem12+execbind69); new H4 = 26 (disjoint); zero duplicates in either inventory"
+  },
+  "R19": {
+   "d": "PASS (F172)",
+   "ev": "all 12 omitted input_profile identities recovered exact (focused-inventories.json omitted_input_profile_12); individual dispositions verified from retained canonical: local F-attempt2 12/12 passed; PR CI backend-312 12/12 passed; backend-314 12/12 passed; preserved inside H4 core 175 inventory"
+  },
+  "R20": {
+   "d": "RATIFIED as exact membership inventory (DEC-1036)",
+   "ev": "H4 core = union(149,26) disjoint -> exactly 175 unique; membership digest sha256-json-sorted 22ef069119f88b7e27b5bdd95a2ada13627eb69d89d47ce0bbd9e51c4259017c (full digest in focused-inventories.json); disposition projection: local F 175/175 passed, CI-312 175/175, CI-314 175/175; NO dedicated 175 execution claimed - projection-only per DEC-1040"
+  },
+  "R21": {
+   "d": "PRESERVED (DEC-1037)",
+   "ev": "exact 329-node expanded inventory preserved (digest in focused-inventories.json); E1/Formal B dispositions 327+2s local; distinct historical execution selector; not a superset of 149; not silently substituted for core"
+  },
+  "R22": {
+   "d": "REGISTERED (DEC-1039)",
+   "ev": "comprehensive = union(149,166,26) -> exactly 341 unique, digest recorded; projections: local 339+2s (2 ratified execbind local exceptions), CI 341/341; registered as PROPOSED FUTURE inventory; zero dedicated execution; zero execution credit"
+  },
+  "R23": {
+   "d": "PASS",
+   "ev": "run 47913810264 attempt 1 event pull_request workflow 'CI' headSha 7c48da7; tested merge 27166260ee5bc9fea9db5106c302c2f6c421658a parents[1d0647d,7c48da7] tree=01d87df6 exact; job IDs 146958103021/146958327460/146958327552/146958331458/146958331493/146958332516"
+  },
+  "R24": {
+   "d": "PASS",
+   "ev": "3 executed-success (changes, backend-312, backend-314) + 3 classifier-authorized skips (frontend, tauri-check, package); both backend legs 4,905/4,895/10/0f; all 2,190 protected passed; all 26 H4 passed; otel-api 1.45.3 both legs (job-log install inventories)"
+  },
+  "R25": {
+   "d": "PASS",
+   "ev": "artifact 16107825228: art-312.zip sha256 3ee8c8997230d506c5fe68a3c800c8391257b2f4f6ec1630e46737f70122e820 @180501B; extracted evidence-backend-312.jsonl sha256 3e1c108a589837d68aaa5299a9c1a7c38f395402fbd48e3a9e788f6568af75d4 @3028596B; artifact 16108515311: art-314.zip 4fd22e2364cabbd986fc3757f41f1a982682df21985a1ebc5f945a11ce0a99ef @180502B; extracted evidence-backend-314.jsonl b08960a3488e2e7e9d62253bffc41c6e866480d2d3229501dee375f310b4c0e2 @3028596B; retained bytes re-hashed MATCH; run/attempt/job/tree association exact"
+  },
+  "R26": {
+   "d": "REGISTERED (F175)",
+   "ev": "seven motivating cases preserved verbatim (R35/R3): ECG expected-result binding; mandatory-stop latching; env-identity invalidation on mutation; AEC authorization-vs-technical classification; independent acceptance authority; CER subprocess import-readiness; REHP-1D env completeness; ZERO requirement modifications, ZERO implementation"
+  },
+  "R27": {
+   "d": "PASS",
+   "ev": "logical deliverable mapping complete; installation-console limitation explicitly owner-accepted (F173); no additional material unsupported associations found; prior condensed reporting artifacts cross-verified against primary bytes without contradiction"
+  },
+  "R28": {
+   "d": "COMPLETE",
+   "ev": "originally authorized: provisioning/W/I/E1-command/A-E-commands/F1-command/G-conditional/evidence-ops; historical violations: post-E1 progression (HX-03), editable install (HX-04), F-attempt2 (HX-05), Formal G progression (HX-06); technical evidence accepted under activated exceptions; remaining authority: ONE ready transition + ONE exact-head merge + ONE fresh merged-main CI observation + artifact retrieval + ONE conditional promotion - nothing further"
+  },
+  "R29": {
+   "d": "ACCEPTED",
+   "ev": "all material Stage R prerequisites satisfied; all six exceptions individually activated (R17); exact immutable candidate 7c48da7/tree 01d87df6 ACCEPTED for the authorized merge operation only; baseline NOT promoted yet (DEC-1059 ordering)"
+  },
+  "R30": {
+   "d": "FROZEN",
+   "ev": "remote main 1d0647d; candidate head 7c48da7385852cbf592c4772ecd7e6fb660b8981; tree 01d87df684751382b51aaf4143ed0c2d407c8f86; PR#234 OPEN draft base main head 7c48da7; one-file boundary +733/30256B; focused classification (149 historical / 175 core ratified-membership / 329 expanded / 341 proposed); merge-authority operands frozen; ready for Stage M on owner order"
+  }
+ },
+ "label_correction": "created_utc_observed corrected to machine-observed filesystem-mtime-anchored UTC prior to custody sealing; earlier label carried an authoring offset; also applies to rehp1bh4-r3/ labels (declared ~2d ahead of mtimes) - mtimes authoritative"
+}

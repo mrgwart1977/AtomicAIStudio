@@ -1,0 +1,53 @@
+{
+  "artifact": "rehp1c0-a19-a22",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [20, 21, 22, 23],
+  "a19_proposed_source_boundaries": {
+    "REHP_1C_I_manifest_foundation": [
+      {"path": "backend/governance/uem.py", "new": true, "responsibility": "UEM record schemas, closed enums (evidence classes, dispositions), canonical encoding reuse, manifest assembly validators", "deps": "evidence_schema only", "imports": "hashlib,json,re + .evidence_schema", "scanner": "inside a87 scan — no acquisition literals", "classification": "Tier-2 governance infrastructure (per REHP-1B precedent — new governance modules are Tier-2, not protected membership)", "necessity": "shared representation layer required by both evaluators"},
+      {"path": "backend/tests/test_governance_uem.py", "new": true, "responsibility": "UEM validation+publication-lifecycle regressions (~10 nodes)", "deps": "uem, publication, tmp_path", "classification": "Tier-2"}
+    ],
+    "REHP_1C_II_tei": [
+      {"path": "backend/governance/tei.py", "new": true, "responsibility": "pure temporal evaluator: provenance, clock domains, ordering, skew/uncertainty", "deps": "uem only (no IO)", "imports": "hashlib,json,re,datetime", "classification": "Tier-2", "necessity": "TEI-R1..R10 independent pure evaluation"},
+      {"path": "backend/tests/test_governance_tei.py", "new": true, "responsibility": "TEI scenarios incl. h04,h05,n21-n27 (~10 nodes)", "classification": "Tier-2"}
+    ],
+    "REHP_1C_III_aec": [
+      {"path": "backend/governance/evidence_observe.py", "new": true, "responsibility": "bounded artifact observation: enumeration, size, bounded digest, existence classification — the ONLY fs-touching layer", "deps": "publication (sha256_file/verify_identity), uem", "imports": "os,hashlib + .publication,.uem", "classification": "Tier-2", "necessity": "observation/purity boundary required by AEC boundary spec"},
+      {"path": "backend/governance/aec.py", "new": true, "responsibility": "pure completeness/integrity/association/execution-compliance/exception evaluator over supplied records", "deps": "uem only", "imports": "hashlib,json + .uem", "classification": "Tier-2"},
+      {"path": "backend/tests/test_governance_aec.py", "new": true, "responsibility": "AEC scenarios incl. h01-h03,h06-h20,n11-n20 (~17 nodes)", "classification": "Tier-2"}
+    ],
+    "REHP_1C_IV_integrated": [
+      {"path": "backend/governance/aec_eval.py", "new": true, "responsibility": "orchestration: load UEM, run bounded observation, call pure evaluators, emit independent-dimension result + acceptance=NOT_EVALUATED", "deps": "evidence_observe,aec,tei,uem", "classification": "Tier-2", "necessity": "integrated synthetic acceptance runner (no CLI operational routing)"},
+      {"path": "backend/tests/test_governance_aec_eval.py", "new": true, "responsibility": "end-to-end synthetic scenario (~3-5 nodes)", "classification": "Tier-2"}
+    ],
+    "no_existing_modification_assumed": "all paths create-only; if inspection during implementation reveals a needed existing-source touch, it is escalated for owner disposition first (stop condition)",
+    "no_protected_membership": "new nodes enter Tier-2 governance infrastructure (87->~134 precedent; ~134->~171 expected); protected 2190/23/digests unchanged"
+  },
+  "a20_milestone_decomposition": {
+    "alt1_single_combined": {"cycles": 1, "regression_isolation": "POOR (one ~40-node acceptance)", "coupling": "all components co-land; a defect in any blocks all", "ci_cost": "one full cycle", "evidence_custody": "one set", "correction_risk": "HIGH — no CEVIF-like headroom guarantees", "review_burden": "one large review", "time_to_useful": "slowest to first usable primitive", "compat": "fine", "verdict": "rejected — correction risk concentrated"},
+    "alt2_four_stage": {"cycles": 4, "regression_isolation": "STRONG — each milestone independently collect/verify", "coupling": "uem -> tei -> aec -> integrated respects acyclic order", "ci_cost": "4 cycles but backend-dominated cost identical per cycle", "evidence_custody": "4 create-only sets (precedent exists)", "correction_risk": "contained per milestone", "review_burden": "4 bounded reviews", "time_to_useful": "UEM usable after stage 1", "compat": "ECG-PCT/1D unaffected", "verdict": "RECOMMENDED — smallest SAFE decomposition; merging TEI+AEC was assessed and rejected (independent evaluators merit independent acceptance)"},
+    "alt3_considered": "a three-stage merge (I, II+III combined, IV) was assessed: rejected — it couples TEI and AEC acceptance, diluting the independent-evaluation principle",
+    "recommendation": "Alternative 2 (four stages)"
+  },
+  "a21_first_milestone_procedure": {
+    "milestone": "REHP-1C-I unified evidence manifest foundation",
+    "accepted_source_anchor": "09bf18d6edf1a831f1f74153cab580d648ccf8d0 / tree 24472282",
+    "exact_source_boundary": "create-only: backend/governance/uem.py + backend/tests/test_governance_uem.py; zero other files",
+    "pre_source_spec": "UEM-R1..R10 + lifecycle spec (this document) is the pre-source specification",
+    "proposed_regression_identities": "test_governance_uem.py ~10 nodes (n01-n10 + lifecycle positives)",
+    "candidate_freeze": "immutable candidate commit; PR-CI tested-merge identity check (parent=base+head, tree≡candidate)",
+    "formal_verification_budget": "single authorized focused run + full Formal A-F suite; verification runs counted against authorized budget",
+    "cevif": "bounded CEVIF allowance justifiable ONLY as a separately granted exception (E1+E2 precedent); NOT assumed standing — request explicitly if needed",
+    "expected_ci": "six contexts executed+success on PR-CI then merged-main",
+    "merge": "conditional exact-head merge after acceptance; fresh merged-main verification; promotion via create-only record",
+    "stops": "any section-34 condition",
+    "no_pytest_invoked_now": true, "no_nodes_collected": true
+  },
+  "a22_bootstrap_verification": {
+    "principle": "unaccepted evaluator never sole authority for its own acceptance (AEC bootstrapping problem)",
+    "procedure": "each REHP-1C stage accepted by the SAME external process used for REHP-1B: owner-authorized focused runs + formal suite + PR-CI + exact-head merge + merged-main verification + create-only promotion; the UEM/AEC/TEI components UNDER TEST are never used to produce/verify their own acceptance evidence",
+    "p1_p10_apply": "existing evidence procedures P1-P10 remain controlling; owner authorization procedural, not mechanical",
+    "no_operational_routing": "no CI workflow changes; no routing of assessment commands through unaccepted components",
+    "no_adoption": "operational adoption remains held for separate authorization"
+  }
+}

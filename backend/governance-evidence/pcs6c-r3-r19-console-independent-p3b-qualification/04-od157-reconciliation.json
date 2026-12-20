@@ -1,0 +1,13 @@
+{
+ "stage": "pcs6c-r3-r19",
+ "doc": "04-od157-recon",
+ "schema": "recon/v3",
+ "roster": "OD157 ledger: 12 PASS (VS-01..12), VS-13 ABORTED external teardown, VS-14..36+14B QUEUED (never finalized NOT-EXECUTED - incomplete terminal accounting, separate record required)",
+ "finalization": "evidence that finalize() ran during teardown: on-disk ledger contains ABORTED + per-case reasons written only by finalize()->write_ledger(); handled (catchable) termination, not forced kill",
+ "timing": "max observed T2-T1 = 0.0s; T1-T0 max 0.002s wall + mono-corroborated; VS-01 span 1801.5s",
+ "resources": "prelim 4 launches; mandatory 15 launches (12 sup+1 ext+2 diag); evidence 192,795 B",
+ "f2_807": "permanent excess sign-in",
+ "f2_808": "staging manifest omission reconciled (continuation had owner's live authorization via re-run)",
+ "f2_809": "OPEN - console-session teardown; attributed to window closure, not independently proven",
+ "recorded": "2026-12-16T23:58:12.480218+00:00"
+}

@@ -1,0 +1,30 @@
+R45 STAGE-D — ACTUAL RECONCILIATION
+launcher->harness pid 37944, EXITED exit 0, elapsed 1860.203s.
+RESULTS: VS-01..VS-14B = 15 PASS (incl. VS-01 1800s observe, VS-02,
+fresh VS-12 regression, VS-14B subordinate). VS-15 FAIL -> genuine
+abort origin VS-15 -> VS-16..VS-36 + VS-18 (21) NOT-EXECUTED
+"roster aborted" — suppression taxonomy correct.
+launches=19 supervisors/children; exit 0; ~40 creations est (counted
+via launches list + launcher+harness).
+
+F-2-844 ROOT CAUSE (structural, inherited from cf725a71)
+VS-15 expect :614 (== cf725a71:590):
+  r["verdict"] != "PASS" and len(r.get("diffs") or []) > 0
+run_case :396 loads ONLY verdict.json["verdict"] into res — res NEVER
+carries "diffs". r.get("diffs") -> None -> or [] -> len 0 -> False ->
+unsatisfiable predicate: VS-15 can NEVER PASS under any outcome.
+Actual evidence confirms: verdict.json HAS diffs=[fixture-08] and
+verdict=STOP-INTEGRITY (!=PASS true) — sole failure clause is the
+unpopulated field. Field audit: expects access only verdict(17x),
+latency(2x), diffs(1x) — diffs sole never-populated reference.
+Inherited (identical in cf725a71); never fired historically because
+every prior complete-P3B aborted upstream of VS-15. NOT a correction
+regression — r4's only changes were :537/:635.
+DISTINCT from F-2-843: that was falsy-VALUE conflation on a populated
+field; this is a never-populated FIELD reference — different class.
+Correction would require verdict.json->res field propagation or expect
+redesign — an r5 change NOT authorized; owner disposition required.
+FRESH REGRESSIONS: VS-02 PASS + VS-12 PASS (unrelated_alive path)
+obtained; VS-18 fresh regression NOT obtained (suppressed).
+CLASSIFICATION: INCOMPLETE OCCURRENCE — genuine abort at VS-15; not a
+P3B acceptance; not an r4-correction defect.

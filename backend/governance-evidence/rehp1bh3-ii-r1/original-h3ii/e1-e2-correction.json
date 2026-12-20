@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1bh3-ii-e1-e2-correction",
+ "schema": "rehp1bh3ii-correction/v1",
+ "created_utc_observed": "2026-12-07T10:05:00Z",
+ "authorization": "DEC-REHP-731..760 (1 correction batch + 1 E2 invocation)",
+ "e1": {"argv": "python -m pytest tests/test_governance_ci_association.py tests/test_governance_temporal.py tests/test_governance_execution_custody.py tests/test_governance_ecg.py tests/test_governance_lineage.py tests/test_governance_input_profile.py tests/test_governance_publication.py -q -rs", "exit": 1, "result": "148 passed, 1 failed (test_nci16_open_operation_bound -> CICapacityExhausted projected 7351228 > cap 7340032)", "output": "e1-output.txt"},
+ "root_cause": "capacity formula double-counted open-op committed bytes: usage.bytes already contains the open bindings' committed records, then full headroom per open op was added on top. At 3 open ops the projection reached 4xHEADROOM + slack + lock bytes = 7,351,228 > cap 7,340,032, refusing a 4th binding that should fit.",
+ "correction": "single batch, one file (ci_association.py): (a) open obligation = CI_OPS_BOUND*HEADROOM - committed_bytes_of_open_ops (each op's committed records are inside its own headroom); (b) CI_DOMAIN_CAP = 4*HEADROOM + RECORD_BYTES_BOUND = 7,405,568 (113 record slots: 4x28 + 1 domain-overhead slot for lock file/temp). stage-p-readiness.json stated 7,340,032; the implementation refines the cap by +65,536 to cover the lock file and one live temp — the per-op headroom (1,835,008) and ops bound (4) are unchanged.",
+ "deviation_from_stage_p": "CI_DOMAIN_CAP 7,340,032 -> 7,405,568 (+65,536 = one record slot); derivation documented, per-op headroom and ops bound unchanged",
+ "e2": {"argv": "identical to e1", "exit": 0, "result": "149 passed in 37.08s", "output": "e2-output.txt"},
+ "candidate_commit": "40863037f89ee03483e848b09278468d5b543f46",
+ "note": "commit was cut AFTER the correction; tree contains the corrected formula"
+}

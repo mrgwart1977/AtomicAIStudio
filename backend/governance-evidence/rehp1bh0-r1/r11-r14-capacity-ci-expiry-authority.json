@@ -1,0 +1,72 @@
+{
+  "artifact": "rehp1bh0r1-r11-r14",
+  "schema": "rehp1bh0r1-r1114/v1",
+  "deliverables": [13, 14, 15, 16],
+  "created_utc_observed": "2026-12-06T20:45:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r11_terminal_evidence_capacity": {
+    "distinguished_quantities": {
+      "actual_published_bytes": "sum of finalized artifacts in namespace (existing account_namespace)",
+      "temporary_bytes": "bounded temp artifacts - counted against the same physical budget",
+      "outstanding_reservations": "each committed reservation carries its projected capacity commitment (existing)",
+      "maximum_output_capture": "stdout+stderr ceilings per execution",
+      "terminal_headroom": "NEW protected class: per-reservation reserved bytes for the terminal record + receipt (~16KiB) that output capture may not consume",
+      "stop_record_headroom": "NEW protected class: per-lineage reserved bytes for one stop-engagement record (~8KiB)",
+      "recovery_record_headroom": "NEW protected class: reserved bytes for capability/exception/reconciliation records (~8KiB each)",
+      "dir_entry_commitments": "entry counts projected per artifact class under the 10,000 ceiling",
+      "metadata_commitments": "bounded metadata nodes/depth under existing ceilings",
+      "concurrent_physical_capacity": "root-level reality: multiple namespaces share one volume - per-namespace projection cannot bound cross-namespace exhaustion (environmental assumption)"
+    },
+    "protection_rule": "output-capture ceiling for each execution = min(declared limits, remaining_budget - mandatory_headroom); mandatory headroom (terminal+stop+recovery classes) is subtracted at reservation projection so ordinary output can never consume it",
+    "non_guarantee": "external filesystem exhaustion/corruption/races outside the observed namespace can still prevent publication - no universal publication claim (DEC-276)",
+    "indeterminate_outcomes": "publication attempt failing for external reasons -> publication FAILED disposition + indeterminate terminal state -> R5 unresolved handling"
+  },
+
+  "r12_targeted_ci_recovery": {
+    "preventive_local": {
+      "scope": "the locally mediated recovery COMMAND (e.g. 'gh run rerun --job <job_id>') can be bound under ECG as an authorized child",
+      "bound_fields": "repository, workflow run id, original attempt, exact original job id, executable (gh absolute path), exact argv, recovery purpose, invocation budget (1), candidate/tested-merge identity",
+      "guarantee": "only the exact bound command executes under coverage - prevents wrong-job/wrong-flag local mistakes (e.g. 'rerun --failed' vs '--job')",
+      "limit": "mediates the invocation only; cannot constrain what GitHub does with it"
+    },
+    "detective_external": {
+      "bound_fields": "actual external attempt number, actual job id, newly executed vs inherited contexts, unexpected additional executions, tested merge, complete canonical evidence, cross-attempt exception flag",
+      "mechanism": "post-fact association record compared against the authorization; mismatches classified (wrong_job, unexpected_attempt, unexpected_context, missing_inheritance)",
+      "no_scheduling_claim": "GitHub's internal scheduling, job selection and context inheritance are external facts, observed not controlled (DEC-277)"
+    },
+    "no_live_operation": "no rerun/dispatch/push/validation performed or implied under this authorization"
+  },
+
+  "r13_expiry_and_revocation": {
+    "phase_matrix": [
+      {"phase": "not reserved", "expiry": "reservation refuses: authority_expired", "revocation": "reservation refuses: authority_revoked"},
+      {"phase": "reserved not launched", "expiry": "launch-fence check refuses creation; reservation stays committed -> UNRESOLVED until reconciled (budget remains consumed)", "revocation": "same"},
+      {"phase": "at launch boundary", "expiry": "decided inside the fence atomic section - either refused before creation or legitimately launched (no retroactive kill)", "revocation": "same"},
+      {"phase": "already running", "expiry": "NO automatic termination guarantee - running child proceeds to terminal custody; subsequent governed ops refuse", "revocation": "same - revocation is prospective, not retroactive"},
+      {"phase": "awaiting terminal publication", "expiry": "publication still permitted - evidence preservation is distinguishable from new execution authority (DEC-278)", "revocation": "same"},
+      {"phase": "awaiting recovery", "expiry": "recovery capability expiry evaluated at its own reservation point independently", "revocation": "revoked capability cannot reserve"},
+      {"phase": "awaiting continuation", "expiry": "continuation grant expiry evaluated at reservation point", "revocation": "revoked grant cannot reserve; underlying latch unaffected"}
+    ],
+    "clock_uncertainty": "expiry evaluated against declared clock domain + uncertainty bound; an expiry inside the uncertainty window at fence entry classifies UNCERTAIN -> refuse (fail-closed); no trusted-time claim (no authenticated time authority established)",
+    "rollback": "a rolled-back wall clock cannot un-expire or un-revoke: expiry/revocation records are monotonic lineage records, not wall-clock comparisons alone (publication order anchors)"
+  },
+
+  "r14_independent_authority": {
+    "distinguished_levels": [
+      "structural_authorization_validity - schema/digest/form validation (implemented)",
+      "canonical_identity - content digest uniqueness (implemented)",
+      "local_provenance_assertions - caller-supplied authority fields, form-validated only (implemented level)",
+      "independent_owner_authorization - procedural owner letters (the actual current authority basis)",
+      "authenticated_authority - cryptographic/verified owner identity - NOT ESTABLISHED",
+      "external_execution_mediation - OS-level prevention of unmediated execution - NOT ESTABLISHED"
+    ],
+    "g1r1_dependencies": [
+      "authenticated lineage-root initialization (who may create roots)",
+      "authenticated revocation/continuation issuance",
+      "true anti-rollback authority (ECG-R18 residual)",
+      "any claim that an authorization represents the owner rather than an arbitrary local caller"
+    ],
+    "statement": "all H12 authority fields are assertion-level; the mechanism enforces CONSISTENCY of assertions, not their PROVENANCE - no cryptographic owner-authentication claim is made; no credential/permission/ruleset change proposed"
+  }
+}

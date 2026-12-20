@@ -1,0 +1,1773 @@
+{
+ "artifact": "rehp2-1b1r1-verification-results",
+ "schema": "dep-wheel-verify-result/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "occurrence": "verify-od86-retained-2026-12-12T19:07:21Z",
+ "policy": "dep-wheel-verify/v1",
+ "summary": {
+  "total": 51,
+  "qualified": 48,
+  "first_flag": "fastapi-0.168.0-py3-none-any.whl"
+ },
+ "evaluator_note": "requires_dist_closure initially over-inclusive: treated package-internal extras (fastapi[standard], psutil[dev], pytest[dev]) as env-requested; extras are per-requesting-package - only uvicorn[standard] + project[dev] are actually requested by our declarations",
+ "flagged_artifacts": {
+  "fastapi-0.168.0": "extra=='standard' reqs not requested by our install",
+  "psutil-7.2.2": "extra=='dev' reqs not requested",
+  "pytest-9.2.0": "extra=='dev' reqs not requested"
+ },
+ "results": [
+  {
+   "artifact": "alembic-1.20.1-py3-none-any.whl",
+   "expected_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+   "expected_size": 270355,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "altgraph-0.17.5-py2.py3-none-any.whl",
+   "expected_sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+   "expected_size": 21228,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "annotated_doc-0.0.7-py3-none-any.whl",
+   "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+   "expected_size": 5286,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "annotated_types-0.8.0-py3-none-any.whl",
+   "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+   "expected_size": 13427,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "anyio-4.16.0-py3-none-any.whl",
+   "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+   "expected_size": 134521,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "av-19.1.0-cp312-abi3-win_amd64.whl",
+   "expected_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+   "expected_size": 30079904,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "certifi-2026.11.20-py3-none-any.whl",
+   "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+   "expected_size": 127913,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "click-8.5.1-py3-none-any.whl",
+   "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+   "expected_size": 126163,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "colorama-0.4.6-py2.py3-none-any.whl",
+   "expected_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+   "expected_size": 25335,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "fastapi-0.168.0-py3-none-any.whl",
+   "expected_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+   "expected_size": 162023,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": [
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "fastar>=0.9.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "httpx2>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "jinja2>=3.1.5; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "python-multipart>=0.0.18; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "email-validator>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "fastar>=0.9.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "httpx2>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "jinja2>=3.1.5; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "python-multipart>=0.0.18; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "email-validator>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+      "reason": "not-in-selection"
+     }
+    ]
+   },
+   "verdict": "FAILED"
+  },
+  {
+   "artifact": "h11-0.16.0-py3-none-any.whl",
+   "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+   "expected_size": 37515,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "httpcore-1.0.9-py3-none-any.whl",
+   "expected_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+   "expected_size": 78784,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "httptools-0.9.0-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+   "expected_size": 92446,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "httptools-0.9.0-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "edd5aa045fa3cc57143db018dd32ce7962bd5b525d05230709015d7e570100aa",
+   "expected_size": 94809,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "httpx-0.29.0-py3-none-any.whl",
+   "expected_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+   "expected_size": 73532,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "idna-3.22-py3-none-any.whl",
+   "expected_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+   "expected_size": 70668,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "iniconfig-2.3.1-py3-none-any.whl",
+   "expected_sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+   "expected_size": 7552,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "mako-1.4.3-py3-none-any.whl",
+   "expected_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+   "expected_size": 80164,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+   "expected_size": 14303,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+   "expected_size": 14501,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "opentelemetry_api-1.45.3-py3-none-any.whl",
+   "expected_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+   "expected_size": 60336,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "packaging-26.4-py3-none-any.whl",
+   "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+   "expected_size": 140049,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pefile-2024.8.26-py3-none-any.whl",
+   "expected_sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+   "expected_size": 74766,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+   "expected_size": 7272166,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+   "expected_size": 7281830,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pluggy-1.7.0-py3-none-any.whl",
+   "expected_sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+   "expected_size": 27082,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+   "expected_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+   "expected_size": 137737,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": [
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "psleak ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pytest-instafail ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pytest-xdist ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "setuptools ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "abi3audit ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "black ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "check-manifest ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "coverage ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pylint ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pyperf ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pypinfo ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pytest-cov ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "requests ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "rstcheck ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "sphinx ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "sphinx-rtd-theme ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "toml-sort ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "twine ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "virtualenv ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "vulture ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "wheel ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pyreadline3 ; (os_name == \"nt\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "psleak ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pytest-instafail ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pytest-xdist ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "setuptools ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "abi3audit ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "black ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "check-manifest ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "coverage ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pylint ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pyperf ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pypinfo ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pytest-cov ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "requests ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "rstcheck ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "sphinx ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "sphinx-rtd-theme ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "toml-sort ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "twine ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "virtualenv ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "vulture ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "wheel ; extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pyreadline3 ; (os_name == \"nt\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pywin32 ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "wheel ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "wmi ; (os_name == \"nt\" and implementation_name != \"pypy\") and extra == 'dev'",
+      "reason": "not-in-selection"
+     }
+    ]
+   },
+   "verdict": "FAILED"
+  },
+  {
+   "artifact": "pydantic-2.14.4-py3-none-any.whl",
+   "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+   "expected_size": 494865,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+   "expected_size": 2269672,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+   "expected_size": 2278977,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pydantic_settings-2.16.4-py3-none-any.whl",
+   "expected_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+   "expected_size": 85055,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pygments-2.21.0-py3-none-any.whl",
+   "expected_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+   "expected_size": 1250147,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+   "expected_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+   "expected_size": 1454907,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+   "expected_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+   "expected_size": 469359,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pytest-9.2.0-py3-none-any.whl",
+   "expected_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+   "expected_size": 411776,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": [
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "argcomplete; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "attrs>=23.1; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "coverage>=7.5; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "hypothesis>=6.75; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "mock; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "numpy>=1.26; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pexpect>=4.9; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "pytest-xdist>=3.5; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "requests; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "setuptools; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.12",
+      "requirement": "xmlschema; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "argcomplete; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "attrs>=23.1; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "coverage>=7.5; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "hypothesis>=6.75; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "mock; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "numpy>=1.26; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pexpect>=4.9; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "pytest-xdist>=3.5; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "requests; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "setuptools; extra == \"dev\"",
+      "reason": "not-in-selection"
+     },
+     {
+      "env": "ci-windows-py3.14",
+      "requirement": "xmlschema; extra == \"dev\"",
+      "reason": "not-in-selection"
+     }
+    ]
+   },
+   "verdict": "FAILED"
+  },
+  {
+   "artifact": "pytest_asyncio-1.5.0-py3-none-any.whl",
+   "expected_sha256": "557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d",
+   "expected_size": 17215,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "python_dotenv-1.2.4-py3-none-any.whl",
+   "expected_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+   "expected_size": 23266,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+   "expected_sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+   "expected_size": 30756,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+   "expected_size": 154452,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "pyyaml-6.0.4-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+   "expected_size": 157525,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "ruff-0.17.7-py3-none-win_amd64.whl",
+   "expected_sha256": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+   "expected_size": 10498656,
+   "env_roles": [
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "setuptools-84.2.1-py3-none-any.whl",
+   "expected_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+   "expected_size": 876263,
+   "env_roles": [
+    "ci-windows-package"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e",
+   "expected_size": 2453145,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "sqlalchemy-2.1.10-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "0d02373b0353a167160d4b9fd380010ed7b2a2cfd406cbe867d2333caf9d0f3b",
+   "expected_size": 2455734,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "starlette-1.10.0-py3-none-any.whl",
+   "expected_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+   "expected_size": 80571,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "typing_extensions-4.16.0-py3-none-any.whl",
+   "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+   "expected_size": 45571,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "typing_inspection-0.4.5-py3-none-any.whl",
+   "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+   "expected_size": 14874,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "uvicorn-0.56.0-py3-none-any.whl",
+   "expected_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+   "expected_size": 88595,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+   "expected_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+   "expected_size": 290643,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12",
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true,
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "websockets-17.4-cp312-cp312-win_amd64.whl",
+   "expected_sha256": "dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5",
+   "expected_size": 219561,
+   "env_roles": [
+    "ci-windows-package",
+    "ci-windows-py3.12"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-package": true,
+     "ci-windows-py3.12": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  },
+  {
+   "artifact": "websockets-17.4-cp314-cp314-win_amd64.whl",
+   "expected_sha256": "70293c25d79d1f084fdd665894481547575e429d2a75e8d72caec2f6b6b07af8",
+   "expected_size": 219137,
+   "env_roles": [
+    "ci-windows-py3.14"
+   ],
+   "checks": {
+    "exists": true,
+    "size": true,
+    "sha256": true,
+    "duplicate_members": true,
+    "safe_members": true,
+    "single_top_metadata": true,
+    "name_match": true,
+    "version_match": true,
+    "applicability": {
+     "ci-windows-py3.14": true
+    },
+    "requires_dist_closure": []
+   },
+   "verdict": "QUALIFIED"
+  }
+ ]
+}

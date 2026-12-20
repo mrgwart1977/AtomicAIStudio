@@ -1,0 +1,62 @@
+=== PROSPECTIVE RE-CAMPAIGN ADMISSION (§65-§80, GATE 3) ===
+
+STRATEGY (§65): OPTION B — ONE COMPLETE EXACT-CANDIDATE
+CI RE-CAMPAIGN. Not failed-job-only, not shard-only, not
+diagnostic, not replacement candidate, no repair.
+
+MECHANISM (§66-§68): POST
+/repos/mrgwart1977/AtomicAIStudio/actions/runs/50570729319/
+rerun — GitHub full-rerun: re-executes ALL jobs of the
+run as ONE new run_attempt on the SAME run id, same
+workflow revision pinned to the run, same event
+(pull_request), same evaluated merge ref while head/base
+unchanged. Verified support: original attempt=1, no
+intervening rerun → intended successor attempt 2 (§69).
+Complete coverage bound: workflow 411668112 (ci.yml),
+run 50570729319, candidate 6d4d73f8, eval ref merge
+3b52226b (PR #254 merge sha), job roster = 13-job
+topology (changes; backend-312 s0/s1/s2 + union;
+backend-314 s0/s1/s2 + union; frontend; tauri-check;
+package; governance-accept), 7 required contexts.
+
+WORKFLOW IDENTITY (§70): rerun uses the workflow
+definition captured by the run — .github/workflows/ci.yml
+at candidate commit; zero file changes.
+
+ENVIRONMENT DEPENDENCIES (§71): runner images, action
+revisions (checkout/setup-python SHAs), hosted-toolcache
+pip behavior MAY differ between attempts — preserved as
+explicit limitation; no equivalence claim; no dependency/
+runner manipulation.
+
+PROSPECTIVE ENVELOPE (§72-§76):
+  rerun initiation requests        1 (ambiguous request
+    consumes the attempt; no auto-repeat)
+  complete successor campaigns     1
+  additional retries/reruns        0
+  workflow dispatches              0
+  expected job executions          ≤13 instances
+  required contexts                7 (separate quantity)
+  monitoring                       bounded polls ≤60,
+    ~90s cadence, max 90 min observation
+  artifact acquisition             job/run metadata reads
+    only (≤30 API ops); log excerpts only for evidence
+  local evidence output            this package (~20
+    members create-only + manifest)
+  deadline handling (§77): incomplete at deadline →
+    record state, no cancel, no rerun, no acceptance
+    claim, smallest-decision return.
+
+SAFETY + SPENDING (§78): public repo → GitHub-hosted
+runner minutes on public repos are unmetered; workflow
+uses offline locked wheelhouse; no provider calls, no
+paid inference, no live credentials, no deployment, no
+model downloads, no governed qualification outside the
+campaign — COMPLIANT.
+
+NO CACHE MANIPULATION (§79): zero cache create/delete/
+key/input changes; unchanged candidate + unchanged
+workflow under test.
+
+ADMISSION SEAL (§80): this file + members 00-07 bind all
+mandatory predicates — Gates 0-3 PASS → proceed.

@@ -1,0 +1,25 @@
+{
+ "aggregate": "ci-accept/v2 disposition PASS, failures [], all six applicable jobs ok:true success, bound run 49157399437 attempt 2",
+ "attempt": 2,
+ "authority": "DEC-PCS5C-R1-OD107",
+ "branch": "main",
+ "checkout": "bound to a65e2291 (ci_sha in both backend evidence headers)",
+ "completed": "2026-12-13T22:44:29Z",
+ "created": "2026-12-13T21:34:50Z",
+ "event": "push",
+ "head": "a65e2291666c812c799b699c9255f8ba72ef2d2e",
+ "jobs": {
+  "backend (3.12)": "success 59m37s (75m ceiling -> 15m23s headroom)",
+  "backend (3.14)": "success 52m53s (75m ceiling -> 22m07s headroom)",
+  "changes": "success 26s",
+  "frontend": "success 20s",
+  "governance-accept": "success 7s",
+  "package": "success 8m59s",
+  "tauri-check": "success 3m41s"
+ },
+ "kind": "occurrence-identity/v1",
+ "no_mixed_attempts": "all seven jobs belong to attempt 2; no attempt-1 results combined",
+ "run": 49157399437,
+ "run_conclusion": "success",
+ "tree": "7705be962be612a47852caf4da2c4d070c0e0ca3"
+}

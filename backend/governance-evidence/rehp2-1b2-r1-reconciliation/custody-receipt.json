@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp2-1b2-r1-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "manifest_sha256": "a5cab264ddb8b8c4832caf3da922fd36b22aa610cf8ee6bac6b3bc060ff7bee6",
+ "entry_count": 16,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 89,
+  "manifest_entries": 495
+ },
+ "outcome": "B"
+}

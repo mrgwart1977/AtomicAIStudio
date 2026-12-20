@@ -1,0 +1,20 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "ci_accept": {
+  "changes_prereq": "success",
+  "correct_rejection": true,
+  "disposition": "FAIL",
+  "failures": [
+   "applicable-not-success:backend-312=failure",
+   "applicable-not-success:backend-314=failure",
+   "applicable-not-success:package=failure"
+  ],
+  "independent_groups": "all true"
+ },
+ "classify": {
+  "file_count": 9,
+  "groups_all_true": true,
+  "status": "ok"
+ },
+ "kind": "aggregate-governance/v1"
+}

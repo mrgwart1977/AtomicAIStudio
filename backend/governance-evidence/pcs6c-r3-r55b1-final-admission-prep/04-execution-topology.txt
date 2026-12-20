@@ -1,0 +1,26 @@
+EXECUTION-ENVIRONMENT ASSESSMENT (Stage E) — read-only inspection
+
+ACTUAL: Devin executes DIRECTLY ON THE OWNER'S WINDOWS WORKSTATION.
+  Host: DOMINIC / user gwart / MINGW64 on Windows 10 build 26300.
+  Source corpus: C:\Projects\atomic-ai-studio\...\governance-evidence
+  C: 935GB vol / 102GB free; D: 932GB vol / 94GB free (both NTFS-
+  mounted; C:/D: physical-device relationship UNVERIFIED — could
+  be partitions of one device; do NOT treat as independent).
+TOPOLOGY: A — direct owner-controlled local execution. Source and
+future owner-approved local destinations coexist on the host.
+No remote transfer mechanism is required for the primary archive.
+External backup device (E1B) remains owner-supplied; when attached
+it is reachable directly — no remote-to-local transfer needed.
+
+AGE TOOLING: NOT PRESENT. age / age-keygen absent from PATH,
+D:\pcs6-verify, D:\Atomic\tools. Required: separate owner tooling
+approval — proposed source options (owner picks): winget
+install --id FiloSottile.age, scoop, or signed GitHub release
+(FiloSottile/age) with SHA-256/checksum verification before use.
+No download/install/invocation performed.
+
+DEVICE-INDEPENDENCE PROCEDURE (future admission): capture
+Win32_DiskDrive + partition mapping (Get-Disk / Get-Partition)
+for primary and backup roots at execution time; require distinct
+DiskDrive instances (physical serial/model recorded in seal);
+reject partitions of the same physical disk.

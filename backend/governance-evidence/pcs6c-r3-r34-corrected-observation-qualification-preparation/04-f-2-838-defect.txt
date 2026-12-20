@@ -1,0 +1,35 @@
+OD173 / PCS-6C-R3-R34 — F-2-838 REGISTERED (CONFIRMED DEFECT)
+============================================================
+Finding: F-2-838 — OPEN (new; confirmed by sealed-source evidence)
+
+  f955a2b9 :479
+    if kernel32.GetProcessId(h) != sp.pid:
+        return False, "identity-mismatch"
+
+  GetProcessId failure (invalid/unavailable handle -> returns 0) is
+  indistinguishable from a successful call returning a foreign pid.
+  Result: an observation-layer API failure is labeled "identity-mismatch" —
+  a proven-mismatch classification applied to unproven evidence.
+
+  Safety: FAIL-CLOSED preserved (both paths reject survival -> no false-PASS
+  hazard). The defect is EVIDENTIARY: a real identity-mismatch and an
+  observation failure become indistinguishable in the ledger, violating the
+  established observation-state contract (RR32-19 lineage, ratified
+  OD171/OD172) and the explicit TQ-02 requirement.
+
+  Recommended minimal correction (proposed r2 successor — NOT created;
+  requires owner authorization of a corrective-harness successor):
+
+    hid = kernel32.GetProcessId(h)
+    if hid == 0:
+        return False, "identity-observation-failed"
+    if hid != sp.pid:
+        return False, "identity-mismatch"
+
+  (Optional co-correction, recommended: capture WFSO GLE on the
+  observation-failed path for provenance parity with r2/r3 instruments —
+  non-blocking.)
+
+  Scope note: single-line-class change inside the owned_alive helper only;
+  call-site/integration/result semantics unchanged. Distinct from unconfirmed
+  review questions — this entry is source-evidenced.

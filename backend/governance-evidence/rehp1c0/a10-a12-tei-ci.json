@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp1c0-a10-a12",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [11, 12, 13],
+  "a10_tei_specification": {
+    "TEI-R1": "explicit timestamp provenance on every temporal value: {value, kind, provenance, clock_domain, precision, uncertainty} — a bare timestamp is malformed",
+    "TEI-R2": "distinct event/observation/publication/verification/acceptance/promotion/closure timestamps — kinds are a closed enum; mislabeled kinds are findings, not silently normalized",
+    "TEI-R3": "monotonic elapsed-time evidence supported as its own clock domain (relative durations)",
+    "TEI-R4": "explicit clock-domain association required; two monotonic values from different domains are non-comparable (see A11)",
+    "TEI-R5": "required causal event ordering declared by requirements (e.g. finalize < publish < verify < merge < ci < promote); violations yield CAUSAL_VIOLATION",
+    "TEI-R6": "forward-dated and backdated LABEL detection: declared-label vs recorded-observation comparisons where a comparable clock exists (A17#4 forward-dated label precedent)",
+    "TEI-R7": "clock-skew and uncertainty represented as bounded intervals [earliest, latest] — never normalized to a point",
+    "TEI-R8": "cross-attempt chronology validation: attempt N events must not contradict attempt ordering; rerun events carry attempt association",
+    "TEI-R9": "promotion/closure ordering: promotion record must follow verified CI success; closure must follow promotion; premature ordering is a finding (A18 premature promotion/closure scenarios)",
+    "TEI-R10": "no fabricated precision: seconds-precision source data must not be emitted with sub-second fields; unknown values are explicit null-with-reason, never interpolated"
+  },
+  "a11_clock_causal_model": {
+    "supported_formats": "ISO-8601 UTC (Z-suffixed) and RFC-3339 subset for wall-clock; float seconds for monotonic-relative; git author/committer epoch+offset for commit objects",
+    "clock_domains": ["utc_wall:<machine-id-or-ci>", "monotonic:<process-or-host>", "git_epoch", "declared_label (unverified text — never a clock)"],
+    "comparison_rules": [
+      "same-domain wall-clock: direct ordering with declared uncertainty",
+      "monotonic: ordering valid only within the same domain identity; cross-domain monotonic comparison yields NONCOMPARABLE_CLOCK finding (never an ordering)",
+      "cross-machine wall-clock: comparison permitted ONLY when declared uncertainty interval covers the skew; a discrepancy inside the uncertainty bound yields UNCERTAIN_SKEW, not a violation (A17#5)",
+      "a KNOWN causal contradiction (verified publish after later-dated receipt on same domain, merge recorded before its CI start, etc.) yields CAUSAL_VIOLATION — never silently accepted",
+      "declared_label values never order anything; label-vs-clock contradictions yield LABEL_INCONSISTENCY (the REHP-0 forward-dated-label precedent)"
+    ],
+    "causal_independence": "causal association is established by record linkage (supersedes/reservation-of/receipt-for edges), not wall-clock adjacency — out-of-order timestamps on causally-linked records are findings, unlinked records never acquire implied causality"
+  },
+  "a12_ci_attempt_artifact_association": {
+    "validated_identities": ["workflow run id", "event (push/pull_request)", "branch", "candidate head sha", "tested merge sha", "ordered parents [base, head]", "tested tree", "attempt number", "job identity (name+databaseId)", "context identity", "actual context disposition", "artifact identity (name/sha256/size)", "canonical session identity (collected/passed/skips/exit)"],
+    "disposition_enumeration": ["EXECUTED_SUCCESS", "EXECUTED_FAILURE", "CANCELLED", "PATH_SKIPPED (legitimate under declared docs-only condition — reported as skipped, never executed)", "INHERITED_FROM_ATTEMPT (must carry source attempt + basis; NEVER represented as freshly executed — A17#10)", "MISSING_RESULT", "UNKNOWN_RESULT"],
+    "cross_attempt": "association across attempts permitted only via explicit authorized cross-attempt record class; each job result carries its own attempt identity — RR-07/β3-B4 recovery history is a synthetic design input (re-attempt evidence, inherited-result honesty)",
+    "artifact_linkage": "uploaded artifacts link to their producing job identity; downloaded-archive vs extracted-member identities are distinct records (UEM-R5); canonical backend evidence requires the session record to assert the same run/attempt/commit"
+  }
+}

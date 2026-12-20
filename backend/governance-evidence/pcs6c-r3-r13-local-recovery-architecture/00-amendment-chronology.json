@@ -1,0 +1,26 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "00-amendment-chronology",
+ "schema": "chronology/v1",
+ "sequence": [
+  {
+   "order": 1,
+   "item": "OD151 (DEC-PCS6CR3R12-OD151) authorized + executed + sealed",
+   "evidence": "pcs6c-r3-r12-independent-host-recovery-readiness manifest 3826bd87"
+  },
+  {
+   "order": 2,
+   "item": "OD151-A1 amendment received post-seal; read-only capability assessment performed and reported unsealed (sealed evidence untouched per its section-8)"
+  },
+  {
+   "order": 3,
+   "item": "OD152 parent (DEC-PCS6CR3R13-OD152) + OD152-A1 + OD152-A2 received together in this session - local-only binding constraint superseding OD151-A1 virtualization preference"
+  },
+  {
+   "order": 4,
+   "item": "This stage: read-only reconciliation + architecture assessment + this create-only package"
+  }
+ ],
+ "note": "OD151-A1 assessment records = unsealed observations; not claimed as sealed evidence. No historical noncompliance registered - earlier recommendation simply predated the later owner constraint.",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

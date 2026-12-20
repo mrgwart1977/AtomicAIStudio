@@ -1,0 +1,47 @@
+{
+  "artifact": "rehp1c1rec-ratification-stagep",
+  "schema": "rehp1c1rec-verif/v1",
+  "deliverables": [16, 17, 18, 20, 21, 22],
+  "conditional_ratification_matrix": {
+    "criteria": {
+      "1_affected_op": "D: verify-scope deviation; E: collection input+repeat",
+      "2_exec_count": "D:2, E:3 (manifest+policy+2 collection)",
+      "3_candidate_assoc": "51142a7 throughout",
+      "4_no_source_mutation": "true (worktree clean at freeze; verified)",
+      "5_no_membership_policy_mutation": "true (anchors 5aeb48be/d3b7d962 enforced exit0)",
+      "6_evidence_preserved": "all outputs/commands/inputs retained or explicitly classified",
+      "7_missing_classified": "first collection exit UNKNOWN (masked), truncated output",
+      "8_no_fabricated_exit": "observed vs UNKNOWN vs inferred kept distinct",
+      "9_no_hidden_invocation": "complete chronology R12; no unexplained calls",
+      "10_mechanism": "split(' ')[0] truncation + authorization wording ambiguity (D)",
+      "11_no_source_defect": "verifier refusal consistent with supplied input; uem source unchanged since E2 pass",
+      "12_no_membership_discrepancy": "E-O empty (2190/2190 after lossless prep)",
+      "13_no_weakened_requirement": "expected inventories unchanged",
+      "14_no_compliance_substitution": "deviations remain deviations; ratification != compliant-when-performed",
+      "15_recovery_within_budget": "one prep + one collection verify + one chg-inv + one F + one push/PR"
+    },
+    "formal_d": "RATIFIED — all criteria established; authorized-scope result 87/87 exit 0",
+    "formal_e": "RATIFIED WITH EXPLICIT LIMITATION — masked first-exit permanently UNKNOWN (DEC-REHP-130); repetition classified bounded historical deviation (DEC-REHP-131); failure mechanism fully established as input-preparation defect, not verifier/source defect (DEC-REHP-129)"
+  },
+  "stage_r_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "stage_p": {
+    "method": "opaque full-line nodeid extraction (no whitespace splitting): retain lines starting tests/+containing :: verbatim; subset = C ∩ E where C = 4692 observed collection lines, E = 2190 manifest membership",
+    "prepared_artifact": {"path": "backend/governance-evidence/rehp1c1-recovery/prepared-protected-input.txt", "sha256": "c6fc8a6263633f51150a76871e3e47957d112bdb27edee72001341f36117bc25", "bytes": 168981, "entries": 2190},
+    "validation": "E unique 2190; C unique 4692; O unique 2190; E-O empty; all 13 space-bearing identities verbatim; 0 dup; 0 malformed; manifest digest 5aeb48be re-derived match",
+    "independence": "input derived from OBSERVED retained collection evidence (C), not generated from expected manifest alone"
+  },
+  "formal_e_recovery_invocation": {
+    "exec_id": "rehp1c1-collverify-recovery-1",
+    "command": "python -m governance.verify collection --manifest governance/protected_manifest.json --collected-file governance-evidence/rehp1c1-recovery/prepared-protected-input.txt",
+    "input_digest": "c6fc8a6263633f51150a76871e3e47957d112bdb27edee72001341f36117bc25",
+    "expected_membership_digest": "5aeb48be...",
+    "actual_exit": 0, "pipe_masked": false,
+    "result": "no-structural-failures; 0 violations; all 2190 present; classified as separately authorized recovery invocation (DEC-REHP-134), NOT the original Formal E invocation",
+    "output": "C:\\Users\\gwart\\AppData\\Local\\Temp\\rehp1c1-collverify-out.json"
+  },
+  "change_inventory": {
+    "command": "verify change-inventory --base 09bf18d6 --head HEAD", "actual_exit": 0,
+    "result": "2 additions classified OTHER (uem.py, test_governance_uem.py); zero existing modifications; no membership/policy/workflow changes",
+    "note_for_owner": "uem.py absent from GOVERNANCE_PATHS -> classified OTHER; adding classification is a future owner-gated governance change, not this stage"
+  }
+}

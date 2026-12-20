@@ -1,0 +1,162 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "disposition_count": {
+  "fail": 0,
+  "partial": 0,
+  "pass": 30
+ },
+ "dispositions": [
+  {
+   "basis": "complete 24-section authority + END OF AUTHORIZATION marker received verbatim",
+   "gate": "RP-R2-01",
+   "verdict": "pass"
+  },
+  {
+   "basis": "fresh namespace rehp2-publication-r2-requalification, create-only, nonexistent pre-run",
+   "gate": "RP-R2-02",
+   "verdict": "pass"
+  },
+  {
+   "basis": "92 packages / 553 manifest entries cumulative custody verified pre-OD92",
+   "gate": "RP-R2-03",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 manifest ca2af071b15339aa2ab2741ce6bf5e076953128d9ac9875acac7c0e8340ddf96, seal 2026-12-13T00:08:01Z, 18 entries byte-verified",
+   "gate": "RP-R2-04",
+   "verdict": "pass"
+  },
+  {
+   "basis": "live remote main 1e300e38c8c5539eaf6897a37938e1f46262c85e tree 4b872a5b verified via gh api; no advancement",
+   "gate": "RP-R2-05",
+   "verdict": "pass"
+  },
+  {
+   "basis": "successor 033ad51 tree 459d3159, direct child of published head bd56b44; ancestry through c27ca005 to foundation 5a839fb2 verified",
+   "gate": "RP-R2-06",
+   "verdict": "pass"
+  },
+  {
+   "basis": "PR #249 OPEN against main, remote branch head bd56b4478047a80cc22c0dc73b05de0c7434de32",
+   "gate": "RP-R2-07",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD90 failed run 49034033651/1 preserved (4 complete job logs sealed in OD91 package)",
+   "gate": "RP-R2-08",
+   "verdict": "pass"
+  },
+  {
+   "basis": "immediate boundary 4 files +343/-20; cumulative main->successor boundary 9 files verified (later confirmed on-provider by classify-result file_count=9)",
+   "gate": "RP-R2-09",
+   "verdict": "pass"
+  },
+  {
+   "basis": "both digest recipes preserved; successor set e237b387.../order 188e4100... independently recomputed from retained collection records",
+   "gate": "RP-R2-10",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-1 correction in place: init step on all three legs + _require_output_parent fail-closed (verified clean-checkout OD91)",
+   "gate": "RP-R2-11",
+   "verdict": "pass"
+  },
+  {
+   "basis": "D-PUB-2 correction in place: checkout->init->producer-outcome ordering; no repo-dependent step precedes checkout",
+   "gate": "RP-R2-12",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 lifecycle prerequisite matrix recovered verbatim; every --out destination initialized, every working-directory step post-checkout",
+   "gate": "RP-R2-13",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 clean-checkout evidence retained: tracked-only extract, dir-absence proof, fail-closed refusal, actual pwsh init, offline sequence pass",
+   "gate": "RP-R2-14",
+   "verdict": "pass"
+  },
+  {
+   "basis": "F-2-141 resolved: CI emit produces records that pass strict E.validate_record (CI-shaped record validated synthetically; tree=None permitted)",
+   "gate": "RP-R2-15",
+   "verdict": "pass"
+  },
+  {
+   "basis": "10-dimension reference binding verified incl. inventory+record digest recomputation at consumption",
+   "gate": "RP-R2-16",
+   "verdict": "pass"
+  },
+  {
+   "basis": "resolved_inventory.sha256 + record_sha256 recomputation enforced via validate_record on both records",
+   "gate": "RP-R2-17",
+   "verdict": "pass"
+  },
+  {
+   "basis": "Alternative A preserved: explicit producer record, NOT_EVALUATED on legitimate skip, failed/cancelled applicable producer fails closed",
+   "gate": "RP-R2-18",
+   "verdict": "pass"
+  },
+  {
+   "basis": "acquisition bounds in code: metadata 16MiB, per-artifact 512MiB cap+1, resolver declared-bytes+1, aggregate 2GiB, 60s transport",
+   "gate": "RP-R2-19",
+   "verdict": "pass"
+  },
+  {
+   "basis": "51 wheels + qualified pip 26.3 wheel retained; no selection changes; locks untouched",
+   "gate": "RP-R2-20",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 three fresh canonical envs: bootstrap to pip 26.3, offline hash-verified installs 39/39/38, editable builds pass",
+   "gate": "RP-R2-21",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 dep-smoke/v2 pass both legs; actual packaging comparison pass on strict-validated local records; wrong-commit negative fails closed",
+   "gate": "RP-R2-22",
+   "verdict": "pass"
+  },
+  {
+   "basis": "mandatory 32 + families IV45/1D42/1E30/TEI32 + dep_lock70 + verifier84 all pass under OD91",
+   "gate": "RP-R2-23",
+   "verdict": "pass"
+  },
+  {
+   "basis": "R2-S111..125 mappings sealed; ratified manifest+policy --require-ratified no-structural-failures",
+   "gate": "RP-R2-24",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD91 V1..V8 PASS: 5122 collected identical both interpreters, 5105 passed/17 approved skips/0 failed 1809.32s; candidate immutable",
+   "gate": "RP-R2-25",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD90 run 49034033651: 7 jobs enumerated, 4 complete failed-leg logs sealed, step metadata recovered",
+   "gate": "RP-R2-26",
+   "verdict": "pass"
+  },
+  {
+   "basis": "exact plan: ff push 033ad51->branch, observe PR occurrence, 7 required contexts, artifact acquisition envelope",
+   "gate": "RP-R2-27",
+   "verdict": "pass"
+  },
+  {
+   "basis": "ruleset 26991619 active, 7 required contexts @15368, SHA-pinned actions, A+ worktrees preserved",
+   "gate": "RP-R2-28",
+   "verdict": "pass"
+  },
+  {
+   "basis": "OD56 continuity maintained; durability chain 92 packages extends",
+   "gate": "RP-R2-29",
+   "verdict": "pass"
+  },
+  {
+   "basis": "boundary respected: no tracked-file changes, no local rerun, no candidate substitution; holds preserved",
+   "gate": "RP-R2-30",
+   "verdict": "pass"
+  }
+ ],
+ "kind": "gate-ledger/v1",
+ "scope": "stage-a-prepublication"
+}

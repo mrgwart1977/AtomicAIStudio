@@ -1,0 +1,17 @@
+PROSPECTIVE R40 FRESH COMPLETE QO-01..12 OCCURRENCE — PREPARED, NOT EXECUTED
+(preferred: fresh complete focused occurrence, not an isolated patch)
+  candidate r3 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a 47750B
+  driver r2 7a4d5342f3f304ff9ab71591461ba2ea9a8f8206f7b2c300f99cc9277ff3f0dd 16482B
+  host pythonw.exe da361959 90112B (subsystem 2; static admission re-verify)
+  candidate predecessors r2 d13548e4 / r1 f955a2b9 / cf725a71 preserved
+  invocation: pythonw.exe -B <driver> <harness> <fresh create-only outdir>
+  creations predicted 5 (driver-host + p1,p2,p3,p4) <= 20 attempts & successes
+  QO order: 01,02,03,08 real; 04,05,06,07,09 injected; 12 static;
+            11 pos(p4,L_pos)+neg(p4,L2) isolated; 10 cleanup last always-on
+  evidence: qo-results.json + qualification-results.json + driver-stdout.log
+  stop: any unexpected control -> latch; safe cleanup still runs (QO-10)
+  classifications: 12/12 PASS required for complete outcome; PASS-STATIC
+    only valid for QO-12's static obligation w/ in-occurrence leg executed
+  finding acceptance: F-2-838/840 dispositions per owner; F-2-842
+    behavioral acceptance = positive leg + QO-12 executed + clean ledger
+  no budget carryover; no retry; single occurrence only

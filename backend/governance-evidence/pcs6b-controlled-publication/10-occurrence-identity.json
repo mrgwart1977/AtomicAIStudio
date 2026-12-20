@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6b-occurrence/v1",
+  "run_id": "49463035541",
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "head_sha": "da358b48983f279afa13f79fd9e7bcceea96c396",
+  "pr_number": 253,
+  "pr_head": "da358b48983f279afa13f79fd9e7bcceea96c396",
+  "pr_base": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+  "synthetic_merge": {
+    "sha": "e3396fa9261a3c1e93a1e7a10b005161932a7bd0",
+    "tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+    "ordered_parents": [
+      "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+      "da358b48983f279afa13f79fd9e7bcceea96c396"
+    ]
+  },
+  "occurrences_on_branch": 1,
+  "manual_dispatch": false,
+  "rerun": false,
+  "cancellation": false,
+  "started_utc": "2026-12-15T04:26:22Z"
+}

@@ -1,0 +1,33 @@
+{
+ "verdict": "REFUSED-OBSERVER",
+ "detail": "observer readiness failed",
+ "events": [
+  {
+   "t": 0.0,
+   "t_abs": 1797462848.228069,
+   "kind": "init",
+   "case": "VS-05",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.0,
+   "t_abs": 1797462848.2293472,
+   "kind": "runtime-verified",
+   "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+   "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+   "version": "3.12.16"
+  },
+  {
+   "t": 0.015,
+   "t_abs": 1797462848.2474396,
+   "kind": "inventory-pre",
+   "n": 12,
+   "missing": 0
+  },
+  {
+   "t": 0.015,
+   "t_abs": 1797462848.2474396,
+   "kind": "readiness-injected-fail"
+  }
+ ]
+}

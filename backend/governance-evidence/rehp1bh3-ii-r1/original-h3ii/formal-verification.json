@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1bh3-ii-formal-verification",
+ "schema": "rehp1bh3ii-formal/v1",
+ "created_utc_observed": "2026-12-07T10:45:00Z",
+ "candidate_commit": "40863037f89ee03483e848b09278468d5b543f46",
+ "parent": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+ "worktree": "AtomicAIStudio-h3ii @ impl/u5d0b-rehp-1b-h3-ii",
+ "python": "3.14.7 via shared venv AtomicAIStudio/backend/.venv; pytest 9.2.0",
+ "legs": {
+  "A_collection": {"argv": "pytest tests --collect-only -q", "exit": 0, "collected": 4879, "expected": 4879, "output": "formal-a-collect.txt", "nodeids": "formal-a-nodeids.txt", "protected_projection": "formal-a-nodeids-protected.txt (2190/2190 present, 0 missing)"},
+  "B_focused": {"argv": "pytest tests/test_governance_ci_association.py tests/test_governance_temporal.py tests/test_governance_execution_custody.py tests/test_governance_ecg.py tests/test_governance_lineage.py tests/test_governance_input_profile.py tests/test_governance_publication.py -q -rs", "exit": 0, "result": "149 passed in 33.42s", "output": "formal-b-focused.txt"},
+  "C_compat": {"argv": "pytest tests/test_governance_aec.py tests/test_governance_uem.py tests/test_governance_tei.py -q -rs", "exit": 0, "result": "97 passed in 0.41s", "output": "formal-c-compat.txt"},
+  "D_gov_infra": {"argv": "pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q -rs", "exit": 0, "result": "87 passed in 32.48s", "output": "formal-d-gov.txt"},
+  "E1_manifest": {"argv": "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified", "exit": 0, "result": "no-structural-failures"},
+  "E2_policy": {"argv": "python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified", "exit": 0, "result": "no-structural-failures"},
+  "E3_collection": {"argv": "python -m governance.verify collection --manifest governance/protected_manifest.json --collected-file formal-a-nodeids-protected.txt", "exit": 0, "result": "no-structural-failures; 2190/2190 protected in scope, 0 missing", "note": "collected-file is the manifest-scope projection of the 4879 collection (verify.collection requires exact equality with manifest scope; non-protected tests are out of scope by design)"},
+  "E4_change_inventory": {"argv": "python -m governance.verify change-inventory --repo .. --base 6feb456de85a8cc4e31adb8478d36b33d6521dc4 --head HEAD --enforce", "exit": 0, "result": "no-structural-failures; exactly 5 files, all classified OTHER (no Tier-1 manifest/policy file touched; lineage.py modified-but-OTHER)"},
+  "F_full_suite": {"argv": "pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1bh3-ii-local-evidence.jsonl", "exit": 1, "result": "1 failed, 4861 passed, 17 skipped in 1985.55s", "failure": "tests/test_n1e_perf.py::test_detail_endpoint_1000_clips wall-clock bound 2.0s exceeded by 80ms; unprotected, unrelated code path -> mandatory-stop-f.json", "output": "formal-f-full.txt", "evidence_jsonl": "../rehp1bh3-ii-local-evidence.jsonl"}
+ },
+ "diff_audit": {"files": 5, "insertions": 1766, "deletions": 0, "lineage_py": "purely additive (0 deleted lines)", "all_classified": "OTHER by change-inventory (no Tier-1 file touched)"}
+}

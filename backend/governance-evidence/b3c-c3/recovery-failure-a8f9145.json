@@ -1,0 +1,50 @@
+{
+ "artifact": "b3c-c3-recovery-formal-verification-failure-a8f9145",
+ "candidate": {
+  "commit": "a8f9145edf0de0dcab526233bb3f599866dd73d5",
+  "tree": "a0c3b17f6e492bab2935a70a564607ef11acd496",
+  "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+  "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery (local only, unpushed)"
+ },
+ "correction_delta_vs_original": {
+  "module": "+8/-1 F2 guard",
+  "test": "F1 profile_id +13 H5 tests (+108/-1)"
+ },
+ "matrix": {
+  "A": {
+   "status": "EXECUTED_ONCE",
+   "result": "4621 collected = 4535 + 86 (73 original + 13 H5)",
+   "exit": 0
+  },
+  "B": {
+   "status": "EXECUTED_ONCE",
+   "result": "83 passed / 3 failed, 5.09s",
+   "exit": 1,
+   "failed_nodes": [
+    "tests/test_qualification_c3.py::TestConcurrency::test_distinct_attempts",
+    "tests/test_qualification_c3.py::TestConcurrency::test_same_attempt_conflicting",
+    "tests/test_qualification_c3.py::TestPublish::test_oversized_record_refused"
+   ]
+  },
+  "C-G": "NOT EXECUTED"
+ },
+ "failures": [
+  {
+   "node": "test_oversized_record_refused",
+   "class": "TEST-EXPECTATION defect \u2014 metadata pad 'x'*300 x500 = 502 nodes trips BOUND_METADATA_NODES (512) during _norm before reaching the intended BOUND_RECORD check; correct construction ~30 x 5000 chars",
+   "severity": "test-only, no module impact"
+  },
+  {
+   "node": "test_same_attempt_conflicting + test_distinct_attempts",
+   "class": "MODULE RACE defect \u2014 _resolve_namespace(create=True) executes ns.mkdir() BEFORE lock acquisition; concurrent first-publish: exists()==False in both threads -> one loses mkdir race -> FileExistsError mapped to spurious CONTAINMENT refusal",
+   "severity": "implementation defect \u2014 create-path must tolerate FileExistsError (exist_ok) then re-validate containment"
+  }
+ ],
+ "h10_classification": "additional independent implementation defect on frozen corrected candidate -> mandatory stop; B executed once (83/3), no retry, no amendment",
+ "options_for_owner": [
+  "ratify corrective amendment to a8f9145 (mkdir exist_ok + pad arithmetic) \u2014 third-generation freeze",
+  "abandon a8f9145; fresh candidate from 83a8fce with all fixes (mkdir exist_ok + pad) \u2014 cumulative corrections now small and fully characterized",
+  "other direction"
+ ],
+ "state": "branch retains a8f9145; bdf0e3f branch also retained; tracked-clean"
+}

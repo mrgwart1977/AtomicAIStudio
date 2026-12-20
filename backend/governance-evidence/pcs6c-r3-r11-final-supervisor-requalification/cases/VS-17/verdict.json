@@ -1,0 +1,21 @@
+{
+ "verdict": "REFUSED-IDENTITY",
+ "detail": "workload sha256 mismatch",
+ "events": [
+  {
+   "t": 6.5e-05,
+   "t_abs": 1797396539.807801,
+   "kind": "init",
+   "case": "VS-17",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.000881,
+   "t_abs": 1797396539.8086126,
+   "kind": "runtime-verified",
+   "path": "C:\\Python314\\python.exe",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+   "version": "3.14.7"
+  }
+ ]
+}

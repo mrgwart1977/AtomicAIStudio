@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp2-1a-foundation-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T18:26:40Z",
+ "manifest_sha256": "f9e569ad3ff3eaab6b262034902b5e24e6736e91443b2de1e739e121fbeab4bc",
+ "entry_count": 6,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 84,
+  "manifest_entries": 408
+ },
+ "track_a_archive_scope": true,
+ "outcome": "REHP-2 OD83-A foundation PASS; OD83-B lock acquisition + CI/packaging enforcement require separate authorization"
+}

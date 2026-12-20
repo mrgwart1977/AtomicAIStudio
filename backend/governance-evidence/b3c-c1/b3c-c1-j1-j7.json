@@ -1,0 +1,220 @@
+{
+  "artifact": "b3c-c1-j1-j7-reconciliation",
+  "J1": {
+    "disposition": "PASS WITH RATIFIED PROCEDURAL LIMITATION",
+    "finding": "PR created as draft 01:17:25Z; no pull_request run materialized (draft-opened did not trigger under repo config \u2014 not a universal claim); `gh pr ready 217` at ~01:24Z produced ready_for_review trigger run 47242559169; candidate immutable; required verification obtained; no merge/source change/extra execution; evidence intact",
+    "note": "transition was NOT previously authorized; ratified as limited nonblocking deviation"
+  },
+  "J2": {
+    "disposition": "PASS",
+    "identities": {
+      "qual-subject/v0": [
+        "rref_digest",
+        "generation_id",
+        "enrollment_instance_id(absent->not_enrolled)",
+        "profile_id",
+        "hwid_context(absent->unbound)",
+        "lcfg_context(absent->unbound)"
+      ],
+      "qual-result/v0": [
+        "subject_key",
+        "normalized_inputs_digest",
+        "evidence_digest",
+        "profile_digest",
+        "profile_id",
+        "policy_id",
+        "evaluator_version",
+        "per_criterion[]",
+        "aggregate_dims",
+        "reasons[]"
+      ],
+      "inputs": "qual-inputs/v0 {criteria,observation}",
+      "evidence": "qual-evidence/v0",
+      "profile": "qual-profile/v0 (profile_digest over profile minus digest field)"
+    },
+    "verified": [
+      "domain separation",
+      "self-digest exclusion (profile_digest excluded from its own digest)",
+      "sorted-key canonical",
+      "exact-type dispatch",
+      "attempt_id excluded (top-level unknown field, not in identity)",
+      "evidence/subject/input variation => different result_key (test_different_* + identical_inputs)",
+      "canonical vector stability (test_canonical_vector)"
+    ],
+    "note": "device/lcfg association present in subject identity only when supplied; absent markers explicit"
+  },
+  "J3": {
+    "disposition": "PASS",
+    "table": [
+      {
+        "bound": "profile bytes",
+        "value": 65536,
+        "enforce": "pure_evaluate._control_profile",
+        "refusal": "BOUND_PROFILE",
+        "test": "\u2014(profile-size via criteria-count analog)"
+      },
+      {
+        "bound": "criteria",
+        "value": 64,
+        "enforce": "normalize_inputs early-check",
+        "refusal": "BOUND_CRITERIA_COUNT",
+        "test": "test_criteria_count_bound"
+      },
+      {
+        "bound": "evidence items",
+        "value": 256,
+        "enforce": "normalize_inputs early-check",
+        "refusal": "BOUND_EVIDENCE_ITEMS",
+        "test": "test_evidence_count_bound"
+      },
+      {
+        "bound": "meta depth",
+        "value": 8,
+        "enforce": "_norm",
+        "refusal": "BOUND_METADATA_DEPTH",
+        "test": "test_metadata_depth_bound"
+      },
+      {
+        "bound": "meta nodes",
+        "value": 512,
+        "enforce": "_norm",
+        "refusal": "BOUND_METADATA_NODES",
+        "test": "(implicit via depth/cycle tests)"
+      },
+      {
+        "bound": "string chars",
+        "value": 4096,
+        "enforce": "_norm",
+        "refusal": "BOUND_STRING",
+        "test": "test_string_bounds"
+      },
+      {
+        "bound": "string bytes",
+        "value": 16384,
+        "enforce": "_norm",
+        "refusal": "BOUND_STRING_BYTES",
+        "test": "covered"
+      },
+      {
+        "bound": "int magnitude",
+        "value": "2**53-1",
+        "enforce": "_norm",
+        "refusal": "BOUND_INTEGER",
+        "test": "test_integer_boundary"
+      },
+      {
+        "bound": "floats",
+        "value": "finite only",
+        "enforce": "_norm",
+        "refusal": "BOUND_FLOAT",
+        "test": "test_nonfinite_refused"
+      },
+      {
+        "bound": "input bytes",
+        "value": 262144,
+        "enforce": "normalize_inputs",
+        "refusal": "BOUND_INPUT"
+      },
+      {
+        "bound": "work",
+        "value": 4194304,
+        "enforce": "_norm/_crit counting",
+        "refusal": "BOUND_WORK"
+      },
+      {
+        "bound": "findings",
+        "value": 1024,
+        "enforce": "pure_evaluate",
+        "refusal": "BOUND_FINDINGS"
+      },
+      {
+        "bound": "reasons",
+        "value": 512,
+        "enforce": "pure_evaluate",
+        "refusal": "BOUND_REASONS"
+      },
+      {
+        "bound": "result bytes",
+        "value": 65536,
+        "enforce": "pure_evaluate",
+        "refusal": "BOUND_RESULT"
+      }
+    ],
+    "deferred_ciii": [
+      "record 131072B",
+      "storage 67108864B",
+      "dir 4096",
+      "temp accounting"
+    ],
+    "custody": "exact-type dispatch; hostile magic never invoked; cycles refused; incremental bounds before serialization; accounted repr != RSS"
+  },
+  "J4": {
+    "disposition": "PASS",
+    "criteria": [
+      "reference_valid",
+      "generation_integrity",
+      "enrollment_applicable",
+      "capability_compatible",
+      "configuration_available",
+      "evidence_complete",
+      "evidence_consistent",
+      "policy_compliant",
+      "unsupported_capability"
+    ],
+    "rule": "each criterion matched to evidence by 'criterion' key; satisfied iff an item exists with status=satisfied and all 'require' fields equal; else failed(EVIDENCE_MISSING/EVIDENCE_UNSATISFIED)",
+    "policy": "_SYNTHETIC_POLICY['synthetic-generic/v0'] = {policy_digest, mandatory[reference_valid,generation_integrity]}; independent of submitted evidence; POLICY_NOT_CONTROLLED = policy_id absent from controlled table; POLICY_DIGEST_MISMATCH = declared digest != controlled digest; empty/duplicate/unknown/version/missing-mandatory all refused with tests"
+  },
+  "J5": {
+    "disposition": "PASS",
+    "dims": {
+      "evaluation_status": [
+        "not_evaluated",
+        "evaluated",
+        "refused",
+        "cancelled"
+      ],
+      "evidence_validity": [
+        "valid",
+        "incomplete",
+        "invalid",
+        "stale",
+        "inconsistent",
+        "association_uncertain"
+      ],
+      "criteria_outcome": [
+        "satisfied",
+        "not_satisfied",
+        "not_evaluated",
+        "partially_evaluated"
+      ],
+      "current_applicability": [
+        "not_observed (C-I only)"
+      ]
+    },
+    "not_observed": "explicit deferred marker \u2014 NOT applicability, NOT observed enrollment, NOT a verdict, NOT qualification; preserves S2 vocabulary pending C-II",
+    "precedence": "failed criterion > invalid > incomplete > stale > satisfied; invalid evidence cannot prove failure (evidence dim carries defect, criteria -> not_evaluated); refused never satisfied; non-activation on every path incl. refused",
+    "freshness": "caller-supplied observation only; stale flag -> stale; no wall clock; no expiry defaults; timestamps exact-type ints within BOUND_INTEGER",
+    "evaluate_profile": "thin wrapper normalize->evaluate with Refusal->refused-result mapping"
+  },
+  "J6": {
+    "disposition": "PASS-CORRECTED",
+    "inventory": "43 nodes = 40 TestEvaluator + 3 TestIsolation (report's '38+3' category breakdown was undercounted prose; canonical enumeration authoritative)",
+    "set_diff": "4,481-4,438=+43 exact; no removals/renames; 1,997/227/85 preserved",
+    "isolation": "path-precise tokens (app.domain.qualification, app/domain/qualification, import qualification) \u2014 avoids operational_qualification false match WITHOUT weakening module boundary (all real import/reference forms still detected); static coverage, not universal dynamic-import detection"
+  },
+  "J7": {
+    "disposition": "PASS",
+    "identities": {
+      "gate0a_c1": "e218e0bbbe61c090fe0a6d57a06f53b9ba6cc669e5a3d2c2511344fab9ddef91 (2092B)",
+      "h1_h10": "a69a91fd9df8f44893674898e46ba97a9c95bf3f1582f9738574b95fe5d602f1 (5361B)",
+      "blob_qual": "8b83d6ddebaf875a9ad305eb5d019a8791aaac36",
+      "blob_test": "89c6cf849ecaf7667f8c119dc6376cd0e9cca65a",
+      "local_canonical": "9ca61de64e0c0484301944701c58e03127f0478d8b64a957b3f47dbf8f45d047 (2,749,338B)",
+      "ci_312": "9c7727426d689259fe6e4871fcc844aa5975c9421dbe36003f1331d0923cf242",
+      "ci_314": "15731a2607cf3766189a0b0f1af7893de8654f98df21520a9392d13e6c68d80e",
+      "archives": "0c76b100ea8464eb2f4b4041849a2e4afe69a2f5b048f4841d2d717ecb4431bf / 7149281ffc8705b934420327eaf02f4b170c71f3a2984f10cc830b5c2233e2d7"
+    },
+    "h9": "serialization-only generators; no algorithm/test/dynamic verification; unavailable historical detail recorded; no material destruction"
+  },
+  "material_blocker": null
+}

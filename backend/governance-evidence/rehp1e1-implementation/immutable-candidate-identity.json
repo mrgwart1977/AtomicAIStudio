@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1e1-immutable-candidate-identity",
+ "schema": "rehp1e1-candidate/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "commit": "4697b22528422b025e784c10a43b22c470c79556",
+ "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+ "parent": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+ "branch": "impl/rehp1e-integrated-verification",
+ "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1e",
+ "blobs": {
+  "backend/governance/integrated_verify.py": "55e0f9813a4698ebbcc2e8a6f493264f37246599",
+  "backend/tests/test_governance_integrated_verify.py": "3c40532ca210598fee432f61cda387dcee555413"
+ },
+ "numstat": "+862 / -0 integrated_verify.py; +482 / -0 test file; 2 files / 1344 insertions / 0 deletions",
+ "freeze_rule": "no source edits/amend/rebase/candidate substitution after freeze; verified unchanged at V8",
+ "frozen_environment": {
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1e",
+  "backend_dir": "backend/",
+  "interpreter": "main-worktree venv C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python.exe",
+  "commands": [
+   "python -m pytest tests -q -rs (E1-V7 canonical)",
+   "python -m pytest tests --collect-only -q (E1-V2 collection)",
+   "python -m pytest tests/test_governance_integrated_verify.py -q -rs (E1-V3)",
+   "python -m pytest tests/test_governance_<15 existing files> -q (E1-V4)",
+   "python -m pytest tests -q -p governance.reporter --governance-evidence <file> + governance.verify evidence --mode enforce + governance.environment emit/check (E1-V5)",
+   "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified; python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified (E1-V6)",
+   "python -m py_compile; python -m ruff check; import + boundary + token scan (E1-V1)"
+  ],
+  "frozen_at": "candidate commit 4697b22528422b025e784c10a43b22c470c79556"
+ }
+}

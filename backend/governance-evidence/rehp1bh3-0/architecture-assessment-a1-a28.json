@@ -1,0 +1,62 @@
+{
+ "artifact": "rehp1bh3-0-architecture-assessment",
+ "schema": "rehp1bh3-0-arch/v1",
+ "deliverables": [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,44,45,46],
+ "created_utc_observed": "2026-12-07T04:40:00Z",
+ "timestamp_provenance": "machine-observed",
+ "A1_historical_incidents": {
+  "observed": [
+   "E1: heredoc test-append truncation -> collection SyntaxError (authoring defect)",
+   "post-E2 unauthorized supplementary pytest invocation (P6 deviation, dispositioned)",
+   "E3: sole-stream tail -8 pipe -> actual pytest exit UNKNOWN + traceback lost (P1/P5 deficiency, ESTABLISHED)",
+   "E3-followup: invocation needed 2nd correction because fixture binding + consumption ownership were unestablished (coverage gap, ESTABLISHED)",
+   "NSIS: archive size reported where installer identity required (archive/extracted substitution, ESTABLISHED this phase)",
+   "prior H12-era Formal-D-scope instruction implies earlier verifier-scope discrepancy incident (subset invoked instead of full files)",
+   "historical CI: cancelled run 46213955568/job 141193702752 + invalid-green 46552851863 (green status, invalid governance enforcement) - both preserved",
+   "coverage-count misreport (13-vs-12 scenario decomposition) corrected this phase - reporting defect, not coverage gap"
+  ],
+  "classification": "every observed incident traces to MISSING COMPOSED-EXECUTION CUSTODY: exit custody, invocation accounting, output completeness, artifact identity, or chronology - the H3 problem space"
+ },
+ "A2_implementation_inspection": {
+  "ecg_spec": "strict v2 validation; canonical digest excludes exec_id; lineage/expiry/nested/input_profile/recovery/stop_trigger fields; SpecRejected pre-launch",
+  "budget_ledger": "root->ns lock order; _shared_prechecks (root validity, child binding, revocations, expiry, stop+bypass with ownership-aware consumption, unresolved scope dirs); nested carve; headroom 262144; LaunchOwnership nonce; launch_fence single critical section; launch record publish+verify",
+  "ecg_runner": "validate->ns-init check->pre-launch checks->reserve->fence->_create->bounded reader threads->monotonic timeout->bounded join->_finalize->_maybe_engage_stop; dispositions per-dimension (authorization/reservation/execution/exit_status/cleanup); errors recorded; RunnerRefused pre-launch only",
+  "lineage": "root/children/stops/revocations/recoveries/consumptions/continuations/reconciliations families; create-only publish; bounded readers; fail-closed corrupt",
+  "input_profile": "C/E/O envelope, opaque ids, observation-point re-hash inside fence",
+  "publication": "temp->publish_final, containment, non-reset, bounded write+readback",
+  "boundaries": "exit observed via proc.returncode; output bounded in-memory; terminal+receipt published; NO structured record of: exit-observation method, output completeness class, invocation inventory, temporal provenance, CI association"
+ },
+ "A3_requirement_register": "ECG-R1..R40 authoritative incl. ratified R14/R17/R32 amendments; R37->R33, R41->R32amend, R42->R14amend folds preserved; ECG-R43/R44/AEC-R39 remain PROPOSED ONLY (not ratified); register sources rehp-s0 spec-core/execution/publication + h0/h0-r1 scenario maps",
+ "A4_cross_component": "UEM 12 (evidence eval), TEI 32 (temporal), AEC 53 (acceptance evidence), ver/rep 87 + verify.py enforcement ops - implemented for their current scopes; REHP-1C-IV observation/evaluation layer unimplemented (held); statuses: implemented for current scope / registered-only for H3-space",
+ "A5_alternatives": {
+  "A_procedural_only": "lowest cost; repeats E3-class failures; REJECTED",
+  "B_direct_capture_extension": "records exit+output capture; leaves invocation/temporal/CI association out; partial",
+  "C_integrated_cooperative_custody": "new in-repo record families under existing lineage/ns scope inside the existing fence; composed-execution components explicit; temporal provenance fields; CI association as preventive-binding + detective-outcome records; RECOMMENDED - consistent with ratified H12 model, reuse not replacement",
+  "D_external_mediation": "independent remote authority; out of scope for synthetic stage; excessive; REJECTED for H3 (revisit at operational adoption)"
+ },
+ "A6_composed_execution": "proposed: component records ecg-exec-component/v1 {role: governed-primary|authorized-component|output-transform|reporting|nested-governed|descendant-unmediated|external-service} each with own exit/outcome/authority binding; primary process is the governed unit; reporting ops never inherit the primary's disposition",
+ "A7_process_exit": "proposed ecg-exit-observation/v1 {exec_id, method: proc-returncode|wrapper|shell|pipeline-component|summary-derived|UNKNOWN, value:int|null, observed_utc, observer} - value UNKNOWN is first-class; publish inside the fence BEFORE terminal finalization; capture/publish failures recorded not inferred",
+ "A8_output_completeness": "proposed capture-class enum {complete|bounded-truncated-declared|unexpected-truncated|capture-failed|partial-cancellation|restricted|redacted-derivative|unavailable-historical} + byte counts + sha256; bounded excerpt NEVER marked complete",
+ "A9_disposition_model": "keep existing dimensions + ADD custody sub-dimensions exit_observation/output_capture/evidence_publication/association - no single success boolean; reuse existing fields where they suffice (execution, cleanup)",
+ "A10_invocation_inventory": "proposed namespace-level invocations registry: every governed invocation bound to authority + consumed allowance id; unauthorized-but-successful ops classified ineligible, never credited",
+ "A11_cancellation": "creation-failure/timeout/cancellation/terminate-kill/descendant-unresolved/handle-retention/publication-failure classifications preserved; ECG-PCT boundary: direct-child only, no process-tree claim",
+ "A12_fence_integration": "custody records publish INSIDE the existing root->ns critical section alongside launch record; unresolved registry extended to cover custody-publication obligations; zero weakening of stop/recovery/nonce/expiry checks",
+ "A13_crash_consistency": "interruption windows enumerated: post-exit-pre-observation-record, post-observation-pre-terminal, post-terminal-pre-receipt => each leaves durable unresolved obligation; missing evidence != non-execution evidence; no refund/retry",
+ "A14_capacity": "custody records add ~2-3 mandatory-record-class writes per execution; proposed: extend mandatory headroom derivation 4x64K -> 6x64K per exec OR keep 4x64K and fold custody into existing launch/terminal records where fields suffice; numeric-evolution decision deferred to implementation authorization (not decided here)",
+ "A15_temporal": "proposed temporal envelope {event_utc|observed_utc|declared_utc|published_utc|accepted_utc, clock_domain, source, precision_ms, uncertainty_s <=3600} reusing TEI semantics; no trusted-time/rollback-resistant claims",
+ "A16_causal_order": "ordering via per-exec sequence indices in the create-only ns log (not wall-clock): authorization<reservation<stop|recovery<fence<launch<exit-observation<capture<terminal<receipt<CI-association<acceptance; wall-clock fields informational with uncertainty",
+ "A17_ci_recovery_binding": "proposed ecg-ci-recovery-binding/v1 {executable, argv, run_id, job_id, attempt, tested_commit, tested_tree, workflow, authorization_ref, lineage_root, allowance_id single-use, required_prior_stop/recovery} - binding published BEFORE command submission",
+ "A18_ci_recovery_outcome": "proposed ecg-ci-recovery-outcome/v1 {submission:{status}, scheduled:{run,attempt}, executed:{job,conclusion}, evidence:{verified|incomplete}} - submission success NEVER implies recovery success; no scheduling control claim",
+ "A19_cross_attempt": "inherited-context eligibility records {source_run,source_attempt,source_job,context,eligibility:explicit-authorized,independent_acceptance_ref}; zero automatic credit inheritance; non-transitive single-use",
+ "A20_artifact_identity": "proposed quadruple {archive_id,extracted_id,canonical_id,occurrence_id} + availability {byte-verified|recorded-only|unavailable|historical}; archive NEVER substitutes for extracted",
+ "A21_independent_acceptance": "custody records are INPUTS to UEM/TEI/AEC verifiers and the future 1C-IV layer; no record may carry acceptance authority; evaluators remain independent",
+ "A22_sensitive": "argv/env/output classified at capture; restricted outputs -> class restricted + redacted derivative only; low-entropy digest restrictions preserved; completeness never justifies raw sensitive publication",
+ "A23_compat": "new families versioned (v1), strict-field validation, bounded enumerations, malformed->fail-closed, unknown-version->refused; historical schemas credited only their documented semantics",
+ "A24_requirement_evolution": "see h3-requirement-matrix.json: H3-P1..P15 classified implemented/completable/amend/new/deferred/unsupported; identifiers proposed post-overlap only",
+ "A25_verification_matrix": "23 negative/interruption scenarios enumerated (see h3-requirement-matrix.json); proposed dynamic coverage vs static assessment marked per scenario; none executed",
+ "A26_staging": "RECOMMENDED separate stages: H3-I custody core (exit-observation + capture-class + invocation registry + component model inside fence) then H3-II association (CI recovery binding/outcome + cross-attempt + artifact-quadruple + temporal envelope formalization); safe intermediate state after H3-I: all records optional-absent for pre-H3 executions; file/proposed-N details in h3-requirement-matrix.json (N NOT frozen)",
+ "A27_h4_readiness": "H3 custody feeds H4-V8 (terminal publication under pressure), V4 (interrupted transition), V10 (integrated budget accounting) but does NOT discharge them; consolidated closure requires H3 impl + H4 verification + closeout doc; REHP-1C-IV consumes custody records; technical prereqs separated from operational prereqs",
+ "A28_cipr": "verification cost: PR backend legs ~3908s/3882s vs merged-main ~2947/3060s (job-level); headroom ~10-26min under 75-min timeout; cumulative runner-hours vs wall-clock distinguished; added custody writes negligible vs existing record classes; no benchmarks run; CIPR retained high-priority",
+ "guarantees": "proposed records give explicit exit/capture/publication/chronology/association evidence inside existing fail-closed model",
+ "non_guarantees": "no unmediated-terminal prevention, no unrelated-root prevention, no universal capacity reservation, no universal publication guarantee, no trusted identity/time, no process-tree containment, no CI scheduling control, no operational adoption"
+}

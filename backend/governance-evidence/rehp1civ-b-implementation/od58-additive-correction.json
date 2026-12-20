@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-b-implementation-additive-correction",
+ "schema": "reporting-correction/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 section 5 (F-IVB-09 reconciliation)",
+ "classification": "ADDITIVE correction — the original OD58 report bytes are preserved unchanged; this record supersedes nothing and corrects one stated claim",
+ "corrected_claim": {
+  "original_statement": "OD58 report section 18/20: the failed node 'is not in that inventory' (the 32-node mandatory regression inventory)",
+  "correct_value": "tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl IS a member of the authoritative 32-node mandatory regression inventory",
+  "authoritative_source": "backend/governance-evidence/rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json — entry 20 of 32, category 'isolation', authority 'M4.0.1 bundled-FFmpeg', historically PASS in PR-312/PR-314/MM-312/MM-314/OD36-312/OD36-314"
+ },
+ "consequence": "The OD58 Formal F failure was therefore a mandatory-regression failure (isolation category), not merely an unprotected suite failure. The mandatory-stop disposition (Outcome D) remains correct; the report's membership claim is corrected hereby.",
+ "distinction_preserved": "The node is NOT a member of the Tier-1 mechanical protected_manifest membership (2190 nodes) — Tier-1 membership and mandatory-regression membership are distinct authorities; the OD58 report conflated the manifest check with the 32-node inventory check.",
+ "actual_mandatory_regression_result_in_OD58_F": "31 of 32 applicable mandatory identities passed; 1 failed (bundled-binary LGPL isolation node, environment-induced)"
+}

@@ -1,0 +1,29 @@
+{
+ "attempt": 1,
+ "authority": "DEC-REHP2-I-OD97",
+ "branch": "main",
+ "conclusion": "success",
+ "contexts": {
+  "backend (3.12)": "success",
+  "backend (3.14)": "success",
+  "changes": "success",
+  "frontend": "success",
+  "governance-accept": "success",
+  "package": "success",
+  "tauri-check": "success"
+ },
+ "event": "push",
+ "head": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+ "job_durations_s": {
+  "backend-312": 3187,
+  "backend-314": 3641,
+  "changes": 8,
+  "frontend": 26,
+  "governance-accept": 12,
+  "package": 539,
+  "tauri-check": 197
+ },
+ "kind": "occurrence/v1",
+ "run_id": 49131992264,
+ "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3"
+}

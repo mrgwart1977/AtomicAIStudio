@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "13-prospective-plan",
+ "schema": "plan/v1",
+ "not_authorized_to_execute": true,
+ "sequence": [
+  "owner selects host option (recommended F, fallback D) and authorizes provisioning",
+  "separately authorized stage: host provisioning + trust qualification (agent inventory, interference baseline, isolation checks)",
+  "separately authorized stage: candidate transfer (git bundle) + receiver identity verification",
+  "separately authorized stage: runtime materialization + digest binding (3.12.16 + 3.14.7 + pwsh7)",
+  "separately authorized stage: verification-harness qualification (minimal deterministic harness per 12-verification-architecture)",
+  "separately authorized stage: mandatory verification - 2 exact-candidate suites, 138 tests + 27 nested each, 54 combined nested, zero reruns, stop on first unexpected failure, full pre/post inventories",
+  "separately authorized stage: evidence return-transfer + custody sealing",
+  "separately authorized stage: controlled publication readiness assessment + U3 pwsh7 acceptance",
+  "formal recovery + closure under separate authority"
+ ],
+ "budgets": "prospective budgets defined at each stage authorization - not pre-committed here",
+ "integrity": "no automatic restoration, no candidate edits, complete raw evidence retention",
+ "changed_architecture_rule": "any runtime/execution architecture change requires prospective owner disposition",
+ "pcs6_closure": "remains blocked until exact-candidate verification completes on a qualified host",
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

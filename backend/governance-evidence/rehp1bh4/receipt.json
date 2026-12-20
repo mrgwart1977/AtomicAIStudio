@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh4-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-08T02:10:05Z",
+ "manifest_sha256": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0",
+ "manifest_bytes": 826,
+ "entry_count": 3,
+ "dec": "DEC-REHP-896..930",
+ "disposition": "MANDATORY STOP AT P18 - no compliant otel-1.45.3 environment; bounded provisioning proposal returned; zero implementation"
+}

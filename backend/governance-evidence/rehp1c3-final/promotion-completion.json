@@ -1,0 +1,88 @@
+{
+  "artifact": "rehp1c3-final-promotion-completion",
+  "schema": "rehp1c3final-promo/v1",
+  "deliverables": [38,39,40,41,42,44],
+  "created_utc_observed": "2026-12-06T16:00:00Z",
+  "timestamp_provenance": "machine-observed (post-Stage-C-PASS; no backdating)",
+
+  "checkpoint_promotion": {
+    "promoted_commit": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "promoted_tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "verification_basis": "merged-main run 47662118069 attempt 1 - all six contexts executed and passed; both backend canonical artifacts byte-verified",
+    "promoted_inventories": {
+      "backend_collection": 4777, "backend_ci_passed": 4767, "backend_ci_skips": 10,
+      "local_passed": 4760, "local_skips": 17, "aec": 53, "tei": 32, "uem": 12, "ecg": 33,
+      "publication": 14, "verifier_reporter": 87, "tier2_governance_infrastructure": 231,
+      "qualification": 193, "enrollment": 227, "protected_membership": 2190,
+      "protected_files": 23, "conditional_local_exceptions": 6, "migration": "0030_u4"
+    },
+    "tier2_note": "178 + 53 AEC governance test identities = 231",
+    "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a (UNCHANGED - no membership admission)",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b (UNCHANGED - no policy evolution)",
+    "no_agents_md_modification": true
+  },
+
+  "technical_completion": {
+    "declaration": "REHP-1C-III technically complete within its accepted synthetic pure-evaluation scope",
+    "preserved": [
+      "independent observation responsibility (evidence_observe.py -> REHP-1C-IV)",
+      "bounded filesystem measurement deferred",
+      "artifact enumeration and observation coverage (AEC-R13 deferred aspect)",
+      "integrated UEM/TEI/AEC evaluation (1C-IV orchestrator)",
+      "deferred applicable requirements (AEC-R34-R38, ECG-R31/R32 registers)",
+      "operational adoption restrictions",
+      "independent acceptance authority",
+      "existing process-containment limitations"
+    ],
+    "no_consolidated_rehp1c_closure": true,
+    "no_operational_adoption": true,
+    "no_actual_qualification": true
+  },
+
+  "subsequent_readiness": {
+    "assessment_scope": "bounded read-only; no implementation",
+    "items": {
+      "ecg_safeguard_hardening": {
+        "reconciled_requirements": ["exact authorization and invocation-scope binding", "opaque input preparation", "direct process exit provenance", "budget reservation and consumption", "mandatory-stop latch", "prevention of unauthorized post-stop continuation", "explicit recovery authority", "targeted CI recovery association", "owner-issued authorization continuity", "outstanding capacity and terminal evidence headroom requirements"],
+        "readiness": "requirements fully characterized by this program's incident history (CEVIF exhaustion, targeted CI recovery, cross-attempt exception) - the register items ECG-R31/R32 + prospective ECG-R28 latch sequencing constitute the hardening scope",
+        "dependencies": "needs no code prerequisite beyond existing verifier/reporter; owner decision required on scope boundary and file allocation"
+      },
+      "ecg_r28_latch_sequencing": "mandatory-stop latch ordering (latch before continuation evaluation) - prerequisite for safe 1C-IV orchestration; overlaps hardening item",
+      "rehp1c4_bounded_observation": "depends on: preserved evidence_observe.py allocation, integrated UEM/TEI/AEC evaluation responsibilities, hardened stop-latch (ECG-R28) - because observation expands the invocation/observation surface",
+      "ecg_pct": "protected coverage tooling; depends on hardened safeguards; independent owner decision",
+      "rehp1d": "unblocked by 1C-III completion at architecture level; requires separate authorization chain",
+      "rehp1e": "same; later in program sequence",
+      "gov_r1": "owner-gated governance evolution; untouched; separate decision",
+      "g1_r1": "repository-configuration implementation; separate decision",
+      "cipr_priority": "timing/headroom observations recorded (PR-3.14 cancellation ~103min needed vs 75min ceiling; merged-main legs 52-62min) - MEDIUM design input; no diagnostics performed"
+    },
+    "recommendation": "ECG SAFEGUARD HARDENING SHOULD PRECEDE REHP-1C-IV - the 1C-IV scope (bounded observation + integrated orchestration) increases invocation and evidence surface; the mandatory-stop latch sequencing (ECG-R28) and recovery-authority bindings (ECG-R31/R32) are safety prerequisites for that expanded surface. Owner decision required.",
+    "no_implementation": "no safeguards, no evidence_observe.py, no integrated evaluation implemented or invoked"
+  },
+
+  "historical_preservation": {
+    "verified": "all accepted historical candidates, branches, worktrees preserved; original stopped sources byte-exact (.preserved); E1/E2 evidence; 34-site + 2-guard corrections; E3 authorization/result; immutable candidate; Formal A-F; original PR CI attempt; cancelled 3.14 execution; targeted recovery; DEC-228 association; all ratified limitations",
+    "fingerprints": "multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 + pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 - recomputed MATCH (recorded, prior session)",
+    "pre_n3_worktree": "detached historical worktree + untracked artifacts preserved; no cleanup/reset",
+    "no_historical_rewriting": true
+  },
+
+  "contract_non_activation": {
+    "fingerprint_units": 10, "contract_families": 8, "migration": "0030_u4",
+    "production_trust": false, "execution_eligible": false,
+    "operational_qualification": "unestablished", "trusted_enrollment": "unestablished",
+    "installation_publication": "not_performed",
+    "cached_identity_evidence_semantics": "preserved",
+    "no_actual_qualification": true, "no_production_activation": true
+  },
+
+  "remaining_owner_decisions": [
+    "ECG safeguard hardening scope/allocation (recommended to precede 1C-IV)",
+    "REHP-1C-IV implementation authorization (bounded observation + integrated evaluation)",
+    "ECG-PCT",
+    "GOV-R1 / G1-R1",
+    "REHP-1D / REHP-1E sequencing",
+    "CIPR priority and scope (timeout-headroom design input available)",
+    "all section-23 holds remain held"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "record": "od66-gate0a-and-custody",
+  "authority": "DEC-REHP1C4D-OD66 (guarded integration + fresh merged-main verification; no promotion/closure)",
+  "di_ivd_checks": {
+    "DI-IVD-01": "PASS - complete 22-section authority incl. END marker",
+    "DI-IVD-02": "PASS - rehp1civ-d-integration namespace created fresh (create-only)",
+    "DI-IVD-03": "PASS - 66 packages / 298 entries; full-tree sweep: 567 manifest entries across 122 manifests all byte-verified, zero discrepancies",
+    "DI-IVD-04": "PASS - OD64 d108749c + OD65 d8bb56af sealed and verified",
+    "DI-IVD-05": "PASS - remote main 0f73761c / base tree bc5991fd at preflight",
+    "DI-IVD-06": "PASS - checkpoint 0f73761c (48709067230/1), baseline 4968 / f6b72fad",
+    "DI-IVD-07": "PASS - candidate c9229dc / tree 4603a9ba / parent 0f73761c",
+    "DI-IVD-08": "PASS - local+remote branch identical at c9229dc",
+    "DI-IVD-09": "PASS - PR #246 open, non-draft, head c9229dc, base main",
+    "DI-IVD-10": "PASS - qualifying PR occurrence 48786927774/1 + synthetic merge 4bd7790c (parents [0f73761c,c9229dc], tree 4603a9ba)",
+    "DI-IVD-11": "PASS - exactly 3 doc files, +74/-5",
+    "DI-IVD-12": "PASS - AGENTS operational text byte-identical",
+    "DI-IVD-13": "PASS - native (7 contexts satisfied) + semantic (ci-accept/v2 PASS) acceptance",
+    "DI-IVD-14": "PASS - collected 4968, mandatory 32, IV 45 (12+33), Tier-1 2190+12, Tier-2 404/14, gov-exec 79",
+    "DI-IVD-15": "PASS - ruleset 26991619, 7 contexts @15368, strict checks, SHA pinning, empty bypass, A+/AT-01..10",
+    "DI-IVD-16": "PASS - original worktree b6c84b28 intact (4 modified, staged/unstaged, untracked custody)",
+    "DI-IVD-17": "PASS - merged-main workflow recovered: push event runs full 7-job matrix, no path gating on push",
+    "DI-IVD-18": "PASS - merged-main-verification-plan.json published pre-merge (create-only)",
+    "DI-IVD-19": "PASS - literal argv authorized verbatim",
+    "DI-IVD-20": "PASS - OD56 residual-risk continuity",
+    "DI-IVD-21": "PASS - Track A deferred; RGH-1D open",
+    "DI-IVD-22": "PASS - all independent holds preserved",
+    "DI-IVD-23": "PASS - no substantive promotion or closure authority exercised"
+  },
+  "f_ivd_16_22": {
+    "F-IVD-16": "OD65 8-entry inventory recovered (manifest d8bb56af)",
+    "F-IVD-17": "OD65 receipt sha256 e1ebf9cb15e6376881fcfbd6f88c30f66f9773abf1347f6a5dccfab5a753cf66 @2026-12-11T12:57:23Z, 8 entries, byte_verification PASS, manifest d8bb56af...",
+    "F-IVD-18": "archive+member identities separated: classification zip bfa2d73d/member 3c10534d(356B); governance-accept zip e92b1a80/member 2d07e94a(876B)",
+    "F-IVD-19": "OD65 push+PR argv reconciled against authorization - exact match",
+    "F-IVD-20": "live eligibility refreshed @13:02:25Z: PR open/non-draft/clean, checks satisfied",
+    "F-IVD-21": "exact-head guard limits recorded; post-merge ancestry verification required and performed",
+    "F-IVD-22": "checkpoint 0f73761c + baseline 4968 preserved through doc integration (GR-152/153/177)"
+  }
+}

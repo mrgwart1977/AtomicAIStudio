@@ -1,0 +1,23 @@
+{
+  "artifact": "rehp1b-final-ecg-r9-r10",
+  "schema": "rehps0f-d1415/v1",
+  "created_utc_observed": "2026-12-05T15:10:00Z",
+  "deliverables": [14, 15],
+  "ECG_R9_locking": {
+    "alternatives": {
+      "A_O_EXCL": "atomic create-if-absent; requires ownership metadata + stale-detection; weakness: abandoned lock after crash needs recovery semantics",
+      "B_os_backed_file_handle": "Windows LockFile/msvcrt.locking or POSIX flock — kernel releases handle on process death -> stale locks self-recover; RECOMMENDED where supported",
+      "C_repo_principles": "reuse create-only/write-temp-link conventions without importing app-domain modules — consistent with publication.py",
+      "D_other": "named mutex (Windows) viable but adds handle-tracking complexity"
+    },
+    "assessments": {"cross_process_serialization": "B strongest (kernel-arbitrated); A adequate with ownership records", "windows": "LockFile via msvcrt._locking or pywin32; A portable but stale-prone", "posix": "flock equivalent where proposed", "thread_coordination": "in-process mutex + cross-process file lock", "ownership": "lock file records owner+timestamp+exec_id", "bounded_contention": "bounded wait + LOCK_TIMEOUT refusal", "process_termination": "B: kernel auto-release; A: requires stale recovery", "stale_lock": "NEVER auto-delete by age/pid/timeout — disposition via owner recovery", "substitution": "reparse/symlink checks on lock path", "acquisition_uncertainty": "uncertain -> refuse", "reservation_ordering": "reservation published INSIDE lock, verified before release", "crash_recovery": "explicit owner recovery; termination/release != proof execution didn't occur", "unsupported_fs": "fail closed"},
+    "recommendation": "B (OS-backed file-handle locking) where supported — kernel-mediated release on death eliminates the dominant stale-lock class; A retained as documented fallback ONLY with bounded ownership+stale-recovery semantics; no auto-delete, no auto-refund",
+    "no_implementation": true
+  },
+  "ECG_R10_namespace_integrity": {
+    "associations": {"authorization_identity": "id string", "authorization_content_digest": "canonical spec digest", "evidence_root": "canonical absolute path", "reservation_namespace": "root/reservations/<auth-id>/", "lock_namespace": "root/locks/<auth-id>.lock", "execution_identity": "exec_id", "reservation_record": "create-only per exec", "terminal_record": "per exec", "recovery_authorization": "explicit ref"},
+    "failure_modes": {"same_auth_different_content": "content-digest mismatch -> REFUSE", "substituted_root": "root canonicalization + binding -> REFUSE", "copied_namespace": "canonical path comparison", "windows_aliases": "case-normalize + resolve junctions/reparse", "case_normalization": "normalize before compare", "junctions_reparse": "resolve to canonical target", "missing_namespace": "refuse", "inaccessible_namespace": "refuse", "corrupted_inventory": "unreadable -> uncertain -> refuse", "uncertain_prior": "refuse (fail-closed)", "root_substitution_between_validate_and_reserve": "re-canonicalize inside lock -> detect -> refuse"},
+    "observation_point": "canonicalization + digest binding checked inside the lock — observation-point guarantee only; NO protection claim against unrestricted independent filesystem manipulation",
+    "g1r1": "true authority separation requires G1-R1"
+  }
+}

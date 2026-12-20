@@ -1,0 +1,11 @@
+{
+ "artifact": "rehp2-1b1r1-editable",
+ "schema": "rehp2-1b1r1-editable/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "ratified_design": "lock identities unique per env; editable project git-bound, excluded from wheel acquisition; observed duplicate metadata -> explicit observation allowance, not duplicated installer requirements",
+ "od85_lock_inputs_status": "REQUIRE CORRECTION: prospective lock inputs carried the editable project entry twice (mirroring observed duplicate)",
+ "corrected_form": "single editable entry install_mode=editable + observation_allowance:'duplicate atomic-dream-engine-backend metadata entries (x2) are legitimate per editable-install contract'",
+ "historical_preserved": "original lock-inputs.json (106,714B e306ffef) preserved unchanged; corrected inputs are additive prospective records",
+ "corrected_lock_inputs_sha256": null
+}

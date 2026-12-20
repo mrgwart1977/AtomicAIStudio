@@ -1,0 +1,25 @@
+# RR-07-B controlled causal verification — minimal request-path diagnostic.
+# Inert source representation (P4): retained as .txt; executed explicitly per spec.
+# One bare FastAPI request through the ASGI middleware stack exercises the
+# implicated fastapi/telemetry/_asgi.py get_logger call site.
+import sys
+import fastapi
+import opentelemetry.version
+
+print("fastapi", fastapi.__version__)
+print("opentelemetry-api", opentelemetry.version.__version__)
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+app = FastAPI()
+
+
+@app.get("/")
+def root():
+    return {"ok": True}
+
+
+client = TestClient(app)
+resp = client.get("/")
+print("STATUS", resp.status_code, resp.json())

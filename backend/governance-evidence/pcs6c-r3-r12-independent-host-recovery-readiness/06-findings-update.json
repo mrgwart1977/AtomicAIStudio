@@ -1,0 +1,35 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "06-findings-update",
+ "schema": "findings/v2",
+ "register_basis": "F-2-797..799 last allocated in OD150; next available F-2-800",
+ "new": [
+  {
+   "id": "F-2-800",
+   "status": "OPEN",
+   "class": "architectural-authority-deviation",
+   "summary": "OD150 replaced the literally-authorized asynchronous overlapped observer with synchronous blocking RDCW after measuring the degenerate sync-return failure; the substitution preserved lifecycle intent but deviated from literal section-13 authority",
+   "disposition": "registered append-only; sync RDCW = candidate alternative architecture only"
+  }
+ ],
+ "reconciled": {
+  "F-2-795": "root cause revised (degenerate sync-return spin, not pending accumulation); identification + dev correction done but formal corrective acceptance NOT established - qualification failed; carried as known-mechanism/unqualified-artifact",
+  "F-2-796": "closure reconciled against recurring F-2-799 - same defect class (unguarded post-check) recurred in the VS-20 path; F-2-796 correction was incomplete",
+  "F-2-797": "OPEN (harness inject-timing)",
+  "F-2-798": "permanent execution-authority discrepancy",
+  "F-2-799": "OPEN (finalization)"
+ },
+ "preserved": [
+  "F-2-790",
+  "F-2-791",
+  "F-2-792",
+  "F-2-793",
+  "F-2-794",
+  "F-2-766",
+  "F-2-768",
+  "F-2-778",
+  "F-2-777",
+  "F-2-352"
+ ],
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

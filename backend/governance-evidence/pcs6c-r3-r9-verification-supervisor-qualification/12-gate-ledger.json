@@ -1,0 +1,47 @@
+{
+ "gates": {
+  "RR9-01": "PASS",
+  "RR9-02": "PASS",
+  "RR9-03": "PASS",
+  "RR9-04": "PASS",
+  "RR9-05": "PASS",
+  "RR9-06": "PASS",
+  "RR9-07": "PASS",
+  "RR9-08": "ASSESSED",
+  "RR9-09": "ASSESSED",
+  "RR9-10": "ASSESSED",
+  "RR9-11": "PASS",
+  "RR9-12": "PASS",
+  "RR9-13": "PASS",
+  "RR9-14": "PASS",
+  "RR9-15": "PASS",
+  "RR9-16": "PASS",
+  "RR9-17": "PASS",
+  "RR9-18": "PASS",
+  "RR9-19": "PASS",
+  "RR9-20": "PASS",
+  "RR9-21": "PASS",
+  "RR9-22": "PASS",
+  "RR9-23": "PASS",
+  "RR9-24": "ASSESSED",
+  "RR9-25": "FAIL",
+  "RR9-26": "PASS",
+  "RR9-27": "PASS",
+  "RR9-28": "PASS",
+  "RR9-29": "PASS",
+  "RR9-30": "PASS"
+ },
+ "derived": {
+  "total": 30,
+  "PASS": 25,
+  "ASSESSED": 4,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR9-08": "F-2-786 disposition recorded append-only",
+  "RR9-09": "F-2-787/788/789 preserved permanent, prospective only",
+  "RR9-10": "OD146 custody-stop reconciled — custody intact; believed-discrepancy continue documented",
+  "RR9-24": "source+runtime sealed but seal contained runtime-label defect (D3), corrected in evidence",
+  "RR9-25": "mandatory qualification FAILED — VS-13 (OD148-D1)"
+ }
+}

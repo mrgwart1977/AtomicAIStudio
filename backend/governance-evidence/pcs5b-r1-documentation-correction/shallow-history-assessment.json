@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "controls_applied": [
+  "all ancestry verified via gh api compare (status=behind => ancestor)",
+  "PR metadata via gh pr view (state + mergeCommit)",
+  "commit parents via gh api",
+  "governed closure records consulted for status, never inferred from branch existence"
+ ],
+ "evidence": "git rev-parse --is-shallow-repository => true; .git/shallow present (boundary at 8539147b region)",
+ "impact": "local merge-base/ancestry queries return false negatives for pre-boundary history",
+ "kind": "shallow-history-assessment/v1",
+ "no_unshallow": "no unshallow/fetch-deepen or remote mutation performed",
+ "shallow": true
+}

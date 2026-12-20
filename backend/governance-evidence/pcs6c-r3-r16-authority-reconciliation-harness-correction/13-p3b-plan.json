@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "13-p3b-plan",
+ "schema": "p3b-plan/v1",
+ "roster": "36 VS + VS-14B preserved",
+ "per_case_acceptance": "explicit expect contracts as coded",
+ "nested_accounting": "L.launches complete",
+ "barriers": "deterministic supervisor-event anchors",
+ "uninterrupted_1800s": "VS-01",
+ "latency_thresholds": {
+  "T1-T0_ms": 500,
+  "T2-T1_ms": 250,
+  "T3-T2_s": 5
+ },
+ "abort_ledger": "complete ledger mandatory",
+ "late_launches": 0,
+ "mandatory_reruns": 0,
+ "execution_account": "pcs6verify (proposed)",
+ "runtime": "python312 managed copy (proposed)",
+ "note": "plan only - no P3B execution",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

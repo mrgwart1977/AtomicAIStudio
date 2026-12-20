@@ -1,0 +1,20 @@
+{
+ "PCS-1/2/3/4": "OD16/40/50/69 closed",
+ "PCS-5": "in progress",
+ "REHP-1B-H": "CLOSED 2026-12-08",
+ "REHP-1C-IV-E_onward": "NOT an open milestone - IV program fully closed; AEC-R13..15 persist as deferred subrequirements; REHP-3..6/ECG-PCT held independently",
+ "REHP-1C-IV_program": "FORMALLY CLOSED OD69 - unaffected",
+ "REHP-1C_parent": {
+  "latest": "FORMALLY CLOSED OD77 2026-12-12T13:39Z",
+  "prior": "OD69 record scoped parent as not-closed (correct when issued; superseded by OD77)"
+ },
+ "REHP-1D": "CLOSED OD75",
+ "REHP-1E": "CLOSED OD81",
+ "REHP-2": "CLOSED OD99",
+ "RGH-1C4": "CLOSED OD45",
+ "RGH-1C5": "CLOSED-BY-NON-IMPLEMENTATION OD55",
+ "RGH-1D": "OPEN",
+ "RR-06": "CLOSED (b496072 PR #222)",
+ "authority": "DEC-PCS5B-R2-OD103",
+ "kind": "latest-effective-authority-matrix/v1"
+}

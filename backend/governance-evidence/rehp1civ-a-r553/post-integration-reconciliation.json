@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ-a-r553-post-integration",
+ "schema": "rehp1civ-a-r553-pi/v1",
+ "created_utc_observed": "2026-12-09T02:20:00Z",
+ "merge_execution": {
+  "cmd": "gh pr merge 237 --merge --match-head-commit 7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "pre_state": "main=15367c35; branch=7f88cbbc; PR OPEN/CLEAN — final preflight immediately before merge",
+  "exit": 0, "result": "PR #237 MERGED at 2026-12-09T01:25:56Z"
+ },
+ "actual_merge_identity": {
+  "M": "d9a137cd979ce04de7c922af1fc6965727f097c8",
+  "parents": ["15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0"],
+  "tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "tree_equals_successor_tree": true,
+  "remote_main": "d9a137cd979ce04de7c922af1fc6965727f097c8",
+  "pr_state": "MERGED; candidate branch preserved (not deleted)",
+  "integrated_delta": "exactly the 4 authorized files vs 15367c35 — no unexpected modification"
+ },
+ "merged_main_run": {
+  "run_id": "48204783673", "attempt": 1, "event": "push", "branch": "main", "head_sha": "d9a137cd979ce04de7c922af1fc6965727f097c8",
+  "conclusion": "success",
+  "provenance": "DIRECT exact-head execution — asserted commit/tree = d9a137cd/30ef95d4 on both backend legs; tested-identity push-variant binding verified"
+ },
+ "six_leg_results": {
+  "changes": {"expected": "success", "actual": "success"},
+  "frontend": {"expected": "success (executes on push)", "actual": "success"},
+  "tauri-check": {"expected": "success (executes on push)", "actual": "success"},
+  "package": {"expected": "success (executes on push)", "actual": "success"},
+  "backend (3.12)": {"expected": "4,932c/4,922p/0f/10s", "actual": "4,932 complete / 4,922 passed / 0 failed / 10 skipped — frozen set exact match; env ci-windows-py3.12", "artifact": "ci-artifacts/evidence-backend-312-48204783673-1.jsonl"},
+  "backend (3.14)": {"expected": "4,932c/4,922p/0f/10s", "actual": "4,932 complete / 4,922 passed / 0 failed / 10 skipped — frozen set exact match; env ci-windows-py3.14", "artifact": "ci-artifacts/evidence-backend-314-48204783673-1.jsonl"}
+ },
+ "mandatory_identities": "all 5 PASSED on both backend legs incl. test_export_cancel_terminates_and_preserves_sources (R5-failure identity) and test_composite_cancel_during_render_cleans_output (V5-R551 identity)",
+ "immutability": "local HEAD 7f88cbbc unchanged; remote branch preserved; stale local main 3fecfeda preserved; workflow blob cd5d2349 unchanged",
+ "deviations": "ZERO",
+ "result": "ALL AUTHORIZED OPERATIONS COMPLETE — merged-main verification green; technical prerequisites for R5.5-4 consideration satisfied (authorization NOT granted herein)"
+}

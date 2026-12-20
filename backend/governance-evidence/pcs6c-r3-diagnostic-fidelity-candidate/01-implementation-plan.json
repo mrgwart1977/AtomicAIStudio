@@ -1,0 +1,110 @@
+{
+  "schema": "pcs6cr3-plan/v1",
+  "sealed_pre_edit_utc": "2026-12-15T08:55:00Z",
+  "boundary": {
+    "tracked_files": [
+      ".github/workflows/ci.yml",
+      "scripts/ci/test_ci_governance.py"
+    ],
+    "workflow_scope": "Smoke frozen backend step run-block + one associated upload-artifact step; nothing else",
+    "test_scope": "new TestSmokeDiagnostics class only (test_T01..T30)"
+  },
+  "isolation": {
+    "worktree": "AtomicAIStudio-r3",
+    "branch": "fix/pcs6-smoke-diagnostic-fidelity",
+    "base": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564"
+  },
+  "preserved_contract": {
+    "launch": "Start-Process exe --port 8899 --token smoketok --data-dir $d -RedirectStandardError/Output",
+    "health": "<=90 iterations, TimeoutSec 3, 1s sleep on failure, HasExited break",
+    "compat": "exactly ONE Invoke-RestMethod /api/compatibility TimeoutSec 15 + X-Atomic-Token",
+    "predicate": "$r.models.Count -gt 0 unchanged",
+    "fail_closed": "throw on any failure",
+    "cleanup": "Stop-Process -Force owned process only"
+  },
+  "diag_record": "frozen-backend-smoke/v1 — commit/run/attempt/event/job, launch state, process exit, health attempts+elapsed, compat request count, configured timeout, monotonic elapsed, http_status (explicit 'unavailable'), response_state, exception_type+sanitized message, models_count (explicit 'unavailable'), primary_failure, secondary_failures, final_disposition",
+  "classification_rules": {
+    "backend-launch-failure": "Start-Process exception",
+    "premature-backend-exit": "process exited before health ok",
+    "health-deadline-exceeded": "90 polls without success and process alive",
+    "compatibility-timeout": "TimeoutException/TaskCanceledException anywhere in exception chain, or WebException.Status=Timeout — requires actual exception evidence, not elapsed inference",
+    "compatibility-transport-failure": "WebExceptionStatus ConnectFailure/NameResolution/Receive/Send/ConnectionClosed/Trust/SecureChannel; pwsh HttpRequestException without response",
+    "compatibility-http-failure": "ProtocolError status or captured HTTP status",
+    "invalid-response": "response received but uninterpretable",
+    "missing-model-information": "interpreted response without models property",
+    "empty-model-catalog": "interpreted response with models.Count=0",
+    "unclassified-request-failure": "all other exceptions",
+    "diagnostic-capture-failure": "mandatory record write failure — FAIL-CLOSED even when compat passed",
+    "cleanup-failure": "process termination unconfirmed — secondary only"
+  },
+  "retention": [
+    "err/out tails (<=2000 lines each) into upload dir on ANY failure",
+    "smoke-diagnostics.json always",
+    "response excerpt <=2000 chars redacted + truncated flag + original size",
+    "upload subdir only — not whole TEMP",
+    "10MiB ceiling enforced by bounded copies"
+  ],
+  "security": [
+    "no headers/tokens emitted",
+    "'smoketok' literal + Bearer values redacted",
+    "no env dumps",
+    "deterministic truncation"
+  ],
+  "artifact": {
+    "name": "smoke-diagnostics-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}",
+    "if": "always() && !cancelled()",
+    "action": "upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 unchanged",
+    "if-no-files-found": "warn",
+    "retention-days": 14
+  },
+  "failure_precedence": "primary smoke result always thrown; secondary diagnostics/cleanup failures recorded in record only; smoke-PASS + mandatory-record-write-failure => throw diagnostic-capture-failure (no false-green)",
+  "test_technique": "exact-extraction: read the smoke run-block from ci.yml, substitute ONLY the literal exe path + port + diag-dir path, execute under powershell.exe 5.1; fixture = pre-launched ThreadingHTTPServer scenario server + fake exes (notepad copy=stay-alive, python.exe copy=premature-exit, nonexistent=launch-failure)",
+  "regression_inventory": [
+    "T01 pass",
+    "T02 launch-fail",
+    "T03 premature-exit",
+    "T04 health-deadline",
+    "T05 health-after-retries",
+    "T06 compat-timeout",
+    "T07 transport",
+    "T08 http-error",
+    "T09 malformed",
+    "T10 missing-models",
+    "T11 empty-catalog",
+    "T12 nonempty-no-hardcode",
+    "T13 unclassified",
+    "T14 status-unavailable",
+    "T15 modelcount-unavailable",
+    "T16 exactly-one-compat",
+    "T17 15s preserved",
+    "T18 health contract",
+    "T19 err/out retained",
+    "T20 primary survives cleanup",
+    "T21 primary survives diag-fail",
+    "T22 cleanup-fail separable",
+    "T23 diag-fail no false-green",
+    "T24 redaction",
+    "T25 truncation",
+    "T26 artifact identity",
+    "T27 upload condition",
+    "T28 pin preserved",
+    "T29 no relaxation",
+    "T30 topology unchanged"
+  ],
+  "verification_sequence": [
+    "V1 diff review",
+    "V2 static contract compare",
+    "V3 powershell syntax (PS5.1 available; pwsh qualification NOT claimed)",
+    "V4 behavioral matrix",
+    "V5 scripts/ci suite under 3.12.16 + 3.14.7 (one invocation each)",
+    "V6 baseline/policy/context invariants",
+    "V7 security/size/precedence",
+    "V8 frozen identity + clean state"
+  ],
+  "budgets": {
+    "synthetic_smoke_executions": 30,
+    "suite_invocations": "1/interpreter",
+    "candidate_commits": 1,
+    "no_rerun_after_failure": true
+  }
+}

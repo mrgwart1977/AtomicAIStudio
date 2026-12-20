@@ -1,0 +1,57 @@
+C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+................F....................................................... [ 66%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+___ TestPostAuthorityAndLocking.test_stop_engagement_during_running_process ___
+
+self = <tests.test_governance_execution_custody.TestPostAuthorityAndLocking object at 0x000000000B14F250>
+tmp_path = WindowsPath('C:/Users/gwart/AppData/Local/Temp/pytest-of-gwart/pytest-1882/test_stop_engagement_during_ru0')
+
+    def test_stop_engagement_during_running_process(self, tmp_path):
+        # Deterministic child-alive synchronization: the child emits a
+        # readiness marker, then waits behind a release barrier; the stop
+        # is engaged only after both the durable launch record and the
+        # child readiness marker are observed - the child is provably
+        # alive (still blocked on the barrier) when the stop commits.
+        marker = tmp_path / "child-ready.txt"
+        release = tmp_path / "child-release.txt"
+        script = (
+            "import os, sys, time\n"
+            "with open(sys.argv[1], 'w') as f:\n"
+            "    f.write('ready')\n"
+            "end = time.time() + 30\n"
+            "while not os.path.exists(sys.argv[2]) and time.time() < end:\n"
+            "    time.sleep(0.05)\n"
+        )
+        spec = _v2spec(
+            tmp_path, ["-c", script, str(marker), str(release)]
+        )
+        _v2setup(tmp_path, spec)
+        ns = _ns(tmp_path, spec)
+        launch_rec = os.path.join(ns, "launches", "exec-1.json")
+    
+        box = {}
+    
+        def run():
+            box["r"] = ecg_runner.execute(spec)
+    
+        t = threading.Thread(target=run, daemon=True)
+        t.start()
+>       deadline = time.time() + 30
+                   ^^^^
+E       NameError: name 'time' is not defined. Did you forget to import 'time'?
+
+tests\test_governance_execution_custody.py:349: NameError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_governance_execution_custody.py::TestPostAuthorityAndLocking::test_stop_engagement_during_running_process
+1 failed, 108 passed, 1 warning in 19.58s
+EXIT=1

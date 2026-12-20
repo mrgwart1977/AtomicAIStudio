@@ -1,0 +1,99 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "09-host-options",
+ "schema": "host-options/v1",
+ "options": {
+  "A_separate_physical_windows": {
+   "availability": "UNKNOWN - owner has not confirmed a second computer exists",
+   "isolation": "strongest (physical, no shared kernel)",
+   "host_trust": "high if owner-controlled",
+   "shared_agent_exposure": "none if clean OS",
+   "writable_shared_storage": "none by default",
+   "dependencies": "Python 3.12.16/3.14.7 + pwsh7 installable; git required",
+   "persistence": "full",
+   "evidence_transfer": "removable media / controlled network copy",
+   "cost": "none if hardware exists, else hardware cost",
+   "owner_actions": "confirm/purchase hardware, install OS, install runtimes",
+   "qualification": "host attestation + env seal"
+  },
+  "B_dedicated_remote_workstation": {
+   "availability": "UNKNOWN - no remote workstation known",
+   "isolation": "strong if dedicated, depends on admin domain",
+   "host_trust": "depends on who administers it",
+   "shared_agent_exposure": "possible if corporate-managed",
+   "writable_shared_storage": "must verify none",
+   "dependencies": "as A",
+   "persistence": "full",
+   "evidence_transfer": "RDP/file share - needs custody controls",
+   "cost": "possible subscription/IT cost",
+   "owner_actions": "identify + negotiate access",
+   "qualification": "as A plus remote-access custody"
+  },
+  "C_cloud_windows_vm": {
+   "availability": "GENERALLY AVAILABLE (Azure/AWS/GCP) - requires purchase decision, NOT authorized",
+   "isolation": "strong VM isolation; provider is a trusted third party",
+   "host_trust": "provider-attested hypervisor; owner gets admin",
+   "shared_agent_exposure": "provider agents (telemetry) - assess",
+   "writable_shared_storage": "none required",
+   "dependencies": "installable",
+   "persistence": "ephemeral or persistent per config",
+   "evidence_transfer": "download over TLS - custody-recorded",
+   "cost": "hourly VM cost - real money, UNKNOWN amount, requires owner approval",
+   "owner_actions": "subscription, VM size, purchase approval",
+   "qualification": "fresh-image attestation + agent inventory"
+  },
+  "D_hyperv_vm_on_existing_host": {
+   "availability": "LIKELY - Windows Pro/Enterprise hosts include Hyper-V; this host's edition UNKNOWN",
+   "isolation": "moderate - separate kernel but SAME physical host shares hardware/firmware and host-admin control; the unexplained deletion mechanism, if host-level, could reach the VM only through virtualization boundaries it plausibly cannot cross",
+   "host_trust": "same principal as affected host - residual risk",
+   "shared_agent_exposure": "host antivirus/indexing could still scan VM VHDX files - assess",
+   "writable_shared_storage": "disabled by default; must not enable shared folders",
+   "dependencies": "guest OS license + install media needed",
+   "persistence": "full while VM retained",
+   "evidence_transfer": "VM network or Export/Import - custody-recorded",
+   "cost": "none beyond OS licensing",
+   "owner_actions": "enable Hyper-V, create VM, install guest OS",
+   "qualification": "VM config attestation + no-host-share verification; NOT fully independent (same administrator/hardware)"
+  },
+  "E_windows_sandbox": {
+   "availability": "Windows 10/11 Pro+; ephemeral, NO persistence, ~limited networking; suitability LIMITED",
+   "isolation": "moderate-strong (kernel-isolated, lightweight VM)",
+   "host_trust": "same principal",
+   "shared_agent_exposure": "host security agents may still see sandbox processes",
+   "writable_shared_storage": "shared folders possible - must not use",
+   "dependencies": "fresh image each launch - runtimes must install per session (slow, download dependency conflicts with zero-download rules)",
+   "persistence": "NONE - state destroyed on close; verification must complete in one session and export results before close",
+   "evidence_transfer": "shared-folder export only",
+   "cost": "none",
+   "owner_actions": "enable feature",
+   "qualification": "possible but persistence absence makes 2-suite verification + evidence custody fragile - NOT recommended as primary"
+  },
+  "F_hosted_ci_execution": {
+   "availability": "GitHub-hosted runners exist (windows-latest) - would consume provider CI occurrences which are separately held/gated",
+   "isolation": "ephemeral clean VM per run - genuinely independent of local interference",
+   "host_trust": "GitHub-attested; shared-principal risk = repo write access",
+   "shared_agent_exposure": "runner telemetry agents - known inventory",
+   "writable_shared_storage": "none",
+   "dependencies": "preinstalled Python/pwsh7 + toolchain - matches well",
+   "persistence": "ephemeral - artifacts upload required",
+   "evidence_transfer": "workflow artifacts - custody-recorded",
+   "cost": "free minutes on private repo limits (UNKNOWN balance)",
+   "owner_actions": "authorize a provider occurrence (separately held - zero provider occurrences authorized here)",
+   "qualification": "strongest practical option - purpose-built for this exact suite, real git object access, attested clean environment; BUT requires authorizing provider CI usage which precedent treats as a held resource"
+  }
+ },
+ "explicit_unknowns": [
+  "second physical computer - not assumed",
+  "remote workstation access - unknown",
+  "cloud subscription/budget - unknown",
+  "Hyper-V availability on this host edition - unverified",
+  "GitHub-hosted runner minute balance - unknown"
+ ],
+ "assessment": "F (hosted CI) is technically strongest - purpose-built, genuinely independent, ephemeral-clean; but requires owner release of the provider-occurrence hold. D (Hyper-V) is strongest zero-cost option but shares administrator+hardware - acceptable only if the interference mechanism is believed user-mode (plausible: deletions affected tracked files only, no kernel artifacts observed). A is strongest true independence if hardware exists. C is A-equivalent for money.",
+ "recommended": {
+  "primary": "F - separately authorized hosted CI execution",
+  "fallback": "D - Hyper-V VM on existing host",
+  "justification": "F eliminates both the interference rationale and the harness problem simultaneously; D keeps everything local but cannot fully separate administrative custody"
+ },
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

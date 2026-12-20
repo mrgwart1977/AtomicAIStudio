@@ -1,0 +1,34 @@
+{
+ "stage": "pcs6c-r3-r26",
+ "doc": "02-seal",
+ "schema": "seal/v1",
+ "new_source": "harness2_vs12_observe.py",
+ "path": ".od165-prep/harness2_vs12_observe.py",
+ "sha256": "a0e6b61ab42668b60dcb47c08f89c3a8b7b471a76444631c8a9d1abe2991bb8e",
+ "bytes": 51710,
+ "original": "harness2.py",
+ "original_sha256": "cf725a71677424bce2c38c01fdb5971060e490f29ea4849dc42e21300431a444",
+ "shared_helper_pid_alive": "byte-identical (unchanged)",
+ "changed_regions": [
+  {
+   "lines": "+475..+577",
+   "content": "observation helpers: _k32o binding, VS12_OBS/ERR, vs12_observe, pid_alive_vs12_obs, vs12_checkpoint"
+  },
+  {
+   "lines": "VS-12 block (~+659..+679)",
+   "content": "O1..O9 observation points interleaved on original structure"
+  }
+ ],
+ "static_acceptance": {
+  "diff_hunks": 2,
+  "permitted": true,
+  "pid_alive": "unchanged",
+  "non_vs12_cases": "unchanged",
+  "other_assets": "untouched",
+  "governing_query": "exactly one os.kill(pid,0) per assertion; equivalent captures exception fields",
+  "api": "separate _k32o binding, full argtypes/restype, last-error captured per call",
+  "evidence_write_failure": "VS12_OBS_ERR recorded -> included in check() result; never silent success",
+  "cleanup": "original sp.terminate() preserved; 0.3s bounded settle before O8 (intentional, recorded)"
+ },
+ "recorded": "2026-12-17T03:59:11.753838+00:00"
+}

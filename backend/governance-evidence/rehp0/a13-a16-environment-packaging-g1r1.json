@@ -1,0 +1,47 @@
+{
+  "artifact": "rehp0-a13-a16-env-packaging-g1r1",
+  "schema": "rehp0-a1316/v1",
+  "created_utc": "2026-12-05T14:49:00Z",
+  "deliverables": ["A13 env identity+portability", "A14 cost+scalability", "A15 packaging+provenance", "A16 G1-R1"],
+
+  "A13_env_portability": {
+    "identity_dimensions": {"source": "commit+tree", "interpreter": "CPython 3.12.10/3.14.10 win32 AMD64", "deps": "resolved inventory (fastapi 0.165.1, sqlalchemy 2.1.10, pytest 9.2.0, otel-api 1.45.3, starlette 1.10.0, pydantic 2.14.4, uvicorn 0.55.0, alembic 1.20.1)", "os": "windows-latest runner / local Windows", "hardware": "GPU-dependent vs GPU-independent (synthetic suite is GPU-independent)", "toolchain": "node22/cargo/pyinstaller/nsis for packaging", "config": "env keys ci-windows-py3.12/3.14 + local-windows-py3.14", "evidence": "canonical JSONL bound to env_key"},
+    "clean_env_reproduction": "future authorized recreation on a fresh Windows machine without historical venv dependence — needs: interpreter discovery (validate.ps1 already documents py-launcher/uv/C:\\Python dirs order), dep resolution (lock from D3), ffmpeg manifest fetch, build tools for packaging",
+    "exact_vs_equivalence": "exact byte-for-byte repro of a past venv is NOT required — DOCUMENTED ENVIRONMENT EQUIVALENCE (same interpreter version + same resolved dep set + same source) is the achievable, honest claim",
+    "local_vs_ci": "ratified known difference: local sqlalchemy 2.1.9 vs CI 2.1.10 — an equivalence-class difference, recorded",
+    "gpu": "verification suite is GPU-independent (synthetic contracts + simulated hardware) — a portability advantage; future real-hardware milestones declare GPU-dependence explicitly",
+    "build_tools": "packaging requires Rust/cargo + nsis + node — enumerate as declared prereqs (validate.ps1 pattern)",
+    "validation": "an env-validation check (interpreter+deps+tools present at declared versions) before verification",
+    "complexity": "low-medium — mostly conventions + D3 lock + prereq check",
+    "no_new_venv": true, "no_dep_install": true, "no_clean_machine_experiment": true
+  },
+
+  "A14_cost_scalability": {
+    "current_inventory": "4633 collected; 2190 protected; 87 gov; 2 backend legs ~50-60min each; package ~9.5min",
+    "growth_drivers": ["protected membership growth", "gov infra growth", "local model integration", "multi-GPU", "video gen", "character consistency", "LoRA training", "packaging+runtime validation"],
+    "cost_factors": ["test isolation", "safe partitioning", "shared fixture costs", "repeated initialization", "redundant evidence generation", "resource contention", "parallel-execution risks", "deterministic aggregation", "storage growth", "developer/owner verification burden"],
+    "constraints": "NEVER reduce coverage for perf; NOT all tests safely parallelizable (synthetic fs/lock/proc-isolated cases are intentionally serialized); canonical evidence completeness must survive any partitioning",
+    "measurable_acceptance": "propose measurable criteria SUBJECT TO actual baseline measurement + owner ratification — e.g. backend job-wall within 75min headroom >=X; no number ratified now (baseline varies, mechanism unestablished)",
+    "public_repo_context": "ci-budget.md — public repo unmetered; cost rationale is queue-time/abuse-resistance not billing",
+    "complexity": "medium-high — partitioning + telemetry + deterministic aggregation",
+    "no_benchmarks": true, "no_pytest": true
+  },
+
+  "A15_packaging_provenance": {
+    "windows_first": "standalone desktop app requirement preserved",
+    "current_chain": "ffmpeg sha256-pin+fetch+staged-verify -> pyinstaller frozen sidecar (spec excludes PyAV/GPL) -> fail-closed smoke (health+compat) -> tauri build -> makensis -> artifact upload (14d)",
+    "identities": "frozen-backend identity, dep inventory association, ffmpeg integrity, runtime+installer identity, pyinstaller env, NSIS identity, installer sha256 (9435559fa806a4e54ed1d3b1f98fa88fb084407ae6399faebeb4072c6ad07384 resolved)",
+    "provenance": {"sbom": "generate SBOM from resolved inventory (D8) + attach to installer artifact", "signing": "future option — Windows Authenticode or sigstore; NOT in REHP-0 scope", "artifact_retention": "installer 14d CI + durable local copy + recorded digest"},
+    "claim_distinction": "package-generation != smoke-pass != install-success != human-acceptance != operational-qualification != production-release-authorization — never conflate",
+    "complexity": "medium — SBOM + retention + optional future signing",
+    "no_build_no_install_no_signing_no_publication": true
+  },
+
+  "A16_G1R1": {
+    "established_risk_preserved": "procedural owner approval is NOT equivalent to independently enforced authority separation when an agent has owner-level credential access",
+    "dimensions": {"agent_identity": "today's agent acts with owner creds", "owner_identity": "separate human principal", "least_privilege": "agent shouldn't hold more than needed", "repo_permissions": "branch protection exists but agent can act as owner", "workflow_authority": "agent can trigger/cancel runs", "evidence_authority": "agent writes evidence (correct) but evidence is create-only+identity-verified", "acceptance_authority": "promotion/closure are owner-ratified records", "admin_bypass": "no admin bypass used anywhere", "credential_isolation": "not currently isolated", "independent_approval": "owner decisions are the approval mechanism"},
+    "status": "MANDATORY PREREQUISITE before actual trusted enrollment / operational qualification / production activation — preserved",
+    "no_secret_inspection": true, "no_rotation": true, "no_permission_change": true, "no_ruleset_change": true, "no_implementation": true,
+    "relationship": "G1-R1 strengthens ECG's refusal guarantees and the acceptance-authority claim; REHP engineering can proceed before G1-R1 but the AUTHORITY-separation claim cannot be closed without it"
+  }
+}

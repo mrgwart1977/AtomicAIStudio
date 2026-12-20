@@ -1,0 +1,26 @@
+{
+ "schema": "rgh1c5b0-verification-scenarios/v1",
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "positive": [
+  "distinct-authenticated-principal attribution on push/PR (safe, direct)",
+  "dev branch publication to fork (safe)",
+  "cross-repo PR creation (safe)",
+  "per-run owner approval of fork PR workflows (safe)",
+  "required-context satisfaction incl. governance-accept aggregate PASS (safe)",
+  "artifact retrieval by dev principal (safe, public repo)",
+  "owner-authorized merge + merged-main verification (safe, existing procedure)",
+  "evidence custody continuity (safe)"
+ ],
+ "negative": [
+  "dev attempts upstream push → EXPECTED REFUSE (direct negative test, safe, read-only probe)",
+  "dev attempts upstream settings/ruleset read-back → verify 403 via read-only API (safe)",
+  "dev attempts merge on unapproved/approved PR → live mutation probe (design only — do NOT execute; classify unsafe-disproportionate unless separately authorized)",
+  "self-approval attempt → documentation-only (platform rule proven)",
+  "fork PR without owner approval → verify workflow pending (safe observation)",
+  "credential expiry/revocation → synthetic (dev env only)",
+  "owner credential access attempt from dev env → documentation-only",
+  "release/ruleset/collaborator attempts → read-only permission verification (403 checks), no mutation"
+ ],
+ "none_executed": true
+}

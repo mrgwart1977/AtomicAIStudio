@@ -1,0 +1,37 @@
+MATCHED-BOUNDARY CUSTODY RECONCILIATION (Stage B)
+
+SNAPSHOT TABLE (verified per-package):
+  R54 : ledger 3,124 / reconciled 2,920 / variance 204
+  R55 : ledger 3,126 / reconciled 2,922 / variance 204
+  R55A: ledger 3,129 / reconciled 2,925 / variance 204
+  R55B: ledger 3,135 / reconciled 2,931 / variance 204
+R55B cumulative: 203 packages / 3,135 ledger / 2,931 reconciled.
+The previously reported 202 = CROSS-SNAPSHOT comparison (R54
+ledger 3,124 vs through-R55 recount 2,922). Matched-boundary
+variance is 204 — constant at all four boundaries => consistent,
+no stage-local anomaly. CORRECTION: 204 is authoritative; 202 is
+superseded (historical report preserved unchanged).
+
+ORIGINAL 245 DECOMPOSITION (corrected):
+  2,879 mechanical count was generated DURING R55, before R55
+  sealing => through-R54 boundary. Same-snapshot parser
+  adjustment = 2,920 - 2,879 = 41 (dict-map + hex-list +
+  single-object forms). Convention variance = 204.
+  41 + 204 = 245 EXACT. The earlier "43 + 202" summed correctly
+  but mixed boundaries (43 included R55's 2 new entries; 202 was
+  cross-snapshot). No missing evidence at any boundary.
+
+PARSER CONTRIBUTION (same-snapshot, +41): dict-map entry objects
+{path:{sha...}}, hex-list items inside entry collections, and
+single-object manifest forms the strict {path+sha} shape omitted.
+Population: 97 fully-manifested dirs / 138 partial (505
+unmanifested member files) / 39 unmanifested referenced dirs —
+convention-variance structure, not missing records. Per-stage
+historical increment conventions (+1-manifest vs lines vs files)
+verified on r50f/r45/r41; cumulative 204 supported, every package
+manifest verifies N/N; residual per-increment decomposition for
+~195 older stages is not individually recoverable and is recorded
+as convention-class variance, not unexplained loss.
+
+F-2-849 i5: CLOSED-RECONCILED REMAINS SUPPORTED under corrected
+204 (closure rested on "no missing evidence", which holds).

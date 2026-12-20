@@ -1,0 +1,109 @@
+{
+  "artifact": "rehp1bh0r1-r21-r22-final",
+  "schema": "rehp1bh0r1-r2122/v1",
+  "deliverables": [23, 24, 25, 26, 27, 28, 29, 30],
+  "created_utc_observed": "2026-12-06T21:45:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r21_corrected_verification_cost": {
+    "correction": "H0's figure conflated cumulative runner-hours with elapsed time and assumed 4 stages; corrected below",
+    "observed_durations": "merged-main run 47662118069: backend-3.12 1h2m7s, backend-3.14 52m12s, package 8m41s, tauri-check 2m48s, frontend 19s, changes 9s",
+    "per_ci_run": {
+      "cumulative_backend_runner": "~114 min ~= 1.9 runner-hours (two legs sequential-to-parallel per runner availability)",
+      "elapsed_wall": "bounded by longest leg ~= 62 min if legs run parallel; ~114 min if serialized",
+      "other_contexts": "~12 min cumulative (package+tauri+frontend+changes)"
+    },
+    "scenario_4_stages": {"runs": "4 PR CI + 4 merged-main = 8", "cumulative_backend": "~15.2 runner-hours", "local_full": "~8 x ~55-60m ~= 7-8h (4 focused + 4 formal)"},
+    "scenario_h12_h3_h4": {"runs": "3 PR CI + 3 merged-main = 6", "cumulative_backend": "~11.4 runner-hours", "local_full": "~6 x ~55-60m ~= 5.5-6h", "elapsed_per_run": "~62-114 min"},
+    "uncertainty": "queue delay, cancellation risk at 75-min ceiling (3.14 leg observed at 52m - headroom ~23m; growth of H12 tests will consume some of it), and recovery costs if a cancellation occurs (one targeted-recovery cycle adds ~1 PR-level run)",
+    "reduction": "combined H12 saves ~2 runs (~3.8 runner-hours) vs 4 stages; focused regressions cover only new identities before formal runs",
+    "estimates_only": "historical durations are estimates, not guarantees; no workflow/timeout change proposed"
+  },
+
+  "r22_subsequent_integration_readiness": {
+    "rehp_1c_iv": "H12 + H3 prerequisites stand: 1C-IV routes protected verification through ECG and therefore needs the fence+latch+profile before adoption",
+    "evidence_observe": "read-only consumer of new record families; hold preserved",
+    "aec_preservations": "AEC-R13 observation responsibilities preserved; AEC-R14 finding-code limitation preserved; AEC-R38 schema-reachability input registered; three schema-reachable optional-field guards remain a separately-authorized future correction - unchanged",
+    "ecg_pct": "separately gated; fence+latch do not claim tree containment",
+    "rehp_1d": "ECG-R21 filesystem classification unaffected; lineage/root records are ordinary evidence",
+    "rehp_1e": "ECG-R22 + adoption boundary; authenticated authority still requires G1-R1",
+    "gov_r1_g1_r1": "unchanged",
+    "cipr": "H12 growth consumes some 3.14 headroom - noted for CIPR scheduling; no CI change",
+    "technical_vs_operational": "technical prerequisites: H12+H3 code; operational prerequisites: REHP-1E, G1-R1, owner adoption authorization - kept distinct"
+  },
+
+  "sec28_final_amended_architecture": {
+    "selection": "Alternative C (conditionally selected DEC-265) as amended by R1-R22 reconciliations",
+    "shared_lineage_model": "immutable lineage_root_id + create-only root record; children bound via parent auth references; shared stop/unresolved/revocation/recovery/continuation scope; budgets never auto-inherit (R3)",
+    "persistent_stop_model": "lineage-scope latch, ENGAGED permanent, fenced evaluation, fail-closed uncertainty (R2/R3/A6)",
+    "unresolved_execution_model": "committed-without-terminal = UNRESOLVED scope blocker until independently authorized reconciliation; absence of stop != permission (R5)",
+    "launch_fence_model": "single critical section spanning shared checks + process creation + launch-record publish; mechanism A selected (R2)",
+    "reservation_capacity_model": "existing atomic reservation + protected mandatory-record headroom (R11)",
+    "recovery_authority_model": "non-transitive lineage-child capability; never clears latch; never replenishes (R4/A11)",
+    "continuation_authority_model": "separate prospective grant; the only resume mechanism; latch preserved (R4)",
+    "semantic_input_model": "profile C/E/O + consumer binding + observation-point verification + declared TOCTOU residual (R9)",
+    "nested_execution_model": "explicit nested-authority records + carved budgets; arbitrary subprocess out of scope (R10)",
+    "terminal_evidence_model": "existing R11 + protected headroom + unresolved classification (R11/R5)",
+    "ci_recovery_model": "preventive local command binding + detective external association (R12)",
+    "temporal_model": "per H0 A14 - publication order + lineage links for causality; declared clock domains (R13 rollback rule)",
+    "compatibility_model": "v1 additive compat; versioned new families; non-escalation (R18)",
+    "enforcement_coverage": "cooperative only; unmediated paths inventoried honestly (R14/A15)",
+    "explicit_guarantees": [
+      "no covered process creation while lineage latch committed-ENGAGED at fence entry",
+      "no covered launch over unresolved same-scope obligations",
+      "changing auth_id neither resets budgets nor evades lineage-scope latch",
+      "recovery/continuation are the only post-stop paths and are separately recorded",
+      "budget exhaustion/duplication/replay refused under concurrency",
+      "direct-child exit custody + independent dispositions preserved"
+    ],
+    "explicit_non_guarantees": [
+      "no prevention of unmediated external execution or unrelated-lineage creation",
+      "no automatic termination of running children (stop/revoke are prospective)",
+      "no process-tree containment",
+      "no authenticated provenance (G1-R1)",
+      "no universal terminal-record guarantee under external filesystem failure",
+      "no elimination of residual input TOCTOU",
+      "no control over GitHub scheduling"
+    ],
+    "environmental_assumptions": "NTFS local volume; msvcrt locking; cooperative writer exclusion; bounded lineage scale; GitHub external",
+    "material_unresolved_issues": [
+      "cross-namespace concurrent physical capacity is environmental, not mechanically bounded (needs evidence-store milestone)",
+      "unrelated-root creation by unrestricted actors is undetectable locally in real time (needs G1-R1 + adoption)",
+      "descendant execution is flagged not prevented (needs ECG-PCT)",
+      "expiry under extreme clock rollback relies on monotonic lineage ordering, not trusted time"
+    ]
+  },
+
+  "sec29_historical_preservation": {
+    "preserved": "accepted checkpoints, branches/worktrees, all historical evidence, original H0 package (manifest 249daee7 verified), historical classifications, all ratified limitations, both fingerprints (recomputed MATCH this session), REHP-1C-III stopped sources, E1/E2, E3 authority, CI cancellation, targeted recovery, combined-attempt association, merged-main evidence, Stage R discrepancy, normalization phrasing, three AEC guards, REHP-0 manifest-correction history",
+    "no_cleanup_no_rewrite_no_replacement": true
+  },
+
+  "sec30_contracts_non_activation": {
+    "fingerprint_units": 10, "families": 8, "cached": "preserved", "migration": "0030_u4",
+    "production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished",
+    "trusted_enrollment": "unestablished", "installation_publication": "not_performed"
+  },
+
+  "sec29_deviations_and_limitations": [
+    "H0's finalized-replacement classification was incomplete - corrected by association (R7); original artifact preserved",
+    "H0 fingerprints were recorded-from-prior-recomputation, not contemporaneous - limitation disclosed; current recomputation MATCH (R8)",
+    "proposed regression counts and cost figures are estimates pending implementation-specific reconciliation",
+    "lineage-scope enforcement is bounded by cooperative coverage - unrelated roots outside prevention",
+    "H12 boundary is a proposal; no modification authority exists",
+    "R33-R40 identifiers remain PROPOSED pending owner ratification"
+  ],
+
+  "sec30_remaining_owner_decisions": [
+    "final architecture ratification of amended Alternative C",
+    "ratify identifiers ECG-R33-R40 + amendments to R17/R14/R32",
+    "authorize H12 implementation with exact file boundary (R19 list)",
+    "ratify launch-fence mechanism A",
+    "ratify lineage-root model and shared-scope locking order",
+    "ratify continuation-authority model vs alternative semantics",
+    "decide protected-headroom sizes",
+    "decide AEC-guard correction milestone and CIPR timing",
+    "authorize H3/H4 boundaries after H12 lands",
+    "decide G1-R1 scheduling for authenticated-authority upgrade path"
+  ]
+}

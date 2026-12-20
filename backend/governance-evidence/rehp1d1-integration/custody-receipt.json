@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1d1-integration-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T01:30:00Z",
+ "manifest_sha256": "6a64e88daec3a743c1ff51340efacfccf69fb6e55930da3042ce7c7d7cd9a284",
+ "entry_count": 10,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 75,
+  "manifest_entries": 352
+ },
+ "track_a_archive_scope": true,
+ "outcome": "PASS - guarded integration and fresh merged-main environment verification; no promotion, baseline change or formal closure"
+}

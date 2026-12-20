@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1bh-closure-candidate-acceptance",
+ "schema": "rehp1bh-closure-candidate-acceptance/v1",
+ "created_utc_observed": "2026-12-08T01:12:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1107 + R19",
+ "result": "CANDIDATE ACCEPTED (for authorized merge operation only)",
+ "precondition": "R1-R18 all PASS (see r1-r20-dispositions.json)",
+ "candidate": {
+  "commit": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "parent": "9ca149498185522a21293b1df08e408f896c5565",
+  "message": "docs: REHP-1B-H consolidated closeout (U-5d-0b)",
+  "boundary": "AGENTS.md + ROADMAP.md + CHANGELOG.md modified; docs/u5d0b-rehp-1b-h-consolidated-closeout.md new; +197/-7",
+  "blobs": {
+   "AGENTS.md": "3eb7bb09c2f37d2b2d4b95f1d8450cf12a41cff6",
+   "ROADMAP.md": "0c5eae5a18d2a89494464d13e9d5f87bb7ff28c5",
+   "CHANGELOG.md": "038c86e7f7a1ee073a93c5f87876b7c93c490ba7",
+   "docs/u5d0b-rehp-1b-h-consolidated-closeout.md": "08d6cdd9312e1f165efb86d95d0a2aeec3e7d0a8"
+  }
+ },
+ "pr": {"number": 235, "state": "OPEN", "isDraft": true, "base": "main", "head": "754ea47e4ce542534d247a448da3d66fc3a7904e", "mergeStateStatus": "CLEAN"},
+ "explicit_non_effects": [
+  "formal closure NOT activated by this acceptance",
+  "no baseline promotion",
+  "no operational adoption",
+  "no qualification",
+  "no production activation",
+  "no claim that skipped PR contexts constitute executable verification (F178)"
+ ]
+}

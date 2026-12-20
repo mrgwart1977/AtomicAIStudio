@@ -1,0 +1,27 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "chronology": [
+  {
+   "classification": "incomplete/aborted \u2014 never completed",
+   "context": "archive checkout pre-vendor staging",
+   "id": "V7-a",
+   "outcome": "aborted ~2min by operator on environment-incompleteness discovery"
+  },
+  {
+   "classification": "completed execution in identity-defective context \u2014 diagnostic-class evidence (P7); cannot bind candidate identity; enforce correctly refuses IDENTITY_MISMATCH; preserved separately as evidence-od93-archive.jsonl + v7-out-archive.txt in OD93 package",
+   "context": "archive checkout (no .git), fresh env-ci-windows-py3.14",
+   "id": "V7-b",
+   "note": "zero test failures; not a canonical occurrence \u2014 canonical V7 requires qualified identity-binding context which the archive structurally lacks",
+   "outcome": "5121 passed/17 skipped/0 failed in 1855.58s; evidence asserted commit=None (no git context)"
+  },
+  {
+   "classification": "canonical V7 occurrence",
+   "context": "worktree HEAD=ccac2f23, same fresh env, same frozen tree",
+   "id": "V7-c",
+   "outcome": "5121/17/0 in 1875.49s; asserted ccac2f23/22bcab7f/local-windows-py3.14; enforce no-structural-failures"
+  }
+ ],
+ "determination": "no canonical failure occurred in any invocation (zero test failures/errors); rerun was execution-context correction not retry-after-failure; no repair, aggregation or reclassification performed; all records preserved separately",
+ "finding": "F-2-171",
+ "kind": "exec-reconciliation/v1"
+}

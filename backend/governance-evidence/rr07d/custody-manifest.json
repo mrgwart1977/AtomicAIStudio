@@ -1,0 +1,38 @@
+{
+  "artifact": "rr07d-custody-manifest",
+  "created_utc": "2026-12-05T00:50:00Z",
+  "namespace": "backend/governance-evidence/rr07d/ + ci-artifacts-rr07d-merged-main/",
+  "rr07d_artifacts": {
+    "rr07d/gate0a-checkpoint.json": {"sha256": "f615d0ada1e517c71c6bee8b7e7fac66f1873d584999bfd725d1595471172a08", "bytes": 4914},
+    "rr07d/l1-l10-reconciliation.json": {"sha256": "c718e935abda10d89ebcf83176110a6e19d4b28bbd79793bba10d6cef2590dcd", "bytes": 10412},
+    "rr07d/merge-authorization-checkpoint.json": {"sha256": "9847b34aa968c02a3cc9d390a80537c75210d5cff2e6f6563b615aa89093d5e2", "bytes": 1662},
+    "rr07d/merge-console.txt": {"sha256": "5cca58b8591e8729ecdf9b562f8344d7275b515fe456e45d5ec1d065ef761954", "bytes": 13, "content": "MERGE_EXIT=0"},
+    "rr07d/checkpoint-promotion.json": {"sha256": "aeb7e7be2b1ad6ec859c2fca5e574d436985b4c61de1180e308f706bfe13ade3", "bytes": 5968}
+  },
+  "merged_main_ci_evidence": {
+    "job-145445329945-changes": "success 7s (metadata only)",
+    "job-145445405193-frontend": "success 33s (metadata only)",
+    "job-145445405228-tauri-check": "success 180s (metadata only)",
+    "job-145445405240-package.log": {"sha256": "c7dbd1103a20475f875708d1fc6a71df6da987139fce15b5baa158337f454203", "bytes": 128366},
+    "job-145445405259-backend-312.log": {"sha256": "bc32288d7469572b0726eb41e71336382eb609e5ece54b35b95f742415054328", "bytes": 2275734},
+    "job-145445405278-backend-314.log": {"sha256": "82147bfedd4178981a408af49fc24281f6dc5ee0b1b7af2edb64abc39d961287", "bytes": 2276667},
+    "evidence-312-15903088562.zip": {"sha256": "4242eab975d1138b82410892356efe67889c61b2356a406d88d6eff2e1975e5d", "bytes": 168231, "matches_upload_digest": true},
+    "evidence-312/evidence-backend-312.jsonl": {"sha256": "ddede57d94a05f0dfc90061d68316c8fc410f13fdf507d1b3993c6ec56f11ff1", "bytes": 2844294},
+    "evidence-314-15904497510.zip": {"sha256": "5836e4216e3e6a230d3df3e94c8029282c7c930b7e16df5b5d409a20bbb6c61a", "bytes": 168232, "matches_upload_digest": true},
+    "evidence-314/evidence-backend-314.jsonl": {"sha256": "a6cba109b13478c0ac60ce897ccec10699265ed209ec62114f7ee48a4a2f2c00", "bytes": 2844294},
+    "inv-mm-312.txt": {"sha256": "d51de82bcf4b999f714865ea42979758b14709833905606ac292c9b6e7179a38", "bytes": 612},
+    "inv-mm-314.txt": {"sha256": "e983da42f7264b8aa2589db52f35e5aaddc36f423887451f2f0f02f5b1d6baf4", "bytes": 654, "note": "byte-identical to attempt2 inventory - same 39 resolved packages"},
+    "nsis_artifact_15902710208": {"bytes": 76731229, "upload_zip_sha256": "3471d2621722d4e5151137539fe2712560df039927408c74d54fec978af063e8", "downloaded": false}
+  },
+  "prior_custody_intact": "rr07c/*, rr07c/recovery/*, ci-artifacts-pr221-f07ff11/* all preserved unchanged (hashes previously recorded)",
+  "identities": {
+    "merge_commit": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "merged_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "ordered_parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+    "merged_main_run": "47448900963 attempt 1 push",
+    "new_accepted_main": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96"
+  },
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"},
+  "frozen": {"pr220": "699e34c OPEN untouched", "branch_preserved": "feat/u5d0b-rr07-dependency-compatibility"},
+  "budget": {"merges_authorized": 1, "merges_consumed": 1, "merged_main_runs": "1 push-triggered (no dispatch, no rerun)"}
+}

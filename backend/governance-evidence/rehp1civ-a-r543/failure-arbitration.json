@@ -1,0 +1,71 @@
+{
+ "artifact": "rehp1civ-a-r543-fa",
+ "schema": "rehp1civ-a-r543-fa/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "matrix": {
+  "FA-01": {
+   "clause": "C3/A+",
+   "path": "_cancel_preempts -> JobCancelled",
+   "disposition": "cancelled + diagnostics",
+   "result": "conforming",
+   "evidence": "dynamic (V2 masked-failure identities)"
+  },
+  "FA-02": {
+   "clause": "C3/A+",
+   "path": "flag recheck after supervise.run",
+   "disposition": "cancelled + diagnostics",
+   "result": "conforming",
+   "evidence": "dynamic"
+  },
+  "FA-03": {
+   "clause": "C3/A+",
+   "path": "except Exception -> unconditional 'failed' (jobs.py ~485) \u2014 persisted cancel_requested is NEVER consulted",
+   "disposition": "job 'failed' + cancel_requested persisted + caller told 'cancelling'",
+   "result": "REACHABLE CONTRACT DISCREPANCY \u2014 an ordinary adapter exception (disk full, probe fail, argv build, verification fail, or any unexpected error) can override an accepted cancellation",
+   "evidence": "source inspection; not dynamically exercised"
+  },
+  "FA-04": {
+   "clause": "C3/A+",
+   "path": "same except path \u2014 cancel committed between failure classification and commit",
+   "result": "same discrepancy \u2014 microsecond window, same missing-consult root cause",
+   "evidence": "source inspection"
+  },
+  "FA-05": {
+   "clause": "C6-A4",
+   "path": "request_cancel TERMINAL guard",
+   "result": "conforming",
+   "evidence": "dynamic (ER-02)"
+  },
+  "FA-06": {
+   "clause": "C6-A7",
+   "path": "verify_bytes ValueError -> 'failed'",
+   "result": "conforming \u2014 source corruption is a ratified integrity exception; honest failure correct",
+   "evidence": "source inspection"
+  },
+  "FA-07": {
+   "clause": "C6-A7",
+   "path": "_purge_work_dir OSError -> log.warning only; 'cancelled' still committed",
+   "result": "owner decision required \u2014 warn-only purge can leave uncommitted work-dir residue while the outcome reports 'cancelled'",
+   "evidence": "source inspection"
+  },
+  "FA-08": {
+   "clause": "C6-A7",
+   "path": "s.commit() failure -> exception propagates -> _task_done/reconcile",
+   "result": "conforming \u2014 honest failure, no false 'cancelled'",
+   "evidence": "source inspection"
+  },
+  "FA-09": {
+   "clause": "C7",
+   "path": "conditional UPDATE idempotent",
+   "result": "conforming",
+   "evidence": "dynamic (ER-03)"
+  },
+  "FA-10": {
+   "clause": "D3",
+   "path": "persisted flag authoritative at guarded commit",
+   "result": "conforming",
+   "evidence": "source + ER-03"
+  }
+ },
+ "conclusion": "success-path arbitration complete; ordinary-failure path does NOT consult persisted cancellation \u2014 TA-B"
+}

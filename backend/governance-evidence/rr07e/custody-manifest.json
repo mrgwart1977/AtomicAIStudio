@@ -1,0 +1,26 @@
+{
+  "artifact": "rr07e-final-custody-manifest",
+  "generated_utc": "2026-12-05T00:55Z",
+  "stage": "RR-07-E consolidated closeout — Stages A-D complete; NO merge performed (DEC-RR07-36)",
+  "artifacts": [
+    {"path": "backend/governance-evidence/rr07e/gate0a-checkpoint.json", "bytes": 4064, "sha256": "27f355b5a7f7ea36e36b5c483fb393817a70811f1104b41a77193e9713d46ec5", "role": "Gate 0A checkpoint — authorization, accepted checkpoint, inventories, boundary"},
+    {"path": "backend/governance-evidence/rr07e/r1-r12-closure-reconciliation.json", "bytes": 12319, "sha256": "fba22767099af4562cf7f6450136b917a46923ee2fe49b8e2c0c2515e778c298", "role": "R1-R12 consolidated closure reconciliation — PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS"},
+    {"path": "backend/governance-evidence/rr07e/doc-boundary-spec.json", "bytes": 2915, "sha256": "23b70c638d8d6611a8288141e20ab41b85f9f072007e6447cc5096ace4d6d71a", "role": "Stage B pre-source documentation boundary specification (2 of max 3 authorized files used)"},
+    {"path": "backend/governance-evidence/rr07e/formal-closure-readiness.json", "bytes": 3189, "sha256": "f3274b66d2ff3b590328233b17e104590931b754ab86bd2d25b0314a21766d0e", "role": "Stage D formal-closure merge readiness specification"},
+    {"path": "backend/governance-evidence/rr07e/custody-manifest.json", "bytes": "self", "sha256": "self-referential — recorded in report", "role": "Final custody manifest"}
+  ],
+  "closeout_candidate": {
+    "branch": "docs/u5d0b-rr07-closeout",
+    "commit": "00a5262dd2e4ea561682cca83f9c48210a0d10c3",
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "direct_parent": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "changed_paths": {"CHANGELOG.md": {"old_blob": "de3dd0ed1114bf3ee7fec5954957c2f0ae318f45", "new_blob": "7b54946691ddb06d661ef6cbf8e36ea1fb84e88e"}, "ROADMAP.md": {"old_blob": "643abc40366d08b81d06e06da67251cdfe0ac7d7", "new_blob": "5974d801378bef19ce90392e2661e3e9152e0a91"}},
+    "diff_stat": "2 files, +13/-1",
+    "pr": 222,
+    "pr_state": "OPEN MERGEABLE — NOT merged under this authorization",
+    "pr_ci": {"run": 47456500054, "event": "pull_request", "attempt": 1, "tested_merge": "493709f (00a5262d into e7e5b71)", "changes": "success-executed", "frontend": "skipped-path", "tauri-check": "skipped-path", "package": "skipped-path", "backend-3.12": "skipped-path", "backend-3.14": "skipped-path"}
+  },
+  "prior_custody_dirs": ["rr07a/", "rr07b/", "rr07c/ (+ recovery/)", "rr07d/", "rr07e/"],
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "path_bound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recipe": "trailing newline required — MATCH at Gate 0"},
+  "no_overwrite": true, "no_backdating": true, "no_fabrication": true
+}

@@ -1,0 +1,28 @@
+R50C STAGE-A — CUSTODY + RECONCILIATIONS + GOVERNANCE CLOSURE
+authority 21c84a6c / 7eeaff37; custody R50 7/7 + R50A 8/8 + R50B 8/8
+re-verified (192/3068). OD192 registered once.
+R50B ledger: 30/30 unique, 28 PASS + 2 FAIL (RR50B-29 Stage-C session,
+RR50B-30 Stage-D non-admission) — historical, preserved.
+STAGING RECONCILIATION: .od190-stage=12 files, .od191-stage=12 files
+(11 pinned artifacts + 1 cfg each). R50's "10/10" counted pinned artifacts
+excluding staged sequencer.py (present, uncounted); R50B "11/11" counted
+it. Identical actual inventories — reporting-convention delta only; the
+additional counted artifact is sequencer.py (e6f7b4a0, authorized pinned
+staging; not invoked by VS-20 slice).
+INVOCATION CHRONOLOGY: single admitted session python.exe probe_r50a.py
+(consumed at invocation), tee-captured stdout+stderr+exit=1 — one session,
+no replacement. V01-V13 executed in-memory; crash at V14 bookkeeping;
+probe-results.json never written; zero persisted vectors.
+CREATIONS: 3 governed (2 inspections [S.15 assertion check + cfg parse] +
+1 session) of <=7 sealed — compliant; session authorization consumed once.
+F-2-847 GOVERNANCE — CLOSURE ASSESSMENT: actual failure-path enforcement
+demonstrated in R50B: session consumed at invocation, mandatory stop
+enforced after unexpected failure, NO replacement invocation, unused
+capacity not treated as authorization, first-invocation diagnostics
+captured, Stage D non-admission enforced, evidence preserved.
+PROPOSED: F-2-847 GOVERNANCE -> CLOSED-RECONCILED (permanent R50 inv-2
+record preserved; owner disposition required).
+F-2-845: CLOSED-RECONCILED preserved (cumulative accounting operated
+correctly in R50B; no numerical exceedance).
+r6 be144644/48061B byte-identical; driver lineage probe_r50 bc670141/
+11792B -> probe_r50a cdbc6b2d/11910B -> probe_r50c (this stage).

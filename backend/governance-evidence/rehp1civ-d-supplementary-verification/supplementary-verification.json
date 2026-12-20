@@ -1,0 +1,62 @@
+{
+  "record": "od68-supplementary-verification",
+  "schema": "provider-verification-record/v1",
+  "authority": "DEC-REHP1C4D-R-OD68 sections 13-19",
+  "supplementary_occurrence": {
+    "run_id": "48788096420", "attempt": 2, "event": "push", "branch": "main",
+    "workflow": "CI (411668112)", "check_suite_id": 131889589925,
+    "head": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "checkout_tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "trigger_binding": "single authorized full rerun argv @18:19Z; run_attempt 1->2; queued 18:19:26Z",
+    "run_status": "completed", "run_conclusion": "success"
+  },
+  "attempt2_job_identities": {
+    "changes": {"conclusion": "success", "runner": "GitHub Actions 1000002821", "dur": "12s"},
+    "backend (3.12)": {"conclusion": "success", "runner": "GitHub Actions 1000002824", "job_id": 150198418507, "dur": "59m07s (18:19:30-19:18:37Z)"},
+    "backend (3.14)": {"conclusion": "success", "runner": "GitHub Actions 1000002823", "job_id": 150198418481, "dur": "60m40s (18:19:29-19:20:09Z)"},
+    "frontend": {"conclusion": "success", "runner": "GitHub Actions 1000002822"},
+    "tauri-check": {"conclusion": "success", "runner": "GitHub Actions 1000002826"},
+    "package": {"conclusion": "success", "runner": "GitHub Actions 1000002825"},
+    "governance-accept": {"conclusion": "success", "dur": "6s @19:20:13-19:20:19Z"},
+    "note": "all seven jobs belong to attempt 2 (run_attempt=2 on all); new runner instances, no attempt-1 substitution"
+  },
+  "aggregate_semantic_acceptance": {
+    "schema": "ci-accept/v2", "disposition": "PASS", "failures": [],
+    "changes_required": true, "changes_result": "success",
+    "all_five_technical_jobs": "applicable:true, ok:true, result:success",
+    "run_id": "48788096420", "run_attempt": "2",
+    "member_sha256": "see manifest"
+  },
+  "classification": "ci-classify/v1 ok; 3 files; all groups false (push event ignores path gating - all jobs execute regardless)",
+  "backend_legs": {
+    "backend-312": {
+      "env": "ci-windows-py3.12 (CPython 3.12.10, pytest 9.2.0)",
+      "bind": "e4dc7d6b / 4603a9ba / run 48788096420 / attempt 2 / job backend-312",
+      "collected": 4968, "passed": 4958, "distinct_skips": 10, "failed": 0, "errors": 0, "exitstatus": 0,
+      "collection_set_sha256": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8 (EXACT)",
+      "mandatory_32": "32/32 passed", "iv_45": "45/45 passed (12 N_A + 33 N_B)",
+      "frozen_skips": "exact established 10-identity set; zero new approvals; zero protected skips",
+      "evidence": "canonical archive produced by attempt 2 - retained"
+    },
+    "backend-314": {
+      "env": "ci-windows-py3.14 (CPython 3.14.10, pytest 9.2.0)",
+      "bind": "e4dc7d6b / 4603a9ba / run 48788096420 / attempt 2 / job backend-314",
+      "collected": 4968, "passed": 4958, "distinct_skips": 10, "failed": 0, "errors": 0, "exitstatus": 0,
+      "collection_set_sha256": "f6b72fad... EXACT",
+      "mandatory_32": "32/32 passed", "iv_45": "45/45 passed",
+      "frozen_skips": "exact established 10-identity set",
+      "evidence": "canonical archive produced by attempt 2 - retained"
+    },
+    "supplementary_totals": {"mandatory": "64/64 across two legs", "iv": "90/90 across two legs"}
+  },
+  "frontend_tauri_package": {"frontend": "success", "tauri_check": "success", "package": "success - attempt-2 NSIS installer retained (76,747,957B sha256 9887e92e...), not activated"},
+  "timing_observations": {
+    "backend_312_attempt2": "59m07s job (~55m tests est.)",
+    "backend_314_attempt2": "60m40s job",
+    "comparison": "attempt-1: 3.12 cancelled at 75m (1.00 pct/min); attempt-2: both legs ~59-61m - the attempt-1 slowdown was an outlier on that runner instance; consistent with hosted-runner variance inference",
+    "causation": "STILL UNRESOLVED per authorization - successful completion does not establish historical timeout causation",
+    "recurrence": "none - no second timeout"
+  },
+  "original_preservation": "attempt 1 permanently cancelled/FAIL (preserved in OD66/OD67 packages + retained logs); latest-attempt provider status does not overwrite history; OD58 failure also preserved",
+  "disposition": "SUPPLEMENTARY MERGED-MAIN VERIFICATION: PASS under OD68 - attempt 2 acceptable for progression; checkpoint 0f73761c and baseline 4968 unchanged; formal IV-D closure still requires separate authorization"
+}

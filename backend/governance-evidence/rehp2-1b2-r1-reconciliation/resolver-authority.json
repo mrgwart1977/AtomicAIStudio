@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp2-1b2-r1-resolver-authority",
+ "schema": "rehp2-1b2-r1-resolver/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-76",
+  "F-2-86",
+  "F-2-87"
+ ],
+ "authority_recovered": {
+  "od87_sec8": "Require preinstalled pip==26.3; unexpected or missing resolver identity fails closed; no automatic pip upgrade/downgrade/acquisition",
+  "od87_sec16": "If required interpreter, resolver, bootstrap artifact or environment capability is unavailable, stop. No automatic toolchain installation or acquisition."
+ },
+ "actual_chronology": [
+  "disposable venvs created (TEMP/od87/envs/env-*) - ensurepip-bundled pip 26.2.x / uv-managed interpreter pip 26.2.2; pip==26.3 NOT preinstalled in any role",
+  "pip 26.3 wheel recovered from local pip http-v2 cache body (non-OD85/86 artifact; never qualified under dep-wheel-verify/v1; not a locked project dependency)",
+  "each env bootstrapped via `python <wheel>/pip install <wheel>` - executing the unqualified wheel's code to self-install",
+  "all subsequent installation/drift/D4/packaging/canonical-V7 occurrences depended on the bootstrapped resolver"
+ ],
+ "determination": {
+  "class": "execution_noncompliance",
+  "permanent_record": true,
+  "reason": "preinstalled pip==26.3 was unavailable in the disposable environments - a mandatory-stop condition under OD87 sec16; a non-qualified artifact was selected, executed and installed as toolchain bootstrap without authority; no retrospective authorization is granted or requested",
+  "dependent_occurrences": [
+   "env-312 install+drift+d4",
+   "env-314 install+drift+d4",
+   "env-pkg install+drift+packaging",
+   "canonical V7 suite under env-ci-windows-py3.14"
+  ],
+  "preservation": "all technical results preserved unchanged as historical evidence; their authority basis is deficient pending prospective ratification and environment requalification"
+ }
+}

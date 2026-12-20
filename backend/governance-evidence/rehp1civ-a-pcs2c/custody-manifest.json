@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1civ-a-pcs2c-manifest",
+ "schema": "rehp1civ-a-pcs2c-manifest/v1",
+ "created_utc_observed": "2026-12-09T04:25:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-pcs2c/",
+ "entries": [
+  {
+   "path": "integration-decision-and-freeze.json",
+   "sha256": "254102c32f67d7f568bae5c4741ed54091809b07f3ccae6e89d4753b86b9efa8",
+   "bytes": 2956
+  },
+  {
+   "path": "post-integration-reconciliation.json",
+   "sha256": "7989b026ce6196a607e606e0cef4cdddf9fd08eac16ee8a1e36d46e413d1d8fe",
+   "bytes": 2619
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-312-48221476031-1.jsonl",
+   "sha256": "488ad0fe4051cc05bf0d0500cad754ee412d89f8b4ba19e81fb6135a12d9ee63",
+   "bytes": 3045343
+  },
+  {
+   "path": "ci-artifacts/evidence-backend-314-48221476031-1.jsonl",
+   "sha256": "4bc86318af914228e4cb44e6c3045b2334727109c2e0a646ab3d5c94d8a8b119",
+   "bytes": 3045343
+  }
+ ],
+ "entry_count": 4,
+ "bound_merge_commit": "715d2cace74ce08a7596de74a34cf8dd0556f2a9"
+}

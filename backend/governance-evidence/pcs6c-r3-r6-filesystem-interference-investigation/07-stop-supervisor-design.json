@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r6-supervisor/v1",
+  "design": {
+    "components": "FSW watcher (ready-latched) + event queue consumer thread + suite-runner child tracked in Windows Job Object + integrity-hash checkpoint function + stop-latch on unexpected tracked-file mutation",
+    "job_object": "appropriate — groups suite+children, enables bounded kill + accounting (JOB_OBJECT_MSG); no unrelated-process termination",
+    "stop_semantics": "on mutation event: latch -> JobObjectTerminate -> preserve partial outputs -> full-tree re-inventory -> report; NO auto-restore",
+    "readiness": "pre-run synthetic create/delete self-test event must be observed before suite start",
+    "observer_failure": "watcher ERROR/queue-loss -> treat as integrity-unknown -> stop",
+    "inventories": "full tracked-tree hash-object inventory pre/post + periodic during",
+    "tested_path": "synthetic mutation-to-stop control path qualified before any mandatory run",
+    "note": "design only — implementation prohibited in OD145"
+  }
+}

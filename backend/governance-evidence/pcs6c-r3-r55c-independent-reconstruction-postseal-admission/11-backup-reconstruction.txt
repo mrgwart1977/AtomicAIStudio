@@ -1,0 +1,26 @@
+=== BACKUP RECONSTRUCTION RECORD (GATE 4, §80-§86) ===
+
+Occurrence 1 of 1 separately admitted. Began after PRIMARY
+RECONSTRUCTION COMPLETE — VERIFIED; combined T0 carried (no
+reset). Destination E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-
+complete-plaintext-backup, vol B656AADA — runtime-verified.
+FRESH independent context; no primary content reuse; no
+original-source access.
+
+ACTUAL (r55c-runstate-backup.json + r55c-results-backup.jsonl
+sha eb8c3407e6f4ac85c7b5d350cb71634641665ea36fcbeaba82d340f281b8600d):
+  index read+verify       1 (sha 67a39a98… MATCH — identical
+    trusted identity to primary, independently re-hashed)
+  metadata read+verify    1 (sha b1bd3b9… MATCH)
+  payload content reads 3,182 — every backup-local object
+    full-stream hashed independently
+  bytes read   2,584,860,311
+  stats        3,182 | enums 2 | evidence writes 9
+  logical mappings   3,926/3,926 resolved backup-locally
+  dup refs             744/744 validated independently
+  path issues          63 'absolute' (same informational set)
+  failed 0 | suppressed 0 | unexpected 0 | residue 0
+  archive writes 0 | materialization 0
+  elapsed (combined T0) 67.5 s
+
+STATUS: BACKUP RECONSTRUCTION COMPLETE — VERIFIED

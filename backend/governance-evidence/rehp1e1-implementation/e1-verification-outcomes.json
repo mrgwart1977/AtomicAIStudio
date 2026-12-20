@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp1e1-verification-outcomes",
+ "schema": "rehp1e1-e1v-outcomes/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "batches": {
+  "E1-V1": "PASS - static: exact 2-file boundary (numstat +1344/-0), py_compile clean, ruff 1 finding (BLE001 blind-except - identical convention to ratified aec_eval.py contained-component-failure catch), import OK, banned-token scan clean, prohibited-domain diff clean",
+  "E1-V2": "PASS - collection 5040 nodes, 0 duplicates, +30 additions only; canonical_set_sha256 8147b18e...c905 (nodeid-set-lf-utf8/v1); collection_order_sha256 30641d3f...41c1 (nodeid-order-lf-utf8/v1)",
+  "E1-V3": "PASS - 30/30 new identities pass; IV-S01..22 all covered",
+  "E1-V4": "PASS - 446/446 existing governance nodes pass (15 files, no modifications)",
+  "E1-V5": "PASS - evidence+reporter compat: canonical reporter emission pytest tests -q -p governance.reporter -> 5023 passed/17 skipped/0 failed exit 0 (15119-line JSONL); governance.verify evidence --mode enforce --expect-commit 4697b225 --expect-tree 4b872a5b --expect-env-key local-windows-py3.14 -> result no-structural-failures, 0 violations, 6 APPROVED_DISPOSITION (ratified local symlink skips); environment emit+check PASS (inventory 010ff639); publication+aec_eval+env compat covered by V3 publication tests + V4 component files",
+  "E1-V6": "PASS - governance.verify manifest --require-ratified -> no-structural-failures exit 0; governance.verify policy --require-ratified -> no-structural-failures exit 0 (manifest 5aeb48be / policy d3b7d962 ratified anchors)",
+  "E1-V7": "PASS - canonical python -m pytest tests -q -rs: 5023 passed / 17 skipped / 0 failed / 0 errors, exit 0, 1869.38s; skip identities = the 17 established local skips (symlink-privilege x6 approved + posix/catalog/network/classifier host skips); all 32 authoritative mandatory identities (REQ-1E-01..10 + IV-S01..22 demonstrated via 30-node inventory) and all 45 ratified IV identities (test_governance_aec_eval.py) pass; complete log preserved",
+  "E1-V8": "PASS - final reconciliation: commit 4697b225 / tree 4b872a5b / parent 8539147b / blobs 55e0f981 + 3c40532c all unchanged post-freeze; tracked state clean; remote main re-verified 8539147b (no advancement); collection recount 5040 nodes, 0 duplicates, 30 new; original dirty worktree b6c84b28 + 4 modified + untracked preserved"
+ }
+}

@@ -1,0 +1,51 @@
+INFO:     Started server process [40600]
+INFO:     Waiting for application startup.
+2026-12-15 00:21:07,178 INFO    alembic.runtime.migration Context impl SQLiteImpl.
+2026-12-15 00:21:07,179 INFO    alembic.runtime.migration Will assume non-transactional DDL.
+2026-12-15 00:21:07,187 INFO    alembic.runtime.migration Context impl SQLiteImpl.
+2026-12-15 00:21:07,188 INFO    alembic.runtime.migration Will assume non-transactional DDL.
+2026-12-15 00:21:07,235 INFO    alembic.runtime.migration Running upgrade  -> 0001_initial, initial M0 schema
+2026-12-15 00:21:07,423 INFO    alembic.runtime.migration Running upgrade 0001_initial -> 0002_m1, M1: storage locations, CAS asset files/versions, bibles, revisions,
+backup runs, shared links, project format columns, job result_json.
+2026-12-15 00:21:07,429 INFO    alembic.runtime.migration Running upgrade 0002_m1 -> 0003_m11, M1.1: configurable backup destinations + large-op progress/cancel.
+2026-12-15 00:21:07,432 INFO    alembic.runtime.migration Running upgrade 0003_m11 -> 0004_m2, M2: multi-character foundation — scenes, shots, casting, entity assets.
+2026-12-15 00:21:07,434 INFO    alembic.runtime.migration Running upgrade 0004_m2 -> 0005_m21, M2.1: structured cast state — shot_characters gains reference_ids_json + ext_json.
+2026-12-15 00:21:07,436 INFO    alembic.runtime.migration Running upgrade 0005_m21 -> 0006_m3, M3: real inference foundation — model/runtime installs + GPU job fields.
+2026-12-15 00:21:07,438 INFO    alembic.runtime.migration Running upgrade 0006_m3 -> 0007_m4, M4.0: job recovery contracts — attempt tracking + local/remote scope.
+2026-12-15 00:21:07,440 INFO    alembic.runtime.migration Running upgrade 0007_m4 -> 0008_c2, C2.0b: durable spend ledger + budget gates.
+2026-12-15 00:21:07,444 INFO    alembic.runtime.migration Running upgrade 0008_c2 -> 0009_c3d1, C3-D1: entity_assets gains an optional reference weight.
+2026-12-15 00:21:07,446 INFO    alembic.runtime.migration Running upgrade 0009_c3d1 -> 0010_c4a, C4-A: character reference sets.
+2026-12-15 00:21:07,449 INFO    alembic.runtime.migration Running upgrade 0010_c4a -> 0011_c4b, C4-B: shot-level generation bindings.
+2026-12-15 00:21:07,451 INFO    alembic.runtime.migration Running upgrade 0011_c4b -> 0012_c5a, C5-A: timeline assembly foundation.
+2026-12-15 00:21:07,453 INFO    alembic.runtime.migration Running upgrade 0012_c5a -> 0013_n1a, N1-A: multitrack timeline foundation.
+2026-12-15 00:21:07,455 INFO    alembic.runtime.migration Running upgrade 0013_n1a -> 0014_n1e, N1-E: per-timeline undo/redo stacks.
+2026-12-15 00:21:07,457 INFO    alembic.runtime.migration Running upgrade 0014_n1e -> 0015_n2c, N2-C: audio gain and track controls.
+2026-12-15 00:21:07,460 INFO    alembic.runtime.migration Running upgrade 0015_n2c -> 0016_n2d, N2-D: audio fades, crossfades, and bounded gain automation.
+2026-12-15 00:21:07,462 INFO    alembic.runtime.migration Running upgrade 0016_n2d -> 0017_n2f, N2-F: automation interpolation mode + extended fade curves.
+2026-12-15 00:21:07,464 INFO    alembic.runtime.migration Running upgrade 0017_n2f -> 0018_n2f, N2-F review: `timeline_clips.src_has_audio` — whether the pinned
+source carries an audio stream. The preview engine schedules embedded
+audio only for clips whose flag is true; export keeps probing fresh
+and ignores the column.
+2026-12-15 00:21:07,466 INFO    alembic.runtime.migration Running upgrade 0018_n2f -> 0019_n3a, N3-A — per-track gain automation on `timeline_tracks`:
+`automation_json` (bounded keyframe list [{id, at_tl_frames, gain_db}]
+in ABSOLUTE timeline frames) + `automation_interp` ('linear'|'step').
+2026-12-15 00:21:07,468 INFO    alembic.runtime.migration Running upgrade 0019_n3a -> 0020_a1, A1 — integrated screenplay + shot-list scaffold:
+2026-12-15 00:21:07,470 INFO    alembic.runtime.migration Running upgrade 0020_a1 -> 0021_a2, A2: `shots.planning_json` — shot-planning metadata (camera angle /
+movement / follow-mode + params, framing, subject placement, lighting /
+action notes, optional rational fps + frames, continuity references,
+free notes).
+2026-12-15 00:21:07,473 INFO    alembic.runtime.migration Running upgrade 0021_a2 -> 0022_a3, A3: `keyframes` — shot-associated still-image beats.
+2026-12-15 00:21:07,475 INFO    alembic.runtime.migration Running upgrade 0022_a3 -> 0023_a4, A4: `motion_clips` — shot-associated keyframe-to-video beats.
+2026-12-15 00:21:07,477 INFO    alembic.runtime.migration Running upgrade 0023_a4 -> 0024_a5, A5: `dialogue_segments` — speakable dialogue beats for audio gen.
+2026-12-15 00:21:07,478 INFO    alembic.runtime.migration Running upgrade 0024_a5 -> 0025_a6, A6: `assembly_plans` + `assembly_items` — reviewable first-cut
+proposals for one timeline.
+2026-12-15 00:21:07,480 INFO    alembic.runtime.migration Running upgrade 0025_a6 -> 0026_a7, A7: `generation_jobs.reserved_vram_bytes` — the VRAM reservation a
+GPU-bound job holds on its assigned device.
+2026-12-15 00:21:07,481 INFO    alembic.runtime.migration Running upgrade 0026_a7 -> 0027_u1, U-1: `model_artifacts` — the Universal Model and LoRA Manager registry.
+2026-12-15 00:21:07,482 INFO    alembic.runtime.migration Running upgrade 0027_u1 -> 0028_u2, U-2a: `model_artifacts` import provenance columns.
+2026-12-15 00:21:07,483 INFO    alembic.runtime.migration Running upgrade 0028_u2 -> 0029_u3, U-3 — model discovery tables.
+2026-12-15 00:21:07,485 INFO    alembic.runtime.migration Running upgrade 0029_u3 -> 0030_u4, U-4b — compat_verdicts: latest five-axis compatibility verdict per
+(artifact, runtime) pair.
+2026-12-15 00:21:07,630 INFO    app.main backend ready on 127.0.0.1:8899 (data: C:\Projects\atomic-ai-studio\.od138-work\runs\smoke-exact-1\data)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8899 (Press CTRL+C to quit)

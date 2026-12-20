@@ -1,0 +1,18 @@
+{
+ "artifact": "rehp1civ-a-r544r1-readiness",
+ "schema": "rehp1civ-a-r544r1-r/v1",
+ "created_utc_observed": "2026-12-09T02:40:00Z",
+ "R1": "failure recovered \u2014 FR-02 scenario A: error='stub integrity failure' lacks cancel-ack suffix; expectation preserved unmodified",
+ "R2": "original source freeze fingerprints verified against live worktree (identical)",
+ "R3": "request_cancel commits flag via separate-session atomic conditional UPDATE \u2014 persisted authority established R5.4.2",
+ "R4": "session_factory uses expire_on_commit=False \u2014 session-bound attrs retain load-time values for session lifetime; observed, not inferred",
+ "R5": "pending mutations at the read point: none on job (fields assigned after the read); finish_attempt's internal commit precedes \u2014 no pending state to discard",
+ "R6": "ratified arbitration point = the terminal transition commit itself",
+ "R7": "ack text must correspond to persisted flag AT the commit \u2014 a pre-commit refresh/scalar read leaves a residual ordering window",
+ "R8": "cleanup precedence unchanged \u2014 residual => material 'failed' before outcome commit",
+ "R9": "SELECTED MECHANISM: extend the same conditional-UPDATE family \u2014 the unconditional 'failed' write binds status='failed' AND error=CASE(cancel_requested->ack_text, else->plain) in ONE atomic statement guarded by status='running'; the flag is read inside the committing statement at the ratified arbitration point \u2014 immune to session staleness AND to post-read ordering drift. s.refresh rejected (leaves refresh-to-commit window); scalar SELECT rejected (same residual window). Smallest sufficient mechanism satisfying DEC-08/13/14.",
+ "R10": "boundary: jobs.py except-Exception unconditional tail only; adapter + test files unchanged (fingerprints preserved); expected diff ~+35/-15",
+ "R11": "test inventory unchanged \u2014 V2 invocation identical, FR01+FR02 expectations unmodified",
+ "R12": "PASS \u2014 sufficient within existing source/test authority; no new files, no test change, no new identities, no migration",
+ "read_failure_semantics": "UPDATE raising propagates -> _task_done/_finalize_crash honest 'failed' \u2014 no silent False, no suppressed DB error; rowcount-0 -> defensive honor of persisted outcome"
+}

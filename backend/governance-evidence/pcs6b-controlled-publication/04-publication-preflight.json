@@ -1,0 +1,49 @@
+{
+  "schema": "pcs6b-preflight/v1",
+  "generated_utc": "2026-12-15T05:32:00Z",
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "origin_main_live": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+  "local_branch": "docs/pcs6-rehp3-sync",
+  "local_head": "da358b48983f279afa13f79fd9e7bcceea96c396",
+  "remote_branch_state": "absent",
+  "conflicting_pr": "none",
+  "worktree": "AtomicAIStudio-pcs6a clean",
+  "triggers": {
+    "push_branches": [
+      "main"
+    ],
+    "pull_request": true,
+    "workflow_dispatch": true,
+    "push_effect": "pushing docs/pcs6-rehp3-sync triggers zero CI runs",
+    "pr_effect": "exactly one natural pull_request occurrence"
+  },
+  "planned_commands": [
+    "git push -u origin docs/pcs6-rehp3-sync  (non-force)",
+    "gh pr create --base main --head docs/pcs6-rehp3-sync --title 'docs: synchronize REHP-3 closure and protected baseline' --body <specified>"
+  ],
+  "expected_topology": {
+    "materializing_jobs": [
+      "changes",
+      "backend (3.12)",
+      "backend (3.14)",
+      "frontend",
+      "tauri-check",
+      "package",
+      "governance-accept"
+    ],
+    "success": [
+      "changes",
+      "governance-accept"
+    ],
+    "legitimately_skipped": [
+      "backend (3.12)",
+      "backend (3.14)",
+      "frontend",
+      "tauri-check",
+      "package"
+    ],
+    "shard_matrices": "do not materialize (backend=false)"
+  },
+  "one_occurrence_confirmed": true,
+  "no_force": true
+}

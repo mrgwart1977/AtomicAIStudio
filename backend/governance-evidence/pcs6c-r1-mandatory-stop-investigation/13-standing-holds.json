@@ -1,0 +1,24 @@
+{
+  "schema": "pcs6cr1-standing-holds/v1",
+  "holds": [
+    "dirty worktree b6c84b28",
+    "stale local main 3fecfeda",
+    "impl/rehp3-cipr",
+    "docs/pcs6-rehp3-sync",
+    "Track A",
+    "RGH-1D",
+    "ECG-PCT",
+    "C4 (47 human checks)",
+    "DeepSeek B2b",
+    "M4.1/C5",
+    "OD56",
+    "A+/AT-01..10",
+    "deferred AEC-R13..15",
+    "REHP-4/5/6",
+    "F-2-352 residual monitoring",
+    "occurrence 49464062375/1 permanently unsuccessful",
+    "PCS-6 closure gated",
+    "F-2-765..768 open",
+    "no release/operational adoption authority"
+  ]
+}

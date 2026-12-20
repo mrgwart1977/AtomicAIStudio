@@ -1,0 +1,9 @@
+{
+ "residual_processes": "none — final sweep clean (supervisor2/od149/wl_*)",
+ "r3r5": "10 tracked deletions still unrestored; 2 incidental __pycache__ dirs reconciled (created 18:17:56 pre-stage by earlier-stage cpython-312 imports; preserved)",
+ "worktrees": "all preserved; b6c84b28 dirty state intact; no new worktree",
+ "od148_env": ".od148-sup/.od148-sup-env untouched (historical failed artifacts preserved)",
+ "od149_env": ".od149-sup/.od149-sup-env preserved as second failed iteration",
+ "namespaces": "no historical package modified; r3-r10 namespace create-only",
+ "no_unauthorized_restoration": true
+}

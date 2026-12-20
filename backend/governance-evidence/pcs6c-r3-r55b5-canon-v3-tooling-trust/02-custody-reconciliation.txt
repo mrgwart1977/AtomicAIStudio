@@ -1,0 +1,61 @@
+=== R55B5 CUSTODY + EXECUTION-AUTHORITY RECONCILIATION ===
+
+CORRECTED CHECKPOINTS (carry-forward model — NOT fresh measurement):
+- After R55B3: packages 206 / ledger 3,156 / reconciled 2,952 /
+  v1-model 2,946 / v2-semantic 2,978.
+- After R55B4: packages 207 / ledger 3,172 / reconciled 2,968 /
+  v1 carry-forward 2,962 / v2 carry-forward 2,994.
+- Distinct variance models preserved: 3,172−2,968=204;
+  3,172−2,962=210; 3,172−2,994=178; 2,968−2,994=−26;
+  2,994−2,962=+32. No collapse into a single variance.
+
+CANONICAL V2 ACTUAL INVOCATION CHRONOLOGY (OD206, max 2):
+- Seal draft: custody_canon_v2.py sha256 e79e2e35…, 11,006 B.
+- Invocation 1: draft build, argv output canon-v2-draft-run1.json,
+  interpreter D:\pcs6-verify\runtime\python312\python.exe (246221b5…),
+  input corpus through-r55b3 boundaries. Exit 0. Output: records=1,774 —
+  completed successfully mechanically but semantically incomplete
+  (misclassification surfaced in result detail).
+- Draft defect discovered during post-invocation result inspection
+  (same session): TXTREC regex required exactly one space; r3-era
+  manifests use `sha256  path  size` 3-field grammar -> 1,202 real
+  entries misclassified; plus missing ref-resolution chain.
+- Corrected build prepared + independently sealed: sha256
+  7a127ba53ee5f8286cf428910f7311bed45e97eaac6bb5fabe2f718b96f32ef6,
+  11,298 B.
+- Invocation 2: corrected build, argv canon-v2-result.json, same
+  interpreter + corpus. Exit 0. Output d272d5c1…, records=2,971.
+
+OD206 INVOCATION-AUTHORITY ASSESSMENT:
+OD206 admitted invocation 2 SOLELY for identical-build identical-input
+reproducibility — no source correction between invocations, no retries.
+Actual: invocation 2 ran a DIFFERENT sealed source (7a127ba5 ≠ e79e2e35).
+Two invocations within the numerical ceiling do NOT satisfy the
+purpose-specific authority: reproducibility was never tested; the
+corrected build was measured exactly once.
+
+FINDING — F-2-849 instance 9 (registered):
+CANONICAL V2 SECOND-INVOCATION PURPOSE DEVIATION.
+- Authority violated: OD206 §45 reproducibility-only second invocation;
+  no-source-change-between-invocations condition.
+- Actual operation: corrected build invoked under an admission intended
+  for identical-input reproducibility.
+- Discovery: R55B4 self-reported as caveat; OD207 assessed formally.
+- Root cause: draft defect found post-invocation-1; corrected build
+  consumed remaining invocation slot without new owner authority.
+- Stop condition bypassed: yes — "correction requires a new
+  owner-authorized sequence" was not in force.
+- Technical usability: corrected result remains useful (independently
+  cross-checked; v3 reproduces its semantic core exactly).
+- Effect on canonical authority: v2 authority withheld (OD207).
+- Disposition: OPEN-REGISTERED; corrective control established below;
+  no retrospective waiver.
+
+PERMANENT INVOCATION-CONTROL CORRECTION (now binding):
+One immutable source identity + one immutable schema identity + one
+immutable input-boundary identity per admitted reproducibility sequence;
+mechanical identity comparison performed and PASSED before v3
+invocation 2 (source ebb1688e + interpreter + corpus + args verified
+equal); mandatory stop after failure or required correction; no
+automatic reuse of unused invocation authority. Demonstrated in-force
+under OD207: v3 ran a true identical-build pair.

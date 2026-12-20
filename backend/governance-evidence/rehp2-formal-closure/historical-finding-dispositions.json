@@ -1,0 +1,23 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "kind": "historical-finding-dispositions/v1",
+ "new_findings": {
+  "F-2-221": "exact-head integration executed and merged-main occurrence fully qualified (Outcome A of OD97 confirmed)",
+  "F-2-222": "complete three-role dependency enforcement on merged main",
+  "F-2-223": "D4 + actual packaging comparison PASS; installer retained not released",
+  "F-2-224": "mandatory identity families complete; exact skip identities verified",
+  "F-2-225": "+98 baseline additions identity-verified; baseline retention proven by digest-exact reconstruction",
+  "F-2-226": "Tier-2 descriptive inventory reconciled 476+98=574/16+1=17",
+  "F-2-227": "ratified policy and Tier-1 preserved",
+  "F-2-228": "originating REQ-2-01..07 satisfied; REQ-2-08 deferred",
+  "F-2-229": "resource arithmetic corrected append-only (70.82%)",
+  "F-2-230": "historical noncompliances preserved",
+  "F-2-231": "external-harness concurrency coverage not tracked regression (GR-912 future recommendation stands)",
+  "F-2-232": "independent encrypted recovery still unestablished (standing obligation)",
+  "F-2-233": "create-only promotion precondition not met",
+  "F-2-234": "formal closure NOT achieved; REHP-2 remains open pending corrected-digest promotion authority",
+  "F-2-235": "DIGEST-CONVENTION DEFECT: recorded 5122 (OD91) and 5138 (OD93+) collection digests were computed under file-bytes convention (trailing LF), not ratified nodeid-*-lf-utf8/v1 recipes; corrected 5138 values dd02126e/30c7991a; corrected 5122 values 70cb9ba2/d5110094; all earlier digests (5040/5090/5110) verified correct under ratified recipes; root cause: sha256 over raw/sorted collection FILE bytes rather than recipe join"
+ },
+ "permanent_noncompliances": "OD85 acquisition; OD87 x2 implementation; failed occurrences 49034033651/1 + 49051317057/1; V7-a incomplete; V7-b unsuccessful canonical; V7-c unauthorized re-execution; OD94 publication authorization noncompliance; original OD94 ledger; corrected 24/4/2 ledger - ALL PRESERVED",
+ "preserved": "F-2-01..220 and R2-S01..150 dispositioned without collapsing historical failure into present success"
+}

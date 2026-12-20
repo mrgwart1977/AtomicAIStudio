@@ -1,0 +1,59 @@
+{
+ "schema": "ivb-dependency-reconciliation/v1",
+ "artifact": "ivb-dependency-reconciliation",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "predecessors": [
+  {
+   "dep": "IV-A observer stage (evidence_observe.py + N_A=12)",
+   "origin": "OD-8 staged decomposition",
+   "required_state": "merged+closed",
+   "actual": "FORMALLY CLOSED — PR #237 merge d9a137cd; module present on accepted main 23ba4f48",
+   "status": "SATISFIED"
+  },
+  {
+   "dep": "L2 evaluators aec.py + tei.py",
+   "origin": "retained architecture (a19/a22)",
+   "required_state": "present+accepted",
+   "actual": "present on accepted tree; 15-dim aec-result/v1 + tei-result/v1",
+   "status": "SATISFIED"
+  },
+  {
+   "dep": "representation layer uem.py + evidence_schema.py + publication.py primitives",
+   "origin": "dep-graph",
+   "required_state": "present",
+   "actual": "present on accepted tree",
+   "status": "SATISFIED"
+  },
+  {
+   "dep": "schema+resource+policy+node ratifications (OD-3..OD-6)",
+   "origin": "findings-and-ratification",
+   "required_state": "ratified",
+   "actual": "all ratified; evaluator five schemas held INACTIVE under IV-A awaiting this stage",
+   "status": "SATISFIED — activation occurs under implementation DEC"
+  },
+  {
+   "dep": "env prerequisites (P12/P13): otel 1.45.3 pin, editable install, 3.12+3.14 legs",
+   "origin": "stage-p",
+   "required_state": "present",
+   "actual": "pin on main (RR-07); venv 3.14.7 verified under IV-A; editable-install assertion required pre-Formal runs",
+   "status": "SATISFIED (re-assert at implementation)"
+  },
+  {
+   "dep": "governance sequencing (Track A + RGH-1D precede development)",
+   "origin": "RGH-1B sequencing + RGH-1C2 coupling + held-work convention",
+   "required_state": "closed",
+   "actual": "SUBSTITUTED by DEC-RGH1DEV-OD56 — development eligible for milestone-specific authorization",
+   "status": "SATISFIED BY SUBSTITUTION (OD56)"
+  },
+  {
+   "dep": "actor-separation decision",
+   "origin": "RGH-1D dependency",
+   "required_state": "decided",
+   "actual": "SATISFIED via OD55 owner-accepted non-implementation",
+   "status": "SATISFIED"
+  }
+ ],
+ "od56_distinguish": "OD56 removed ONLY the sequencing restriction; all technical prerequisites above verified independently present",
+ "critical_path": "implementation DEC -> immutable candidate (aec_eval.py + 33 nodes) -> PR provider verification -> guarded merge -> merged-main verification -> closeout (P11: IV-C verification folds into IV-B; IV-D = later closeout docs)"
+}

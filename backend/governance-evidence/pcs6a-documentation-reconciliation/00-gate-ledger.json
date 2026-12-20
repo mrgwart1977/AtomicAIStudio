@@ -1,0 +1,192 @@
+{
+  "schema": "pcs6a-gate-ledger/v1",
+  "authorization": "DEC-PCS6A-OD134",
+  "generated_utc": "2026-12-15T05:00:00Z",
+  "gates": [
+    {
+      "id": "P6A-01",
+      "name": "Complete owner authority",
+      "disposition": "PASS",
+      "note": "DEC-PCS6A-OD134 received complete: 24 sections + END OF AUTHORIZATION marker."
+    },
+    {
+      "id": "P6A-02",
+      "name": "Fresh evidence namespace",
+      "disposition": "PASS",
+      "note": "backend/governance-evidence/pcs6a-documentation-reconciliation/ created fresh; no pre-existing entries."
+    },
+    {
+      "id": "P6A-03",
+      "name": "Active substantive identity",
+      "disposition": "PASS",
+      "note": "Worktree HEAD = 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd / tree d6e9db73ee5d3269cab35670d7c0e87f5e395d2f, parents [dead9e0f, 0a682bb]; PR #252 merged 2026-12-15T03:17:51Z."
+    },
+    {
+      "id": "P6A-04",
+      "name": "Live origin/main verification",
+      "disposition": "PASS",
+      "note": "origin/main live-verified = 7eeaff37 before candidate preparation; no drift."
+    },
+    {
+      "id": "P6A-05",
+      "name": "OD133 formal closure authority",
+      "disposition": "PASS",
+      "note": "rehp3d-formal-closure/11-promotion-and-closure-record.json (promotion-and-closure/v1) + 12-final-activation-verification.json recovered and verified; activation 2026-12-15T04:11:37Z, baseline 5180->5285, REHP-3 closed. No replacement activation record created; no sealed record modified."
+    },
+    {
+      "id": "P6A-06",
+      "name": "Historical evidence custody",
+      "disposition": "PASS",
+      "note": "OD133 manifest d1f4a9b3...b155 13/13, OD132 e2bbecde...9ed 106/106, OD131 0927fa09...a00 87/87 verified byte-exact; cumulative pre-stage 134 packages / 1,733 entries."
+    },
+    {
+      "id": "P6A-07",
+      "name": "Previous baseline preservation",
+      "disposition": "PASS",
+      "note": "dead9e0f / 5,180 (digests 7a0d503b/ca5d4980) and a67bafbc / 5,138 (dd02126e/30c7991a) preserved as immutable historical authority; both named as historical checkpoints in candidate."
+    },
+    {
+      "id": "P6A-08",
+      "name": "Repository documentation authority recovery",
+      "disposition": "PASS",
+      "note": "AGENTS.md and ROADMAP.md recovered read-only from committed tree at 7eeaff37."
+    },
+    {
+      "id": "P6A-09",
+      "name": "Documentation inventory completeness",
+      "disposition": "PASS",
+      "note": "Complete stale-statement inventory sealed in 01-authority-inventory.json; docs were two promotions stale (REHP-2H never synced)."
+    },
+    {
+      "id": "P6A-10",
+      "name": "OD133 reporting reconciliation",
+      "disposition": "PASS",
+      "note": "All six items reconciled append-only in 02-od133-reporting-reconciliation.json; no material new discrepancy; no sealed evidence modified."
+    },
+    {
+      "id": "P6A-11",
+      "name": "Exact canonical population authority",
+      "disposition": "PASS",
+      "note": "5,285 canonical identities; +105 disjoint additions (51+32+22), zero removals/renames; verified against sealed OD133 records."
+    },
+    {
+      "id": "P6A-12",
+      "name": "Full canonical set and order digest recovery",
+      "disposition": "PASS",
+      "note": "set 3a27b1e2919a230a71096789781ab8fe6c661a9a70bd117f84ade7b591e91964, order 288d08e5e5596588871d5d25723fdb81a5ee1d5f9e070bff2581f069b3882ff6 under nodeid-set/order-lf-utf8/v1."
+    },
+    {
+      "id": "P6A-13",
+      "name": "Exact mandatory regression inventory",
+      "disposition": "PASS",
+      "note": "394 = 247 + 42 + 51 + 32 + 22 disjoint; 1,576 combined PASS dispositions across both interpreters and both occurrences."
+    },
+    {
+      "id": "P6A-14",
+      "name": "N=3 partition authority",
+      "disposition": "PASS",
+      "note": "partition-sha256-be64modn/v1, plan bd1c3d079d4a44be1a8b679adcfb6eb4103bf7af5e2d45b000cf580d5f07ca07, shards 1,770/1,740/1,775."
+    },
+    {
+      "id": "P6A-15",
+      "name": "CIPR requirement authority",
+      "disposition": "PASS",
+      "note": "OD118 matrix authoritative: CIPR-01..09,11,12 ACCEPTED; CIPR-10 MET."
+    },
+    {
+      "id": "P6A-16",
+      "name": "Actual performance measurement authority",
+      "disposition": "PASS",
+      "note": "OD131 22m37s/24m42s; OD132 22m02s/27m34s; 4/4 chains <=35m00s; OD126 NOT-MET and OD124 occurrence preserved."
+    },
+    {
+      "id": "P6A-17",
+      "name": "Provider qualification and packaging authority",
+      "disposition": "PASS",
+      "note": "12 locked pipelines, 39 wheels/shard, pip 26.3 bootstrap, 2 designated D4 executions/occurrence call_count=1, dep-ref-transfer/v1, packaging PASS x2, ci-accept/v2 PASS x2."
+    },
+    {
+      "id": "P6A-18",
+      "name": "Findings and register disposition",
+      "disposition": "PASS",
+      "note": "OD133 register recovered verbatim: F-2-591/627/628/716/757/760 closed; GR-1573 satisfied; F-2-758 unused; F-2-352 residual monitoring open; permanent discrepancies preserved."
+    },
+    {
+      "id": "P6A-19",
+      "name": "Residual-risk and monitoring obligations",
+      "disposition": "PASS",
+      "note": "OD133 residual risks preserved unchanged; no risk retired."
+    },
+    {
+      "id": "P6A-20",
+      "name": "Repository governance and trust limitations",
+      "disposition": "PASS",
+      "note": "Ruleset 26991619, 7 strict contexts @15368, SHA pinning, no bypass, shared-principal/candidate-controlled limitations preserved; no actor-separation claim."
+    },
+    {
+      "id": "P6A-21",
+      "name": "Standing holds",
+      "disposition": "PASS",
+      "note": "All preserved: worktree b6c84b28, stale main 3fecfeda, impl/rehp3-cipr, Track A, RGH-1D, ECG-PCT, C4, DeepSeek B2b, M4.1/C5, OD56, A+/AT, deferred AEC-R13..15, REHP-4..6."
+    },
+    {
+      "id": "P6A-22",
+      "name": "Exact tracked-file allowlist",
+      "disposition": "PASS",
+      "note": "Modifications confined to AGENTS.md and ROADMAP.md; inventory identified no additional necessary tracked file."
+    },
+    {
+      "id": "P6A-23",
+      "name": "Documentation change plan",
+      "disposition": "PASS",
+      "note": "03-change-plan.json sealed before tracked edits."
+    },
+    {
+      "id": "P6A-24",
+      "name": "Isolated worktree readiness",
+      "disposition": "PASS",
+      "note": "Fresh worktree AtomicAIStudio-pcs6a on unique branch docs/pcs6-rehp3-sync created at 7eeaff37; uniqueness verified before creation."
+    },
+    {
+      "id": "P6A-25",
+      "name": "Historical worktree preservation",
+      "disposition": "PASS",
+      "note": "Dirty worktree b6c84b28, stale local main 3fecfeda, impl/rehp3-cipr and all historical worktrees untouched; no reset/stash/clean/rebase."
+    },
+    {
+      "id": "P6A-26",
+      "name": "No implementation or policy change",
+      "disposition": "PASS",
+      "note": "Diff is prose-only in two markdown files; no Python/test/fixture/workflow/lockfile/policy/manifest change."
+    },
+    {
+      "id": "P6A-27",
+      "name": "Resource readiness",
+      "disposition": "PASS",
+      "note": "Within ceilings: <2h, <<1 GiB evidence, >10 GiB free at start, 2 files, 1 commit."
+    },
+    {
+      "id": "P6A-28",
+      "name": "Development and verification invocation plan",
+      "disposition": "PASS",
+      "note": "Read-only inspection + static checks only; ledger retained in 08-invocation-ledger.json."
+    },
+    {
+      "id": "P6A-29",
+      "name": "Frozen-candidate publication boundary",
+      "disposition": "PASS",
+      "note": "Exactly one documentation commit, sole parent 7eeaff37, max two paths, no push; candidate eligible for separately authorized publication only."
+    },
+    {
+      "id": "P6A-30",
+      "name": "Implementation readiness",
+      "disposition": "PASS",
+      "note": "All preimplementation obligations complete; bounded edits executed per plan; static verification complete."
+    }
+  ],
+  "summary": {
+    "total": 30,
+    "pass": 30,
+    "fail": 0
+  }
+}

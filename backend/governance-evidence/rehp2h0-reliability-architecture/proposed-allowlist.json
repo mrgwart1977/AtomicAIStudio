@@ -1,0 +1,40 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "files": [
+  {
+   "change": "new maintained concurrent-publication regression (genuine spawn-process contention, both winner orders, staging ownership, cleanup-failure injection)",
+   "new": true,
+   "path": "backend/tests/test_governance_publication_concurrency.py",
+   "prohibited": "no production primitive edit, no weakening, no sleeps-as-sync",
+   "requirements": "H1-01..12",
+   "why": "OD96 qualification was external one-time evidence; existing tests are sequential-only"
+  },
+  {
+   "change": "new known-answer + negative-control regression for nodeid-set/order-lf-utf8/v1",
+   "new": true,
+   "path": "backend/tests/test_governance_digest_convention.py",
+   "prohibited": "no recipe change, no manifest/policy digest change",
+   "requirements": "H2-01..12",
+   "why": "F-2-235 showed digest-convention confusion reaching ratified records; no maintained known-answer test exists"
+  },
+  {
+   "change": "backend-312 L91 + backend-314 L169: timeout-minutes 75->90; Tests step: add -rs --durations=25",
+   "new": false,
+   "path": ".github/workflows/ci.yml",
+   "prohibited": "no other timeout/job/context/command change; no retry/masking; no partitioning",
+   "requirements": "H3-01..12",
+   "why": "F-2-352; smallest justified intervention"
+  },
+  {
+   "change": "update workflow-structure assertions: timeout-minutes 90 expected on backend legs; -rs/--durations presence",
+   "new": false,
+   "path": "backend/tests/test_governance_verifier.py",
+   "prohibited": "no enforcement-semantic weakening, no unrelated assertion changes",
+   "requirements": "H3 workflow assertions",
+   "why": "verifier tests assert workflow semantics - must reflect the proposed values or they fail"
+  }
+ ],
+ "kind": "proposed-tracked-allowlist/v1",
+ "note": "4 paths; smallest technically justified boundary; Tier-2 additions only; Tier-1 membership, policy, manifest UNTOUCHED",
+ "status": "PROPOSAL ONLY - no implementation authorized"
+}

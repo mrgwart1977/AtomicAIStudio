@@ -1,0 +1,12 @@
+R50D STAGE-A — CUSTODY + IDENTITIES (no governed creations)
+authority 21c84a6c / 7eeaff37; custody R50 7/7 + R50A 8/8 + R50B 8/8 +
+R50C 8/8 re-verified (193/3076). OD193 registered once.
+R50C ledger: 30/30 unique PASS; matrices + seal verified.
+Identities: r6 be144644/48061B; driver probe_r50c 3e0c95dc/12754B;
+lineage bc670141/11792B -> cdbc6b2d/11910B -> 3e0c95dc/12754B (+118,+844).
+F-2-847 GOVERNANCE -> CLOSED-RECONCILED (approved conditional closure
+implemented: all mandatory requirements verified satisfied in R50B —
+fresh auth, session consumed at invocation, mandatory stop enforced,
+no replacement, first-invocation diagnostics, capacity != authorization,
+Stage D non-admission, evidence preserved). Permanent inv-2 record kept;
+combined finding remains OPEN via technical obligation.

@@ -1,0 +1,95 @@
+{
+  "artifact": "rr07c-k1-k6-reconciliation",
+  "created_utc": "2026-12-04T19:55:09.056323+00:00",
+  "stage": "A",
+  "K1_exit_status": {
+    "invocation": "env-b/Scripts/python.exe governance-evidence/rr07b/diag-request.py.txt 2>&1 | tail -25; echo EXIT=$?",
+    "pipeline": "python -> tail (stdout+stderr merged)",
+    "recorded_status": "EXIT=0",
+    "status_origin": "tail (last pipeline element), NOT the python child",
+    "python_return_code_independently_retained": false,
+    "pipestatus_evidence": "none \u2014 PIPESTATUS not captured in that invocation",
+    "actual_python_exit_status": "unavailable",
+    "inference": "exit status 1 inferred from unhandled-exception interpreter semantics ONLY (not observed); consistent with CI session exitstatus 1 \u2014 not a substitute",
+    "classification": "P1/H4 procedural deviation; owner-ratified nonblocking historical limitation; exception evidence intact"
+  },
+  "K2_traceback_custody": {
+    "retained": "terminal excerpt of stderr \u2014 approximately 25 lines (tail-limited capture)",
+    "method": "2>&1 | tail -25 to terminal; excerpt preserved in conversation/console record",
+    "established": [
+      "exception class TypeError",
+      "exact message 'get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given'",
+      "failing call site env-b/.../fastapi/telemetry/_asgi.py line 332 __call__ -> logger=_logs.get_logger('fastapi', __version__, config['logger_provider'], schema_url=_SCHEMA_URL)",
+      "call chain tail: testclient.py close_app -> run_app -> fastapi/applications.py:1229 __call__ -> _asgi.py:332"
+    ],
+    "not_retained": [
+      "earlier traceback frames",
+      "script-frame and TestClient entry frames",
+      "leading version prints partially truncated"
+    ],
+    "classification": "retained excerpt establishes class/message/site \u2014 NOT a complete traceback; historical CI tracebacks corroborate independently; no reconstruction performed; ratified nonblocking limitation"
+  },
+  "K3_source_reconciliation": {
+    "head_at_diagnostic_time": "699e34c25a49b2208fecf68b946a415a30ebc551 (frozen C-IV-B candidate checked out)",
+    "authorized_source_expectation": "accepted main 2b799c7bfafda505c881b4970a9a367d0183c749",
+    "actual_facts": {
+      "project_installed_in_envs": false,
+      "pip_inventories": "16 third-party packages only; no atomic-dream-engine-backend entry; no editable install",
+      "imported_modules": "fastapi, opentelemetry.version, starlette TestClient only \u2014 NO project modules imported",
+      "cwd": "backend/ (relevant only for evidence file path)",
+      "diagnostic": "bare FastAPI() app defined inside diag-request.py.txt"
+    },
+    "classification": "C \u2014 minimal standalone FastAPI request-path diagnostic; framework-level request-path verification, not an Atomic AI Studio application-path experiment",
+    "nonblocking_conditions": {
+      "actual_source_established": true,
+      "identical_operations": true,
+      "request_path_exercised": true,
+      "failing_site_reproduced": true,
+      "single_variable_valid": true,
+      "no_source_mutation": true
+    },
+    "impact_on_correction": "none \u2014 mechanism resides entirely in fastapi+opentelemetry-api; project code is not a variable"
+  },
+  "K4_version_scope": {
+    "python": "3.14.7 both envs (local patch; CI legs ran 3.14.10/3.12.x \u2014 patch difference disclosed)",
+    "fastapi": "0.165.1 both",
+    "otel": "1.45.3 vs 1.46.0 sole normalized version delta",
+    "pip_check": "clean both",
+    "hash_equivalence": "NOT claimed \u2014 name==version equivalence only",
+    "not_claimed": [
+      "all otel>=1.46 incompatible",
+      "all fastapi 0.165.x affected",
+      "all 1,771 nodes reproduced",
+      "3.12 experimental coverage",
+      "packaged-build verification",
+      "repeated determinism beyond 2 executions"
+    ]
+  },
+  "K5_budget": {
+    "envs": "exactly 2 (%TEMP%\rr07b-envs\\env-a,env-b)",
+    "installs": "1 planned pip invocation per env",
+    "executions": "exactly 2 (diag A, diag B)",
+    "retries": 0,
+    "existing_envs": [
+      ".venv",
+      ".venv-ci-312",
+      ".venv-ci-314 \u2014 untouched (non-mutation verified by absence of any install/remove op targeting them; inventory snapshots not re-taken \u2014 disclosed scope)"
+    ],
+    "tracked_source_modifications": 0,
+    "ci_executions": 0,
+    "branches_commits_prs": 0,
+    "rr07b_allowance": "exhausted; nothing transfers to RR-07-C"
+  },
+  "K6_evidence": {
+    "rr07a": "9 files + custody verified (SHAs re-verified this gate)",
+    "rr07b": "gate0a b5d6cdb3, spec 6b15fd3e, diag 8ee46212, inv-a 05d36a07, inv-b 652f1fad, reconciliation a44a461e, readiness d9aebcd6, custody b3fc323d \u2014 all verified",
+    "missing_or_incomplete": [
+      "diag-B raw python exit status (K1)",
+      "diag-B complete traceback (K2)",
+      "env wheel distribution hashes (recorded as limitation)",
+      "env-a/b post-hoc preservation only (envs retained at %TEMP%)"
+    ],
+    "one_file_boundary_sufficient": true
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED PROCEDURAL LIMITATIONS"
+}

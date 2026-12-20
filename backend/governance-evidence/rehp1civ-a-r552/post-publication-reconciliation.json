@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1civ-a-r552-post-reconciliation",
+ "schema": "rehp1civ-a-r552-pr/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "publication": {
+  "cmd": "git push origin 7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0:refs/heads/fix/rehp1civa-r544-failure-arbitration",
+  "result": "[new branch] created; remote head verified == 7f88cbbc; remote main unchanged == 15367c35; zero workflows triggered by push (push filter [main])"
+ },
+ "pull_request": {
+  "number": 237, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/237",
+  "head": "fix/rehp1civa-r544-failure-arbitration @ 7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "base": "main @ 15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "autoMerge": "none enabled", "mergeable": "MERGEABLE (unused)"
+ },
+ "ci_run": {
+  "run_id": "48195415522", "attempt": 1, "event": "pull_request", "headSha": "7f88cbbc",
+  "status": "completed", "conclusion": "success",
+  "tested_source": {"checkout_sha": "8b06e66b781e17f9af87e643072fa22088aa1416", "parents": ["15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0"], "tree": "30ef95d450100372b6901bcd9339859fb0848df9", "classification": "authorized synthetic PR merge-ref; tree identical to successor tree — exact-head-equivalent content per ratified PR semantics"}
+ },
+ "six_leg_results": {
+  "changes": {"expected": "success", "actual": "success"},
+  "backend (3.12)": {"expected": "success; 4,932c/4,922p/0f/10s", "actual": "success; 4,932 complete / 4,922 passed / 0 failed / 10 skipped (identical frozen set); env ci-windows-py3.12; evidence artifact bound + verified", "artifact": "ci-artifacts/evidence-backend-312-48195415522-1.jsonl"},
+  "backend (3.14)": {"expected": "success; 4,932c/4,922p/0f/10s", "actual": "success; 4,932 complete / 4,922 passed / 0 failed / 10 skipped (identical frozen set); env ci-windows-py3.14; evidence artifact bound + verified", "artifact": "ci-artifacts/evidence-backend-314-48195415522-1.jsonl"},
+  "frontend": {"expected": "skipped (path-filtered)", "actual": "skipped"},
+  "tauri-check": {"expected": "skipped (path-filtered)", "actual": "skipped"},
+  "package": {"expected": "skipped (path-filtered)", "actual": "skipped"}
+ },
+ "required_regressions": "all 5 PASSED on both backend legs: test_fr01, test_fr02, test_composite_cancel_during_render_cleans_output, test_composite_masked_exit_cancel_cleans_output, test_export_cancel_terminates_and_preserves_sources",
+ "immutability": "local HEAD 7f88cbbc / tree 30ef95d4 / worktree clean; remote branch 7f88cbbc; remote main 15367c35 — all unchanged post-CI",
+ "deviations": "ZERO — every frozen expectation matched exactly",
+ "result": "ALL AUTHORIZED OPERATIONS COMPLETE — candidate ready for separate R5.5-3 merge DEC"
+}

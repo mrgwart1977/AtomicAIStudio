@@ -1,0 +1,64 @@
+{
+  "checkpoint": "gate0a-b3c-architecture-assessment",
+  "created_utc": "2026-12-04T00:19:04.947455+00:00",
+  "authorization": "U-5d-0b beta3-C synthetic qualification harness architecture and readiness assessment \u2014 ASSESSMENT ONLY",
+  "accepted_main": {
+    "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+    "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b",
+    "verification_composition": "attempt-1 five contexts + py3.12 canonical; attempt-2 py3.14 canonical (run 47210418637)"
+  },
+  "baselines": {
+    "collection": 4438,
+    "enrollment": 227,
+    "protected": 1997,
+    "protected_files": 20,
+    "gov_infra": 85,
+    "dispositions": 6,
+    "migration": "0030_u4",
+    "membership_sha": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_sha": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "scope": "read-only source/doc inspection; inert create-only artifacts; no execution/CI/tests/probes",
+  "inspection": [
+    "app/domain/runtime_reference.py (rref:v0)",
+    "app/domain/runtime_acquisition.py (racq:v0)",
+    "app/domain/runtime_installation.py (rgen:v0)",
+    "app/domain/runtime_integration.py (B3.4 coordinator)",
+    "app/domain/runtime_enrollment.py (renroll:v0)",
+    "app/domain/runtime_integrity.py (rtq:v1)",
+    "app/domain/device_bind.py (lcfg:v1 + rtq association + hwid)",
+    "app/adapters/inference.py (execbind:v1)",
+    "app/domain/runtime_caps.py (U-4a)",
+    "app/domain/runtime_resolver.py (U-5a findings/severity)",
+    "app/domain/model_files.py"
+  ],
+  "alternatives": [
+    "A stateless evaluator",
+    "B independent persistent ledger",
+    "C enrollment-ledger extension",
+    "D independent evaluator + separately associated bounded evidence (owner preliminary preference)"
+  ],
+  "deliverables": [
+    "gate0a checkpoint",
+    "architecture inventory",
+    "alternatives comparison",
+    "semantics proposal",
+    "subject/evidence model",
+    "threat/bounds assessment",
+    "implementation decomposition",
+    "DEC01-DEC18 register",
+    "summary report"
+  ],
+  "evidence_dir": "governance-evidence/b3c-assessment/",
+  "stop_conditions": [
+    "baseline mismatch",
+    "evidence discrepancy",
+    "undeterminable contract semantics",
+    "required unauthorized execution",
+    "required tracked-file change",
+    "G1-R1 advancement needed",
+    "synthetic/actual conflation",
+    "material defect requiring correction"
+  ],
+  "chronology_note": "recorded-local; not independently authenticated"
+}

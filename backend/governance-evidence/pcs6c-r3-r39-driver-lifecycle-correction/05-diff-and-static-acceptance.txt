@@ -1,0 +1,37 @@
+R39 LITERAL DIFF + STATIC ACCEPTANCE (non-executing)
+
+IDENTITIES
+  predecessor .od177-prep/qo_owned_observation_qualification.py
+    cd5425e3cb580682fb0b203cf14e36681162db553aaf768061cdc96a7d5f6f0a 14,384 B
+  successor .od178-prep/qo_owned_observation_qualification_r2.py
+    7a4d5342f3f304ff9ab71591461ba2ea9a8f8206f7b2c300f99cc9277ff3f0dd 16,482 B
+    in-memory compile() parse OK (no bytecode written, no import, no exec)
+
+DIFF HUNKS (128 changed lines, all within authorized regions)
+  1,7c1,10        header comment — documents design C + F-2-842
+  31c34           schema tag qo-r38/v1 -> qo-r38/v2
+  46a50,52        abort() — preserve first-failure origin (secondary list)
+  91c97,99        probe-block comment (p4 dedication note)
+  93a102          p4=None bound at main() scope
+  201c210,212     QO-12 block MOVED before integration (was :245)
+  203,215c214,223 former QO-10 region repurposed; ordering established
+  217a226,229     QO-11 p4 dedicated creation
+  219a232,234     L_pos capture before leg-1
+  223c238         owned_alive(p1) -> owned_alive(p4)  (defect correction)
+  227,228c242,247 negative leg: fresh CaseLedger L2; FAIL-CONTAINMENT
+                  verdict with RUNNING p4 (verdict alone gates)
+  231,234c250,255 neg assertion incl. abort_origin + a2 True
+  236,239c257,261 details updated (isolation note)
+  241c263,264     unchanged semantics tag line
+  245,256c268,290 QO-10 moved LAST, unconditional, terminates p1+p4
+
+STATIC ACCEPTANCE VERDICT
+  All hunks within authorized correction regions; zero unrelated edits;
+  all previously-qualified controls byte-identical; lifecycle defect
+  eliminated structurally; positive prerequisites (RUNNING p4 + fresh L)
+  met; negative isolation (fresh CaseLedger) correct; QO-12 positioned
+  before all latch-risky controls; injection restoration unchanged;
+  fail-closed + first-failure origin preserved; exit-status contract
+  unchanged (0/1/2); predicted creations 5 <= 20; r3 and all protected
+  identities untouched. ELIGIBLE for a separately authorized occurrence.
+  No behavioral acceptance is claimed from this inspection.

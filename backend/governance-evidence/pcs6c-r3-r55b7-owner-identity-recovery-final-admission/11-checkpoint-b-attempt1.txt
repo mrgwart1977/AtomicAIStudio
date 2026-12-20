@@ -1,0 +1,57 @@
+=== CHECKPOINT B — OWNER ATTEMPT 1 (FAILED, OWNER-ATTESTED) ===
+Owner supplied terminal transcript (nonsecret — no private material
+present; key generation failed before producing any output).
+
+EVENT: owner executed the OD209-C1 runbook verbatim WITHOUT
+substituting the <…> placeholder variables for real paths.
+`<`/`>` are illegal in Windows filenames -> every filesystem and
+crypto step failed on invalid-path errors.
+
+OWNER CRYPTO INVOCATIONS CONSUMED (owner-attested, restrictive
+accounting — count all invocations, success or failure):
+1. age-keygen -o "<NEW-private-identity-path>"   -> exit 1,
+   output-open failure; NO identity generated, NO file created.
+2. age -r "<paste-age1pq1…-here>" -o <CT> <PT>   -> exit 1,
+   input-open failure; NO encryption performed.
+3. age -d -i <RECPATH> -o <RT> <CT>              -> exit 1,
+   input-open failure; NO decryption performed.
+TOTAL: 3 of ceiling 3 — ALL FAILED. Retries per OD209 §8 require
+separate authorization => further attempt NOT currently authorized.
+
+NON-CRYPTO STEPS: all failed on identical illegal-characters errors;
+New-Item/<WS> never created; nothing written to the shell's cwd
+(C:\WINDOWS\system32) — zero artifacts, zero residue.
+Private material generated/exposed: ZERO (none existed).
+Security boundary: NOT established (same-account system32 session;
+intended isolation not in place — moot as no material was produced).
+
+ROOT CAUSE: procedure template relied on the owner replacing
+placeholder strings; no pre-flight placeholder-validation guard.
+CORRECTIVE CONTROL (proposed for v3, pending authorization):
+mandatory pre-flight block BEFORE any crypto invocation that throws
+on any residual '<'/'>' or unsubstituted marker in $IDPATH/$RECPATH/
+$WS/$RECIPIENT; explicit instruction that steps abort safely.
+
+DISPOSITION: Checkpoint B outcome = attempt-1 FAILED, 0 of the
+required operations completed. Identity not established; recovery
+copy not established; recipient not produced; recovery test not
+performed. OD209 remains IN PROGRESS pending separate owner
+authorization of a bounded attempt-2 ceiling.
+
+=== ATTEMPT 2 (owner-attested, pre-flight + partial-v3 runbook) ===
+4. age-keygen -o "D:\test1\age-identity.txt"  -> exit 1,
+   "The system cannot find the path specified" — age-keygen does
+   not create parent directories; D:\test1 absent. NO identity
+   generated; zero artifacts.
+OWNER CRYPTO TOTAL: 4 invocations, ALL FAILED (3 attempt-1 + 1
+attempt-2). Attempt-2 authorization was pending at time of
+invocation — recorded as procedural deviation, flagged to owner.
+ADDITIONAL OBSERVATION: chosen path D:\test1 is NOT inside an
+isolation boundary (same-account Devin-readable); had generation
+succeeded the identity would have been Devin-accessible = §7
+boundary failure. Corrective: parent-dir pre-creation in pre-flight
++ boundary-location reminder BEFORE path selection.
+CORRECTIVE CONTROL v3 (proposed): pre-flight creates missing
+parent dirs non-crypto (New-Item -Force on Split-Path of IDPATH/
+RECPATH); placeholder validation retained; boundary confirmation
+required before path selection.

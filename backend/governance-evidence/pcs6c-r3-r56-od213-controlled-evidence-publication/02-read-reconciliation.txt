@@ -1,0 +1,40 @@
+=== GATE 0: SOURCE/TRANSFER-READ AUTHORITY RECONCILIATION
+(§24-§32) — MANDATORY ===
+
+EXACT +24 BRIDGE (from sealed driver source + runstates):
+  PROJECTED (OD211-C1 prep file 05): "primary 80 + backup 81
+  = ≈161 + stats ≤~200 — finite, exact"
+  ACTUAL = 185:
+    primary 100 = inv-json 1 + IDX_B 1 + META_B 1 +
+      59 payload + 19 term PRE-READS (L222 hash pass) +
+      19 term copy sources
+    backup 85 = inv 1 + IDX_B 1 + META_B 1 + 81 transfer
+      sources (59+idx+meta+termidx+19) + 1 termidx row-
+      parse (L199)
+  +24 = 19 term double-reads + 2 inv loads + 2 backup blob
+    loads + 1 termidx parse — EVERY component identified.
+
+ORIGINAL AUTHORITY STATUS (§27): classification (C) —
+projection WITHOUT the separately bounded maximum the
+OD211-C1-N1 §72 contract required ("finite, EXACT
+source-consumption and transfer-read allowances"). The
+sealed prep admitted the class as "≈161" (approximate
+marker) with no numeric ceiling; the 491-write/246-vread/
+300s ceilings are different classes (no headroom reuse
+possible, §25 honored). No discretionary read authority
+was introduced; every actual read was an admitted-class
+operation and hash/schema-verified.
+
+DISPOSITION: admission-control deficiency at preparation-
+seal level — NOT an execution-envelope violation (no
+binding maximum existed to exceed; the class remained
+finite and deterministic). Materiality: NONE to retention
+integrity/verification — all reads admitted-class; affects
+neither the 491/246/300 ceilings nor any verified byte.
+REGISTERED: F-2-849 i16 — CLOSED-RECONCILED (exact ledger
+now bound; deficiency = seal-precision, fully discharged
+by this accounting). No retroactive maximum invented; no
+execution re-run; originals preserved.
+
+Result: Gate 0 condition SATISFIED — no unresolved
+material authority deficiency; proceed under OD213.

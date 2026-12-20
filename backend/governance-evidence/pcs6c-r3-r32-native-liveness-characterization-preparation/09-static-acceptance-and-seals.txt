@@ -1,0 +1,56 @@
+OD171 / PCS-6C-R3-R32 — STATIC ACCEPTANCE RECORD (§22, RR32-27)
+==============================================================
+Method: non-executing line-level source review + JSON validity + contract
+verification. Zero compilation, zero py_compile, zero imports, zero execution.
+
+SOURCE REVIEW — native_liveness_characterization.py (8,171 B, sha256 d141a6ee):
+  Imports: json/os/sys/time/subprocess/hashlib/ctypes(+wintypes) — stdlib only. PASS
+  sys.dont_write_bytecode = True at line 9 + -B in cmdline — bytecode suppression. PASS
+  Access masks used: 0x1000 (QLI), 0x100000 (SYNCHRONIZE) only. No 0x1 (TERMINATE). PASS
+  openq(): set_last_error(0) -> OpenProcess -> immediate get_last_error ->
+    GetProcessId -> CloseHandle. GLE captured before close. Independently
+    opened handle always closed. PASS
+  handle_obs(): borrowed sp._handle NEVER closed; GetProcessId identity +
+    pid_match; WFSO(0) classification map complete (OBJECT_0/TIMEOUT/FAILED/raw);
+    GetExitCodeProcess with api_ok+gle, still_active flag (259 not over-read);
+    GetProcessTimes creation-time; IsProcessInJob(NULL job); poll() recorded
+    not identity; reference classification RUNNING/TERMINATED/IDENTITY_MISMATCH/
+    OBSERVATION_FAILED/INDETERMINATE — explicit disagreement classes. PASS
+  checkpoint(): os.kill(pid,0) under test — captures result OR
+    type/errno/winerror/str verbatim; then QLI open, SYNC open, Track B.
+    Sequential; t_mono recorded. PASS
+  run_control(): one probe per control; default Popen flags; bounded wait
+    loop to schedule (5ms granularity); terminate + WFSO(2000) bounded cleanup;
+    T-term terminal checkpoint. PASS
+  main(): nlc/v1 envelope; runtime exe hash + source hash + account binding;
+    per-control fatal => record + mandatory break; exclusive O_EXCL write +
+    fsync; summary kill_ok/kill_exc counters. PASS
+  Review-found defect corrected pre-seal: control-id labeling for single-
+    control contexts (CQ-01/CQ-02 preserved via prefix logic). FIXED d141a6ee.
+  _account() helper added (os.getlogin fallback for console-less contexts). FIXED.
+  No unrelated-process access paths. No ambient-job handles. No respawn. PASS
+
+CONFIG REVIEW — nlc_detached_cfg.json (282 B, sha256 3f00a9c8):
+  JSON validity: parseable (verified by byte inspection — object with cmdline,
+    outdir, deadline_s, heartbeat_s). PASS
+  cmdline: quoted managed-runtime python.exe path + -B + source path +
+    outdir + "dq" + "10" — matches launcher string-cmdline convention
+    (oq_cfg_r2.json executed pattern). PASS
+  Escaping: double-backslash paths inside JSON string — written via file tool
+    (NOT heredoc — F-2-835 prevented). PASS
+  outdir D:\pcs6-verify\run\nlc-detached — fresh destination, no collision. PASS
+  deadline_s 180 >= ~10x7s control budget + overhead. heartbeat_s 5. PASS
+  Executable identity: python.exe managed runtime (F-2-837 class noted —
+    pythonw authorized-vs-executed deviation is recorded history; this cfg
+    names python.exe explicitly for console diagnostics parity). PASS
+
+FINAL SEALS (raw-byte SHA-256):
+  source: d141a6ee0c4d017aef04fdb75c70b800007ee4c800e164c50ce1e036bb6bf7a9 (8,171 B)
+  cfg:    3f00a9c8db016f1a5e12889cda58f9700e1ae041b4501ae174471548c498e458 (282 B)
+
+DIAGNOSTIC ROSTER EXPECTATIONS (future stage): DQ-01..DQ-10 detached
+  (pcs6verify via launcher), CQ-01 console pcs6verify, CQ-02 console gwart —
+  12 controls max, 48 scheduled checkpoints + 12 terminal observations.
+CLASSIFICATION SET defined in entry 06; no automatic repeats.
+
+RESULT: STATICALLY ACCEPTED within authorization boundary.

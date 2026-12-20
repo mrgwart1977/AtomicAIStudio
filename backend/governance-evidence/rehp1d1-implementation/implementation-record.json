@@ -1,0 +1,57 @@
+{
+  "record": "rehp1d1-implementation-record",
+  "authority": "DEC-REHP1D1-OD71 + DEC-REHP1D1-OD71 SUPPLEMENT (GR-265..GR-270, OD-1D-01 Alternative A)",
+  "scope_decision_OD_1D_01": "Alternative A - REQ-1D-10 unratified standalone env-validation enforcement mechanism EXPLICITLY DEFERRED; no new readiness gate, required context, approval mechanism or runtime gate; strict artifact/digest/canonicalization/binding/comparison/completeness validation IMPLEMENTED in contract",
+  "dependency_reconciliation": {
+    "REHP-1B": "technically complete (H12/H12-H1/H3-I/H3-II/H4 chain, checkpoint 9ca14949 lineage -> current 0f73761c) - technical dependency SATISFIED",
+    "REHP-1B-H_formal_closure": "parallel-held, pending owner acceptance - governance acceptance act, not technical prerequisite; PRESERVED",
+    "ECG-PCT": "Windows process containment; authoritative binding gate = 'mandatory before REHP-1E operational adoption' (rehp-s0-final/ecg-r11-r12-pct.json); 1B-H closeout ordering statement 'ECG-PCT precedes REHP-1D and any integrated operational adoption' reconciled: NON-BLOCKING for this implementation stage because (1) ratified milestone structure declares REHP-1D depends: REHP-1B only, (2) PCT's own mandatory gate is operational adoption not engineering, (3) zero technical intersection with env-identity contract, (4) stage produces no adoption/qualification claim. PRESERVED as unresolved pre-adoption prerequisite - REHP-1E and any operational adoption remain gated on it. NOT inferred from execution order alone.",
+    "REHP-1C-IV": "consolidated closure effective (OD69) - satisfies the 'next gated milestone' slot ahead of REHP-1D in the documented sequence"
+  },
+  "contract": {
+    "schema": "env-identity/v1",
+    "inventory_schema": "resolved-inventory/v1",
+    "fields": "env_key; binding{source,commit,tree,ci_run_id,ci_attempt,ci_job} (asserted); interpreter{implementation,version,platform,machine,pytest} (observed); platform{system,release,machine} (observed); resolved_inventory{count,entries[name,name_reported,version,status],identical_duplicates,conflicting_duplicates,sha256} (observed); classes; limitations; record_sha256",
+    "normalization": "lowercase + collapse consecutive [-_.] to single hyphen",
+    "bounds": "4096 entries; name<=200; version<=200; binding fields<=128; HEX64/HEX40 validation; strict allowlisted fields",
+    "digests": "inventory sha256 = canonical entries only (binding-independent); record_sha256 = whole record minus digest field (no self-reference)",
+    "duplicates": "identical_duplicates + conflicting_duplicates recorded; complete enumeration preserved; no silent removal/selection",
+    "retention": "create-only collision-safe retain_bytes: .partial write + fsync + os.link to final + partial removed; os.link raises FileExistsError on collision (no precheck-overwrite race); partial never at final path",
+    "cli": "python -m governance.environment emit|check|compare; check = independent expected-binding validation (commit/tree/run/attempt/job/env-key)"
+  },
+  "boundary": {
+    "new": ["backend/governance/environment.py (19,635B)", "backend/tests/test_governance_environment.py (31 nodes, ENV-T01..T24 mapped)"],
+    "modified": [".github/workflows/ci.yml (+39/-0: 3 emit+check steps post-install on backend-312/backend-314/package; 3 Upload environment identity steps if:always()&&!cancelled(), warn mode, env-identity/ path, 90d retention)"],
+    "prohibited_untouched": "evidence_schema/reporter/verifier/classifier/evaluator/manifest/policy/app-domain/AGENTS/ROADMAP/settings/timeouts - all unchanged",
+    "no_new_dependency": "stdlib importlib.metadata only"
+  },
+  "env_t_mapping": {
+    "ENV-T01": "test_t01_valid_record_builds_and_validates", "ENV-T02": "test_t02_interpreter_binding_observed",
+    "ENV-T03": "test_t03_platform_and_env_key_binding", "ENV-T04": "test_t04_distribution_name_normalization[5]",
+    "ENV-T05": "test_t05_deterministic_sorting", "ENV-T06": "test_t06_enumeration_order_independence",
+    "ENV-T07": "test_t07_inventory_digest_stable_and_hex64", "ENV-T08": "test_t08_inventory_digest_independent_of_execution_binding",
+    "ENV-T09": "test_t09_complete_record_binding", "ENV-T10": "test_t10_exact_inventory_comparison_identical",
+    "ENV-T11": "test_t11_added_distribution", "ENV-T12": "test_t12_removed_distribution",
+    "ENV-T13": "test_t13_changed_version", "ENV-T14": "test_t14_conflicting_and_identical_duplicates_preserved",
+    "ENV-T15": "test_t15_missing_and_malformed_metadata_statuses", "ENV-T16": "test_t16_incomplete_inventory_rejected",
+    "ENV-T17": "test_t17_digest_mismatch_rejected", "ENV-T18": "test_t18_invalid_execution_binding_rejected",
+    "ENV-T19": "test_t19_interpreter_platform_differences_compared", "ENV-T20": "test_t20_unknown_and_local_bindings_preserved_not_fabricated",
+    "ENV-T21": "test_t21_sensitive_fields_excluded", "ENV-T22": "test_t22_create_only_retention_collision_safe",
+    "ENV-T23": "test_t23_bounded_and_malformed_inputs_rejected", "ENV-T24": "test_t24_canonical_serialization_strict_roundtrip",
+    "supplementary": ["test_t25_check_record_independent_binding (GR-269)", "test_t26_duplicate_key_rejected_in_record_parse", "test_t27_compare_interpreter_platform_envkey_fields"]
+  },
+  "gr_265_270_mapping": {
+    "GR-265": "emit placed immediately post-install on each install surface; record binds actual collecting interpreter via importlib.metadata of executing interpreter; CI check enforces binding equality",
+    "GR-266": "identical_duplicates/conflicting_duplicates fields; complete enumeration; ENV-T14",
+    "GR-267": "record limitations field declares installed-inventory != frozen-binary/installer contents; package job capture bound to packaging interpreter only",
+    "GR-268": "upload steps if: always() && !cancelled(); emit/check failure fails job; warn-mode missing-file identification (see finding F-1D-B1)",
+    "GR-269": "check subcommand + CI check step: expected commit/run/attempt/job/env-key vs record bindings",
+    "GR-270": "retain_bytes .partial+fsync+os.link; ENV-T22 collision test"
+  },
+  "findings": {
+    "F-1D-B1": "static test test_h7_workflow_enforcement_statics asserts exactly 2 strict upload markers + 2 governance-evidence upload blocks; within 3-file boundary the env uploads use if-no-files-found: warn and env-identity/ path (not backend/governance-evidence/) so ratified counts preserved; emit+check still hard-fail on production failure; future 4th-file authorization may upgrade warn->error + extend static expectations",
+    "superseded_pre_verification_commit": "9d1404545126f6537ce260e53397e011fd734d06 (same content except env path/warn mode); final candidate 9b2f481a"
+  },
+  "fixture_preflight": "FFmpeg approved fixture copied to worktree backend/vendor (9 ship files: ffmpeg.exe fcdcbcb2, ffprobe.exe 813f890c + 7 dlls); shared venv reused (no dependency install, no downloads); vendor untracked",
+  "a_plus_review": "7 required contexts preserved; SHA-pinned actions unchanged; permissions unchanged; applicability/timeout 75 unchanged; no bypass/skip/continue-on-error added; emit+check single-command && chain preserves exit status; upload always() without continue-on-error; no new action dependency (reuse pinned upload-artifact SHA); no new required context"
+}

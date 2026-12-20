@@ -1,0 +1,20 @@
+{
+  "artifact": "rr07c-recovery-execution-spec",
+  "created_utc": "2026-12-04T22:12:00Z",
+  "command": "gh run rerun 47419842967 --job 145345385961",
+  "executable": "gh (GitHub CLI)",
+  "working_directory": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio",
+  "run_id": "47419842967",
+  "target_job_id": "145345385961",
+  "target_job_name": "backend (3.14)",
+  "expected_attempt": 2,
+  "execution_identity": "rr07c-recovery-rerun-001",
+  "return_code_capture": "echo $? recorded verbatim in stdout destination",
+  "output_retention": "complete stdout+stderr to create-only file recovery/rerun-console.txt",
+  "monitoring": "read-only gh run view/api polls of run 47419842967 attempt 2 and new job id; no cancellation/restart by agent",
+  "expected_new_job": "one new backend (3.14) job id; all other job conclusions inherited from attempt 1",
+  "stop_conditions": ["command exit != 0 or ambiguity", "unexpected jobs re-executed", "new attempt on different run", "different tested merge/tree/parents", "dependency surprise", "collection != 4631", "any failure or non-established skip", "governance violation", "missing canonical artifact", "cancellation or timeout"],
+  "post_success_verification": ["attempt-2 job metadata", "tested merge identity", "dependency inventory otel 1.45.3 + fastapi", "canonical artifact download + sha + extracted verify", "class counts 193/227/1997/85", "l91 x10 arm_only_deepseek", "cross-attempt combined manifest"],
+  "evidence_destinations": "backend/governance-evidence/rr07c/recovery/ + ci-artifacts-pr221-f07ff11/attempt2/",
+  "no_retry_no_second_recovery": true
+}

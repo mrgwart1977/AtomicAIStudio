@@ -1,0 +1,37 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3c-record",
+ "schema": "rehp1civ-a-rgh1c3c/v1",
+ "created_utc_observed": "2026-12-10T02:30:00Z",
+ "decision_identity": "DEC-RGH1C3C-OD35 — controlled exact-head integration + complete merged-main provider acceptance (bound to OD25->OD34 incl. F-CI12 noncompliance, failed run 48397299003/1, successful run 48427386624/1)",
+ "gate0_premerege": "PASS — 34 pkgs/121 entries byte-verified zero-mismatch (17 E1-governed + 8 RGH session + 9 RGH-1C3 chain); ancestry 715d2cac->14f7867->ac4d759->8042be1->58a1633 (tree 4f0fba5b); worktree b6c84b28+4 digests; baselines 4932/4905 + inventories 4933/4935; ruleset 26991619 active strict=true (6 contexts @15368, bypass [], merge/squash/rebase allowed, 0 approvals, thread-resolution, unattributed-change rule, no CODEOWNERS); sha_pinning=true allowed_actions=all; PR #239 OPEN head 58a1633 base main MERGEABLE no-draft no-automerge; remote main 715d2cac; exactly 7 check-runs on head all-success (qualifying run 48427386624/1); no contradictory executions",
+ "r2_reconciliation_ig01": "COMPLETE — R2 record verified: gate0 PASS, PB-01..08, RP-01..08, explicit pre-publication decision, exactly one fast-forward push, 7/7 jobs actual-executed on run 48427386624, Ubuntu pwsh 22-cases+4-guards incl temp-portable, 79/79 governance tests, both legs 4,935=4,925+10 independent, 17 mandatory identities both legs, aggregate changes-binding verified, run/attempt bound, F-CI12 + failed run preserved",
+ "merge_ig04_ig05": {
+  "command": "gh pr merge 239 --merge --match-head-commit 58a1633ad2d0927eb2124e91f4c625ff13b3d12f",
+  "executed_utc": "2026-12-10T01:03:08Z", "exit": 0, "mergedAt": "2026-12-10T01:03:11Z",
+  "actual_merge_commit": "d156aca882f54819e6f54a46c8e4237f004cf446",
+  "ordered_parents": ["715d2cace74ce08a7596de74a34cf8dd0556f2a9", "58a1633ad2d0927eb2124e91f4c625ff13b3d12f"],
+  "merged_main_tree": "4f0fba5b119f13effae03e198ee8d0508cf8ee74 — exact accepted BR1 tree = accepted synthetic merge tree",
+  "note": "actual merge M d156aca8 correctly distinguished from PR synthetic merge 3d856480; PR #239 state MERGED via merge-commit (2 parents); branch impl/rgh1c3-ci-governance-accept preserved at 58a1633 (not deleted)"
+ },
+ "merged_main_run_ig06": {
+  "run_id": "48445112528", "attempt": "1", "event": "push", "branch": "main",
+  "head_sha": "d156aca882f54819e6f54a46c8e4237f004cf446", "workflow_id": "411668112",
+  "created": "2026-12-10T01:03:14Z (3s after merge — natural trigger)", "conclusion": "success",
+  "seven_jobs": "changes SUCCESS (job 148806584835); backend(3.12) SUCCESS (148806714394); backend(3.14) SUCCESS; frontend SUCCESS; tauri-check SUCCESS; package SUCCESS; governance-accept SUCCESS — all actually executed, zero path-skips"
+ },
+ "main_push_classification": "ci-classify/v1 event=push status=ok — all 4 groups true (backend/frontend/package/tauri full main-push applicability, no PR-only assumption), 7-file authoritative inventory identical to cumulative candidate diff, zero fallback_reasons/unknown_paths, run-bound",
+ "ig07_pwsh_governance": "ubuntu-26.04 runner; pwsh -File scripts/test-ci-paths.ps1 on actual M bytes: all 22 classifier cases PASS + matrix-guard + temp-portable PASS (scratch root resolves with TEMP/TMPDIR unset); 79/79 governance unittest OK; changes job conclusion success",
+ "backend_legs_ig08": {
+  "3.12": "governance-evidence/v2 asserted commit d156aca8/tree 4f0fba5b/run 48445112528-1/env ci-windows-py3.12/pytest 9.2.0: collected 4,935 = 4,925 call-passed + 9 setup-skips + 1 call-skip; fail 0 err 0 dup 0; session exit 0; log '4925 passed, 10 skipped in 4148.85s'",
+  "3.14": "IDENTICAL independent result env ci-windows-py3.14 — 4,935=4,925+10, exit 0; collections identical across legs (same 4,935 nodeids)",
+  "enforcement_chain": "manifest --require-ratified + policy --require-ratified + tested-identity --expect-checkout d156aca8 + full regression + verify evidence --mode enforce --expect-commit d156aca8 --expect-job --expect-run 48445112528 --expect-attempt 1 all executed as dedicated steps on both legs",
+  "skips": "identical frozen 10-node env-conditional set both legs (2 posix-symlink c15 + 1 group_writable + 1 real-github + 5 real-SD setup; 1 deepseek-switch call); zero new approvals; zero unauthorized protected skips",
+  "mandatory_17": "ALL PASSED on both legs: br1c01 concurrent-competing, br1c02 rollback/event-lifetime, r4c01 accepted-cancel-survives, render_v2_cancel_cleans_up, h7_workflow_enforcement_statics, bundled_binary_resolves_and_is_lgpl, fr01, fr02, observed_cancel_raises_plain_jobcancelled, masked_cancel_invokes_cleanup, export_cancel_terminates_and_preserves_sources, er01-er04, masked natural failure/success/timeout",
+  "identity_preservation": "4,905 immutable + 4,932 active + R4C additive + BR1 two additive = exact 4,935 collection; zero removals/renames/duplicates/unexplained additions; baseline NOT promoted"
+ },
+ "aggregate_ig": "ci-accept/v2: run_id 48445112528 attempt 1 event push; changes{required:true,result:'success'} bound to actual merged-main changes conclusion; independent reclassification all-true agrees; 5 legs applicable+ok separately; disposition PASS; failures[]",
+ "artifacts_ig28": "5 inventoried+bound: classification-48445112528-1 (16354530496, 410B, sha256:484dffd9), governance-accept-48445112528-1 (16357548438, 409B, sha256:9bce9800), governance-evidence-backend-312/314-48445112528-1 (16358077764/16356952420, 181,688B each, sha256:aff9c2da/14c17774), atomic-dream-engine-nsis (16353034329, 76,732,170B, sha256:5431e95a, expires 2026-12-24 — distinct build from R2 installer, no reproducible-digest expectation). Retrieved bytes reconciled; historical artifacts untouched",
+ "post_merge_reconciliation": "remote main = M d156aca8; PR #239 MERGED no-automerge; branch preserved 58a1633; worktree b6c84b28+4 digests intact; rgh1c3 worktree clean; ruleset active unchanged; settings unchanged; baselines unpromoted (4,932 active/4,905 immutable; 4,935 candidate recorded for later owner promotion assessment); Tier-1 5aeb48be/policy d3b7d962 unchanged; failed run 48397299003/1 + F-CI12 noncompliance + all history preserved; local main 3fecfeda untouched",
+ "remaining_scenarios": "provider negative-path aggregate scenarios remain unexercised at provider level (local deterministic verification only) — retained for RGH-1C4; inherited cancellation defect NOW corrected on main via this merge (candidate-side correction verified pre-merge)",
+ "outcome": "PASS — exact accepted successor integrated through authorized merge-commit operation; actual merged-main identity (M d156aca8, parents [715d2cac,58a1633], tree 4f0fba5b) and complete fresh provider-side acceptance verified; eligible for separate RGH-1C3-D formal acceptance and baseline-disposition authorization. RGH-1C3 NOT formally closed; governance-accept NOT required; RGH-1C4 not claimed."
+}

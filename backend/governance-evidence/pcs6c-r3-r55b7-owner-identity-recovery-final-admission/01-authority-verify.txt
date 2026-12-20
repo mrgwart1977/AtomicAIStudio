@@ -1,0 +1,31 @@
+=== R55B7 AUTHORITY + PRESERVATION VERIFICATION (Checkpoint A) ===
+
+REMOTE: main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 / tree
+fd4280cbf49798afae5f5a7adcd98584db01b26d / parents
+[7eeaff37f3623e2a6fe0446da9be2fc88c661cbd,
+ da358b48983f279afa13f79fd9e7bcceea96c396] / PR #253 / CI
+49464062375/1 — verified, no drift.
+SUBSTANTIVE: 7eeaff37 / d6e9db73 / PR #252 / 49453834993/1 / baseline
+5,285 / 394 / 2,190+12 / policy d3b7d962 / 2026-12-15T04:11:37Z.
+
+PREDECESSOR PACKAGES (mechanical verify this stage):
+R55B6: 13 manifest-defined entries, 13/13 verified, 14 physical,
+manifest 165a7232061120b86c787820e691455f18b1e03fe0dacda63e68f1f973aa35df — MATCH.
+R55B5: 15/15, 16 physical, manifest b790656712e95c12… — MATCH.
+R55B4 (dir pcs6c-r3-r55b4-canon-v2-tooling): 16/16, 17 physical,
+manifest 0ec01fc6395a0235a7d992fa41503512ab90f57e68c6bba7ca0383852d9d9363 — MATCH.
+
+WORKSPACE: HEAD b6c84b28; 4 modified (budget_ledger, ecg_runner,
+ecg_spec, test_governance_ecg); untracked execution_custody.py +
+test_governance_execution_custody.py + governance-evidence/ +
+ci-artifacts-* + docs/a8-evidence probes — preserved, no mutations.
+LINEAGE: r1-r6, drivers, launcher/supervisor/sequencer, protected
+runtime/staging, R52 evidence, canonical v1/v2/v3 sources+outputs,
+parser evidence, original manifests — preserved.
+
+INSTALLED TOOLING (static sha256 inspection only, zero invocations):
+D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe 7,209,984 B
+= 9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7 — MATCH
+D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe 4,366,336 B
+= 79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43 — MATCH
+Identical to accepted Option B identities → proceed.

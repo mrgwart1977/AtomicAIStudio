@@ -1,0 +1,33 @@
+{
+  "artifact": "rehp1b-final-scenario-map-regression-inventory",
+  "schema": "rehps0f-d1920/v1",
+  "created_utc_observed": "2026-12-05T15:18:00Z",
+  "deliverables": [19, 20],
+  "scenario_coverage_map_note": "82 negative scenarios retained from REHP-1A readiness matrix; ECG-R9..R12+PCT added scenarios where not covered. Full per-scenario table is the source-matrix cross-reference below; each entry binds identity->requirement->milestone->regression->disposition->preservation->platform->exec/contention/deferred flags.",
+  "scenario_families": {
+    "B1.1_budget_counters": {"ids": "S01-S06", "req": "ECG-R1/R2", "milestone": "1B-core", "cases": "over-budget refuse, exhaustion refuse, counter integrity, negative-value reject, reservation-commit ordering, refund-forbidden", "actual_subprocess": false, "contention": false, "deferred": false},
+    "B1.2_concurrency_atomicity": {"ids": "S07-S14", "req": "ECG-R3/R9", "milestone": "1B-core", "cases": "concurrent reserve single-winner, second refused, lock-held-persistence, uncertain-acquire refuse, contention-bound timeout, lock-file ownership, stale-lock no-auto-delete, reparse/symlink reject", "actual_cross_process_contention": true, "deferred": false},
+    "B1.3_crash_recovery": {"ids": "S15-S22", "req": "ECG-R4/R9/R10", "milestone": "1B-core", "cases": "kill-9 reservation-persists, resume-authorized-only, reservation-vs-terminal-no-refund, crash-before-reserve, crash-inside-lock, stale-lock-recovery-auth-required, commit-then-orphan INDETERMINATE, recovery-auth-binding", "requires_orphan_risk_flag": true, "deferred_partial": "actual kill tests restricted per environment capability"},
+    "B1.4_terminal_idempotency": {"ids": "S23-S28", "req": "ECG-R5/R11", "milestone": "1B-core", "cases": "double-terminal conflict, rerun-refuse, terminal-immutability, terminal-before-outputs invalid, terminal-publish-failure, partial-then-terminal ordering", "deferred": false},
+    "B1.5_spec_validation": {"ids": "S29-S38", "req": "ECG-R6/R12", "milestone": "1B-core", "cases": "schema violations x-bound, argv count/length, env count/length, metadata depth/nodes, timeout bound, exec-type restriction, canonical-digest binding", "deferred": false},
+    "B1.6_identity_binding": {"ids": "S39-S46", "req": "ECG-R6/R10", "milestone": "1B-core", "cases": "spec-digest substitution, exec-id uniqueness, env-var substitution, authorization-content substitution, root substitution, case-alias/junction, digest-recheck-inside-lock, alias-refuse", "deferred": false},
+    "B1.7_receipt_stream": {"ids": "S47-S52", "req": "ECG-R7", "milestone": "1B-core", "cases": "receipt-failure rollback-forbidden, associate-verified-terminal-only, association-digest-mismatch, partial-evidence-receipt, receipt-immutability, progress-vs-terminal", "deferred": false},
+    "B1.8_publication_reliability": {"ids": "S53-S62", "req": "ECG-R8/R11", "milestone": "1B-publication", "cases": "existing-name collision, finalize-fail-partial-preserved, dir-not-atomic, in-place-modify rejected, verify-fail custody=FAILED, invalid-name refuse, missing-output declared-not-fabricated, truncated PARTIAL, restricted-output class, cross-file-no-atomicity", "actual_filesystem_contention": true, "deferred": false},
+    "B1.9_output_custody": {"ids": "S63-S70", "req": "ECG-R10/R12", "milestone": "1B-publication", "cases": "inaccessible-evidence-refuse-not-unused-budget, corrupted-inventory refuse, uncertain-prior refuse, temp-artifact bound, output-collection bound, oversized-output PARTIAL, total-evidence bound, namespace-enumeration bound", "deferred": false},
+    "B1.10_env_fs": {"ids": "S71-S76", "req": "ECG-R8/R12", "milestone": "1B-core", "cases": "readonly-dir fail-closed, unsupported-fs fail-closed, fsync-then-visibility, chmod-persistence-behavior, rename-across-volume reject, cleanup-timeout ORPHAN_RISK", "deferred_partial": "readonly/chmod cases environment-dependent"},
+    "B1.11_pct": {"ids": "S77-S82", "req": "ECG-PCT", "milestone": "1B-boundary/1E-prereq", "cases": "direct-child-only boundary, descendant-escape ORPHAN_RISK, detached-child unsupported, inherited-handle bounded-read, cleanup-uncertainty flag, job-object assessment deferred to separately authorized work", "deferred": "containment impl + actual process-tree regression DEFERRED to ECG-PCT milestone before REHP-1E"}
+  },
+  "scenario_count_vs_test_nodes": "82 scenarios = requirement-level dispositions, NOT 1:1 with pytest nodes; ~42 new regression nodes implement them (several nodes parametrize multiple scenarios; some scenarios share a node; PCT-deferred scenarios have no 1B node)",
+  "proposed_regression_inventory": {
+    "test_governance_ecg_py": {
+      "classes": ["TestEcgSpecValidation", "TestEcgBudgetLedger", "TestEcgLocking", "TestEcgCrashRecovery", "TestEcgTerminalIdempotency", "TestEcgIdentityBinding", "TestEcgReceiptStream"],
+      "estimated_nodes": "~28", "note": "synthetic isolated spec/ledger/lock/reservation/terminal; no app imports; tmp evidence roots"
+    },
+    "test_governance_publication_py": {
+      "classes": ["TestPublicationFinalize", "TestPublicationCollision", "TestPublicationVerify", "TestPublicationPartial", "TestPublicationIntegrity"],
+      "estimated_nodes": "~14", "note": "create-only publication, collision, verification, partial-custody, integrity"
+    },
+    "proposed_collection_delta": "+~42 (DESIGN TARGET until authorized collection)",
+    "all_counts_design_targets": true, "no_pytest": true, "no_supplemental_collection": true
+  }
+}

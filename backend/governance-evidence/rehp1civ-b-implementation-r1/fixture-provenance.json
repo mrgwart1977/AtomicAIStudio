@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-fixture-provenance",
+ "schema": "fixture-provenance/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 sections 8-9",
+ "approved_authority": {
+  "manifest": "backend/ffmpeg-manifest.json",
+  "publisher": "BtbN/FFmpeg-Builds (Timo Rothenpieler — FFmpeg developer; CI autobuild)",
+  "release_tag": "autobuild-2026-11-09-12-42",
+  "ffmpeg_version": "n9.0.2-48-gd4070a14ce",
+  "variant": "win64-lgpl-shared-9.0",
+  "license": "LGPL-2.1+ (no --enable-gpl, no --enable-nonfree; x264/x265/xavs2/xvid/fdk-aac disabled)",
+  "archive_file": "ffmpeg-n9.0.2-48-gd4070a14ce-win64-lgpl-shared-9.0.zip",
+  "archive_sha256_expected": "b0981aea79d223dd78e769ce3c9106e4b3f62f56464e243537e8976d957bb2a6",
+  "ship_files": ["bin/ffmpeg.exe", "bin/ffprobe.exe", "bin/avcodec-63.dll", "bin/avdevice-63.dll", "bin/avfilter-12.dll", "bin/avformat-63.dll", "bin/avutil-61.dll", "bin/swresample-7.dll", "bin/swscale-10.dll"]
+ },
+ "verification": {
+  "archive_sha256_actual": "b0981aea79d223dd78e769ce3c9106e4b3f62f56464e243537e8976d957bb2a6",
+  "archive_digest_match": "PASS — backend/vendor/ffmpeg-n9.0.2-48-lgpl-shared.zip",
+  "exe_sha256": "fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b",
+  "exe_match": "PASS — backend/vendor/ffmpeg/bin/ffmpeg.exe == vendor/ffmpeg-extract/ffmpeg-n9.0.2-48-gd4070a14ce-win64-lgpl-shared-9.0/bin/ffmpeg.exe (byte-identical to approved archive contents)",
+  "ship_inventory": "PASS — 9/9 ship files present in source vendor/ffmpeg/bin",
+  "not_path_substituted": "PASS — winget PATH executable NOT used"
+ },
+ "copy": {
+  "operation": "cp -a backend/vendor/ffmpeg -> AtomicAIStudio-rehp1civb/backend/vendor/ffmpeg",
+  "destination_pre_state": "absent (backend/vendor did not exist in IV-B worktree)",
+  "destination_inventory": "9 files in bin/ + licenses/",
+  "destination_exe_sha256": "fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b",
+  "no_links_or_reparse": "PASS — plain directory copy",
+  "untracked": "PASS — git check-ignore confirms vendor/ffmpeg ignored; git status clean (0 changes)",
+  "no_env_mutation": "PASS — no PATH/registry/installer/resolver changes"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "new_findings": [
+  {
+   "id": "F-2-797",
+   "desc": "OD149 report verified-subset arithmetic error: claimed 96, enumerated 94",
+   "status": "permanent reporting defect"
+  },
+  {
+   "id": "F-2-798",
+   "desc": "OD149 report undercounted OD148 post-failure subsequent supervisor invocations: stated 19, actual 20 (VS-14B omitted)",
+   "status": "permanent reporting defect"
+  },
+  {
+   "id": "F-2-799",
+   "desc": "OD149 report finding-count error: stated six newly registered, actual seven (F-2-790..796)",
+   "status": "permanent reporting defect"
+  }
+ ],
+ "preserved_open": [
+  "F-2-795 (observer async lifecycle defect — root cause confirmed this stage)",
+  "F-2-796 (harness unguarded post-check crash)"
+ ],
+ "preserved_permanent": "F-2-790 unauthorized continuation; F-2-791 unregistered believed-discrepancy; F-2-792/793/794 D1/D2/D3; F-2-766/768/778 OPEN; F-2-770..789 chain"
+}

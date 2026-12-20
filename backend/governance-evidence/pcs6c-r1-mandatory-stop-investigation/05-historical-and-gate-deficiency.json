@@ -1,0 +1,49 @@
+{
+  "schema": "pcs6cr1-historical-deficiency/v1",
+  "historical_push_topology": {
+    "runs": [
+      {
+        "run": 49157399437,
+        "merge": "a65e2291 PR #250 docs/pcs5",
+        "jobs": 7,
+        "all_success": true
+      },
+      {
+        "run": 48788096420,
+        "merge": "e4dc7d6b PR #246 docs closeout",
+        "jobs": 7,
+        "all_success": true
+      },
+      {
+        "run": 48606670980,
+        "merge": "23ba4f48 PR #244 docs/pcs4",
+        "jobs": 7,
+        "all_success": true
+      },
+      {
+        "run": 48464364861,
+        "merge": "c90ade78 PR #240 docs/pcs3",
+        "jobs": 7,
+        "all_success": true
+      },
+      {
+        "run": 48221476031,
+        "merge": "715d2cac PR #238 docs/pcs1",
+        "jobs": 7,
+        "all_success": true
+      }
+    ],
+    "conclusion": "every prior docs-only merged-main occurrence executed the FULL substantive suite (pre-N=3 7-job form) — unconditional main-push qualification is inherited, intentionally retained architecture; not a new defect or an undocumented change"
+  },
+  "gate_deficiency": {
+    "affected_gates": [
+      "P6C-27",
+      "P6C-21",
+      "P6C-23",
+      "P6C-11",
+      "P6C-30"
+    ],
+    "assessment": "P6C-27 verified the OCCURRENCE COUNT (exactly one) correctly but the authorization's nine-record topology expectation was never reconciled against the push-path gate semantics before merge; the if-expressions were inspected during OD135 for triggers only — the event short-circuit was not reasoned through to per-event applicability. Classification: interpretation gap in preintegration verification (evidence was available, reasoning incomplete). OD136 section-18 expectation was derived incorrectly from the PR path, as the authorization itself anticipates; the error does not waive any execution-boundary requirement.",
+    "disposition": "confirmed deficiency, append-only; no PASS disposition retroactively changed"
+  }
+}

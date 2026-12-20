@@ -1,0 +1,71 @@
+=== IMMEDIATE DIFF: r1 f955a2b9 -> r2 ===
+474c474
+<     """F-2-823 corrective: retained-handle owned-process liveness.
+---
+>     """F-2-823/F-2-838 corrective: retained-handle owned-process liveness.
+477c477,479
+<     states fail closed. The borrowed Popen handle is never closed here."""
+---
+>     states fail closed. Identity-query failure, proven mismatch, wait
+>     failure and unexpected results are distinct classes. The borrowed
+>     Popen handle is never closed here."""
+480c482,486
+<         if kernel32.GetProcessId(h) != sp.pid:
+---
+>         ctypes.set_last_error(0)
+>         hid = kernel32.GetProcessId(h)
+>         if hid == 0:
+>             return False, "observation-failed-getprocessid-gle-" + str(ctypes.get_last_error())
+>         if hid != sp.pid:
+481a488
+>         ctypes.set_last_error(0)
+482a490
+>         gle = ctypes.get_last_error()
+487c495,497
+<         return False, "observation-failed-" + str(r)
+---
+>         if r == 0xFFFFFFFF:
+>             return False, "observation-failed-waitfailed-gle-" + str(gle)
+>         return False, "observation-failed-waitresult-" + str(r)
+
+=== CUMULATIVE DIFF: original cf725a71 -> r2 ===
+473,475c473,499
+< def pid_alive(pid):
+<     try: os.kill(pid, 0); return True
+<     except Exception: return False
+---
+> def owned_alive(sp):
+>     """F-2-823/F-2-838 corrective: retained-handle owned-process liveness.
+>     Non-interfering observation only — no os.kill/GenerateConsoleCtrlEvent/
+>     termination. Only RUNNING satisfies a survival assertion; all other
+>     states fail closed. Identity-query failure, proven mismatch, wait
+>     failure and unexpected results are distinct classes. The borrowed
+>     Popen handle is never closed here."""
+>     try:
+>         h = wintypes.HANDLE(int(sp._handle))
+>         ctypes.set_last_error(0)
+>         hid = kernel32.GetProcessId(h)
+>         if hid == 0:
+>             return False, "observation-failed-getprocessid-gle-" + str(ctypes.get_last_error())
+>         if hid != sp.pid:
+>             return False, "identity-mismatch"
+>         ctypes.set_last_error(0)
+>         r = kernel32.WaitForSingleObject(h, 0)
+>         gle = ctypes.get_last_error()
+>         if r == 0x102:
+>             return True, "running"
+>         if r == 0x0:
+>             return False, "terminated"
+>         if r == 0xFFFFFFFF:
+>             return False, "observation-failed-waitfailed-gle-" + str(gle)
+>         return False, "observation-failed-waitresult-" + str(r)
+>     except Exception as e:
+>         return False, "observation-failed-" + type(e).__name__
+568c592
+<             alive = pid_alive(sp.pid)
+---
+>             alive, obs_state = owned_alive(sp)
+570c594
+<             check(r, unrelated_alive=alive)
+---
+>             check(r, unrelated_alive=alive, unrelated_observation=obs_state)

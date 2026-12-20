@@ -1,0 +1,25 @@
+{
+  "artifact": "rehp0-final-assessment-acceptance",
+  "schema": "rehp1a-acceptance/v1",
+  "created_utc_observed": "2026-12-05T14:46:00Z",
+  "type": "create-only acceptance record (DEC-REHP-27/34)",
+  "accepted_assessment": "REHP-0 read-only Release Engineering Hardening architecture assessment — A1-A20 complete, 14 evidence artifacts under backend/governance-evidence/rehp0/",
+  "classification_c_violation": {
+    "description": "rehp0/final-custody-manifest.json: malformed a20 digest field physically written (3204B / 379f8b1e...), detected, corrected in place (3192B / 821e3459...); original bytes not preserved; P2 create-only violated",
+    "owner_disposition": "DEC-REHP-26 — permanent nonblocking historical limitation; NOT retroactive authorization; NOT precedent",
+    "not_eliminated": "the violation is permanently recorded, not erased by corrected hashes"
+  },
+  "temporal_limitation": {
+    "description": "manually estimated created_utc labels in rehp0 artifacts forward-dated ~20-50min vs observed times",
+    "owner_disposition": "DEC-REHP-28 — permanent nonblocking; labels preserved; prospective machine-observed timestamps required"
+  },
+  "incident_reconciliation": "18 distinct incident identities; 20 category-assignments across non-exclusive dimensions — reconciled (DEC-REHP-29)",
+  "checkpoint_preserved": "73aac41d5933d8cec96979aba284a55be461d6f1 unchanged",
+  "evidence_completeness": "rehp0/ 14 artifacts + rehp0-final/ 6 artifacts all byte-verified",
+  "installer": "byte-verified 9435559f...07384 / 76730944 B",
+  "ratified_directions": "DEC-REHP-13..38 as recorded",
+  "remaining_decisions": "exact implementation choices deferred (lock tooling, store location config, S0 wording) — enumerated in readiness artifacts",
+  "acceptance_event_observed": "2026-12-05T14:46:00Z (observed authoring clock)",
+  "boundary": "this accepts the READ-ONLY ASSESSMENT — NOT implementation; no checkpoint promotion; no closure reopen/reclose",
+  "declaration": "REHP-0 architecture assessment ACCEPTED AND COMPLETE with explicitly ratified permanent nonblocking limitations"
+}

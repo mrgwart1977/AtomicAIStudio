@@ -1,0 +1,6 @@
+{
+  "mode": "manifest",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

@@ -1,0 +1,106 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "kind": "closure-status-matrix/v1",
+ "matrix": {
+  "G1/G1-R1": {
+   "closure": "hybrid dispositioned; G1-R1 deferred prerequisite - not implemented"
+  },
+  "GOV-01/G2/G3/G4": {
+   "closure": "closed/effective; G3 enforcing"
+  },
+  "PCS-1/2": {
+   "closure": "OD16; PR #238 merge 715d2cac ancestor"
+  },
+  "PCS-3": {
+   "closure": "OD40; PR #240 merge c90ade78 ancestor"
+  },
+  "PCS-4": {
+   "closure": "OD50; PR #244 merge 23ba4f48 ancestor"
+  },
+  "PCS-5": {
+   "closure": "in progress - candidate c90b528 local-only"
+  },
+  "REHP-0": {
+   "adoption": "n/a",
+   "closure": "finally accepted w/ ratified limitations",
+   "impl": "n/a assessment",
+   "integrated": "n/a"
+  },
+  "REHP-1A": {
+   "closure": "readiness accepted",
+   "impl": "architecture accepted",
+   "note": "evidence-engineering requirements pending implementation authorization"
+  },
+  "REHP-1B-H": {
+   "closure": "FORMALLY CLOSED 2026-12-08T01:39Z DEC-REHP-1136..1137, closeout merge 5ef7a9ca PR #235",
+   "holds": "ECG-PCT + operational adoption prerequisites preserved",
+   "impl": "merged PRs #230-234"
+  },
+  "REHP-1C parent": {
+   "closure": "OPEN",
+   "holds": "IV-E onward, AEC-R13..15",
+   "impl": "partial"
+  },
+  "REHP-1C-IV program": {
+   "closure": "FORMALLY CLOSED via OD69 (IV-0/IV-A/IV-B/IV-D)",
+   "impl": "merged",
+   "note": "closed as consolidated program by IV-D closure record"
+  },
+  "REHP-1C-IV-A": {
+   "closure": "FORMALLY CLOSED 2026-12-09, merge d9a137cd PR #237"
+  },
+  "REHP-1C-IV-B": {
+   "closure": "FORMALLY CLOSED 2026-12-11, merge 0f73761c PR #245"
+  },
+  "REHP-1C-IV-D": {
+   "closure": "FORMALLY CLOSED 2026-12-11T19:30Z, DEC-REHP1C4D-F-OD69, merge e4dc7d6b PR #246"
+  },
+  "REHP-1D": {
+   "closure": "FORMALLY CLOSED DEC-REHP1D1-F-OD75",
+   "holds": "REQ-1D-10 deferred unratified"
+  },
+  "REHP-1E": {
+   "closure": "FORMALLY CLOSED DEC-REHP1E1-F-OD81",
+   "holds": "operational adoption remains held"
+  },
+  "REHP-2": {
+   "closure": "FORMALLY CLOSED DEC-REHP2-C-R1-OD99 2026-12-13T17:41:54Z",
+   "holds": "REQ-2-08 + D8 deferred; installer retained-not-released"
+  },
+  "REHP-3..6/CIPR/ECG-PCT": {
+   "closure": "HELD"
+  },
+  "RGH-1C2": {
+   "closure": "closed - ruleset + protections"
+  },
+  "RGH-1C3": {
+   "closure": "FORMALLY CLOSED DEC-RGH1C3D-OD36, merge d156aca8 PR #239"
+  },
+  "RGH-1C4": {
+   "closure": "FORMALLY CLOSED DEC-RGH1C4D-OD45 2026-12-10"
+  },
+  "RGH-1C5": {
+   "closure": "CLOSED BY OWNER-ACCEPTED NON-IMPLEMENTATION DEC-RGH1C5D-OD55 2026-12-10",
+   "note": "actor separation NOT implemented; shared-principal limitation permanent; Alt G inactive"
+  },
+  "RGH-1D": {
+   "closure": "OPEN - integrated acceptance not satisfied"
+  },
+  "RR-01..04": {
+   "closure": "formally closed"
+  },
+  "RR-05": {
+   "closure": "HELD"
+  },
+  "RR-06": {
+   "closure": "FORMALLY CLOSED - consolidated closeout merged b496072 PR #222, CI 47457973110"
+  },
+  "RR-07": {
+   "closure": "formally closed",
+   "holds": "pin maintenance obligation"
+  },
+  "beta3-C/beta3-D/E": {
+   "closure": "beta3-C formally closed 2026-12-05; beta3-D/E held"
+  }
+ }
+}

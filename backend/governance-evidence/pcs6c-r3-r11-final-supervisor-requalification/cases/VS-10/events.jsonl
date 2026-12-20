@@ -1,0 +1,17 @@
+{"t": 8.1e-05, "t_abs": 1797396508.7073433, "kind": "init", "case": "VS-10", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.000932, "t_abs": 1797396508.70819, "kind": "runtime-verified", "path": "C:\\Python314\\python.exe", "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9", "version": "3.14.7"}
+{"t": 0.008198, "t_abs": 1797396508.7154596, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.009552, "t_abs": 1797396508.7168105, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.009706, "t_abs": 1797396508.7169635, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.513773, "t_abs": 1797396510.221028, "kind": "observe-complete", "elapsed": 1.5041}
+{"t": 1.522398, "t_abs": 1797396510.2296588, "kind": "launched-suspended", "pid": 40596}
+{"t": 1.522684, "t_abs": 1797396510.2299397, "kind": "contained", "pid": 40596}
+{"t": 1.522721, "t_abs": 1797396510.2299755, "kind": "resumed", "pid": 40596}
+{"t": 1.823385, "t_abs": 1797396510.5306444, "kind": "job-members", "pids": [40596, 11980, 44784]}
+{"t": 5.878552, "t_abs": 1797396514.585821, "kind": "fs-event", "action": "removed", "path": "fixture-05.txt"}
+{"t": 5.878708, "t_abs": 1797396514.5859625, "kind": "violation", "vkind": "removed", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt"}
+{"t": 5.878747, "t_abs": 1797396514.5860012, "kind": "stop-latch", "reason": "fixture-removed"}
+{"t": 5.878877, "t_abs": 1797396514.586133, "kind": "observer-shutdown", "submitted": 1, "completed": 1, "cancelled": 0, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 5.88645, "t_abs": 1797396514.593706, "kind": "terminated", "latency_s": 0.000174, "remaining": []}
+{"t": 6.03815, "t_abs": 1797396514.7454093, "kind": "violation", "vkind": "secondary-inventory-diff", "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt"}
+{"t": 6.390035, "t_abs": 1797396515.097295, "kind": "inventory-post", "diffs": 1}

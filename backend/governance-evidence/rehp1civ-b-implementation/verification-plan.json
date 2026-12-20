@@ -1,0 +1,58 @@
+{
+ "artifact": "rehp1civ-b-implementation-verification-plan",
+ "schema": "ivb-verification-plan/v1",
+ "created_utc_observed": "PREDECLARED-BEFORE-EXECUTION",
+ "authority": "DEC-REHP1C4BI-OD58",
+ "candidate": {
+  "commit": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531",
+  "tree": "bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "parent": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "files": ["backend/governance/aec_eval.py (NEW)", "backend/tests/test_governance_aec_eval.py (MODIFY +33 N_B)"]
+ },
+ "environment": {
+  "python": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python (3.14.7, pytest 9.2.0, otel 1.45.3)",
+  "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb/backend",
+  "path_precedence": "tests/conftest.py sys.path.insert(0, worktree backend) resolves app+governance from the candidate worktree (editable-finder bypassed — recorded limitation per IV-A P25)"
+ },
+ "invocations": {
+  "A_collection": {
+   "cmd": "python -m pytest tests --collect-only -q",
+   "expect": "exactly 4,968 nodeids = 4,935 baseline + 33 ratified N_B; all 33 N_B + 12 N_A present; zero removals/renames/dupes; exit 0",
+   "count": 1
+  },
+  "B_focused_new": {
+   "cmd": "python -m pytest tests/test_governance_aec_eval.py -q",
+   "expect": "45 passed (12 N_A preserved + 33 N_B new), 0 failed/skipped, exit 0",
+   "count": 1
+  },
+  "C_related_l2": {
+   "cmd": "python -m pytest tests/test_governance_aec.py tests/test_governance_tei.py tests/test_governance_uem.py -q",
+   "expect": "all collected pass — L2 aec + tei + uem evaluator suites unchanged by IV-B; actual counts recorded; exit 0",
+   "count": 1
+  },
+  "D_existing_gov_infra": {
+   "cmd": "python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -x -q",
+   "expect": "all collected pass (established infra suite), 0 failed, exit 0",
+   "count": 1
+  },
+  "E_governance_verifier": {
+   "ops": [
+    "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified -> exit 0",
+    "python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified -> exit 0",
+    "python -m governance.verify change-inventory --base 23ba4f48f2531f3fbe250146eca6384fc59870a2 --head HEAD --repo C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb -> exit 0; inventory = exactly 2 authorized files (aec_eval.py + test file)"
+   ],
+   "count": "3 verifier invocations"
+  },
+  "F_full_canonical": {
+   "cmd": "python -m pytest tests -q -rs",
+   "expect": "4,968 collected; 4,951 passed + 17 established local skips + 0 failed; exit 0; ANY unexpected skip/xfail/xpass/failure/missing/extra identity -> STOP",
+   "count": 1,
+   "note": "FFmpeg fixture not required (synthetic suite; prior canonical runs carried the standard 17 skips without a copy)"
+  }
+ },
+ "mandatory_regressions": "32-node authoritative inventory subject to originating applicability — runs inside Formal A (collection identity) and Formal F (execution)",
+ "mandatory_stop": "any unexpected count/skip/xfail/xpass/failure/missing/extra identity, schema deviation, import-boundary violation or environment change -> STOP; no retry/repair/supplement; preserve occurrence",
+ "zero_items": "no push, no PR, no CI dispatch, no merge, no promotion, no settings mutation, no credential ops",
+ "exit_custody": "each op: actual process exit status captured immediately — no pipeline masking",
+ "raw_evidence": "per-invocation stdout/stderr captured to raw/ inside this package dir"
+}

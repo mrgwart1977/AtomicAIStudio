@@ -1,0 +1,11 @@
+R48 STAGE REPORT — REMAINING-FRONTIER QUALIFICATION
+4 PASS (VS-16/17/18/19 — incl. fresh VS-18 regression T1-T0=0.0026)
++ VS-20 FAIL -> abort -> 16 selected-suppressed + 16 slice-excluded.
+F-2-846 NEW OPEN — inherited unsatisfiable nviol==1 under the
+dual-observer contract (primary removed + secondary-inventory-diff
+always co-emit for persistent diffs). Single site; siblings
+any(violation) unaffected.
+Outcome: INCOMPLETE FRONTIER QUALIFICATION.
+Next: owner disposition on F-2-846 (bounded r6 primary-only count or
+>=1 semantics) then separately-gated retry of the remaining frontier
+(VS-20..VS-36) or direct fresh complete P3B.

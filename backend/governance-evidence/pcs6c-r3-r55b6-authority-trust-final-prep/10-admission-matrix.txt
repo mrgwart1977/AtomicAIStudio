@@ -1,0 +1,80 @@
+=== R55B6 ADMISSION MATRIX (unique rows, one classification each) ===
+SAT / ODR (owner decision required) / PROSP (prospective-only) /
+BLOCKED / NA-AUTH / FAIL.
+
+A. Authority & custody:
+A-01 remote authority 21c84a6c+tree+parents+PR253+CI: SAT
+A-02 substantive authority 7eeaff37/5,285/d3b7d962: SAT
+A-03 R55B5 package 15/15 + R55B4 16/16 + chain: SAT
+A-04 workspace+ECG+lineage preservation: SAT
+A-05 R52+existing dispositions+baseline: SAT
+A-06 corrected custody checkpoints + variance models: SAT
+
+B. Canonical reconciliation & adoption:
+B-01 v3 identity ebb1688e/18,219 B established: SAT
+B-02 reproducibility pair byte-equal d840d47f: SAT
+B-03 2,996-vs-2,971 reconciliation (2 CI + 23 boundary): SAT
+B-04 +2 attribution (rr07a nodigest-CI) + narrative correction: SAT
+B-05 R55B5 contribution +15 statically verified: SAT
+B-06 reference dispositions supported (27/27): SAT
+B-07 mandatory retention satisfied (0 loss): SAT
+B-08 residual limits bounded (L1-L3, conservative): SAT
+B-09 canonical v3 ADOPTION (prospective custody authority): SAT
+B-10 v1 defect prospective closure: SAT
+B-11 v2 technical defects prospective closure: SAT
+B-12 zero additional canonical invocations: SAT
+
+C. Reference integrity:
+C-01 27-ref registry verified (A21/C5/F1): SAT
+C-02 a3 transcription disposition F: SAT
+C-03 manifest-self final_state verified: SAT
+C-04 aec.py+test candidate-state dispositions: SAT
+C-05 10 intrinsic diagnostics preserved+dispositioned: SAT
+C-06 zero-loss acceptance supported: SAT
+C-07 limitations L1/L2/L3 disclosed: SAT
+
+D. Findings:
+D-01 i5 continued-eligible: SAT
+D-02 i6 scoped closure verified: SAT
+D-03 i7 OPEN bounded-nonblocking (10 conditions met): SAT
+D-04 i8 CLOSED-RECONCILED (control effective): SAT
+D-05 i9 CLOSED-RECONCILED (control demonstrated): SAT
+D-06 i10 CLOSED-RECONCILED (Option B + control): SAT
+D-07 proof-substitution admission rule established: SAT
+
+E. Tooling trust:
+E-01 release identity + digest 127128b0: SAT
+E-02 attestation binding (SLSA/Rekor/workflow/commit): SAT
+E-03 gh.exe provenance d303d8ac/v2.103.3: SAT
+E-04 Sigsum PRESENT-UNVERIFIED preserved: SAT
+E-05 installed tooling identities verified: SAT
+E-06 version checks preserved (not repeated): SAT
+E-07 Option B acceptance (exact artifact only): SAT
+E-08 pre-existing provenance + chronology limitation: SAT
+
+F. Identity & envelope:
+F-01 owner identity deferral (zero key activity): SAT
+F-02 recipient gate open (age1pq1 format only): PO
+F-03 gen-1/gen-2 preserved+verified: SAT
+F-04 cross-gen dedup 0 overlap: SAT
+F-05 supplemental inventory (34/32/3 objects): SAT
+F-06 R55B6 self-reference boundary: SAT
+F-07 index-inclusive bounds verified: SAT
+F-08 margin correction (payload-only vs index-incl): SAT
+F-09 ops 580/64/~22, invocation ceiling 154: SAT
+F-10 capacity D 93.5G/E 839G vs ~4.02G peak: SAT
+F-11 duration provisional 60 min: PROSP
+F-12 execution seal INCOMPLETE: PO (permanent until owner gates)
+
+G. Prohibited-zero:
+G-01 governed behavioral executions: SAT-0
+G-02 tooling invocations/downloads/installs/verifier: SAT-0
+G-03 private-identity access/generation: SAT-0
+G-04 encryption/decryption: SAT-0
+G-05 archive creation/dest-writes/backup transfer: SAT-0
+G-06 repo mutations/publication/integration/promotion: SAT-0
+G-07 baseline 5,285 / PCS-6 blocked / REHP-4 unauthorized: SAT
+
+TOTALS: 59 rows — SAT 56 / PROSP 1 / PO 2 / ODR 0 / BLOCKED 0 /
+FAIL 0 / NA-AUTH 0. (A6+B12+C7+D7+E8+F12+G7=59; 56+1+2=59 —
+mechanically counted)

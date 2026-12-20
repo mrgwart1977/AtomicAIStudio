@@ -1,0 +1,37 @@
+=== R55B8 GATE/INVOCATION LEDGER ===
+
+# | Event | Class | Result
+--+-------------------------------------+--------+----------
+1 | OD210 registration (00)             | ODR    | recorded
+2 | Authority verify: remote/manifests/ | SAT    | all match
+  | workspace/gen1 3,677 rehash         |        |
+3 | R55B7 post-seal +17 applied; carry  | SAT    | 3,040 OK
+  | counters 3,023→3,040 reconciled     |        |
+4 | Rescope recovery verbatim (03)      | SAT    | recorded
+5 | Invocation chronology rebuilt;      | SAT    | 9 occ,
+  | breakdown corrected 5K/3E/1D        |        | corrected
+6 | i11 root-cause + materiality        | SAT    | historical
+  | assessment; controls C1-C5 drafted  |        | deviation
+7 | Gen-1 inventory located + schema    | SAT    | 4104bbfb
+8 | Complete-retention inventory built  | SAT    | 3,926→3,182
+  | 3,182 unique / 2,584,151,598 B      |        | objects
+9 | Boundary extras attributed: ci-* 55,| SAT    | 249 total
+  | a8 7, tooling 59, gov+130           |        |
+10| Sensitivity scan ×3 + 3 hits        | SAT    | PASS —
+    inspected (labels + test fixture)   |        | admitted
+11| Delta attribution: 208,992 index +  | SAT    | 980,000
+    980,000 arithmetic error = 1,188,992|        | defect noted
+12| Index generated exact: 707,927 B    | SAT    | 67a39a98
+    sha 67a39a98… (deterministic)       |        |
+13| Collision/reserved-name check       | SAT    | 0 / 0
+14| Envelope derived + sealed (09):     | SAT    | ≤5.17 GB
+    ≤2,584,925,061 B/dest; 12,740 ops   |        | 12,740 ops
+15| Destination re-verify D/E absent,   | SAT    | create-only
+    capacity + NTFS + mount state       |        | confirmed
+16| Gate-5 PAUSE: consolidated request  | ODR    | pending —
+    issued (file 11); NO destination    |        | awaiting owner
+    writes performed                    |        | admission
+--+-------------------------------------+--------+----------
+Counts: events 16 | SAT 13 | SAT-0 0 | PROSP 0 | ODR 3
+Execution-class invocations this stage: canonical 0, crypto 0,
+behavioral 0, destination writes 0 (Gate-5 hold).

@@ -1,0 +1,27 @@
+R50F STAGE C — DETERMINISTIC QUALIFICATION: COMPLETE (1 session consumed)
+invocation: python.exe probe_r50e.py -> exit 0; first-invocation diagnostics
+captured (tee stdout+stderr + PIPESTATUS). 21/21 vectors ok — all 17
+classes covered (16 base + 5 primary-subtype vectors).
+NOTE ON VECTOR COUNT: actual inventory = 21 vec() calls; prior seals said
+"23" — narrative count error propagated since R50B prep; coverage complete
+(no missing class); reported here for owner disposition.
+V14 QUALIFIED: all 3 legs raised AttributeError at the intended .get access;
+subst leg provenance <r6-postcheck-667-672> line 2 — expected origin+cause.
+PROPAGATION: positive leg PASS (1 primary+1 secondary, no override, no
+abort); negative leg FAIL -> post-check override + set_abort + 36-case
+roster suppression on real CaseLedger; old-formula delta 2/FAIL vs 1/PASS.
+PERSISTENCE: 21 atomic checkpoints (tmp+fsync+os.replace) + complete=T
+final write; qualification-results.json ledger written by extracted
+write_ledger. Unexercised failure paths remain statically verified only.
+STAGE D — ACTUAL VS-20-ONLY OCCURRENCE: PASS (1 occurrence consumed)
+launcher->harness PID 50452, EXITED 0 in 10.016s (120s deadline).
+Ledger: pass=1, executed=1, abort=False, launches=1; VS-20 PASS
+(verdict STOP-INTEGRITY, violation_events=1); 36 NOT-EXECUTED slice
+exclusions; 37 unique terminal identities.
+NATURAL EVENT STREAM: 17 events; violations = removed (primary) +
+secondary-inventory-diff (corroboration) — EXACT reproduction of the R48
+dual-observer trigger that caused FAIL under r5 -> corrected primary
+count 1 -> PASS. Deterministic + natural reproduction both obtained.
+RESOURCES: 6 creations (1 cfg-parse + 1 probe + 1 launcher + 1 harness +
+1 supervisor + 1 workload) of <=6 sealed — compliant; timing compliant;
+zero owned survivors (stray python.exe 39748 = unrelated C:\Python314).

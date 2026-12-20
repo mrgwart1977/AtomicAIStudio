@@ -1,0 +1,74 @@
+{
+  "schema": "pcs6cr2-proposals/v1",
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "correct misleading message + retain exceptions",
+      "boundary": ".github/workflows/ci.yml smoke step only",
+      "change": "capture $_.Exception + $r content; throw truthful failure class (timeout/http-error/empty-models)",
+      "regression": "smoke contract semantics unchanged; only failure-path diagnostics",
+      "failure_injection": "force 500/timeout to verify diagnostics emit",
+      "rollback": "revert workflow edit",
+      "support": "direct — H8 confirmed reproduced"
+    },
+    {
+      "id": "B",
+      "name": "retain backend logs on ALL smoke failures",
+      "boundary": "ci.yml smoke step + artifact upload of smoke dir",
+      "change": "dump err.log+out.log on compat failure too; upload data-dir+logs as artifact",
+      "regression": "new artifact only on failure path",
+      "rollback": "revert",
+      "support": "direct — missing-evidence gap confirmed"
+    },
+    {
+      "id": "C",
+      "name": "separate liveness from compat readiness",
+      "boundary": "backend app readiness endpoint or lifespan warmup",
+      "change": "warm hardware.probe() during lifespan OR add /ready endpoint including compat-path warm state",
+      "regression": "production code; needs tests; startup latency shifts earlier",
+      "rollback": "revert",
+      "support": "structural — cold cost is real (~1s probe + framework)"
+    },
+    {
+      "id": "D",
+      "name": "bound/characterize probe latency",
+      "boundary": "app/services/hardware.py probe",
+      "change": "per-source monotonic timing + log emission",
+      "regression": "log volume +1 line",
+      "rollback": "revert",
+      "support": "evidence-gap closure for future occurrences"
+    },
+    {
+      "id": "E",
+      "name": "governed capability snapshot/cache",
+      "boundary": "new evidence artifact or persisted probe result",
+      "change": "precomputed probe at build/package time",
+      "regression": "staleness policy needed",
+      "support": "OPTIONAL — only if D confirms dominant cost"
+    },
+    {
+      "id": "F",
+      "name": "bounded compat readiness polling",
+      "boundary": "ci.yml smoke step",
+      "change": "up to 3x15s attempts WITH per-attempt diagnostics retained",
+      "regression": "window 15s->45s worst case",
+      "support": "CONDITIONAL — only if transient readiness established by A/B evidence in a future occurrence; not sole remedy"
+    },
+    {
+      "id": "G",
+      "name": "packaging/resource correction",
+      "boundary": "atomic-backend.spec",
+      "change": "none identified",
+      "support": "NOT ESTABLISHED — packaging identical, local build healthy"
+    },
+    {
+      "id": "H",
+      "name": "smoke-side per-request telemetry",
+      "boundary": "ci.yml smoke step",
+      "change": "record attempt elapsed/status/payload to job log",
+      "support": "bundles with A/B"
+    }
+  ],
+  "recommended_minimum": "A+B+H as one bounded workflow-diff candidate (diagnostic fidelity only — no semantics change); C/D as separately authorized production hardening; F only after evidence confirms transient-readiness class",
+  "explicit_non_recommendation": "arbitrary timeout inflation alone is NOT recommended"
+}

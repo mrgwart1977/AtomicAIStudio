@@ -1,0 +1,97 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "entries": [
+  {
+   "bytes": 1046,
+   "file": "acquisition-controls.json",
+   "sha256": "aed8f57d73e8304534891acaf69d4c6c18f941f2a781d49955d65a372c544593"
+  },
+  {
+   "bytes": 1329,
+   "file": "binding-assessment.json",
+   "sha256": "3183ab7ab315d68cc0fa5f09f01f51046ce681ddf683272ddb209e646c7a5b1a"
+  },
+  {
+   "bytes": 566,
+   "file": "candidate-identity.json",
+   "sha256": "5c3fbc08ede2204fce9070f3ce27ff6d2bda0fa0092e1cc77f2b95aeaaf198f9"
+  },
+  {
+   "bytes": 441,
+   "file": "canonical-digests.json",
+   "sha256": "c2dd5ea079d615da86cd2e55fd85aee935e9ec5f1d68740ee827a0bb40b0fe53"
+  },
+  {
+   "bytes": 1030,
+   "file": "canonical-verification.json",
+   "sha256": "aabf07a87200f635ef669ac12e98052ed089a9d3d2f7682b585ef0b47abc61dc"
+  },
+  {
+   "bytes": 1045,
+   "file": "clean-checkout.json",
+   "sha256": "c684c75b5f824b121195e11864da9c320f2103625dd0e41b58be7556ab34063d"
+  },
+  {
+   "bytes": 2021,
+   "file": "failure-analysis.json",
+   "sha256": "1a97aba94865ccbe3633fab4f1bdf27827fd42ec32dc5e457fe89aa833a1360b"
+  },
+  {
+   "bytes": 6363,
+   "file": "findings-and-governance.json",
+   "sha256": "fbbb883e0d672dc059c0588317e1e713f986b67ba5d5771a0d71214ff459a60d"
+  },
+  {
+   "bytes": 665,
+   "file": "gate-adequacy.json",
+   "sha256": "9c2e3a8778d4643242f5bdaea2c350fcb0a9ce17af8e47d764f6660b5f7c0df0"
+  },
+  {
+   "bytes": 5001,
+   "file": "gate-ledger.json",
+   "sha256": "f6a604f88d68b6d25c7d58dd702badb4c60d0c33c0606336cce8c252f0fdbd20"
+  },
+  {
+   "bytes": 32326,
+   "file": "job-150824581051.log",
+   "sha256": "9ab8a9981096c380efba207e9491efcdb9ed1f5474acc2cf53261d35cdda9d0b"
+  },
+  {
+   "bytes": 32542,
+   "file": "job-150824581059.log",
+   "sha256": "830017605e71a787371443f3819147c5623bce889c6a32e91bdcde88b6df3f0f"
+  },
+  {
+   "bytes": 8768,
+   "file": "job-150824722058.log",
+   "sha256": "66e80f3679fd29da6b9b6eb019810c35b72a031f2641dd4b74a6aec8cd92f9a8"
+  },
+  {
+   "bytes": 59822,
+   "file": "job-150825842157.log",
+   "sha256": "fe624ffaa14c31870192904660db52031298224ce7251f829df24791e2b5aa0a"
+  },
+  {
+   "bytes": 1668,
+   "file": "lifecycle-matrix.json",
+   "sha256": "2a084fac3e15d58fe0c6042913272df04fbd9f1232357d2cf1a29a8db06f27c2"
+  },
+  {
+   "bytes": 740,
+   "file": "preservation-and-outcome.json",
+   "sha256": "17820565748c4814161341beea7e317f814b5da7d72bf0ffb79610e37b6a46bf"
+  },
+  {
+   "bytes": 2144,
+   "file": "provider-occurrence.json",
+   "sha256": "a32ab72592fa22f0a9da494f31f4fc05e913cb9c7c96ec71d0a8bc57a2fae132"
+  },
+  {
+   "bytes": 733,
+   "file": "ratifications.json",
+   "sha256": "79d0607a931444f7a79dfec59ee126ca99f2f1c4bbe46123c77492ebb0ab4710"
+  }
+ ],
+ "kind": "custody-manifest/v1",
+ "package": "rehp2-publication-r1-recovery"
+}

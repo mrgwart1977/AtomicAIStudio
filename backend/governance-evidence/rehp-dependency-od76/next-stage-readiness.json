@@ -1,0 +1,220 @@
+{
+ "artifact": "rehp-dependency-od76-next-stage-readiness",
+ "schema": "rehp-readiness-assessment/v1",
+ "created_utc_observed": "2026-12-12T08:36:55Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "dec": "DEC-REHP-DEP-OD76",
+ "candidates": {
+  "REHP-1B-H": {
+   "status": "FORMALLY CLOSED 2026-12-08T01:39:00Z - consolidated-rehp1bh-closure.json (rehp1bh-closure-final/v1, DEC-REHP-1136..1137); doc PR #235 merged exact-head 754ea47e -> 5ef7a9c + merged-main run 47954765231 success; closure record published; 'pending' language in descriptive docs is DRIFT, not state",
+   "outstanding": "none - no action required; earlier 'pending formal closure' characterization corrected"
+  },
+  "broader_REHP-1C": {
+   "status": "all five sub-stages technically complete on main: I-UEM #227, II-TEI #228, III-AEC #229, IV-A #237, IV-B #245; IV program + IV-D formally closed (OD69 record, effective 2026-12-11T19:30:00Z); parent-level REHP-1C consolidated closure NOT executed (explicitly excluded from IV-D closure scope)",
+   "blocking": "does NOT block REHP-1E or REHP-2 ENGINEERING (dependencies are technical, all satisfied); blocks claiming 'REHP-1C formally closed' at parent level; adoption/qualification unaffected at this stage",
+   "required_owner_decision": "whether a parent-level REHP-1C consolidated closeout (doc + acceptance + closure record) is required, or whether the IV-D consolidated closure + sub-stage technical acceptances suffice - an OPEN formal question, cheap to resolve"
+  },
+  "ECG-PCT": {
+   "status": "unimplemented; mandatory pre-adoption gate per rehp1bh-closeout/ecg-r11-r12-pct.json ('containment MUST be established and verified before REHP-1E operational adoption'); 1B supports synthetic direct-child execution only; Job Object containment scope separately assessed; ORPHAN_RISK recorded is not a cleanup guarantee",
+   "dependency_on_1BH": "conceptual only - ECG core technically complete and program formally closed; PCT implementation is a separate authorized stage",
+   "dependency_on_durability": "none identified",
+   "required": "Windows Job Object or equivalent containment implementation + verification; owner authorization; execution environment = Windows dev host or CI-equivalent; human/owner participation = authorization + result review",
+   "relationship_to_1E": "mandatory before 1E OPERATIONAL ADOPTION, not before 1E engineering/synthetic verification (synthetic direct-child execution is the entire supported execution scope; 1E integrated verification runs within it)"
+  },
+  "REHP-1E": {
+   "scope": "integrated foundation verification + acceptance (d1011); MANDATORY pre-qualification; acceptance = end-to-end custody->evidence->completeness->manifest validated",
+   "technical_deps": "REHP-1B/C/D - ALL TECHNICALLY COMPLETE (1B core delivered + 1B-H program formally closed; 1C sub-stages merged + IV closed; 1D formally closed OD75)",
+   "formal_acceptance_deps": "satisfied-in-substance: constituent program closures effective (1B-H, IV, 1D); the parent-1B/1C formal-status question does not block engineering",
+   "existing_coverage": "G3 enforcement chain already executes manifest-verify -> policy-verify -> tested-identity -> change-inventory -> full regression -> evidence-enforce on every backend leg; env identity emits on 3 surfaces; custody->evidence->completeness->manifest path substantially exercised - remaining 1E work is the integrated verification stage + formal acceptance under owner authorization",
+   "missing": "an authorized integrated-verification implementation (likely small bounded scope: integrated scenario records + verification assembly over the existing chain) and a declared 1E requirement inventory (d1011 gives scope+acceptance only - an IV-0-style scoping/assessment stage is the minimum first step)",
+   "adoption_restrictions": "ECG-PCT mandatory before operational adoption; G1-R1 before qualification/enrollment/production; RGH-1D final acceptance",
+   "expected_verification_class": "synthetic integrated verification (no production execution; within existing ECG direct-child capability)",
+   "outstanding_owner_decisions": "1E scoping DEC (requirement inventory + bounded implementation boundary); whether parent-1C closure precedes 1E acceptance",
+   "eligibility": "ENGINEERING-ELIGIBLE NOW"
+  },
+  "REHP-2": {
+   "scope": "reproducible deps + compat control: D3 lock-based resolution, D4 compat smoke, D5 controlled updates, D6 packaging consistency, D7 pin maintenance (d1011); MANDATORY; depends REHP-1D - NOW SATISFIED (1D closed OD75)",
+   "existing_coverage": "environment inventory + compare capability (1D) partially de-risks D6 (312-vs-package comparison precedent exists); ffmpeg sha256-pinning precedent exists; opentelemetry-api==1.45.3 pin under maintenance obligation (RR-07)",
+   "missing": "lockfile mechanism, CI lock-resolution, drift detection, packaging==CI enforcement - a substantive NEW implementation surface",
+   "eligibility": "technically eligible; requires bounded implementation DEC; higher cost/risk than 1E (new infra vs verification of existing chain)",
+   "readiness_classes": "technical eligibility YES; implementation readiness = requires scoping; qualification/adoption/production = held"
+  },
+  "REQ-1D-10": "deferred (owner OD-1D-01 Alternative A) - requires explicit owner disposition; not blocking (was never ratified)",
+  "RGH-1D": "final integrated acceptance - OPEN; blocked until Track A completes; OD56 permits development while deferred",
+  "Track_A": "deferred under OD56 conditional acceptance; archive scope extended to all new evidence incl. this package"
+ },
+ "consolidated_dependency_matrix": {
+  "columns": [
+   "entity",
+   "originating_authority",
+   "technical_deps",
+   "formal_acceptance_deps",
+   "existing_evidence",
+   "outstanding",
+   "engineering_elig",
+   "adoption_elig",
+   "owner_decisions",
+   "min_next_auth",
+   "classification"
+  ],
+  "rows": [
+   [
+    "REHP-1B-H",
+    "DEC-REHP-1066-1105 doc + 1136-1137 closure DEC",
+    "H-chain merged PRs #230-234",
+    "acceptance+doc merge+verification+record - ALL DONE",
+    "rehp1bh-closure/ package + 12 manifests re-verified",
+    "none",
+    "n/a (closed)",
+    "n/a",
+    "none",
+    "none",
+    "CLOSED"
+   ],
+   [
+    "broader-1C",
+    "d1011 + PRs #227-229/#237/#245/#246 + OD69 record",
+    "I/II/III/IV all merged",
+    "parent consolidated closure = OPEN QUESTION",
+    "sub-stage merges + IV-D closure record",
+    "parent closeout decision",
+    "YES for downstream engineering",
+    "n/a (stage itself)",
+    "is parent closeout required?",
+    "bounded closeout DEC if owner requires",
+    "UNRESOLVED-formal"
+   ],
+   [
+    "REHP-1E",
+    "d1011 (MANDATORY, dep 1B/C/D)",
+    "satisfied",
+    "satisfied-in-substance",
+    "G3 chain exercises custody->manifest on every leg",
+    "1E scoping + impl DEC",
+    "YES NOW",
+    "no - PCT gate + G1-R1",
+    "scope 1E requirement inventory; parent-1C reading",
+    "REHP-1E scoping/implementation DEC",
+    "mandatory - ready"
+   ],
+   [
+    "REHP-2",
+    "d1011 (MANDATORY, dep 1D)",
+    "1D closed - satisfied",
+    "n/a yet",
+    "env-inventory compare precedent",
+    "D3-D7 implementation",
+    "YES (post-1D-closure)",
+    "no",
+    "scope D3-D7 boundary",
+    "implementation DEC after/parallel to 1E",
+    "mandatory - eligible"
+   ],
+   [
+    "ECG-PCT",
+    "ecg-r11-r12-pct.json",
+    "ECG core done + closed",
+    "none formal yet",
+    "PCT requirements record",
+    "containment impl+verify",
+    "eligible (separate stage)",
+    "IS the pre-adoption gate",
+    "PCT implementation auth",
+    "bounded PCT DEC before any adoption",
+    "mandatory pre-adoption"
+   ],
+   [
+    "REQ-1D-10",
+    "OD-1D-01 Alternative A",
+    "n/a",
+    "n/a",
+    "deferral decision",
+    "owner disposition",
+    "n/a",
+    "n/a",
+    "ratify scope or formally waive",
+    "owner decision only",
+    "DEFERRED"
+   ],
+   [
+    "RGH-1D",
+    "od56 originating reconciliation",
+    "Track A",
+    "Track A completion",
+    "od56 reconciliation",
+    "Track A execution",
+    "blocked",
+    "no",
+    "Track A disposition",
+    "Track A DEC when archive executed",
+    "mandatory - blocked"
+   ],
+   [
+    "Track-A",
+    "OD56 conditional acceptance",
+    "none",
+    "n/a",
+    "custody rescan clean (607)",
+    "archive execution",
+    "eligible on decision",
+    "n/a",
+    "execute or continue defer",
+    "owner decision",
+    "DEFERRED"
+   ]
+  ]
+ },
+ "alternatives": {
+  "A_1b_h_closure": {
+   "status": "MOOT - already formally closed 2026-12-08; descriptive docs stale",
+   "rank": "n/a - complete"
+  },
+  "B_rehp1e": {
+   "compliance": "deps technically + formally-in-substance satisfied",
+   "readiness": "HIGH - foundation complete and exercised in CI",
+   "value": "HIGH - mandatory integrated acceptance gate",
+   "owner_decisions": "1 (scoping DEC)",
+   "cost": "LOW-MEDIUM (verification-stage over exercised chain)",
+   "risk": "LOW",
+   "reuse": "HIGH - existing G3 chain + custody evidence",
+   "rank": 1
+  },
+  "C_rehp2": {
+   "compliance": "dep satisfied (1D closed)",
+   "readiness": "MEDIUM - no lock infra exists",
+   "value": "HIGH - mandatory",
+   "owner_decisions": "1+ (scope D3-D7)",
+   "cost": "HIGH (new dependency infra)",
+   "risk": "MEDIUM",
+   "reuse": "MEDIUM",
+   "rank": 2
+  },
+  "D_ecg_pct": {
+   "compliance": "pre-adoption gate, not engineering-blocked",
+   "readiness": "LOW - containment unimplemented",
+   "value": "HIGH before any adoption",
+   "owner_decisions": "1",
+   "cost": "HIGH (Windows Job Object impl+verify)",
+   "risk": "MEDIUM-HIGH",
+   "reuse": "LOW",
+   "rank": 3
+  },
+  "E_other_prerequisite": {
+   "candidate": "broader-1C parent consolidated closeout - cheap formal/decision item; whether mandatory is itself unresolved; may fold into 1E DEC",
+   "rank": 4
+  },
+  "F_none": {
+   "status": "not applicable - substantive progression ready",
+   "rank": 5
+  }
+ },
+ "recommendation": "REHP-1E bounded substantive authorization (scoping + implementation DEC) is the minimum justified next substantive action: all originating technical dependencies satisfied, all program-level formal closures effective or satisfied-in-substance, MANDATORY class, verification-class scope exercising the already-running custody->evidence->completeness->manifest chain, lowest cost/risk among substantive options, highest evidence reuse. The broader-1C parent-closure question is an independent cheap owner decision that may be folded into the same DEC. ECG-PCT remains parallel-held as the mandatory pre-adoption gate (not an engineering blocker). Alternative A is moot (1B-H already closed).",
+ "doc_drift_inventory": [
+  "ROADMAP.md ~L71: 'REHP-1B separately gated - no implementation' - STALE (tech-complete; 1B-H closed 2026-12-08)",
+  "ROADMAP.md ~L72: 'REHP-1C-REHP-6 all separately gated' - partially stale (1C sub-stages done, IV closed, 1D closed)",
+  "ROADMAP/AGENTS checkpoint+baseline lines reference older values - stale vs 8539147b/5,010",
+  "AGENTS.md: 'REHP-1B proposed next implementation stage' - stale",
+  "docs/u5d0b-rehp-1b-h-consolidated-closeout.md self-label 'prepared, not effective' - stale vs effective closure record",
+  "NO PCS documentation cycle authorized by this DEC - drift reported additively only"
+ ]
+}

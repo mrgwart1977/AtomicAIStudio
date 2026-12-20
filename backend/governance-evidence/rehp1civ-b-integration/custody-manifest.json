@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ-b-integration",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T04:56:05Z",
+ "root": "backend/governance-evidence/rehp1civ-b-integration",
+ "note": "OD61 Outcome A \u2014 PR #245 merged (M=0f73761c, tree bc5991fd); merged-main run 48709067230/1 all 7 contexts executed+success",
+ "entries": [
+  {
+   "path": "acceptance-decision.json",
+   "sha256": "e42aec164a7de46fd2ca9ccef71c01e6c411be517f0c3df751f89d158036c843",
+   "bytes": 2435
+  },
+  {
+   "path": "merge-record.json",
+   "sha256": "be3b3ed7bd4ad6cc5737e0b7a150bcb9f687b87f9391ef679164887f3dc3474d",
+   "bytes": 1629
+  },
+  {
+   "path": "merged-main-verification-plan.json",
+   "sha256": "3b21ddd7066fc098cb45a414234231c9498db6d8272e650498adeed52ab3d44b",
+   "bytes": 2337
+  },
+  {
+   "path": "merged-main-verification.json",
+   "sha256": "d020a5e38aa8bedee425365b1c15ab5caebff0a4bc2c20b69fa48726db36e7f8",
+   "bytes": 2963
+  },
+  {
+   "path": "raw/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "287b3b60e4ad81ecc63a22ce07466d2d388c2b591df86fcc6a57f615313f11ef",
+   "bytes": 76727292
+  },
+  {
+   "path": "raw/classification-48709067230-1/classify-result.json",
+   "sha256": "51377dcbcd043e38b6a8dfb9e793174e092c8b0c91e6ce872acbfca7905fe7e4",
+   "bytes": 345
+  },
+  {
+   "path": "raw/governance-accept-48709067230-1/accept-result.json",
+   "sha256": "0be1cf15ea1595c2e22eb3fd653d3eb4e84405b7acd6f407b1cebe45a8f6bfb3",
+   "bytes": 862
+  },
+  {
+   "path": "raw/governance-evidence-backend-312-48709067230-1/evidence-backend-312.jsonl",
+   "sha256": "50a5b6baca3fbd1d0984efa813935b8328adf3a87fc30bab6afb67dffcfd2bff",
+   "bytes": 3068199
+  },
+  {
+   "path": "raw/governance-evidence-backend-314-48709067230-1/evidence-backend-314.jsonl",
+   "sha256": "b2651a68ee10349157bfa9677ce542ca95850c6ca81504964eafc1b88e217886",
+   "bytes": 3068199
+  }
+ ]
+}

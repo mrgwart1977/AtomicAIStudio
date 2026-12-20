@@ -1,0 +1,75 @@
+{
+  "artifact": "rehp1bh0r1-r15-r17",
+  "schema": "rehp1bh0r1-r1517/v1",
+  "deliverables": [17, 18, 19],
+  "created_utc_observed": "2026-12-06T21:05:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r15_requirement_evolution": {
+    "confirmed": {
+      "ECG-R17_amended": "authorization-identity continuity: lineage-root identity, parent/child binding, supersession and namespace-relationship records; changing auth_id must not implicitly reset consumed budgets or evade shared-scope obligations",
+      "ECG-R33": "atomic coordination of persistent stop-state, shared-scope obligations, reservation and process-creation decisions at lock-held linearization points including a lineage-scoped launch fence",
+      "ECG-R34": "declared operation classes distinguish preparation from execution; preparation operations are budget-accounted and prohibited from spawning governed execution without explicit nested authority",
+      "ECG-R35": "authorization expiry and revocation as create-only monotonic lineage records evaluated at reservation and launch-fence linearization points; evidence preservation distinct from new execution authority",
+      "ECG-R36": "declared execution-path coverage inventory enumerating mediated and unmediated paths, maintained as evidence"
+    },
+    "provisional_reconciliation": {
+      "ECG-R37_lineage_scoped_launch_fence": {"verdict": "FOLD INTO R33 - the launch fence IS R33's core mechanism; separate identifier would duplicate", "proposed_amendment": "R33 wording already names the launch fence explicitly"},
+      "ECG-R38_crash_consistent_unresolved_execution": {"verdict": "NEW identifier warranted", "proposed_wording": "a committed reservation or launch record lacking its required terminal disposition marks the applicable lineage scope unresolved and blocks further governed execution pending independently-authorized reconciliation", "overlap_check": "extends R3's indeterminate semantics into a blocking obligation - distinct responsibility", "deps": "R3, R33"},
+      "ECG-R39_prospective_continuation_authority": {"verdict": "NEW identifier warranted", "proposed_wording": "resumption of normal governed execution in a stopped scope requires a separately issued prospective continuation grant bound to the immutable stop record; recovery success alone never authorizes continuation", "overlap_check": "R30/R31 cover recovery; the continuation grant is a distinct authority class", "deps": "R28, R30"},
+      "ECG-R40_semantic_input_consumption_binding": {"verdict": "NEW identifier warranted", "proposed_wording": "semantic input binding extends to consumption: prepared-input identity, intended consumer, exact consumer invocation, observation-point verification and declared residual TOCTOU", "overlap_check": "R23/24/26/27 cover preparation+scope; consumption binding (observation point, consumer binding) is additional", "deps": "R23/R24/R26/R27, R33"},
+      "ECG-R41_preventive_ci_command_validation": {"verdict": "FOLD INTO R32 as amendment", "proposed_amendment": "R32 amended: targeted CI recovery authority includes preventive binding of the exact locally mediated recovery command (executable+argv+job) plus detective association of external outcomes", "rationale": "same responsibility family; amendment avoids proliferation"},
+      "ECG-R42_protected_terminal_evidence_capacity": {"verdict": "FOLD INTO R14 as amendment", "proposed_amendment": "R14 amended: capacity accounting includes protected mandatory-record headroom (terminal/stop/recovery classes) that output capture cannot consume", "rationale": "direct extension of the capacity-accounting contract"}
+    },
+    "final_new_identifiers": ["ECG-R33 (stop/reservation/launch atomicity incl. launch fence)", "ECG-R34 (preparation-vs-execution)", "ECG-R35 (expiry/revocation)", "ECG-R36 (coverage inventory)", "ECG-R38 (unresolved execution blocking)", "ECG-R39 (continuation authority)", "ECG-R40 (consumption binding)"],
+    "proposed_amendments": ["ECG-R17 (lineage continuity)", "ECG-R32 (preventive CI command binding)", "ECG-R14 (protected headroom)"],
+    "discarded_provisional": "R37 folded into R33; R41->R32 amendment; R42->R14 amendment - no duplicate identifiers (DEC-280)",
+    "status": "all PROPOSED pending owner ratification - none assigned"
+  },
+
+  "r16_state_transition_matrix": {
+    "convention": "state | trigger | required authority | prerequisites | persistent record | lock boundary | budget effect | capacity effect | allowed next | failure disposition | independent evaluator",
+    "states": [
+      {"state": "active_authorization", "transitions": [{"to": "reserved_execution", "trigger": "reserve()", "authority": "valid spec", "prereq": "namespace init + lineage binding + shared checks pass", "record": "reservation", "lock": "root+namespace", "budget": "-1", "capacity": "projection committed", "next": "launch fence", "fail": "refuse class", "eval": "AEC/UEM post-fact"}]},
+      {"state": "exhausted_authorization", "transitions": [{"to": "n/a", "trigger": "any reserve", "authority": "-", "record": "refusal (bounded)", "budget": "unchanged", "next": "recovery or continuation path only", "eval": "ledger inspection"}]},
+      {"state": "reserved_execution", "transitions": [{"to": "launch_owned", "trigger": "fence entry + shared checks pass", "record": "launch", "lock": "root+namespace held continuously", "budget": "consumed already", "next": "created"}, {"to": "unresolved", "trigger": "expiry/revocation/stop at fence OR crash", "record": "none (absence = unresolved)", "next": "reconciliation"}]},
+      {"state": "launch_owned", "transitions": [{"to": "created", "trigger": "Popen success inside fence", "record": "launch (pid association)", "lock": "held", "next": "running"}, {"to": "launch_failed", "trigger": "Popen raise", "record": "launch_failed", "next": "terminal"}]},
+      {"state": "launch_indeterminate", "transitions": [{"to": "unresolved", "trigger": "crash/unknown inside fence", "record": "absence-of-launch + committed reservation", "next": "reconciliation + ORPHAN_RISK"}]},
+      {"state": "running", "transitions": [{"to": "terminal_pending", "trigger": "exit/timeout/cancel", "record": "output custody", "lock": "none (child runtime)", "next": "terminal"}]},
+      {"state": "terminal_evidence_pending", "transitions": [{"to": "completed", "trigger": "outputs published+verified + terminal published+verified", "record": "terminal+receipt", "next": "lineage obligations cleared"}, {"to": "unresolved", "trigger": "publication failure/crash", "record": "partial", "next": "reconciliation"}]},
+      {"state": "completed", "transitions": [{"to": "n/a (terminal state)", "note": "records immutable"}]},
+      {"state": "stop_latched", "transitions": [{"to": "stop_latched (permanent)", "trigger": "engage inside lock", "record": "stop record", "lock": "root", "budget": "n/a", "next": "blocks reservations/fences in scope; bypassed only by recovery or continuation", "eval": "AEC observes"}]},
+      {"state": "unresolved_execution", "transitions": [{"to": "reconciled->completed/unresolved-cleared", "trigger": "independently authorized reconciliation record", "record": "reconciliation", "lock": "root+namespace", "budget": "not refunded", "next": "scope unblocked per record", "eval": "independent"}]},
+      {"state": "revoked_authorization", "transitions": [{"to": "n/a", "trigger": "revocation record published", "record": "revocation", "lock": "root", "next": "all future reserve/fence refuse; in-flight executions not retroactively killed"}]},
+      {"state": "expired_authorization", "transitions": [{"to": "n/a", "trigger": "fence/reserve evaluates expiry+uncertainty", "record": "refusal", "next": "same as revoked for NEW authority; existing reservations -> unresolved"}]},
+      {"state": "corrupt_state", "transitions": [{"to": "refuse-all", "trigger": "any unparseable required record", "record": "refusal", "next": "independent reconciliation only"}]},
+      {"state": "scoped_recovery", "transitions": [{"to": "recovery_reserved", "trigger": "valid capability + fence", "record": "recovery reservation+exception association", "budget": "recovery's own budget", "next": "recovery execution"}, {"to": "recovery_completed", "record": "terminal flagged recovery", "next": "latch remains; no continuation implied"}]},
+      {"state": "prospective_continuation", "transitions": [{"to": "active_authorization(successor)", "trigger": "separately issued continuation grant + new authorization", "record": "continuation grant + new namespace", "next": "normal governed ops under new authority; stop record preserved"}]},
+      {"state": "unsupported_platform", "transitions": [{"to": "refuse", "trigger": "execute() on platform lacking required primitives", "record": "refusal (bounded)", "next": "observation-only"}]}
+    ]
+  },
+
+  "r17_fault_interruption_matrix": [
+    {"s": "stop after reservation before launch", "expected": "fence check sees ENGAGED -> refuse; reservation -> UNRESOLVED pending reconciliation", "req": "R33/R28/R38", "component": "budget_ledger fence", "regression": "proposed"},
+    {"s": "concurrent launch and stop", "expected": "lock serializes: either refused or legitimately launched; recorded either way", "req": "R33", "component": "fence", "regression": "proposed"},
+    {"s": "crash before process creation", "expected": "kernel releases lock; UNRESOLVED; scope blocked", "req": "R38", "component": "ledger", "regression": "proposed"},
+    {"s": "crash after creation before launch evidence", "expected": "possible orphan -> UNRESOLVED + ORPHAN_RISK reconciliation", "req": "R38/R4", "component": "ledger+runner", "regression": "proposed"},
+    {"s": "crash after unsuccessful exit before stop publication", "expected": "latch publication outcome UNCERTAIN -> fail-closed refuse on next op", "req": "R28/R38", "component": "ledger", "regression": "proposed"},
+    {"s": "missing terminal disposition", "expected": "UNRESOLVED blocks scope; absence of stop != permission", "req": "R38/R3", "component": "ledger", "regression": "proposed"},
+    {"s": "corrupt unresolved record", "expected": "fail-closed refuse; independent reconciliation", "req": "R38", "component": "ledger", "regression": "proposed"},
+    {"s": "alternate authorization namespace", "expected": "same root -> shared scope obligations apply; unrelated root -> new lineage (declared limit)", "req": "R17/R33", "component": "lineage", "regression": "proposed"},
+    {"s": "alternate lineage-root substitution", "expected": "root binding mismatch -> refuse; new root = new lineage (boundary)", "req": "R17", "component": "lineage", "regression": "proposed"},
+    {"s": "replayed recovery capability", "expected": "single-use exec binding -> duplicate refuse", "req": "R30/R15", "component": "ledger", "regression": "proposed"},
+    {"s": "recovery success without continuation", "expected": "latch stays ENGAGED; next normal op refuses", "req": "R39/R28", "component": "ledger", "regression": "proposed - key case"},
+    {"s": "expiry after reservation", "expected": "fence refuses; reservation -> UNRESOLVED", "req": "R35/R38", "component": "fence", "regression": "proposed"},
+    {"s": "revocation during execution", "expected": "running child completes custody; future ops refuse; no retroactive kill", "req": "R35", "component": "ledger", "regression": "proposed"},
+    {"s": "input mutation before consumption", "expected": "observation-point re-hash catches pre-fence mutation; post-fence external mutation = declared TOCTOU residual", "req": "R40", "component": "profile+fence", "regression": "proposed"},
+    {"s": "nested unauthorized invocation", "expected": "governed-path nested op without nested authority -> refuse; arbitrary subprocess -> ORPHAN_RISK flag only", "req": "R34/R29", "component": "ledger", "regression": "proposed"},
+    {"s": "concurrent capacity exhaustion", "expected": "projection under lock -> one succeeds, other refuses", "req": "R14", "component": "ledger", "regression": "proposed"},
+    {"s": "terminal publication failure", "expected": "FAILED disposition; indeterminate -> unresolved", "req": "R11/R38", "component": "publication+ledger", "regression": "proposed"},
+    {"s": "incorrect targeted CI command", "expected": "argv/job mismatch -> refuse before invocation", "req": "R32-amended", "component": "spec+runner", "regression": "proposed"},
+    {"s": "unexpected external CI outcome", "expected": "detective association mismatch classified", "req": "R32", "component": "association", "regression": "proposed - detective"},
+    {"s": "unsupported platform", "expected": "execute() refuses; observation may proceed read-only", "req": "R6 platform", "component": "spec+ledger", "regression": "proposed"},
+    {"s": "unmediated execution outside coverage", "expected": "NO prevention claim", "req": "R36", "component": "n/a", "regression": "unobservable-in-synthetic"}
+  ]
+}

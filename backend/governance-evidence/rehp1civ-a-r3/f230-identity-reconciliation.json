@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp1civ-a-r3-f230",
+ "schema": "rehp1civ-a-r3-f230/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "baseline": 4905,
+ "candidate": 4917,
+ "added": 12,
+ "removed": 0,
+ "renamed": 0,
+ "duplicates": 0,
+ "added_identities": "exactly the 12 N_A observer nodes in tests/test_governance_aec_eval.py",
+ "protected": "all 2190 present and passed in both legs",
+ "na": "all 12 passed local F-R2 + both CI legs",
+ "promotion": "NONE - candidate inventory remains proposed",
+ "disposition": "VERIFIED - net +12 == exactly 12 authorized additions"
+}

@@ -1,0 +1,64 @@
+{
+  "changes": [
+    {
+      "base_sha256": "ec5c82e955968e39337f3411aade7ba9e4a442cc365671eaccf389beab6909e2",
+      "classification": "OTHER",
+      "head_sha256": "7f7d2b68f606d2bb29314fa5850d984be62841439acab8903fdfc37f328931d8",
+      "path": "backend/governance/budget_ledger.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "541dd31fac3b8d3f0a4dc94a60d63c88812e60eca6a9e6ac71700d9d8bc80b81",
+      "classification": "OTHER",
+      "head_sha256": "01580cdb050a1931265319d8bd28ba56d2ce8b462bbd1a23791b9d5efa7ad94d",
+      "path": "backend/governance/ecg_runner.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "4380a7c9ae70afaa36b0abe2a7509b8832bbb73b1134529824648906db256ed1",
+      "classification": "OTHER",
+      "head_sha256": "9ca6f46a9346c97cde4a378a88cf4eb53e37b2f9bd58115a81ff1e8c91809383",
+      "path": "backend/governance/ecg_spec.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "2767480ee6b6a4a8a2cb34861151a6185ec77032a46104ecf30e6ef52759f40a",
+      "path": "backend/governance/input_profile.py",
+      "status": "A"
+    },
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "1a1083799f1582046a28a057cd7a5cd7ac1d6dfefbca5451b16d6fe6f96a2b9d",
+      "path": "backend/governance/lineage.py",
+      "status": "A"
+    },
+    {
+      "base_sha256": "1f994c02bd7030b8cf6608303a555c124dc4868d7240f714cdd67782b148683f",
+      "classification": "OTHER",
+      "head_sha256": "8c7110993750556024a08d77ea33cb12fa404a5b2d5dfae773131e11df3408fa",
+      "path": "backend/tests/test_governance_ecg.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "ee66e9a3cb3170699860e72c4f3383e0ca992a9c91b526b4896a68f4fe8fd4df",
+      "path": "backend/tests/test_governance_input_profile.py",
+      "status": "A"
+    },
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "3a8de30dcf58364a74d87081a70020d7145c6d120e56f45686620335f86bd45a",
+      "path": "backend/tests/test_governance_lineage.py",
+      "status": "A"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

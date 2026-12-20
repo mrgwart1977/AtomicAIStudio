@@ -1,0 +1,45 @@
+{
+ "artifact": "rehp1civ-a-r551c-inventory-execution",
+ "schema": "rehp1civ-a-r551c-ie/v1",
+ "created_utc_observed": "2026-12-08T23:55:00Z",
+ "AR02_immediate_delta": {
+  "range": "10951e33 -> 7f88cbbc",
+  "files": {
+   "backend/app/adapters/timeline_export.py": {"numstat": "+2/-0", "blob_before": "5c7a94a3ea2f975e7adaf2ad32b83b99a7a3334e", "blob_after": "d58fd578e15c0b62f875023d6fb2d94bb0f3227e"},
+   "backend/tests/test_n1d_composite.py": {"numstat": "+39/-0", "blob_before": "e1eb8ff5535d20a4874985df79ff2fdab6e8c9f4", "blob_after": "bf3e377e5a362dda7f83cdd1e88d2f51d4dd765a"}
+  },
+  "total": "41 insertions, 0 deletions — matches expected",
+  "unauthorized_files": "none",
+  "result": "PASS"
+ },
+ "AR02_cumulative_delta": {
+  "range": "15367c35 -> 7f88cbbc",
+  "files": {
+   "backend/app/adapters/timeline_export.py": {"status": "M", "introduced": ["075b2e94 (R5.4 masked-cancel honor)", "0f41c6ad (R5.4.2 guarded terminal arbitration)", "10951e33 (R5.4.4-R1 failure arbitration)", "7f88cbbc (R5.5-1A observed-cancel cleanup ordering)"], "blob": "d58fd578e15c0b62f875023d6fb2d94bb0f3227e", "regression_evidence": "V2-1B 70p + V5-1B full pass", "limitations": "RC-U historical occurrence mechanism unproven (preserved)"},
+   "backend/app/domain/jobs.py": {"status": "M", "introduced": ["075b2e94/0f41c6ad/10951e33 chain — cancel acceptance + terminal arbitration + failure classification"], "regression_evidence": "V5-1B full pass incl. test_jobs.py identities", "limitations": "none new"},
+   "backend/tests/test_c5b_export_cancel.py": {"status": "A", "introduced": "10951e33 (R5.4.4-R1: FR01/FR02 + ER/CR arbitration tests)", "regression_evidence": "14 tests pass in V2-1B and V5-1B"},
+   "backend/tests/test_n1d_composite.py": {"status": "M", "introduced": "7f88cbbc (R5.5-1A additive masked-exit regression)", "regression_evidence": "31 tests pass in V2-1B and V5-1B"}
+  },
+  "all_historically_authorized": true,
+  "result": "PASS"
+ },
+ "AR08_reporting_discrepancy": {
+  "discrepancy": "R5.5-1A report + freeze-proposal narrated test delta '+47/-0'; authoritative numstat = '+39/-0'",
+  "classification": "REPORTING-ONLY — commit content unchanged; immediate inventory authorized; r551a records immutable (correction published as separate reconciliation artifact per create-only convention)",
+  "precedence": "authoritative repository objects + bound raw artifacts > narrative summaries, subject to verified custody — ratified herein",
+  "substantive_mismatch": "none — no source/authority deviation",
+  "result": "PASS"
+ },
+ "independent_execution_reconciliation": {
+  "note": "verified against bound raw artifacts only; no re-execution; no overlapping-identity double counting (V2-1B 70 + V3-1B 87 are subsets of the 4,932 universe; V5-1B is the authoritative full-set occurrence)",
+  "V1-1B": "4,932 collected exit 0 (2.13s) — matches; FR01/FR02/both regressions confirmed present in artifact",
+  "V2-1B": "70 passed exit 0 (46.79s) — matches",
+  "V3-1B": "87 passed exit 0 (30.13s) — matches",
+  "V4-1B": "manifest/policy/change-inventory all exit 0; inventory = exactly 4 authorized files — matches",
+  "V5-1B": "4,915p + 17s + 0f, exit 0, 2094.10s; 4,915+17=4,932 reconciles V1 — matches",
+  "each_once_frozen_order": true,
+  "result": "PASS"
+ },
+ "source_provenance_confirmed": "r551b pre-activation record: loaded module == HEAD blob d58fd578 (LFnorm); subprocess resolution identical; interpreter/pins all verified — re-verified vs records, no re-execution",
+ "result": "PASS"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "rehp1c3-ci-recovery/custody-manifest-v1",
+  "recorded_at": "2026-12-06T06:25:00Z",
+  "scope": "U-5d-0b REHP-1C-III CI recovery (DEC-REHP-219-232, Option B) — all artifacts produced or preserved under backend/governance-evidence/rehp1c3-ci-recovery/",
+  "authorization_chain": [
+    "DEC-REHP-185-203 (original implementation + CI authorization)",
+    "DEC-REHP-215 (separate single focused E3 recovery)",
+    "DEC-REHP-219-232 (Option B: one targeted 3.14 job rerun in run 47604111051)"
+  ],
+  "subject": {
+    "run": 47604111051,
+    "candidate_head": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "tested_merge": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1",
+    "merge_tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "recovery_job": 145963008475
+  },
+  "files": [
+    {"file": "gate0a-checkpoint.json", "sha256": "21084717bc68ec67c7d91ca1fd657afab101db3a26b056da5b99efd80b8bd429", "bytes": 5307, "role": "Gate 0A checkpoint record"},
+    {"file": "stage-r-reconciliation.json", "sha256": "d9a37fda0de159066975e0df3467d654fc6d58bf038ddcabddd48393b2ed4ed3", "bytes": 27006, "role": "Stage R reconciliation (PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS)"},
+    {"file": "stage-s-invocation.json", "sha256": "d372ee0134e56062874e6e80624e9976ae777bec1809d9b845bcedce37d33542", "bytes": 1157, "role": "Stage S single authorized rerun invocation record"},
+    {"file": "stage-t-verification.json", "sha256": "1337b42dcf11138175224899da4e51d6ff326e3ec65ec591ff8359ebd12a45a4", "bytes": 9926, "role": "Stage T scope/identity verification + combined-attempt manifest (DEC-228) + disposition PASS"},
+    {"file": "ci-job-314-attempt2-145963008475.log", "sha256": "6840ede9ef663942ff832f25977c54c47d36fae0b1adec629e2b0dc78972fc42", "bytes": 2352647, "role": "attempt-2 backend (3.14) job 145963008475 complete step log"},
+    {"file": "evidence-backend-314-attempt2.jsonl", "sha256": "1d62c858f06237bc7b96ed35aa4ea3836a00f2794ca3375ddb07149c869b9a56", "bytes": 2936480, "role": "canonical CI evidence, artifact governance-evidence-backend-314-47604111051-2 (artifact id 15973257759; zip sha256 53472deaff9abf96d41d1f10cf5afc3d9683d9d35be03070c534c90f5889ef67)"}
+  ],
+  "external_custody_refs": [
+    "backend/governance-evidence/rehp1c3-recovery/ (attempt-1 custody manifest sha256 af5142cf12828e33af0c69c60c067f87b713841ed6667f0beb4644e2579e6e62: attempt-1 job logs incl. cancelled 3.14 leg, preserved 3.12 evidence sha256 8154323acc8159f68101d9c89d47fcf962bd0c2a55b53d25c3d2770b6420e306, stopped-source preservation, Stage S+E3 record, Formal A-F records)"
+  ],
+  "invariants": [
+    "no source, test, workflow, dependency or timeout modification at any point",
+    "exactly one authorized recovery invocation consumed; no retry authority remains",
+    "attempt-1 cancellation classified as incomplete verification, not pass/fail (DEC-224)",
+    "cross-attempt association is exact and non-transitive (DEC-228)",
+    "no merge performed; none authorized"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "failures": "OD101 Outcome C + OD103 Outcome C + all FAIL/BLOCKED dispositions permanent; publication of predecessor objects as ancestors does not qualify their failed states",
+ "kind": "preservation/v1",
+ "occurrences": "48788096420/1 cancelled + /2 qualifying preserved; 49154658159/1 recorded as docs-only qualified",
+ "predecessors": "1faa14cc + c90b528 immutable in ancestry",
+ "records": "OD100/OD102 reports byte-exact; F-2-251..315 preserved",
+ "worktrees_branches": "b6c84b28, 3fecfeda, all historical branches/worktrees preserved; no cleanup"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "pcs6c-merge-invocation/v1",
+  "command": "gh pr merge 253 --merge --match-head-commit da358b48983f279afa13f79fd9e7bcceea96c396",
+  "exit_status": 0,
+  "invoked_from": "verified repository worktree AtomicAIStudio-pcs6a",
+  "no_repo_flag": true,
+  "merge_commit_only": true,
+  "no_squash": true,
+  "no_rebase": true,
+  "no_auto_merge": true,
+  "no_admin": true,
+  "no_branch_deletion": true,
+  "retries": 0,
+  "executed_utc": "2026-12-15T04:34:02Z"
+}

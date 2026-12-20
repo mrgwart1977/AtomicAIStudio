@@ -1,0 +1,5 @@
+{
+ "cmdline": "\"D:\\pcs6-verify\\runtime\\python312\\python.exe\" -c \"import time;time.sleep(60)\"",
+ "outdir": "D:\\pcs6-verify\\run\\p3b2\\lc\\lc07",
+ "deadline_s": 60
+}

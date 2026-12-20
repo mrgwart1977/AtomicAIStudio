@@ -1,0 +1,162 @@
+{
+  "schema": "pcs6b-gate-ledger/v1",
+  "authorization": "DEC-PCS6B-OD135",
+  "generated_utc": "2026-12-15T05:30:00Z",
+  "gates": [
+    {
+      "id": "P6B-01",
+      "disposition": "PASS",
+      "note": "DEC-PCS6B-OD135 complete: 24 sections + END marker."
+    },
+    {
+      "id": "P6B-02",
+      "disposition": "PASS",
+      "note": "Fresh namespace pcs6b-controlled-publication created."
+    },
+    {
+      "id": "P6B-03",
+      "disposition": "PASS",
+      "note": "Active substantive checkpoint 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd / tree d6e9db73 / PR #252 / occurrence 49453834993/1."
+    },
+    {
+      "id": "P6B-04",
+      "disposition": "PASS",
+      "note": "git ls-remote origin main = 7eeaff37; no drift."
+    },
+    {
+      "id": "P6B-05",
+      "disposition": "PASS",
+      "note": "OD133 promotion-and-closure/v1 + activation-verification records authoritative; no replacement."
+    },
+    {
+      "id": "P6B-06",
+      "disposition": "PASS",
+      "note": "OD134 manifest be61b275 verified 11/11; OD133 13/13; OD132 106/106; OD131 87/87; cumulative 135 packages / 1,744 entries."
+    },
+    {
+      "id": "P6B-07",
+      "disposition": "PASS",
+      "note": "Candidate da358b48983f279afa13f79fd9e7bcceea96c396 / tree fd4280cbf49798afae5f5a7adcd98584db01b26d exact."
+    },
+    {
+      "id": "P6B-08",
+      "disposition": "PASS",
+      "note": "Sole parent 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd verified."
+    },
+    {
+      "id": "P6B-09",
+      "disposition": "PASS",
+      "note": "Exactly two modified tracked files: AGENTS.md, ROADMAP.md."
+    },
+    {
+      "id": "P6B-10",
+      "disposition": "PASS",
+      "note": "Committed diff == postfreeze working diff; 7 insertions / 7 deletions."
+    },
+    {
+      "id": "P6B-11",
+      "disposition": "PASS",
+      "note": "OD134 report section-5 narrative said '01-gate-ledger'; actual sealed member is 00-gate-ledger.json; naming reconciled append-only."
+    },
+    {
+      "id": "P6B-12",
+      "disposition": "PASS",
+      "note": "All OD134 documentation obligations mapped to frozen diff or unchanged authoritative text (01-od134-reconciliation.json)."
+    },
+    {
+      "id": "P6B-13",
+      "disposition": "PASS",
+      "note": "Full digests recovered: set 3a27b1e2919a230a71096789781ab8fe6c661a9a70bd117f84ade7b591e91964; order 288d08e5e5596588871d5d25723fdb81a5ee1d5f9e070bff2581f069b3882ff6; plan bd1c3d079d4a44be1a8b679adcfb6eb4103bf7af5e2d45b000cf580d5f07ca07."
+    },
+    {
+      "id": "P6B-14",
+      "disposition": "PASS",
+      "note": "Ratified recipes nodeid-set-lf-utf8/v1, nodeid-order-lf-utf8/v1, partition-sha256-be64modn/v1 confirmed."
+    },
+    {
+      "id": "P6B-15",
+      "disposition": "PASS",
+      "note": "5,285 active; 5,180 and 5,138 preserved historically; 394 mandatory; Tier-1 2,190+12; policy d3b7d962 unchanged."
+    },
+    {
+      "id": "P6B-16",
+      "disposition": "PASS",
+      "note": "N=3 partition documented: plan bd1c3d07, shards 1,770/1,740/1,775."
+    },
+    {
+      "id": "P6B-17",
+      "disposition": "PASS",
+      "note": "CIPR-10 MET + REHP-3 closure documented with both-occurrence timings; OD126 NOT-MET and OD124 preserved."
+    },
+    {
+      "id": "P6B-18",
+      "disposition": "PASS",
+      "note": "Findings + residual risks documented; F-2-352 monitoring open; permanent register preserved."
+    },
+    {
+      "id": "P6B-19",
+      "disposition": "PASS",
+      "note": "Dependency/packaging documented: 39 backend wheels/shard distinct from 38 package wheels, pip 26.3, D4=1, dep-ref-transfer/v1, packaging PASS."
+    },
+    {
+      "id": "P6B-20",
+      "disposition": "PASS",
+      "note": "REHP-3 closed in ROADMAP; REHP-4-6/AEC-R13..15/ECG-PCT/G1-R1 + all standing holds preserved."
+    },
+    {
+      "id": "P6B-21",
+      "disposition": "PASS",
+      "note": "Maintained classifier scripts/ci/classify.py (ci-classify/v1): *.md basenames are doc-safe; docs-only classification expected; fail-CLOSED fallback."
+    },
+    {
+      "id": "P6B-22",
+      "disposition": "PASS",
+      "note": "governance-accept maintained contract: PR + backend=false -> union inapplicability legitimate ({skipped,success}); evaluate.py emits accept-result.json ci-accept/v2."
+    },
+    {
+      "id": "P6B-23",
+      "disposition": "PASS",
+      "note": "Ruleset 26991619 active; strict checks; SHA pinning; no bypass; no mutation."
+    },
+    {
+      "id": "P6B-24",
+      "disposition": "PASS",
+      "note": "7 required contexts: changes, frontend, tauri-check, package, backend (3.12), backend (3.14), governance-accept."
+    },
+    {
+      "id": "P6B-25",
+      "disposition": "PASS",
+      "note": "Remote branch docs/pcs6-rehp3-sync absent; gh pr list --head -> no conflicting PR; repo mrgwart1977/AtomicAIStudio."
+    },
+    {
+      "id": "P6B-26",
+      "disposition": "PASS",
+      "note": "on.push.branches=[main] -> branch push triggers zero CI; PR creation triggers exactly one pull_request occurrence; per-ref concurrency group."
+    },
+    {
+      "id": "P6B-27",
+      "disposition": "PASS",
+      "note": "Expected: changes + governance-accept success; unions skipped legitimately; shard matrices do not materialize; frontend/tauri/package skipped; ~7 job records."
+    },
+    {
+      "id": "P6B-28",
+      "disposition": "PASS",
+      "note": "b6c84b28 dirty worktree, 3fecfeda stale main, impl/rehp3-cipr, all historical worktrees untouched."
+    },
+    {
+      "id": "P6B-29",
+      "disposition": "PASS",
+      "note": "<2h; 74 GiB free; 1 push + 1 PR + 1 occurrence + 1 attempt authorized; zero tracked edits/commits."
+    },
+    {
+      "id": "P6B-30",
+      "disposition": "PASS",
+      "note": "All prepublication obligations satisfied; publication proceeds under exact-one-occurrence plan."
+    }
+  ],
+  "summary": {
+    "total": 30,
+    "pass": 30,
+    "fail": 0
+  }
+}

@@ -1,0 +1,96 @@
+{
+ "record": "rehp1d1-acceptance-gate0a-and-reconciliation",
+ "authority": "DEC-REHP1D1-F-OD75",
+ "predecessor": "DEC-REHP1D1-I-OD74",
+ "created_utc_observed": "2026-12-12T08:06:53Z",
+ "gate0_0A": {
+  "FA-1D-01": "PASS - complete 22-section authority received with END OF AUTHORIZATION marker",
+  "FA-1D-02": "PASS - fresh namespace rehp1d1-acceptance (did not exist)",
+  "FA-1D-03": "PASS - custody rescan: 131 manifests/605 entries, 0 mismatches, 0 missing; governed program chain 75/352 (receipt chain through OD74)",
+  "FA-1D-04": "PASS - live main 8539147b/tree a9491c38/parents [e4dc7d6b,e60e9ce]; no advancement (ls-remote + commits API)",
+  "FA-1D-05": "PASS - PR #247 MERGED at exact head e60e9ce; merge commit 8539147b",
+  "FA-1D-06": "PASS - OD70 scope recovered: rehp1a-d1011/v1 + A13 + A4/D2 + 10-req matrix (rehp1d0-scope/scope-recovery-and-matrix.json)",
+  "FA-1D-07": "PASS - OD71 implementation verification recovered: V1-V8 on 9b2f481a, 4999/4982/17/0/exit0",
+  "FA-1D-08": "PASS - OD72 successor verification recovered: R1-V1..V8 on e60e9ce, 5010/4993/17/0/exit0",
+  "FA-1D-09": "PASS - OD73 exact-head provider verification recovered: run 48915284345/1, 7 contexts, legs 5010/5000/10/0",
+  "FA-1D-10": "PASS - OD74 fresh merged-main verification recovered: run 48935595173/1, 7 contexts, legs 5010/5000/10/0",
+  "FA-1D-11": "PASS - F-1D-51 authority chronology recovered (see findings)",
+  "FA-1D-12": "PASS - F-1D-52 verification chronology bound (V1-V8@9b2f481a, R1-V1..V8@e60e9ce, 9d140454 superseded)",
+  "FA-1D-13": "PASS - F-1D-53 schema identity reconciled additively (env-identity/v1 actual; colon notation was narrative)",
+  "FA-1D-14": "PASS - F-1D-54 artifact custody complete (8 artifacts OD74, ids/bytes/digests/expiry)",
+  "FA-1D-15": "PASS - F-1D-55 cross-attempt requirement disposition (see findings - satisfied, empirical attempt-2 absence preserved as limitation)",
+  "FA-1D-16": "PASS - F-1D-56 Tier-2 inventory distinction (accepted 404/14 vs candidate 446/15)",
+  "FA-1D-17": "PASS - F-1D-57 documentation/closure authority recovered (see findings - Outcome A)",
+  "FA-1D-18": "PASS - F-1D-58 REQ-1D-01..10 individual dispositions (see requirement_dispositions)",
+  "FA-1D-19": "PASS - F-1D-59 promotion/closure mechanism established (single create-only promotion-and-closure/v1 record)",
+  "FA-1D-20": "PASS - F-1D-60 next-stage ordering recovered (REHP-1B-H parallel; ECG-PCT pre-adoption; REHP-1E/REHP-2 downstream-held)",
+  "FA-1D-21": "PASS - consolidated accounting: mandatory 192/192, IV 270/270, env 241/241",
+  "FA-1D-22": "PASS - canonical collection reconciliation: 4968+42=5010 exact; DEC-proposed digest verified under emitted-order serialization; established sorted-set recipe yields 798a838e - both recorded",
+  "FA-1D-23": "PASS - environment contract + artifact acceptance verified (env-identity/v1, 6 qualifying records, check PASS x6)",
+  "FA-1D-24": "PASS - comparison + equivalence limitations preserved (documented class only; no byte-exact/machine-equivalence overclaim)",
+  "FA-1D-25": "PASS - historical failures + procedural limitations preserved (OD58 F, supersessions, OD73 applicability discrepancy)",
+  "FA-1D-26": "PASS - A+ governance + protected settings unchanged (ruleset 26991619, 7 contexts @15368, SHA pins, AT-01..10)",
+  "FA-1D-27": "PASS - original worktree b6c84b28 + 4 modified tracked files +294/-68 + stale main 3fecfeda + all branches preserved",
+  "FA-1D-28": "PASS - OD56 residual-risk acceptance continuity (bounded acceptance record; no new material risk; custody verified)",
+  "FA-1D-29": "PASS - independent holds preserved (RGH-1D open; REHP-1B-H, ECG-PCT, REQ-1D-10, REHP-1E/REHP-2, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, Req-4, worktree disposition, production/release/external-calls/downloads/spending)",
+  "FA-1D-30": "PASS - single create-only promotion+closure mechanism (promotion-and-closure/v1, mirrors rehp1civ-b-acceptance precedent)"
+ },
+ "findings": {
+  "F-1D-51": "OD73 applicability-correction chronology: sealed OD72 record (rehp1d1-implementation-r1/correction-and-successor-record.json F-1D-21) carried incorrect predeclaration \"frontend legitimately skips\" (classifier maps workflow paths to backend+tauri+package only). Pre-push during OD73 the ratified classifier (scripts/ci/classify.py ci-classify/v1) was inspected directly: ^\\.github/workflows/ maps to ALL FOUR groups incl. frontend. Correction recorded contemporaneously in-session pre-push; disclosed to owner in OD73 report section 7 before any mutation relied on it; provider classification artifact (run 48915284345) confirmed all-true groups = actual accepted behavior. Originating authority for correction: OD73 execution-class preflight duty to verify actual classifier vs predeclaration before publication. Historical procedural limitation preserved: the sealed OD72 record permanently contains the incorrect predeclaration; no record modified, no retrospective waiver; actual behavior strictly stronger. OD74 + this DEC rely on actual verified behavior.",
+  "F-1D-52": "OD71 V1..V8 bound to 9b2f481a (tree fd767f89, parent e4dc7d6b): V1 static PASS, V2 4999=4968+31, V3 31/31, V4 435/435, V5 verifier, V6 manifest/policy, V7 4999/4982/17/0/exit0 30m55s, V8 clean. OD72 R1-V1..V8 bound to e60e9ce (tree a9491c38, parent 9b2f481a): R1-V7 5010/4993/17/0/exit0 30m09s. Superseded 9d140454 (pre-V7 first freeze, warn-mode) preserved in branch ancestry.",
+  "F-1D-53": "schema identity: actual contract + all six retained artifacts carry \"env-identity/v1\" (slash); inventory sub-schema \"resolved-inventory/v1\". Prior narrative used \"env-identity:v1\" (colon). Reconciled additively: authoritative identifier = env-identity/v1; colon form was reporting notation only; no artifact or record modified.",
+  "F-1D-54": "OD74 artifact custody: classification 16599789227/373B/f63e407d; governance-accept 16602159178/410B/37752650; evidence-312 16602567786/184563B/f87cc36e; evidence-314 16602526288/184563B/6c54256b; env-312 16602960436/1690B/15b1541b; env-314 16602022166/1618B/99e01fc4; env-package 16600157198/1691B/39e04fbb; nsis 16600611560/76729093B/b26ef110 (14-day expiry). All raw archives + extracted members retained; receipt manifest 6a64e88d, 10 entries, byte-verification PASS.",
+  "F-1D-55": "REQ-1D-08 originating text (rehp0-a4 D2): \"compare across attempts\"; OD70 matrix: \"compare inventories across attempts\". Recovered requirement class: retained comparable artifacts + binding-independent comparison capability + demonstrated comparison. Established: (a) binding-independent capability = compare subcommand normalizing binding fields (implemented + tested); (b) local synthetic comparison exercised in test nodes; (c) actual cross-environment comparison performed OD73 (312 vs 314 vs package, documented_equivalence equal=false - honest non-equality); (d) actual PR-to-merged-main cross-occurrence comparison OD74 (3 same-job compares, all equal, zero drift). Not realized: same-run cross-attempt (attempt-1 vs attempt-2 of one run) - no second attempt exists; no rerun/dispatch authorized or performed. Determination: the originating text requires comparable retained artifacts and comparison - it does NOT mandate fabricating an empirical attempt-2 occurrence. Requirement SATISFIED by demonstrated capability + actual cross-occurrence comparisons; absence of empirical same-run cross-attempt evidence preserved explicitly as a limitation, not silently claimed.",
+  "F-1D-56": "Tier-2 distinction: accepted 404 nodes/14 files (IV-B acceptance) vs candidate 446 nodes/15 files (verified in merged-main collection: 446 test_governance_* nodeids across 15 files incl. new test_governance_environment.py). Tier-2 is descriptive inventory - promotion does not alter Tier-1 mechanical membership.",
+  "F-1D-57": "documentation/closure authority: originating chain (rehp1a-d1011 acceptance line, A13, A4/D2, OD70 matrix + assessment) carries NO merged-documentation requirement for REHP-1D scope; OD72 report minimum-next chain was publication -> integration -> acceptance (no doc-merge step). The IV-D-style merged closeout doc is a program convention applied by owner DEC in those stages, not a ratified REHP-1D requirement - not imported by analogy. DEC-OD75 supplies the single-record mechanism explicitly. Outcome A established: no separate merged documentation required.",
+  "F-1D-58": "REQ-1D-01..10 individual dispositions - see requirement_dispositions below",
+  "F-1D-59": "authorized mechanism: ONE complete authoritative create-only promotion-and-closure-record.json (promotion-and-closure/v1), published inside the rehp1d1-acceptance package; activation effective at sealed-package publication timestamp (F-IVD-55 precedent: receipt created_utc_observed is authoritative effective time); no commit/push/PR/merge - pure create-only evidence publication in governed worktree.",
+  "F-1D-60": "ordering: REHP-1B (technical dep) satisfied via hardening chain; REHP-1B-H formal closure parallel-held (governance acceptance act, not technical prerequisite); ECG-PCT mandatory before REHP-1E operational adoption - non-blocking for this engineering stage (zero technical intersection); REHP-1C-IV consolidated closure effective OD69; REHP-1E depends 1B/C/D - held; REHP-2 depends 1D - held. No downstream implementation authorized by this closure."
+ },
+ "requirement_dispositions": {
+  "REQ-1D-01": "SATISFIED - interpreter identity captured (observed interpreter{implementation,version,platform,machine,pytest} in env-identity/v1 + canonical evidence headers)",
+  "REQ-1D-02": "SATISFIED - platform identity captured (platform{system,release,machine} + env_key source-platform-pymajor.minor + CI binding fields)",
+  "REQ-1D-03": "SATISFIED - resolved-inventory identity captured (resolved_inventory{count,entries[name,name_reported,version,status],identical/conflicting duplicates,completeness,sha256})",
+  "REQ-1D-04": "SATISFIED - D2 artifact on every CI backend leg (emit+check steps post-install on backend-312/314; required attempt-specific upload if:always()&&!cancelled() with if-no-files-found:error; 4 backend-leg records retained across 2 occurrences)",
+  "REQ-1D-05": "SATISFIED - D2 artifact on packaging job (emit+check+upload on package job; 2 retained package records)",
+  "REQ-1D-06": "SATISFIED - local retention: create-only retain_bytes (pid-owned .partial + fsync + os.link O_EXCL) + governed evidence-package custody (rehp1d1-publication + rehp1d1-integration)",
+  "REQ-1D-07": "SATISFIED - deterministic artifact: normalized (lowercase, [-_.] collapse) sorted entries; binding-independent inventory sha256 identical across occurrences (fbc0f98c/9a692ec4/d8842422 stable OD73==OD74); record_sha256 self-referential-free; recomputed digests verified in check",
+  "REQ-1D-08": "SATISFIED - compare across attempts: compare subcommand + 3 cross-environment compares (OD73) + 3 same-job cross-occurrence compares (OD74) all honest (equal=false where differing, equal=true where matching); empirical same-run attempt-2 evidence absent - preserved as explicit limitation (F-1D-55)",
+  "REQ-1D-09": "SATISFIED - documented-equivalence semantics implemented: documented_equivalence{basis A13 same interpreter+dep set+source, equal, claim} - equivalence CLASS claim only, never byte-exact/integrity/machine equivalence; asserted-vs-observed classes preserved",
+  "REQ-1D-10": "DEFERRED (not satisfied, not required for this closure) - owner OD-1D-01 Alternative A: unratified standalone env-validation enforcement mechanism explicitly deferred; never in ratified acceptance line (OD70 marked UNRESOLVED pending scope decision); deferral compatible with formal closure of ratified mandatory scope; strict in-contract validation (schema/digest/canonicalization/binding/comparison/completeness) IS implemented - the deferred item is only the standalone pre-verification enforcement gate"
+ },
+ "collection_reconciliation": {
+  "arithmetic": "4,968 accepted + 42 authorized env identities = 5,010; zero unauthorized removals/additions/renames/duplicates (verified by exact set diff OD74-312 evidence vs IV-B 4968 collection: added 42 all test_governance_environment.py, removed 0)",
+  "od71_preserved": "all 31 OD71 env identities preserved; 11 OD72 additions -> 42 total",
+  "digests": {
+   "previous_baseline_4968": "f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8 (recipe: sha256 over LF-joined lexically-sorted nodeids, no trailing LF - verified reproduction on 6 independent collection records)",
+   "promoted_baseline_5010_DEC_proposed": "2d5444cf131ff070f937f2a6aa1cba4502dae726790cece71883c56d320e2180 (recipe: sha256 over LF-joined emitted-order nodeids - verified identical on all 4 provider legs)",
+   "promoted_baseline_5010_sorted_set_recipe": "798a838e097912ebffe4441de9b82677f7ddbce2f480956bfdcbf57650879db1 (historical canonical-SET recipe applied to 5010 - recorded for cross-recipe continuity; identical underlying identity set)",
+   "reconciliation_note": "DEC-proposed value verifies under emitted-order serialization of the retained canonical collection record; the historical canonical-set digest used sorted serialization. Both pin the identical verified 5,010-node identity set. Owner-proposed value activated with exact serialization recorded; discrepancy characterized additively, no record modified."
+  },
+  "historical_baselines": "4,905 / 4,932 / 4,935 / 4,968 (f6b72fad) preserved immutably"
+ },
+ "implementation_boundary": {
+  "files": [
+   "backend/governance/environment.py (new, blob d2cd0efb)",
+   "backend/tests/test_governance_environment.py (new, blob c404df5f)",
+   ".github/workflows/ci.yml (modified, blob 3e7cc5db)",
+   "backend/tests/test_governance_verifier.py (modified, blob fe5aef6d)"
+  ],
+  "cumulative_diff": "+997/-1 vs e4dc7d6b (verified OD73)",
+  "merged_tree": "a9491c38561edaa39cee776c9d8670e564ab6eff = authorized successor tree (blobs verified on tree)",
+  "stdlib_only": "importlib.metadata only; no new dependencies; evidence_schema/reporter/verifier/classifier/evaluator/manifest/policy/app-domain/fixtures untouched"
+ },
+ "tier_policy_preservation": "Tier-1 2,190+12 mechanical membership unchanged; manifest 5aeb48be; policy d3b7d962; frozen provider skips 10; established local skips 17; gov-executable 79; Tier-2 descriptive 446/15 effective on this acceptance; no policy/manifest/verifier/skip-authority mutation",
+ "env_contract_acceptance": "env-identity/v1 accepted: interpreter+platform identity; declared/observed/derived/unknown classes; installed-distribution metadata inventory; deterministic canonicalization; normalization + identical/conflicting duplicate semantics; completeness validation; binding-independent inventory digest; complete-record digest; strict schema + bounds (4096/200/128, HEX64/HEX40, allowlisted fields); independent expected-binding check; create-only local retention; 3 post-install emit surfaces; required missing-file error uploads; attempt-specific retention; privacy minimization (no credentials/paths/machine ids); A13 documented-equivalence semantics. Limitations preserved: asserted execution bindings; installed-metadata observation only; candidate-controlled workflow trust; NO package-integrity/provenance/SBOM/machine-equivalence claim",
+ "artifact_comparison_acceptance": "six qualifying env records (3 OD73 + 3 OD74), each complete, schema env-identity/v1, independently checked PASS x6 with externally supplied bindings; 3 same-job cross-occurrence comparisons all equal (interpreter/platform/env_key/inventory identical, documented_equivalence equal A13); positive provider emission/retention evidence recorded separately from static negative-path evidence; no destructive experiment; absence of same-run cross-attempt evidence preserved",
+ "closure_authority_decision": "Outcome A - no separate merged documentation required; single authoritative create-only record mechanism",
+ "historical_limitations": "OD58 Formal F permanently FAILED (preserved); OD66 attempt-1 permanent failure + OD68 supplementary acceptance; superseded 9d140454; OD73 applicability predeclaration discrepancy (corrected pre-push, disclosed, actual stronger); unresolved historical causation items unchanged; procedural noncompliance items preserved unmodified",
+ "od56_residual": "bounded residual-risk acceptance continuity: no evidence loss/custody corruption/storage failure/material drift observed (605-entry rescan 0 mismatches); Track A deferred; outstanding durability obligations unchanged; risk assumption validity reported per GR-79",
+ "consolidated_accounting": {
+  "mandatory": "OD71 32 + OD72 32 + OD73 64 + OD74 64 = 192/192",
+  "ratified_iv": "OD71 45 + OD72 45 + OD73 90 + OD74 90 = 270/270",
+  "environment": "OD71 31 + OD72 42 + OD73 84 + OD74 84 = 241/241",
+  "note": "per-occurrence accounting only - never aggregated into fictitious single run; inventories not assumed disjoint"
+ }
+}

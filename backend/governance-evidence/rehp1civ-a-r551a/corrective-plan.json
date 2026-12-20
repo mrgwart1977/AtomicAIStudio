@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1civ-a-r551a-exec-plan",
+ "schema": "rehp1civ-a-r551a-plan/v1",
+ "created_utc_observed": "2026-12-08T19:45:00Z",
+ "candidate_state": "10951e33 + UNCOMMITTED correction (timeline_export.py +2/-0 net; test_n1d_composite.py +47/-0 net)",
+ "environment": "backend/.venv-r544 (Python 3.14.7; pytest 9.2.0; sqlalchemy 2.1.10; fastapi 0.165.2; otel-api 1.45.3; editable->r544; ffmpeg fixture fcdcbcb2 verified)",
+ "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-r544/backend",
+ "frozen_sequence": {
+  "E1-collection": ".venv-r544/Scripts/python -m pytest tests/test_n1d_composite.py --collect-only -q — expect 31 node ids incl. test_composite_masked_exit_cancel_cleans_output; exit 0",
+  "E2-corrective": ".venv-r544/Scripts/python -m pytest tests/test_n1d_composite.py -k cancel -x -q — expect 2 passed (observed-cancel original + masked-exit new), exit 0",
+  "E3-adjacent": ".venv-r544/Scripts/python -m pytest tests/test_n1d_composite.py tests/test_c5b_export_cancel.py -x -q — expect 45 passed (31+14), exit 0",
+  "E4-governance": [
+   ".venv-r544/Scripts/python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified — exit 0",
+   ".venv-r544/Scripts/python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified — exit 0"
+  ],
+  "post-commit-change-inventory": ".venv-r544/Scripts/python -m governance.verify change-inventory --base 15367c35... --head HEAD --repo <worktree> — expect 4 files: jobs.py, timeline_export.py, test_c5b_export_cancel.py, test_n1d_composite.py"
+ },
+ "not_authorized": "full backend suite, CI, historical reruns, extra exploratory/diagnostic tests",
+ "mandatory_stop": "any unexpected failure/count/skip/exit-code/environment mismatch",
+ "evidence": "stdout captures -> rehp1civ-a-r551a/ + sha256 custody",
+ "lint_parity": "test file 16 findings vs baseline 21 (net -5: module-level names now used); adapter 3 = baseline; zero new debt"
+}

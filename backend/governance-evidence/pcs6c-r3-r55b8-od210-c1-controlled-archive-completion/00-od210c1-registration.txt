@@ -1,0 +1,19 @@
+=== OD210-C1 REGISTRATION ===
+Registered once. Bound to OD210 + sealed R55B8 Gate-5 prep
+package (manifest 1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808).
+Not a replacement for OD210; all OD201–OD210 safeguards remain
+binding except as prospectively amended.
+
+Owner decisions (§3): conditional R55B8 acceptance TRUE;
+complete-retention inventory TRUE subject to sealed mappings;
+expanded envelope APPROVED; corrected backup destination
+APPROVED; i11 closure CONDITIONAL; reporting corrections
+ACCEPTED; bounded binary disposition CONDITIONAL; post-seal
+reconciliation REQUIRED; primary 1 occurrence CONDITIONAL;
+backup 1 occurrence SEPARATELY CONDITIONAL; crypto 0, canonical
+0, deletion 0, retries 0, publication/integration/promotion 0,
+behavioral 0.
+
+Zero counters to date: canonical 0, crypto 0, behavioral 0,
+retries 0, original-evidence deletion 0, repo mutation 0.
+This package = authorized governance-evidence writes.

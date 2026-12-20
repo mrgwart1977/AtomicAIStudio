@@ -1,0 +1,61 @@
+=== OFFICIAL TOOLING TRUST — OPTION B ACCEPTANCE ===
+
+RELEASE IDENTITY (sealed evidence): FiloSottile/age v1.4.0,
+published 2026-12-01T14:22:08Z, stable, tag commit
+27282b6f4feedd127d810e21e119d1ca61fcbadb, 10 assets.
+Asset age-v1.4.0-windows-amd64.zip: 20,272,849 B; official API digest
+= retained archive sha256
+127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f.
+License BSD-3-Clause (2,975 B member).
+
+PROOF FORMAT: .proof = Sigsum (1,921 B, sha b126e9c46afc129590843203abe6774d81a4e973fc4d46bc835a1b00f6a68737) — PRESENT-UNVERIFIED,
+preserved with age-sigsum-key.pub + sigsum-generic-2025-1.policy.
+GitHub attestation does NOT validate the Sigsum proof — separate
+independent channel.
+
+EXISTING ATTESTATION BINDING (sealed gh-attestation-result.json):
+SLSA v1 predicate; subject = exact asset name + digest 127128b0;
+repo FiloSottile/age; workflow .github/workflows/build.yml
+@refs/tags/v1.4.0; commit 27282b6; GitHub Actions OIDC cert via
+sigstore; Rekor tlog entry 2026-12-01, run 46666587690/1; SAN policy
+`^https://github\.com/FiloSottile/age/`; verification exit 0. Exact
+artifact<->repo<->tag<->workflow<->commit<->tlog binding established.
+
+GH PROVENANCE: C:\Program Files\GitHub CLI\gh.exe, 41,785,144 B,
+sha256 d303d8ac3f5e9438bf7c977b64dd6425513eae46218f8881d30694f28c1d0dfd,
+v2.103.3; pre-existing install; existing keyring auth used within
+authorized scope; no credentials accessed this stage; zero gh
+invocations under OD208.
+
+PRE-EXISTING PROVENANCE: _download\ archive+proof+key+policy and
+v1.4.0\age\ subtree originate in historical B1E-R2-01 exercise
+(_verification\b1e-r2-01 corpus attests acquisition + exercise);
+exact original download chronology unrecorded — limitation preserved;
+pre-existing files' later verification does not retroactively admit
+their original acquisition.
+
+INSTALLED TOOLING (preserved, static integrity only):
+v1.4.0\age.exe 7,209,984 B sha256
+9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7
+v1.4.0\age-keygen.exe 4,366,336 B sha256
+79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43
+8 admitted members (LICENSE, age.exe, age-keygen.exe, age-inspect.exe,
+age-plugin-{pq,tag,tagpq,batchpass}.exe) — all match authenticated
+archive members byte-for-byte. Pre-existing nested v1.4.0\age\
+untouched. Historical version checks preserved: v1.4.0 exit 0 ×2 —
+NOT repeated.
+
+OPTION B ACCEPTANCE CRITERIA (§52 A–I): A✓ release identity;
+B✓ retained bytes == official digest; C✓ attestation binds exact
+artifact to repo+release+workflow; D✓ trust-policy evidence
+sufficient; E✓ installed members correspond to authenticated
+artifact; F✓ version checks valid; G✓ i10 deviation preserved;
+H✓ corrective admission control established (05); I✓ no material
+unresolved tooling-integrity defect.
+
+DECISION: **PROSPECTIVELY TRUST-ACCEPTED — EXACT ARTIFACT AND
+INSTALLED TOOLING ONLY.** age-v1.4.0-windows-amd64.zip / 127128b0 +
+its extracted installed members. Not a blanket GitHub-attestation
+policy; not permission to invoke; Sigsum proof remains unverified.
+Residual trust assumptions recorded: GitHub sigstore + OIDC workflow
+binding trusted; Sigsum witness quorum not exercised.

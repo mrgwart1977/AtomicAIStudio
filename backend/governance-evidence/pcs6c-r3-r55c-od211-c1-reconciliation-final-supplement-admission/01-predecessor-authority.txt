@@ -1,0 +1,31 @@
+=== PREDECESSOR + REPOSITORY AUTHORITY (GATE 0) ===
+
+R55C package pcs6c-r3-r55c-independent-reconstruction-postseal-
+admission/: manifest ef58e7e30caee98f64c59138c5b57ce2c72566d11fd658f6acbd9aae8d046616
+— MATCH. 22/22 verified, 23 physical. Unchanged.
+OD210-C1 package: manifest f8c337526162f0dce329400934c6abd60918d9f20a4c320b23b2e44662a680e0
+— MATCH. 19/19 verified, EXACTLY 20 physical (incident-
+affected package — see 04; population confirmed exact).
+R55B8 package: manifest 1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808
+— MATCH. 15/15 verified, 16 physical.
+Chain carried: R55B7 470bef79…/16 | R55B6 165a7232…/13 |
+R55B5 b7906567…/15 | R55B4 0ec01fc6…/16.
+
+REMOTE: origin/main 21c84a6c — re-fetched, NO DRIFT.
+SUBSTANTIVE: 7eeaff37 / d6e9db73 / PR #252 / CI 49453834993/1 /
+baseline 5,285 / 394 / 2,190+12 / policy d3b7d962 /
+2026-12-15T04:11:37Z — unchanged.
+WORKSPACE: HEAD b6c84b28; 4 modified + untracked set preserved.
+
+STATUS: baseline 5,285 | PCS-6 BLOCKED | REHP-4 UNAUTHORIZED |
+i7 OPEN bounded-nonblocking | Option B tooling trust |
+sigsum PRESENT-UNVERIFIED.
+
+CUSTODY (Gate 0): R55C contribution +22 verified →
+packages 213 | historical 3,272 | reconciled 3,068 |
+v1 3,062 | v2 3,094 | v3 provisional 3,096 (carry-forward;
+measured boundary 2,996 through R55B4 unchanged; no v4,
+no invocation). 9/9 variances hold:
+204/210/178/176/−26/−28/+32/+34/+2.
+Canonical attribution 2,971+2+7+16 preserved; rr07a records =
+digest-less composite refs (corrected).

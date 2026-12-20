@@ -1,0 +1,45 @@
+R51 STRUCTURED GATE LEDGER (expected 34 gates, one classification each)
+GATE-0A authority+custody+history reconciliation ... PASS
+GATE-0B authoritative inventory recovery + admission-control recon ... PASS
+GATE-0C finding dispositions + frontier eligibility ... PASS
+L-01  repo authority 21c84a6c/fd4280cb/PR#253/49464062375-1 ... PASS
+L-02  substantive authority 7eeaff37/baseline 5285 preserved ... PASS
+L-03  custody 196/3100 seven-package re-verification ... PASS
+L-04  r6 be144644/48061B candidate identity ... PASS
+L-05  driver 7ead2ee2/14292B preserved (4 versions, no invocation) ... PASS
+L-06  protected lineage (r6..cf725a71, runtime, workloads) ... PASS
+L-07  R50F gate-ledger reconciliation (30/30 original preserved) ... PASS
+L-08  authoritative inventory recovery: 21 vec() x4 drivers ... PASS
+L-09  complete vector identity matrix: 21 IDs / 17 classes ... PASS
+L-10  21-vs-23 reconciliation: Outcome A (narrative-only) ... PASS
+L-11  17-class coverage complete ... PASS
+L-12  count-propagation origin located (first seal :9) ... PASS
+L-13  Stage B admission-control assessment: no violation ... PASS
+L-14  Stage C completion-control assessment: no violation ... PASS
+L-15  Stage D admission-control assessment: no violation ... PASS
+L-16  R50F deterministic evidence verified (21/21 persisted) ... PASS
+L-17  V14 provenance verified (r6-postcheck-667-672) ... PASS
+L-18  positive/negative propagation verified ... PASS
+L-19  checkpoint-publication verified (21 atomic + final) ... PASS
+L-20  VS-20 R50F evidence verified ... PASS
+L-21  natural R48-trigger reproduction verified ... PASS
+L-22  R50F resource reconciliation (6/6 compliant) ... PASS
+L-23  unrelated-process PID 39748 ownership assessed ... PASS
+L-24  F-2-847 technical closure matrix complete ... PASS
+L-25  F-2-846 closure matrix complete ... PASS
+L-26  F-2-845 preserved ... PASS
+L-27  F-2-848 registered + reconciled ... PASS
+L-28  Gate-0 zero-execution accounting (0 consumed) ... PASS
+L-29  frontier roster VS-16..VS-36 exact + dependencies ... PASS
+L-30  staging 12 files / cfg 84926cf7 / fresh env ... PASS
+L-31  envelope <=80 derived + timing 600s derived ... PASS
+L-32  prospective seal 6a0d5ea6 bound ... PASS
+L-33  frontier admission: Gate-0 complete, all conditions met ... PASS
+ACTUAL: 34 gates expected, 34 present, 34 PASS.
+COUNTS: selected 21 PASS / 21 executed / 0 failed / 0 suppressed;
+  16 slice-excluded (VS-01..VS-15 + VS-14B) NOT-EXECUTED;
+  37 unique roster identities; abort False.
+RESOURCES: harness-recorded launches 37 (27 sup + 5 nested-sup +
+  5 diag); job-boundary ~40 <= 80 envelope.
+TIMING: launcher elapsed 220.031s <= 600s.
+CLEANUP: zero owned survivors; PID 39748 unrelated C:\Python314.

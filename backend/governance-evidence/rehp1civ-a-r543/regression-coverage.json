@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-a-r543-regcov",
+ "schema": "rehp1civ-a-r543-reg/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "dynamic": {
+  "atomic_acceptance+stale_read+idempotent+not_found": "ER-03",
+  "success_arbitration+no_publish+event_lifetime+pop": "ER-01",
+  "committed_immutability+terminal_response": "ER-02",
+  "optin_isolation+legacy_precedence": "ER-04",
+  "masked_exits+diagnostics+cleanup_hook": "R5.4 8 identities",
+  "real_export+jobs+a4+c3_compat": "25+71 identities"
+ },
+ "inspection_only": [
+  "FA-03/04 ordinary-failure precedence",
+  "FA-07 cleanup-failure outcome",
+  "FA-08 transaction failure path",
+  "cancel_wins_purge content"
+ ]
+}

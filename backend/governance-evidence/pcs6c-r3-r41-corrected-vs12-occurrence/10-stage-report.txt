@@ -1,0 +1,9 @@
+R41 STAGE REPORT — CORRECTED VS-12-ONLY OCCURRENCE
+Single authorized occurrence in the authoritative detached pcs6verify
+topology: VS-12 PASS (verdict STOP-INTEGRITY; unrelated_alive=True,
+observation=running on retained handle). 1 PASS + 36 NOT-EXECUTED
+(slice-excluded). 5 processes, zero survivors, exit 0, elapsed 5.016s.
+The F-2-812 false-negative class is behaviorally eliminated at the actual
+production call site. Ledger 30 PASS/30 mechanical.
+Outcome: CORRECTED VS-12 ACCEPTED. Fresh complete P3B remains separately
+gated — no baseline promotion.

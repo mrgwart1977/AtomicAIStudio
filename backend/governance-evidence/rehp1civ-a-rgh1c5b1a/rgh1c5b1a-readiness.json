@@ -1,0 +1,28 @@
+{
+ "schema": "rgh1c5b1a-readiness/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1a",
+ "authority": "DEC-RGH1C5B1A-OD54 — conditional owner-assisted machine-account and isolated development fork provisioning, credential-scope reconciliation and migration readiness",
+ "created_utc_observed": "2026-12-10T21:20:20Z",
+ "truncation_notice": "The authorization text received was truncated at §11 'Preserve' — mandatory checkpoint items, mandatory-stop list, prohibitions and report format sections beyond that point are unavailable. All visible read-only reconciliation/design work completed; NO owner-assisted provisioning attempted (requires owner checkpoints anyway, which the truncated text presumably defined). Remainder of the authorization requested.",
+ "bound_authorities": [
+  "OD36",
+  "OD45",
+  "Alternative A+",
+  "AT-01..10",
+  "OD50-OD53",
+  "F-AS-01..19",
+  "GR-54..58",
+  "B0-01..22",
+  "PRV-01..12",
+  "GP-01..07",
+  "Track A"
+ ],
+ "gate_0_0a": "PASS — all 20 visible requirements verified live (OD54, namespace, identities, 53-package custody, all authorities, governance, A+, worktree, Track A, holds)",
+ "custody": "53 packages / 217 entries; rgh1c5b1p manifest d822a008 byte-exact; 3 entries verified",
+ "findings": "f-as-16-19-reconciliation.json",
+ "pat_design": "pat-scope-design.json",
+ "owner_actions": "owner-checkpoint-actions.json",
+ "key_result": "F-AS-17: fine-grained PAT cannot create cross-repo PRs on upstream (documented limitation) — resolved via owner-assisted browser PR creation (Option A); OAuth fallback needs separate acceptance",
+ "provisioning_status": "NOT PERFORMED — owner checkpoints pending (isolation env undecided, machine-account existence unknown, credential prep checkpoint gated)",
+ "mandatory_state": "no mutations, no provisioning, no credential operations; A+ standing; all subsequent stages held"
+}

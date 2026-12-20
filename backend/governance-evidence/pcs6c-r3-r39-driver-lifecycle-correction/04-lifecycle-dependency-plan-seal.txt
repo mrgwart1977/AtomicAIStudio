@@ -1,0 +1,50 @@
+R39 CORRECTIVE DESIGN + LIFECYCLE DEPENDENCY TABLE + PLAN SEAL
+(sealed before driver-r2 creation; no post-seal expansion)
+
+DESIGN SELECTION — Approach C (owner-preferred, minimum sufficient)
+  Dedicated positive integration probe + independently initialized
+  CaseLedger for the negative leg. Eliminates the lifecycle dependency
+  defect structurally (not mere statement reordering). No framework,
+  scheduler, or production infrastructure added.
+
+LIFECYCLE DEPENDENCY TABLE (driver r2)
+  QO-01 needs p1 RUNNING live     | consumes nothing | no cleanup yet
+  QO-02 needs p2 exited           | natural exit(3)  | retained handle
+  QO-03 needs p1 RUNNING post-obs | after QO-01      | no cleanup yet
+  QO-08 needs p3 exited           | exit(259)        | retained handle
+  QO-04..07,09 injected           | p1 as identity ref | stubs restored
+  QO-12 STATIC                    | HARNESS file only | lifecycle-free,
+                                  positioned before integration+cleanup
+  QO-11pos needs p4 RUNNING+fresh L | dedicated probe created lazily here
+  QO-11neg needs p4 RUNNING+fresh L2| h.L=CaseLedger() isolates abort
+  QO-10 needs nothing; consumes p1+p4 | LAST; unconditional (cleanup is
+                                  always authorized on stop)
+  No cleanup consumes evidence required by a later control. Positive leg
+  gets a genuinely RUNNING owned process at its endpoint; negative leg
+  uses the authoritative rejected condition (non-STOP verdict) with a
+  RUNNING child — proving verdict alone gates PASS.
+
+INTEGRATION ISOLATION
+  p4 dedicated to QO-11 only. L_pos = the module's original L (never
+  touched by earlier controls — no check() call precedes QO-11). Negative
+  leg: h.L = fresh CaseLedger -> its abort latch is confined to L2;
+  cannot suppress the already-recorded positive PASS on L_pos. No latch
+  reset/bypass: the negative abort is a GENUINE expected result, not a
+  cleared failure. Roster/abort/override state per-ledger; injected
+  stubs restored per with-block; evidence destinations single OUT dir;
+  final qualification-results.json reflects L2 — L_pos state captured in
+  the qo-results.json detail record.
+
+SEALED ITEMS
+  predecessor driver cd5425e3 (14,384 B raw) — preserved byte-for-byte
+  successor .od178-prep/qo_owned_observation_qualification_r2.py
+  F-2-842 source locations :94/:204/:223/:245 (predecessor)
+  authorized regions: probe-block comment+p4 binding; control ordering
+    (QO-12 before QO-11; QO-10 last+unconditional); QO-11 rewrite
+    (dedicated p4, L_pos capture, L2 isolation, alive=True negative);
+    abort() first-failure preservation; schema tag v2
+  native-vs-injected requirement mapping preserved; equivalence per 03
+  static acceptance: parse + literal diff vs predecessor, region
+    conformance, dependency review — NO execution/import/compile
+  resource boundary R39: zero creations, zero executions
+  stop conditions: any inequivalence/new defect/custody failure -> halt

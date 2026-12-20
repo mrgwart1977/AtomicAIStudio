@@ -1,0 +1,84 @@
+{
+  "schema": "pcs6cr3-ledger/v1",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "read-only",
+      "action": "custody 82/82 + live main + branch uniqueness + worktree list"
+    },
+    {
+      "seq": 2,
+      "kind": "read-only",
+      "action": "workflow/test-file conventions; interpreter inventory (3.14.7 venv, uv 3.12.16 bare — no pytest needed, suite is unittest)"
+    },
+    {
+      "seq": 3,
+      "kind": "local",
+      "action": "reconciliation + plan sealed (00/01)"
+    },
+    {
+      "seq": 4,
+      "kind": "local",
+      "action": "git worktree add AtomicAIStudio-r3 -b fix/pcs6-smoke-diagnostic-fidelity @21c84a6c"
+    },
+    {
+      "seq": 5,
+      "kind": "local",
+      "action": "ci.yml smoke-step correction + upload step; test_ci_governance TestSmokeDiagnostics"
+    },
+    {
+      "seq": 6,
+      "kind": "exec",
+      "action": "V3 PSParser tokenize — PASS"
+    },
+    {
+      "seq": 7,
+      "kind": "exec",
+      "action": "V4 matrix run 1 — 17 block executions, 3 test-harness failures (scen=None, static literal) retained"
+    },
+    {
+      "seq": 8,
+      "kind": "exec",
+      "action": "V4 matrix run 2 — 17 executions, 24/24 PASS"
+    },
+    {
+      "seq": 9,
+      "kind": "exec",
+      "action": "V5 full suite 3.14.7 — 126/126 (nested 17)"
+    },
+    {
+      "seq": 10,
+      "kind": "exec",
+      "action": "V5 full suite 3.12.16 — 125/126 first (err-tail empty-file defect found) -> ci.yml retention fix -> 126/126"
+    },
+    {
+      "seq": 11,
+      "kind": "local",
+      "action": "single candidate commit 859e505 (parent 21c84a6c) — clean state verified"
+    }
+  ],
+  "counts": {
+    "smoke_block_executions": {
+      "v4_dev": 17,
+      "v4_verify": 17,
+      "v5_314": 17,
+      "v5_312": 17,
+      "total": 68
+    },
+    "suite_invocations": {
+      "3.14": 1,
+      "3.12": 2,
+      "note": "3.12 first run exposed the empty-log retention defect — a mandatory-verification correction, not masking"
+    },
+    "commits": 1,
+    "pushes": 0,
+    "prs": 0,
+    "provider": 0,
+    "pytest": 0,
+    "collection": 0,
+    "builds": 0,
+    "downloads": 0,
+    "spending": 0
+  },
+  "interpreter_notes": "V5 suite: 1 complete invocation under each interpreter for final content; earlier partial runs retained in ledger only"
+}

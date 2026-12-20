@@ -1,0 +1,354 @@
+backend (3.14)	Set up job	﻿2026-12-13T01:29:31.8989791Z Current runner version: '2.338.2'
+backend (3.14)	Set up job	2026-12-13T01:29:31.9037452Z ##[group]Runner Image Provisioner
+backend (3.14)	Set up job	2026-12-13T01:29:31.9038369Z Hosted Compute Agent
+backend (3.14)	Set up job	2026-12-13T01:29:31.9039054Z Version: 20261207.648
+backend (3.14)	Set up job	2026-12-13T01:29:31.9039854Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+backend (3.14)	Set up job	2026-12-13T01:29:31.9040709Z Build Date: 2026-12-07T12:11:09Z
+backend (3.14)	Set up job	2026-12-13T01:29:31.9041601Z Worker ID: {8e1e8f03-e297-4fc1-a046-2f6e30485ef3}
+backend (3.14)	Set up job	2026-12-13T01:29:31.9042504Z Region: centralus
+backend (3.14)	Set up job	2026-12-13T01:29:31.9043222Z Cloud: Azure
+backend (3.14)	Set up job	2026-12-13T01:29:31.9043875Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-13T01:29:31.9045835Z ##[group]Operating System
+backend (3.14)	Set up job	2026-12-13T01:29:31.9047054Z Microsoft Windows Server 2025
+backend (3.14)	Set up job	2026-12-13T01:29:31.9047826Z 10.0.26100
+backend (3.14)	Set up job	2026-12-13T01:29:31.9048537Z Datacenter
+backend (3.14)	Set up job	2026-12-13T01:29:31.9049198Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-13T01:29:31.9049881Z ##[group]Runner Image
+backend (3.14)	Set up job	2026-12-13T01:29:31.9050775Z Image: windows-2025-vs2026
+backend (3.14)	Set up job	2026-12-13T01:29:31.9051563Z Version: 20261207.335.1
+backend (3.14)	Set up job	2026-12-13T01:29:31.9053602Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+backend (3.14)	Set up job	2026-12-13T01:29:31.9056710Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+backend (3.14)	Set up job	2026-12-13T01:29:31.9058099Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-13T01:29:31.9059509Z ##[group]GITHUB_TOKEN Permissions
+backend (3.14)	Set up job	2026-12-13T01:29:31.9062839Z Contents: read
+backend (3.14)	Set up job	2026-12-13T01:29:31.9063593Z Metadata: read
+backend (3.14)	Set up job	2026-12-13T01:29:31.9064364Z ##[endgroup]
+backend (3.14)	Set up job	2026-12-13T01:29:31.9067393Z Secret source: Actions
+backend (3.14)	Set up job	2026-12-13T01:29:31.9068620Z Cache mode: write
+backend (3.14)	Set up job	2026-12-13T01:29:31.9069582Z Prepare workflow directory
+backend (3.14)	Set up job	2026-12-13T01:29:31.9464222Z Prepare all required actions
+backend (3.14)	Set up job	2026-12-13T01:29:31.9514871Z Getting action download info
+backend (3.14)	Set up job	2026-12-13T01:29:32.2906760Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend (3.14)	Set up job	2026-12-13T01:29:32.4348875Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+backend (3.14)	Set up job	2026-12-13T01:29:32.5627513Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+backend (3.14)	Set up job	2026-12-13T01:29:32.8174219Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+backend (3.14)	Set up job	2026-12-13T01:29:33.1711128Z Complete job name: backend (3.14)
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:29:33.3622179Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3624367Z with:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3625311Z   repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3632520Z   token: ***
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3633364Z   ssh-strict: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3634193Z   ssh-user: git
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3634992Z   persist-credentials: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3636145Z   clean: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3637051Z   sparse-checkout-cone-mode: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3638005Z   fetch-depth: 1
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3638881Z   fetch-tags: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3639721Z   show-progress: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3640552Z   lfs: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3641315Z   submodules: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3642113Z   set-safe-directory: true
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3643052Z   allow-unsafe-pr-checkout: false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.3644365Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.5239177Z Syncing repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.5241764Z ##[group]Getting Git version info
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.5243392Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.5995514Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.9759637Z git version 2.56.1.windows.2
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.9819577Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.9843764Z Temporarily overriding HOME='D:\a\_temp\b81099b3-7a42-4e7b-9aa6-860253f40d06' before making global git config changes
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.9847415Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.9857197Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0561023Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0568211Z ##[group]Initializing the repository
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0580357Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.1484493Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.1536746Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2368031Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2369961Z ##[group]Disabling automatic garbage collection
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2377892Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2763634Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2765033Z ##[group]Setting up auth
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.2775714Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.3159600Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:35.7790268Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:35.8183258Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:36.3701794Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:36.4087484Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:36.9744973Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:37.0130963Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:37.0131988Z ##[group]Fetching the repository
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:37.0143496Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58:refs/remotes/pull/249/merge
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.0958590Z From https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.0960701Z  * [new ref]         59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58 -> pull/249/merge
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1011779Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1012653Z ##[group]Determining the checkout info
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1014067Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1024684Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1580562Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1968031Z ##[group]Checking out the ref
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.1977592Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/249/merge
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7926136Z Note: switching to 'refs/remotes/pull/249/merge'.
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7926596Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7926938Z You are in 'detached HEAD' state. You can look around, make experimental
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7927525Z changes and commit them, and you can discard any commits you make in this
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7928228Z state without impacting any branches by switching back to a branch.
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7928540Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7928803Z If you want to create a new branch to retain commits you create, you may
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7929546Z do so (now or later) by using -c with the switch command. Example:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7929958Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7930153Z   git switch -c <new-branch-name>
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7931824Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7932147Z Or undo this operation with:
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7932518Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7932726Z   git switch -
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7933018Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7933302Z Turn off this advice by setting config variable advice.detachedHead to false
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7933609Z 
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.7934046Z HEAD is now at 59c4cd4 Merge 033ad51f563f9bbe47c3e5f48d49ffafd8691fc4 into 1e300e38c8c5539eaf6897a37938e1f46262c85e
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.8119214Z ##[endgroup]
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.8667782Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+backend (3.14)	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:40.9008248Z 59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	﻿2026-12-13T01:29:40.9652053Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9652747Z with:
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9653060Z   python-version: 3.14
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9653441Z   cache: pip
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9653799Z   cache-dependency-path: backend/pyproject.toml
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9654212Z   check-latest: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9656953Z   token: ***
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9657341Z   update-environment: true
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9657713Z   allow-prereleases: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9658044Z   freethreaded: false
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:40.9658345Z ##[endgroup]
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:41.1594749Z ##[group]Installed versions
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:41.1915795Z (node:3120) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:41.1925155Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:41.1927852Z Successfully set up CPython (3.14.10)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:41.1929497Z ##[endgroup]
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:44.0041357Z Cache hit for: setup-python-Windows-x64-python-3.14.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:44.0177780Z (node:3120) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:45.3087327Z Received 88818218 of 88818218 (100.0%), 77.2 MBs/sec
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:45.3091579Z Cache Size: ~85 MB (88818218 B)
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:45.3133195Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/a8025e16-1bbd-45fd-bfc9-49742bedb0b0/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:46.0292701Z Cache restored successfully
+backend (3.14)	Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065	2026-12-13T01:29:46.0399817Z Cache restored from key: setup-python-Windows-x64-python-3.14.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+backend (3.14)	FFmpeg binary cache	﻿2026-12-13T01:29:46.1964174Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1964995Z with:
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1965383Z   path: backend/vendor
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1965885Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1966410Z   enableCrossOsArchive: false
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1966901Z   fail-on-cache-miss: false
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1967270Z   lookup-only: false
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1967619Z   save-always: false
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1967955Z env:
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1968402Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1968998Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1969567Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1970093Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1970652Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.1971344Z ##[endgroup]
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.3349386Z (node:1452) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.3350608Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.5535656Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:46.5672253Z (node:1452) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:47.6938187Z Received 130023424 of 141063339 (92.2%), 123.1 MBs/sec
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:48.6954495Z Received 136869035 of 141063339 (97.0%), 65.0 MBs/sec
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:48.7226754Z Received 141063339 of 141063339 (100.0%), 66.1 MBs/sec
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:48.7230918Z Cache Size: ~135 MB (141063339 B)
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:48.7304740Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/49c70f08-5e95-463b-8ace-886d811486c0/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:49.1721361Z Cache restored successfully
+backend (3.14)	FFmpeg binary cache	2026-12-13T01:29:49.1965987Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	Initialize dependency evidence workspace (enforce)	﻿2026-12-13T01:29:49.2300070Z ##[group]Run New-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse | Out-Null
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2301198Z ^[[36;1mNew-Item -ItemType Directory -Force dep-run, env-identity, dep-resolver, dep-wheelhouse | Out-Null^[[0m
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2868536Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2869023Z env:
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2869486Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2870071Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2870643Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2871147Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2871682Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Initialize dependency evidence workspace (enforce)	2026-12-13T01:29:49.2872125Z ##[endgroup]
+backend (3.14)	Acquire qualified resolver artifact (enforce)	﻿2026-12-13T01:29:49.8371039Z ##[group]Run python -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.14.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-314.json"
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8372428Z ^[[36;1mpython -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.14.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-314.json"^[[0m
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8442049Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8442713Z env:
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8443591Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8444334Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8445043Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8445650Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8446342Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:49.8446869Z ##[endgroup]
+backend (3.14)	Acquire qualified resolver artifact (enforce)	2026-12-13T01:29:51.0006000Z acquire-resolver: pass
+backend (3.14)	Verify resolver artifact (enforce)	﻿2026-12-13T01:29:51.1440165Z ##[group]Run python -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-py3.14.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-backend-314.json"
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1441813Z ^[[36;1mpython -m governance.dep_lock verify-resolver-artifact --lock dep-locks/ci-windows-py3.14.json --wheel dep-resolver/pip-26.3-py3-none-any.whl --out "dep-run/resolver-artifact-backend-314.json"^[[0m
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1542109Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1543195Z env:
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1543757Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1544611Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1545412Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1546640Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1547803Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.1548675Z ##[endgroup]
+backend (3.14)	Verify resolver artifact (enforce)	2026-12-13T01:29:51.5350595Z verify-resolver-artifact: pass
+backend (3.14)	Controlled resolver bootstrap (enforce)	﻿2026-12-13T01:29:51.6595871Z ##[group]Run python -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6596867Z ^[[36;1mpython -m pip install --no-index --no-deps dep-resolver/pip-26.3-py3-none-any.whl^[[0m
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6668977Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6669468Z env:
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6669992Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6670686Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6671372Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6672047Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6672663Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:51.6673239Z ##[endgroup]
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:55.2315182Z Processing .\dep-resolver\pip-26.3-py3-none-any.whl
+backend (3.14)	Controlled resolver bootstrap (enforce)	2026-12-13T01:29:55.3071352Z pip is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+backend (3.14)	Resolver identity verification (enforce)	﻿2026-12-13T01:29:56.1998626Z ##[group]Run python -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${ github.job }.json"
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2000143Z ^[[36;1mpython -m governance.dep_lock verify-resolver --expect-name pip --expect-version 26.3 --out "dep-run/resolver-${ github.job }.json"^[[0m
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2068785Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2069308Z env:
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2069697Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2070316Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2070868Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2071394Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2071952Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.2072381Z ##[endgroup]
+backend (3.14)	Resolver identity verification (enforce)	2026-12-13T01:29:56.5968559Z verify-resolver: pass
+backend (3.14)	Emit locked dependency requirements (enforce)	﻿2026-12-13T01:29:56.7230276Z ##[group]Run python -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.14.json --out "dep-run/requirements-${ github.job }.txt"
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7231612Z ^[[36;1mpython -m governance.dep_lock emit-requirements --lock dep-locks/ci-windows-py3.14.json --out "dep-run/requirements-${ github.job }.txt"^[[0m
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7300895Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7301400Z env:
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7301815Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7302410Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7303006Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7303563Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7304074Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Emit locked dependency requirements (enforce)	2026-12-13T01:29:56.7304494Z ##[endgroup]
+backend (3.14)	Acquire verified wheelhouse (enforce)	﻿2026-12-13T01:29:57.2355932Z ##[group]Run python -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${ github.job }.json"
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2357415Z ^[[36;1mpython -m governance.dep_lock acquire-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-${ github.job }.json"^[[0m
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2424434Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2424951Z env:
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2425353Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2426725Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2427282Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2427845Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2428348Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:29:57.2428803Z ##[endgroup]
+backend (3.14)	Acquire verified wheelhouse (enforce)	2026-12-13T01:30:03.9995768Z acquire-wheelhouse: pass
+backend (3.14)	Verify wheelhouse integrity (enforce)	﻿2026-12-13T01:30:04.1362612Z ##[group]Run python -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${ github.job }.json"
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1363995Z ^[[36;1mpython -m governance.dep_lock verify-wheelhouse --lock dep-locks/ci-windows-py3.14.json --dest dep-wheelhouse --out "dep-run/wheelhouse-verify-${ github.job }.json"^[[0m
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1431570Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1432100Z env:
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1432573Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1433163Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1433716Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1434311Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1434840Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.1435425Z ##[endgroup]
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.6179410Z verify-wheelhouse: fail
+backend (3.14)	Verify wheelhouse integrity (enforce)	2026-12-13T01:30:04.7292490Z ##[error]Process completed with exit code 1.
+backend (3.14)	Verify governance evidence (enforce)	﻿2026-12-13T01:30:04.7673634Z ##[group]Run python -m governance.verify evidence --evidence "governance-evidence/evidence-backend-314.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58" --expect-job "backend-314" --expect-run "49051317057" --expect-attempt "1" --expect-env-key "ci-windows-py3.14"
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7676208Z ^[[36;1mpython -m governance.verify evidence --evidence "governance-evidence/evidence-backend-314.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58" --expect-job "backend-314" --expect-run "49051317057" --expect-attempt "1" --expect-env-key "ci-windows-py3.14"^[[0m
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7744647Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7745224Z env:
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7745519Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7746038Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7746521Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7746936Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7747360Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:04.7747707Z ##[endgroup]
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1436354Z {
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1437200Z   "mode": "enforce",
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1437714Z   "observations": [],
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1438252Z   "result": "violations",
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1438738Z   "violations": [
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1439150Z     {
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1439436Z       "code": "MISSING_EVIDENCE",
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1440352Z       "detail": "governance-evidence/evidence-backend-314.jsonl: [Errno 2] No such file or directory: 'governance-evidence/evidence-backend-314.jsonl'"
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1441160Z     }
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1441512Z   ]
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.1441756Z }
+backend (3.14)	Verify governance evidence (enforce)	2026-12-13T01:30:05.2574764Z ##[error]Process completed with exit code 1.
+backend (3.14)	Upload governance evidence (required)	﻿2026-12-13T01:30:05.2752953Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2753508Z with:
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2753799Z   name: governance-evidence-backend-314-49051317057-1
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2754424Z   path: backend/governance-evidence/evidence-backend-314.jsonl
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2754806Z   if-no-files-found: error
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2755065Z   retention-days: 90
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2755316Z   compression-level: 6
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2755559Z   overwrite: false
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2755805Z   include-hidden-files: false
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2756066Z env:
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2756352Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2756806Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2757269Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2757675Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2758095Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.2758475Z ##[endgroup]
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.4780726Z (node:620) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.4781456Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	Upload governance evidence (required)	2026-12-13T01:30:05.4838352Z ##[error]No files were found with the provided path: backend/governance-evidence/evidence-backend-314.jsonl. No artifacts will be uploaded.
+backend (3.14)	Upload dependency enforcement evidence (required)	﻿2026-12-13T01:30:05.5137380Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5138064Z with:
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5138316Z   name: dep-enforcement-backend-314-49051317057-1
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5138863Z   path: backend/dep-run/
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5139114Z   if-no-files-found: error
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5139357Z   retention-days: 90
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5139589Z   compression-level: 6
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5139806Z   overwrite: false
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5140030Z   include-hidden-files: false
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5140258Z env:
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5140520Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5140992Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5141428Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5141825Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5142213Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.5142565Z ##[endgroup]
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.7143337Z (node:2664) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.7144487Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.7229007Z With the provided path, there will be 6 files uploaded
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.7235261Z Artifact name is valid!
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.7237683Z Root directory input is valid!
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:05.9950492Z Beginning upload of artifact content to blob storage
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.0247335Z (node:2664) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.1504787Z Uploaded bytes 8386
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.1886024Z Finished uploading artifact content to blob storage!
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.1889117Z SHA256 digest of uploaded artifact zip is 4d938bb35b9eebc238e4b8aa376c1a35f5c3d323bccbf1abb3b9b167dc0b22c1
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.1890604Z Finalizing artifact upload
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.5118147Z Artifact dep-enforcement-backend-314-49051317057-1.zip successfully finalized. Artifact ID 16649199296
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.5120703Z Artifact dep-enforcement-backend-314-49051317057-1 has been successfully uploaded! Final size is 8386 bytes. Artifact ID is 16649199296
+backend (3.14)	Upload dependency enforcement evidence (required)	2026-12-13T01:30:06.5131624Z Artifact download URL: https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/49051317057/artifacts/16649199296
+backend (3.14)	Upload environment identity (required)	﻿2026-12-13T01:30:06.5493536Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5494012Z with:
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5494290Z   name: environment-identity-backend-314-49051317057-1
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5494694Z   path: backend/env-identity/env-backend-314-49051317057-1.json
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5495042Z   if-no-files-found: error
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5495284Z   retention-days: 90
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5495510Z   compression-level: 6
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5495730Z   overwrite: false
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5495954Z   include-hidden-files: false
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5496190Z env:
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5496462Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5496896Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5497339Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5497732Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5498154Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.5498892Z ##[endgroup]
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.7565535Z (node:7520) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.7566239Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	Upload environment identity (required)	2026-12-13T01:30:06.7616922Z ##[error]No files were found with the provided path: backend/env-identity/env-backend-314-49051317057-1.json. No artifacts will be uploaded.
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:30:06.7979084Z Post job cleanup.
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:06.9818747Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.0186191Z git version 2.56.1.windows.2
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.0271887Z Temporarily overriding HOME='D:\a\_temp\9a0ebea6-20e8-4b5b-a207-a89e86d81935' before making global git config changes
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.0273140Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.0286608Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.0714285Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.1108719Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.6924260Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.7265236Z http.https://github.com/.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.7315795Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:07.7705908Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:08.3324145Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:30:08.3709239Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	Complete job	﻿2026-12-13T01:30:08.9510433Z Cleaning up orphan processes
+backend (3.14)	Complete job	2026-12-13T01:30:09.0213723Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,12 @@
+R50A STAGE REPORT — DRIVER STATIC ACCEPTANCE
+SUCCESSOR: .od190-prep/probe_r50a.py
+cdbc6b2d71e4133b1f11fa15ee3335f950be4e16019413715c5a28a9314c774f
+11910B (+118 vs 11792B). Diff = 2 hunks: scope run->main + vkind-
+discriminated unique post-block selection. Syntax verified via ast.parse
+ONLY — zero executions (no vector, no driver run, no candidate compile).
+F-2-847: TECH obligation -> OPEN — STATICALLY CORRECTED, BEHAVIORAL
+QUALIFICATION PENDING (requires successful R50B session).
+       GOV obligation -> OPEN (unauthorized inv-2 permanent; corrective
+procedures prepared but not behaviorally demonstrated).
+F-2-846: preserved OPEN — STATICALLY CORRECTED.
+OUTCOME: DRIVER STATIC ACCEPTANCE COMPLETE.

@@ -1,0 +1,38 @@
+R45 STAGE-B PLAN SEAL — sealed 2026-12-19 before the single authorized
+fresh complete P3B occurrence under r4.
+
+AUTHORITIES 21c84a6c / substantive 7eeaff37 / custody 184/2990.
+CANDIDATE r4 2db425aa.../47824B — qualified F-2-843 correction; sealed.
+
+STAGING .od185-stage/ — 10/10 byte-identical to verified sources:
+  harness 2db425aa / supervisor 25cb7a97 / sequencer e6f7b4a0 /
+  7 workloads (71f5a391,8e19fda9,3ef269f8,20b030bc,948a3258,cd77bd25,
+  1aa06743).
+
+FULL ROSTER: cfg argv = ENV only — NO CASES_ONLY -> CASES_ONLY=None ->
+todo=FULL_ROSTER = 37 (VS-01..VS-36 + VS-14B). No slice carryover;
+R44's "VS-02,VS-18" argv was occurrence-scoped, not persistent.
+
+FRESH STATE: new ENV .od185-env\p3b-r45 -> fresh CaseLedger, fixtures,
+containment, ownership, evidence destinations; zero historical carryover.
+
+TOPOLOGY: pcs6verify detached console; launcher ab473dd7 -> python.exe
+246221b5 (subsystem 3 scenario host) -> harness. NOT the pythonw probe
+host. Executing principal = owner console.
+
+ENVELOPE: script-defined launch paths only, gateway-counted —
+launcher 1 + harness 1 + supervisors ≤36 (one/case block) +
+workloads per scenario + sequence children (VS-27/34/36) + VS-12
+unrelated-probe 1 ≈ up to ~100 bounded by the roster's own case count;
+launcher deadline 3600s outer bound; VS-01 case ~1920s (full 1800s
+observe preserved, not shortened); all other cases seconds-scale.
+
+ACCEPTANCE TARGETS (fresh, actual):
+  VS-01 observe-complete >=1800s; VS-02 latency-qualified containment;
+  VS-12 STOP_OK + valid RUNNING endpoint observation (fresh regression);
+  VS-18 T1-T0<=0.5 + clock_agreement; all others per scenario contract;
+  ledger 37/37 executed, abort=False for full acceptance.
+EVIDENCE: qualification-results.json + cases/*/out/* + launcher-state +
+harness stdout -> pcs6c-r3-r45-* package.
+STOPS: any genuine abort / resource breach / identity mismatch ->
+preserve + report; no retry.

@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-a-r543-cln",
+ "schema": "rehp1civ-a-r543-cln/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "operations": {
+  "workdir_purge": {
+   "behavior": "OSError -> log.warning only",
+   "residue": "uncommitted {job_id}* files in work dir \u2014 NOT CAS-registered, not externally published",
+   "recoverable": "yes (manual/sweep)",
+   "materiality": "UNDEFINED by ratified contract \u2014 owner decision required"
+  },
+  "uncommitted_output_unlink": {
+   "behavior": "cleanup hook unlink missing_ok=True; other errors propagate -> 'failed'",
+   "result": "conforming \u2014 not masked"
+  },
+  "pending_asset_rollback": {
+   "behavior": "s.rollback() discards",
+   "result": "conforming"
+  },
+  "subprocess_termination": {
+   "behavior": "supervise kill on observed cancel \u2014 unmodified",
+   "result": "conforming"
+  },
+  "event_registration": {
+   "behavior": "popped once after every terminal path",
+   "result": "conforming"
+  },
+  "source_preservation": {
+   "behavior": "read-only, hash-verified",
+   "result": "conforming"
+  },
+  "committed_output": {
+   "behavior": "never purged ('succeeded' guard on anomaly path)",
+   "result": "conforming"
+  }
+ },
+ "classification": "CL-D \u2014 warn-only purge materiality requires owner disposition: accept as non-material limitation OR require failed-mandatory-cleanup to surface in the outcome"
+}

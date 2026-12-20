@@ -1,0 +1,30 @@
+FINDINGS + CORRECTED ENVELOPE
+
+F-2-849 i5: CLOSED-RECONCILED eligibility CONFIRMED -- canonical
+  decomposition reaches residual 0; zero missing evidence.
+F-2-849 i6 (52-vs-55/56-gate + 2,607B narrative): registered,
+  corrected mechanically -- disposition CLOSED-RECONCILED
+  (correction applied, control = generate totals from structure).
+F-2-849 i7 (unsealed historical recount parsers): preserved OPEN.
+  The 6-record residual is now FULLY EXPLAINED at component
+  level (33 pseudo + 39 digest), but the original parser
+  provenance is unrecoverable -> recommend owner disposition:
+  eligible to downgrade to CLOSED-RECONCILED next stage under
+  Option-C canonical-authority adoption; NOT waived.
+440-vs-448 RESOLVED: the class sum is 440; +8 was unenumerated
+  headroom. CORRECTED CEILING (with backup-side temp+finalize
+  classes, no unrestricted reserve): dir <=14 + primary temp 137
+  + primary finalize 137 + backup temp 137 + backup finalize 137
+  + index/manifest <=10 + owned-temp <=8 = 580 logical file-ops.
+CIPHERTEXT BOUND (age v1.4.0 binary, hybrid-PQ recipient):
+  per-object <=4,096B header + 16B/64KiB chunk + <=64B trailer;
+  aggregate <= 1,942,800,000 B conservative (was 1,942,790,000).
+  INVOCATIONS: 137 (136 payload + 1 internal index); the 2 tooling
+  verifications live in the separate tooling stage:
+  (1) `D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe --version`
+  (2) `D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe --version`
+  PROOF MECHANISM: release .proof = GitHub artifact attestation;
+  future verify cmd: `gh attestation verify age-v1.4.0-windows-
+  amd64.zip --repo FiloSottile/age` (gh already installed; no
+  extra tool needed). PQ recipient: v1.4.0 keygen default =
+  ML-KEM-768+X25519 hybrid; owner supplies exact age1... string.

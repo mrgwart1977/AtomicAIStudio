@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp1bh12-acceptance-custody-manifest",
+ "schema": "rehp1bh12acc-manifest/v1",
+ "created_utc_observed": "2026-12-07T03:50:00Z",
+ "artifacts": [
+  {
+   "path": "governance-evidence/rehp1bh12-acceptance/baseline-promotion-and-completion.json",
+   "bytes": 4398,
+   "sha256": "3d450f215ee1cebe1a85cff3ce7bc9e6feca1e7e1c9f193b909ac57ca62be8a0"
+  },
+  {
+   "path": "governance-evidence/rehp1bh12-acceptance/final-reconciliation.json",
+   "bytes": 8173,
+   "sha256": "f8c085e3f2effd609639fc2cd500c05b0227a121881853913547689aaf1cee6c"
+  },
+  {
+   "path": "governance-evidence/rehp1bh12-acceptance/gate0a-acceptance-checkpoint.json",
+   "bytes": 1511,
+   "sha256": "60d5c4b54ecff4c796578b52ca10989a96269964b5d71718ee684ead0ef94ee3"
+  },
+  {
+   "path": "governance-evidence/rehp1bh12-acceptance/ci-evidence/ev-312.zip",
+   "bytes": 175988,
+   "sha256": "acb4114f14e40cf465b1db2ca7e19a1db7bfae168d3426b875faa02335b80d39"
+  },
+  {
+   "path": "governance-evidence/rehp1bh12-acceptance/ci-evidence/ev-314.zip",
+   "bytes": 175989,
+   "sha256": "f56c9e2dc017cd738b741a513f4b9f56c48da3116248fc96a168e1f7ec0d486a"
+  }
+ ]
+}

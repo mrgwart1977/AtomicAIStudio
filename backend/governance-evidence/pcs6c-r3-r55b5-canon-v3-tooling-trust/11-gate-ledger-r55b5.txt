@@ -1,0 +1,79 @@
+=== R55B5 GATE LEDGER (mechanically generated) ===
+
+K-A01 REMOTE-AUTH: remote main 21c84a6c + tree + parents — SAT
+K-A02 SUBSTANTIVE-AUTH: 7eeaff37/5,285/394/d3b7d962 — SAT
+K-A03 PKG-R55B4: 16/16 manifest 0ec01fc6 — SAT
+K-A04 CHAIN: R54..R55B4 all n/n — SAT
+K-A05 LINEAGE: r6+4 drivers+r1-r5+runtime+interpreters — SAT
+K-A06 WORKSPACE: b6c84b28 + 4 modified + untracked preserved — SAT
+K-A07 DISPOSITIONS: R52/U3/F-2-825..832/OQ preserved — SAT
+K-A08 CUSTODY-R55B3: +7 verified, 47-vs-7 explained — SAT
+K-A09 CUSTODY-R55B4: +16 verified — SAT
+K-A10 VARIANCE-MODELS: 204/210/178/−26/+32 distinct — SAT
+K-A11 V2-INVOKE-1: draft e79e2e35 exit 0 (semantically incomplete) — SAT
+K-A12 V2-INVOKE-2: corrected 7a127ba5 exit 0 records=2,971 — SAT
+K-A13 V2-AUTH: 2nd-invocation purpose deviation assessed — SAT (finding i9)
+K-A14 ATTR-83: 83-field exact partition 69+14 — SAT
+K-A15 ATTR-39: supersession documented — SAT
+K-A16 ATTR-33: pseudo-line exact attribution — SAT
+K-A17 PLACEHOLDER-2: identities + classes — SAT
+K-A18 ARITHMETIC: +67−33−2=+32; v2->v3 +2 records — SAT
+K-A19 MISSING-23: all dispositioned — SAT
+K-A20 MISMATCH-4: a3(F)/manifest-self(A)/aec.py(C)/test_aec(C) — SAT
+K-A21 EVIDENCE-LOSS: zero genuine mandatory loss — SAT
+K-A22 I7-OPEN: preserved, no closure attempt — SAT
+K-B01 V3-SCOPE: bounded corrections only — SAT
+K-B02 V3-SAFETY: AST-clean, stdlib-only, single output write — SAT
+K-B03 V3-SEAL: ebb1688e/18,219 B — SAT
+K-B04 V3-INTERP: 246221b5 python312 — SAT
+K-B05 V3-INPUT: frozen through-r55b4 corpus — SAT
+K-B06 V3-ENVELOPE: ≤2 interpreter invocations, no nested exec — SAT
+K-B07 V3-INV1: exit 0, complete output — SAT
+K-B08 V3-ACC1: admission criteria met — SAT
+K-B09 V3-IDENTITY: mechanical source+interp+input+args equality — SAT
+K-B10 V3-INV2: exit 0, identical build+input — SAT
+K-B11 V3-REPRO: byte-equal payload d840d47f (3,924,622 B ×2) — SAT
+K-B12 V3-XCHECK: semantic_file_records 2,971==v2; prov 14; ph 2; ci 5 — SAT
+K-B13 V3-BOUNDS: 8 boundaries measured (r54..r55b4) — SAT
+K-B14 V3-UNCL: 0 unclassified / 0 unsupported / 0 ambiguous — SAT
+K-B15 V3-LIMITS: 3 residual chain limitations disclosed — SAT
+K-B16 V3-AUTH-ELIG: criteria met — ODR (owner acceptance)
+K-C01 REL-ID: v1.4.0 stable + commit 27282b6 + 10 assets — SAT
+K-C02 CHECKSUM: API digest 127128b0 == retained zip — SAT
+K-C03 ARCH-PROV: B1E-R2-01 origin attested — SAT (chronology limit noted)
+K-C04 NESTED-DIR: v1.4.0\age\ historical, excluded — SAT
+K-C05 SIGSUM-PROOF: format identified, unverified — PO (no verifier)
+K-C06 GH-ATTEST: sealed verification exit 0, SLSA v1 + Rekor — SAT
+K-C07 ATTEST-POLICY: exact digest/repo/tag/workflow/commit binding — SAT
+K-C08 GH-EXE: d303d8ac… v2.103.3 existing keyring — SAT
+K-C09 INSTALL-AUTH: admission deviation assessed — SAT (finding i10)
+K-C10 EXE-ID: age.exe 9524968f / keygen 79a2c0a7 — SAT
+K-C11 VER-CHECKS: 2 historical invocations preserved — SAT
+K-C12 TRUST-REC: Option B recommended w/ A+C documented — ODR
+K-D01 GEN1-INV: 4104bbfb preserved, 3,677 files — SAT
+K-D02 GEN1-DEDUP: 3,181,207-B pair verified — SAT
+K-D03 GEN2-INV: 48/102,883,273/12 objects — SAT
+K-D04 XGEN-DEDUP: 0 overlap — SAT
+K-D05 SUPPLEMENTAL: R55B4+R55B5 objects accounted — SAT
+K-D06 GEN-BOUNDARY: no gen-1 reopen — SAT
+K-D07 IDX-BOUNDS: 69,664/gen verified — SAT
+K-D08 MARGIN-CORR: payload-only vs index-inclusive corrected — SAT
+K-D09 OPS-CLASS: 580 + 64 class-level verified — SAT
+K-D10 IDX-OVERLAP: index ops outside object classes — SAT
+K-D11 INV-CEILING: ~154 prospective — SAT
+K-D12 CAPACITY: D 93.5G / E 839G vs ~4G — SAT
+K-D13 TOPOLOGY: C/D/E physical identities — SAT
+K-D14 TEMP-ARCH: same-volume paths defined — SAT
+K-D15 SRC-INTEGRITY: controls specified — SAT
+K-D16 EXEC-SEAL: incomplete — PO (recipient+trust+auth outstanding)
+K-Z01 NO-BEHAVIORAL: 0 governed executions — SAT
+K-Z02 NO-ENCRYPT: 0 encryption/decryption — SAT
+K-Z03 NO-ARCHIVE: 0 archive creation/destination writes — SAT
+K-Z04 NO-TRANSFER: 0 backup transfer — SAT
+K-Z05 NO-PUB: 0 repo mutations — SAT
+K-Z06 NO-KEY: 0 private-identity access/generation — SAT
+K-Z07 NO-TOOL-EXEC: 0 new tooling downloads/installs/verifier/version/attestation invocations — SAT
+K-Z08 BASELINE: 5,285 unchanged; PCS-6 blocked; REHP-4 unauthorized — SAT
+
+=== TOTALS: 74 gates — SAT 70 / ODR 2 / PO 2 ===
+(74 = 22 A + 16 B + 12 C + 16 D + 8 Z; 70+2+2=74 — mechanically counted)

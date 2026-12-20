@@ -1,0 +1,10 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "consumer": "package leg needs [changes, backend-312]; enforces producer outcome; materializes record; compare-packaging --reference-inventory binds commit/run/attempt/producer-job",
+ "expected_lock": "retained as additional diagnostic leg only; never satisfies actual equivalence",
+ "mechanism": "job outputs (env_identity_b64) - no new action or permission; same run, same attempt, same commit",
+ "producer": "backend-312 emits env-identity:v1 bound to commit/run/attempt/job; published base64 via step output",
+ "producer_failed_or_cancelled": "job fails closed before any packaging verification",
+ "producer_skipped": "src-tauri-only PR class: producer inapplicable -> dep-ref-producer/v1 record emitted, actual check conditionally inapplicable, lock diagnostic still enforced - explicit, never silent fallback",
+ "schema": "r2-ref-transfer/v1"
+}

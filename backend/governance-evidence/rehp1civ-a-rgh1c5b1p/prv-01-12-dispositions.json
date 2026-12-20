@@ -1,0 +1,41 @@
+{
+ "schema": "rgh1c5b1p-prv-dispositions/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1p",
+ "created_utc_observed": "2026-12-10T21:15:45Z",
+ "PRV_01": "Conditional target = Alternative G: policy-compliant machine account owning a development fork, zero upstream write/admin; owner retains upstream + independent auth + run approvals + integration + settings/recovery. A+ remains effective. No separation claimed yet.",
+ "PRV_02_owner_checklist": [
+  "Decide owner isolation method (separate device/browser on phone/tablet/second PC — no purchase required)",
+  "Register machine account personally (human accepts ToS, email verification, CAPTCHA)",
+  "Set up MFA on machine account + store recovery codes in owner custody",
+  "Create the fork from upstream (owner side, or authorized machine-account action)",
+  "Provision dev credential (see PRV-04) and hand to agent environment",
+  "Move/remove owner gh session OUT of agent environment per F-AS-09",
+  "Revoke the previously agent-reachable owner OAuth token (server-side, separately authorized)",
+  "Inspect installed apps (https://github.com/settings/installations) and report names only",
+  "Perform future workflow-run approvals + merges personally on the isolated owner side"
+ ],
+ "PRV_03_policy": "Machine account explicitly permitted (ToS §B: one free personal + one free machine account, exclusively automated use, human responsible). A second ordinary personal account is NON-compliant and must not be used. Sources: ToS eff. 2026-04-27; cost $0 confirmed.",
+ "PRV_04_credential": "Minimum scope: fine-grained PAT or gh login for the machine account scoped to the FORK only (contents:write on fork, pull_requests via fork auth — cross-repo PRs need no upstream permission since repo is public). Upstream interaction = public read only (no token needed) + PR creation. No upstream write/admin anywhere in the credential set. Lifetime ≤90d recommended, rotation quarterly, revocation via owner account security page.",
+ "PRV_05_remotes": "Proposed dev-side config: remote 'fork' → https://github.com/<machine-acct>/AtomicAIStudio.git (fetch+push); remote 'upstream' → https://github.com/mrgwart1977/AtomicAIStudio.git (fetch-ONLY, pushURL = DISABLE/no_push). Default push target = fork. Existing origin untouched in the protected original worktree — development uses a separately authorized clone/worktree, never modifying impl/u5d0b-rehp-1b-h3-i.",
+ "PRV_06_permission_boundary": "Expected after-state: dev principal CANNOT push upstream, merge upstream PRs, change settings/rulesets/collaborators, publish upstream releases, edit upstream workflows, or create bypass — all mechanically impossible (zero upstream write). Verification = read-only 403 checks + docs, not live mutation probes.",
+ "PRV_07_evidence_access": "All evidence lives on base repo: PR metadata, check runs, runs, logs, classification/backend/acceptance/installer artifacts, synthetic+merged identities, context attribution — readable by any authenticated user (public repo). Documented access; one unverified edge: private-repo semantics NA here; retention = provider policy (gov artifacts ~2027-03-10; NSIS ~2026-12-24). Owner-assisted fallback prepared but expected unnecessary.",
+ "PRV_08_cost": "Expected $0 conditional estimate: free machine account, free fork, public-repo Actions, existing devices. Contingent unknowns: isolated-env needs (satisfied by existing phone/tablet), Devin-side limits, future private-repo charges. Any required expenditure → stop + owner decision.",
+ "PRV_09_rollback": "Fail-closed: provisioning failure → remain on A+; credential isolation failure → do NOT silently restore owner creds to Devin — explicit owner disposition + accurate boundary disclosure required for any temporary A+ return; unexpected upstream permission → revoke + investigate; unexpected provider mutation → preserve state, no auto-repair.",
+ "PRV_10_stage_sequence": "B1-A owner-assisted provisioning → B1-B credential migration + owner isolation → B2 identity/permission verification → C1 bounded positive/negative verification → C2 separately-authorized owner integration + merged-main verify → D formal actor-separation acceptance. None activated.",
+ "PRV_11_scenarios": "16 scenarios refined and classified: read-only (attribution checks, 403 probes, evidence retrieval), safe direct (fork push, cross-repo PR, run-approval observation), synthetic (revocation/expiry), separately-authorized integration (owner merge), documentation-only (self-approval), unsafe-excluded (destructive probes).",
+ "PRV_12_readiness_determination": {
+  "owner_isolation_method": "OWNER DECISION REQUIRED (device choice)",
+  "owner_recovery_method": "designed (F-AS-14)",
+  "machine_account_policy": "ESTABLISHED (ToS-compliant)",
+  "dev_auth_method": "OWNER DECISION (fine-grained PAT vs gh OAuth for machine account)",
+  "fork_ownership": "machine account owns fork",
+  "upstream_permissions": "zero (non-collaborator)",
+  "devin_compat": "UNVERIFIED — bounded post-provisioning test designed",
+  "publication_safeguards": "designed (F-AS-12 preflight)",
+  "evidence_access": "designed + documented",
+  "integration_mode": "Mode A guarded CLI on trusted owner env (recommended); Mode B proposal-only",
+  "cost": "$0 expected-conditional",
+  "rollback": "designed"
+ },
+ "outcome": "OUTCOME C — conditionally ready: provisioning architecture, policy compliance, safeguards and recovery are established; remaining prerequisites are owner decisions (isolation device, credential method) plus a bounded Devin compatibility test after provisioning"
+}

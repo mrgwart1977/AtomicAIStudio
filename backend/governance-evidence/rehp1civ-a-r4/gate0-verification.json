@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1civ-a-r4-gate0",
+ "schema": "rehp1civ-a-r4-gate0/v1",
+ "created_utc_observed": "2026-12-08T14:15:00Z",
+ "dec": "DEC-REHP-R4",
+ "checks": [
+  "remote main 5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 tree e1586a3a parents[9ca14949,754ea47]",
+  "candidate a4c639370cb65a96dd1726ab97fe90494b44422f tree d261c189 parent 5ef7a9ca",
+  "branch assoc local+remote",
+  "PR236 head/base/draft/MERGEABLE-CLEAN",
+  "required checks: changes+backend3.12+backend3.14 SUCCESS; frontend/tauri-check/package SKIPPED (classifier)",
+  "CI 47993157747/1 success",
+  "tested merge 25ec2b25 tree d261c189=candidate",
+  "R2 f915f328 + R3 f0323603 manifests",
+  "F223-F230 dispositions",
+  "baseline 4905 / candidate 4917",
+  "HE-IV-A-01/02/03 + P30 + prospective authority",
+  "no unauthorized activity"
+ ],
+ "result": "PASS"
+}

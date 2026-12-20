@@ -1,0 +1,48 @@
+{
+ "stage": "pcs6c-r3-r26",
+ "doc": "03-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR26-01": "PASS",
+  "RR26-02": "PASS",
+  "RR26-03": "PASS",
+  "RR26-04": "PASS",
+  "RR26-05": "PASS",
+  "RR26-06": "PASS",
+  "RR26-07": "PASS",
+  "RR26-08": "PASS",
+  "RR26-09": "PASS",
+  "RR26-10": "PASS",
+  "RR26-11": "PASS",
+  "RR26-12": "PASS",
+  "RR26-13": "PASS",
+  "RR26-14": "PASS",
+  "RR26-15": "PASS",
+  "RR26-16": "PASS",
+  "RR26-17": "PASS",
+  "RR26-18": "PASS",
+  "RR26-19": "PASS",
+  "RR26-20": "PASS",
+  "RR26-21": "PASS",
+  "RR26-22": "PASS",
+  "RR26-23": "PASS",
+  "RR26-24": "PASS",
+  "RR26-25": "PASS",
+  "RR26-26": "PASS",
+  "RR26-27": "PASS",
+  "RR26-28": "PASS",
+  "RR26-29": "PASS",
+  "RR26-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 29,
+  "ASSESSED": 1,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR26-30": "Outcome A - qualification credit not implied; D1 not executed"
+ },
+ "recorded": "2026-12-17T03:59:11.753838+00:00"
+}

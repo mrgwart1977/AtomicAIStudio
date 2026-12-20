@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "dispositions": "27 PASS / 2 FAIL (RP5-18, RP5-19) / 1 BLOCKED (RP5-30) - mutually exclusive; publication NOT attempted",
+ "gates": {
+  "RP5-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "RP5-02": {
+   "basis": "fresh namespace pcs5b-r2-renewed-publication/ created",
+   "status": "PASS"
+  },
+  "RP5-03": {
+   "basis": "OD102 verified: 12 entries manifest 60d1bd29 byte-verify PASS; cumulative 103/856",
+   "status": "PASS"
+  },
+  "RP5-04": {
+   "basis": "OD101 Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED preserved",
+   "status": "PASS"
+  },
+  "RP5-05": {
+   "basis": "OD99 activation verified, baseline 5138 active 2026-12-13T17:41:54Z",
+   "status": "PASS"
+  },
+  "RP5-06": {
+   "basis": "live main a67bafbc/tree 22bcab7f unchanged",
+   "status": "PASS"
+  },
+  "RP5-07": {
+   "basis": "digests dd02126e/30c7991a under ratified recipes preserved",
+   "status": "PASS"
+  },
+  "RP5-08": {
+   "basis": "successor c90b528/12f39d5f intact, unmodified",
+   "status": "PASS"
+  },
+  "RP5-09": {
+   "basis": "linear ancestry a67bafbc -> 1faa14cc -> c90b528 verified",
+   "status": "PASS"
+  },
+  "RP5-10": {
+   "basis": "pcs5a worktree clean",
+   "status": "PASS"
+  },
+  "RP5-11": {
+   "basis": "immediate +3/-3 x2 files; cumulative AGENTS +4/-4 ROADMAP +3/-3 exact",
+   "status": "PASS"
+  },
+  "RP5-12": {
+   "basis": "OD76 recovered: rehp-dependency-od76/ DEC-REHP-DEP-OD76 2026-12-12T08:36Z - all five 1C substages technically complete; parent closure not yet executed; owner decision flagged",
+   "status": "PASS"
+  },
+  "RP5-13": {
+   "basis": "OD77 recovered: rehp1e0-architecture/rehp1c-parent-closure-record.json DEC-REHP1E0-OD77 Outcome B 2026-12-12T13:39Z - REHP-1C parent FORMALLY CLOSED (I/II/III/IV incl.)",
+   "status": "PASS"
+  },
+  "RP5-14": {
+   "basis": "latest effective disposition: REHP-1C parent CLOSED OD77 - supersedes OD69 not-closed scoping note",
+   "status": "PASS"
+  },
+  "RP5-15": {
+   "basis": "IV-E onward reconciled: no such open milestone exists - IV program fully closed OD69; residual = AEC-R13..15 deferred subrequirements + REHP-3..6/ECG-PCT under stale label",
+   "status": "PASS"
+  },
+  "RP5-16": {
+   "basis": "F-2-281 dispositioned: discrepancy exists in committed blobs (2 locations), semantic matrix + inventory; see f2-281-disposition.json",
+   "status": "PASS"
+  },
+  "RP5-17": {
+   "basis": "closure matrix updated with OD77 parent-closure authority",
+   "status": "PASS"
+  },
+  "RP5-18": {
+   "basis": "committed successor c90b528 materially misstates parent REHP-1C closure: AGENTS.md + ROADMAP.md both say \"broader REHP-1C parent remains open\" - actual: formally closed OD77 effective 2026-12-12T13:39:04Z",
+   "status": "FAIL"
+  },
+  "RP5-19": {
+   "basis": "candidate correction required - corrected successor #2 needs separate authorization; no edit/amend permitted under OD103",
+   "status": "FAIL"
+  },
+  "RP5-20": {
+   "basis": "PCS-1/2/3/4 + IV-D closures preserved (PRs #238/#240/#244/#246)",
+   "status": "PASS"
+  },
+  "RP5-21": {
+   "basis": "shallow repo confirmed; all ancestry via remote compare/PR/closure records",
+   "status": "PASS"
+  },
+  "RP5-22": {
+   "basis": "OD102 six corrections verified applied per allowlist",
+   "status": "PASS"
+  },
+  "RP5-23": {
+   "basis": "all historical noncompliances preserved",
+   "status": "PASS"
+  },
+  "RP5-24": {
+   "basis": "dirty worktree b6c84b28 +4/+294/-68 preserved",
+   "status": "PASS"
+  },
+  "RP5-25": {
+   "basis": "ruleset 26991619, 7@15368, A+/AT-01..10, Tier-1/2, policy, skip registry unchanged",
+   "status": "PASS"
+  },
+  "RP5-26": {
+   "basis": "OD56 continuity - no new material durability risk",
+   "status": "PASS"
+  },
+  "RP5-27": {
+   "basis": "remote branch absent; no conflicting PR",
+   "status": "PASS"
+  },
+  "RP5-28": {
+   "basis": "expected docs-only applicability recovered (changes + governance-accept execute; 5 legs legitimately skipped)",
+   "status": "PASS"
+  },
+  "RP5-29": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "RP5-30": {
+   "basis": "publication readiness moot - RP5-18/19 FAIL prohibits push",
+   "status": "BLOCKED"
+  }
+ },
+ "kind": "renewed-publication-gate-ledger/v1"
+}

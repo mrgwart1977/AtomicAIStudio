@@ -1,0 +1,24 @@
+=== OD214 / R56A REGISTRATION (§1-§5) ===
+Registered once. Bound to OD213/R56 + OD212 + OD211-C1-N1 +
+OD211-C1 + OD211 + OD210-C1 + all applicable predecessors.
+Owner decision: ACCEPT SUPPORTED R56 PUBLICATION AND
+BRANCH-LEVEL CUSTODY; AUTHORIZE ONE COMPLETE EXACT-
+CANDIDATE CI RE-CAMPAIGN ONLY AFTER ALL MANDATORY
+ADMISSION CONDITIONS PASS. Recovery strategy: OPTION B.
+No retrospective authorization inferred (§1).
+
+Owner selections A–J all TRUE (§2). R56 historical outcome:
+NEGATIVE — PRESERVED permanently (§7).
+
+Admitted write namespace (create-only):
+  this dir — pcs6c-r3-r56a-od214-exact-candidate-ci-recovery
+  (~20 manifest members + manifest.txt; N not predetermined)
+Admitted remote mutation (sole, §125):
+  ONE rerun initiation on existing run 50570729319.
+Everything else read-only-bounded or prohibited (§164).
+
+Authority separation (§5): historical R56 compliance,
+publication, branch custody, failed CI, successor
+admission/execution/acceptance, findings, archive
+acceptance, publication acceptance, integration, closure,
+promotion — assessed independently (§119).

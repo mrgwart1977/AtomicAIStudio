@@ -1,0 +1,64 @@
+{
+  "artifact": "u5d0b-b3c-c4b-pre-implementation-specification",
+  "spec_gate": "PASSED - both regressions meaningful, three-file boundary sufficient",
+  "manifest_transition": {
+    "membership": "sorted union 1997+193 = 2190 (exact identities from qualification-inventory-193.json, not regenerated)",
+    "membership_sha256": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5 -> 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "protected_files": "20 -> 23 (+test_qualification_c1/c2/c3.py, sorted)",
+    "file_counts": "20 -> 23 (+43/+54/+96)",
+    "baseline.total": "1997 -> 2190",
+    "ratification": "prior<-B4-III entry; current = beta3-C-IV-B owner membership ratification (DEC-C4B-02), applies_to_digest=5aeb48be..",
+    "serialization": "indent=2 JSON, ensure_ascii=False, CRLF, trailing newline - byte style preserved"
+  },
+  "schema_transition": {
+    "BASELINE_TOTAL": "1997 -> 2190",
+    "EXPECTED_FILE_HASHES": "+3 entries; assert len 20->23; assert sum 1997->2190",
+    "RATIFIED_MEMBERSHIP_DIGEST": "-> 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "comment": "provenance line gains C-IV-B ratification reference"
+  },
+  "new_file_hashes": {
+    "backend/tests/test_qualification_c1.py": {
+      "hash": "3c4dfd7ad5381d856cc41209a7f295e3f4e8533c62b64b736101cd550d3fb84a",
+      "count": 43
+    },
+    "backend/tests/test_qualification_c2.py": {
+      "hash": "6d763493232e26f523d75eec3e637a5f126a0177d997eec5af88f8fa2cf4928f",
+      "count": 54
+    },
+    "backend/tests/test_qualification_c3.py": {
+      "hash": "c69bc086a7c1702a1d6a0965f2fa8a3fb708edffae813753d750ea7fec8b0ebd",
+      "count": 96
+    }
+  },
+  "policy_preservation": "byte-for-byte; blob e1ca49d441f2bafe04dc776acef261b59609d6ac; wt sha256 2dc8520892f2ec51fcc7ce7babf4c4bf919abb1399098a6bf52021a12925fd24 (4757B CRLF); blob-content f9f5285831a3a0a0da6e5de1e80525d4afbf845362f159644fd008e2e1bcf725 (4651B LF); canonical digest d3b7d962",
+  "new_nodes": {
+    "GQ1": {
+      "nodeid": "tests/test_governance_verifier.py::test_gq1_qualification_membership_admission",
+      "assertions": [
+        "3 qual paths in protected_files with file_counts 43/54/96",
+        "EXPECTED_FILE_HASHES has 3 qual hashes with 43/54/96; len==23; sum==2190",
+        "membership qual subset == 193 identities (filter by the 3 tests/ paths)",
+        "membership_sha256 == recomputed == RATIFIED_MEMBERSHIP_DIGEST == 5aeb48be..",
+        "each pre-existing file count preserved (independent recount)",
+        "negative: manifest minus one qual node -> validate_manifest BAD_MEMBERSHIP_DIGEST"
+      ]
+    },
+    "GQ2": {
+      "nodeid": "tests/test_governance_verifier.py::test_gq2_qualification_negative_enforcement",
+      "scenarios": [
+        "c1 missing member -> MISSING_PROTECTED (verify_collection)",
+        "c2 renamed -> MISSING_PROTECTED + UNAUTHORIZED_ADDITION",
+        "c1 unapproved skip / c2 xfailed / c3 xpassed -> UNAPPROVED_DISPOSITION (verify_evidence enforce)"
+      ],
+      "value": "exercises REAL qual nodeids through the enforcement path with a qual-scoped synthetic manifest; generic coverage uses fx fixtures only"
+    }
+  },
+  "existing_preservation": "all 85 gov-infra node ids kept; no existing assertion weakened - constant-driven tests adapt automatically; expected collection 4633; expected gov total 87",
+  "cevif": "E1: .venv/Scripts/python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q -> expect 87 collected/passed (verifier 70+2 new, reporter 15); at most 1 bounded E2",
+  "formal": "A collection 4633 once; B qual 193; C gov 87; D verify (manifest/policy/tested-identity/change-inventory); E canonical 4633/4616/17sk exit0; F push+PR+exact-head CI 4633/4623/10 both backends",
+  "expected_classifications": {
+    "backend/governance/protected_manifest.json": "MANIFEST_CHANGE",
+    "backend/governance/evidence_schema.py": "GOVERNANCE_INFRA_CHANGE",
+    "backend/tests/test_governance_verifier.py": "GOVERNANCE_TEST_CHANGE"
+  }
+}

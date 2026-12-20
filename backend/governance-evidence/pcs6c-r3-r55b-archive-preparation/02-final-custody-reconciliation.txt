@@ -1,0 +1,38 @@
+R55B FINAL CUSTODY-BOUNDARY RECONCILIATION (OD202 Stage B)
+
+=== SNAPSHOT BOUNDARY RESOLVED ===
+The 2,922-record recount was generated AFTER R55 sealing and
+BEFORE R55A's manifest existed (R55A files have no manifest-name;
+its manifest.txt was written after the recount ran). Therefore:
+  2,922 = through-R55 INCLUSIVE (1,223 txt + 1,699 json).
+  R54 boundary = 2,922 - 2 (R55 entries) = 2,920.
+  R55  boundary = 2,922.
+  R55A boundary = 2,922 + 3 = 2,925.
+RESOLUTION: 2,925 authoritative (not 2,927 — that alternative
+required 2,922 to end at R54, which it does not).
+R55B after sealing = 2,925 + (this package's manifest entries).
+
+=== 43-RECORD RECOUNT ADJUSTMENT ===
+2,879 -> 2,922 (+43): the improved parser added dict-map
+{path->{sha}}, hex-list items inside entry collections, and
+single-object manifests the strict {path+sha} shape missed.
+No evidence added or removed — parser interpretation only.
+
+=== 202-VARIANCE ATTRIBUTION (package-level) ===
+Population accounting (through-R55A corpus, 281 dirs):
+  97 fully-manifested dirs (files = entries + manifests exactly);
+  138 partially-manifested dirs (505 member files NOT enumerated —
+  e.g. rehp2-1b1-acquisition +52 wheel files, rr07c +23, tmp-q3 +15);
+  39 unmanifested referenced dirs (ci-artifacts/local-regression
+  raw dumps; 272 files) — retained via parent-manifest references.
+Ledger convention mixing confirmed: stage increments variously
+counted manifest-lines vs files-including-manifest (+1 per package
+verified on r50f/r45/r41) vs package-level file totals. The
+cumulative ledger is bookkeeping, not mechanical; the residual 202
+= accumulated mixed-convention increments over ~200 stages. Zero
+missing evidence: every per-package manifest verifies N/N.
+Schema registry: 74 distinct schema IDENTIFIERS (per-stage
+custody-manifest/v1 variants + bespoke) — distinct identifiers,
+~8 structural families (txt-lines; {path+sha} lists; dict-maps;
+hex-lists; single-object; nested entries; mixed; metadata-only).
+F-2-849 i5 -> CLOSED-RECONCILED confirmed at corrected variance.

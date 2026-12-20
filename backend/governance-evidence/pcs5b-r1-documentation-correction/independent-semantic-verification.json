@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "kind": "post-edit-semantic-verification/v1",
+ "method": "complete re-read of both resulting files; regex sweep for pending/held/closed claims; cross-document consistency check for identical authorities",
+ "residual_pending_scan": "only legitimate holds remain: REHP-1A impl auth, M4.1 host RAM, LTX maturity, all standing holds",
+ "results": {
+  "closed_as_held": 0,
+  "closed_as_pending": 0,
+  "cross_document_agreement": "PASS - both files agree on 1B-H (2026-12-08/PR#235/5ef7a9ca), IV-D (2026-12-11/PR#246/e4dc7d6b/OD69), RGH-1C4 (OD45/2026-12-10), RGH-1C5 (non-implementation/2026-12-10), RR-06 (PR#222/b496072)",
+  "held_as_completed": 0,
+  "incorrect_adoption": 0,
+  "incorrect_baseline_or_digest": 0,
+  "noncompliance_erasure": 0,
+  "unexplained_material": 0
+ }
+}

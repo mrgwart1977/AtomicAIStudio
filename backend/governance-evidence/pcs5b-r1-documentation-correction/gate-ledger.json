@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED - mutually exclusive",
+ "gates": {
+  "CR5-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "CR5-02": {
+   "basis": "fresh namespace pcs5b-r1-documentation-correction/ created",
+   "status": "PASS"
+  },
+  "CR5-03": {
+   "basis": "cumulative custody 102/844 per program accounting; OD101 namespace verified: 6 entries, manifest 2d7fe507 exact, independent byte-verify PASS",
+   "status": "PASS"
+  },
+  "CR5-04": {
+   "basis": "OD101 Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED preserved permanently; no push/PR/CI performed under OD101",
+   "status": "PASS"
+  },
+  "CR5-05": {
+   "basis": "live main a67bafbc/tree 22bcab7f exact via gh api",
+   "status": "PASS"
+  },
+  "CR5-06": {
+   "basis": "baseline 5138 + digests dd02126e/30c7991a active",
+   "status": "PASS"
+  },
+  "CR5-07": {
+   "basis": "predecessor 1faa14cc/8aba5e3d parent a67bafbc exact; preserved unmodified",
+   "status": "PASS"
+  },
+  "CR5-08": {
+   "basis": "pcs5a worktree clean on docs/pcs5-post-rehp2-sync",
+   "status": "PASS"
+  },
+  "CR5-09": {
+   "basis": "remote branch absent (ls-remote empty)",
+   "status": "PASS"
+  },
+  "CR5-10": {
+   "basis": "no PR exists for branch",
+   "status": "PASS"
+  },
+  "CR5-11": {
+   "basis": "F-2-261 reconciliation preserved: all four PCS candidates merged+ancestral",
+   "status": "PASS"
+  },
+  "CR5-12": {
+   "basis": "F-2-262 recovered via complete re-inventory of both files",
+   "status": "PASS"
+  },
+  "CR5-13": {
+   "basis": "F-2-263 controlled: shallow repo confirmed (rev-parse --is-shallow-repository=true); all ancestry verified via remote compare + PR metadata + closure records",
+   "status": "PASS"
+  },
+  "CR5-14": {
+   "basis": "rehp1bh-closure/consolidated-rehp1bh-closure.json: CONSOLIDATED REHP-1B-H FORMALLY CLOSED effective 2026-12-08T01:39:00Z under DEC-REHP-1136..1137; closeout merge 5ef7a9ca PR #235",
+   "status": "PASS"
+  },
+  "CR5-15": {
+   "basis": "rehp1civ-d-acceptance/closure-record.json: DEC-REHP1C4D-F-OD69 effective 2026-12-11T19:30:00Z; merge e4dc7d6b PR #246; consolidated REHP-1C-IV program closed; REHP-1C parent open",
+   "status": "PASS"
+  },
+  "CR5-16": {
+   "basis": "rehp1civ-a-rgh1c4d/rgh1c4-closure.json: DEC-RGH1C4D-OD45 closed; + rgh1c5-final-decision.json: DEC-RGH1C5D-OD55 closed by owner-accepted non-implementation",
+   "status": "PASS"
+  },
+  "CR5-17": {
+   "basis": "PCS-1/2 (OD16/715d2cac/#238), PCS-3 (OD40/c90ade78/#240), PCS-4 (OD50/23ba4f48/#244), IV-D (OD69/e4dc7d6b/#246) all preserved; retained remote branches unmodified",
+   "status": "PASS"
+  },
+  "CR5-18": {
+   "basis": "complete documentation status inventory sealed (semantic-inventory.json): every closure/hold/checkpoint/baseline/adoption statement in both files classified",
+   "status": "PASS"
+  },
+  "CR5-19": {
+   "basis": "originating requirement inventory complete: REQ-2-01..07 satisfied, REQ-2-08+D8 deferred, REQ-1D-10 deferred, AEC-R13..15 deferred",
+   "status": "PASS"
+  },
+  "CR5-20": {
+   "basis": "standing-hold inventory complete and consistent across both files",
+   "status": "PASS"
+  },
+  "CR5-21": {
+   "basis": "closure-status matrix sealed (closure-status-matrix.json) covering all doc-referenced milestones",
+   "status": "PASS"
+  },
+  "CR5-22": {
+   "basis": "occurrence 48788096420/1 reconciled: run-level cancelled; job-level backend-312 cancelled (75m), governance-accept failure, 5 success; attempt 2 all-green qualifying",
+   "status": "PASS"
+  },
+  "CR5-23": {
+   "basis": "correction allowlist frozen before edits (correction-allowlist.json): 6 corrections / 5 statements / 2 files",
+   "status": "PASS"
+  },
+  "CR5-24": {
+   "basis": "no unresolved material semantic discrepancy after inventory+matrix",
+   "status": "PASS"
+  },
+  "CR5-25": {
+   "basis": "dirty worktree b6c84b28 +4 files +294/-68 preserved untouched",
+   "status": "PASS"
+  },
+  "CR5-26": {
+   "basis": "ruleset 26991619, Tier-1 2190+12, policy d3b7d962, skip registry unchanged",
+   "status": "PASS"
+  },
+  "CR5-27": {
+   "basis": "OD56 continuity: no new material durability risk",
+   "status": "PASS"
+  },
+  "CR5-28": {
+   "basis": "bounded implementation readiness: worktree, parent, allowlist ready",
+   "status": "PASS"
+  },
+  "CR5-29": {
+   "basis": "independent semantic verification plan executed post-edit",
+   "status": "PASS"
+  },
+  "CR5-30": {
+   "basis": "successor freeze and preservation plan executed",
+   "status": "PASS"
+  }
+ },
+ "kind": "preimplementation-gate-ledger/v1"
+}

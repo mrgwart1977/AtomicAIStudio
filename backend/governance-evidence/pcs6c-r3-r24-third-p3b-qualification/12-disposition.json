@@ -1,0 +1,13 @@
+{
+ "stage": "pcs6c-r3-r24",
+ "doc": "12-disposition",
+ "schema": "disposition/v1",
+ "roster": "11 PASS (VS-01 uninterrupted 1800.0s, VS-02..VS-11), VS-12 FAIL (unrelated_alive=False), ABORT latched, 25 NOT-EXECUTED with reasons; launches=15 <=55; zero post-abort creations",
+ "vs12_evidence": "supervisor contained/resumed/stopped/terminated correctly (remaining=[], T1-T0=0.0s, T3-T2=0.0s, secondary-inventory-diff observed); probe dead at post-check ~t2.3s; exit status uncaptured (same evidence gap as OD158)",
+ "f2_812": "FIRM - reproducible in mandatory-roster context (OD158 + OD163 = 2/2) but absent in isolated diagnostic (OD162 = pass). Hypothesis space narrowed: (a) context-specific external kill during roster execution; (b) transient OpenProcess/ACCESS_DENIED -> os.kill(0) exception -> false dead report (probe then killed by sp.terminate() - indistinguishable retroactively). NOT a job-boundary defect (probe verified not in supervisor job; boundary clean in OD162).",
+ "f2_821": "NEW - prior narratives mischaracterized VS-12 probe as 'launch_external DETACHED'; actual source line 312 = default Popen flags. OD162 diagnostic reproduced topology exactly.",
+ "f2_822": "NEW - EncodedCommand channel infeasible (runas ERROR_INVALID_PARAMETER on ~5.9KB arg); sealed od163_run.ps1 invoked as driver (same class as OD162 precedent; deviation registered)",
+ "integrity": "post-execution: staged 11/11 exact, runtime 3482/3482 (incl. F-2-820 .pyc; zero new artifacts this run), exe digest unchanged",
+ "p4_readiness": "NOT supported - roster incomplete at VS-12",
+ "recorded": "2026-12-17T02:52:46.817197+00:00"
+}

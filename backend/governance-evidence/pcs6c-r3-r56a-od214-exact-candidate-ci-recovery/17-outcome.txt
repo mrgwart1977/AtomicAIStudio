@@ -1,0 +1,48 @@
+=== R56A GATE LEDGER + OUTCOME (§128-§139, §149-§156) ===
+
+GATE LEDGER:
+  Gate 0 predecessor acceptance + OD213 admission
+         recovery (185v161 bridged, i16 closed-reconciled,
+         custody convention + visibility supported) — PASS
+  Gate 1 exact candidate + live protection (zero drift;
+         7-context roster + providers unchanged; PR #254
+         OPEN; attempt=1 confirmed) — PASS
+  Gate 2 historical failure assessment (i17 OPEN;
+         mechanism vs root-cause separated; logs-only) —
+         PASS
+  Gate 3 prospective admission (Option B full-rerun;
+         attempt-2 mechanism; bounded envelope; safety/
+         spending compliant; retention bound) — PASS
+  Gate 4 one initiation (201-accepted 03:34:15Z; attempt
+         2; exact candidate) — EXECUTED CLEAN
+  Gate 5 successor acceptance — FAILED PREDICATE:
+         contexts backend (3.14) + governance-accept
+         FAILURE on attempt 2 (identical mechanism)
+  Gate 6 findings/custody — i17 OPEN; archive acceptance
+         independent dimensions recorded
+  Gate 7 seal + report — this package
+
+OUTCOME (§152) — REQUIRED TITLE:
+
+  OUTCOME D — EXACT-CANDIDATE RE-CAMPAIGN FAILED —
+  CACHE FAILURE RECURRENCE PRESERVED.
+
+Terminal states: R56 historical = NEGATIVE preserved
+(Outcome D class under OD213, not converted); R56
+publication + branch custody = ACCEPTED; final archive
+acceptance = ESTABLISHED (independent of CI); successor
+CI = REJECTED; i17 = OPEN; R57 = NOT READY (blocker
+i17); R58/REHP-4 = UNAUTHORIZED; baseline 5,285;
+PCS-6 BLOCKED.
+
+SMALLEST NECESSARY NEXT DECISION (§139): the exact-
+candidate CI contract cannot be satisfied on candidate
+6d4d73f8 under unchanged ci.yml while the deterministic
+py3.14 post-action failure persists. Narrow options —
+each needs separate authorization: (a) scoped ci.yml
+cache-config correction for 3.14 legs → then a THIRD
+campaign would need its own admission; (b) ruleset/
+required-check evolution for py3.14 legs (governance
+change); (c) accept branch-level publication as terminal
+and close the CI-acceptance objective differently. No
+third campaign, no repair, no retry under OD214. STOP.

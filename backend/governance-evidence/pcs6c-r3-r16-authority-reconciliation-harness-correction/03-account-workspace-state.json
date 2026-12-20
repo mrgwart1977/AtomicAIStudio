@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "03-state",
+ "schema": "recon/v1",
+ "account": {
+  "name": "pcs6verify",
+  "sid": "S-1-5-21-3629284304-1459850400-201663409-1003",
+  "enabled": true,
+  "admin": false,
+  "profile": "C:\\Users\\pcs6verify (initialized)"
+ },
+ "acl_runtime": "SYSTEM+Administrators Full, gwart ReadAndExecute, pcs6verify Modify - explicit, no deny",
+ "probe_recovery": "12/12 sealed probes matched; marker 226D6273 verified",
+ "untested": "privileged interference (SYSTEM/elevated deleter) remains untested",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

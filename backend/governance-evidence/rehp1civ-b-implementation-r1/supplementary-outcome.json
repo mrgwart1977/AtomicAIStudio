@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-supplementary-outcome",
+ "schema": "invocation-record/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 sections 12-13",
+ "invocation": {
+  "id": "OD59-F-SUPPLEMENTARY-01",
+  "invocations_used": 1,
+  "cmd": "python -m pytest tests -q -rs",
+  "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1civb/backend",
+  "interpreter": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python (3.14.7, pytest 9.2.0, opentelemetry-api 1.45.3)",
+  "process_exit_status": 0,
+  "duration_s": 1826.18,
+  "raw": "raw/F_supplementary.txt"
+ },
+ "result": {
+  "collected": 4968,
+  "passed": 4951,
+  "skipped": 17,
+  "failed": 0,
+  "errors": 0,
+  "expectation_match": "EXACT — all predeclared expectations satisfied"
+ },
+ "skip_reconciliation": "17 skips = identical nodeid set to the failed OD58 F and the established local-windows-py3.14 set; the only text difference is the per-run pytest tmpdir suffix (pytest-1978 vs pytest-1979) inside one WinError-1314 reason string — same identity and reason class; zero new skip identities",
+ "mandatory_regressions": "all 32 applicable authoritative mandatory identities passing, including tests/test_m4_0_1.py::test_bundled_binary_resolves_and_is_lgpl (isolation category; bundled resolution restored)",
+ "nb_identities": "all 33 N_B passing", "na_identities": "all 12 N_A passing",
+ "input_integrity": {
+  "candidate_pre": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531 / tree bc5991fd6711af7d6b8d5c8817bd7544361f2251",
+  "candidate_post": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531 / tree bc5991fd6711af7d6b8d5c8817bd7544361f2251 — unchanged; git status clean (0)",
+  "no_source_mutation_during_run": "confirmed"
+ }
+}

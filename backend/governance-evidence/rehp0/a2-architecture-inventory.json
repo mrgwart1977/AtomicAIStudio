@@ -1,0 +1,58 @@
+{
+  "artifact": "rehp0-a2-existing-architecture-inventory",
+  "schema": "rehp0-a2/v1",
+  "created_utc": "2026-12-05T14:24:00Z",
+  "method": "source inspection of .github/workflows/ci.yml (389L), backend/governance/* (verify.py 814L, reporter.py 218L, evidence_schema.py 311L, manifests), backend/pyproject.toml (56L), scripts/, docs/ci-budget.md — no execution",
+  "implemented_components": {
+    "ci_workflow": {
+      "file": ".github/workflows/ci.yml",
+      "triggers": "push:main, pull_request, workflow_dispatch",
+      "permissions": "contents:read only — least privilege",
+      "concurrency": "per-ref group + cancel-in-progress",
+      "jobs": {
+        "changes": "ubuntu, 5min — path classifier (4 outputs backend/frontend/tauri/package), FAIL-OPEN on detection errors; static regression via scripts/test-ci-paths.ps1 (extracts live out-patterns, no copied patterns)",
+        "backend (3.12)+(3.14)": "windows-latest, 75min each — literal jobs NOT matrix so required contexts always report; enforce chain: manifest verify --require-ratified -> policy verify --require-ratified -> tested-identity (PR: parents=base+head; push: checkout=event sha) -> change-inventory (PR only, base fetch+enforce) -> FFmpeg fetch -> pytest -p governance.reporter --governance-evidence -> evidence enforce (asserted commit/job/run/attempt/env binding, always()+!cancelled()) -> required artifact upload (90d, if-no-files-found:error)",
+        "frontend": "ubuntu, 10min — npm ci + build",
+        "tauri-check": "windows, 15min — npm build + stub sidecar dir + cargo build (no bundle)",
+        "package": "windows, 30min — ffmpeg cache+sha256 fetch -> pyinstaller frozen sidecar -> fail-closed staged-FFmpeg verify -> fail-closed smoke (health + /api/compatibility models>0) -> stage into src-tauri -> tauri build -> NSIS upload (14d retention)"
+      },
+      "required_contexts": "exactly six via ruleset 26991619: changes, backend(3.12), backend(3.14), frontend, tauri-check, package"
+    },
+    "governance_verifier": {
+      "file": "backend/governance/verify.py (814L)",
+      "modes": ["manifest (ratified-digest anchor + scope)", "policy (ratified-digest anchor)", "collection (collected-file vs manifest)", "evidence (enforce: anchors+identity+collection+dispositions)", "change-inventory (protected structural classification)", "tested-identity (immutable event SHA binding)"],
+      "output": "JSON report {result, violations[], observations[]}; dedicated single-command steps prevent exit-status masking"
+    },
+    "canonical_evidence": {
+      "producer": "backend/governance/reporter.py pytest plugin -> governance-evidence/v2 JSONL (header/collection/case-per-phase/session records)",
+      "schema": "backend/governance/evidence_schema.py (311L) — canonical_json_bytes, membership_digest, policy_digest, strict-object-pairs, env-key/interpreter identity, nodeid scope, ratified anchors @L83/L190",
+      "identity_binding": "header.asserted = commit+tree+env_key+ci_run_id+attempt+job+sha; interpreter+pytest version captured"
+    },
+    "membership_enforcement": {
+      "manifest": "protected_manifest.json — protected-manifest/v1, 2190 membership nodeids / 23 files / 0 renames / membership_sha256 field",
+      "policy": "disposition_policy.json — disposition-policy/v2, 6 conditional local exceptions under local-windows-py3.14",
+      "anchors": "RATIFIED_MEMBERSHIP_DIGEST + RATIFIED_POLICY_DIGEST in evidence_schema.py; mismatches fail closed (MEMBERSHIP_DIGEST_MISMATCH/POLICY_DIGEST_MISMATCH)"
+    },
+    "packaging": {
+      "spec": "backend/atomic-backend.spec (PyInstaller)", "ffmpeg": "backend/ffmpeg-manifest.json sha256-pinned n9.0.2 win64-lgpl; fetch via scripts/fetch-ffmpeg.ps1; CI cache key ffmpeg-hashFiles(manifest)",
+      "installer": "tauri build -> NSIS via cargo tauri; artifact atomic-dream-engine-nsis 14d"
+    },
+    "dependency_declaration": {
+      "file": "backend/pyproject.toml — 10 prod deps: fastapi>=0.115, uvicorn[standard]>=0.30, sqlalchemy>=2.0.30, alembic>=1.13, pydantic>=2.7, pydantic-settings>=2.3, psutil>=6.0, pillow>=10.3, httpx>=0.27, av>=13, opentelemetry-api==1.45.3 (exact compat pin w/ documented retirement gate)",
+      "dev": "pytest>=8.2, pytest-asyncio>=0.23, ruff>=0.5",
+      "locks": "NONE for Python — floating resolution each install; package-lock.json (npm) + Cargo.lock (rust) DO exist"
+    },
+    "local_validation": "scripts/validate.ps1 — CI-equivalent local gates (backend 3.12+3.14, frontend, optional Tauri/Package), fail-closed toolchain detection, -SelfTest",
+    "smoke": "scripts/smoke_packaged.py — live sidecar C3-D3/D4 flow (packaged-binary, not CI job); CI smoke is the inline pwsh fail-closed health+compat check in package job",
+    "documentation_authority": "AGENTS.md (operational conventions+anchors), ROADMAP.md (milestone-state), CHANGELOG.md, docs/*-closeout.md per-stage records, docs/handoff/ spec-of-record v0.9",
+    "acceptance_promotion_procedures": "owner-gated evolution procedure in AGENTS.md; create-only promotion/closure records under backend/governance-evidence/*/; exact-head merge convention (gh pr merge --match-head-commit); merged-main verification (six-context execution)",
+    "cevif_doc": "closeout §13 + AGENTS.md pointer — CEVIF-01..12 documented procedure (no mechanical enforcement)",
+    "evidence_custody": "backend/governance-evidence/** create-only untracked local dirs; CI canonical JSONL via artifacts; P1-P10 procedures in AGENTS.md",
+    "ci_cost_doc": "docs/ci-budget.md — public-repo unmetered posture; cost rationale = queue time + abuse resistance; OS multipliers documented for private reversal"
+  },
+  "implemented_vs_documented": {
+    "implemented_and_enforced": ["six-context ruleset enforcement", "path classifier + drift test", "enforce chain + asserted-identity binding", "canonical JSONL + ratified anchors", "fail-closed packaging verify+smoke", "ffmpeg sha256 pinning", "concurrency cancellation", "least-privilege permissions"],
+    "documented_not_implemented": ["CEVIF-01..12 (procedure only)", "D2-D8/ECG/AEC/CIPR/REHP/Temporal-Evidence-Integrity/env-identity/baseline-portability (proposals)", "G1-R1 (deferred prerequisite)", "accepted-checkpoint tracked-anchor sync (manual convention)"],
+    "gaps": ["no execution-custody wrapper", "no acceptance-evidence completeness checker", "no resolved-dep inventory retention artifact", "no reproducible Python resolution", "no structured CI timing telemetry", "no SBOM/signing", "no machine-readable checkpoint authority record in-repo (create-only records only)", "no automated doc-consistency check"]
+  }
+}

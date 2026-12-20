@@ -1,0 +1,59 @@
+{
+ "artifact": "rehp1d1-integration",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T01:30:00Z",
+ "root": "backend/governance-evidence/rehp1d1-integration",
+ "note": "OD74 - guarded integration: exact-head merge of PR #247 produced merged main 8539147b (parents [e4dc7d6b,e60e9ce], tree a9491c38, mergedAt 2026-12-12T05:19:39Z) + fresh merged-main verification run 48935595173 attempt 1 (push) - all seven contexts success; backend legs 5010/5000/10/0/exit0 each; mandatory 32/32 + IV 45/45 + env 42/42 each leg; collection digest identical to OD73; 3 fresh env artifacts retained + independently validated; 3 same-job PR-to-merged comparisons all equal (zero drift); substantive checkpoint 0f73761c + baseline 4968 preserved pending separate acceptance",
+ "entries": [
+  {
+   "path": "accept-result.json",
+   "sha256": "7fb3e292ec8569b758cf594353351d1bafc8c9f9a9e592931f6cf608cfcee801",
+   "bytes": 859
+  },
+  {
+   "path": "artifact-custody.json",
+   "sha256": "40d67b81cae7ebd26e6a9c8427d810e4e2e32e2f16c87c8b2284ddc70af03547",
+   "bytes": 3874
+  },
+  {
+   "path": "classify-result.json",
+   "sha256": "d3b0d8bd79c11266b09449f875430b7bb8f2f2c43b2d3f07faa69f22298f0d90",
+   "bytes": 429
+  },
+  {
+   "path": "env-backend-312-48935595173-1.json",
+   "sha256": "0b78de26e942dbd1bee0ab389ba28051123d743c8090e3cedf93898e10ee7dfd",
+   "bytes": 5294
+  },
+  {
+   "path": "env-backend-314-48935595173-1.json",
+   "sha256": "5d0090d7e759dcbb68d5c28cf4ac91f4a3b58b3c3571e38fd9887979679789f3",
+   "bytes": 4891
+  },
+  {
+   "path": "env-package-48935595173-1.json",
+   "sha256": "1a72f20450695b1adb7f5363858156f14c8cbf2395043d24b2bf3fe4a4974c30",
+   "bytes": 5353
+  },
+  {
+   "path": "evidence-backend-312.jsonl",
+   "sha256": "8db3f30f272f49423fc7f14d289028cd9ef35a7a3fb277dc761e404a74d3b404",
+   "bytes": 3095593
+  },
+  {
+   "path": "evidence-backend-314.jsonl",
+   "sha256": "f78a055ed182c1fb2dee9da582444e79a72efff98120c54b8e16868ade556900",
+   "bytes": 3095593
+  },
+  {
+   "path": "integration-record.json",
+   "sha256": "5f94bbcada9c946f5f298dbb720364e78183750429b5d5b5a6178f87dbb1a4dc",
+   "bytes": 11305
+  },
+  {
+   "path": "pr-to-merged-env-comparisons.json",
+   "sha256": "aa2532c8188a1b03bccc994e631b3e048c1c27d931ff6c9e6d4512dd52502d8f",
+   "bytes": 3261
+  }
+ ]
+}

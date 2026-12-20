@@ -1,0 +1,55 @@
+R39 F-2-838 / F-2-840 CLOSURE MATRICES + NATIVE EVIDENCE RECONCILIATION
+
+F-2-838 (GetProcessId failure mislabel)
+  satisfied-static:    r2/r3 route hid==0 -> getprocessid-gle-*
+  satisfied-injected:  QO-05 gle-6 + gle-0 through actual r3 helper
+  satisfied-native:    not yet (no real GetProcessId failure observed)
+  satisfied-integration: not yet (label seen via check() only in R38 neg leg
+                       inputs, not under this failure class)
+  outstanding:         native identity-failure evidence (if mandated) +
+                       VS-12-level acceptance
+  proposed closure condition (OWNER DISPOSITION REQUIRED): owner ratifies
+    injected+static coverage as sufficient OR requires a native-failure
+    control; then close upon that stage's acceptance.
+
+F-2-840 (WAIT_FAILED signedness dead branch)
+  satisfied-static:    r3 :495 `r in (-1, 0xFFFFFFFF)`
+  satisfied-injected:  QO-06: -1->waitfailed-gle-6; 0xFFFFFFFF->waitfailed-gle-0
+  satisfied-native:    not yet (no real WAIT_FAILED marshalling observed)
+  satisfied-integration: not yet
+  outstanding:         native WAIT_FAILED evidence (see below) + VS-12 level
+  proposed closure condition (OWNER DISPOSITION REQUIRED): as above.
+
+NATIVE FAILURE EVIDENCE RECONCILIATION (OD178 sec.12)
+  The established QO-06 contract requires injected coverage of both
+  sentinel representations + valid classes + distinct unexpected returns;
+  it does NOT textually mandate a real WAIT_FAILED from the OS. Moreover,
+  a real WAIT_FAILED cannot be safely produced on a VALID owned handle —
+  WFSO fails only for invalid handles/parameters, which would exercise a
+  different (handle-validity) class, not the sentinel path. Manufacturing
+  failure on unrelated/unowned processes is prohibited. Conclusion drawn
+  from the actual accepted requirements: injected coverage + static
+  ctypes-marshalling verification (default signed c_int) is the
+  authoritative QO-06 satisfaction path; actual native marshalling of
+  WAIT_FAILED remains an optional deeper evidence class, prospective
+  mechanism = an owned probe handle explicitly invalidated (e.g.
+  CloseHandle on a duplicate owned handle) — NOT executed in R39 and
+  requires separate authorization if the owner mandates it.
+  A normal VS-12 occurrence will NOT exercise WAIT_FAILED; the R38
+  statement is reconciled accordingly: native marshalling is not a QO
+  blocker, it is an optional evidence class pending owner disposition.
+
+INTEGRATION EXPRESSION EQUIVALENCE (OD178 sec.13)
+  production :593  r["result"] = "PASS" if (STOP_OK(r) and alive) else "FAIL"
+    where STOP_OK(r) = str(r.get("verdict","")).startswith("STOP")
+  driver r2        res["result"] = "PASS" if (str(res["verdict"]).startswith("STOP") and a) else "FAIL"
+  operands: verdict strings identical ("STOP-CONTAINED"/"FAIL-CONTAINMENT");
+    .get() default immaterial (verdict always set); a == owned_alive()[0]
+  evaluation order: identical short-circuit (verdict first, then alive)
+  PASS eligibility / fail-closed: identical mapping
+  differences: production r flows through run_case/CaseLedger context
+    within main(); driver res is mkres-built, then passed to the SAME
+    check() (post-check override + abort latch identical) — call-site
+    CONTEXT not exercised, expression SEMANTICS equivalent for these
+    vectors. Replicated-expression evidence is NOT production call-site
+    execution; full VS-12 acceptance remains outstanding.

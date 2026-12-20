@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp2-1b0-contract-assessment",
+ "schema": "rehp2-1b0-contracts/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "installer_representation": {
+  "grammar": "installer_lines(lock, env_key=None) -> sorted list of 'name==version' lines; optional ' ; <markers>' PEP-508 suffix; ' --hash=sha256:<digest>' appended only when integrity==verified AND source.artifact_sha256 present",
+  "classification": "hash-bearing REQUIREMENTS-style constraint lines (pip -r grammar), not a -c constraints file, not a complete requirements file (no --index-url/--require-hashes header emitted)",
+  "ordering": "canonical entry order (name,version,role,install_mode) - deterministic",
+  "env_selection": "applies_to filtered vs supplied env_key else lock env_key; non-applicable entries omitted",
+  "unsupported_artifact": "integrity==unavailable emits WITHOUT hash (no fabricated digest); integrity==verified+no artifact impossible (schema rejects)",
+  "gaps_for_enforcement": [
+   "no index/source emission - source.index carried in lock but not rendered; enforcement needs declared --index-url policy at invocation",
+   "no file-emission CLI - module has no __main__; install enforcement needs an emit path (proposed OD83-B additive CLI)",
+   "no real parser verification performed - S35 outstanding",
+   "marker string emitted verbatim - no marker evaluation library dependency (correctly avoided)"
+  ],
+  "verdict": "sufficient as deterministic representation contract; enforcement emission + parser verification are OD83-B obligations, not foundation defects"
+ },
+ "duplicate_legitimacy": {
+  "lock_side": "conflicting versions per normalized name refused (DepLockError); identical name+version duplicates permitted (redundant but non-conflicting, canonically sorted)",
+  "observed_side": "observed versions per name: >1 distinct -> duplicate_conflict fail; >1 identical AND lock install_mode!=editable -> duplicate_conflict fail; >1 identical AND lock install_mode==editable -> legitimate (ratified identity/version/install-mode contract, not name/version alone)",
+  "gaps": [
+   "source_mismatch class defined but no emitter - resolved-inventory/v1 entries carry no source field to compare",
+   "install_mode comparison is lock-declared; observed side has no install_mode field",
+   "conflicting-source / conflicting-artifact same-name duplicates (S31/S32) cannot be observed under resolved-inventory/v1 schema - extended observation or acquisition-side comparison required"
+  ],
+  "verdict": "no material defect; ratified semantics implemented; richer source/artifact duplicate discrimination is deferred scope (S31/S32)"
+ },
+ "artifact_integrity": {
+  "current_contract": "verified requires declared artifact_sha256; unavailable forbids it; mismatch -> artifact_mismatch fail; integrity NEVER inferred from installed version; verified = lock-declared expected digest, NOT observed byte-match",
+  "states_distinguished": "expected digest (lock field) / observed digest (acquisition evidence) / verified byte match (acquisition-time check) / declared provenance (provenance.class) / independently authenticated provenance (NOT modeled - future) / installed version equality (never substituted)",
+  "policy_proposal": "acquisition records measured sha256 + PyPI-API-declared sha256 per artifact; lock entries authored unavailable -> declared (measured) -> verified (byte-match); mismatch or unavailable-artifact-with-claimed-verified refuses",
+  "verdict": "no defect; synthetic stage correctly claims no real integrity"
+ },
+ "failure_cancellation_precedence": {
+  "order": "malformed input -> DepLockError refusal (strongest) > cancellation/no-evidence -> inconclusive with all detected drift recorded > mandatory failures -> fail > unknowns -> inconclusive > pass",
+  "cancellation_note": "cancelled=True yields inconclusive with drift recorded even when resolver/applicability mismatches detected; an unreliable (cancelled) observation cannot establish mandatory failure - consistent with REHP-1E verdict contract; detected drift is never concealed (all entries in drift list)",
+  "ambiguity_resolved": "S34 (cancellation after established failure) maps here; current semantics = inconclusive+recorded; alternative (fail when completeness independently established) is a contract decision requiring owner ratification - recorded, not silently chosen",
+  "verdict": "consistent, conservative (never passes); precedence documented"
+ },
+ "smoke_contract": {
+  "current": "evaluate_smoke(dep-smoke/v1 record) - RECORD evaluation only; not-executed -> inconclusive; failure -> fail; pass implies only the executed check",
+  "proposed_d4_execution": {
+   "checks": "import fastapi; import opentelemetry-api; verify pinned version==1.45.3; invoke the telemetry call path that failed under 1.46.0 (positional-arg compatibility)",
+   "interfaces": "dep-smoke/v1 record emitted as job artifact + custodied",
+   "binding": "runs post-install on each backend CI leg under the lock-installed interpreter; env_key binds",
+   "order": "install-from-lock -> D4 smoke -> env emit/check -> manifest/policy -> regression",
+   "failure": "nonzero exit fails the step and leg; no continue-on-error",
+   "cancellation": "skipped/cancelled -> executed=false -> inconclusive, never pass"
+  },
+  "verdict": "record-evaluation contract correct; execution is OD83-B scope"
+ }
+}

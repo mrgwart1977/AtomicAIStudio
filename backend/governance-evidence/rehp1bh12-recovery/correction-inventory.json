@@ -1,0 +1,83 @@
+{
+ "artifact": "rehp1bh12-recovery-correction-inventory",
+ "schema": "rehp1bh12rec-corinv/v1",
+ "deliverable": 23,
+ "created_utc_observed": "2026-12-07T00:55:00Z",
+ "changed": [
+  "backend/governance/budget_ledger.py",
+  "backend/tests/test_governance_ecg.py",
+  "backend/tests/test_governance_lineage.py"
+ ],
+ "unchanged": [
+  "backend/governance/ecg_spec.py",
+  "backend/governance/ecg_runner.py",
+  "backend/governance/lineage.py",
+  "backend/governance/input_profile.py",
+  "backend/tests/test_governance_input_profile.py"
+ ],
+ "expected_changed": [
+  "backend/tests/test_governance_ecg.py",
+  "backend/tests/test_governance_lineage.py",
+  "backend/governance/budget_ledger.py"
+ ],
+ "records": [
+  {
+   "path": "backend/governance/ecg_spec.py",
+   "stopped_sha256": "792f43ca840f7fea99d12aed6deb293aebb1069c76798cd586825c28e78c06c1",
+   "current_sha256": "792f43ca840f7fea99d12aed6deb293aebb1069c76798cd586825c28e78c06c1",
+   "changed": false,
+   "current_bytes": 16256
+  },
+  {
+   "path": "backend/governance/budget_ledger.py",
+   "stopped_sha256": "aaf2d635691782a09ff36e79df384fc8ef9feb0b3d2f9d4c66b99141c65d0092",
+   "current_sha256": "0b863bdf49161e8146e50cc13a18225cee37963f17c4d62368eeb2d71270d80f",
+   "changed": true,
+   "current_bytes": 35599
+  },
+  {
+   "path": "backend/governance/ecg_runner.py",
+   "stopped_sha256": "e0c20e3546a07179f8c276e7ecd2d3c318e34e401038dba30b8c535e0e9749dc",
+   "current_sha256": "e0c20e3546a07179f8c276e7ecd2d3c318e34e401038dba30b8c535e0e9749dc",
+   "changed": false,
+   "current_bytes": 18988
+  },
+  {
+   "path": "backend/tests/test_governance_ecg.py",
+   "stopped_sha256": "961f28b12553252428cbe2e842009f815cdbe756650a432b83859f836dfa53e0",
+   "current_sha256": "f0b972c44ce65eecd3294004fb4d9b4642fdf3ad392b7fbe2a88697fae4b5415",
+   "changed": true,
+   "current_bytes": 26629
+  },
+  {
+   "path": "backend/governance/lineage.py",
+   "stopped_sha256": "f30ba6253fdc6531710738159660628d51d58ae69b7a7d2d2bd435ddfe1e1944",
+   "current_sha256": "f30ba6253fdc6531710738159660628d51d58ae69b7a7d2d2bd435ddfe1e1944",
+   "changed": false,
+   "current_bytes": 13186
+  },
+  {
+   "path": "backend/governance/input_profile.py",
+   "stopped_sha256": "7cf6961f3650063ac26017c8fef3b02c93c20831066c5ecac30753a369e28982",
+   "current_sha256": "7cf6961f3650063ac26017c8fef3b02c93c20831066c5ecac30753a369e28982",
+   "changed": false,
+   "current_bytes": 6260
+  },
+  {
+   "path": "backend/tests/test_governance_lineage.py",
+   "stopped_sha256": "e35ccb2068ff73b0404f226266d1f336e9bf7e481ddd0a573894a9693ea45d15",
+   "current_sha256": "f94e3fcb8c082cc7c58318550194cdd47ab4aab3af8e844b5bc9da031068e5a0",
+   "changed": true,
+   "current_bytes": 9463
+  },
+  {
+   "path": "backend/tests/test_governance_input_profile.py",
+   "stopped_sha256": "8041fadc7a46060d47ad1a582a0ddda135a92b6f88fc5453a63357c8c28cf049",
+   "current_sha256": "8041fadc7a46060d47ad1a582a0ddda135a92b6f88fc5453a63357c8c28cf049",
+   "changed": false,
+   "current_bytes": 4554
+  }
+ ],
+ "boundary_check": "PASS",
+ "comparison": "set-equality; ordering normalized"
+}

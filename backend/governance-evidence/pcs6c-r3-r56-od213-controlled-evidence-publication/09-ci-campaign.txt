@@ -1,0 +1,60 @@
+=== CI CAMPAIGN RECORD (§121-§135) — OUTCOME: NOT ALL-GREEN ===
+
+SINGLE CAMPAIGN (1/1 — no retry, no re-run, no repair):
+run 50570729319 | workflow CI | event pull_request |
+PR #254 | head 6d4d73f8909d2e232f194bc4d24218d87ff09c97
+status completed / conclusion FAILURE | 13 jobs
+
+PER-JOB CONVERGENCE (provider-reported):
+  changes                        success
+  backend (3.12) shard 0         success
+  backend (3.12) shard 1         success
+  backend (3.12) shard 2         success
+  backend (3.12) union           success
+  backend (3.14) shard 0         FAILURE
+  backend (3.14) shard 1         FAILURE
+  backend (3.14) shard 2         FAILURE
+  backend (3.14) union           FAILURE
+  frontend                       skipped (path filter)
+  tauri-check                    skipped (path filter)
+  package                        skipped (path filter)
+  governance-accept              FAILURE
+
+REQUIRED-CONTEXT ACCOUNTING (7 contexts, §56):
+  satisfied: changes; backend (3.12); frontend*/tauri-check*/
+    package* (skipped-neutral)
+  FAILED: backend (3.14); governance-accept → campaign NOT
+  all-green. NO merge attempted; no bypass; no retry.
+
+ROOT CAUSE (logs preserved):
+  All substantive steps on every 3.14 shard SUCCEEDED —
+  incl. 'Tests' (success), 'Governance manifest/policy/
+  tested-identity/change-inventory (enforce)' all success,
+  artifact uploads success. Failure = FINAL post-job action
+  'Post Run actions/setup-python@a26af69b…' (step 55):
+    ##[error]Cache folder path is retrieved for pip but
+    doesn't exist on disk:
+    c:\users\runneradmin\appdata\local\pip\cache
+  Identical error on all three 3.14 shards (jobs
+  156041921237/…245/…247). setup-python pip-cache save in
+  post-cleanup → job conclusion failure → union failure →
+  governance-accept 'Union results (enforce)':
+  backend-312-union: success / backend-314-union: failure →
+  exit 1.
+
+CLASSIFICATION: GitHub Actions infrastructure post-action
+failure — NOT a test failure, NOT a governance-enforcement
+failure, NOT caused by candidate content (evidence-only
+adds cannot affect pip cache-dir existence). The 3.12 leg
+identically configured succeeded, as did the same step on
+merged-main run 49464062375/1 — environment-variance or
+pip-version-dependent cache-dir creation; unprovable
+without retry (prohibited). Registered as finding i17 —
+CI-leg failure of infrastructure class; candidate itself
+unimpeached (all enforceable steps green on both
+interpreters).
+
+OBSERVATION METADATA: run queued ~02:30Z; first job
+02:30:56Z; final completion ~02:58Z; poll cadence ~90s;
+bounded ≤60min — inside envelope. No unexpected job
+population (13 = expected topology).

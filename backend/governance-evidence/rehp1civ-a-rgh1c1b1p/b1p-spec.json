@@ -1,0 +1,71 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1b1p-spec",
+ "schema": "rehp1civ-a-rgh1c1b1p/v1",
+ "created_utc_observed": "2026-12-09T14:05:00Z",
+ "decision_identity": "DEC-RGH1C1B1P-OD21 — B1-P bounded toolchain establishment preparation (namespace verified; bound to DEC-R554-OD13 → DEC-RGH1C1B0-OD20)",
+ "gate0": "PASS — remote main 715d2cac; 19 governed packages / 102 manifest entries zero-mismatch; worktree b6c84b28 preserved; local main 3fecfeda; ruleset 26991619; device map unchanged (C=Disk1 NVMe, D=Disk0 WD HDD, E=Disk2 Toshiba USB)",
+ "BP01_reconciliation": {
+  "E1_delta": "+4 files / +302,690 B = source-inventory.jsonl (295,289) + stage-a-spec.json (6,350) + custody-manifest.json (542) + custody-receipt.json (509) of package rgh1c1a",
+  "E3_delta": "-1 file / -0 B = rehp1civ-a-rgh1c1a-source-inventory.jsonl moved from evidence root into the package",
+  "E3_byte_equality": "explained — the Stage A inventory enumerated its OWN output file mid-write at size 0 (sha256 e3b0c4…); removing that 0-byte member leaves E3 bytes unchanged",
+  "stale_self_record": "frozen Stage A inventory contains a stale self-entry (old root path, 0 B) — documented, NOT corrected in place (immutability); Stage B1 cutoff inventory supersedes it",
+  "omissions": "NONE — every previously included path still exists and is included; only reclassification was E3→E1 for the moved file",
+  "totals": "1,174 files / 1,252,741,420 B"
+ },
+ "BP02_capacity": {
+  "raw_source": "1,252,741,420 B",
+  "tar_overhead": "~1174×512 B member headers + ≤511 B/file alignment padding + 2×512 end blocks ≈ 0.9–1.2 MB",
+  "internal_inventory": "~0.3 MB embedded index",
+  "age_overhead": "~200 B header + 16 B/64 KiB chunk ≈ ~0.31 MB",
+  "archive_size_est": "~1.254 GB (uncompressed tar.age — no compression applied)",
+  "peak_working": "archive ~1.254 GB + isolated restore set ~1.253 GB + fixture/tool files → ~2.6 GB; floor 5 GB / prefer 10 GB",
+  "fit": "D: 45.5 GB free (staging+restore OK); E: 839.7 GB (secondary OK); C: 72.6 GB"
+ },
+ "BP04_release": {
+  "selected": "age v1.3.2 — published 2026-08-29 (~3.5 months; chosen over v1.4.0 released 2026-12-01, only ~8 days old and a major post-quantum feature release; over v1.2.1 2024-12-18 which predates security-fix lineage)",
+  "asset": "age-v1.3.2-windows-amd64.zip — 20,250,704 B",
+  "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-amd64.zip",
+  "proof_asset": "age-v1.3.2-windows-amd64.zip.proof (1,921 B) — transparency-log inclusion proof (Sigsum); verification requires sigsum/proof tooling not currently present — available but optional",
+  "provenance_assessment": {
+   "transport_integrity": "HTTPS github.com official repository",
+   "asset_identity": "name+size from official releases API",
+   "local_digest": "sha256 computed at download time (to be recorded)",
+   "publisher_authenticity": "LIMITED — release binaries are unsigned (no Authenticode on Go binaries); authenticity rests on official-repo transport + optional transparency proof; alternative: `go install filippo.io/age@v1.3.2` via Go checksum DB (requires Go toolchain — absent)",
+   "expected_contents": "age/age.exe + age/age-keygen.exe (exact member names verified at extraction)"
+  }
+ },
+ "BP05_installation": {
+  "dir": "D:\\AtomicAIStudio-Tools\\age\\v1.3.2\\ (proposed — owner-gated)",
+  "download_staging": "D:\\AtomicAIStudio-Tools\\age\\_download\\ (proposed)",
+  "method": "portable zip extraction only — no admin, no PATH/registry/service/task changes, no repo writes, create-only (no overwrite of existing)",
+  "sequence": "approve → download asset → record sha256 → inspect members (reject traversal/links/unexpected executables) → extract to isolated dir → sha256 age.exe + age-keygen.exe → `age --version` + `age-keygen --version` → record paths",
+  "required_writes": "create D:\\AtomicAIStudio-Tools\\age\\_download\\ + D:\\AtomicAIStudio-Tools\\age\\v1.3.2\\ ; ~20 MB asset + ~60 MB extracted"
+ },
+ "BP06_key_ceremony": {
+  "model": "owner-exclusive X25519 private identity; Devin receives ONLY public recipient (age1…)",
+  "owner_steps": [
+   "1. Run verified age-keygen.exe in owner-controlled context: writes identity file e.g. D:\\AtomicAIStudio-Keys\\age-identity.txt (owner-chosen secure location OUTSIDE repo and staging)",
+   "2. Apply restrictive ACL (owner-only read) to identity file",
+   "3. age-keygen prints `Public key: age1…` — copy ONLY that recipient string",
+   "4. Store independent sealed recovery copy (owner password manager / offline medium)",
+   "5. Confirm the supplied recipient matches `age-keygen -y identity-file` output before B1",
+   "6. Supply only `age1…` to Devin (in chat or recipient file — owner choice)",
+   "7. For restore verification: owner performs `age -d -i identity-file` decryption step in trusted context; Devin verifies restored bytes without the private identity"
+  ],
+  "prohibitions": "no private identity in chat/files/logs/manifests/receipts/git; no transient copies; no keygen executed by Devin"
+ },
+ "BP03_orchestration": {
+  "selected": "Git Bash pipeline — `set -o pipefail` + PIPESTATUS capture (bash is available at C:\\Program Files\\Git\\usr\\bin via bash.exe); alternative = Python subprocess orchestration using backend venv interpreter (existing trusted runtime, no new dependency)",
+  "pipeline_prospective": "tar -cf - -C backend/governance-evidence --files-from=<frozen-list> | <path>\\age.exe -r <age1…> -o <archive>.tar.age ; then assert PIPESTATUS[0]==0 && PIPESTATUS[1]==0",
+  "failure_propagation": "pipefail + explicit per-index PIPESTATUS check — upstream tar failure can never be masked by age exit; partial output lands in .partial, renamed only after dual-success + self-verification",
+  "bsdtar_note": "bsdtar lacks --files-from GNU semantics in identical form — use `-T <file>` (bsdtar supports -T list file) verified at smoke-test; GNU tar 1.35 (--files-from) retained as tested fallback",
+  "restore": "age -d | tar -tf/-xf into isolated dir with member-path traversal validation (reject absolute paths, .., drive prefixes, reparse targets)"
+ },
+ "BP07_smoke_tests": "S1–S12 synthetic-fixture scenarios frozen (basic recipient encrypt/decrypt, byte equality, binary preservation, nested paths, unicode names, upstream failure, downstream failure, truncated output, destination collision, wrong-identity refusal, member-path traversal rejection, incomplete-publication refusal); synthetic fixtures only — no real evidence; execution gated on owner approval of fixture dir + writes + recipient + decryption procedure + cleanup",
+ "BP08_prohibition": "no actual-evidence archive/encrypt/stage/restore/transfer — reaffirmed",
+ "storage_arrangement": "proposed (unapproved): staging D:\\atomic-evidence-staging\\, restore D:\\atomic-evidence-restore\\, secondary E:\\AtomicAIStudio-Evidence\\ (independent Toshiba USB device), off-site pending",
+ "ED07": "capacity method frozen; execution compatibility NOT PASS — write probes require owner-approved destination",
+ "dispositions": {"BD01":"PREPARATION COMPLETE","BD02":"OWNER DECISION PENDING (release v1.3.2 proposed)","BD03":"PREPARATION COMPLETE (destinations proposed, unapproved)","BD04":"PREPARATION COMPLETE","BD05":"PREPARATION COMPLETE","BD06":"PREPARATION COMPLETE","ED16":"PREPARATION COMPLETE","B1P1_install":"EXECUTION NOT AUTHORIZED","B1P2_keygen":"EXECUTION NOT AUTHORIZED (owner-operated)","B1P3_smoke":"EXECUTION NOT AUTHORIZED"},
+ "stop_conditions": "all §17 conditions frozen",
+ "disposition": "PREPARATION COMPLETE — awaiting owner activation of install path, release, recipient ceremony, smoke tests"
+}

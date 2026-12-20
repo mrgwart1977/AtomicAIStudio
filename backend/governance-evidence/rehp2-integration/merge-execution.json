@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-REHP2-I-OD97",
+ "command": "gh pr merge 249 --merge --match-head-commit ccac2f23e528e829747b8075674d03044599a29a",
+ "cwd": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-rehp2",
+ "exit": 0,
+ "kind": "merge-execution/v1",
+ "result": {
+  "first_parent": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "merge_commit": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "merged_at": "2026-12-13T16:07:16Z",
+  "pr_state": "MERGED",
+  "second_parent": "ccac2f23e528e829747b8075674d03044599a29a",
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3",
+  "tree_equals_candidate": true
+ },
+ "single_invocation": true,
+ "timestamp": "2026-12-13T16:07:12Z"
+}

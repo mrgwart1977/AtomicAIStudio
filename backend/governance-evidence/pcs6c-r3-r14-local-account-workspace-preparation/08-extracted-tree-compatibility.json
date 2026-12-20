@@ -1,0 +1,17 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "08-extracted-tree-compatibility",
+ "schema": "compat/v1",
+ "inspection": "git show 55c0c230:scripts/ci/test_ci_governance.py - read-only object access",
+ "findings": {
+  "test_count": 138,
+  "root_resolution": "ROOT/BACKEND derived from __file__ location - NO git metadata required",
+  "imports": "classify/evaluate (scripts/ci), governance.environment + governance.partition_verify (backend/) - full tree layout required",
+  "subprocess_use": "PWSH = shutil.which('pwsh') or shutil.which('powershell') - PS5.1 fallback exists; pwsh7 needed for U3 + correct smoke parsing",
+  "compiler": "csc.exe at Framework64\\v4.0.30319 - PRESENT on host",
+  "cwd_assumptions": "none found; tempfile.mkdtemp writes under running user's %TEMP%",
+  "git_commands": "none in test file"
+ },
+ "conclusion": "plain extracted tree IS compatible provided full directory layout is preserved; no Git-metadata-dependent tests in the 138-method inventory",
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

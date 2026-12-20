@@ -1,0 +1,43 @@
+{
+ "build_bootstrap": {
+  "ci-windows-package-py3.12": [
+   "setuptools(transitive)"
+  ],
+  "ci-windows-py3.12": [
+   "setuptools(direct)"
+  ],
+  "ci-windows-py3.14": [
+   "setuptools(direct)"
+  ]
+ },
+ "declared_ambient": {
+  "authority": "DEC-REHP2-1B2-R2-OD89",
+  "ci_only": 6,
+  "pkg_only": 5,
+  "shared_including_editable": 34,
+  "shared_wheels": 33
+ },
+ "locks": {
+  "ci-windows-package-py3.12": {
+   "entries": 39,
+   "file": "dep-locks/ci-windows-package-py3.12.json"
+  },
+  "ci-windows-py3.12": {
+   "entries": 40,
+   "file": "dep-locks/ci-windows-py3.12.json"
+  },
+  "ci-windows-py3.14": {
+   "entries": 40,
+   "file": "dep-locks/ci-windows-py3.14.json"
+  }
+ },
+ "resolver_artifact_identity": {
+  "artifact_bytes": 1950951,
+  "artifact_filename": "pip-26.3-py3-none-any.whl",
+  "artifact_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+  "name": "pip",
+  "version": "26.3"
+ },
+ "schema": "r2-lock-contracts/v1",
+ "verify": "verify-lock pass x3; resolver-artifact pass x3"
+}

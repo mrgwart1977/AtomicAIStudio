@@ -1,0 +1,102 @@
+{
+  "artifact": "rehp1c2-pr-ci-verification",
+  "schema": "rehp1c2-verif/v1",
+  "deliverables": [24, 25, 26],
+  "created_utc_observed": "2026-12-06T01:15:00Z",
+  "timestamp_provenance": "machine-observed",
+  "pr": {
+    "number": 228,
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/228",
+    "title": "REHP-1C-II: temporal evidence integrity evaluator (TEI)",
+    "base": "main 69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a",
+    "head": "impl/u5d0b-rehp-1c-ii-tei 657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "draft_to_ready": 1
+  },
+  "ci_run": {
+    "id": "47585098848",
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/actions/runs/47585098848",
+    "event": "pull_request",
+    "branch": "impl/u5d0b-rehp-1c-ii-tei",
+    "head_sha": "657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "attempt": 1,
+    "conclusion": "success",
+    "started": "2026-12-05T23:56:49Z",
+    "completed": "2026-12-06T01:01:43Z",
+    "reruns": 0,
+    "tested_merge": {
+      "commit": "f16d87c86298637a804eefa326ee528911406865",
+      "parents": ["69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a", "657d7cd7ad130aaf47519cd5ed1c2128251a6573"],
+      "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f (= candidate tree)",
+      "tested_identity_enforce": "no-structural-failures on both backend legs (PR variant binds merge parents = base+head)"
+    }
+  },
+  "six_context_dispositions": {
+    "changes": {"job_id": "145878167500", "conclusion": "success", "duration": "10s"},
+    "frontend": {"job_id": "145878224523", "conclusion": "skipped", "disposition": "path-filtered SKIP - reported skipped, never executed"},
+    "tauri_check": {"job_id": "145878224434", "conclusion": "skipped", "disposition": "path-filtered SKIP"},
+    "package": {"job_id": "145878224021", "conclusion": "skipped", "disposition": "path-filtered SKIP"},
+    "backend_312": {"job_id": "145878223120", "conclusion": "success", "duration": "64m38s", "pytest": "4714 passed, 10 skipped, 11 warnings in 3818.47s (1:03:38)"},
+    "backend_314": {"job_id": "145878223050", "conclusion": "success", "duration": "58m07s", "pytest": "4714 passed, 10 skipped, 11 warnings in 3422.86s (0:57:02)"},
+    "executed_contexts": 3,
+    "path_skipped_contexts": 3,
+    "note": "backend-only diff: frontend/tauri/package honestly skipped by path filter; all three executed contexts succeeded"
+  },
+  "enforcement_steps": {
+    "manifest_verification_enforce": "no-structural-failures, both backend legs",
+    "policy_verification_enforce": "no-structural-failures, both backend legs",
+    "tested_identity_enforce": "no-structural-failures, both backend legs",
+    "change_inventory_enforce": "no-structural-failures, both backend legs (PR scope: 2 additions, OTHER)",
+    "verify_governance_evidence_enforce": "no-structural-failures, violations [], session_exitstatus 0, both backend legs"
+  },
+  "backend_canonical_evidence": {
+    "evidence_backend_312": {
+      "file": "ci-artifacts-pr228-657d7cd/governance-evidence-backend-312-47585098848-1/evidence-backend-312.jsonl",
+      "sha256": "b2db6f91d6eae3d19001cacc4681e5510d5bc04eaeb97cca8527a910698f06b1",
+      "bytes": 2904139,
+      "header_asserted": {"commit": "f16d87c86298637a804eefa326ee528911406865", "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f", "env_key": "ci-windows-py3.12", "ci_run_id": "47585098848", "ci_attempt": "1", "ci_job": "backend-312", "interpreter": "CPython 3.12.10 win32 AMD64 pytest 9.2.0"},
+      "collection": "complete, count 4724",
+      "session": "complete, exitstatus 0"
+    },
+    "evidence_backend_314": {
+      "file": "ci-artifacts-pr228-657d7cd/governance-evidence-backend-314-47585098848-1/evidence-backend-314.jsonl",
+      "sha256": "20c3f058097222ba7ebf74aa1460eab7346b675fa763ecb11138aa93936710d4",
+      "bytes": 2904139,
+      "header_asserted": {"commit": "f16d87c86298637a804eefa326ee528911406865", "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f", "env_key": "ci-windows-py3.14", "ci_run_id": "47585098848", "ci_attempt": "1", "ci_job": "backend-314", "interpreter": "CPython 3.14.10 win32 AMD64 pytest 9.2.0"},
+      "collection": "complete, count 4724",
+      "session": "complete, exitstatus 0"
+    },
+    "byte_verification": "actual bytes via gh run download + local sha256"
+  },
+  "backend_acceptance": {
+    "collected": 4724,
+    "passed": 4714,
+    "skipped": 10,
+    "failed": 0,
+    "identical_on_both_legs": true,
+    "ten_established_ci_skip_identities": "same set as merged-main 47574414814 / PR-227 (2x c15 symlinks, c2b2a group-writable + arm-only, m3 real-github, 5x m4_2a real-server)",
+    "all_skips_unprotected": true,
+    "protected_membership": "enforcement verified all 2,190 protected identities on both legs",
+    "tei_identities": "all 32 (test_t01..test_t32) executed and passed on both legs",
+    "governance_violations": "none"
+  },
+  "dependency_observations": {
+    "resolved_ci_versions_both_legs": {
+      "fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4",
+      "sqlalchemy": "2.1.10", "starlette": "1.10.0"
+    },
+    "otel_pin_preserved": "opentelemetry-api 1.45.3",
+    "comparison_to_merged_main_47574414814": "actual observed equivalence on the seven listed packages",
+    "drift": "none observed on listed packages",
+    "reproducible_locking": "NOT claimed"
+  },
+  "timing_and_cipr": {
+    "run_total": "1h04m54s",
+    "backend_312": "64m38s (pytest 63m38s)",
+    "backend_314": "58m07s (pytest 57m02s)",
+    "timeout_limit": "75 minutes per backend leg - UNCHANGED",
+    "headroom": "3.12 leg ~10m22s; 3.14 leg ~16m53s",
+    "cipr": "preserved as outstanding priority; backend-leg duration growth trend continues (+32 tests); no diagnostics, no benchmark, no timeout change"
+  },
+  "pr_ci_disposition": "PASS"
+}

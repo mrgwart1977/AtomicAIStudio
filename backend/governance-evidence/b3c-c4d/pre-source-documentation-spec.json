@@ -1,0 +1,42 @@
+{
+  "artifact": "c4d-pre-source-documentation-specification",
+  "schema": "b3c-c4d-prespec/v1",
+  "created_utc": "2026-12-05T06:04:45Z",
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS (r1-r15-consolidated-reconciliation.json)",
+  "authorized_paths": [
+    {"path": "docs/u5d0b-b3c-consolidated-closeout.md", "op": "create", "purpose": "dedicated consolidated β3-C closeout record (extends never removes; follows u5d0b-b3b3-4/u5d0b-b4-rr06 naming convention)", "existing": "absent"},
+    {"path": "ROADMAP.md", "op": "amend", "purpose": "milestone-state amendment: C-IV-C technical acceptance + membership promotion 1997->2190; RR-07 closed; C-IV-D closeout prepared not closed; PR #220 pending supersession; CEVIF formalization reference; future proposals", "existing_blob": "5974d801378bef19ce90392e2661e3e9152e0a91", "existing_size": 19788},
+    {"path": "CHANGELOG.md", "op": "amend", "purpose": "consolidated qualification-governance entry under existing conventions (C-IV-B integration + C-IV-C acceptance; no production claim)", "existing_blob": "7b54946691ddb06d661ef6cbf8e36ea1fb84e88e", "existing_size": 44628},
+    {"path": "AGENTS.md", "op": "amend", "purpose": "anchor updates: membership 1997->2190 digest 5aeb48be, gov-infra 85->87, protected files 20->23, collection 4438->4633, PR #220 supersession reference, closeout-doc pointer", "existing_blob": "e7811305becd6755bd781ddc1cd8a65667fb4419", "existing_size": 11922}
+  ],
+  "boundary": {"max_paths": 4, "explicitly_forbidden": "any source/test/dependency/governance/workflow/migration path; no fifth tracked path; no closeout.md root generic"},
+  "closeout_doc_structure": [
+    "header: status = closeout-ready documentation record; consolidated β3-C NOT formally closed",
+    "program architecture decisions",
+    "C-I evaluator implementation/acceptance (43 nodes, PR217, b5ddeca)",
+    "C-II applicability (54 nodes, PR218, 83a8fce0)",
+    "C-III evidence custody (96 nodes, PR219, 2b799c7b; both failed candidates preserved)",
+    "C-IV-A governance discovery + owner-ratified proposal",
+    "original C-IV-B interrupted implementation (699e34c/PR220/CI 47395381228, 1771 identical failures both envs)",
+    "RR-07 dependency recovery + formal closure (otel-api==1.45.3)",
+    "C-IV-B controlled integration (e2bdfa0/PR223/CI 47470068644)",
+    "C-IV-C technical acceptance (merge da6246a/CI 47481249582/promotion 1997->2190)",
+    "permanent historical limitation register (full R12 list)",
+    "CEVIF procedural formalization (CEVIF-01..12)",
+    "original PR #220 proposed supersession record",
+    "future release-engineering proposals (D2-D8/ECG/AEC+CIPR(high)/REHP/env-identity/baseline-portability + Temporal Evidence Integrity under AEC)",
+    "remaining actual qualification prerequisites (β3-D separately gated)",
+    "non-activation guarantees (all five declarations)",
+    "final formal closure prerequisites (17-step procedure, separate authorization)"
+  ],
+  "status_terminology": {"C-I": "technically complete", "C-II": "technically complete", "C-III": "technically complete", "C-IV-A": "ratified", "C-IV-B": "technically accepted", "C-IV-C": "technically complete", "C-IV-D": "documentation closeout prepared", "consolidated": "closure-ready, NOT formally closed"},
+  "limitation_coverage": "complete R12 register must appear verbatim-level in closeout doc; no generic success substitution",
+  "cevif_scope": "documentation-only per §26: owner-authorized bounded pre-freeze engineering mechanism; not standing permission; CEVIF-01..12 all required; no mechanical enforcement implementation; no retroactive authorization",
+  "pr220_disposition": "proposed supersession record + closure text prepared; NOT posted; PR #220 unmodified, branch retained",
+  "future_tracking": "D2-D8, ECG, AEC (add Temporal Evidence Integrity requirement), CIPR high-priority, REHP, verification-env-identity, baseline-portability — proposals only",
+  "holds": "all §40 unrelated holds restated in closeout doc",
+  "verification_procedure": "bounded nonmutating doc verification: all PR/commit/CI/inventory/digest references cross-checked; whitespace+diff review; no unauthorized path; no pytest; no diagnostics",
+  "execution_budget": "1 docs branch (docs/u5d0b-b3c-consolidated-closeout from da6246a), 1 immutable commit, 1 push, 1 closeout PR, 1 exact-head PR-CI, 0 amendments/rebases/correction-commits, 0 pytest, 0 diagnostics",
+  "pr_readiness": "PR will be created non-draft (established exact-head procedure; no draft-to-ready transition anticipated — no prior authorization for such transition needed)",
+  "chronology": {"spec_authored_utc": "2026-12-05T06:04:45Z", "precedes_tracked_edits": true}
+}

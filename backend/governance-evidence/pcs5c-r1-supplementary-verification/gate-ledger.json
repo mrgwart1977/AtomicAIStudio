@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5C-R1-OD107",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED - rerun invocation authorized",
+ "gates": {
+  "SV5-01": {
+   "basis": "authority complete 24/24 + END",
+   "status": "PASS"
+  },
+  "SV5-02": {
+   "basis": "fresh namespace pcs5c-r1-supplementary-verification created",
+   "status": "PASS"
+  },
+  "SV5-03": {
+   "basis": "OD106 verified: 13 entries incl. all 8 run artifacts, manifest 5d73a04e, byte-verify PASS; cumulative 107/899",
+   "status": "PASS"
+  },
+  "SV5-04": {
+   "basis": "live main = M a65e2291 tree 7705be96",
+   "status": "PASS"
+  },
+  "SV5-05": {
+   "basis": "merge topology verified OD106: parents [a67bafbc,bf45329]",
+   "status": "PASS"
+  },
+  "SV5-06": {
+   "basis": "boundary vs first parent = AGENTS +4/-4 + ROADMAP +3/-3 only",
+   "status": "PASS"
+  },
+  "SV5-07": {
+   "basis": "baseline 5138 under OD99 preserved",
+   "status": "PASS"
+  },
+  "SV5-08": {
+   "basis": "digests dd02126e/30c7991a ratified recipes preserved",
+   "status": "PASS"
+  },
+  "SV5-09": {
+   "basis": "occurrence 49157399437/1 exact: push/main/head M/cancelled",
+   "status": "PASS"
+  },
+  "SV5-10": {
+   "basis": "attempt 1 permanently unsuccessful - no reclassification",
+   "status": "PASS"
+  },
+  "SV5-11": {
+   "basis": "provider-confirmed timeout: configured timeout-minutes 75, Tests step cancelled at 74m10s, KeyboardInterrupt mid-run",
+   "status": "PASS"
+  },
+  "SV5-12": {
+   "basis": "historical comparison: 48788096420/1 backend-312 cancelled 75m13s; /2 both legs success; 49131992264/1 both success",
+   "status": "PASS"
+  },
+  "SV5-13": {
+   "basis": "no unresolved functional failure: 0 test failures; pytest interrupted mid-execution with steady progress",
+   "status": "PASS"
+  },
+  "SV5-14": {
+   "basis": "attempt-1 backend-312 reconciled: 5138/5128/10/0/exit0, digests exact",
+   "status": "PASS"
+  },
+  "SV5-15": {
+   "basis": "mandatory dispositions per-node PASS: 32+45+42+30+98 = 247 all passed on 312 leg",
+   "status": "PASS"
+  },
+  "SV5-16": {
+   "basis": "packaging comparison actual pass: dep-ref-producer run 49157399437/1 backend-312, packaging-vs-actual-reference verdict pass",
+   "status": "PASS"
+  },
+  "SV5-17": {
+   "basis": "F-2-3xx placeholder clarified: recurring backend-leg 75-min timeout cancellation (now registered under OD107 range)",
+   "status": "PASS"
+  },
+  "SV5-18": {
+   "basis": "authority freshness: zero new decisions since OD106; committed docs verified correct",
+   "status": "PASS"
+  },
+  "SV5-19": {
+   "basis": "workflow+timeout config unchanged: ci.yml 75-min backend timeout verified unchanged, no tracked modifications",
+   "status": "PASS"
+  },
+  "SV5-20": {
+   "basis": "rerun target exact: run 49157399437 attempt 1 completed-cancelled, no attempt 2 pre-exists",
+   "status": "PASS"
+  },
+  "SV5-21": {
+   "basis": "no concurrent/unauthorized rerun",
+   "status": "PASS"
+  },
+  "SV5-22": {
+   "basis": "ruleset 26991619 active, 7 contexts @15368, strict, 0 bypass",
+   "status": "PASS"
+  },
+  "SV5-23": {
+   "basis": "noncompliances preserved",
+   "status": "PASS"
+  },
+  "SV5-24": {
+   "basis": "dirty worktree b6c84b28 preserved",
+   "status": "PASS"
+  },
+  "SV5-25": {
+   "basis": "shallow detected - remote ancestry used",
+   "status": "PASS"
+  },
+  "SV5-26": {
+   "basis": "OD56 continuity - no new risk",
+   "status": "PASS"
+  },
+  "SV5-27": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "SV5-28": {
+   "basis": "full-attempt qualification plan defined",
+   "status": "PASS"
+  },
+  "SV5-29": {
+   "basis": "exact command recorded: gh run rerun 49157399437 (no extra args)",
+   "status": "PASS"
+  },
+  "SV5-30": {
+   "basis": "final readiness: main M, PR MERGED, attempt state verified immediately before invocation",
+   "status": "PASS"
+  }
+ },
+ "kind": "preexecution-gate-ledger/v1"
+}

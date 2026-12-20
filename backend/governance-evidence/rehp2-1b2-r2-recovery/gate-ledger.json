@@ -1,0 +1,166 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "dispositions": [
+  {
+   "basis": "Complete 24-section authority + END marker received verbatim",
+   "disposition": "PASS",
+   "gate": "RC-R2-01"
+  },
+  {
+   "basis": "Fresh create-only namespace rehp2-1b2-r2-recovery unused",
+   "disposition": "PASS",
+   "gate": "RC-R2-02"
+  },
+  {
+   "basis": "Historical custody verified 89 packages / 495 manifest entries",
+   "disposition": "PASS",
+   "gate": "RC-R2-03"
+  },
+  {
+   "basis": "OD88 manifest a5cab264 + receipt + 16 entries byte-verified",
+   "disposition": "PASS",
+   "gate": "RC-R2-04"
+  },
+  {
+   "basis": "Active checkpoint 1e300e38 == live remote main (fetch-verified)",
+   "disposition": "PASS",
+   "gate": "RC-R2-05"
+  },
+  {
+   "basis": "Foundation 5a839fb2 + OD87 successor c27ca005 immutable, parentage intact",
+   "disposition": "PASS",
+   "gate": "RC-R2-06"
+  },
+  {
+   "basis": "Active + OD87 dual digests and ratified recipes preserved unpromoted",
+   "disposition": "PASS",
+   "gate": "RC-R2-07"
+  },
+  {
+   "basis": "OD85 execution + OD87 resolver/filename noncompliance preserved unwaived",
+   "disposition": "PASS",
+   "gate": "RC-R2-08"
+  },
+  {
+   "basis": "OD88 gate arithmetic reconciled: recorded per-gate ledger = 24 PASS / 3 FAIL / 3 PARTIAL; reported 27/2/4 was a second reporting arithmetic error (F-2-102)",
+   "disposition": "PASS",
+   "gate": "RC-R2-09"
+  },
+  {
+   "basis": "Authoritative mandatory 32 = PCS4-D ratified table (application-level cancellation/arbitration), not TEI; all 32 present in collection and executed PASS",
+   "disposition": "PASS",
+   "gate": "RC-R2-10"
+  },
+  {
+   "basis": "Cached resolver exact identity recovered: pip-26.3-py3-none-any.whl, 1,950,951 B, observed sha256 f3b60b20",
+   "disposition": "PASS",
+   "gate": "RC-R2-11"
+  },
+  {
+   "basis": "Official metadata retrieval bounded to pypi.org JSON for pip==26.3 only, request 1 of 3 used",
+   "disposition": "PASS",
+   "gate": "RC-R2-12"
+  },
+  {
+   "basis": "Index-declared expected sha256 f3b60b20 == retained bytes; size exact; md5 corroborates cache ETag",
+   "disposition": "PASS",
+   "gate": "RC-R2-13"
+  },
+  {
+   "basis": "Controlled bootstrap contract sealed: expected-digest verify before execution, -m pip offline no-index install from qualified wheel, post-verify identity",
+   "disposition": "PASS",
+   "gate": "RC-R2-14"
+  },
+  {
+   "basis": "Filename ci-windows-package-py3.12.json prospectively ratified as-is",
+   "disposition": "PASS",
+   "gate": "RC-R2-15"
+  },
+  {
+   "basis": "Tracked-file boundary exact: 8 authorized files modified, +882/-43, no others",
+   "disposition": "PASS",
+   "gate": "RC-R2-16"
+  },
+  {
+   "basis": "All approved selections preserved; 51 wheels retained; no new dependency",
+   "disposition": "PASS",
+   "gate": "RC-R2-17"
+  },
+  {
+   "basis": "build_bootstrap orthogonal role implemented; setuptools 84.2.1 marked on all 3 locks without duplicate install identity",
+   "disposition": "PASS",
+   "gate": "RC-R2-18"
+  },
+  {
+   "basis": "Actual packaging reference contract implemented via compare_packaging_actual (F-2-96/97)",
+   "disposition": "PASS",
+   "gate": "RC-R2-19"
+  },
+  {
+   "basis": "Workflow design: package needs backend-312; producer outcome enforced; skipped-producer recorded explicitly",
+   "disposition": "PASS",
+   "gate": "RC-R2-20"
+  },
+  {
+   "basis": "Occurrence binding: commit/run/attempt/producer-job enforced, negative controls verified",
+   "disposition": "PASS",
+   "gate": "RC-R2-21"
+  },
+  {
+   "basis": "Historical D4 authority recovered (fastapi 0.165.1 positional get_logger vs otel-api 1.46.0)",
+   "disposition": "PASS",
+   "gate": "RC-R2-22"
+  },
+  {
+   "basis": "Actual D4 integration smoke dep-smoke/v2 executes real NativeTelemetry middleware path",
+   "disposition": "PASS",
+   "gate": "RC-R2-23"
+  },
+  {
+   "basis": "Fresh envs provisioned; 96 GiB free >= 25 required; usage 1.2 GiB <= 20",
+   "disposition": "PASS",
+   "gate": "RC-R2-24"
+  },
+  {
+   "basis": "Canonical plan R2C-V1..V8 sealed; V5 precedes test execution; ordering explicit",
+   "disposition": "PASS",
+   "gate": "RC-R2-25"
+  },
+  {
+   "basis": "Scenario inventory: R2-S91..S110 added; all 5,090 predecessor identities preserved",
+   "disposition": "PASS",
+   "gate": "RC-R2-26"
+  },
+  {
+   "basis": "Resolver+dependency evidence contract: dep-resolver verification outcomes in dep-run uploads",
+   "disposition": "PASS",
+   "gate": "RC-R2-27"
+  },
+  {
+   "basis": "Ruleset 26991619, 7 contexts @15368, A+, worktrees preserved",
+   "disposition": "PASS",
+   "gate": "RC-R2-28"
+  },
+  {
+   "basis": "OD56 continuity reassessed - durable, no new risk",
+   "disposition": "PASS",
+   "gate": "RC-R2-29"
+  },
+  {
+   "basis": "Holds intact: no push/PR/dispatch; boundary respected; REQ-2-08 deferred",
+   "disposition": "PASS",
+   "gate": "RC-R2-30"
+  }
+ ],
+ "od88_reconciliation": {
+  "actual": "24 PASS / 3 FAIL / 3 PARTIAL",
+  "note": "individually recorded gate dispositions govern; reported partition was a reporting arithmetic error (F-2-102); original report wording preserved",
+  "reported": "27 PASS / 2 FAIL / 4 PARTIAL"
+ },
+ "schema": "r2-gate-ledger/v1",
+ "summary": {
+  "fail": 0,
+  "partial": 0,
+  "pass": 30
+ }
+}

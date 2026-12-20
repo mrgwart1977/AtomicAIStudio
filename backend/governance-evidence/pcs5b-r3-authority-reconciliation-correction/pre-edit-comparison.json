@@ -1,0 +1,21 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "blobs_compared": {
+  "AGENTS.md": "fd8f375b",
+  "ROADMAP.md": "c94c19c5"
+ },
+ "kind": "committed-document-comparison/v1",
+ "material_defects": [
+  {
+   "actual": "formally closed OD77 2026-12-12",
+   "text": "broader REHP-1C parent remains open",
+   "where": "AGENTS.md:28 + ROADMAP.md:50"
+  },
+  {
+   "actual": "nonexistent milestone label; actual scope = deferred AEC-R13..15 + held REHP-3..6/ECG-PCT",
+   "text": "REHP-1C-IV-E onward (4 references)",
+   "where": "AGENTS.md:28/48 + ROADMAP.md:50/72"
+  }
+ ],
+ "od102_corrections": "all six verified still valid"
+}

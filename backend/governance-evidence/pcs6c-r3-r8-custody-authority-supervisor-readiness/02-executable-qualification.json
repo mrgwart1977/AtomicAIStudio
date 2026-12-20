@@ -1,0 +1,22 @@
+{
+  "schema": "pcs6cr3r8-exequal/v1",
+  "executed_binary": {
+    "path": "C:\\Projects\\atomic-ai-studio\\.od146-tools\\procmon\\procmonc64.exe",
+    "sha256": "d692ff72452f21e405e377ba7625110b2538379139bc9412be82b29a63cd4e30",
+    "version": "4.21",
+    "arch": "x64",
+    "signature": "Authenticode Valid",
+    "subject": "CN=Microsoft Corporation",
+    "issuer": "Microsoft Code Signing PCA 2024",
+    "thumbprint": "1D77A9B9E8FE2075D9AD15123257FB90DB0DA4A1"
+  },
+  "previously_qualified": {
+    "procmon64.exe": {
+      "sha256": "29d4969de9fe274c1b89147612ecf7cf1df5e5ee3cb54daad6641fa9a64ff54f",
+      "thumbprint": "AB172913A2960A224809EE8A0C371CD47A079B72"
+    }
+  },
+  "discrepancy": "EXECUTED binary (procmonc64.exe) signature verified only POST-HOC — pre-execution qualification covered Procmon64.exe, a different binary in the same package; sibling-binary inference prohibited",
+  "finding": "F-2-788",
+  "note": "distinct signing certificates (different thumbprints), both Microsoft-signed"
+}

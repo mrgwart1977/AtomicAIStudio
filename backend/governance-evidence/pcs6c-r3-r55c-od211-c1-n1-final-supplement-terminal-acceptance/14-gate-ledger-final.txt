@@ -1,0 +1,19 @@
+=== OD211-C1-N1 GATE LEDGER — FINAL (§135-§145, §152) ===
+G0  registration + predecessor + repo + workspace + device  PASS
+G1  prep 18/18+19phys + custody correction + i14 + 9/9 var  PASS
+G2  i13 acceptance + Outcome-G-class preserved + P1-P6/C1-C5 PASS
+G3  59-inventory + full identities + driver static +
+    compilation accounting + sensitivity                    PASS
+G4  terminal classes + 19 members + acyclic receipt +
+    durable copies + closure boundary                         PASS
+G5  op-class derivation + read bounds + peak capacity +
+    device independence + root absence + containment          PASS
+G6  final execution seal — all mandatory conditions           PASS
+G7  primary supplemental exec + full verification             PASS
+G8  backup supplemental exec + independent verification       PASS
+G9  terminal preservation + term-index + receipts verified    PASS
+G10 final acceptance + successor custody + completion seal    PASS
+
+No gate reported prospectively as completed; post-seal
+boundary counters in 15 only. Suppressed operations: 0
+(none triggered — §124 conditions never arose).

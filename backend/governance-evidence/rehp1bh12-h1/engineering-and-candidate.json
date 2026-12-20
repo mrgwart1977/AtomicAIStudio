@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1bh12-h1-engineering-candidate",
+ "schema": "rehp1bh12h1-eng/v1",
+ "created_utc_observed": "2026-12-07T11:20:00Z",
+ "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h12h1 (isolated; original stopped worktree untouched)",
+ "branch": "impl/u5d0b-rehp-1b-h12-h1",
+ "implementation": {
+  "lineage.py": "+_RootLock (private; msvcrt LK_NBLCK bounded retry on root.lock, mirrors budget_ledger.NamespaceLock semantics; no budget_ledger import - leaf module constraint), +LockTimeout/LockRefused(LineageError), +_reparse/_thread_lock_for/LOCK_ACQUIRE_TIMEOUT_BOUND=300; engage_stop+revoke wrap _publish_record in with _RootLock(root_lock_path(...), lock_timeout); new optional lock_timeout param default 30.0 (backwards compatible)",
+  "budget_ledger.py": "comment only: launch_fence docstring records ECG-R33-amend serialization domain",
+  "test_governance_ecg.py": "+TestStopRevocationLinearization, 4 additive tests (N=4 within frozen 3-5)"
+ },
+ "invocation_history": [
+  {"id": "E1", "argv": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q --tb=long", "cwd": "worktree/backend", "interpreter": "original repo .venv (read-only reuse)", "exit": 1, "result": "87 collected, 86 passed, 1 failed: test_stop_while_child_alive_no_termination_latch_persists - test-authoring defect (spec2 default argv -> different authorization digest -> different namespace -> step-2 'namespace not initialized' refusal; dispositions.reservation stayed NONE)", "mechanism": "established: _DIGEST_EXCLUDED={authorization_digest,exec_id}; argv is digested"},
+  {"id": "correction", "type": "single bounded test-only batch", "change": "spec2 uses identical argv ([-c, code]) -> same digest -> same namespace -> reaches reserve() -> StopEngaged", "scope": "frozen test path only, no assertion weakening (assertion unchanged, input corrected)"},
+  {"id": "E2", "argv": "identical to E1", "exit": 0, "result": "87 passed, 0 failed, 15.08s", "output": "e2-output.txt"}
+ ],
+ "candidate": {"commit": "06be95b6150836b8340f0c25a7f10c76eda4c62b", "parent": "b6c84b28bbce53150eaa381ad47bf2139411a7ee", "changed": {"backend/governance/lineage.py": null, "backend/governance/budget_ledger.py": null, "backend/tests/test_governance_ecg.py": null}},
+ "formal": {
+  "A": {"exit": 0, "collected": 4817, "expected": "4813+4", "output": "formal-a-collection.txt"},
+  "B": {"exit": 0, "passed": 87, "output": "formal-b.txt"},
+  "C": {"exit": 0, "passed": 97, "output": "formal-c.txt"},
+  "D": {"exit": 0, "passed": 87, "output": "formal-d.txt"},
+  "E": [{"manifest": "exit0 no-structural-failures"}, {"policy": "exit0 no-structural-failures"}, {"collection": "exit0, O=2190, E-C empty", "input": "formal-e-o-nodeids.txt"}, {"change-inventory": "exit0 no-structural-failures"}],
+  "F": "running",
+  "G": "pending"
+ },
+ "original_h3i_preservation": "stopped six-file state and index in original worktree verified unchanged at Gate 0 and untouched since (no checkout/stash/commit on impl/u5d0b-rehp-1b-h3-i)",
+ "guarantees": "after durably committed applicable stop/revocation, no subsequent ordinary covered process creation; commitment point = publish_final inside root.lock section; existing running children never auto-terminated; bounded failure != engagement",
+ "non_guarantees": "no universal deadlock freedom; no protection against unrestricted external filesystem manipulation; no retroactive termination; expiry semantics unchanged (clock threshold); recovery/continuation grants unchanged (prospective, non-serialized - a late grant yields conservative refusal only)"
+}

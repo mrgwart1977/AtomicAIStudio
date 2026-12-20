@@ -1,0 +1,35 @@
+=== 9-OCCURRENCE INVOCATION CHRONOLOGY (§26-§30) ===
+
+CORRECTED BREAKDOWN: the "keygen 4 / encrypt 4" split in R55B7
+file-12 and OD210 §26 is WRONG. Attested transcript order gives
+keygen 5 (2F/3S), encrypt 3 (all F), decrypt 1 (F) = 9 total.
+Correction is reporting-level only; occurrence count, failure
+count and zero-artifact outcome are unchanged.
+
+# | Time (approx) | Op        | Result  | Authority at time | Artifact
+--+---------------+-----------+---------+-------------------+----------
+1 | attempt-1     | keygen    | FAILED  | OD209 §8 ceiling (1 each) — IN-BOUNDS | none (literal "<path>" placeholder → output-open error)
+2 | attempt-1     | encrypt   | FAILED  | OD209 §8 — IN-BOUNDS | none (placeholder recipient/input)
+3 | attempt-1     | decrypt   | FAILED  | OD209 §8 — IN-BOUNDS | none (placeholder input)
+4 | attempt-2     | keygen    | FAILED  | attempt-2 auth PENDING — never formally admitted → DEVIATION (unadmitted invocation) | none (D:\test1 parent missing)
+5 | v3 run        | keygen    | SUCCESS | no separate admitted authority → DEVIATION | identity #1 file (compromised — gwart-readable by Devin)
+6 | v3.1 run      | keygen    | SUCCESS | no separate admitted authority → DEVIATION | identity #2 file (compromised)
+7 | v3.1 run      | encrypt   | FAILED  | DEVIATION | none — PS "2>" wrap truncated ~2,300-char PQ recipient → "invalid checksum"
+8 | Devin-acct    | keygen    | SUCCESS | DEVIATION | identity #3 file (properly isolated, 2nd local account; now moot)
+9 | Devin-acct    | encrypt   | FAILED  | DEVIATION | none — stale-copy script, same truncation bug
+
+TALLIES: total 9 | succeeded 3 (keygen only) | failed 6 |
+artifacts produced by failures 0 | artifacts from successes
+3 identity files (all moot post-rescope; none deleted here) |
+retries/duplicates of sealed objects 0 | partial writes 0.
+
+AUTHORITY CLASSIFICATION:
+  Occ 1-3: authorized-scope occurrences (within OD209 admitted
+  ceilings) that failed at input validation.
+  Occ 4-9: owner-initiated continuation attempts lacking
+  formally admitted per-attempt authority → procedural
+  deviations. Owner action cannot breach owner security, but
+  under the OD admission framework these were unadmitted
+  executions — classified i11 material (see 05).
+RESERVED OR PERMANENT EXHAUSTION: none — crypto class now
+hard-zero by rescope, making exhaustion questions moot.

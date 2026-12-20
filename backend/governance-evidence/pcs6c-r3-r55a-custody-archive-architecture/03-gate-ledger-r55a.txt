@@ -1,0 +1,34 @@
+R55A STRUCTURED GATE LEDGER (30 gates, one classification each)
+A-01 remote HEAD=21c84a6c reconfirmed; baseline 5285 ... PASS
+A-02 R55 package 2/2 + ledger 32/32 verified ... PASS
+A-03 R54 dispositions preserved (14SQSE+8SSE, D1 corrected to 3
+     occurrences R41/R45/R52) ... PASS
+A-04 U3/PCS-6/REHP-4 statuses preserved ... PASS
+B-01 comparison boundary frozen (through-R55 corpus) ... PASS
+B-02 schema registry: 74 distinct schema identifiers ... PASS
+B-03 package-by-package: 238 entry-bearing dirs reconciled ... PASS
+B-04 residual resolved: per-stage convention variance, +1/file-
+     incl-manifest pattern confirmed on samples ... PASS
+B-05 directory/manifest relationships: 279/240/39/254 classified ... PASS
+B-06 permanent accounting model established (distinct counters) ... PASS
+B-07 recount verified: 2922 = 1223 txt + 1699 json ... PASS
+B-08 F-2-849 i5 -> CLOSED-RECONCILED (explained class, zero missing) ... PASS
+C-01 inventory verified: 3670 files / 1,999,855,925 B ... PASS
+C-02 unique 2934 / dup 716 / >1MB 137 / byte overlap disjoint ... PASS
+C-03 39 unmanifested dirs assessed (ci-artifacts raw refs) ... PASS
+C-04 secrets: 0 (7 false-positive confirmations) ... PASS
+C-05 redistribution: owner-product binaries; git-unsuitable size ... PASS
+C-06 git allowlist ~3500 text files ~120MB defined ... PASS
+C-07 archive inventory 137 files ~1.5GB unique defined ... PASS
+D-01 ADR-EVIDENCE-ARCHIVE-HYBRID recorded ... PASS
+D-02 content-addressed object model defined ... PASS
+D-03 encryption policy defined (AEAD; tool+keys owner decision) ... PASS
+D-04 destination options assessed; none approved yet ... PASS
+D-05 capacity: ~1.5GB+index; recommend >=8GB reserved ... PASS
+D-06 index design: internal + publication-safe variants ... PASS
+D-07 retention indefinite; no WORM claim on generic storage ... PASS
+D-08 backup: independent-device encrypted copy required ... PASS
+D-09 acceptance criteria: complete (unsampled) verification ... PASS
+E-01 R55B/R55C/R56/R57/R58 prospective gates defined ... PASS
+F-01 zero executions/archives/transfers/publication ... PASS
+ACTUAL: 30 expected, 30 present, 30 PASS.

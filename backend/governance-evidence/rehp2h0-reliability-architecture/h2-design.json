@@ -1,0 +1,11 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "coverage": {
+  "negative": "trailing-LF mismatch, CRLF separator substitution detection (serialized record separators - NOT nodeid content normalization), duplicate identity rejection, whitespace deviation, raw-file-byte substitution detection (sha256 of file bytes != recipe digest), set-permutation invariance, order-permutation sensitivity, independent-recomputation disagreement, 5040+98 baseline reconstruction arithmetic check",
+  "positive": "exact known-answer set + order digests per ratified recipes"
+ },
+ "file": "backend/tests/test_governance_digest_convention.py (NEW Tier-2)",
+ "fixtures": "small fixed nodeid sets with INDEPENDENTLY established expected digests (hand-computable literals recorded as constants in the test; not derived from the implementation under test)",
+ "independence": "fixtures assert ratified VALUES (incl. dd02126e/30c7991a as large-scale known-answer on retained canonical nodeid identity where feasible via manifest-scope reconstruction) so verification does not depend solely on one implementation path",
+ "kind": "h2-regression-design/v1"
+}

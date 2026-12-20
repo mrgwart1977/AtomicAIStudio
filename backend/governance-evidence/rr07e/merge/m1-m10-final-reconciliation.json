@@ -1,0 +1,80 @@
+{
+  "artifact": "rr07e-m1-m10-final-reconciliation",
+  "created_utc": "2026-12-05T01:35Z",
+  "stage": "A",
+  "checks": {
+    "M1_preparation_custody": {
+      "result": "PASS",
+      "artifacts": [
+        {"path": "rr07e/gate0a-checkpoint.json", "bytes": 4064, "sha256": "27f355b5a7f7ea36e36b5c483fb393817a70811f1104b41a77193e9713d46ec5"},
+        {"path": "rr07e/r1-r12-closure-reconciliation.json", "bytes": 12319, "sha256": "fba22767099af4562cf7f6450136b917a46923ee2fe49b8e2c0c2515e778c298"},
+        {"path": "rr07e/doc-boundary-spec.json", "bytes": 2915, "sha256": "23b70c638d8d6611a8288141e20ab41b85f9f072007e6447cc5096ace4d6d71a"},
+        {"path": "rr07e/formal-closure-readiness.json", "bytes": 3189, "sha256": "f3274b66d2ff3b590328233b17e104590931b754ab86bd2d25b0314a21766d0e"},
+        {"path": "rr07e/custody-manifest.json", "bytes": 2823, "sha256": "b11c00f465b53bdc3501e41dbf9bc3fe80fe1e3927af981f85cb84f72d6fa5d7"}
+      ],
+      "note": "all five unchanged since creation; 13 logical deliverables represented (shared physical artifacts explicitly mapped in manifest)"
+    },
+    "M2_documentation_boundary": {
+      "result": "PASS",
+      "delta": "exactly ROADMAP.md + CHANGELOG.md vs parent e7e5b71; +13/-1",
+      "blobs": {
+        "ROADMAP.md": {"old": "643abc40366d08b81d06e06da67251cdfe0ac7d7 (16750B sha256 60b2abf24999f9c9a5c0fe7cd7c850c05533051b0b0caa645fba02ac36cb4e95)", "new": "5974d801378bef19ce90392e2661e3e9152e0a91 (19788B sha256 38093a733cd56f4b0abdcf75b84c8ace7e5b8114afd344f05bac8092d1ab6f06)"},
+        "CHANGELOG.md": {"old": "de3dd0ed1114bf3ee7fec5954957c2f0ae318f45 (43912B sha256 a56bd4e70e0c08bdf5a00ccdf3be6d89702c3b204a41d54a2e6f5643cf194267)", "new": "7b54946691ddb06d661ef6cbf8e36ea1fb84e88e (44628B sha256 825b8b54257ec4cdd86ddbc56050d9386a4a1bc80a48dfda75cbb45921373a72)"}
+      },
+      "line_endings": "LF-only in all four blobs (0 CR bytes)",
+      "no_other_changes": "no source/test/governance/workflow/dependency/migration changes; AGENTS.md->ROADMAP.md canonical reference intact (line 26)"
+    },
+    "M3_incident_limitation_accuracy": {
+      "result": "PASS",
+      "verified_claims": "1,771-node failure set; 699e34c; f07ff11; e7e5b71; 47448900963; 62% cancellation progress; 5aeb48be proposed digest; 4,633/2,190 proposed inventories; ratified limitations (8 mentions); closure-prepared language — all accurate, no fabricated timestamps",
+      "limitations_preserved": ["Diag-B child exit-status uncaptured", "Diag-B partial traceback custody", "supplemental Formal-B over-allowance enumeration", "verbatim supplemental command unavailable", "cancelled-attempt canonical absence", "cancelled pytest exit-status unavailable", "partial cancelled-job log", "sqlalchemy 2.1.9->2.1.10 ratified drift", "runner/distribution equivalence unestablished", "slowdown cause unestablished", "pin = temporary maintenance obligation", "complete reproducibility unestablished"]
+    },
+    "M4_compatibility_scope": {
+      "result": "PASS",
+      "pin_on_main_and_candidate": "opentelemetry-api==1.45.3 at pyproject.toml:34 with rationale comment :30 (identical in candidate — doc-only delta)",
+      "scope_honesty": "docs describe observed success (fastapi 0.165.1 + otel 1.45.3), observed TypeError (0.165.1 + 1.46.0), source-supported upstream get_logger change; '>=1.46.0' wording reflects the upstream signature-change scope — no universal-incompatibility or universal-compatibility claim; maintenance + separate retirement authorization recorded"
+    },
+    "M5_exact_head_pr_verification": {
+      "result": "PASS",
+      "pr": 222, "state": "OPEN MERGEABLE", "head": "00a5262dd2e4ea561682cca83f9c48210a0d10c3", "base": "main",
+      "run": 47456500054, "event": "pull_request", "attempt": 1,
+      "tested_merge_commit": "493709f3be3aacecd756c0e7f8a8b53963b4e436",
+      "tested_parents_ordered": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+      "tested_tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+      "contexts": "changes EXECUTED+success (classifier backend=false frontend=false tauri=false, self-test PASS); frontend/tauri-check/package/backend-3.12/backend-3.14 legitimately PATH-SKIPPED — reported as skipped, never as executed"
+    },
+    "M6_inventory_governance": {
+      "result": "PASS",
+      "manifest": "backend/governance/protected_manifest.json: ratified, 1,997 members / 20 files, membership_sha256=80bedbab…",
+      "anchors": "RATIFIED_MEMBERSHIP_DIGEST=80bedbab… (evidence_schema.py:76); RATIFIED_POLICY_DIGEST=d3b7d962… (evidence_schema.py:183); disposition_policy.json present",
+      "qual_193_outside_protected": "membership still 1,997 (not proposed 2,190) — 193 qualification nodes remain outside protected membership pending C-IV-B; no new exception"
+    },
+    "M7_closure_chronology": {
+      "result": "PASS",
+      "distinction": "docs use 'formal closure prepared — effective only after separate authorized closeout merge and successful merged-main verification' — RR-07-D technically complete, RR-07 closure-ready, NOT formally closed; no backdating; closure effective only after authorized merge + verified CI + promotion + closure record"
+    },
+    "M8_future_work_holds": {
+      "result": "PASS",
+      "in_doc": "D2-D8, ECG, CIPR, REHP, RR-05-held recorded in the new ROADMAP paragraph; remaining holds (C-IV-B..D, β3-D/E, G1-R1, M4.1, C4+47, C5, DeepSeek B2b) preserved elsewhere in ROADMAP and AGENTS.md — diff removes nothing (removed line is prefix-subset of replacement)",
+      "rehp_environment_identity_proposal": "recorded here per DEC-RR07-48: future REHP assessment should cover verification-environment identity — immutable source identity, resolved dependency inventory, distribution hashes, interpreter identity, build-tool identity, runner characteristics, execution config, test inventory, canonical evidence, packaging provenance. Proposal only; no execution; doc candidate NOT modified"
+    },
+    "M9_historical_frozen_preservation": {
+      "result": "PASS",
+      "fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"},
+      "frozen_candidate": "699e34c object present; PR #220 OPEN unchanged",
+      "refs_worktrees": "258 refs incl. feat/ docs/ rr07* branches; 4 worktrees preserved (main, AtomicAIStudio-rr01, pre-n1-release, pre-n3-release); all rr07a-e + prior evidence dirs present; 14 historical files hashed — no destructive cleanup"
+    },
+    "M10_final_merge_readiness": {
+      "result": "PASS",
+      "origin_main": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96 unchanged",
+      "pr222": "OPEN MERGEABLE head 00a5262d base main; run 47456500054 success",
+      "ruleset": "26991619 active; merge allowance unused (no merge yet under this authorization)",
+      "expected_parents": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+      "expected_tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+      "no_unexpected_commit": "candidate head unchanged since freeze; no material unresolved issue"
+    }
+  },
+  "stage_a_disposition": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+  "ratified_limitations_scope": "identical to previously ratified set — no new limitation introduced or silently ratified",
+  "proceeds_to": "Stage B — one exact-head merge of PR #222"
+}

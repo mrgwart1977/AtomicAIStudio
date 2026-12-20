@@ -1,0 +1,52 @@
+{
+ "schema": "custody-manifest/v1",
+ "artifact": "rehp1bh3-ii-r2-custody-manifest",
+ "assembled_utc_observed": "2026-12-07T15:41:17Z",
+ "authorization": "DEC-REHP-786..810",
+ "candidate": "40863037f89ee03483e848b09278468d5b543f46",
+ "external_identities": {
+  "remote_branch": "refs/heads/impl/u5d0b-rehp-1b-h3-ii = 40863037f89ee03483e848b09278468d5b543f46 (non-force push exit 0)",
+  "pr": "#233 draft OPEN base main head 40863037",
+  "ci_run": "47843684108 attempt 1 pull_request; synthetic merge cf9964539356ac06dfc7b2cdfb1a4bb4cd39bdfa parents [6feb456,40863037] tree 6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e; conclusion success",
+  "backend_312": "job 146713875062 success; 4869 passed/10 skipped/0 failed; tests 3559.74s; job 60m29s; otel-api 1.45.3; provider artifact 16076282833 (178988B zip)",
+  "backend_314": "job 146713875109 success; 4869 passed/10 skipped/0 failed; tests 3246.00s; job 55m04s; otel-api 1.45.3; provider artifact 16075254599 (178988B zip)"
+ },
+ "self_digest": "excluded",
+ "entries": [
+  {
+   "path": "ci-artifacts-pr233-47843684108/governance-evidence-backend-312-47843684108-1/evidence-backend-312.jsonl",
+   "sha256": "8923c2ff56f9269e8ea6778e8f7631513ab22435c7e91c7745a8898fa6bfa46e",
+   "bytes": 3008150,
+   "role": "ci-312-canonical",
+   "note": "run 47843684108/1 backend-312 canonical evidence"
+  },
+  {
+   "path": "ci-artifacts-pr233-47843684108/governance-evidence-backend-314-47843684108-1/evidence-backend-314.jsonl",
+   "sha256": "fbb31a2366aaf564c163f750c60124bc62c1416f3e52c1229df606a89c2ea562",
+   "bytes": 3008150,
+   "role": "ci-314-canonical",
+   "note": "run 47843684108/1 backend-314 canonical evidence"
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "c490f5b96d847e8336da4a70e18aa51efbc8ab6acdb0f9aacbebb16656d93f56",
+   "bytes": 5309,
+   "role": "gate0a-checkpoint",
+   "note": "R2 recovery checkpoint binding DEC-REHP-786..810"
+  },
+  {
+   "path": "pr-body.md",
+   "sha256": "e2641176c60a0bebeb8d171cf01aa77d616e27001c365bc35defbe83de3724bd",
+   "bytes": 6072,
+   "role": "pr-body",
+   "note": "draft PR #233 body source"
+  },
+  {
+   "path": "stage-r2-dispositions.json",
+   "sha256": "1bf8c6664409c1630c7b455454b37ba7b8f8fd0075fa114c6559d8b71c3bea58",
+   "bytes": 12893,
+   "role": "stage-r2-reconciliation",
+   "note": "individual R1-R24 + F110-F119 dispositions"
+  }
+ ]
+}

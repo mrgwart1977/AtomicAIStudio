@@ -1,0 +1,21 @@
+{
+ "attempt2_identity": {
+  "attempt": 2,
+  "branch": "main",
+  "event": "push",
+  "head": "a65e2291666c812c799b699c9255f8ba72ef2d2e",
+  "run": 49157399437
+ },
+ "authority": "DEC-PCS5C-R1-OD107",
+ "command": [
+  "gh",
+  "run",
+  "rerun",
+  "49157399437"
+ ],
+ "constraints": "single full-attempt rerun; no --failed/--job/--repo/other args; no dispatch; no timeout or workflow change; no third attempt authorized",
+ "executed_from": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio",
+ "kind": "rerun-command-record/v1",
+ "pre_invocation_state": "main a65e2291 tree 7705be96; PR #250 MERGED; attempt 1 completed-cancelled; no attempt 2; ruleset verified",
+ "response": "clean exit 0 - supplementary attempt 2 queued"
+}

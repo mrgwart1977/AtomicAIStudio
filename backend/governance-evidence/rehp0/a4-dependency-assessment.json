@@ -1,0 +1,23 @@
+{
+  "artifact": "rehp0-a4-dependency-architecture-assessment",
+  "schema": "rehp0-a4/v1",
+  "created_utc": "2026-12-05T14:31:00Z",
+  "current_state": {
+    "declarations": "backend/pyproject.toml — 10 prod deps floating floors (>=) + 1 exact compat pin (opentelemetry-api==1.45.3); dev extras pytest/pytest-asyncio/ruff",
+    "resolution": "floating — each `pip install -e .[dev]` re-resolves; observed drift sqlalchemy 2.1.9->2.1.10 across RR-07 attempts (I11)",
+    "locks": "no Python lock/constraint artifacts exist (package-lock.json + Cargo.lock exist for other toolchains)",
+    "inventories": "resolved deps recoverable only post-hoc from CI job logs + local-env-inventory.txt (b3c-c4c); no retained resolved-inventory artifact",
+    "environments": "3 install surfaces: backend legs pip install -e .[dev]; package job pip install -e . pyinstaller; local venvs — resolved sets can differ"
+  },
+  "D2_resolved_inventory_retention": {"proposal": "record actual resolved `pip freeze`-equivalent inventory as a canonical artifact on every CI leg + packaging job + retained locally; compare across attempts; JSONL-adjacent create-only record", "reuses": "reporter/evidence conventions + ci artifact upload", "benefit": "turns I11 post-hoc log scraping into a first-class retained artifact", "complexity": "low"},
+  "D3_reproducible_resolution": {"alternatives": {"A": "constraints file generated from an accepted resolved inventory (pins only what was verified)", "B": "platform/interpreter-specific lock artifacts (py312/py314 x windows — uv.lock or requirements-lock per env)", "C": "single unified lock for dev+packaging (simplest but couples pyinstaller-version churn to runtime deps)", "D": "status-quo floating + post-hoc inventory compare"}, "recommendation": "Option B pragmatically — per-env lock artifacts (CI pins what the accepted baseline verified; local reproduction uses same file); keep >= floors in pyproject as the declaration, lock as the resolution record. Constraints-file (A) is the lighter stepping stone. Avoid C (couples packaging toolchain). D is insufficient alone.", "considerations": "Windows wheels, py3.12+3.14 dual resolution, direct+transitive, platform-specific wheels (pillow/psutil/av), PyInstaller compat, offline+fresh-machine reproduction, security-update path (lock bump = controlled update)"},
+  "D4_early_compatibility_smoke": {"proposal": "cheap fail-fast import+telemetry smoke (the RR-07 class: import fastapi app, exercise a request through telemetry middleware) early in each backend leg BEFORE the 60-min suite — would have caught I10 in seconds", "reuses": "existing smoke philosophy from package job fail-closed check", "benefit": "bounds the cost of dependency-incompatibility classes", "complexity": "low", "caution": "keep it a smoke (seconds), not a second suite"},
+  "D5_controlled_updates": {"proposal": "dependency updates via dedicated owner-authorized update milestones: lock bump -> compatibility smoke -> targeted regression -> full CI; never silent drift", "reuses": "bounded authorization convention", "complexity": "low-medium"},
+  "D6_packaging_consistency": {"observation": "package job resolves independently (pip install -e . pyinstaller) — frozen sidecar deps can differ from test legs", "proposal": "assert resolved packaging inventory == accepted CI inventory for shared deps (fail closed on divergence), or share the lock", "benefit": "installer can't silently ship a different dep set than tested", "complexity": "low"},
+  "D7_pin_maintenance": {"current": "otel-api==1.45.3 documented compat pin with retirement gate", "proposal": "pin registry/retirement procedure: each compat pin carries mechanism reference + retirement condition + periodic re-verification under controlled updates (D5)", "preserve": "opentelemetry-api==1.45.3 untouched", "complexity": "low"},
+  "D8_provenance_sbom": {"proposal": "generate SBOM (resolved inventory + hashes + source) at packaging; attach to installer artifact", "reuses": "resolved-inventory artifact (D2/D3)", "benefit": "supply-chain provenance for distribution", "complexity": "medium", "priority": "deferrable vs pre-qualification controls"},
+  "windows_python_considerations": "windows-latest runners; py312+py314 dual verify; uv vs pip choice affects lock format; PyInstaller spec must agree with frozen deps (av excluded from installer by spec)",
+  "offline_fresh_machine": "lock artifacts + pip cache/offline index path; validate.ps1 toolchain-discovery already documents interpreter prereqs",
+  "sequence_in_program": "D2+D4 are the cheap early wins feeding ECG/AEC evidence; D3+D5+D6 medium; D8 deferred",
+  "no_installs_performed": true, "no_lockfiles_generated": true, "no_declarations_modified": true
+}

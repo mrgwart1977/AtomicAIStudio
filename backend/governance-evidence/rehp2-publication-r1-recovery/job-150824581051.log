@@ -1,0 +1,277 @@
+backend (3.14)	UNKNOWN STEP	﻿2026-12-12T22:24:08.9225635Z Current runner version: '2.338.2'
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9262399Z ##[group]Runner Image Provisioner
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9263727Z Hosted Compute Agent
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9264660Z Version: 20261207.648
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9265666Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9266918Z Build Date: 2026-12-07T12:11:09Z
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9268005Z Worker ID: {0efe82e2-936c-4a38-b5c1-76c54de80259}
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9269159Z Region: eastus
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9269962Z Cloud: Azure
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9270717Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9273002Z ##[group]Operating System
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9274054Z Microsoft Windows Server 2025
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9275130Z 10.0.26100
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9275926Z Datacenter
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9276709Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9277694Z ##[group]Runner Image
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9278669Z Image: windows-2025-vs2026
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9280168Z Version: 20261207.335.1
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9282618Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9285618Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9287314Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9289194Z ##[group]GITHUB_TOKEN Permissions
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9291754Z Contents: read
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9292765Z Metadata: read
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9293575Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9296499Z Secret source: Actions
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9297952Z Cache mode: write
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9299024Z Prepare workflow directory
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9662146Z Prepare all required actions
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:08.9711052Z Getting action download info
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:09.2491897Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:09.3876749Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:09.5439105Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:09.6922791Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.0562075Z Complete job name: backend (3.14)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2350383Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2351668Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2352125Z   repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2357831Z   token: ***
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2358290Z   ssh-strict: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2358743Z   ssh-user: git
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2359203Z   persist-credentials: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2359705Z   clean: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2360147Z   sparse-checkout-cone-mode: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2360687Z   fetch-depth: 1
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2361146Z   fetch-tags: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2361592Z   show-progress: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2362057Z   lfs: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2362480Z   submodules: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2362933Z   set-safe-directory: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2363449Z   allow-unsafe-pr-checkout: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.2364273Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.3975969Z Syncing repository: mrgwart1977/AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.3978078Z ##[group]Getting Git version info
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.3978861Z Working directory is 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.4975019Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.8640012Z git version 2.56.1.windows.2
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.8690148Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.8714178Z Temporarily overriding HOME='D:\a\_temp\b1b292a3-b4a4-4b7b-b738-dc148d84f305' before making global git config changes
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.8718247Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.8729707Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.9398906Z Deleting the contents of 'D:\a\AtomicAIStudio\AtomicAIStudio'
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.9407390Z ##[group]Initializing the repository
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:10.9417807Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.0272200Z Initialized empty Git repository in D:/a/AtomicAIStudio/AtomicAIStudio/.git/
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.0332723Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.0978667Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.0980700Z ##[group]Disabling automatic garbage collection
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.0988968Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.1363100Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.1365256Z ##[group]Setting up auth
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.1376011Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:11.1762139Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:12.5535593Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:12.5931936Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.1739653Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.2122523Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.8045914Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.8440492Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.8441273Z ##[group]Fetching the repository
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:13.8465373Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b:refs/remotes/pull/249/merge
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5492757Z From https://github.com/mrgwart1977/AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5493592Z  * [new ref]         c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b -> pull/249/merge
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5537875Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5538307Z ##[group]Determining the checkout info
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5541695Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.5558862Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.6160033Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.6557689Z ##[group]Checking out the ref
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:15.6568301Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/249/merge
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2819098Z Note: switching to 'refs/remotes/pull/249/merge'.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2819682Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2820385Z You are in 'detached HEAD' state. You can look around, make experimental
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2821331Z changes and commit them, and you can discard any commits you make in this
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2823297Z state without impacting any branches by switching back to a branch.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2824316Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2824676Z If you want to create a new branch to retain commits you create, you may
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2825303Z do so (now or later) by using -c with the switch command. Example:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2825607Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2825728Z   git switch -c <new-branch-name>
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2826946Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2827066Z Or undo this operation with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2827294Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2827396Z   git switch -
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2827545Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2827792Z Turn off this advice by setting config variable advice.detachedHead to false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2828173Z 
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.2828632Z HEAD is now at c6d3f80 Merge bd56b4478047a80cc22c0dc73b05de0c7434de32 into 1e300e38c8c5539eaf6897a37938e1f46262c85e
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.3160329Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.3663233Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.3999582Z c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4636652Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4637130Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4637317Z   python-version: 3.14
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4637513Z   cache: pip
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4637736Z   cache-dependency-path: backend/pyproject.toml
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4638056Z   check-latest: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4640937Z   token: ***
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4641142Z   update-environment: true
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4641379Z   allow-prereleases: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4641610Z   freethreaded: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.4641819Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.6601519Z ##[group]Installed versions
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.8273397Z (node:2224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.8274185Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.8275369Z Successfully set up CPython (3.14.10)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:16.8276261Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:20.5165481Z Cache hit for: setup-python-Windows-x64-python-3.14.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:20.5285586Z (node:2224) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:21.1416497Z Received 88818218 of 88818218 (100.0%), 149.1 MBs/sec
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:21.1418492Z Cache Size: ~85 MB (88818218 B)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:21.1449092Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/67b5368a-6525-4847-a83a-3430585181dd/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.2783692Z Cache restored successfully
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.2841477Z Cache restored from key: setup-python-Windows-x64-python-3.14.10-pip-8152312e7f7e77f7ec8765088c4d05e43c3ac4e6993f9662faf0b39ab9369d27
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4327000Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4327471Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4327681Z   path: backend/vendor
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4328090Z   key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4328569Z   enableCrossOsArchive: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4328852Z   fail-on-cache-miss: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4329105Z   lookup-only: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4329330Z   save-always: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4329532Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4329816Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4330346Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4330874Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4331806Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4332320Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.4332683Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.5758213Z (node:1396) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.5758975Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.7569845Z Cache hit for: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:22.7689449Z (node:1396) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:23.6318426Z Received 141063339 of 141063339 (100.0%), 160.7 MBs/sec
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:23.6322828Z Cache Size: ~135 MB (141063339 B)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:23.6389870Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/0e4aabf3-8f35-4ce2-9c0a-180ff8e78f73/cache.tzst -P -C D:/a/AtomicAIStudio/AtomicAIStudio --force-local --use-compress-program "zstd -d"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.0520983Z Cache restored successfully
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.0727407Z Cache restored from key: ffmpeg-15d30f2bda132efdc9866e493d2c700bdebf6a97a6c863d95ade2842a167681d
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1105803Z ##[group]Run python -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.14.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-314.json"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1107698Z ^[[36;1mpython -m governance.dep_lock acquire-resolver --lock dep-locks/ci-windows-py3.14.json --dest dep-resolver --out "dep-run/resolver-acquire-backend-314.json"^[[0m
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1638304Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1639007Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1639984Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1640979Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1641736Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1642394Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1643053Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:24.1643632Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2735033Z Traceback (most recent call last):
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2785097Z   File "<frozen runpy>", line 203, in _run_module_as_main
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2785758Z   File "<frozen runpy>", line 88, in _run_code
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2786546Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1619, in <module>
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2787305Z     raise SystemExit(main())
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2787661Z                      ~~~~^^
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2788311Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1609, in main
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2789453Z     _write_json(args.out, obj)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2789815Z     ~~~~~~~~~~~^^^^^^^^^^^^^^^
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2790550Z   File "D:\a\AtomicAIStudio\AtomicAIStudio\backend\governance\dep_lock.py", line 1491, in _write_json
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2791414Z     with open(path, "wb") as fh:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2791823Z          ~~~~^^^^^^^^^^^^
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.2792578Z FileNotFoundError: [Errno 2] No such file or directory: 'dep-run/resolver-acquire-backend-314.json'
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4424595Z ##[error]Process completed with exit code 1.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4688115Z ##[group]Run python -m governance.verify evidence --evidence "governance-evidence/evidence-backend-314.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b" --expect-job "backend-314" --expect-run "49034033651" --expect-attempt "1" --expect-env-key "ci-windows-py3.14"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4691437Z ^[[36;1mpython -m governance.verify evidence --evidence "governance-evidence/evidence-backend-314.jsonl" --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b" --expect-job "backend-314" --expect-run "49034033651" --expect-attempt "1" --expect-env-key "ci-windows-py3.14"^[[0m
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4765534Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4766131Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4766485Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4767008Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4767552Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4768017Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4768471Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.4768847Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8863245Z {
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8863652Z   "mode": "enforce",
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8864453Z   "observations": [],
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8864775Z   "result": "violations",
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8865137Z   "violations": [
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8865429Z     {
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8865685Z       "code": "MISSING_EVIDENCE",
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8866680Z       "detail": "governance-evidence/evidence-backend-314.jsonl: [Errno 2] No such file or directory: 'governance-evidence/evidence-backend-314.jsonl'"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8867734Z     }
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8867948Z   ]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:25.8868168Z }
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0126655Z ##[error]Process completed with exit code 1.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0331605Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0332108Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0332387Z   name: governance-evidence-backend-314-49034033651-1
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0332829Z   path: backend/governance-evidence/evidence-backend-314.jsonl
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0333226Z   if-no-files-found: error
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0333475Z   retention-days: 90
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0333706Z   compression-level: 6
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0333936Z   overwrite: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0334156Z   include-hidden-files: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0334400Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0334690Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0335215Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0335759Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0336222Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0336715Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.0337075Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2445009Z (node:8256) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2446320Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2503598Z ##[error]No files were found with the provided path: backend/governance-evidence/evidence-backend-314.jsonl. No artifacts will be uploaded.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2818779Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2819327Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2819593Z   name: dep-enforcement-backend-314-49034033651-1
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2819980Z   path: backend/dep-run/
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2820243Z   if-no-files-found: error
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2820502Z   retention-days: 90
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2820751Z   compression-level: 6
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2821005Z   overwrite: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2821243Z   include-hidden-files: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2821515Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2821818Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2822387Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2822947Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2823438Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2823959Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.2824339Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5166032Z (node:3016) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5169177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5221619Z ##[error]No files were found with the provided path: backend/dep-run/. No artifacts will be uploaded.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5599882Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5600665Z with:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5601095Z   name: environment-identity-backend-314-49034033651-1
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5601803Z   path: backend/env-identity/env-backend-314-49034033651-1.json
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5602395Z   if-no-files-found: error
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5602782Z   retention-days: 90
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5603141Z   compression-level: 6
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5603502Z   overwrite: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5603843Z   include-hidden-files: false
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5604228Z env:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5604676Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5605521Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5606371Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5607137Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5607951Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.5608529Z ##[endgroup]
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.7865131Z (node:1252) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.7866497Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.7911693Z ##[error]No files were found with the provided path: backend/env-identity/env-backend-314-49034033651-1.json. No artifacts will be uploaded.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:26.8324115Z Post job cleanup.
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.0413933Z [command]"C:\Program Files\Git\bin\git.exe" version
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.0798305Z git version 2.56.1.windows.2
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.0880852Z Temporarily overriding HOME='D:\a\_temp\5aebd50b-9713-4db6-9175-05a692ad4f88' before making global git config changes
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.0882782Z Adding repository directory to the temporary git global config as a safe directory
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.0892955Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\AtomicAIStudio\AtomicAIStudio
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.1280652Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.1665139Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.7432259Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.7762864Z http.https://github.com/.extraheader
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.7815476Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:27.8198662Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:28.3678349Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:28.4057535Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:28.9967592Z Cleaning up orphan processes
+backend (3.14)	UNKNOWN STEP	2026-12-12T22:24:29.0578735Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

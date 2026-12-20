@@ -1,0 +1,109 @@
+{
+  "R1_coverage": [
+    {
+      "artifact": "gate0a-b3c-assessment.json",
+      "c0_action": "none",
+      "coverage": "complete",
+      "required": "Gate 0A checkpoint"
+    },
+    {
+      "artifact": "inventory.established_source.tiers+constraints",
+      "c0_action": "none",
+      "coverage": "complete",
+      "required": "baseline reconciliation"
+    },
+    {
+      "artifact": "inventory.established_source.contracts",
+      "c0_action": "none",
+      "coverage": "complete",
+      "required": "architecture inventory"
+    },
+    {
+      "artifact": "inventory.established_source",
+      "c0_action": "none",
+      "coverage": "complete",
+      "required": "contract/interface inventory"
+    },
+    {
+      "artifact": "inventory.proposed.alternative_rationale",
+      "c0_action": "refinement recorded",
+      "coverage": "complete; A refined in R3",
+      "required": "alternatives A-D"
+    },
+    {
+      "artifact": "inventory.proposed.semantics_states",
+      "c0_action": "S2 spec",
+      "coverage": "partial - flat 9-state; replaced by S2",
+      "required": "semantics"
+    },
+    {
+      "artifact": "inventory.proposed.subject_identity",
+      "c0_action": "S1 spec",
+      "coverage": "partial - refined to S1",
+      "required": "subject/evidence model"
+    },
+    {
+      "artifact": "report sections 24/31",
+      "c0_action": "S7 table",
+      "coverage": "partial - no numbers",
+      "required": "threat/bounds"
+    },
+    {
+      "artifact": "inventory.proposed.decomposition",
+      "c0_action": "stage boundaries + C-I spec",
+      "coverage": "partial",
+      "required": "implementation decomposition"
+    },
+    {
+      "artifact": "b3c-decision-register.json",
+      "c0_action": "R2 spec",
+      "coverage": "partial - summary only",
+      "required": "decision register"
+    },
+    {
+      "artifact": "delivered 45-section report",
+      "c0_action": "none",
+      "coverage": "complete",
+      "required": "summary report"
+    }
+  ],
+  "R2_dec_detail": "original register = summary only; full detail delivered in b3c-c0-dec-refined.json",
+  "R3_refined_stateless": "Alternative A CAN evaluate supplied freshness/policy/observation context - its limitation is standalone historical custody and retrieval (cannot distinguish never-evaluated vs evidence-lost, no replay, no diagnostics), not stale-evaluation inability. Alt D+ remains recommended: D+ = pure evaluator + separately associated bounded evidence custody, without a second ledger.",
+  "R4_negatives_enumerated": [
+    "NT-01 missing evidence",
+    "NT-02 malformed evidence",
+    "NT-03 wrong runtime generation",
+    "NT-04 wrong enrollment subject",
+    "NT-05 wrong enrollment instance",
+    "NT-06 unrelated authority",
+    "NT-07 missing required authority",
+    "NT-08 revoked enrollment",
+    "NT-09 invalidated enrollment",
+    "NT-10 superseded enrollment",
+    "NT-11 unsupported capability",
+    "NT-12 hardware mismatch",
+    "NT-13 device mismatch",
+    "NT-14 insufficient synthetic resources",
+    "NT-15 stale evidence",
+    "NT-16 uncertain observation",
+    "NT-17 policy mismatch",
+    "NT-18 duplicate evidence",
+    "NT-19 evidence substitution",
+    "NT-20 unknown criteria",
+    "NT-21 missing mandatory criterion",
+    "NT-22 empty profile",
+    "NT-23 weakened profile",
+    "NT-24 oversized inputs",
+    "NT-25 noncanonical representation",
+    "NT-26 inconsistent results",
+    "NT-27 cancellation mid-evaluation",
+    "NT-28 concurrent lifecycle transition",
+    "NT-29 attempted activation via synthetic success"
+  ],
+  "R5_stage_boundaries": {
+    "C-I": "NEW backend/app/domain/qualification.py (pure evaluator) + NEW tests/test_qualification_c1.py; no existing-file edits; isolation enforced by NEW test only (no protected-test edits)",
+    "C-II": "NEW backend/app/domain/qualification_applicability.py + NEW tests/test_qualification_c2.py; consumes renroll:v0/rtq:v1/hwid/lcfg read-only via injected snapshots; no mutations",
+    "C-III": "NEW backend/app/domain/qualification_evidence.py + NEW tests/test_qualification_c3.py; create-only fs records under caller-supplied dir; no ledger"
+  },
+  "artifact": "b3c-c0-r1-r5-reconciliation"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "u5d0b-rr06b-custody-amendment/v1",
+  "owner_authorization": "U-5d-0b RR-06-B BLOCKER DISPOSITION, EVIDENCE CUSTODY AMENDMENT AND CONTROLLED VERIFICATION RESUMPTION AUTHORIZATION, section 3 (Option 1) and sections 10-12",
+  "original_path": "backend/governance-evidence/rr06a-probes/probe-rr06a.py",
+  "amended_path": "backend/governance-evidence/rr06a-probes/probe-rr06a.py.txt",
+  "original_sha256": "d58d8909d5bb401cfc79554568f4eb9853b8025fa5eb80314d0b2192c306a368",
+  "original_size_bytes": 3069,
+  "rr06a_evidence_association": "RR-06-A enrollment forced-termination synchronization investigation diagnostic harness; retained under backend/governance-evidence/rr06a-probes/ per investigation evidence custody; untracked working-tree file",
+  "amendment_reason": "test_x10_exact_path_consumer_registry filesystem rglob('*.py') over backend/ flags any non-consumer .py file containing the literal 'runtime_enrollment'; the diagnostic harness legitimately contains that token, producing the reported Matrix B failure (evidence-storage collision, not a candidate defect)",
+  "x10_failure_association": "backend/governance-evidence/rr06b-blocker-x10/ (7 artifacts; combined focused execution: 310 collected, 306 passed, 3 skipped, 1 failed, exit 1, 112.92s)",
+  "candidate_commit": "b8bf180455c124266e82b28e7243ea5ee7a547d2",
+  "candidate_tree": "b0d375453c74083fd60cda522915b1db9594a295",
+  "accepted_main": "59007da9555a15bccc320fbb01016c8c426c140c",
+  "planned_operation": "single no-overwrite rename probe-rr06a.py -> probe-rr06a.py.txt within the same directory; no deletion, no content editing, no regeneration, no replacement; bytes and SHA-256 must remain identical",
+  "no_content_modification": true,
+  "destination_nonexistence_verified": true,
+  "pre_rename_verifications": {
+    "original_exists": true,
+    "untracked": true,
+    "regular_file": true,
+    "exclusive_diagnostic_evidence": true,
+    "not_imported_or_required": true,
+    "sha256_recomputed_matches": "d58d8909d5bb401cfc79554568f4eb9853b8025fa5eb80314d0b2192c306a368",
+    "size_verified_bytes": 3069,
+    "destination_absent": true,
+    "sole_offending_file_in_scan": true
+  },
+  "created_utc": "2026-12-03T12:28:46.063924+00:00",
+  "note": "historical references to the original path remain valid historical records resolved through this amendment; the RR-06-A investigation plan and historical evidence records are not modified"
+}

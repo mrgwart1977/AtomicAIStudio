@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp-dependency-od76-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T08:36:55Z",
+ "manifest_sha256": "a3bdf2a84eca1a4c2debaeb496e3c7ca32ae5755a2cf233b133c8019ec558f07",
+ "entry_count": 3,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 77,
+  "manifest_entries": 357
+ },
+ "track_a_archive_scope": true,
+ "outcome": "REHP AUTHORITATIVE DEPENDENCY AND NEXT-STAGE READINESS ASSESSMENT - read-only reconciliation complete; no implementation, promotion, operational adoption or additional formal closure authorized"
+}

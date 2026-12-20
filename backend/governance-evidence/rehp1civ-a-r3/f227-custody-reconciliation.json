@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r3-f227",
+ "schema": "rehp1civ-a-r3-f227/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "manifest": "f915f328ac1f453cbc5578943bdc7f658403733e5b4176742640311e87a16481",
+ "recomputed": "all 22 entries re-hashed against retained evidence - all match; receipt binds manifest sha256+bytes; self-digest excluded",
+ "ci_artifacts": {
+  "312": "947b3b46407bdd0028e33fbaae177c15d0479ff189055a75dfad8a8a0f54d05d @3036048",
+  "314": "16c4003f4255f8525d09d0e47fc1f57738ff69ea433177334cbe4ac914e4ee58 @3036048",
+  "run": "47993157747",
+  "attempt": "1"
+ },
+ "disposition": "VERIFIED"
+}

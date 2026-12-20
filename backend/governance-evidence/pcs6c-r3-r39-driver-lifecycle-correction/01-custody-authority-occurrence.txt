@@ -1,0 +1,40 @@
+R39 CUSTODY / AUTHORITY / R38-OCCURRENCE RECONCILIATION
+
+AUTHORITY (verified)
+  origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 fd4280cb
+  parents 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd da358b48983f279afa13f79fd9e7bcceea96c396
+  PR #253; preserved failed occurrence 49464062375/1
+  substantive 7eeaff37/d6e9db73/PR252/49453834993-1/5285/394/2190+12/
+  d3b7d962/2026-12-15T04:11:37Z — no drift
+
+CUSTODY
+  R37 package acd85f35 verified 9/9; R38 package 92b73d15 verified 9/9
+  (recompute-and-diff). Cumulative at R38 close: 178 packages / 2928 entries.
+  OD178 registered by this package.
+
+R38 OCCURRENCE RECONCILIATION (actual records)
+  driver cd5425e3…f6f0a (14,384 B raw); host pythonw.exe da361959 (pid 50828);
+  account gwart non-elevated; 2026-12-18 ~07:51 local; exit status 1.
+  CREATIONS: 4 attempted / 4 succeeded / 0 failed — the four EXPLICITLY
+  INCLUDE the driver host (creations[0] kind=driver-host pid=50828) plus
+  3 probes (15908 sleep30 / 14004 exit3 / 45556 exit259) — not merely "4<=20"
+  arithmetic. Zero surviving owned processes (system scan + QO-10
+  leftovers=[]). No retry, no second occurrence; mandatory stop enforced.
+  Unused budget (16) is EXPIRED occurrence-specific authority — not
+  carried into R39 (zero creations authorized here anyway).
+  Candidate r3 9a52d641 + all protected environments preserved.
+
+METADATA DISCREPANCY RECONCILIATION (OD178 sec.8)
+  Reported plan-seal size 14,096 vs raw 14,384 = 288 difference.
+  Actual bytes: CR count 288, LF count 288 — file is CRLF-terminated;
+  each of 288 lines carries one extra CR byte. Text-mode read
+  (\r\n -> \n) yields exactly 14,096. Newline translation FULLY EXPLAINS
+  the discrepancy. The sealed hash cd5425e3 was computed on raw bytes;
+  the sealed and executed artifacts were byte-identical (hash match on
+  the run-side file). Discovered during evidence verification before
+  manifest finalization; entry 01 corrected to the raw size with the
+  note preserved; entry 02 (plan seal) retained verbatim — no sealed
+  evidence modified post-seal. No admission requirement affected
+  (the authoritative binding is the raw-byte hash, which never varied).
+  Non-material transcription discrepancy; chronology + original
+  metadata preserved permanently.

@@ -1,0 +1,7 @@
+{
+  "schema": "pcs6cr3r6-synres/v1",
+  "observation": "18:33:15→19:01:16 (28min), 0 filesystem events, 0 errors, all 12 files intact",
+  "interpretation": "actor does NOT target filenames alone — requires active-worktree context (stage execution in a linked worktree). Negative result is an informative BOUND: it eliminates pure filename/path-based scanning; it does NOT prove the mechanism is gone",
+  "watcher_pid": 42928,
+  "terminated": "19:01:16"
+}

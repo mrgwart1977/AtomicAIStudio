@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1d1-publication",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T02:48:11Z",
+ "root": "backend/governance-evidence/rehp1d1-publication",
+ "note": "OD73 - controlled publication PR #247 + exact-head provider verification run 48915284345 attempt 1; all seven contexts success (frontend EXECUTED - classifier maps workflows to all four groups); synthetic merge 721148bb tree a9491c38 parents [e4dc7d6b,e60e9ce]; backend legs 5010/5000/10/0/exit0 each; 3 env artifacts retained+independently validated; candidate e60e9ce; baseline 4968 + checkpoint 0f73761c unchanged; PR remains open unmerged",
+ "entries": [
+  {
+   "path": "accept-result.json",
+   "sha256": "2ab8e37bc67d4e4acb9e19a0be10b210295bb8fe1e76df8ceafc001a2b63bf5c",
+   "bytes": 867
+  },
+  {
+   "path": "artifact-custody.json",
+   "sha256": "4d507e73ae514a9e5bea180cc71464d4d2a729edbbff58e3248d0d176a0a01e1",
+   "bytes": 2606
+  },
+  {
+   "path": "classify-result.json",
+   "sha256": "92c3361bc52344a9a8b650f897af3d85d981d09bd5b891ccb0093958ed5c15cd",
+   "bytes": 437
+  },
+  {
+   "path": "env-backend-312-48915284345-1.json",
+   "sha256": "3bf0c04ac2afa6883b8e04a81ee81bd868efa4151e7f58c081dd11c4bcabbd1c",
+   "bytes": 5294
+  },
+  {
+   "path": "env-backend-314-48915284345-1.json",
+   "sha256": "778af5fb10ecc4752309276391f1961440c5dd243f38b9315c32d40be9f389a4",
+   "bytes": 4891
+  },
+  {
+   "path": "env-package-48915284345-1.json",
+   "sha256": "6c4230eb0fc0c6e4824d401dc0a310d7f5adda557be74954e749f504c5df6b73",
+   "bytes": 5353
+  },
+  {
+   "path": "evidence-backend-312.jsonl",
+   "sha256": "aafcdad0bd0fddb3fe2859c934f896566c7037b7a441279cb7cab1f79cd8b2e9",
+   "bytes": 3095593
+  },
+  {
+   "path": "evidence-backend-314.jsonl",
+   "sha256": "dbe6f771318eed179378d51c65fb68fc9f9c1bfcaeaa5853437da33dd85cd9ae",
+   "bytes": 3095593
+  },
+  {
+   "path": "publication-record.json",
+   "sha256": "ac3fc68cc694f44ec012c84fec422a595e5dbb4e073ee9d5cd92540faafe69ef",
+   "bytes": 4818
+  }
+ ]
+}

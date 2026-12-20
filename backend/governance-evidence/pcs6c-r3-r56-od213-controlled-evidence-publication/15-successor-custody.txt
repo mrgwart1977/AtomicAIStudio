@@ -1,0 +1,33 @@
+=== SUCCESSOR-CUSTODY + GATE LEDGER (§136-§147, §169+) ===
+
+GATE LEDGER:
+  Gate 0  registration, predecessor verify (OD212 4330ecef…
+          18/18), remote anchor 21c84a6c, +24 read bridge,
+          i16 reconcile, external-record exposure map — PASS
+  Gate 1  ruleset 26991619 live-verified (7 contexts),
+          public visibility, ci.yml topology, substantive-
+          anchor check — PASS
+  Gate 2  G-C10 registry 076c8599… over 3,925; 52 flags
+          adjudicated 0 residual; dispositions frozen —
+          A 3,774 / B 151 — PASS
+  Gate 3  allowlist dc38d21c… frozen; path validation 0
+          issues; envelope bound — PASS
+  Gate 4  isolated workspace exact-head 21c84a6c — PASS
+  Gate 5  materialize 3,774 + staged byte-exact verify —
+          PASS (gitignore event resolved in-envelope)
+  Gate 6  commit 6d4d73f8 (parent exact) — PASS
+  Gate 7  push 1 + remote verify — PASS
+  Gate 8  PR #254 + CI campaign 50570729319 — COMPLETED,
+          OUTCOME NEGATIVE (2 required contexts failed,
+          infrastructure class)
+  Gate 9  custody disposition + seal + report — this file
+
+SUCCESSOR CUSTODY POSITION:
+  217 packages sealed; 40 mandatory external records now
+  dual-domain (local + remote branch); this package single-
+  copy pending successor stage.
+  OPEN ITEMS FOR OWNER: i17 disposition (re-campaign?
+  branch-acceptance? infra investigation — separate gates);
+  PR #254 + branch retained as preserved evidence —
+  deletion itself requires authorization; R57/R58 closed.
+  PCS-6 BLOCKED; REHP-4 UNAUTHORIZED.

@@ -1,0 +1,53 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3ar3-record",
+ "schema": "rehp1civ-a-rgh1c3ar3/v1",
+ "created_utc_observed": "2026-12-09T20:55:00Z",
+ "decision_identity": "DEC-RGH1C3AR3-OD29 — bounded successor correction + one complete acceptance sequence (bound to OD25->OD26->OD27->OD28; R2 stop consumed; no retrospective waiver)",
+ "gate0": "PASS — remote main 715d2cac; predecessor 14f7867/2a235916 intact; 28 packages/111 entries custody verified at stage start; worktree b6c84b28+4; local main 3fecfeda; strict+pinning live; 6 contexts @15368",
+ "successor": {
+  "commit": "ac4d7595770d6e02d79317ce72bc70674376cc60",
+  "tree": "b9388310bbfdd0646902284a9ac06ede7614b6fa",
+  "parent": "14f786780c60a689f6dae8a4f702d34c978c3711 (direct child — ancestry to remote main exact)",
+  "immediate_diff": "4 files, +184/-25 (ci.yml, classify.py, evaluate.py, test_ci_governance.py; ps1 authorized but unneeded)",
+  "cumulative_diff_vs_main": "5 files, +1042/-94 vs 715d2cac",
+  "corrections": {
+   "F-CI04": "expand_status completeness+arity validation — missing status, empty path list, wrong arity (R/C=2, A/M/D/T=1), bad score, unknown status -> explicit error labels -> status=fallback; silent-drop eliminated (CIH-31..34)",
+   "F-CI05": "ci-accept/v2 — mandatory run_id/run_attempt in accept-result.json, strict positive-int validation, missing/malformed/non-positive -> FAIL; ci.yml binds GITHUB_RUN_ID/GITHUB_RUN_ATTEMPT; evaluator malformed-record rejection (CIH-35..37)",
+   "tests": "64 total (50 preserved + 14 added: 9 completeness + 6 identity); synthetic identities explicit"
+  }
+ },
+ "acceptance_sequence": {
+  "exec_identity": "R3-V6-EXEC-01",
+  "input_freeze": "successor committed BEFORE any mandatory batch; zero tracked modifications during sequence (pre/post git status=0)",
+  "R3-V1": "PASS — YAML structure, 7 jobs, needs-ids, always()&&!cancelled(), all-SHA pinning, contents:read, status output declared, RUN_ID/RUN_ATTEMPT env bound",
+  "R3-V2": "PASS — 64 tests, 0 failures, exit 0 (~0.08s)",
+  "R3-V3": "PASS — 22 classification cases + 3 structural guards, exit 0",
+  "R3-V4": "PASS — governance.verify manifest + policy --require-ratified: no-structural-failures",
+  "R3-V5": "PASS — 4,932 collected = baseline exact",
+  "R3-V6": {
+   "result": "FAILED — exit 1",
+   "command": "python -m pytest tests -q -rs (venv Python 3.14.7, cwd backend/)",
+   "start": "2026-12-09T18:05:43Z", "duration_s": 1862.78,
+   "counts": "4,932 collected / 4,914 passed / 1 FAILED / 17 skipped",
+   "failure": "tests/test_n2e_review.py::test_render_v2_cancel_cleans_up — cancel POST returned 409 (job terminal) vs expected 200 — SECOND occurrence of identical signature (original V7 + this run)",
+   "raw_output_sha256": "a4fbb7d7bf1de62b07ee57546b9b4629c7b9daa919397441453e52eddb591bbb",
+   "raw_output_bytes": 13982,
+   "skips": "17 enumerated in-run: c15_bridge x3, c15_cli_detect x2, c15_watch x1, c2b2a x3, execbind x2, m3 x1, runtime_enrollment x3, runtime_integrity x1, s2_upload x1 — all env-dependent, within policy envelope; zero new approvals"
+  },
+  "historically_failed": "h7 PASS, bundled-ffmpeg PASS within batch (corrections verified); n2e FAILED (second occurrence)"
+ },
+ "outcome": "MANDATORY STOP — successor acceptance execution failed (R3-V6 exit 1, 1 failure). Occurrence preserved. No retest, no rerun, no modification, no aggregation performed.",
+ "significance": "test_render_v2_cancel_cleans_up has now failed TWICE in two independent complete-suite executions with identical 409-vs-200 signature — consistent with a reproducible race/environmental timing defect on this host, NOT an established transient flake; root cause remains UNESTABLISHED (CIH-30); failure is OUTSIDE candidate scope (backend test, untouched by candidate); isolated pass under different conditions does not resolve causation",
+ "F_matrix": {
+  "F-CI01": "PRESERVED FAILED permanently", "F-CI02": "unresolved — sequence bound but failed",
+  "F-CI03": "PASS inspection-only preserved", "F-CI04": "correction implemented+locally verified (T12 family green in V2)",
+  "F-CI05": "local gap corrected (v2 fields+validation; V2 green); provider binding pending", "F-CI06": "inputs immutable-demonstrated (0 diffs pre/post)"
+ },
+ "CIH_31_38": {
+  "CIH-31": "implemented+verified (status-record completeness)", "CIH-32": "implemented+verified (rename/copy arity)",
+  "CIH-33": "implemented+verified (empty-inventory vs lost-record distinguished)", "CIH-34": "implemented+verified (explicit reason propagation)",
+  "CIH-35": "implemented+verified (evaluator malformed-inventory rejection)", "CIH-36": "implemented (in-record run/attempt binding; provider fill pending)",
+  "CIH-37": "implemented+verified (missing/malformed/non-positive rejected)", "CIH-38": "satisfied (successor frozen before acceptance)"
+ },
+ "preserved": "predecessor 14f7867 + successor ac4d759 both intact; 28 packages; baselines; worktree; all closures; BK-01..10; SPOF; subsequent stages NOT activated"
+}

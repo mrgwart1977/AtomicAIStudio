@@ -1,0 +1,69 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "entries": [
+  {
+   "bytes": 680,
+   "path": "boundary-verification.json",
+   "sha256": "e5f2403b4c7a5d9f37cce1b24fefe702dbbb2ac6c9ca2bc2d8c3d7e557b508d7"
+  },
+  {
+   "bytes": 3202,
+   "path": "closure-status-matrix.json",
+   "sha256": "63c35471ac866b9772b251847251426b73222dd8c4f935c0aa1ab683d7443219"
+  },
+  {
+   "bytes": 1697,
+   "path": "correction-allowlist.json",
+   "sha256": "9c45fd28922df5f00711b310cae527cec0dac2e1a0f24cb8a5d8b871a268daf5"
+  },
+  {
+   "bytes": 39325,
+   "path": "cumulative-diff.txt",
+   "sha256": "0798c7da2f08fa6436e90487160248ffa81c3733dc92f34c285492172b59ff9b"
+  },
+  {
+   "bytes": 4692,
+   "path": "gate-ledger.json",
+   "sha256": "07dafcaac83311539c966ef7c0af631f119cdae3fd93cc785232ccae6b11077f"
+  },
+  {
+   "bytes": 37295,
+   "path": "immediate-diff.txt",
+   "sha256": "b46118a32b7307e63d3164a01c7c9f18f46e26da2674a3befb31a37d9e78bd35"
+  },
+  {
+   "bytes": 826,
+   "path": "independent-semantic-verification.json",
+   "sha256": "892a6404ebf19ffae1ae378342b5efcfe0cdfa554f20d606d67d6e5ee0019c98"
+  },
+  {
+   "bytes": 1076,
+   "path": "occurrence-clarification.json",
+   "sha256": "14f4860b419df0b33a01c94c79e7620602ffa0e26f642711476f17605d8b328c"
+  },
+  {
+   "bytes": 528,
+   "path": "preservation.json",
+   "sha256": "b2ed48da03cbf969c42c3a394f90b269eaeebf62763f73d8bf1783996cbde420"
+  },
+  {
+   "bytes": 2595,
+   "path": "semantic-inventory.json",
+   "sha256": "e5b5955f992a22411b6c7b86d064e103f1241760974ff5e5777cfd4cc9155471"
+  },
+  {
+   "bytes": 670,
+   "path": "shallow-history-assessment.json",
+   "sha256": "51b2dbcf039ba476be03d358f956ad6d8702d2b59655ab434c8ec00f1469aa20"
+  },
+  {
+   "bytes": 848,
+   "path": "successor-identity.json",
+   "sha256": "5ffc3c1e691117cd5ad3aaa4ed26d80c71836b71f5465508500d413d3b615b1f"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - semantic reconciliation + bounded corrections + frozen verified successor; publication held",
+ "package": "pcs5b-r1-documentation-correction",
+ "seal": "2026-12-13T18:20:00Z"
+}

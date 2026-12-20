@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r550-stage-b",
+ "schema": "rehp1civ-a-r550-b/v1",
+ "created_utc_observed": "2026-12-08T19:22:39Z",
+ "B1": "accepted baseline = 4,905 (accepted main checkpoint; main's actual collection post-a4c63937 merge is 4,917 — baseline never promoted because F243 blocked)",
+ "B2": "candidate collection = 4,931 (V6-R1 collect-only; not execution)",
+ "B3": "exact +26 delta composition: +12 (a4c63937 merge, already on main) +8 (R5.4 cancel regressions) +4 (R5.4.2) +2 (R5.4.4-R1: test_fr01, test_fr02); zero removals/renames/dups at every recorded step",
+ "B4": "expected dispositions must be reconciled from actual merged-main run evidence — NOT from collection arithmetic; expected shape: 4,931 collected, 0 failed, 2,190 protected pass-or-approved-skip, 12 N_A pass, remainder pass; six ratified conditional skips possible under windows-py3.14",
+ "B5": "protected membership 2,190 + disposition policy d3b7d962 unchanged by candidate; no evolution required for integration",
+ "B6": "governance: manifest/policy ratified digests must verify identically post-merge; +26 additions are unprotected — no Tier-1 evolution triggered",
+ "B7": "historical exceptions carry into promotion record: EA-B, original failed V2, F237/F238/F243/F264 chain, RC-U",
+ "B8": "required fresh merged-main evidence: run id, conclusion, all six jobs executed+green, backend legs collection 4,931 exit 0, failing=0, canonical artifact hashes, enforce-step outputs",
+ "B9": "proposed records: promotion-eligibility record + baseline-promotion record + closeout note (update ROADMAP/AGENTS under separately authorized doc change)",
+ "B10_disposition": "ELIGIBILITY NOT ESTABLISHED — requires: integration complete, fresh merged-main all-green, exact disposition reconciliation, separate owner promotion DEC. Candidate collection 4,931 is the prospective promoted baseline, not the current one"
+}

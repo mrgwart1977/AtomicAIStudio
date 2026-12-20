@@ -1,0 +1,17 @@
+=== SEPARATE FUTURE APPROVAL GATES (§161-§164) ===
+
+R56 — controlled evidence publication: SEPARATELY GATED.
+  Final archive acceptance (this stage) establishes its
+  retention prerequisite only. No branch/commit/PR/CI/
+  publication performed or authorized here.
+R57 — controlled integration: SEPARATELY GATED. Requires
+  accepted R56, exact PR head, required checks, merge
+  authority, merged-main verification. None here.
+R58 — effective governance closure: SEPARATELY GATED.
+  Requires archive + R56 + R57 + effective published
+  dispositions + U3 supersession + blocker assessment.
+  PCS-6 remains BLOCKED; no effective closure here.
+REHP-4: UNAUTHORIZED — no substantive implementation,
+  no roadmap advancement.
+
+None initiated. Stop-and-return applies.

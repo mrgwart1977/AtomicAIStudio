@@ -1,0 +1,14 @@
+{
+  "artifact": "rehp1a-architecture-acceptance",
+  "schema": "rehps0-a5/v1",
+  "created_utc_observed": "2026-12-05T14:49:00Z",
+  "deliverable": 5,
+  "type": "create-only acceptance record (DEC-REHP-39)",
+  "accepted": "REHP-1A architecture and implementation readiness — Alternative C with staged-D implementation",
+  "readiness_evidence": "backend/governance-evidence/rehp1a/ (14 artifacts, manifest c4a6bc8a.../3516B)",
+  "decisions": "DEC-REHP-39..55",
+  "prospective_refinements": "ECG-R1..R8, publication.py in 1B boundary, engineering evidence root, independent disposition dimensions, synthetic non-activating deployment, Tier-2 classification — these are PROSPECTIVE requirements, not previously implemented capabilities",
+  "not_implementation": "this accepts ARCHITECTURE readiness; ECG/AEC/TEI/env-identity/dependency implementation NOT authorized",
+  "no_checkpoint_evolution": true,
+  "declaration": "REHP-1A architecture readiness ACCEPTED (2026-12-05, observed)"
+}

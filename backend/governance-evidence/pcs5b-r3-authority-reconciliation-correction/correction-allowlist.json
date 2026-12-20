@@ -1,0 +1,43 @@
+{
+ "authority": "DEC-PCS5B-R3-OD104",
+ "corrections": [
+  {
+   "change": "parent-open -> closed under DEC-REHP1E0-OD77 effective 2026-12-12 (OD69=IV program distinction preserved)",
+   "file": "AGENTS.md:28",
+   "id": "D1"
+  },
+  {
+   "change": "\"REHP-1C-IV-E onward\" -> \"deferred REHP-1C requirements (AEC-R13..R15)\"",
+   "file": "AGENTS.md:28",
+   "id": "D2"
+  },
+  {
+   "change": "closed list -> \"REHP-1C parent + consolidated IV program (IV-A + IV-B + IV-D)\"",
+   "file": "AGENTS.md:26",
+   "id": "D3"
+  },
+  {
+   "change": "held list -> \"REHP-1C parent ... deferred REHP-1C requirements - AEC-R13..R15\"",
+   "file": "AGENTS.md:48",
+   "id": "D4"
+  },
+  {
+   "change": "parent-open -> closed under DEC-REHP1E0-OD77 effective 2026-12-12",
+   "file": "ROADMAP.md:50",
+   "id": "D5"
+  },
+  {
+   "change": "\"next stages are REHP-1C-IV-E onward and REHP-3-6\" -> \"deferred REHP-1C requirements (AEC-R13..R15) and REHP-3-6\"",
+   "file": "ROADMAP.md:50",
+   "id": "D6"
+  },
+  {
+   "change": "\"REHP-1C-IV-E onward and REHP-3-6 remain separately held\" -> parent closed OD77 + deferred requirements held",
+   "file": "ROADMAP.md:72",
+   "id": "D7"
+  }
+ ],
+ "frozen_before_edits": true,
+ "kind": "correction-allowlist/v1",
+ "preserved_holds": "AEC-R13..15, REHP-3..6, ECG-PCT, CIPR, RGH-1D, REQ-1D-10, REQ-2-08/D8, all standing holds"
+}

@@ -1,0 +1,15 @@
+R50C STAGE REPORT — DRIVER RELIABILITY STATIC ACCEPTANCE
+SUCCESSOR: .od190-prep/probe_r50c.py
+3e0c95dc0e6886dce6cbf46ab9dc05c7710e250a063d623dc53b9f6b3cfbd13a
+12754B (+844 vs r50a 11910B). Two regions: (1) vec() rewritten to Option C
+independent leg evaluation (leg() guarded old/new bookkeeping + substantive
+extracted leg; per-leg classification; exc_expected requires all three legs
+raise) + persist() bounded checkpoint per vector; (2) final write replaced
+by complete=True + persist(). Malformed input verbatim; extraction hunks
+untouched; vectors/contexts/abort semantics preserved.
+ast.parse syntax check ONLY — zero driver/vector/candidate executions.
+F-2-847: TECH -> OPEN, STATICALLY CORRECTED, BEHAVIORAL QUALIFICATION
+  PENDING (T1/T2 execution-verified R50B; T3/T4 statically corrected).
+  GOV -> proposed CLOSED-RECONCILED (owner disposition).
+F-2-846: preserved OPEN — STATICALLY CORRECTED.
+OUTCOME: DRIVER RELIABILITY STATIC ACCEPTANCE COMPLETE.

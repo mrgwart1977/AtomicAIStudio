@@ -1,0 +1,7 @@
+R40 STAGE REPORT — FRESH COMPLETE FOCUSED OBSERVATION QUALIFICATION
+Single authorized occurrence: 12/12 controls PASS, exit 0, creations 5/20,
+zero survivors, abort latch untriggered. Positive integration leg OBTAINED
+(STOP+RUNNING->PASS via actual check()); negative leg FAIL+abort isolated
+on independent ledger. QO-12 executed in-occurrence. F-2-842 correction
+behaviorally demonstrated. Ledger 30 PASS/30 mechanical.
+Outcome: COMPLETE FOCUSED QUALIFICATION.

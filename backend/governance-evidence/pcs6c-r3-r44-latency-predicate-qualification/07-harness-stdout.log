@@ -1,0 +1,6 @@
+VS-02: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0313 T3-T2=0.0
+VS-18: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0075 T3-T2=None
+
+=== 2/37 PASS, abort=False origin=None launches=2 ===
+
+=== 2/37 PASS, abort=False origin=None launches=2 ===

@@ -1,0 +1,14 @@
+{
+  "schema": "pcs6cr3r8-supervisor/v1",
+  "status": "DESIGN ONLY — no implementation/compile/execute",
+  "components": {
+    "observer": "FileSystemWatcher with readiness handshake (synthetic self-event must be observed before suite launch); dedicated consumer drains queue; ERROR/overflow = integrity-unknown = stop",
+    "containment": "Windows Job Object (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE) — suite root and all descendants owned; create-suspended -> assign -> resume ordering eliminates uncontained child window; TerminateJobObject for bounded kill",
+    "stop": "latch on unexpected tracked mutation -> TerminateJobObject -> preserve partial outputs -> full re-inventory -> append-only chronology; no auto-restore",
+    "inventories": "hash-object full-tree pre/post + periodic; index hash recorded",
+    "budget": "execution counters vs reserved; exhaustion = stop",
+    "planning": "prospective plan sealed pre-run"
+  },
+  "job_object_suitability": "native, no driver, unelevated for own processes; confines process tree",
+  "boundary": "stage-owned dir outside candidate and worktrees; interfaces via env-passed worktree path"
+}

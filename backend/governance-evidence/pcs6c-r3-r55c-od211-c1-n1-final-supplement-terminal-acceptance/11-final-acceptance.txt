@@ -1,0 +1,43 @@
+=== FINAL ACCEPTANCE PREDICATE (§126) + FINITE RETENTION
+PROOF (§64-§65, §118-§119) ===
+
+§126 PREDICATE — all 19 conditions:
+ 1  OD210-C1 base preservation            ACCEPTED (preserved)
+ 2  R55C independent reconstruction       COMPLETE-VERIFIED
+ 3  i13 historical reconciliation          CLOSED-RECONCILED-HISTORICAL
+ 4  P1-P6 + C1-C5                          BINDING, applied
+ 5  custody-boundary correction            DONE (file 02)
+ 6  primary supplemental preservation      COMPLETE (59/1,673,602)
+ 7  primary supplemental verification      COMPLETE (82 vr, 0 fail)
+ 8  backup supplemental preservation       COMPLETE
+ 9  backup supplemental verification       COMPLETE (independent)
+10  supplemental logical reconstruction    COMPLETE (59+19/dest)
+11  terminal evidence retention            COMPLETE (19/66,533)
+12  terminal index verification            COMPLETE (4,866 B,
+    sha 900d9eec… identical both dests)
+13  independent terminal copies            DONE (D: + E:)
+14  terminal receipt verification          COMPLETE (89b7c3a9… /
+    d6185650… — verified against expected identity+size)
+15  finite acyclic closure                 ESTABLISHED (below)
+16  exact numerical accounting             COMPLETE (file 10)
+17  no unresolved mandatory obligation     NONE within boundary
+18  protected authority preserved          YES (file 13)
+19  zero new prohibited operations         0 (file 12)
+→ ALL SATISFIED.
+
+FINITE RETENTION PROOF:
+  dependency chain: sources → objects → supp-index →
+  term-index → receipt → this completion record — a DAG;
+  receipt references only completed sets; nothing requires
+  a future artifact; closure boundary = supplemental +
+  terminal generations on D: and E: + this external
+  completion package (admitted successor custody).
+  FINAL CUTOFF: terminal payload sealed at execution
+  enumeration; this package is the post-cutoff external
+  completion record — NOT claimed inside any earlier
+  sealed population (§118 honored explicitly).
+  Durable dispositions: archive content = two physical
+  devices; this record = admitted create-only successor
+  package (repo evidence namespace; R56 publication =
+  separate gate) — owner-admitted convention, no
+  unsupported exemption, no pending mandatory population.

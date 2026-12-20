@@ -1,0 +1,41 @@
+{
+  "artifact": "rr07e-formal-closure-readiness",
+  "generated_utc": "2026-12-05T00:52Z",
+  "status": "READY-FOR-SEPARATE-AUTHORIZATION",
+  "closeout_candidate": {
+    "branch": "docs/u5d0b-rr07-closeout",
+    "commit": "00a5262dd2e4ea561682cca83f9c48210a0d10c3",
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "direct_parent": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96",
+    "changed_paths": ["CHANGELOG.md", "ROADMAP.md"],
+    "pr": 222,
+    "pr_ci_run": 47456500054,
+    "pr_ci_attempt": 1,
+    "pr_tested_merge_commit": "493709f (merge 00a5262d into e7e5b71; ordered parents [e7e5b71, 00a5262d])",
+    "pr_contexts": {"changes": "success (executed)", "frontend": "skipped (path)", "tauri-check": "skipped (path)", "package": "skipped (path)", "backend-3.12": "skipped (path)", "backend-3.14": "skipped (path)"},
+    "path_classifier_outputs": "backend=false frontend=false tauri=false — docs-only classification verified by CI self-test"
+  },
+  "future_merge_specification": {
+    "authorization_required": "separate owner authorization (DEC-RR07-36: no merge under RR-07-E)",
+    "operation": "gh pr merge 222 --merge --match-head-commit 00a5262dd2e4ea561682cca83f9c48210a0d10c3",
+    "verify": {
+      "ordered_parents": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+      "merged_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9 (expected: merge of docs-only delta onto identical-parent base produces tree = candidate docs applied to a437555c; verify actual)",
+      "changed_paths": "exactly CHANGELOG.md + ROADMAP.md",
+      "fresh_merged_main_ci": "push-event run on the merge commit — all six contexts must ACTUALLY EXECUTE and succeed",
+      "backend_sessions": "4,631 collected / 4,621 passed / 10 exact established unprotected skips / exit 0 on both 3.12 and 3.14; 193 qual + 227 enroll + 1,997 protected + 85 gov-infra passed; zero governance violations",
+      "dependencies": "opentelemetry-api==1.45.3 + fastapi 0.165.x present; no unexpected drift",
+      "packaging": "fresh frozen sidecar + fail-closed /health smoke + NSIS artifact",
+      "promotion": "checkpoint promotion to the closeout merge commit only after CI verification; inventories/digests unchanged (80bedbab…/d3b7d962…)"
+    },
+    "post_merge": "RR-07 becomes formally closed at verified merge; record actual closure chronology; no retroactive backdating"
+  },
+  "preserved_at_closure": {
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+    "inventories": "4631/193/227/1997/20/85/6/0030_u4",
+    "frozen_civb": {"candidate": "699e34c25a49b2208fecf68b946a415a30ebc551", "pr": 220, "proposed_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "proposed": "4633/193/2190/23/87 — unpromoted"},
+    "contracts": "rref:v0 racq:v0 rgen:v0 renroll:v0 rtq:v1 lcfg:v1 hwid:nv/v1 execbind:v1",
+    "non_activation": "production_trust:false execution_eligible:false operational_qualification:unestablished trusted_enrollment:unestablished installation_publication:not_performed"
+  }
+}

@@ -1,0 +1,33 @@
+=== FINAL EXECUTION SEAL (§88-§91, GATE 6) ===
+
+Authority: OD211-C1-N1 (AMEND AND ADMIT).
+Prep manifest: 2c3e9e79c64372097fff622e1b8b6f6215a7923b9e9e1b0bc399080620ecb238 — 18/18, 19 physical.
+Custody checkpoint: corrected post-seal 214/3,290/3,086/
+3,080/3,112/3,114/2,996 (file 02).
+Finding: i14 registered CLOSED-RECONCILED-HISTORICAL (B).
+i13: CLOSED-RECONCILED-HISTORICAL accepted; Outcome-G-
+class deviation preserved; reconstruction COMPLETE-VERIFIED.
+Controls: P1-P6 + C1-C5 binding.
+Inventory: c23aa2221527535f554012a3183cbc638e6c7b57561b0d00008f248b07d015e0 — 59/59/1,673,602/0/0.
+Index: 2ce7e92f28559736248df374d92a62cac69f744547e237560dbbbafb0ddeef9f (15,093).
+Metadata: 8f0a6bc9bb35f114050c24cbd588fe5f80c9c2f85e07a277c5ea24b8692b3a2a (1,002).
+Driver: 01e19fc147f7e3cf3e0fdb78591f82096a936e60c8c284fd9da888e159898819 (10,009) — static acceptance file 06.
+Compilation: 1 historical py-compile → 17,185-B pyc in
+.od210-work\__pycache__ (scratch, non-retention) — reconciled.
+Invocation roster: exactly 2 (file 05).
+Destinations: D root absent/vol 5E903D13/Disk0;
+E root absent/vol B656AADA/Disk2; parents exist, no
+reparse; containment = children of admitted parents only.
+Terminal classes: file 04 — fixed 19 members + receipt +
+term-index; post-cutoff classes → completion package +
+receipt attestation; finite acyclic.
+Sensitivity: 59/59 + 19/19 ADMISSIBLE.
+Ceilings: writes ≤491 (proj 327) | vreads ≤246 (proj 164)
+| source-reads ~161 finite | duration ≤300 s shared T0 |
+peak occupancy/dest ≈≤17 MB incl temp+overhead.
+Stop conditions: §120 all armed via driver stop()+P4.
+Failure containment: own .tmp delete only ('dels' counter).
+Final acceptance predicate: §126 — see file 15.
+
+PREDICATE §90: all mandatory pre-execution conditions
+PASS → PROCEED (§91; no further owner pause required).

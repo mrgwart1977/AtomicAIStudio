@@ -1,0 +1,17 @@
+{
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "corrected_ratified": {
+  "convention": "nodeid-set/order-lf-utf8/v1: LF-joined, no trailing newline",
+  "order": "d51100945ff0986ef2aa170f700c051a069e3b2e9a37e3131b727d6bbbc85376",
+  "set": "70cb9ba2330c154694894f43488e054c560a5d555de1ce3fc64bca601c7746b6"
+ },
+ "defect_origin": "OD91 rehp2-publication-r1-recovery/canonical-digests.json - FIRST affected assertion; earlier populations (5040, 5090 OD87, 5110 OD89) verify under ratified recipe; no 5070 digest assertion exists",
+ "impact": "reporting-evidence defect only; no enforcement input consumed the values; original records preserved byte-exact",
+ "kind": "od91-digest-correction/v1",
+ "population": 5122,
+ "recorded_file_bytes": {
+  "convention": "sha256 of sorted-lines-with-trailing-LF / raw file bytes",
+  "order": "188e4100a5511dab7d48329d00fd4261c38381ff1c56b982ede4b1853259a1ee",
+  "set": "e237b387063af1d8cd25836aafac3b276d9097a9705b861821648683e4c8c957"
+ }
+}

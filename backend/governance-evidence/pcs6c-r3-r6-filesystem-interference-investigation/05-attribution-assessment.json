@@ -1,0 +1,45 @@
+{
+  "schema": "pcs6cr3r6-attribution/v1",
+  "hypotheses": {
+    "development-agent housekeeping (Devin/chisel_agent)": {
+      "class": "PLAUSIBLE",
+      "for": "agent scans affected worktree (additional_dirs=1; r3r2 AGENTS.md loaded as rule source); all events coincide with agent-active windows; deleter selects tracked-index-like file set",
+      "against": "no deletion capability identified in agent logs; scanning is read-only; no direct op-level evidence"
+    },
+    "automated workspace cleanup / IDE sync": {
+      "class": "PLAUSIBLE",
+      "for": "only active worktrees hit",
+      "against": "no sync tool found; C:\\Projects not under OneDrive; no evidence"
+    },
+    "repository-management automation / git maintenance": {
+      "class": "CONTRADICTED-WEAK",
+      "for": "none",
+      "against": "git ops cannot produce unstaged root-only deletions; admin/index intact; .git objects preserved"
+    },
+    "scheduled scripts / tasks": {
+      "class": "UNSUPPORTED",
+      "for": "none",
+      "against": "full task enumeration — vendor updaters only, none path-scoped"
+    },
+    "endpoint-security remediation": {
+      "class": "CONTRADICTED-WEAK",
+      "for": "none",
+      "against": "no Defender remediation events in window"
+    },
+    "external process with explicit file list": {
+      "class": "PLAUSIBLE",
+      "for": "10-file batch in <1s; tracked-only set",
+      "against": "no process attribution capability available"
+    },
+    "filesystem/storage failure": {
+      "class": "CONTRADICTED-WEAK",
+      "for": "none",
+      "against": "selective + repeats + other worktrees unaffected"
+    },
+    "malicious/unauthorized local activity": {
+      "class": "UNRESOLVED",
+      "note": "cannot be excluded nor asserted — no evidence of intent"
+    }
+  },
+  "summary": "NO CONFIRMED or STRONGLY-SUPPORTED attribution possible with existing non-elevated local capabilities. Direct op-level attribution requires procmon/sysmon/audit policy — all unavailable without installation or elevation (prohibited this stage)."
+}

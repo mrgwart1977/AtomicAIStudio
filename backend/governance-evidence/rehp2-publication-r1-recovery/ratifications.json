@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "items": [
+  "Alternative A ratified for packaging-only applicability: conditional actual-reference inapplicability ONLY when backend-312 is legitimately skipped by the classifier; explicit producer disposition record; actual comparison recorded NOT_EVALUATED; expected-lock comparison diagnostic-only; failed/cancelled applicable producers fail closed",
+  "dep_lock.py bounded modification ratified: output-path validation (_require_output_parent), env-identity strict validation on transported records (digest recomputation), acquisition byte-bounding",
+  "no new tracked files; locks, dep_pins, declared-ambient, pyproject, classifier/evaluator untouched"
+ ],
+ "kind": "ratifications/v1"
+}

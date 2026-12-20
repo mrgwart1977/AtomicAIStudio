@@ -1,0 +1,57 @@
+{
+ "artifact": "rehp1civ-a-pcs3c-record",
+ "schema": "rehp1civ-a-pcs3c/v1",
+ "created_utc_observed": "2026-12-10T04:45:00Z",
+ "decision_identity": "DEC-PCS3C-OD39 — controlled exact-head documentation integration + complete fresh merged-main provider acceptance (bound to OD36-38, PR #240, candidate 0738527, docs-only run 48463473157, SC-DOC-01..08, F-CI12 preservation, remaining 1C4 obligations)",
+ "gate0": "PASS — 38 pkgs/127 entries zero-mismatch (pcs3b manifest 8a0658d8 exact); remote main d156aca8 pre-merge; OD36-38 effective; worktree b6c84b28+4; ruleset active (deletion/non_ff/PR/required_status_checks, 6 ctx @15368, pinning, bypass 0); PR #239 merged branch 58a1633; governance-accept non-required; local main 3fecfeda",
+ "premerge": {
+  "DC3-01": "PASS — synthetic merge 662e3ec3edb3f4979103e85ce6b6f3e39aad3052, ordered parents [d156aca8, 0738527], tree e99e547f = accepted candidate tree",
+  "DC3-02": "PASS — changes-job run 48463473157: 27 PASS/0 FAIL (25 classifier cases + matrix-guard + temp-portable), Verify path classifier + governance unittests executed; no missing mandatory step",
+  "DC3-03": "PASS — SC-DOC-01..08 custody verified (artifacts 16361902732/16362886964 in pcs3b, digests 3a5cc7b4/26abaf22 re-verified)",
+  "DC3-04": "PASS — candidate 0738527/tree e99e547f/parent d156aca8/2 files +6/-6; Tier-2 371/14; Tier-1 5aeb48be/d3b7d962 preserved",
+  "live_pr": "PR #240 open/unmerged, head 0738527, base d156aca8, mergeable clean, no auto-merge, 7 contexts (changes+aggregate success, 5 legitimate skips)",
+  "decision": "MANDATORY PRE-MERGE DECISION: PASS — all conditions satisfied; F-CI12 not repeated"
+ },
+ "merge": {
+  "command": "gh pr merge 240 --merge --match-head-commit 073852797a4ca1a292ae4af4d6400b9fc1c7de51 (single authorized merge-commit; no squash/rebase/auto-merge/admin/delete)",
+  "merged_at": "2026-12-10T03:26:22Z", "exit": 0,
+  "actual_merge_commit": "c90ade784efd16a6026f295f9b689b058327e89d",
+  "ordered_parents": ["d156aca882f54819e6f54a46c8e4237f004cf446", "073852797a4ca1a292ae4af4d6400b9fc1c7de51"],
+  "tree": "e99e547f7239c51862ffe821423ebe6a289d3b31 (= accepted candidate tree = qualifying synthetic-merge tree; M != synthetic 662e3ec3)",
+  "remote_main_after": "c90ade784efd16a6026f295f9b689b058327e89d",
+  "branch_preserved": "docs/pcs3-checkpoint-sync at 0738527"
+ },
+ "provider_occurrence": {
+  "run_id": 48464364861, "attempt": 1, "event": "push", "branch": "main", "head": "c90ade784efd16a6026f295f9b689b058327e89d",
+  "conclusion": "success", "created": "2026-12-10T03:26:25Z",
+  "jobs": {
+   "changes": "success 13s (classification->assert->required upload->Verify path classifier)",
+   "frontend": "success 19s", "tauri-check": "success 2m40s", "package": "success 7m37s (NSIS built+uploaded)",
+   "backend (3.12)": "success 51m7s — full enforce chain (manifest+policy --require-ratified, tested-identity push variant bound c90ade78, Tests, verify evidence enforce, required upload); PR-scoped steps legitimately nonapplicable (tested-identity PR variant + change-inventory)",
+   "backend (3.14)": "success 1h0m35s — identical enforce chain",
+   "governance-accept": "success 7s — aggregate enforce actually executed"
+  },
+  "seven_of_seven_actual_executions": true, "zero_skips": true, "zero_cancellations": true
+ },
+ "classification_artifact": {"id": 16362419726, "name": "classification-48464364861-1", "zip_bytes": 337, "zip_sha256": "31f37a7ca6a8dc5e6a4b6581da33aae4dd5463bd959c95a82abffb77802a4121", "payload_sha256": "7491d4709c86b86f3d8effd5661594a34a54e6e7802a31aeff207ac699c4c5f9", "content": "ci-classify/v1 ok event=push files[AGENTS.md,ROADMAP.md] groups all-false — diff classification correct; MAIN-PUSH SEMANTIC RECONCILIATION: frozen policy executes all jobs unconditionally on push (aggregate jobs.*.applicable:true proves workflow-level applicability; classifier groups classify the diff, not push job gating); 7/7 actual executions establish the required full applicability", "expires": "2027-03-10"},
+ "backend_reconciliation": {
+  "per_leg": {"collected": 4935, "passed": 4925, "skipped_setup": 9, "skipped_call": 1, "failed": 0, "errors": 0, "exitstatus": 0},
+  "skip_set": "identical frozen 10-node env-conditional set both legs (symlink x2, deepseek-switch call-skip, group-writable, real-github, 5x real-SD); zero unauthorized protected skips",
+  "collections_identical": true, "headers_bound": "commit c90ade78 / tree e99e547f / run 48464364861 / attempt 1 / jobs backend-312+backend-314 / py3.12.10+py3.14.10",
+  "mandatory_17_both_legs": "ALL PASSED — test_r4c01_accepted_cancel_survives_instant_worker_terminal, test_br1c01_concurrent_competing_cancel_requests, test_br1c02_acceptance_rollback_and_event_lifetime, test_render_v2_cancel_cleans_up (N2E), test_h7_workflow_enforcement_statics (H7), test_bundled_binary_resolves_and_is_lgpl (bundled FFmpeg), test_fr01/fr02, test_observed_cancel_raises_plain_jobcancelled, test_masked_cancel_invokes_cleanup, test_export_cancel_terminates_and_preserves_sources, test_er01-04, masked-outcome identities (test_masked_natural_failure_yields_cancel_with_diagnostics, test_masked_natural_success_yields_cancel, test_masked_timeout_yields_cancel)",
+  "artifacts": [
+   {"id": 16365831181, "name": "governance-evidence-backend-312-48464364861-1", "zip_bytes": 181692, "zip_sha256": "cf9fcca1f0368a345e602408edd2a25faec20f9c4a81de1e5d927fbdb30f6d1d", "payload_sha256": "f2eb1247df7b685591222e46077c87bb630cb1732ed34a447e1c492216fa3c6e", "payload_bytes": 3047330, "expires": "2027-03-10"},
+   {"id": 16366597840, "name": "governance-evidence-backend-314-48464364861-1", "zip_bytes": 181692, "zip_sha256": "bc68ea18478dc9c55b4eee9c42c7123519dd54914b660159c345d9501abf6932", "payload_sha256": "29aa5cdc20be65dc669467079f5d30977783f43559c7da0a6c635b7e5f08b79b", "payload_bytes": 3047330, "expires": "2027-03-10"}
+  ]
+ },
+ "nsis_artifact": {"id": 16363132492, "name": "atomic-dream-engine-nsis", "bytes": 76748833, "sha256": "4f071e06a20ac651ebae405be96b39dc4df199e0a1dd8e87a4898b3c9a0d9bb4", "created": "2026-12-10T03:34:19Z", "expires": "2026-12-24", "disposition": "recorded; no release acceptance; not distributed"},
+ "aggregate_artifact": {"id": 16366890763, "name": "governance-accept-48464364861-1", "zip_bytes": 416, "zip_sha256": "9c7574f50b5d6534fda38a58bf2f08ca716b0147d15d18985a6697aa957b8c24", "payload_sha256": "b450663827d673eb80568ae9d4e396db5a01014970907630264afeaabf27a3bc", "content": "ci-accept/v2 run 48464364861/1; changes {required:true,result:success}; all 5 legs {applicable:true, ok:true, result:success}; independent.groups all-false; failures []; PASS", "expires": "2027-03-10"},
+ "authority_separation": "DC3-15 — M c90ade78 is a DOCUMENTATION-ONLY integration checkpoint; active substantive checkpoint REMAINS d156aca8 (qualifying run 48445112528/1); collected baseline REMAINS 4,935; OD36 record unmodified; no substantive promotion published",
+ "dc3_16": "PASS — remote main = M c90ade78; PR #240 merged; branch 0738527 preserved; PR #239 merged/branch 58a1633; worktree b6c84b28+4; local main 3fecfeda; settings/6-ctx/non-required unchanged; checkpoint d156aca8 + baseline 4935 active; OD36 intact; RGH-1C3 closed; 38/127 preserved; no stage activated",
+ "mandatory_decision": "ACCEPT — Gate 0/0A + pre-merge decision + DC3-01..16 PASS; exactly one guarded merge; exact M/parents/tree; fresh natural push occurrence; full applicability; 7/7 executions; independent leg enforcement; exact 4,935 reconciliation; frozen skip sets; all 17 mandatory both legs; complete aggregate acceptance; complete artifact custody; all preservations",
+ "sc_doc_preservation": "PCS-3B run 48463473157 SC-DOC-01..08 preserved as separate PR-event evidence — NOT combined with this main-push occurrence; 1C4 obligations remain open pending explicit future reconciliation",
+ "remaining_limitations": "all negative-path + architectural limitations preserved (no applicable-failure rejection, missing/malformed-result rejection, cancellation, duplicate-context, candidate-controlled-workflow-trust, required-check-enforcement claims)",
+ "pcs3d_proposal": "formal documentation-sync closure: OD37-39 reconciliation, 3A/3B/3C acceptance verification, M identity + docs-only tree reconciliation, checkpoint d156aca8 + baseline 4,935 preservation, SC-DOC custody, 1C4 transfer assessment, formal PCS-3 closure evidence",
+ "rgh1c4a_proposal": "read-only assessment: positive-path evidence + PCS-3B transferable docs-only evidence + local negative-control evidence + remaining provider semantics + workflow trust + context binding + duplicate-context + safe negative architecture + transition prerequisites + recovery constraints",
+ "outcome": "PASS — exact accepted documentation candidate integrated through authorized guarded merge-commit operation; actual merged-main identity c90ade784efd16a6026f295f9b689b058327e89d (parents [d156aca8, 0738527], tree e99e547f) and complete fresh provider-side acceptance verified (run 48464364861/1 — 7/7 jobs executed; backend legs 4,935/4,925/10/0 both legs, 17/17 mandatory both legs; aggregate PASS); active substantive checkpoint d156aca8 and collected baseline 4,935 preserved; mechanical authorities unchanged; eligible for separate PCS-3D formal documentation closure authorization. No substantive/baseline promotion; governance-accept non-required; RGH-1C3 closed; PCS-3 not yet formally closed; RGH-1C4 not activated; Track A deferred; IV-B held."
+}

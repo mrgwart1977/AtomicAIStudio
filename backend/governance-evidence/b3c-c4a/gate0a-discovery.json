@@ -1,0 +1,49 @@
+{
+  "artifact": "u5d0b-b3c-c4a-gate0a-discovery-checkpoint",
+  "chronology": "post-C-III-technical-completion, pre-substantive-discovery",
+  "owner_authorization": "C-IV-A read-only discovery + disposition-policy assessment + governance evolution proposal",
+  "accepted_checkpoint": {
+    "main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "candidate": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+    "pr": 219,
+    "merged_run": 47370655947,
+    "jobs": {
+      "backend-312": 145172438991,
+      "backend-314": 145172439014
+    }
+  },
+  "baseline": {
+    "collection": 4631,
+    "c1": 43,
+    "c2": 54,
+    "c3": 96,
+    "qualification": 193,
+    "enrollment": 227,
+    "protected": 1997,
+    "protected_files": 20,
+    "gov_infra": 85,
+    "conditional": 6,
+    "migration_head": "0030_u4"
+  },
+  "authoritative_digests": {
+    "membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "gate0": "verified: origin/main=2b799c7 (tree 924773f); merge parents [83a8fce,d103b39]; local tracked-clean on recovery2; all five retained canonical sessions=4631 collection; ruleset 26991619 active; six contexts; no material discrepancy",
+  "discovery_scope": "M1-M7: exact qualification inventory, existing membership reconciliation, proposed union+digests, disposition assessment, isolation+compatibility, boundary, negative-enforcement+CEVIF plan",
+  "allowed": [
+    "read-only repo/evidence inspection",
+    "deterministic in-memory proposal calculations",
+    "create-only artifacts"
+  ],
+  "prohibited": [
+    "source/test/manifest/policy/workflow modification",
+    "test/diagnostic execution",
+    "branch/commit/PR/merge",
+    "baseline promotion",
+    "membership evolution",
+    "module invocation"
+  ],
+  "stop_conditions": "accepted-identity discrepancy; digest mismatch; inventory discrepancy; unexpected overlap; evidence gap; unauthorized-execution need"
+}

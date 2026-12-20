@@ -1,0 +1,25 @@
+=== OD212 REGISTRATION + AUTHORITY (GATE 0, §1-§5, §98) ===
+Registered once. Bound to OD211-C1-N1 + OD211-C1 + OD211 +
+OD210-C1 + OD210 + predecessors. Owner decision: APPROVED —
+FOCUSED READ-ONLY RECONCILIATION + conditional R56 readiness
+assessment. No retrospective approval inferred.
+
+Admitted write namespace (bound BEFORE output per §5/§112):
+EXACTLY this new dir
+backend\governance-evidence\pcs6c-r3-r55c-od212-final-
+acceptance-publication-readiness\ — finite roster 18
+manifest members + manifest.txt (~19 files, ~50 KB bound);
+create-only, no overwrite, P1-P6 applied. All other access
+= read-only (archives, packages, workspace, refs, tooling).
+No archive writes/transfers/reconstruction; no repo
+mutation; no publication; no compilation; no canonical/
+crypto/behavioral/tooling invocation; no spending.
+
+REMOTE (read-only, §12-compliant): git ls-remote origin
+main = 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 — NO
+FETCH issued; no local ref/FETCH_HEAD touched. Local
+origin/main agrees. HEAD b6c84b28; workspace state
+unchanged (4 modified + untracked set preserved).
+Substantive: 7eeaff37/d6e9db73/PR#252/CI 49453834993/1;
+baseline 5,285; 394/2,190+12; policy d3b7d962;
+2026-12-15T04:11:37Z — preserved.

@@ -1,0 +1,28 @@
+R40 STAGE-A/B ADMISSION + AUTHORITY RECORD
+authority 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253/49464062375-1 verified
+substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962 verified
+custody R38 92b73d15 9/9 + R39 4f04c777 9/9 re-verified; 179/2937
+R39 ledger: 30 records/30 unique/PASS=30 mechanical re-verify
+candidate r3 9a52d641/47750B; driver r2 7a4d5342/16482B; predecessor cd5425e3/14384B
+host pythonw da361959/90112B re-verified pre-execution; python 246221b5 preserved
+PARSE-METHOD DISCLOSURE (OD178-sec8): R39 'parse OK' used in-memory
+compile(open(rb).read(),'qor2','exec') on the DRIVER artifact — produces an
+in-memory code object; no bytecode file, no import, no execution; driver is
+a qualification artifact, not a governed substantive source; disclosed as
+the actual method (bounded static verification equivalent to parsing).
+STOP_OK EQUIVALENCE (sec9): production STOP_OK(r)=str(r.get("verdict",""))
+.startswith("STOP"); driver str(res["verdict"]).startswith("STOP").
+Equivalent for every verdict VALUE (identical startswith on identical
+string). Sole divergence: missing 'verdict' key -> production "" -> False
+vs driver KeyError -> exception (both fail-closed; different mechanism).
+Enforced context: driver assigns res["verdict"] before evaluation, so the
+missing-key case is outside the executed domain -> restricted-domain
+equivalence is authoritative and enforced. NOT production call-site exec.
+QO-12 DEPENDENCY (sec11): obligation is static by definition (sealed-source
+contract); no lifecycle/ledger dependency; pre-integration placement
+satisfies the contract; in-occurrence execution was the missing component
+in R38, provided by r2 ordering.
+NATIVE EVIDENCE (sec10): QO-06 authoritative path = injected sentinel
+coverage (R39 determination accepted, requirements substantiated); no
+mandatory native-failure prerequisite for R40; optional owned mechanism
+remains a proposed (category-C) item only — not implemented/executed.

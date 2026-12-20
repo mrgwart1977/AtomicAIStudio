@@ -1,0 +1,26 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "classification": "actual provider step chronology from job logs; continuous execution within jobs; downstream steps individually unverified",
+ "finding": "F-2-142 resolved",
+ "kind": "lifecycle-evidence/v1",
+ "matrix_source": "OD91 lifecycle-matrix.json recovered verbatim",
+ "provider_observed_order_backend": [
+  "checkout",
+  "setup-python",
+  "FFmpeg cache",
+  "Initialize dependency evidence workspace (enforce) [EXECUTED - D-PUB-1 fix verified on provider]",
+  "acquire-resolver [EXECUTED pass]",
+  "verify-resolver-artifact [EXECUTED pass]",
+  "resolver bootstrap [EXECUTED]",
+  "verify-resolver [EXECUTED pass]",
+  "emit-requirements [EXECUTED]",
+  "acquire-wheelhouse [EXECUTED pass 39/39]",
+  "verify-wheelhouse [EXECUTED FAIL - D-PUB-3]",
+  "subsequent steps not reached"
+ ],
+ "provider_observed_order_package": [
+  "checkout",
+  "Initialize dependency evidence workspace (enforce) [EXECUTED]",
+  "Reference producer outcome (enforce) [EXECUTED - D-PUB-2 fix verified: gate ran post-checkout, read producer_result=failure, failed closed exit 1]"
+ ]
+}

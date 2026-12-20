@@ -1,0 +1,12 @@
+{
+ "stage": "pcs6c-r3-r22",
+ "doc": "08-win32",
+ "schema": "disposition/v1",
+ "wa_roster": "WA-01..WA-08 ALL PASS under pcs6verify via detached launcher (single occurrence)",
+ "wa03": "os.kill(pid,0) non-destructive on Python 3.12.16 - discriminant=alive",
+ "wa05_08": "job semantics textbook: close-no-KOC survives; KOC kills on close; explicit TerminateJobObject kills member on both flag variants; sentinels continuously alive outside target jobs",
+ "bounded_acceptance": "Win32 process-liveness and Job Object semantics VERIFIED under exact dedicated-account environment - bounded acceptance established (not universal workstation reliability)",
+ "m10_final": "OD159 PD-09/10 confirmed diagnostic artifacts - identical topology with correct API returns textbook results",
+ "ambient_job": "membership-in-some-job observed; specific identity unproven; not causal for any observed failure",
+ "recorded": "2026-12-17T01:40:28.097580+00:00"
+}

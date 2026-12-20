@@ -1,0 +1,2375 @@
+{
+  "pass": 19,
+  "total": 21,
+  "abort": true,
+  "results": [
+    {
+      "verdict": "PASS",
+      "detail": null,
+      "diffs": [],
+      "term_latency_s": null,
+      "first_violation": null,
+      "events_count": 14,
+      "elapsed_s": 1801.05,
+      "T0_mutation": null,
+      "case": "VS-01",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 0.00012,
+          "t_abs": 1797394677.4577317,
+          "kind": "init",
+          "case": "VS-01",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.001541,
+          "t_abs": 1797394677.459144,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.002424,
+          "t_abs": 1797394677.460024,
+          "kind": "workload-verified",
+          "sha256": "948a3258635eb06bb4f1f1ae4553f808e542c8c244be43b0a722a49b070c01a1"
+        },
+        {
+          "t": 0.015167,
+          "t_abs": 1797394677.4727705,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.016245,
+          "t_abs": 1797394677.4738507,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.01648,
+          "t_abs": 1797394677.4740791,
+          "kind": "observe-start",
+          "min_seconds": 1800
+        },
+        {
+          "t": 1800.020184,
+          "t_abs": 1797396477.477784,
+          "kind": "observe-complete",
+          "elapsed": 1800.0037
+        },
+        {
+          "t": 1800.029982,
+          "t_abs": 1797396477.4876003,
+          "kind": "launched-suspended",
+          "pid": 11984
+        },
+        {
+          "t": 1800.030139,
+          "t_abs": 1797396477.4877398,
+          "kind": "contained",
+          "pid": 11984
+        },
+        {
+          "t": 1800.030196,
+          "t_abs": 1797396477.487794,
+          "kind": "resumed",
+          "pid": 11984
+        },
+        {
+          "t": 1800.330838,
+          "t_abs": 1797396477.788441,
+          "kind": "job-members",
+          "pids": [
+            11984
+          ]
+        },
+        {
+          "t": 1800.372291,
+          "t_abs": 1797396477.8298967,
+          "kind": "workload-exited",
+          "job_pids": []
+        },
+        {
+          "t": 1800.892602,
+          "t_abs": 1797396478.3502402,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 0,
+          "cancelled": 1,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 1800.895547,
+          "t_abs": 1797396478.3531618,
+          "kind": "inventory-post",
+          "diffs": 0
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-02\\fixtures\\fixture-00.txt"
+      ],
+      "term_latency_s": 0.00015929999062791467,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-02\\fixtures\\fixture-00.txt",
+        "t": 3.8871932000038214,
+        "t_abs": 1797396482.4156845
+      },
+      "events_count": 17,
+      "elapsed_s": 4.55,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396482.41381,
+        "t_completed": 1797396482.4142199
+      },
+      "case": "VS-02",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 6.5e-05,
+          "t_abs": 1797396478.5285628,
+          "kind": "init",
+          "case": "VS-02",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000906,
+          "t_abs": 1797396478.529401,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.011708,
+          "t_abs": 1797396478.5402067,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.01284,
+          "t_abs": 1797396478.541334,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.013219,
+          "t_abs": 1797396478.5417116,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.515618,
+          "t_abs": 1797396480.0441103,
+          "kind": "observe-complete",
+          "elapsed": 1.5024
+        },
+        {
+          "t": 1.526957,
+          "t_abs": 1797396480.0554543,
+          "kind": "launched-suspended",
+          "pid": 7272
+        },
+        {
+          "t": 1.527344,
+          "t_abs": 1797396480.055838,
+          "kind": "contained",
+          "pid": 7272
+        },
+        {
+          "t": 1.527391,
+          "t_abs": 1797396480.055882,
+          "kind": "resumed",
+          "pid": 7272
+        },
+        {
+          "t": 1.827763,
+          "t_abs": 1797396480.3562586,
+          "kind": "job-members",
+          "pids": [
+            7272
+          ]
+        },
+        {
+          "t": 3.887124,
+          "t_abs": 1797396482.4156196,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-00.txt"
+        },
+        {
+          "t": 3.887195,
+          "t_abs": 1797396482.4156864,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-02\\fixtures\\fixture-00.txt"
+        },
+        {
+          "t": 3.887219,
+          "t_abs": 1797396482.4157097,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 3.88727,
+          "t_abs": 1797396482.4157615,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.888568,
+          "t_abs": 1797396482.4170618,
+          "kind": "terminated",
+          "latency_s": 0.000159,
+          "remaining": []
+        },
+        {
+          "t": 4.034025,
+          "t_abs": 1797396482.5625222,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-02\\fixtures\\fixture-00.txt"
+        },
+        {
+          "t": 4.393611,
+          "t_abs": 1797396482.9221175,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396482.4142199,
+        "T1_event_receipt": 1797396482.4156864,
+        "T2_latch": 1797396482.4157097,
+        "T3_tree_dead": 1797396482.4170618,
+        "T1_minus_T0": 0.0015,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0014,
+        "T3_minus_T0": 0.0028,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-modified",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+      ],
+      "term_latency_s": 0.0001857000170275569,
+      "first_violation": {
+        "vkind": "modified",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-03\\fixtures\\fixture-01.txt",
+        "t": 3.886514600017108,
+        "t_abs": 1797396486.9818144
+      },
+      "events_count": 17,
+      "elapsed_s": 4.55,
+      "T0_mutation": {
+        "action": "modify",
+        "t_requested": 1797396486.979923,
+        "t_completed": 1797396486.9804907
+      },
+      "case": "VS-03",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 0.00011,
+          "t_abs": 1797396483.0954165,
+          "kind": "init",
+          "case": "VS-03",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.001099,
+          "t_abs": 1797396483.0964155,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.011078,
+          "t_abs": 1797396483.1064174,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012226,
+          "t_abs": 1797396483.1075292,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.012435,
+          "t_abs": 1797396483.1077375,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.513581,
+          "t_abs": 1797396484.608882,
+          "kind": "observe-complete",
+          "elapsed": 1.5011
+        },
+        {
+          "t": 1.525157,
+          "t_abs": 1797396484.6204631,
+          "kind": "launched-suspended",
+          "pid": 6604
+        },
+        {
+          "t": 1.52558,
+          "t_abs": 1797396484.620898,
+          "kind": "contained",
+          "pid": 6604
+        },
+        {
+          "t": 1.525643,
+          "t_abs": 1797396484.620943,
+          "kind": "resumed",
+          "pid": 6604
+        },
+        {
+          "t": 1.826366,
+          "t_abs": 1797396484.9216704,
+          "kind": "job-members",
+          "pids": [
+            6604
+          ]
+        },
+        {
+          "t": 3.886475,
+          "t_abs": 1797396486.9817786,
+          "kind": "fs-event",
+          "action": "modified",
+          "path": "fixture-01.txt"
+        },
+        {
+          "t": 3.886517,
+          "t_abs": 1797396486.9818165,
+          "kind": "violation",
+          "vkind": "modified",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+        },
+        {
+          "t": 3.886535,
+          "t_abs": 1797396486.9818342,
+          "kind": "stop-latch",
+          "reason": "fixture-modified"
+        },
+        {
+          "t": 3.886567,
+          "t_abs": 1797396486.9818676,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.889551,
+          "t_abs": 1797396486.9848528,
+          "kind": "terminated",
+          "latency_s": 0.000186,
+          "remaining": []
+        },
+        {
+          "t": 4.033083,
+          "t_abs": 1797396487.1283877,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+        },
+        {
+          "t": 4.392699,
+          "t_abs": 1797396487.4880245,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396486.9804907,
+        "T1_event_receipt": 1797396486.9818165,
+        "T2_latch": 1797396486.9818342,
+        "T3_tree_dead": 1797396486.9848528,
+        "T1_minus_T0": 0.0013,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.003,
+        "T3_minus_T0": 0.0044,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-rename-old",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+      ],
+      "term_latency_s": 5.889998283237219e-05,
+      "first_violation": {
+        "vkind": "rename-old",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt",
+        "t": 3.8952161999768578,
+        "t_abs": 1797396491.5552893
+      },
+      "events_count": 18,
+      "elapsed_s": 4.55,
+      "T0_mutation": {
+        "action": "rename",
+        "t_requested": 1797396491.552752,
+        "t_completed": 1797396491.5535905
+      },
+      "case": "VS-04",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 0.000117,
+          "t_abs": 1797396487.6601977,
+          "kind": "init",
+          "case": "VS-04",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000904,
+          "t_abs": 1797396487.6609805,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.009412,
+          "t_abs": 1797396487.6695008,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.011076,
+          "t_abs": 1797396487.6711602,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.011317,
+          "t_abs": 1797396487.6713922,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.51333,
+          "t_abs": 1797396489.1734047,
+          "kind": "observe-complete",
+          "elapsed": 1.502
+        },
+        {
+          "t": 1.521375,
+          "t_abs": 1797396489.1814537,
+          "kind": "launched-suspended",
+          "pid": 42716
+        },
+        {
+          "t": 1.521977,
+          "t_abs": 1797396489.182052,
+          "kind": "contained",
+          "pid": 42716
+        },
+        {
+          "t": 1.522016,
+          "t_abs": 1797396489.1820896,
+          "kind": "resumed",
+          "pid": 42716
+        },
+        {
+          "t": 1.822653,
+          "t_abs": 1797396489.4827297,
+          "kind": "job-members",
+          "pids": [
+            42716
+          ]
+        },
+        {
+          "t": 3.895172,
+          "t_abs": 1797396491.55525,
+          "kind": "fs-event",
+          "action": "rename-old",
+          "path": "fixture-02.txt"
+        },
+        {
+          "t": 3.895218,
+          "t_abs": 1797396491.5552917,
+          "kind": "violation",
+          "vkind": "rename-old",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+        },
+        {
+          "t": 3.895237,
+          "t_abs": 1797396491.5553098,
+          "kind": "stop-latch",
+          "reason": "fixture-rename-old"
+        },
+        {
+          "t": 3.895272,
+          "t_abs": 1797396491.5553458,
+          "kind": "fs-event",
+          "action": "rename-new",
+          "path": "fixture-02.txt.renamed"
+        },
+        {
+          "t": 3.895312,
+          "t_abs": 1797396491.555385,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.89572,
+          "t_abs": 1797396491.555794,
+          "kind": "terminated",
+          "latency_s": 5.9e-05,
+          "remaining": []
+        },
+        {
+          "t": 4.030459,
+          "t_abs": 1797396491.6905377,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+        },
+        {
+          "t": 4.398312,
+          "t_abs": 1797396492.05839,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396491.5535905,
+        "T1_event_receipt": 1797396491.5552917,
+        "T2_latch": 1797396491.5553098,
+        "T3_tree_dead": 1797396491.555794,
+        "T1_minus_T0": 0.0017,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0005,
+        "T3_minus_T0": 0.0022,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "REFUSED-OBSERVER",
+      "detail": "observer readiness failed",
+      "events": [
+        {
+          "t": 8e-05,
+          "t_abs": 1797396492.2294219,
+          "kind": "init",
+          "case": "VS-05",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000992,
+          "t_abs": 1797396492.2303424,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.012155,
+          "t_abs": 1797396492.2415087,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012267,
+          "t_abs": 1797396492.2416024,
+          "kind": "readiness-injected-fail"
+        }
+      ],
+      "elapsed_s": 0.17,
+      "T0_mutation": null,
+      "case": "VS-05",
+      "state": "RUNNING->done",
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-OBSERVER",
+      "detail": "observer-failure",
+      "diffs": [],
+      "term_latency_s": 0.00011040002573281527,
+      "first_violation": null,
+      "events_count": 14,
+      "elapsed_s": 3.2,
+      "T0_mutation": null,
+      "case": "VS-06",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 0.000101,
+          "t_abs": 1797396492.4140403,
+          "kind": "init",
+          "case": "VS-06",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000938,
+          "t_abs": 1797396492.414874,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.013759,
+          "t_abs": 1797396492.4276977,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.014867,
+          "t_abs": 1797396492.4288025,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.015117,
+          "t_abs": 1797396492.4290502,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.520132,
+          "t_abs": 1797396493.9340668,
+          "kind": "observe-complete",
+          "elapsed": 1.505
+        },
+        {
+          "t": 1.529975,
+          "t_abs": 1797396493.943913,
+          "kind": "launched-suspended",
+          "pid": 33688
+        },
+        {
+          "t": 1.530255,
+          "t_abs": 1797396493.9441879,
+          "kind": "contained",
+          "pid": 33688
+        },
+        {
+          "t": 1.530294,
+          "t_abs": 1797396493.9442258,
+          "kind": "resumed",
+          "pid": 33688
+        },
+        {
+          "t": 1.831188,
+          "t_abs": 1797396494.2451243,
+          "kind": "job-members",
+          "pids": [
+            33688
+          ]
+        },
+        {
+          "t": 3.021237,
+          "t_abs": 1797396495.435207,
+          "kind": "observer-injected-die"
+        },
+        {
+          "t": 3.030135,
+          "t_abs": 1797396495.4440672,
+          "kind": "terminated",
+          "latency_s": 0.00011,
+          "remaining": []
+        },
+        {
+          "t": 3.038867,
+          "t_abs": 1797396495.4528298,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 0,
+          "cancelled": 1,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.041628,
+          "t_abs": 1797396495.4555836,
+          "kind": "inventory-post",
+          "diffs": 0
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": 1797396495.4440672,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-OBSERVER",
+      "detail": "observer-failure",
+      "diffs": [],
+      "term_latency_s": 6.689998554065824e-05,
+      "first_violation": null,
+      "events_count": 14,
+      "elapsed_s": 3.2,
+      "T0_mutation": null,
+      "case": "VS-07",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 7.5e-05,
+          "t_abs": 1797396495.6278374,
+          "kind": "init",
+          "case": "VS-07",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000922,
+          "t_abs": 1797396495.6286798,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.010802,
+          "t_abs": 1797396495.6385646,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012409,
+          "t_abs": 1797396495.6401656,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.01288,
+          "t_abs": 1797396495.6406355,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.513568,
+          "t_abs": 1797396497.141324,
+          "kind": "observe-complete",
+          "elapsed": 1.5007
+        },
+        {
+          "t": 1.52224,
+          "t_abs": 1797396497.150001,
+          "kind": "launched-suspended",
+          "pid": 43888
+        },
+        {
+          "t": 1.522752,
+          "t_abs": 1797396497.1505089,
+          "kind": "contained",
+          "pid": 43888
+        },
+        {
+          "t": 1.522826,
+          "t_abs": 1797396497.1505797,
+          "kind": "resumed",
+          "pid": 43888
+        },
+        {
+          "t": 1.823424,
+          "t_abs": 1797396497.4511878,
+          "kind": "job-members",
+          "pids": [
+            43888
+          ]
+        },
+        {
+          "t": 3.024705,
+          "t_abs": 1797396498.6524963,
+          "kind": "observer-injected-loss"
+        },
+        {
+          "t": 3.033334,
+          "t_abs": 1797396498.66109,
+          "kind": "terminated",
+          "latency_s": 6.7e-05,
+          "remaining": []
+        },
+        {
+          "t": 3.040326,
+          "t_abs": 1797396498.6680937,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 0,
+          "cancelled": 1,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.042617,
+          "t_abs": 1797396498.6703868,
+          "kind": "inventory-post",
+          "diffs": 0
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": 1797396498.66109,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "events": [
+        {
+          "t": 0.000104,
+          "t_abs": 1797396498.8463047,
+          "kind": "init",
+          "case": "VS-08",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000913,
+          "t_abs": 1797396498.8470967,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.010991,
+          "t_abs": 1797396498.8571773,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012163,
+          "t_abs": 1797396498.858344,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.012318,
+          "t_abs": 1797396498.858499,
+          "kind": "observe-start",
+          "min_seconds": 4
+        },
+        {
+          "t": 1.892482,
+          "t_abs": 1797396500.738666,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-03.txt"
+        },
+        {
+          "t": 1.892939,
+          "t_abs": 1797396500.7391205,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-08\\fixtures\\fixture-03.txt"
+        },
+        {
+          "t": 1.892972,
+          "t_abs": 1797396500.739152,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 1.893039,
+          "t_abs": 1797396500.7392192,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 1.897518,
+          "t_abs": 1797396500.7437003,
+          "kind": "observe-abort",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 1.897554,
+          "t_abs": 1797396500.7437336,
+          "kind": "verdict-pre",
+          "verdict": "STOP-INTEGRITY"
+        }
+      ],
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-08\\fixtures\\fixture-03.txt",
+        "t": 1.8929364000214264,
+        "t_abs": 1797396500.7391162
+      },
+      "elapsed_s": 2.05,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396500.7356453,
+        "t_completed": 1797396500.7366097
+      },
+      "case": "VS-08",
+      "state": "RUNNING->done",
+      "latency": {
+        "T0": 1797396500.7366097,
+        "T1_event_receipt": 1797396500.7391205,
+        "T2_latch": 1797396500.739152,
+        "T3_tree_dead": null,
+        "T1_minus_T0": 0.0025,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt"
+      ],
+      "term_latency_s": 0.00013979995856061578,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt",
+        "t": 5.8854666000115685,
+        "t_abs": 1797396506.7982426
+      },
+      "events_count": 17,
+      "elapsed_s": 6.55,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396506.7964225,
+        "t_completed": 1797396506.7968717
+      },
+      "case": "VS-09",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 6.3e-05,
+          "t_abs": 1797396500.9128463,
+          "kind": "init",
+          "case": "VS-09",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000926,
+          "t_abs": 1797396500.913706,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.011091,
+          "t_abs": 1797396500.9238725,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012059,
+          "t_abs": 1797396500.9248524,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.012243,
+          "t_abs": 1797396500.9250207,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.512953,
+          "t_abs": 1797396502.4257312,
+          "kind": "observe-complete",
+          "elapsed": 1.5007
+        },
+        {
+          "t": 1.521729,
+          "t_abs": 1797396502.4345376,
+          "kind": "launched-suspended",
+          "pid": 49008
+        },
+        {
+          "t": 1.522573,
+          "t_abs": 1797396502.4353535,
+          "kind": "contained",
+          "pid": 49008
+        },
+        {
+          "t": 1.522674,
+          "t_abs": 1797396502.43545,
+          "kind": "resumed",
+          "pid": 49008
+        },
+        {
+          "t": 1.823461,
+          "t_abs": 1797396502.7362447,
+          "kind": "job-members",
+          "pids": [
+            49008,
+            7564
+          ]
+        },
+        {
+          "t": 5.885394,
+          "t_abs": 1797396506.7981842,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-04.txt"
+        },
+        {
+          "t": 5.885469,
+          "t_abs": 1797396506.798261,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt"
+        },
+        {
+          "t": 5.885505,
+          "t_abs": 1797396506.7982805,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 5.885584,
+          "t_abs": 1797396506.7983606,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 5.891842,
+          "t_abs": 1797396506.8046203,
+          "kind": "terminated",
+          "latency_s": 0.00014,
+          "remaining": []
+        },
+        {
+          "t": 6.044592,
+          "t_abs": 1797396506.9573755,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-09\\fixtures\\fixture-04.txt"
+        },
+        {
+          "t": 6.394253,
+          "t_abs": 1797396507.3070347,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396506.7968717,
+        "T1_event_receipt": 1797396506.798261,
+        "T2_latch": 1797396506.7982805,
+        "T3_tree_dead": 1797396506.8046203,
+        "T1_minus_T0": 0.0014,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0063,
+        "T3_minus_T0": 0.0077,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false,
+      "containment": {
+        "child_dead": true
+      }
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+      ],
+      "term_latency_s": 0.00017409998690709472,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt",
+        "t": 5.878671899961773,
+        "t_abs": 1797396514.5859582
+      },
+      "events_count": 17,
+      "elapsed_s": 6.56,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396514.5828493,
+        "t_completed": 1797396514.5837216
+      },
+      "case": "VS-10",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 8.1e-05,
+          "t_abs": 1797396508.7073433,
+          "kind": "init",
+          "case": "VS-10",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000932,
+          "t_abs": 1797396508.70819,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.008198,
+          "t_abs": 1797396508.7154596,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.009552,
+          "t_abs": 1797396508.7168105,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.009706,
+          "t_abs": 1797396508.7169635,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.513773,
+          "t_abs": 1797396510.221028,
+          "kind": "observe-complete",
+          "elapsed": 1.5041
+        },
+        {
+          "t": 1.522398,
+          "t_abs": 1797396510.2296588,
+          "kind": "launched-suspended",
+          "pid": 40596
+        },
+        {
+          "t": 1.522684,
+          "t_abs": 1797396510.2299397,
+          "kind": "contained",
+          "pid": 40596
+        },
+        {
+          "t": 1.522721,
+          "t_abs": 1797396510.2299755,
+          "kind": "resumed",
+          "pid": 40596
+        },
+        {
+          "t": 1.823385,
+          "t_abs": 1797396510.5306444,
+          "kind": "job-members",
+          "pids": [
+            40596,
+            11980,
+            44784
+          ]
+        },
+        {
+          "t": 5.878552,
+          "t_abs": 1797396514.585821,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-05.txt"
+        },
+        {
+          "t": 5.878708,
+          "t_abs": 1797396514.5859625,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+        },
+        {
+          "t": 5.878747,
+          "t_abs": 1797396514.5860012,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 5.878877,
+          "t_abs": 1797396514.586133,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 5.88645,
+          "t_abs": 1797396514.593706,
+          "kind": "terminated",
+          "latency_s": 0.000174,
+          "remaining": []
+        },
+        {
+          "t": 6.03815,
+          "t_abs": 1797396514.7454093,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+        },
+        {
+          "t": 6.390035,
+          "t_abs": 1797396515.097295,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396514.5837216,
+        "T1_event_receipt": 1797396514.5859625,
+        "T2_latch": 1797396514.5860012,
+        "T3_tree_dead": 1797396514.593706,
+        "T1_minus_T0": 0.0022,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0077,
+        "T3_minus_T0": 0.01,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false,
+      "containment": {
+        "tree_dead": true
+      }
+    },
+    {
+      "verdict": "REFUSED-CONTAINMENT",
+      "detail": "job assignment failed \u2014 process not resumed",
+      "events": [
+        {
+          "t": 6.2e-05,
+          "t_abs": 1797396516.4816957,
+          "kind": "init",
+          "case": "VS-11",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000899,
+          "t_abs": 1797396516.482514,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.011246,
+          "t_abs": 1797396516.4928637,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012323,
+          "t_abs": 1797396516.493936,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.012477,
+          "t_abs": 1797396516.4940898,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.512791,
+          "t_abs": 1797396517.9944043,
+          "kind": "observe-complete",
+          "elapsed": 1.5003
+        },
+        {
+          "t": 1.523569,
+          "t_abs": 1797396518.0051875,
+          "kind": "launched-suspended",
+          "pid": 42100
+        },
+        {
+          "t": 1.524264,
+          "t_abs": 1797396518.005878,
+          "kind": "assign-fail",
+          "injected": true
+        }
+      ],
+      "elapsed_s": 1.71,
+      "T0_mutation": null,
+      "case": "VS-11",
+      "state": "RUNNING->done",
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-12\\fixtures\\fixture-06.txt"
+      ],
+      "term_latency_s": 0.00014169997302815318,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-12\\fixtures\\fixture-06.txt",
+        "t": 3.8767403999809176,
+        "t_abs": 1797396522.088535
+      },
+      "events_count": 17,
+      "elapsed_s": 4.56,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396522.0861392,
+        "t_completed": 1797396522.0866845
+      },
+      "case": "VS-12",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 6.3e-05,
+          "t_abs": 1797396518.2118661,
+          "kind": "init",
+          "case": "VS-12",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.001031,
+          "t_abs": 1797396518.2128417,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.012745,
+          "t_abs": 1797396518.2245483,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.013737,
+          "t_abs": 1797396518.2255337,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.01408,
+          "t_abs": 1797396518.2258763,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.514452,
+          "t_abs": 1797396519.7262485,
+          "kind": "observe-complete",
+          "elapsed": 1.5004
+        },
+        {
+          "t": 1.523732,
+          "t_abs": 1797396519.7355394,
+          "kind": "launched-suspended",
+          "pid": 39636
+        },
+        {
+          "t": 1.524591,
+          "t_abs": 1797396519.73639,
+          "kind": "contained",
+          "pid": 39636
+        },
+        {
+          "t": 1.524657,
+          "t_abs": 1797396519.7364511,
+          "kind": "resumed",
+          "pid": 39636
+        },
+        {
+          "t": 1.825184,
+          "t_abs": 1797396520.037002,
+          "kind": "job-members",
+          "pids": [
+            39636
+          ]
+        },
+        {
+          "t": 3.876661,
+          "t_abs": 1797396522.0884638,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-06.txt"
+        },
+        {
+          "t": 3.876758,
+          "t_abs": 1797396522.0885532,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-12\\fixtures\\fixture-06.txt"
+        },
+        {
+          "t": 3.876784,
+          "t_abs": 1797396522.0885782,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 3.876889,
+          "t_abs": 1797396522.0886846,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.878015,
+          "t_abs": 1797396522.0898106,
+          "kind": "terminated",
+          "latency_s": 0.000142,
+          "remaining": []
+        },
+        {
+          "t": 4.035425,
+          "t_abs": 1797396522.2472556,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-12\\fixtures\\fixture-06.txt"
+        },
+        {
+          "t": 4.389065,
+          "t_abs": 1797396522.6008763,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396522.0866845,
+        "T1_event_receipt": 1797396522.0885532,
+        "T2_latch": 1797396522.0885782,
+        "T3_tree_dead": 1797396522.0898106,
+        "T1_minus_T0": 0.0019,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0012,
+        "T3_minus_T0": 0.0031,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false,
+      "unrelated_alive": true
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-13\\fixtures\\fixture-07.txt"
+      ],
+      "term_latency_s": 0.00010980002116411924,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-13\\fixtures\\fixture-07.txt",
+        "t": 4.836687000002712,
+        "t_abs": 1797396527.6825075
+      },
+      "events_count": 17,
+      "elapsed_s": 5.55,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396527.680895,
+        "t_completed": 1797396527.681282
+      },
+      "case": "VS-13",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 6.6e-05,
+          "t_abs": 1797396522.8458943,
+          "kind": "init",
+          "case": "VS-13",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000975,
+          "t_abs": 1797396522.8467999,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.010779,
+          "t_abs": 1797396522.85661,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.012262,
+          "t_abs": 1797396522.85809,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.01252,
+          "t_abs": 1797396522.8583431,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.515021,
+          "t_abs": 1797396524.3608441,
+          "kind": "observe-complete",
+          "elapsed": 1.5025
+        },
+        {
+          "t": 1.528457,
+          "t_abs": 1797396524.3742945,
+          "kind": "launched-suspended",
+          "pid": 41668
+        },
+        {
+          "t": 1.529101,
+          "t_abs": 1797396524.3749254,
+          "kind": "contained",
+          "pid": 41668
+        },
+        {
+          "t": 1.529169,
+          "t_abs": 1797396524.3749897,
+          "kind": "resumed",
+          "pid": 41668
+        },
+        {
+          "t": 1.829726,
+          "t_abs": 1797396524.6755514,
+          "kind": "job-members",
+          "pids": [
+            41668
+          ]
+        },
+        {
+          "t": 4.836645,
+          "t_abs": 1797396527.6824703,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-07.txt"
+        },
+        {
+          "t": 4.836689,
+          "t_abs": 1797396527.68251,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-13\\fixtures\\fixture-07.txt"
+        },
+        {
+          "t": 4.836707,
+          "t_abs": 1797396527.6825275,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 4.836756,
+          "t_abs": 1797396527.682577,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 4.844429,
+          "t_abs": 1797396527.6902516,
+          "kind": "terminated",
+          "latency_s": 0.00011,
+          "remaining": []
+        },
+        {
+          "t": 5.037545,
+          "t_abs": 1797396527.8833725,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-13\\fixtures\\fixture-07.txt"
+        },
+        {
+          "t": 5.347347,
+          "t_abs": 1797396528.1931734,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396527.681282,
+        "T1_event_receipt": 1797396527.68251,
+        "T2_latch": 1797396527.6825275,
+        "T3_tree_dead": 1797396527.6902516,
+        "T1_minus_T0": 0.0012,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0077,
+        "T3_minus_T0": 0.009,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false,
+      "stdout_preserved": true,
+      "stderr_preserved": true
+    },
+    {
+      "verdict": "PASS",
+      "detail": null,
+      "diffs": [],
+      "term_latency_s": null,
+      "first_violation": null,
+      "events_count": 13,
+      "elapsed_s": 2.56,
+      "T0_mutation": null,
+      "case": "VS-14",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 0.000102,
+          "t_abs": 1797396528.3890388,
+          "kind": "init",
+          "case": "VS-14",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000975,
+          "t_abs": 1797396528.3899047,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.008258,
+          "t_abs": 1797396528.3971894,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.009376,
+          "t_abs": 1797396528.398304,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.009436,
+          "t_abs": 1797396528.3983634,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.511209,
+          "t_abs": 1797396529.9001377,
+          "kind": "observe-complete",
+          "elapsed": 1.5017
+        },
+        {
+          "t": 1.52105,
+          "t_abs": 1797396529.9099813,
+          "kind": "launched-suspended",
+          "pid": 39560
+        },
+        {
+          "t": 1.52158,
+          "t_abs": 1797396529.9105077,
+          "kind": "contained",
+          "pid": 39560
+        },
+        {
+          "t": 1.521622,
+          "t_abs": 1797396529.9105482,
+          "kind": "resumed",
+          "pid": 39560
+        },
+        {
+          "t": 1.821966,
+          "t_abs": 1797396530.210898,
+          "kind": "job-members",
+          "pids": [
+            39560
+          ]
+        },
+        {
+          "t": 1.865849,
+          "t_abs": 1797396530.2547863,
+          "kind": "workload-exited",
+          "job_pids": []
+        },
+        {
+          "t": 2.395769,
+          "t_abs": 1797396530.7847073,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 0,
+          "cancelled": 1,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 2.39781,
+          "t_abs": 1797396530.786741,
+          "kind": "inventory-post",
+          "diffs": 0
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "REFUSED-BUDGET",
+      "detail": "execution budget exhausted (1>=1)",
+      "events": [
+        {
+          "t": 0.000112,
+          "t_abs": 1797396530.9619,
+          "kind": "init",
+          "case": "VS-14B",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000957,
+          "t_abs": 1797396530.9627416,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.017195,
+          "t_abs": 1797396530.978981,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.018148,
+          "t_abs": 1797396530.97993,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.018412,
+          "t_abs": 1797396530.9801934,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.519012,
+          "t_abs": 1797396532.4807947,
+          "kind": "observe-complete",
+          "elapsed": 1.5006
+        }
+      ],
+      "elapsed_s": 1.71,
+      "T0_mutation": null,
+      "case": "VS-14B",
+      "state": "RUNNING->done",
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-modified",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-15\\fixtures\\fixture-08.txt"
+      ],
+      "term_latency_s": 7.010000990703702e-05,
+      "first_violation": {
+        "vkind": "modified",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-15\\fixtures\\fixture-08.txt",
+        "t": 1.8627443999866955,
+        "t_abs": 1797396534.5711715
+      },
+      "events_count": 17,
+      "elapsed_s": 2.55,
+      "T0_mutation": null,
+      "case": "VS-15",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 7.5e-05,
+          "t_abs": 1797396532.7085326,
+          "kind": "init",
+          "case": "VS-15",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000962,
+          "t_abs": 1797396532.709404,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.008887,
+          "t_abs": 1797396532.7173352,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.01056,
+          "t_abs": 1797396532.7189918,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.010705,
+          "t_abs": 1797396532.7191327,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.514993,
+          "t_abs": 1797396534.2234209,
+          "kind": "observe-complete",
+          "elapsed": 1.5043
+        },
+        {
+          "t": 1.52489,
+          "t_abs": 1797396534.2333224,
+          "kind": "launched-suspended",
+          "pid": 40404
+        },
+        {
+          "t": 1.52538,
+          "t_abs": 1797396534.2338107,
+          "kind": "contained",
+          "pid": 40404
+        },
+        {
+          "t": 1.525446,
+          "t_abs": 1797396534.2338722,
+          "kind": "resumed",
+          "pid": 40404
+        },
+        {
+          "t": 1.825809,
+          "t_abs": 1797396534.5342455,
+          "kind": "job-members",
+          "pids": [
+            40404
+          ]
+        },
+        {
+          "t": 1.862639,
+          "t_abs": 1797396534.5710962,
+          "kind": "fs-event",
+          "action": "modified",
+          "path": "fixture-08.txt"
+        },
+        {
+          "t": 1.862748,
+          "t_abs": 1797396534.5711741,
+          "kind": "violation",
+          "vkind": "modified",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-15\\fixtures\\fixture-08.txt"
+        },
+        {
+          "t": 1.862777,
+          "t_abs": 1797396534.5712023,
+          "kind": "stop-latch",
+          "reason": "fixture-modified"
+        },
+        {
+          "t": 1.862847,
+          "t_abs": 1797396534.5712736,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 1.868386,
+          "t_abs": 1797396534.5768125,
+          "kind": "terminated",
+          "latency_s": 7e-05,
+          "remaining": []
+        },
+        {
+          "t": 2.02207,
+          "t_abs": 1797396534.7305017,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-15\\fixtures\\fixture-08.txt"
+        },
+        {
+          "t": 2.37124,
+          "t_abs": 1797396535.0796707,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": 1797396534.5711741,
+        "T2_latch": 1797396534.5712023,
+        "T3_tree_dead": 1797396534.5768125,
+        "T1_minus_T0": null,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0056,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "STOP-INTEGRITY",
+      "detail": "fixture-removed",
+      "diffs": [
+        "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-16\\fixtures\\fixture-09.txt"
+      ],
+      "term_latency_s": 4.6600005589425564e-05,
+      "first_violation": {
+        "vkind": "removed",
+        "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-16\\fixtures\\fixture-09.txt",
+        "t": 3.8680826000054367,
+        "t_abs": 1797396539.123654
+      },
+      "events_count": 17,
+      "elapsed_s": 4.53,
+      "T0_mutation": {
+        "action": "delete",
+        "t_requested": 1797396539.1221366,
+        "t_completed": 1797396539.1224737
+      },
+      "case": "VS-16",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 5.7e-05,
+          "t_abs": 1797396535.2556362,
+          "kind": "init",
+          "case": "VS-16",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000905,
+          "t_abs": 1797396535.2564907,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.01193,
+          "t_abs": 1797396535.2675178,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.013681,
+          "t_abs": 1797396535.2692597,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.01377,
+          "t_abs": 1797396535.269343,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.518444,
+          "t_abs": 1797396536.7740169,
+          "kind": "observe-complete",
+          "elapsed": 1.5047
+        },
+        {
+          "t": 1.527035,
+          "t_abs": 1797396536.7826173,
+          "kind": "launched-suspended",
+          "pid": 48900
+        },
+        {
+          "t": 1.527446,
+          "t_abs": 1797396536.78302,
+          "kind": "contained",
+          "pid": 48900
+        },
+        {
+          "t": 1.527492,
+          "t_abs": 1797396536.783064,
+          "kind": "resumed",
+          "pid": 48900
+        },
+        {
+          "t": 1.828282,
+          "t_abs": 1797396537.0838764,
+          "kind": "job-members",
+          "pids": [
+            48900
+          ]
+        },
+        {
+          "t": 3.868042,
+          "t_abs": 1797396539.1236172,
+          "kind": "fs-event",
+          "action": "removed",
+          "path": "fixture-09.txt"
+        },
+        {
+          "t": 3.868085,
+          "t_abs": 1797396539.1236563,
+          "kind": "violation",
+          "vkind": "removed",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-16\\fixtures\\fixture-09.txt"
+        },
+        {
+          "t": 3.868102,
+          "t_abs": 1797396539.1236734,
+          "kind": "stop-latch",
+          "reason": "fixture-removed"
+        },
+        {
+          "t": 3.868144,
+          "t_abs": 1797396539.123716,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 1,
+          "cancelled": 0,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 3.868685,
+          "t_abs": 1797396539.1242568,
+          "kind": "terminated",
+          "latency_s": 4.7e-05,
+          "remaining": []
+        },
+        {
+          "t": 4.032561,
+          "t_abs": 1797396539.2881382,
+          "kind": "violation",
+          "vkind": "secondary-inventory-diff",
+          "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-16\\fixtures\\fixture-09.txt"
+        },
+        {
+          "t": 4.373692,
+          "t_abs": 1797396539.6292682,
+          "kind": "inventory-post",
+          "diffs": 1
+        }
+      ],
+      "latency": {
+        "T0": 1797396539.1224737,
+        "T1_event_receipt": 1797396539.1236563,
+        "T2_latch": 1797396539.1236734,
+        "T3_tree_dead": 1797396539.1242568,
+        "T1_minus_T0": 0.0012,
+        "T2_minus_T1": 0.0,
+        "T3_minus_T2": 0.0006,
+        "T3_minus_T0": 0.0018,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false,
+      "fixture_still_missing": true
+    },
+    {
+      "verdict": "REFUSED-IDENTITY",
+      "detail": "workload sha256 mismatch",
+      "events": [
+        {
+          "t": 6.5e-05,
+          "t_abs": 1797396539.807801,
+          "kind": "init",
+          "case": "VS-17",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000881,
+          "t_abs": 1797396539.8086126,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        }
+      ],
+      "elapsed_s": 0.16,
+      "T0_mutation": null,
+      "case": "VS-17",
+      "state": "RUNNING->done",
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "PASS",
+      "unexpected": false
+    },
+    {
+      "verdict": "PASS",
+      "detail": null,
+      "diffs": [],
+      "term_latency_s": null,
+      "first_violation": null,
+      "events_count": 13,
+      "elapsed_s": 2.54,
+      "T0_mutation": null,
+      "case": "VS-18",
+      "state": "RUNNING->done",
+      "events": [
+        {
+          "t": 7.9e-05,
+          "t_abs": 1797396539.9822671,
+          "kind": "init",
+          "case": "VS-18",
+          "mechanism": "ReadDirectoryChangesW"
+        },
+        {
+          "t": 0.000884,
+          "t_abs": 1797396539.9830685,
+          "kind": "runtime-verified",
+          "path": "C:\\Python314\\python.exe",
+          "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+          "version": "3.14.7"
+        },
+        {
+          "t": 0.011529,
+          "t_abs": 1797396539.993717,
+          "kind": "inventory-pre",
+          "n": 12,
+          "missing": 0
+        },
+        {
+          "t": 0.01245,
+          "t_abs": 1797396539.9946325,
+          "kind": "observer-native-ready",
+          "mechanism": "ReadDirectoryChangesW-sync"
+        },
+        {
+          "t": 0.012616,
+          "t_abs": 1797396539.9947982,
+          "kind": "observe-start",
+          "min_seconds": 1.5
+        },
+        {
+          "t": 1.513175,
+          "t_abs": 1797396541.4953573,
+          "kind": "observe-complete",
+          "elapsed": 1.5005
+        },
+        {
+          "t": 1.522713,
+          "t_abs": 1797396541.5049005,
+          "kind": "launched-suspended",
+          "pid": 2508
+        },
+        {
+          "t": 1.523805,
+          "t_abs": 1797396541.5059884,
+          "kind": "contained",
+          "pid": 2508
+        },
+        {
+          "t": 1.523854,
+          "t_abs": 1797396541.5060344,
+          "kind": "resumed",
+          "pid": 2508
+        },
+        {
+          "t": 1.824282,
+          "t_abs": 1797396541.8064666,
+          "kind": "job-members",
+          "pids": [
+            2508
+          ]
+        },
+        {
+          "t": 1.866758,
+          "t_abs": 1797396541.8489463,
+          "kind": "workload-exited",
+          "job_pids": []
+        },
+        {
+          "t": 2.386873,
+          "t_abs": 1797396542.369064,
+          "kind": "observer-shutdown",
+          "submitted": 1,
+          "completed": 0,
+          "cancelled": 1,
+          "failed": 0,
+          "outstanding": 0,
+          "outstanding_max": 1
+        },
+        {
+          "t": 2.388971,
+          "t_abs": 1797396542.3711553,
+          "kind": "inventory-post",
+          "diffs": 0
+        }
+      ],
+      "latency": {
+        "T0": null,
+        "T1_event_receipt": null,
+        "T2_latch": null,
+        "T3_tree_dead": null,
+        "T1_minus_T0": null,
+        "T2_minus_T1": null,
+        "T3_minus_T2": null,
+        "T3_minus_T0": null,
+        "T0_note": "T0 = harness mutation-completion timestamp; actual fs mutation bounded but not cycle-exact"
+      },
+      "result": "FAIL",
+      "unexpected": true
+    },
+    {
+      "case": "VS-19",
+      "verdict": "KILL-TEST",
+      "workload_tree_dead": true,
+      "result": "PASS",
+      "unexpected": false,
+      "events": []
+    },
+    {
+      "case": "VS-20",
+      "state": "NOT-EXECUTED",
+      "verdict": "NOT-EXECUTED",
+      "result": "NOT-EXECUTED",
+      "detail": "roster aborted after prior unexpected failure"
+    }
+  ],
+  "ledger_states": [
+    "NOT-EXECUTED",
+    "RUNNING",
+    "PASS",
+    "FAIL",
+    "ABORTED",
+    "EVIDENCE-ERROR"
+  ]
+}

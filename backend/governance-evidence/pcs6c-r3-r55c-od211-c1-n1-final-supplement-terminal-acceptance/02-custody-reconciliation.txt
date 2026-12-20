@@ -1,0 +1,58 @@
+=== EXACT CUSTODY-BOUNDARY RECONCILIATION (§13-§20, GATE 1) ===
+
+DISCREPANCY: OD211-C1/12 presented "packages 213→214" while
+carrying pre-seal counters (3,272/3,068/3,062/3,094/3,096)
+labeled "(carry; +18 appended at close)". Post-seal totals
+were not stated — a mixed pre/post boundary presentation.
+
+EXACT CONTRIBUTION VERIFICATION: OD211-C1 package = 18
+manifest-defined members + physical manifest (19 physical).
+Under every applicable model the semantic contribution =
+manifest-member count = +18 uniform (all models count
+member entries; the physical manifest is not itself an
+entry).
+
+PRE-SEAL CHECKPOINT (R55C close — preserved):
+  213 | 3,272 | 3,068 | 3,062 | 3,094 | 3,096 | 2,996
+POST-SEAL CHECKPOINT (corrected, verified):
+  packages              214
+  historical ledger   3,290  (3,272 + 18)
+  reconciled          3,086  (3,068 + 18)
+  canonical v1 carry  3,080  (3,062 + 18)
+  canonical v2 carry  3,112  (3,094 + 18)
+  v3 provisional      3,114  (3,096 + 18)
+  v3 measured         2,996  (unchanged — through R55B4)
+
+NINE VARIANCE RELATIONSHIPS — recomputed on corrected
+absolutes: 204 | 210 | 178 | 176 | −26 | −28 | +32 | +34 |
++2 — ALL HOLD. (Unchanged variances alone do not establish
+boundaries; the corrected absolutes above are the boundary.)
+
+FINDING (§17): classification = B — ambiguous reporting-
+boundary presentation in a sealed evidence file (each
+number was accurate at its labeled boundary; post-seal
+absolutes were omitted). Not a material custody deficiency;
+underlying populations unambiguous.
+REGISTERED: F-2-849 i14 — CLOSED-RECONCILED-HISTORICAL.
+Original report preserved unmodified; this file is the
+successor correction. No finding invented.
+
+PERMANENT CONTROL (§18): every custody table must bind
+package boundary + manifest-entry population + physical
+population + semantic contribution + carry-forward status —
+adopted in 16-successor-custody.txt.
+
+CANONICAL (§19): no invocation, no v4, no source
+modification. v3 measured = 2,996 (R55B4); all later values
+= labeled static carry-forwards.
+
+i13 ACCEPTANCE (§21-§27): CLOSED-RECONCILED-HISTORICAL —
+accepted subject to sealed evidence. Preserved: 1-byte
+__placeholder__ create + rm (2 unauthorized ops), stop-and-
+return deviation, corrected prohibited-op accounting,
+19/19 + 20-physical verification, zero member loss/
+modification, unrecoverable exact timestamps. OD211 stage:
+Outcome-G-CLASS deviation recorded (NOT violation-free);
+technical reconstruction independently COMPLETE-VERIFIED.
+No retrospective waiver; no reproduction; no forensics.
+P1–P6 + C1–C5 binding and applied to every N1 write.

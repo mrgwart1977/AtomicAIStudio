@@ -1,0 +1,14 @@
+{"t": 0.000101, "t_abs": 1797396492.4140403, "kind": "init", "case": "VS-06", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.000938, "t_abs": 1797396492.414874, "kind": "runtime-verified", "path": "C:\\Python314\\python.exe", "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9", "version": "3.14.7"}
+{"t": 0.013759, "t_abs": 1797396492.4276977, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.014867, "t_abs": 1797396492.4288025, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.015117, "t_abs": 1797396492.4290502, "kind": "observe-start", "min_seconds": 1.5}
+{"t": 1.520132, "t_abs": 1797396493.9340668, "kind": "observe-complete", "elapsed": 1.505}
+{"t": 1.529975, "t_abs": 1797396493.943913, "kind": "launched-suspended", "pid": 33688}
+{"t": 1.530255, "t_abs": 1797396493.9441879, "kind": "contained", "pid": 33688}
+{"t": 1.530294, "t_abs": 1797396493.9442258, "kind": "resumed", "pid": 33688}
+{"t": 1.831188, "t_abs": 1797396494.2451243, "kind": "job-members", "pids": [33688]}
+{"t": 3.021237, "t_abs": 1797396495.435207, "kind": "observer-injected-die"}
+{"t": 3.030135, "t_abs": 1797396495.4440672, "kind": "terminated", "latency_s": 0.00011, "remaining": []}
+{"t": 3.038867, "t_abs": 1797396495.4528298, "kind": "observer-shutdown", "submitted": 1, "completed": 0, "cancelled": 1, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 3.041628, "t_abs": 1797396495.4555836, "kind": "inventory-post", "diffs": 0}

@@ -1,0 +1,25 @@
+{
+ "baseline_reconciliation": "5040 (main) -> 5070 (OD83-86 dev) -> 5090 (OD87) -> 5110 (OD89); +20/-0",
+ "family_arithmetic": {
+  "families": {
+   "iv": 45,
+   "od87_supp": 20,
+   "od89_supp": 20,
+   "pcs4d_mandatory": 32,
+   "rehp1d": 42,
+   "rehp1e": 30,
+   "rehp2_foundation": 30
+  },
+  "listed_subtotal": 187,
+  "reported_291": "187 + governance_verifier(72) + governance_tei(32) = 291"
+ },
+ "ratified_anchors": "verify manifest --require-ratified PASS; verify policy --require-ratified PASS; evidence enforce no-structural-failures",
+ "schema": "r2p-canonical/v1",
+ "v7": {
+  "collected": 5110,
+  "duration_s": 1854.53,
+  "failed": 0,
+  "passed": 5093,
+  "skipped": 17
+ }
+}

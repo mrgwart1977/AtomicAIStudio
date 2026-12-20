@@ -1,0 +1,64 @@
+{
+  "artifact": "b3c-c2-r1-r5-resumption-gate",
+  "status": "PASSED — recovery and resumption gate (separately authorized; does not retrospectively replace the original gate)",
+  "R1_source_isolation_reconciliation": {
+    "consumers_before": ["app/domain/qualification.py", "tests/test_qualification_c1.py"],
+    "scanner_tokens": ["app.domain.qualification", "app/domain/qualification", "import qualification"],
+    "scanner_scope": "root=parents[2] of qualification.py = backend/ ; rglob('*.py') ; substring match on full file text",
+    "rejection": "test_exact_consumer_registry asserts hits == []; failure enumerates offending rel paths",
+    "offending_path": "tests/test_qualification_c2.py — 'import app.domain.qualification_applicability' contains token1 prefix",
+    "collision_cause": "authorized C-II path is a literal prefix-superset of all three C-I tokens; no valid static import spelling avoids the substring",
+    "other_registries_affected": "none — enrollment (_ENR_CONSUMERS) and runtime scanners use module-specific tokens not containing 'qualification'; verified qual-module itself contains zero C-I tokens after self-contained rewrite",
+    "empirical_vs_theoretical": "empirical: test_exact_consumer_registry FAIL listing exactly ['tests/test_qualification_c2.py']; theoretical import-spelling alternatives enumerated in blocker artifact, none compliant"
+  },
+  "R2_architecture_gate_chronology": {
+    "gate0_and_gate0a": "completed at session start (artifacts gate0a-b3c-c2.json, k1-k3-reconciliation.json, c2-architecture-spec.json created)",
+    "preimplementation_spec": "completed (c2-architecture-spec.json); gate declared passed under the ORIGINAL authorization",
+    "editing_began": "after spec; implementation written and locally iterated",
+    "conflict_discovered": "at first suite-wide C-II+C-I run — c1 test_exact_consumer_registry failed on c2 import literal",
+    "self_contained_rewrite": "performed during blocker triage (eliminated module-side token; test-side literal irreducible)",
+    "stop_condition_known": "immediately upon confirming the irreducible collision; blocker artifact created before any commit/branch/PR/CI",
+    "honest_note": "the original gate passed conditions as then-understood; the scanner collision is an IMPLEMENTATION-stage discovery, not a failed-gate retcon"
+  },
+  "R3_prior_execution_classification": [
+    {"execution": "pytest tests/test_qualification_c2.py tests/test_qualification_c1.py (combined)", "result": "85 passed, 1 failed (c1 registry)", "classification": "preliminary development verification", "working_tree": "uncommitted originals sha256 ab0d5688/07b4555c"},
+    {"execution": "pytest tests/test_qualification_c1.py::TestIsolation", "result": "2 passed, 1 failed (exact_consumer_registry; hit=c2 file)", "classification": "preliminary development verification / diagnostic", "working_tree": "same"},
+    {"execution": "python inline vector probe (q._subject_key/_result_key)", "result": "3 reference vectors captured", "classification": "preliminary development verification — read-only reference computation, not a test run", "note": "no source or external state touched"},
+    {"execution": "formal A-G matrix entries", "result": "NONE executed — matrix runs only on the frozen candidate", "classification": "not yet authorized-performed"}
+  ],
+  "R4_existing_implementation_review": {
+    "against": ["D+ architecture", "C-0 S1-S12", "DEC01-DEC18", "A1-A12", "original c2 spec"],
+    "a2_strengthened": "result_key recomputed from embedded canonical substantive fields; caller-supplied digest alone insufficient; establishes internal content consistency, NOT authenticated provenance",
+    "tamper_rejection": "substantive field tampering without corresponding identity change rejected (test_tampered_result_field_invalidates_identity)",
+    "authenticity_distinction": "historical result integrity != authenticity != current applicability — preserved in structure and vocabulary",
+    "verdict": "implementation conforms; retained"
+  },
+  "R5_duplicated_helper_inventory_and_decision": {
+    "helpers": [
+      {"helper": "Refusal/_refuse", "byte_identical": true, "decision": "REUSE via import"},
+      {"helper": "_norm", "byte_identical": true, "decision": "REUSE", "note": "single source for exact-type custody"},
+      {"helper": "_canon/_digest", "byte_identical": true, "decision": "REUSE"},
+      {"helper": "_subject_key", "byte_identical": true, "decision": "REUSE", "note": "single source eliminates key-divergence risk"},
+      {"helper": "_result_key", "semantic_identical": true, "decision": "REUSE via thin adapter — C-I signature takes (subject_key, inputs_digest, evidence_digest, profile, policy_id, per_criterion, dims, reasons); C-II reconstructs profile {profile_digest, profile_id} + dims from embedded result fields", "note": "recompute-verified against real C-I vector 9d96772c..."},
+      {"helper": "NON_ACTIVATION", "identical": true, "decision": "REUSE"},
+      {"helper": "EVALUATOR_VERSION", "identical": true, "decision": "REUSE — controlled version expectation tracks C-I"},
+      {"helper": "MAX_* bounds constants", "identical": true, "decision": "REUSE only those actually enforced in C-II"},
+      {"helper": "_ABSENT/_NOT_ENROLLED", "identical": true, "decision": "REUSE"}
+    ],
+    "not_imported": ["_SYNTHETIC_POLICY (mutable policy table — no uncontrolled access)", "_control_profile", "pure_evaluate", "evaluate_profile", "normalize_inputs", "_crit", "_aggregate", "_CRITERION_KINDS"],
+    "reuse_conditions": "all B4/R5 conditions hold: no C-I modification, no new public API, no circularity, no I/O, canonical semantics preserved (pinned vectors retained), documented internal dependency within the bounded synthetic qualification architecture",
+    "divergence_risk_eliminated": "duplicated-algorithm drift removed at the source"
+  },
+  "b1_b8": {
+    "B1": "exact two-path _QUAL_CONSUMERS extension, existing rel-path convention",
+    "B2": "scanner tokens/scope/matching/rejection untouched; substring-prefix sensitivity documented as maintenance limitation",
+    "B3": "43 C-I node identities + evaluator expectations preserved; registry extension is the sole semantic change",
+    "B4": "canonical helper reuse as dispositioned above",
+    "B5": "dependency direction C-II->C-I only",
+    "B6": "R2/R3 complete before resumption; historical runs classified, none counted as formal",
+    "B7": "branch from exact b5ddeca, non-destructive, working tree preserved",
+    "B8": "one formal A-G matrix on the frozen candidate"
+  },
+  "material_blocker_determination": "NONE — registry extension is sufficient; no broader source change; all A1-A12 remain achievable",
+  "remaining_limitations": ["substring-prefix sensitivity in all *_CONSUMERS scanners (documented)", "recomputed identity = content consistency, not authenticated provenance", "C-II tests fabricate result fixtures via the same algorithms rather than importing the c1 test module (c1 stays an independent suite)"]
+}

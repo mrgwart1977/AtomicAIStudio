@@ -1,0 +1,17 @@
+{
+  "artifact": "rehp-s0-final-gate0a-checkpoint",
+  "schema": "rehps0f-gate0a/v1",
+  "created_utc_observed": "2026-12-05T14:53:00Z",
+  "timestamp_provenance": "process-local clock read at authoring (observed)",
+  "owner_authorization": "REHP-S0 FINAL ACCEPTANCE RECONCILIATION, EXACT-HEAD MERGE, FRESH MERGED-MAIN VERIFICATION, CHECKPOINT PROMOTION AND REHP-1B FINAL IMPLEMENTATION READINESS AUTHORIZATION",
+  "decisions": "DEC-REHP-56..67 (provisional acceptance; conditional exact-head merge; fresh merged-main verification all six executed; promotion after verification; ECG-R9..R12; ECG-PCT mandatory pre-1E; evidence root config; six-file boundary; spec refinement only)",
+  "accepted_source": "73aac41d5933d8cec96979aba284a55be461d6f1 / tree e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+  "candidate": {"pr": 225, "branch": "docs/u5d0b-rehp-s0-sync", "commit": "6e9da61c1c66dbfca158f8238ca85745f57fb8d3", "tree": "1f8c55fdf6b70fc336a12d16c0ce0f59b2ec54a2", "parent": "73aac41d5933d8cec96979aba284a55be461d6f1", "paths": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"], "delta": "+38/-21", "pr_ci": "47532495346 attempt 1"},
+  "inventories": {"collection": 4633, "passed": 4623, "skips": 10, "protected": 2190, "files": 23, "gov_infra": 87, "exceptions": 6, "migration": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "scope": "J1-J9 reconciliation -> conditional exact-head merge -> merged-main identity -> fresh merged-main CI (six executed+green) -> canonical/deps/packaging verification -> promotion -> completion -> REHP-1B final spec refinement",
+  "execution_budget": {"merge_invocations": 1, "pushes": 0, "extra_prs": 0, "commits": 0, "branches": 0, "reruns": 0, "promotions": 1},
+  "restrictions": "exactly one merge of PR #225 at head 6e9da61; no amendments/rebases/corrections/pytest/diagnostics/installs/reruns/workflow/timeout/package/credential/permission/ruleset changes/deletions/finalized-overwrites; no governance evolution",
+  "stop_conditions": ["checkpoint/candidate/parent discrepancy", "missing evidence", "new custody discrepancy", "unauthorized execution/modification", "inventory/fingerprint/ruleset change", "PR head movement", "merge failure", "merged-main identity discrepancy", "unexpected/failed CI", "missing canonical evidence", "dep drift", "packaging failure", "need for rerun/correction/scope-expansion"],
+  "gate0_result": "PASS — origin/main 73aac41; HEAD on docs/u5d0b-rehp-s0-sync @6e9da61; local main 3fecfed ancestor; tracked clean; PR225 OPEN/MERGEABLE/CLEAN head exact; PRs 224/223 MERGED 220 CLOSED; fingerprints MATCH; rehp-s0 manifest verified; ruleset active; inventories unchanged",
+  "chronology": {"gate0_observed": "2026-12-05T14:52:12Z", "checkpoint_observed": "2026-12-05T14:53:00Z"}
+}

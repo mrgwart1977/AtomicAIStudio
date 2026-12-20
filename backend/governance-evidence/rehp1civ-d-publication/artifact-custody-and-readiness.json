@@ -1,0 +1,35 @@
+{
+  "record": "od65-artifact-custody-and-readiness",
+  "provider_artifacts": [
+    {
+      "artifact_id": 16523047077, "name": "classification-48786927774-1",
+      "size_in_bytes_zip": 379, "zip_sha256": "bfa2d73dfe84cf8657881ef27469a42aa51fed6b253b359d48866b55ba50e905",
+      "member": {"path": "classify-result.json", "sha256": "3c10534d6647dfb5ee3df7b257473051258a7147dcdd20ffd73bcce748b5e9f8", "bytes": 356},
+      "retained_path": "backend/governance-evidence/rehp1civ-d-publication/artifacts-48786927774/classify-result.json",
+      "expires_at": "2027-03-11T12:55:18Z", "retrieved_utc": "2026-12-11T12:56Z"
+    },
+    {
+      "artifact_id": 16523766708, "name": "governance-accept-48786927774-1",
+      "size_in_bytes_zip": 424, "zip_sha256": "e92b1a80cca273151517ae428b5b4e0952b9aabb26f9f359298dcc5beb765e25",
+      "member": {"path": "accept-result.json", "sha256": "2d07e94ad7cd0932c7ad798e5072979a62468a6449a2f8f2c203f20042122bf6", "bytes": 876},
+      "retained_path": "backend/governance-evidence/rehp1civ-d-publication/artifacts-48786927774/accept-result.json",
+      "expires_at": "2027-03-11T12:55:18Z", "retrieved_utc": "2026-12-11T12:56Z"
+    }
+  ],
+  "artifact_scope_note": "classification + governance-accept artifacts only; no backend/installer artifacts exist (jobs legitimately skipped); OD61 installer/backend evidence preserved unchanged; no independent durability claim",
+  "future_integration_readiness": {
+    "required_before_merge": "live preflight + explicit repository binding + literal authorized merge argv",
+    "proposed_command": "gh pr merge 246 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit c9229dc81794ce2b032236f7a94055a7e355db42",
+    "merged_main_expectations": {
+      "all_seven_contexts_execute": true,
+      "backend_legs": "each leg: 4968 collected / 4958 passed / 10 frozen skips / 0 failed / exit 0",
+      "inventories": "32-node mandatory + 45-node IV inventories intact",
+      "artifacts": "canonical backend evidence archives + classification + governance-accept, complete custody",
+      "occurrence": "fresh push-event run id/attempt required; prior run reuse prohibited",
+      "promotion": "NONE - documentation merge advances repo main without substantive checkpoint/baseline change (GR-152/GR-153)"
+    },
+    "formal_iv_d_closure": "separately held; requires its own authorization after merged-main verification + owner acceptance"
+  },
+  "recommendation_dispositions": "GR-71..156 preserved; GR-157 (frozen candidate preserved), GR-158 (AGENTS integrity), GR-159 (PR applicability), GR-160 (skips != execution), GR-161 (aggregate semantic acceptance), GR-162 (synthetic ancestry/tree), GR-163 (complete mutation evidence), GR-164 (artifact retention), GR-165 (closure via authoritative records), GR-166 (no recursive doc cycle)",
+  "final_preservation": "remote main/checkpoint 0f73761c unchanged; baselines 4905/4932/4935/4968; Tier-1 2190+12, Tier-2 404/14; policy/manifest/frozen skips; PR #245 + IV-B branch; ruleset 26991619; OD56; original worktree b6c84b28 (+294/-68, staged state, untracked custody); stale main 3fecfeda; all holds incl. IV-D integration/closure, REHP-1D, AEC-R13..15, C4(47), M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, req-4, Track A, RGH-1D, production/release/provider/downloads/spending"
+}

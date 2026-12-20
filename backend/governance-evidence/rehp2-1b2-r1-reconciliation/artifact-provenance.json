@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp2-1b2-r1-artifact-provenance",
+ "schema": "rehp2-1b2-r1-provenance/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "wheel": {
+  "filename_inferred": "pip-26.3-py3-none-any.whl",
+  "bytes": 1950951,
+  "observed_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+  "integrity_state": "observed - digest presence is observed-only; NO independently authenticated expected digest is locally retained (external lookup prohibited under OD88); promotion to verified requires approved expected-vs-observed evidence",
+  "cache_location": "C:/Users/gwart/AppData/Local/pip/cache/http-v2/8/9/0/e/1/890e1d8f8a3be739083459e9f440845c263cfa35fde3fed088e7b670.body",
+  "cache_metadata": {
+   "sidecar_bytes": 1227,
+   "content_length": "1950951",
+   "server": "AmazonS3",
+   "last_modified": "Mon, 02 Nov 2026 20:34:27 GMT",
+   "cache_control": "max-age=365000000, immutable, public",
+   "x_timer": "S1794194167 (fetch ~2026-11-09T03:16Z)",
+   "origin_shape": "S3+Fastly consistent with files.pythonhosted.org; exact request URL not recoverable from sidecar strings"
+  },
+  "internal_metadata": {
+   "METADATA": "Name: pip / Version: 26.3 / Metadata-Version: 2.5",
+   "RECORD_lines": 513
+  },
+  "qualification_history": "NOT in OD85/86 qualified set (51 retained wheels are project dependencies; pip resolver was never selected); first use was the unauthorized OD87 bootstrap"
+ },
+ "prospective_options": [
+  "B-1: owner ratifies the cached artifact as resolver bootstrap source under observed-digest semantics + independent qualification (hash-pin into governed record from an owner-approved reference)",
+  "B-2: preinstall pip==26.3 in controlled interpreter provisioning under separate authority, eliminating bootstrap",
+  "D: blocked pending resolver/infra authority"
+ ]
+}

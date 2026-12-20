@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5B-R4-OD105",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED - publication authorized",
+ "gates": {
+  "FP5-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "FP5-02": {
+   "basis": "fresh namespace pcs5b-r4-final-renewed-publication/ created",
+   "status": "PASS"
+  },
+  "FP5-03": {
+   "basis": "OD104 verified: 13 entries manifest 78b0e556 byte-verify PASS; cumulative 105/876",
+   "status": "PASS"
+  },
+  "FP5-04": {
+   "basis": "OD101 Outcome C + PB5-19/20 FAIL + PB5-28 BLOCKED preserved",
+   "status": "PASS"
+  },
+  "FP5-05": {
+   "basis": "OD103 Outcome C + RP5-18/19 FAIL + RP5-30 BLOCKED preserved",
+   "status": "PASS"
+  },
+  "FP5-06": {
+   "basis": "live main a67bafbc/tree 22bcab7f unchanged at push",
+   "status": "PASS"
+  },
+  "FP5-07": {
+   "basis": "baseline 5138 + digests dd02126e/30c7991a preserved",
+   "status": "PASS"
+  },
+  "FP5-08": {
+   "basis": "successor bf45329/tree 7705be96 full identity verified",
+   "status": "PASS"
+  },
+  "FP5-09": {
+   "basis": "linear ancestry a67bafbc->1faa14cc->c90b528->bf45329",
+   "status": "PASS"
+  },
+  "FP5-10": {
+   "basis": "pcs5a worktree clean",
+   "status": "PASS"
+  },
+  "FP5-11": {
+   "basis": "immediate AGENTS+3/-3 ROADMAP+2/-2; cumulative AGENTS+4/-4 ROADMAP+3/-3 exact",
+   "status": "PASS"
+  },
+  "FP5-12": {
+   "basis": "OD104 population reconciled: 104pkgs/863 manifest-entries vs 1536 json records vs 62 authority-bearing - relationship explained (see evidence-population.json)",
+   "status": "PASS"
+  },
+  "FP5-13": {
+   "basis": "JSON discovery population reconciled: +13 files post-OD104 = the OD104 package itself",
+   "status": "PASS"
+  },
+  "FP5-14": {
+   "basis": "seven-correction allowlist reconciled: OD104 D1-D7 accounted vs OD102 C1-C6 (see allowlist-reconciliation.json)",
+   "status": "PASS"
+  },
+  "FP5-15": {
+   "basis": "positive hold authority recovered for all held classifications (see positive-authority.json)",
+   "status": "PASS"
+  },
+  "FP5-16": {
+   "basis": "effective chronology reconciled: OD75(08:07Z)->OD76(08:36Z)->OD77(13:39Z)->OD81->OD99; earlier report-ordering clarified append-only",
+   "status": "PASS"
+  },
+  "FP5-17": {
+   "basis": "OD77 parent closure record verified and preserved",
+   "status": "PASS"
+  },
+  "FP5-18": {
+   "basis": "IV-E normalization preserved: deferred AEC-R13..15 + held REHP-3..6/ECG-PCT intact",
+   "status": "PASS"
+  },
+  "FP5-19": {
+   "basis": "fresh discovery re-executed: 1549 json, 62 authority-bearing, ZERO new effective decisions since OD104 cutoff",
+   "status": "PASS"
+  },
+  "FP5-20": {
+   "basis": "effective-authority matrix refreshed at cutoff - still effective",
+   "status": "PASS"
+  },
+  "FP5-21": {
+   "basis": "committed blobs 52f2e38c/25b9eeb2 verified semantically correct vs matrix",
+   "status": "PASS"
+  },
+  "FP5-22": {
+   "basis": "no candidate correction required",
+   "status": "PASS"
+  },
+  "FP5-23": {
+   "basis": "all historical noncompliances preserved",
+   "status": "PASS"
+  },
+  "FP5-24": {
+   "basis": "shallow repo detected; remote ancestry used; author metadata preserved; shared-principal limitation applies",
+   "status": "PASS"
+  },
+  "FP5-25": {
+   "basis": "dirty worktree b6c84b28 +4/+294/-68 preserved",
+   "status": "PASS"
+  },
+  "FP5-26": {
+   "basis": "ruleset 26991619, 7@15368, A+/AT-01..10, Tier-1/2, policy, skip registry unchanged",
+   "status": "PASS"
+  },
+  "FP5-27": {
+   "basis": "OD56 continuity - no new material durability risk",
+   "status": "PASS"
+  },
+  "FP5-28": {
+   "basis": "remote branch absent pre-push; no conflicting PR",
+   "status": "PASS"
+  },
+  "FP5-29": {
+   "basis": "standing holds preserved; docs-only applicability verified (ci-classify: groups all false)",
+   "status": "PASS"
+  },
+  "FP5-30": {
+   "basis": "final readiness: exact tip, tree, live main verified immediately pre-push",
+   "status": "PASS"
+  }
+ },
+ "kind": "final-publication-gate-ledger/v1"
+}

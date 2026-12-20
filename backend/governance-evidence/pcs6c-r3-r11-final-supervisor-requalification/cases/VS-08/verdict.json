@@ -1,0 +1,89 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-removed",
+ "events": [
+  {
+   "t": 0.000104,
+   "t_abs": 1797396498.8463047,
+   "kind": "init",
+   "case": "VS-08",
+   "mechanism": "ReadDirectoryChangesW"
+  },
+  {
+   "t": 0.000913,
+   "t_abs": 1797396498.8470967,
+   "kind": "runtime-verified",
+   "path": "C:\\Python314\\python.exe",
+   "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+   "version": "3.14.7"
+  },
+  {
+   "t": 0.010991,
+   "t_abs": 1797396498.8571773,
+   "kind": "inventory-pre",
+   "n": 12,
+   "missing": 0
+  },
+  {
+   "t": 0.012163,
+   "t_abs": 1797396498.858344,
+   "kind": "observer-native-ready",
+   "mechanism": "ReadDirectoryChangesW-sync"
+  },
+  {
+   "t": 0.012318,
+   "t_abs": 1797396498.858499,
+   "kind": "observe-start",
+   "min_seconds": 4
+  },
+  {
+   "t": 1.892482,
+   "t_abs": 1797396500.738666,
+   "kind": "fs-event",
+   "action": "removed",
+   "path": "fixture-03.txt"
+  },
+  {
+   "t": 1.892939,
+   "t_abs": 1797396500.7391205,
+   "kind": "violation",
+   "vkind": "removed",
+   "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-08\\fixtures\\fixture-03.txt"
+  },
+  {
+   "t": 1.892972,
+   "t_abs": 1797396500.739152,
+   "kind": "stop-latch",
+   "reason": "fixture-removed"
+  },
+  {
+   "t": 1.893039,
+   "t_abs": 1797396500.7392192,
+   "kind": "observer-shutdown",
+   "submitted": 1,
+   "completed": 1,
+   "cancelled": 0,
+   "failed": 0,
+   "outstanding": 0,
+   "outstanding_max": 1
+  },
+  {
+   "t": 1.897518,
+   "t_abs": 1797396500.7437003,
+   "kind": "observe-abort",
+   "reason": "fixture-removed"
+  },
+  {
+   "t": 1.897554,
+   "t_abs": 1797396500.7437336,
+   "kind": "verdict-pre",
+   "verdict": "STOP-INTEGRITY"
+  }
+ ],
+ "first_violation": {
+  "vkind": "removed",
+  "path": "c:\\projects\\atomic-ai-studio\\.od150-sup-env\\cases\\vs-08\\fixtures\\fixture-03.txt",
+  "t": 1.8929364000214264,
+  "t_abs": 1797396500.7391162
+ }
+}

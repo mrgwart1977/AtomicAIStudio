@@ -1,0 +1,18 @@
+{
+  "record": "od64-publication-readiness",
+  "note": "expectations only - nothing executed; publication/integration/closure each require separate authorization",
+  "future_pr": {
+    "head": "docs/rehp1civ-d-consolidated-closeout @ c9229dc81794ce2b032236f7a94055a7e355db42",
+    "base": "main @ 0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+    "expected_pr_behavior": "docs-only diff - per established PR path-filter, backend/frontend/tauri legs are expected to report path-filtered skips (reported as skipped, never executed); changes job classifies; required governance-accept aggregate semantics per native ruleset apply as determined by check policy",
+    "merge": "exact-head merge only via gh pr merge --merge --match-head-commit c9229dc81794ce2b032236f7a94055a7e355db42; no squash/rebase/auto-merge"
+  },
+  "future_merged_main": {
+    "expected_behavior": "push event on main runs the FULL workflow - no path filter; all seven required contexts (changes, frontend, tauri-check, package, backend 3.12, backend 3.14, governance-accept aggregate @15368) must execute and succeed",
+    "expected_backend": "backend legs run full governance enforcement + complete 4,968 collection; frozen skip approvals only (10-identity provider set); canonical evidence artifacts required (P1-P10, x10/a87 inert-source conventions)",
+    "mandatory_stops": "any failed required context, any unexpected skip classification, any membership/policy digest mismatch, any unauthorized inventory delta",
+    "fresh_occurrence": "a fresh merged-main run id/attempt is required; reusing prior run identities is prohibited (P9)"
+  },
+  "acceptance_semantics": "native-vs-semantic acceptance distinction preserved: required contexts satisfied is necessary; closeout effectiveness additionally requires separate owner acceptance + formal IV-D closure record",
+  "no_substantive_promotion": "documentation merge advances repository main without changing substantive checkpoint authority (GR-152/GR-153); baseline 4968 and checkpoint 0f73761c unchanged by doc merge"
+}

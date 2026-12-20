@@ -1,0 +1,127 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "dispositions": "30 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED - closure record authorized",
+ "gates": {
+  "FC5-01": {
+   "basis": "authority complete 24/24 + END",
+   "status": "PASS"
+  },
+  "FC5-02": {
+   "basis": "fresh namespace pcs5d-formal-closure created",
+   "status": "PASS"
+  },
+  "FC5-03": {
+   "basis": "OD107 verified: 23 entries incl. 11 attempt-2 artifacts + 4 raw evidence files, manifest 6db3635f, byte-verify PASS; cumulative 108/922",
+   "status": "PASS"
+  },
+  "FC5-04": {
+   "basis": "live main = a65e2291 tree 7705be96",
+   "status": "PASS"
+  },
+  "FC5-05": {
+   "basis": "merge parents [a67bafbc,bf45329] + docs-only boundary verified",
+   "status": "PASS"
+  },
+  "FC5-06": {
+   "basis": "substantive checkpoint a67bafbc under OD99 preserved",
+   "status": "PASS"
+  },
+  "FC5-07": {
+   "basis": "baseline 5138 + both ratified digests preserved",
+   "status": "PASS"
+  },
+  "FC5-08": {
+   "basis": "complete chronology OD100->OD107 preserved",
+   "status": "PASS"
+  },
+  "FC5-09": {
+   "basis": "OD101 Outcome C preserved",
+   "status": "PASS"
+  },
+  "FC5-10": {
+   "basis": "OD103 Outcome C preserved",
+   "status": "PASS"
+  },
+  "FC5-11": {
+   "basis": "OD106 Outcome B + 49157399437/1 cancelled preserved",
+   "status": "PASS"
+  },
+  "FC5-12": {
+   "basis": "OD107 command compliance: exactly gh run rerun 49157399437, single invocation",
+   "status": "PASS"
+  },
+  "FC5-13": {
+   "basis": "occurrence 49157399437/2: push/main/head M/checkout bound, all 7 jobs attempt-2",
+   "status": "PASS"
+  },
+  "FC5-14": {
+   "basis": "all 7 contexts actual success",
+   "status": "PASS"
+  },
+  "FC5-15": {
+   "basis": "ci-accept/v2 PASS failures[] bound /2",
+   "status": "PASS"
+  },
+  "FC5-16": {
+   "basis": "both legs 5138/5128/10/0/exit0",
+   "status": "PASS"
+  },
+  "FC5-17": {
+   "basis": "both digests independently recomputed EXACT on both legs",
+   "status": "PASS"
+  },
+  "FC5-18": {
+   "basis": "10 identical skip identities both legs; policy basis verified (unprotected env-conditional; zero protected skips)",
+   "status": "PASS"
+  },
+  "FC5-19": {
+   "basis": "authoritative memberships recovered: f-pcs4-10 32-table + family origins; od107 tei attribution clarified as report-only coincidental count",
+   "status": "PASS"
+  },
+  "FC5-20": {
+   "basis": "all five populations per-node PASS both legs (32+45+42+30+98=247)",
+   "status": "PASS"
+  },
+  "FC5-21": {
+   "basis": "pip 26.3 + 39/39/38 wheels + offline/editable + drift 0 + D4 smoke both legs",
+   "status": "PASS"
+  },
+  "FC5-22": {
+   "basis": "packaging-vs-actual-reference PASS bound attempt-2; 41 qualified = 46 observed - 5 declared ambient reconciled",
+   "status": "PASS"
+  },
+  "FC5-23": {
+   "basis": "timeout: provider-confirmed 75-min ceiling, KeyboardInterrupt mid-progress, no hang established, ~86min linear projection is estimate",
+   "status": "PASS"
+  },
+  "FC5-24": {
+   "basis": "exact finding identifier assigned: F-2-352 recurring 75-min backend-leg timeout risk (open)",
+   "status": "PASS"
+  },
+  "FC5-25": {
+   "basis": "ruleset 26991619 active 7 contexts @15368 strict; sha_pinning_required TRUE; bypass []; deletion+non-ff rules",
+   "status": "PASS"
+  },
+  "FC5-26": {
+   "basis": "authority freshness: zero new decisions since OD107; committed docs correct at checkpoint a65e2291",
+   "status": "PASS"
+  },
+  "FC5-27": {
+   "basis": "dirty worktree b6c84b28 + all branches/worktrees preserved",
+   "status": "PASS"
+  },
+  "FC5-28": {
+   "basis": "OD56 continuity - no new risk",
+   "status": "PASS"
+  },
+  "FC5-29": {
+   "basis": "standing holds preserved",
+   "status": "PASS"
+  },
+  "FC5-30": {
+   "basis": "closure readiness established",
+   "status": "PASS"
+  }
+ },
+ "kind": "formal-closure-gate-ledger/v1"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6a-frozen-candidate/v1",
+  "authorization": "DEC-PCS6A-OD134",
+  "frozen_utc": "2026-12-15T05:10:00Z",
+  "commit": "da358b48983f279afa13f79fd9e7bcceea96c396",
+  "tree": "fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "sole_parent": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+  "branch": "docs/pcs6-rehp3-sync",
+  "changed_paths": [
+    "AGENTS.md",
+    "ROADMAP.md"
+  ],
+  "diffstat": "2 files changed, 7 insertions(+), 7 deletions(-)",
+  "postfreeze_verification": {
+    "changed_path_count": 2,
+    "committed_diff_equals_working_diff": true,
+    "parent_count": 1,
+    "parent_exact": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+    "no_amend_no_reset": true,
+    "not_pushed": true,
+    "worktree_clean_after_commit": true
+  },
+  "classification": "documentation-only; NOT a substantive checkpoint",
+  "publication": "eligible for separately authorized controlled publication only"
+}

@@ -1,0 +1,23 @@
+{
+ "artifact": "rehp1bh12-h1-custody-manifest-r1",
+ "schema": "rehp1bh12h1r1-manifest/v1",
+ "created_utc_observed": "2026-12-07T13:05:00Z",
+ "disposition": "RECOVERY COMPLETE - F-R1 exit0 4800 passed/17 skipped/0 failed",
+ "artifacts": [
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-r1/f-r1-output.txt",
+   "bytes": 11510,
+   "sha256": "3c6502c9a7749966b19eb6d55507adba88f42f1eed7ec736281b0cbfd27692f4"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-r1/gate0a-stage-r.json",
+   "bytes": 6834,
+   "sha256": "6211da29139c26985f22481c7383378a01b6947b93ed82b25223c7291e16b183"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh12-h1-r1/provisioning-record.json",
+   "bytes": 1923,
+   "sha256": "b914229f4fc183b5f459f1f9f1f605529d40e5092c1050f60f6aae3f91d9ff04"
+  }
+ ]
+}

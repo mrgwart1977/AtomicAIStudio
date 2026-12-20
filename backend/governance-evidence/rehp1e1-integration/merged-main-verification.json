@@ -1,0 +1,171 @@
+{
+ "artifact": "rehp1e1-merged-main-occurrence",
+ "schema": "rehp1e1-mm-verify/v1",
+ "created_utc_observed": "2026-12-12T17:21:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "occurrence": {
+  "run_id": "48997762362",
+  "attempt": "1",
+  "event": "push",
+  "head_sha": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+  "conclusion": "success",
+  "createdAt": "2026-12-12T16:28:46Z"
+ },
+ "seven_contexts": {
+  "changes": "success (executed)",
+  "backend (3.12)": "success (executed)",
+  "backend (3.14)": "success (executed)",
+  "frontend": "success (executed)",
+  "tauri-check": "success (executed)",
+  "package": "success (executed)",
+  "governance-accept": "success (executed)"
+ },
+ "aggregate": {
+  "schema": "ci-accept/v2",
+  "disposition": "PASS",
+  "failures": [],
+  "event": "push",
+  "changes": {
+   "required": true,
+   "result": "success"
+  },
+  "independent": {
+   "groups": {
+    "backend": true,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+   },
+   "notes": []
+  },
+  "jobs": "all 5 jobs applicable+ok+success (backend-312, backend-314, frontend, package, tauri-check)",
+  "run_id": "48997762362",
+  "run_attempt": "1",
+  "member_sha256": "918f8209507ae366367e8efb929bd02f04980b0327c7eb58d58636b53f9b40fa",
+  "classification": {
+   "status": "ok",
+   "event": "push",
+   "file_count": 2,
+   "files": [
+    "backend/governance/integrated_verify.py",
+    "backend/tests/test_governance_integrated_verify.py"
+   ],
+   "unknown_paths": [],
+   "groups": {
+    "backend": true,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+   },
+   "member_sha256": "d51fe1c4a540a9192ac960005228e89fb23299b9f5150ffd5a6f2d83d37e9cc0"
+  },
+  "note": "classifier groups backend-only (diff = 2 backend files) yet all jobs executed - aggregate applicability on push covers all jobs; consistent with sealed expectation"
+ },
+ "backend_legs": {
+  "312": {
+   "collected": 5040,
+   "passed": 5030,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "duplicates": 0,
+   "skips": [
+    "tests/test_c15_cli_detect.py::test_symlink_rejected",
+    "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+    "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+    "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+    "tests/test_m3.py::test_release_resolution_real_github",
+    "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+   ],
+   "mandatory_32": "32/32 passed",
+   "iv_45": "45/45 passed",
+   "new_1e_30": "30/30 passed",
+   "asserted": {
+    "commit": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+    "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+    "env_key": "ci-windows-py3.12",
+    "ci_run_id": "48997762362",
+    "ci_attempt": "1",
+    "ci_job": "backend-312"
+   },
+   "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+   "member_sha256": "bfb3163c2198400839deb659b53450fbaac60075a24eb704c3e7fa361a2df0aa"
+  },
+  "314": {
+   "collected": 5040,
+   "passed": 5030,
+   "skipped": 10,
+   "failed": 0,
+   "errors": 0,
+   "duplicates": 0,
+   "skips": "identical 10 frozen provider identities",
+   "mandatory_32": "32/32 passed",
+   "iv_45": "45/45 passed",
+   "new_1e_30": "30/30 passed",
+   "asserted": {
+    "commit": "1e300e38c8c5539eaf6897a37938e1f46262c85e",
+    "tree": "4b872a5bbd30d816ec70937bf3c48008218ee4e7",
+    "env_key": "ci-windows-py3.14",
+    "ci_run_id": "48997762362",
+    "ci_attempt": "1",
+    "ci_job": "backend-314"
+   },
+   "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+   "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+   "member_sha256": "9e6f9ed33b03395aae61f610d850a0cf6da5a15e53982a544b3e909d80770aca"
+  },
+  "digest_reconciliation": "canonical identity-set + emitted order identical across local candidate, OD79 legs, OD80 legs; recipe = LF-join sorted (set) / emitted (order) ids without trailing newline; same occurrence used once each - no double-counting"
+ },
+ "environment_artifacts": {
+  "backend-312": {
+   "schema": "env-identity/v1",
+   "env_key": "ci-windows-py3.12",
+   "binding": {
+    "commit": "1e300e38",
+    "tree": "4b872a5b",
+    "ci_run_id": "48997762362",
+    "ci_attempt": "1",
+    "ci_job": "backend-312"
+   },
+   "check": "PASS external expectations",
+   "member_sha256": "07099badf01010179cdfbec5e92fdeb92ea2dbd9c8675e9b21e6a8e1a384d053"
+  },
+  "backend-314": {
+   "schema": "env-identity/v1",
+   "env_key": "ci-windows-py3.14",
+   "binding": {
+    "commit": "1e300e38",
+    "tree": "4b872a5b",
+    "ci_run_id": "48997762362",
+    "ci_attempt": "1",
+    "ci_job": "backend-314"
+   },
+   "check": "PASS external expectations",
+   "member_sha256": "84f72d1b5ee354d2780b50243a5e2b8a614fa3471d143b099a58ab7b4154fb52"
+  },
+  "package": {
+   "schema": "env-identity/v1",
+   "env_key": "ci-windows-py3.12",
+   "binding": {
+    "commit": "1e300e38",
+    "tree": "4b872a5b",
+    "ci_run_id": "48997762362",
+    "ci_attempt": "1",
+    "ci_job": "package"
+   },
+   "check": "PASS external expectations",
+   "member_sha256": "23b71660aae32e93219ec0ae0739760c6eceaed8f2bef6c2ef14568edb6f6432",
+   "note": "packaging interpreter inventory is not frozen executable inventory or SBOM"
+  },
+  "cross_occurrence": {
+   "backend-312": "OD79 vs OD80: env_key/interpreter/platform identical; only binding.commit differs (2e5ab3c0 synthetic vs 1e300e38 merge) - expected occurrence difference, no requirement violation",
+   "backend-314": "same finding - identical environment identity across occurrences, only commit binding differs",
+   "no_od79_package_comparison": "package leg skipped in OD79 - no cross-occurrence pair exists"
+  }
+ }
+}

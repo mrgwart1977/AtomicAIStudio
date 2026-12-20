@@ -1,0 +1,49 @@
+{
+  "record": "od69-gate0a-and-reconciliation",
+  "fc_ivd_checks": {
+    "FC-IVD-01": "PASS - complete 22-section authority incl. END marker",
+    "FC-IVD-02": "PASS - rehp1civ-d-acceptance namespace fresh (create-only)",
+    "FC-IVD-03": "PASS - 69 packages / 322 entries",
+    "FC-IVD-04": "PASS - OD62-OD68 chain: 7 manifests, 45 entries, all byte-verified",
+    "FC-IVD-05": "PASS - remote main e4dc7d6b / tree 4603a9ba",
+    "FC-IVD-06": "PASS - ancestry [0f73761c,c9229dc]; PR #246 merged+closed",
+    "FC-IVD-07": "PASS - checkpoint 0f73761c + baseline 4968 / f6b72fad",
+    "FC-IVD-08": "PASS - P11 IV-D closeout authority recovered",
+    "FC-IVD-09": "PASS - merged doc blob f56dbb3c (9,945B, sha256 392ce96d) on main tree",
+    "FC-IVD-10": "PASS - IV-A formally closed (d9a137cd/#237)",
+    "FC-IVD-11": "PASS - IV-B formally closed (0f73761c/#245, OD62)",
+    "FC-IVD-12": "PASS - 3-file boundary identical on bc5991fd + 4603a9ba",
+    "FC-IVD-13": "PASS - 45-node IV inventory (12+33)",
+    "FC-IVD-14": "PASS - 32-node mandatory inventory",
+    "FC-IVD-15": "PASS - OD66 occurrence permanently unsuccessful (cancelled/FAIL)",
+    "FC-IVD-16": "PASS - OD67 Outcome A accepted",
+    "FC-IVD-17": "PASS - OD68 prospective eligibility authorized",
+    "FC-IVD-18": "PASS - OD68 all 7 contexts executed+success attempt 2",
+    "FC-IVD-19": "PASS - ci-accept/v2 PASS bound 48788096420/2",
+    "FC-IVD-20": "PASS - both legs 4968/4958/10/0/0/exit0 + inventories",
+    "FC-IVD-21": "PASS - 5 attempt-2 artifacts + env identities reconciled",
+    "FC-IVD-22": "PASS - Tier-1/2 + policy preserved",
+    "FC-IVD-23": "PASS - ruleset 26991619 + A+",
+    "FC-IVD-24": "PASS - original worktree b6c84b28 intact",
+    "FC-IVD-25": "PASS - OD56 residual-risk continuity",
+    "FC-IVD-26": "PASS - Track A deferred; RGH-1D open",
+    "FC-IVD-27": "PASS - all independent holds preserved",
+    "FC-IVD-28": "PASS - effective-closure mechanism = create-only closure-record.json sealed in this package; parent-stage authority = P11/OD57/OD63 (IV-D = consolidated closeout docs) - no broader closure inferred"
+  },
+  "f_ivd_46_54": {
+    "F-IVD-46": "OD68 9-entry inventory recovered (manifest b26d84eb, receipt 8928c908 @19:22:31Z)",
+    "F-IVD-47": "receipt chronology reconciled: sealed OD67 receipt created_utc_observed=2026-12-11T18:02:44Z is authoritative machine-observed seal time; the '@14:26Z' figure in my delivered OD67 report was a narrative estimate label - additive correction recorded; creation-of-content vs package-seal vs verification timestamps are distinct events; no record modified",
+    "F-IVD-48": "attempt-2 artifacts: ids 16555746716/16559872835/16561625488/16562255459/16556113048; zips 372/417/182777/182779/76752246 B; members sealed in OD68 manifest",
+    "F-IVD-49": "3.14 env: ci-windows-py3.14, CPython 3.14.10 win32 AMD64, pytest 9.2.0, runner GitHub Actions 1000002823 (attempt 2) / 1000002819-context attempt 1",
+    "F-IVD-50": "mandatory+IV reconciled per authoritative occurrence inventory - section 14 arithmetic verified (256/256, 360/360)",
+    "F-IVD-51": "latest-attempt green (attempt 2 PASS) is separate supplementary evidence; attempt-1 cancelled/FAIL permanent",
+    "F-IVD-52": "merged doc blob f56dbb3c bound in closure-record.json",
+    "F-IVD-53": "parent-stage authority: P11 + OD57 + OD63 define IV-D = consolidated closeout docs for the IV program; consolidated REHP-1C-IV closes with IV-D; REHP-1C parent NOT closed",
+    "F-IVD-54": "REHP-1D preserved as next separately-held substantive dependency (environment identity/readiness; scope recovery not yet authorized)"
+  },
+  "verification_accounting_verified": {
+    "mandatory_individual": "OD59-local 32 + OD60-PR 64 + OD61-MM 64 + OD66-314-leg 32 + OD68 64 = 256/256",
+    "iv_individual": "OD59-local 45 + OD60-PR 90 + OD61-MM 90 + OD66-314-leg 45 + OD68 90 = 360/360",
+    "occurrence_level": "OD66 remains FAIL at workflow level; individual 3.14 outcome counts only as individual evidence"
+  }
+}

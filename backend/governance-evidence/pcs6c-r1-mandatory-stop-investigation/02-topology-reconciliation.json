@@ -1,0 +1,34 @@
+{
+  "schema": "pcs6cr1-topology-reconciliation/v1",
+  "actual_records": 13,
+  "successful": 11,
+  "failed": 2,
+  "required_contexts": {
+    "changes": "SUCCESS",
+    "frontend": "SUCCESS",
+    "tauri-check": "SUCCESS",
+    "backend (3.12)": "SUCCESS",
+    "backend (3.14)": "SUCCESS",
+    "package": "FAILURE",
+    "governance-accept": "FAILURE"
+  },
+  "append_only_correction": {
+    "od136_report_statement": "'3 with unexpected dispositions (package/governance-accept failure)'",
+    "resolution": "That phrasing counted shard-materialization as a third 'unexpected disposition'. Precisely: TWO failed required contexts (package, governance-accept) + the topology discrepancy (13 records vs 9 expected) are DISTINCT discrepancies, not three failed contexts. Recorded append-only; OD136 sealed records unaltered."
+  },
+  "distinctions": {
+    "actual_failed_jobs": [
+      "package",
+      "governance-accept"
+    ],
+    "actual_failed_required_contexts": [
+      "package",
+      "governance-accept"
+    ],
+    "unexpected_substantive_executions": "all substantive jobs were contractually applicable on push; 'unexpected' applies only relative to the authorization's PR-derived expectation",
+    "unexpected_context_dispositions": [
+      "package FAILURE",
+      "governance-accept FAILURE (consequence of package failure propagation)"
+    ]
+  }
+}

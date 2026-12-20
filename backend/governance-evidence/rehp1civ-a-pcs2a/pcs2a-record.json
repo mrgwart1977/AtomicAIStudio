@@ -1,0 +1,65 @@
+{
+ "artifact": "rehp1civ-a-pcs2a-record",
+ "schema": "rehp1civ-a-pcs2a/v1",
+ "created_utc_observed": "2026-12-09T04:35:00Z",
+ "owner_decision": "PCS-2A — PCS-1 acceptance + bounded ROADMAP.md synchronization + combined documentation candidate freeze (local only)",
+ "gate0": {
+  "checkpoint": "d9a137cd979ce04de7c922af1fc6965727f097c8 / 30ef95d450100372b6901bcd9339859fb0848df9",
+  "remote_main_live": "d9a137cd — unmoved",
+  "pcs1_commit": "6ae1d1a01ebb60fcdae5d0b4602483337f143f8e parent d9a137cd — immutable, unamended",
+  "baseline": "4,932 active (DEC-R554-OD13); 4,905 preserved",
+  "tier1": "5aeb48be… / d3b7d962… unchanged",
+  "custody": "11 packages / 85 entries — r544-r1 107b9842(9) r544-r2 838c9991(8) r550 386c3011(11) r551 cd6b02eb(14) r551a 99549242(11) r551b 6bb3867d(10) r551c 73aa5350(5) r552 cb0e7bf1(6) r553 c898ba48(6) r554 374dfbb5(4) pcs1 c0491000(1) — all verified",
+  "closures": "R5.5 + IV-A formally closed; all finding dispositions preserved",
+  "result": "PASS"
+ },
+ "original_worktree_reconciliation": {
+  "head": "b6c84b28bbce53150eaa381ad47bf2139411a7ee on branch impl/u5d0b-rehp-1b-h3-i (user's parallel H3-I line — NOT local main)",
+  "local_main_ref": "main = 3fecfedadc68ce4016dc14e1237526ebf28bcec3 — preserved unreconciled",
+  "modified_tracked": [
+   "backend/governance/budget_ledger.py +16/-4 sha256:5dc41f17899c4a9e",
+   "backend/governance/ecg_runner.py +209/-64 sha256:1c8877df0e8a5e48",
+   "backend/governance/ecg_spec.py +44/-0 sha256:6e21a4ac2f418799",
+   "backend/tests/test_governance_ecg.py +25/-0 sha256:e855ea48a2d21ce9"
+  ],
+  "staged": 0,
+  "untracked_notable": "backend/governance/execution_custody.py, backend/tests/test_governance_execution_custody.py, ci-artifacts-*/ and docs/*-evidence/ artifact dirs",
+  "chronology": "the 4 modifications were recorded at PCS-1 Gate-0 (pcs1-record.json) — established pre-existing relative to PCS-2A; PCS-1 executed exclusively in the isolated worktree so no PCS content could transfer; earlier 'clean worktree' phrasing in R5.5-4 referred to the r544 worktree — reconciled. Authorship/chronology beyond available evidence not inferred.",
+  "pcs_mutation_in_main_worktree": "NONE — verified: only AGENTS.md+ROADMAP.md changed on docs/pcs1-checkpoint-sync; main worktree untouched"
+ },
+ "isolated_worktree": "AtomicAIStudio-pcs1 @ docs/pcs1-checkpoint-sync — clean start (0 porcelain) and clean post-commit; correct ancestry d9a137cd -> 6ae1d1a -> 07c1647",
+ "roadmap_correction": {
+  "file": "ROADMAP.md",
+  "blob_before": "0c5eae5a227b7e06845c5b3ebb64e90ddf09ba53",
+  "blob_after": "0889d31e4db0c4616bc8c03d98bef15abf676eb0",
+  "stat": "1 file changed, 2 insertions(+), 2 deletions(-)",
+  "stale_identified": [
+   "line 50 tail: 'the next separately gated implementation milestone is REHP-1C-IV'",
+   "line 72 row: 'REHP-1C-IV (integrated evidence observation + evaluation) is the next gated implementation milestone'"
+  ],
+  "replacements": "IV-A formally closed (d9a137cd / PR #237 / CI 48204783673 / 4,905→4,932 / DEC-R554-OD13); IV-B onward = next gated stage; all other holds preserved verbatim"
+ },
+ "cross_doc_consistency": "AGENTS.md + ROADMAP.md now agree: checkpoint d9a137cd, baseline 4,932 (previous 4,905 history), DEC-R554-OD13, R5.5+IV-A closed, F243 released, IV-B pending, holds preserved. No further AGENTS.md change needed.",
+ "tier2_reconciliation": {
+  "statement": "371 nodes across 14 files (prior 359/13)",
+  "evidence": "STATICALLY derived: test_governance_aec_eval.py = 9 test funcs, 3 parametrized 2-way => 12 collected nodes; corroborated by delta math (4917-4905=12 at a4c63937-era merge which added that file)",
+  "qualification": "static source-derived count, NOT execution-verified — explicit qualification retained; no collection evidence manufactured",
+  "materially_inaccurate": false
+ },
+ "new_commit": {"sha": "07c1647ed6f23ef5b733a9353d122c3101d150f6", "tree": "5c505cb3ba76336a6760c998f6dd1802723a769b", "parent": "6ae1d1a01ebb60fcdae5d0b4602483337f143f8e", "files": ["ROADMAP.md"], "immediate": "+2/-2"},
+ "combined_candidate_freeze": {
+  "ancestry": "d9a137cd -> 6ae1d1a (AGENTS.md +4/-4) -> 07c1647 (ROADMAP.md +2/-2)",
+  "final_tree": "5c505cb3ba76336a6760c998f6dd1802723a769b",
+  "cumulative_inventory": ["AGENTS.md (+4/-4, blob 3eb7bb09->2239711b)", "ROADMAP.md (+2/-2, blob 0c5eae5a->0889d31e)"],
+  "checkpoint_semantics": "accepted baseline checkpoint remains d9a137cd; docs merge on main would NOT be a new baseline promotion; no predicted future SHA embedded in content",
+  "publication_authorized": false
+ },
+ "publication_plan": {
+  "pcs2b": "push docs/pcs1-checkpoint-sync + open PR (PR legs: changes executes+green; backend312/314, frontend, tauri-check, package path-skipped per classifier — AGENTS.md/ROADMAP.md match no heavy pattern)",
+  "pcs2c": "exact-head merge via gh pr merge --merge --match-head-commit 07c1647; fresh merged-main push run — all six legs execute; backend legs expected 4,932c/4,922p/0f/10s (expectations only, not guarantees)",
+  "pcs2d": "final documentation-synchronization acceptance reconciling publication + merged-main evidence",
+  "each_step": "separate owner authorization"
+ },
+ "limitations": ["original-worktree modification authorship/chronology not provable from digests — declared", "Tier-2 371 statically derived", "remote publication pending"],
+ "result": "PASS"
+}

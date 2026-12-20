@@ -1,0 +1,19 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "07-runtime-accessibility",
+ "schema": "runtime/v1",
+ "python_3_14_7": {
+  "path": "C:\\Python314\\python.exe",
+  "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "pcs6verify_access": "YES - BUILTIN\\Users ReadAndExecute; systemwide install"
+ },
+ "python_3_12_16": {
+  "path": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\python.exe",
+  "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "pcs6verify_access": "NO - lives under gwart's user profile; pcs6verify has no ACE",
+  "p2_obligation": "re-acquire managed copy into a shared location OR targeted ACL grant (owner decision); do NOT grant profile-wide access"
+ },
+ "pwsh7": "ABSENT - U3 OPEN; P2 bounded acquisition plan carried from OD152",
+ "not_executed": true,
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

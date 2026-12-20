@@ -1,0 +1,33 @@
+exec_id=c4b-int-d-change-inventory
+cmd=/c/Users/gwart/AppData/Local/Temp/rr07c-verify/Scripts/python.exe -m governance.verify change-inventory --base b49607276a2f9105a5f337c89fb3ae80f84fc25b --head e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3 --repo ..
+head=e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3
+{
+  "changes": [
+    {
+      "base_sha256": "074b8acdebe9380a12610e5dc39a3f650fff129c0198871ecd1022517f5fb549",
+      "classification": "GOVERNANCE_INFRA_CHANGE",
+      "head_sha256": "3e96a26bb4c908039ed0e9e2861034ff2d8e8af6a4de7a0668141940791f9f65",
+      "path": "backend/governance/evidence_schema.py",
+      "status": "M"
+    },
+    {
+      "base_sha256": "cb80946bcc85e76a599ab624d16164942e132fad48e31be11e384702365c6063",
+      "classification": "MANIFEST_CHANGE",
+      "head_sha256": "21f7e20231195239f971bd0d6c5d3ab5b1840fd67e15368e19a491a44fbcce9c",
+      "path": "backend/governance/protected_manifest.json",
+      "status": "M"
+    },
+    {
+      "base_sha256": "97c1d9a523d49471209edd05c0d0bbaecec9f62e3a7c2291f652a47de34376da",
+      "classification": "GOVERNANCE_TEST_CHANGE",
+      "head_sha256": "74faee688177b7dbc3dd41121aeeb525f0fac5963d77d6f25678ffedff9f9056",
+      "path": "backend/tests/test_governance_verifier.py",
+      "status": "M"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}
+EXIT=0

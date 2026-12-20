@@ -1,0 +1,43 @@
+{
+  "attempt": 1,
+  "branch": "main",
+  "cancelled_leg": {
+    "artifact": "none uploaded (upload step skipped)",
+    "conclusion": "cancelled \u2014 timeout-minutes:75 during session teardown",
+    "duration": "75m15s",
+    "env_key": "ci-windows-py3.14",
+    "job_id": 144626129960,
+    "log": "cancelled-job-144626129960.log"
+  },
+  "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+  "custody": "attempt-1 original run 47210418637",
+  "event": "push",
+  "files": {
+    "governance-evidence/ci-artifacts-merged-main-d159496-attempt1/cancelled-job-144626129960.log": {
+      "sha256": "20ac1efe8d37caf9a98912ec07884b9c88bc98c1f1fd2d750bb6c184ce5446a8",
+      "size": 71667
+    },
+    "governance-evidence/ci-artifacts-merged-main-d159496-attempt1/governance-evidence-backend-312-47210418637-1/evidence-backend-312.jsonl": {
+      "sha256": "31d59130a0cb8c1d2756d711e5c42847fef44d58012b6f66df29107f616d7985",
+      "size": 2721061
+    },
+    "governance-evidence/ci-artifacts-merged-main-d159496-attempt1/raw/a-312.zip": {
+      "sha256": "29a985e340d0b13d9851cb4ee4ba3967175925fadb729f66bf439e87d9de6e9d",
+      "size": 162141
+    },
+    "governance-evidence/ci-artifacts-merged-main-d159496-attempt1/verify-312.json": {
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    }
+  },
+  "run": 47210418637,
+  "successful_leg": {
+    "artifact_id": 15781031107,
+    "created": "2026-12-03T22:37:20Z",
+    "duration": "49m41s",
+    "env_key": "ci-windows-py3.12",
+    "expires": "2027-03-03T21:47:29Z",
+    "job_id": 144626129933
+  },
+  "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b"
+}

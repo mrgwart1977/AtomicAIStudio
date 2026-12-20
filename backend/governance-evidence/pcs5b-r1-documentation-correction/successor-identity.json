@@ -1,0 +1,17 @@
+{
+ "ancestry": "a67bafbc -> 1faa14cc -> c90b528 (linear)",
+ "author_note": "commit author recorded as mrgwart1977 (predecessor 1faa14cc authored as Devin); committer identity difference is metadata-only and preserved as-is - no amend authorized",
+ "authority": "DEC-PCS5B-R1-OD102",
+ "blob_verification": "PASS - git hash-object of working files equals committed blob identities",
+ "branch": "docs/pcs5-post-rehp2-sync",
+ "commit": "c90b528d5eff1b3c3aebf939ff0e82fd3a965430",
+ "committed_blobs": {
+  "AGENTS.md": "fd8f375b197aee7adb906bedcc6c49f9d6425a3c",
+  "ROADMAP.md": "c94c19c53da04315063acf614b19793d4bfb600a"
+ },
+ "kind": "frozen-successor/v1",
+ "no_amend_rebase_push": true,
+ "parent": "1faa14cc56e9d3315460b63fe9df56a2e1a6570a",
+ "tree": "12f39d5ff8f093522d23204c96532815f310ae6f",
+ "worktree_status": "clean post-commit"
+}

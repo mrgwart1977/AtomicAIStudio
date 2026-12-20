@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-ae-qualification",
+ "schema": "qualification-reconciliation/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59 section 11",
+ "preserved_occurrences": [
+  {"id": "Formal-A-collection", "outcome": "4968 collected, exit 0", "raw": "../rehp1civ-b-implementation/raw/A_collect.txt", "qualified": true},
+  {"id": "Formal-B-focused", "outcome": "45 passed, exit 0", "raw": "../rehp1civ-b-implementation/raw/B_focused.txt", "qualified": true},
+  {"id": "Formal-C-related-l2", "outcome": "97 passed, exit 0", "raw": "../rehp1civ-b-implementation/raw/C_l2.txt", "qualified": true},
+  {"id": "Formal-D-infra", "outcome": "87 passed, exit 0", "raw": "../rehp1civ-b-implementation/raw/D_infra.txt", "qualified": true},
+  {"id": "Formal-E-verify-manifest", "outcome": "exit 0, no-structural-failures", "raw": "../rehp1civ-b-implementation/raw/E_manifest.txt", "qualified": true},
+  {"id": "Formal-E-verify-policy", "outcome": "exit 0, no-structural-failures", "raw": "../rehp1civ-b-implementation/raw/E_policy.txt", "qualified": true},
+  {"id": "Formal-E-change-inventory", "outcome": "exit 0, exactly 2 authorized files", "raw": "../rehp1civ-b-implementation/raw/E_changeinv.txt", "qualified": true}
+ ],
+ "fixture_impact_analysis": "The added vendor/ffmpeg fixture does not materially affect A-E qualification: A (collection) is fixture-independent; B/C/D target governance-evaluator paths with no media-binary dependency and passed before correction; E operations verify manifest/policy/diff integrity unrelated to ffmpeg. Originating applicability and verification-input requirements remain satisfied; A-E are reused without re-execution and without aggregation into the F result.",
+ "failed_occurrence": {"id": "Formal-F-full-canonical (OD58)", "disposition": "permanently FAILED — preserved, never reclassified, not counted toward recovery"},
+ "supplementary_occurrence": {"id": "OD59-F-SUPPLEMENTARY-01", "disposition": "separately qualifying — see supplementary-outcome.json"}
+}

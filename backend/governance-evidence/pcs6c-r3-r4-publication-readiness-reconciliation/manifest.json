@@ -1,0 +1,51 @@
+{
+  "schema": "manifest/v1",
+  "namespace": "pcs6c-r3-r4-publication-readiness-reconciliation",
+  "entries": [
+    {
+      "path": "00-f2778-event-inventory.json",
+      "sha256": "e323bc19c3d069f97234f83f01ac04032fb71b03c3be5aad44837367daaea085",
+      "size": 1361
+    },
+    {
+      "path": "01-restoration-ledger.json",
+      "sha256": "014e8fbd2f0427257b134379597c6b5353447d6853c8951cf57aeb774203bb5b",
+      "size": 1778
+    },
+    {
+      "path": "02-source-seal-scope.json",
+      "sha256": "613638004d9214ab3893049af0c15ff8321a14ae322d6c898f851a9fc75433c7",
+      "size": 1038
+    },
+    {
+      "path": "03-verification-integrity.json",
+      "sha256": "851ab908fe7120991a70f37b9691d5a3ddaf185a67dcd49b8bb3a3f744ced1b2",
+      "size": 1480
+    },
+    {
+      "path": "04-authority-reconciliation.json",
+      "sha256": "63ab065e4e04f3957320d4d3155a538f2b958050baedeb9222706bbbf10be1a1",
+      "size": 1007
+    },
+    {
+      "path": "05-successor-acceptance.json",
+      "sha256": "5edbc72e235c243ae76c483db5f6eba13dc227bfe04c0b73c9a34727a17a1d07",
+      "size": 1495
+    },
+    {
+      "path": "06-prospective-publication.json",
+      "sha256": "64aeec887b4ce47962f0c853fb402ae8aba2e7f76a4218e62f5c184d84e39d48",
+      "size": 933
+    },
+    {
+      "path": "07-gate-ledger.json",
+      "sha256": "e42c0f10decb903cf0e57bbb6e23d5fda4409a8cd976ad3ca5de15861bf60c18",
+      "size": 1581
+    },
+    {
+      "path": "08-findings.json",
+      "sha256": "3ff5ade67ab1ec9a6439ca4c48b612fd056c2d53aae51dbf93008cd0b8e90384",
+      "size": 896
+    }
+  ]
+}

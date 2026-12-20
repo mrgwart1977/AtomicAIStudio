@@ -1,0 +1,64 @@
+OD171 / PCS-6C-R3-R32 — COMPLETE PREREQUISITE ASSESSMENT (§13, RR32-15)
+======================================================================
+Performed BEFORE final source/config sealing; chronology recorded.
+
+1. SOURCE APPLICABILITY — SATISFIED (bounded). v3.12.16 tag retrieved; matches
+   managed runtime version. Build-provenance caveat recorded (entry 02).
+
+2. ORIGINAL-QUERY CONTRACT — KNOWN. os.kill(pid,0) = GenerateConsoleCtrlEvent
+   dispatch (entry 04). pid_alive(pid) = try os.kill -> True / except -> False.
+   Original required contract (VS-12): "the unrelated owned child survives" —
+   an IDENTITY-BOUND LIVENESS check. The original query cannot provide it.
+
+3. CALL-SITE INVENTORY — COMPLETE (RR32-14):
+   - harness2.py (cf725a71, and r1/r2/r3 instruments): EXACTLY ONE pid_alive
+     call site — VS-12 survival check at :568 (probe created default Popen,
+     no console group). Required contract: identity-bound liveness. MISMATCH.
+   - launcher.py (ab473dd7): own separate pid_alive (OpenProcess SYNCHRONIZE +
+     WFSO semantics per its implementation) used for duplicate-launch refusal
+     at :36,:80,:122,:136-193. Required contract: "is the launcher-managed
+     child still running" — handle-based check, SELF-CONSISTENT. Not touched.
+   - supervisor2.py: no os.kill(pid,0) liveness use identified in the VS-12
+     path; roster liveness uses its own mechanisms. No global helper change.
+   => The defect is scoped to the VS-12 observation contract only. The shared
+   helper is correct-by-contract for its other uses; no global replacement.
+
+4. REFERENCE-OBSERVATION CONTRACT — KNOWN. Track B = retained Popen handle:
+   WFSO(0) + GetProcessId identity + GetExitCodeProcess + poll(). Authoritative
+   for owned children (handle bound at creation to pid+identity).
+
+5. LEAST-PRIVILEGE DESIGN — DONE. Diagnostic opens ONLY QLI (0x1000) and
+   SYNCHRONIZE (0x100000) handles; never PROCESS_TERMINATE; never closes the
+   borrowed Popen handle; closes every independently opened handle. The
+   original query (os.kill) is executed AS THE OBJECT UNDER TEST — its
+   internal access behavior is the phenomenon being characterized, captured
+   verbatim (result/exception/errno/winerror/message).
+
+6. IDENTITY+TIMING DESIGN — DONE. Per control: probe pid, cmdline, runtime
+   exe hash, account, console state, self pid; checkpoints at ~0/50/500ms/5s
+   sequential (t_mono recorded; not simultaneous); plus post-cleanup T-term
+   terminal observation.
+
+7. SAFE OWNED-PROCESS CLEANUP — DONE. sp.terminate() + bounded WFSO(2000) +
+   terminal observation; only owned probes touched.
+
+8. PROCESS-CREATION BUDGET — ≤20 PROSPECTIVE. Detached run: helper-A 1 +
+   launcher 1 + driver 1 + 10 probes + helper-C 1 = 14. CQ-01 (pcs6verify
+   console, direct python.exe): driver 1 + probe 1 = 2. CQ-02 (gwart console):
+   2. Total 18 ≤ 20. (No process creations this stage — prospective only.)
+
+9. LAUNCHER ADMISSION — FEASIBLE. Existing launcher ab473dd7 byte-identical;
+   cfg schema {cmdline(str),outdir,deadline_s,heartbeat_s} matches
+   oq_cfg_r2.json executed pattern; cmdline string with quoted exe + -B flag
+   (bytecode suppression).
+
+10. EVIDENCE DURABILITY + FAILURE PROPAGATION — DONE. Exclusive-create
+    (O_EXCL) + fsync; nlc/v1 schema; fatal exception => record + stop; missing
+    result file is a visible driver failure to the helper.
+
+11. FINITE DIAGNOSTIC ENDPOINT — DEFINED. After ONE authorized characterization
+    occurrence: reassess retained-handle correction regardless of reproduction.
+    No automatic repeats.
+
+MATERIAL PREREQUISITE GAPS: none outstanding. All 11 satisfied within stated
+bounds => source creation admitted (§14): Track A + Track B both present.

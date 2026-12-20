@@ -1,0 +1,19 @@
+=== PCS-6C-R3-R55B8 / OD210 REGISTRATION ===
+Registered once. Predecessor: R55B7 (Outcome A as amended,
+conditionally accepted per OD210 §2). Scope: plaintext retention
+authority + historical execution reconciliation + conditionally
+authorized controlled archive preservation (primary D:, backup E:,
+sequential gates 0-8).
+
+Owner selections (§3): plaintext architecture ACCEPT; complete
+retention scope; post-seal inventory + envelope reconciliation
+authorized; primary creation TRUE subject to mandatory admission;
+backup transfer TRUE separately subject; keygen/encrypt/decrypt/
+identity-access FALSE; evidence deletion FALSE; publication/
+integration/promotion FALSE; behavioral execution FALSE.
+
+Consumed so far: canonical invocations 0; crypto invocations 0;
+behavioral 0; destination writes 0 (paused at Gate 5 pending
+numerical admission — see 11).
+
+Package created = authorized governance-evidence writes.

@@ -1,0 +1,29 @@
+{
+ "branch": "impl/rehp2-dependency-lock-foundation",
+ "commit": "bd56b4478047a80cc22c0dc73b05de0c7434de32",
+ "cumulative_vs_main": {
+  "commits": 3,
+  "deletions": 7,
+  "files": 9,
+  "insertions": 2986
+ },
+ "dual_digests": {
+  "canonical_set_sha256": "41191c2846f535016552408eee29abb3d4d5f724d74ea17593d4ea80a04691bf",
+  "collection_order_sha256": "3dcaaca21377167a65ddabe4cbf00648f094725e591b76a5da90bc9e58abecbc",
+  "count": 5110,
+  "recipes": [
+   "nodeid-set-lf-utf8/v1",
+   "nodeid-order-lf-utf8/v1"
+  ],
+  "recomputed": true
+ },
+ "foundation": "5a839fb2c9f573a7528f5956a60f8750e6549984",
+ "immediate_diff": {
+  "deletions": 43,
+  "files": 8,
+  "insertions": 882
+ },
+ "parent": "c27ca005ec1b778b030b4bcc144b1b6ac858d358",
+ "schema": "r2p-candidate/v1",
+ "tree": "3b389bbb405b19a7dea020137d37da2c2bb91c4f"
+}

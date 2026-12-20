@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1d0-scope",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T22:38:14Z",
+ "root": "backend/governance-evidence/rehp1d0-scope",
+ "note": "OD70 - REHP-1D authoritative scope recovery + readiness assessment; ratified scope recovered (env identity + D2 resolved inventory); gap = missing resolved-inventory artifact; recommended alternative C bounded implementation; no implementation authorized",
+ "entries": [
+  {
+   "path": "assessment-and-boundary.json",
+   "sha256": "daec6f66bdf3bf464d52248a620a43b41933751e2269122e545ee95190dfb6c9",
+   "bytes": 5797
+  },
+  {
+   "path": "scope-recovery-and-matrix.json",
+   "sha256": "84ac7fd31b21b605aeacd8b85ac2d27deb6ee26bf2aa62e52ade6f286bcb92f1",
+   "bytes": 6954
+  }
+ ]
+}

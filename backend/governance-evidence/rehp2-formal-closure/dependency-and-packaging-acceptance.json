@@ -1,0 +1,20 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "d4": {
+  "backend-312": "middleware_reached, provider_call_count=1, pass",
+  "backend-314": "middleware_reached, provider_call_count=1, pass"
+ },
+ "d_pub_1_4": "all four corrections exercised on merged main (atomic publish, residue rejection, workflow expression integrity, packaging comparison)",
+ "installer": {
+  "artifact": "NSIS installer produced by package job",
+  "disposition": "retained, NOT released/distributed/installed",
+  "size_bytes_approx": 76700000
+ },
+ "kind": "dependency-packaging-acceptance/v1",
+ "roles": {
+  "backend-312": "init -> resolver acquire+verify -> pip 26.3 bootstrap+identity -> emit -> wheelhouse 39 pass -> verify 0 unexpected/0 missing/0 residue -> offline install -> editable -> env emit bound -> drift pass",
+  "backend-314": "identical chain, 39 wheels",
+  "package": "identical chain, 38 wheels; producer success; reference transfer; actual packaging comparison PASS"
+ },
+ "wheel_populations": "39/39/38 exactly; hash+size verification complete; zero .part residue"
+}

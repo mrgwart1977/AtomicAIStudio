@@ -1,0 +1,54 @@
+{
+  "artifact": "b3c-c3-j1-j8-recovery2-reconciliation",
+  "J1_preservation": "bdf0e3f (tree 56cc3169e0441201b71e8b2d7324a71f124026f6) and a8f9145 (tree a0c3b17f6e492bab2935a70a564607ef11acd496) both parented by 83a8fce; both branches retained unpushed; no remote refs",
+  "J2_second_failure_accounting": {
+    "A": "4621 = 4535 + 86 (73 original + 13 H5), once, PASS",
+    "B": "86 collected, 83 passed, 3 failed, 5.09s, once, FAIL — evidence: recovery-failure-a8f9145.json sha b852bef6…; console overflow d4b695b9",
+    "failures": [
+      {"node": "test_oversized_record_refused", "mechanism": "expected BOUND_RECORD, got BOUND_METADATA_NODES — pad nodes>512 preempted record-size check during _norm"},
+      {"node": "test_same_attempt_conflicting", "mechanism": "CONTAINMENT refusal from raced ns.mkdir FileExistsError"},
+      {"node": "test_distinct_attempts", "mechanism": "same CONTAINMENT mechanism"}
+    ],
+    "independent_mechanisms": "exactly two: test-side bound arithmetic (1 node) + module mkdir race (2 nodes); no third mechanism",
+    "unexecuted_assertions": "the 3 intended assertions were not satisfied — CONTAINMENT/BOUND_METADATA_NODES are wrong dispositions, not verified-correct outcomes"
+  },
+  "J3_f1_f2_preservation": "a8f9145 retains F1 profile_id fixture + F2 (KeyError,TypeError)->RESULT_INVALID guard + 13 H5 tests; B run shows all 13 H5 + 73 fixture-path nodes passed; transfer is verbatim",
+  "J4_f3_bound_analysis": {
+    "applicable_bounds_ordered": "input canon <= 262144 (MAX_INPUT_BYTES, checked in _snap_norm) -> metadata-node count <= 512 (inside _norm) -> record canon <= 131072 (MAX_RECORD_BYTES, checked post-validation)",
+    "isolation_requirement": "payload must exceed 131072 canonical record bytes while staying: strings<=4096 chars / <=16384 utf8 bytes, nodes<=512, depth<=8, metadata groups<=8, input<=262144",
+    "construction": "metadata={'pad': ['x'*4000]*34} — 34 strings x4000 ASCII chars: chars 4000<=4096, bytes 4000<=16384; payload canon ~136,102 + record ~2.9KB = ~139,000 bytes: >131072 (BOUND_RECORD reached) and <262144 (input bound not exceeded); nodes ~80<512; depth ~4<8; groups 1<=8",
+    "precondition_assertions": "compute rec canon bytes independently in test; assert >MAX_RECORD_BYTES and <=MAX_INPUT_BYTES and all-string-length<=4096 — establishes the intended bound is isolated before asserting BOUND_RECORD",
+    "preserves_identity": "test_oversized_record_refused node identity preserved; assertion stays BOUND_RECORD"
+  },
+  "J5_f4_race_analysis": {
+    "mechanism": "_resolve_namespace(create=True): ns.exists()==False in both racing threads -> both call ns.mkdir() -> loser raises FileExistsError -> mapped to CONTAINMENT (wrong disposition — a legit concurrently-created dir is not a containment violation)",
+    "correction": "ns.mkdir(exist_ok=True) inside try; then UNCONDITIONAL containment revalidation (islink, reparse-bit, is_dir) — FileExistsError on non-directory still propagates through except OSError->CONTAINMENT; regular file -> not is_dir -> CONTAINMENT; symlink -> islink -> CONTAINMENT; junction/reparse -> reparse -> CONTAINMENT; legit raced dir -> passes",
+    "not_eliminated": "revalidation does not claim to eliminate all filesystem races — it eliminates the spurious mkdir-race refusal only; lock/tmp remain atomic exclusive-create"
+  },
+  "J6_equivalent_init_review": {
+    "sites_reviewed": ["ns.mkdir (the only check-then-create — corrected)", "lock os.open O_EXCL — atomic exclusive-create; FileExistsError->CONTENTION is the intended refusal, not a race defect", "tmp os.open O_EXCL — same atomic semantics; stale tmp -> CONTENTION (bounded conservative refusal surfaced by reconcile; documented limitation)", "read/reconcile paths — create=False, never create"],
+    "conclusion": "mkdir is the only site needing the correction; no other independent defect found"
+  },
+  "J7_concurrency_regressions": [
+    "concurrent first publish on absent namespace, barrier-forced double-arrival at mkdir via patched Path.mkdir — assert no CONTAINMENT reason, outcomes in legal set, 1 file",
+    "concurrent first publish same-attempt same-content (4 racers, absent ns) — legal set + 1 file",
+    "concurrent first publish same-attempt conflicting — kinds subset {published,refused(ATTEMPT_CONFLICT|CONTENTION)}, 1 file, no CONTAINMENT",
+    "concurrent first publish distinct-attempt — each published or refused(CONTENTION only), no CONTAINMENT",
+    "pre-created namespace dir -> publish succeeds (legit existing dir adopted as namespace root)",
+    "pre-held .lock -> CONTENTION preserved (existing test retained)"
+  ],
+  "J8_substitution_regressions": [
+    "ns path is a regular file -> publish refused CONTAINMENT; file bytes unchanged",
+    "ns path is a regular file -> reconcile refused CONTAINMENT (read-only, no adoption)",
+    "ns reparse/symlink -> simulated via _reparse_flag on fabricated st_file_attributes (actual junction creation not relied upon; distinguished as simulation)",
+    "ancestor unsafe component -> existing TRAVERSAL coverage retained",
+    "lock substitution (.lock regular file) -> CONTENTION (existing test retained)",
+    "read-only against absent namespace -> absent + no mutation (existing test retained)",
+    "all refused outcomes carry the five non_activation declarations"
+  ],
+  "correction_boundary": "module: mkdir exist_ok + unconditional revalidation (~8 lines); test: F3 payload+preconditions + ~10 new J7/J8 nodes; c1/c2 byte-identical",
+  "architecture_preservation": "F3 is test-side only; F4 tightens an implementation detail within the ALREADY-RATIFIED publication protocol — no change to four-layer identity, schema, attempt protocol, commit point, cancellation, bounds, capacity, coordination model; no second ledger; no mutable index; no new contract/dependency",
+  "engineering_plan": "E1 = python -m pytest tests/test_qualification_c3.py -q on corrected working tree with recorded identities -> if pass: static review + freeze; if F3/F4-scope failure: one bounded fix + E2; any other failure: stop",
+  "expected_final_inventory": "86 + ~10 new = ~96 (actual N via fresh collection); expected A collection ~4631",
+  "material_blocker": "NONE — all corrections inside the 2-file boundary"
+}

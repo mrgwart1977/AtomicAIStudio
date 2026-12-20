@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1bh3-i-acceptance-baseline-promotion",
+ "schema": "rehp1bh3i-acceptance-promotion/v1",
+ "created_utc_observed": "2026-12-07T06:22:00Z",
+ "authorization": "DEC-REHP-664 (conditional, exercised only after Stage V passed completely)",
+ "promoted_at_utc_observed": "2026-12-07T06:22:00Z",
+ "backdating": "none - recorded at actual observation time after successful verification",
+ "basis": {
+  "merged_main_commit": "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+  "merged_tree": "af69b051f21119b0b8aaaf47619e59b754197df1 (= immutable candidate tree, exact equivalence)",
+  "fresh_merged_main_ci": "run 47753651771 attempt 1 push, all six contexts success",
+  "local_verification_basis": "successful Formal F-R1 on immutable candidate 36b4c6eba31cb037c12ae54f1275153d5c37fc83 (canonical 8d05ff1b55acb5b200756522774d29fee00a054dfba938f9810af09d6c755fdd, 4829/17/0 exit 0), associated via exact tree equivalence - NO fresh post-merge local verification claimed"
+ },
+ "promotion": {
+  "from": 4817,
+  "to": 4846,
+  "backend_collection": 4846,
+  "ci_passed": 4836,
+  "ci_skipped": 10,
+  "local_passed": 4829,
+  "local_skipped": 17,
+  "combined_focused_regressions": 116,
+  "original_h3i_additions": 26,
+  "components_guard_additions": 3,
+  "total_new": 29,
+  "new_allocation": {"test_governance_execution_custody.py": 28, "test_governance_ecg.py": 1},
+  "tier2_governance_infrastructure": 300,
+  "protected_membership": 2190,
+  "protected_files": 23,
+  "conditional_local_exceptions": 6,
+  "migration": "0030_u4",
+  "uem": 12, "tei": 32, "aec": 53, "verifier_reporter": 87, "qualification": 193, "enrollment": 227
+ },
+ "scope": "acceptance-evidence operation only; no documentation commit, no source change, no membership/policy change, no additional PR",
+ "holds": "no merge-side effects: branch impl/u5d0b-rehp-1b-h3-i-r3 preserved, worktrees untouched, all section-14 holds preserved"
+}

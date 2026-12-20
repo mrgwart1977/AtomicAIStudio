@@ -1,0 +1,50 @@
+{
+ "artifact": "rehp1civ0-gate0a-checkpoint",
+ "schema": "rehp1civ0-gate0a/v1",
+ "created_utc_observed": "2026-12-08T02:12:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API timestamps authoritative for remote events",
+ "dec": "DEC-REHP-1146..1195 (Gate 0 + Gate 0-F181 + Gate 0A)",
+ "gate0_checkpoint": {
+  "remote_main": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 (fresh ls-remote)",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "ordered_parents": ["9ca149498185522a21293b1df08e408f896c5565", "754ea47e4ce542534d247a448da3d66fc3a7904e"],
+  "pr235": "MERGED 2026-12-08T00:33:12Z; branch impl/u5d0b-rehp-1b-h-closeout preserved @754ea47e",
+  "merged_main_ci": "47954765231 attempt 1 push; all six contexts EXECUTED success (b312 58m14s / b314 52m56s)",
+  "baseline": "4905 collection / 4895+10s CI leg / 4888+17s local / 175 core / 359 tier2 / 2190-23 protected / 6 exceptions / 0030_u4 - UNCHANGED"
+ },
+ "gate0_closure": {
+  "h4_closure_effective": "2026-12-08T01:38:00Z (h4-closure.json)",
+  "consolidated_closure_effective": "2026-12-08T01:39:00Z (consolidated-rehp1bh-closure.json)",
+  "closure_manifest": "847d4671a666f8d68d78a023472a95939a71a8bdab6fe4668c4c6c623be940dc @3664B/22 re-hashed; all 22 entries re-hash; receipt binds",
+  "baseline_association": "create-only, no promotion (baseline-association.json binds merge 5ef7a9ca to unchanged 4905 baseline)"
+ },
+ "gate0_membership_policy": {
+  "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a RECOMPUTED (2190 nodes)",
+  "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b RECOMPUTED (6 exceptions)"
+ },
+ "gate0_infrastructure": {
+  "ruleset": "26991619 ACTIVE",
+  "otel_pin": "opentelemetry-api==1.45.3 backend/pyproject.toml",
+  "backend_ceilings": "timeout-minutes 75 x2 in ci.yml",
+  "migration_head": "0030_u4",
+  "non_activation": "all five declarations preserved"
+ },
+ "gate0_fingerprints_worktrees": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED",
+  "worktree_count": 9,
+  "h3i_six_digests": "ALL MATCH (5dc41f17/1c8877df/6e21a4ac/85f70b99/e855ea48/2e51a862)",
+  "hx05_local_association": "local F canonical cebcef4c under HX-05 preserved"
+ },
+ "f181": {
+  "classification": "reporting-only count omission; all 13 required rows contemporaneously verified",
+  "corrective_association": "f181-corrective-association.json",
+  "no_manifest_omission": true
+ },
+ "original_authority": "REHP-1C ratified architecture recoverable under rehp1c0/rehp1c1/rehp1c2/rehp1c3 evidence + retained docs; original 1C-IV provisional boundary: backend/governance/evidence_observe.py + aec_eval.py + one integrated test module (exact name recoverable)",
+ "scope": "READ-ONLY source/evidence inspection + architecture comparison + requirement reconciliation + prospective regression design + create-only evidence publication",
+ "prohibited": "implementation, test execution, env provisioning, branches, worktrees, candidates, commits, pushes, PRs, merges, CI dispatch, baseline promotion, operational adoption, qualification, activation",
+ "budget": "Gate0+0A + bounded source/historical reconciliation + alternatives + D1-D20 + historical cases + P1-P20 + regression inventory + create-only evidence",
+ "mandatory_stop": "checkpoint/closure/authority/source-census/requirement discrepancy; need for execution or mutation",
+ "gate0_result": "ALL CHECKS PASS"
+}

@@ -1,0 +1,72 @@
+OD171 / PCS-6C-R3-R32 — PROSPECTIVE PLAN SEAL (§16, RR32-18)
+===========================================================
+Sealed before final source/config sealing. No post-seal expansion.
+
+SOURCE DESTINATION: C:\Projects\atomic-ai-studio\.od171-prep\
+                    native_liveness_characterization.py (ONE new executable
+                    diagnostic source; entry 07 = sealed byte copy).
+CONFIG DESTINATION: .od171-prep\nlc_detached_cfg.json (ONE immutable JSON cfg;
+                    entry 08). Console contexts need no cfg (typed commands).
+STAGING: future stage may copy source+cfg under D:\pcs6-verify\ as required by
+         the pcs6verify account; byte-identical copies only.
+
+PERMITTED API CALLS (diagnostic-initiated, least privilege):
+  os.kill(pid, 0)                      — OBJECT UNDER TEST (Track A query)
+  OpenProcess(0x1000 QLI, pid)         — existence/identity open + immediate GLE
+  OpenProcess(0x100000 SYNCHRONIZE, pid) — sync-only open + immediate GLE
+  GetProcessId(handle)                 — handle->pid identity binding
+  GetProcessTimes(handle)              — creation-time identity evidence
+  WaitForSingleObject(handle, 0)       — Track B wait state
+  WaitForSingleObject(handle, 2000)    — bounded cleanup wait only
+  GetExitCodeProcess(handle)           — exit-code interpretation (259 handled)
+  IsProcessInJob(handle, NULL)         — ambient job membership (no job handle)
+  GetConsoleWindow / GetConsoleProcessList — context recording only
+  Popen.poll()                         — Popen-side comparison (not identity)
+  Popen.terminate()                    — owned-probe cleanup ONLY
+FORBIDDEN: PROCESS_TERMINATE access right on any open; OpenProcess on any
+  non-owned pid; closing borrowed Popen handles; ambient-job handle
+  acquisition; job assignment changes; probe respawn/retry/replacement;
+  native termination experiments beyond owned-probe cleanup.
+
+OWNED-PROCESS CONTRACT (RR32-19): one Popen probe per control; code
+  "import time;time.sleep(30)" (matches VS-12 probe); default creation flags;
+  sys.executable (managed 3.12.16) with -B; parent = the driver process;
+  account = the invoking account; retained handle binds pid at creation;
+  diagnostic-opened handles closed immediately; borrowed handle never closed.
+
+OBSERVATION SCHEDULE (RR32-22): per control, sequential checkpoints at
+  approx 0ms / 50ms / 500ms / 5s post-creation (t_mono recorded; not
+  simultaneous), plus one enumerated post-cleanup T-term observation.
+  Max 48 scheduled checkpoints stage-wide (12 controls x 4).
+
+REAL VS SYNTHETIC: all probes are real OS processes; "synthetic" refers only
+  to the governance program's synthetic workloads — no synthetic liveness.
+
+EXPECTED RESULT CATEGORIES (RR32-27/28): per control, classification set —
+  ANOMALY_REPRODUCED (kill_result=exception on a live probe),
+  ANOMALY_NOT_REPRODUCED (kill_result=ok on live probe),
+  PROVENANCE_NARROWED (OpenProcess GLE / handle_pid divergence localizes the
+    failing sub-operation), PROVENANCE_UNRESOLVED,
+  REFERENCE_CONSISTENT / REFERENCE_FAILED (Track B),
+  EVIDENCE_INCOMPLETE (missing/malformed records).
+
+MANDATORY STOPS: any non-owned pid observed; any handle-closure violation;
+  probe pid reuse suspicion (GetProcessId mismatch on live WFSO); evidence
+  write failure; control fatal exception (driver records and halts);
+  resource ceiling breach; unauthorized context change.
+
+EVIDENCE SCHEMA: nlc/v1 — {schema,context,t,runtime{exe,version,exe_sha256},
+  account,source_sha256,controls:[{control,context,t,pid_self,console,probe,
+  checkpoints:[{label,t,t_mono,track_a_kill,openprocess_qli,openprocess_sync,
+  track_b{handle_pid,pid_match,wfso,wfso_gle,exit_code,creation_time,
+  in_any_job,poll,reference}}],cleanup,terminal}],summary}.
+  Publication: exclusive O_EXCL create + fsync; nlc-<context>-results.json.
+
+PROCESS-CREATION ACCOUNTING (prospective ≤20): detached run 14
+  (helper-A, launcher, driver, 10 probes, helper-C) + CQ-01 2 + CQ-02 2 = 18.
+MAX ELAPSED/STORAGE: driver deadline 180s per context; ~85s/probe-x10 worst;
+  evidence est. <2 MiB total.
+
+STATIC ACCEPTANCE METHOD: non-executing source review (line-level), JSON
+  validity check, schema/path/flag verification vs launcher contract, seal
+  hashes. No py_compile/import/execution — performed and recorded (entry 09).

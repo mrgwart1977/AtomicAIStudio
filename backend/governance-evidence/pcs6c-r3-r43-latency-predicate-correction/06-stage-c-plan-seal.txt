@@ -1,0 +1,57 @@
+R43 STAGE-C CORRECTION PLAN SEAL — sealed 2026-12-19 before r4 creation.
+
+PREDECessor (sealed, immutable)
+  .od176-prep/harness2_owned_observation_r3.py
+  9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a 47750B
+SUCCESSOR
+  .od183-prep/harness2_owned_observation_r4.py — byte-copy of r3 + 2
+  expression replacements; fresh isolated dir; established r-naming.
+
+CONFIRMED SITES (literal source, inherited from cf725a71 :513/:611)
+  :537 VS-02 expect: ...(r["latency"]["T3_minus_T2"] or 9) <= 5)
+  :635 VS-18 expect: and (r["latency"]["T1_minus_T0"] or 9) <= 0.5
+  precedence verified: parenthesized `or` evaluates first, then compare —
+  NOT x or (9<=limit). Both are falsy-zero conflation defects.
+
+SIBLING AUDIT (complete r3 source, targeted)
+  Only these two truthiness-based numeric fallbacks exist. Safe/unchanged:
+  :216/:247/:266 boolean-or guards; :419-420 explicit `is None` (the
+  CORRECT pattern); :522 boolean-or; `.get(...) or {}` dict defaults.
+  No third material sibling — no scope expansion.
+
+MEASUREMENT CONTRACT (recovered from actual code)
+  producer: run_case latency block from supervisor-internal `t` fields.
+  domain: non-negative floats (rounded deltas); 0.0 legitimate (same-tick).
+  missing rep: None (sole authoritative missing value). types: float/None.
+  thresholds: VS-02 <=5 (inclusive); VS-18 <=0.5 (inclusive) — preserved.
+  malformed/non-finite: not produced upstream (excluded domain; same
+  exception path preserved on TypeError either way).
+
+DESIGN: Option B (owner-preferred presence+threshold, no artificial
+  fallback):
+  :537 -> r["latency"]["T3_minus_T2"] is not None and
+          r["latency"]["T3_minus_T2"] <= 5
+  :635 -> r["latency"]["T1_minus_T0"] is not None and
+          r["latency"]["T1_minus_T0"] <= 0.5
+
+TRUTH TABLE (static reasoning; authoritative domain floats>=0/None)
+  input    | old (x or 9)<=L | new is-not-None+<=L | expected | change
+  None     | 9<=L F          | False               | reject   | none
+  0.0/-0.0 | 9<=L F (BUG)    | True                | accept   | THE FIX
+  0.01     | T               | T                   | accept   | none
+  L-eps    | T               | T                   | accept   | none
+  L        | T               | T                   | accept   | none
+  L+eps    | F               | F                   | reject   | none
+  huge     | F               | F                   | reject   | none
+  False    | 9<=L F          | T (False==0.0)      | malformed/excluded
+           |                 |                     | domain; consistent
+           |                 |                     | w/ zero-acceptance |
+  "x"/nan  | TypeError       | TypeError           | excluded | none
+  Only the falsy-zero rows change — exactly F-2-843's scope.
+
+PRESERVED: helper, call site, STOP_OK, WAIT_FAILED, thresholds, roster,
+  ledger, abort, override, cleanup, launcher/runtime, all other bytes.
+DIFF EXPECTATION: exactly 2 changed lines (:537, :635).
+STATIC ACCEPTANCE: read-only diff + grep/read inspection ONLY — NO
+  in-memory compile of the candidate (OD182 sec.20 prohibits it).
+STOPS: any unexpected diff region/helper touch/extra sibling -> halt.

@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-PCS5B-R1-OD102",
+ "cumulative_numstat_vs_main": "AGENTS +4/-4, ROADMAP +3/-3 (base a67bafbc) - 2 files total",
+ "immediate_numstat": "AGENTS +3/-3, ROADMAP +3/-3 (parent 1faa14cc)",
+ "kind": "boundary-verification/v1",
+ "new_tracked_files": 0,
+ "no_executable_workflow_test_dependency_manifest_policy_registry_digest_changes": true,
+ "no_pytest_collection_ci": true,
+ "policy": "d3b7d962",
+ "skip_registry": "unchanged",
+ "tier1": "2190+12 unchanged",
+ "tier2": "574/17 descriptive",
+ "tracked_files_changed": [
+  "AGENTS.md",
+  "ROADMAP.md"
+ ],
+ "worktree_preservation": "b6c84b28 +4/+294/-68, stale main 3fecfeda, all worktrees preserved"
+}

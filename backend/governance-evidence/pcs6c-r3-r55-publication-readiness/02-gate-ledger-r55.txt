@@ -1,0 +1,38 @@
+R55 STRUCTURED GATE LEDGER (32 gates, one classification each)
+A-01 authorities: remote HEAD=21c84a6c verified via ls-remote ... PASS
+A-02 custody: ledger 200/3124 vs mechanical 2879 -> variance
+     recorded (F-2-849 i5), per-package manifests verified ... PASS
+A-03 r6/drivers/lineage verified unchanged ... PASS
+A-04 R54 ledger 35/35 + package 4/4 verified ... PASS
+A-05 R52 acceptance preserved, not reopened ... PASS
+B-01 OQ count discrepancy reconciled: 14 SQSE + 8 SSE = 22 ... PASS
+B-02 F-2-836 attribution corrected: 3 occurrences R41/R45/R52 ... PASS
+B-03 F-2-836 closure remains supported post-correction ... PASS
+B-04 D2 eight closures re-verified, limitations recorded ... PASS
+B-05 SSE static-acceptance authority: r2/r3 correction authority
+     covers code-verified fault paths; recorded as bounded ... PASS
+B-06 U3 supersession remains supported ... PASS
+B-07 candidate retention supported; no tooling destination ... PASS
+B-08 F-2-849 instances 3/4/5 registered (reporting-control) ... PASS
+B-09 pre-U3 findings: 8 assessed, preserved, none PCS-6-gating
+     locally; each retains own owner scope ... PASS
+C-01 working clone identified: impl/u5d0b-rehp-1b-h3-i @b6c84b28 ... PASS
+C-02 clone 8 behind origin/main; uncommitted ECG work recorded ... PASS
+C-03 remote authority 21c84a6c confirmed (ls-remote, no ref update) ... PASS
+C-04 publication must use clean workspace at 21c84a6c — clone
+     preserved untouched ... PASS
+D-01 corpus boundary: 279 dirs / 240 manifested / 3670 files ... PASS
+D-02 size: 2.00GB; 2934 unique; 716 dup-content; 137 >1MB ... PASS
+D-03 secrets scan: 0 real (7 false-positive "risk-" substrings) ... PASS
+D-04 redistribution: installer binaries owner-redistributable but
+     unsuitable for Git (>25/100MB); archive tier required ... PASS
+D-05 path portability: package-relative, self-contained ... PASS
+D-06 classification: text+manifests->Git; >1MB->archive tier ... PASS
+D-07 corpus completeness: publication+archive covers 100% ... PASS
+E-01 strategy B selected: Git records+text / archive binaries ... PASS
+E-02 prospective clean-workspace procedure defined ... PASS
+E-03 prospective R56/R57/R58 plans defined ... PASS
+E-04 staged-diff allowlist controls defined ... PASS
+F-01 zero governed executions; zero publication ... PASS
+F-02 outcome B selected: archive-destination owner decision required ... PASS
+ACTUAL: 32 expected, 32 present, 32 PASS.

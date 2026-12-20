@@ -1,0 +1,14 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "09-p2-p3-boundaries",
+ "schema": "stages/v1",
+ "P2": "runtime acquisition+qualification: official pwsh7 MSI (owner-approved version, signature+digest verify, per-user or per-machine install), 3.12.16 accessibility for pcs6verify (managed copy or targeted ACL), runtime identity re-verification",
+ "P3A": "narrow harness implementation: deterministic sync barriers (F-2-797), non-bypassable abort at every block incl. custom (F-2-798), centralized state-aware finalization (F-2-799); supervisor2.py unchanged pending sync-RDCW architecture disposition",
+ "P3B": "fresh synthetic qualification - all 36 VS identities + VS-14B carried unless owner-approved consolidation",
+ "blocked_on": [
+  "owner decision on account-vs-workspace runtime placement",
+  "sync-RDCW prospective architecture disposition (F-2-800)",
+  "P3 implementation authority"
+ ],
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1civ-a-r4-pr-state",
+ "schema": "rehp1civ-a-r4-pr/v1",
+ "created_utc_observed": "2026-12-08T14:35:00Z",
+ "before": {
+  "draft": true,
+  "head": "a4c639370cb65a96dd1726ab97fe90494b44422f",
+  "base": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+  "state": "CLEAN"
+ },
+ "after_ready": {
+  "draft": false,
+  "mergeable": "MERGEABLE",
+  "state": "CLEAN"
+ },
+ "after_merge": {
+  "state": "MERGED",
+  "closed": true
+ },
+ "new_blockers": "none"
+}

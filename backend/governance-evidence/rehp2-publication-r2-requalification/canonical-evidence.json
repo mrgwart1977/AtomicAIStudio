@@ -1,0 +1,24 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "collection": {
+  "identical_py312_py314": true,
+  "nodes": 5122
+ },
+ "digests": {
+  "order": "188e4100a5511dab7d48329d00fd4261c38381ff1c56b982ede4b1853259a1ee",
+  "set": "e237b387063af1d8cd25836aafac3b276d9097a9705b861821648683e4c8c957"
+ },
+ "evidence_verify": "no-structural-failures; 17 skips all approved",
+ "families": "IV45/1D42/1E30/TEI32/dep_lock70/verifier84 all pass",
+ "immutability": "candidate frozen pre-canonical; post-execution identity verified",
+ "kind": "canonical-evidence/v1",
+ "mandatory_32": "all pass",
+ "ratified_anchors": "manifest+policy --require-ratified pass in canonical env",
+ "source": "OD91 RP-R1-V1..V8 cycle on candidate 033ad51 (rerun prohibited under OD92)",
+ "v7": {
+  "duration_s": 1809.32,
+  "failed": 0,
+  "passed": 5105,
+  "skipped": 17
+ }
+}

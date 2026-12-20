@@ -1,0 +1,23 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "03-launcher-recon",
+ "schema": "recon/v1",
+ "authorized": "pythonw.exe launcher.py oq_cfg_r2.json",
+ "attempt1": {
+  "exe": "pythonw.exe",
+  "result": "silent json.load crash - no child",
+  "console": "none (windowless host)"
+ },
+ "attempt2": {
+  "exe": "python.exe",
+  "result": "launcher ran -> detached child -> EXITED rc=1",
+  "console": "console-attached host (advised for error visibility)"
+ },
+ "F-2-837": {
+  "status": "REGISTERED-DEVIATION",
+  "desc": "executed launcher host = python.exe, not authorized pythonw.exe - sibling binary same 3.12.16 build; the GOVERNED child still received identical DETACHED_PROCESS|CREATE_NEW_PROCESS_GROUP flags from launcher's own creationflags - child topology unchanged; launcher host console association differs"
+ },
+ "child_flags": "DETACHED (0x8|0x200) in both intended paths - unchanged",
+ "probe": "driver-spawned default Popen (uncontained-by-design), sys.executable python.exe -B -c",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

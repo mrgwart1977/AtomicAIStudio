@@ -1,0 +1,49 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "entries": [
+  {
+   "bytes": 38127,
+   "path": "candidate-diff.txt",
+   "sha256": "358d6009a8c1a66b28e70b7611fd3db644820317be5d05956dfdcb4f61dffc64"
+  },
+  {
+   "bytes": 544,
+   "path": "candidate-identity.json",
+   "sha256": "cffab2a6c133c1bb87caa996a5b508eb3846774ac44edcbb959e870600501c49"
+  },
+  {
+   "bytes": 868,
+   "path": "custody-and-activation-verification.json",
+   "sha256": "a8467c2ce68f6f8943ac4a80a9d0a76cc88ed7249ba72962d94ec984e1708a32"
+  },
+  {
+   "bytes": 2670,
+   "path": "documentation-inventory-and-provenance.json",
+   "sha256": "8e80921e1c3bab826011118791d7a2197bd4c031038d4156d5829be4422e3420"
+  },
+  {
+   "bytes": 3324,
+   "path": "gate-ledger.json",
+   "sha256": "79457c977aeff81158b242431479fd6b18d4ee204086740139d8049ba467c692"
+  },
+  {
+   "bytes": 1309,
+   "path": "historical-authority-clarification.json",
+   "sha256": "ff439456f6a37944e5c8f83d421962c49382d567fdba92a07940925d3802e78b"
+  },
+  {
+   "bytes": 674,
+   "path": "preservation.json",
+   "sha256": "a2dfc87a3076427af88c6b9ccccd7fa4ea461aadfdd5f4d77eadb6c0de37f23c"
+  },
+  {
+   "bytes": 964,
+   "path": "static-verification.json",
+   "sha256": "be95e059d22612be1ab6b4e469b4fcb908e97030671512c160d47a9d3bd8dee3"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "A - documentation-only candidate 1faa14cc prepared and statically verified; publication held",
+ "package": "pcs5a-post-rehp2-documentation",
+ "seal": "2026-12-13T17:48:34Z"
+}

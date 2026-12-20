@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1e1-fixture-environment-preflight",
+ "schema": "rehp1e1-preflight/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "interpreter": {
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug 5 2026) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python.exe",
+  "env_key": "local-windows-py3.14",
+  "note": "shared main-worktree venv; no dependency installation or upgrade performed"
+ },
+ "venv_strategy": "shared main-worktree venv (prior-worktree convention); no installs/downloads/upgrades",
+ "ffmpeg_fixture": {
+  "authority": "OD78 section 17 fixture copying under existing approval (backend/ffmpeg-manifest.json archive sha256 b0981aea, build n9.0.2-48-gd4070a14ce win64-lgpl-shared-9.0)",
+  "source": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/vendor/ffmpeg (previously fetched + sha256-verified)",
+  "destination": "C:/Projects/atomic-ai-studio/AtomicAIStudio-rehp1e/backend/vendor/ffmpeg (untracked, .gitignore backend/vendor/)",
+  "files": 12,
+  "ship_file_digests": {
+   "bin/ffmpeg.exe": "fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b",
+   "bin/ffprobe.exe": "813f890c064b9423c2c48f2f419dbd432572ba46669be073dba84ac76d80651d",
+   "bin/avcodec-63.dll": "2c8f1b8e5dde2883627f86e8250c34e9e61f63f75ab363d1f4f3ba9981dccdc1",
+   "bin/avdevice-63.dll": "01c2bbf6f67bf6cf68c025955a104177ff96edd4323a47d65d151045b5cbaf40",
+   "bin/avfilter-12.dll": "83045a99e07991c72abdf641ca7853d568eb7e85f445b7eb519eeb52626881dd",
+   "bin/avformat-63.dll": "c9650e190c515b6fe7e02decf38585e87a7868ff16cedbe9d0d0ec46f2278444",
+   "bin/avutil-61.dll": "a6830ec0e47a531c9e0737f86d0e0b5ffd69266fe4fa902259294005599b912c",
+   "bin/swresample-7.dll": "5ae661fc1809a899147deae2bdcffb9955735d00857042e1df5c5fb9427efe8c",
+   "bin/swscale-10.dll": "0426d02aa28383bfc3f804b7ad87b857851178258ef3df400d42a25a533c46ab"
+  }
+ },
+ "environment_record": {
+  "emit": "governance.environment emit --out env-record.json --commit 4697b225 --tree 4b872a5b --repo .. -> PASS, resolved_inventory_sha256 010ff639a3c55bdee68882d4eab46d81e18a807c1e0d07602f6fef7fbf4b2362",
+  "check": "governance.environment check --expect-env-key local-windows-py3.14 --expect-commit 4697b225 --expect-tree 4b872a5b -> PASS"
+ },
+ "local_skip_identities": "17 established local skips preserved; 10 provider skips preserved (not applicable locally)"
+}

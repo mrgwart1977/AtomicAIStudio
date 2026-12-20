@@ -1,0 +1,170 @@
+..........................................................................C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1088: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  txt = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1617: ResourceWarning: unclosed <socket.socket fd=500, family=2, type=1, proto=0, laddr=('127.0.0.1', 59545)>
+  rc, out, diag, upl = self._run(scen={}, upl_as_file=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1099: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  txt = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1628: ResourceWarning: unclosed <socket.socket fd=736, family=2, type=1, proto=0, laddr=('127.0.0.1', 59549)>
+  rc, out, diag, upl = self._run(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1280: ResourceWarning: unclosed <socket.socket fd=1116, family=2, type=1, proto=0, laddr=('127.0.0.1', 59553)>
+  rc, out, diag, _ = self._run(scen={})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1321: ResourceWarning: unclosed <socket.socket fd=1116, family=2, type=1, proto=0, laddr=('127.0.0.1', 49423)>
+  rc, out, diag, _ = self._run(scen={"health": "retry"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1335: ResourceWarning: unclosed <socket.socket fd=1236, family=2, type=1, proto=0, laddr=('127.0.0.1', 49473)>
+  rc, out, diag, _ = self._run(scen={"compat": "close"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1342: ResourceWarning: unclosed <socket.socket fd=1192, family=2, type=1, proto=0, laddr=('127.0.0.1', 49477)>
+  rc, out, diag, _ = self._run(scen={"compat": "e500"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1349: ResourceWarning: unclosed <socket.socket fd=964, family=2, type=1, proto=0, laddr=('127.0.0.1', 49482)>
+  rc, out, diag, _ = self._run(scen={"compat": "malformed"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49433)
+Traceback (most recent call last):
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\server.py", line 440, in handle
+    self.handle_one_request()
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\http\server.py", line 428, in handle_one_request
+    method()
+  File "C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py", line 1169, in do_GET
+    self._send(200, b'{"models":[{"id":"m1"}]}')
+  File "C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py", line 1117, in _send
+    self.wfile.write(body)
+  File "C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+----------------------------------------
+C:\Users\gwart\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\threading.py:1016: ResourceWarning: unclosed <socket.socket fd=1088, family=2, type=1, proto=0, laddr=('127.0.0.1', 49430)>
+  del self._target, self._args, self._kwargs
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1355: ResourceWarning: unclosed <socket.socket fd=1324, family=2, type=1, proto=0, laddr=('127.0.0.1', 49485)>
+  rc, out, diag, _ = self._run(scen={"compat": "nomodels"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1362: ResourceWarning: unclosed <socket.socket fd=1388, family=2, type=1, proto=0, laddr=('127.0.0.1', 49488)>
+  rc, out, diag, _ = self._run(scen={"compat": "empty"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1368: ResourceWarning: unclosed <socket.socket fd=1368, family=2, type=1, proto=0, laddr=('127.0.0.1', 49493)>
+  rc, out, diag, _ = self._run(scen={"compat": "two"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1375: ResourceWarning: unclosed <socket.socket fd=1372, family=2, type=1, proto=0, laddr=('127.0.0.1', 49496)>
+  rc, out, diag, _ = self._run(scen={"compat": "proto"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1381: ResourceWarning: unclosed <socket.socket fd=1456, family=2, type=1, proto=0, laddr=('127.0.0.1', 49499)>
+  rc, out, diag, _ = self._run(scen={"compat": "e500"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1389: ResourceWarning: unclosed <socket.socket fd=1520, family=2, type=1, proto=0, laddr=('127.0.0.1', 49504)>
+  rc, out, diag, upl = self._run(scen={"compat": "e500"},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1395: ResourceWarning: unclosed <socket.socket fd=1588, family=2, type=1, proto=0, laddr=('127.0.0.1', 49507)>
+  rc, out, diag, _ = self._run(scen={}, readonly_diag=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1400: ResourceWarning: unclosed <socket.socket fd=1456, family=2, type=1, proto=0, laddr=('127.0.0.1', 49511)>
+  rc, out, diag, _ = self._run(scen={"compat": "secret-err"})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1455: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  txt = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:625: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  cls.wf = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:549: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  wf = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmprfi_c_pu\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmprfi_c_pu\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmprfi_c_pu\\shard-env\\environment-identity-backend-312-shard-2-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpeyhr62z4\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:849: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmptwftnlbu\\shard-env\\env-stale-leftover.json' mode='w' encoding='cp1252'>
+  "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:856: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmptwftnlbu\\shard-env\\environment-identity-backend-312-shard-0-x-1\\env-backend-312-x-1.json' mode='w' encoding='cp1252'>
+  "w").write('{"schema": "bogus"}')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmptwftnlbu\\shard-env\\environment-identity-backend-312-shard-0-x-1\\env-backend-312-x-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\dep-enforcement-backend-312-shard-0-49359407597-1\\drift-backend-312.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\dep-enforcement-backend-312-shard-1-49359407597-1\\drift-backend-312.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\environment-identity-backend-312-shard-2-49359407597-1\\env-backend-312-49359407597-1.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:871: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpay610_69\\shard-env\\dep-enforcement-backend-312-shard-2-49359407597-1\\drift-backend-312.json'>
+  got = open(os.path.join(d, member), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpeyujfzx2\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpeyujfzx2\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpeyujfzx2\\shard-env\\environment-identity-backend-312-shard-2-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpymjajnqs\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpymjajnqs\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpymjajnqs\\shard-env\\environment-identity-backend-312-shard-2-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:915: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpymjajnqs\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='cp1252'>
+  rec = _genv.validate_record(json.load(open(ref)))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpf59iafom\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmpf59iafom\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmp7o73shur\\shard-env\\environment-identity-backend-312-shard-0-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmp7o73shur\\shard-env\\environment-identity-backend-312-shard-1-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\backend\governance\partition_verify.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmp7o73shur\\shard-env\\environment-identity-backend-312-shard-2-49359407597-1\\env-backend-312-49359407597-1.json' mode='r' encoding='utf-8'>
+  S.strict_json_loads(open(path, encoding="utf-8").read()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:1006: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\gwart\\AppData\\Local\\Temp\\tmp8v5w443p\\flat\\env-backend-312-x-1.json' mode='w' encoding='cp1252'>
+  open(os.path.join(d, "env-backend-312-x-1.json"), "w").write("1")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...C:\Projects\atomic-ai-studio\AtomicAIStudio-r3r5\scripts\ci\test_ci_governance.py:380: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-r3r5\\.github\\workflows\\ci.yml' mode='r' encoding='utf-8'>
+  cls.wf = open(WF, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......
+----------------------------------------------------------------------
+Ran 138 tests in 350.856s
+
+OK

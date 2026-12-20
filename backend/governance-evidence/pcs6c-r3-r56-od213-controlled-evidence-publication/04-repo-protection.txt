@@ -1,0 +1,43 @@
+=== REPOSITORY + LIVE PROTECTION AUTHORITY (GATE 1,
+§51-§60, §137) ===
+
+REMOTE (nonmutating, ls-remote only — no fetch):
+main = 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 — exact;
+tree fd4280cbf49798afae5f5a7adcd98584db01b26d; parents
+[7eeaff37f3623e2a6fe0446da9be2fc88c661cbd,
+da358b48983f279afa13f79fd9e7bcceea96c396]; PR #253;
+CI authority 49464062375/1. NO DRIFT.
+Substantive: 7eeaff37/d6e9db73/#252/49453834993/1;
+baseline 5,285 — preserved, no promotion.
+Workspace b6c84b28 + refs + modified/untracked sets —
+preserved; clone-based workspace (NOT worktree — avoids
+writing worktree admin metadata into the protected repo).
+
+VISIBILITY (§62-§63): repository = PUBLIC (verified via
+gh api). Disclosure scope: world-readable + CI consumers.
+Disclosure authority: the program's publication design
+targets this repo; G-C10 review (file 06) adjudicated all
+flags — no material undisclosed-sensitive content.
+Visibility/permissions unchanged.
+
+RULESET (§56-§59) — live-verified read-only:
+"Atomic Dream Engine - Main Protection" id 26991619,
+enforcement active; rules: deletion + non_fast_forward +
+pull_request + required_status_checks.
+SEVEN REQUIRED CONTEXTS (exact roster):
+  changes | frontend | tauri-check | package |
+  backend (3.12) | backend (3.14) | governance-accept
+Provider: GitHub Actions workflow ci.yml — single workflow,
+PR-triggered; job topology: changes →
+backend-312 (3 shards)+union → backend-314 (3 shards)
++union → frontend → tauri-check → package →
+governance-accept (needs: all). Skipped-job semantics:
+skipped ≠ failure for required checks; fail-closed
+classifier (unknown path → ALL groups true → full suite).
+
+SIX→SEVEN RECONCILIATION (§58): historical evidence
+enumerated 6 workflow jobs; the ruleset additionally
+requires aggregate context governance-accept (the 7th,
+provider = same workflow job). Historical 6-check evidence
+preserved; current 7-context contract controls R56 — no
+substitution.

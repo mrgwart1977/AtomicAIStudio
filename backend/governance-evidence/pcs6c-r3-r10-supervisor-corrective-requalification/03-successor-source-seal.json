@@ -1,0 +1,69 @@
+{
+ "sealed_at": "pre-mandatory (before 23:0x local)",
+ "source": {
+  "supervisor2.py": {
+   "sha256": "33181b2d7491171eef79d830364a6c1960b651b16579d56d4f8ec657bc8a1d20",
+   "size": 22129
+  },
+  "harness2.py": {
+   "sha256": "6a197c1c399d6b08ac464a80664a808931c9d97a2852723173b2f63c5b28c8a6",
+   "size": 16831
+  },
+  "sequencer.py": {
+   "sha256": "01a014483f596693e6eb302d8506d5ef2bcfa107efe6dca5328f6d9bacc1921e",
+   "size": 2461
+  },
+  "make_fixtures.py": {
+   "sha256": "6ff83d37e49498ae373afd9aa36221bd717eb33c962d5d4f9f1d1af30706b802",
+   "size": 554
+  },
+  "workloads/wl_normal.py": {
+   "sha256": "948a3258635eb06bb4f1f1ae4553f808e542c8c244be43b0a722a49b070c01a1",
+   "size": 123
+  },
+  "workloads/wl_long.py": {
+   "sha256": "20b030bc902af16a9a433ee1c59383960381626eea832b8cf3aedf2157882cd9",
+   "size": 235
+  },
+  "workloads/wl_child.py": {
+   "sha256": "71f5a391bc83416d4f1fb3cfe293774c693c9899c425e2b0abf967c37fd9ed5a",
+   "size": 282
+  },
+  "workloads/wl_tree.py": {
+   "sha256": "1aa06743a674138ff8e967905035fc87b5f3703d4b4d2942a48511744b1480a9",
+   "size": 273
+  },
+  "workloads/wl_touch.py": {
+   "sha256": "cd77bd2544fec1a3032a39eadb5facd890f13572032e6f9450c9e8284d137cd9",
+   "size": 284
+  },
+  "workloads/wl_io.py": {
+   "sha256": "3ef269f82b71f7ba6d3572059842e6c113ad1c685cd17fd822440f06aad993dc",
+   "size": 340
+  },
+  "workloads/wl_desc_io.py": {
+   "sha256": "8e19fda96a9aad4f81ea6fd7bfb043fe67f5c0bc4005cf152a6482b13721eb45",
+   "size": 392
+  }
+ },
+ "runtime": {
+  "path": "C:\\Python314\\python.exe",
+  "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "size": 106208,
+  "version": "3.14.7",
+  "arch": "x64 WindowsPE"
+ },
+ "artifact_form": "interpreted Python; supervisor2.py IS the artifact",
+ "corrections_included": [
+  "D1 STARTF_USESTDHANDLES+inheritable CreateFileW handles+separate stdout/stderr+NUL stdin",
+  "D2 deadline hierarchy in harness2 (case deadline=observe+wl_bound+60s; fail-closed roster abort)",
+  "D3 runtime identity binding (path+sha256+version refuse-launch)",
+  "native ReadDirectoryChangesW overlapped observer + secondary periodic inventory",
+  "TerminateJobObject termination",
+  "T0-T3 latency events",
+  "final event drain 500ms"
+ ],
+ "post_seal_changes": "NONE — sealed state preserved unchanged",
+ "known_defect_at_seal": "NONE KNOWN — OD149 defect discovered only after mandatory failure (see 10)",
+ "defect_discovered_post_failure": "OD149-F1: observer_thread re-issues pending ReadDirectoryChangesW on every WAIT_TIMEOUT -> pending-read accumulation -> ERROR_NO_SYSTEM_RESOURCES 1450 after ~290 idle timeouts (~29s into quiet watch). Deterministic. Correct pattern: keep pending read, re-wait; reissue only after consume."
+}

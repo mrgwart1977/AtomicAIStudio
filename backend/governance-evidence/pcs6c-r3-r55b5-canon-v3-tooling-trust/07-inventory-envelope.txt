@@ -1,0 +1,72 @@
+=== WORKSTREAM D — RETENTION + CORRECTED PROSPECTIVE ENVELOPE ===
+
+GEN-1 (frozen through-R55A, inventory sha 4104bbfb verified):
+3,677 files / 1,999,870,749 B; git-tier 3,540 / 54,938,133 B;
+archive logical 137 / 1,944,932,616 B; unique objects 136 /
+1,941,751,409 B. Dedup pair: rehp2-publication-r3-recovery/
+evidence-od93.jsonl = rehp2-publication-r6-prospective-qualification/
+canonical/evidence-od96.jsonl, 3,181,207 B, sha-verified;
+1,944,932,616 − 3,181,207 = 1,941,751,409 ✓.
+
+GEN-2 (sealed R55B4 supplemental): 48 files / 102,883,273 B / 48
+unique; 12 archive-eligible objects / 54,745,038 B; 36 git-tier
+48,138,235 B. CROSS-GENERATION DEDUP: 0 overlapping digests vs gen-1
+(gen-2 items + gen-1 unique_objects + git/archive tier shas
+intersected — empty). gen-2's sealed boundary preserved; R55B5 evidence
+is NOT folded into gen-2 — successor supplemental contribution
+accounted separately below.
+
+SUPPLEMENTAL SUCCESSOR CONTRIBUTION (R55B4+R55B5 packages):
+R55B4: 16 files / 5,537,583 B / 16 unique — arch objects: canon-v2-
+draft-run1.json 2,057,531 + canon-v2-result.json 3,409,336
+(payload 5,466,867 B).
+R55B5 (in-progress, self-excluded from its own finalized inventory;
+figures provisional until seal): ~15 files / ~8.9 MB / unique ~14 —
+arch object canon-v3-run1.json 3,924,622 (run2 byte-identical -> dedup
+eliminates 1). Estimated supplemental unique objects: 3 /
+~9,391,489 B payload. Exact counts bind at seal time.
+
+CIPHERTEXT METHODOLOGY (selected format: age v1.4.0, PQ hybrid
+mlkem768x25519 stanza, binary output): header = ASCII header + PQ+X25519
+stanza + header MAC (~1,128 B bound); payload nonce 16 B; streaming
+64 KiB chunks, 16 B AEAD tag per chunk; final-chunk semantics; empty-file
+= header+nonce+1 tag. Per-object bound = header_bound + 16 +
+16*ceil(size/65536) + 16. Aggregate bounds computed per-object —
+individual chunk rounding preserved (no aggregate shortcut).
+
+GEN-1 ENVELOPE (verified): 1,942,785,713 payload ciphertext
+(136 objects, per-object chunk rounding); index bound 69,664;
+index-inclusive generation bound 1,942,855,377.
+MARGIN CORRECTION: the earlier 1,942,800,000 proposal was PAYLOAD-ONLY —
+index-inclusive exceeds it by 55,377 B; complete-generation bound is now
+the governing figure (not the payload margin of 14,287).
+GEN-2: 54,807,870 payload / index-inclusive 54,877,534.
+COMBINED (gen-1+gen-2): 148 unique objects / 1,996,496,447 plaintext /
+1,997,593,583 payload ciphertext / 1,997,732,911 index-inclusive.
+Supplemental successor adds ~3 objects / ~9.46M ciphertext — final
+index-inclusive ceiling re-derives at seal: ~2,007.2M.
+
+OPERATIONS: gen-1 580 (14 dir + 137 tmp-create + 137 tmp-final + 137
+bkp-create + 137 bkp-final + ≤10 index + ≤8 cleanup) — semantic classes
+verified; index ops are the +10 class (encrypted index create/final/
+copy + pub-safe index + generation metadata) — no double-count inside
+the 137 object classes. gen-2 64 (4 dir + 13 tmp-create + 13 tmp-final +
+13 bkp-create + 13 bkp-final + ≤5 index/meta + ≤3 cleanup). Combined
+ceiling 644 + supplemental ~66 (3-object classes + package files are
+git-tier publishable metadata copies, not archive objects) —
+supplemental arithmetic finalized with retention approval.
+
+INVOCATIONS (future, none authorized): gen-1 137 + gen-2 13 +
+supplemental ~4 = ~154 encryption invocations + owner keygen 1 +
+owner recovery verify (≤2) — excludes all historical invocations.
+
+CAPACITY: D: 93.5 GB free, E: 839 GB free (vs ~4.0 GB total requirement
+incl. index-inclusive generations + backup copy + same-volume
+temporary + reserve) — satisfied with >40x margin. Physical topology
+preserved: C=NVMe SSD (disk1), D=WD HDD (disk0), E=Toshiba USB (disk2).
+
+PROSPECTIVE EXECUTION SEAL: INCOMPLETE — outstanding fields: exact
+public recipient (age1pq1… — owner setup deferred), final inventory
+approval, final tooling trust acceptance, explicit creation+transfer
+authorization, owner custody + recovery confirmation, i7 disposition.
+NOT execution-approved.

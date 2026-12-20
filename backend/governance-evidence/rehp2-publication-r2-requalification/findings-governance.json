@@ -1,0 +1,42 @@
+{
+ "F-2": {
+  "F-2-141": "resolved - emitter-validator compatible; provider-shaped records pass strict validation; fabricated local --job binding correctly refused",
+  "F-2-142": "resolved - lifecycle matrix recovered; provider execution observed through verify-wheelhouse",
+  "F-2-143": "resolved - Alternative A exercised on provider: applicable producer failure -> producer gate failed closed exactly as ratified",
+  "F-2-144": "resolved - R2-S111..125 mappings recovered; executable vs statics distinguished",
+  "F-2-145": "resolved - OD90 evidence complete (4 logs sealed OD91); OD92 7 logs + 5 artifacts retained here",
+  "F-2-146": "resolved - immediate 4-file and cumulative 9-file boundaries verified; provider classifier independently confirms 9 paths",
+  "F-2-147": "resolved - mandatory 32 + families reconciled; +12 growth = 11 dep_lock + 1 lifecycle statics",
+  "F-2-148": "resolved - acquisition bounds observed enforcing on provider; resolver+39 wheels acquired within caps",
+  "F-2-149": "resolved - controlled same-PR republication executed: ff push bd56b44..033ad51, PR head auto-updated",
+  "F-2-150": "resolved - fresh occurrence 49051317057/1 observed; synthetic merge 59c4cd4e parents+tree exact; outcome FAILED via D-PUB-3 (+D-PUB-4 latent)"
+ },
+ "GR": {
+  "GR-766": "atomic publish must remove its staging file on success, not only on failure",
+  "GR-767": "directory-enumerating verifiers treat leftover staging artifacts as genuine pollution",
+  "GR-768": "workflow placeholders must use GitHub ${{ }} interpolation; pwsh ${ } is variable syntax",
+  "GR-769": "emit and consumer paths must interpolate identically for shared filenames",
+  "GR-770": "prepublication gates must cover placeholder interpolation validity per shell",
+  "GR-771": "latent defects surface only on first genuine provider exercise of a code path",
+  "GR-772": "a passing acquire does not imply publish hygiene - verify post-state separately",
+  "GR-773": "job-outcome-gating steps must be validated for ordering AND content correctness",
+  "GR-774": "artifact filenames are part of occurrence binding evidence; generic names degrade it",
+  "GR-775": "single-run failures can stack independent latent defects at different depths",
+  "GR-776": "corrected defects must be verified exercised, not merely present, on next occurrence",
+  "GR-777": "fail-closed producer gating is itself a verified behavior worth recording",
+  "GR-778": "aggregate rejection records enumerate the exact applicable failures",
+  "GR-779": "classifier file-inventory is a secondary boundary-integrity witness",
+  "GR-780": "synthetic merge parent+tree identity must be verified per occurrence",
+  "GR-781": "provider-resolved pins observed on-provider bind lock to real artifact digests",
+  "GR-782": "unreached downstream steps remain obligations, not assumed-correct",
+  "GR-783": "failed occurrence raw evidence must be retained before artifact expiry",
+  "GR-784": "defect chronology (latent-since commit) is required for scope attribution",
+  "GR-785": "Outcome B requires exact remote-state preservation and no self-repair"
+ },
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "kind": "findings-governance/v1",
+ "new_defects": {
+  "D-PUB-3": "_publish_atomic leaves .part residue on successful publish -> verify-wheelhouse unexpected-file failure",
+  "D-PUB-4": "16 single-brace ${ github.job } placeholders render empty in pwsh -> generic filenames + guaranteed evaluate-drift path mismatch if reached"
+ }
+}

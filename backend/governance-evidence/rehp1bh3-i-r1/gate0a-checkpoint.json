@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh3-i-r1-checkpoint",
+ "schema": "rehp1bh3-i-r1-checkpoint/v1",
+ "created_utc_observed": "2026-12-07T08:45:00Z",
+ "timestamp_provenance": "machine-observed local->UTC; uncertainty unknown",
+ "authorization": "DEC-REHP-452..470; supersedes nothing; replenishes no prior allowance",
+ "gate0": {
+  "main": "b6c84b28bbce53150eaa381ad47bf2139411a7ee MATCH",
+  "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9 MATCH",
+  "parents": ["d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "ac37dbeec7e523fb50e6afed74f887abdb162993", "MATCH"],
+  "branch": "impl/u5d0b-rehp-1b-h3-i (current HEAD)",
+  "stopped_worktree": "4 modified {budget_ledger,ecg_runner,ecg_spec,test_governance_ecg} + 2 new untracked {execution_custody.py,test_governance_execution_custody.py}; zero stashes; no other source changes",
+  "baseline_blobs": {"budget_ledger": "bf1dd23b071c", "ecg_runner": "c65e360bc4b0", "ecg_spec": "f3673926ebfe", "test_governance_ecg": "6d8b35f13610"},
+  "h3i_manifest": "486a2744 MATCH; 6 entries rehash MATCH incl. E1 9f02ba33/E2 8241e8ae",
+  "fingerprints_14": "multiset 586785c5 MATCH; pathbound 314212c7... MATCH",
+  "F26_static": "test_governance_publication.py EXISTS; test_governance_ecg_publication.py NEVER existed"
+ },
+ "allowances": {"correction_batch_test_only": "0-1 conditional", "e3_r1": "0-1 conditional", "all_others_consumed": true},
+ "prohibitions": "per section 12; stop after recovery report even on E3-R1 pass"
+}

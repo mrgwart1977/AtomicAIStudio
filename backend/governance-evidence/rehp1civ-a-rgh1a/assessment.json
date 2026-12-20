@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-a-rgh1a-assessment",
+ "schema": "rehp1civ-a-rgh1a-a/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "decision_identity": "DEC-RGH1A-OD17 — RGH-1A read-only governance-hardening assessment (OD namespace; bound to DEC-R554-OD13, DEC-PCS2B-OD14, DEC-PCS2C-OD15, DEC-PCS2D-OD16)",
+ "gate0": "PASS — remote main 715d2cac unmoved, custody 15pkgs/94entries zero-mismatch, original worktree preserved (b6c84b28, same 4 unstaged), local main 3fecfeda, all closures/dispositions preserved",
+ "methods": "read-only gh api + git ls-remote + tracked-file reads; zero mutations, zero executions, zero secrets accessed",
+ "GA02_plan": {
+  "repo": "public, user-owned (mrgwart1977, User id 198986502) — NOT org",
+  "entitlement": "free/public-repo feature tier: classic protection + repo rulesets + required checks + merge queue all available; org rulesets N/A; org audit log N/A (user repo)",
+  "verified_actions_settings": "allowed_actions=all, sha_pinning_required=false, default_workflow_permissions=read, can_approve_pr_reviews=false, artifact+log retention=90d"
+ },
+ "GA03_effective_inventory": {
+  "classic_protection": "NONE — GET /branches/main/protection -> 404 'Branch not protected' (explicit API classification, not inference)",
+  "ruleset": {
+   "id": 26991619, "name": "Atomic Dream Engine - Main Protection", "enforcement": "active", "target": "~DEFAULT_BRANCH (main)",
+   "created": "2026-11-10T18:13:07-05:00", "updated": "2026-11-10T19:34:04-05:00",
+   "rules": [
+    "deletion (no params)",
+    "non_fast_forward (no params)",
+    "pull_request: required_approving_review_count=0, dismiss_stale_reviews_on_push=false, require_code_owner_review=false, require_last_push_approval=false, required_review_thread_resolution=true, require_extra_approval_for_unattributed_changes=true, allowed_merge_methods=[merge,squash,rebase]",
+    "required_status_checks: contexts backend (3.12), backend (3.14), frontend, tauri-check, package, changes — all integration_id=15368 (GitHub Actions); strict_required_status_checks_policy=false"
+   ],
+   "bypass_actors": []
+  },
+  "correction": "PRIOR REPORTS' 'main unprotected' limitation is SUPERSEDED BY OBSERVED CONFIG — the ruleset predates this program (created 2026-11-10) and enforced PR+check requirements throughout; residual gaps are narrower (see gaps)"
+ },
+ "GA04_actors": {
+  "devin_identity": "Devin operates via the OWNER's gh OAuth token (gho_*, scopes gist/read:org/repo/workflow) — Devin IS the owner actor technically; no distinct principal exists",
+  "collaborators": "mrgwart1977 only (admin+all)",
+  "github_app": "GitHub Actions app id 15368 (required-check source binding)",
+  "implication": "required-review approvals CANNOT be technically enforced: all PRs are authored as mrgwart1977, authors can't self-approve, sole collaborator -> enabling >=1 approvals deadlocks integration; owner approval remains PROCEDURAL (owner DEC records)"
+ },
+ "GA05_GA06": "mandatory-PR enforcement: ALREADY in effect (pull_request rule + 6 required checks) and exercised by PRs #230-#238; review-approval enforcement unavailable without a second independent actor — deadlock risk documented",
+ "GA07_GA08": {
+  "required_contexts_stable": "six check names stable, source-bound to app 15368; path-skipped required checks resolve as mergeable (empirically verified PR #238 merged with 5 skipped legs)",
+  "aggregate_check": "not required for correctness today (required contexts catch skip-of-required-leg IF the leg is required... note: a skipped required check still satisfies the ruleset — classifier misclassification could satisfy requirements without execution; mitigated by fail-open classifier + test-ci-paths.ps1 static regression check in the changes job itself); conceptual aggregate 'governance-accept' check is a possible future tracked-workflow enhancement — separate authorization"
+ },
+ "GA09_race": "strict_required_status_checks_policy=false -> base-advance race persists; mitigation today = exact-head match + actual parent/tree verification (detective); preventive options: strict=true (forces up-to-date + re-check on each base advance; friction under serial development low) or merge queue (changes integration convention; produces equivalent parent topology but different flow — assess carefully)",
+ "GA10_merge": "allowed merge/squash/rebase; prescribed exact-head merge-commit compatible; required-linear-history NOT configured and would conflict — not recommended",
+ "GA11_GA12": "deletion + non_ff enforced; bypass_actors empty -> no principal may bypass rules (but the owner can still edit/disable the ruleset itself — settings-level bypass, audit only via repo events); admin bypass as routine mechanism discouraged — least-privilege satisfied",
+ "GA13_files": "governance-critical: .github/workflows/ci.yml, .github/CODEOWNERS (present, DORMANT - require_code_owner_review=false), scripts/test-ci-paths.ps1, backend/governance/protected_manifest.json + disposition_policy.json (Tier-1 mechanically enforced in-CI), docs/ authority files; circular-trust: a candidate modifying ci.yml or the classifier could weaken its own gate — mitigated today by PR change-inventory + required checks + owner review of Tier-2 governance semantics; CODEOWNERS enforcement would strengthen but is blocked by the single-actor review deadlock",
+ "GA14_supply_chain": "STRONG posture: all 20 uses: refs pinned to immutable SHAs; no pull_request_target; no secrets referenced; top-level permissions contents:read; concurrency cancel-in-progress; residual: repo-level sha_pinning_required=false (voluntary pinning only), allowed_actions=all (no action allowlist)",
+ "GA15_containment": "pre-merge required checks != merged-main guarantee (green merge ≠ fresh main verification — main push run remains mandatory in convention; failed main CI blocks progression procedurally, not technically; no auto-revert — preserved)",
+ "GA16_evidence": "SINGLE POINT OF FAILURE confirmed: 15 packages/94 entries live ONLY as untracked local files under backend/governance-evidence/ in the original worktree; CI artifacts 90-day retention then expire; no offsite/independent backup exists; byte integrity excellent, durability weak — retention architecture is the highest-value recommendation",
+ "GA17_recovery": "owner lockout scenarios: ruleset misconfig, check-app outage, missing actor — owner retains admin to edit/disable ruleset (settings-level recovery, auditable); recommend documented emergency procedure in RGH-1B",
+ "GA18_drift": "no config snapshot exists; feasible read-only snapshot of repo/ruleset/actions perms for periodic drift comparison; audit events limited (user repo, no org audit log)",
+ "GA19_parallel": "existing model (multi-worktree, separate PRs per milestone, exact-head merges) fully compatible; no proposed control blocks legitimate development"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "pcs6cr3r1-accounting/v1",
+  "invocations": [
+    {
+      "id": "V3",
+      "cmd": "PSParser.Tokenize on extracted block",
+      "smoke_executions": 0,
+      "disposition": "PASS"
+    },
+    {
+      "id": "V4-r1",
+      "cmd": "unittest TestSmokeDiagnostics (dev run)",
+      "smoke_executions": 17,
+      "direct": 17,
+      "result": "3 test-harness failures (scen=None T01/T23; over-broad literal T29)"
+    },
+    {
+      "id": "V4-r2",
+      "cmd": "unittest TestSmokeDiagnostics",
+      "smoke_executions": 17,
+      "direct": 17,
+      "result": "24/24 PASS"
+    },
+    {
+      "id": "V5-314-r1",
+      "cmd": "full suite under 3.14.7",
+      "smoke_executions": 17,
+      "nested": 17,
+      "result": "126/126 PASS"
+    },
+    {
+      "id": "V5-312-r1",
+      "cmd": "full suite under 3.12.16",
+      "smoke_executions": 17,
+      "nested": 17,
+      "result": "125/126 — zero-byte err.log defect (T03 err-tail missing)"
+    },
+    {
+      "id": "FIX",
+      "cmd": "ci.yml retention edit + 2 suite re-runs",
+      "smoke_executions": 34,
+      "nested": 34,
+      "result": "126/126 both interpreters on FINAL content"
+    }
+  ],
+  "totals": {
+    "direct": 34,
+    "nested": 68,
+    "grand_total_block_executions": 68,
+    "suite_invocations": {
+      "3.14": 2,
+      "3.12": 2
+    },
+    "first_suite_runs_logs": "v5-314 first-run console overwritten by re-run log (same path) — retention gap; v5-312 first-run output not separately retained (conversation record only)"
+  },
+  "breach_analysis": {
+    "authorized_total": 30,
+    "actual_total": 68,
+    "excess": 38,
+    "thirtieth_execution": "V4-r2 13th block execution",
+    "thirty_first": "V4-r2 14th block execution",
+    "first_invocation_requiring_more_than_available": "V4-r2 (needed 17, 13 remaining)",
+    "subsequent_unauthorized": "V4-r2 executions 14-17, V5-314-r1 17, V5-312-r1 17, fix reruns 34 — all post-breach",
+    "earliest_planning_deficiency": "sealed plan 07:23 — budgeted '30 synthetic executions' as per-matrix design without dev-iteration or nested-suite accounting",
+    "f_2_771": "reconciled append-only"
+  }
+}

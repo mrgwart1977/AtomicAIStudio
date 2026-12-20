@@ -1,0 +1,40 @@
+{
+ "artifact": "rehp1civ0-f181-corrective-association",
+ "schema": "rehp1civ0-f181/v1",
+ "created_utc_observed": "2026-12-08T02:10:00Z",
+ "timestamp_provenance": "machine-observed UTC; original records preserved unmodified",
+ "dec": "DEC-REHP-1148..1149 (F181)",
+ "finding": "Reporting-only manifest-count discrepancy in the DEC-REHP-1106..1145 closure report",
+ "required_set_recovered_from": "rehp1bh-closeout/gate0a-checkpoint.json gate0_manifest_chain (recorded during DEC-REHP-1066..1105 as '5 required + 8 chain' rows)",
+ "required_13_rows": [
+  {"row": "rehp1bh12-acceptance/custody-manifest.json", "sha256": "4855c620", "note": "acceptance #1"},
+  {"row": "rehp1bh12-h1-acceptance/custody-manifest.json", "sha256": "4db64830", "note": "acceptance #2"},
+  {"row": "rehp1bh3-i-acceptance/custody-manifest.json", "sha256": "7f7bbd11", "note": "acceptance #3"},
+  {"row": "rehp1bh3-ii-acceptance/custody-manifest.json", "sha256": "a5495ff4", "note": "acceptance #4"},
+  {"row": "rehp1bh4-acceptance/custody-manifest.json", "sha256": "60e4f08a136b3d52de45ec304ebcda42f0b6d8e11e8c01438ead226b509ff3d5", "note": "acceptance #5"},
+  {"row": "rehp1bh4/custody-manifest.json (main worktree)", "sha256": "7d70d56b", "note": "chain h4_stop"},
+  {"row": "rehp1bh4-0/custody-manifest.json", "sha256": "e717c5f2", "note": "chain"},
+  {"row": "rehp1bh4-0-r1/custody-manifest.json", "sha256": "24f9964d", "note": "chain"},
+  {"row": "rehp1bh4-r1/custody-manifest.json", "sha256": "7501b5b3", "note": "chain"},
+  {"row": "rehp1bh4-r2/custody-manifest.json", "sha256": "dfc084ab", "note": "chain"},
+  {"row": "rehp1bh4-r3/custody-manifest.json", "sha256": "29adb494", "note": "chain"},
+  {"row": "AtomicAIStudio-h4/.../rehp1bh4/custody-manifest.json (impl worktree)", "sha256": "5ed78a1283eabc4560c11322dece8947ef425580e5c31e7e8a68c682aecc0626", "note": "chain, separate worktree"},
+  {"row": "AtomicAIStudio-h4/.../rehp1bh4/formal-f/canonical.jsonl", "sha256": "cebcef4c6e028f7d64ddf2906c616bec4ff579964c2dd19dbb7c5b9e13215956", "note": "chain row is a canonical, not a custody manifest"}
+ ],
+ "contemporaneous_observed_inventory": {
+  "dec_1106_1145_gate0": [
+   "11 required manifest rows re-hashed in the batch dict (5 acceptance + h4_stop + h4_0 + h4_0_r1 + h4_r1 + h4_r2 + h4_r3) with 104 entries verified",
+   "h4_impl_worktree manifest hashed in the same verification command (printed 5ed78a12) and recorded in gate0a-checkpoint.json gate0_manifests.h4_impl_worktree_manifest",
+   "local-f canonical content re-derived in the same Gate 0 batch (4905 unique nodes / 17 skips exact) and digest cebcef4c asserted in gate0a-checkpoint.json",
+   "rehp1bh-closeout manifest 4fc4e7da @1877/8 separately verified + receipt (a NEW manifest created by DEC-REHP-1066..1105, outside the historical required set)"
+  ],
+  "coverage": "ALL 13 required rows contemporaneously verified"
+ },
+ "disposition": "CASE-B-ELIGIBLE -> reporting-only; corrective association published",
+ "explanation": "the report phrase '12 custody manifests' counted only the batch manifest dict (11 required + closeout); the h4-impl worktree manifest and local-f canonical row were verified and separately recorded in the same Gate 0 evidence",
+ "current_reverification_note": "h4_impl manifest + local-f canonical re-hashed NOW for association support only; this does NOT retroactively establish the historical verification - the contemporaneous record stands on its own",
+ "no_retroactive_credit": true,
+ "original_records_preserved": true,
+ "f181_classification": "demonstrated historical reporting imprecision (count omission) - NOT an evidence omission, NOT a source defect",
+ "result": "F181 DISPOSITIONED - corrective association binding exact required and observed sets"
+}

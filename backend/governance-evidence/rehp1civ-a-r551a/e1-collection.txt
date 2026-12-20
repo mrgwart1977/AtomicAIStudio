@@ -1,0 +1,43 @@
+C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\.venv-r544\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+tests/test_n1d_composite.py::test_plan_orders_bottom_to_top_and_hides_hidden
+tests/test_n1d_composite.py::test_plan_exact_times_and_program_end
+tests/test_n1d_composite.py::test_plan_muted_lane_keeps_video_drops_audio
+tests/test_n1d_composite.py::test_canvas_profiles_and_source_max_dims
+tests/test_n1d_composite.py::test_composite_argv_deterministic_and_shaped
+tests/test_n1d_composite.py::test_composite_argv_no_audio_means_no_audio_track
+tests/test_n1d_composite.py::test_composite_argv_audio_delay_ms_and_silence_gaps
+tests/test_n1d_composite.py::test_composite_argv_mixed_source_rates_normalize_fps
+tests/test_n1d_composite.py::test_validate_rejects_bad_layouts
+tests/test_n1d_composite.py::test_plan_program_end_and_windows_all_rates[fps0]
+tests/test_n1d_composite.py::test_plan_program_end_and_windows_all_rates[fps1]
+tests/test_n1d_composite.py::test_plan_program_end_and_windows_all_rates[fps2]
+tests/test_n1d_composite.py::test_plan_program_end_and_windows_all_rates[fps3]
+tests/test_n1d_composite.py::test_plan_program_end_and_windows_all_rates[fps4]
+tests/test_n1d_composite.py::test_multitrack_export_pins_v2_and_enqueues
+tests/test_n1d_composite.py::test_v1_layout_still_uses_v1_document
+tests/test_n1d_composite.py::test_stale_pins_still_rejected_on_v2_layout
+tests/test_n1d_composite.py::test_composite_missing_source_file_fails_closed
+tests/test_n1d_composite.py::test_composite_hash_mismatch_refuses
+tests/test_n1d_composite.py::test_composite_probe_failure_is_clear
+tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output
+tests/test_n1d_composite.py::test_composite_masked_exit_cancel_cleans_output
+tests/test_n1d_composite.py::test_composite_ffmpeg_exit_failure_cleans_output
+tests/test_n1d_composite.py::test_composite_insufficient_disk_preflight
+tests/test_n1d_composite.py::test_interrupted_export_reconciles_not_succeeded
+tests/test_n1d_composite.py::TestRealComposite::test_two_lane_composite_renders
+tests/test_n1d_composite.py::TestRealComposite::test_leading_gap_renders_black_then_clip
+tests/test_n1d_composite.py::test_composite_script_mode_bounded_and_deduped
+tests/test_n1d_composite.py::test_composite_unique_sources_no_split
+tests/test_n1d_composite.py::test_encode_script_mode_dedupes_segments
+tests/test_n1d_composite.py::test_real_shared_source_dedupes_and_cleans_script
+
+============================== warnings summary ===============================
+.venv-r544\Lib\site-packages\fastapi\testclient.py:1
+  C:\Projects\atomic-ai-studio\AtomicAIStudio-r544\backend\.venv-r544\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 tests collected in 0.20s

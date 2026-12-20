@@ -1,0 +1,43 @@
+{
+ "schema": "pcs4-additive-qualifications/v1",
+ "artifact": "rehp1civ-a-rgh1c5a",
+ "authority": "DEC-RGH1C5A-OD51 §7-9",
+ "created_utc_observed": "2026-12-10T19:48:11Z",
+ "F_PCS4_11": {
+  "finding": "ORIGINAL OD48 EXACT-COMMAND AUTHORIZATION NONCOMPLIANCE PERMANENTLY RETAINED; ORIGINAL MANDATORY STOP AND NO-RETRY COMPLIANCE UNAFFECTED",
+  "evidence": "rehp1civ-a-pcs4c/mandatory-stop-merge.json merge_attempt.command — 'gh pr merge 244 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit 3871948…' — contains --repo not present in authorized literal",
+  "authorized_literal": "gh pr merge 244 --merge --match-head-commit 38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "distinctions": {
+   "command_issuance_compliance": "NONCOMPLIANT — extra argument (same class as F-PCS4-09)",
+   "provider_operation_failure": "GraphQL trace E924:144F4E:167BAE1:407990B:6B1ADD93, exit 1 — preserved",
+   "verified_non_integration": "main remained c90ade78 post-failure",
+   "mandatory_stop_compliance": "PASS — no retry without separate authority",
+   "od49_recovery": "separate authorization; separate F-PCS4-09 disposition"
+  },
+  "no_retrospective_authorization": true,
+  "no_historical_modification": true
+ },
+ "F_PCS4_12": {
+  "finding": "RESIDUAL DESCRIPTIVE INCONSISTENCY RETAINED FOR FUTURE AUTHORIZED DOCUMENTATION MAINTENANCE",
+  "location": "AGENTS.md @23ba4f48 'Held work' bullet",
+  "exact_wording_excerpt": "… RGH-1C4 required-check transition and remaining provider-scenario verification, RGH-1C5 actor separation, RGH-1D final integrated acceptance …",
+  "inconsistency": "RGH-1C4 is formally closed (DEC-RGH1C4D-OD45) yet still listed as held work; line unchanged by PCS-4 (outside the authorized 3-path statement-level correction)",
+  "descriptive_vs_mechanical": "Descriptive inconsistency only — no mechanical authority impact",
+  "carry_forward": "Next appropriate authorized documentation update; no standalone milestone"
+ },
+ "F_PCS4_13": {
+  "finding": "Complete evidence presentation reconciled",
+  "pcs4_closure_sha256": "a5ebccbb9c2d3f81… (full digest in rehp1civ-a-pcs4d/custody-manifest.json)",
+  "synthetic_pr_merge_identity": "09ec69e1e6a52d460323c57873cfe0dd1b8579f5",
+  "candidate_identity": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "merged_main_identity": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "installer_digests": {
+   "pr_16420741245": "d6b3e2f9bae59491fe24d56f73259933821028c35d4fb78250da2dfd3a312a11 (76,742,943 B)",
+   "mm_16435995205": "0ee0664d9f5f6855ea4912cace268c430bae1ca7139e9c7c3aa67c0d71037c09 (76,740,131 B)"
+  },
+  "mandatory_inventory": "32 nodeids — see rehp1civ-a-pcs4d/f-pcs4-10-mandatory-identity-table.json",
+  "inventory_relationship": "The earlier 17-identity enumeration (pcs4c/pcs4cr1 'mandatory_17_both_legs_passed') is a strict subset of the authoritative 32-nodeid union — it omitted 15 additional established mandatory controls (er01–er04, r4c01, br1c01/02, observed-cancel, masked-cancel-invokes-cleanup, masked-natural-failure, masked-natural-success, masked-timeout, n2e render-v2 cancel, h7 statics, bundled-binary LGPL). The union — not either count — is authoritative.",
+  "all_32_derive_from_existing_authorities": true,
+  "distinctions": "Ratified mechanical membership (Tier-1 2,190+12) ≠ owner-mandated regression controls (32) ≠ Tier-2 descriptive inventory (371) ≠ observed test outcomes — preserved; no new mechanical membership requirement introduced"
+ }
+}

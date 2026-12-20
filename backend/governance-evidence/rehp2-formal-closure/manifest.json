@@ -1,0 +1,69 @@
+{
+ "authority": "DEC-REHP2-C-OD98",
+ "entries": [
+  {
+   "bytes": 2865,
+   "path": "baseline-addition-and-digest-reconciliation.json",
+   "sha256": "ef9571710edf1fd7efc0eb60039bbcffd317667fe8eb162dbc8339f49838459b"
+  },
+  {
+   "bytes": 1066,
+   "path": "dependency-and-packaging-acceptance.json",
+   "sha256": "987c25da81c821e80a93c74bf873883faf9f6dc1900d033f91a5b533df9b0481"
+  },
+  {
+   "bytes": 976,
+   "path": "durability-and-preservation-assessment.json",
+   "sha256": "914c4adbd562b92c66b052070ffaed1fb64ce4f68ec7e80a18ab3fb7bbb3026f"
+  },
+  {
+   "bytes": 8040,
+   "path": "final-acceptance-gate-ledger.json",
+   "sha256": "34597f4051fd6b2644a840869debdea63cdfd1b39326dca347e7086c387ec9d7"
+  },
+  {
+   "bytes": 535,
+   "path": "final-activation-verification.json",
+   "sha256": "50b1be9024c0b8e2a808fe6c2b54034a7c5a387b45a57273818e6f87b28742f6"
+  },
+  {
+   "bytes": 2166,
+   "path": "historical-finding-dispositions.json",
+   "sha256": "26f643dc344d7b9760e5497b5f72ca4336da74c46e6ef3b518454fc057d4fdf3"
+  },
+  {
+   "bytes": 1655,
+   "path": "integration-and-occurrence-reconciliation.json",
+   "sha256": "cb1f3f5a25e6c76761590a431d51574e6a9af9fd2171be01cd331af04dedb59b"
+  },
+  {
+   "bytes": 842,
+   "path": "mandatory-identity-table.json",
+   "sha256": "3895072102c46dbbc07c438fae203a8c030cd87ea72002ed88240221bd9b9236"
+  },
+  {
+   "bytes": 777,
+   "path": "ratified-governance-preservation.json",
+   "sha256": "652e8a66f0b67e29308b6040f722c688acc8a712f1ffa9c76bd6e2fb0b6d914e"
+  },
+  {
+   "bytes": 2285,
+   "path": "requirement-dispositions.json",
+   "sha256": "05b2b03b439ff1504da5015020535932ddfaee2b27c9895776b93970fcc76cff"
+  },
+  {
+   "bytes": 721,
+   "path": "resource-arithmetic-correction.json",
+   "sha256": "8b5b0e45ec1675d0dc9c0277380c115a713fb144e75196a2b4cdeb1fc70d2d12"
+  },
+  {
+   "bytes": 1815,
+   "path": "transaction-disposition.json",
+   "sha256": "59128e64755f8f466165402293864625ebc73b248623c75c1f04f5aa7f0e6ee8"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "C - mandatory prerequisite insufficient (FC-R2-20 digest identity discrepancy); promotion not attempted; REHP-2 NOT closed",
+ "package": "rehp2-formal-closure",
+ "seal": "2026-12-13T17:36:21Z"
+}

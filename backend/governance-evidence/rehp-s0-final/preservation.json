@@ -1,0 +1,11 @@
+{
+  "artifact": "rehp-s0-final-preservation",
+  "schema": "rehps0f-d23/v1",
+  "created_utc_observed": "2026-12-05T15:22:00Z",
+  "deliverables": [23],
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "status": "recomputed MATCH at Gate 0; preserved through merge (docs-only delta)"},
+  "preserved": ["all historical evidence", "g3f245 twin", "failed candidates incl. PR#220 candidate + failed CI", "successful candidates", "branches incl. docs/u5d0b-rehp-s0-sync", "worktrees", "REHP-0 evidence + reconciliation + final records", "REHP-1A evidence", "REHP-S0 delivery evidence", "ten fingerprint units", "eight contract families", "cached identity/evidence semantics", "migration head 0030_u4"],
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+  "no_destructive_cleanup": true, "no_actual_qualification": true, "no_production_activation": true,
+  "ratified_limitations_carried": ["Classification-C overwrite (DEC-REHP-26) permanent nonblocking", "manifest a3 recorded-digest splice defect", "rehp0 forward-dated created_utc labels (I14-class)", "original overwritten bytes not retained"]
+}

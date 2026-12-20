@@ -1,0 +1,20 @@
+R50C STAGE-C CORRECTION PLAN SEAL (pre-successor)
+PREDECESSOR: probe_r50a.py cdbc6b2d71e4133b1f11fa15ee3335f950be4e16019413715c5a28a9314c774f 11910B.
+SUBSTANTIVE r6: be144644...669515 48061B — untouched.
+CONFIRMED DEFECTS:
+  T3: unguarded bookkeeping old_nviol/new_nviol in rec-dict (:146-147 of
+      r50a) — crashes on outside-domain non-dict record before/around the
+      guarded substantive leg; suppresses V14-23 + persistence.
+  T4: single end-of-module result write — completed vectors unpersisted on
+      any crash (reliability defect; evidence contract violation).
+DESIGN — Option C (owner-preferred): leg(fn,*a) guarded independent
+  evaluation returning (value|exception, out) for each of the three
+  computations (old bookkeeping, new bookkeeping, extracted substantive
+  post-check); per-vector ok from expectation-match per leg; exc_expected
+  requires ALL THREE legs raise (bookkeeping + substantive = real r6
+  behavior on non-dict input). persist() after EVERY vector; complete flag
+  False until summary. Original malformed input preserved verbatim — no
+  sanitization/filtering. Extraction hunks (R50A) untouched.
+VECTORS: 23/17 preserved; contexts isolated; no latch reset.
+SUCCESSOR: .od190-prep/probe_r50c.py (identity post-diff).
+ZERO EXECUTIONS under R50C; ast.parse syntax check only.

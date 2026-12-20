@@ -1,0 +1,33 @@
+CANONICAL CUSTODY RESULTS (canon-custody/v1; deterministic)
+
+Reproducibility: invocation 2 output payload sha256
+b320c5372b8d7fa428ceb4d01cf0880cc71eff30459a7aab7bcea7a66c535566
+= invocation 1 payload hash EXACTLY -> deterministic reproducible.
+
+CANONICAL RECORDS BY BOUNDARY (vs recorded reconciled):
+  through-r54   2,914  (rec 2,920,  diff -6)
+  through-r55   2,916  (rec 2,922,  diff -6)
+  through-r55a  2,919  (rec 2,925,  diff -6)
+  through-r55b  2,925  (rec 2,931,  diff -6)
+  through-r55b1 2,932  (rec 2,938,  diff -6)
+  through-r55b2 2,939  (rec 2,945,  diff -6)
+Constant -6 at every boundary -> fully decomposed:
+  +33 pseudo-lines: 8 .txt-NAMED manifests containing JSON content
+    with ZERO hex values (d-manifest.txt, 3x formal-e1, v4, e4,
+    v4b, E_manifest, formal-d) -- canonical's >=2-field line rule
+    counts ~33 JSON syntax lines that are NOT entry records.
+  -39 excluded digest fields: canonical's metadata-key filter
+    (multiset/pathbound/path_bound/commit/tree/order/union/plan
+    family) excludes ~39 provenance-digest hex fields the original
+    recount counted as entries. Canonical's exclusion is the
+    DEFENSIBLE semantic (provenance digests, not file references).
+  Net: +33 -39 = -6. RESIDUAL = 0 at component level.
+CORRECTED CANONICAL ENTRY-RECORD COUNT (through-R55B2):
+  2,939 - 33 pseudo = 2,906 entry records + 39 provenance digests
+  = 2,945 recorded. FULL RECONCILIATION, zero unexplained.
+OTHER CANONICAL COUNTERS (through-r55b2): dirs 284, files 3,700,
+  unique contents 2,984, missing-refs counter 33 = the pseudo-line
+  classification (NOT missing evidence; tool v1 limitation), arch
+  137/1,944,932,616B, unique>1MB objects 136, git 3,563/55MB.
+KNOWN v1 LIMITATION (prospective v2 refinement): .txt manifests
+  with JSON payloads need content-sniffing classification.

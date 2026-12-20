@@ -1,0 +1,49 @@
+{
+ "artifact": "rehp1civ-d-publication",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T12:57:23Z",
+ "root": "backend/governance-evidence/rehp1civ-d-publication",
+ "note": "OD65 - docs candidate c9229dc published; PR #246; qualifying PR run 48786927774/1 success; synthetic merge 4bd7790c (parents [0f73761c,c9229dc], tree 4603a9ba); ci-accept/v2 PASS; formal IV-D closure remains held",
+ "entries": [
+  {
+   "path": "artifact-custody-and-readiness.json",
+   "sha256": "688bc8aa59c53ee0a3d18a01ee12b83acbf6eb3c76eed67e0df03c6c4939950c",
+   "bytes": 3333
+  },
+  {
+   "path": "artifacts-48786927774/accept-result.json",
+   "sha256": "2d07e94ad7cd0932c7ad798e5072979a62468a6449a2f8f2c203f20042122bf6",
+   "bytes": 876
+  },
+  {
+   "path": "artifacts-48786927774/classify-result.json",
+   "sha256": "3c10534d6647dfb5ee3df7b257473051258a7147dcdd20ffd73bcce748b5e9f8",
+   "bytes": 356
+  },
+  {
+   "path": "gate0a-and-preflight.json",
+   "sha256": "80b82731d49eb3b19fdb4ac9ca55287370b35f0216b8635b1a13e9594f9c118a",
+   "bytes": 2302
+  },
+  {
+   "path": "predeclared-verification-plan.json",
+   "sha256": "3ae5726af5f286063340fb56ae96277900169248b39a9543a01f1f4d6ceedf10",
+   "bytes": 3060
+  },
+  {
+   "path": "provider-occurrence-and-acceptance.json",
+   "sha256": "24afba73d6ed33aadd79dce1386f2c917749a35bfadf8bed5b15776a3d29d636",
+   "bytes": 3031
+  },
+  {
+   "path": "publication-and-pr-identity.json",
+   "sha256": "c05e62ab29dcba9a61085f4f13350c71e7ee476b89dd40d5f58ca741e51c28ed",
+   "bytes": 1977
+  },
+  {
+   "path": "run-48786927774.json",
+   "sha256": "0dddfb56d43a85067407bacfcf61121f7b225ed4eda32f0ee55ae60afc411c17",
+   "bytes": 348
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r544r2-gate0a",
+ "schema": "rehp1civ-a-r544r2-g0a/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "decisions_bound": "DEC-R544R2-01-35",
+ "accepted_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "immutable_candidate": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "original_failed_occurrence": "V2 — 1 failed (test_fr02), 1 passed (test_fr01), 12 deselected, 2.03s — preserved, no success credit",
+ "completed_recovery_authority": "DEC-R544R1-01-35 — exercised once, consumed",
+ "independent_acceptance_requirements": "R1-R20 all must pass before Stage A",
+ "conditional_closures": "TA-B and CL-D technical closure only after candidate acceptance",
+ "r55_authority": "read-only readiness assessment only — no implementation",
+ "mandatory_stop": "any material discrepancy -> stop; no automatic recovery",
+ "remaining_holds": ["original R5 stop", "RC-U", "R5.5 implementation", "candidate integration/publication", "IV-A final progression", "IV-B", "all prior preserved holds"]
+}

@@ -1,0 +1,52 @@
+{
+  "artifact": "c4b-pre-source-integration-and-verification-spec",
+  "created_utc": "2026-12-05T02:55Z",
+  "stage": "B",
+  "inputs": {
+    "accepted_main": {"commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b", "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad"},
+    "original_candidate": {"commit": "699e34c25a49b2208fecf68b946a415a30ebc551", "parent": "2b799c7bfafda505c881b4970a9a367d0183c749", "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce"},
+    "authorized_paths_blobs": [
+      {"path": "backend/governance/protected_manifest.json", "old": "2f5c2268c00128cc25ba86bf92401d1456305c2f", "new": "6fc765fe1f84970ebd6ece259ad38ebf83512e07", "new_sha256": "21f7e20231195239f971bd0d6c5d3ab5b1840fd67e15368e19a491a44fbcce9c", "new_bytes": 190385, "mode": "100644"},
+      {"path": "backend/governance/evidence_schema.py", "old": "3841401a48405b34e8db24daa7ee6d64e2158012", "new": "737653d7ad41a5c107c832b92068bbbe1aa7c5da", "new_sha256": "3e96a26bb4c908039ed0e9e2861034ff2d8e8af6a4de7a0668141940791f9f65", "new_bytes": 13151, "mode": "100644"},
+      {"path": "backend/tests/test_governance_verifier.py", "old": "51566b4caba359b8dede3699f0232116680e4074", "new": "390900781da92af086d0ca139197b474cf0b8b7c", "new_sha256": "74faee688177b7dbc3dd41121aeeb525f0fac5963d77d6f25678ffedff9f9056", "new_bytes": 68472, "mode": "100644"}
+    ]
+  },
+  "architecture": {
+    "branch": "feat/u5d0b-b3c4b-controlled-integration",
+    "direct_base": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "mechanism": "deterministic exact-blob integration: git checkout -b <branch> b496072 ; git checkout 699e34c -- <3 paths> ; single commit. No manual rewriting; no merge semantics; no content transformation; modes 100644 preserved by checkout",
+    "expected_tree_spec": "0a788874… with exactly 3 leaf substitutions {protected_manifest.json->6fc765fe, evidence_schema.py->737653d7, test_governance_verifier.py->39090078}; all other tracked blobs identical to accepted main; tree computed at freeze and recorded",
+    "conflict_stop": "any overlap/semantic conflict/nonaligned blob -> stop; no resolution strategy that alters original content"
+  },
+  "environment": {
+    "selected": "C:\Users\gwart\AppData\Local\Temp\rr07c-verify (previously authorized RR-07-C corrected venv — reuse per authorization preference)",
+    "interpreter": "CPython 3.14.7 / win32 / AMD64 / pytest 9.2.0",
+    "resolved_inventory_key": "opentelemetry-api==1.45.3, fastapi==0.165.1, sqlalchemy==2.1.9, pytest-asyncio==1.5.0, atomic-dream-engine-backend 0.1.0 editable->repo",
+    "local_vs_ci_difference": "sqlalchemy 2.1.9 local vs 2.1.10 CI — previously ratified, preserved; satisfies >=2.0.30 declaration",
+    "validation": "ONE nonmutating `python -m pip check` in selected env (authorized); recorded with exit status",
+    "no": "no package installation, no env modification, no new venv; .venv/.venv-ci-312/.venv-ci-314 untouched (stale otel 1.45.2 — disqualified)"
+  },
+  "formal_matrix": {
+    "cwd": "C:\Projects\atomic-ai-studio\AtomicAIStudio\backend",
+    "py": "%TEMP%\rr07c-verify\Scripts\python.exe",
+    "A_collect": {"cmd": "python -m pytest tests --collect-only -q", "expect": "4,633 collected; all 4,631 accepted identities preserved + exactly test_gq1/test_gq2 additional; exit 0"},
+    "B_qualification": {"cmd": "python -m pytest tests/test_qualification_c1.py tests/test_qualification_c2.py tests/test_qualification_c3.py -q", "expect": "43+54+96=193 passed; 0 skips; exit 0"},
+    "C_gov_infra": {"cmd": "python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q", "expect": "87 passed (70 verifier + GQ1 + GQ2 = 72 + 15 reporter); 0 skips; exit 0"},
+    "D_nonmutating_matrix": {
+      "ordering": "manifest/policy/collection/tested-identity/change-inventory BEFORE Formal E; evidence-enforce AFTER Formal E (canonical-evidence-dependent — no duplicate session)",
+      "d1_manifest": "python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified  -> no-structural-failures; validates vs RATIFIED_MEMBERSHIP_DIGEST=5aeb48be…",
+      "d2_policy": "python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified -> no-structural-failures; validates vs RATIFIED_POLICY_DIGEST=d3b7d962… unchanged",
+      "d3_collection": "python -m governance.verify collection --manifest governance/protected_manifest.json --collected-file <Formal-A retained collected-nodeids list> -> 2,190 members verified; exact identities",
+      "d4_tested_identity": "python -m governance.verify tested-identity --repo .. --expect-checkout <candidate> --expect-parent1 b496072…",
+      "d5_change_inventory": "python -m governance.verify change-inventory --base b496072… --head <candidate> --repo .. -> classification: manifest-change + governance-infrastructure-change + governance-test-change only",
+      "d6_post_e_evidence": "python -m governance.verify evidence --evidence governance-evidence/c4b-integration-evidence.jsonl --manifest governance/protected_manifest.json --policy governance/disposition_policy.json --mode enforce --expect-commit <candidate> --expect-env-key local-windows-py3.14 -> no-structural-failures, violations[]"
+    },
+    "E_canonical": {"cmd": "python -m pytest tests -q -p governance.reporter --governance-evidence governance-evidence/c4b-integration-evidence.jsonl", "expect": "4,633 collected; 4,616 passed; 17 exact established local skips (env-conditional incl. enrollment x03/x28/g15 + integrity reparse + c15 symlinks + m3 real-github + m4_2a real-server x5 + arm_only_deepseek); 0 failed; exit 0; ~36+min"}
+  },
+  "execution_custody": "each invocation: direct exec; stdout+stderr -> create-only file under backend/governance-evidence/b3c-c4b/integration/; explicit exit-code custody line; no output filters masking exit status; unique execution ids c4b-int-a/b/c/d1..d6/e",
+  "budget": {"pip_check": 1, "formal_invocations": "A(1) B(1) C(1) D-matrix(nonmutating verify ops as specified) E(1)", "push": 1, "pr": 1, "pr_ci": "1 normal initial workflow"},
+  "expected_pr_ci": "pull_request opened -> all six contexts EXECUTE (governance files under backend/ classify backend=true; plus governance/ tests => full backend legs + package + frontend + tauri-check per path classifier — backend=true triggers package+tauri chains; verify actual classifications at run time); both backends 4,633/4,623/10-exact/exit0; no path skips acceptable on backend legs",
+  "separate_gates": "C-IV-C technical acceptance + exact-head merge + merged-main verification + conditional promotion — separately authorized; NO merge under this authorization",
+  "freeze_commit_message": "U-5d-0b b3-c4b: controlled integration of original governance admission delta",
+  "evidence_destinations": "backend/governance-evidence/b3c-c4b/integration/{formal-a,b,c,d,e,ci}/ + spec/checkpoint files; ci download -> ci-artifacts-c4b-integration/"
+}

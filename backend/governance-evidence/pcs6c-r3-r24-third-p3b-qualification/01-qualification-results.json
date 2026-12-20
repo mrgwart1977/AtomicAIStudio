@@ -1,0 +1,2512 @@
+{
+  "roster_size": 37,
+  "pass": 11,
+  "executed": 12,
+  "abort": true,
+  "abort_origin": "VS-12",
+  "launches": [
+    {
+      "case": "VS-01",
+      "kind": "supervisor",
+      "pid": 33640,
+      "t": 1797473642.889787,
+      "t_mono": 0.015
+    },
+    {
+      "case": "VS-02",
+      "kind": "supervisor",
+      "pid": 1036,
+      "t": 1797475444.47456,
+      "t_mono": 1801.594
+    },
+    {
+      "case": "VS-03",
+      "kind": "supervisor",
+      "pid": 45972,
+      "t": 1797475447.4920707,
+      "t_mono": 1804.609
+    },
+    {
+      "case": "VS-04",
+      "kind": "supervisor",
+      "pid": 10820,
+      "t": 1797475450.1039562,
+      "t_mono": 1807.219
+    },
+    {
+      "case": "VS-05",
+      "kind": "supervisor",
+      "pid": 23832,
+      "t": 1797475452.7072508,
+      "t_mono": 1809.828
+    },
+    {
+      "case": "VS-06",
+      "kind": "supervisor",
+      "pid": 22292,
+      "t": 1797475452.972374,
+      "t_mono": 1810.094
+    },
+    {
+      "case": "VS-07",
+      "kind": "supervisor",
+      "pid": 47360,
+      "t": 1797475456.347398,
+      "t_mono": 1813.469
+    },
+    {
+      "case": "VS-08",
+      "kind": "supervisor",
+      "pid": 9096,
+      "t": 1797475459.64374,
+      "t_mono": 1816.765
+    },
+    {
+      "case": "VS-09",
+      "kind": "supervisor",
+      "pid": 36956,
+      "t": 1797475460.9101198,
+      "t_mono": 1818.031
+    },
+    {
+      "case": "VS-09",
+      "kind": "diagnostic",
+      "tag": "wl-probe",
+      "t": 1797475467.0648232
+    },
+    {
+      "case": "VS-10",
+      "kind": "supervisor",
+      "pid": 39436,
+      "t": 1797475467.138449,
+      "t_mono": 1824.25
+    },
+    {
+      "case": "VS-10",
+      "kind": "diagnostic",
+      "tag": "wl-probe",
+      "t": 1797475471.646775
+    },
+    {
+      "case": "VS-11",
+      "kind": "supervisor",
+      "pid": 50968,
+      "t": 1797475471.6747315,
+      "t_mono": 1828.797
+    },
+    {
+      "case": "VS-12",
+      "kind": "external",
+      "tag": "unrelated-proc",
+      "pid": 20664,
+      "containment": "uncontained-by-design",
+      "t": 1797475473.536142,
+      "t_mono": 1830.656
+    },
+    {
+      "case": "VS-12",
+      "kind": "supervisor",
+      "pid": 33668,
+      "t": 1797475473.5528214,
+      "t_mono": 1830.672
+    }
+  ],
+  "transition_history": [
+    {
+      "case": "VS-01",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-01",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1801.562
+    },
+    {
+      "case": "VS-02",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1801.578
+    },
+    {
+      "case": "VS-02",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1804.594
+    },
+    {
+      "case": "VS-03",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1804.594
+    },
+    {
+      "case": "VS-03",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1807.187
+    },
+    {
+      "case": "VS-04",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1807.187
+    },
+    {
+      "case": "VS-04",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1809.812
+    },
+    {
+      "case": "VS-05",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1809.812
+    },
+    {
+      "case": "VS-05",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1810.078
+    },
+    {
+      "case": "VS-06",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1810.078
+    },
+    {
+      "case": "VS-06",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1813.437
+    },
+    {
+      "case": "VS-07",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1813.437
+    },
+    {
+      "case": "VS-07",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1816.734
+    },
+    {
+      "case": "VS-08",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1816.734
+    },
+    {
+      "case": "VS-08",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1817.984
+    },
+    {
+      "case": "VS-09",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1818.0
+    },
+    {
+      "case": "VS-09",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1820.859
+    },
+    {
+      "case": "VS-10",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1824.203
+    },
+    {
+      "case": "VS-10",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1827.094
+    },
+    {
+      "case": "VS-11",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1828.765
+    },
+    {
+      "case": "VS-11",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1830.625
+    },
+    {
+      "case": "VS-12",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 1830.625
+    },
+    {
+      "case": "VS-12",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 1833.312
+    },
+    {
+      "case": "VS-12",
+      "from": "PASS",
+      "to": "FAIL",
+      "reason": "post-check override",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-13",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-14",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-14B",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-15",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-16",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-17",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-18",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-19",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-20",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-21",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-22",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-23",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-24",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-25",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-26",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-27",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-28",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-29",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-30",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-31",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-32",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-33",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-34",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-35",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    },
+    {
+      "case": "VS-36",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "t_mono": 1833.344
+    }
+  ],
+  "legal_states": [
+    "ABORTED",
+    "EVIDENCE-ERROR",
+    "FAIL",
+    "NOT-EXECUTED",
+    "PASS",
+    "QUEUED",
+    "RUNNING"
+  ],
+  "results": [
+    {
+      "case": "VS-01",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-01",
+        "state": "RUNNING",
+        "verdict": "PASS",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797473643.078242,
+            "kind": "init",
+            "case": "VS-01",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797473643.078242,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797473643.078242,
+            "kind": "workload-verified",
+            "sha256": "948a3258635eb06bb4f1f1ae4553f808e542c8c244be43b0a722a49b070c01a1"
+          },
+          {
+            "t": 0.062,
+            "t_abs": 1797473643.1512132,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.062,
+            "t_abs": 1797473643.1512132,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.062,
+            "t_abs": 1797473643.1512132,
+            "kind": "observe-start",
+            "min_seconds": 1800
+          },
+          {
+            "t": 1800.062,
+            "t_abs": 1797475443.141588,
+            "kind": "observe-complete",
+            "elapsed": 1800.0
+          },
+          {
+            "t": 1800.109,
+            "t_abs": 1797475443.188432,
+            "kind": "launched-suspended",
+            "pid": 29032
+          },
+          {
+            "t": 1800.109,
+            "t_abs": 1797475443.188432,
+            "kind": "contained",
+            "pid": 29032
+          },
+          {
+            "t": 1800.109,
+            "t_abs": 1797475443.188432,
+            "kind": "resumed",
+            "pid": 29032
+          },
+          {
+            "t": 1800.406,
+            "t_abs": 1797475443.4961224,
+            "kind": "job-members",
+            "pids": [
+              29032
+            ]
+          },
+          {
+            "t": 1800.734,
+            "t_abs": 1797475443.8205235,
+            "kind": "workload-exited",
+            "job_pids": []
+          },
+          {
+            "t": 1801.25,
+            "t_abs": 1797475444.3381655,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 0,
+            "cancelled": 1,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1801.25,
+            "t_abs": 1797475444.3381655,
+            "kind": "inventory-post",
+            "diffs": 0
+          }
+        ],
+        "T0_mutation": null,
+        "latency": {
+          "T0": null,
+          "T1_event_receipt": null,
+          "T2_latch": null,
+          "T3_tree_dead": null,
+          "T1_minus_T0": null,
+          "T1_minus_T0_mono": null,
+          "clock_agreement": true,
+          "T2_minus_T1": null,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 1801.55
+      }
+    },
+    {
+      "case": "VS-02",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-02",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475445.055346,
+            "kind": "init",
+            "case": "VS-02",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475445.055346,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475445.077926,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475445.0839922,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475445.0839922,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475446.5783436,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475446.5932734,
+            "kind": "launched-suspended",
+            "pid": 29288
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475446.5932734,
+            "kind": "contained",
+            "pid": 29288
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475446.5932734,
+            "kind": "resumed",
+            "pid": 29288
+          },
+          {
+            "t": 1.843,
+            "t_abs": 1797475446.8941245,
+            "kind": "job-members",
+            "pids": [
+              29288
+            ]
+          },
+          {
+            "t": 1.875,
+            "t_abs": 1797475446.926138,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-00.txt"
+          },
+          {
+            "t": 1.875,
+            "t_abs": 1797475446.926138,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-02\\fixtures\\fixture-00.txt"
+          },
+          {
+            "t": 1.875,
+            "t_abs": 1797475446.926138,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 1.875,
+            "t_abs": 1797475446.926138,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.89,
+            "t_abs": 1797475446.9363985,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.047,
+            "t_abs": 1797475447.0950308,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-02\\fixtures\\fixture-00.txt"
+          },
+          {
+            "t": 2.39,
+            "t_abs": 1797475447.4438598,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475446.8941245,
+          "t_completed": 1797475446.8948982,
+          "t_requested_mono": 407653.671,
+          "delay_scheduled": 0.3,
+          "anchor_t": 1797475446.5932734,
+          "anchor_t_mono": 1.547,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475446.8948982,
+          "T1_event_receipt": 1797475446.926138,
+          "T2_latch": 1797475446.926138,
+          "T3_tree_dead": 1797475446.9363985,
+          "T1_minus_T0": 0.0312,
+          "T1_minus_T0_mono": 0.0271,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.015,
+          "T3_minus_T0": 0.0415,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.98
+      }
+    },
+    {
+      "case": "VS-03",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-03",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475447.6994224,
+            "kind": "init",
+            "case": "VS-03",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475447.7023149,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.032,
+            "t_abs": 1797475447.7278214,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.032,
+            "t_abs": 1797475447.7298322,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.032,
+            "t_abs": 1797475447.7298322,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.532,
+            "t_abs": 1797475449.2184145,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475449.2324395,
+            "kind": "launched-suspended",
+            "pid": 34308
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475449.2324395,
+            "kind": "contained",
+            "pid": 34308
+          },
+          {
+            "t": 1.547,
+            "t_abs": 1797475449.2324395,
+            "kind": "resumed",
+            "pid": 34308
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5333993,
+            "kind": "job-members",
+            "pids": [
+              34308
+            ]
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5344067,
+            "kind": "fs-event",
+            "action": "modified",
+            "path": "fixture-01.txt"
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5344067,
+            "kind": "violation",
+            "vkind": "modified",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5344067,
+            "kind": "stop-latch",
+            "reason": "fixture-modified"
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5344067,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.844,
+            "t_abs": 1797475449.5439906,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.063,
+            "t_abs": 1797475449.754847,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+          },
+          {
+            "t": 2.344,
+            "t_abs": 1797475450.0293758,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "modify",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475449.5344067,
+          "t_completed": 1797475449.5344067,
+          "t_requested_mono": 407656.312,
+          "delay_scheduled": 0.3,
+          "anchor_t": 1797475449.2324395,
+          "anchor_t_mono": 1.547,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475449.5344067,
+          "T1_event_receipt": 1797475449.5344067,
+          "T2_latch": 1797475449.5344067,
+          "T3_tree_dead": 1797475449.5439906,
+          "T1_minus_T0": 0.0,
+          "T1_minus_T0_mono": -0.005,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.0,
+          "T3_minus_T0": 0.0096,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.58
+      }
+    },
+    {
+      "case": "VS-04",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-04",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475450.33049,
+            "kind": "init",
+            "case": "VS-04",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475450.3335106,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475450.3530219,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475450.3551958,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475450.3551958,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475451.8452723,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475451.84863,
+            "kind": "launched-suspended",
+            "pid": 42528
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475451.8529584,
+            "kind": "contained",
+            "pid": 42528
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475451.8529584,
+            "kind": "resumed",
+            "pid": 42528
+          },
+          {
+            "t": 1.812,
+            "t_abs": 1797475452.154007,
+            "kind": "job-members",
+            "pids": [
+              42528
+            ]
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.161208,
+            "kind": "fs-event",
+            "action": "rename-old",
+            "path": "fixture-02.txt"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.161208,
+            "kind": "violation",
+            "vkind": "rename-old",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.161208,
+            "kind": "stop-latch",
+            "reason": "fixture-rename-old"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.161208,
+            "kind": "fs-event",
+            "action": "rename-new",
+            "path": "fixture-02.txt.renamed"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.161208,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475452.1649265,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475452.3641927,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-04\\fixtures\\fixture-02.txt"
+          },
+          {
+            "t": 2.328,
+            "t_abs": 1797475452.6612716,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "rename",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475452.154007,
+          "t_completed": 1797475452.1557748,
+          "t_requested_mono": 407658.921,
+          "delay_scheduled": 0.3,
+          "anchor_t": 1797475451.8529584,
+          "anchor_t_mono": 1.516,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475452.1557748,
+          "T1_event_receipt": 1797475452.161208,
+          "T2_latch": 1797475452.161208,
+          "T3_tree_dead": 1797475452.1649265,
+          "T1_minus_T0": 0.0054,
+          "T1_minus_T0_mono": 0.011,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.0,
+          "T3_minus_T0": 0.0092,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.59
+      }
+    },
+    {
+      "case": "VS-05",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-05",
+        "state": "RUNNING",
+        "verdict": "REFUSED-OBSERVER",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475452.8924904,
+            "kind": "init",
+            "case": "VS-05",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475452.8924904,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475452.907104,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475452.907104,
+            "kind": "readiness-injected-fail"
+          }
+        ],
+        "T0_mutation": null,
+        "latency": {
+          "T0": null,
+          "T1_event_receipt": null,
+          "T2_latch": null,
+          "T3_tree_dead": null,
+          "T1_minus_T0": null,
+          "T1_minus_T0_mono": null,
+          "clock_agreement": true,
+          "T2_minus_T1": null,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 0.24
+      }
+    },
+    {
+      "case": "VS-06",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-06",
+        "state": "RUNNING",
+        "verdict": "STOP-OBSERVER",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475453.1720724,
+            "kind": "init",
+            "case": "VS-06",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475453.1786957,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475453.2066314,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475453.2072148,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.031,
+            "t_abs": 1797475453.2072148,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475454.7054539,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475454.7068734,
+            "kind": "launched-suspended",
+            "pid": 49468
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475454.7068734,
+            "kind": "contained",
+            "pid": 49468
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475454.7068734,
+            "kind": "resumed",
+            "pid": 49468
+          },
+          {
+            "t": 1.843,
+            "t_abs": 1797475455.0143738,
+            "kind": "job-members",
+            "pids": [
+              49468
+            ]
+          },
+          {
+            "t": 3.047,
+            "t_abs": 1797475456.2212431,
+            "kind": "observer-injected-die"
+          },
+          {
+            "t": 3.047,
+            "t_abs": 1797475456.2257895,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 3.062,
+            "t_abs": 1797475456.238753,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 0,
+            "cancelled": 1,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 3.062,
+            "t_abs": 1797475456.241443,
+            "kind": "inventory-post",
+            "diffs": 0
+          }
+        ],
+        "T0_mutation": null,
+        "latency": {
+          "T0": null,
+          "T1_event_receipt": null,
+          "T2_latch": null,
+          "T3_tree_dead": 1797475456.2257895,
+          "T1_minus_T0": null,
+          "T1_minus_T0_mono": null,
+          "clock_agreement": true,
+          "T2_minus_T1": null,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 3.35
+      }
+    },
+    {
+      "case": "VS-07",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-07",
+        "state": "RUNNING",
+        "verdict": "STOP-OBSERVER",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475456.545372,
+            "kind": "init",
+            "case": "VS-07",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475456.545372,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475456.5555294,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475456.5555294,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475456.5555294,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.5,
+            "t_abs": 1797475458.048785,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475458.065735,
+            "kind": "launched-suspended",
+            "pid": 37580
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475458.065735,
+            "kind": "contained",
+            "pid": 37580
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475458.065735,
+            "kind": "resumed",
+            "pid": 37580
+          },
+          {
+            "t": 1.812,
+            "t_abs": 1797475458.367104,
+            "kind": "job-members",
+            "pids": [
+              37580
+            ]
+          },
+          {
+            "t": 3.015,
+            "t_abs": 1797475459.5706615,
+            "kind": "observer-injected-loss"
+          },
+          {
+            "t": 3.015,
+            "t_abs": 1797475459.5750911,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 3.031,
+            "t_abs": 1797475459.5872908,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 0,
+            "cancelled": 1,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 3.031,
+            "t_abs": 1797475459.588374,
+            "kind": "inventory-post",
+            "diffs": 0
+          }
+        ],
+        "T0_mutation": null,
+        "latency": {
+          "T0": null,
+          "T1_event_receipt": null,
+          "T2_latch": null,
+          "T3_tree_dead": 1797475459.5750911,
+          "T1_minus_T0": null,
+          "T1_minus_T0_mono": null,
+          "clock_agreement": true,
+          "T2_minus_T1": null,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 3.27
+      }
+    },
+    {
+      "case": "VS-08",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-08",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475459.8288844,
+            "kind": "init",
+            "case": "VS-08",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475459.8288844,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475459.8495026,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475459.8495026,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475459.8495026,
+            "kind": "observe-start",
+            "min_seconds": 4
+          },
+          {
+            "t": 1.016,
+            "t_abs": 1797475460.8550494,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-03.txt"
+          },
+          {
+            "t": 1.016,
+            "t_abs": 1797475460.8550494,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-08\\fixtures\\fixture-03.txt"
+          },
+          {
+            "t": 1.016,
+            "t_abs": 1797475460.8550494,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 1.016,
+            "t_abs": 1797475460.8550494,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.031,
+            "t_abs": 1797475460.8609092,
+            "kind": "observe-abort",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 1.031,
+            "t_abs": 1797475460.8609092,
+            "kind": "verdict-pre",
+            "verdict": "STOP-INTEGRITY"
+          },
+          {
+            "t": 1.031,
+            "t_abs": 1797475460.8609092,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-08\\fixtures\\fixture-03.txt"
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "observe-start",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475460.8524516,
+          "t_completed": 1797475460.8524516,
+          "t_requested_mono": 407667.625,
+          "delay_scheduled": 1.0,
+          "anchor_t": 1797475459.8495026,
+          "anchor_t_mono": 0.016,
+          "anchor_kind": "observe-start"
+        },
+        "latency": {
+          "T0": 1797475460.8524516,
+          "T1_event_receipt": 1797475460.8550494,
+          "T2_latch": 1797475460.8550494,
+          "T3_tree_dead": null,
+          "T1_minus_T0": 0.0026,
+          "T1_minus_T0_mono": -0.0029,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 1.24
+      }
+    },
+    {
+      "case": "VS-09",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-09",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475461.159176,
+            "kind": "init",
+            "case": "VS-09",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475461.1611876,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475461.172125,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475461.172125,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475461.172125,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475462.6699069,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475462.672767,
+            "kind": "launched-suspended",
+            "pid": 47844
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475462.672767,
+            "kind": "contained",
+            "pid": 47844
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475462.672767,
+            "kind": "resumed",
+            "pid": 47844
+          },
+          {
+            "t": 1.813,
+            "t_abs": 1797475462.979193,
+            "kind": "job-members",
+            "pids": [
+              47844,
+              41600
+            ]
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475463.1901817,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-04.txt"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475463.1901817,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-09\\fixtures\\fixture-04.txt"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475463.1901817,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475463.1901817,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475463.1993885,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.531,
+            "t_abs": 1797475463.687627,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475463.1854637,
+          "t_completed": 1797475463.1854637,
+          "t_requested_mono": 407669.953,
+          "delay_scheduled": 0.5,
+          "anchor_t": 1797475462.672767,
+          "anchor_t_mono": 1.516,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475463.1854637,
+          "T1_event_receipt": 1797475463.1901817,
+          "T2_latch": 1797475463.1901817,
+          "T3_tree_dead": 1797475463.1993885,
+          "T1_minus_T0": 0.0047,
+          "T1_minus_T0_mono": 0.0023,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.0,
+          "T3_minus_T0": 0.0139,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.84,
+        "containment": {
+          "child_dead": true
+        }
+      }
+    },
+    {
+      "case": "VS-10",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-10",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475467.3798754,
+            "kind": "init",
+            "case": "VS-10",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475467.3808727,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475467.3966208,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475467.397742,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475467.397742,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475468.8894095,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475468.9081795,
+            "kind": "launched-suspended",
+            "pid": 43180
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475468.9091794,
+            "kind": "contained",
+            "pid": 43180
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475468.9091794,
+            "kind": "resumed",
+            "pid": 43180
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475469.2106502,
+            "kind": "job-members",
+            "pids": [
+              43180,
+              18832
+            ]
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475469.4118242,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-05.txt"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475469.4118242,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475469.4118242,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475469.4118242,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475469.4148943,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+          },
+          {
+            "t": 2.047,
+            "t_abs": 1797475469.4223952,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.547,
+            "t_abs": 1797475469.9299042,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475469.4103062,
+          "t_completed": 1797475469.4103062,
+          "t_requested_mono": 407676.187,
+          "delay_scheduled": 0.5,
+          "anchor_t": 1797475468.9091794,
+          "anchor_t_mono": 1.531,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475469.4103062,
+          "T1_event_receipt": 1797475469.4118242,
+          "T2_latch": 1797475469.4118242,
+          "T3_tree_dead": 1797475469.4223952,
+          "T1_minus_T0": 0.0015,
+          "T1_minus_T0_mono": -0.0011,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.016,
+          "T3_minus_T0": 0.0121,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.83,
+        "containment": {
+          "tree_dead": true
+        }
+      }
+    },
+    {
+      "case": "VS-11",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-11",
+        "state": "RUNNING",
+        "verdict": "REFUSED-CONTAINMENT",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475471.9304879,
+            "kind": "init",
+            "case": "VS-11",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475471.9324965,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475471.9493463,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475471.9493463,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.015,
+            "t_abs": 1797475471.9493463,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475473.4387722,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475473.4387722,
+            "kind": "launched-suspended",
+            "pid": 46740
+          },
+          {
+            "t": 1.515,
+            "t_abs": 1797475473.4387722,
+            "kind": "assign-fail",
+            "injected": true
+          }
+        ],
+        "T0_mutation": null,
+        "latency": {
+          "T0": null,
+          "T1_event_receipt": null,
+          "T2_latch": null,
+          "T3_tree_dead": null,
+          "T1_minus_T0": null,
+          "T1_minus_T0_mono": null,
+          "clock_agreement": true,
+          "T2_minus_T1": null,
+          "T3_minus_T2": null,
+          "T3_minus_T0": null,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 1.83
+      }
+    },
+    {
+      "case": "VS-12",
+      "state": "FAIL",
+      "reason": "post-check override",
+      "record": {
+        "case": "VS-12",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "FAIL",
+        "unexpected": true,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797475473.8384142,
+            "kind": "init",
+            "case": "VS-12",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797475473.8395,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475473.8481374,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475473.849194,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.016,
+            "t_abs": 1797475473.849194,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475475.3422184,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.516,
+            "t_abs": 1797475475.348243,
+            "kind": "launched-suspended",
+            "pid": 34312
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475475.3577619,
+            "kind": "contained",
+            "pid": 34312
+          },
+          {
+            "t": 1.531,
+            "t_abs": 1797475475.3577619,
+            "kind": "resumed",
+            "pid": 34312
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6584566,
+            "kind": "job-members",
+            "pids": [
+              34312
+            ]
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6652493,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-06.txt"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6652493,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-12\\fixtures\\fixture-06.txt"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6652493,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6652493,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.828,
+            "t_abs": 1797475475.6688724,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.031,
+            "t_abs": 1797475475.8598802,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "d:\\pcs6-verify\\run\\p3b3\\mandatory-env\\cases\\vs-12\\fixtures\\fixture-06.txt"
+          },
+          {
+            "t": 2.328,
+            "t_abs": 1797475476.163776,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797475475.6652493,
+          "t_completed": 1797475475.6652493,
+          "t_requested_mono": 407682.437,
+          "delay_scheduled": 0.3,
+          "anchor_t": 1797475475.3577619,
+          "anchor_t_mono": 1.531,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797475475.6652493,
+          "T1_event_receipt": 1797475475.6652493,
+          "T2_latch": 1797475475.6652493,
+          "T3_tree_dead": 1797475475.6688724,
+          "T1_minus_T0": 0.0,
+          "T1_minus_T0_mono": -0.0105,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.0,
+          "T3_minus_T0": 0.0036,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 2.65,
+        "unrelated_alive": false
+      }
+    },
+    {
+      "case": "VS-13",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-13",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-14",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-14",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-14B",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-14B",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-15",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-15",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-16",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-16",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-17",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-17",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-18",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-18",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-19",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-19",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-20",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-20",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-21",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-21",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-22",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-22",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-23",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-23",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-24",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-24",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-25",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-25",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-26",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-26",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-27",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-27",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-28",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-28",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-29",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-29",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-30",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-30",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-31",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-31",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-32",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-32",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-33",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-33",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-34",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-34",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-35",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-35",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    },
+    {
+      "case": "VS-36",
+      "state": "NOT-EXECUTED",
+      "reason": "roster aborted after unexpected failure in VS-12",
+      "record": {
+        "case": "VS-36",
+        "state": "RUNNING",
+        "verdict": "NOT-EXECUTED",
+        "result": "NOT-EXECUTED",
+        "unexpected": null,
+        "detail": "roster aborted after unexpected failure in VS-12",
+        "events": [],
+        "T0_mutation": null,
+        "latency": null,
+        "elapsed_s": null
+      }
+    }
+  ]
+}

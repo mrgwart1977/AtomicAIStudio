@@ -1,0 +1,35 @@
+R40 STAGE-D RECONCILIATION — ACTUAL RESULTS
+QO-01 REAL   PASS (True,"running") p1 live retained handle
+QO-02 REAL   PASS (False,"terminated") p2 natural exit(3), poll=3
+QO-03 REAL   PASS WFSO=258(0x102)+poll=None after observation
+QO-04 INJ    PASS identity-mismatch (GetProcessId->pid+1)
+QO-05 INJ    PASS getprocessid-gle-6 + getprocessid-gle-0
+QO-06 INJ    PASS -1->waitfailed-gle-6; 0xFFFFFFFF->waitfailed-gle-0;
+             0x102->running; 0x0->terminated — dual sentinel via actual r3
+QO-07 INJ    PASS waitresult-4660; waitresult-2 (raw preserved)
+QO-08 REAL   PASS exit 259 -> (False,"terminated")
+QO-09 INJ    PASS observation-failed-ValueError; -RuntimeError
+QO-10 REAL   PASS terminated p1+p4; leftovers=[]
+QO-11 INTEG  PASS — POSITIVE LEG OBTAINED: p4 RUNNING + STOP-CONTAINED ->
+             res PASS, ledger PASS, abort False (actual check()/begin_case/L);
+             NEGATIVE: same RUNNING p4 + FAIL-CONTAINMENT -> FAIL + abort
+             (origin VS-12) on independent L2; 36 NOT-EXECUTED isolated.
+             Verdict alone proven to gate PASS; lifecycle defect corrected
+             behaviorally, not merely reordered.
+QO-12 STATIC PASS — executed IN-OCCURRENCE (R38 leg was NOT-EXECUTED):
+             acceptance expr, helper, call-site, no forbidden ops verified.
+abort latch: never triggered (12/12 pass). exit 0.
+FINDINGS
+  F-2-842 -> propose CLOSED-QUALIFIED: positive leg + L2 isolation +
+             in-occurrence QO-12 + unconditional-last cleanup all
+             behaviorally demonstrated on actual code paths.
+  F-2-838 -> credit injected+static; native/integration-for-class legs
+             outstanding; remains OPEN pending owner disposition.
+  F-2-840 -> credit injected+static+integration-adjacent; native
+             marshalling not required by authoritative QO-06 (R39
+             reconciliation); remains OPEN pending owner disposition.
+  F-2-812/823 OPEN (helper+bounded integration now fully qualified —
+             positive leg obtained; VS-12 occurrence still outstanding).
+  All other registers preserved incl. F-2-839/841 CLOSED-RECONCILED.
+REPORTING CONTROL: 30 records/unique/one-class each; QO 12/12 PASS;
+integration legs 2/2; creations 5/5/0; package accounting verified.

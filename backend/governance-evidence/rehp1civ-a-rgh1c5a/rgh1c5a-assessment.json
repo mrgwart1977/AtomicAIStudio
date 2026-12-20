@@ -1,0 +1,73 @@
+{
+ "schema": "rgh1c5a-assessment/v1",
+ "artifact": "rehp1civ-a-rgh1c5a",
+ "authority": "DEC-RGH1C5A-OD51 — bounded read-only actor-separation feasibility assessment, governance trust-boundary reconciliation and conditional implementation proposal",
+ "created_utc_observed": "2026-12-10T19:48:11Z",
+ "bound_authorities": [
+  "OD36",
+  "OD40 PCS-3 closure",
+  "OD41-OD45",
+  "RGH-1C4 closure",
+  "Alternative A+",
+  "AT-01..10",
+  "OD46-OD50",
+  "PCS-4 formal closure",
+  "F-PCS4-01..13",
+  "Track A deferred"
+ ],
+ "gate_0_0a": "PASS — all 17 requirements: OD51, namespace, repo identity, main 23ba4f48/tree 2439e7fb, branch @3871948, PR #244 merged, 50-package custody, PCS-4 closure, OD36, baseline 4935, mechanical authority, 7-context governance, A+, worktree, findings, Track A, no stage activation",
+ "historical_custody": "50 packages / 204 entries verified; pcs4d manifest 055e52f7 byte-exact; canonical governed enumeration distinguished from non-governed dirs",
+ "findings": {
+  "F-PCS4-11": "see f-pcs4-additive-qualifications.json",
+  "F-PCS4-12": "see f-pcs4-additive-qualifications.json",
+  "F-PCS4-13": "see f-pcs4-additive-qualifications.json"
+ },
+ "AS_01_ownership": {
+  "type": "User-owned (personal)",
+  "visibility": "public",
+  "collaborators": "sole owner mrgwart1977 (admin)",
+  "app_installations": "no additional apps evidenced — only built-in GitHub Actions (app 15368) on check runs; installation listing requires app auth (unavailable=unknown, not confirmed-absent)",
+  "deploy_keys": 0,
+  "webhooks": 0,
+  "actions": "enabled, allowed_actions=all"
+ },
+ "AS_02_principal": "Devin actions execute under gh session mrgwart1977 (OAuth gho_*, scopes repo+workflow+read:org+gist). PR #244 author=mrgwart1977, merged_by=mrgwart1977; candidate commits author+committer=mrgwart1977 unsigned; merge commit author mrgwart1977 / committer web-flow. Reads, pushes, PRs, merges, settings all share owner identity. Devin CLI provides no supported scoped GitHub integration (inherits local credentials).",
+ "AS_03_capability_matrix": "as03-capability-matrix.json — 24 capabilities assessed; only ruleset provides mechanical gates",
+ "AS_04_trust_boundary": "Mechanically enforced: required PR, 7 strict checks @15368, non-FF, deletion protection (apply to admin too — no bypass actors). Procedural only: settings/ruleset/collaborator/credential mutations, workflow content changes, merge decision, secrets. Shared-principal limitation confirmed empirically. Candidate-controlled workflow + same-provider spoofing + duplicate-context limitations retained under AT-10.",
+ "AS_12_dev_principal_target": "Targets: read, publish dev branches, create/update PRs, read CI outcomes, retrieve evidence. Restrictions: no protected-main integration without owner approval (mechanically enforceable via required_reviews=1); no admin/ruleset/collaborator/secrets/release (mechanically enforceable for a collaborator account — collaborator lacks admin); no bypass (enforced); no workflow-exec spending (procedural). Compatible set: personal-repo collaborator account satisfies capability targets; merge-gate requires required_reviews=1.",
+ "AS_13_owner_authority": "Owner remains sole approver + settings/ruleset/credential/recovery authority. No deadlock so long as integration PRs are authored by the dev principal — owner approval of a third-party PR is a normal operation. Owner self-authored PRs would be blocked from approval — consistent with separation-of-duties design.",
+ "AS_14_credential_lifecycle": "Viable paths: (C) second account PAT/gh-login held as agent credential; owner credential rotated OUT of agent-reachable keyring (else separation is procedural only). (B) app private key on owner machine; agent uses short-lived installation tokens — higher complexity. Same-machine custody: dev-account creds reachable by agent; owner creds must NOT be.",
+ "AS_15_merge_authority": "Distinguishes 5 layers: (1) separate authentication — achievable; (2) separate attribution — achievable (account/app author fields); (3) separate review authority — owner only (platform blocks self-approval); (4) separate merge authority — mechanically achievable ONLY via required_approving_review_count>=1 with a distinct dev principal; no deny-merge permission exists (merge needs contents:write = push); (5) separate settings authority — inherent (collaborator lacks admin).",
+ "AS_16_candidate_workflow_trust": "Actor separation does NOT resolve candidate-controlled workflow trust: dev principal still authors ci.yml changes → same-provider spoofing (all checks @15368) and duplicate-context risks unchanged; GS-1/GS2 owner review remains the procedural boundary. Alt F addresses check-provider identity orthogonally.",
+ "AS_17_deadlock_recovery": {
+  "owner_unavailable": "integration stalls safely; recovery = owner returns or separately-authorized emergency procedure",
+  "dev_cannot_self_approve": "by design; owner approves",
+  "owner_authored_pr": "blocked by platform self-approval rule — must not occur; owner-authored changes should also go through dev principal or be separately governed",
+  "credential_expiry": "rotate dev cred; no impact on owner authority",
+  "app_revocation": "owner reinstalls/revokes; merges unaffected",
+  "ci_provider_failure": "no merge without checks — fail closed",
+  "required_check_missing": "fail closed",
+  "governance_accept_failure": "fail closed — semantic gate",
+  "settings_drift": "snapshot verification (AT-07)",
+  "emergency_recovery": "owner edits ruleset (admin retains settings authority) — separately authorized",
+  "no_standing_bypass": "preserved"
+ },
+ "AS_18_audit_model": "Per-event attribution: dev principal (push/PR author/merge actor), owner (review/approval/settings), app identity if used, commit author+committer, command argv, repo/commit/tree/run/attempt ids, authority id, UTC timestamps. Platform attribution (PR author, merged_by, check-run app id) vs locally asserted records distinguished.",
+ "GP_01_07": "governance-procedure-recommendations.json carried forward + formalized: GP-01 explicit repo binding; GP-02 authorization modes (literal default / enumerated equivalents / bounded semantic); GP-03 mutation evidence capture (argv, cwd, principal, repo, preflight, timestamps, exit, sanitized output, trace id, post-state); GP-04 versioned ratified mandatory-inventory schema; GP-05 evidence precision; GP-06 provider-operation recovery; GP-07 F-PCS4-12 carry-forward without standalone milestone",
+ "AS_19_target_architecture": "Conditional: dev principal = second GitHub account (collaborator, write) OR dedicated repo-scoped GitHub App; integration gate = required_approving_review_count 1 + require_last_push_approval + existing 7 contexts; owner = sole approver/admin; owner creds outside agent environment; agent gh/git auths as dev principal. Permission rationale: collaborator write covers push/PR/CI-read/artifact retrieval; lacks admin→settings/rulesets/collaborators/secrets/deletion mechanically refused; merge blocked until owner approval (contents:write still allows merge call but ruleset rejects without approval).",
+ "AS_20_stages": [
+  "RGH-1C5-B0 final configuration design + owner approval",
+  "RGH-1C5-B1 credential/principal provisioning (explicit authorization required)",
+  "RGH-1C5-B2 bounded integration configuration + permission establishment",
+  "RGH-1C5-C controlled positive/negative verification",
+  "RGH-1C5-D formal acceptance and closure — identifiers provisional; none activated"
+ ],
+ "AS_21_scenarios": "15 verification scenarios prepared (distinct attribution, dev branch publication, PR creation, CI evidence retrieval, protected-main refusal, settings/ruleset refusal, owner review, owner integration, post-approval head advancement, revocation, expiry, no-bypass recovery, 7-context preservation, A+ semantic preservation); each classified testable; none executed",
+ "AS_22_costs": "Alt C: $0 (second free account + free rulesets on public repo); setup ~hours; recurring = owner manual approval per integration. Alt B: $0 app; key custody burden. Alt E: free org→Team $4/user/mo→Enterprise ~$21/user/mo (list pricing, GitHub.com, Dec 2026). Alt F: hosting + development cost unbounded. No spending authorized.",
+ "recommended_outcome": "OUTCOME B — PARTIAL SEPARATION ONLY: genuine merge-authority + attribution separation is mechanically achievable via a separate development account (or dedicated app) + required_approving_review_count=1 at $0; however review approval remains inherently owner-human-procedural, the agent's credential-access boundary is procedural unless the owner credential is rotated out of the agent environment, and candidate-controlled workflow trust / same-provider spoofing limitations are NOT improved. Residual limitations documented; Alternative A+ remains the standing control until/unless a separate implementation authorization supersedes it.",
+ "mandatory_decision": "RGH-1C5-A READ-ONLY FEASIBILITY ASSESSMENT: PASS — OWNER DECISION REQUIRED.",
+ "no_mutation_performed": true,
+ "track_a": "deferred; archive scope includes OD51 evidence",
+ "rgh1d_dependency": "open — a justified no-implementation decision may satisfy the actor-separation decision dependency only after explicit owner acceptance; this outcome B recommendation requires owner disposition",
+ "subsequent_stages": "all held"
+}

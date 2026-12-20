@@ -1,0 +1,16 @@
+OD172 / PCS-6C-R3-R33 — CUSTODY AND AUTHORITY VERIFICATION
+=========================================================
+OD171 namespace: backend/governance-evidence/pcs6c-r3-r32-native-liveness-characterization-preparation/
+Expected manifest: 6b77ac578f347da94c970e6b1cf667ee1b2876a5bd92a36780edfdc0f36d2b65, 11 entries.
+Result: VERIFIED 11/11 raw-byte identities match manifest (fresh recompute+diff).
+
+OD170 manifest 341714f10d661ff73e91123e1dffba24ee95c7095cb4cdff589cb5e4cfb8e858: preserved.
+Cumulative arithmetic: 171/2,869 + 11 = 172 packages / 2,880 entries. VERIFIED.
+
+Repository authority: origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 /
+tree fd4280cbf49798afae5f5a7adcd98584db01b26d / parents [7eeaff37, da358b4] /
+PR #253 MERGED. No drift. Failed occurrence 49464062375/1 preserved.
+Substantive: 7eeaff37 / d6e9db73 / PR #252 / 49453834993/1 / 5,285 / 394 /
+2,190+12 / d3b7d962 / 2026-12-15T04:11:37Z. Preserved.
+Frozen candidate 55c0c230; b6c84b28; 3fecfeda; r3r5; cap.pml; 11-file staged;
+3,482-file runtime — all untouched.

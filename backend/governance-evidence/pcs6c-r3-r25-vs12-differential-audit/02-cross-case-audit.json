@@ -1,0 +1,10 @@
+{
+ "stage": "pcs6c-r3-r25",
+ "doc": "02-crosscase",
+ "schema": "audit/v1",
+ "persistent_state": "RESULTS list, ABORT flag, ENV dir, SUP_PY path; mkfix fixtures per case; OwnedSupervisor per case (fresh job+process); threading.Timer injects per case",
+ "vs09_10_11": "VS-09/10: owned child/tree workloads killed via their own jobs; wl_procs_alive uses pwsh CIM queries (read-only). VS-11: assign_fail inject -> supervisor launched suspended, assign fails -> REFUSED-CONTAINMENT; sup.close() releases job handle -> KILL_ON_CLOSE kills members. No ownership path from those procs to VS-12's probe (harness's own child).",
+ "termination_call_sites": "TerminateJobObject: OwnedSupervisor wait/deadline + inject kill-sup (line 178); sp.terminate() only in VS-12 (line 318); wl.terminate() inside supervisor; no call site targets the unrelated probe",
+ "conclusion": "no cross-case ownership/cleanup path can terminate the VS-12 probe; contamination not inferred",
+ "recorded": "2026-12-17T03:33:30.510392+00:00"
+}

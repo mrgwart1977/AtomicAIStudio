@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-a-r543-txn",
+ "schema": "rehp1civ-a-r543-txn/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "ordering": [
+  "guarded UPDATE executes inside the terminal txn BEFORE finish_attempt's internal commit",
+  "pending asset rows autoflush into the same txn and commit atomically with the won transition",
+  "rowcount 0 -> s.rollback() discards asset rows + post-command + terminal fields \u2014 no unauthorized publication",
+  "cancel-wins path commits 'cancelled' in a fresh txn"
+ ],
+ "internal_commit_boundaries": [
+  "finish_attempt/_persist -> session.commit() (attempt outcome + all pending rows)",
+  "tail s.commit() (post-command + completed_at)",
+  "loop per-update s.commit() (progress)"
+ ],
+ "lock_contention": "busy_timeout=5000 grace on writer-vs-writer blocking \u2014 precedent (spend.py); correctness comes from conditional WHERE clauses, not the timeout",
+ "verified_dynamically": "ER-01 cancel-wins/no-publish/lifetime; ER-02 commit-wins/'terminal'/immutability",
+ "limitation": "the engine's terminal write remains a multi-commit sequence; the status TRANSITION is atomic w.r.t. cancellation arbitration \u2014 the ratified boundary"
+}

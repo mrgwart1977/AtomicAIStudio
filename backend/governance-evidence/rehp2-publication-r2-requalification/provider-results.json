@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "executed_successfully": {
+  "acquire-resolver (both legs)": "pip-26.3 wheel 1950951B sha256 f3b60b20...09ad13 digest+bytes exact, verdict pass",
+  "acquire-wheelhouse (both legs)": "mode acquire-provider, 39/39 planned wheels acquired, per-wheel sha256 verified during bounded read, verdict pass",
+  "emit-requirements (both legs)": "locked requirements emitted (requirements-.txt, 3758B)",
+  "producer-outcome gate (package)": "executed post-checkout; producer_result=failure -> exit 1 - D-PUB-2 fix verified on provider",
+  "verify-resolver identity (both legs)": "dep-drift/v1 resolver-identity, pip 26.3 observed, verdict pass",
+  "verify-resolver-artifact (both legs)": "wheel metadata parsed pip 26.3, verdict pass",
+  "workspace initialization (3 legs)": "New-Item init step executed - D-PUB-1 fix verified on provider"
+ },
+ "failed": {
+  "verify-wheelhouse (both legs)": "verdict fail: 39 verified wheels correct; 39 unexpected <name>.whl.part staging files -> D-PUB-3"
+ },
+ "kind": "provider-results/v1",
+ "not_executed": {
+  "d4-smoke + evaluate-smoke": "skipped",
+  "editable install + build_bootstrap": "skipped",
+  "env-identity emit + evaluate-drift": "skipped; NOTE drift --inventory path would itself fail via D-PUB-4 placeholder",
+  "expected-lock diagnostic": "not reached",
+  "offline pip install": "skipped (verify-wheelhouse gate)",
+  "packaging materialize + actual comparison": "not reached (producer failed)",
+  "pytest regression": "skipped"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp2-0-architecture",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T17:43:49Z",
+ "root": "backend/governance-evidence/rehp2-0-architecture",
+ "note": "OD82 - REHP-2 originating authority recovery + dependency reproducibility architecture + bounded implementation scope: SR2-01..30 all PASS; verbatim d1011 scope + rehp0-a4 D2..D8 recovered (D2 satisfied by REHP-1D, D3-D7 mandatory gaps, D8 deferred/REHP-4); gap analysis complete (no Python lock, floating resolution, no D4 smoke, no packaging assertion, no pin registry); Alternative B recommended - additive dep-lock/v1 component reusing 1D/1E contracts; exact proposed boundary + acceptance inventory; workflow modification requires separate ratification; active checkpoint 1e300e38 + 5040 dual-digest baseline unchanged; separate implementation authorization required",
+ "entries": [
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "f43e0573a3f43906552bd65b0c6d5e452521dc65c4aef1471295c9024b5655a3",
+   "bytes": 5831
+  },
+  {
+   "path": "originating-authority-and-requirements.json",
+   "sha256": "64ff81cb7ff8633c59b937ff1a2ed82b7ab0c87cf54e5a442f6361679cf19fd7",
+   "bytes": 6100
+  },
+  {
+   "path": "ecosystem-and-architecture.json",
+   "sha256": "b875a5d24fc272727790b6f07d3e910cd88306c210490a66f182f198151062de",
+   "bytes": 7641
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "4d8a75daaacd84818fe538eea20cd3ef05ef1938cf2ec4540f402c97cb00aa21",
+   "bytes": 3300
+  }
+ ]
+}

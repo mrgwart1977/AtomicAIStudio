@@ -1,0 +1,56 @@
+{
+ "artifacts": [
+  {
+   "files": [
+    "classify-result.json"
+   ],
+   "id": 16649925044,
+   "name": "classification-49051317057-1"
+  },
+  {
+   "files": [
+    "accept-result.json"
+   ],
+   "id": 16649762335,
+   "name": "governance-accept-49051317057-1"
+  },
+  {
+   "files": [
+    "requirements-.txt",
+    "resolver-.json",
+    "resolver-acquire-backend-314.json",
+    "resolver-artifact-backend-314.json",
+    "wheelhouse-.json",
+    "wheelhouse-verify-.json"
+   ],
+   "id": 16649199296,
+   "name": "dep-enforcement-backend-314-49051317057-1"
+  },
+  {
+   "files": [
+    "reference-producer-package.json"
+   ],
+   "id": 16649067790,
+   "name": "dep-enforcement-package-49051317057-1"
+  },
+  {
+   "files": [
+    "requirements-.txt",
+    "resolver-.json",
+    "resolver-acquire-backend-312.json",
+    "resolver-artifact-backend-312.json",
+    "wheelhouse-.json",
+    "wheelhouse-verify-.json"
+   ],
+   "id": 16648584716,
+   "name": "dep-enforcement-backend-312-49051317057-1"
+  }
+ ],
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "kind": "raw-evidence-inventory/v1",
+ "note": "generic filenames are verbatim provider output (D-PUB-4 evidence), preserved unmodified",
+ "unavailable": [
+  "dep-enforcement backend env-identity artifacts - emit never reached",
+  "governance-evidence backend test evidence - pytest never reached"
+ ]
+}

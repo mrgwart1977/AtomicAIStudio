@@ -1,0 +1,47 @@
+=== FINITE TERMINAL RETENTION ARCHITECTURE (§73-§81) ===
+
+POPULATIONS (§74): A base (accepted) | B fixed 59-file
+supplemental payload | C THIS OD211-C1 prep package (post-
+cutoff mandatory) | D N1 execution records (runstates/results)
+| E terminal receipts + future governance publication
+records.
+
+MECHANISM (one supplemental generation, three layers):
+  L1 PAYLOAD: 59 objects → objects\<sha256>, mapped by
+     supplemental-index.jsonl (exact bytes sealed, file 14).
+  L2 TERMINAL EVIDENCE SET: population C = this package's
+     physical files, enumerated at execution (bounded ≤60
+     files / ≤8 MiB), copied as additional objects\<sha256>,
+     mapped by terminal-index.jsonl generated at execution
+     (deterministic serialization, ≤16,384 B bound).
+     Population D retained via the receipt + the ordinary
+     governance-evidence stream (the future N1 completion
+     package under later bounded authority) — honest acyclic
+     answer: execution records cannot be members of the
+     generation they document.
+  L3 TERMINAL RECEIPT: terminal-receipt.json written LAST at
+     each destination, attesting supp index sha + terminal
+     index sha + object rosters + verification totals +
+     status + elapsed. Per-destination copies (each attests
+     ITS generation) + .od210-work evidence copy.
+     EXPLICIT NARROW EXEMPTION (owner-approved per §78/§81):
+     the receipt is NOT a member of any index and requires
+     NO further receipt — terminates the chain.
+
+ACYCLE + FINITE: manifest→index→objects is a DAG; terminal
+set enumerated at execution (post-cutoff by design, bounded);
+receipt references only completed sets — no self-reference,
+no recursive receipt obligation. Dependency graph terminates
+statically.
+
+FINAL ACCEPTANCE PREDICATE (§104): base reconstruction
+accepted (carried — unchanged identities, no re-read) +
+primary supplemental COMPLETE-VERIFIED + backup supplemental
+COMPLETE-VERIFIED + all supplemental logical mappings
+resolved + terminal copies verified + no unresolved mandatory
+obligation within the closure boundary + exact accounting +
+protected authority preserved.
+
+DURABLE COPIES (§79): supplemental+terminal generations on
+Disk0 (D) + Disk2 (E) — independent devices, not the mutable
+workspace, not future Git publication. No cloud, no spending.

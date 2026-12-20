@@ -1,0 +1,68 @@
+{
+ "artifact": "rehp1bh12-recovery-stopped-sources",
+ "schema": "rehp1bh12rec-srcpreserve/v1",
+ "created_utc_observed": "2026-12-07T00:40:00Z",
+ "timestamp_provenance": "machine-observed",
+ "deliverable": 12,
+ "source_association": "stopped implementation on impl/u5d0b-rehp-1b-h12 at parent d7aba6c, uncommitted, post-E2, byte-exact",
+ "normalization": "git text=auto eol normalization may differ from working-tree bytes; preserved copies capture actual stopped working-tree bytes; baseline_blob is the accepted d7aba6c blob identity for modified files",
+ "verification": "each preserved copy independently re-hashed post-copy; sha256 match required",
+ "records": [
+  {
+   "path": "backend/governance/ecg_spec.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/governance__ecg_spec.py.txt",
+   "bytes": 16256,
+   "sha256": "792f43ca840f7fea99d12aed6deb293aebb1069c76798cd586825c28e78c06c1",
+   "baseline_blob": "7f98e351efc641c0a854e75dc82d2112b6b55aaf"
+  },
+  {
+   "path": "backend/governance/budget_ledger.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/governance__budget_ledger.py.txt",
+   "bytes": 35225,
+   "sha256": "aaf2d635691782a09ff36e79df384fc8ef9feb0b3d2f9d4c66b99141c65d0092",
+   "baseline_blob": "811d07cd7887a53e6913cc47431d551d03d17004"
+  },
+  {
+   "path": "backend/governance/ecg_runner.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/governance__ecg_runner.py.txt",
+   "bytes": 18988,
+   "sha256": "e0c20e3546a07179f8c276e7ecd2d3c318e34e401038dba30b8c535e0e9749dc",
+   "baseline_blob": "f18f5b2190dbc654e4299525d35ba67b641520cb"
+  },
+  {
+   "path": "backend/tests/test_governance_ecg.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/tests__test_governance_ecg.py.txt",
+   "bytes": 26593,
+   "sha256": "961f28b12553252428cbe2e842009f815cdbe756650a432b83859f836dfa53e0",
+   "baseline_blob": "54a9de4bfc4b893b73f89247c6a150b85a31db95"
+  },
+  {
+   "path": "backend/governance/lineage.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/governance__lineage.py.txt",
+   "bytes": 13186,
+   "sha256": "f30ba6253fdc6531710738159660628d51d58ae69b7a7d2d2bd435ddfe1e1944",
+   "baseline_blob": "new-file-no-baseline"
+  },
+  {
+   "path": "backend/governance/input_profile.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/governance__input_profile.py.txt",
+   "bytes": 6260,
+   "sha256": "7cf6961f3650063ac26017c8fef3b02c93c20831066c5ecac30753a369e28982",
+   "baseline_blob": "new-file-no-baseline"
+  },
+  {
+   "path": "backend/tests/test_governance_lineage.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/tests__test_governance_lineage.py.txt",
+   "bytes": 9683,
+   "sha256": "e35ccb2068ff73b0404f226266d1f336e9bf7e481ddd0a573894a9693ea45d15",
+   "baseline_blob": "new-file-no-baseline"
+  },
+  {
+   "path": "backend/tests/test_governance_input_profile.py",
+   "preserved": "backend/governance-evidence/rehp1bh12-recovery/stopped-sources/tests__test_governance_input_profile.py.txt",
+   "bytes": 4554,
+   "sha256": "8041fadc7a46060d47ad1a582a0ddda135a92b6f88fc5453a63357c8c28cf049",
+   "baseline_blob": "new-file-no-baseline"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-pcs2a-manifest",
+ "schema": "rehp1civ-a-pcs2a-manifest/v1",
+ "created_utc_observed": "2026-12-09T04:35:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-pcs2a/",
+ "entries": [
+  {
+   "path": "pcs2a-record.json",
+   "sha256": "831f9c00e1823ab1c64d322add195115d29d6ae27b918eb989bd10d5eb8677ae",
+   "bytes": 5456
+  }
+ ],
+ "entry_count": 1
+}

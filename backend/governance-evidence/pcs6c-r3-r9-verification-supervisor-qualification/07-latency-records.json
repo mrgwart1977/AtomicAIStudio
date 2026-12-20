@@ -1,0 +1,73 @@
+{
+ "VS-02": {
+  "inject_to_detect_s": 0.0571,
+  "detect_to_term_s": 0.0637,
+  "job_term_latency_s": 0.000108
+ },
+ "VS-03": {
+  "inject_to_detect_s": 0.0582,
+  "detect_to_term_s": 0.0172,
+  "job_term_latency_s": 0.000145
+ },
+ "VS-04": {
+  "inject_to_detect_s": 0.0423,
+  "detect_to_term_s": 0.0284,
+  "job_term_latency_s": 0.00011
+ },
+ "VS-06": {
+  "inject_to_detect_s": null,
+  "detect_to_term_s": null,
+  "job_term_latency_s": 0.000111
+ },
+ "VS-07": {
+  "inject_to_detect_s": null,
+  "detect_to_term_s": null,
+  "job_term_latency_s": 0.000149
+ },
+ "VS-08": {
+  "inject_to_detect_s": 0.0535,
+  "detect_to_term_s": null,
+  "job_term_latency_s": null
+ },
+ "VS-09": {
+  "inject_to_detect_s": 0.0291,
+  "detect_to_term_s": 0.0403,
+  "job_term_latency_s": 0.000192
+ },
+ "VS-10": {
+  "inject_to_detect_s": 0.025,
+  "detect_to_term_s": 0.0446,
+  "job_term_latency_s": 0.000191
+ },
+ "VS-12": {
+  "inject_to_detect_s": 0.0552,
+  "detect_to_term_s": 0.0409,
+  "job_term_latency_s": 0.000152
+ },
+ "VS-13": {
+  "inject_to_detect_s": 0.0562,
+  "detect_to_term_s": 0.0597,
+  "job_term_latency_s": 0.000434
+ },
+ "VS-16": {
+  "inject_to_detect_s": 0.0245,
+  "detect_to_term_s": 0.0486,
+  "job_term_latency_s": 9.4e-05
+ },
+ "VS-18": {
+  "inject_to_detect_s": 0.0207,
+  "detect_to_term_s": null,
+  "job_term_latency_s": null
+ },
+ "VS-20": {
+  "inject_to_detect_s": 0.0585,
+  "detect_to_term_s": 0.0174,
+  "job_term_latency_s": 0.000135
+ },
+ "_thresholds": {
+  "event_to_latch_ms": 250,
+  "latch_to_term_s": 5.0,
+  "all_within": true,
+  "note": "detect_to_term null where no workload existed to terminate (VS-08 pre-launch stop, VS-18 already-exited)"
+ }
+}

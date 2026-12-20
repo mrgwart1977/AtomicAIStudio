@@ -1,0 +1,48 @@
+{
+  "schema": "pcs6cr3r9-implplan/v1",
+  "sealed_utc": "2026-12-16T02:30:00Z",
+  "boundary": {
+    "impl_dir": "C:\\Projects\u0007tomic-ai-studio\\.od148-sup",
+    "env_dir": "C:\\Projects\u0007tomic-ai-studio\\.od148-sup-env",
+    "files": {
+      "supervisor.py": "supervisor source",
+      "workloads/wl_*.py": "synthetic workload sources",
+      "harness.py": "qualification harness",
+      "make_fixtures.py": "fixture generator",
+      "README.txt": "usage documentation"
+    },
+    "permissions": "stage-owned dir only; no tracked edits; no new worktree"
+  },
+  "runtime": {
+    "selected": "Python 3.12.16 (uv) + ctypes direct WinAPI (CreateJobObjectW, SetInformationJobObject, AssignProcessToJobObject, CreateProcessW CREATE_SUSPENDED, TerminateJobObject, QueryInformationJobObject)",
+    "rejected": [
+      "PS FileSystemWatcher (queue overflow observed)",
+      "csc/C# (unnecessary compile step; ctypes sufficient)"
+    ],
+    "builds": 0,
+    "note": "interpreted — zero compile invocations"
+  },
+  "observer": {
+    "mechanism": "threaded polling observer (monotonic, 50ms cadence default) over enumerated fixture inventory — deterministic detection bound, no queue-loss path; heartbeat for liveness; injectable error/loss for error-path cases",
+    "rationale": "polling chosen over ReadDirectoryChangesW/FSW for determinism + absence of internal queue; detection latency bounded by poll interval"
+  },
+  "job_lifecycle": "CreateJobObjectW -> SetInformationJobObject(KILL_ON_JOB_CLOSE) -> CreateProcessW(suspended) -> AssignProcessToJobObject -> verify -> ResumeThread -> monitor (wait + poll) -> TerminateJobObject on latch",
+  "state_machine": "INIT -> INVENTORY-PRE -> OBSERVER-READY -> QUIET-OBSERVE(min_duration, monotonic) -> LAUNCH(SUSPENDED) -> CONTAINED -> MONITOR -> [COMPLETE|STOP-LATCH] -> INVENTORY-POST -> VERDICT -> SEAL-LEDGER",
+  "budgets": {
+    "dev_exec": 10,
+    "build": 0,
+    "mandatory_exec": 30,
+    "combined": 40,
+    "qual_min": "<=120min",
+    "one_observe": ">=30min monotonic"
+  },
+  "latency_method": "perf_counter_ns at injector T0 (mutation) / event-detect T1 / latch T2 / job-empty T3; report separately",
+  "stops": [
+    "first mandatory failure",
+    "integrity breach",
+    "authority breach",
+    "resource breach",
+    "containment failure"
+  ],
+  "evidence": "case JSONL chronologies + ledgers under env_dir; governed summaries in namespace"
+}

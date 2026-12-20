@@ -1,0 +1,96 @@
+{
+ "schema": "rehp1d1-artifact-custody/v1",
+ "authority": "DEC-REHP1D1-I-OD74",
+ "created_utc_observed": "2026-12-12T01:27:00Z",
+ "run_id": 48935595173,
+ "run_attempt": 1,
+ "event": "push",
+ "head_sha": "8539147b168d52544f3468e0699c12bf9ae0c1af",
+ "retrieval": "gh run download 48935595173 -D dl (members) + gh api actions/artifacts/{id}/zip (raw archives) under C:/Users/gwart/AppData/Local/Temp/rehp1d-merged-main/",
+ "artifacts": [
+  {
+   "name": "classification-48935595173-1",
+   "id": 16599789227,
+   "zip_bytes": 373,
+   "zip_sha256": "f63e407d50d89761c60dfaef4dc6be4e51b0b42b4c8cc8af2ddf189ac9022eb7",
+   "member": "classify-result.json",
+   "member_bytes": 429,
+   "member_sha256": "d3b0d8bd79c11266b09449f875430b7bb8f2f2c43b2d3f07faa69f22298f0d90",
+   "governed": true
+  },
+  {
+   "name": "governance-accept-48935595173-1",
+   "id": 16602159178,
+   "zip_bytes": 410,
+   "zip_sha256": "37752650dd7e58c858a2a14249f5054e3210bc072bd4dc9124d976bf11303d82",
+   "member": "accept-result.json",
+   "member_bytes": 859,
+   "member_sha256": "7fb3e292ec8569b758cf594353351d1bafc8c9f9a9e592931f6cf608cfcee801",
+   "governed": true
+  },
+  {
+   "name": "governance-evidence-backend-312-48935595173-1",
+   "id": 16602567786,
+   "zip_bytes": 184563,
+   "zip_sha256": "f87cc36e4b26bb03b14b651b787f287d5587cc053c68bd02ab4c1d03ea7ecce4",
+   "member": "evidence-backend-312.jsonl",
+   "member_bytes": 3095593,
+   "member_sha256": "8db3f30f272f49423fc7f14d289028cd9ef35a7a3fb277dc761e404a74d3b404",
+   "governed": true
+  },
+  {
+   "name": "governance-evidence-backend-314-48935595173-1",
+   "id": 16602526288,
+   "zip_bytes": 184563,
+   "zip_sha256": "6c54256b9c893100bc482d65a5c1e129d0482ecc72d8fe2625d537f5782e6d1b",
+   "member": "evidence-backend-314.jsonl",
+   "member_bytes": 3095593,
+   "member_sha256": "f78a055ed182c1fb2dee9da582444e79a72efff98120c54b8e16868ade556900",
+   "governed": true
+  },
+  {
+   "name": "environment-identity-backend-312-48935595173-1",
+   "id": 16602960436,
+   "zip_bytes": 1690,
+   "zip_sha256": "15b1541bcc3cf384e642f879730151d7f832a48fb8bc4dcf7f1aebb0c6c767b2",
+   "member": "env-backend-312-48935595173-1.json",
+   "member_bytes": 5294,
+   "member_sha256": "0b78de26e942dbd1bee0ab389ba28051123d743c8090e3cedf93898e10ee7dfd",
+   "governed": true
+  },
+  {
+   "name": "environment-identity-backend-314-48935595173-1",
+   "id": 16602022166,
+   "zip_bytes": 1618,
+   "zip_sha256": "99e01fc4977643e40c51f5d6a42487f4b50071d0709b62de480b52e90e290cd1",
+   "member": "env-backend-314-48935595173-1.json",
+   "member_bytes": 4891,
+   "member_sha256": "5d0090d7e759dcbb68d5c28cf4ac91f4a3b58b3c3571e38fd9887979679789f3",
+   "governed": true
+  },
+  {
+   "name": "environment-identity-package-48935595173-1",
+   "id": 16600157198,
+   "zip_bytes": 1691,
+   "zip_sha256": "39e04fbbad1b032fd7be6d91ae39fe6385593fc800c4d3c138ef5b9f19c7bfab",
+   "member": "env-package-48935595173-1.json",
+   "member_bytes": 5353,
+   "member_sha256": "1a72f20450695b1adb7f5363858156f14c8cbf2395043d24b2bf3fe4a4974c30",
+   "governed": true
+  },
+  {
+   "name": "atomic-dream-engine-nsis",
+   "id": 16600611560,
+   "zip_bytes": 76729093,
+   "zip_sha256": "b26ef11094d8891ba093af68324517797ab6500ae586fafa6c635f124d1011cd",
+   "member": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "member_bytes": 76724809,
+   "member_sha256": "3cd78ea4e58407ed79ec7655b31669f0ac0a5db065fda8400e6aea20347a2756",
+   "governed": false,
+   "note": "NSIS installer retained only \u2014 not installed, executed, distributed or activated",
+   "expires_at": "2026-12-26T05:26:02Z (14-day retention, shorter than 90-day governance artifacts)"
+  }
+ ],
+ "artifact_count": 8,
+ "expected_logical_set": "classification + governance-accept + 2 backend evidence + 3 environment-identity + nsis = 8, matches OD73 set shape"
+}

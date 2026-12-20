@@ -1,0 +1,17 @@
+{
+  "event": "pull_request",
+  "fallback_reasons": [],
+  "file_count": 1,
+  "files": [
+    "docs/rgh1c4-n1-scenario.md"
+  ],
+  "groups": {
+    "backend": false,
+    "frontend": false,
+    "package": false,
+    "tauri": false
+  },
+  "schema": "ci-classify/v1",
+  "status": "ok",
+  "unknown_paths": []
+}

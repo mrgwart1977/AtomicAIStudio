@@ -1,0 +1,41 @@
+{
+  "schema": "pcs6cr3r4-events/v1",
+  "events": [
+    {
+      "id": "E1",
+      "stage": "OD141",
+      "discovered": "~08:5x via git status (10 D entries) during seal prep",
+      "window": "(08:41 worktree-create, 08:5x discovery)",
+      "state": "all 10 root tracked files absent",
+      "observed": "git status D entries",
+      "restoration": "R1 ~08:58"
+    },
+    {
+      "id": "E2",
+      "stage": "OD141",
+      "discovered": "09:12 via git status (dir mtime 09:12)",
+      "window": "(08:58 restore1, 09:12)",
+      "state": "same 10 files absent",
+      "restoration": "R2 ~09:13"
+    },
+    {
+      "id": "E3",
+      "stage": "OD142",
+      "discovered": "~10:1x via git status post-V7",
+      "window": "(09:42 V5-seal clean, ~10:1x discovery)",
+      "state": "same 10 files absent",
+      "restoration": "R3 ~10:1x pre-commit"
+    },
+    {
+      "id": "E4",
+      "stage": "OD142-postfreeze",
+      "note": "current check shows files present — no 4th event observed to report time"
+    }
+  ],
+  "missing_records": [
+    "exact E3 occurrence timestamp — only bounded window established",
+    "no record whether E3 hit during V6, between suites, or during V7",
+    "no process attribution at any event"
+  ],
+  "chronology_basis": "git status outputs + dir mtimes (machine-observed); event times are discovery-bounded, not occurrence-exact"
+}

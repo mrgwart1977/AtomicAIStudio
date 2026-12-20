@@ -1,0 +1,39 @@
+{
+  "artifact": "rehp1c3-stop-preservation",
+  "schema": "rehp1c3-verif/v1",
+  "deliverables": [14, 35],
+  "created_utc_observed": "2026-12-06T03:45:00Z",
+  "timestamp_provenance": "machine-observed",
+  "mandatory_stop": {
+    "trigger": "Exhausted CEVIF allowance (E1 failed -> one bounded correction -> E2 failed); section-32 stop condition: exhausted CEVIF allowance / need for source correction requiring further verification",
+    "status": "STOPPED before commit; no immutable candidate exists; no push; no PR",
+    "no_automatic_recovery": true
+  },
+  "cevif_evidence": {
+    "E1": {
+      "invocation": ".venv/Scripts/python -m pytest tests/test_governance_aec.py -q",
+      "cwd": "backend/",
+      "exit": 1,
+      "exit_captured_directly": true,
+      "result": "51 passed, 2 failed",
+      "failed": ["test_a26_missing_authorization_identity", "test_a34_recorded_only_identity_no_byte_verification"],
+      "failure_mechanism": "optional fields supplied explicitly as None validated as present; _check_id(None)/_check_digest(None) reject non-empty-string requirement"
+    },
+    "bounded_correction": {
+      "scope": "governance/aec.py only (authorized source boundary)",
+      "mechanism": "34 optional-field guards converted 'if \"k\" in obj' -> 'if obj.get(\"k\") is not None' (None-means-absent); required-field and sub-object guards untouched"
+    },
+    "E2": {
+      "invocation": "identical repeat of E1 invocation",
+      "exit": 1,
+      "exit_captured_directly": true,
+      "result": "52 passed, 1 failed",
+      "failed": ["test_a34_recorded_only_identity_no_byte_verification"],
+      "failure_mechanism": "SAME root cause, INCOMPLETE correction: _check_artifact digest/size loops iterate 'for k in (...): if k in obj' using loop variable — literal-pattern replacement did not reach them; explicit measured_sha256=None/measured_size_bytes=None still validated as present",
+      "allowance": "EXHAUSTED - no third invocation authorized"
+    }
+  },
+  "established_fix_direction": "artifact recorded/measured digest+size loops require the same None-means-absent guard ('if obj.get(k) is not None' on the loop field). Failure mechanism unambiguous; a single-line-per-loop change is expected to resolve a34. This observation is NOT an authorization to continue.",
+  "preserved": "E1 and E2 complete retained output above; source state: aec.py + test_governance_aec.py exist on branch impl/u5d0b-rehp-1c-iii-aec (uncommitted working tree, NOT frozen, NOT committed)",
+  "required_next_authority": "separate owner authorization granting a further bounded correction + verification allowance (e.g., E3) or alternative disposition"
+}

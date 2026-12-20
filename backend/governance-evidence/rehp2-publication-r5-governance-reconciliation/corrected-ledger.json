@@ -1,0 +1,15 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "corrections": {
+  "RP-R4-09": "FAIL \u2014 earlier canonical execution noncompliant (V7-c authority absent)",
+  "RP-R4-10": "PARTIAL \u2014 sealed V1..V8 plan existed; per-execution prospective classification absent for V7-a/b",
+  "RP-R4-11": "PARTIAL \u2014 chronology recoverable but includes unauthorized execution",
+  "RP-R4-15": "FAIL \u2014 literal concurrent publication evidence absent (permanent noncompliance F-2-181)",
+  "RP-R4-20": "PARTIAL \u2014 step arithmetic imprecise in original report; corrected in lifecycle-reconciliation.json",
+  "RP-R4-25": "PARTIAL \u2014 V1..V6/V8 authorized; V7 executed but unauthorized"
+ },
+ "finding": "F-2-185",
+ "kind": "corrected-ledger/v1",
+ "note": "original OD94 gate-ledger.json preserved byte-exact in rehp2-publication-r4-requalification/; this is a separate analytical artifact",
+ "reassessed": "25 PASS / 3 PARTIAL / 2 FAIL \u2014 mutually exclusive; all other dispositions unchanged"
+}

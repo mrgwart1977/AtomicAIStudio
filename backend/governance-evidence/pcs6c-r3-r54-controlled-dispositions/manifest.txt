@@ -1,0 +1,4 @@
+e250e17bae58e70a9345405119865b22ee8be1b3d6518065f2e397aab698cd38 *01-implemented-owner-decisions.txt
+311eddc617c15270f41231af51d634070dfa5f8a2edce16eadbcac935f7270f2 *02-oq-equivalence-matrix.txt
+85b6a49edddca9f4f6bbb3a10ca2c33d60e0c641343aa82d103d1575b529c8be *03-u3-supersession-adr.txt
+dbc16e3cbcf8db644179fe069aba1c73e09ba946c1c4c30de5acff43507f4dc8 *04-gate-ledger-r54.txt

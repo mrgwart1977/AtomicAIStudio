@@ -1,0 +1,13 @@
+OD205 REGISTRATION (exactly once; OD201-OD204 binding)
+R55B2 re-verified 7/7 (manifest 144558fb…). Owner decisions
+recorded: primary D:\AtomicAIStudio\EvidenceArchive APPROVED;
+backup E:\AtomicAIStudio\EvidenceBackup APPROVED (bound to Disk2
+Toshiba USB physical identity, not the letter); .gen-<id>\tmp
+same-volume temp architecture APPROVED; age v1.4.0 windows-amd64
+CONDITIONALLY APPROVED; download/install/invocation withheld.
+CANONICAL MEASUREMENT: tool canon-custody/v1, sha256 c5697422
+9d41b93af2ba627014a46a190104d5736a3a5de2a121f78002f08b59,
+4838B, interpreter python 3.12.16 (D:\pcs6-verify\runtime\
+python312\python.exe), read-only+local-write-only, sealed BEFORE
+execution. Admitted invocations: exactly 2 (measure + repro),
+both completed exit 0.

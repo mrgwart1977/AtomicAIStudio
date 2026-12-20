@@ -1,0 +1,28 @@
+=== PRIMARY RECONSTRUCTION RECORD (GATE 3, §73-§79) ===
+
+Occurrence 1 of 1 admitted. Destination D:\AtomicAIStudio\
+EvidenceArchive\pcs6c-r3-complete-plaintext, vol 5E903D13 —
+runtime-verified. Independent context, destination-local
+resolver only.
+
+ACTUAL (r55c-runstate-primary.json + r55c-results-primary.jsonl
+sha fdc1790f80c84b1eb111432e4778fb9eaa7837820d9d8b26698063d30d5020e2):
+  index read+verify       1 (sha 67a39a98… 707,927 B MATCH)
+  metadata read+verify    1 (sha b1bd3b9… 786 B MATCH)
+  payload content reads 3,182 — EVERY object full-stream hashed
+  bytes read   2,584,860,311 = exact retained total
+  stats        3,182 (stable identity + size per object)
+  enums            2 (objects roster + genroot structure)
+  logical mappings   3,926/3,926 resolved to verified objects
+  dup refs             744/744 validated (130 groups intact)
+  historical-state mappings — all resolved via sha+size binding
+  path issues          63 'absolute' informational records
+    (archival D:\/C:\ identities — documented mapping, 07)
+  failed 0 | suppressed 0 | unexpected objects 0 | temp residue 0
+  writes to archive    0 | materialization writes 0
+  evidence writes      9 (bounded .od210-work outputs)
+  elapsed (combined T0) 29.4 s
+
+STATUS: PRIMARY RECONSTRUCTION COMPLETE — VERIFIED
+(no sampling; every admitted object + mapping covered)
+→ normal transition to backup permitted (§79).

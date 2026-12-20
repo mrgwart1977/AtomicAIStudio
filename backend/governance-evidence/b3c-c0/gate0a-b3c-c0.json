@@ -1,0 +1,67 @@
+{
+  "checkpoint": "gate0a-b3c-c0",
+  "created_utc": "2026-12-04T00:25:45.850171+00:00",
+  "authorization": "C-0 detailed architecture spec + C-I readiness \u2014 spec-only",
+  "accepted_main": {
+    "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+    "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b"
+  },
+  "baselines": {
+    "collection": 4438,
+    "enrollment": 227,
+    "protected": 1997,
+    "files": 20,
+    "gov": 85,
+    "disp": 6,
+    "migration": "0030_u4",
+    "membership": "80bedbab\u2026",
+    "policy": "d3b7d962\u2026"
+  },
+  "assessment_artifacts": {
+    "gate0a": "b4343b9bf5cab12ce95c1a998bdc2865215e0285fe6526ca92960cf3a7d5d7b1",
+    "inventory": "7bd19ec5f1d7a2cbeb91863e01c0577426e3e89d51859ea7ec86b17780298727",
+    "register": "e536b23247eb4f6a0577298114150b5cba93c9450304072026ec57edd67ccc93"
+  },
+  "direction": "Alternative D+ (six logical responsibilities: profile/policy, input normalization, pure evaluation, association/applicability, evidence custody, explanation)",
+  "dec_dispositions": "DEC01-18 per \u00a726 (ratified / refine-under-Sx recorded in refined register)",
+  "reconciliation": [
+    "R1 coverage",
+    "R2 decision detail",
+    "R3 refined stateless",
+    "R4 enumerated negatives",
+    "R5 stage boundaries"
+  ],
+  "deliverables": [
+    "r1-r5-reconciliation",
+    "d-plus-architecture",
+    "s1-identity",
+    "s2-result-semantics",
+    "s3-profile-policy",
+    "s4-authority",
+    "s5-separation",
+    "s6-idempotency",
+    "s7-bounds",
+    "s8-freshness",
+    "s9-concurrency",
+    "s10-hw-device",
+    "s11-schema",
+    "s12-isolation",
+    "stage-boundaries",
+    "test-matrix",
+    "dec-refined",
+    "ci-readiness"
+  ],
+  "matrix": "A-R per \u00a736",
+  "evidence_dir": "governance-evidence/b3c-c0/",
+  "stop_conditions": [
+    "baseline mismatch",
+    "evidence discrepancy",
+    "undeterminable contract",
+    "inconsistent identity model",
+    "authority cannot separate",
+    "synthetic/actual conflation",
+    "isolation broken",
+    "material defect",
+    "required unauthorized work"
+  ]
+}

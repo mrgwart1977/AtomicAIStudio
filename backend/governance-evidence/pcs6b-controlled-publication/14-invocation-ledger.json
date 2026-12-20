@@ -1,0 +1,56 @@
+{
+  "schema": "pcs6b-invocation-ledger/v1",
+  "entries": [
+    {
+      "seq": 1,
+      "kind": "read-only",
+      "action": "candidate identity + custody byte-verification (11+13+106+87 entries); origin/main live check"
+    },
+    {
+      "seq": 2,
+      "kind": "read-only",
+      "action": "workflow contract recovery (ci.yml triggers, classifier, governance-accept chain); classify.py doc-safe rules"
+    },
+    {
+      "seq": 3,
+      "kind": "read-only",
+      "action": "remote branch absence + conflicting-PR check + repo identity"
+    },
+    {
+      "seq": 4,
+      "kind": "write",
+      "action": "git push -u origin docs/pcs6-rehp3-sync (non-force) — remote head verified da358b4"
+    },
+    {
+      "seq": 5,
+      "kind": "write",
+      "action": "gh pr create --base main --head docs/pcs6-rehp3-sync -> PR #253"
+    },
+    {
+      "seq": 6,
+      "kind": "read-only",
+      "action": "occurrence observation: run 49463035541 attempt 1 pull_request; gh run watch"
+    },
+    {
+      "seq": 7,
+      "kind": "read-only",
+      "action": "jobs/artifacts API acquisition; per-artifact download dirs; merge-commit e3396fa9 parents/tree verification"
+    },
+    {
+      "seq": 8,
+      "kind": "local",
+      "action": "evidence package assembly; manifest seal; byte-verify"
+    }
+  ],
+  "prohibited": {
+    "pytest": 0,
+    "collection": 0,
+    "dependency_download": 0,
+    "merge": 0,
+    "baseline_activation": 0,
+    "ruleset_change": 0,
+    "extra_push": 0,
+    "extra_pr": 0,
+    "extra_occurrence": 0
+  }
+}

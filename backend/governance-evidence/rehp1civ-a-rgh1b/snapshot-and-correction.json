@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1civ-a-rgh1b-snapshot",
+ "schema": "rehp1civ-a-rgh1b-s/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "decision_identity": "DEC-RGH1B-OD18 — RGH-1B bounded configuration/architecture proposal (namespace verified unused; bound to OD13–OD17 chain)",
+ "gate0": "PASS — remote main 715d2cac unmoved, custody 16pkgs/96entries zero-mismatch, worktrees preserved, all closures/dispositions preserved",
+ "GP02_protection_correction": {
+  "prior_characterization": "'main is unprotected' — repeated across R5.5-3/R5.5-4/PCS reports",
+  "cause": "inspection queried only classic GET /branches/main/protection (404) without reconciling repo rulesets — incomplete-inspection error, recorded",
+  "established": "ruleset 26991619 'Atomic Dream Engine - Main Protection', enforcement ACTIVE, target ~DEFAULT_BRANCH, created 2026-11-10 — PR-required + 6 required checks + deletion/non_ff bans throughout this program",
+  "not_established": "per-integration configuration continuity (ruleset rule set may have evolved — updated_at 2026-11-10T19:34 within creation window; no per-rule history API inspected) — prior integration evidence remains valid (it verifies execution, not config)",
+  "prospective": "standing risk characterization corrected: main IS protected; residual risks are the narrower gaps enumerated in RGH-1A"
+ },
+ "GP03_observed_snapshot": {
+  "rulesets": [{"id":26991619,"name":"Atomic Dream Engine - Main Protection","enforcement":"active","target":"branch","conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"bypass_actors":[],"rules":{"deletion":{},"non_fast_forward":{},"pull_request":{"required_approving_review_count":0,"dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,"required_review_thread_resolution":true,"require_extra_approval_for_unattributed_changes":true,"allowed_merge_methods":["merge","squash","rebase"]},"required_status_checks":{"strict_required_status_checks_policy":false,"checks":[{"context":"changes","integration_id":15368},{"context":"backend (3.12)","integration_id":15368},{"context":"backend (3.14)","integration_id":15368},{"context":"frontend","integration_id":15368},{"context":"tauri-check","integration_id":15368},{"context":"package","integration_id":15368}]}}}],
+  "repo_merge_settings": {"allow_merge_commit":true,"allow_squash_merge":true,"allow_rebase_merge":true,"allow_auto_merge":false,"allow_update_branch":false,"delete_branch_on_merge":false,"merge_queue":null},
+  "actions_permissions": {"enabled":true,"allowed_actions":"all","sha_pinning_required":false,"default_workflow_permissions":"read","can_approve_pull_request_reviews":false,"artifact_and_log_retention_days":90,"max":90},
+  "classic_branch_protection": "absent (404)",
+  "CODEOWNERS": "file present, dormant (require_code_owner_review=false)",
+  "snapshot_semantics": "observed-state record, field-level; future drift diff = same-shape GET + field compare; null/false/absent distinguished"
+ }
+}

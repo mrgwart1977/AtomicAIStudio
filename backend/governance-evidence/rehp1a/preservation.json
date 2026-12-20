@@ -1,0 +1,12 @@
+{
+  "artifact": "rehp1a-preservation",
+  "schema": "rehp1a-preserve/v1",
+  "created_utc_observed": "2026-12-05T15:05:00Z",
+  "deliverable": 32,
+  "historical_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH (14 untracked docs/{a8,c1,c2}-evidence files)"},
+  "preserved": ["all 14 historical artifacts", "g3f245 evidence+twin", "all branches/worktrees", "failed+successful candidates", "all closures", "PR #220 evidence", "REHP-0 evidence", "REHP-0 reconciliation evidence", "RR-05 held"],
+  "contracts": "ten fingerprint units + eight families + cached semantics + migration 0030_u4",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed"},
+  "boundary": "zero tracked edits/commits/branches/PRs/merges/checkouts/pytest/enumerations/diagnostics/benchmarks/installs/resolution/venvs/locks/CI/workflow/timeout/package/credential/permission/ruleset/deletion/finalized-overwrite",
+  "no_destructive_cleanup": true
+}

@@ -1,0 +1,27 @@
+=== ZERO-PROHIBITED-OPERATION ACCOUNTING (§168-§169) ===
+All OD211-C1-N1 actuals = ZERO:
+
+base reconstruction | base payload rereads | canonical
+invocations | canonical v4 | additional compilation |
+keygen | encrypt | decrypt | private-identity access |
+tooling download/install/reinstall | tooling version
+invocations | attestation | Sigsum | physical dir-tree
+materialization | unauthorized protected-root writes |
+unauthorized cleanup | unauthorized overwrite | original-
+evidence deletion | unauthorized source mutation |
+automatic retries | unrelated ECG inclusion | repo
+mutation | publication | integration | promotion |
+governed behavioral execution | provider calls | spending.
+  EACH = 0.
+
+Authorized classes (separately counted): 327 dest logical
+writes + 164 verify-reads + 161 source/transfer reads +
+2 runstate evidence outputs + this package's member writes
+— all under admitted authority.
+
+Historical violations preserved separately: OD211 i13 =
+2 unauthorized ops + stop-and-return deviation (NOT merged
+into N1 counters); 9 historical owner invocations
+(5/3/1 chronology); 208,992-B index attribution + 980,000-B
+arithmetic corrections — all preserved, no retrospective
+waiver.

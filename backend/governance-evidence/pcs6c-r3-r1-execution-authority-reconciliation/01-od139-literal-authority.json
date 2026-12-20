@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r1-literal/v1",
+  "recovered_sections": {
+    "S6": "stop before implementation if material execution-authority discrepancy, missing required evidence or unapproved harness correction established",
+    "S11": "sealed prospective plan; no adaptive expansion; amendments separately authorized",
+    "S20": "'Seal exact command counts before execution. Maximum thirty synthetic smoke-case executions, plus the two scripts/CI suite invocations. If the scripts/CI suites execute the same smoke matrix internally, account for those nested executions prospectively and obtain separate authority if the total would exceed the permitted ceiling.'",
+    "S21": "single candidate freeze AFTER all mandatory local verification passes",
+    "S22": "three hours total execution; 30 synthetic smoke-case executions total"
+  },
+  "interpretation": "the 30 ceiling is a TOTAL execution count, not direct-only — OD139 report's accounting treated it ambiguously; literal text supports total-count reading; nested-execution clause requires PROSPECTIVE accounting + separate authority for excess",
+  "no_separate_amendment_exists": true,
+  "no_inference_from_success": true
+}

@@ -1,0 +1,26 @@
+{
+  "artifact": "c4d-consolidated-formal-closure-record",
+  "schema": "b3c-c4d-closure/v1",
+  "created_utc": "2026-12-05T07:25:10Z",
+  "FORMAL_CLOSURE": {
+    "closed": ["β3-C-I", "β3-C-II", "β3-C-III", "β3-C-IV-A", "β3-C-IV-B", "β3-C-IV-C", "β3-C-IV-D", "CONSOLIDATED β3-C QUALIFICATION GOVERNANCE PROGRAM"],
+    "actual_closure_timestamp_utc": "2026-12-05T07:25:10Z",
+    "ordering": "closure follows: merged-main verification (Stage C PASS ~07:16Z) -> checkpoint promotion (07:23:20Z) -> PR #220 supersession (07:23:35Z) -> this record",
+    "owner_authorization": "U-5d-0b β3-C-IV-D FINAL CLOSEOUT RECONCILIATION, EXACT-HEAD DOCUMENTATION MERGE, FRESH MERGED-MAIN VERIFICATION, CHECKPOINT PROMOTION, ORIGINAL PR SUPERSESSION AND CONSOLIDATED β3-C FORMAL CLOSURE AUTHORIZATION (DEC-C4D-11..22)"
+  },
+  "final_accepted_checkpoint": {"commit": "73aac41d5933d8cec96979aba284a55be461d6f1", "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9", "pr": 224, "merged_main_ci": 47487901112, "attempt": 1, "promoted_utc": "2026-12-05T07:23:20Z"},
+  "accepted_inventories": {"collection": 4633, "qualification": 193, "enrollment": 227, "protected": 2190, "protected_files": 23, "gov_infra": 87, "exceptions": 6, "migration_head": "0030_u4"},
+  "governance_digests": {"membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "pr220_supersession": {"state": "CLOSED not-merged", "head": "699e34c25a49b2208fecf68b946a415a30ebc551", "branch_retained": "feat/u5d0b-b3c4b-qualification-governance", "comment_at": "2026-12-05T07:23:35Z", "operation": "single gh pr close --comment"},
+  "prior_closures_preserved": ["RR-07 (PRs #221/#222, merges e7e5b71/b496072)", "RR-06 (PR #215, merge 81643f9)", "β3-B4 (PRs #212-215, consolidated closeout PR #222)"],
+  "complete_limitation_register": "preserved verbatim-level in docs/u5d0b-b3c-consolidated-closeout.md §11 on main (10 categories, all 18 required items + additional preserved limitations)",
+  "contract_preservation": "ten fingerprint units + eight families + hwid:nv/v1 + cached semantics; migration head 0030_u4",
+  "historical_fingerprints_post_closure": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH at 07:23:47Z"},
+  "cevif": "procedural formalization preserved in closeout doc §13 + AGENTS.md pointer — documented procedure, not standing permission, no mechanical enforcement",
+  "future_proposals": "D2-D8/ECG/AEC+Temporal-Evidence-Integrity/CIPR(high)/REHP/verification-env-identity/baseline-portability/G1-R1 — preserved, none implemented or assessed",
+  "remaining_qualification_prerequisites": "β3-D actual operational qualification held; β3-E review/closure held",
+  "unrelated_holds": "REHP-0, ECG/AEC/CIPR/D2-D8/G1-R1/RR-05 implementation, M4.1 real inference, C4 (47 checks), C5, DeepSeek B2b live validation, provider calls/spending, real acquisition, real runtime execution, actual trusted enrollment, production publication, production activation — ALL HELD",
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed", "note": "synthetic qualification-governance closure does not establish actual operational qualification"},
+  "no_backdating": true,
+  "tracked_sync_note": "the create-only closure record establishes actual closure; tracked documentation (closeout doc, ROADMAP, AGENTS) correctly records pre-closure readiness state; any tracked status synchronization requires separate authorization"
+}

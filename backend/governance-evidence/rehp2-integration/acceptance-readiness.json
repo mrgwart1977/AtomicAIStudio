@@ -1,0 +1,15 @@
+{
+ "authority": "DEC-REHP2-I-OD97",
+ "finding": "F-2-220",
+ "held": [
+  "baseline promotion (5,040 unchanged)",
+  "REHP-2 closure",
+  "durable tracked concurrency regression (recommended, separately authorized)",
+  "branch cleanup",
+  "production adoption"
+ ],
+ "kind": "readiness/v1",
+ "readiness": "FORMAL ACCEPTANCE READINESS ESTABLISHED",
+ "remaining": "owner acceptance decision + separate promotion authorization required",
+ "technical": "integration complete + merged-main fully verified under exact authorized head"
+}

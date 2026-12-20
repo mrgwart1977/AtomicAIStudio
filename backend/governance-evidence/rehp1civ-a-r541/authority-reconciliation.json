@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ-a-r541-authority",
+ "schema": "rehp1civ-a-r541-auth/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "residual_chronology": {
+  "identified": "at Stage D design-readiness, BEFORE implementation \u2014 design_questions[1] in r54 design-readiness.json",
+  "disclosed": "in R5.4 report 'Remaining limitation' + F308 'satisfied-with-residual' + implementation-diff.json 'residual' field",
+  "conclusion": "implementation proceeded over a DOCUMENTED residual, not a hidden one; design gate was satisfied because the residual was explicitly flagged for separate owner authorization"
+ },
+ "wording_qualification_required": true,
+ "wording_note": "the R5.4 completion claim 'TERMINAL COMMITMENT AND OUTPUT PUBLICATION BOUNDARIES VERIFIED' describes adapter-level arbitration only; the engine-commit boundary has NO arbitration. C6-A6's 'coherent ordering contract' is not fully satisfied at that boundary. Completion wording requires supplemental qualification: boundaries verified as far as adapter arbitration reaches; the engine-commit residual stands as an unresolved prospective contract discrepancy.",
+ "no_retrospective_waiver": true
+}

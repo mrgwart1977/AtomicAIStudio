@@ -1,0 +1,54 @@
+{
+  "artifact": "rr07c-combined-cross-attempt-formal-f-manifest",
+  "created_utc": "2026-12-04T23:35:00Z",
+  "authorization_basis": "DEC-RR07-16 Alternative A + DEC-RR07-17 conditional cross-attempt evidence acceptance; NOT described as a single-attempt success",
+  "candidate": {"commit": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2", "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9", "pr": 221},
+  "tested_merge": {"commit": "bc6e8369c902ca42f2645bacee04ec28e601e2b0", "parents_ordered": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"], "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9", "tree_equals_candidate": true, "identical_in_both_attempts": true},
+  "contexts": {
+    "changes": {"run": "47419842967", "attempt": 1, "job_id": "145345386001-class", "status": "executed", "conclusion": "success"},
+    "package": {"run": "47419842967", "attempt": 1, "job_id": "see-run-metadata", "status": "executed", "conclusion": "success", "note": "frozen sidecar build + smoke + NSIS completed; artifact 15888206169 (76,707,671B)"},
+    "backend_3.12": {"run": "47419842967", "attempt": 1, "job_id": "145345386014", "status": "executed", "conclusion": "success", "pytest": "4621 passed, 10 skipped, 0 failed, exit 0 in 3455.67s", "env": "ci-windows-py3.12 CPython 3.12.10 pytest 9.2.0", "evidence": {"artifact_id": "15891457211", "zip_sha256": "cc6bd77a3bf856d7e82252dc1182436790efd695ba827f26fac61a95ce737dc3", "jsonl_sha256": "cf5ce0f8ef637db23ea9beae40b497ca28e27837049f5168987a9827af53724b", "bytes": 2844294}},
+    "backend_3.14": {"run": "47419842967", "attempt": 2, "job_id": "145402006469", "status": "executed (targeted rerun of cancelled job 145345385961)", "conclusion": "success", "pytest": "4621 passed, 10 skipped, 0 failed, exit 0 in 4176.65s", "env": "ci-windows-py3.14 CPython 3.14.10 pytest 9.2.0", "job_wall_s": 4288, "tests_step_s": 4188, "evidence": {"artifact_id": "15899917518", "zip_sha256": "35596a027461ac49538e685f226c68a143dca42c413908f08353e38043cce1c7", "jsonl_sha256": "b3d910e7a9426042289ac5324df28b578d9a853389298a16b46facd8d6647043", "bytes": 2844294}},
+    "frontend": {"run": "47419842967", "attempt": 1, "status": "path-filtered skip — NOT executed"},
+    "tauri-check": {"run": "47419842967", "attempt": 1, "status": "path-filtered skip — NOT executed"}
+  },
+  "preserved_cancelled_attempt": {"attempt": 1, "job_id": "145345385961", "conclusion": "cancelled", "preserved_as": "cancelled — never relabeled; partial log cbe121c0 retained"},
+  "acceptance_requirements_attempt2_314": {
+    "collected_4631": true, "passed_4621": true, "skipped_10_exact": true, "failed_0": true,
+    "pytest_exit_0": true, "canonical_evidence_complete": true,
+    "qualification_193_passed": true, "enrollment_227_passed": true, "protected_1997_passed": true, "gov_infra_85_passed": true,
+    "l91_passed": true, "x10_passed": true,
+    "arm_only_deepseek": "skipped (established legitimate CI disposition restored)",
+    "governance_enforce": "manifest/policy/tested-identity/change-inventory all no-structural-failures; evidence verify no-structural-failures violations []",
+    "otel_api_1.45.3_resolved": true, "fastapi_0.165.1_resolved": true,
+    "evidence_uploaded": true, "within_75min_ceiling": "job wall 71:28, tests step 69:48"
+  },
+  "cross_attempt_canonical_reconciliation": {
+    "nodeid_sets_identical": true,
+    "skip_identity_sets_identical": true,
+    "protected_membership_identical": true,
+    "qualification_membership_identical": true,
+    "enrollment_membership_identical": true,
+    "gov_infra_membership_identical": true,
+    "zero_governance_violations": true,
+    "both_sessions_complete_exit0": true,
+    "environment_metadata_differs": "env_key ci-windows-py3.12 vs ci-windows-py3.14; interpreter 3.12.10 vs 3.14.10; ci_attempt 1 vs 2; ci_job backend-312 vs backend-314 — legitimate env/attempt metadata, not substantive disposition differences",
+    "jsonl_bytes_identical_but_hashes_differ": "both 2,844,294B; hashes differ due to header/env metadata — expected and consistent"
+  },
+  "dependency_reconciliation": {
+    "opentelemetry_api": "1.45.3 identical in a1-312, a1-314, a2-314",
+    "fastapi": "0.165.1 identical in all three",
+    "sqlalchemy_difference": {"a1_both": "2.1.9", "a2_314": "2.1.10", "mechanism": "sqlalchemy-2.1.10 published to PyPI at 2026-12-04T22:14:06Z — 6 seconds before the attempt-2 install (22:14:29); floating declaration sqlalchemy>=2.0.30 picked the new patch", "materiality": "reconciled non-material: real upstream publication, patch-level, zero behavioral difference observed (full green incl. all protected/qual/enroll/gov nodes); pin under test unaffected", "governance_note": "further evidence for held D2 dependency-reproducibility proposal; no new pin added under this authorization"},
+    "click_colorama_packaging": "identical versions; a1-312 pre-seeded vs a2/a1-314 newly-installed — reporting artifact only",
+    "package_distribution_hashes": "not established (not in retained evidence)",
+    "runner_equivalence": "not established"
+  },
+  "performance_observations": {
+    "a2_314_job_wall": "71:28 (22:14:12-23:25:40) vs a1-314 cancelled at 75:12; green 50:23",
+    "a2_314_tests_step": "69:48 vs green 49:03; pytest internal 4176.65s vs green 2930.67s (+42.5%)",
+    "assessment": "targeted recovery succeeded on unchanged source + unchanged 75-min ceiling; recovery runner cohort still ~43% slower than green-run 3.14 for the same suite; NO root cause for attempt-1 degradation demonstrated — a successful recovery does not establish why attempt 1 was slower",
+    "cipr_tracked": "CIPR (CI Performance and Resilience) recorded as separately-gated proposed assessment; no implementation, no diagnostics, no timeout change"
+  },
+  "formal_f_disposition": "COMPLETE via explicitly authorized cross-attempt combination: attempt-1 {changes, package, backend-312 executed-success; frontend, tauri-check path-skipped} + attempt-2 {backend-314 executed-success} on identical tested merge bc6e8369 / tree a437555",
+  "not_claimed": ["all six contexts executed in the PR workflow (frontend/tauri-check were path-skipped)", "single-attempt success", "cancelled attempt 1 relabeled", "installed-application human acceptance"]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "pcs6cr2-build/v1",
+  "invocation": "I1",
+  "count": 1,
+  "exit": 0,
+  "cmd": "AtomicAIStudio/backend/.venv/Scripts/pyinstaller.exe atomic-backend.spec --noconfirm",
+  "cwd": ".od138-work/src/backend (git archive 21c84a6c backend + staged vendor/ffmpeg)",
+  "source_commit": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "exe": {
+    "path": "dist/atomic-backend/atomic-backend.exe",
+    "size_bytes": 16511686,
+    "sha256": "95eb291549dded15a9fb9a5a9f9da3f7615de6877853faa86bbc2b33abc6e702"
+  },
+  "interpreter": "Python 3.14.7 / PyInstaller 6.22.3 (CI ref: 3.12.10)",
+  "stdout": "build-stdout.log",
+  "stderr": "build-stderr.log"
+}

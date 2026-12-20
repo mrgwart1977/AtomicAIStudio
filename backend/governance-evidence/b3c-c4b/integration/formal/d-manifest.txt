@@ -1,0 +1,10 @@
+exec_id=c4b-int-d-manifest
+cmd=/c/Users/gwart/AppData/Local/Temp/rr07c-verify/Scripts/python.exe -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified
+head=e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3
+{
+  "mode": "manifest",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}
+EXIT=0

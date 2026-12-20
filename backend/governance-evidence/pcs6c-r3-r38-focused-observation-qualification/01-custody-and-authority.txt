@@ -1,0 +1,9 @@
+R38 AUTHORITY + CUSTODY VERIFICATION
+origin/main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564 fd4280cb
+parents 7eeaff37f3623e2a6fe0446da9be2fc88c661cbd da358b48983f279afa13f79fd9e7bcceea96c396 PR #253 49464062375/1
+substantive 7eeaff37 d6e9db73 PR252 49453834993/1 5285 394 2190+12 d3b7d962 2026-12-15T04:11:37Z
+OD176 9/9 acd85f35aab680de7e8f6ba67a1ceafe3d8f40ad6d40cc69d5e2156b7104a1ac
+candidate r3 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a 47750B
+pythonw da3619599a88ea75e15ae743bb8a544f432035a717b46dd3533605eca65bdee1 90112B subsystem2
+python 246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90 91648B subsystem3
+driver cd5425e3cb580682fb0b203cf14e36681162db553aaf768061cdc96a7d5f6f0a 14384B raw (plan-seal "14096B" was a text-mode translated count; hash authoritative, content identical)

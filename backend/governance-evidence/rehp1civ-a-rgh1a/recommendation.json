@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-a-rgh1a-recommendation",
+ "schema": "rehp1civ-a-rgh1a-r/v1",
+ "created_utc_observed": "2026-12-09T12:25:10Z",
+ "capability_matrix": [
+  {"id": "C1 mandatory-PR + 6 required checks", "state": "ACTIVE (ruleset 26991619)", "feasibility": "existing", "priority": "n/a — in effect"},
+  {"id": "C2 force-push/deletion bans", "state": "ACTIVE", "feasibility": "existing", "priority": "n/a"},
+  {"id": "C3 required review approvals", "state": "count=0", "feasibility": "BLOCKED — single-actor deadlock (Devin==owner); needs second collaborator or stays procedural", "priority": "low under current actor model"},
+  {"id": "C4 strict up-to-date / merge queue", "state": "strict=false, no queue", "feasibility": "available-free; strict=true low-friction under serial integration; merge queue changes convention", "priority": "medium (race is detective-only today)"},
+  {"id": "C5 aggregate accept check", "state": "none", "feasibility": "requires tracked ci.yml change — separate auth; mitigates classifier-miss + skipped-required-check edge", "priority": "medium"},
+  {"id": "C6 CODEOWNERS enforcement", "state": "file exists, dormant", "feasibility": "BLOCKED by same single-actor review deadlock", "priority": "low"},
+  {"id": "C7 sha_pinning_required + allowed-actions allowlist", "state": "off/all", "feasibility": "settings-only, zero tracked change, existing workflow already SHA-pinned", "priority": "high (cheap hardening)"},
+  {"id": "C8 evidence durability/backup", "state": "local untracked only; CI artifacts 90d", "feasibility": "procedural — owner-selected backup target (second disk / private archive repo); NO paid service needed", "priority": "HIGHEST — single point of failure"},
+  {"id": "C9 config snapshot + drift check", "state": "none", "feasibility": "read-only snapshot record + periodic diff (manual cadence)", "priority": "medium"},
+  {"id": "C10 emergency recovery procedure", "state": "implicit admin settings bypass", "feasibility": "documented procedure only", "priority": "medium"},
+  {"id": "C11 audit/visibility", "state": "limited (user repo)", "feasibility": "email/event notifications + snapshot cadence; org audit log unavailable", "priority": "low"}
+ ],
+ "risk_register": [
+  "R1 evidence single-point-of-failure (local untracked custody) — HIGHEST",
+  "R2 owner/Devin actor non-separation — approval enforcement impossible; mitigated procedurally",
+  "R3 base-advance race between checks and merge — strict=false; residual window small under serial integration",
+  "R4 classifier misclassification could satisfy required checks without execution — mitigated by fail-open + static classifier test; aggregate check would close fully",
+  "R5 ruleset itself owner-editable — no technical guard against owner-mistake disable; snapshot cadence mitigates",
+  "R6 artifact retention 90d — CI evidence expires; covered by R1"
+ ],
+ "alternatives": {
+  "A_minimum": "accept existing ruleset as sufficient + document emergency procedure; zero changes — leaves R1/R3/R4 open",
+  "B_balanced": "existing ruleset + repo-level sha_pinning_required + documented emergency procedure + periodic config snapshot + owner-chosen evidence backup + OPTIONAL future aggregate check — closes R1/R5, narrows R4, accepts R2/R3 residuals — RECOMMENDED",
+  "C_enhanced": "B + second collaborator for review enforcement + merge queue + org migration for audit log — high friction, questionable value for solo-owner development"
+ },
+ "recommended_model": "Alternative B — evidence-based: every C-series item achievable with free/public features; only C8 needs an owner decision on backup location",
+ "required_tracked_changes": "NONE mandatory; OPTIONAL future ci.yml aggregate-check job (separate authorization)",
+ "required_settings_changes": "candidate for RGH-1B: sha_pinning_required=true; optionally allowed-actions restriction; no others required",
+ "required_owner_decisions": ["evidence backup target", "whether a second reviewer/collaborator is ever desired", "strict_required_status_checks_policy true/false"],
+ "rgh1b_plan": "non-executing proposal: exact ruleset delta candidates (none required — current ruleset stands), repo actions-permission hardening, emergency-recovery doc, config-snapshot format (repo+ruleset+actions-perms JSON), implementation order + verification matrix",
+ "verification_matrix_prospective": "docs-only PR (changes-only execution), backend PR (full six-leg), required-check failure blocks merge, skipped-required-check semantics, base-advance race, direct-push refusal, force-push refusal, deletion refusal, ruleset-disable drift detection, evidence-restore drill — each flagged read-only-sufficient vs requires-execution; NO scenarios executed now",
+ "result": "ASSESSMENT COMPLETE — no mandatory blockers; R2/R6 are owner-decision items"
+}

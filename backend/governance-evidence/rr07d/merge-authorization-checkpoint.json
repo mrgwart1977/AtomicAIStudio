@@ -1,0 +1,19 @@
+{
+  "artifact": "rr07d-merge-authorization-checkpoint",
+  "created_utc": "2026-12-04T23:58:00Z",
+  "pr": 221,
+  "candidate": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+  "candidate_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+  "accepted_base": "2b799c7bfafda505c881b4970a9a367d0183c749",
+  "base_verified_immediately_before_merge": true,
+  "contexts": "changes pass / package pass / backend-312 pass / backend-314 pass(a2) / frontend skip / tauri-check skip",
+  "combined_manifest": "rr07c/recovery/combined-cross-attempt-manifest.json 233665c8836979d2654393b3ba5e68e423f648c36a82ab8b1ce6cf70d06620cc",
+  "l1_l10": "PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS (4fdd9bd9 companion rr07d/l1-l10-reconciliation.json)",
+  "merge_command": "gh pr merge 221 --merge --match-head-commit f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+  "exact_head_guard": "--match-head-commit refuses if PR head != f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+  "method": "normal merge commit only; no squash; no rebase; no auto-merge; no branch deletion; no protection bypass",
+  "expected_ordered_parents": ["2b799c7bfafda505c881b4970a9a367d0183c749", "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2"],
+  "expected_merged_tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+  "evidence_destinations": "backend/governance-evidence/rr07d/ + ci-artifacts-rr07d-merged-main/",
+  "stop_conditions": "merge-command failure, exact-head guard refusal, unexpected merge result, unexpected parents/tree, unexpected changed path, merged-main CI failure/cancel/timeout, unexpected path-skip, collection/disposition/governance/dependency discrepancy, packaging failure"
+}

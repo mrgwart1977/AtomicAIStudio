@@ -1,0 +1,52 @@
+{
+  "artifact_expires": "2027-03-03T19:22:41Z",
+  "attempt": 1,
+  "branch": "main",
+  "commit": "02432a3bead4e7f2faa490e7626233d6b46eaaee",
+  "custody": "ci-artifacts-merged-main-02432a3",
+  "event": "push",
+  "files": {
+    "governance-evidence/ci-artifacts-merged-main-02432a3/governance-evidence-backend-312-47184310267-1/evidence-backend-312.jsonl": {
+      "sha256": "f9e2bc3247bfaa1006b12644e0ac5c59645b667c39ee804ce43fd0e7b70effb6",
+      "size": 2721061
+    },
+    "governance-evidence/ci-artifacts-merged-main-02432a3/governance-evidence-backend-314-47184310267-1/evidence-backend-314.jsonl": {
+      "sha256": "e41ae62bcecadf099e9d2460a36de0149584783d74f07ba0d9a9bf24155c8bc5",
+      "size": 2721061
+    },
+    "governance-evidence/ci-artifacts-merged-main-02432a3/raw/a-312.zip": {
+      "sha256": "c28b65d364563eae5bf5d8ea498f1b715bb4c81883a3bd1fa95e73448e91ee74",
+      "size": 162142
+    },
+    "governance-evidence/ci-artifacts-merged-main-02432a3/raw/a-314.zip": {
+      "sha256": "ba11cc499d12ac35c545a08bfd798431135a8eb4f87bf04c81d3296d77e137f5",
+      "size": 162142
+    },
+    "governance-evidence/ci-artifacts-merged-main-02432a3/verify-312.json": {
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    },
+    "governance-evidence/ci-artifacts-merged-main-02432a3/verify-314.json": {
+      "sha256": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded",
+      "size": 684062
+    }
+  },
+  "jobs": {
+    "backend-312": {
+      "artifact_id": 15770496619,
+      "completed": "2026-12-03T20:26:17Z",
+      "env_key": "ci-windows-py3.12",
+      "job_id": 144532089761,
+      "started": "2026-12-03T19:23:03Z"
+    },
+    "backend-314": {
+      "artifact_id": 15768743600,
+      "completed": "2026-12-03T20:12:09Z",
+      "env_key": "ci-windows-py3.14",
+      "job_id": 144532089752,
+      "started": "2026-12-03T19:23:01Z"
+    }
+  },
+  "run": 47184310267,
+  "tree": "9635236ff032354c4b9d4eb40bdb63c1e895546f"
+}

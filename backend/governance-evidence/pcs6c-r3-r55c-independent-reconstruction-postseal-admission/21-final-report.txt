@@ -1,0 +1,82 @@
+=== PCS-6C-R3-R55C / OD211 COMPLETION REPORT (§144) ===
+
+A. REGISTRATION: OD211 bound to OD210-C1 + R55B8. Scope: full
+unsampled streaming reconstruction ×2 + post-seal supplemental
+preparation only.
+
+B. AUTHORITY: main 21c84a6c/fd4280cb/#253/49464062375-1 — no
+drift; substantive 7eeaff37/d6e9db73/5,285/394/2,190+12/
+d3b7d962; workspace b6c84b28 preserved.
+
+C. PREDECESSOR CUSTODY: OD210-C1 f8c33752 19/19 + R55B8
+1cf65fd1 15/15 — verified, unchanged.
+
+D. CUSTODY: +19 contribution → 212/3,250/3,046/3,040/3,072/
+3,074v3-provisional; 9/9 variances hold; measured v3 boundary
+2,996/R55B4.
+
+E. CANONICAL/TOOLING: zero invocations; v3 preserved; Option B
++ sigsum PRESENT-UNVERIFIED preserved.
+
+F. GOVERNANCE: i11 accepted CLOSED-RECONCILED-HISTORICAL
+(occ-1..3 = in-ceiling but prerequisite-unsatisfied —
+violations preserved; occ 4-9 unadmitted; retries=manual
+attempts, automatic=0); i12 accepted; C1-C5 binding; i7 OPEN.
+
+G. OD210-C1 RECONCILIATION: 4-vs-2 op-class question resolved —
+payload=tmp+finalize (12,728), index/meta=O_EXCL direct-create
+(4), dirs 7 → 12,739; copy-time source identity = inline hash
+per object; final identity = verified temp + same-volume
+no-overwrite rename; reads 6,368 defined. OUTCOME A ACCEPTED.
+
+H. SENSITIVITY: PASS-bounded preserved; 36 supplemental files
+ADMISSIBLE per provenance; no new risk evidence.
+
+I. ARCHIVE AUTHORITY: D (vol 5E903D13/Disk0-WD) + E
+(B656AADA/Disk2-Toshiba) runtime-verified; read-only honored.
+
+J. CONTRACT: full unsampled streaming; 0 materialization; CAS
+resolution ref→objects/<sha>; 63 absolute refs documented-
+mapped; restoration limits disclosed (no attrs/ACL/timestamps).
+
+K. ENVELOPE: reads 6,368 / bytes 5,169,720,622 / enums 4 /
+stats 6,364 / mappings 7,852 / dups 1,488 / evid writes ≤64 /
+mem ≤256 MB / duration ≤900 s combined / archive writes 0.
+
+L. SEAL: driver 599679deccfc… (8,576 B, statically reviewed);
+admission R55C RECONSTRUCTION ADMITTED.
+
+M. PRIMARY: 3,184 reads / 2,584,860,311 B / 3,926 maps / 744
+dups / 29.4 s — PRIMARY RECONSTRUCTION COMPLETE — VERIFIED.
+N. BACKUP (independent): identical coverage / 67.5 s —
+BACKUP RECONSTRUCTION COMPLETE — VERIFIED.
+O. CROSS-DESTINATION: digest-based equality — all populations
+identical (not literal byte-compare — stated).
+
+P. COMBINED: 6,368 reads / 5,169,720,622 B / 67.5 s / 18
+evidence writes / 0 failures / 0 retries / 0 archive writes.
+
+Q. POST-SEAL: 36 files → 36 new unique objects / 1,614,366 B;
+0 base-dups; 0 internal dups; all mandatory, all ADMISSIBLE.
+R. DESTINATIONS: both proposed roots verified ABSENT under
+existing parents; devices/containment confirmed; 0 writes.
+S. PROPOSAL: retained/dest 1,624,372 B (payload 1,614,366 +
+index 9,204 sha 8309b259… + meta 802 sha b6e46287…); writes
+152; vreads 76; duration ≤300 s; same create-only/staging
+contract. PREPARED — NOT EXECUTION-ADMITTED.
+T. ACYCLIC: boundary=3,182 base objects; pending=36
+supplemental + this package's 23 files; procedure sealed.
+U. PRESERVATION: archives unchanged (0 writes); sources/
+workspace/ECG/canonical/tooling/inventories unchanged.
+V. LEDGER/MATRIX: gates 8/8 PASS; matrix 21 rows (18 SAT,
+1 SAT-0, 1 PROSPECTIVE, 1 NA).
+W. SUCCESSOR CUSTODY: packages 212→213; N=22 entries/23
+physical; historical 3,250+22=3,272; reconciled 3,068; v1
+3,062; v2 3,094; v3 provisional 3,096 (carry-forward only).
+X. OUTCOME: **OUTCOME A — BASE-GENERATION INDEPENDENT
+RECONSTRUCTION ACCEPTED — MANDATORY POST-SEAL INCORPORATION
+PENDING SEPARATE EXECUTION AUTHORITY.**
+Y. REMAINING OWNER DECISIONS: OD211-C1 supplemental execution
+admission (primary creation + backup transfer). Nothing else.
+Z. ZERO-PROHIBITED: all counters 0 (see 18); incident self-
+report in 17 (stray 1-byte file, removed, zero impact).

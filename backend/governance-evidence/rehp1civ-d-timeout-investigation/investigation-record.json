@@ -1,0 +1,61 @@
+{
+  "record": "od67-timeout-investigation",
+  "authority": "DEC-REHP1C4D-R-OD67 (Alternative A: bounded investigation; read-only; no execution)",
+  "gate0a": {
+    "TR-IVD-01..18": "ALL PASS - 20-section authority; fresh namespace; 67/307 custody verified (OD65 d8bb56af + OD66 2d3c1a16 byte-verified); remote main e4dc7d6b/tree 4603a9ba; merge ancestry [0f73761c,c9229dc] + PR #246 closed-merged; checkpoint 0f73761c + baseline 4968 preserved; failed occurrence 48788096420/1 exact; OD66 plan recovered; all available provider evidence recovered; NO rerun/retry/rollback since OD66; A+ intact; worktree b6c84b28 intact; OD56; Track A; RGH-1D; all holds; investigation-only; no supplementary or closure authority exercised"
+  },
+  "failed_occurrence_permanent": {
+    "run": 48788096420, "attempt": 1, "event": "push", "workflow_id": 411668112, "check_suite": 131889589925,
+    "head": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b", "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "conclusion": "cancelled - PERMANENTLY UNSUCCESSFUL, never reclassified regardless of later outcomes",
+    "aggregate": "ci-accept/v2 disposition FAIL"
+  },
+  "timeout_mechanism": {
+    "kind": "job timeout (provider-enforced cancellation of the job, not manual/workflow/step cancellation)",
+    "config": ".github/workflows/ci.yml timeout-minutes: 75 on backend (3.12) job (line ~83) and backend (3.14) job (line ~161) - workflow bytes identical on tree 4603a9ba and bc5991fd",
+    "established_by_evidence": "job log contains 'The operation was canceled' at 14:18:00Z + gh watch output 'The job has exceeded the maximum execution time of 1h15m0s'",
+    "job_identity": {"databaseId": 149993729113, "runner": "GitHub Actions 1000002819", "labels": ["windows-latest"], "group": "GitHub Actions"},
+    "chronology": {
+      "job": "13:02:51Z -> 14:18:04Z (75m13s - killed at limit)",
+      "setup_and_enforcement_presteps": "13:02:51Z -> ~13:05Z (all SUCCESS: checkout, setup-python 3.12.10, FFmpeg cache+fetch, install, manifest/policy/tested-identity(push)/change-inventory(skipped) enforcement)",
+      "tests_step": "first progress line 13:06:50Z [1%]; last 14:17:40Z [72%]; interrupted mid-run 14:17:57Z",
+      "cancellation": "KeyboardInterrupt delivered ~14:17:57Z; pytest sessionfinish teardown cascade raised KeyError in tmp_path stash (teardown-path artifact, NOT a test failure); '##[error]The operation was canceled' 14:18:00Z; post-job cleanup 14:18:00-14:18:02Z; job cancelled 14:18:04Z"
+    }
+  },
+  "partial_execution_evidence": {
+    "last_completed_step_before_tests": "Fetch approved FFmpeg (sha256-verified)",
+    "test_progress": "pytest streamed unbuffered dot output continuously: 1% (13:06:50Z) -> 72% (14:17:40Z) across 50 progress lines; ~72 dot-lines = ~3,600+ case-reports emitted",
+    "execution_continued_until_cancellation": "YES - progress dots emitted at 14:17:39-14:17:40Z and traceback context shows active call-phase execution",
+    "any_test_failure_observed": "NONE - zero 'F'/'E' marks in progress stream; the KeyError is a teardown-cascade artifact of the injected KeyboardInterrupt, not a test assertion failure",
+    "long_running_individual_test": "not identifiable as a cause - segment gaps distributed (max 254s), no dominating single gap",
+    "why_no_canonical_evidence": "canonical evidence is emitted by pytest sessionfinish + the verify/upload steps; sessionfinish was interrupted by job cancellation before completion - artifact was never produced (mechanism, not concealment)",
+    "buffering": "output was live-streamed (progress lines with timestamps), not fully buffered"
+  },
+  "historical_timing_comparison": {
+    "od61_backend_312": "job 52m21s total (03:53:16-04:45:37Z), Tests ~45-47m - PASSED",
+    "od61_backend_314": "job 60m08s total - PASSED",
+    "od66_backend_314": "job 55m51s, Tests 1%->100% in 53.0m @ 1.87 pct/min - PASSED (same commit, same run, parallel runner)",
+    "od66_backend_312": "job 75m13s cancelled; Tests 1%->72% in 70.8m @ 1.00 pct/min - ~1.9x slower per-case throughput, broad/uniform across all segments",
+    "environment_identity": "same workflow bytes, same python/pytest pinning, same ffmpeg fetch+manifest digest, same runner image family (windows-latest); only runner instance differs (1000002819 on 3.12)"
+  },
+  "causal_assessment": {
+    "H-IVD-01 hosted-runner performance variance": "SUPPORTED INFERENCE - same-commit sibling leg at normal speed; uniform ~1.9x per-case slowdown; no dominant segment; continuous progress",
+    "H-IVD-02 setup/fixture overhead": "CONTRADICTED - pre-Test steps completed in normal ~4-5m window",
+    "H-IVD-03 individual slow test": "NOT ESTABLISHED - no dominating segment gap; slowdown distributed",
+    "H-IVD-04 test/subprocess hang": "CONTRADICTED - continuous progress output until cancellation",
+    "H-IVD-05 cumulative suite slowdown": "NOT ESTABLISHED as suite growth - identical 4,968 set; 3.14 ran same set at normal rate",
+    "H-IVD-06 resource pressure/external termination": "NOT ESTABLISHED - mechanism was the configured job timeout",
+    "H-IVD-07 timeout headroom": "ESTABLISHED - at observed rate the leg needed ~98-103 min job time vs 75m limit",
+    "H-IVD-08 candidate-related executable change": "CONTRADICTED - docs-only diff; identical executable bytes to accepted tree; 3.14 passed on same commit",
+    "H-IVD-09 other": "no other mechanism indicated by recovered evidence",
+    "root_cause_disclosure": "UNRESOLVED-BY-DESIGN - runner variance is a supported inference, not certified causation; disclosed, not hidden"
+  },
+  "aggregate_negative_evidence": {
+    "ci_accept_v2": {"disposition": "FAIL", "failures": ["applicable-not-success:backend-312=cancelled"], "other_bindings_valid": true, "run_attempt": "1", "run_id": "48788096420"},
+    "bounded_observation": "an applicable required-context job cancelled -> aggregate evaluator executed and rejected it; consistent with RGH-1C4 cancellation semantics (cross-referenced, not reopened); no claim of universal cancellation safety"
+  },
+  "receipt_reconciliation": {
+    "OD65": "sealed custody-receipt.json sha256 e1ebf9cb15e6376881fcfbd6f88c30f66f9773abf1347f6a5dccfab5a753cf66 @2026-12-11T12:57:23Z (8 entries, PASS) is the authoritative record; the '541e...' prefix in the OD65 delivered report section 17 is a NARRATIVE TRANSCRIPTION ERROR in report text only - no second receipt exists; reporting discrepancy recorded, sealed record unchanged",
+    "inventory_scopes": "67 packages/307 entries = receipt-sealed governed package line for IV-D program; 567 entries/122 manifests = full-tree sweep across ALL program families (rehp0, rehp1a, rehp-s0, rehp1bh*, pcs*, rgh1c3, rehp1civ*); distinct scopes, not double-counted"
+  }
+}

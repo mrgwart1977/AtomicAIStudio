@@ -1,0 +1,23 @@
+{
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "cascade": "required uploads + evidence verify failed closed correctly (if-no-files-found error, MISSING_EVIDENCE) - secondary failures are the designed evidence-absence behavior, not additional defects",
+ "defects": [
+  {
+   "correction": "explicit Initialize dependency evidence workspace step before first dep use on all three legs + _require_output_parent fail-closed refusal (no auto-create)",
+   "id": "D-PUB-1",
+   "introduced": "c27ca005 (OD87) - dep-run/ and env-identity/ --out paths present from dep-chain inception; latent because the workflow was never executed on the provider until OD90",
+   "mechanism": "first dep_lock step on each leg writes --out dep-run/<file>; _write_json opens the path without creating parents; dep-run/ never existed on a CI checkout (untracked, generated at runtime)",
+   "provider_evidence": "backend (3.12) job 150824581059 22:24:26Z FileNotFoundError; backend (3.14) identical"
+  },
+  {
+   "corrected_claim": "OD90 report described the producer-outcome check as 'correctly failed closed' - inaccurate: the gate never evaluated; the observed outcome was shell startup failure. Aggregate rejection by governance-accept remains the correctly-executed fail-closed control.",
+   "correction": "checkout is the first package step; init workspace creates dep-run incl. ref-env-identity; producer-outcome gate runs third, before setup-python",
+   "id": "D-PUB-2",
+   "introduced": "bd56b44 (OD89) - step added for actual reference transfer",
+   "mechanism": "Reference producer outcome (enforce) step carried working-directory: backend while ordered before actions/checkout; backend/ absent -> pwsh process start failure 'The directory name is invalid'; the enforcement logic never executed",
+   "provider_evidence": "package job 150824722058 22:24:38Z pwsh start failure"
+  }
+ ],
+ "kind": "failure-analysis/v1",
+ "unexecuted_downstream": "no claim that unexecuted downstream steps are defective; each is individually unverified on provider"
+}

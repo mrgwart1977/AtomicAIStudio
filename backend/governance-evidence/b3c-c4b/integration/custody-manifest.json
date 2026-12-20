@@ -1,0 +1,70 @@
+{
+  "schema": "b3c-c4b-integration-custody/v1",
+  "candidate": {
+    "commit": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+    "parent": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "branch": "feat/u5d0b-b3c4b-controlled-integration",
+    "delta_paths": [
+      "backend/governance/protected_manifest.json",
+      "backend/governance/evidence_schema.py",
+      "backend/tests/test_governance_verifier.py"
+    ],
+    "delta_blobs": {
+      "backend/governance/protected_manifest.json": "6fc765fe1f84970ebd6ece259ad38ebf83512e07",
+      "backend/governance/evidence_schema.py": "737653d7ad41a5c107c832b92068bbbe1aa7c5da",
+      "backend/tests/test_governance_verifier.py": "390900781da92af086d0ca139197b474cf0b8b7c"
+    }
+  },
+  "pr": {
+    "number": 223,
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/223",
+    "base": "main",
+    "head": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3"
+  },
+  "ci_run": {
+    "id": 47470068644,
+    "event": "pull_request",
+    "head_sha": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "attempt": 1
+  },
+  "evidence_env": {
+    "interpreter": "C:/Users/gwart/AppData/Local/Temp/rr07c-verify/Scripts/python.exe",
+    "python": "3.14.7",
+    "env_key": "local-windows-py3.14",
+    "opentelemetry_api": "1.45.3"
+  },
+  "artifacts": [
+    {"path": "formal/pip-check.txt", "sha256": "c54c2b646d2eee6e0a0387a8a29106b36089f4e8fa2efb9d1fec4d335b29fbe2", "bytes": 248, "exit": 0},
+    {"path": "formal/a-collect.txt", "sha256": "a51c2c96639d06ff65a1b207fa5935775a0d47061e38d712c57313359692b0db", "bytes": 350506, "exit": 0, "result": "4633-collected"},
+    {"path": "formal/a-collected-nodeids.txt", "sha256": "5f85632e5e84b27893d305d4c69f8ebdebce026a9fcd22e2a4e19efb7046b9be", "bytes": 344321, "note": "full-suite nodeids, sorted"},
+    {"path": "formal/a-collected-protected.txt", "sha256": "c6fc8a6263633f51150a76871e3e47957d112bdb27edee72001341f36117bc25", "bytes": 168981, "note": "protected-scope nodeids = exactly 2190 manifest members"},
+    {"path": "formal/b-qualification.txt", "sha256": "8aee3b48062cd8f8c9f27152fac714bbf3acc16e039b81cb6f042373aff2cffb", "bytes": 1867, "exit": 0, "result": "193-passed"},
+    {"path": "formal/c-governance.txt", "sha256": "a8215e52e000d15e4ed6fc88bd77c3531231993cc5c84ec33a90c0c0e6f0985d", "bytes": 1760, "exit": 0, "result": "87-passed"},
+    {"path": "formal/d-manifest.txt", "sha256": "d6caea046784b473d32e45745c0ce74b4ba02a6a05b48992ad9810d3e270ad42", "bytes": 356, "exit": 0, "result": "no-structural-failures"},
+    {"path": "formal/d-policy.txt", "sha256": "10a2b83c21b568be2a0dd105d8df53958999d5e4621f08a30a0069a5b369aa07", "bytes": 348, "exit": 0, "result": "no-structural-failures"},
+    {"path": "formal/d-collection.txt", "sha256": "f95c25d0b50878e2ed4ff5dc8949fa7f450d74d04357382433b031caeb25a3a6", "bytes": 599, "exit": 0, "result": "2190-members-exact"},
+    {"path": "formal/d-collection-attempt1-malformed-input.txt", "sha256": "aebc8a46426c8d8d893aa9ef0ac6145f20274815f5c31e4f7acdf49ea32b0d7f", "bytes": 356555, "exit": 1, "classification": "operator-input-error-not-source-defect", "note": "preserved per P7; input was full-suite nodeids instead of protected-scope; corrected input re-run in d-collection.txt, no overwrite"},
+    {"path": "formal/d-tested-identity.txt", "sha256": "c2e45e154e1897c0cbba41646094121ee941edfa6eb5cc41700b87587b180b5f", "bytes": 668, "exit": 0, "result": "no-structural-failures"},
+    {"path": "formal/d-change-inventory.txt", "sha256": "58802ae074a75efaa1c3aef47bf96c32868018c671cb8fd43dfaa08dee062902", "bytes": 1414, "exit": 0, "classes": ["MANIFEST_CHANGE", "GOVERNANCE_INFRA_CHANGE", "GOVERNANCE_TEST_CHANGE"]},
+    {"path": "formal/e-console.txt", "sha256": "6035e523c6b964b6cef35ce82e36c2088638e9d7f0525f82128a18d65fabf921", "bytes": 9866, "exit": 0, "result": "4616-passed-17-skipped-0-failed", "duration_s": 1893.24},
+    {"path": "formal/d-evidence-enforce.txt", "sha256": "831eea246319307a7fde6deb64f845a9aef81656db990e9092c34d06d8e20601", "bytes": 717075, "exit": 0, "result": "no-structural-failures", "violations": 0},
+    {"path": "gate0a-pre-integration.json", "sha256": "443990046d06d449a8010a13cf1123b96f1915e08c82968665d5de9ab8725104", "bytes": 4886},
+    {"path": "i1-i12-reconciliation.json", "sha256": "3786b485a4918cb94080dc45c56acda891f8ffdb3b03de27deaa7901d6f47202", "bytes": 6110},
+    {"path": "pre-source-integration-spec.json", "sha256": "2e193fdf6dd971cdb464c040680c280b480b9173b7b8be35e47446098d76d349", "bytes": 6939}
+  ],
+  "canonical_evidence": {
+    "path": "backend/governance-evidence/c4b-integration-evidence.jsonl",
+    "sha256": "ae332052586cb0decfe435e3e58d992dac0d3b157f03285693debf44f77070e4",
+    "bytes": 2846682,
+    "commit": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3",
+    "env_key": "local-windows-py3.14",
+    "classification": "canonical-local-verification-evidence"
+  },
+  "notes": [
+    "P2 create-only: all artifacts unique paths, no overwrite or reuse",
+    "d-collection attempt-1 exit-1 preserved (P7): operator input error, not a source defect",
+    "Proposed membership 2190 is NOT ratified; membership promotion + exact-head merge require separate C-IV-C authorization",
+    "Original candidate 699e34c / PR #220 preserved unchanged; supersession separately gated"
+  ]
+}

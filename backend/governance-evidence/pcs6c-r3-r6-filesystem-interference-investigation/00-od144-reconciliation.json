@@ -1,0 +1,29 @@
+{
+  "schema": "pcs6cr3r6-od144-recon/v1",
+  "observation_duration": {
+    "watcher_start": "17:48:47",
+    "pre_v6_check": "~18:16",
+    "v6_start": "~18:17:56 (pycache events)",
+    "REPORTED 'initial ≥30min' claim": "MARGINAL — watcher-to-V6 span ≈ 29min; pre-V6 quiet observation ≈ 28min",
+    "discrepancy": "OD142/OD144 report stated '~29 min'/'30+ min' — actual pre-V6 period ≈ 28-29min < 30min requirement → F-2-782 observation-precondition shortfall (registered, not waived)"
+  },
+  "e4_chronology": {
+    "events": "10 Deletes 18:18:32.621-18:18:33.483 (log timezone = system local)",
+    "v6_span": "~18:17:56-18:23:47",
+    "deletion_offset": "~36s into V6",
+    "watcher": "PID 492, contemporaneous logging",
+    "awareness": "controlling process did NOT consume events during V6 — events reviewed post-run"
+  },
+  "immediate_stop": {
+    "literal": "unexpected tracked mutation → immediate stop",
+    "actual": "E4 at +36s; suite ran to completion (+315s); stop latched only at post-V6 check",
+    "finding": "stop-enforcement GAP — watcher was not connected to an active execution supervisor; no in-run event consumption → continued ~315s post-event → F-2-783 (immediate-stop architectural deficiency; registered)"
+  },
+  "execution_accounting": {
+    "v6": "1 suite, 138 methods, 27 nested, 350.856s",
+    "per_execution_chronology": "not fabricatable — per-test timestamps not retained",
+    "v7": "none",
+    "rerun": "none",
+    "commit": "none"
+  }
+}

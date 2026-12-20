@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6cr3r4-findings/v1",
+  "new": [
+    {
+      "id": "F-2-780",
+      "summary": "Three tracked-file restoration operations (git checkout, R1/R2 under OD141, R3 under OD142) performed outside the literal edit boundary without separate restoration authority; zero content effect (HEAD-identical bytes, path-limited commit unaffected); documented not silent; NOT waived"
+    }
+  ],
+  "open_residuals": {
+    "actor": "unidentified deletion actor — recurrence possible; no remediation",
+    "e3_chronology": "in-run presence during V6/V7 indeterminate (missing evidence, not fabricated)",
+    "U3": "pwsh-7 provider qualification"
+  },
+  "preserved": [
+    "F-2-766 OPEN",
+    "F-2-768 OPEN",
+    "F-2-770",
+    "F-2-771 (102/30/72)",
+    "F-2-772..775",
+    "F-2-776",
+    "F-2-777 (locally corrected)",
+    "F-2-779",
+    "V6-OD141 + 49464062375/1 permanently unsuccessful"
+  ]
+}

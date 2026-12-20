@@ -1,0 +1,25 @@
+{
+  "artifact": "rehp1b-formal-g-pr-ci",
+  "schema": "rehp1b-formalg/v1",
+  "created_utc_observed": "2026-12-05T18:15:00Z",
+  "deliverables": [28, 29],
+  "pr": {"number": 226, "branch": "impl/u5d0b-rehp-1b-ecg", "head": "449a11b50a9f9a93e47595ff058b7aa376b5a5ac", "state": "OPEN/MERGEABLE", "no_merge": true},
+  "run": {"id": 47547065301, "event": "pull_request", "attempt": 1, "conclusion": "success"},
+  "tested_merge_identity": {"commit": "269e70dde03a7ca200de8509a7ff3f14abacd4eb", "parents": ["c66274ad88661d9a0b448e79fbf9ac30d24ac997", "449a11b50a9f9a93e47595ff058b7aa376b5a5ac"], "tree": "24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2", "tree_equals_candidate": true},
+  "six_contexts": {
+    "changes": "completed/success (EXECUTED) 17:18:35-17:18:45",
+    "backend_3_12": "completed/success (EXECUTED) 17:18:48-18:09:55",
+    "backend_3_14": "completed/success (EXECUTED) 17:18:48-18:12:12",
+    "frontend": "completed/skipped (legitimate path-skip — backend-only diff, reported as skipped)",
+    "package": "completed/skipped (legitimate path-skip)",
+    "tauri-check": "completed/skipped (legitimate path-skip)"
+  },
+  "backend_canonical": {
+    "both": {"asserted_commit": "269e70dde (tested merge)", "asserted_tree": "24472282", "run": "47547065301", "attempt": "1", "collected": 4680, "call_passed": 4670, "skips": "10 established (9 setup + 1 DeepSeek call-skip)", "failures": 0, "pytest_exitstatus": 0, "session": "complete"},
+    "new_nodes": "47/47 passed both envs", "protected": "2190/2190 passed", "qualification": "193/193", "enrollment": "227/227", "gov_infra": "87/87", "governance_violations": 0,
+    "expectation_check": "4623+47=4670 passed EXACT; 10 established unprotected skips EXACT"
+  },
+  "dependencies": {"both_envs": {"fastapi": "0.165.2", "opentelemetry-api": "1.45.3", "sqlalchemy": "2.1.10", "starlette": "1.10.0", "pytest": "9.2.0", "pytest-asyncio": "1.5.0"}, "drift_vs_rehp_s0_env": "ZERO — matches ratified observation incl. fastapi 0.165.2"},
+  "timing": {"backend_312_min": 51, "backend_314_min": 53, "cap_min": 75, "headroom_min": [24, 22]},
+  "no_rerun": true, "no_merge": true
+}

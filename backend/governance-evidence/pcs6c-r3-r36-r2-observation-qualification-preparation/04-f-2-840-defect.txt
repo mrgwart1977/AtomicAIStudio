@@ -1,0 +1,29 @@
+OD175 / PCS-6C-R3-R36 — F-2-840 REGISTERED (CONFIRMED DEFECT)
+============================================================
+Finding: F-2-840 — OPEN (new; confirmed by sealed-source evidence)
+
+  d13548e4 :495
+    if r == 0xFFFFFFFF:
+        return False, "observation-failed-waitfailed-gle-" + str(gle)
+
+  ctypes default restype for the raw WinDLL binding is c_int (SIGNED).
+  Actual native WAIT_FAILED (0xFFFFFFFF) arrives as -1. The equality test
+  never fires on the real path — a dead branch:
+    Real WAIT_FAILED -> falls to `observation-failed-waitresult--1`.
+    Result: WAIT_FAILED mislabeled as unexpected-return; designed
+    waitfailed-gle-* class + captured GLE evidence unreachable natively.
+    Synthetic injection returning literal 4294967295 would MATCH the dead
+    branch — concealing the defect (prohibited masking condition).
+    Fail-closed preservation: rejection still occurs (no false-PASS).
+
+  Class: evidentiary mislabel (same defect family as F-2-838 — introduced
+  BY the F-2-838 correction's own new branch).
+
+  Recommended minimal correction (proposed r3 successor — NOT created;
+  requires owner authorization):
+    if r == -1 or r == 0xFFFFFFFF:
+        return False, "observation-failed-waitfailed-gle-" + str(gle)
+  or normalize immediately: `r = kernel32.WaitForSingleObject(h, 0) & 0xFFFFFFFF`
+  (also corrects any future unsigned comparisons on that path).
+
+  Scope: single expression inside owned_alive; call-site untouched.

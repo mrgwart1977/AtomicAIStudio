@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-d-scope-gate0a",
+ "schema": "gate0a-record/v1",
+ "authority": "DEC-REHP1C4D-OD63",
+ "gates": {
+  "ID-IVD-01": "PASS — 20/20 sections + END OF AUTHORIZATION",
+  "ID-IVD-02": "PASS — rehp1civ-d-scope namespace created empty",
+  "ID-IVD-03": "PASS — 63 packages / 280 entries verified (OD57-OD62 manifests as declared)",
+  "ID-IVD-04": "PASS — remote main 0f73761c17b4fad6cd7771f7cced53fc0dafc1cc / tree bc5991fd (fresh fetch)",
+  "ID-IVD-05": "PASS — active substantive checkpoint 0f73761c (occurrence 48709067230/1)",
+  "ID-IVD-06": "PASS — baseline 4968, canonical sha256 f6b72fad7b30289c6a28eb36f1f5dd6abd4ea1867ca9fb7bf95b3b7b75bb49d8",
+  "ID-IVD-07": "PASS — Tier-2 404/14 accepted (OD62)",
+  "ID-IVD-08": "PASS — Tier-1 2190+12 N_A, manifest/policy digests unchanged, exec inventory 79",
+  "ID-IVD-09": "PASS — OD62 promotion-and-closure-record.json sha256 520988dd7a90f5fac35d96bd08881f05af26f6205c895c3236edba94682f0000 published in sealed manifest 1c7d6118 @2026-12-11T05:36:38Z — activation verified by existence+digest binding per create-only mechanism (F-IVB-36)",
+  "ID-IVD-10": "PASS — IV-A formally closed (rehp1civ-a-r554/closure-records.json: iva_disposition FORMALLY CLOSED; baseline 4932; merge d9a137cd; run 48204783673)",
+  "ID-IVD-11": "PASS — IV-B formally closed (OD62 record)",
+  "ID-IVD-12": "PASS — OD58 F permanently FAILED preserved",
+  "ID-IVD-13": "PASS — ratified 45-node inventory digest b1a6de07",
+  "ID-IVD-14": "PASS — three-file boundary recovered and verified on tree bc5991fd: aec_eval.py 89412b19, evidence_observe.py fb9cca65, test_governance_aec_eval.py 00bd7640",
+  "ID-IVD-15": "PASS — ruleset 26991619 active; AT-01..10",
+  "ID-IVD-16": "PASS — original worktree b6c84b28 +4 modified +2 untracked impl, +294/-68, local main 3fecfeda",
+  "ID-IVD-17": "PASS — OD56 residual-risk continuity",
+  "ID-IVD-18": "PASS — Track A deferred, RGH-1D open",
+  "ID-IVD-19": "PASS — all independent holds preserved",
+  "ID-IVD-20": "PASS — no unauthorized activation/implementation in this stage"
+ },
+ "iv_d_authority_recovery": {
+  "exact_definition": "rehp1civ-b-scope/ivb-dependency-reconciliation.json critical_path (OD57 ratified recovery): 'implementation DEC -> immutable candidate -> PR provider verification -> guarded merge -> merged-main verification -> closeout (P11: IV-C verification folds into IV-B; IV-D = later closeout docs)'",
+  "originating_sources": "stage-p-implementation.json P11 (rehp1civ0-r1, ratified): 'TWO STAGES + SEPARATE CANDIDATES: IV-A observer then IV-B evaluator; IV-C/IV-D merge into IV-B's verification + a later closeout stage — mirrors four-stage decomposition while keeping exact 3-file total'",
+  "od8": "ratified OD-8 (findings-and-ratification.json): staged implementation IV-A then IV-B, separate candidate + full verification per stage — complete",
+  "precedent": "C-IV-D consolidated closeout documentation (docs/u5d0b-b3c-consolidated-closeout.md merged via PR #224 -> formal closure effective); same stage role as the H-chain consolidated-closeout doc (docs/u5d0b-rehp-1b-h-consolidated-closeout.md, pending separate merge)",
+  "classification": "IV-D = the consolidated closeout-documentation stage of the REHP-1C-IV program — a tracked-docs stage (author + merge closeout document recording the integrated IV acceptance, dispositions, preserved failures and residual limitations), NOT a code stage",
+  "ivd_vs_other": "IV-D is the documentation-closure of the IV program; RGH-1D (repository-governance integrated acceptance) and REHP-1D (environment readiness) are DIFFERENT, unrelated held items"
+ }
+}

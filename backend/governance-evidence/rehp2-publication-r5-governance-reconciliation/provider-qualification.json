@@ -1,0 +1,54 @@
+{
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "dep_enforcement": "resolver acquire/verify/bootstrap/pip-26.3-identity, emit, wheelhouse 39/39/38 acquire pass 0 problems, verify pass 0 unexpected 0 missing (D-PUB-3 verified fixed), offline install, editable build, env emit/check, drift pass (D-PUB-4 verified fixed), D4 middleware_reached provider_call_count=1 job-bound, packaging actual comparison pass, installer built \u2014 D-PUB-1..4 ALL provider-verified",
+ "findings": [
+  "F-2-188",
+  "F-2-184",
+  "F-2-192"
+ ],
+ "kind": "provider-qualification/v1",
+ "occurrence": {
+  "aggregate": "ci-accept/v2 PASS",
+  "attempt": 1,
+  "contexts": "all 7 success",
+  "event": "pull_request",
+  "head": "ccac2f23",
+  "run": 49070977239,
+  "synthetic_merge": {
+   "commit": "d9af2da64c9fe5102273e47e62e1033218287d9b",
+   "parents": [
+    "1e300e38",
+    "ccac2f23"
+   ],
+   "tree": "22bcab7f = successor tree"
+  }
+ },
+ "regression": {
+  "backend-312": "5128/10/0 in 4019.25s",
+  "backend-314": "5128/10/0 in 3658.61s",
+  "collection": 5138,
+  "digests": "set 2b0e8b0d/order a247e9bc exact"
+ },
+ "skips": {
+  "count": 10,
+  "disposition": "approved env-gated unprotected set; identical both legs; zero protected CI skips; subtotal reconciliation: 5128+10=5138 (9 setup-phase + 1 call-phase = 10 unique nodeids)",
+  "nodeids": [
+   "test_c15_cli_detect.py::test_symlink_rejected (setup)",
+   "test_c15_cli_detect.py::test_symlinked_ancestor_rejected (setup)",
+   "test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch (call)",
+   "test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused (setup)",
+   "test_m3.py::test_release_resolution_real_github (setup)",
+   "test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness (setup)",
+   "test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped (setup)",
+   "test_m4_2a.py::TestRealSdServer::test_real_graceful_stop (setup)",
+   "test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails (setup)",
+   "test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained (setup)"
+  ]
+ },
+ "timing": {
+  "backend-312": "4103s vs 4500s timeout (397s headroom)",
+  "backend-314": "3742s (758s)",
+  "others": "changes 13s frontend 30s tauri 188s accept 12s",
+  "package": "466s vs 1800s (1334s)"
+ }
+}

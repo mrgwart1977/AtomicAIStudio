@@ -1,0 +1,202 @@
+frontend	Set up job	﻿2026-12-13T01:29:31.5876965Z Current runner version: '2.338.2'
+frontend	Set up job	2026-12-13T01:29:31.5917719Z ##[group]Runner Image Provisioner
+frontend	Set up job	2026-12-13T01:29:31.5919149Z Hosted Compute Agent
+frontend	Set up job	2026-12-13T01:29:31.5920199Z Version: 20261111.635
+frontend	Set up job	2026-12-13T01:29:31.5921353Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+frontend	Set up job	2026-12-13T01:29:31.5922677Z Build Date: 2026-11-11T01:49:01Z
+frontend	Set up job	2026-12-13T01:29:31.5924105Z Worker ID: {deb91ece-e579-475d-80ac-1fbd9714ea39}
+frontend	Set up job	2026-12-13T01:29:31.5925643Z Region: eastus
+frontend	Set up job	2026-12-13T01:29:31.5926802Z Cloud: Azure
+frontend	Set up job	2026-12-13T01:29:31.5927753Z ##[endgroup]
+frontend	Set up job	2026-12-13T01:29:31.5930106Z ##[group]Operating System
+frontend	Set up job	2026-12-13T01:29:31.5931232Z Ubuntu
+frontend	Set up job	2026-12-13T01:29:31.5932094Z 26.04.1
+frontend	Set up job	2026-12-13T01:29:31.5933116Z LTS
+frontend	Set up job	2026-12-13T01:29:31.5934044Z ##[endgroup]
+frontend	Set up job	2026-12-13T01:29:31.5935446Z ##[group]Runner Image
+frontend	Set up job	2026-12-13T01:29:31.5936715Z Image: ubuntu-26.04
+frontend	Set up job	2026-12-13T01:29:31.5937740Z Version: 20261129.15.1
+frontend	Set up job	2026-12-13T01:29:31.5940026Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+frontend	Set up job	2026-12-13T01:29:31.5943267Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+frontend	Set up job	2026-12-13T01:29:31.5945523Z ##[endgroup]
+frontend	Set up job	2026-12-13T01:29:31.5947612Z ##[group]GITHUB_TOKEN Permissions
+frontend	Set up job	2026-12-13T01:29:31.5950942Z Contents: read
+frontend	Set up job	2026-12-13T01:29:31.5952108Z Metadata: read
+frontend	Set up job	2026-12-13T01:29:31.5953160Z ##[endgroup]
+frontend	Set up job	2026-12-13T01:29:31.5956822Z Secret source: Actions
+frontend	Set up job	2026-12-13T01:29:31.5958408Z Cache mode: write
+frontend	Set up job	2026-12-13T01:29:31.5959939Z Prepare workflow directory
+frontend	Set up job	2026-12-13T01:29:31.6487348Z Prepare all required actions
+frontend	Set up job	2026-12-13T01:29:31.6566466Z Getting action download info
+frontend	Set up job	2026-12-13T01:29:31.8876590Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+frontend	Set up job	2026-12-13T01:29:31.9845739Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+frontend	Set up job	2026-12-13T01:29:32.1684218Z Complete job name: frontend
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:29:32.2696350Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2697577Z with:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2698093Z   repository: mrgwart1977/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2702532Z   token: ***
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2703013Z   ssh-strict: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2703497Z   ssh-user: git
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2703987Z   persist-credentials: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2704523Z   clean: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2705180Z   sparse-checkout-cone-mode: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2705769Z   fetch-depth: 1
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2706245Z   fetch-tags: false
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2706738Z   show-progress: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2707274Z   lfs: false
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2707756Z   submodules: false
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2708290Z   set-safe-directory: true
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2708885Z   allow-unsafe-pr-checkout: false
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.2709768Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5652244Z Syncing repository: mrgwart1977/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5655977Z ##[group]Getting Git version info
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5657898Z Working directory is '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5660288Z [command]/usr/bin/git version
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5682951Z git version 2.56.1
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5708394Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5729979Z Temporarily overriding HOME='/home/runner/work/_temp/7069c4e4-7ea8-411f-b7d2-53e8c8007863' before making global git config changes
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5733803Z Adding repository directory to the temporary git global config as a safe directory
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5739102Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5820951Z Deleting the contents of '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5827380Z ##[group]Initializing the repository
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5833749Z [command]/usr/bin/git init /home/runner/work/AtomicAIStudio/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5950768Z hint: Using 'master' as the name for the initial branch. This default branch name
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5954338Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5957175Z hint: to use in all of your new repositories, which will suppress this warning,
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5959035Z hint: call:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5960035Z hint:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5961099Z hint: 	git config --global init.defaultBranch <name>
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5963140Z hint:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5965063Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5967753Z hint: 'development'. The just-created branch can be renamed via this command:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5970134Z hint:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5971907Z hint: 	git branch -m <name>
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5973412Z hint:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5975485Z hint: Disable this message with "git config set advice.defaultBranchName false"
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5978570Z Initialized empty Git repository in /home/runner/work/AtomicAIStudio/AtomicAIStudio/.git/
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.5996530Z [command]/usr/bin/git remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6065627Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6067488Z ##[group]Disabling automatic garbage collection
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6077413Z [command]/usr/bin/git config --local gc.auto 0
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6135324Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6137869Z ##[group]Setting up auth
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6145484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6225012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6893998Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.6957980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7240655Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7283551Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7587356Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7634482Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7637087Z ##[group]Fetching the repository
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:32.7648081Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58:refs/remotes/pull/249/merge
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8458796Z From https://github.com/mrgwart1977/AtomicAIStudio
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8463222Z  * [new ref]         59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58 -> pull/249/merge
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8471842Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8475255Z ##[group]Determining the checkout info
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8478426Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8480742Z [command]/usr/bin/git sparse-checkout disable
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8540730Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8578061Z ##[group]Checking out the ref
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:33.8580697Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/249/merge
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0623224Z Note: switching to 'refs/remotes/pull/249/merge'.
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0624932Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0626017Z You are in 'detached HEAD' state. You can look around, make experimental
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0628575Z changes and commit them, and you can discard any commits you make in this
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0631338Z state without impacting any branches by switching back to a branch.
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0632893Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0634012Z If you want to create a new branch to retain commits you create, you may
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0637211Z do so (now or later) by using -c with the switch command. Example:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0638602Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0639290Z   git switch -c <new-branch-name>
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0640445Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0641289Z Or undo this operation with:
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0642441Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0643131Z   git switch -
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0644062Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0645650Z Turn off this advice by setting config variable advice.detachedHead to false
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0647256Z 
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0648735Z HEAD is now at 59c4cd4 Merge 033ad51f563f9bbe47c3e5f48d49ffafd8691fc4 into 1e300e38c8c5539eaf6897a37938e1f46262c85e
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0654180Z ##[endgroup]
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0709191Z [command]/usr/bin/git log -1 --format=%H
+frontend	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:34.0736063Z 59c4cd4ef7fe4cfb2d3ea694a4a76463c952ca58
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-13T01:29:34.1118414Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1119571Z with:
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1120403Z   node-version: 22
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1121229Z   cache: npm
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1122126Z   cache-dependency-path: apps/desktop/package-lock.json
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1123115Z   always-auth: false
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1123951Z   check-latest: false
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1127986Z   token: ***
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.1128798Z ##[endgroup]
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.2850325Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.2854912Z (node:2431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.2857744Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.2860325Z ##[group]Environment details
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.7321533Z node: v22.23.5
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.7322315Z npm: 10.9.9
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.7322830Z yarn: 1.22.22
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.7323914Z ##[endgroup]
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.7348592Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.8604201Z /home/runner/.npm
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.9485594Z Cache hit for: node-cache-Linux-x64-npm-b4f7567a2f943557ea7229cf1f70ee8c2a05b9f1eea4029bf1db854df83fbff5
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:34.9603708Z (node:2431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:35.2484454Z Received 37820998 of 37820998 (100.0%), 138.2 MBs/sec
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:35.2485443Z Cache Size: ~36 MB (37820998 B)
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:35.2516802Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e334f735-f6af-46bf-bebd-6a5ed6f9816d/cache.tzst -P -C /home/runner/work/AtomicAIStudio/AtomicAIStudio --use-compress-program unzstd
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:35.3465397Z Cache restored successfully
+frontend	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:35.3491252Z Cache restored from key: node-cache-Linux-x64-npm-b4f7567a2f943557ea7229cf1f70ee8c2a05b9f1eea4029bf1db854df83fbff5
+frontend	Install + build UI	﻿2026-12-13T01:29:35.3746047Z ##[group]Run npm ci
+frontend	Install + build UI	2026-12-13T01:29:35.3746401Z ^[[36;1mnpm ci^[[0m
+frontend	Install + build UI	2026-12-13T01:29:35.3746666Z ^[[36;1mnpm run build^[[0m
+frontend	Install + build UI	2026-12-13T01:29:35.3793037Z shell: /usr/bin/bash -e {0}
+frontend	Install + build UI	2026-12-13T01:29:35.3793390Z ##[endgroup]
+frontend	Install + build UI	2026-12-13T01:29:39.9896365Z 
+frontend	Install + build UI	2026-12-13T01:29:39.9904254Z added 189 packages, and audited 196 packages in 5s
+frontend	Install + build UI	2026-12-13T01:29:39.9904987Z 
+frontend	Install + build UI	2026-12-13T01:29:39.9905264Z 32 packages are looking for funding
+frontend	Install + build UI	2026-12-13T01:29:39.9905658Z   run `npm fund` for details
+frontend	Install + build UI	2026-12-13T01:29:39.9924916Z 
+frontend	Install + build UI	2026-12-13T01:29:39.9925351Z 1 high severity vulnerability
+frontend	Install + build UI	2026-12-13T01:29:39.9925759Z 
+frontend	Install + build UI	2026-12-13T01:29:39.9926036Z To address all issues, run:
+frontend	Install + build UI	2026-12-13T01:29:39.9926461Z   npm audit fix
+frontend	Install + build UI	2026-12-13T01:29:39.9926645Z 
+frontend	Install + build UI	2026-12-13T01:29:39.9926820Z Run `npm audit` for details.
+frontend	Install + build UI	2026-12-13T01:29:40.1563621Z 
+frontend	Install + build UI	2026-12-13T01:29:40.1564848Z > atomic-dream-engine-desktop@0.1.0 build
+frontend	Install + build UI	2026-12-13T01:29:40.1565538Z > tsc -b && vite build
+frontend	Install + build UI	2026-12-13T01:29:40.1565818Z 
+frontend	Install + build UI	2026-12-13T01:29:49.5522046Z ^[[36mvite v6.4.5 ^[[32mbuilding for production...^[[36m^[[39m
+frontend	Install + build UI	2026-12-13T01:29:49.6175326Z transforming...
+frontend	Install + build UI	2026-12-13T01:29:51.6137434Z ^[[32m✓^[[39m 152 modules transformed.
+frontend	Install + build UI	2026-12-13T01:29:51.7795953Z rendering chunks...
+frontend	Install + build UI	2026-12-13T01:29:51.9972959Z computing gzip size...
+frontend	Install + build UI	2026-12-13T01:29:52.0207555Z ^[[2mdist/^[[22m^[[32mindex.html                                    ^[[39m^[[1m^[[2m  0.42 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.28 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0209242Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[32matomic-dream-engine-logo-MXuGSa9z.png  ^[[39m^[[1m^[[2m562.32 kB^[[22m^[[1m^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0211077Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[35mindex-6O5qSkvH.css                     ^[[39m^[[1m^[[2m 44.94 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   8.18 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0215888Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[36mcore-DV6XEvTN.js                       ^[[39m^[[1m^[[2m  0.10 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.11 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0226703Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[36mdist-js-DdXGR97A.js                    ^[[39m^[[1m^[[2m  0.14 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.14 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0228537Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[36mdist-js-CNF69EbB.js                    ^[[39m^[[1m^[[2m  0.17 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.17 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0230266Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[36mindex-TghtHOqw.js                      ^[[39m^[[1m^[[2m864.50 kB^[[22m^[[1m^[[22m^[[2m │ gzip: 232.81 kB^[[22m
+frontend	Install + build UI	2026-12-13T01:29:52.0231417Z ^[[32m✓ built in 2.44s^[[39m
+frontend	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-12-13T01:29:52.0865074Z Post job cleanup.
+frontend	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:52.2254325Z (node:2552) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:52.2255948Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-12-13T01:29:52.2260300Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-b4f7567a2f943557ea7229cf1f70ee8c2a05b9f1eea4029bf1db854df83fbff5, not saving cache.
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-13T01:29:52.2434769Z Post job cleanup.
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3351038Z [command]/usr/bin/git version
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3401297Z git version 2.56.1
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3445599Z Temporarily overriding HOME='/home/runner/work/_temp/5d409052-43e0-41a9-a319-066613f9f777' before making global git config changes
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3447483Z Adding repository directory to the temporary git global config as a safe directory
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3451943Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3499878Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3546672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3912382Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.3946530Z http.https://github.com/.extraheader
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.4010999Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.4100718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.4540690Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-13T01:29:52.4594699Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend	Complete job	﻿2026-12-13T01:29:52.5058834Z Cleaning up orphan processes
+frontend	Complete job	2026-12-13T01:29:52.5505674Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

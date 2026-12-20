@@ -1,0 +1,10 @@
+{
+  "artifact": "rehp1civ-a-rgh1c1b1er2-receipt",
+  "schema": "evidence-custody-receipt/v1",
+  "created_utc_observed": "2026-12-09T13:22:56Z",
+  "manifest_sha256": "8ddd832bd7ddd94426e0a1055fde5b3ef354d35bcd47b18ed985023bcde89f21",
+  "self_digest_excluded": true,
+  "entry_count": 1,
+  "verification": "all entries byte-verified",
+  "disposition": "PASS \u2014 synthetic implementation + recovery mechanism verified via disposable PQ identities; permanent owner ceremony deferred; no actual archive"
+}

@@ -1,0 +1,19 @@
+{
+ "stage": "pcs6c-r3-r28",
+ "doc": "04-r3-proposal",
+ "schema": "plan/v1",
+ "proposed_next": "DEC-PCS6CR3R29: instrumented successor r3 - bounded correction of F-2-831 + F-2-832 within identical permitted regions",
+ "corrections": [
+  {
+   "finding": "F-2-832",
+   "fix": "vs12_final: compute diag_ok AFTER _vs12_write (fold write outcome); VS-12 block: capture vs12_final return and emit final acceptance after the final write; fold post-final VS12_OBS_ERR into the acceptance record"
+  },
+  {
+   "finding": "F-2-831",
+   "fix": "capture bounded WFSO(2000) result into the cleanup record; fold wait-timeout/failed into cleanup acceptance"
+  }
+ ],
+ "unchanged": "original pid_alive, governing single query, non-VS-12 bodies, supervisor/sequencer/launcher/workloads",
+ "then": "re-run this stage's sealed driver unchanged (driver encodes the correct contract)",
+ "recorded": "2026-12-17T12:23:10.260541+00:00"
+}

@@ -1,0 +1,31 @@
+VS-01: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-02: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0015 T3-T2=0.0014
+VS-03: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0013 T3-T2=0.003
+VS-04: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0017 T3-T2=0.0005
+VS-05: verdict=REFUSED-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-06: verdict=STOP-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-07: verdict=STOP-OBSERVER result=PASS T1-T0=None T3-T2=None
+VS-08: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0025 T3-T2=None
+VS-09: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0014 T3-T2=0.0063
+  containment: True
+VS-10: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0022 T3-T2=0.0077
+  containment: True
+VS-11: verdict=REFUSED-CONTAINMENT result=PASS T1-T0=None T3-T2=None
+VS-12: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0019 T3-T2=0.0012
+VS-13: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0012 T3-T2=0.0077
+VS-14: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-14B: verdict=REFUSED-BUDGET result=PASS T1-T0=None T3-T2=None
+VS-15: verdict=STOP-INTEGRITY result=PASS T1-T0=None T3-T2=0.0056
+VS-16: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0012 T3-T2=0.0006
+VS-17: verdict=REFUSED-IDENTITY result=PASS T1-T0=None T3-T2=None
+VS-18: verdict=PASS result=FAIL T1-T0=None T3-T2=None
+VS-19: workload_tree_dead=True result=PASS
+VS-20: NOT-EXECUTED
+Traceback (most recent call last):
+  File "C:\Projects\atomic-ai-studio\.od150-sup\harness2.py", line 516, in <module>
+    main()
+    ~~~~^^
+  File "C:\Projects\atomic-ai-studio\.od150-sup\harness2.py", line 375, in main
+    nviol = len([e for e in r["events"] if e["kind"] == "violation"])
+                            ~^^^^^^^^^^
+KeyError: 'events'

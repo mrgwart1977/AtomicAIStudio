@@ -1,0 +1,32 @@
+R50B STAGE-B FRESH PLAN SEAL (pre-execution)
+CANDIDATE: r6 be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515
+  48061B staged verbatim .od191-stage/harness.py.
+DRIVER: probe_r50a.py cdbc6b2d71e4133b1f11fa15ee3335f950be4e16019413715c5a28a9314c774f
+  11910B — corrected extraction (main() scope + vkind-discriminated unique
+  post-block selection). Assertions enabled: optimize=0, no PYTHONOPTIMIZE,
+  no -O (verified via S.15 static inspection).
+EXTRACTION TARGETS: main-scope STOP_OK/IN_WINDOW :519-520; VS-20 post-check
+  If at :667-672 selected by NOT-EXECUTED-guard + 'e.get("vkind")' unique
+  filter (1 of 11 guard matches); module machinery CaseLedger :41,
+  LEGAL_STATES :32, LEGAL_TRANSITIONS :34, FULL_ROSTER+insert, write_ledger
+  :203, check :447, _end_case :230.
+VECTORS: 23 across 17 classes (V01..V17 mapping incl. 5 primary subtypes,
+  malformed non-dict exception-expected); independent positive leg
+  (1 primary+1 secondary -> PASS, no override/abort) + negative leg
+  (2 primary -> FAIL -> post-check override + abort + roster suppression);
+  old-formula delta recorded. Independent contexts; no latch reset.
+SESSION LIMITS: exactly 1 deterministic session (consumed at invocation);
+  at most 1 conditional VS-20-only occurrence; no replacement.
+RUNTIME: python.exe 246221b5 both hosts; launcher ab473dd7; supervisor
+  25cb7a97; sequencer e6f7b4a0; 7 workloads pinned; fresh .od191-env/vs20-r50b.
+STAGING .od191-stage: 11 artifacts verified (fresh copies, hashes above).
+ENVELOPE (re-derived, cumulative for the whole stage, attempts<=creations):
+  pre-admission inspections: S.15 assertion check 1 (consumed) + cfg JSON
+  parse check 1 (consumed) + probe session 1 + launcher 1 + harness 1 +
+  supervisor 1 + workload 1 = max 7 successful creations; attempts <=7.
+  No transfer of R50 residual capacity; single interval from first
+  governed creation; no resets.
+TIMING: probe 60s; launcher deadline 120s (cfg verified parses).
+DIAGNOSTICS: first-invocation capture — stdout+stderr+exit via tee/PIPESTATUS;
+  no second invocation for diagnostics (R50A procedure).
+STOP: any vector miss, propagation failure, identity drift, VS-20 FAIL/abort.

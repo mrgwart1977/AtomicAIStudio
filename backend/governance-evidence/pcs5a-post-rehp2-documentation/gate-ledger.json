@@ -1,0 +1,87 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "dispositions": "20 PASS / 0 FAIL / 0 PARTIAL / 0 BLOCKED",
+ "gates": {
+  "PCS5A-01": {
+   "basis": "authority complete: 24/24 sections + END marker",
+   "status": "PASS"
+  },
+  "PCS5A-02": {
+   "basis": "fresh namespace pcs5a-post-rehp2-documentation/ created",
+   "status": "PASS"
+  },
+  "PCS5A-03": {
+   "basis": "cumulative custody 100 packages/830 entries verified (OD99 16/783ece1c byte-verify PASS)",
+   "status": "PASS"
+  },
+  "PCS5A-04": {
+   "basis": "OD99 promotion-and-closure record recovered: schema promotion-and-closure/v1, activation 2026-12-13T17:41:54Z, 5138 activated with corrected digests; no reclassification of noncompliances",
+   "status": "PASS"
+  },
+  "PCS5A-05": {
+   "basis": "live main a67bafbc/22bcab7f exact via gh api; no advancement",
+   "status": "PASS"
+  },
+  "PCS5A-06": {
+   "basis": "baseline 5138 with corrected digests dd02126e/30c7991a active; 5040 baseline preserved immutably",
+   "status": "PASS"
+  },
+  "PCS5A-07": {
+   "basis": "Tier-1 2190+12, policy d3b7d962, skip registry unchanged",
+   "status": "PASS"
+  },
+  "PCS5A-08": {
+   "basis": "F-2-251 clarification established: OD99 S11 meant no additional execution violation attributable to F-2-235; V7-c (F-2-195) preserved as authority-noncompliant re-execution; OD94 publication noncompliance preserved; classes distinguished - see historical-authority-clarification.json",
+   "status": "PASS"
+  },
+  "PCS5A-09": {
+   "basis": "original dirty worktree b6c84b28 +4 files +294/-68 untouched; stale main 3fecfeda + all worktrees preserved",
+   "status": "PASS"
+  },
+  "PCS5A-10": {
+   "basis": "isolated worktree AtomicAIStudio-pcs5a on branch docs/pcs5-post-rehp2-sync @ a67bafbc; names verified unused",
+   "status": "PASS"
+  },
+  "PCS5A-11": {
+   "basis": "prior PCS closures recovered: docs/pcs1, pcs3, pcs4a branches exist remote+local but NOT merged - PCS-5 designation available; tracked doc checkpoint = a67bafbc state; outstanding stale statements inventoried",
+   "status": "PASS"
+  },
+  "PCS5A-12": {
+   "basis": "boundary = AGENTS.md + ROADMAP.md only; no new tracked files; no other paths touched",
+   "status": "PASS"
+  },
+  "PCS5A-13": {
+   "basis": "documentation authority inventory: stale checkpoint/collection/Tier-2/closure/held assertions identified in both files",
+   "status": "PASS"
+  },
+  "PCS5A-14": {
+   "basis": "REQ-2-01..07 satisfied, REQ-2-08 deferred - reflected accurately",
+   "status": "PASS"
+  },
+  "PCS5A-15": {
+   "basis": "standing holds inventoried; closed milestones not listed as held",
+   "status": "PASS"
+  },
+  "PCS5A-16": {
+   "basis": "ruleset 26991619, 7 contexts @15368, SHA-pinned, no bypass",
+   "status": "PASS"
+  },
+  "PCS5A-17": {
+   "basis": "OD56 continuity: no new material durability risk",
+   "status": "PASS"
+  },
+  "PCS5A-18": {
+   "basis": "no source/policy modification required - documentation-only edits sufficient",
+   "status": "PASS"
+  },
+  "PCS5A-19": {
+   "basis": "candidate docs/pcs5-post-rehp2-sync direct child of a67bafbc",
+   "status": "PASS"
+  },
+  "PCS5A-20": {
+   "basis": "static verification plan: diff boundary + content review only; no execution",
+   "status": "PASS"
+  }
+ },
+ "kind": "preimplementation-gate-ledger/v1"
+}

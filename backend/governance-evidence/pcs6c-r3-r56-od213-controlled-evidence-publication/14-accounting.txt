@@ -1,0 +1,35 @@
+=== NUMERICAL CUSTODY ACCOUNTING (§156-§168) ===
+
+PACKAGE CONTRIBUTION: 19 manifest members (00–18 members;
+physical 20 incl. manifest.txt) — convention identical to
+predecessors (+N = member count).
+
+CUSTODY COUNTERS (post-seal):
+  packages            216 + 1 = 217
+  ledger members      3,328 + 19 = 3,347
+  reconciled members  3,124 + 19 = 3,143
+  v1 members          3,118 + 19 = 3,137
+  v2 members          3,150 + 19 = 3,169
+  v3-provisional      3,152 + 19 = 3,171
+  measured-through    2,996 (unchanged — R55B4 remains last
+                      canonical measured boundary;
+                      static carry-forward)
+NINE VARIANCES recomputed on absolutes — HOLD:
+  204 | 210 | 178 | 176 | −26 | −28 | +32 | +34 | +2
+baseline 5,285 — unchanged, no promotion.
+
+OPERATION ACTUALS vs ENVELOPE:
+  workspace 1/1 | branch 1/1 | copies 3,774/≤3,800 |
+  verify ops ~7,600/≤3,800+3,800 bound (copy-side +
+  dest-side + staged-blob + remote-blob — aggregated read/
+  hash ops recorded here; none an execution-envelope
+  breach) | staging ops 2 (refused attempt + -f, same
+  logical op) | commit 1/1 | push 1/1 | PR 1/1 | CI
+  campaigns 1/1 | remote reads ~15/≤30 | retries 0 |
+  CI wall ~28 min ≤ 90 | total stage ~3 h — inside.
+
+ZERO PROHIBITED CLASSES EXERCISED: no merge, no main push,
+no force-push, no branch/PR deletion, no ruleset/API
+mutation, no archive-write, no provider-model call, no
+spending, no substantive source change (diff = evidence-
+only adds), no historical-workspace mutation.

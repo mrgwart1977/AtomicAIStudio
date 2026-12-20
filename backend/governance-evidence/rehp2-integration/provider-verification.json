@@ -1,0 +1,17 @@
+{
+ "aggregate": "ci-accept/v2 PASS event=push; changes required+success; 4 groups independent",
+ "authority": "DEC-REHP2-I-OD97",
+ "d4": "middleware_reached provider_call_count=1 job-bound both backend legs",
+ "dep_enforcement": "all 3 roles: resolver acquire/verify/bootstrap pip26.3, emit, wheelhouse 39/39/38 acquire pass, verify pass 0 unexpected 0 missing 0 residue, offline install, editable, env emit bound a67bafbc/22bcab7f/49131992264/1, drift pass",
+ "evidence_binding": "a67bafbc/22bcab7f/ci-windows-py3.12|py3.14/run/attempt/job all asserted",
+ "kind": "merged-main-verification/v1",
+ "packaging": "producer_result success; actual reference transfer bound to M; packaging-vs-ci comparison PASS; expected-lock diagnostic pass; installer artifact produced",
+ "regression": {
+  "backend-312": "5128/10/0 in 3123.59s",
+  "backend-314": "5128/10/0 in 3566.84s",
+  "collection": 5138,
+  "order_digest": "a247e9bcc2275834d00f82b7d9b8b1403903a73f92900d4834c396acc850fbd9",
+  "set_digest": "2b0e8b0d06f442fc34257ecd90e9ffeb1d8901703d39d5248b11f2775ef3737e"
+ },
+ "skips": "10 approved env-gated unprotected, identical both legs, zero protected CI skips"
+}

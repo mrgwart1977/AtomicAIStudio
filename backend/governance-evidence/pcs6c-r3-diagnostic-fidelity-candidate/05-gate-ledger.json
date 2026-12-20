@@ -1,0 +1,155 @@
+{
+  "schema": "pcs6cr3-gates/v1",
+  "gates": [
+    {
+      "id": "R3-01",
+      "d": "PASS"
+    },
+    {
+      "id": "R3-02",
+      "d": "PASS"
+    },
+    {
+      "id": "R3-03",
+      "d": "PASS"
+    },
+    {
+      "id": "R3-04",
+      "d": "PASS"
+    },
+    {
+      "id": "R3-05",
+      "d": "PASS"
+    },
+    {
+      "id": "R3-06",
+      "d": "ASSESSED",
+      "n": "12-item reconciliation sealed incl. 2 retention deficiencies (v1 harness + parse outputs overwritten)"
+    },
+    {
+      "id": "R3-07",
+      "d": "PASS",
+      "n": "harness correction within OD138 section-12 authority"
+    },
+    {
+      "id": "R3-08",
+      "d": "ASSESSED",
+      "n": "manifest arithmetic corrected append-only (32 trial + 18 top-level = 50); component aggregation corrected to 0.76-0.93s"
+    },
+    {
+      "id": "R3-09",
+      "d": "ASSESSED",
+      "n": "env diffs recorded: 3.14.7 vs 3.12.10; PS5.1 vs pwsh; Defender/GPU hypothesized-not-observed; peak ~1.4GiB vs final ~60KiB"
+    },
+    {
+      "id": "R3-10",
+      "d": "PASS",
+      "n": "occurrence 49464062375/1 preserved unsuccessful; F-2-766 OPEN"
+    },
+    {
+      "id": "R3-11",
+      "d": "PASS",
+      "n": "A+B+H ratified; Alternative A push-path retained; production changes deferred"
+    },
+    {
+      "id": "R3-12",
+      "d": "PASS",
+      "n": "exactly 2 authorized paths; single-hunk workflow diff at smoke step + upload step"
+    },
+    {
+      "id": "R3-13",
+      "d": "PASS",
+      "n": "fresh worktree AtomicAIStudio-r3 @21c84a6c, unique branch"
+    },
+    {
+      "id": "R3-14",
+      "d": "PASS",
+      "n": "plan sealed pre-edit (01-implementation-plan.json)"
+    },
+    {
+      "id": "R3-15",
+      "d": "PASS",
+      "n": "original contract recovered from base tree + preserved"
+    },
+    {
+      "id": "R3-16",
+      "d": "PASS",
+      "n": "models.Count -gt 0 semantics preserved; no hardcoded 14"
+    },
+    {
+      "id": "R3-17",
+      "d": "PASS",
+      "n": "11 truthful classes incl. evidence-gated timeout (no elapsed-only inference)"
+    },
+    {
+      "id": "R3-18",
+      "d": "PASS",
+      "n": "exception+status+bounded-redacted-excerpt retained"
+    },
+    {
+      "id": "R3-19",
+      "d": "PASS",
+      "n": "per-request telemetry in frozen-backend-smoke/v1"
+    },
+    {
+      "id": "R3-20",
+      "d": "PASS",
+      "n": "err/out tails always captured incl. empty/unavailable markers"
+    },
+    {
+      "id": "R3-21",
+      "d": "PASS",
+      "n": "existing pin ea165f8d, run/attempt naming, isolated upload dir, <10MiB"
+    },
+    {
+      "id": "R3-22",
+      "d": "PASS",
+      "n": "primary preserved; diag-failure fail-closed; cleanup secondary"
+    },
+    {
+      "id": "R3-23",
+      "d": "PASS",
+      "n": "owned process only; 20+ verified teardown incl. cleanup-failure detection"
+    },
+    {
+      "id": "R3-24",
+      "d": "PASS",
+      "n": "diagnostic failure cannot convert missing evidence to success"
+    },
+    {
+      "id": "R3-25",
+      "d": "PASS",
+      "n": "T01-T30 coverage: 17 behavioral + 7 static executions; actual extracted logic not string-presence-only"
+    },
+    {
+      "id": "R3-26",
+      "d": "PASS",
+      "n": "gates, contexts, evaluator untouched (T30 + diff)"
+    },
+    {
+      "id": "R3-27",
+      "d": "PASS",
+      "n": "5,285/394/policy/manifest unchanged; no activation"
+    },
+    {
+      "id": "R3-28",
+      "d": "PASS",
+      "n": "single candidate 859e505, parent 21c84a6c, clean, no amend/push"
+    },
+    {
+      "id": "R3-29",
+      "d": "ASSESSED",
+      "n": "DEVIATION: direct smoke-block executions 34 > 30 ceiling; total 68 incl. nested-under-suite — owner disposition required (section 20 anticipates separate authority for excess nested executions)"
+    },
+    {
+      "id": "R3-30",
+      "d": "ASSESSED",
+      "n": "Outcome B — verification green but execution-budget disposition outstanding"
+    }
+  ],
+  "summary": {
+    "pass": 23,
+    "assessed": 7,
+    "fail": 0
+  }
+}

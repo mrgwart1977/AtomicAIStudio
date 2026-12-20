@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ-a-r544r2-acceptance",
+ "schema": "rehp1civ-a-r544r2-accept/v1",
+ "created_utc_observed": "2026-12-08T19:12:41Z",
+ "effective_acceptance_utc_observed": "2026-12-08T19:12:41Z",
+ "authority": "DEC-R544R2-21/22 — owner explicit conditional candidate acceptance, all prerequisites passed",
+ "candidate": {
+  "commit": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9",
+  "parent": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "ancestry": "10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35 (accepted main)",
+  "branch": "fix/rehp1civa-r544-failure-arbitration",
+  "local_only": true
+ },
+ "accepted_source_scope": {
+  "cumulative_vs_main": ["backend/app/domain/jobs.py", "backend/app/adapters/timeline_export.py", "backend/tests/test_c5b_export_cancel.py"],
+  "r544r1_specific": "jobs.py CASE-bound atomic failure-write correction only"
+ },
+ "freezes": {
+  "original": "rehp1civ-a-r544/source-freeze.json ccb5b491 (preserved)",
+  "successor": "rehp1civ-a-r544-r1/successor-source-freeze.json 17f3de0e (supersedes prospectively)"
+ },
+ "verification_evidence": "rehp1civ-a-r544-r1/verification-v1-v6.json 1ce030b7 — V1-R1..V6-R1 all PASS, each exactly once",
+ "candidate_inventory": {"baseline_accepted": 4905, "predecessor": 4929, "candidate": 4931, "cumulative_delta": "+26, zero removals/renames/dups at every recorded step"},
+ "historical_limitations": [
+  "EA-B historical procedural discrepancy preserved (R5.4.2 V2 continuation) — acknowledged noncompliance, no waiver",
+  "Original R5.4.4 failed V2 preserved without success credit",
+  "F237 FAILED, F238 partial, F243 BLOCKED, F264 blocked, F329/F336/F338-historical per r544 owner-disposition",
+  "RC-U preserved"
+ ],
+ "scope_limit": "acceptance limited to this candidate and its established technical scope — no integration, publication, merge or baseline promotion authorized or implied",
+ "no_other_candidate": "acceptance does not extend to any other candidate by implication",
+ "owner_authority": "DEC-R544R2-01-35",
+ "remaining_holds": "all §14 holds preserved"
+}

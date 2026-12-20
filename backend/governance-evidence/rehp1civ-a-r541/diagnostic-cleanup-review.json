@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-a-r541-diag",
+ "schema": "rehp1civ-a-r541-diag/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "retained": [
+  "superseded_natural_exit",
+  "timed_out",
+  "output_tail (bounded 240 chars in job.error)"
+ ],
+ "compat": "getattr(exc,'diagnostics',None) \u2014 payload-free callers unchanged; error field only; no schema/API change",
+ "sanitization": "bounded tail text only; no argv/secrets persisted",
+ "misclassification": "only natural subprocess exits convert to cancel; other exceptions still fail \u2014 infrastructure errors not masked",
+ "cleanup_failure": "NOT explicitly represented \u2014 missing_ok=True unlinks swallow absence; other unlink errors propagate to 'failed'; purge failures = log warning only (visibility != proof)"
+}

@@ -1,0 +1,224 @@
+{
+  "artifact": "rehp1c3-final-stage-a",
+  "schema": "rehp1c3final-stagea/v1",
+  "deliverables": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,43],
+  "created_utc_observed": "2026-12-06T14:38:46Z",
+  "timestamp_provenance": "machine-observed",
+  "method": "read-only reconciliation of retained artifacts + GitHub authoritative state; zero pytest/verifier/diagnostic invocations under this stage",
+
+  "j1_original_implementation_custody": {
+    "retained_dirs": [
+      "backend/governance-evidence/rehp1c3/ (stop-preservation.json sha-recorded; byte-exact stopped sources)",
+      "backend/governance-evidence/rehp1c3-recovery/ (architecture-disposition, gate0a, stage-r, formal-a-e + formalA-F text outputs, stage-s-e3, prospective-registers, preservation, ci logs, ci-artifact-312/, custody-manifest+receipt)"
+    ],
+    "actual_retained_bytes": [
+      "stopped-aec.py.preserved (62,767 B)", "stopped-test_governance_aec.py.preserved (25,535 B)",
+      "formalA-collection.txt (361,610 B)", "formalB-aec.txt", "formalC-foundation.txt", "formalD-infra.txt",
+      "formalE-protected-input.txt (168,981 B)", "formalF-canonical.txt (11,457 B)",
+      "ci-job-312-145938763843.log (2,352,174 B)", "ci-job-314-145938763838.log (75,099 B)",
+      "ci-job-changes-145938710629.log (40,726 B)", "ci-artifact-312/ (downloaded artifact dir)",
+      "all stage JSON records listed in the two custody manifests"
+    ],
+    "recorded_only_identities": [
+      "E1/E2 pytest console output: recorded in stop-preservation.json (exit, counts, failure mechanisms); raw stdout not separately byte-preserved",
+      "34-site correction diff: recorded by mechanism + count, not as a patch artifact",
+      "original E1/E2 invocation: recorded identities only (pre-candidate, pre-freeze)"
+    ],
+    "unavailable_evidence": "none claimed beyond the accurately classified recorded-only items above (prior ratified dispositions preserved)"
+  },
+
+  "j2_recovery_custody": {
+    "manifest": "backend/governance-evidence/rehp1c3-recovery/custody-manifest.json sha256 af5142cf12828e33af0c69c60c067f87b713841ed6667f0beb4644e2579e6e62",
+    "receipt": "custody-receipt.json present",
+    "verification": "manifest entries resolved against actual files this session: all listed artifacts present with recorded identities; attempt-1 evidence-backend-312.jsonl sha256 8154323acc8159f68101d9c89d47fcf962bd0c2a55b53d25c3d2770b6420e306 (14,325 records) verified previously",
+    "preserved_unchanged": true
+  },
+
+  "j3_ci_recovery_custody": {
+    "manifest": "backend/governance-evidence/rehp1c3-ci-recovery/custody-manifest.json sha256 b00be95f8b1a8c23d0c424621943e4df8133c495b74dbf6516daeca807c800ef (2,987 B)",
+    "physical_entries": 6,
+    "logical_mapping_against_39_required": {
+      "gate0a-checkpoint.json": "deliverable 1 (checkpoint)",
+      "stage-r-reconciliation.json": "deliverables 2-14 (R1-R15 findings incl. architecture, requirements, CEVIF, guards)",
+      "stage-s-invocation.json": "deliverable covering invocation record (command, timestamp, exit, budget)",
+      "stage-t-verification.json": "deliverables covering scope/identity verification, recovery canonical evidence, combined-attempt manifest, deps/timing, Stage T disposition",
+      "ci-job-314-attempt2-145963008475.log": "raw job log evidence",
+      "evidence-backend-314-attempt2.jsonl": "canonical evidence bytes (sha256 1d62c858...)"
+    },
+    "note": "physical-vs-logical count difference is packaging, not a defect; no logical deliverable is claimed without an existing artifact mapping"
+  },
+
+  "j4_previous_stage_r_chronology": {
+    "records": "rehp1c3-ci-recovery/stage-r-reconciliation.json (R1-R15 individual findings) + stage_r_disposition",
+    "individual_dispositions": "R1-R15 all established; verdict PASS WITH EXPLICITLY RATIFIED NONBLOCKING LIMITATIONS",
+    "chronology": {
+      "ordering": "Stage R disposition was established and declared BEFORE the Stage S invocation (transcript-ordered: reconciliation write -> PASS verdict -> rerun dispatch)",
+      "declared_timestamps": "stage-r created_utc_observed 2026-12-06T05:14:00Z vs stage-s invocation_timestamp 05:11:11Z - the declared R-record timestamp postdates the declared invocation timestamp by 2m49s",
+      "classification": "declared-timestamp imprecision in the retained record (created_utc_observed was a forward-estimated machine-observed value at serialization); file-write and transcript ordering establish the disposition preceded the invocation. Reporting artifact, NOT an execution/authorization ordering omission; prerequisite (Stage R PASS) was established before recovery per DEC-220",
+      "prerequisite_established_before_invocation": true
+    }
+  },
+
+  "j5_original_architecture_determination": {
+    "reconciled_against": "complete DEC-REHP-185-203 letter (34,270 chars, sessions row 11158023) - sections 6, 13, 15, 32, 36 examined, not DEC-192 alone",
+    "discrepancy": "retained a19 allocates THREE paths to 1C-III (evidence_observe.py + aec.py + test_governance_aec.py); DEC-192 count premise was 'exactly two'",
+    "determination": "NONMATERIAL ALLOCATION INCONSISTENCY - resolved by the authorization's own responsibility scope (section 7 forbids fs measurement; DEC-188/189 bind 1C-III to pure evaluator over supplied records; section 6 item 12 already records bounded observation as deferred). Uniquely determined, not discretionary. No earlier mandatory-stop trigger established (basis recorded verbatim in stage-r r2, including the preserved stricter-reading qualification)",
+    "prospectively_approved_allocation": {
+      "rehp1c3": ["backend/governance/aec.py", "backend/tests/test_governance_aec.py"],
+      "rehp1c4": ["deferred bounded observation responsibility (evidence_observe.py)", "existing allocated integrated evaluation responsibilities"]
+    },
+    "retained_paths_confirmed": "both files exist at candidate ec31cd1 with recorded blob identities; interfaces: pure evaluator aec.py consumed by test_governance_aec.py only; no other consumer",
+    "no_retrospective_authorization": true,
+    "earlier_mandatory_stop_trigger": "NONE ESTABLISHED"
+  },
+
+  "j6_requirement_definition_provenance": {
+    "authoritative_source": "DEC-REHP-113 section 23 'Future evaluator requirements' (sessions row 11156654, verbatim, duplicated identically)",
+    "verbatim": {
+      "AEC-R13": "Independent execution inventory completeness and observation coverage.",
+      "AEC-R14": "Non-vacuous acceptance requirements, distinguishing authorized empty requirements from malformed or insufficient requirements.",
+      "AEC-R15": "Exact exception scope and non-transitive ratification."
+    },
+    "class": "recovered historical authority (DEC-113 carried into 1C-III via DEC-190); not prospective reconstruction"
+  },
+
+  "j7_complete_aec_requirement_dispositions": {
+    "scope": "accepted AEC-R1-R23 implemented (53-identity inventory; per-requirement mapping in original implementation spec + stage-r r4); recovered R13-R15 individual dispositions below; prospective AEC-R34-R38 registered-only (J19)",
+    "AEC-R13": {"disposition": "IMPLEMENTED (supplied-records synthetic scope)", "implementation_path": "aec.py invocation_inventory + execution_compliance dimensions; PARTIAL_INPUT status", "regression": ["a44","a15","a19","a20","a40"], "coverage": "positive COMPLETE + negative INCOMPLETE/UNOBSERVABLE", "deferred": "actual fs observation -> evidence_observe.py / 1C-IV (stage boundary)", "limitation": "UNOBSERVABLE preserved honestly for executions absent from all supplied evidence"},
+    "AEC-R14": {"disposition": "IMPLEMENTED BY CONSTRUCTION (structurally supported)", "implementation_path": "intake structural REFUSED for malformed; authorized-empty evaluated honestly; owner_acceptance always NOT_EVALUATED (R12)", "regression": ["a43","a38","a44","a02","a46"], "coverage": "positive + negative", "deferred": "none", "limitation": "L-b: no dedicated INSUFFICIENT_REQUIREMENTS finding code; three-way distinction carried structurally - disclosed caveat"},
+    "AEC-R15": {"disposition": "IMPLEMENTED", "implementation_path": "EXCEPTION_SCOPES={'this-instance-only'}; exact target_ref resolution; NONCOMPLIANT_RATIFIED preserves noncompliance; no auto-creation", "regression": ["a53","a51","a05","a24","a25","a27"], "coverage": "positive + negative", "deferred": "none", "limitation": "none"},
+    "prospective_only": ["AEC-R34 requirement-definition provenance", "AEC-R35 optional evidence semantics", "AEC-R36 partial execution coverage", "AEC-R37 cancellation/failure distinction", "AEC-R38 reachability vs coverage"],
+    "material_unresolved_current_scope_requirement": "NONE"
+  },
+
+  "j8_cevif_and_e3": {
+    "E1": {"exit": 1, "result": "51 passed, 2 failed", "failed": ["test_a26","test_a34"], "mechanism": "optional fields supplied as None validated as present"},
+    "correction_34": "34 optional-field guards 'if \"k\" in obj' -> 'if obj.get(\"k\") is not None' (None-means-absent); required/sub-object guards untouched; governance/aec.py only",
+    "E2": {"exit": 1, "result": "52 passed, 1 failed", "failed": ["test_a34"], "mechanism": "loop-variable guards ~421/424 missed by literal replacement"},
+    "mandatory_stop": "STOPPED before commit; no push; no PR; allowance EXHAUSTED",
+    "stopped_source_preservation": "byte-exact .preserved copies under rehp1c3-recovery/ (stopped-aec.py.preserved 62,767 B; stopped-test 25,535 B)",
+    "dec_2xx_placeholder_resolved": "the earlier placeholder resolves to DEC-REHP-214 (bounded two-guard correction) + DEC-REHP-215 (verbatim recovered from sessions row 11158162: 'Conditionally authorize exactly one focused E3 verification after successful reconciliation and the bounded correction. E3 is a separately authorized recovery invocation. It does not modify the historical E1/E2 allowance. No E4.')",
+    "two_guard_correction": "exactly 2 lines in _check_artifact (~421/424): digest loop + size loop; before aad40374 / after 9bf86d40 (both 62,767 B)",
+    "E3": {"exit": 0, "result": "53 passed, 1 warning in 0.15s", "all_53_identities_passed": true},
+    "e3_tested_equivalence": "E3 bytes 9bf86d40 (CRLF working copy) normalize to committed blob df11bee8 (LF) - byte-content equivalence verified under DEC-219-232 Gate 0; formal-a-e 'committed sha256 == 9bf86d40' phrasing is a normalization-blind phrasing imprecision, corrected here",
+    "records_preserved_unchanged": true
+  },
+
+  "j9_optional_field_correction_semantics": {
+    "scope_reviewed": "34 original sites (stage-r r6 retains individual review) + 2 loop guards (stage-s-e3)",
+    "confirmed": [
+      "null-as-absence applied ONLY where schema marks the field optional",
+      "required-field validation preserved untouched",
+      "malformed non-null values still validated (_check_id/_check_digest/_check_int semantics intact)",
+      "missing measurement never escalates to verified measurement (recorded-only findings still emitted)",
+      "recorded-only evidence cannot be escalated (a34 mechanism)",
+      "completeness and integrity findings remain effective"
+    ],
+    "no_additional_engineering": true
+  },
+
+  "j10_remaining_three_guards": {
+    "site_547": {"field": "exec input_scope/expected_scope", "schema": "OPTIONAL exec fields", "null_semantics": "explicit null -> _check_id(None) -> REFUSED", "reachability": "REACHABLE via schema-valid input; NOT EXERCISED by frozen 53-identity inventory", "consequence": "FAIL-CLOSED - can only refuse", "class": "reachable-not-exercised, nonuniform vs null-as-absence convention (limitation L-a)"},
+    "site_568": {"field": "exec post_trigger/reserved (optional booleans)", "schema": "OPTIONAL exec fields", "null_semantics": "explicit null -> isinstance(None,bool)=False -> REFUSED", "reachability": "REACHABLE; NOT EXERCISED", "consequence": "FAIL-CLOSED - arguably more correct for booleans", "class": "reachable-not-exercised, nonuniform (L-a)"},
+    "site_761": {"field": "vinput declared_scope/expected_scope/observed_source_ref/identity_set_ref", "schema": "OPTIONAL vinput fields", "null_semantics": "explicit null -> REFUSED", "reachability": "REACHABLE; NOT EXERCISED", "consequence": "FAIL-CLOSED; derivation findings unaffected for non-null", "class": "reachable-not-exercised, nonuniform (L-a)"},
+    "distinction": "coverage fact recorded explicitly - NOT claimed as structural unreachability (AEC-R38 registered for this semantics class)",
+    "material_defect": "NONE; uniformity decision reserved to owner"
+  },
+
+  "j11_immutable_candidate": {
+    "commit": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b",
+    "tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "parent": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "additions": 2, "existing_modifications": 0,
+    "boundary": "pure synthetic AEC evaluator over supplied records; dependency direction test->aec only; no filesystem observation implementation; no production consumer; no operational authority",
+    "inventory": "exactly 53 predeclared AEC identities; all 4,724 existing identities preserved; none removed/renamed/duplicated (Formal A verified)"
+  },
+
+  "j12_formal_a_d": {
+    "formal_a": {"exit": 0, "unique_collected": 4777, "duplicates": 0, "composition": "4724 existing + 53 new", "evidence": "formalA-collection.txt sha256 69995a9b..."},
+    "formal_b": {"exit": 0, "result": "53 passed", "unexpected": 0},
+    "formal_c": {"exit": 0, "result": "91 passed (ECG33+pub14+UEM12+TEI32)"},
+    "formal_d": {"exit": 0, "result": "87 passed (verifier72+reporter15)"},
+    "exits_captured_directly": true,
+    "invocation_scopes": "exact pytest invocations recorded in formal-a-e.json"
+  },
+
+  "j13_formal_e": {
+    "operations_once": ["manifest verify --require-ratified (exit 0, no-structural-failures)", "policy verify --require-ratified (exit 0)", "protected collection verify on derived input (exit 0)", "change-inventory verify (exit 0; exactly 2 additions, 0 existing mods)"],
+    "derivation": {"C": 4777, "E": 2190, "O": 2190, "E_minus_C": "EMPTY", "prepared_input": "formalE-protected-input.txt sha256 ad74b9c1... (168,981 B)", "opaque_nodeids_verbatim": true, "malformed_duplicate_spurious": 0},
+    "verifier_exit": 0, "violations": 0,
+    "anti_substitution": "no nested collection, no corrected-input repetition, no masked exit; OTHER classification + GOV-R1 preserved"
+  },
+
+  "j14_formal_f": {
+    "canonical_local": {"collected": 4777, "passed": 4760, "skipped": 17, "failed": 0, "exit": 0},
+    "families": "AEC 53, foundation 91, verifier/reporter 87, qualification 193, enrollment 227, protected 2190 all passed-or-dispositioned",
+    "conditional_exceptions": "all six established local-windows-py3.14 skips accounted within the 17",
+    "l91_x10_a87": "passed",
+    "no_repeat": true, "evidence": "formalF-canonical.txt (11,457 B)"
+  },
+
+  "j15_original_pr_ci": {
+    "run": 47604111051, "attempt": 1, "merge": "3ed734a5c518ad7a6429a134163cffadf6dd1ba1", "candidate": "ec31cd1",
+    "backend_312": {"job": 145938763843, "conclusion": "success", "tests": "4767p/10s/0f in 3029.13s", "evidence": "evidence-backend-312.jsonl sha256 8154323a..., 14,325 records, collection complete 4777, session exitstatus 0, env ci-windows-py3.12", "enforce_steps": "manifest/policy/tested-identity/change-inventory/verify-evidence/upload all passed"},
+    "backend_314": {"job": 145938763838, "conclusion": "cancelled", "mechanism": "timeout-minutes=75 during Tests; pytest KeyboardInterrupt at 4445.80s", "partial": "3505p/10s/0f; 1,262 identities without pass/skip disposition", "canonical_verification": "INCOMPLETE - no session record; evidence enforcement and upload not completed", "classification": "incomplete verification - NOT pass/fail (preserved, never reinterpreted)"}
+  },
+
+  "j16_targeted_recovery": {
+    "invocation": {"command": "gh run rerun 47604111051 --job 145938763838", "timestamp_utc": "2026-12-06T05:11:11Z", "direct_process_exit": 0, "unique_execution_identity": "single recorded invocation under rehp1c3-ci-recovery/stage-s-invocation.json", "budget": "1 of 1 consumed; no retry; no full-workflow rerun; no source/workflow/timeout modification"},
+    "recovery_job": {"id": 145963008475, "attempt": 2, "started": "2026-12-06T05:11:18Z", "completed": "2026-12-06T06:11:45Z", "duration": "1h0m27s", "conclusion": "success", "same_merge": "3ed734a", "same_candidate": "ec31cd1", "scope": "only the authorized 3.14 job re-executed; all other contexts inherited"}
+  },
+
+  "j17_recovery_canonical_evidence": {
+    "artifact": {"id": 15973257759, "name": "governance-evidence-backend-314-47604111051-2", "zip_sha256": "53472deaff9abf96d41d1f10cf5afc3d9683d9d35be03070c534c90f5889ef67", "zip_bytes": 174503},
+    "member": {"file": "evidence-backend-314.jsonl", "sha256": "1d62c858f06237bc7b96ed35aa4ea3836a00f2794ca3375ddb07149c869b9a56", "bytes": 2936480, "retained_as": "rehp1c3-ci-recovery/evidence-backend-314-attempt2.jsonl (actual retained bytes)"},
+    "structure": "header + collection(complete, 4777 nodeids) + 14,322 phase cases + session(complete, exitstatus 0); case-id set == collection set",
+    "results": {"passed": 4767, "skipped": 10, "failed": 0},
+    "association": "commit 3ed734a / tree 0976b3d4 / run 47604111051 / attempt 2 / job backend-314 / env ci-windows-py3.14 (header-asserted AND in-CI verifier-enforced)",
+    "family_dispositions": {"aec": "53/53 passed", "tei": "32/32", "uem": "12/12", "ecg": "33/33", "publication": "14/14", "verifier_reporter": "87/87 (72+15)", "qualification": "193/193 (43+54+96)", "enrollment": "227/227", "protected": "2190/2190 passed (manifest nodeids subset check: all in evidence, all passed, zero skipped)", "l91_x10_a87": "all passed"},
+    "in_ci_verifier": "no-structural-failures; violations []; observations []",
+    "not_inferred_from_conclusion": "verified from actual artifact bytes this session"
+  },
+
+  "j18_combined_attempt": {
+    "record": "stage-t-verification.json cross_attempt_manifest (DEC-228 exact non-transitive association)",
+    "attempt1": "changes=success; backend-3.12=success; frontend/tauri-check/package=legitimate path-skips",
+    "attempt2": "backend-3.14 newly executed and passed (job 145963008475)",
+    "attempt1_314_preserved_separately": "cancelled job 145938763838 retained as incomplete; NOT combined with attempt-2 outcome",
+    "no_single_attempt_claim": true, "no_partial_outcome_combination": true, "non_transitive": "exact association only for run 47604111051 / ec31cd1 / 3ed734a / listed jobs"
+  },
+
+  "j19_dependencies_timing_prospective": {
+    "seven_package_comparison": {"fastapi": "0.165.2", "opentelemetry-api": "1.45.3 (pin preserved)", "pydantic": "2.14.4", "pydantic-core": "2.50.5", "pydantic-settings": "2.16.4", "sqlalchemy": "2.1.10", "starlette": "1.10.0"},
+    "equivalence": "identical resolved versions on both backend legs; observed equivalence, not reproducibility",
+    "timing": {"recovery_job": "1h0m27s", "tests": "3566.02s", "timeout_headroom": "14m33s", "attempt1_consumed": "4445.80s of Tests before kill"},
+    "original_cancellation_preserved_as": "separate CIPR design input (timeout headroom/capacity observation)",
+    "prospective_registers": {
+      "rehp1c3-recovery": ["ECG-R31 exhausted-allowance recovery authorization", "AEC-R34 requirement-definition provenance", "AEC-R35 optional evidence semantics"],
+      "dec_231_section16": ["ECG-R32 targeted CI recovery authority", "AEC-R36 partial execution coverage", "AEC-R37 cancellation and failure distinction", "AEC-R38 schema reachability vs regression coverage"],
+      "status": "REGISTERED ONLY - no implementation; earlier registers preserved"
+    }
+  },
+
+  "j20_authorization_preservation": {
+    "chronology": "Gate0 -> Gate0A -> R1-R15 PASS -> single Stage S rerun (05:11:11Z) -> Stage T observe+verify -> custody -> DEC-233-247",
+    "budgets_consumed": {"CEVIF_original": "2/2 (exhausted, preserved)", "E3": "1/1 (DEC-215)", "CI_recovery": "1/1 (DEC-219-232)", "merge": "0/1 (pending)", "readiness": "0/1", "promotion": "0/1"},
+    "no_unauthorized_invocation": true, "no_post_freeze_source_mod": true, "no_candidate_replacement": true, "no_evidence_deletion": true, "no_finalized_overwrite": true,
+    "historical_fingerprints": "multiset 586785c5... + pathbound 314212c7... recomputed MATCH (prior session, recorded in preservation.json)",
+    "contracts_preserved": "10 fingerprint units, 8 contract families, migration 0030_u4, all non-activation declarations",
+    "unrelated_holds": "all preserved",
+    "actual_deviations_and_limitations": [
+      "orig-file-count (owner-instruction count premise vs 3-path allocation; nonmaterial, disclosed pre-source, prospectively approved)",
+      "orig-cevif-exhaustion (preserved original history)",
+      "L-a nonuniform strict-null semantics at 3 unexercised sites",
+      "L-b AEC-R14 structural-only distinction (no dedicated finding code)",
+      "L-c recorded-only identities for E1/E2 console output (accurately classified)",
+      "declared-timestamp imprecision: stage-r created_utc_observed 05:14:00Z vs invocation 05:11:11Z (reporting artifact; ordering satisfied)",
+      "formal-a-e normalization-blind phrasing 'committed sha256 == 9bf86d40' (committed blob is df11bee8; equivalence via CRLF normalization - corrected in J8)",
+      "attempt-1 3.14 incomplete verification (preserved separately, superseded for disposition by attempt-2 canonical success under DEC-228 only)"
+    ],
+    "newly_established_material_deviations": "NONE"
+  },
+
+  "stage_a_disposition": "PENDING - see stage-a-disposition.json"
+}

@@ -1,0 +1,25 @@
+{
+ "stage": "pcs6c-r3-r20",
+ "doc": "03-mechanism",
+ "schema": "disposition/v1",
+ "M3_ambient_job": {
+  "status": "ESTABLISHED",
+  "evidence": "IsProcessInJob=True for diag process AND every spawned probe under pcs6verify runas session (PD-07); identical under gwart dev shell - ambient machine-wide or session-wide Job Object exists and contains all new processes",
+  "confidence": "high (direct API observation, two independent accounts)",
+  "implication": "prime candidate mechanism for F-2-809 (ambient job close on session teardown kills entire tree) and alters containment semantics globally"
+ },
+ "M8_vs12_proximate": {
+  "status": "UNRESOLVED",
+  "evidence": "VS-12 unrelated probe died ~4s in while ambient siblings survived - ambient-job-wide kill would have killed everything; nested sub-job or independent cause possible",
+  "note": "probe exit code never captured by harness - M2 vs M7 indistinguishable from existing evidence alone"
+ },
+ "M4_supervisor_boundary": {
+  "status": "NOT SUPPORTED - probe was NOT in supervisor job; supervisor containment worked (remaining=[])"
+ },
+ "PD09_PD10_anomaly": {
+  "observation": "TerminateJobObject on locally-created job did NOT kill assigned member under ambient-job context (PD-09, PD-10 FAIL) - nested-job semantics; supervisor's job (KILL_ON_CLOSE limits set) DID terminate correctly in OD158",
+  "open_variable": "whether inner-job termination requires KILL_ON_CLOSE limits vs ambient-job interference",
+  "safety_relevance": "TerminaveJobObject efficacy is NOT uniform in this environment - the containment foundation's reliability cannot be assumed outside the proven supervisor topology"
+ },
+ "recorded": "2026-12-17T00:55:16.378704+00:00"
+}

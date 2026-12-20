@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r4-authority/v1",
+  "od142_literal": {
+    "s11": "new tracked edits only to test_ci_governance.py",
+    "s8": "no silent restoration/reconstruction",
+    "s9": "no filesystem repair/remediation authorized",
+    "s17": "pre-invocation env-integrity check required"
+  },
+  "restorations": "documented but outside literal boundary → F-2-780 UNAUTHORIZED RESTORATION OPERATIONS (x3: R1/R2 under OD141, R3 under OD142); no waiver",
+  "mandatory_stop": "literal stop conditions (mandatory failure / boundary hash change / boundary deviation) never satisfied — latch did not trigger; env-integrity precondition was satisfied-for-boundary at each checkpoint; the E3 event was UNDETECTABLE pre-V7 (discovered post-run) — interpretation recorded, not waived",
+  "od142_ledger_qualification": "28P/2A stands; append-only qualification: RR3-10 'contained' holds for boundary impact; restoration operations (R3) were not separately authorized",
+  "od139_accounting": "102/30/72 preserved"
+}

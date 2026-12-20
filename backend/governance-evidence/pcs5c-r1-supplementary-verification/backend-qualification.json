@@ -1,0 +1,23 @@
+{
+ "attempt": 2,
+ "authority": "DEC-PCS5C-R1-OD107",
+ "enforcement": "pip-26.3 bootstrap verified x3; 39/39/38 external wheels acquired+verified; offline+editable install; drift failures 0; D4 middleware/provider smoke executed+pass on both backend legs; producer-ref backend-312/attempt-2 -> packaging-vs-actual-reference PASS; NSIS artifact 76.7MB retained (not released)",
+ "kind": "backend-qualification/v1",
+ "mandatory_populations": "32 tei + 45 aec_eval + 42 environment + 30 integrated_verify + 98 r2_s = 247/247 PASSED per-node on BOTH legs",
+ "per_leg": {
+  "backend-312": {
+   "collection": "5138 complete, zero duplicates",
+   "digests": "set dd02126e.. + order 30c7991a.. independently recomputed EXACT",
+   "dispositions": "5128 passed / 10 skipped / 0 failed / 0 errors / exitstatus 0",
+   "env": "ci-windows-py3.12 CPython 3.12.10",
+   "skips": "identical 10 (9 setup + 1 call) - same frozen identities as attempt 1; zero protected-node skips"
+  },
+  "backend-314": {
+   "collection": "5138 complete, zero duplicates",
+   "digests": "set dd02126e.. + order 30c7991a.. independently recomputed EXACT",
+   "dispositions": "5128 passed / 10 skipped / 0 failed / 0 errors / exitstatus 0",
+   "env": "ci-windows-py3.14 CPython 3.14.10",
+   "skips": "identical 10 (9 setup + 1 call) - same frozen identities as attempt 1; zero protected-node skips"
+  }
+ }
+}

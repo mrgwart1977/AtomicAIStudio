@@ -1,0 +1,31 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "commit_binding": "ccac2f23e528e829747b8075674d03044599a29a / tree 22bcab7f8bd68e769e9e3a4093f140287166adc3",
+ "deviations": [
+  "acquire steps: function-level opener substitution (transport only) - cannot be expressed via CLI by design; documented as authorized substitution",
+  "env records source=local without CI job binding (--job would fabricate; F-2-133 rule enforced)",
+  "compare-packaging locally bound by commit+tree only (--producer-job/--expect-run are CI bindings)",
+  "per-leg fresh workspace dirs emulate per-job runners",
+  "vendor/ staged from retained sha-pinned manifest asset (CI cache equivalent)"
+ ],
+ "env_records": {
+  "ci_job": null,
+  "commit": "ccac2f23",
+  "entries": {
+   "backend-312": 41,
+   "backend-314": 41,
+   "package": 40
+  },
+  "source": "local (honest)",
+  "tree": "22bcab7f"
+ },
+ "kind": "local-lifecycle/v1",
+ "method": "fresh tracked-only checkout of ccac2f23 (git archive, no .git) + fresh per-leg generated dirs via actual pwsh init + fresh canonical envs; acquire steps via opener substitution (documented); all other steps = exact rendered workflow commands",
+ "part_residue": 0,
+ "reference_transfer": "312 env record -> ref-env-identity materialization -> strict-validated actual comparison pass; producer record dep-ref-producer/v1 written",
+ "results": {
+  "backend-312": "14/14 steps pass incl. d4-smoke real middleware path + evaluate-smoke pass",
+  "backend-314": "14/14 steps pass",
+  "package": "12/12 steps pass + actual packaging comparison pass + expected-lock diagnostic pass"
+ }
+}

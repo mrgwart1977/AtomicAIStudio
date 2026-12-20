@@ -1,0 +1,20 @@
+=== PROPOSED DESTINATION AUTHORITY (§69-§72) — READ-ONLY ===
+
+PRIMARY: D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001
+BACKUP : E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-postseal-supplement-001-backup
+
+Re-verified read-only now: parent D:\AtomicAIStudio\
+EvidenceArchive exists (contains only base generation);
+parent E:\AtomicAIStudio\EvidenceBackup exists (contains
+only base backup); BOTH proposed roots ABSENT → create-only.
+Volumes: D serial 5E903D13 (Disk0 WD10EZEX), E serial
+B656AADA (Disk2 Toshiba USB3) — distinct physical devices;
+topology unchanged (C=Disk1 NVMe). No reparse on ancestors;
+containment = children of admitted parents; capacity
+≥93 GB / ≥839 GB free vs ≤10.1 MB need; ACLs untouched;
+no external sync.
+
+ZERO writes performed: no roots, no staging, no payload —
+Gate-6 numerical admission pending. Same-volume owned staging
+design (objects\.tmp-<uuid>-<sha> + MoveFileExW-flags0
+no-overwrite finalize) prepared in sealed driver v2 only.

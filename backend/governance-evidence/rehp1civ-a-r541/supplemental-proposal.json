@@ -1,0 +1,30 @@
+{
+ "artifact": "rehp1civ-a-r541-proposal",
+ "schema": "rehp1civ-a-r541-prop/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "name": "R5.4.2 \u2014 engine-commit cancellation arbitration (export-scoped opt-in)",
+ "unresolved": "accepted cancellation ignored between final adapter check and engine terminal commit; stale-read 'cancelling' after commit",
+ "boundary": "jobs.py terminal write (486-528) + request_cancel check-and-set (191-212)",
+ "minimum_correction": [
+  "request_cancel: atomic conditional UPDATE ... SET cancel_requested=1 WHERE id=? AND status NOT IN TERMINAL; re-derive 'cancelling'/'terminal' from the affected row count \u2014 eliminates stale-read acceptance",
+  "keep _cancel_events registration until AFTER the terminal commit (move pop past 528) so request_cancel can still signal during the window",
+  "engine terminal-write: inside the SAME transaction, refresh job and if cancel_requested or cancel_ev.is_set() -> cancelled outcome (rollback uncommitted asset rows, purge uncommitted output, retain diagnostics) \u2014 OPT-IN via adapter profile flag (e.g. profile.cancel_preempts_at_commit=True set only on TimelineExportAdapter) so unrelated job behavior is preserved per DEC-R54-05"
+ ],
+ "existing_mechanisms": "threading.Event + cancel_requested column + SQLAlchemy session transaction \u2014 all reusable; no new primitive needed",
+ "opt_in_feasible": true,
+ "shared_engine_change_required": "yes, but opt-in scoped (unrelated adapters unchanged)",
+ "transactional_publication": "already atomic (asset+status in one transaction); guard joins it",
+ "production_files": [
+  "backend/app/domain/jobs.py",
+  "backend/app/adapters/timeline_export.py (profile flag only)"
+ ],
+ "api_db_compat": "preserved \u2014 column reuse, no migration",
+ "new_regression": "<=4 engine-level identities: cancel-during-commit window -> cancelled; stale-read acceptance -> 'terminal'; committed immutability; payload-free compat (deterministic via threading.Event + in-memory session, no subprocess)",
+ "identity_impact": "4,925 + up to 4 = <=4,929; 0 removals",
+ "protected_impact": "none \u2014 additions only",
+ "cross_job_impact": "none \u2014 opt-in flag",
+ "verification": "V1-V5 bounded as in R5.4 (new batch + c5b module + frozen shared-job batch + collection)",
+ "budget": "1 branch or amend-authorization decision, 1 impl commit, <=2 prod files, <=1 test file, <=4 identities, V-batches, 1 package",
+ "stop_conditions": "as R5.4 \u00a718",
+ "alternative_owner_decision": "ratify the residual as an accepted bounded limitation instead of correcting (explicit waiver \u2014 not recommended while cheap opt-in closure exists)"
+}

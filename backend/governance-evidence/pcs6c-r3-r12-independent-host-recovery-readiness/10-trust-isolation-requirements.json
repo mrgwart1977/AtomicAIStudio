@@ -1,0 +1,29 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "10-trust-isolation",
+ "schema": "trust/v1",
+ "minimum_requirements": [
+  "trusted OS provenance - known image, current updates, attested install",
+  "known administrative control - owner-controlled admin; enumerated additional admins",
+  "approved agent inventory - list running services/agents before execution; no unexplained automation",
+  "no unexplained filesystem interference - baseline mutator-scan on idle host (bounded observation)",
+  "no writable source sharing with affected host - candidate source arrives via read-once transfer, never via shared writable volume",
+  "no automatic sync of verification tree - no OneDrive/Dropbox/rsync paths under the workdir",
+  "exact runtime identities - Python digests recorded pre+post execution",
+  "full source inventory before AND after execution",
+  "prospective execution plan + budgets sealed before any run",
+  "owned-process lifecycle - every launched process accounted; mandatory-stop enforcement",
+  "complete output/evidence preservation",
+  "bounded resource consumption"
+ ],
+ "residual_risks": [
+  "host administrator can always alter state - independence is trust-scope, not absolute",
+  "shared principal (same human/credentials) means actor-level independence is NOT established - verification on independent host establishes environment-independence only",
+  "virtualization alone does NOT establish independence (option D shares hardware/admin)"
+ ],
+ "explicit_nonclaims": [
+  "independent-host verification does not establish independent actor custody",
+  "a clean host does not retroactively qualify any local supervisor artifact"
+ ],
+ "recorded": "2026-12-16T12:18:41.375612+00:00"
+}

@@ -1,0 +1,32 @@
+R55B LEDGER RECONCILIATION (Stage C) + FINDING F-2-849 i6
+
+Mechanical recount of 05-gate-ledger-r55b.txt:
+  56 unique gate identities — SAT 49 / ODR 5 / PO 2 / BLK 0.
+Reported narrative: "52 gates — SAT 46 / ODR 7 / PO 2 / BLK 0".
+DISCREPANCY ROOT CAUSE: hand-authored narrative totals; the ODR=7
+was transposed from the separate 29-row admission matrix into the
+ledger totals line, and gate count/subtotals were not generated
+from the ledger itself. Actual ledger is self-consistent:
+49+5+2+0=56. Classification of narrative error: REPORTING-CONTROL
+— registered as F-2-849 instance 6 (same family as i1-i5;
+reporting-control defect, no evidence integrity impact). All
+underlying gate classifications are individually correct; only
+the totals line was wrong. Control fix: this ledger's totals are
+generated mechanically (this file); future totals must derive
+from structured records.
+
+PO ITEM DISPOSITIONS:
+  G-C10 prospective repo allowlist (3,540 git-tier paths) —
+    outstanding per-file security/redistribution review; a
+    publication-stage (R56) prerequisite; does NOT block archive
+    creation and did not block R55B Outcome A.
+  G-F01 prospective execution envelope — drafted + derived;
+    requires OWNER APPROVAL of sealed values; now re-derived with
+    corrected accounting (see 05 file); remains ODR-bound.
+
+ADMISSION MATRIX vs LEDGER: distinct populations by design —
+matrix 29 rows (22 SAT + 7 ODR: tooling, recipient, private
+custody, recovery, primary dest, backup dest, device-independence,
++ future authorization collapsed) vs ledger 56 gates. Consistent.
+R55B OUTCOME A: remains eligible — all technical preparation was
+complete; remaining items were owner-dependent/future-stage.

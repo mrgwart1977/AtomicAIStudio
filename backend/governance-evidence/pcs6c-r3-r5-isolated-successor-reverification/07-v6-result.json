@@ -1,0 +1,9 @@
+{
+  "schema": "pcs6cr3r5-v6/v1",
+  "methods": 138,
+  "nested_smoke": 27,
+  "result": "PASS 138/138",
+  "deletion_window": "E4 event 18:18:32-33 = ~36s after suite start (~18:17:56 per pycache-creation events)",
+  "technical_vs_mandatory": "technical PASS; NOT accepted as mandatory verification evidence — environment integrity gate failed",
+  "output": "11-v6-312.log"
+}

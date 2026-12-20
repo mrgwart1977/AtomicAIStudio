@@ -1,0 +1,34 @@
+=== R55B5 COMMON AUTHORITY + PROTECTED EVIDENCE ===
+
+REMOTE AUTHORITY (verified 2026-12-15, gh API):
+- main 21c84a6ce0ac582be22a2eb2e8159cf813cd3564  MATCH
+- tree fd4280cbf49798afae5f5a7adcd98584db01b26d  MATCH
+- parents [7eeaff37f3623e2a6fe0446da9be2fc88c661cbd, da358b48983f279afa13f79fd9e7bcceea96c396]  MATCH
+- PR #253 / CI 49464062375/1  recorded. No drift.
+
+SUBSTANTIVE AUTHORITY: 7eeaff37 / d6e9db73 / PR #252 / 49453834993/1 /
+baseline 5,285 / mandatory 394 / 2,190+12 / d3b7d962 / 2026-12-15T04:11:37Z —
+all preserved unchanged.
+
+R55B4 PACKAGE: pcs6c-r3-r55b4-canon-v2-tooling — manifest
+0ec01fc6395a0235a7d992fa41503512ab90f57e68c6bba7ca0383852d9d9363 — verified
+16/16 mechanical.
+
+PREDECESSOR CHAIN (reverified n/n):
+R54 8569df2e 4/4 | R55 e0bc8090 2/2 | R55A 2b3f9552 3/3 |
+R55B 44c5438f 6/6 | R55B1 b56b1f9f 7/7 | R55B2 144558fb 7/7 |
+R55B3 2651544d 7/7 | R55B4 0ec01fc6 16/16.
+
+PROTECTED LINEAGE: r6 harness be144644 (48,061 B), 4 drivers, r1-r5,
+cf725a71, 55c0c230, b6c84b28, 3fecfeda, r3r5, cap.pml, 11-file staged env,
+3,482-file runtime, supervisor/sequencer/launcher, python 246221b5 /
+pythonw da361959 — preserved, unexecuted.
+
+WORKSPACE + ECG: HEAD b6c84b28; modified budget_ledger.py, ecg_runner.py,
+ecg_spec.py, test_governance_ecg.py; untracked execution_custody.py +
+test_governance_execution_custody.py + governance-evidence/ +
+ci-artifacts-merged-main-69881aa/ — recorded before/after; zero mutations
+(no reset/clean/stash/checkout/pull/merge/rebase/stage/commit).
+
+R52 acceptance, U3 supersession, F-2-825..832, 14+8 OQ dispositions, OQ-01
+FAIL, OQ-02..22 NOT-EXECUTED — all preserved.

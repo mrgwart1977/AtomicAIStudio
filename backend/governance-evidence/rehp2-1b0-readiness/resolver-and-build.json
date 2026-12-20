@@ -1,0 +1,32 @@
+{
+ "artifact": "rehp2-1b0-resolver-and-build",
+ "schema": "rehp2-1b0-resolver/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "current_install_surface": {
+  "backend-312": "pip install -e \".[dev]\" (editable + dev extras)",
+  "backend-314": "pip install -e \".[dev]\"",
+  "package": "pip install -e . pyinstaller",
+  "resolver_observed": "pip 26.3 on all three legs",
+  "build_backend": "setuptools.build_meta; build-system requires setuptools>=68",
+  "build_isolation": "pip default build isolation for editable install - build backend resolved dynamically (setuptools 84.2.1 observed on package leg)"
+ },
+ "uncontrolled_resolution_surfaces": [
+  "pip install -e \".[dev]\" - unconstrained resolution every leg (PRIMARY gap)",
+  "pip install -e . pyinstaller - unconstrained pyinstaller+deps resolution",
+  "pip build-isolation: setuptools>=68 floor floats (observed 84.2.1)",
+  "pyproject >= floors: 10 direct floors + dev floors float on every resolve",
+  "pip version itself uncontrolled (runner-shipped 26.3 observed; could drift)",
+  "setup-python/action cache layers - cache restores could serve stale artifacts",
+  "PyPI mutability: same version could re-publish (rare but possible) - hash pinning is the control",
+  "uvicorn[standard] extra expansion (httptools/websockets/watchfiles/python-dotenv/pyyaml/uvloop-unix) resolved dynamically",
+  "npm/cargo locks exist but are OUTSIDE Python dep scope (adjacent surfaces, already locked)"
+ ],
+ "controlled_install_proposal": {
+  "sequence": "1) pip --version check vs lock.resolver (mismatch -> resolver_mismatch) 2) pip install --require-hashes -r <emitted-requirements> (lock->installer_lines + declared --index-url https://pypi.org/simple) 3) pip install --no-deps -e . (project editable, deps already locked) 4) D4 smoke step 5) env emit/check unchanged",
+  "package_leg": "pip install --require-hashes -r <pkg requirements> (incl. pyinstaller chain) then -e . --no-deps then pyinstaller spec",
+  "policy": "wheel-preferred; sdist fallback requires explicit approval; --require-hashes forces every artifact hash-verified; no version fallback",
+  "build_isolation": "pin setuptools>=68 floor in lock metadata? build-isolation deps remain resolver-floating - declared limitation; --no-build-isolation optional with setuptools pinned into env (proposal for ratification)"
+ },
+ "editable_note": "editable install resolves project deps through normal resolution - lock covers them; project itself installed --no-deps after locked deps land"
+}

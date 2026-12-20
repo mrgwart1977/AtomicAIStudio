@@ -1,0 +1,32 @@
+{
+  "artifact": "rr07e-doc-boundary-spec",
+  "created_utc": "2026-12-05T01:20:00Z",
+  "stage": "stage_b",
+  "files": [
+    {
+      "path": "ROADMAP.md",
+      "current_blob": "643abc40366d08b81d06e06da67251cdfe0ac7d7",
+      "purpose": "formal recovery + milestone status + roadmap/residual limitations/integration readiness (purposes 1 and 3, plus narrative for 2)",
+      "changes": [
+        "program-sequence table: add one RR-07 row after the beta3-B4 row recording dependency-compatibility recovery, technically complete, closure-ready pending separate merge",
+        "RR narrative paragraph (line ~49): extend the RR enumeration with RR-07 disposition: technically complete + formally closure-ready; evidence pointers under backend/governance-evidence/rr07{a,b,c,d,e}/ and ci-artifacts-* dirs",
+        "compact records inside same paragraph: accepted checkpoint e7e5b71, exact pin opentelemetry-api==1.45.3 + maintenance obligation, ratified limitation register reference, C-IV-B controlled-integration gate (frozen 699e34c / PR #220 preserved; proposed membership unpromoted), D2-D8/ECG/CIPR/REHP tracking"
+      ],
+      "must_remain_unchanged": "all existing rows, RR-01..RR-06 dispositions, beta3-* held rows, governance paragraph, all unrelated content; no removal of any line except none - additive edits only",
+      "status_language": "technically complete; closure-ready pending separate owner closeout merge authorization; NOT 'formally closed'"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "current_blob": "de3dd0ed1114bf3ee7fec5954957c2f0ae318f45",
+      "purpose": "technical compatibility recovery record (purpose 2) - user-facing dependency fix entry",
+      "changes": ["one bullet under '## Unreleased' top: backend dependency compatibility pin opentelemetry-api==1.45.3 fixing fastapi-0.165.x telemetry incompatibility with opentelemetry-api>=1.46.0; reference PR #221"],
+      "must_remain_unchanged": "all existing Unreleased bullets and sections"
+    }
+  ],
+  "boundary": "2 existing files (<=3 authorized); zero new tracked files; zero non-documentation files",
+  "expected_changed_path_classification": "both paths match NO classifier group -> docs-only PR: 'changes' job executes (incl. Verify path classifier step); frontend/tauri-check/package/backend-312/backend-314 legitimately path-skipped",
+  "verification_commands_readonly": ["git status --porcelain", "git diff --stat", "git diff --check (whitespace)", "markdown structure review of touched regions", "grep identity checks for every recorded sha/run-id"],
+  "pr_ci_prediction": "single pull_request opened event -> run on tested merge; docs-only classification",
+  "evidence_custody": "spec + verification outputs under backend/governance-evidence/rr07e/; CI artifacts under ci-artifacts-rr07e-*/",
+  "stop_conditions": "any need for a 3rd+ file, new file, or non-doc change -> stop"
+}

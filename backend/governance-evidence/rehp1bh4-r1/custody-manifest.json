@@ -1,0 +1,20 @@
+{
+ "artifact": "rehp1bh4-r1-custody-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-08T03:15:00Z",
+ "dec": "DEC-REHP-931..960",
+ "stage_result": "MANDATORY STOP - Stage Q Q9/Q16 DEC-937 discrepancy",
+ "entries": [
+  {
+   "path": "backend/governance-evidence/rehp1bh4-r1/gate0a-checkpoint.json",
+   "bytes": 1997,
+   "sha256": "7d42c4a5c023a0701896e0ba1ccaf5e69b911ee948d382978edd298ffa683a24"
+  },
+  {
+   "path": "backend/governance-evidence/rehp1bh4-r1/stage-q-readiness.json",
+   "bytes": 7178,
+   "sha256": "7b7e62032e39d1f30473afd59064cc2edc96d3ecf8845d76701c8b8ed94e053c"
+  }
+ ],
+ "entry_count": 2
+}

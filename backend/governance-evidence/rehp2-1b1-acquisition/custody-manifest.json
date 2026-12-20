@@ -1,0 +1,70 @@
+{
+ "artifact": "rehp2-1b1-acquisition",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "root": "backend/governance-evidence/rehp2-1b1-acquisition",
+ "note": "OD85 controlled acquisition: 51 wheels acquired+verified from pypi.org/files.pythonhosted.org; bytes retained under artifacts/; lock inputs prepared; no install/modify/activate",
+ "entries": [
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "d82afd4700a8e78c2c306d924e2fcabdeaa0f6839f6b095ffa9192f7739a0e1e",
+   "bytes": 1702
+  },
+  {
+   "path": "bootstrap-arithmetic.json",
+   "sha256": "d94f8a8a28c2d2d2270b9664488f402220a56ad6a3732a29c5d41180706c6423",
+   "bytes": 1701
+  },
+  {
+   "path": "selection-inventory.json",
+   "sha256": "ac4b7dbb5684e59db25f4667413be0ccef702969dfa608c5c24472b3d3c34e35",
+   "bytes": 50621
+  },
+  {
+   "path": "owner-dispositions.json",
+   "sha256": "46e21b9851f9ceeb0f55f262515b5fe769d90a02b1070f77b8912473e390c16c",
+   "bytes": 1335
+  },
+  {
+   "path": "acquisition-records.json",
+   "sha256": "5a0b8a2cbd22eaba84b8a5966ea45a91521c3311df918a25234cce2183192337",
+   "bytes": 60173
+  },
+  {
+   "path": "artifact-inventory.json",
+   "sha256": "8bba3b7f995c3f1afaafa7b826dd6be6bbe429a8788c0fb42c709325f7cfbaf8",
+   "bytes": 8987
+  },
+  {
+   "path": "metadata-reconciliation.json",
+   "sha256": "66acd6d476c495d1431d3943167f68cd8aa473206666e6f91dc07fd7dcf79c91",
+   "bytes": 1145
+  },
+  {
+   "path": "lock-inputs.json",
+   "sha256": "e306ffef3be46c9db5298703bcf49e704768f287fb6fd5ee9b939a26a2d2ecdb",
+   "bytes": 106714
+  },
+  {
+   "path": "findings-and-scenarios.json",
+   "sha256": "c9830cc5198be2922bdad01382b861c4aa69e6a16427e5b72a956dea213f4c8b",
+   "bytes": 3022
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "sha256": "61be57226b6aa1c396bb244ff2caf7744b335d70db4bc604d4ff5a8bada29d96",
+   "bytes": 1632
+  },
+  {
+   "path": "outcome.json",
+   "sha256": "6aee324fb909d3f02f651d755db91a8d0e06575ff6de01e59b12a4602f95ff81",
+   "bytes": 1391
+  },
+  {
+   "path": "artifacts/",
+   "count": 51,
+   "aggregate_bytes": 72865117,
+   "digest_recipe": "per-file sha256 in artifact-inventory.json"
+  }
+ ]
+}

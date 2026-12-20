@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp2-1b1-dispositions",
+ "schema": "rehp2-1b1-disp/v1",
+ "created_utc_observed": "2026-12-12T18:58:57Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "cancellation_precedence_ratified": [
+  "REFUSED malformed/unsupported mandatory input",
+  "FAIL independently established mandatory failure",
+  "INCONCLUSIVE cancellation/missing evidence where no failure established",
+  "PASS only when all mandatory requirements satisfied",
+  "established failures never downgraded by subsequent cancellation; incomplete observations never manufacture failures",
+  "OD83-A behavior remains historical; bounded foundation correction registered for OD86"
+ ],
+ "integrity_disposition": "digest presence != verified; states: unavailable/declared/observed/verified-byte-match/mismatch; synthetic 'verified' historical records not reinterpreted; additive acquisition evidence carries real byte-match",
+ "acquisition_session": {
+  "session": "acq-od85-20261212T185538Z+resume",
+  "artifacts_planned": 51,
+  "acquired": 51,
+  "rejected": [
+   "setuptools-84.2.1-py3-none-any.whl"
+  ],
+  "total_bytes": 72865117,
+  "elapsed_s": 1.6,
+  "stop": null,
+  "note": "first-session setuptools rejection was an inspection-heuristic false positive (vendored dist-info dirs); wheel bytes verified; corrected top-level check applied on resume"
+ }
+}

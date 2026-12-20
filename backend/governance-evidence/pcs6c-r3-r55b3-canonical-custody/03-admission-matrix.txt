@@ -1,0 +1,31 @@
+R55B3 FINAL ADMISSION MATRIX (SAT/ODR/PO/BLK)
+repo 21c84a6c / substantive 7eeaff37+5285 ................. SAT
+workspace+ECG preserved; predecessors re-verified ......... SAT
+R52 acceptance preserved ................................. SAT
+canonical tool sealed+static-accepted ..................... SAT
+canonical reproducibility (2/2 identical payload hash) .... SAT
+canonical counters established (all boundaries) ........... SAT
+canonical-vs-recorded delta -6 FULLY DECOMPOSED ........... SAT
+F-2-849 i5 eligible / i6 closed / i7 OPEN-pending ......... SAT
+frozen inventory + reconstruction + dedup pair ............ SAT
+successor retention: gen-2 supplemental (R55B+B1+B2+B3
+  +canon artifacts) declared; gen-1 frozen unchanged ....... SAT
+topology A + 3-device independence ........................ SAT
+primary D:\AtomicAIStudio\EvidenceArchive APPROVED ........ SAT
+backup E:\AtomicAIStudio\EvidenceBackup APPROVED (device-bound) SAT
+temp .gen-<id>\tmp architecture APPROVED .................. SAT
+capacity C:101.5/D:93.5/E:839GB >= 2.7GB .................. SAT
+age v1.4.0 release+sha256+.proof provenance ............... SAT
+proof verify mechanism (gh attestation verify) ............ SAT
+tooling download+install authorization (separate gate) .... ODR
+installed-exe verification (post-install) ................. ODR
+owner private-identity custody ............................ ODR
+owner independent recovery backup ......................... ODR
+exact public recipient (age1... hybrid) ................... ODR
+i7 historical-limitation owner disposition ................ ODR
+ciphertext bound <=1,942,800,000; ops <=580; inv 137 ...... SAT
+duration <=60min provisional .............................. SAT
+execution-seal structure (incomplete, fields listed) ...... PO
+archive-creation authorization ............................ ODR
+backup-transfer authorization ............................. ODR
+TOTALS: 27 rows -- SAT 18 / ODR 8 / PO 1

@@ -1,0 +1,19 @@
+{
+ "artifact": "rehp1civ-b-implementation-r1-gate0a",
+ "schema": "gate0a-record/v1",
+ "authority": "DEC-REHP1C4BI-R1-OD59",
+ "checks": {
+  "authority_complete": "PASS — 18/18 sections + END OF AUTHORIZATION received",
+  "namespace_od59": "PASS — rehp1civ-b-implementation-r1 created empty, no collision",
+  "od58_package_sealed": "PASS — rehp1civ-b-implementation finalized: 12 entries, custody-manifest sha256 f0421facdf1283c77ba6c2653097793e0d4514b6751af9901d15510b8d0832c6, receipt byte-verification PASS; original plan/F-raw/stop-record bytes untouched",
+  "historical_custody": "PASS — 58 packages / 240 entries verified per OD58 Gate 0A; OD57 manifest c604567aa89c91037978f5cedd7ae9af680a4441a500d7f9860b3517d7e8c4ed confirmed",
+  "candidate_identity": "PASS — f7bb5514bce74fbcb38ca7c3f9a02407297fc531 / tree bc5991fd6711af7d6b8d5c8817bd7544361f2251 / parent 23ba4f48f2531f3fbe250146eca6384fc59870a2 on impl/rehp1civ-b-aec-evaluator @ AtomicAIStudio-rehp1civb; git status clean (0)",
+  "main_identity": "PASS — remote main 23ba4f48 / tree 2439e7fb (unchanged); substantive checkpoint d156aca8/48445112528",
+  "original_worktree": "PASS — impl/u5d0b-rehp-1b-h3-i @ b6c84b28, 4 modified files, stale local main 3fecfeda — untouched",
+  "mechanical_authorities": "PASS — baseline 4935, manifest/policy ratified (E1/E2 verifier PASS), Tier-1 2190+12 N_A, Tier-2 371/14, 79 gov exec inventory, 32 mandatory nodeids (reconciled F-IVB-09)",
+  "alt_A_plus": "PASS — ruleset 26991619 active, 7 contexts @15368, strict, bypass [], AT-01..10 carried",
+  "od56_risk_continuity": "PASS — no deterioration",
+  "trackA_deferred": "PASS", "rgh1d_open": "PASS",
+  "no_unauthorized_activation": "PASS — no push/PR/CI/merge/production/provider/spending"
+ }
+}

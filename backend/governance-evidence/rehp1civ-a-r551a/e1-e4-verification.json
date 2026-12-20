@@ -1,0 +1,12 @@
+{
+ "artifact": "rehp1civ-a-r551a-verify",
+ "schema": "rehp1civ-a-r551a-verify/v1",
+ "created_utc_observed": "2026-12-08T19:50:00Z",
+ "E1": {"cmd": "pytest tests/test_n1d_composite.py --collect-only -q", "result": "31 collected incl. test_composite_masked_exit_cancel_cleans_output, exit 0, 0.20s", "artifact": "e1-collection.txt"},
+ "E2": {"cmd": "pytest tests/test_n1d_composite.py -k cancel -x -q", "result": "2 passed, 29 deselected, exit 0, 2.41s — original failed test now passes; masked-exit test passes", "artifact": "e2-cancel.txt"},
+ "E3": {"cmd": "pytest tests/test_n1d_composite.py tests/test_c5b_export_cancel.py -x -q", "result": "45 passed, exit 0, 20.20s", "artifact": "e3-adjacent.txt"},
+ "E4": {"cmds": ["governance.verify manifest --require-ratified -> exit 0, no-structural-failures", "governance.verify policy --require-ratified -> exit 0, no-structural-failures"], "artifacts": ["e4-manifest.txt", "e4-policy.txt"]},
+ "post_commit": {"cmd": "governance.verify change-inventory --base 15367c35 --head HEAD", "result": "exit 0 — exactly 4 files: timeline_export.py(M), jobs.py(M), test_c5b_export_cancel.py(A), test_n1d_composite.py(M)", "artifact": "post-commit-change-inventory.txt"},
+ "each_once": true,
+ "historical_v5": "NOT rerun — V5-R551 failure preserved as historical occurrence"
+}

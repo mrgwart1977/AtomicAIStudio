@@ -1,0 +1,65 @@
+{
+ "artifact": "rehp1civ0-stage-p-implementation",
+ "schema": "rehp1civ0-p/v1",
+ "created_utc_observed": "2026-12-08T03:50:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [31, 32, 33, 34, 35, 36, 37, 39, 40, 43, 44, 45, 46],
+ "p1_component_boundary": {
+  "original_provisional": "backend/governance/evidence_observe.py + backend/governance/aec_eval.py + backend/tests/test_governance_aec_eval.py (EXACT retained filename recovered from rehp1c0/a19-a22)",
+  "assessment": "original 3-file boundary remains sufficient and correct",
+  "effective_files": 3
+ },
+ "p2_existing_preservation": "ALL 15 governance modules + all 13 test modules unchanged; aec.py/tei.py/uem.py/evidence_schema.py/publication.py et al. byte-identical",
+ "p3_additional_justification": "NONE required - retained boundary exactly covers L1 observation + L3 orchestration + integrated test; no additional file or existing-module modification proposed",
+ "p4_interfaces": {
+  "evidence_observe": {
+   "public": ["observe(root, plan) -> observe-result (uem-compatible records)", "ObserveError/ObserveRefused/ObserveLimit classes"],
+   "private": "_containment/_reparse_or_symlink (reuse publication)/_enumerate_bounded/_measure_file/_classify_availability/_double_read_integrity",
+   "io_types": "in: root path + observe-plan record (bounds, expected declarations); out: measurement records list + observation findings; raises refused on bound/escape",
+   "authority": "READ-ONLY fs measurement; no writes, no evaluation, no publication"
+  },
+  "aec_eval": {
+   "public": ["evaluate_integrated(input_bundle) -> aec_eval-result/v1", "EvalError/EvalRefused"],
+   "private": "_load_requirements/_load_expected/_assemble_inputs/_invoke_observers/_run_evaluators/_merge_findings",
+   "io_types": "in: {requirements_authority, expected_declarations, supplied_records, observation_plan, roots}; out: integrated result object (in-memory dict + result_digest); NO writes",
+   "authority": "emits dispositions/readiness ONLY; owner_acceptance=NOT_EVALUATED; never publishes"
+  }
+ },
+ "p5_observation_boundary": "evidence_observe.py is the ONLY fs-touching layer: bounded enumeration + sha256_file/verify_identity via publication; os.listdir/os.stat/os.path strictly inside containment; no writes",
+ "p6_pure_eval_boundary": "aec.evaluate + tei.evaluate remain the pure evaluators; aec_eval assembles inputs and merges results - itself pure except the single orchestrated call to evidence_observe; permitted deps: evidence_observe, aec, tei, uem, evidence_schema",
+ "p7_requirement_authority": "acceptance-requirements/v1 record: independently supplied artifact (path or in-memory) with authority_digest; never loaded from observed evidence dir; digest binding checked before evaluation",
+ "p8_schema_inventory": {
+  "reused": ["uem/v1", "aec-input/v1", "aec-result/v1", "tei-input/v1", "tei-result/v1", "evidence_schema canonical encodings"],
+  "new": ["observe-plan/v1 (bounds+root+declared expectations)", "observe-record/v1 (artifact measurement: path, sha256, bytes, availability_class, sensitivity_class, observation_integrity)", "aec_eval-input/v1 (input bundle)", "aec_eval-result/v1 (integrated wrapper + observation dims)", "acceptance-requirements/v1", "environment-identity/v1", "authority-declaration/v1"],
+  "amended": "NONE - no existing schema amended"
+ },
+ "p9_resource_authority": {
+  "inherited_ratified": "uem.CEILINGS (artifact_count/association_count/execution_refs/ci_jobs/ci_attempts/exception_refs/string_bytes/metadata_depth/metadata_nodes) + aec.BOUNDS (input 256KiB/requirements 128KiB/findings 2048/result 256KiB/traversal_work 65536)",
+  "proposed_new_UNRATIFIED": "observe-bounds/v1: files<=4096, dirs<=1024, depth<=16, per-file<=256MiB, aggregate<=2GiB, traversal<=65536 ops, findings-codes registry extension; MUST be ratified by owner before implementation freeze",
+  "distinction": "inherited vs proposed explicitly separated; no inherited limit changed"
+ },
+ "p10_failure_semantics": "fail-closed: structural malformation -> Rejected; bound exhaustion -> REFUSED; unavailable -> explicit UNAVAILABLE class; incomplete -> INCOMPLETE inventory dim; unsupported schema -> UNSUPPORTED_INPUT; restricted -> RESTRICTED_EVIDENCE; evaluator internal failure -> EVALUATOR_FAILURE (never silent)",
+ "p11_historical_compat": "evaluates retained evidence bytes without rewriting; recorded-only/unavailable/restricted classes preserved; supersession edges honored; NO claim of full reconstruction where bytes absent",
+ "p12_publication_boundary": "result returned in-memory to caller/orchestrator ONLY; create-only publication happens (if authorized) via existing publication.py primitives under a LATER separate authorization - evaluator never self-publishes authoritative acceptance",
+ "p13_regression_architecture": "deterministic synthetic construction: in-memory input bundles + tmp_path fixtures for observer scenarios (created dirs/files with known digests); zero real evidence dependency; no network/subprocess",
+ "p14_environment_readiness": "future prerequisites: opentelemetry-api==1.45.3 present (already pinned); subprocess import readiness for governance modules; Python 3.12/3.14 legs; NO env inspection via executable probes during this assessment",
+ "p15_staged_sequence": [
+  "Stage 1: evidence_observe.py + test additions (observation scenarios) - smallest coherent first",
+  "Stage 2: aec_eval.py + test_governance_aec_eval.py (end-to-end synthetic)",
+  "Option: single-stage combined if owner prefers - retained allocation assumed both files in 1C-IV; staging decision = owner decision"
+ ],
+ "p16_future_gates": ["collection on new module", "focused execution of new nodes", "full Formal A-F regression at unchanged protected baseline", "protected-policy check (membership digest unchanged)", "PR-CI six contexts + merged-main verification", "create-only promotion record", "NO invocation authorized now"],
+ "p17_deferred_to_1e": "independent owner-facing integrated ACCEPTANCE operation; actual acceptance binding; REHP-1E remains separately authorized - evaluator output is readiness information only",
+ "p18_deferred_pct_1d": "ECG-PCT process containment + REHP-1D environment readiness/CER unchanged - observation integrity limits documented not solved here; sequencing preserved (ECG-PCT before REHP-1D and operational adoption)",
+ "p19_risk_register": [
+  "R-01: observe-evaluator data contract drift -> mitigate via observe-record/v1 versioning",
+  "R-02: residual TOCTOU -> documented limitation, double-read detection where feasible, never claim absolute immutability",
+  "R-03: sensitive-evidence handling incomplete in retained specs -> owner decision on redaction policy",
+  "R-04: new schema authorities (7 proposed) each need ratification - sequential authorization cost",
+  "R-05: orchestrator complexity (3 evaluators + observer merge) -> bounded findings merge + deterministic ordering mitigates",
+  "R-06: owner_acceptance boundary must be enforced by construction (field refused) - verified by regression scenario",
+  "R-07: staged vs single-stage sequence unresolved - owner decision",
+  "R-08: Tier-2 inventory grows (~+3-8 nodes) - within precedent bounds"
+ ],
+ "p20_readiness_disposition": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS - see required_owner_decisions in findings-register"
+}

@@ -1,0 +1,33 @@
+{
+  "custody": "ci-artifacts-pr218-9f60ab8",
+  "pr": 218,
+  "branch": "feat/u5d0b-b3c2-qualification-applicability",
+  "candidate": "9f60ab8cdb2d6f2573e708cb577a42e88d293516",
+  "candidate_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "tested_merge_commit": "6de0c20fe113c7326448ab5033d1be8480a512ec",
+  "tested_merge_parents": ["b5ddecabb5b805f6aa8a8d42a2cfc2049df7df4a", "9f60ab8cdb2d6f2573e708cb577a42e88d293516"],
+  "tested_tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+  "run": {"id": 47266911534, "event": "pull_request", "attempt": 1, "conclusion": "success"},
+  "jobs": [
+    {"name": "changes", "id": 144819684777, "conclusion": "success", "duration_s": 15},
+    {"name": "backend (3.14)", "id": 144819835948, "conclusion": "success", "duration_s": 3734},
+    {"name": "backend (3.12)", "id": 144819835971, "conclusion": "success", "duration_s": 3091},
+    {"name": "frontend", "id": 144819838135, "conclusion": "skipped"},
+    {"name": "package", "id": 144819838213, "conclusion": "skipped"},
+    {"name": "tauri-check", "id": 144819838523, "conclusion": "skipped"}
+  ],
+  "artifacts": [
+    {"artifact_id": 15812630670, "name": "governance-evidence-backend-312-47266911534-1", "job": "backend-312", "env_key": "ci-windows-py3.12",
+     "canonical": "backend-312/evidence-backend-312.jsonl", "sha256": "8a11a2ee1841d8fecd75f0eca7da8ed2cc08fdce548620975719d1b385cd5b81", "size": 2782914,
+     "asserted": {"commit": "6de0c20fe113c7326448ab5033d1be8480a512ec", "tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72", "run": 47266911534, "attempt": 1},
+     "verify": "enforce: no-structural-failures, violations [], session_exitstatus 0, collected 4535, call-passed 4525, skipped 10"},
+    {"artifact_id": 15812730941, "name": "governance-evidence-backend-314-47266911534-1", "job": "backend-314", "env_key": "ci-windows-py3.14",
+     "canonical": "backend-314/evidence-backend-314.jsonl", "sha256": "e9a2ad815e142d48f166f4892dd4cda6ceb5a956e3b70ed4ade122d8f18ea93c", "size": 2782914,
+     "asserted": {"commit": "6de0c20fe113c7326448ab5033d1be8480a512ec", "tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72", "run": 47266911534, "attempt": 1},
+     "verify": "enforce: no-structural-failures, violations [], session_exitstatus 0, collected 4535, call-passed 4525, skipped 10"}
+  ],
+  "local_canonical": {"evidence": "../evidence-c2-9f60ab8.jsonl", "sha256": "bfbe5cdbeb243156666cc589cd20b810e1d0d2705f9c81f9e0cd9584fd0d3429", "size": 2784036,
+    "console": "../console-c2-9f60ab8.txt", "console_sha256": "066c07aac4cfdb9462ab0bb09cf05bbee5cda41843e6d1f4d9de421b65da294d", "console_size": 9276,
+    "env_key": "local-windows-py3.14", "result": "enforce: no-structural-failures, violations [], session_exitstatus 0, collected 4535, passed 4518, skipped 17, duration 2146.00s"},
+  "note": "path-skipped contexts (frontend/package/tauri-check) are reported as skipped — not executed. Backend-only change."
+}

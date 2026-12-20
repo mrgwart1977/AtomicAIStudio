@@ -1,0 +1,52 @@
+{
+ "schema": "pcs4d-governance-recommendations/v1",
+ "artifact": "rehp1civ-a-pcs4d",
+ "authority": "DEC-PCS4D-OD50 §35 — prospective recommendations only; no governance procedure files modified",
+ "recommendations": [
+  {
+   "id": "REC-1",
+   "topic": "Explicit repository binding in future mutation commands",
+   "recommendation": "When authorizing exact mutation commands (gh pr merge, gh api, etc.), either include --repo in the authorized literal command or explicitly state that the command may carry an explicit repository-binding flag, so that executed literal == authorized literal."
+  },
+  {
+   "id": "REC-2",
+   "topic": "Literal-command vs semantic-equivalence authorization",
+   "recommendation": "Distinguish in future authorizations between (a) literal command required verbatim and (b) semantic equivalence permitted within a stated argument whitelist; record which mode applies."
+  },
+  {
+   "id": "REC-3",
+   "topic": "Recording exact executed argument vectors",
+   "recommendation": "Contemporaneous execution records should capture the full argv actually issued (not a paraphrase), so deviations are detectable by diff against the authorized command."
+  },
+  {
+   "id": "REC-4",
+   "topic": "Prohibit unapproved argument additions",
+   "recommendation": "State explicitly that no argument may be added, removed or reordered relative to the authorized literal command unless the authorization defines permitted variance; any deviation is recorded as a finding, not silently normalized."
+  },
+  {
+   "id": "REC-5",
+   "topic": "Authoritative mandatory regression inventory by exact nodeid",
+   "recommendation": "Maintain a single ratified mandatory-regression inventory (exact nodeids, originating authority, applicable requirement) so future stages bind to it rather than re-deriving membership from counts."
+  },
+  {
+   "id": "REC-6",
+   "topic": "Separate numerical counts from identity-level acceptance",
+   "recommendation": "Acceptance criteria should name identities, not totals; a matching count must never be accepted as proof of membership."
+  },
+  {
+   "id": "REC-7",
+   "topic": "Reuse accepted evidence without unnecessary reruns",
+   "recommendation": "Permit satisfaction of reconciliation requirements from preserved create-only evidence when custody is intact, avoiding unnecessary provider executions."
+  },
+  {
+   "id": "REC-8",
+   "topic": "Preserve provider-operation failures separately from candidate failures",
+   "recommendation": "Keep provider-operation failure records (e.g. OD48 GraphQL trace) as distinct evidence classes — never represented as CI occurrences and never folded into candidate failure/success tallies."
+  },
+  {
+   "id": "REC-9",
+   "topic": "Reconcile ambiguous mutation outcomes before reissuance",
+   "recommendation": "Where a mutation's outcome is ambiguous (e.g. exit status vs provider state disagree), require explicit non-integration verification before any reissuance — as was done for OD48→OD49."
+  }
+ ]
+}

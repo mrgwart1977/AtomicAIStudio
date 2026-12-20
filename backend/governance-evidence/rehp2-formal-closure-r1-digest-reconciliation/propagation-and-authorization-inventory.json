@@ -1,0 +1,69 @@
+{
+ "affected_assertions_5122": [
+  {
+   "authority": "OD91",
+   "corrected": "70cb9ba2/d5110094",
+   "disposition": "preserved; append-only correction",
+   "impact": "reporting defect; no gate consumed value as literal binding",
+   "record": "rehp2-publication-r1-recovery/canonical-digests.json",
+   "values": "e237b387/188e4100 (file-bytes)"
+  },
+  {
+   "authority": "OD92",
+   "disposition": "preserved",
+   "impact": "propagated reporting defect",
+   "record": "rehp2-publication-r2-requalification/canonical-evidence.json",
+   "values": "e237b387/188e4100"
+  },
+  {
+   "authority": "OD92",
+   "disposition": "preserved as historical deficiency",
+   "impact": "gate-basis misdescription; gate outcome unaffected (recipes themselves preserved)",
+   "record": "rehp2-publication-r2-requalification/gate-ledger.json",
+   "values": "gate basis cites e237b387/188e4100 as \"independently recomputed\""
+  }
+ ],
+ "affected_assertions_5138": [
+  {
+   "authority": "OD93",
+   "impact": "successor digest binding entered owner-facing records",
+   "record": "rehp2-publication-r3-recovery/dual-digests.json + canonical-verification.json",
+   "values": "2b0e8b0d/a247e9bc (file-bytes)"
+  },
+  {
+   "authority": "OD94",
+   "record": "rehp2-publication-r4-requalification/provider-verification.json",
+   "values": "2b0e8b0d/a247e9bc"
+  },
+  {
+   "authority": "OD95",
+   "record": "rehp2-publication-r5-governance-reconciliation/provider-qualification.json",
+   "values": "2b0e8b0d/a247e9bc"
+  },
+  {
+   "authority": "OD96",
+   "record": "rehp2-publication-r6-prospective-qualification/canonical-verification.json",
+   "values": "2b0e8b0d/a247e9bc"
+  },
+  {
+   "authority": "OD97",
+   "record": "rehp2-integration/provider-verification.json",
+   "values": "2b0e8b0d/a247e9bc"
+  },
+  {
+   "authority": "OD98",
+   "record": "rehp2-formal-closure/* (3 records cite authorized values)",
+   "values": "cited as proposed; correctly dispositioned discrepancy"
+  },
+  {
+   "authority": "owner",
+   "impact": "OD98 authorization bound incorrect values - correctly caused mandatory stop rather than bad promotion",
+   "record": "owner authorizations OD93,OD94,OD95,OD96,OD97,OD98",
+   "values": "literal proposed bindings"
+  }
+ ],
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "kind": "digest-propagation-inventory/v1",
+ "no_earlier_defect": "5040 baseline, 5090 (OD87 bbedfaba/ec9fd93c), 5110 (OD89 41191c28/3dcaaca2) all verified under ratified recipe; defect is bounded to populations 5122 and 5138",
+ "unaffected_same_value": "manifest.json sha256 entries for collected-*.txt (a247e9bc) are CORRECT file-byte digests - not identity-digest assertions; custody manifests record file bytes by design"
+}

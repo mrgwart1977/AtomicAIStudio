@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r19",
+ "doc": "05-launcher-qual",
+ "schema": "qual/v1",
+ "architecture": "pythonw consoleless launcher + DETACHED_PROCESS|CREATE_NEW_PROCESS_GROUP child; lockfile dup-prevention; heartbeat; cancel file; deadline; create-only logs; no auto-restart; harness job-chain containment untouched",
+ "source": {
+  "file": ".od158-sup\\launcher.py (staged under manifest? no - runs from dev-side path readable to pcs6verify)",
+  "defect_history": "v1 crashed on missing lc dirs + shell=True dropped detached stdio; corrected pre-qualification (no LC had executed)"
+ },
+ "results": {
+  "LC-01": "PASS identity bound python312",
+  "LC-02": "PASS console-host kill; consoleless launcher + detached child survived",
+  "LC-03": "PASS initiating-parent exit survived",
+  "LC-04": "PASS stdout/stderr/exit-7 captured",
+  "LC-05": "PASS cancel->CANCELLED+child dead",
+  "LC-06": "PASS deadline->DEADLINE+child dead",
+  "LC-07": "PASS REFUSED-DUPLICATE",
+  "LC-08": "PASS launcher kill -> child survived, heartbeat+stdout recovered"
+ },
+ "budget": "within 24 process-creation ceiling",
+ "recorded": "2026-12-16T23:58:12.480218+00:00"
+}

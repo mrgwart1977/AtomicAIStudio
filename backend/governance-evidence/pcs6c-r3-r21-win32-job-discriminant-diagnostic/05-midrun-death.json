@@ -1,0 +1,11 @@
+{
+ "stage": "pcs6c-r3-r21",
+ "doc": "05-death",
+ "schema": "chronology/v1",
+ "event": "wa_diag process terminated between WA-03 and WA-04 (file frozen at 3 records)",
+ "cause": "owner confirmed runas console window was closed after running the command - console teardown kills attached process",
+ "significance": "third direct demonstration of F-2-809 kill pattern; registered as F-2-816",
+ "note": "F-2-812 (VS-12 probe death) NOT explained by this - probe died mid-run with window open",
+ "consumed": "single authorized sign-in consumed - WA-04..WA-08 NOT-EXECUTED under pcs6verify",
+ "recorded": "2026-12-17T01:17:41.549431+00:00"
+}

@@ -1,0 +1,111 @@
+=== PROSPECTIVE OWNER-OPERATION SEAL v2 (OD209-C1 corrected) ===
+Supersedes file 05 for procedure details; file 05 preserved as
+historical record. Status: PREPARED — NOT YET EXECUTED.
+
+APPROVED TOOLING (exact, unchanged):
+  KEYGEN = D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe
+           4,366,336 B sha256 79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43
+  AGE    = D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe
+           7,209,984 B sha256 9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7
+
+SECURITY-BOUNDARY PREREQUISITE (C1-corrected):
+Isolation must prevent Devin access/observation through ALL steps —
+separate owner-controlled Windows account that Devin's permissions
+cannot defeat, separate owner-controlled computer, or owner
+encrypted medium that is NOT accessible to Devin while unlocked.
+Same-account ordinary placement: INSUFFICIENT.
+
+=== SINGLE-SHELL POWERSHELL PROCEDURE (owner-run only) ===
+Owner-private variables: $IDPATH (new path, inside boundary),
+$RECPATH (independent medium path), $WS (new empty dir outside
+repo/evidence/archives). Public variable: $RECIPIENT.
+
+----- begin owner runbook -----
+$KEYGEN = 'D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe'
+$AGE    = 'D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe'
+$IDPATH = '<NEW-private-identity-path>'
+$RECPATH= '<independent-recovery-medium-path>'
+$WS     = '<NEW-empty-disposable-dir>'
+
+# STEP 0 — disposable workspace (non-crypto)
+New-Item -ItemType Directory -Path $WS -ErrorAction Stop | Out-Null
+if ((Get-ChildItem $WS | Measure-Object).Count -ne 0) { throw 'workspace not empty' }
+
+# STEP 1 — identity generation (owner crypto invocation 1 of 3)
+if (Test-Path $IDPATH) { throw 'identity path exists' }
+& $KEYGEN -o $IDPATH                      # prints "Public key: age1pq1…"
+if ($LASTEXITCODE -ne 0) { throw "keygen failed: $LASTEXITCODE" }
+if (-not (Test-Path $IDPATH)) { throw 'identity file missing' }
+# Transcribe the printed public key (nonsecret):
+$RECIPIENT = '<paste-age1pq1…-here>'
+if ($RECIPIENT -notlike 'age1pq1*') { throw 'unexpected recipient family — STOP' }
+
+# STEP 2 — independent recovery copy (custody op, non-crypto)
+if (Test-Path $RECPATH) { throw 'recovery path exists' }
+Copy-Item $IDPATH $RECPATH -ErrorAction Stop
+if (-not (Test-Path $RECPATH)) { throw 'recovery copy missing' }
+# Where practicable take the primary medium offline for step 5.
+
+# STEP 3 — disposable plaintext, no-overwrite create (non-crypto)
+$PT = Join-Path $WS 'od209-test.txt'
+$fs = [IO.File]::Open($PT, [IO.FileMode]::CreateNew)   # throws if exists
+$fs.Write([Text.Encoding]::ASCII.GetBytes('ATOMIC-AI-STUDIO-OD209-RECOVERY-TEST-V1'), 0, 39)
+$fs.Close()
+if ((Get-Item $PT).Length -ne 39) { throw 'plaintext length != 39' }
+
+# STEP 4 — disposable test encryption (owner crypto invocation 2)
+$CT = Join-Path $WS 'od209-test.txt.age'
+if (Test-Path $CT) { throw 'ciphertext path exists' }
+& $AGE -r $RECIPIENT -o $CT $PT
+if ($LASTEXITCODE -ne 0) { throw "encrypt failed: $LASTEXITCODE" }
+if (-not (Test-Path $CT)) { throw 'ciphertext missing' }
+if ((Get-Item $CT).Length -gt 1700) { throw 'ciphertext > sealed bound 1700' }
+
+# STEP 5 — recovery decryption (owner crypto invocation 3)
+$RT = Join-Path $WS 'od209-test-recovered.txt'
+if (Test-Path $RT) { throw 'recovered path exists' }
+& $AGE -d -i $RECPATH -o $RT $CT         # RECOVERY copy, not primary
+if ($LASTEXITCODE -ne 0) { throw "decrypt failed: $LASTEXITCODE" }
+if (-not (Test-Path $RT)) { throw 'recovered file missing' }
+
+# STEP 6 — nonsecret verification (owner)
+'PT bytes: ' + (Get-Item $PT).Length
+'RT bytes: ' + (Get-Item $RT).Length
+'PT sha256: ' + (Get-FileHash $PT).Hash
+'RT sha256: ' + (Get-FileHash $RT).Hash
+if ((Get-Item $PT).Length -ne 39 -or (Get-Item $RT).Length -ne 39) { throw 'length mismatch' }
+if ((Get-FileHash $PT).Hash -ne (Get-FileHash $RT).Hash) { throw 'plaintext mismatch — STOP' }
+----- end owner runbook -----
+
+EXPECTED TEST DEFINITION: 39-byte ASCII, no BOM/newline; sha256 =
+ed640ad4caddaa361e3a5c2a71c991a4b668659d25d918c21504e881bfd03dc5.
+EXPECTED CIPHERTEXT: exactly 1,698 B (1,627 header + 16 nonce +
+39 + 16 tag, derived from sealed observed fixture); ceiling 1,700 B.
+
+CEILINGS: keygen 1 | encrypt 1 | decrypt 1 | total 3 |
+derivation(-y) 0 | help/version 0 | retries 0 | evidence encrypt 0.
+
+STOP CONDITIONS: nonzero exit | missing output | unexpected family |
+path exists | boundary failure | private exposure | mismatch |
+exe identity differs. No retry; no substitute identity.
+
+NONSECRET CONFIRMATION TEMPLATE (owner returns only these fields):
+  security boundary established:            YES/NO
+  admitted tooling used (exact paths):      YES/NO
+  identity-generation invocation count:     __  result: __
+  expected identity family (age1pq1):       YES/NO
+  private identity exclusive owner control: YES/NO
+  independent recovery copy established:    YES/NO
+  independent recovery storage confirmed:   YES/NO
+  encryption invocation count:              __  result: __
+  decryption invocation count:              __  result: __
+  recovery identity actually used:          YES/NO
+  original plaintext byte count:            39 / __
+  recovered plaintext byte count:           39 / __
+  plaintext sha256 equality:                YES/NO
+  nonsecret plaintext sha256 (optional):    ed640ad4…d03dc5 / __
+  private material disclosed:               YES/NO
+  actual evidence encrypted:                YES/NO
+  archive destinations written:             YES/NO
+  automatic retries performed:              YES/NO
+  exact public recipient:                   age1pq1…

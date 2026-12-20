@@ -1,0 +1,38 @@
+{
+ "stage": "pcs6c-r3-r30",
+ "doc": "09-findings",
+ "schema": "findings/v1",
+ "new_findings": [
+  {
+   "id": "F-2-835",
+   "status": "REGISTERED-DEVIATION",
+   "desc": "OD168-sealed oq_cfg_r2.json (0f1bc894) contained invalid JSON - shell heredoc collapsed double backslashes to single. Launcher crashed in json.load pre-launch: zero occurrence consumed, zero governed creations. Corrected cfg a5a4071b45e748302b0eed471ab4c7f14caff092eed15f66134fe2c8552f1c84 carries identical intended content (same cmdline/outdir/deadline/heartbeat)."
+  },
+  {
+   "id": "F-2-836",
+   "status": "OPEN-SIGNIFICANT",
+   "desc": "First discriminating capture of the pid_alive failure path: os.kill(pid,0) -> OSError errno=9 winerror=6 (ERROR_INVALID_HANDLE) on a LIVE probe whose retained-handle bracket showed running on BOTH sides (TIMEOUT + STILL_ACTIVE at O3 and O5). Classifier correctly produced FALSE_NEGATIVE_OBSERVATION. Environment: detached-launcher context under pcs6verify, default-Popen probe - structurally matching the F-2-812 failure context. Candidate mechanism for F-2-812: observation-layer failure (pid-based query error), NOT probe termination."
+  }
+ ],
+ "key_result": {
+  "control": "OQ-01",
+  "expected": "CONSISTENT_POSITIVE",
+  "actual": "FALSE_NEGATIVE_OBSERVATION",
+  "query": {
+   "kill_result": "exception",
+   "kill_exc_type": "OSError",
+   "kill_exc_errno": 9,
+   "kill_exc_winerror": 6,
+   "kill_exc_str": "[WinError 6] The handle is invalid"
+  },
+  "bracket": "running(O3) x running(O5) via retained handle",
+  "interpretation": "instrumentation discriminated correctly; environment produced the anomalous query failure"
+ },
+ "preserved": {
+  "F-2-812": "OPEN (F-2-836 is a candidate mechanism, not established cause)",
+  "F-2-823": "OPEN (contract defect established; this event demonstrates its consequence)",
+  "F-2-824/833/834/835": "permanent/registered deviations",
+  "F-2-825..832": "statically corrected; behavioral acceptance INCOMPLETE (abort before mapped controls)"
+ },
+ "recorded": "2026-12-17T21:55:09.952555+00:00"
+}

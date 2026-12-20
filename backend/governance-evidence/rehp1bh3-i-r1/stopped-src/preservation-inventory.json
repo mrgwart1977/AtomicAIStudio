@@ -1,0 +1,56 @@
+[
+ {
+  "original": "backend/governance/budget_ledger.py",
+  "copy": "stopped-src/budget_ledger.py.txt",
+  "bytes": 37545,
+  "sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc",
+  "copy_sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc",
+  "copy_match": true,
+  "baseline_blob": "bf1dd23b071c87d0e4c475a340e44b1d18d49e10"
+ },
+ {
+  "original": "backend/governance/ecg_runner.py",
+  "copy": "stopped-src/ecg_runner.py.txt",
+  "bytes": 25121,
+  "sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8",
+  "copy_sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8",
+  "copy_match": true,
+  "baseline_blob": "c65e360bc4b03d03a628cc333b6bba2ddd7a8da8"
+ },
+ {
+  "original": "backend/governance/ecg_spec.py",
+  "copy": "stopped-src/ecg_spec.py.txt",
+  "bytes": 18208,
+  "sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55",
+  "copy_sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55",
+  "copy_match": true,
+  "baseline_blob": "f3673926ebfe155ee4ce4b73bea03a61ae0dcefa"
+ },
+ {
+  "original": "backend/governance/execution_custody.py",
+  "copy": "stopped-src/execution_custody.py.txt",
+  "bytes": 12334,
+  "sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d",
+  "copy_sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d",
+  "copy_match": true,
+  "baseline_blob": null
+ },
+ {
+  "original": "backend/tests/test_governance_ecg.py",
+  "copy": "stopped-src/test_governance_ecg.py.txt",
+  "bytes": 27513,
+  "sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891",
+  "copy_sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891",
+  "copy_match": true,
+  "baseline_blob": "6d8b35f136105cadca4a729e2e4e56ea177536ad"
+ },
+ {
+  "original": "backend/tests/test_governance_execution_custody.py",
+  "copy": "stopped-src/test_governance_execution_custody.py.txt",
+  "bytes": 16728,
+  "sha256": "9ce8e50c716381c4c624a869e822bf3a66389ad18f1390ad852fcfd07e772318",
+  "copy_sha256": "9ce8e50c716381c4c624a869e822bf3a66389ad18f1390ad852fcfd07e772318",
+  "copy_match": true,
+  "baseline_blob": null
+ }
+]

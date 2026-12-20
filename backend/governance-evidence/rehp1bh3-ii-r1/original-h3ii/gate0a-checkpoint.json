@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1bh3-ii-gate0a",
+ "schema": "rehp1bh3ii-gate0a/v1",
+ "created_utc_observed": "2026-12-07T09:10:00Z",
+ "authorization": "DEC-REHP-731..760 (conditional H3-II implementation; blocking Stage P; single-stage; 5 files; 33 regressions)",
+ "accepted_checkpoint": {"main": "6feb456de85a8cc4e31adb8478d36b33d6521dc4", "tree": "af69b051f21119b0b8aaaf47619e59b754197df1", "parents": ["3628aa21e121c2fc7973f65f677c9654e0b1d101", "36b4c6eba31cb037c12ae54f1275153d5c37fc83"], "pr": 232, "ci": "47753651771/1", "baseline": "4846 collection/4836 ci/10 skip/4829 local/17 skip/116 focused/300 tier2/2190 protected/23 files/6 exc/0030_u4"},
+ "prior_evidence": {"acceptance_manifest": "7f7bbd11@2679", "h3ii0_manifest": "a7193bc2@2549", "h3ii0r1_manifest": "adb770a6@1306", "f94": "resolved-B; corrective-association.json published"},
+ "ratified": {"alternative_c": true, "single_stage": true, "files": 5, "regressions": 33, "ci_headroom": 1835008, "multiplicities": "1 binding/1 outcome/1 eligibility/8 artifact-occ/16 assoc/1 submission-marker = 28/op; 65536/record; +2 lineage slots"},
+ "findings_bound": ["F103 binding->submission ordering", "F104 durable commitments", "F105 submission-marker schema", "F106 interrupted consumption", "F107 five-file feasibility", "F108 job provenance", "F109 acceptance independence"],
+ "budgets": {"branch": 1, "worktree": 1, "ffmpeg_copy": 1, "files": 5, "identities": 33, "impl_batch": 1, "E1": 1, "corr_batch": 1, "E2": 1, "candidate": 1, "formalA": 1, "formalB": 1, "formalC": 1, "formalD": 1, "formalE": 4, "formalF": 1, "push": 1, "pr": 1, "pr_ci": 1},
+ "mandatory_stop": "per DEC-759/section-18 incl. unresolved F103-F109, missing prerequisite, capacity/authority/compatibility defect, unexpected failure, expanded authority",
+ "temporal_provenance": "machine-observed UTC; system domain; uncertainty unknown",
+ "prohibitions": "no merge/promotion/E3/F-R1/supplemental/dispatch/rerun/ready-transition/external-submission/source-outside-boundary",
+ "gate0_result": "PASS - all identities fresh-verified; fingerprints recomputed MATCH"
+}

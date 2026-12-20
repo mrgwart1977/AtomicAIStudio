@@ -1,0 +1,23 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "08-static-review",
+ "schema": "review/v1",
+ "method": "non-executing: py_compile + AST/grep call-site audit + byte-compare + line diff",
+ "compile": "harness2.py + sequencer.py compile clean (py_compile)",
+ "process_creation_audit": {
+  "CreateProcessW": "harness2.py:148 (OwnedSupervisor only)",
+  "OwnedSupervisor(": "harness2.py:241 (launch_supervisor only)",
+  "Popen": "harness2.py:251 (launch_external only)",
+  "subprocess.run": "harness2.py:261 (external_run) + sequencer.py:10 (_launch_nested, accounted)"
+ },
+ "supervisor_preserved": "sha256 25cb7a97667d99aea48526d030bfd721a39ab9257b21c610072c61c13d529baa - byte-identical",
+ "workloads_preserved": "7/7 byte-identical",
+ "successor_digests": {
+  "harness2.py": "fea2e59ff1f6a5450bab3624799cf8c2f88e6f014d6542662c3a87e4eb07b217",
+  "sequencer.py": "e6f7b4a0637d3060ca5efcd484cab5ec6f5713a1073b381036a51a53122fe24d"
+ },
+ "no_new_dependencies": true,
+ "no_execution": "no harness/supervisor/workload/pytest execution performed",
+ "roster_init": "37 identities (36 VS + VS-14B) pre-initialized",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

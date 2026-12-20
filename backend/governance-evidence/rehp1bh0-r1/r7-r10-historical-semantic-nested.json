@@ -1,0 +1,92 @@
+{
+  "artifact": "rehp1bh0r1-r7-r10",
+  "schema": "rehp1bh0r1-r710/v1",
+  "deliverables": [9, 10, 11, 12],
+  "created_utc_observed": "2026-12-06T20:25:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "r7_historical_incident_reconciliation": {
+    "h0_statement": "a1-incident-inventory.json INC-finalized-replacement: 'no finalized-evidence replacement incident established'",
+    "authoritative_history": {
+      "source": "backend/governance-evidence/rehp0-final/r1-manifest-correction-reconciliation.json",
+      "facts": "during REHP-0 delivery, incorrect bytes (sha256 379f8b1e, 3,204 B - a20 digest corrupted by column-misaligned sha256sum transcription with a placeholder marker) were physically written to backend/governance-evidence/rehp0/final-custody-manifest.json under the create-only evidence directory; self-detected ~1 min later on the verification pass; corrected via IN-PLACE edit tool call (final sha256 821e3459, 3,192 B, verified MATCH); file not deleted/recreated/separately preserved",
+      "exact_classification": "REHP-0 assigned classification C: 'existing written evidence bytes were overwritten in place' - a P2 create-only violation during preparation; bounded because the corrupted bytes never entered any outer record (the delivery receipt carried the corrected digest) and all other artifacts verified intact",
+      "permanent_limitation": "pre-correction bytes are not retained as a physical artifact; content exactly known from transcript; not reconstructed (DEC-REHP-14)"
+    },
+    "reconciliation": {
+      "verdict": "H0's classification was INCOMPLETE, not fabricated: a FINALIZED-replacement incident (bytes already bound to an outer record being replaced) indeed has no established occurrence - the corrupted bytes were never outer-record-bound - BUT an established incident DOES exist of written create-only evidence bytes being overwritten in place BEFORE outer-record binding. The H0 row's phrasing 'no finalized-evidence replacement incident' was accurate only under the narrow finalized-bound reading and omitted the broader established class.",
+      "distinguished_classes": {
+        "finalized_evidence_replacement": "replacing bytes already bound to an outer authoritative record - no established incident",
+        "intermediate_output_replacement": "no established incident",
+        "correction_before_final_publication_binding": "ESTABLISHED - REHP-0 manifest case (written bytes overwritten in place prior to outer-record binding)",
+        "missing_original_bytes": "ESTABLISHED as permanent limitation - pre-correction bytes known-from-transcript but not retained",
+        "previously_ratified_limitations": "preserved verbatim; this incident already carried a mandatory-stop disposition and owner ratification"
+      }
+    },
+    "correction_association": {
+      "action": "this create-only record associates the correction with the original H0 artifact; a1-incident-inventory.json is preserved byte-for-byte (sha256 b5ba792deac70b79...) and NOT modified",
+      "amended_incident_row": {
+        "id": "INC-finalized-replacement",
+        "amended_facts": "no finalized-bound replacement incident exists; an established in-place overwrite of written-but-unbound create-only evidence bytes DOES exist (REHP-0 manifest, classification C, P2 deviation, ratified permanent limitation)",
+        "safeguard": "publication non-replacing semantics prevent post-binding replacement mechanically; pre-binding preparation integrity relies on verify-before-report discipline + transcript preservation",
+        "boundary": "PREVENTABLE post-binding (mechanism); DETECTABLE pre-binding (verification pass precedent)"
+      },
+      "no_reopen": true, "no_byte_reconstruction": true, "no_historical_modification": true
+    }
+  },
+
+  "r8_fingerprint_evidence_reconciliation": {
+    "question": "were both historical fingerprints actually recomputed during H0?",
+    "h0_evidence": "gate0a-checkpoint.json recorded both values annotated '(recorded, prior recomputation MATCH)'; evolution file used phrasing 'fingerprints_recomputed_prior'",
+    "accurate_classification": "NO contemporaneous recomputation occurred during the H0 session - the values were recorded from a previously verified recomputation (REHP-0-era 'recomputed MATCH at 2026-12-05T14:17Z' and subsequent phase records). H0's checkpoint phrasing disclosed this ('recorded, prior recomputation'), so this is a REPORTING-GRANULARITY limitation rather than a concealed omission; the evolution-file 'recomputed_prior' phrasing could be misread as H0-session recomputation - classified as imprecise phrasing.",
+    "current_authorized_recomputation": {
+      "performed": "YES - Gate 0 of this reconciliation, observed 2026-12-06 ~19:20Z",
+      "recipe": "14 untracked docs/{a8,c1,c2}-evidence files; multiset=sha256(newline-joined sorted file digests + trailing LF); pathbound=sha256('<hash> *<path>' lines, path-sorted, LF, trailing newline)",
+      "result": "multiset 586785c5... MATCH; pathbound 314212c7... MATCH",
+      "non_claim": "this current recomputation does NOT retroactively prove a H0-session recomputation occurred - it proves the recorded identities are currently accurate"
+    },
+    "limitation": "H0's fingerprint verification relied on prior recomputation evidence; this reconciliation supplies the contemporaneous evidence"
+  },
+
+  "r9_semantic_input_consumption": {
+    "model": {
+      "C_E_O": "C = retained actual observed collection (input artifact identity: sha256 + declared normalization domain); E = independently accepted expected membership (e.g. protected manifest); O = C intersect E computed+recorded",
+      "bindings": {
+        "c_identity": "digest + provenance record {produced_by, produced_under_auth, observed_at}",
+        "e_identity": "accepted membership source identity (manifest digest)",
+        "o_identity": "computed intersection digest + set-difference classes (missing/spurious) recorded",
+        "normalization_domain": "declared: raw-bytes | canonical-text | opaque-identifier-set - never mixed",
+        "preparation_provenance": "who/what/when/under which authorization produced the prepared input",
+        "prepared_bytes": "exact byte identity of the artifact the consumer will read",
+        "intended_consumer": "declared operation class + executable+argv binding (e.g. 'pytest verify invocation V')",
+        "consumer_invocation": "the authorized exec_id that may consume this input identity",
+        "input_observation_point": "re-hash of prepared bytes at fence-section entry (inside launch fence where mediated)",
+        "consumption_association": "consumer argv/input binding recorded in the launch record where observable"
+      },
+      "toctou_analysis": {
+        "enforceable": "identity binding (bytes->consumer->exec), observation-point re-verification inside the fence, single-consumer binding, provenance requirements",
+        "residual": "a mutator outside the cooperative boundary can alter bytes between observation point and the consumer's own read syscall; a consumer that re-reads lazily may see different bytes - residual filesystem TOCTOU, declared, not eliminable without OS mediation"
+      },
+      "honest_claim": "we guarantee 'the input artifact presented at the observation point had identity X and was bound to consumer Y', NOT 'the consumer read exactly X' - consumption observation is partial where the consumer performs its own reads"
+    },
+    "no_execution": "no collection/verifier execution performed or implied"
+  },
+
+  "r10_nested_execution_budgets": {
+    "operation_classes": {
+      "top_level": "authorization's primary operations - counted against its budget",
+      "preparation": "declared operation class producing input artifacts - accounted separately, cannot spawn execution",
+      "composed": "multi-stage operations declared in spec - each stage is an independently authorized child",
+      "nested_governed": "a governed operation invoked under another governed operation's authority - REQUIRES an explicit nested-authority record {parent exec_id, permitted op class, carved budget allocation}",
+      "external_child": "arbitrary subprocess spawned by a child - OUTSIDE mediation (ORPHAN_RISK flag only)",
+      "recovery": "runs under recovery capability budget",
+      "evidence_preservation": "terminal/stop/reconciliation publication - never budget-blocked once authorized (preservation != execution authority)"
+    },
+    "rules": [
+      "an authorized preparation operation does NOT implicitly authorize collection/verification execution (DEV-02 class)",
+      "every nested governed operation requires its own authority + budget association carved from (or separately issued alongside) the parent",
+      "undeclared nested governed operations = violation: prevented only where invoked through the governed path; external children remain unobservable/unpreventable (ECG-PCT boundary)"
+    ],
+    "mediable_scope": "nested governed ops CAN be mediated when they pass through ECG APIs (a governed tool invoking another governed tool); arbitrary subprocess creation cannot (declared, DEC-275)"
+  }
+}

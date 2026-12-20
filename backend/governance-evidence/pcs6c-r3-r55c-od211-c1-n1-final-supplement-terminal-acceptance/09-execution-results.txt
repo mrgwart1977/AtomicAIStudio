@@ -1,0 +1,51 @@
+=== EXECUTION RESULTS (GATES 7-9, §92-§119) ===
+
+PRIMARY OCCURRENCE (one, §92-§99):
+  cmd: python od211c1_supp_driver.py primary
+    D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001
+    0 5E903D13 0 — exit 0
+  runstate od211c1-runstate-primary.json: writes 162 |
+    vreads 82 | stats 78 | dels 0 | bytes_copied 1,740,135 |
+    objects_done 59 | term_done 19 | enums 2 | fail null |
+    elapsed 4.18 s | status PRIMARY…COMPLETE—VERIFIED.
+  Retained: objects\ 78 entries, 0 .tmp residue; genroot =
+    {objects, supp-idx, supp-meta, term-idx, receipt} exact;
+    61 supplemental members (59 obj + idx + meta) =
+    1,689,697 B EXACT. §99 acceptance: PASS.
+
+BACKUP OCCURRENCE (one, separate, §100-§107):
+  cmd: … backup E:\…-postseal-supplement-001-backup
+    <D-root> B656AADA od211c1-runstate-primary.json — exit 0
+  runstate od211c1-runstate-backup.json: writes 165 |
+    vreads 82 | stats 81 | dels 0 | bytes 1,761,096 |
+    objects 59 | term 19 | fail null | shared-t0 elapsed
+    12.47 s | status BACKUP…COMPLETE—VERIFIED.
+  Source = verified primary generation only (no mutable
+    source recopy); 61 supplemental members = 1,689,697 B
+    EXACT; backup-local verification, no fallback. §107
+    supplemental acceptance: PASS.
+
+TERMINAL (§108-§119): primary enumerated fixed roster =
+    19 prep files / 66,533 B → objects (19 ≤60; 66,533 ≤
+    8,388,608); deterministic terminal-index.jsonl 4,866 B
+    (≤16,384); copied to backup from verified primary set;
+    receipts written LAST, index-exempt, each attests only
+    completed+verified sets — acyclic convention honored.
+  TERMINAL INDEX sha256 (both dests, byte-identical):
+    900d9eec8623fbf3f807bca4d27a3290c2a011b2b1acc361567c766211239c00
+  RECEIPTS (destination-specific per admitted schema —
+    mode/elapsed differ; all other fields identical):
+    primary   507 B sha 89b7c3a9c1e7b7af4a23507c13cd37e47002d024f30332d9e1a854620af30f24
+    backup    506 B sha d618565048d093a18d7d3a043a8254df64f9c225492a288c5edaa4eb6d7e27c2
+  Receipts verified post-write by driver read-back +
+    re-verified by direct sha here; no rewrite, no
+    recursive cycle.
+
+CROSS-DESTINATION (§106): digest-based equality — supp
+  index 2ce7e92f…, supp meta 8f0a6bc9…, term index
+  900d9eec… identical; 78-object rosters byte-name
+  identical (diff = empty). NOT literal byte-compare of
+  every object (qualified per §31 lineage).
+LOGICAL MAPPINGS: 59 supplemental refs + 19 terminal refs
+  resolve dest-locally in both generations; 0 unresolved;
+  0 unexpected objects; 0 missing.

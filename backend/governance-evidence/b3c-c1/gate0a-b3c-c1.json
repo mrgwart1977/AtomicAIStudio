@@ -1,0 +1,32 @@
+{
+  "checkpoint": "gate0a-b3c-c1",
+  "authorization": "beta3-C-I pure synthetic qualification evaluator - bounded implementation + exact-head verification",
+  "accepted_main": {
+    "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+    "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b"
+  },
+  "baselines": {
+    "collection": 4438, "enrollment": 227, "protected": 1997, "files": 20,
+    "gov_infra": 85, "dispositions": 6, "migration": "0030_u4",
+    "membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "c0_artifacts": {
+    "gate0a": "a240451720283fe66e6633e04c79e338a8cbed68162b2713f9c651d3ab393fab",
+    "r1_r5": "e993d54dd0136182b005f8b75658d7b0a6b50ab7febd4582b15aba040b8eb222",
+    "s1_s12": "532aa65825025750bc206578956a801848ed68bef8e0487030adf5e54d577a01",
+    "dec_refined": "44c77cde01090d106e747ca6658603dc11633c3cafe096eebf50ab1630355264",
+    "ci_readiness": "47f6cd36fba4ada44a696e9b6ff3bc9232a4d5eb910f528bc2027694467fb511"
+  },
+  "direction": "Alternative D+ ratified; four-layer identity; orthogonal semantics; pure evaluator",
+  "boundary": {
+    "new_files": ["backend/app/domain/qualification.py", "backend/tests/test_qualification_c1.py"],
+    "modified_files": [],
+    "branch": "feat/u5d0b-b3c1-qualification-evaluator",
+    "commits": 1, "push": 1, "pr": "one draft"
+  },
+  "verification_matrix": "A-G per authorization section 27",
+  "h_requirements": "H1-H10 reconciliation in b3c-c1-h1-h10-reconciliation.json",
+  "stop_conditions": ["baseline mismatch", "gate failure", "material H-blocker", "unauthorized C-0 execution established", "bounds unenforceable", "identity nondeterministic", "policy separation fails", "synthetic/actual conflation", "protected-test edit needed", "extra files needed", "contract evolution needed", "verification failure/timeout", "unexpected collection change", "isolation broken", "evidence discrepancy"],
+  "chronology_note": "recorded-local; not independently authenticated"
+}

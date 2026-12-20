@@ -1,0 +1,35 @@
+R46 STAGE-A — CUSTODY + THREE TARGETED RECONCILIATIONS
+authority 21c84a6c / 7eeaff37 verified; custody R44 07ec7dda 14/14 +
+R45 e3260408 13/13 re-verified (185/3003).
+
+(1) ROSTER DUPLICATE CHECK: ledger transition_history -> 37 unique
+case ids / 37 terminal records / ZERO duplicate structured identities.
+VS-18 single NOT-EXECUTED record ("roster aborted ... in VS-15",
+t_mono 1849.234). The report's "VS-16-VS-36 + VS-18" phrasing was
+NARRATIVE duplication only (calling out the regression-relevant case
+inside the suppressed range) — reconciled, NOT a discrepancy finding.
+
+(2) R45 EXACT RESOURCE ACCOUNTING:
+launcher 1 + harness 1 (pid 37944) + launches[] 19 records:
+  supervisor x16 (VS-01..VS-14B,VS-15) + diagnostic x2 (VS-09,VS-10
+  containment probes) + external x1 (VS-12 unrelated probe pid 49828)
++ job-internal workload children (workload-defined, ~est.20: each sup
+  spawns its workload; wl_child/wl_tree spawn subtrees)
+recorded gateway-side creations = 21 exact; total incl. workload
+internal children ~41 consistent w/ earlier ~40 estimate — now exactly
+reconciled at the recorded layer. attempts 21+~20 all successful, zero
+survivors. Timing 1860.203s <= 3600s; VS-01 1800s observe met.
+
+(3) R44 LAUNCHER PARSE-FAILURE CHRONOLOGY:
+defective cfg written pre-execution -> user invoked launcher (creation
+attempt #1: launcher process created, died at json.load, exit 1, ZERO
+children spawned, ZERO occurrence consumed) -> cfg corrected
+(0bfb0154/313B) -> second launcher invocation = the single admitted
+occurrence (launcher+harness+2 sup+2 wl). TOTAL R44 process creations
+= 8 = probe 1 + launcher x2 + harness 1 + sup 2 + wl 2. The reported
+"7/7" was OCCURRENCE-scoped (correct within its boundary); the failed
+parse launcher is a +1 pre-admission preparation creation now fully
+accounted. No unauthorized creation (the first invocation WAS the
+authorized command — it failed before child spawn); the re-invocation
+re-ran admission, not the occurrence. Class: reconciled accounting
+clarification — disclosed, no material violation, no new finding.

@@ -1,0 +1,16 @@
+{
+ "artifact": "rehp1civ-a-r541-class",
+ "schema": "rehp1civ-a-r541-tc/v1",
+ "created_utc_observed": "2026-12-08T23:05:00Z",
+ "primary": "TC-B \u2014 residual prospective contract discrepancy",
+ "secondary": "TC-D \u2014 full closure requires a shared job-engine commit-boundary change beyond the adapter scope",
+ "reasoning": [
+  "request_cancel accepts on an unsynchronized status read (jobs.py:191-212) \u2014 no shared lock/transaction with the engine terminal commit",
+  "engine terminal path (jobs.py:486-528) never consults cancel_requested/cancel_ev \u2014 acceptance can be committed before the success commit and ignored",
+  "_cancel_events.pop at 484 predates the terminal commit, widening the unobservable window",
+  "adapter's final check (416) is the last arbitration \u2014 C6-A6 forbids relying on an unsynchronized flag check as the SOLE arbitration; between it and commit there is none",
+  "reachability is established by source analysis \u2014 no timing-based waiver applied (DEC-R541-04)"
+ ],
+ "not_tc_a": "no authoritative synchronization exists at the commit boundary",
+ "not_tc_c": "source evidence is sufficient to establish reachability"
+}

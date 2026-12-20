@@ -1,0 +1,23 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "defect_provenance": {
+  "F-2-235": "OD91 rehp2-publication-r1-recovery/canonical-digests.json FIRST affected assertion: raw-file-byte sha256 (sorted-lines+trailing-LF serialization) presented as canonical digests - conflated file-byte with nodeid recipes",
+  "correction": "OD99 od91-corrected-digests.json: corrected set 70cb9ba2.. / order d5110094.. @ population 5122; impact = reporting-evidence defect only, no enforcement input; originals preserved byte-exact",
+  "propagation": "8 OD99 population recomputations + 5040 retained-population reconstruction + exact +98 increment - all recovered and preserved"
+ },
+ "digest_families": [
+  "raw artifact file-byte digest (sha256 file bytes)",
+  "canonical identity-set digest nodeid-set-lf-utf8/v1",
+  "collection-order digest nodeid-order-lf-utf8/v1",
+  "manifest membership digest (canonical JSON of sorted nodeids - evidence_schema.membership_digest, DIFFERENT recipe by design)",
+  "policy digest d3b7d962 (canonical enforcement fingerprint)",
+  "environment inventory digest"
+ ],
+ "implementations": {
+  "consumers": "integrated verification derives digests from collection.nodeids and compares derived-vs-asserted (canonical_set_sha256/collection_order_sha256 fields); CI enforce revalidates asserted identities; promotion records carry the ratified values",
+  "duplication_assessment": "no duplicate ratified-recipe implementation found; membership_digest is a deliberately different family; manual heredoc recomputation is the historical independent path - CORRECT but unmaintained",
+  "ratified": "integrated_verify.canonical_set_sha256:423 + collection_order_sha256:432 - LF-join UTF-8 no-trailing-LF, duplicate rejection"
+ },
+ "kind": "h2-origin-and-inventory/v1",
+ "sufficiency": "production implementations verified correct (recomputed digests match ratified values exactly on both legs); RECOMMEND REGRESSION-ONLY - no shared-utility or consumer change justified"
+}

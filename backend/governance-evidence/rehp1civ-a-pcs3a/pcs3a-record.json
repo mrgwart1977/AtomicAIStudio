@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ-a-pcs3a-record",
+ "schema": "rehp1civ-a-pcs3a/v1",
+ "created_utc_observed": "2026-12-10T03:45:00Z",
+ "decision_identity": "DEC-PCS3A-OD37 — bounded post-RGH-1C3 descriptive documentation synchronization (bound to R5.5-4 promotion, PCS1/PCS2/PCS2D, RGH-1A/1B/1C2, complete RGH-1C3 chain, OD25->OD36, active baseline 4,935, active checkpoint d156aca8)",
+ "gate0": "PASS — 36 pkgs/123 entries zero-mismatch (c3d manifest e32824ba exact); remote main d156aca882f54819e6f54a46c8e4237f004cf446; OD36 promotion-and-closure authority intact (baseline 4,935 / checkpoint d156aca8 / tree 4f0fba5b / CI 48445112528-1 / closure 2026-12-10T03:05Z); worktree b6c84b28+4 digests; ruleset active strict=true, 6 ctx @15368, bypass [], governance-accept non-required; local main 3fecfeda",
+ "od36_reconciliation": "VERIFIED — single complete create-only authority record rehp1civ-a-rgh1c3d/promotion-and-closure.json (manifest e32824ba…); activation semantics: active collected baseline = 4,935, active substantive checkpoint = d156aca8 + tree 4f0fba5b + CI 48445112528/1; RGH-1C3 closed; all prior authorities preserved",
+ "documentation_inventory": {
+  "assessed": ["AGENTS.md", "ROADMAP.md"],
+  "stale_statements": [
+   "AGENTS.md L26 milestone enumeration missing RGH-1C2/RGH-1C3 -> appended to completed list",
+   "AGENTS.md L33 'all six jobs' -> 'all required jobs ... plus the implemented, non-required governance-accept aggregate' (7 jobs now execute)",
+   "AGENTS.md L38 labeled snapshot: d9a137cd/CI 48204783673/4932 -> d156aca8/CI 48445112528/4935 (RGH-1C3 via PR #239); 4932->4935 both occurrences",
+   "AGENTS.md L48 held-work list missing RGH-1C4/1C5/1D deferred stages -> added; completed parenthetical += RGH-1C3 closed 2026-12-10",
+   "AGENTS.md L53 Tier-2 clause 'path classifier and its tests' -> 'path classifier, the aggregate evaluator and their tests' (Tier-2 descriptive inventory 371/14 test_governance_*.py UNCHANGED — the +3 collected identities are in test_c5b_export_cancel.py, ordinary regression, not Tier-2)",
+   "ROADMAP.md L52 'ruleset active and unchanged' -> 'active; strict required checks + full Actions SHA pinning enabled under RGH-1C2' + appended RGH-1C3 formal-closure record (successor 58a1633, merge d156aca8, CI 48445112528, baseline 4,932->4,935, checkpoint d9a137cd->d156aca8, OD36, governance-accept non-required, scenarios->1C4, F-CI12 + run 48397299003 preserved)"
+  ],
+  "historical_refs_preserved": "all historical checkpoint/CI/baseline references (73aac41, d9a137cd, 9ca14949, 48204783673, 4,905, 4,932, IV-A closure narrative) untouched where historically accurate",
+  "descriptive_vs_mechanical": "no mechanical anchor touched; docs do not activate baselines; manifest/policy bytes untouched"
+ },
+ "tier2_disposition": "DS-26 RESOLVED — descriptive Tier-2 inventory 371 nodes / 14 test_governance_*.py files unchanged: the 3 additive collected identities (test_r4c01, test_br1c01, test_br1c02) live in backend/tests/test_c5b_export_cancel.py — ordinary regression cases, not governance-infrastructure Tier-2; scripts/ci/test_ci_governance.py (79 nodes) is outside backend collection; classification rules unchanged",
+ "candidate": {
+  "branch": "docs/pcs3-checkpoint-sync (namespace verified)",
+  "worktree": "AtomicAIStudio-pcs3 at exact accepted main d156aca8, clean",
+  "commit": "073852797a4ca1a292ae4af4d6400b9fc1c7de51",
+  "tree": "e99e547f7239c51862ffe821423ebe6a289d3b31",
+  "parent": "d156aca882f54819e6f54a46c8e4237f004cf446 (exactly one direct child)",
+  "files": "AGENTS.md +5/-5, ROADMAP.md +1/-1 — 2 files, documentation-only, zero whitespace errors, no unauthorized paths",
+  "subject": "docs: synchronize post-RGH-1C3 checkpoint descriptions",
+  "frozen": true, "amended": false, "pushed": false, "pr": false
+ },
+ "classifier_ds30": "ci-classify/v1 status=ok on committed diff (empty-inventory fallback on uncommitted diff correctly distinguished and not used): files [AGENTS.md, ROADMAP.md], groups all-false — backend/frontend/package/tauri nonapplicable; changes verification + governance-accept applicable by workflow structure; NO provider skip behavior claimed from local assessment; classifier bytes unmodified",
+ "pcs3a_v": {
+  "V1": "PASS — base d156aca8, candidate 0738527/tree e99e547f, exactly one direct-child commit, authorized subset only, clean isolated worktree, original worktree + remote main unchanged",
+  "V2": "PASS — every corrected statement reconciled to OD36 authority (checkpoint/CI/baseline/milestone/governance-accept/durability/holds); no conflicting current-state descriptions; historical statements intact",
+  "V3": "PASS — membership_sha256 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a exact; policy d3b7d962 unchanged; zero source/test/workflow/classifier/evaluator/config/dependency diffs",
+  "V4": "PASS — exact docs-only inventory (2 files), zero whitespace errors, local classifier ok, local-vs-provider distinction preserved, numstat 5/5+1/1 reconciled",
+  "V5": "PASS — 36 pkgs/123 entries; worktree b6c84b28+4; remote main d156aca8; branch impl/rgh1c3-ci-governance-accept at 58a1633; settings unchanged; baseline 4,935 + checkpoint d156aca8 active; RGH-1C3 closed; governance-accept non-required; no stage activated"
+ },
+ "mandatory_decision": "ACCEPT — Gate 0/0A PASS; DS-21..32 satisfied; minimal authorized diff; frozen candidate; V1..V5 PASS; all preservations verified; no provider execution; no substantive promotion",
+ "pcs3b_proposal": "push 0738527 to docs/pcs3-checkpoint-sync + one PR -> natural PR run: expect changes+ governance-accept actual execution, backend/frontend/tauri/package legitimately skipped (nonapplicable) — verify aggregate correctly accepts nonapplicable skips; do NOT claim backend regression credit; verify synthetic-merge binding + accept-result ci-accept/v2; transferable 1C4 evidence: docs-only applicability, nonapplicable-skip acceptance, independent agreement, aggregate-on-skips, changes-binding — assessed under that future authorization only",
+ "pcs3c_3d_proposal": "PCS-3C controlled integration + fresh merged-main acceptance (main-push semantics: classifier full-applicability expected — do NOT assume docs-only classification on push); PCS-3D formal docs-sync closure; substantive checkpoint d156aca8 + baseline 4,935 preserved throughout; docs merge is NOT a substantive promotion",
+ "outcome": "PASS — bounded post-RGH-1C3 descriptive documentation synchronization completed; exact local documentation-only candidate 0738527 frozen and accepted; substantive checkpoint d156aca8 and collected baseline 4,935 preserved; mechanical authorities unchanged; candidate eligible for separate PCS-3B publication and provider acceptance authorization. Not pushed; no PR; no provider execution; remote main unchanged; RGH-1C3 closed; governance-accept non-required; RGH-1C4 not activated; Track A deferred; IV-B onward held."
+}

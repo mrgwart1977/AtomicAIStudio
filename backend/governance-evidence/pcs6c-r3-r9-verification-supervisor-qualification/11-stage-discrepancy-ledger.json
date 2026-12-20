@@ -1,0 +1,33 @@
+{
+ "stage_findings": [
+  {
+   "id": "OD148-D1",
+   "desc": "supervisor.py STARTUPINFO dwFlags=1 (STARTF_USESHOWWINDOW) instead of STARTF_USESTDHANDLES(0x100) — workload stdout/stderr never redirected to designated wl-*.log; output preserved only incidentally via inherited console handles in sup-stdout.log",
+   "impact": "VS-13 mandatory case FAIL — partial-stdout preservation via designated path not demonstrated",
+   "status": "OPEN — correction requires separate owner authorization (zero correction after mandatory failure)"
+  },
+  {
+   "id": "OD148-D2",
+   "desc": "harness run_case wait cap 300s < VS-01's required 1800s observation — TimeoutExpired recorded HARNESS-ERROR although the in-flight supervisor execution completed correctly (PASS, observe 1800.017s)",
+   "impact": "false FAIL record for VS-01; underlying behavioral evidence valid",
+   "status": "recorded — harness defect, not supervisor behavior"
+  },
+  {
+   "id": "OD148-D3",
+   "desc": "source-seal.json mislabeled runtime Python 3.12.16 (uv); all executions actually ran C:\\Python314\\python.exe 3.14.7 (PATH-resolved)",
+   "impact": "runtime identity in first seal doc incorrect; corrected in 03/04 docs",
+   "status": "corrected-in-evidence"
+  }
+ ],
+ "program_findings_preserved": [
+  "F-2-766/768/778 OPEN",
+  "F-2-777 locally corrected",
+  "F-2-770..776 preserved",
+  "F-2-779..785 preserved",
+  "F-2-786 RESOLVED-transcription",
+  "F-2-787/788/789 permanent",
+  "OD141-V6,OD144-V6,49464062375/1 unsuccessful/ineligible",
+  "102/30/72 execution accounting",
+  "U3 pwsh-7 absent"
+ ]
+}

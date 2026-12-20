@@ -1,0 +1,88 @@
+{
+ "artifact": "rehp1e1-artifact-custody",
+ "schema": "rehp1e1-artifacts/v1",
+ "created_utc_observed": "2026-12-12T16:22:18Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "artifacts": {
+  "16626031802": {
+   "name": "governance-evidence-backend-314-48991031786-1",
+   "zip_size": 185755,
+   "zip_sha256": "32478a122980b40602c7daaa1e5ea7449f247a493ea5614dca6cdb64c8cb3b7d",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "evidence-backend-314.jsonl": {
+     "size": 3117795,
+     "sha256": "4eac514693ac9f28f6d932f765cc285466db269bb879ea488326da53b1cdfba0"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625816285": {
+   "name": "governance-evidence-backend-312-48991031786-1",
+   "zip_size": 185754,
+   "zip_sha256": "fd1c79899cc817dc6812a65e91ec83d3953151a0115aceb2aeb21cc032595f6d",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "evidence-backend-312.jsonl": {
+     "size": 3117795,
+     "sha256": "cff2408ac2fa00399322986d9aaa74767ae5471973c0619201296c239cf2bab9"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625793458": {
+   "name": "governance-accept-48991031786-1",
+   "zip_size": 431,
+   "zip_sha256": "db784eb2876a6e07d7213212bd9b72c70fa70d0d466cbbca6149451ebee92c48",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "accept-result.json": {
+     "size": 873,
+     "sha256": "575264a9f69a54b112f5f26417432089b9c6125e682d8b9ccc24f35ff4db6582"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625717467": {
+   "name": "environment-identity-backend-312-48991031786-1",
+   "zip_size": 1687,
+   "zip_sha256": "82b690a285a26b4910e34dcb33cfcbb94a06ba2d0bc85c06857ab6daba12d5a4",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "env-backend-312-48991031786-1.json": {
+     "size": 5294,
+     "sha256": "3ca982fd54ac6044758e4b4b0c3c4d26c23c6d2d694d48c119b8d9d31c916e29"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625529622": {
+   "name": "environment-identity-backend-314-48991031786-1",
+   "zip_size": 1615,
+   "zip_sha256": "914d5453423a63373b1452ed09ee6a63ec0d606cf235d2c0e36affc6b16e4dea",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "env-backend-314-48991031786-1.json": {
+     "size": 4891,
+     "sha256": "fa2932efb36443acd433119c6a72ef9e45efdfa094a57b5e3b6a4d8601d4adc0"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16623157756": {
+   "name": "classification-48991031786-1",
+   "zip_size": 358,
+   "zip_sha256": "da7dfeff389bc5eed120867ca43d06844decccb394ff2fff7978dd094c69825d",
+   "expires_at": "2027-03-12T15:22:42Z",
+   "members": {
+    "classify-result.json": {
+     "size": 371,
+     "sha256": "85acf91b35d9634782152a4f6d4351390219a6564bc340bef61b46ca9d8e5d28"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  }
+ },
+ "inventory": "6/6 expected artifacts present (backend-only applicability confirmed); zero unexpected artifacts; no package artifacts (package leg legitimately skipped)",
+ "distinction": "raw zip archives preserved separately from extracted member records; member digests recorded independently; artifact self-assertions never used as own validation authority - all expectations externally supplied"
+}

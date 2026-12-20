@@ -1,0 +1,54 @@
+{
+  "artifact": "rehp1c0-a13-a15",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [14, 15, 16],
+  "a13_independent_evaluation_result": {
+    "dimensions": {
+      "evaluation_status": ["COMPLETE", "PARTIAL_INPUT", "REFUSED"],
+      "requirement_coverage": ["ALL_SATISFIED", "REQUIRED_MISSING", "CONDITIONAL_MISSING", "OPTIONAL_MISSING"],
+      "artifact_integrity": ["ALL_VERIFIED", "IDENTITY_ONLY", "MISMATCH", "UNVERIFIABLE"],
+      "evidence_association": ["ALL_RESOLVED", "DANGLING_REFERENCE", "AMBIGUOUS_ASSOCIATION"],
+      "execution_compliance": ["COMPLIANT", "BUDGET_DEVIATION", "UNAUTHORIZED_EXECUTION", "INVENTORY_INCOMPLETE", "MISSING_EXIT_STATUS"],
+      "temporal_integrity": ["CONSISTENT", "UNCERTAIN_SKEW", "LABEL_INCONSISTENCY", "NONCOMPARABLE_CLOCK", "CAUSAL_VIOLATION"],
+      "exception_handling": ["NONE_OBSERVED", "ALL_ASSOCIATED_RATIFIED", "UNRATIFIED_DEVIATION", "INVALID_EXCEPTION"],
+      "owner_acceptance": ["NOT_EVALUATED"]
+    },
+    "permitted_combinations": "each dimension independently set; aggregate findings list (bounded) never collapses dimensions; owner_acceptance is always NOT_EVALUATED — no input may produce another value",
+    "non_override_rules": [
+      "zero child exit does NOT override incomplete custody (exit_status=OBSERVED 0 + output_custody=PARTIAL -> custody finding stands)",
+      "green CI conclusion does NOT override missing required canonical evidence",
+      "ratified exception does NOT convert a historical violation into compliance — disposition is NONCOMPLIANT_RATIFIED (A9)"
+    ]
+  },
+  "a14_resource_sensitivity_bounds": {
+    "justification": "reuse REHP-1B ceiling philosophy; per-evaluation limits below sit within them; exhaustion disposition per field is fail-closed REFUSED with LIMIT_EXCEEDED finding (no partial silent results)",
+    "proposed_bounds": {
+      "requirements_size_bytes": 131072, "manifest_size_bytes": 1048576,
+      "artifact_count": 4096, "evidence_associations": 16384,
+      "execution_records": 1024, "ci_jobs": 64, "ci_attempts": 16,
+      "metadata_depth": 16, "metadata_nodes": 4096,
+      "string_chars": 8192, "integer_abs": 9223372036854775807,
+      "findings_count": 2048, "exception_records": 256,
+      "temporal_events": 8192, "artifact_measurement_max_bytes": 1073741824,
+      "directory_entries": 10000, "result_size_bytes": 262144
+    },
+    "sensitivity": {
+      "raw_sensitive_evidence": "never embedded; classification restricted; only identity + provenance recorded",
+      "redacted_derivatives": "bounded single-line redacted summaries permitted under declared policy",
+      "low_entropy_secret_digests": "PROHIBITED — digest of guessable content enables brute-force recovery; such evidence records carry no digest",
+      "exception_text": "bounded_reason()-style single-line cap; closed-classification preferred over free text",
+      "no_credentials": true, "no_exhaustive_secret_detection_claim": true
+    }
+  },
+  "a15_schema_evolution": {
+    "supported_versions": "each record's schema field is version-pinned; evaluator holds a supported-version set per record family",
+    "unknown_version": "hard refusal (REFUSED + UNSUPPORTED_SCHEMA), precedent: manifest/policy validators",
+    "field_evolution": "unknown REQUIRED-field additions = new version (refusal under old); unknown OPTIONAL fields within a version may be refused-by-default (strict unknown-field rejection precedent from ecg-spec/manifest/policy validators)",
+    "canonical_identity_changes": "any change to canonical encoding or digest scope is a NEW schema version; old-version records keep old-version digests — no re-digesting historical evidence",
+    "historical_interpretation": "records evaluated under their own declared version; adapters are read-path compat functions, explicitly versioned",
+    "forward_compat": "not claimed; readers may not assume newer records are safe to interpret",
+    "supersession": "explicit supersedes edges (UEM-R7); independent version association per record",
+    "no_rewrite": "historical evidence, protected membership and disposition policy are NEVER modified to conform",
+    "future_adapter": "a v1->v2 interpretation adapter is identified as a possible future component if v2 is ever authorized; none implemented"
+  }
+}

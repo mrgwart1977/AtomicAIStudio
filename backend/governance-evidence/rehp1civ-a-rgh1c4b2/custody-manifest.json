@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ-a-rgh1c4b2",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T13:44:46Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1c4b2",
+ "entries": [
+  {
+   "path": "raw/actions-permissions-before.json",
+   "sha256": "cda4ec59adc22ede75866cb57bfbf92ea5d982ecfb6446f36b30c9217f550ea3",
+   "bytes": 68
+  },
+  {
+   "path": "raw/mutation-response.txt",
+   "sha256": "41d9df87d618b511bfbb91e4e9c09f700c0ae5dffa44b3aeef31af9dbca9e692",
+   "bytes": 2912
+  },
+  {
+   "path": "raw/repo-before.json",
+   "sha256": "f8c56eb48b7b499d94b13394de010c3ab5f2932012997e635b83748dea68de89",
+   "bytes": 6273
+  },
+  {
+   "path": "raw/ruleset-26991619-after.json",
+   "sha256": "a43e20c6e5657c4c6b68fec92620603733bcc73bc92b6668ecf59c35a7dbaf80",
+   "bytes": 1521
+  },
+  {
+   "path": "raw/ruleset-26991619-before.json",
+   "sha256": "b5ddd0abd1df1ab6c9583c79fe34cdc3cbd5215057f41c82c98cea6b94389f9b",
+   "bytes": 1466
+  },
+  {
+   "path": "raw/ruleset-26991619-payload.json",
+   "sha256": "b560aceb7741b406d290feae7fc9c5301ed9eebc302dd8d25e259007495ec6c0",
+   "bytes": 1489
+  },
+  {
+   "path": "raw/ruleset-26991619-preflight.json",
+   "sha256": "b5ddd0abd1df1ab6c9583c79fe34cdc3cbd5215057f41c82c98cea6b94389f9b",
+   "bytes": 1466
+  },
+  {
+   "path": "raw/workflow-permissions-before.json",
+   "sha256": "f6e178fc1e56cf43900da383f85398b61de9ae61c6b8433116c1856605745924",
+   "bytes": 80
+  },
+  {
+   "path": "rgh1c4b2-transition-record.json",
+   "sha256": "96ce2caaea70d491896bcd924c11dd5cb9a7fd250be1667a5d13221a35f0f9a2",
+   "bytes": 11346
+  }
+ ],
+ "entry_count": 9
+}

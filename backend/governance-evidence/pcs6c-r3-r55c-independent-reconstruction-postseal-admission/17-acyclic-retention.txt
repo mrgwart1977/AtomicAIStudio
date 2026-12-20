@@ -1,0 +1,28 @@
+=== ACYCLIC RETENTION BOUNDARY (§97-§98) ===
+
+INCLUDED IN ADMITTED ARCHIVE BOUNDARY: the 3,926-ref/3,182-
+object base population (inventory 33142759…) — nothing more.
+
+PENDING — supplemental execution population (proposed, NOT
+executed): the 36 predecessor files (16 R55B8 + 20 OD210-C1).
+
+PENDING — future successor contributions (enumerated, not
+archived): all physical files of THIS R55C package incl. its
+manifest; future supplemental execution records + completion
+evidence. Each requires: exact enumeration → sha256+size →
+sensitivity disposition → dedup → bounded owner authority →
+append-only incorporation (new objects + new index version;
+sealed objects never rewritten).
+
+NO circular dependency: this package's manifest cannot be in
+an inventory sealed before it exists — cutoff declared above.
+No unbounded future-file reserve.
+
+INCIDENT SELF-REPORT (transparency): during this stage one
+1-byte stray file was momentarily written inside the sealed
+OD210-C1 package dir by an editing slip; detected and deleted
+within seconds, BEFORE any reconstruction reliance. The file
+was never manifest-bound; package verified 19/19 + 20
+physical post-removal (re-verified in 01). Recorded as a
+procedural deviation with zero evidence impact — the sealed
+population is unchanged and complete.

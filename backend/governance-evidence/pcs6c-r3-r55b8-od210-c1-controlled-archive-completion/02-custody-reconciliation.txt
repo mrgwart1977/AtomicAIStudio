@@ -1,0 +1,38 @@
+=== CUSTODY CHECKPOINT RECONCILIATION (§11-§15) ===
+
+R55B8 semantic contribution: 15 manifest-defined entries, each
+a file-entry semantic record → +15 STATICALLY VERIFIED under
+all custody models (manifest itself = physical member, not a
+16th entry).
+
+CHECKPOINT (carried + verified contribution):
+  packages                    210 + 1  = 211  ✓ expected
+  historical ledger         3,216 + 15 = 3,231 ✓ expected
+  previously reconciled     3,012 + 15 = 3,027 ✓ expected
+  canonical v1              3,006 + 15 = 3,021 ✓ expected
+  canonical v2              3,038 + 15 = 3,053 ✓ expected
+  canonical v3 provisional  3,040 + 15 = 3,055 ✓ expected
+    = STATICALLY VERIFIED SUCCESSOR CARRY-FORWARD.
+    Measured v3 boundary remains 2,996 through R55B4
+    (ebb1688e… / 18,219 B / payload d840d47f / 2/2 identical).
+    No v4. No new canonical invocation.
+
+NINE VARIANCES (mechanical, all hold):
+  H−R   3,231−3,027 = 204  ✓
+  H−v1  3,231−3,021 = 210  ✓
+  H−v2  3,231−3,053 = 178  ✓
+  H−v3  3,231−3,055 = 176  ✓
+  R−v2  3,027−3,053 = −26  ✓
+  R−v3  3,027−3,055 = −28  ✓
+  v2−v1 3,053−3,021 = +32  ✓
+  v3−v1 3,055−3,021 = +34  ✓
+  v3−v2 3,055−3,053 = +2   ✓
+
+Canonical attribution preserved: 2,971 digest-bearing +
+2 external CI (rr07a retained_failure_evidence, digest-less
+composite — corrected attribution preserved) + 7 R55B3 +
+16 R55B4 = 2,996. Not reinterpreted as placeholders.
+Findings: i5 closure-eligible, i6 CLOSED, i7 OPEN bounded-
+nonblocking, i8/i9/i10 CLOSED-RECONCILED, v1/v2 defects
+CLOSED-RECONCILED-PROSPECTIVE — preserved. 27-reference
+population A×21/C×5/F×1 preserved.

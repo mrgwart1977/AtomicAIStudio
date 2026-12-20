@@ -1,0 +1,27 @@
+{
+ "residual_processes": "none — final Win32_Process sweep for supervisor.py/wl_* returned zero rows",
+ "vs01_supervisor": "exited cleanly at ~22:23:5x local after verdict PASS",
+ "r3r5_state": [
+  "D .gitignore",
+  " D AGENTS.md",
+  " D CHANGELOG.md",
+  " D CODE_OF_CONDUCT.md",
+  " D CONTRIBUTING.md",
+  " D LICENSE",
+  " D README.md",
+  " D ROADMAP.md",
+  " D SECURITY.md",
+  " D THIRD-PARTY-NOTICES.md",
+  "?? backend/governance/__pycache__/",
+  "?? scripts/ci/__pycache__/"
+ ],
+ "r3r5_10_deletions_unrestored": true,
+ "r3r5_incidental_untracked": [
+  "backend/governance/__pycache__/",
+  "scripts/ci/__pycache__/ — untracked only; not a tracked-file restoration"
+ ],
+ "worktrees": "all preserved incl. r3r2/r3r5/r3r7 @55c0c230, b6c84b28 dirty state, 3fecfeda",
+ "main_worktree": "standing b6c84b28 dirty state preserved; zero new tracked edits by this stage",
+ "no_unauthorized_restoration": true,
+ "environment_remediation": "none claimed"
+}

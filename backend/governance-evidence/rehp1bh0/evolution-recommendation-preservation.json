@@ -1,0 +1,90 @@
+{
+  "artifact": "rehp1bh0-evolution-recommendation",
+  "schema": "rehp1bh0-final/v1",
+  "deliverables": [23, 24, 25, 26, 27, 28, 29],
+  "created_utc_observed": "2026-12-06T17:55:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "a_sec26_requirement_evolution": {
+    "assessed_responsibilities": [
+      {"r": "persistent authorization lineage", "existing_coverage": "partial (R5 digest + R10 namespace; no lineage)", "recommendation": "extend ECG-R17 definition rather than new identifier - lineage IS R17's content", "proposed_wording": "ECG-R17 amended: authorization-identity continuity including parent/child lineage, supersession, and namespace-relationship records", "deps": "none", "rationale": "R17 already open; amending an OPEN requirement is cleaner than a new identifier"},
+      {"r": "atomic stop-and-reservation coordination", "existing_coverage": "none (R28 names latch only)", "recommendation": "NEW identifier ECG-R33 (proposed): 'atomic coordination of persistent stop-state observation with execution reservation at a single lock-held linearization point'", "deps": "R28, R1, R9", "rationale": "distinct mechanism responsibility not covered by any existing definition"},
+      {"r": "crash-consistent stop state", "existing_coverage": "partial via R28 wording + R3 indeterminate semantics", "recommendation": "fold into R28 implementation + R33; no new identifier", "deps": "R3/R11", "rationale": "a property of the latch mechanism, not a separate contract"},
+      {"r": "scoped recovery capability", "existing_coverage": "R30+R31+R32 cover binding/allowance/CI", "recommendation": "no new identifier; unify under R30 family wording in stage spec", "deps": "R30/R31/R32", "rationale": "existing identifiers adequate after reconciliation"},
+      {"r": "semantic execution profiles", "existing_coverage": "R23/R24/R26/R27 cluster", "recommendation": "no new identifier; single profile mechanism binding all four", "deps": "R5", "rationale": "existing cluster adequate"},
+      {"r": "preparation-versus-execution separation", "existing_coverage": "partial (operation classes implied by R24/R29)", "recommendation": "NEW identifier ECG-R34 (proposed): 'declared operation classes distinguish preparation from execution; preparation operations are budget-accounted and prohibited from spawning execution'", "deps": "R24/R29", "rationale": "no existing definition names this responsibility"},
+      {"r": "terminal evidence publication failure handling", "existing_coverage": "R11 covers failure modes; capacity-headroom reservation is new", "recommendation": "amend within R11/R14 wording in stage spec; no new identifier", "deps": "R11/R14", "rationale": "extension of existing contracts"},
+      {"r": "authorization expiry and revocation", "existing_coverage": "none", "recommendation": "NEW identifier ECG-R35 (proposed): 'authorization expiry and revocation records, checked at the reservation linearization point, create-only and non-retractable'", "deps": "R17, R33", "rationale": "distinct responsibility with no existing home"},
+      {"r": "enforcement coverage inventory", "existing_coverage": "none", "recommendation": "NEW identifier ECG-R36 (proposed): 'declared execution-path coverage model enumerating mediated and unmediated paths, maintained as evidence'", "deps": "none", "rationale": "documentation-as-contract responsibility (DEC-258)"},
+      {"r": "independent bypass detection", "existing_coverage": "none; partly ECG-R21 territory", "recommendation": "defer to REHP-1D/1E + G1-R1; no identifier now", "deps": "G1-R1, adoption", "rationale": "requires operational prerequisites not held"}
+    ],
+    "proposed_new_identifiers": ["ECG-R33 (stop-reservation atomicity)", "ECG-R34 (preparation-vs-execution)", "ECG-R35 (expiry/revocation)", "ECG-R36 (coverage inventory)"],
+    "no_identifier_assigned_yet": "identifiers are PROPOSED for owner ratification - none assigned under this authorization (DEC-251)"
+  },
+
+  "a_sec27_architecture_recommendation": {
+    "selected": "Alternative C - integrated persistent authorization+reservation+stop-latch+recovery within cooperative ECG boundary",
+    "rejected": "A (demonstrated ineffective), B (fails DEC-252), D (not currently feasible; needs adoption prerequisites)",
+    "responsibility_boundaries": "per A4 - ECG custody/enforcement only; acceptance always external",
+    "state_model": "existing disposition dimensions + latch state {UNSET|ENGAGED|UNCERTAIN(fail-closed)} + lineage/revocation/expiry record sets",
+    "authority_model": "form-validated local assertions + lineage binding + scoped recovery; authenticated provenance gated on G1-R1",
+    "locking_atomicity": "existing per-namespace OS lock; ALL stop/reservation decisions at lock-held linearization point",
+    "recovery_model": "non-transitive lineage-child capability; preserves latch; never replenishes original budget; single-use",
+    "evidence_model": "all new records create-only published+verified under existing publication contract",
+    "explicit_guarantees": [
+      "no covered launch while latch committed-ENGAGED at reservation point",
+      "budget exhaustion/duplication/uncertainty refused under concurrency",
+      "direct-child exit custody and independent dispositions",
+      "non-replacing verified evidence publication",
+      "scoped recovery bypass bounded to named exec scope"
+    ],
+    "explicit_non_guarantees": [
+      "no prevention of unmediated external/direct-terminal execution",
+      "no automatic termination of already-running children on latch",
+      "no process-tree containment (ECG-PCT)",
+      "no authenticated owner provenance (G1-R1)",
+      "no guaranteed terminal record under external filesystem failure",
+      "no power-loss durability beyond namespace atomicity"
+    ],
+    "environmental_assumptions": "NTFS local volume; msvcrt locking; cooperative writer exclusion inside evidence root; GitHub behavior external",
+    "deferred": "ECG-R20/21/22, ECG-PCT, R18 residual, bypass detection, authenticated trust root",
+    "staged_sequence": "H1 -> H2 -> H3 -> H4 as specified",
+    "remaining_owner_decisions": "listed in deviations section"
+  },
+
+  "a_historical_preservation": {
+    "preserved_verbatim": "all accepted checkpoints, branches, worktrees, original evidence, ratified limitations, stopped sources, E1/E2 failures, E3 separate authority+result, CI cancellation, targeted recovery, cross-attempt association, merged-main evidence, Stage R timestamp discrepancy, normalization phrasing, three guard coverage limitations",
+    "fingerprints_recomputed_prior": "multiset 586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 / pathbound 314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 - exact accepted recipes, complete authoritative identities",
+    "no_cleanup_no_rewrite": true
+  },
+
+  "a_contracts_non_activation": {
+    "fingerprint_units": 10, "contract_families": 8, "cached_semantics": "preserved", "migration": "0030_u4",
+    "production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished",
+    "trusted_enrollment": "unestablished", "installation_publication": "not_performed"
+  },
+
+  "a_deviations_and_limitations": [
+    "ECG-R16 definition recovered from scenario-map + implementation records rather than a standalone spec paragraph - classified, not invented",
+    "final regression counts provisional pending implementation-specific reconciliation",
+    "verification cost figures are historical-duration estimates, not guarantees",
+    "coverage inventory depends on honest boundary statements; unmediated paths remain preventable-nowhere",
+    "lineage scope enforcement across wholly-unrelated namespaces is bounded (cooperative limitation)",
+    "CI recovery association is detective, not preventive",
+    "POSIX locking for new record types is best-effort mirroring existing pattern",
+    "temporal monotonic anchor is process-local; cross-process ordering remains publication+lineage based",
+    "owner-issued latch engagement for 'external' triggers is represented but its authority is procedural, not authenticated (G1-R1)"
+  ],
+
+  "a_remaining_owner_decisions": [
+    "architecture ratification for Alternative C before ANY implementation",
+    "ratify proposed identifiers ECG-R33/R34/R35/R36 + amended ECG-R17 wording",
+    "ratify stage allocation H1..H4 and whether H1+H2 may combine into one PR",
+    "ratify new source files (input_profile.py, ci_recovery.py) and test file additions",
+    "ratify schema evolution ecg-spec/v2 + ledger record families",
+    "decide R20 handling (inside H-scope vs deferred)",
+    "decide whether the three schema-reachable AEC guards get a separately authorized correction milestone",
+    "decide CIPR timing relative to H stages",
+    "ratify or amend the cooperative-boundary honesty statements before any adoption-stage reliance"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "authority": "DEC-REHP2-P-R4-OD94",
+ "collection_arithmetic": "5040 -> 5070 (+30 OD87) -> 5090 (+20 OD89) -> 5110 (+20 OD91) -> 5122 (+12 OD91) -> 5138 (+16 OD93: 10 dep_lock + 6 verifier)",
+ "family_arithmetic": "dep_lock file nodes 81 -> 91 (+10 S126..135); verifier file nodes 164 -> 170 (+6 S136..141); mandatory 32 unchanged; IV45/1D42/1E30/foundation30 preserved",
+ "findings": [
+  "F-2-172",
+  "F-2-173",
+  "F-2-174"
+ ],
+ "kind": "arithmetic/v1",
+ "packaging_inventory": {
+  "backend-312 record entries": 41,
+  "backend-314": 41,
+  "explanation": "inventory = locked wheels (39/39/38) + editable project + declared ambient resolver identities; comparison surface packaging-vs-ci verdict pass, zero declared-but-absent either direction",
+  "package": 40,
+  "raw_observation": "provider packaging comparison uses backend-312 reference (41 entries, sha256 recomputed)"
+ },
+ "step_arithmetic": "42 harness records = backend-312 x14 + backend-314 x14 + package x14 (12 dep steps + 2 comparison invocations); 41 exit-0 + 1 exit-2 (compare-packaging invoked with CI-only --producer-job flag against honest local record \u2014 harness flag-specification defect, superseded by corrected invocation producing packaging-package.json verdict pass; not a candidate defect)"
+}

@@ -1,0 +1,23 @@
+{
+ "artifact": "rehp1bh4-formal-closure",
+ "schema": "rehp1bh-closure-final/v1",
+ "created_utc_observed": "2026-12-08T01:38:00Z",
+ "closure_effective_time_utc": "2026-12-08T01:38:00Z",
+ "timestamp_provenance": "machine-observed UTC at record creation; no backdating (F179)",
+ "dec": "DEC-REHP-1134..1135 (Stage C1)",
+ "result": "REHP-1B-H4 FORMALLY CLOSED",
+ "bindings": {
+  "h4_implementation_pr": 234,
+  "h4_candidate": "7c48da7385852cbf592c4772ecd7e6fb660b8981",
+  "h4_merge_commit": "9ca149498185522a21293b1df08e408f896c5565",
+  "h4_technical_acceptance": "DEC-REHP-1026..1065; merged-main run 47936776375/1 all six executed success",
+  "hx_activations": "HX-01..HX-06 occurrence-scoped historical exceptions preserved (no retroactive compliance)",
+  "h4_acceptance_manifest": "60e4f08a136b3d52de45ec304ebcda42f0b6d8e11e8c01438ead226b509ff3d5 @3807B/17",
+  "documentation_pr": 235,
+  "documentation_candidate": "754ea47e4ce542534d247a448da3d66fc3a7904e",
+  "documentation_merge": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 parents [9ca14949,754ea47] tree e1586a3a",
+  "fresh_merged_main_verification": "47954765231/1 all six executed success; both canonicals 4905/4895+10s/0f/2190/26-H4 exitstatus 0",
+  "unchanged_baseline": "baseline-association.json (4905-collection baseline, no promotion)"
+ },
+ "boundary": "formal closure only; no operational adoption, no qualification, no production activation"
+}

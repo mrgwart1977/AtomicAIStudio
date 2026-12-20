@@ -1,0 +1,17 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "06-admission-state",
+ "schema": "arch/v2",
+ "atomic_admission": "single locked section in launch_supervisor/launch_external: roster+state+ABORT+deadline+budget decided atomically; launches appended in-lock",
+ "call_sites": {
+  "CreateProcessW": "OwnedSupervisor only",
+  "OwnedSupervisor(": "launch_supervisor only",
+  "Popen": "launch_external only",
+  "subprocess.run": "external_run + sequencer._launch_nested (accounted)"
+ },
+ "check_to_use": "no gap - decision and creation under same lock; inj thread performs no launches",
+ "finalization": "no process creation in finalize()",
+ "state_model": "37 identities QUEUED->RUNNING->terminal; append-only history[] per transition (mono t); PASS->FAIL post-check override recorded with reason; primary-failure precedence via record()+secondary[]",
+ "unexecuted_reasons": "explicit reason field mandatory on every NOT-EXECUTED/ABORTED",
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

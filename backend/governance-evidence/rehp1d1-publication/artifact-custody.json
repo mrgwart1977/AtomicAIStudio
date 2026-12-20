@@ -1,0 +1,16 @@
+{
+ "schema": "rehp1d1-artifact-custody/v1",
+ "run_id": 48915284345,
+ "attempt": 1,
+ "artifacts": [
+  {"id": 16590319624, "name": "classification-48915284345-1", "bytes": 378, "zip_sha256": "2d50c91c6d2093ca0e1524e148ff194bee4b96a70b22b592b41c6f75ba475c8f", "member": "classify-result.json", "member_sha256": "92c3361bc52344a9a8b650f897af3d85d981d09bd5b891ccb0093958ed5c15cd"},
+  {"id": 16592294667, "name": "governance-evidence-backend-312-48915284345-1", "bytes": 184562, "zip_sha256": "e87163a4f724c01312d78af628adeca46adf70117ba02b21540405c57fb5eeaa", "member": "evidence-backend-312.jsonl", "member_sha256": "aafcdad0bd0fddb3fe2859c934f896566c7037b7a441279cb7cab1f79cd8b2e9"},
+  {"id": 16591984816, "name": "governance-evidence-backend-314-48915284345-1", "bytes": 184563, "zip_sha256": "194e22331ffde2a10ea4a3d859cfe0052c2e3c4b5663d0ce1b2d20b045865bf9", "member": "evidence-backend-314.jsonl", "member_sha256": "dbe6f771318eed179378d51c65fb68fc9f9c1bfcaeaa5853437da33dd85cd9ae"},
+  {"id": 16593490311, "name": "environment-identity-backend-312-48915284345-1", "bytes": 1689, "zip_sha256": "a86cf093475adf03f44ce9542e35f16b494723657c830064f8aee537af7dfc35", "member": "env-backend-312-48915284345-1.json", "member_sha256": "3bf0c04ac2afa6883b8e04a81ee81bd868efa4151e7f58c081dd11c4bcabbd1c"},
+  {"id": 16592614094, "name": "environment-identity-backend-314-48915284345-1", "bytes": 1616, "zip_sha256": "7d0bfae7aa7720096ae02454d283f2e45c5ab33913b336e7210f64c94bc48403", "member": "env-backend-314-48915284345-1.json", "member_sha256": "778af5fb10ecc4752309276391f1961440c5dd243f38b9315c32d40be9f389a4"},
+  {"id": 16591036519, "name": "environment-identity-package-48915284345-1", "bytes": 1691, "zip_sha256": "cb40138667da4ab7aaca6613c6b39c1c51e1c312dbf118512ae76063b3d36184", "member": "env-package-48915284345-1.json", "member_sha256": "6c4230eb0fc0c6e4824d401dc0a310d7f5adda557be74954e749f504c5df6b73"},
+  {"id": 16593109894, "name": "governance-accept-48915284345-1", "bytes": 414, "zip_sha256": "882aea6f94aa5efcb2e2a7c19afbb2cbab6ba2e2e4ec57f1edd3a40923db72a4", "member": "accept-result.json", "member_sha256": "2ab8e37bc67d4e4acb9e19a0be10b210295bb8fe1e76df8ceafc001a2b63bf5c"},
+  {"id": 16591026441, "name": "atomic-dream-engine-nsis", "bytes": 76739881, "zip_sha256": "8127c5dc51b60d139a64a591376d6d59f5ff6a6bb3d12d442c13c0bffa0709c6", "disposition": "retention only; not installed, executed, distributed or activated"}
+ ],
+ "expected_set": "8 artifacts (classification, governance-accept, governance-evidence x2, environment-identity x3, NSIS installer) — exact match to actual inventory"
+}

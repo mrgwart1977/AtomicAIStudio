@@ -1,0 +1,38 @@
+=== EXACT ACTUAL vs ADMITTED (§166-§167) ===
+
+| Metric | Admitted | Actual |
+|---|---:|---:|
+| supp source files | 59 | 59 |
+| supp unique objects | 59 | 59 |
+| supp payload bytes | 1,673,602 | 1,673,602 |
+| supp index bytes | 15,093 | 15,093 |
+| supp metadata bytes | 1,002 | 1,002 |
+| supp retained/dest | 1,689,697 | 1,689,697 |
+| terminal files/dest | ≤60 | 19 |
+| terminal payload bytes/dest | ≤8,388,608 | 66,533 |
+| terminal index bytes/dest | ≤16,384 | 4,866 |
+| terminal receipt bytes/dest | ≤4,096 | 507 / 506 |
+| total retained/dest | ≤10,098,785 | 1,761,603 / 1,761,602 |
+| combined retained | ≤20,197,570 | 3,523,205 |
+| logical writes | ≤491 | 327 (162+165) |
+| verification reads | ≤246 | 164 (82+82) |
+| combined duration | ≤300 s | 12.47 s (shared T0) |
+| primary occurrences | 1 | 1 |
+| backup occurrences | 1 | 1 |
+| retries | 0 | 0 |
+
+Separately bounded classes (§72): source-consumption reads
+primary 80 (59+19+2 blobs) + backup transfer reads 81
+(59+idx+meta+termidx+19) = 161 content reads + 159 stats
+(78+81) — inline-hashed single-pass per §73, not counted
+in 246. Local evidence-output ops: 2 runstate files +
+this package's members (~20) — under admitted successor
+namespace authority. Peak temp: 1 .tmp ≤ ~0.8 MB; actual
+residue 0; dels 0.
+
+INTEGRITY ACTUALS (§167): supplemental object verification
+complete 59/59/dest unsampled read-back; terminal 19/19;
+index/meta/termidx/receipt verified; logical mappings
+59+19 resolved per dest; missing 0; unexpected 0; digest
+mismatch 0; size mismatch 0; temp residue 0; failures 0;
+suppressed operations 0.

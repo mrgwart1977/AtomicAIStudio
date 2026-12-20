@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1civ-a-r551b-freeze-activation",
+ "schema": "rehp1civ-a-r551b-fa/v1",
+ "created_utc_observed": "2026-12-08T22:56:05Z",
+ "ACTIVATED": true,
+ "bound_candidate": {
+  "commit": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "parent": "10951e334456855e9e1a6eb42d0f008bd6f85f3d"
+ },
+ "freeze_source": "rehp1civ-a-r551a/successor-freeze-proposal.json (custody 99549242) + rehp1civ-a-r551b/pre-activation-reconciliation.json (op-id mapping supplement)",
+ "environment": "workdir C:/Projects/atomic-ai-studio/AtomicAIStudio-r544/backend; .venv-r544/Scripts/python (3.14.7); pytest 9.2.0; sqlalchemy 2.1.10; fastapi 0.165.2; opentelemetry-api 1.45.3; editable->r544 finder; ffmpeg fixture fcdcbcb2496582fc",
+ "frozen_operations": {
+  "V1-1B": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests --collect-only -q",
+   "expect": "4,932 ids; FR01+FR02+test_composite_cancel_during_render_cleans_output+test_composite_masked_exit_cancel_cleans_output present; exit 0"
+  },
+  "V2-1B": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests/test_n1d_composite.py tests/test_c5b_export_cancel.py tests/test_c5b_export.py -x -q",
+   "expect": "70 passed (31+14+25), 0 failed, 0 skipped, exit 0"
+  },
+  "V3-1B": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -x -q",
+   "expect": "87 passed, 0 failed, exit 0"
+  },
+  "V4-1B": {
+   "ops": [
+    ".venv-r544/Scripts/python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified — exit 0",
+    ".venv-r544/Scripts/python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified — exit 0",
+    ".venv-r544/Scripts/python -m governance.verify change-inventory --base 15367c35c6c93de6b17fd41a3d9a92d49ec7c82f --head HEAD --repo C:/Projects/atomic-ai-studio/AtomicAIStudio-r544 — exit 0; inventory == exactly 4 files {timeline_export.py M, jobs.py M, test_c5b_export_cancel.py A, test_n1d_composite.py M}"
+   ]
+  },
+  "V5-1B": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests -q -rs",
+   "expect": "4,932 collected; 4,915 passed; 0 failed; 17 skipped = exact identities in pre-activation-reconciliation.json P5; exit 0"
+  }
+ },
+ "execution_order": "V1-1B -> V2-1B -> V3-1B -> V4-1B -> V5-1B; each exactly once",
+ "evidence_dir": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r551b/",
+ "exit_custody": "actual process exit status captured via $? immediately — no pipeline masking",
+ "mandatory_stop": "any unexpected failure/skip/count/exit/env/candidate-mutation; no retry/repair/supplement",
+ "immutability_checks": "HEAD+tree+porcelain verified before each op, after V5, and at publication",
+ "non_transfer": "no V1-V4 R5.5-1 or E1-E4 R5.5-1A credit transferred; all executions fresh"
+}

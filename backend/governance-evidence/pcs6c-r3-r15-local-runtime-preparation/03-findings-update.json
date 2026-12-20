@@ -1,0 +1,16 @@
+{
+ "stage": "pcs6c-r3-r15",
+ "doc": "03-findings-update",
+ "schema": "findings/v2",
+ "new": [
+  {
+   "id": "F-2-802",
+   "status": "OPEN",
+   "class": "authority-deviation",
+   "summary": "OD153 behavioral write-probes (t.txt + wtest attempts) exceeded literal inspection-only authority; harmless, enumerated, removed; revealed the broad inherited grant that tightening then removed",
+   "disposition": "registered append-only; owner disposition pending"
+  }
+ ],
+ "carried": "all prior findings preserved unchanged",
+ "recorded": "2026-12-16T12:49:13.005467+00:00"
+}

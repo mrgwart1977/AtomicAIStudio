@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ-d-supplementary-verification",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T19:22:31Z",
+ "root": "backend/governance-evidence/rehp1civ-d-supplementary-verification",
+ "note": "OD68 - single authorized full rerun; attempt 2 SUCCESS: all 7 contexts executed, both backend legs 4968/4958/10/0/exit0 canonical f6b72fad, mandatory 64/64, IV 90/90, ci-accept/v2 PASS bound attempt 2; attempt 1 permanently cancelled; checkpoint 0f73761c + baseline 4968 preserved; IV-D closure still held",
+ "entries": [
+  {
+   "path": "artifact-custody-and-preservation.json",
+   "sha256": "fb12fb5500267d036d46f82330b2446f963f5a5ac54bb55cc2aa20c56b2bb978",
+   "bytes": 4106
+  },
+  {
+   "path": "gate0a-and-rerun-evidence.json",
+   "sha256": "0cfc2eeb96e9ba2da6c29112d3c32d925a198a8dfcdb8adc1e5e64a1f87f61ec",
+   "bytes": 3864
+  },
+  {
+   "path": "raw/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "9887e92efbfce7feb96f4d46ef44c10be8db3d3226daedf440721d69727d8b81",
+   "bytes": 76747957
+  },
+  {
+   "path": "raw/classification-48788096420-2/classify-result.json",
+   "sha256": "7065e99d070277e0140e41fe780b43baaf1111dfad5e8c97e1e1f554135fba3b",
+   "bytes": 348
+  },
+  {
+   "path": "raw/governance-accept-48788096420-2/accept-result.json",
+   "sha256": "dadabd42eafdf48fe5dd6855d53c04fedf57edd76dab1f64c9764b3e55d0e29e",
+   "bytes": 863
+  },
+  {
+   "path": "raw/governance-evidence-backend-312-48788096420-2/evidence-backend-312.jsonl",
+   "sha256": "89ee64e3be4476d2406b115dfcf16b102f4572f6f14273e2a8b2c80bae5229ea",
+   "bytes": 3068199
+  },
+  {
+   "path": "raw/governance-evidence-backend-314-48788096420-2/evidence-backend-314.jsonl",
+   "sha256": "b799ab3f38d264215a4596a77e48591f2a815c7b872c0fa7c37c00fa32059c2a",
+   "bytes": 3068199
+  },
+  {
+   "path": "supplementary-verification-plan.json",
+   "sha256": "a045f575bfe21893474b8297251842f20ef33cae74aba7cfda26b2be518563a1",
+   "bytes": 2452
+  },
+  {
+   "path": "supplementary-verification.json",
+   "sha256": "9b510e1a133879f04acc98884ba64876499efe7b4bb3b4721491dd6cac337e05",
+   "bytes": 4453
+  }
+ ]
+}

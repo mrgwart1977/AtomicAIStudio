@@ -1,0 +1,33 @@
+{
+ "schema": "rgh1c5b0-target-architectures/v1",
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "G": {
+  "principal": "policy-compliant MACHINE account (ToS §B — one allowed), owns fork mrgwart1977-dev?/AtomicAIStudio (fork name TBD at provisioning)",
+  "upstream_access": "none — not a collaborator",
+  "flow": "agent (as machine account) pushes dev branches to its own fork → opens cross-repo PR to upstream → every workflow run requires owner 'Approve and run' (all_external_contributors, already configured) → read-only GITHUB_TOKEN, no secrets → 7 required contexts post @15368 → owner reviews incl. GS-1/GS2 diff → owner executes separately-authorized merge → merged-main push run verifies → evidence readable from public repo",
+  "ruleset_delta": "NONE REQUIRED — required_approving_review_count stays 0; owner-only merge is mechanical via write-access; optional hardening: keep require_extra_approval_for_unattributed_changes=true",
+  "settings_delta": "NONE REQUIRED — allow_forking already true; fork approval already all_external_contributors; workflow perms already read",
+  "workflow_delta": "NONE required for correctness; optional: none recommended",
+  "credential_isolation": "agent env holds ONLY machine-account credential (gh login or PAT); owner gho_ token removed from agent-reachable keychain; owner approves runs + merges via browser on separate device/profile",
+  "recovery": "owner unaffected (full admin); dev cred rotate/reissue; fork recreatable; owner can always act directly",
+  "residual": "workflow-content trust unchanged (GS-1/2 owner review); same-provider spoofing unchanged; owner executes every merge (workload); dev cannot publish branches to upstream (PRs originate from fork); dev machine-account ToS duty — exclusively automated use",
+  "merge_authority": "owner-only MECHANICAL — strongest available on a personal repo"
+ },
+ "C": {
+  "principal": "machine account as collaborator (write) on upstream",
+  "ruleset_delta": "required_approving_review_count 0→1; require_last_push_approval false→true (blocks post-approval head advancement); others unchanged — 7 contexts preserved",
+  "residual_merge": "dev CAN merge after owner approval (contents:write) — mechanical owner-only-merge NOT enforceable on personal repo",
+  "residual_other": "dev can create/edit/delete releases+tags, dispatch/rerun/cancel workflows, manage artifacts, write commit statuses — no narrower collaborator tier exists",
+  "deadlock": "owner-authored PRs blocked (self-approval ban) → needs documented recovery; owner unavailability stalls",
+  "credential_isolation": "same as G requirement"
+ },
+ "B": {
+  "principal": "repo-scoped GitHub App; minimum permissions contents:write + pull_requests:write + actions:read (+metadata)",
+  "token": "installation tokens ~1h, minted via private key; key custody on owner machine; agent needs a delivery mechanism — adds infra/complexity",
+  "residual_merge": "same as C — app can merge post-approval",
+  "residual_other": "app can't review/approve (good); releases need additional scopes; narrower than a collaborator in some axes, broader in none needed",
+  "devin": "unsupported injection path",
+  "complexity": "highest of the three (key custody, token minting/refresh plumbing)"
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "artifact": "rr07e-checkpoint-promotion",
+  "created_utc": "2026-12-05T02:12Z",
+  "previous_accepted_main": {"commit": "e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9"},
+  "new_accepted_main": {
+    "commit": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "tree": "0a7888749b8a365408fea3130f42ecf75dd438ad",
+    "ordered_parents": ["e7e5b71276d0bf9e24af1fea5d8521d2f75fad96", "00a5262dd2e4ea561682cca83f9c48210a0d10c3"],
+    "merged_pr": 222,
+    "merged_at": "2026-12-05T00:56:27Z",
+    "merged_main_ci": "47457973110 attempt 1 — all six contexts executed and successful",
+    "promotion_basis": "Stage C PASS: both canonical sessions 4631/4621/10-exact-skips/exit0; deps identical; fresh packaging; zero violations"
+  },
+  "preserved_inventories": {"collection": 4631, "qualification": 193, "enrollment": 227, "protected": 1997, "protected_files": 20, "gov_infra": 85, "conditional_local": 6, "migration_head": "0030_u4"},
+  "preserved_digests": {"membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "protected_membership_evolution": "NONE — technical promotion only; 193 qualification nodes remain outside protected membership pending C-IV-B"
+}

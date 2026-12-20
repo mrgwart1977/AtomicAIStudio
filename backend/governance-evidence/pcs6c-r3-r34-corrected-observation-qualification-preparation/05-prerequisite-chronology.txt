@@ -1,0 +1,27 @@
+OD173 / PCS-6C-R3-R34 — PREREQUISITE CHRONOLOGY (§13) — HALTED
+=============================================================
+Chronology recorded in order:
+
+ 1. Custody verified: OD172 10/10; OD171/OD170 preserved; arithmetic 173/2,890 OK.
+ 2. Authority verified: origin/main + substantive + candidate + environments.
+ 3. OD172 reconciliation: report/ledger/evidence verified; corrected source
+    seal f955a2b9 confirmed byte-identical to manifest entry 06.
+ 4. Dependency disposition recorded (entry 02): DQ/CQ + D1–D5 + r3-OQ retired;
+    OQ-01 FAIL preserved; nothing converted to PASS.
+ 5. Finding register preserved + F-2-838 registered (entry 04).
+ 6. Exact source identities recovered: f955a2b9/cf725a71/25cb7a97/e6f7b4a0/
+    ab473dd7/7 workloads/246221b5 — verified.
+ 7. Original safety contract verified: sampled endpoint survival, owned-child
+    identity, original PASS rule, creation/observation/integration/cleanup
+    ordering — no continuous-survival requirement; nothing weakened.
+ 8. TQ-01..08 performed on sealed source (entry 03).
+ 9. *** HALT *** — TQ-02 material deficiency (F-2-838) whose correction needs
+    an unauthorized corrective-harness successor. Per §12/§13: stop BEFORE
+    executable qualification-asset creation. No plan seal for assets, no
+    driver, no configuration created.
+
+Remaining prerequisites intentionally unevaluated (would have been conditional
+on TQ resolution): final driver boundary seal, QO roster binding, config/
+launcher readiness for the new lineage, evidence schema binding, process
+accounting for the future occurrence. These are documented in the design
+entries as PROSPECTIVE only — no asset exists to bind them.

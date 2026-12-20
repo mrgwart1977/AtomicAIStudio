@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1d1-implementation-r1",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T00:40:30Z",
+ "root": "backend/governance-evidence/rehp1d1-implementation-r1",
+ "note": "OD72 - bounded retention correction (OD-1D-02 error mode) + contract reconciliation (completeness, documented-equivalence, pid-partials, normalized-dup fix); successor e60e9ce on 9b2f481a; R1-V1..V8 PASS; canonical 5010/4993/17/0/exit0; OD71 preserved; baseline 4968 + checkpoint 0f73761c unchanged",
+ "entries": [
+  {
+   "path": "correction-and-successor-record.json",
+   "sha256": "1d0ecf1d7637104000aec5c26b6250ad18c4d72d3b4061a62f68a3bd8c115472",
+   "bytes": 6112
+  },
+  {
+   "path": "env-identity-devcheck-r1.json",
+   "sha256": "fa96a964a1a7fdc3cde3f43fe497274451622c590ea321f034363cc10470abad",
+   "bytes": 5258
+  },
+  {
+   "path": "r1-v7-canonical-run.log",
+   "sha256": "e37619942efb3a7adda6f649ab335f2e55c9a8b02667b4c121ac39a597c721d7",
+   "bytes": 11771
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "artifact": "rehp1bh0-a10-a17",
+  "schema": "rehp1bh0-a10a17/v1",
+  "deliverables": [12, 13, 14, 15, 16, 17, 18],
+  "created_utc_observed": "2026-12-06T17:25:00Z",
+  "timestamp_provenance": "machine-observed",
+
+  "a10_exact_invocation_and_exit_custody": {
+    "binding_fields": "executable (absolute resolved), interpreter association, argv vector, cwd, env allowlist, input profile ref (A9), operation class, per-class invocation budget, unique exec_id",
+    "exit_provenance": "direct child proc.returncode only - current implementation already satisfies this for direct children",
+    "pipeline_and_wrappers": {
+      "incident": "INC-1C1-pipeline-mask",
+      "proposed": "spec MAY declare a pipeline/wrapper only as an explicit composed-operation structure where each stage is independently executed as its own authorized child with its own exit custody; a shell pipeline string remains prohibited (shell=False invariant)",
+      "guarantee": "stage exit statuses recorded individually; the overall composed disposition derives from declared combination rules - never inferred from last-stage or filtered output"
+    },
+    "nested_invocation": "a covered child that itself invokes executables is outside direct-child custody - the spec's operation class must declare nested-invocation expectations; unobserved descendant execution is flagged, not claimed prevented (ECG-PCT boundary, R29 partial)",
+    "reconciled_requirements": "ECG-R23..R27 all addressable via the H1 profile+scope mechanism; R25 exit provenance extends to composed operations in H3",
+    "non_guarantees": ["no process-tree containment", "no prevention of unmediated direct terminal execution", "interpreter-internal behavior not bounded"]
+  },
+
+  "a11_recovery_authority": {
+    "semantics": {
+      "binding": "recovery authorization = lineage child record: {parent_auth_id, parent_digest, original_exec_id OR original-scope, exact_purpose, permitted_operation, exact_recovery_budget, input+candidate identity, prerequisites, expiry, single_use exec binding}",
+      "original_stop": "recovery never clears the latch (A6); it carries an exception association",
+      "original_exhausted_budget": "never replenished - recovery budget is a NEW bounded allowance under its own lineage identity, recorded as separate",
+      "non_transitivity": "recovery authority authorizes exactly the named operation under the named scope; it does not transitively authorize preparation re-runs, other executions, or descendant recovery",
+      "historical_ratification": "a ratified historical limitation is NOT prospective authority - recovery must be separately issued (DEC-253; matches DEC-214/215 E3 precedent)",
+      "success_does_not_reset": "successful recovery leaves latch engaged and original budgets exhausted; subsequent unrelated ops still refused"
+    },
+    "mapped_precedents": "DEC-REHP-214/215 (E3), DEC-REHP-228 (cross-attempt), DEC-REHP-231 (CI recovery) are all procedurally consistent with this model - it formalizes them"
+  },
+
+  "a12_targeted_ci_recovery": {
+    "scope": "REPRESENTATION AND ASSOCIATION ONLY - no GitHub invocation under any H stage",
+    "record_model": {
+      "fields": ["repository", "workflow identity+digest", "original run id", "original attempt", "exact original job id", "original conclusion", "candidate commit", "tested merge", "authorized recovery operation", "actual recovery attempt", "actual recovery job id", "inherited contexts", "newly executed contexts", "partial original outcome summary", "complete recovery evidence identities", "cross-attempt exception flag"],
+      "association_rules": "a recovery-association record binds local recovery authority to the external run/job identity AFTER the fact; it cannot constrain GitHub behavior",
+      "precedent": "run 47604111051 attempt-2 recovery + DEC-231 record pattern already implements this association procedurally; H3 formalizes the record schema"
+    },
+    "boundary": "local command enforcement vs external GitHub execution explicitly distinguished; wrong-target-rerun and unexpected-attempt are detectable-by-association, not preventable",
+    "reconciled": "ECG-R31/R32 + AEC-R36/R37/R38 adjacency"
+  },
+
+  "a13_terminal_evidence_and_capacity": {
+    "guarantees": [
+      "prelaunch capacity projection committed under lock (existing R14)",
+      "reserved terminal-record headroom included in projection",
+      "output/dir/metadata ceilings with declared dispositions (existing R12)",
+      "terminal record requires verified finalized output identities or custody-failure classification (existing R11)",
+      "partial publication outcomes recorded honestly; crash mid-publication -> INDETERMINATE",
+      "stop-latch engagement itself publishes a record under the same capacity rules"
+    ],
+    "non_guarantees": [
+      "no guaranteed terminal record under external filesystem exhaustion/corruption/races outside the observed namespace (DEC: do not claim)",
+      "cross-file atomicity not claimed",
+      "durability != power-loss safety (existing boundary)"
+    ],
+    "environmental_assumptions": "local NTFS volume with free space >= projection + headroom; no concurrent non-ECG writers inside the evidence root"
+  },
+
+  "a14_temporal_provenance": {
+    "design_input": "INC-1C3-stageR-timestamp (declared 05:14:00Z vs invocation 05:11:11Z)",
+    "model": {
+      "event_time": "when the underlying event occurred - often unknowable, never asserted beyond observation",
+      "observation_time": "when the observer recorded it (existing created_utc_observed semantics)",
+      "record_creation_time": "file write completion (publish temp finalize)",
+      "publication_time": "link() success instant",
+      "declared_time": "caller-supplied field - quarantined, never mixed into ordering proofs",
+      "monotonic_time": "NEW - process-local monotonic counter + system boot epoch anchor for duration/ordering within a process",
+      "clock_domain": "NEW - declared clock source + uncertainty bound on each timestamp",
+      "causal_ordering": "established by record publication order + lineage links, NEVER by comparing wall-clock fields across domains",
+      "precision_uncertainty": "timestamp precision declared; two events within uncertainty epsilon are 'unordered' not 'misordered'"
+    },
+    "rule": "an inconsistent wall-clock timestamp is a record anomaly, not conclusive ordering evidence; the Stage R record is preserved unmodified",
+    "tei_reconciliation": "TEI consumes the new fields read-only; TEI requirements unaffected"
+  },
+
+  "a15_enforcement_coverage_and_bypass": {
+    "execution_paths": [
+      {"path": "ECG-mediated child", "preventive": "full (reservation+latch+budget+profile)", "detective": "full terminal evidence", "authority": "spec", "bypass": "n/a within boundary", "future_dep": "none"},
+      {"path": "direct local pytest/verifier invocation outside ECG", "preventive": "NONE", "detective": "partial (repo evidence scan)", "authority": "procedural only", "bypass": "trivial", "future_dep": "adoption (REHP-1C-IV routing) + G1-R1"},
+      {"path": "external agent (this CLI) raw exec", "preventive": "NONE", "detective": "session logs only", "authority": "procedural", "bypass": "trivial", "future_dep": "operational adoption"},
+      {"path": "gh CLI operations", "preventive": "none", "detective": "association records (A12)", "authority": "procedural", "bypass": "trivial", "future_dep": "credential boundaries (held)"},
+      {"path": "GitHub Actions", "preventive": "none", "detective": "CI evidence + association", "authority": "workflow config", "bypass": "n/a", "future_dep": "CIPR adjacency"},
+      {"path": "nested subprocess of covered child", "preventive": "partial (declared nested scope only)", "detective": "ORPHAN_RISK flags", "authority": "spec", "bypass": "descendant spawning", "future_dep": "ECG-PCT (separately gated)"},
+      {"path": "manual owner terminal", "preventive": "none by design", "detective": "none", "authority": "owner is root authority", "bypass": "inherent", "future_dep": "none - owner operations are out of scope"}
+    ],
+    "statement": "ECG is a cooperative guard, NOT comprehensive execution mediation (DEC-258); it cannot prevent arbitrary direct terminal invocation; bypass detection beyond evidence-scan correlation requires G1-R1 + operational adoption"
+  },
+
+  "a16_security_and_trust_boundaries": {
+    "assessed": {
+      "untrusted_auth_input": "form-validated; digest-bound; lineage assertions unauthenticated (declared)",
+      "untrusted_exec_input": "argv/env bounds + allowlist already; profile adds semantic layer",
+      "malformed_records": "existing fail-closed reparse refusal extended to latch/lineage/revocation records",
+      "replay": "exec uniqueness + consumed reservations + latch/revocation checks at linearization",
+      "identity_substitution": "digest binding + namespace continuity; cross-namespace substitution addressed by lineage scope declaration (bounded)",
+      "namespace_substitution": "canonical path binding preserved",
+      "symlink_reparse": "existing publication containment + lock substitution checks extended to new record types",
+      "path_traversal": "containment checks unchanged",
+      "concurrent_mutation": "all mutation serialized under namespace lock",
+      "sensitive_evidence": "existing env allowlist/argv redaction; new records carry no secret material by construction (digests only)",
+      "low_entropy_digests": "n/a - no secret-derived digests introduced",
+      "unavailable_authority": "no online authority needed (assertion model); locked-out namespace -> refuse",
+      "corrupt_state": "fail-closed across all new records",
+      "evidence_tampering": "non-replacing publication + post-publish verify; OS-level tampering outside boundary declared",
+      "resource_exhaustion": "existing ceilings cover new record families (bounded count + size)"
+    },
+    "platform": "Windows-first preserved; POSIX best-effort for new record types mirrors existing pattern; no new cross-platform guarantee"
+  }
+}

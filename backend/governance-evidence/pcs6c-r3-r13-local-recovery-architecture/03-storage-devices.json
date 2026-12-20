@@ -1,0 +1,36 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "03-storage-devices",
+ "schema": "storage/v1",
+ "devices": {
+  "C:": {
+   "device": "NVMe Micron 2300 1024GB",
+   "type": "internal fixed",
+   "fs": "NTFS",
+   "vol": "OS",
+   "free_gb": 71.3
+  },
+  "D:": {
+   "device": "WDC WD10EZEX-75WN4A1 1TB HDD",
+   "type": "internal fixed",
+   "fs": "NTFS",
+   "vol": "DATA",
+   "free_gb": 45.1
+  },
+  "E:": {
+   "device": "TOSHIBA External USB 3.0 931.5GB",
+   "type": "EXTERNAL USB - historical identification confirmed",
+   "fs": "NTFS",
+   "vol": "Externe",
+   "free_gb": 839
+  },
+  "G:": {
+   "device": "FAT32 sync volume 'Google Drive'",
+   "type": "synchronized - EXCLUDE from all verification paths",
+   "free_gb": 8.9
+  }
+ },
+ "assessment": "physical device separation does NOT isolate host-process filesystem access. E: adds USB disconnect/power-save reliability risk and is removable - not selected despite capacity. D: = internal fixed media, separate physical device, dedicated DATA volume - preferred workspace location. C: = OS volume, adequate but busiest.",
+ "recommendation": "D: primary; C: acceptable; E: and G: excluded",
+ "recorded": "2026-12-16T12:29:55.305196+00:00"
+}

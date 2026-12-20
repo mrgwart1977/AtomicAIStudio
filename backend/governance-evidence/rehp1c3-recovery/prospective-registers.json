@@ -1,0 +1,32 @@
+{
+  "artifact": "rehp1c3rec-prospective-registers",
+  "schema": "rehp1c3rec-verif/v1",
+  "deliverables": [33],
+  "created_utc_observed": "2026-12-05T22:10:00Z",
+  "timestamp_provenance": "machine-observed",
+  "authorization": "DEC-REHP-217/section-24 - registered for separate architecture reconciliation; NO implementation expansion under these identifiers",
+  "prospective_register": {
+    "ECG-R31": {
+      "title": "exhausted-allowance recovery authorization",
+      "definition": "explicitly bind additional engineering recovery authority to: original exhausted allowance, exact stopped source, established failure mechanism, exact correction boundary, separate execution identity, new bounded invocation allowance, mandatory-stop conditions",
+      "incidents": ["REHP-1C-III original CEVIF exhaustion + DEC-204..218 recovery"],
+      "status": "REGISTERED; no implementation",
+      "authorization": "separate"
+    },
+    "AEC-R34": {
+      "title": "requirement-definition provenance",
+      "definition": "distinguish authoritative requirement definition, registered identifier, recovered definition, recorded-only reference, unavailable definition, explicit prospective replacement; an unresolved identifier is never a fully evaluated requirement",
+      "incidents": ["AEC-R13..R15 identifier-only registration resolved by DEC-210/211 bounded recovery this stage"],
+      "status": "REGISTERED; no implementation",
+      "authorization": "separate"
+    },
+    "AEC-R35": {
+      "title": "optional evidence semantics",
+      "definition": "distinguish absent, null, malformed, recorded-only, supplied measurement and verified observation; prevent optional-field normalization from escalating evidence integrity or completeness; reconcile overlap with existing requirements",
+      "incidents": ["REHP-1C-III optional-field null-as-absence correction (34 sites + 2 loop guards) and the three unexercised strict-null loop sites recorded as limitation L-a"],
+      "status": "REGISTERED; no implementation",
+      "authorization": "separate"
+    }
+  },
+  "no_implementation": true
+}

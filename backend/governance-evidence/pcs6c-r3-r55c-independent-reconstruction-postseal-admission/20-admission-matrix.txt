@@ -1,0 +1,45 @@
+=== R55C ADMISSION MATRIX (§129) ===
+
+OD211 requirement → evidence → status
+§1-5 registration/decisions/authority distinction → 00 → SAT
+§6-11 predecessor manifests + repo + workspace + status → 01 → SAT
+§12-17 custody +19, checkpoint, variances, v3, attribution,
+  references → 02 → SAT
+§18-28 findings (i5-i12), i11/i12 acceptance, C1-C5, retry
+  classification, reporting correction, mechanical controls →
+  03 → SAT
+§29-32 tooling Option B, plaintext authority, limitations,
+  sensitivity → 05 → SAT
+§33-45 OD210-C1 accounting reconciliation (op classes, copy-
+  time identity, temp/final, driver, duration, consumption) →
+  04 → SAT — OUTCOME A ACCEPTED
+§46-55 reconstruction contract, dedup method, independence,
+  trust authority, path validation, restoration limits →
+  07 → SAT
+§56-67 prospective envelope, op classes, read/write/memory/
+  duration bounds, procedure, static review, seal, admission →
+  08,09 → SAT (ADMITTED)
+§68-72 archive roots, device independence, containment,
+  read-only → 06 → SAT
+§73-79 primary occurrence → 10 → SAT
+§80-87 backup occurrence + cross reconciliation → 11,12 → SAT
+§88-90 failure containment → armed, never triggered → SAT-0
+§91-98 pending population, per-file inventory, dedup,
+  supplemental architecture, mappings, sensitivity, acyclic
+  cutoff, future procedure → 13,14,17 → SAT
+§99-102 proposed destinations, create-only, read-only prep →
+  15 → SAT
+§103-109 exact proposal, index/meta identities, future
+  procedure, accounting, capacity, acceptance model →
+  15,16 → SAT (PROSPECTIVE — not an execution seal)
+§110 proposal status labeled correctly → 15 → SAT
+§111-118 gates 0-7 → 19 → SAT
+§119-124 actuals, combined accounting, preservation, zero
+  counters → 10,11,18 → SAT
+§125-131 package, gate ledger, matrix, custody, manifest
+  convention → this package + manifest + 02 → SAT
+§132 Outcome A qualification → 21 → SAT
+§139-143 future gates → PROSPECTIVE/NA-WITH-AUTHORITY
+Physical materialization class → NA (method = streaming, §46)
+Rows: 21 | SAT 18 | SAT-0 1 | PROSPECTIVE 1 | NA 1 |
+BLOCKED/FAILED/OWNER-REQ 0

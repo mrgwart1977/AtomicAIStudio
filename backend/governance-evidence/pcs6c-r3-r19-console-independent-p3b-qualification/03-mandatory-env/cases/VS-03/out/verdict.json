@@ -1,0 +1,15 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-modified",
+ "diffs": [
+  "d:\\pcs6-verify\\run\\p3b2\\mandatory-env\\cases\\vs-03\\fixtures\\fixture-01.txt"
+ ],
+ "term_latency_s": 0.0,
+ "first_violation": {
+  "vkind": "modified",
+  "path": "d:\\pcs6-verify\\run\\p3b2\\mandatory-env\\cases\\vs-03\\fixtures\\fixture-01.txt",
+  "t": 1.7969999999622814,
+  "t_abs": 1797464673.8088367
+ },
+ "events_count": 17
+}

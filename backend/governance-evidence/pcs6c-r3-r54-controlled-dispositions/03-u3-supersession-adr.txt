@@ -1,0 +1,78 @@
+ARCHITECTURE DECISION RECORD — ADR-U3-TOPOLOGY-SUPERSESSION (D4)
+Status: LOCALLY RECORDED, publication pending.
+Authority: OD199 / DEC-PCS6CR3R54 owner-preferred conditional authority.
+
+ORIGINAL REQUIREMENT: U3 = "pwsh7 OPEN" (r13 standing-holds register
+12-findings-standing-holds.json): PowerShell-7-HOSTED qualification
+of the governed execution-observation path. Origin: the original
+qualification architecture launched governed processes through a
+pwsh-hosted session driver; pwsh7 hosting was an architectural
+constraint of that environment, not a product contract.
+
+DEPENDENCY ASSESSMENT (independent mandatory pwsh7 requirements):
+- Production runtime contract: NONE (standalone app; no pwsh host).
+- Desktop/Tauri/installer/deploy contracts: NONE.
+- CI requirement: NONE for qualification topology (existing required
+  CI preserved separately).
+- Release verification/operational/maintenance: NONE.
+- Governed verification tooling: the qualified toolchain (launcher
+  ab473dd7 + direct python invocation) is pwsh-free by design.
+- U3/PCS-6/REHP-4: pwsh7 appears ONLY inside U3's own hosted
+  requirement; REHP-4 prerequisites reference U3 disposition, not
+  pwsh specifically.
+- Developer pwsh workflows: UNAFFECTED — supersession retires the
+  hosted QUALIFICATION constraint only, not PowerShell support.
+CONCLUSION: no independent mandatory pwsh7-hosted dependency found.
+
+TOPOLOGY COMPARISON: original pwsh-hosted session-driver topology vs
+qualified local detached topology (pcs6verify account + direct
+launcher->harness invocation + job containment). All mandatory
+requirements qualified (process identity/ownership, containment,
+native-handle observation, cancellation, cleanup, evidence/ledger
+integrity, admission, reproducibility) are TOPOLOGY-INDEPENDENT and
+were actually exercised under the local topology — R52 37/37 PASS.
+Topology-specific requirement retired: pwsh7 session hosting itself.
+No pwsh-hosted compatibility is claimed or demonstrated.
+
+SUPERSESSION RECORD:
+- Original requirement identity: U3 pwsh7-hosted qualification.
+- Successor: qualified local detached topology (pcs6verify account;
+  launcher ab473dd7; harness r6 be144644; python312 246221b5).
+- Qualification evidence: R52 complete P3B (37/37, VS-01 1800.0s,
+  PID 37860, 2060.25s) + R51 frontier + R50F focused.
+- Reason: hosted-path superseded by deliberately designed local
+  detached topology (r12/r13 local-recovery architecture).
+- Retained: all functional/safety/evidence requirements.
+- Superseded: pwsh7 session-hosting constraint only.
+- Limitations: prospective; NOT a claim the pwsh path was executed.
+- Owner authorization: OD199 S.28 preferred supersession.
+- Effective disposition: SUPERSEDED (locally recorded; authoritative
+  effect pending publication of governance evidence).
+
+U3 CLOSURE MATRIX: requirements = pwsh7-hosted execution (SUPERSEDED
+by ADR above) + corrected owned-observation mechanism (SATISFIED —
+r6 qualified x4 occurrences) + evidence custody (SATISFIED 199
+packages) + findings disposition (SATISFIED per D1/D2 records).
+==> U3: CLOSED-BY-SUPERSESSION (locally recorded; publication
+pending). NOT classified as pwsh-host-qualified.
+
+PCS-6 DISPOSITION (D6): prerequisites — U3 closed-by-supersession
+(recorded); findings D1/D2 implemented; OQ 22/22 dispositioned
+(13 SQSE + 9 SSE); candidate retained (D5); independent pre-U3
+findings assessed (F-2-778/766/768/797/799/795/796/352 — carry own
+dispositions outside this arc's authority; none gate PCS-6's local
+qualification-closure but each remains an owner item for release
+readiness). HOWEVER: the entire evidence corpus (199 packages,
+governance-evidence/) is UNTRACKED in this working clone
+(HEAD b6c84b28) — zero packages are committed/published. Authoritative
+PCS-6 unblocking requires governed-evidence publication under
+separate authority.
+==> PCS-6: REMAINS BLOCKED — locally-ready; publication-pending.
+REHP-4: UNAUTHORIZED — preserved.
+
+PRE-U3 FINDING REGISTER (independent, preserved — no closure authority
+in this OD): F-2-778 OPEN, F-2-766 OPEN, F-2-768 OPEN, F-2-797 OPEN,
+F-2-799 OPEN, F-2-795 mechanism-confirmed/corrective-acceptance
+outstanding, F-2-796 closure-incomplete, F-2-352 residual-timeout-
+monitoring OPEN (standing monitoring obligation). Each retains its
+own owner-decision scope; none were re-adjudicated here.

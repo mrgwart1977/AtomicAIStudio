@@ -1,0 +1,23 @@
+{
+ "artifact": "rehp1civ-a-rgh1c5b1a-cont",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T21:31:30Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1c5b1a-cont",
+ "entries": [
+  {
+   "path": "f-as-20-25-reconciliation.json",
+   "sha256": "051654411e387498896f81a798f500a1facf7827cb0d04914a5009481d384149",
+   "bytes": 1035
+  },
+  {
+   "path": "o54-checkpoint-dispositions.json",
+   "sha256": "6108776b0ae55844a52dc01dbad45d67daecc389ba99709e39a1645e3c2fdcdf",
+   "bytes": 1025
+  },
+  {
+   "path": "rgh1c5b1a-cont-record.json",
+   "sha256": "058ab2a880a2ffe15ca446e350e8831325a78905508c700922a419f6eff80579",
+   "bytes": 2202
+  }
+ ]
+}

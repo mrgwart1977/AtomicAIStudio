@@ -1,0 +1,11 @@
+DESIGN SELECTION — Option B adopted (owner-preferred presence+threshold):
+  x is not None and x <= L
+replaces `(x or 9) <= L`. Accepts valid zero, rejects missing, preserves
+threshold inclusivity + above-threshold rejection + diagnostics +
+fail-closed; no artificial fallback; no domain broadening; no new deps.
+STATIC TRUTH TABLE (both sites; L=5 VS-02 / L=0.5 VS-18)
+None: old F(reject) new F(reject) — same. 0.0/-0.0: old F(BUG) new T —
+THE FIX. positive<L: T/T same. =L: T/T inclusive preserved. >L: F/F
+same. huge: F/F same. False: old F, new T (False==0.0) — malformed/
+excluded domain, consistent w/ zero-acceptance. "x"/nan: TypeError both.
+Only falsy-zero rows change — exactly F-2-843 scope.

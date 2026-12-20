@@ -1,0 +1,34 @@
+=== PRIMARY EXECUTION RECORD (GATE 6, §80-§85) ===
+
+Occurrence: 1 of 1 admitted. Driver: sealed od210c1_archive_driver.py
+(d6eeddcdc058f4e83ad78d370a2d9311f6ad9856bed755c3f56c0adbd804320f),
+mode=primary, genroot=D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-
+complete-plaintext, vol 5E903D13 verified at runtime.
+
+ACTUAL COUNTS (runstate-primary.json, mechanical):
+  dir creates              3 (EvidenceArchive, genroot, objects)
+  payload temp-create   3,182
+  payload finalize      3,182
+  index create               1
+  metadata create            1
+  writes total           6,369  (admitted ≤6,369 for primary)
+  verify reads           3,184  (3,182 temp + index + metadata)
+  source stats           3,184  (3,182 objects + 2 sealed files)
+  enumerations               2  (objects dir + genroot)
+  owned .tmp deletions       0  (no failure)
+  bytes copied   2,584,151,598  (= admitted unique payload)
+  elapsed (combined T0)  170.5 s
+  status: PRIMARY COMPLETE — VERIFIED
+
+VERIFICATION COVERAGE (§84): every admitted payload object
+(3,182/3,182) — temp reread sha256+size verified pre-finalize;
+final identity = same MFT record via no-overwrite same-volume
+rename (sealed mechanism, §56). Index 707,927 B sha 67a39a98…
++ metadata 786 B sha b1bd3b9… reread-verified on disk.
+Structure enumeration: objects dir = exactly the 3,182
+expected names, 0 unexpected, 0 .tmp residue; genroot =
+exactly {objects, archive-index.jsonl, execution-metadata.json}.
+Post-run disk measurement: 2,584,860,311 B = exact derived
+retained bytes (09). No sampling. No missing/mismatched object.
+
+Zero anomalies. Transition to backup authorized (Gate 7).

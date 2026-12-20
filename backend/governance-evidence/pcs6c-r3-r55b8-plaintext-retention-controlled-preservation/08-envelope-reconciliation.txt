@@ -1,0 +1,29 @@
+=== PRIOR-ENVELOPE RECONCILIATION (§47-§51) ===
+
+R55B7 sealed plaintext envelope: retained ≤2,007,076,928 B/dest,
+666 ops, 666-invocation ceiling, 154 files ceiling, 30 min.
+
+DELTA ATTRIBUTION (1,188,992 B "unattributed" from R55B7 09):
+- Index objects: 3 × 69,664 B = 208,992 B (primary index,
+  backup index, backup index copy — admitted explanation).
+- RESIDUAL 980,000 B: arithmetic error in the earlier bound
+  composition (over-count in safe direction). Correct sealed
+  value would have been 2,006,096,928 B. REPORTING DEFECT —
+  recorded; original files preserved unmodified (P2/P10).
+  Fully attributed: 208,992 + 980,000 = 1,188,992. CLOSED.
+
+SCOPE DELTA R55B7→R55B8 (archive-tier → COMPLETE retention):
+  objects        151      → 3,182    (+3,031 / ×21.1)
+  retained bytes 2.007 GB → 2.585 GB (+578 MB / ×1.29)
+  ops ceiling    666      → 12,740   (+12,074 / ×19.1)
+  verify ops     ~302     → 6,368    (+6,066)
+  largest single object   76,748,995 B
+    (rehp1e1-integration/artifacts/16625854974.zip)
+  objects >1 MB           192
+  logical refs indexed    3,926 (incl. 130 dup-sha dedup,
+    53.1 MB deduplicated)
+
+The complete-retention execution model SUBSTANTIALLY EXCEEDS
+every dimension of the previously quantified envelope → prior
+numeric admissions DO NOT carry. Gate-5 consolidated owner
+admission required before any destination write (file 11).

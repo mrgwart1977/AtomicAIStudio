@@ -1,0 +1,28 @@
+{
+ "artifact": "rehp1civ0-r1-authorization-accounting",
+ "schema": "rehp1civ0-r1-accounting/v1",
+ "created_utc_observed": "2026-12-08T06:33:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1196..1240 (section 17)",
+ "consumed_once": [
+  "1 Gate 0 + 1 Gate 0A",
+  "1 architecture contract reconciliation (stage-r)",
+  "1 seven-schema package (stage-s)",
+  "1 resource authority proposal (stage-b)",
+  "1 sensitive evidence policy (stage-d)",
+  "1 observation/evaluation contract (stage-o)",
+  "1 regression inventory reconciliation (stage-t)",
+  "1 staged implementation proposal (stage-p)",
+  "1 ratification package (findings-and-ratification)",
+  "create-only evidence + manifest ops"
+ ],
+ "zero_items_all_zero": [
+  "source/test/doc modifications, regression identity activation, collection, execution, verifier, probes, benchmarks, diagnostics execution: 0",
+  "packages, env mutation, deps, workflow, timeouts, migrations, membership, policy, exceptions: 0",
+  "schema/numerical/regression activations: 0",
+  "branch/worktree/candidate/commit/push/PR/merge/dispatch/rerun/rollback: 0",
+  "baseline promotion, credentials, evidence deletion, overwrite, installer/app execution, provider calls, CI submission: 0",
+  "operational adoption/qualification/enrollment/activation: 0"
+ ],
+ "result": "AUTHORIZATION BUDGET COMPLIED"
+}

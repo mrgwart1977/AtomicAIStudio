@@ -1,0 +1,37 @@
+{
+ "schema": "ivb-bounded-technical-design/v1",
+ "artifact": "ivb-bounded-technical-design",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "module": {
+  "path": "backend/governance/aec_eval.py",
+  "layer": "L3 orchestration — PURE except the single optional observer call",
+  "imports_allowed": [
+   "evidence_observe",
+   "aec",
+   "tei",
+   "uem",
+   "evidence_schema"
+  ],
+  "imports_forbidden": "execution authority: budget_ledger/ecg_runner/ecg_spec/execution_custody/lineage/ci_association; no fs writes; never self-publishes",
+  "public_interface": "evaluate_integrated(input_obj) -> aec_eval-result/v1 dict; canonical digests via evidence_schema conventions; AECRejected-style fail-closed Rejected + REFUSED result classes",
+  "pipeline": [
+   "1. validate aec_eval-input/v1 bundle (closed object, bounds: input<=1MiB, sections capped)",
+   "2. validate + digest acceptance-requirements/v1; project into aec-requirements/v1 slot {authority_digest, deliverables} (P2/F199); refuse embedded requirement fields in supplied records",
+   "3. validate authority-declaration/v1 records (data only; never authorizing)",
+   "4. optional: orchestrate observer call when plan supplied (observation=null otherwise)",
+   "5. run aec.evaluate on projected bundle (verbatim aec-result/v1 retained)",
+   "6. run tei.evaluate on temporal_events when present (verbatim tei-result/v1 or null)",
+   "7. reconcile: inventory classes (O2), CI attempts (inherited/cancelled/path-skip != executed), executions incl UNKNOWN, stop records (post-stop progression/candidate), exception scope (O13), recovery/publication association, environment-identity (asserted/observed/verified/transitioned; stale readiness), authorization_compliance vs declarations (O12 nested)",
+   "8. merge findings sorted (severity_rank, code, refs); conflicts preserved; <=2048 bound",
+   "9. coverage_disclosure {evaluated, partially_evaluated, unsupported, unevaluated} (O14)",
+   "10. integrated_dimensions {evaluation_status, observation_integrity, environment_identity, authorization_compliance, owner_acceptance=NOT_EVALUATED literal}",
+   "11. provenance {requirements_digest, observation_plan_digest|null, schema_set}; bounds echo; result_digest = sha256 canonical minus digest field"
+  ],
+  "error_model": "malformed -> Rejected (fail-closed); bounds exhaustion -> REFUSED evaluation_status; internal containment -> EVALUATOR_FAILURE finding-class (T Failure::test_contained); contradictions -> CONFLICTING_OBSERVATION/CONTRADICTORY_INPUT",
+  "determinism": "no time/env/IO reads in evaluation path; sorted ordering; equivalent inputs -> identical result_digest",
+  "non_authority": "owner_acceptance=NOT_EVALUATED hard-coded; result grants nothing (O15)"
+ },
+ "test_additions": "33 N_B nodes appended into existing tests/test_governance_aec_eval.py per stage-t inventory (classes: RequirementsBinding, InventoryReconciliation, ArtifactAssociation, Execution, Compliance, Stop, Environment, Exception, CIAttempts, Dispositions, Recovery, Temporal, Receipt, Publication, EvidenceRecords, Composite, Failure, Acceptance, EndToEnd); tmp_path fixtures; synthetic inputs only",
+ "reuse": "evidence_schema canonical_bytes/strict digests; aec.evaluate; tei.evaluate; uem.CEILINGS; aec.BOUNDS pattern; observer output consumed as supplied observation — NO code changes to existing modules"
+}

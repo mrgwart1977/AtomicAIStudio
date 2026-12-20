@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "cumulative_pre_od93": {
+  "manifest_entries": 592,
+  "packages": 93
+ },
+ "generic_filenames_preserved": "OD92 dep-run records retain verbatim wheelhouse-verify-.json etc names",
+ "kind": "historical-custody/v1",
+ "od92_entries": 39,
+ "od92_manifest": "17075da913dbe17ada9be52f46d8b1ee1e60f48eae7a35838c16b0069d7ea1ab",
+ "od92_namespace": "backend/governance-evidence/rehp2-publication-r2-requalification/",
+ "od92_seal": "2026-12-13T01:37:00Z",
+ "preserved_noncompliance": [
+  "OD85 permanent",
+  "OD87 permanent"
+ ],
+ "preserved_occurrences": [
+  "OD90 49034033651/1",
+  "OD92 49051317057/1"
+ ],
+ "wheels_retained": {
+  "dependency_wheels": 51,
+  "resolver": "pip-26.3-py3-none-any.whl"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "authority": "DEC-REHP2-P-OD90",
+ "minimum_recovery_authority_needed": [
+  "bounded tracked-file correction of ci.yml (move producer step after checkout or drop workdir) and dep_run/env-identity directory creation (mkdir in steps or _write_json makedirs)",
+  "fresh successor commit of bd56b44",
+  "new push + new PR occurrence under separate authority"
+ ],
+ "outcome": "B",
+ "outcome_detail": "provider verification unsuccessful: dep-run/ directory creation defect (D-PUB-1) and package producer-step workdir ordering defect (D-PUB-2) prevented all dep enforcement steps; no dependency, resolver, D4 or packaging provider evidence was produced",
+ "preserved": [
+  "failed occurrence run 49034033651 attempt 1 untouched",
+  "PR #249 left open, unmodified, unmerged",
+  "branch impl/rehp2-dependency-lock-foundation at bd56b44",
+  "remote main 1e300e38 unchanged",
+  "all prior noncompliances and holds"
+ ],
+ "schema": "r2p-outcome/v1"
+}

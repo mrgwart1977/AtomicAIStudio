@@ -1,0 +1,138 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "entries": [
+  {
+   "bytes": 1017,
+   "file": "boundary-and-chronology.json",
+   "sha256": "ea240b021e6efe7b0ae4ededee9989351a629b79c9688c37cb4a7cda45e30704"
+  },
+  {
+   "bytes": 1283,
+   "file": "candidate-and-canonical.json",
+   "sha256": "b7b08811ad8724d2d8673f62bde4f6083d12de635f3ef4500e9135f70d2ad7fe"
+  },
+  {
+   "bytes": 323,
+   "file": "d4-env-ci-windows-py3.12.json",
+   "sha256": "14a3bdd7439b490e3bb23f46e3cb7f3179868d450255bd4d0f8e21382beb08d2"
+  },
+  {
+   "bytes": 323,
+   "file": "d4-env-ci-windows-py3.14.json",
+   "sha256": "1941c385121b14792d8a99eb5077758674c2fa99fe6f83db326c94b871d89199"
+  },
+  {
+   "bytes": 255,
+   "file": "drift-env-ci-windows-package-py3.12.json",
+   "sha256": "125db99a44885bde8a31c5bde5aa35ad5b6dba99aea967444eb1cfac51466652"
+  },
+  {
+   "bytes": 247,
+   "file": "drift-env-ci-windows-py3.12.json",
+   "sha256": "45493e3a70abc010ec7c46f150a25b8d3a5b5c617f7aabaa3ca2891f0fa3efa8"
+  },
+  {
+   "bytes": 247,
+   "file": "drift-env-ci-windows-py3.14.json",
+   "sha256": "87b0f5193773e59dbbfeb53061dbe4d6342a407699856a9fee53c2f8e6ce4367"
+  },
+  {
+   "bytes": 901,
+   "file": "dual-digests.json",
+   "sha256": "4f4c1a3a15ff6d1a3cdbdb09b367ed6cd1bc09bc0e4fedfc5bc6ea7586736ecd"
+  },
+  {
+   "bytes": 4816,
+   "file": "env-env-ci-windows-package-py3.12.json",
+   "sha256": "b8311e9609005f0de26cc40823bbfa109ab32f72b38af6b24ac46124a9d32557"
+  },
+  {
+   "bytes": 4829,
+   "file": "env-env-ci-windows-py3.12.json",
+   "sha256": "c97d8808e47025d38e49200c31b401b8017f454983fd962135d6d0b850be1e34"
+  },
+  {
+   "bytes": 4828,
+   "file": "env-env-ci-windows-py3.14.json",
+   "sha256": "599f5477cee3ba828d1c80207559ab51b5c6581972c3db0f0be566cf10f1fb05"
+  },
+  {
+   "bytes": 783,
+   "file": "environment-provisioning.json",
+   "sha256": "9d91374165b837cc926e95ab89e6c00d8863c615157bece0b4a2b7ae342f1667"
+  },
+  {
+   "bytes": 4812,
+   "file": "findings-and-governance.json",
+   "sha256": "1f2ee238e89be4b8ae9ed224644e3f25165428d6ef4cfb89d0543d1bbb15e2a6"
+  },
+  {
+   "bytes": 5194,
+   "file": "gate-ledger.json",
+   "sha256": "8975a80420f420ae6a55ac3e373b05b374647df2e594f3ecb575b2a940912352"
+  },
+  {
+   "bytes": 1012,
+   "file": "lock-contracts.json",
+   "sha256": "d6848abe683f33564352b40517186f7d45e36a1a62642a1195530027df958097"
+  },
+  {
+   "bytes": 783,
+   "file": "mandatory-inventory-authority.json",
+   "sha256": "8486e8765a180c19a4cf6885e00f6970c3b4c23e2b30ab6d61e885d01a1cd4f2"
+  },
+  {
+   "bytes": 666,
+   "file": "packaging-actual.json",
+   "sha256": "3a264cbc2ab9e7418a4efd93f1bf3950357c2e7b295951ae36b7a7acbf88d280"
+  },
+  {
+   "bytes": 854,
+   "file": "preservation-and-outcome.json",
+   "sha256": "bf1e9823047067f29f44b0c7418f8db3a718e57210d630affc2b991f873bed17"
+  },
+  {
+   "bytes": 6671,
+   "file": "pypi-pip-26.3.json",
+   "sha256": "c32d930a4b286a0d6e34e962f74ceed2e47fb72cf531a41e743d28be2ea5d4f6"
+  },
+  {
+   "bytes": 594,
+   "file": "ratifications.json",
+   "sha256": "9cc0cc9daa4b079e51ef77339f202cecd5abbfba838c37574a7b46875285c84c"
+  },
+  {
+   "bytes": 893,
+   "file": "reference-transfer-design.json",
+   "sha256": "c827098481fd2612dc012de3c8e8e2fcfb7a1b23ed703dd7099609fd87ab4906"
+  },
+  {
+   "bytes": 440,
+   "file": "resolver-artifact-qualification.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 170,
+   "file": "resolver-env-ci-windows-package-py3.12.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 170,
+   "file": "resolver-env-ci-windows-py3.12.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 170,
+   "file": "resolver-env-ci-windows-py3.14.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 312,
+   "file": "retrieval-chronology.json",
+   "sha256": "6a5c2d53c355c9b3b83c673fa56f47dc184a1155355676a391e9d9bb76d2954b"
+  }
+ ],
+ "entry_count": 26,
+ "package": "rehp2-1b2-r2-recovery",
+ "schema": "evidence-manifest/v1"
+}

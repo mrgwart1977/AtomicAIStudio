@@ -1,0 +1,18 @@
+{
+ "stage": "pcs6c-r3-r16",
+ "doc": "07-corrections",
+ "schema": "corrections/v1",
+ "F-2-797": {
+  "fix": "run_inject() barrier - anchor on supervisor events.jsonl lifecycle events (observe-start/resumed/observe-complete), common wall clock, verified mutation completion within declared window, bounded deadlines, fail-closed",
+  "vs18_contract": "observe-start+0.6s inside 1.5s window; expect STOP-INTEGRITY + within_window + T1-T0<=500ms"
+ },
+ "F-2-798": {
+  "fix": "gateway - begin_case/launch_supervisor/launch_external/external_run are the only admission+launch paths; ABORT latch + roster + state enforced centrally; custom blocks (VS-19/32/35) and sequencer nests routed through it; launches audited",
+  "no_late_launch": "launch_supervisor refuses unless case RUNNING and latch clear; finalization launches nothing"
+ },
+ "F-2-799": {
+  "fix": "CaseLedger - all 37 identities pre-initialized QUEUED; legal-transition table; mkres() full-key records; complete ledger every write; finalize() sweeps RUNNING->ABORTED; secondary errors retained separately; primary preserved"
+ },
+ "regression_coverage": "VS-18 barrier contract; VS-19/32/35 gateway paths; VS-20 guarded events access; VS-27/34/36 nested accounting + complete ledger",
+ "recorded": "2026-12-16T13:53:19.766775+00:00"
+}

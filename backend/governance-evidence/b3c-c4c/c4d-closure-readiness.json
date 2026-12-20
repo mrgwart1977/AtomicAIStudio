@@ -1,0 +1,30 @@
+{
+  "artifact": "c4c-c4d-closure-readiness",
+  "schema": "b3c-c4c-c4d-readiness/v1",
+  "created_utc": "2026-12-05T05:52:30Z",
+  "status": "READINESS SPECIFICATION ONLY — no documentation edited, no branch or PR created, consolidated β3-C NOT declared closed",
+  "proposed_scope": {
+    "C-I": "qualification evaluator (43 nodes, test_qualification_c1.py)",
+    "C-II": "qualification applicability (54 nodes, test_qualification_c2.py)",
+    "C-III": "qualification evidence custody (96 nodes, test_qualification_c3.py)",
+    "C-IV-A": "governance discovery and owner-ratified proposal (digest 5aeb48be…)",
+    "C-IV-B-original": "interrupted implementation — frozen candidate 699e34c / PR #220 / failed CI 47395381228",
+    "RR-07": "dependency-compatibility recovery, formally closed",
+    "C-IV-B-integration": "controlled integration e2bdfa0 via PR #223",
+    "C-IV-C": "technical acceptance da6246a + membership promotion 1997->2190",
+    "residual_limitations": "RR-07 permanent register + J2-B ratified procedural deviation + reporting-discrepancy notes",
+    "CEVIF": "engineering allowance history and proposed formalization",
+    "PR220_supersession": "proposed association and disposition (see pr220-supersession-readiness.json)",
+    "future_release_engineering": "D2-D8, ECG, CIPR (high priority), REHP, env-identity, baseline-portability proposals",
+    "remaining_qualification_prerequisites": "β3-D actual operational qualification remains separately gated"
+  },
+  "proposed_documentation_paths": [
+    "docs/u5d0b-b3c-consolidated-closeout.md (new consolidated record; extends never removes)",
+    "ROADMAP.md (milestone-state amendment: C-IV-C acceptance + membership promotion; RR-07 closed; C-IV-D pending)",
+    "CHANGELOG.md (amendment entries for C-IV-B/C-IV-C under existing conventions)",
+    "AGENTS.md (anchor updates: 2190 membership digest 5aeb48be, 87 gov-infra, 23 protected files, PR #220 supersession reference)"
+  ],
+  "proposed_procedure": "standard docs-only closeout: bounded file list -> immutable candidate -> PR -> exact-head merge -> fresh merged-main verification -> formal closure declaration; mirrors RR-07-E pattern",
+  "explicitly_not_done": ["no docs edited", "no closeout branch", "no PR", "no consolidated closure declaration", "no AGENTS/ROADMAP/CHANGELOG change under this authorization"],
+  "required_owner_decisions_for_c4d": ["approve bounded docs path list", "authorize PR #220 supersession disposition", "ratify any residual limitation language", "authorize closeout candidate + merge + verification"]
+}

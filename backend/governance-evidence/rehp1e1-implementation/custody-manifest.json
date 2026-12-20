@@ -1,0 +1,64 @@
+{
+ "artifact": "rehp1e1-implementation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "root": "backend/governance-evidence/rehp1e1-implementation",
+ "note": "OD78 - REHP-1E bounded integrated verification implementation + immutable local candidate verification: ratified REQ-1E-01..10 implemented within exact 2-file boundary (integrated_verify.py + test file, 0 modifications); candidate 4697b225 on parent 8539147b; E1-V1..V8 executed; canonical collection 5040 nodes with dual digests (canonical_set 8147b18e nodeid-set-lf-utf8/v1; collection_order 30641d3f nodeid-order-lf-utf8/v1); 30 new Tier-2 identities; active checkpoint + 5010 baseline unchanged; no promotion/closure/adoption",
+ "entries": [
+  {
+   "path": "authority-and-gate-reconciliation.json",
+   "sha256": "c2d75a5a023536fa675359f76c8e9d18ad19dd604ee6f0fdec072884a84a8f6e",
+   "bytes": 4609
+  },
+  {
+   "path": "requirement-and-scenario-traceability.json",
+   "sha256": "afb3bff0238f5b4dcf5175c4c598ad7c18837129e31b38cf3240a7cb09f8a931",
+   "bytes": 3668
+  },
+  {
+   "path": "implementation-boundary.json",
+   "sha256": "a513ed7d8695c57a00b6462a704544f640bdcdca706e74b06df1f706c2c244ce",
+   "bytes": 1412
+  },
+  {
+   "path": "schema-and-disposition-contract.json",
+   "sha256": "8ca44247bf92e1c4d4eb2476bb83c8194a469bef67bd4f47f14627b6cff32e04",
+   "bytes": 2146
+  },
+  {
+   "path": "immutable-candidate-identity.json",
+   "sha256": "b8fdb683ee4a5a20940645e322f07458ac0eb70e75e620e66dedfc62832e5e73",
+   "bytes": 1999
+  },
+  {
+   "path": "fixture-and-environment-preflight.json",
+   "sha256": "bba3f341c01cbfd46495121975b4bf1ebffb4db968358fa0074431148fd81cef",
+   "bytes": 2469
+  },
+  {
+   "path": "e1-verification-outcomes.json",
+   "sha256": "fcf12cde62176d58e951d1e23290ab2c36810293b58ddbb7643cf01b60000d9e",
+   "bytes": 2430
+  },
+  {
+   "path": "canonical-collection-and-digests.json",
+   "sha256": "910c4593e09f98fffcdb4482cc50728238fc625e6519e217fbc045b02d347885",
+   "bytes": 909
+  },
+  {
+   "path": "mandatory-iv-and-tier-inventory.json",
+   "sha256": "82d07ab893354d8534c4a471e16a60a100b0d649a163bb2eccd595e982fc47a5",
+   "bytes": 932
+  },
+  {
+   "path": "residual-risk-and-preservation.json",
+   "sha256": "16cf5ed3ff3eefb261f9c78726b1eb5ddb8e130b11cf2b6872bf1729756f4797",
+   "bytes": 3666
+  },
+  {
+   "path": "canonical-verification-log.txt",
+   "sha256": "3a2a38c0563af2a787b646ffd370f404f7a9021855522ce1eec05c4e0a3c077c",
+   "bytes": 11774
+  }
+ ]
+}

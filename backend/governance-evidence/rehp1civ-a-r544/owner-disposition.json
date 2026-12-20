@@ -1,0 +1,15 @@
+{
+  "artifact": "rehp1civ-a-r544-owner-disposition",
+  "schema": "rehp1civ-a-r544-disp/v1",
+  "created_utc_observed": "2026-12-09T01:45:00Z",
+  "historical_eab": "acknowledged — R5.4.2 verification-stop clause engaged at first unexpected failure and work continued under implementation budget; noncompliant under strict reading; no retrospective waiver granted; final evidence retained subject to source binding and historical qualification",
+  "prospective_authority": "R5.4.4 recovery authorized notwithstanding preserved EA-B; does not authorize repetition",
+  "ratified_contract": {
+    "ordinary_failure_arbitration": "accepted cancellation committed before ordinary failure-terminal commitment wins; failure committed before cancellation immutable; guarded conditional transition required — no unprotected failure write",
+    "integrity_exceptions": "genuine infrastructure, source integrity, material cleanup and publication integrity failures retain explicit 'failed' disposition",
+    "unknown_materiality": "unmarked/unknown exceptions receive conservative explicit failure disposition with retained diagnostics — never assumed ordinary",
+    "cleanup_supplement": "CL0 normal; CL1 cancelled only under all six safety conditions + durable diagnostic + established recovery; CL2/CL6 unresolved residue or unknown materiality -> material failure; committed outcomes never overwritten for later cleanup incidents"
+  },
+  "boundaries": "2 production files (app/domain/jobs.py, app/adapters/timeline_export.py), 1 test file (tests/test_c5b_export_cancel.py), <=2 new identities, strict phase separation — no source correction after formal verification begins",
+  "preserved": "EA-B historical; F237 FAILED; F238 partial; F243 BLOCKED; F264 blocked; F329/F336/F338 historical; RC-U; 4,905 baseline; R5 mandatory stop"
+}

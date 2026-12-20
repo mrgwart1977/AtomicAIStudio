@@ -1,0 +1,65 @@
+{
+  "artifact": "rehp1c2-cevif-formal-evidence",
+  "schema": "rehp1c2-verif/v1",
+  "deliverables": [21, 22, 23],
+  "created_utc_observed": "2026-12-06T01:15:00Z",
+  "timestamp_provenance": "machine-observed",
+  "source_authority_binding": {
+    "branch": "impl/u5d0b-rehp-1c-ii-tei",
+    "created_from": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a (exact accepted checkpoint, Gate 0 verified)"
+  },
+  "immutable_candidate": {
+    "commit": "657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "parent": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a",
+    "files": "exactly 2 new: backend/governance/tei.py (995 lines) + backend/tests/test_governance_tei.py (627 lines); +1620/-0; zero existing modifications",
+    "source_equivalence": "all test executions performed on working tree == committed content (commit after E1, no post-commit edits)"
+  },
+  "cevif": {
+    "E1": {
+      "command": "cd backend && .venv/Scripts/python -m pytest tests/test_governance_tei.py -q -rs",
+      "invoked_utc": "2026-12-05T23:08:29Z",
+      "result": "32 passed, 0 failed, exit 0 (0.16s)",
+      "exit": 0
+    },
+    "correction_cycles": 0,
+    "E2": "NOT INVOKED - E1 passed completely; conditional E2 not authorized",
+    "cevif_state": "COMPLETE at freeze"
+  },
+  "formal": {
+    "A": {"command": "pytest tests --collect-only -q", "result": "4724 collected (4692+32), exit 0"},
+    "B": {"command": "pytest tests/test_governance_tei.py -q -rs", "result": "32 passed, exit 0"},
+    "C": {"command": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_uem.py -q -rs", "result": "59 passed, exit 0 (33 ecg + 14 publication + 12 uem)"},
+    "D": {"command": "pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q -rs", "result": "87 passed, exit 0 (72 verifier + 15 reporter)"},
+    "E": {
+      "manifest": {"command": "governance.verify manifest --require-ratified", "result": "no-structural-failures, exit 0"},
+      "policy": {"command": "governance.verify policy --require-ratified", "result": "no-structural-failures, exit 0"},
+      "input_preparation": {
+        "operation": "one bounded preparation step producing two derived files: collected-nodeids-657d7cd.txt (4724 nodeids from a pytest --collect-only run) and collected-protected-nodeids-657d7cd.txt (manifest-scope filter, 2190 lines)",
+        "note": "the preparation step included a second pytest --collect-only invocation beyond Formal A; recorded for owner classification (procedural note, non-mutating)"
+      },
+      "collection": {
+        "run1": "verify collection on collected-nodeids-657d7cd.txt -> 'violations' (UNAUTHORIZED_ADDITION on all 2534 non-manifest nodeids), exit 1 - WRONG INPUT FILE selected (full suite, not protected scope)",
+        "run2_deviation": "corrected-input invocation on collected-protected-nodeids-657d7cd.txt -> 'no-structural-failures', exit 0, E=2190 O=2190 zero missing/extra",
+        "classification": "J1-CLASS PROCEDURAL DEVIATION: unauthorized corrected-input verifier repetition beyond the stated one-invocation budget; malformed first input and both invocations fully recorded; manifest itself intact and ultimately verified exact",
+        "malformed_input_sha256": "a677220c9208023172b69a90cc0faf2ded7ef9826f97d2fe6e1f7a9e6c0c8a65 (356,478 B)",
+        "corrected_input_sha256": "8a29e48f305acd39c3fb8c4a2ea96e7100cbdd04c211bc26380e0aa20e6f50f0 (171,171 B)"
+      },
+      "change_inventory": {"command": "verify change-inventory --base 69881aa --head HEAD --enforce", "result": "no-structural-failures, exit 0; exactly 2 additions (backend/governance/tei.py, backend/tests/test_governance_tei.py), classification OTHER"}
+    },
+    "F": {
+      "command": "pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1c2/evidence-local-candidate-657d7cd.jsonl",
+      "result": "4707 passed, 17 skipped, 0 failed in 1980.59s (0:33:00), exit 0",
+      "collection": "4724 complete; session complete exitstatus 0; CPython 3.14.7 win32 AMD64 pytest 9.2.0",
+      "evidence_sha256": "4e4dc78398dda4ae8a4fe91d637e3d7b52c9a39bd2e70751d206e81cc924c0f7",
+      "evidence_bytes": 2905261,
+      "seventeen_skip_identities": "all established local-conditional skips (symlink privilege x9, real-network x1, POSIX/arm/catalog conditionals x7); zero protected skips"
+    },
+    "G": {
+      "push": "one push: impl/u5d0b-rehp-1c-ii-tei -> origin (new branch)",
+      "pr": {"number": 228, "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/228", "lifecycle": "created draft, marked ready (one draft-to-ready transition)"},
+      "pr_ci": {"run": "47585098848", "event": "pull_request", "attempt": 1, "head": "657d7cd7ad130aaf47519cd5ed1c2128251a6573", "base": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a", "tested_merge": "f16d87c86298637a804eefa326ee528911406865 (parents 69881aa+657d7cd, tree de862b26)", "conclusion": "success", "reruns": 0}
+    }
+  },
+  "formal_disposition": "A-F PASS; G PASS (PR-CI green); one recorded J1-class procedural deviation at E-collection (see readiness-preservation deliverable 31)"
+}

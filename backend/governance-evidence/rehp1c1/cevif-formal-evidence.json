@@ -1,0 +1,51 @@
+{
+  "artifact": "rehp1c1-cevif-formal-evidence",
+  "schema": "rehp1c1-verif/v1",
+  "deliverables": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+  "source_authority_binding": {
+    "branch": "impl/u5d0b-rehp-1c-i-uem",
+    "created_from": "09bf18d6edf1a831f1f74153cab580d648ccf8d0 (exact, not stale local main)",
+    "pre_branch_head": "449a11b on impl/u5d0b-rehp-1b-ecg"
+  },
+  "immutable_candidate": {
+    "commit": "51142a78c9b2e987bbe39d3afaa29e8fce244241",
+    "tree": "8eeb6f717bedd5d3504eae141b0593dafcc16296",
+    "parent": "09bf18d6edf1a831f1f74153cab580d648ccf8d0",
+    "files": "exactly 2 new: backend/governance/uem.py (621 lines) + backend/tests/test_governance_uem.py (388 lines); +1009/-0; zero existing modifications",
+    "e2_source_equivalence": "E2 run performed on working tree == committed content (commit after E2, no post-commit edits)"
+  },
+  "cevif": {
+    "E1": {"command": "pytest tests/test_governance_uem.py -v", "result": "11 passed, 1 failed (test_u05_association_integrity)", "exit": "observed nonzero pytest session (report line: 1 failed, 11 passed)", "mechanism": "fixture occurrence collision: a1 and a2 shared content + default exec_ref='exec-1' -> identical occurrence identity -> legitimately detected conflict", "in_boundary": true},
+    "correction": "one bounded cycle: distinct exec_refs in u05 fixture (1-line edit)",
+    "E2": {"command": "pytest tests/test_governance_uem.py -v", "result": "12 passed", "exit": 0},
+    "cevif_state": "EXHAUSTED at freeze"
+  },
+  "formal": {
+    "A": {"command": "pytest tests --collect-only -q", "result": "4692 collected (4680+12), exit 0", "preserved_output": "C:\\Users\\gwart\\AppData\\Local\\Temp\\devin.exe-overflows\\9208d6bd\\content.txt"},
+    "B": {"command": "pytest tests/test_governance_uem.py -q", "result": "12 passed, exit 0"},
+    "C": {"command": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py -q", "result": "47 passed, exit 0 (33 ECG + 14 publication preserved)"},
+    "D_deviation": {
+      "run1_input_scope": "verifier file only: pytest tests/test_governance_verifier.py -q -> 72 passed, exit 0",
+      "run2_authorized_scope": "combined (established D precedent): pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q -> 87 passed, exit 0",
+      "classification": "input-scope deviation, non-mutating, both executions fully recorded (J1-shape); the authorized-scope result is the Formal D value: 87/87 exit 0"
+    },
+    "E": {
+      "manifest": {"command": "governance.verify manifest --require-ratified", "result": "no-structural-failures, exit 0, ratified digest anchored"},
+      "policy": {"command": "governance.verify policy --require-ratified", "result": "no-structural-failures, exit 0, ratified digest anchored"},
+      "collection_FAILURE": {
+        "input_prepared": "protected-membership subset extracted from Formal A preserved output to C:\\Users\\gwart\\AppData\\Local\\Temp\\rehp1c1-collected-subset.txt — 2177 lines (MALFORMED: extraction used split(' ')[0], truncating 13 nodeids containing spaces inside parameter brackets)",
+        "run1": "verify collection -> piped to tail; exit status MASKED by pipe (output truncated; misread as success)",
+        "run2_inspection": "verify collection -> full report: 13 MISSING_PROTECTED violations (all param-bracket nodeids with embedded spaces), result 'violations', actual pytest exit 1",
+        "deviation": "two invocations with malformed input + exit-status masking on run1; corrected-input repetition is explicitly prohibited by this authorization -> Formal E collection cannot complete",
+        "not_caused_by_manifest": "manifest membership is intact (2,190); the missing 13 are extraction artifacts"
+      },
+      "change_inventory": "NOT INVOKED — halted (remaining budget preserved)"
+    },
+    "F": "NOT INVOKED — halted before canonical session",
+    "G": "NOT EXECUTED — no push, no PR, no CI run"
+  },
+  "stop": {
+    "condition": "section 41: unexpected formal verification failure + prohibited corrected-input repetition",
+    "action": "all remaining authorized invocations halted; actual evidence preserved; no automatic correction or retry"
+  }
+}

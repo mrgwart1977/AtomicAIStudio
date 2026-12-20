@@ -1,0 +1,47 @@
+=== F-2-849 i11 FINAL DISPOSITION (§20-§26) ===
+
+CORRECTED POPULATION (accepted): keygen 5 (3S/2F) / encrypt 3
+(0S/3F) / decrypt 1 (0S/1F) = 9 total vs original ceiling 3 →
+excess 6. Original 4/4/1 breakdown preserved as superseded.
+
+CLOSURE CONDITIONS (§26) — all supported:
+  ✓ all nine occurrences individually reconciled (R55B8/04 +
+    03 herein)
+  ✓ occ 1–3 assessed vs actual prerequisites + purpose ceilings
+    → ceiling-admitted but prerequisite-unsatisfied (03)
+  ✓ occ 4–9 lack of per-attempt admission supported (owner-
+    initiated continuation without formally admitted authority)
+  ✓ security-boundary failure preserved: NOT ESTABLISHED;
+    2 same-account identities compromised; 3rd (isolated) never
+    admitted; 0 disposable encryptions; 0 recoveries; 0
+    admitted crypto artifacts; 0 actual evidence encryption.
+    Potential exposure/inadequate isolation only — NO actual
+    secret disclosure inferred.
+  ✓ failed recovery preserved
+  ✓ deviations recorded (no retrospective waiver; rescope is
+    NOT retroactive authorization)
+  ✓ C1–C5 established binding (below)
+  ✓ no unresolved dependency affects plaintext archive safety
+    (crypto class hard-zero; all artifacts moot)
+
+RETRY CLASSIFICATION (§24): automatic retries 0; manual
+repeated attempts 4–9 (unadmitted); separately authorized new
+attempts 0; distinct occurrence counts preserved.
+
+C1–C5 BINDING PROSPECTIVE CONTROLS (sealed R55B8/05, verbatim
+substance):
+  C1 per-attempt admission — no execution-class invocation
+     without named, numbered owner authorization covering that
+     exact attempt.
+  C2 ledger-first — op, args-hash, authority-ref, result
+     recorded BEFORE next invocation.
+  C3 regenerated tallies — totals derived from structured
+     occurrence population at seal time, never transcribed.
+  C4 hardened owner-ops harness — raw stderr capture via
+     Start-Process, input validation before invocation.
+  C5 stop-and-return — unexpected failure of admitted
+     execution pauses for re-admission; no implicit retry.
+
+DISPOSITION: F-2-849 i11 = CLOSED-RECONCILED-HISTORICAL —
+effective locally now (all conditions supported). Reconciles
+the discrepancy; does NOT declare the operations compliant.

@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp2-1b1r1-wheelhouse",
+ "schema": "rehp2-1b1r1-wheelhouse/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "architecture": [
+  "env-specific lock selection (dep-lock/v1)",
+  "approved-source acquisition of exact wheels (pypi.org+files.pythonhosted.org only)",
+  "expected-vs-observed digest verification at acquisition AND pre-use re-verification per run",
+  "verified per-run wheelhouse staging (fresh dir, qualified artifacts only)",
+  "offline install: pip install --no-index --find-links=<wheelhouse> --require-hashes",
+  "no undeclared deps; no index fallback",
+  "project installed -e . --no-deps after locked deps land",
+  "post-install env inventory (env emit/check unchanged)",
+  "D4 compatibility smoke step",
+  "packaging-equivalence step (declared ci_only/pkg_only)",
+  "occurrence-bound evidence (dep-run/v1 record per leg)"
+ ],
+ "constraints": "acquired wheels NEVER committed to repository; wheelhouse is per-run staged; retained artifacts live under governance-evidence custody",
+ "future_network_boundary": "metadata+payload GET to approved hosts only at acquisition stage; CI install stage fully offline"
+}

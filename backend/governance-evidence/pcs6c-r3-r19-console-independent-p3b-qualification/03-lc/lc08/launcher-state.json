@@ -1,0 +1,6 @@
+{
+ "status": "RUNNING",
+ "child_pid": 9976,
+ "cmdline": "\"D:\\pcs6-verify\\runtime\\python312\\python.exe\" -c \"import time;print('alive-mark',flush=True);time.sleep(60)\"",
+ "t_start": 1797462840.2230685
+}

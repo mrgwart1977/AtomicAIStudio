@@ -1,0 +1,26 @@
+29c29
+< top, run_body = {}, []
+---
+> top, main_body = {}, []
+32,33c32,33
+<     if isinstance(node, ast.FunctionDef) and node.name == "run":
+<         run_body = node.body
+---
+>     if isinstance(node, ast.FunctionDef) and node.name == "main":
+>         main_body = node.body
+60c60
+< for node in run_body:
+---
+> for node in main_body:
+65,68c65,70
+< for node in ast.walk(tree):
+<     if (isinstance(node, ast.If) and seg(node.test) is not None
+<             and 'r["result"] != "NOT-EXECUTED"' in (seg(node.test) or "")):
+<         post_block = node
+---
+> cands = [node for node in ast.walk(tree)
+>          if isinstance(node, ast.If)
+>          and 'r["result"] != "NOT-EXECUTED"' in (seg(node.test) or "")
+>          and 'e.get("vkind")' in (seg(node) or "")]
+> assert len(cands) == 1, f"ambiguous post-check selection: {len(cands)} candidates"
+> post_block = cands[0]

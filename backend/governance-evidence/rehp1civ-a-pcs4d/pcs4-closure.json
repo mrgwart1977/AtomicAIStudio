@@ -1,0 +1,167 @@
+{
+ "schema": "pcs4-closure/v1",
+ "artifact": "rehp1civ-a-pcs4d",
+ "authority": "DEC-PCS4D-OD50 — bounded final qualification reconciliation, historical stop and reissuance acceptance, descriptive synchronization verification and controlled formal closure",
+ "bound_authorities": [
+  "OD36 substantive promotion",
+  "OD40 PCS-3 closure",
+  "OD41-OD45",
+  "RGH-1C4 formal closure",
+  "Alternative A+",
+  "AT-01..10",
+  "OD46-OD49",
+  "PCS-4A local evidence",
+  "PCS-4B provider evidence",
+  "PCS-4C original mandatory stop",
+  "PCS-4C-R1 technical integration evidence",
+  "F-PCS4-01..10",
+  "IC4-01..12",
+  "RR4-01..12",
+  "MC4-01..12"
+ ],
+ "closure_timestamp_utc_observed": "2026-12-10T19:22:41Z",
+ "repository_identities": {
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "previous_main_B": "c90ade784efd16a6026f295f9b689b058327e89d",
+  "frozen_candidate_H": "38719482390f66cf89c02a96e295f3aa6ccf4ee7",
+  "candidate_tree_T": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "candidate_branch": "docs/pcs4-governance-description-sync",
+  "pr": 244,
+  "pr_state": "merged",
+  "actual_main_M": "23ba4f48f2531f3fbe250146eca6384fc59870a2",
+  "actual_ordered_parents": [
+   "c90ade784efd16a6026f295f9b689b058327e89d",
+   "38719482390f66cf89c02a96e295f3aa6ccf4ee7"
+  ],
+  "actual_tree": "2439e7fb3e5fc6f97591ed43423186d3fbff05c8",
+  "tree_equals_candidate_T": true,
+  "tree_equals_synthetic_PR_tree": true
+ },
+ "qualifying_occurrences": {
+  "PR_provider": "48576208857/1 (pull_request, head H, base B, synthetic parents [B,H], tested tree T, all 7 jobs success, ci-accept/v2 PASS)",
+  "merged_main": "48606670980/1 (push, branch main, head M, tested tree T, workflow 411668112, check suite 131401192409, all 7 jobs success, ci-accept/v2 PASS)",
+  "synthetic_PR_merge_identity_prefix": "09ec69e1",
+  "failed_historical_run": "48397299003/1 preserved separately (not a qualifying occurrence)"
+ },
+ "historical_od48_failure": {
+  "status": "preserved permanently",
+  "exit_status": 1,
+  "graphql_trace": "E924:144F4E:167BAE1:407990B:6B1ADD93",
+  "classification": "apparently transient provider-operation failure with verified non-integration; underlying provider root cause unestablished",
+  "record": "rehp1civ-a-pcs4c/mandatory-stop-merge.json (single entry, manifest 8b03ef34...)",
+  "no_retry_compliance": "PASS — reissuance only under separate OD49 authority"
+ },
+ "od49_technical_recovery": {
+  "authority": "DEC-PCS4C-R1-OD49",
+  "issuances": 1,
+  "exit_status": 0,
+  "execution_utc": "2026-12-10T17:37:41Z",
+  "outcome": "merge commit 23ba4f48 with exact ancestry [B,H] and tree T",
+  "qualification": "F-PCS4-09 — executed command carried additional --repo argument not present in the authorized literal command; bounded exact-command authorization noncompliance permanently retained; actual technical integration accepted for prospective progression under OD50. Not retrospective authorization; not historical compliance."
+ },
+ "findings": {
+  "F-PCS4-01": "preserved — schema-version descriptive correction prospectively authorized under OD47",
+  "F-PCS4-02": "preserved — Disposition B: historical verification-input binding limitation retained; prospective acceptance independently supported by qualifying exact-candidate evidence",
+  "F-PCS4-03": "preserved — chronology: OD43 activation 2026-12-10T13:43:21Z, OD45 acceptance 2026-12-10T14:45:00Z",
+  "F-PCS4-04": "preserved — Disposition B (same basis as F-PCS4-02)",
+  "F-PCS4-05": "preserved — RESOLVED: exact phase-aware PR backend evidence",
+  "F-PCS4-06": "preserved — original OD48 merge-operation failure permanently retained",
+  "F-PCS4-07": "preserved — remote-operation outcome reconciliation established",
+  "F-PCS4-08": "preserved — original mandatory stop compliance PASS",
+  "F-PCS4-09": "disposed under OD50 — see f-pcs4-09-command-reconciliation.json",
+  "F-PCS4-10": "RESOLVED — see f-pcs4-10-reconciliation.json + f-pcs4-10-mandatory-identity-table.json (32 authoritative nodeids × 6 legs, all passed)"
+ },
+ "descriptive_synchronization": {
+  "scope": "exactly 3 paths (.github/workflows/ci.yml, AGENTS.md, ROADMAP.md), +6/-6",
+  "workflow_changes": "comment-only; all non-comment workflow lines byte-identical; parsed semantic equivalence previously established",
+  "ci_accept_correction": "descriptive v1→v2 contract-name + required-context wording",
+  "no_executable_classifier_evaluator_test_runtime_or_authority_changes": true,
+  "workflow_path_status": "GS-1, all-applicable despite comment-only content",
+  "documentation_accuracy": "current AGENTS.md/ROADMAP.md/workflow comments accurately describe seven required contexts, governance-accept required once @integration 15368, ruleset 26991619, OD43 activation + OD45 acceptance, applicable-job execution + legitimate skip reporting, aggregate semantic acceptance, Alternative A+ boundary, active substantive checkpoint d156aca8 and baseline 4935, historical six-context config distinction"
+ },
+ "requirement_dispositions": {
+  "gate_0_0a": "PASS",
+  "IC4-01..12": "PASS (preserved from RGH-1C4 acceptance; unchanged)",
+  "RR4-01..12": "PASS",
+  "MC4-01..12": "PASS",
+  "FC5-01": "PASS — original OD48 stop preserved byte-for-byte (rehp1civ-a-pcs4c, manifest 8b03ef34)",
+  "FC5-02": "PASS with F-PCS4-09 qualification — OD49 recovery reconciled; technical acceptance distinct from literal compliance",
+  "FC5-03": "PASS — M, parents [B,H], tree T, M ≠ synthetic merge identity, branch preserved at H, no unrelated advancement",
+  "FC5-04": "PASS — 3 paths, +6/-6, comment-only workflow, semantic equivalence preserved, GS-1 all-applicable",
+  "FC5-05": "PASS — documentation accurate per itemized list; no recursive doc changes required",
+  "FC5-06": "PASS — 48576208857/1 exact PR/base/head/tree/classification, all jobs executed+success, 79 governance tests, 27 PASS-line harness, aggregate PASS, custody complete; F-PCS4-04 Disposition B preserved",
+  "FC5-07": "PASS — 48606670980/1 natural push, head M, tree T, attempt 1, all 7 actual jobs success, zero skipped/cancelled/neutral/missing, no duplicates, expected attribution",
+  "FC5-08": "PASS — ci-classify/v1 ok both occurrences, exact 3-path inventory, 4 groups true, 25 classifier cases, matrix-guard + all 3 assertions + temp-portable, 27 PASS lines, 79 tests OK, raw logs recovered per occurrence",
+  "FC5-09": "PASS — each leg independently: 4935 collected, 4925 passed, 9 setup + 1 call skips, 0 fail/error/dup, exit 0, exact frozen skip set, OD36 collection equality, digest 0eedf58b... identical both legs and occurrences, occurrence/checkout/tree/run/job bindings + enforce-mode verification + artifact publication; F-PCS4-10 resolved prerequisite satisfied",
+  "FC5-10": "PASS — frontend/tauri/package executed+success both occurrences; NSIS PR 16420741245 (76,742,943 B, digest d6b3e2f9...) and MM 16435995205 (76,740,131 B, sha256 0ee0664d..., expires 2026-12-24T17:46:11Z) in custody; retrieved-archive vs provider-published digest distinguished; no distribution/release",
+  "FC5-11": "PASS — ci-accept/v2 both occurrences: actual aggregate execution+success, exact run/attempt, changes required+success, 5 downstream legs applicable+success+ok, empty failures, semantic PASS, artifact published+retrieved; A+ preserved",
+  "FC5-12": "PASS — all 5 fresh merged-main artifacts with sizes (360 / 181,691 / 181,692 / 76,740,131 / 410 B), complete digests, raw run/jobs/checkruns/artifacts/PR/steps + changes log recovered, 13 manifest entries reconciled, provider expirations preserved",
+  "FC5-13": "PASS — occurrence matrix reconciled without collapsing events: 48397299003/1 historical failure; RGH-1C3 PR + merged-main; PCS-3 docs PR + merged-main; RGH-1C4 N1 positive / N2 negative / N3 cancellation; PCS-4B PR; PCS-4C-R1 merged-main; OD48 failed merge op preserved separately as non-CI occurrence; N3-B bounded scope preserved; no universal cancellation assurance; no trusted-workflow claim",
+  "FC5-14": "PASS — seven-context native enforcement effective, governance-accept once, bypass [], strict checks + SHA pinning on, candidate-controlled workflow trust limitation permanent, same-provider spoofing/duplicate-context limitations preserved, aggregate execution+semantic PASS remain owner requirements, AT-01..10 effective; no native-protection-equals-correctness claim, no actor-separation claim",
+  "FC5-15": "PASS — substantive checkpoint d156aca8, occurrence 48445112528/1, baseline 4935 (historicals 4932/4905), Tier-1 membership+policy digests, Tier-2 371/14 inventory, skip authority, OD36 record byte-preserved; M is descriptive-sync checkpoint only — no promotion",
+  "FC5-16": "PASS — all listed historical findings/limitations preserved; no rescission, no retrospective waiver",
+  "FC5-17": "PASS — Track A deferred; key ceremony/S1-O/KC-02/KC-03/recovery-copy pending; BK-01..10; Stages B1/C/D pending; archive arithmetic + single-point-of-failure risk + RGH-1D dependency preserved; future archive scope updated to include all 49 packages/197 entries + applicable raw evidence + installer archives + PCS-4D evidence; no predeclared totals; no key generation/encrypted archive/off-site writes",
+  "FC5-18": "PASS — all subsequent-stage items separately authorized; none activated"
+ },
+ "effective_governance": {
+  "ruleset": 26991619,
+  "enforcement": "active",
+  "required_contexts": [
+   "changes",
+   "backend (3.12)",
+   "backend (3.14)",
+   "frontend",
+   "tauri-check",
+   "package",
+   "governance-accept"
+  ],
+  "integration_id": 15368,
+  "governance_accept_count": 1,
+  "strict_checks": true,
+  "sha_pinning": true,
+  "pull_request_required": true,
+  "required_approving_reviews": 0,
+  "bypass_actors": [],
+  "semantic_equality_with_OD43_after_state_and_OD45_closure": true
+ },
+ "alternative_a_plus": {
+  "status": "permanent procedural trust boundary retained",
+  "AT01": "required-check basis for candidate-controlled aggregate — preserved",
+  "AT02": "explicit prospective owner authorization before merges touching GS1/GS2 — exercised (OD46-OD49)",
+  "AT03": "exact candidate+diff review coverage — exercised",
+  "AT04": "independent provider-metadata reconciliation before acceptance — exercised",
+  "AT05": "owner acceptance requires actual aggregate execution + semantic PASS — satisfied both occurrences",
+  "AT06": "final live merge preflight — performed (RR4 leg)",
+  "AT07": "read-only settings drift snapshots — clean at all checkpoints",
+  "AT08": "no standing bypass actor — verified []",
+  "AT09": "RGH-1C5 conditional actor separation — preserved, not activated",
+  "AT10": "permanent disclosure of candidate-controlled semantic trust limitation — recorded herein and in every governance decision record"
+ },
+ "authority_separation": {
+  "active_substantive_checkpoint": "d156aca882f54819e6f54a46c8e4237f004cf446",
+  "active_substantive_occurrence": "48445112528/1",
+  "active_collected_baseline": 4935,
+  "historical_baselines": [
+   4932,
+   4905
+  ],
+  "tier1_membership": "2190 + 12 N_A",
+  "tier2_inventory": "371 identities / 14 files",
+  "governance_executable_tests": 79,
+  "od36_record": "preserved byte-for-byte",
+  "current_main_role": "descriptive synchronization checkpoint — NOT a new substantive checkpoint; no substantive or baseline promotion"
+ },
+ "original_worktree": {
+  "branch": "impl/u5d0b-rehp-1b-h3-i",
+  "head": "b6c84b28",
+  "modified_tracked_files": 4,
+  "diff": "294 additions / 68 deletions",
+  "state": "preserved — no reset/restore/clean/stash/stage/commit",
+  "stale_local_main": "3fecfeda — protected, not advanced"
+ },
+ "historical_preservation": "All 49 governed historical packages preserved byte-for-byte; 197 manifest entries; PCS-4A/B/C/C-R1 unmodified; historical findings per FC5-16; no rescission",
+ "track_a": "Deferred — per FC5-17",
+ "subsequent_stage_holds": "All items per FC5-18 remain separately authorized; none activated",
+ "mandatory_pre_closure_decision": "PCS-4D MANDATORY PRE-CLOSURE DECISION: PASS — every closure prerequisite established; the historical authorization deviation (F-PCS4-09) remains permanently recorded under its explicit OD50 prospective disposition and is not represented as historical compliance",
+ "formal_acceptance": "PCS-4 FORMALLY CLOSED — BOUNDED POST-RGH-1C4 GOVERNANCE-DESCRIPTION SYNCHRONIZATION ACCEPTED; ORIGINAL OD48 PROVIDER-OPERATION FAILURE AND F-PCS4-09 EXACT-COMMAND AUTHORIZATION NONCOMPLIANCE PERMANENTLY RETAINED; ACTUAL OD49 TECHNICAL INTEGRATION ACCEPTED FOR PROSPECTIVE PROGRESSION; AUTHORITATIVE MANDATORY REGRESSION IDENTITY RECONCILIATION ESTABLISHED; SEVEN-CONTEXT GOVERNANCE AND SUBSTANTIVE AUTHORITIES UNCHANGED"
+}

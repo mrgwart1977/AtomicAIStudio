@@ -1,0 +1,71 @@
+{
+ "artifact": "rehp1bh4-0-gate0a",
+ "schema": "rehp1bh4-0-gate0a/v1",
+ "created_utc_observed": "2026-12-07T22:40:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-836..865 (read-only H4-0 integrated safeguard architecture readiness assessment ONLY; zero source/test/CI/commit/push/merge/baseline-promotion/executable-verification)",
+ "accepted_checkpoint": {
+  "remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "merge_parents": ["6feb456de85a8cc4e31adb8478d36b33d6521dc4", "40863037f89ee03483e848b09278468d5b543f46"],
+  "pr": 233, "merged_at_utc": "2026-12-07T15:49:04Z",
+  "merged_main_ci": "47858711758/1 push; all six contexts EXECUTED success",
+  "backend_jobs": {"3.12": "146766794417", "3.14": "146766794891"},
+  "verified_via": "git ls-remote + git cat-file + gh pr view (fresh)"
+ },
+ "accepted_baseline": {
+  "backend_collection": 4879, "ci_passes_per_leg": 4869, "ci_skips": 10,
+  "local_passes": 4862, "local_skips": 17, "focused": 149,
+  "tier2_infra": 333, "h3ii": 33, "protected": 2190, "protected_files": 23,
+  "conditional_exceptions": 6, "migration": "0030_u4",
+  "local_basis": "F-R1 under bounded otel-1.45.2 exception via tree equivalence; no fresh post-merge local claim"
+ },
+ "immutable_candidate_preserved": {
+  "commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "branch": "impl/u5d0b-rehp-1b-h3-ii (remote ref = 40863037, verified)",
+  "worktree": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h3ii HEAD=4086303 tracked-clean",
+  "files": ["backend/governance/ci_association.py", "backend/governance/temporal.py", "backend/governance/lineage.py", "backend/tests/test_governance_ci_association.py", "backend/tests/test_governance_temporal.py"]
+ },
+ "worktree_preservation": {
+  "h3i_stopped": "six digests ALL MATCH (budget_ledger 5dc41f17@37545, ecg_runner 1c8877df@25121, ecg_spec 6e21a4ac@18208, execution_custody 85f70b99@12334, test_governance_ecg e855ea48@27513, test_governance_execution_custody 2e51a862@18905)",
+  "h12h1": "06be95b6 clean",
+  "h3i_r3": "36b4c6e tracked-clean",
+  "local_main": "3fecfeda stale non-authoritative untouched"
+ },
+ "fingerprints": {
+  "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 RECOMPUTED MATCH",
+  "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 RECOMPUTED MATCH",
+  "recipe": "14 untracked docs/{a8,c1,c2}-evidence files (git ls-files --others); multiset=sorted hash col+LF; pathbound='<hash> *<path>'+LF path-sorted fwd-slash - authoritative serialization preserved verbatim"
+ },
+ "custody_verification": {
+  "acceptance_manifest": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5 @3410B - 6/6 entries re-verified + receipt 8d5fe4b4ffefad1f6334974f66eab153366ddcf029592b0c88a5db450cd903b9 @1287B",
+  "promotion_record": "baseline-promotion.json 39c0ad7cbdd55e41f8e47f747fedf2546a00c04e7e46d8368506c75d547b01fd @2281B - chronology preserved",
+  "r1_manifest": "82b45f9d1e54d5f5d8fa06545e8bb6081b6f2d0e2fcbc6606c0e4a0d8d862e65 @5143B",
+  "r2_manifest": "443b44d7d5155b39fb4b81f12c09d7c4582bfd70465e638c41846d284af3924d @2391B",
+  "merged_main_canonical": "312=5d46607ba16c4e55d97b143a738ff4d735c92f895d081491ff4648563a5cdbbe @3008150B (artifact 16082901954); 314=6afc9b91985cf3dc66789463e4a9f593a82a67fa21d5151a250ad7274fff40d3 @3008150B (artifact 16081662784) - RETAINED BYTES verified",
+  "installer": "artifact 16077107677; zip f95668327841f1ec12771e9e35deb760847985f412b8278376ac94f42f4d62be @76728582B (recorded-only, archive not retained); extracted exe cea581d28984c7af52488b35ec46a506d9749564426c1874f67c48025355a1c1 @76724309B - RETAINED BYTES verified; not executed"
+ },
+ "invariants": {
+  "membership": "2190 digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a MATCH",
+  "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b MATCH; 6 conditional local exceptions",
+  "ruleset": "26991619 active",
+  "otel_pin": "1.45.3 (pyproject.toml:34); local venv 1.45.2 - F116 disclosed exception",
+  "ceilings": "75min backend x2 (workflow lines 91,169)",
+  "skips": "10 CI + 17 local - retained canonical verified",
+  "migration": "0030_u4 head"
+ },
+ "historical_exceptions_preserved": [
+  "DEC-839/F120: 7,143,425B = max normal serialized-publication usage, NOT universal physical max; enforced cap 7,405,568B",
+  "DEC-840/F121: bounded otel-1.45.2 local env exception; observed vs recorded-only vs unavailable distinguished",
+  "DEC-841/F122: logical-to-physical condensation accepted where exact identities retrievable",
+  "F110 original Formal F failure preserved; causation unestablished",
+  "F112 capacity-ratification authority ambiguity preserved",
+  "F117 recovery-gate discrepancy preserved; no retroactive compliance claim"
+ ],
+ "findings_registered": ["F123 cross-layer authority amplification", "F124 shared resource commitments", "F125 interrupted lifecycle", "F126 stop+external submission", "F127 cross-attempt acceptance", "F128 temporal/artifact consistency", "F129 environment readiness", "F130 verification scalability"],
+ "stage_a_conditions": "A1-A40 individual dispositions required; H4+H4-V1..V10 authority recovery (no invented IDs); 25 proposed invariants mapped; adversarial inventory; alternatives A-D; implementation boundary; regression allocation; staging; owner decision register; single readiness disposition",
+ "mandatory_stop": "per DEC-864: checkpoint discrepancy, baseline discrepancy, worktree mutation, fingerprint discrepancy, material evidence deficiency, unauthorized operation, authority conflict, material unresolved source discrepancy, or need for executable verification/mutation/expanded authority",
+ "temporal_provenance_note": "all times machine-observed UTC; system clock domain; uncertainty unquantified",
+ "prohibitions": "read-only only: no source/test/doc modification, no branch/worktree/checkout/commit/push/PR/merge/promotion, no test collection/execution/verifier/diagnostics/benchmarks, no CI dispatch/rerun/download, no dependency/environment/cache changes, no installer/runtime execution, no evidence deletion/overwrite",
+ "gate0_result": "PASS - all identities fresh-verified; fingerprints recomputed MATCH; all manifests+entries+receipts re-verified"
+}

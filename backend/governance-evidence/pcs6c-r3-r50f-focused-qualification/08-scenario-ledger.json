@@ -1,0 +1,639 @@
+{
+  "roster_size": 37,
+  "pass": 1,
+  "executed": 1,
+  "abort": false,
+  "abort_origin": null,
+  "launches": [
+    {
+      "case": "VS-20",
+      "kind": "supervisor",
+      "pid": 6528,
+      "t": 1797653199.67869,
+      "t_mono": 0.016
+    }
+  ],
+  "transition_history": [
+    {
+      "case": "VS-01",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-02",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-03",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-04",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-05",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-06",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-07",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-08",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-09",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-10",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-11",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-12",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-13",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-14",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-14B",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-15",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-16",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-17",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-18",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-19",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-21",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-22",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-23",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-24",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-25",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-26",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-27",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-28",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-29",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-30",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-31",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-32",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-33",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-34",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-35",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-36",
+      "from": "QUEUED",
+      "to": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster",
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-20",
+      "from": "QUEUED",
+      "to": "RUNNING",
+      "reason": null,
+      "t_mono": 0.0
+    },
+    {
+      "case": "VS-20",
+      "from": "RUNNING",
+      "to": "PASS",
+      "reason": null,
+      "t_mono": 3.266
+    }
+  ],
+  "legal_states": [
+    "ABORTED",
+    "EVIDENCE-ERROR",
+    "FAIL",
+    "NOT-EXECUTED",
+    "PASS",
+    "QUEUED",
+    "RUNNING"
+  ],
+  "results": [
+    {
+      "case": "VS-01",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-02",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-03",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-04",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-05",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-06",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-07",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-08",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-09",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-10",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-11",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-12",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-13",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-14",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-14B",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-15",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-16",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-17",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-18",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-19",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-20",
+      "state": "PASS",
+      "reason": null,
+      "record": {
+        "case": "VS-20",
+        "state": "RUNNING",
+        "verdict": "STOP-INTEGRITY",
+        "result": "PASS",
+        "unexpected": false,
+        "detail": null,
+        "events": [
+          {
+            "t": 0.0,
+            "t_abs": 1797653200.478284,
+            "kind": "init",
+            "case": "VS-20",
+            "mechanism": "ReadDirectoryChangesW"
+          },
+          {
+            "t": 0.0,
+            "t_abs": 1797653200.4803095,
+            "kind": "runtime-verified",
+            "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe",
+            "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+            "version": "3.12.16"
+          },
+          {
+            "t": 0.093,
+            "t_abs": 1797653200.573632,
+            "kind": "inventory-pre",
+            "n": 12,
+            "missing": 0
+          },
+          {
+            "t": 0.093,
+            "t_abs": 1797653200.5750062,
+            "kind": "observer-native-ready",
+            "mechanism": "ReadDirectoryChangesW-sync"
+          },
+          {
+            "t": 0.093,
+            "t_abs": 1797653200.5750062,
+            "kind": "observe-start",
+            "min_seconds": 1.5
+          },
+          {
+            "t": 1.593,
+            "t_abs": 1797653202.0652566,
+            "kind": "observe-complete",
+            "elapsed": 1.5
+          },
+          {
+            "t": 1.593,
+            "t_abs": 1797653202.0652566,
+            "kind": "launched-suspended",
+            "pid": 49216
+          },
+          {
+            "t": 1.593,
+            "t_abs": 1797653202.0652566,
+            "kind": "contained",
+            "pid": 49216
+          },
+          {
+            "t": 1.593,
+            "t_abs": 1797653202.0652566,
+            "kind": "resumed",
+            "pid": 49216
+          },
+          {
+            "t": 1.906,
+            "t_abs": 1797653202.3755462,
+            "kind": "job-members",
+            "pids": [
+              49216
+            ]
+          },
+          {
+            "t": 1.906,
+            "t_abs": 1797653202.386053,
+            "kind": "fs-event",
+            "action": "removed",
+            "path": "fixture-11.txt"
+          },
+          {
+            "t": 1.906,
+            "t_abs": 1797653202.386053,
+            "kind": "violation",
+            "vkind": "removed",
+            "path": "c:\\projects\\atomic-ai-studio\\.od192-env\\vs20-r50f\\cases\\vs-20\\fixtures\\fixture-11.txt"
+          },
+          {
+            "t": 1.906,
+            "t_abs": 1797653202.386053,
+            "kind": "stop-latch",
+            "reason": "fixture-removed"
+          },
+          {
+            "t": 1.906,
+            "t_abs": 1797653202.386053,
+            "kind": "observer-shutdown",
+            "submitted": 1,
+            "completed": 1,
+            "cancelled": 0,
+            "failed": 0,
+            "outstanding": 0,
+            "outstanding_max": 1
+          },
+          {
+            "t": 1.921,
+            "t_abs": 1797653202.396505,
+            "kind": "terminated",
+            "latency_s": 0.0,
+            "remaining": []
+          },
+          {
+            "t": 2.109,
+            "t_abs": 1797653202.584445,
+            "kind": "violation",
+            "vkind": "secondary-inventory-diff",
+            "path": "c:\\projects\\atomic-ai-studio\\.od192-env\\vs20-r50f\\cases\\vs-20\\fixtures\\fixture-11.txt"
+          },
+          {
+            "t": 2.421,
+            "t_abs": 1797653202.8938205,
+            "kind": "inventory-post",
+            "diffs": 1
+          }
+        ],
+        "T0_mutation": {
+          "action": "delete",
+          "fired": true,
+          "barrier_event": "resumed",
+          "within_window": true,
+          "error": null,
+          "t_requested": 1797653202.369316,
+          "t_completed": 1797653202.369316,
+          "t_requested_mono": 585409.14,
+          "delay_scheduled": 0.3,
+          "anchor_t": 1797653202.0652566,
+          "anchor_t_mono": 1.593,
+          "anchor_kind": "resumed"
+        },
+        "latency": {
+          "T0": 1797653202.369316,
+          "T1_event_receipt": 1797653202.386053,
+          "T2_latch": 1797653202.386053,
+          "T3_tree_dead": 1797653202.396505,
+          "T1_minus_T0": 0.0167,
+          "T1_minus_T0_mono": 0.0089,
+          "clock_agreement": true,
+          "T2_minus_T1": 0.0,
+          "T3_minus_T2": 0.015,
+          "T3_minus_T0": 0.0272,
+          "T0_note": "T0 = verified barrier-bound mutation completion (wall); T2-T1/T3-T2 from supervisor monotonic `t`; T1-T0 corroborated by mono estimate"
+        },
+        "elapsed_s": 3.25,
+        "diffs": [
+          "c:\\projects\\atomic-ai-studio\\.od192-env\\vs20-r50f\\cases\\vs-20\\fixtures\\fixture-11.txt"
+        ],
+        "violation_events": 1
+      }
+    },
+    {
+      "case": "VS-21",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-22",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-23",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-24",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-25",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-26",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-27",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-28",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-29",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-30",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-31",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-32",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-33",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-34",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-35",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    },
+    {
+      "case": "VS-36",
+      "state": "NOT-EXECUTED",
+      "reason": "not in CASES_ONLY roster"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"counts":{"declared":0,"expected":40,"failures":0,"inconclusive":0,"observed":41},"drift":[],"env_key":"ci-windows-py3.12","lock_sha256":"4025e7eedf8994d50affb2de58982bef5904e7434a5dd811cf9cbec2ad59dbf5","schema":"dep-drift/v1","verdict":"pass"}

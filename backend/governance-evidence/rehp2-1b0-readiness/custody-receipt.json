@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp2-1b0-readiness-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "manifest_sha256": "4b88d70d27beb49a0dd028212e254c0279ec22a977f22899801c8c1c9dc877ea",
+ "entry_count": 10,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 85,
+  "manifest_entries": 418
+ },
+ "track_a_archive_scope": true,
+ "outcome": "A - acquisition readiness established; acquisition/enforcement require separate authorization"
+}

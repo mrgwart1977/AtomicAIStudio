@@ -1,0 +1,39 @@
+{
+ "activation_utc_observed": "2026-12-13T17:41:54Z",
+ "activation_verification": "publication of this record constitutes activation per the create-only mechanism; existence+digest verification is the activation check",
+ "artifact": "rehp2-formal-closure-r1-promotion-and-closure",
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "created_as": "ONE COMPLETE authoritative create-only promotion-and-closure decision - components bind together, never activated separately",
+ "decision": {
+  "collected_baseline": {
+   "canonical_set_sha256": "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527",
+   "collection_order_sha256": "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+   "new_accepted": 5138,
+   "previous": "5040 (set 8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905, order 30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1)",
+   "recipes": [
+    "nodeid-set-lf-utf8/v1",
+    "nodeid-order-lf-utf8/v1"
+   ],
+   "reconciliation": "5040 + 98 authorized REHP-2 additions (30+20+20+12+16) = 5138; identity-exact retention proven by digest-exact baseline reconstruction; cross-occurrence byte-identical across 8 retained populations; 0 unauthorized adds/removals/renames/dupes"
+  },
+  "digest_correction": "prospectively corrected values; file-bytes convention records (OD91 5122: e237b387/188e4100, OD93+ 5138: 2b0e8b0d/a247e9bc) preserved byte-exact as historical records - never represented as ratified identity digests; F-2-235 permanent",
+  "gr916_935": "all incorporated: canonical serialization, no-trailing-LF, file-byte digests separate, independent implementations, duplicate rejection, exact Unicode preservation, provenance, cross-occurrence equality, propagation audit, literal-authority reconciliation, prospective reuse, append-only corrections, exclusive gate statuses, enforcement-impact verification, baseline retention, unchanged policy, create-only activation, durable digest regression recommendation, independent recovery, separate downstream authorization",
+  "historical_failures": "OD85, OD87x2, failed occurrences 49034033651/1+49051317057/1, V7-a/b/c, OD94 publication noncompliance, OD98 Outcome C, F-2-235 - ALL PRESERVED permanently; no retrospective waiver",
+  "rehp2_closure": "REHP-2 FORMALLY ACCEPTED AND CLOSED - per-environment dependency locks, CI install-from-lock, drift enforcement, D4 early compatibility, packaging-CI consistency, controlled updates and pin registry all qualified on merged main; REQ-2-08 separately held",
+  "remaining_holds": "documentation synchronization; tracked concurrency regression coverage; digest-convention regression coverage; REQ-2-08; D8; independent encrypted recovery; Track A; RGH-1D integrated acceptance; ECG-PCT; G1/G1-R1; REQ-1D-10; AEC-R13..15; C4; M4.1; C5; DeepSeek B2b; RR-05; Req-4 dynamic coverage; operational adoption; production release; provider calls; downstream implementation",
+  "substantive_checkpoint": {
+   "new_active": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+   "previous_active": "1e300e38c8c5539eaf6897a37938e1f46262c85e (occurrence 48997762362/1) - preserved permanently, superseded as active",
+   "qualifying_occurrence": "49131992264/1 (push, main, all 7 contexts success, ci-accept/v2 PASS)",
+   "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3"
+  },
+  "tier2_descriptive": {
+   "new_accepted": "574 identities / 17 files",
+   "previous": "476 identities / 16 files",
+   "reconciliation": "exact +98 governance-infrastructure nodes; +1 file test_governance_dep_lock.py; descriptive only"
+  },
+  "unchanged_authorities": "Tier-1 mechanical membership 2190+12; protected_manifest 5aeb48be + disposition_policy d3b7d962 ratified digests unchanged; approved skip registry unchanged"
+ },
+ "published_statement": "REHP-2 FORMALLY ACCEPTED AND CLOSED - SUBSTANTIVE CHECKPOINT a67bafbc AND 5,138-NODE COLLECTED BASELINE PROMOTED WITH CORRECTED RATIFIED DIGESTS dd02126e/30c7991a - OD98 OUTCOME C AND ALL HISTORICAL FAILURES PERMANENTLY PRESERVED - DOCUMENTATION SYNC, TRACKED COVERAGE AND DOWNSTREAM IMPLEMENTATION SEPARATELY HELD.",
+ "schema": "promotion-and-closure/v1"
+}

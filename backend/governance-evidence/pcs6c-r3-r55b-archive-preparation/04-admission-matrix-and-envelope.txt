@@ -1,0 +1,44 @@
+R55B ARCHIVE-CREATION ADMISSION MATRIX (OD202 Stage G)
+SAT = SATISFIED | ODR = OWNER DECISION REQUIRED | PO = PREPARATION
+OUTSTANDING | NA = NOT APPLICABLE WITH AUTHORITY | BLK = BLOCKED
+repo authority 21c84a6c (ls-remote verified, no drift) ......... SAT
+substantive authority 7eeaff37/baseline 5285 .................. SAT
+protected workspace b6c84b28 + 4 modified + ECG untracked ..... SAT (untouched)
+R55A package 3/3 + ledger 30/30 ............................... SAT
+R52 acceptance (37/37, 1800.0s) ............................... SAT
+custody snapshot boundary (2,922 incl R55; 2,925 thru R55A) ... SAT
+202-variance package-level attribution (97F/138P/39U) ......... SAT
+F-2-849 i5 closure eligibility ................................ SAT
+source corpus frozen (through-R55A, this package excluded) .... SAT
+logical-path inventory (3,677 paths sealed) ................... SAT
+unique plaintext-object inventory (136 objects) ............... SAT
+path->object reconstruction mapping (in inventory JSON) ....... SAT
+evidence classification (git/archive/reference tiers) ......... SAT
+archive retention coverage (all mandatory artifacts) .......... SAT
+approved age solution ......................................... SAT (owner E1C)
+age tooling provenance (exe+version+sha256+license) ........... ODR
+approved public recipient ..................................... ODR
+owner private-identity custody ................................ ODR
+owner recovery arrangement .................................... ODR
+primary destination approval .................................. ODR
+backup destination approval ................................... ODR
+physical-device independence .................................. ODR
+destination capacity/filesystem ............................... ODR
+approved execution envelope ................................... PO (below, drafted)
+temporary-output + failure handling ........................... SAT (defined)
+future acceptance procedure (R55C complete-verify) ............ SAT (defined)
+exact future owner authorization .............................. ODR
+
+PROSPECTIVE EXECUTION ENVELOPE (for the future creation stage):
+source logical paths <=3,677 | unique plaintext objects =136 |
+source plaintext bytes <=1,941,751,409 | primary encrypted
+objects <=136 | backup objects <=136 (ciphertext byte-copies) |
+index+manifest writes <=8 | age invocations <=140 (136 encrypt +
+bounded self-tests) | file-read ops <=4,000 | destination writes
+<=300 files | wall-clock <=30 min | temp workspace <=4GB |
+zero original-evidence modifications.
+MINIMUM NEXT OWNER INPUTS: primary root path + device; backup root
++ independent device; age exe path/version/hash OR approval to use
+a specified toolchain; public recipient string; private-identity +
+recovery confirmations; sealed-inventory acceptance; envelope
+approval; explicit creation authorization.

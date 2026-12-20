@@ -1,0 +1,41 @@
+{
+  "schema": "pcs6cr3r7-attr/v1",
+  "capture": {
+    "session": "c5e89a30145d27bc4edd883de0440b5b",
+    "span_utc": "2026-12-16T01:00:5x→2026-12-16T01:54:2x (~55min)",
+    "events": 9749,
+    "scope": "file-system only, path contains AtomicAIStudio-r3r7, drop-filtered",
+    "event_loss": "none reported; eviction null"
+  },
+  "positive_control": {
+    "PASS": "powershell.exe pid 19900 SetDispositionInformationEx SUCCESS FILE_DISPOSITION_DELETE at 2026-12-16T01:01:26.854Z — matches stage-owned actor pid and ~20:01:28 local timestamp",
+    "verified": [
+      "process name",
+      "pid",
+      "operation",
+      "path",
+      "result",
+      "timestamp semantics"
+    ]
+  },
+  "incident_recurrence": {
+    "result": "NONE — zero deletions of tracked files; only ops on the 10 target root files were reads/opens/scans (git.exe status, agent reads, MsMpEng.exe scan)",
+    "deletion_ops_total": 1,
+    "deletion_ops_excluding_control": 0,
+    "rename_ops": 1,
+    "rename_source": "git.exe index.lock (stage's own git status)"
+  },
+  "activity_reproduced": [
+    "worktree present detached@55c0c230",
+    "agent file reads (AGENTS.md + all 10 root files)",
+    "git status/diff/log scans",
+    "dir enumeration",
+    "shell utilities (ls/find/head/cat/wc)"
+  ],
+  "activity_NOT_reproduced": [
+    "test suite execution (prohibited)",
+    "smoke child-process storm (prohibited)",
+    "backend pytest/collection (prohibited)"
+  ],
+  "attribution_outcome": "no incident event → no op-level attribution this stage"
+}

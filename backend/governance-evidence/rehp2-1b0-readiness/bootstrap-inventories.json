@@ -1,0 +1,78 @@
+{
+ "artifact": "rehp2-1b0-bootstrap-inventories",
+ "schema": "rehp2-1b0-bootstrap/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "source_records": {
+  "env-backend-312-48997762362-1.json": {
+   "sha256": "07099badf01010179cdfbec5e92fdeb92ea2dbd9c8675e9b21e6a8e1a384d053",
+   "bytes": 5294,
+   "artifact_id": "16628094663",
+   "retained_under": "rehp1e1-integration/artifacts"
+  },
+  "env-backend-314-48997762362-1.json": {
+   "sha256": "84f72d1b5ee354d2780b50243a5e2b8a614fa3471d143b099a58ab7b4154fb52",
+   "bytes": 4891,
+   "artifact_id": "16629410058",
+   "retained_under": "rehp1e1-integration/artifacts"
+  },
+  "env-package-48997762362-1.json": {
+   "sha256": "23b71660aae32e93219ec0ae0739760c6eceaed8f2bef6c2ef14568edb6f6432",
+   "bytes": 5353,
+   "artifact_id": "16626837456",
+   "retained_under": "rehp1e1-integration/artifacts"
+  },
+  "occurrence": "48997762362/1 merged-main push run on 1e300e38 - qualifying occurrence binding",
+  "interpreters": {
+   "backend-312": "CPython 3.12.10 AMD64 win32 Windows-2025Server",
+   "backend-314": "CPython 3.14.10 AMD64 win32 Windows-2025Server",
+   "package": "CPython 3.12.10 AMD64 win32 Windows-2025Server"
+  }
+ },
+ "observed_counts": {
+  "backend-312": "46 entries/45 unique + 1 editable dup",
+  "backend-314": "41 entries/40 unique + 1 editable dup",
+  "package": "46 entries/45 unique + 1 editable dup"
+ },
+ "cross_inventory": {
+  "shared_all_three": 34,
+  "version_conflicts_on_shared": 0,
+  "312_only_vs_314": [
+   "argcomplete",
+   "filelock",
+   "pipx",
+   "platformdirs",
+   "userpath"
+  ],
+  "314_only_vs_312": [],
+  "312_only_vs_pkg": [
+   "iniconfig",
+   "pluggy",
+   "pygments",
+   "pytest",
+   "pytest-asyncio",
+   "ruff"
+  ],
+  "pkg_only_vs_312": [
+   "altgraph",
+   "pefile",
+   "pyinstaller",
+   "pyinstaller-hooks-contrib",
+   "pywin32-ctypes",
+   "setuptools"
+  ],
+  "editable_duplicate": "atomic-dream-engine-backend 0.1.0 x2 in every inventory (editable install - legitimate under declared install_mode contract)"
+ },
+ "ambient_classification": {
+  "ambient_set": [
+   "argcomplete",
+   "filelock",
+   "pipx",
+   "platformdirs",
+   "userpath"
+  ],
+  "authority": "runner-image pipx toolchain on windows-latest (312/package legs); absent from 314 leg observation - environmental, NOT resolved from our declaration",
+  "handling": "excluded from proposed locks; requires declared-difference channel at enforcement (OD83-B additive - see findings)"
+ },
+ "drift_vs_history": "no dependency drift observed vs OD82 measured CI-312 (46 dists); all shared versions identical across legs; zero selection ambiguity on shared names"
+}

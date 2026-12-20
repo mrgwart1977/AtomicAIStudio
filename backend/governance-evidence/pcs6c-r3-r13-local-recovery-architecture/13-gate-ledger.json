@@ -1,0 +1,111 @@
+{
+ "stage": "pcs6c-r3-r13",
+ "doc": "13-gate-ledger",
+ "schema": "gate-ledger/v2",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR13-01": {
+   "verdict": "PASS"
+  },
+  "RR13-02": {
+   "verdict": "PASS"
+  },
+  "RR13-03": {
+   "verdict": "PASS"
+  },
+  "RR13-04": {
+   "verdict": "PASS"
+  },
+  "RR13-05": {
+   "verdict": "PASS"
+  },
+  "RR13-06": {
+   "verdict": "PASS"
+  },
+  "RR13-07": {
+   "verdict": "PASS"
+  },
+  "RR13-08": {
+   "verdict": "PASS"
+  },
+  "RR13-09": {
+   "verdict": "PASS"
+  },
+  "RR13-10": {
+   "verdict": "PASS"
+  },
+  "RR13-11": {
+   "verdict": "PASS"
+  },
+  "RR13-12": {
+   "verdict": "PASS"
+  },
+  "RR13-13": {
+   "verdict": "PASS"
+  },
+  "RR13-14": {
+   "verdict": "PASS"
+  },
+  "RR13-15": {
+   "verdict": "PASS"
+  },
+  "RR13-16": {
+   "verdict": "PASS"
+  },
+  "RR13-17": {
+   "verdict": "PASS"
+  },
+  "RR13-18": {
+   "verdict": "PASS"
+  },
+  "RR13-19": {
+   "verdict": "ASSESSED"
+  },
+  "RR13-20": {
+   "verdict": "ASSESSED"
+  },
+  "RR13-21": {
+   "verdict": "PASS"
+  },
+  "RR13-22": {
+   "verdict": "PASS"
+  },
+  "RR13-23": {
+   "verdict": "PASS"
+  },
+  "RR13-24": {
+   "verdict": "PASS"
+  },
+  "RR13-25": {
+   "verdict": "PASS"
+  },
+  "RR13-26": {
+   "verdict": "PASS"
+  },
+  "RR13-27": {
+   "verdict": "PASS"
+  },
+  "RR13-28": {
+   "verdict": "ASSESSED"
+  },
+  "RR13-29": {
+   "verdict": "PASS"
+  },
+  "RR13-30": {
+   "verdict": "PASS"
+  }
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 27,
+  "ASSESSED": 3,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR13-19": "interference exposure reducible but never provable - residual risk recorded, not resolved",
+  "RR13-20": "harness comparison done; neither architecture qualified by assessment alone",
+  "RR13-28": "owner account-creation decision + P1..P8 stage authorizations outstanding"
+ },
+ "superseded": "RR12-17/22..26 host-environment gates superseded per OD152-A1 section-16 mapping (see 12-findings-standing-holds.json)",
+ "recorded": "2026-12-16T12:29:55.426526+00:00"
+}

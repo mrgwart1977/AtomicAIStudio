@@ -1,0 +1,8 @@
+R49 STAGE REPORT — BOUNDED EVENT-CARDINALITY CORRECTION
+r6 .od189-prep/harness2_owned_observation_r6.py
+be1446448bbf33df182b0516aa01356ef6f7e0d35c52abff0e2cfd5a2a669515
+48061B (+158). r5->r6: :668 -> 3 lines only. cf725a71->r6: all prior
+accepted corrections + this single site. Zero executions.
+F-2-846 -> OPEN — STATICALLY CORRECTED, BEHAVIORAL QUALIFICATION
+PENDING. F-2-845 -> CLOSED-RECONCILED (conditional verified).
+Outcome: STATIC ACCEPTANCE COMPLETE.

@@ -1,0 +1,28 @@
+{
+  "schema": "pcs6cr2-envcmp/v1",
+  "local": {
+    "os": "Windows 11 Home 10.0.26300",
+    "cpu": "i7-11700F",
+    "interpreter": "3.14.7",
+    "shell": "PowerShell 5.1 (pwsh absent)",
+    "gpu": "present (nvidia-smi available)",
+    "load": "interactive dev machine",
+    "frozen_bootstrap": "local AV profile unknown"
+  },
+  "ci": {
+    "runner": "windows-2025 (hosted)",
+    "interpreter": "3.12.10",
+    "shell": "pwsh 7.x",
+    "gpu": "none",
+    "load": "fresh VM, Defender scan of newly-extracted PyInstaller bundle + first-launch profile",
+    "frozen_bootstrap": "cold-est possible"
+  },
+  "material_differences": [
+    "interpreter 3.14.7 vs 3.12.10",
+    "hosted-runner cold-start contention absent locally",
+    "PS5.1 vs pwsh shell (equivalent Invoke-RestMethod semantics)",
+    "local GPU present vs runner none (CIM output differs; probe branches same)",
+    "wheel provenance: local venv vs freshly-resolved locked set"
+  ],
+  "statistical_caveat": "bounded sample (15 cold) — no p95/p99/failure-probability claims"
+}

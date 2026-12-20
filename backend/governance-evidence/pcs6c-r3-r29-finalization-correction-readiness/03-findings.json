@@ -1,0 +1,35 @@
+{
+ "stage": "pcs6c-r3-r29",
+ "doc": "03-findings",
+ "schema": "findings/v1",
+ "new_findings": [
+  {
+   "id": "F-2-833",
+   "status": "REGISTERED-DEVIATION",
+   "desc": "OD167: qualification driver, staged copy, config and session driver were prepared before the complete technical-assessment defect surface closed (F-2-832 discovered during post-preparation review). Bounded: no execution resulted."
+  },
+  {
+   "id": "F-2-834",
+   "status": "REGISTERED-DEVIATION",
+   "desc": "OD167: od167_run.ps1 constituted a new executable session driver, contrary to the zero-new-executable-session-drivers restriction. Never executed; preserved as inert evidence; future launch path is direct launcher invocation."
+  }
+ ],
+ "corrections": {
+  "F-2-831": {
+   "status": "CORRECTED-IN-R3",
+   "how": "wait_result captured + folded: cleanup_accepted requires terminate_ok + WFSO==OBJECT_0 + O8 pid_match; TIMEOUT/FAILED/raw rejected"
+  },
+  "F-2-832": {
+   "status": "CORRECTED-IN-R3",
+   "how": "vs12_final returns structured outcome; diagnostic_ok folds publication result; check() emitted after all publications with complete error snapshot; no discarded result"
+  }
+ },
+ "preserved": {
+  "F-2-812": "OPEN",
+  "F-2-823": "OPEN",
+  "F-2-824": "permanent deviation",
+  "F-2-825..830": "statically corrected in r2, behavioral pending",
+  "F-2-831/832": "statically corrected in r3, behavioral pending"
+ },
+ "recorded": "2026-12-17T14:04:28.552271+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "pcs6cr3r4-accept/v1",
+  "successor": "55c0c2301cb4ea33b703d08bedfcfac651057401 / tree 00c1d2373553d6bb9ed20f8620558f8a304aaf2e / sole parent 859e505 / predecessor sole parent 21c84a6c",
+  "immediate_diff": "+310/-29 (2 files)",
+  "cumulative_vs_main": "exactly ci.yml + test_ci_governance.py (+859/-16)",
+  "assessment": {
+    "technical_correctness": "SUPPORTED — both suites 138/138; byte-boundary coverage complete",
+    "authenticity": "observations authentic; logs retained",
+    "final_content_binding": "committed blobs == sealed digests (33add6aa/f8a8d842)",
+    "environment_integrity": "boundary content verified at seal/commit/current; root-file deletion does not affect suite (zero dependency)",
+    "execution_authority": "57/64 within budgets; BUT 3 restoration operations unauthorized (F-2-780)",
+    "mandatory_verification_eligibility": "evidence ELIGIBLE on content+dependency grounds; authority discrepancy is PROCESS-level not content-level",
+    "freeze_authority": "freeze produced a commit whose content integrity is fully verifiable; freeze occurred after R3 (unauthorized op, zero content effect)",
+    "publication_eligibility": "CONDITIONAL — requires owner disposition of F-2-780 + residual environment risk acceptance, OR fresh bounded re-verification"
+  },
+  "minimum_fresh_verification": "if owner requires: 2 suite invocations (one/interpreter) against existing 55c0c230 — ~54 nested executions; NO new commit needed unless ci.yml touched"
+}

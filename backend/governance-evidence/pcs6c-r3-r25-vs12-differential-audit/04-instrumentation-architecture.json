@@ -1,0 +1,36 @@
+{
+ "stage": "pcs6c-r3-r25",
+ "doc": "04-instrumentation",
+ "schema": "architecture/v1",
+ "boundary": "new file: byte-copy of harness2.py + minimal observation addition INSIDE the existing VS-12 block only + one new observation helper; supervisor2.py, sequencer.py, launcher, workloads untouched; original harness2.py bytes preserved",
+ "original_assertion": "preserved - original pid_alive() invoked exactly once as the governing assertion; supplementary observations recorded alongside; disagreements explicit",
+ "observation_points": [
+  "probe creation (pid + GetProcessTimes identity)",
+  "pre-supervisor",
+  "immediately before original assertion",
+  "immediately after original assertion (result + if False: exception type/errno/winerror, WFSO(sp._handle,0), GetExitCodeProcess, IsProcessInJob any+specific)",
+  "before sp.terminate()",
+  "after sp.terminate()"
+ ],
+ "shared_helper": "modifying pid_alive itself would affect all cases - NOT in boundary; a separate diagnostic observation helper is proposed instead",
+ "classifications": [
+  "consistent-positive",
+  "false-negative observation",
+  "false-positive observation",
+  "confirmed-termination",
+  "process-transition",
+  "api-failure",
+  "identity-mismatch",
+  "indeterminate"
+ ],
+ "evidence_checkpoint": "durable pre-cleanup record written before sp.terminate(); evidence-write failure must yield diagnostic-failure classification, never silent success",
+ "successor_authority_chain": [
+  "(i) instrumented source preparation + static acceptance",
+  "(ii) behavioral qualification of observation functionality (running/naturally-exited/observation-failure/identity-mismatch/transition/evidence-write-failure/cleanup controls)",
+  "(iii) one bounded selective VS-12 occurrence (D1)",
+  "(iv) context-preserving diagnostic if warranted",
+  "(v) any corrective implementation",
+  "(vi) fresh full P3B occurrence"
+ ],
+ "recorded": "2026-12-17T03:33:30.510392+00:00"
+}

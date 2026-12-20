@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp2-1b2-r1-findings",
+ "schema": "rehp2-1b2-r1-findings/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "new_findings": {
+  "F-2-76": "NONCOMPLIANCE - resolver bootstrap without authority (preinstalled 26.3 absent; stop condition bypassed)",
+  "F-2-77": "NONCOMPLIANCE - lock filename deviation from authorized boundary",
+  "F-2-78": "OPEN-GAP - no distinct build-bootstrap role; setuptools role inconsistent across locks; editable role=direct only distinguished by install_mode",
+  "F-2-79": "SATISFIED - packaging comparison uses mandatory expected shared identities; undeclared diffs fail closed",
+  "F-2-80": "SATISFIED - ambient contract explicit per-env; cannot mask missing lock deps",
+  "F-2-81": "PARTIAL - D4 smoke = signature-level (both historical and current call shapes); not full fastapi integration-path execution; adequacy ratification question",
+  "F-2-82": "RESOLVED - CLI implements all invoked commands; OD87 report omitted 3 from listing",
+  "F-2-83": "VERIFIED - V7 5073/17/0 exit 0; digests recompute exactly",
+  "F-2-85": "see F-2-77 (paired boundary noncompliance)",
+  "F-2-86": "see F-2-76 (bootstrap chronology)",
+  "F-2-87": "see F-2-76 (dependent occurrences enumerated)",
+  "F-2-88": "SATISFIED - chronology recovered; dev vs canonical occurrences distinguished",
+  "F-2-89": "SATISFIED - create-only refusal reconciled as expected P2 handling",
+  "F-2-90": "SATISFIED - exclusive staging + atomic no-replace publish implemented correctly",
+  "F-2-91": "SATISFIED - collision/interruption/mutation scenarios covered synthetically (S82/S83/S88/S90)",
+  "F-2-92": "SATISFIED - allowance = max total identical observations; conflicting always fail",
+  "F-2-93": "SATISFIED - consumed-artifact identity established at record level (filename+digest+bytes)",
+  "F-2-95": "RESOLVED - workflow/CLI consistent; report-listing omission only",
+  "F-2-96": "BLOCKER - package leg lacks actual backend-312 same-occurrence inventory transfer",
+  "F-2-97": "BLOCKER - compare-packaging consumes expected lock, not actual reference inventory (with F-2-96)",
+  "F-2-98": "VERIFIED - dual digests recomputed from retained evidence; collection preservation pure +20",
+  "F-2-99": "INFORMATIONAL - OD87 report arithmetic imprecisions (36->35 entries; pkg wheels 38 not 39; shared note 34 vs wheel-only 33)",
+  "F-2-100": "OPEN - provider acquisition path unexecuted; all provider obligations outstanding"
+ },
+ "gr_register": "GR-676..700 mapped to gates/findings above; none contradicted",
+ "scenario_classes": {
+  "synthetic": "S71..S90 (50-node dep-lock suite)",
+  "actual_local": "install/drift/d4/packaging x3 envs",
+  "static": "workflow+H7 assertions",
+  "historical": "custody verification 88/479",
+  "provider_only": "acquire-wheelhouse real fetch, actual reference transfer, all provider legs"
+ }
+}

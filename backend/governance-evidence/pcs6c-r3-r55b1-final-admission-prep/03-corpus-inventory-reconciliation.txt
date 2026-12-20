@@ -1,0 +1,24 @@
+CORPUS BYTE RECONCILIATION (Stage D)
+
+AUTHORITATIVE (from sealed inventory per-file records):
+  git tier  3,540 files /    54,938,133 B
+  arch tier   137 files / 1,944,932,616 B
+  TOTAL     3,677 files / 1,999,870,749 B
+The R55B report's "1,999,868,142" was a stale narrative carry
+(predecessor corpus figure + partial addition), not recomputed
+from the sealed inventory. The 2,607-byte gap = narrative
+arithmetic residue; the sealed inventory is self-consistent —
+counts and bytes reconcile exactly. CORRECTED corpus total:
+1,999,870,749 B. Same reporting-control class as F-2-849 i6.
+
+DEDUP: 137 -> 136 unique objects; identical SHA-256 pair:
+  rehp2-publication-r3-recovery/evidence-od93.jsonl
+  rehp2-publication-r6-prospective-qualification/canonical/evidence-od96.jsonl
+  (3,181,207 B each; both logical paths preserved).
+Unique plaintext payload: 1,941,751,409 B — CONFIRMED.
+Same-size installers verified distinct plaintext (not dupes).
+
+CLASSIFICATION NOTE: archive tier = >1MB PLUS retention review;
+git tier = publication candidates — per-file security/
+redistribution review remains an R56 prerequisite (not waived).
+Unmanifested dirs: 39 ci-artifacts-* retained via parent refs.

@@ -1,0 +1,20 @@
+{
+  "artifact": "rehp1b-final-boundary-impl-acceptance",
+  "schema": "rehps0f-d2122/v1",
+  "created_utc_observed": "2026-12-05T15:20:00Z",
+  "deliverables": [21, 22],
+  "six_file_boundary": {
+    "files": ["backend/governance/ecg_spec.py", "backend/governance/ecg_runner.py", "backend/governance/budget_ledger.py", "backend/governance/publication.py", "backend/tests/test_governance_ecg.py", "backend/tests/test_governance_publication.py"],
+    "no_existing_source_mod": true, "no_protected_test_mod": true, "no_enforcement_mod": true,
+    "no_workflow_mod": true, "no_app_domain_imports": true, "no_new_dependency": true, "no_membership_evolution": true,
+    "boundary_fit": "FINAL SPEC FITS — no boundary conflict identified; ECG-R9 locking (msvcrt._locking/os), R10 canonicalization, R11 publication sequence, R12 limits all implementable within the six files",
+    "cevif": "no standing CEVIF; if implementation requires a seventh file -> precise conflict reported + implementation-readiness stops pending owner disposition"
+  },
+  "impl_acceptance_procedure": {
+    "bound_checkpoint": "new REHP-S0 merged-main checkpoint (this promotion record's accepted commit)",
+    "sequence": ["Gate 0", "Gate 0A create-only checkpoint", "pre-source specification", "exact six-file boundary freeze", "CEVIF allowance only if separately justified", "immutable candidate freeze", "proposed regression inventory", "existing-baseline preservation", "focused ECG verification", "focused publication verification", "existing governance verification", "nonmutating change inventory", "one full local canonical backend session", "one normal exact-head PR CI", "separate exact-head merge authorization", "fresh merged-main verification", "checkpoint promotion", "technical completion boundary"],
+    "no_standing_cevif": true, "no_auto_retry": true, "no_self_acceptance": "unaccepted ECG impl is never its own acceptance authority",
+    "ecg_r9_to_r12_pct_incorporated": true,
+    "not_implemented": "specification only — zero ECG source/test files created under this authorization"
+  }
+}

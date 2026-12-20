@@ -1,0 +1,62 @@
+=== R55B7 ADMISSION MATRIX (final; SAT/ODR/PROSP/BLOCKED/NA/FAIL) ===
+
+A. Authority & custody (SAT):
+A-01 remote 21c84a6c/tree/parents/PR253/CI: SAT
+A-02 substantive 7eeaff37/5,285/policy: SAT
+A-03 R55B6 13/13 + R55B5 15/15 + R55B4 16/16: SAT
+A-04 workspace/lineage/ECG preservation: SAT
+A-05 R55B6 +13 contribution, v3 carry 3,024: SAT
+A-06 nine variance models: SAT
+
+B. Canonical & governance (SAT):
+B-01 v3 adopted authority preserved: SAT
+B-02 v1/v2 prospective closures: SAT
+B-03 i5/i6/i8/i9/i10 dispositions: SAT
+B-04 i7 OPEN bounded-nonblocking: SAT
+B-05 ref-integrity 27 + zero-loss: SAT
+B-06 zero additional canonical invocations: SAT-0
+
+C. Tooling trust (SAT):
+C-01 Option B scope preserved: SAT
+C-02 installed digests verified (static): SAT
+C-03 Sigsum unverified preserved: SAT
+C-04 observed PQ-default keygen behavior: SAT
+
+D. Owner identity & recovery (WITHDRAWN — amendment):
+D-01 security boundary: NA-RESCOPED (boundary was NOT established;
+    prerequisite withdrawn by encryption amendment)
+D-02 identity generation: NA-RESCOPED (3 generated, all moot)
+D-03 recovery copy/test: NA-RESCOPED (abandoned)
+D-04 recipient admission: NA-RESCOPED (no recipient exists/needed)
+D-05 owner crypto ledger 9 invocations recorded: SAT
+
+E. Inventory & retention (SAT):
+E-01 gen-1 frozen 3,677/136 objects: SAT
+E-02 gen-2 frozen 48/12 objects: SAT
+E-03 supplemental 48 files/3 objects: SAT
+E-04 R55B6 post-seal 14 git-tier/0 arch: SAT
+E-05 acyclic boundary + post-seal rule: SAT
+E-06 G-C10 pub review deferred: PROSP
+
+F. Execution envelope & destinations (SAT):
+F-01 plaintext envelope 2,007,076,928 B/dest: SAT
+F-02 ops ceiling 666 exact: SAT
+F-03 encryption invocations 0: SAT
+F-04 capacity D/E verified >20x: SAT
+F-05 dest independence + no writes: SAT
+F-06 duration ~30min provisional: PROSP
+
+G. Remaining admission (ODR):
+G-01 final post-seal inventory acceptance: ODR
+G-02 archive-creation authorization: ODR
+G-03 backup-transfer authorization: ODR
+
+H. Prohibited-zero (all SAT-0): devin crypto / evidence encryption /
+archive writes / repo mutations / publication / integration /
+promotion / provider calls / spending / behavioral executions /
+canonical invocations / tooling ops / private-identity access —
+12 rows SAT-0.
+
+TOTALS (mechanically counted): 48 rows —
+SAT 26 / SAT-0 13 / PROSP 2 / ODR 3 / NA-RESCOPED 4 / FAIL 0 /
+BLOCKED 0 (6+6+4+5+6+6+3+12 = 48; 26+13+2+3+4 = 48)

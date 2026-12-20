@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3-candidate/v1",
+  "commit": "859e505264145cd441d85e7ba56a6776aced813c",
+  "tree": "1988b850eb7741c9b91dfef806588967e92de0fe",
+  "parent": "21c84a6ce0ac582be22a2eb2e8159cf813cd3564",
+  "branch": "fix/pcs6-smoke-diagnostic-fidelity",
+  "worktree": "AtomicAIStudio-r3",
+  "files": 2,
+  "clean_state": true,
+  "working_eq_committed": true,
+  "no_amend_rebase_fixup": true,
+  "not_pushed": true
+}

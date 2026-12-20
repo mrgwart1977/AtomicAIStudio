@@ -1,0 +1,38 @@
+{
+ "not_required": [
+  ".github/workflows/ci.yml (no new context/step needed \u2014 enforce reads updated manifest+anchors automatically)",
+  "governance/verify.py (no implementation change needed)",
+  "governance/reporter.py (unchanged)",
+  "any runtime/qualification consumer"
+ ],
+ "tracked_files": [
+  {
+   "behavior_change": "membership set 1,770->1,997; protected_files 19->20",
+   "constraints": "all 1,770 existing members preserved verbatim; authorized_renames unchanged",
+   "path": "backend/governance/protected_manifest.json",
+   "schema_preserved": "protected-manifest/v1 \u2014 unchanged",
+   "why": "membership + file_counts + membership_sha256 evolution (self-consistent)"
+  },
+  {
+   "behavior_change": "approved_exceptions 3->6; default pass; no CI exception",
+   "constraints": "existing 3 exceptions verbatim; per nodeid+env+reason exact only",
+   "path": "backend/governance/disposition_policy.json",
+   "schema_preserved": "disposition-policy/v2 \u2014 unchanged",
+   "why": "append 3 enrollment conditional local exceptions"
+  },
+  {
+   "behavior_change": "anchor digests updated to owner-ratified proposed values; in_scope now covers new file",
+   "constraints": "anchor transition only by owner authorization; no self-ratification",
+   "path": "backend/governance/evidence_schema.py",
+   "schema_preserved": "code constants only \u2014 no schema/behavior redesign",
+   "why": "independent ratified anchors: RATIFIED_MEMBERSHIP_DIGEST, RATIFIED_POLICY_DIGEST, EXPECTED_FILE_HASHES (+enrollment file hash->227) and module asserts 19->20, 1770->1997"
+  },
+  {
+   "behavior_change": "expectation literal + any added coverage",
+   "constraints": "no test removed/renamed/weakened; each adaptation individually disclosed",
+   "path": "backend/tests/test_governance_verifier.py",
+   "schema_preserved": "test file only",
+   "why": "test_ratified_production_manifest_and_policy_validate asserts len(excs)==3 -> 6 (individual disclosed adaptation); optional new negative-matrix tests"
+  }
+ ]
+}

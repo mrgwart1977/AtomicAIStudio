@@ -1,0 +1,33 @@
+{
+ "case": "VS-15",
+ "fixtures": [
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-00.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-01.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-02.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-03.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-04.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-05.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-06.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-07.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-08.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-09.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-10.txt",
+  "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-11.txt"
+ ],
+ "watch_dir": "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures",
+ "output_dir": "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\out",
+ "min_observe_seconds": 1.5,
+ "workload_file": null,
+ "workload_sha256": null,
+ "workload_cmdline": "\"C:\\Python314\\python.exe\" \"C:\\Projects\\atomic-ai-studio\\.od150-sup\\workloads\\wl_touch.py\" \"C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15\\fixtures\\fixture-08.txt\"",
+ "workload_cwd": "C:\\Projects\\atomic-ai-studio\\.od150-sup-env\\cases\\VS-15",
+ "max_exec": null,
+ "ledger_path": null,
+ "final_drain_ms": 500,
+ "runtime": {
+  "path": "C:\\Python314\\python.exe",
+  "version": "3.14.7",
+  "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9"
+ },
+ "inject": {}
+}

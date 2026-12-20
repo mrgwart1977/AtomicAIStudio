@@ -1,0 +1,15 @@
+{
+ "artifact": "rehp1civ-a-r542-gate0",
+ "schema": "rehp1civ-a-r542-g0/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "result": "PASS",
+ "main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "parent_candidate": {
+  "commit": "075b2e943b078441140cea835d3f11c6eb159e32",
+  "tree": "d355b2eac15102b57de184d782bee427452a7e10",
+  "branch": "fix/rehp1civa-r54-export-cancellation",
+  "immutable": "preserved \u2014 no remote branch, no PR"
+ },
+ "manifests": "R2-R5.4.1 receipts verified",
+ "baseline": "4,905 / merged 4,917 / r54 candidate 4,925 / 2,190 protected / 12 N_A"
+}

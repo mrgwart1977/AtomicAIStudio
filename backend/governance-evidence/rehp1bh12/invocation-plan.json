@@ -1,0 +1,22 @@
+{
+ "artifact": "rehp1bh12-invocation-plan",
+ "schema": "rehp1bh12-invplan/v1",
+ "deliverables": [20, 21],
+ "created_utc_observed": "2026-12-06T23:50:00Z",
+ "timestamp_provenance": "machine-observed",
+ "plan": [
+  {"step": "branch", "purpose": "implementation branch from accepted checkpoint", "cmd": "git checkout -b impl/u5d0b-rehp-1b-h12 d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7", "expected_exit": 0},
+  {"step": "E1", "purpose": "focused engineering verification", "executable": "backend/.venv/Scripts/python.exe", "argv": "-m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q", "cwd": "backend/", "expected_exit": 0, "expected": "83 passed", "budget": 1, "stop_trigger": "any failure"},
+  {"step": "E2_conditional", "purpose": "at most once, after one eligible bounded correction", "same_invocation": true, "budget": "0 or 1"},
+  {"step": "candidate", "purpose": "one immutable commit on exact parent", "cmd": "git add <8 files> && git commit", "expected_parent": "d7aba6c"},
+  {"step": "formal_a", "purpose": "one full collection", "argv": "-m pytest tests --collect-only -q", "expected": "4777+36 = 4813 identities"},
+  {"step": "formal_b", "purpose": "combined focused governance invocation", "argv": "-m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q", "expected": "83 passed"},
+  {"step": "formal_c", "purpose": "UEM+TEI+AEC", "argv": "-m pytest tests/test_governance_uem.py tests/test_governance_tei.py tests/test_governance_aec.py -q", "expected": "97 passed"},
+  {"step": "formal_d", "purpose": "verifier+reporter", "argv": "-m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q", "expected": "87 passed"},
+  {"step": "formal_e", "purpose": "4 verifier operations", "ops": ["manifest verify --require-ratified","policy verify --require-ratified","protected-collection verify with prepared O input","change-inventory verify"], "expected": "all pass"},
+  {"step": "formal_f", "purpose": "full local canonical verification", "argv": "-m pytest tests -q", "expected": "4777+N collected, 4760+N passed, 17 skipped, 0 failed, exit 0"},
+  {"step": "formal_g", "purpose": "one push, one PR, one normal CI attempt", "expected": "all six required contexts per path classifier; backend legs 4767+N+10s/0f"}
+ ],
+ "constraints": "no masked exits; no auto-retry; no nested invocation; preparation invokes nothing; no pytest/collection/verifier beyond listed; each step's actual exit status retained",
+ "readiness": "PASS declared in pre-source-architecture.json"
+}

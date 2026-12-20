@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1d0-scope-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-11T22:38:14Z",
+ "manifest_sha256": "a737bce921799d3c35e1c28a846dcee285a0a3f680cc030ea1a355e0bcdecf3d",
+ "entry_count": 2,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 71,
+  "manifest_entries": 326
+ },
+ "track_a_archive_scope": true,
+ "outcome": "PASS - Outcome C"
+}

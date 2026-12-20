@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-a-r551-gate0",
+ "schema": "rehp1civ-a-r551-g0/v1",
+ "created_utc_observed": "2026-12-08T19:30:00Z",
+ "result": "PASS",
+ "remote_main_observed": "git ls-remote origin main -> 15367c35c6c93de6b17fd41a3d9a92d49ec7c82f — authoritative, unmoved, equals accepted checkpoint",
+ "stale_local_main": "3fecfedadc68ce4016dc14e1237526ebf28bcec3 — preserved unchanged, non-authoritative",
+ "accepted_baseline": 4905,
+ "candidate": {
+  "commit": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+  "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9",
+  "parent": "0f41c6ad86e4674264d00029e8f3b3ef8b35fc7a",
+  "ancestry": "10951e33 -> 0f41c6ad -> 075b2e94 -> 15367c35",
+  "branch": "fix/rehp1civa-r544-failure-arbitration @ AtomicAIStudio-r544",
+  "worktree_clean": true, "local_only": true, "pushed": false, "pr": false
+ },
+ "acceptance_record": "rehp1civ-a-r544-r2/candidate-acceptance.json 5bfc57e6 — effective 2026-12-08T19:12:41Z",
+ "closures": {"TA-B": "cf482c4e", "CL-D": "de964b04", "TC-B": "retained-authority reconciliation (F329/F336 resolved prospectively)"},
+ "manifests": {
+  "r550": "386c301113507b73d9c3064b8cc359564d8e92f0a733070769a9d18ba5ab0e03 (1907B, 11 entries, receipt fe3e736d)",
+  "r544r2": "838c99911cbcd9340008bdbfc1302a252f67cf278d0816bdba13d520fef81dd3 (1442B, 8 entries)",
+  "r544r1": "107b984213cf03fb16fabb2b96a0a02ee6b1a5e32996ab4944c54a6e49eb942e (1592B, 9 entries)"
+ },
+ "historical": {
+  "f237": "FAILED occurrence run 48058253844 backend-314 — preserved",
+  "f238": "partial — preserved", "f243": "BLOCKED — preserved", "f264": "missing diagnostic — preserved",
+  "rc_u": "historical causation unestablished — preserved",
+  "r5_stop": "effective outside narrow prospective verification authority",
+  "original_failed_v2": "d9aa9358 preserved, no credit"
+ },
+ "cumulative": {"source": "3 files +975/-130 vs 15367c35", "regression": "4,905->4,931 (+26, zero removals/renames/dups)"},
+ "protected": "2,190 + 12 N_A; policy d3b7d962 — unchanged",
+ "non_activation": "production_trust:false, execution_eligible:false, operational_qualification:unestablished, trusted_enrollment:unestablished, installation_publication:not_performed"
+}

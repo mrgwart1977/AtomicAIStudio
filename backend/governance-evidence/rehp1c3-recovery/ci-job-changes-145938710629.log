@@ -1,0 +1,345 @@
+changes	UNKNOWN STEP	﻿2026-12-06T03:36:25.8949879Z Current runner version: '2.338.2'
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8967580Z ##[group]Runner Image Provisioner
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8968235Z Hosted Compute Agent
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8968579Z Version: 20261111.635
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8968974Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8969460Z Build Date: 2026-11-11T01:49:01Z
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8969900Z Worker ID: {f5a556dc-1cba-40d1-91f0-f04c6f7a9a45}
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8970342Z Region: westus3
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8970668Z Cloud: Azure
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8970978Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8972152Z ##[group]Operating System
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8972546Z Ubuntu
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8972927Z 26.04.1
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8973230Z LTS
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8973526Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8973923Z ##[group]Runner Image
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8974288Z Image: ubuntu-26.04
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8974649Z Version: 20261129.15.1
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8975385Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8976298Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8976841Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8977521Z ##[group]GITHUB_TOKEN Permissions
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8978695Z Contents: read
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8979067Z Metadata: read
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8979435Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8980702Z Secret source: Actions
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8981287Z Cache mode: write
+changes	UNKNOWN STEP	2026-12-06T03:36:25.8981875Z Prepare workflow directory
+changes	UNKNOWN STEP	2026-12-06T03:36:25.9890595Z Prepare all required actions
+changes	UNKNOWN STEP	2026-12-06T03:36:25.9923857Z Getting action download info
+changes	UNKNOWN STEP	2026-12-06T03:36:26.3016285Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+changes	UNKNOWN STEP	2026-12-06T03:36:26.4777511Z Complete job name: changes
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6837441Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6837958Z with:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6838212Z   fetch-depth: 0
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6838472Z   repository: mrgwart1977/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6840732Z   token: ***
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6840967Z   ssh-strict: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6841209Z   ssh-user: git
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6841456Z   persist-credentials: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6841836Z   clean: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6842086Z   sparse-checkout-cone-mode: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6842368Z   fetch-tags: false
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6842620Z   show-progress: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6842870Z   lfs: false
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6843098Z   submodules: false
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6843347Z   set-safe-directory: true
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6843627Z   allow-unsafe-pr-checkout: false
+changes	UNKNOWN STEP	2026-12-06T03:36:26.6844058Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8629679Z Syncing repository: mrgwart1977/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8631098Z ##[group]Getting Git version info
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8631562Z Working directory is '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8632442Z [command]/usr/bin/git version
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8645228Z git version 2.56.1
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8656866Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8667996Z Temporarily overriding HOME='/home/runner/work/_temp/1c97c1b3-ae35-4003-a2b2-0598149de28d' before making global git config changes
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8669069Z Adding repository directory to the temporary git global config as a safe directory
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8671649Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8732662Z Deleting the contents of '/home/runner/work/AtomicAIStudio/AtomicAIStudio'
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8735849Z ##[group]Initializing the repository
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8739959Z [command]/usr/bin/git init /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8823560Z hint: Using 'master' as the name for the initial branch. This default branch name
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8824676Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8825905Z hint: to use in all of your new repositories, which will suppress this warning,
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8826639Z hint: call:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8827135Z hint:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8827655Z hint: 	git config --global init.defaultBranch <name>
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8828244Z hint:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8828802Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8829703Z hint: 'development'. The just-created branch can be renamed via this command:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8830423Z hint:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8830827Z hint: 	git branch -m <name>
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8831299Z hint:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8832040Z hint: Disable this message with "git config set advice.defaultBranchName false"
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8833127Z Initialized empty Git repository in /home/runner/work/AtomicAIStudio/AtomicAIStudio/.git/
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8839702Z [command]/usr/bin/git remote add origin https://github.com/mrgwart1977/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8922661Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8923235Z ##[group]Disabling automatic garbage collection
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8923700Z [command]/usr/bin/git config --local gc.auto 0
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8958839Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8959760Z ##[group]Setting up auth
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8964851Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+changes	UNKNOWN STEP	2026-12-06T03:36:26.8996404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9395681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9424733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9655226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9686407Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9919519Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9955053Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9955582Z ##[group]Fetching the repository
+changes	UNKNOWN STEP	2026-12-06T03:36:26.9961662Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +3ed734a5c518ad7a6429a134163cffadf6dd1ba1:refs/remotes/pull/229/merge
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5024130Z From https://github.com/mrgwart1977/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5028195Z  * [new branch]      docs/a3-progress                         -> origin/docs/a3-progress
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5029751Z  * [new branch]      docs/a4-progress                         -> origin/docs/a4-progress
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5031169Z  * [new branch]      docs/a5-progress                         -> origin/docs/a5-progress
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5032714Z  * [new branch]      docs/a6-merge                            -> origin/docs/a6-merge
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5034051Z  * [new branch]      docs/a7-progress                         -> origin/docs/a7-progress
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5035733Z  * [new branch]      docs/b2bl-candidate-reconciliation       -> origin/docs/b2bl-candidate-reconciliation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5037606Z  * [new branch]      docs/c15-slice4-roadmap                  -> origin/docs/c15-slice4-roadmap
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5039215Z  * [new branch]      docs/c15-slice5-roadmap                  -> origin/docs/c15-slice5-roadmap
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5040588Z  * [new branch]      docs/c2-closeout                         -> origin/docs/c2-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5042084Z  * [new branch]      docs/c4-human-execution                  -> origin/docs/c4-human-execution
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5043515Z  * [new branch]      docs/c4-tester-guide                     -> origin/docs/c4-tester-guide
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5045703Z  * [new branch]      docs/gov01-contributor-guidance-roadmap  -> origin/docs/gov01-contributor-guidance-roadmap
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5047386Z  * [new branch]      docs/n2f-merge-record                    -> origin/docs/n2f-merge-record
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5048959Z  * [new branch]      docs/n3-final-report                     -> origin/docs/n3-final-report
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5050638Z  * [new branch]      docs/n3a-closeout                        -> origin/docs/n3a-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5052445Z  * [new branch]      docs/n3b-merge-record                    -> origin/docs/n3b-merge-record
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5054169Z  * [new branch]      docs/phase-a-closeout                    -> origin/docs/phase-a-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5056333Z  * [new branch]      docs/roadmap-c15-slice2                  -> origin/docs/roadmap-c15-slice2
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5058860Z  * [new branch]      docs/roadmap-c15-slice3                  -> origin/docs/roadmap-c15-slice3
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5061423Z  * [new branch]      docs/roadmap-c15-status                  -> origin/docs/roadmap-c15-status
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5064087Z  * [new branch]      docs/rr01-protected-regression-reliability-closeout -> origin/docs/rr01-protected-regression-reliability-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5066458Z  * [new branch]      docs/u5d0b-b3b3-2-closeout               -> origin/docs/u5d0b-b3b3-2-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5068467Z  * [new branch]      docs/u5d0b-b3b3-3-consolidated-closeout  -> origin/docs/u5d0b-b3b3-3-consolidated-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5070911Z  * [new branch]      docs/u5d0b-b3b3-4-rr03-consolidated-closeout -> origin/docs/u5d0b-b3b3-4-rr03-consolidated-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5073333Z  * [new branch]      docs/u5d0b-b3c-consolidated-closeout     -> origin/docs/u5d0b-b3c-consolidated-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5075742Z  * [new branch]      docs/u5d0b-b4-rr06-consolidated-closeout -> origin/docs/u5d0b-b4-rr06-consolidated-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5078029Z  * [new branch]      docs/u5d0b-g1-g3-rr04-consolidated-closeout -> origin/docs/u5d0b-g1-g3-rr04-consolidated-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5080129Z  * [new branch]      docs/u5d0b-rehp-s0-sync                  -> origin/docs/u5d0b-rehp-s0-sync
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5082516Z  * [new branch]      docs/u5d0b-rr07-closeout                 -> origin/docs/u5d0b-rr07-closeout
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5084503Z  * [new branch]      feat/a2-shot-planning                    -> origin/feat/a2-shot-planning
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5086480Z  * [new branch]      feat/a3-keyframes                        -> origin/feat/a3-keyframes
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5088168Z  * [new branch]      feat/a4-motion-clips                     -> origin/feat/a4-motion-clips
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5089895Z  * [new branch]      feat/a5-dialogue-audio                   -> origin/feat/a5-dialogue-audio
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5092171Z  * [new branch]      feat/a6-first-cut                        -> origin/feat/a6-first-cut
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5093842Z  * [new branch]      feat/a7-scheduling                       -> origin/feat/a7-scheduling
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5095365Z  * [new branch]      feat/a8-wizard                           -> origin/feat/a8-wizard
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5097023Z  * [new branch]      feat/b2bl-credgen-hardening              -> origin/feat/b2bl-credgen-hardening
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5098835Z  * [new branch]      feat/b3a-lora-ui-foundation              -> origin/feat/b3a-lora-ui-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5100649Z  * [new branch]      feat/b3b-lora-binding-ui                 -> origin/feat/b3b-lora-binding-ui
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5102648Z  * [new branch]      feat/b3c-lora-resolution-preview         -> origin/feat/b3c-lora-resolution-preview
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5104470Z  * [new branch]      feat/b3d-lora-selection                  -> origin/feat/b3d-lora-selection
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5106224Z  * [new branch]      feat/b3e1-lora-catalog                   -> origin/feat/b3e1-lora-catalog
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5107777Z  * [new branch]      feat/brand-logo                          -> origin/feat/brand-logo
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5109491Z  * [new branch]      feat/c1-reliability                      -> origin/feat/c1-reliability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5111389Z  * [new branch]      feat/c15-access-bridge                   -> origin/feat/c15-access-bridge
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5113516Z  * [new branch]      feat/c15-bridge-dispatch                 -> origin/feat/c15-bridge-dispatch
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5115110Z  * [new branch]      feat/c15-bridge-ui                       -> origin/feat/c15-bridge-ui
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5116627Z  * [new branch]      feat/c15-cli-detect                      -> origin/feat/c15-cli-detect
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5118356Z  * [new branch]      feat/c15-import-watcher                  -> origin/feat/c15-import-watcher
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5119997Z  * [new branch]      feat/c15-watch-polling                   -> origin/feat/c15-watch-polling
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5121526Z  * [new branch]      feat/c2-security                         -> origin/feat/c2-security
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5123186Z  * [new branch]      feat/c2-spend-ledger                     -> origin/feat/c2-spend-ledger
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5124777Z  * [new branch]      feat/c2-text-providers                   -> origin/feat/c2-text-providers
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5127036Z  * [new branch]      feat/c2b1-live-transport                 -> origin/feat/c2b1-live-transport
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5128619Z  * [new branch]      feat/c3-scalability                      -> origin/feat/c3-scalability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5130153Z  * [new branch]      feat/c3a-cloud-image                     -> origin/feat/c3a-cloud-image
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5131990Z  * [new branch]      feat/c3d1-reference-foundation           -> origin/feat/c3d1-reference-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5133807Z  * [new branch]      feat/c3d2-img2img                        -> origin/feat/c3d2-img2img
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5135268Z  * [new branch]      feat/c3d3-masking                        -> origin/feat/c3d3-masking
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5136731Z  * [new branch]      feat/c3d4-editor                         -> origin/feat/c3d4-editor
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5138285Z  * [new branch]      feat/c4-human-acceptance                 -> origin/feat/c4-human-acceptance
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5139821Z  * [new branch]      feat/c4a-refsets                         -> origin/feat/c4a-refsets
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5141301Z  * [new branch]      feat/c4b-scene-shots                     -> origin/feat/c4b-scene-shots
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5142850Z  * [new branch]      feat/c5a-timeline                        -> origin/feat/c5a-timeline
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5144295Z  * [new branch]      feat/c5b-export                          -> origin/feat/c5b-export
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5145835Z  * [new branch]      feat/c5c-consistency                     -> origin/feat/c5c-consistency
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5147298Z  * [new branch]      feat/c5e-compat                          -> origin/feat/c5e-compat
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5148799Z  * [new branch]      feat/first-run-watchdog                  -> origin/feat/first-run-watchdog
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5150387Z  * [new branch]      feat/g2a-local-routing                   -> origin/feat/g2a-local-routing
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5152067Z  * [new branch]      feat/g2b1-lora-subprocess                -> origin/feat/g2b1-lora-subprocess
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5153733Z  * [new branch]      feat/i175-download-security              -> origin/feat/i175-download-security
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5155342Z  * [new branch]      feat/m4-2b-readiness                     -> origin/feat/m4-2b-readiness
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5156977Z  * [new branch]      feat/m4-2b-sdserver-contract             -> origin/feat/m4-2b-sdserver-contract
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5158694Z  * [new branch]      feat/n1-timeline-foundation              -> origin/feat/n1-timeline-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5160391Z  * [new branch]      feat/n1c-advanced-editing                -> origin/feat/n1c-advanced-editing
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5162109Z  * [new branch]      feat/n1d-composite-export                -> origin/feat/n1d-composite-export
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5163767Z  * [new branch]      feat/n1e-undo-perf                       -> origin/feat/n1e-undo-perf
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5165321Z  * [new branch]      feat/n2a-audio-foundation                -> origin/feat/n2a-audio-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5166896Z  * [new branch]      feat/n2b-waveforms                       -> origin/feat/n2b-waveforms
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5168526Z  * [new branch]      feat/n2e-audio-mix                       -> origin/feat/n2e-audio-mix
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5170040Z  * [new branch]      feat/n2f-audio-preview                   -> origin/feat/n2f-audio-preview
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5171796Z  * [new branch]      feat/n3a-track-automation                -> origin/feat/n3a-track-automation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5173474Z  * [new branch]      feat/n3b-continuous-scrub                -> origin/feat/n3b-continuous-scrub
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5174976Z  * [new branch]      feat/n3c-audio-ux                        -> origin/feat/n3c-audio-ux
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5176394Z  * [new branch]      feat/n3d-hardening                       -> origin/feat/n3d-hardening
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5177851Z  * [new branch]      feat/sc5-stabilization                   -> origin/feat/sc5-stabilization
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5179341Z  * [new branch]      feat/u1-model-artifacts                  -> origin/feat/u1-model-artifacts
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5180830Z  * [new branch]      feat/u2a-model-import                    -> origin/feat/u2a-model-import
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5182320Z  * [new branch]      feat/u2b1-import-ux                      -> origin/feat/u2b1-import-ux
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5183782Z  * [new branch]      feat/u2b2a-managed-copy                  -> origin/feat/u2b2a-managed-copy
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5185419Z  * [new branch]      feat/u2b2b-managed-copy-desktop          -> origin/feat/u2b2b-managed-copy-desktop
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5187139Z  * [new branch]      feat/u3-model-discovery                  -> origin/feat/u3-model-discovery
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5188676Z  * [new branch]      feat/u4-model-compat                     -> origin/feat/u4-model-compat
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5190154Z  * [new branch]      feat/u5-runtime-selection                -> origin/feat/u5-runtime-selection
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5191632Z  * [new branch]      feat/u5b-dep-resolve                     -> origin/feat/u5b-dep-resolve
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5193181Z  * [new branch]      feat/u5c-exec-preview                    -> origin/feat/u5c-exec-preview
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5194646Z  * [new branch]      feat/u5c1a-hw-cacheonly                  -> origin/feat/u5c1a-hw-cacheonly
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5196238Z  * [new branch]      feat/u5c1b-commit-memory-evidence        -> origin/feat/u5c1b-commit-memory-evidence
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5197848Z  * [new branch]      feat/u5c2a-pipeline-defs                 -> origin/feat/u5c2a-pipeline-defs
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5199461Z  * [new branch]      feat/u5c2b-pipeline-plan-preview         -> origin/feat/u5c2b-pipeline-plan-preview
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5201011Z  * [new branch]      feat/u5d0-exec-bind                      -> origin/feat/u5d0-exec-bind
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5202536Z  * [new branch]      feat/u5d0b-alpha-hw-identity             -> origin/feat/u5d0b-alpha-hw-identity
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5204254Z  * [new branch]      feat/u5d0b-b3c1-qualification-evaluator  -> origin/feat/u5d0b-b3c1-qualification-evaluator
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5206212Z  * [new branch]      feat/u5d0b-b3c2-qualification-applicability -> origin/feat/u5d0b-b3c2-qualification-applicability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5208326Z  * [new branch]      feat/u5d0b-b3c3-qualification-evidence-recovery2 -> origin/feat/u5d0b-b3c3-qualification-evidence-recovery2
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5210333Z  * [new branch]      feat/u5d0b-b3c4b-controlled-integration  -> origin/feat/u5d0b-b3c4b-controlled-integration
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5212334Z  * [new branch]      feat/u5d0b-b3c4b-qualification-governance -> origin/feat/u5d0b-b3c4b-qualification-governance
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5214139Z  * [new branch]      feat/u5d0b-b4i-synthetic-enrollment      -> origin/feat/u5d0b-b4i-synthetic-enrollment
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5215983Z  * [new branch]      feat/u5d0b-b4ii-enrollment-lifecycle     -> origin/feat/u5d0b-b4ii-enrollment-lifecycle
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5217753Z  * [new branch]      feat/u5d0b-b4iii-protected-membership    -> origin/feat/u5d0b-b4iii-protected-membership
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5219423Z  * [new branch]      feat/u5d0b-beta-qualification            -> origin/feat/u5d0b-beta-qualification
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5221120Z  * [new branch]      feat/u5d0b-beta3b2-reference-foundation  -> origin/feat/u5d0b-beta3b2-reference-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5223067Z  * [new branch]      feat/u5d0b-beta3b3-2-acquisition-foundation -> origin/feat/u5d0b-beta3b3-2-acquisition-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5225060Z  * [new branch]      feat/u5d0b-beta3b3-3-installation-foundation -> origin/feat/u5d0b-beta3b3-3-installation-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5227065Z  * [new branch]      feat/u5d0b-beta3b3-4-integration-foundation -> origin/feat/u5d0b-beta3b3-4-integration-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5228925Z  * [new branch]      feat/u5d0b-g3-governance-foundation      -> origin/feat/u5d0b-g3-governance-foundation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5230713Z  * [new branch]      feat/u5d0b-rr07-dependency-compatibility -> origin/feat/u5d0b-rr07-dependency-compatibility
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5232403Z  * [new branch]      feat/watchdog-hardening                  -> origin/feat/watchdog-hardening
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5233910Z  * [new branch]      fix/instance-lock-release-wait           -> origin/fix/instance-lock-release-wait
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5235661Z  * [new branch]      fix/rr01-protected-regression-reliability -> origin/fix/rr01-protected-regression-reliability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5237763Z  * [new branch]      fix/rr02-backup-concurrency-regression-reliability -> origin/fix/rr02-backup-concurrency-regression-reliability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5239954Z  * [new branch]      fix/rr03-model-import-deterministic-fixture -> origin/fix/rr03-model-import-deterministic-fixture
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5242074Z  * [new branch]      fix/rr04-compat-inflight-regression-reliability -> origin/fix/rr04-compat-inflight-regression-reliability
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5243866Z  * [new branch]      fix/s1-sidecar-lifecycle                 -> origin/fix/s1-sidecar-lifecycle
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5245255Z  * [new branch]      fix/s2-upload-cleanup                    -> origin/fix/s2-upload-cleanup
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5246681Z  * [new branch]      fix/sd-server-model-preload              -> origin/fix/sd-server-model-preload
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5248347Z  * [new branch]      fix/u5d0b-g3-final-enforcement-hardening -> origin/fix/u5d0b-g3-final-enforcement-hardening
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5250207Z  * [new branch]      fix/u5d0b-rr06-enrollment-termination-sync -> origin/fix/u5d0b-rr06-enrollment-termination-sync
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5252083Z  * [new branch]      fix/watchdog-late-discovery-kill         -> origin/fix/watchdog-late-discovery-kill
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5253574Z  * [new branch]      impl/u5d0b-rehp-1b-ecg                   -> origin/impl/u5d0b-rehp-1b-ecg
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5254968Z  * [new branch]      impl/u5d0b-rehp-1c-i-uem                 -> origin/impl/u5d0b-rehp-1c-i-uem
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5256403Z  * [new branch]      impl/u5d0b-rehp-1c-ii-tei                -> origin/impl/u5d0b-rehp-1c-ii-tei
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5257847Z  * [new branch]      impl/u5d0b-rehp-1c-iii-aec               -> origin/impl/u5d0b-rehp-1c-iii-aec
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5259092Z  * [new branch]      main                                     -> origin/main
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5260371Z  * [new branch]      maint/ci-network-isolation               -> origin/maint/ci-network-isolation
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5261784Z  * [new ref]         3ed734a5c518ad7a6429a134163cffadf6dd1ba1 -> pull/229/merge
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5264380Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5265308Z ##[group]Determining the checkout info
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5266351Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5266981Z [command]/usr/bin/git sparse-checkout disable
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5268806Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5271017Z ##[group]Checking out the ref
+changes	UNKNOWN STEP	2026-12-06T03:36:28.5272037Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/229/merge
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6603210Z Note: switching to 'refs/remotes/pull/229/merge'.
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6604136Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6604845Z You are in 'detached HEAD' state. You can look around, make experimental
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6606539Z changes and commit them, and you can discard any commits you make in this
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6608209Z state without impacting any branches by switching back to a branch.
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6609151Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6609809Z If you want to create a new branch to retain commits you create, you may
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6611345Z do so (now or later) by using -c with the switch command. Example:
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6612431Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6612822Z   git switch -c <new-branch-name>
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6613419Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6613808Z Or undo this operation with:
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6614360Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6614689Z   git switch -
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6632446Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6633433Z Turn off this advice by setting config variable advice.detachedHead to false
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6634178Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6635009Z HEAD is now at 3ed734a Merge ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b into 309b25cb7808c613726931366121c270dc5b7f7c
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6637566Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6673578Z [command]/usr/bin/git log -1 --format=%H
+changes	UNKNOWN STEP	2026-12-06T03:36:28.6695671Z 3ed734a5c518ad7a6429a134163cffadf6dd1ba1
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7341363Z ##[group]Run set -o pipefail
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7342389Z ^[[36;1mset -o pipefail^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7343079Z ^[[36;1mif [ "pull_request" = "pull_request" ]; then^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7343832Z ^[[36;1m  BASE="origin/main"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7344424Z ^[[36;1melse^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7344929Z ^[[36;1m  BASE=""^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7345450Z ^[[36;1mfi^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7346111Z ^[[36;1m# Unresolvable/empty base -> run everything (fail open)^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7347582Z ^[[36;1mif [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git rev-parse -q --verify "$BASE" >/dev/null 2>&1; then^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7349977Z ^[[36;1m  BASE=""^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7350502Z ^[[36;1mfi^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7350988Z ^[[36;1mok=1^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7351510Z ^[[36;1mif [ -n "$BASE" ]; then^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7352403Z ^[[36;1m  # --name-status keeps BOTH old and new paths on renames;^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7353415Z ^[[36;1m  # cut -f2- + tr makes each path its own line so ^ anchors^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7354278Z ^[[36;1m  # match renames in either direction.^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7355389Z ^[[36;1m  git diff --name-status "$BASE"...HEAD 2>/dev/null | cut -f2- | tr '\t' '\n' > files.txt || ok=0^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7356428Z ^[[36;1melse^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7356929Z ^[[36;1m  ok=0^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7357422Z ^[[36;1mfi^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7357946Z ^[[36;1m[ -s files.txt ] || ok=0^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7358785Z ^[[36;1m# ok=0 means detection uncertainty -> every output true (run all)^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7359996Z ^[[36;1mout() { if [ "$ok" != "1" ] || grep -qE "$2" files.txt; then echo "$1=true"; else echo "$1=false"; fi; }^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7361183Z ^[[36;1m# scripts/ is CI-sensitive tooling: any change there warrants a^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7362297Z ^[[36;1m# full validation pass (validate.ps1, dev/test/build helpers).^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7363341Z ^[[36;1m# package stays narrower -- only scripts that participate in^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7364393Z ^[[36;1m# packaging or packaging-validation logic justify ~24 billed-min.^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7365507Z ^[[36;1mout backend '^(backend/|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7366713Z ^[[36;1mout frontend '^(apps/desktop/|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7368252Z ^[[36;1mout tauri '^(apps/desktop/(src-tauri/|package\.json|package-lock\.json)|scripts/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7370944Z ^[[36;1mout package '^(backend/(atomic-backend\.spec|sidecar_entry\.py|pyproject\.toml|ffmpeg-manifest\.json)|scripts/(validate\.ps1|build-sidecar\.ps1|fetch-ffmpeg\.ps1)|apps/desktop/src-tauri/|\.github/workflows/)' >> "$GITHUB_OUTPUT"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7372974Z ^[[36;1mcat "$GITHUB_OUTPUT"^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7404654Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7405450Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7576572Z backend=true
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7577250Z frontend=false
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7577815Z tauri=false
+changes	UNKNOWN STEP	2026-12-06T03:36:28.7578316Z package=false
+changes	UNKNOWN STEP	2026-12-06T03:36:28.8057796Z ##[group]Run pwsh -File scripts/test-ci-paths.ps1
+changes	UNKNOWN STEP	2026-12-06T03:36:28.8058647Z ^[[36;1mpwsh -File scripts/test-ci-paths.ps1^[[0m
+changes	UNKNOWN STEP	2026-12-06T03:36:28.8086869Z shell: /usr/bin/bash -e {0}
+changes	UNKNOWN STEP	2026-12-06T03:36:28.8087447Z ##[endgroup]
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7903157Z PASS backend code
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7914157Z PASS backend spec (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7920731Z PASS backend deps (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7929536Z PASS ffmpeg manifest (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7936790Z PASS UI source
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7944215Z PASS src-tauri (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7951550Z PASS desktop package.json
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7958970Z PASS CI workflow
+changes	UNKNOWN STEP	2026-12-06T03:36:31.7972301Z PASS other workflow file
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8038386Z PASS validation script
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8043587Z PASS sidecar script (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8049088Z PASS ffmpeg script (pkg)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8054767Z PASS dev-only script
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8060438Z PASS docs only
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8077939Z PASS gitignore only
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8095581Z PASS empty diff (fail-open)
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8100251Z PASS rename docs->backend
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8105181Z PASS rename backend->docs
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8109566Z PASS mixed code+docs
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8113920Z PASS governance manifest
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8136680Z PASS governance policy
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8137152Z PASS governance infra
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8137625Z PASS governance tests
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8250280Z PASS matrix-guard: no changes-gated matrix jobs; required leg names are literal
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8250598Z 
+changes	UNKNOWN STEP	2026-12-06T03:36:31.8250663Z All path classifications correct
+changes	UNKNOWN STEP	2026-12-06T03:36:32.1834466Z Post job cleanup.
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2404163Z [command]/usr/bin/git version
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2438366Z git version 2.56.1
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2462507Z Temporarily overriding HOME='/home/runner/work/_temp/162c24d8-3aad-4467-bfdf-1f21b5e684ca' before making global git config changes
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2463414Z Adding repository directory to the temporary git global config as a safe directory
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2466398Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AtomicAIStudio/AtomicAIStudio
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2503025Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2534643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2817728Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2841860Z http.https://github.com/.extraheader
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2855441Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+changes	UNKNOWN STEP	2026-12-06T03:36:32.2893375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3151984Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3181014Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3525800Z Evaluate and set job outputs
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3613814Z Set output 'backend'
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3614953Z Set output 'frontend'
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3615699Z Set output 'tauri'
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3615944Z Set output 'package'
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3616445Z Cleaning up orphan processes
+changes	UNKNOWN STEP	2026-12-06T03:36:32.3873189Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

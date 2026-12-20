@@ -1,0 +1,22 @@
+{
+ "accepted": {
+  "checkpoint": "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "collection": {
+   "count": 5138,
+   "order_sha256": "30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b",
+   "recipes": [
+    "nodeid-set-lf-utf8/v1",
+    "nodeid-order-lf-utf8/v1"
+   ],
+   "set_sha256": "dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527"
+  },
+  "occurrence": "49131992264/1",
+  "progression": "+98/-0 identity-exact",
+  "requirements": "REQ-2-01..07 satisfied; REQ-2-08 deferred",
+  "tree": "22bcab7f8bd68e769e9e3a4093f140287166adc3"
+ },
+ "authority": "DEC-REHP2-C-R1-OD99",
+ "kind": "prospective-acceptance/v1",
+ "replaces": "the unsuccessful OD98 promotion attempt - for progression purposes only; OD98 Outcome C permanent; F-2-235 permanent",
+ "technical_basis": "unchanged collection evidence from OD93/OD96 local canonical, OD94 PR occurrence, OD97 merged-main occurrence - cross-occurrence byte-identical"
+}

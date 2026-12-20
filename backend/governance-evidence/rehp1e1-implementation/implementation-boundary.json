@@ -1,0 +1,51 @@
+{
+ "artifact": "rehp1e1-implementation-boundary",
+ "schema": "rehp1e1-boundary/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "exact_boundary": [
+  {
+   "path": "backend/governance/integrated_verify.py",
+   "status": "NEW",
+   "bytes": 34079,
+   "lines": 862,
+   "blob": "55e0f9813a4698ebbcc2e8a6f493264f37246599"
+  },
+  {
+   "path": "backend/tests/test_governance_integrated_verify.py",
+   "status": "NEW",
+   "bytes": 18856,
+   "lines": 482,
+   "blob": "3c40532ca210598fee432f61cda387dcee555413"
+  }
+ ],
+ "numstat": {
+  "insertions": 1344,
+  "deletions": 0,
+  "files_changed": 2
+ },
+ "modifications_to_existing": 0,
+ "prohibited_domains_verified_untouched": [
+  "aec_eval.py",
+  "evidence_observe.py",
+  "evidence_schema.py",
+  "environment.py",
+  "publication.py",
+  "uem.py",
+  "tei.py",
+  "ECG components",
+  "verify.py",
+  "reporter.py",
+  "existing tests",
+  "CI workflows",
+  "classifier",
+  "aggregate evaluator",
+  "protected_manifest.json",
+  "disposition_policy.json",
+  "application runtime",
+  "dependency declarations",
+  "documentation"
+ ],
+ "prohibited_tokens_static_scan": "no subprocess/os.system/multiprocessing/socket/requests/urllib/ctypes in integrated_verify.py (test-enforced)",
+ "boundary_statement": "exactly 2 new tracked files; 0 modifications; boundary held through dev iteration and freeze; no overflow"
+}

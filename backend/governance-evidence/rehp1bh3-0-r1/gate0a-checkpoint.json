@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1bh3-0-r1-checkpoint",
+ "schema": "rehp1bh3-0-r1-checkpoint/v1",
+ "deliverables": [3],
+ "created_utc_observed": "2026-12-07T05:05:00Z",
+ "timestamp_provenance": "machine-observed local clock converted to UTC; uncertainty unbounded-unknown beyond observed value",
+ "owner_authorization": "DEC-REHP-405 through DEC-REHP-425",
+ "accepted_checkpoint": {
+  "main": "b6c84b28bbce53150eaa381ad47bf2139411a7ee",
+  "tree": "89d2d66273c63bcc0a8bb2dfe0d62bff3a7fe7c9",
+  "ordered_parents": ["d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7","ac37dbeec7e523fb50e6afed74f887abdb162993"],
+  "pr": 230, "branch": "impl/u5d0b-rehp-1b-h12", "merged_main_ci": "47690971399 attempt 1 success"
+ },
+ "gate0_results": {
+  "main_tree_parents": "MATCH", "pr230": "merged+closed, merge commit b6c84b28, head branch preserved",
+  "run_47690971399": "completed/success/attempt 1/headSha b6c84b28",
+  "h3_0_manifest_rehash": "6/6 entries MATCH incl. both byte-verified package identities",
+  "protected_membership_digest": "5aeb48be... MATCH canonical membership_digest over 2190 node_ids",
+  "policy_digest": "d3b7d962... MATCH canonical policy_digest, ratified, 6 approved_exceptions",
+  "prior_membership_anchors": "80bedbab <- f0ec242a chain preserved",
+  "manifests": {"h12_acceptance":"MATCH","h12_recovery3":"MATCH","h12_recovery2":"MATCH","h0r1":"MATCH","h3_0":"MATCH 1365 bytes"},
+  "fingerprints_14file": {"multiset":"MATCH 586785c5","pathbound":"MATCH 314212c7","inventory":14},
+  "otel": "opentelemetry-api==1.45.3 pyproject.toml:34",
+  "timeouts": "backend legs 75-min ci.yml:91,169; changes 5; frontend 10; tauri 15; package 30",
+  "ruleset": "26991619 present", "migration_head": "0030_u4_compat_verdicts",
+  "worktree": "untracked evidence/ci-artifact dirs only; zero tracked modifications; zero stashes",
+  "note": "file-byte digests of manifest/policy files differ from canonical digests by design; canonical digest recomputation used (membership_digest + policy_digest recipes per evidence_schema.py:177,242)"
+ },
+ "binds": {
+  "accepted_h12_checkpoint": true, "h12_reconciliation": "rehp1bh3-0/stage-r PASS-limits",
+  "h3_0_manifest": "5307130141ab2c400cd29ce68cb0573ff48e9ffbc982de43b5ae5d32a3edcecd (1365 B, 6 artifacts)",
+  "conditional_alternative_C": "selected subject to this reconciliation; NOT final ratification",
+  "f8_f15": "to be reconciled", "h3_p16_p25": "to be assessed",
+  "exhausted_h12_allowances": "all E1-E4 + formal + CI allowances consumed; none reusable"
+ },
+ "explicit_prohibitions": ["implementation","schema change","source/test/doc modification","pytest/collection/verifier/benchmark/CI invocations","commits","pushes","PRs","evidence deletion","finalized-evidence overwrite","requirement ratification","consolidated closure","operational adoption","qualification","production activation"],
+ "mandatory_stop_conditions": "per section 18 of owner authorization",
+ "unrelated_holds": "all preserved per section 19"
+}

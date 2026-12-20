@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-PCS5C-R1-OD107",
+ "backend_312": "5138 collected / 5128 passed / 10 skipped / 0 failed / 0 errors / exit 0; digests dd02126e.. + 30c7991a.. EXACT recomputed",
+ "disposition": "attempt 1 remains UNSUCCESSFUL regardless of completed-leg evidence",
+ "kind": "attempt1-evidence-reconciliation/v1",
+ "mandatory_populations": {
+  "iv45": "test_governance_aec_eval.py 45/45 passed",
+  "mandatory32": "test_governance_tei.py 32/32 passed",
+  "rehp1d42": "test_governance_environment.py 42/42 passed",
+  "rehp1e30": "test_governance_integrated_verify.py 30/30 passed",
+  "rehp2_98": "test_r2_s* family (91 dep_lock + 7 verifier) 98/98 passed"
+ },
+ "packaging": "reference-producer-package.json: producer backend-312 run 49157399437/1 commit a65e2291; packaging-package.json: packaging-vs-actual-reference verdict PASS, digests_recomputed true, 41 inventory entries - ACTUAL comparison, not inferred",
+ "run": "49157399437/1",
+ "skip_reconciliation": "10 skips = 9 setup-level + 1 call-level, all in unprotected files (test_c15_cli_detect, test_c2b2a_validation_permit, test_m3, test_m4_2a); reporter label unclassified = no approved-exception registry entry needed; disposition policy constrains protected nodes only; ZERO protected-node skips"
+}

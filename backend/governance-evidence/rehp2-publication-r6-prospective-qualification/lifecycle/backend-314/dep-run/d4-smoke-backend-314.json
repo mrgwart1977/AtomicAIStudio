@@ -1,0 +1,1 @@
+{"error":null,"executed":true,"import_ok":true,"integration":{"middleware_reached":true,"provider_call_count":1,"provider_calls":[{"name":"fastapi","schema_url":"https://opentelemetry.io/schemas/1.44.0","version":"0.168.0"}]},"integration_ok":true,"job":"backend-314","schema":"dep-smoke/v2","telemetry_ok":true}

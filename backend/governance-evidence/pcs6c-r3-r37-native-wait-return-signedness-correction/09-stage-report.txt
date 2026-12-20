@@ -1,0 +1,37 @@
+OD176 / PCS-6C-R3-R37 — CONDENSED STAGE RECORD
+=============================================
+Authority: DEC-PCS6CR3R37-OD176 (24 sections). ZERO executions/imports/
+compilation/acquisitions/drivers/configs/staging/sign-ins this stage.
+
+OD175 RECONCILED: Outcome C + stop verified. F-2-841 REGISTERED (OD175
+narrative gate-totals discrepancy — second accounting defect family;
+table correct, narrative wrong; append-only). F-2-839 closure preserved.
+RR36-16 clarified as PASS-with-explanatory-note.
+
+TECHNICAL: TQ-01..12 reconciled; F-2-840 confirmed via actual c_int
+marshalling; minimal dual-sentinel correction assessed SUFFICIENT;
+INDETERMINATE owner-accepted as reserved.
+
+R3 SUCCESSOR SEALED: .od176-prep/harness2_owned_observation_r3.py
+  sha256 9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a
+  47,750 B — one-line correction; triple diff verified.
+
+FINDINGS: F-2-840 statically corrected, OPEN pending behavioral acceptance;
+F-2-841 OPEN (reconciled); F-2-838 OPEN pending behavioral; F-2-812/823/836
+OPEN; F-2-825..832 pending; F-2-824/833/834/835/837 permanent; all others
+preserved; OQ-01 FAIL / OQ-02..22 NOT-EXECUTED preserved.
+
+REPORTING CONTROL: single structured ledger; mechanical count PASS=29 +
+ASSESSED=1 = 30 verified pre-publication.
+
+QO MAPPING: QO-06 covers -1 AND 0xFFFFFFFF injected forms + applicable GLE
++ unavailable-error + distinct-unexpected + valid TIMEOUT/OBJECT_0;
+injected-vs-native distinction preserved; pythonw prospective launcher
+host (pending static compat next stage); python.exe workload runtime.
+
+OUTCOME: A — complete reconciliation; reporting invariants satisfied;
+bounded r3 successor statically accepted and sealed.
+NEXT AUTHORITY (minimum): DEC-PCS6CR3R38 — QO-01..12 qualification
+preparation + separately-authorized execution against 9a52d641 (driver +
+bounded owned controls, <=20 creations), then corrected VS-12-only, then
+fresh complete P3B — each separately gated.

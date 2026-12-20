@@ -1,0 +1,40 @@
+{
+  "artifact": "rehp1a-ecg-contract-budget",
+  "schema": "rehp1a-d1213/v1",
+  "created_utc_observed": "2026-12-05T14:52:00Z",
+  "deliverables": [12, 13],
+  "ECG_core_contract": {
+    "schema_id": "ecg-exec-spec/v1",
+    "fields": {
+      "authorization_id": "explicit owner authorization reference (doc/record identity)",
+      "exec_id": "preallocated unique execution identity (uuid) allocated BEFORE invocation",
+      "command": {"argv": "exact permitted argv array", "cwd": "authorized working dir", "env_scope": "declared env additions/overrides"},
+      "source_binding": {"candidate_commit": "immutable candidate sha", "candidate_tree": "tree sha", "parent": "authorized parent sha"},
+      "environment_ref": "env-identity artifact reference (REHP-1D)",
+      "budget": {"max_invocations": "integer authorized count", "consumed": "count used", "remaining": "derived"},
+      "timeout_seconds": "integer; cancellation disposition declared",
+      "observations": {"start_observed_utc": "process-local observed", "completion_observed_utc": "observed", "duration_monotonic_seconds": "monotonic-clock delta"},
+      "outcome": {"actual_exit_status": "int|null", "exit_status_source": "wait/returncode — ACTUAL child status, never inferred", "signal_or_cancel": "null|timeout|cancel|signal", "cleanup_disposition": "reaped|orphan-risk|cleanup-confirmed"},
+      "output_custody": {"stdout_ref": "evidence artifact ref", "stderr_ref": "evidence artifact ref", "complete": "bool — declared completeness", "redaction": "null|applied metadata"},
+      "evidence_publication_id": "published evidence set identity",
+      "refusal": {"refused": "bool", "reason": "MISSING_AUTHORIZATION|INVALID_AUTHORIZATION|BUDGET_EXHAUSTED|COMMAND_MISMATCH|CWD_MISMATCH|ENV_MISMATCH|CANDIDATE_MISMATCH|DUPLICATE_EXEC_ID"},
+      "recovery": "explicit recovery-authorization association when re-executing after failure"
+    },
+    "refusal_vs_failure": "REFUSAL = no child spawned (spec gate); EXECUTED-FAILURE = child ran, nonzero exit — distinct dispositions, both preserved",
+    "no_synthetic_success": true, "no_sandbox_claim": true
+  },
+  "authorization_budget_semantics": {
+    "model": "bounded create-only execution-record model (NOT a second authoritative ledger — records under evidence, no separate store)",
+    "allocation": "exec_id allocated before invocation; bound to authorization_id",
+    "binding": "each invocation record binds authorization_id + exec_id + argv-hash",
+    "count_tracking": "consumed invocations recorded create-only; refusal when consumed==max",
+    "repeat_detection": "same authorization_id + same argv with consumed budget -> refuse; new authorization required",
+    "failed_attempts": "preserved as their own evidence records; do not free budget",
+    "retry_vs_new": "retry = consumes budget under same authorization; new authorization = new authorization_id, fresh budget",
+    "concurrency": "exec_id uniqueness + append-only record ordering handles concurrent requests (last-writer-refuse on duplicate)",
+    "interrupted": "interrupted executions record observed-start + cancellation disposition; budget consumed unless explicitly released by owner",
+    "uncertain_prior_state": "on uncertainty (record unreadable), default to consumed/refuse — fail-closed",
+    "no_shell_prevention_claim": "cooperative wrapper does NOT prevent an agent's independent shell execution — its value is CUSTODY of what it does run",
+    "g1r1_relation": "budget semantics give procedural controls teeth; true boundary requires G1-R1 credential separation"
+  }
+}

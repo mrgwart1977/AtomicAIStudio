@@ -1,0 +1,10 @@
+{
+ "stage": "pcs6c-r3-r19",
+ "doc": "07-deviations",
+ "schema": "findings/v2",
+ "F-2-810": "additional sign-ins (total 3) vs 1 ceiling - first session died on launcher defect pre-LC; registered",
+ "F-2-811": "launcher v1 defects (missing dirs, shell=True stdio loss) corrected before qualification - source defect, registered",
+ "F-2-812": "VS-12 survivability-control inconclusive FAIL -> mandatory abort; OPEN pending owner disposition",
+ "note": "abort+ledger machinery performed exactly as designed under real unexpected failure",
+ "recorded": "2026-12-16T23:58:12.480218+00:00"
+}

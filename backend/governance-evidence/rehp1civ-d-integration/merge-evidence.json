@@ -1,0 +1,30 @@
+{
+  "record": "od66-merge-evidence",
+  "immediate_live_preflight": {
+    "timestamp_utc": "2026-12-11T13:02:25Z",
+    "repository_binding": "https://github.com/mrgwart1977/AtomicAIStudio.git",
+    "remote_main": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+    "pr_246": {"state": "open", "draft": false, "mergeable": true, "mergeable_state": "clean", "head": "c9229dc81794ce2b032236f7a94055a7e355db42", "base": "main@0f73761c"},
+    "required_checks": {"changes": "pass", "governance-accept": "pass", "backend-312": "skipping", "backend-314": "skipping", "frontend": "skipping", "tauri-check": "skipping", "package": "skipping"},
+    "candidate_branch_tree": "c9229dc / 4603a9ba - unchanged",
+    "drift": "none detected"
+  },
+  "merge_command": {
+    "argv": "gh pr merge 246 --repo mrgwart1977/AtomicAIStudio --merge --match-head-commit c9229dc81794ce2b032236f7a94055a7e355db42",
+    "cwd": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio-ivd-docs",
+    "actor": "Devin (agent) under DEC-REHP1C4D-OD66",
+    "timestamp_utc": "2026-12-11T13:02Z",
+    "exit_status": 0,
+    "stdout_stderr": "silent success (gh merge-commit semantics); no additional args, no squash/rebase/auto-merge/admin/branch-deletion, no retry"
+  },
+  "actual_merge_commit": {
+    "M": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "ordered_parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "c9229dc81794ce2b032236f7a94055a7e355db42"],
+    "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "remote_main_after": "e4dc7d6b5c48e73fe82c0b909517fd733aefb35b",
+    "pr_246_state": "merged + closed @2026-12-11T13:02:30Z",
+    "candidate_branch": "preserved at c9229dc81794ce2b032236f7a94055a7e355db42",
+    "m_ne_synthetic": "M != PR synthetic merge 4bd7790c (new commit object, identical tree) - expected",
+    "unauthorized_ref_advancement": "none"
+  }
+}

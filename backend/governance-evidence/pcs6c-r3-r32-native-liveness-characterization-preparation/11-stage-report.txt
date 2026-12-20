@@ -1,0 +1,52 @@
+OD171 / PCS-6C-R3-R32 — CONDENSED STAGE RECORD
+=============================================
+Authorization: DEC-PCS6CR3R32-OD171 (24 sections). Class: reconciliation +
+authorized acquisition + diagnostic source preparation + static acceptance +
+create-only publication. ZERO executions/imports/compilation this stage.
+
+FINDINGS DISPOSITIONS:
+  F-2-812 OPEN — VS-12 probe-death reports. Mechanism narrowed by source
+    analysis (entry 04): the querying operation is a console Ctrl-event
+    dispatch that fails deterministically on detached/non-group-leader
+    children => deterministic false-negative in detached context. External
+    termination no longer required to explain any occurrence; not yet final.
+  F-2-823 OPEN — pid_alive unsuitable (now stronger: contract is Ctrl-event
+    dispatch, not liveness); terminate() destroys evidence.
+  F-2-836 OPEN-SIGNIFICANT — verified false-negative; winerror 6 provenance
+    narrowed to GenerateConsoleCtrlEvent invalid-group / no-console failure
+    (source-supported), pending one characterization occurrence.
+  F-2-824, F-2-833, F-2-834, F-2-835, F-2-837 — permanent deviations preserved.
+  F-2-825..832 — pending behavioral acceptance (unchanged).
+  OD160 M9 interpretation corrected: retained note claimed gh-128932 added a
+    QLI existence check to 3.12 — REFUTED BY SOURCE: actual fix = missing
+    return on the console-event branch (entry 04 §4).
+  No new defects registered this stage; no unconfirmed hypotheses promoted.
+
+SOURCE ACQUISITION (§10): 2/6 retrievals, ~461KB/8MiB — posixmodule.c
+  v3.12.16 tag (a772127c, 460,929B) + gh-128932 record. Bounded applicability
+  caveat recorded.
+
+DIAGNOSTIC ADMISSION (§14): Track A (original-query characterization) +
+  Track B (retained-handle reference) — admitted after complete prerequisite
+  assessment (entry 05): 11/11 satisfied within bounds.
+
+SEALS: source d141a6ee (8,171B) / cfg 3f00a9c8 (282B). Statically accepted
+  (entry 09): stdlib only, QLI+SYNC only, no TERMINATE right, borrowed-handle
+  preservation, exclusive+fsync evidence, mandatory-stop classes, complete
+  classification set.
+
+POPULATION/BUDGET (prospective): 12 controls (10 DQ detached pcs6verify +
+  CQ-01 console pcs6verify + CQ-02 console gwart); 48 scheduled checkpoints +
+  12 terminal observations; ≤20 governed creations (est. 18); driver deadline
+  180s/context; evidence <2MiB.
+
+RESOURCES THIS STAGE: 1 executable source + 1 cfg + 11 evidence entries;
+  ~0.5 MiB stage-owned; zero process creations; zero sign-ins; zero elevation;
+  zero mutations; all standing holds preserved (Track A hold note: distinct
+  from this stage's Track-A/B diagnostic tracks — no relation).
+
+OUTCOME: A — prerequisites satisfied; bounded characterization source and
+  configuration statically accepted and sealed.
+NEXT AUTHORITY (minimum): DEC-PCS6CR3R33 — ONE bounded characterization
+  occurrence per entry 10 (18 creations), then retained-handle-correction
+  reassessment per the finite endpoint.

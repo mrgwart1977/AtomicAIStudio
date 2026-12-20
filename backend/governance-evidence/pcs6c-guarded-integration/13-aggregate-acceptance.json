@@ -1,0 +1,21 @@
+{
+  "schema": "pcs6c-aggregate/v1",
+  "contract": "ci-accept/v2",
+  "disposition": "FAIL",
+  "run_id": "49464062375",
+  "run_attempt": "1",
+  "event": "push",
+  "failures": [
+    "applicable-not-success:package=failure"
+  ],
+  "jobs": {
+    "changes": "required+success",
+    "backend-312": "applicable+success",
+    "backend-314": "applicable+success",
+    "frontend": "applicable+success",
+    "tauri-check": "applicable+success",
+    "package": "applicable+failure"
+  },
+  "artifact": "governance-accept-49464062375-1 (id 16844644791, 445 bytes)",
+  "note": "semantic FAIL — not PASS; no substantive/CIPR-10 claim; PR aggregate evidence not substituted"
+}

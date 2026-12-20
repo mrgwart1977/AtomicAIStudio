@@ -1,0 +1,51 @@
+=== G-C10 PER-FILE PUBLICATION REVIEW (GATE 2, §61-§69) ===
+
+REGISTRY: gc10-registry.jsonl — 3,925 files, sha256
+076c8599f2567827a480b6f25313dd19cb264f6324cbf2a66eecc9b945a6137e
+per-file: path + sha256 + size + ext + binary + flags.
+
+DISPOSITIONS (§67):
+  A APPROVED EXACT-CONTENT PUBLICATION: 3,774 files /
+    428,027,516 B — every text/data member of
+    backend/governance-evidence/**
+  B ARCHIVE-ONLY (retention already satisfied on D:/E:
+    dual-device base+supplemental generations; third-party
+    or unapproved binary content): 151 files /
+    1,615,647,260 B — 90 .zip + 51 .whl + 10 .exe
+    (incl. third-party wheels + NSIS installers)
+  C reference-only: 0 (bytes published, not needed)
+  D excluded-optional/unrelated: 0 in-scope
+  E excluded-sensitive: 0
+  F unresolved-mandatory: 0
+  TOTAL reviewed 3,925 / 2,043,674,776 B — boundary exact.
+
+FLAG ADJUDICATION (52 flagged files):
+  secret-pattern ×6 files: ALL FALSE POSITIVE —
+    'sk-and-preservation' literal (package name string,
+    not a key); 'api_key":' (field name in sensitivity
+    doc); 'token: ***' + 'smoketok' + 'TOKEN Permissions'
+    (CI log masks + test-token fixture).
+  user-path ×46 files: only C:\Users\gwart (owner —
+    identical to public repo identity mrgwart1977) and
+    C:\Users\runneradmin (GitHub CI runner paths — already
+    public in CI artifacts). No private identity, no
+    third-party personal data.
+  UTF-16 console-capture .logs ×4 → text evidence, class A.
+
+BINARY LIMITATIONS (§66): provenance-based classification
+preserved; no nested-binary claim; all binaries excluded —
+no mandatory binary requires publication (§78 artifacts
+are text records). No private-identity access performed.
+
+GOVERNANCE COVERAGE (§70-§78): full-stream publication
+guarantees coverage — authoritative sources:
+  F-2-825…832 + OQ successors: pcs6c-r3-* + b3c-* packages
+  F-2-836 + OQ01 FAIL: pcs6c-* + ci-artifacts-* logs (text)
+  U3 supersession: u5d0b/pcs6c-r3 packages + docs lineage
+  canonical v3 + variances + i7: pcs6c-r3-r55b*/r55c*
+  retention architecture + F-2-849 i1-i16: R55B8/OD210-C1/
+    R55C/OD211-C1/N1/OD212/this package
+  final archive acceptance: N1 + OD212 packages
+  Archive-only dependencies: referenced by identity (sha +
+  generation) — not published bytes (§90 compliant: refs
+  carry generation+sha+size+status, no private paths).

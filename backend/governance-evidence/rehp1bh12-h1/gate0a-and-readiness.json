@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1bh12-h1-gate0a-readiness",
+ "schema": "rehp1bh12h1-readiness/v1",
+ "created_utc_observed": "2026-12-07T11:00:00Z",
+ "timestamp_provenance": "machine-observed local->UTC",
+ "authorization": "DEC-REHP-493..509",
+ "gate0": "PASS: main/tree/parents MATCH; stopped H3-I worktree+6 files hash-MATCH vs R2 copies; manifests+fingerprints MATCH; worktree list enumerated",
+ "normative_amendment_frozen": {
+  "ECG-R33-amend": "Effective stop commitment and applicable revocation commitment SHALL serialize with covered process creation through the lineage root coordination domain; after an applicable stop is durably committed and engaged, no subsequent ordinary covered process creation is permitted. Only existing exact scoped recovery/continuation exceptions apply. Prior ecg-launch/v1 fence semantics and amendment history preserved.",
+  "DEC-494": "admission-before-commitment alone is insufficient"
+ },
+ "F41": "stop entry points: lineage.engage_stop (callers: tests, ecg_runner._maybe_engage_stop post-finalize - unlocked); lineage.revoke (callers: tests). Both now acquire SAME root lock file (lineage/<root_id>/root.lock) as fence/reserve - single canonical domain incl. separate processes (OS byte-range lock) and namespace aliases (root-scoped file, not ns-scoped). No competing lock authority: lineage-internal _RootLock uses identical msvcrt LK_NBLCK byte-range + retry semantics on the identical file; in-process exclusion via OS lock conflict (Windows byte-range locks conflict across handles in a process).",
+ "F42": "ordering: engage_stop/revoke acquire ONLY the root lock (top of hierarchy; never acquires ns) - cannot deadlock vs fence (fence holds root already or waits on it; a stop caller never holds ns). Non-reentrant: caller holding root lock then engaging -> OS lock conflict -> bounded retry -> timeout raise (fail closed, never silent). No internal locked helper needed: _RootLock is a self-contained private class. Callbacks/exceptions: none inside lock except bounded publish; finally-release. Qualified deadlock claim only.",
+ "F43": "semantics: request=caller intent; commitment=durable stop record inside locked publish; observation=precheck enumeration; acknowledgement=caller return. Timeout/failed publication != engagement. Bounded acquisition (default 30s, ceiling 300s) distinguishes wait from hold (~ms publish). Stop responsiveness under launch contention: bounded by single fence-hold duration.",
+ "F44": "interruption: absent final record -> not committed; valid final record after interruption -> authoritative (existing publication semantics); malformed/conflict/uncertain -> fail closed; create-only preserved; crash durability = existing filesystem guarantees only",
+ "F45": "revocation: same discrepancy class -> same serialization (revoke takes root lock). Expiry: clock-threshold, unchanged semantics. Unresolved: precheck enumeration, unchanged. Recovery/continuation: grants prospective (unchecked-commit window yields conservative refusal - no unauthorized launch possible), unchanged. No new material discrepancy discovered.",
+ "F46": "worktree: NEW isolated worktree at ../AtomicAIStudio-h12h1 branch impl/u5d0b-rehp-1b-h12-h1 from b6c84b28; original stopped worktree UNTOUCHED (no stash/checkout/commit there); tests run in worktree backend using ORIGINAL repo .venv executable (read-only interpreter reuse); evidence under ORIGINAL repo backend/governance-evidence/rehp1bh12-h1/",
+ "paths_frozen": {
+  "modified": ["backend/governance/lineage.py (add _RootLock + serialize engage_stop/revoke)"],
+  "docs_comment": ["backend/governance/budget_ledger.py (comment only: launch_fence docstring notes stop/revoke serialization domain)"],
+  "additive_tests": ["backend/tests/test_governance_ecg.py (new class, additive only)"],
+  "prohibited": "all other paths; execution_custody.py, test_governance_execution_custody.py (H3-I held), membership/policy/verify/ci/docs"
+ },
+ "N_frozen": "N=4: test_stop_serializes_under_held_root_lock, test_revocation_serializes_under_held_root_lock, test_stop_while_child_alive_no_termination_latch_persists, test_stop_publication_timeout_not_engaged",
+ "coverage_matrix": "direct: root-lock-held stop attempts block until release then refuse-next-launch (S); revocation analog; child-alive stop w/o termination + latch; lock-timeout -> not engaged. static: ordering/reentrancy analysis. deferred: dynamic cross-process contention timing beyond OS-lock semantics (H4 scope). 4/3/5 historical classification preserved; H4-V1..V10 preserved",
+ "invocations": {
+  "E1": "cd <worktree>/backend && <orig>/.venv/Scripts/python -m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py -q --tb=long (expected: 83+4=87 collected/pass/0fail/exit0; existing 83 preserved)",
+  "formal": "A collection / B focused / C UEM+TEI+AEC=97 / D verifier+reporter=87 / E four verifier ops / F full suite 4813+4 / G push+draft-PR+CI",
+  "preflight": "static: all argv paths exist; new test names unique; imports complete; no execution/collection at readiness"
+ },
+ "formal_E": "E=2190 from protected_manifest membership; C=Formal A retained bytes; O=C∩E; E-C empty; opaque nodeids incl. spaces",
+ "disposition": "ALL P1-P12 PASS -> conditional implementation authorized to proceed"
+}

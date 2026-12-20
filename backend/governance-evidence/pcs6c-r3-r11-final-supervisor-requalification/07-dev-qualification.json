@@ -1,0 +1,134 @@
+{
+ "stage": "pcs6c-r3-r11",
+ "doc": "07-dev-qualification",
+ "schema": "dev-qual/v1",
+ "root_cause_revision": {
+  "od149_design": "overlapped ReadDirectoryChangesW + WaitForSingleObject on event",
+  "observed": "ReadDirectoryChangesW with OVERLAPPED returned degenerate TRUE+0 bytes synchronously on this system; never pended, never signaled on mutation",
+  "consequence": "od149 loop busy-spun ~79k submissions/sec (devq-active: 649150 submitted in 8.2s) -> ERROR_NO_SYSTEM_RESOURCES 1450; F-2-795 mechanism revised from pending-accumulation to degenerate-sync-return spin",
+  "od150_design": "synchronous blocking ReadDirectoryChangesW (no FILE_FLAG_OVERLAPPED) + CancelIoEx shutdown + watchdog-timer die/loss injection",
+  "evidence": [
+   "devcd shutdown submitted=completed=351859 in ~2.4s",
+   "probe ok=1 ret=0 wait=258 after mutation",
+   "od149 dev2/dev5 sync-path event delivery"
+  ]
+ },
+ "soaks": {
+  "devq-quiet2": {
+   "required_min_s": 600,
+   "result": {
+    "verdict": "PASS",
+    "obs_elapsed": 600.0049,
+    "shutdown": [
+     {
+      "t": 600.876056,
+      "t_abs": 1797394551.4928203,
+      "kind": "observer-shutdown",
+      "submitted": 1,
+      "completed": 0,
+      "cancelled": 1,
+      "failed": 0,
+      "outstanding": 0,
+      "outstanding_max": 1
+     }
+    ],
+    "fsevents": 0,
+    "wall": 601.1
+   }
+  },
+  "devq-active2": {
+   "required_min_s": 300,
+   "result": {
+    "verdict": "PASS",
+    "obs_elapsed": 300.0016,
+    "shutdown": [
+     {
+      "t": 300.886239,
+      "t_abs": 1797394265.9133432,
+      "kind": "observer-shutdown",
+      "submitted": 597,
+      "completed": 596,
+      "cancelled": 1,
+      "failed": 0,
+      "outstanding": 0,
+      "outstanding_max": 1
+     }
+    ],
+    "fsevents": 597,
+    "wall": 301.1
+   }
+  }
+ },
+ "controls": {
+  "devc3_cycles": {
+   "cycles": 10,
+   "hdelta": 2,
+   "tdelta": 0,
+   "note": "hdelta=2 equals the two in-flight soak supervisors; zero residual post-stage",
+   "pass": true
+  },
+  "devcd2_violation": {
+   "verdict": "STOP-INTEGRITY",
+   "shutdown": {
+    "submitted": 1,
+    "completed": 1,
+    "cancelled": 0,
+    "outstanding_max": 1
+   },
+   "pass": true
+  },
+  "devdie_watchdog": {
+   "verdict": "STOP-OBSERVER",
+   "shutdown": {
+    "submitted": 1,
+    "completed": 0,
+    "cancelled": 1,
+    "outstanding_max": 1
+   },
+   "note": "watchdog CancelIoEx unblocked sync read cleanly",
+   "pass": true
+  },
+  "devio2_stdio": {
+   "separate_streams": true,
+   "partial_output": true,
+   "pass": true
+  },
+  "devseq3_ledger": {
+   "entries": [
+    [
+     "L1",
+     "PASS"
+    ],
+    [
+     "L2",
+     "FAIL"
+    ],
+    [
+     "L3",
+     "ABORTED"
+    ]
+   ],
+   "complete_ledger": true,
+   "pass": true
+  },
+  "devto3_deadline": {
+   "wait": "DEADLINE",
+   "terminated": true,
+   "wl_alive": false,
+   "sup_residual": "none (2 in-flight soaks only)",
+   "pass": true
+  },
+  "devfin3_primary": {
+   "primary_preserved": true,
+   "secondary": "EVIDENCE-ERROR on nonexistent artifact",
+   "pass": true
+  }
+ },
+ "accounting": {
+  "dev_case_invocations": 11,
+  "dev_workload_launches": 13,
+  "builds": 0,
+  "note": "invalid earlier soak launches on overlapped code: 2 supervisor invocations + 2 launches consumed and reported, discarded as evidence"
+ },
+ "all_required_passed": true
+}

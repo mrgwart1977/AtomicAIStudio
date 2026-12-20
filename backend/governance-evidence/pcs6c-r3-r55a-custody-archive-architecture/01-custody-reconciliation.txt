@@ -1,0 +1,55 @@
+R55A AUTHORITATIVE CUSTODY RECONCILIATION (OD201 / DEC-PCS6CR3R55A)
+Boundary: complete corpus through R55 inclusive (excl. this package).
+
+=== PERMANENT ACCOUNTING MODEL (distinct counters, exact scopes) ===
+- Accepted packages (stage-sealed units): 238 dirs bearing >=1
+  manifest entry record (population A); ledger narrative said "201"
+  — package-vs-dir identity variance recorded.
+- Manifest files: 254 (55 manifest.txt + 191 JSON + 8 other *.txt
+  manifest-named).
+- Manifest schemas: 74 DISTINCT schema identifiers (verified:
+  per-schema registry, not 74 structures — mostly per-stage
+  custody-manifest/v1 variants + bespoke schemas).
+- Schema-defined file-entry records: 2,922
+  (1,223 manifest.txt lines + 1,699 JSON entry objects — dict
+  shapes {path+sha}, dict-maps path->{sha}, hex list items).
+- Physical files: 3,670 / 1,999,855,925 bytes (1.9999 GB).
+- Unique SHA-256 contents (<50MB hashed): 2,934; duplicate-content
+  file instances: 716. Files >1MB: 137 (91% of bytes). Extensions:
+  json 2128, txt 949, log 239, jsonl 162, zip 90, whl 51, py 12,
+  exe 10, diff 7, lock 7 (categories overlap — counted disjointly
+  only at file level).
+- Unmanifested referenced dirs: 39 (mostly ci-artifacts-* raw dumps
+  referenced by parent manifests — retained, archive/reference tier).
+- Unrelated/non-corpus files inside tree: 0 identified.
+
+=== THE 245/202 VARIANCE — RESOLVED ===
+Ledger 3,124 (R54) vs mechanical 2,922 = residual 202.
+Root cause: INCONSISTENT PER-STAGE ENTRY CONVENTIONS accumulated
+in the running ledger — early stages variously reported (a) manifest
+entry lines, (b) package file counts INCLUDING the manifest file
+(+1/package pattern verified on r50f/r45/r41 samples: files =
+lines+1), and (c) evidence records inside non-manifest JSON
+documents. The ledger is cumulative bookkeeping, not mechanically
+derived; all per-package manifests verify N/N individually.
+Zero missing evidence; zero manufactured entries. pcs6c-* subset:
+65 dirs / 1,366 entries reconciles cleanly.
+DISPOSITION: F-2-849 instance 5 -> CLOSED-RECONCILED.
+Corrected authoritative counters: 2,922 entry records / 238
+entry-bearing dirs / 3,670 files / 2,934 unique contents.
+Historical 3,124 ledger preserved unchanged as narrative record.
+
+=== SENSITIVE CONTENT (verification of R55) ===
+7 candidate hits confirmed ALL false positives ("sk-" substring in
+"risk-acceptance" etc.). Additional bounded scan of cfg/env/log/URL
+classes: no credential-shaped content. Limitation: pattern-level.
+
+=== PUBLICATION/ARCHIVE CLASSIFICATION (prospective) ===
+GIT allowlist (~per-package): 254 manifest files + all text/JSON
+evidence <=25MB per file (~3,500 files, ~120MB) — the complete
+manifest->sha256 verification chain.
+ARCHIVE tier: 137 files >1MB (~1.87GB raw; ~1.5GB unique after
+dedup) — installer binaries, whl, zips, exe captures.
+REFERENCE tier: 39 unmanifested dirs — per parent-manifest
+references; publish small members, archive large members.
+No redacted derivatives required (0 secrets).

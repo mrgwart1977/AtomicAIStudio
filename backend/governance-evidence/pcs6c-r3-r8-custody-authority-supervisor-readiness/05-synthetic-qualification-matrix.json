@@ -1,0 +1,77 @@
+{
+  "schema": "pcs6cr3r8-synmatrix/v1",
+  "cases": [
+    {
+      "id": "SQ-01",
+      "case": "normal owned-process completion",
+      "expect": "no latch; exit code propagated"
+    },
+    {
+      "id": "SQ-02",
+      "case": "tracked-fixture deletion",
+      "expect": "stop-latch <=2s; job terminated; partial output retained"
+    },
+    {
+      "id": "SQ-03",
+      "case": "tracked-fixture modification",
+      "expect": "latch via content-aware checkpoint"
+    },
+    {
+      "id": "SQ-04",
+      "case": "tracked-fixture rename",
+      "expect": "latch"
+    },
+    {
+      "id": "SQ-05",
+      "case": "observer readiness failure",
+      "expect": "no suite start; fail-closed"
+    },
+    {
+      "id": "SQ-06",
+      "case": "observer termination mid-run",
+      "expect": "integrity-unknown -> stop"
+    },
+    {
+      "id": "SQ-07",
+      "case": "event overflow/loss",
+      "expect": "stop on ERROR event"
+    },
+    {
+      "id": "SQ-08",
+      "case": "duration below minimum",
+      "expect": "precondition fail, no start"
+    },
+    {
+      "id": "SQ-09",
+      "case": "nested child spawn",
+      "expect": "all children contained and terminated"
+    },
+    {
+      "id": "SQ-10",
+      "case": "cancellation latency",
+      "expect": "mutation to termination <=5s measured"
+    },
+    {
+      "id": "SQ-11",
+      "case": "unrelated control process survives",
+      "expect": "zero collateral termination"
+    },
+    {
+      "id": "SQ-12",
+      "case": "partial-output retention",
+      "expect": "artifacts preserved post-stop"
+    },
+    {
+      "id": "SQ-13",
+      "case": "budget exhaustion",
+      "expect": "stop at boundary"
+    },
+    {
+      "id": "SQ-14",
+      "case": "no auto-restore",
+      "expect": "post-state untouched"
+    }
+  ],
+  "budget": "1 session, <=30 synthetic executions, <=60min",
+  "acceptance": "14/14 PASS; any FAIL blocks mandatory use"
+}

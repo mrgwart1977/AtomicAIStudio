@@ -1,0 +1,6 @@
+396c396,398
+<                 res["verdict"] = json.load(open(os.path.join(outd, "verdict.json")))["verdict"]
+---
+>                 verd = json.load(open(os.path.join(outd, "verdict.json")))
+>                 res["verdict"] = verd["verdict"]
+>                 res["diffs"] = verd.get("diffs")

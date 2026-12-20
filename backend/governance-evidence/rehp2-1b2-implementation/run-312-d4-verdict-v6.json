@@ -1,0 +1,1 @@
+{"detail":"import+telemetry smoke ok","limitation":"smoke success does not imply universal application or runtime compatibility","schema":"dep-drift/v1","surface":"compatibility-smoke","verdict":"pass"}

@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1civ-a-rgh1c1b1er2-synthetic",
+ "schema": "rehp1civ-a-rgh1c1b1er2/v1",
+ "created_utc_observed": "2026-12-09T15:40:00Z",
+ "decision_identity": "DEC-RGH1C1B1ER2-OD24 — synthetic implementation + temporary owner-key-gate deferral (namespace verified; bound to OD22/OD23 + keygate package)",
+ "gate0": "PASS — remote main 715d2cac; 23 packages / 106 entries zero-mismatch; worktree b6c84b28 preserved; ruleset 26991619",
+ "deferral": "permanent owner PQ identity ceremony, recipient delivery, recovery-copy establishment and owner-controlled recovery DEFERRED (mandatory before actual archive); S1-O and permanent KC-03 remain open",
+ "toolchain": {"age":"v1.4.0 9524968f…377a7","age-keygen":"v1.4.0 79a2c0a7…6ef43","age-plugin-pq":"43ae9aaa…f6e (co-located, required for PQ decrypt)","bash":"5.3.15(2)","tar":"bsdtar 3.8.9 System32","recipient_format":"age1pq… len 1959"},
+ "synthetic_identities": "2 disposable PQ identities generated under _verification/b1e-r2-01/keys/ — designated SYNTHETIC TEST, never for evidence; private files disposed (ordinary deletion, no secure-erasure claim); public recipients retained in records (non-secret)",
+ "fixture": "5 files (text, 1024B binary, nested path, unicode name, 3000B binary) — synthetic-inventory.json frozen",
+ "pipeline": "(cd src && bsdtar -cf - .) | age.exe -r <recip> -o dest.partial ; PIPESTATUS captured immediately; dual-zero required; .partial→final rename only on success",
+ "results": {
+  "S1T": "PASS — PQ encrypt+decrypt via disposable identity (S1-O deferred)",
+  "S2": "PASS — restored set EXACT vs frozen inventory (counts/sizes/sha256)",
+  "S3": "PASS — binary bytes preserved",
+  "S4": "PASS — nested relative paths preserved",
+  "S5": "PASS — unicode filename preserved",
+  "S6": "PASS — upstream tar failure exit1 detected; FINDING: age still exited 0 and wrote partial output → dual-PIPESTATUS enforcement is mandatory, partial quarantined",
+  "S7": "PASS — downstream age failure exit1 detected; no output created",
+  "S8": "PASS — truncated ciphertext → decrypt exit 1, zero-byte output",
+  "S9": "PASS — FINDING: age -o OVERWRITES existing destination silently → create-only enforced by wrapper pre-check; wrapper REFUSE verified (existing bytes preserved)",
+  "S10": "PASS — wrong identity → 'no identity matched any of the recipients' exit 1",
+  "S11": "PASS — validator rejects traversal/abs/drive-prefix/duplicate/case-collision/reserved/link members; bsdtar alone catches .. and strips / but permits duplicates+case-collisions → explicit validator required",
+  "S12": "PASS — failed pipeline leaves .partial only; final name never created"
+ },
+ "KC03T": "PASS — synthetic recovery copy derives identical recipient (keygen -y match), decrypts independently, restored bytes EXACT; NOTE same-device copy is mechanism verification only, NOT independent durable storage — permanent KC-03 owner demo deferred",
+ "KC04_recovery_kit": "NON-SECRET spec complete: v1.4.0 zip 127128b0… + proof b126e9c4… + sigsum-verify exit-0 + policy sigsum-generic-2025-1 + exe digests (age/age-keygen/age-plugin-pq) + owner commands [keygen -o <secure>\\id.txt → age -r <age1pq> -o <arc>.partial → publish wrapper → owner: age -d -i <id> <arc>.age | tar -x into isolated dir w/ validator] + external-digest procedure (sha256 of final .age + input-inventory sha256 in governed receipt) + future placement: verified age dir + this spec accompany the evidence archive on secondary+off-site",
+ "lifecycle": "3 disposable private identity files deleted post-verification (ordinary delete); all synthetic artifacts retained for inspection",
+ "dispositions": {"KC01":"COMPLETE","KC02":"PRESERVED for permanent identity","KC03":"DEFERRED","KC03T":"COMPLETE","KC04":"COMPLETE","S1T":"PASS","S1O":"DEFERRED","S2-S12":"PASS","ED16_actual":"PREPARATION COMPLETE — no archive created"},
+ "non_activation": "no actual evidence packaged/encrypted/restored/transferred; staging/restore/secondary paths untouched; off-site pending"
+}

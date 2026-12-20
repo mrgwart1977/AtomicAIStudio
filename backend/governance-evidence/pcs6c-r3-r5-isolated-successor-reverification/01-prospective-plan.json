@@ -1,0 +1,55 @@
+{
+  "schema": "pcs6cr3r5-plan/v1",
+  "sealed_pre_execution_utc": "2026-12-15T17:52:00Z",
+  "candidate": "55c0c2301cb4ea33b703d08bedfcfac651057401",
+  "tree": "00c1d2373553d6bb9ed20f8620558f8a304aaf2e",
+  "worktree": "AtomicAIStudio-r3r5 (detached, outside affected r3r2; rationale: fresh directory the actor never touched; local objects only)",
+  "tree_digest": "49df285a8d5091d38661265baeea073930c9a2b186b7d08a09ab5028146f570f (858 blobs, hash-object == tree sha, all materialized)",
+  "runtime": {
+    "v6": "cpython-3.12.16-windows-x86_64-none (uv Roaming)",
+    "v7": "3.14.7 backend/.venv",
+    "powershell": "5.1",
+    "csc": "OS-bundled",
+    "pwsh7": "ABSENT — U3 stays provider obligation"
+  },
+  "commands": [
+    "python -m unittest discover -s scripts/ci -p test_*.py (x2, one per interpreter)"
+  ],
+  "expectations": {
+    "methods": 138,
+    "nested_per_suite": 27,
+    "combined": 54,
+    "ceiling": 60
+  },
+  "inventory": "T01-T30 + S01-S15 (S04 above-cap, S04b below-cap, S04c exact-cap); behavioral 27; static ~5",
+  "observation": {
+    "mechanism": "PS5.1 FileSystemWatcher, owned proc PID 492, recursive, FileName+DirName+LastWrite+Size",
+    "coverage": "whole r3r5 worktree",
+    "limits": "queue-overflow possible (ERROR-EVENT-LOST recorded); no mutation attribution",
+    "initial": "30+ min pre-V6"
+  },
+  "integrity_checks": [
+    "pre-V6 full-tree",
+    "post-V6",
+    "pre-V7",
+    "post-V7",
+    "final"
+  ],
+  "stop_conditions": [
+    "any test fail",
+    "any unexpected mutation",
+    "observation failure/overflow",
+    "inventory diff",
+    "count mismatch",
+    "resource breach"
+  ],
+  "evidence_paths": [
+    ".od144-work/ logs (outside tree)",
+    "namespace pcs6c-r3-r5-isolated-successor-reverification"
+  ],
+  "resources": {
+    "elapsed": "<=3h incl. observation",
+    "suites": 2,
+    "smoke": 0.9
+  }
+}

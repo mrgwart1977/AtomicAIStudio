@@ -1,0 +1,25 @@
+VS-16: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.0
+VS-17: verdict=REFUSED-IDENTITY result=PASS T1-T0=None T3-T2=None
+VS-18: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0 T3-T2=None
+VS-19: verdict=KILL-TEST result=PASS T1-T0=None T3-T2=None
+VS-20: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0022 T3-T2=0.0
+VS-21: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-22: verdict=STOP-INTEGRITY result=PASS T1-T0=0.001 T3-T2=0.015
+VS-23: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0013 T3-T2=0.0
+VS-24: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0015 T3-T2=None
+VS-25: verdict=REFUSED-IDENTITY result=PASS T1-T0=None T3-T2=None
+VS-26: verdict=DEADLINE-BREACH result=PASS T1-T0=None T3-T2=None
+VS-27: verdict=SEQ-CONTROL result=PASS T1-T0=None T3-T2=None
+VS-28: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0011 T3-T2=0.109
+VS-29: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-30: verdict=PASS result=PASS T1-T0=None T3-T2=None
+VS-31: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0016 T3-T2=0.0
+VS-32: verdict=CYCLE-TEST result=PASS T1-T0=None T3-T2=None
+VS-33: verdict=STOP-INTEGRITY result=PASS T1-T0=0.0 T3-T2=0.0
+VS-34: verdict=SEQ-LEDGER result=PASS T1-T0=None T3-T2=None
+VS-35: verdict=OWNERSHIP-TIMEOUT result=PASS T1-T0=None T3-T2=None
+VS-36: verdict=FINALIZATION-CONTROL result=PASS T1-T0=None T3-T2=None
+
+=== 21/37 PASS, abort=False origin=None launches=37 ===
+
+=== 21/37 PASS, abort=False origin=None launches=37 ===

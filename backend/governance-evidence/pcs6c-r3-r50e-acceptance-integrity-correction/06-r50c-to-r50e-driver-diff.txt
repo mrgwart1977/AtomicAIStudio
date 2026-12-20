@@ -1,0 +1,77 @@
+12c12
+< import ast, json, os, sys, threading, time, ctypes, datetime, hashlib
+---
+> import ast, json, os, sys, threading, time, ctypes, datetime, hashlib, traceback
+116c116
+<     exec(post_src, ns, loc)
+---
+>     exec(compile(post_src, "<r6-postcheck-667-672>", "exec"), ns, loc)
+137a138,140
+>     """Atomic checkpoint publication (T6): serialize to a same-directory
+>     temporary file, flush+fsync+close, then os.replace — a failed write
+>     preserves the most recent valid checkpoint."""
+139,140c142,155
+<     with open(OUT, "w", encoding="utf-8") as f:
+<         json.dump(results, f, indent=1)
+---
+>     tmp = OUT + ".tmp"
+>     try:
+>         with open(tmp, "w", encoding="utf-8") as f:
+>             json.dump(results, f, indent=1)
+>             f.flush()
+>             os.fsync(f.fileno())
+>         os.replace(tmp, OUT)
+>     except Exception:
+>         try:
+>             if os.path.exists(tmp):
+>                 os.remove(tmp)
+>         except Exception:
+>             pass
+>         raise
+144,145c159,161
+<     ('count'|'result', value) or ('exception', 'Type: msg') — one leg's
+<     outside-domain exception never suppresses the mandatory substantive leg."""
+---
+>     (kind, value, excinfo) — one leg's outside-domain exception never
+>     suppresses the mandatory substantive leg. excinfo carries structured
+>     identity: class, source origin (file/line/function) and message (T5)."""
+147c163
+<         return ("value", fn(*a))
+---
+>         return ("value", fn(*a), None)
+149c165,181
+<         return ("exception", f"{type(e).__name__}: {e}")
+---
+>         tb = traceback.extract_tb(e.__traceback__)
+>         last = tb[-1] if tb else None
+>         return ("exception", None,
+>                 {"exc_type": type(e).__name__,
+>                  "tb_file": last.filename if last else None,
+>                  "tb_line": last.lineno if last else None,
+>                  "tb_name": last.name if last else None,
+>                  "msg": str(e)})
+> 
+> def exc_ok(lg, expect_origin):
+>     """Exception-identity gate (T5): expected class AND expected source origin
+>     AND expected semantic cause — an unrelated same-type exception with a
+>     different origin or cause cannot satisfy an exception-expected leg."""
+>     return (lg[0] == "exception" and lg[2] is not None
+>             and lg[2]["exc_type"] == "AttributeError"
+>             and expect_origin in (lg[2]["tb_file"] or "")
+>             and "has no attribute 'get'" in lg[2]["msg"])
+159,160c191,192
+<            "book_old": {"kind": b_old[0], "out": b_old[1]},
+<            "book_new": {"kind": b_new[0], "out": b_new[1]},
+---
+>            "book_old": {"kind": b_old[0], "out": b_old[1] if b_old[0] == "value" else b_old[2]},
+>            "book_new": {"kind": b_new[0], "out": b_new[1] if b_new[0] == "value" else b_new[2]},
+162c194
+<                            "out": subst[1]["result"] if r else subst[1]},
+---
+>                            "out": subst[1]["result"] if r else subst[2]},
+166,167c198,199
+<         ok = (b_old[0] == "exception" and b_new[0] == "exception"
+<               and subst[0] == "exception")
+---
+>         ok = (exc_ok(b_old, "probe_r50") and exc_ok(b_new, "probe_r50")
+>               and exc_ok(subst, "r6-postcheck"))

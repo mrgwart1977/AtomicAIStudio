@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1bh4-acceptance-record",
+ "schema": "rehp1bh4-acceptance/v1",
+ "created_utc_observed": "2026-12-07T22:46:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1047/1048/1049 + R29/R30",
+ "candidate_acceptance": {
+  "commit": "7c48da7385852cbf592c4772ecd7e6fb660b8981",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86",
+  "parent": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+  "file": "backend/tests/test_governance_ecg_hardening.py blob 5c0224767964550000f88fad0cb53998f805bfc1 sha256 3ebd170f49ee790ba79512d137d3b712c3c010128f178d830a3a32ce5ee71a03 @30256B +733 lines",
+  "boundary": "exactly one new tracked file; zero existing-file modifications",
+  "scope": "ACCEPTED for the authorized exact-head merge operation; immutable since creation; no amendment/replacement"
+ },
+ "technical_acceptance_basis": {
+  "spec": "H4-IVS/v1 fcc09c66@7836B, IVS-01..19, ratified via recovery activation",
+  "scenarios": "S01-S26 mapped; all 26 frozen nodeids verbatim in candidate source",
+  "evidence": "Formal A (4,905 exact), B (E1-argv on candidate), C (97/97), D (87/87), E x4 (no-structural-failures), F-attempt2 (4,888+17/0f canonical-bound), PR-CI 47913810264 both backend legs (4,895+10/0f, 2190 protected, 26 H4, otel-1.45.3)",
+  "quality": "R6/R3 source review: real interface assertions, exact refusal types, barrier-sync concurrency, seam injection on real paths, synthetic isolation, no vacuous asserts, no mocked-away obligations",
+  "independence": "technical acceptance rests on retained canonical evidence + source inspection - INDEPENDENT of historical execution-authorization deviations (those are dispositioned via HX-01..06 owner exceptions, not silently normalized)"
+ },
+ "exception_activations": "HX-01..HX-06 individually activated @22:42Z after R8-R16 eligibility (hx-activation-and-findings.json); occurrence-scoped; no retroactive compliance",
+ "focused_inventories": {
+  "historical_149": "02fdec2f65bccc9ea4504d313e65fc02c8979de6fd9c3b588174329289a62032 - preserved checkpoint",
+  "h4_core_175": "22ef069119f88b7e27b5bdd95a2ada13627eb69d89d47ce0bbd9e51c4259017c - ratified exact membership (projection-supported)",
+  "expanded_329": "ec5e9bf16393536a82040cf344b8f09b0c3fe8abfced64aa0ecd1538d46d237d - distinct historical selector",
+  "comprehensive_341": "35b9ee9aa4d26a32bcf6ae55c0836bf61f3c13f101e4d71ec788942c461bb84f - proposed future inventory",
+  "input_profile_12": "all 12 preserved inside 175; individual pass dispositions verified in F + both PR CI legs"
+ },
+ "merge_readiness_freeze": {
+  "remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+  "candidate_head": "7c48da7385852cbf592c4772ecd7e6fb660b8981",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86",
+  "pr": "#234 OPEN base main head 7c48da7",
+  "frozen_utc": "2026-12-07T22:4xZ pre-M1"
+ },
+ "outcome": "candidate accepted -> Stage M executed: PR ready (exit 0, no unexpected CI), merge-commit 9ca14949 @22:41:43Z, ordered parents [1d0647d,7c48da7], tree-identical, branch preserved (merge-record.json)",
+ "baseline_status": "NOT YET PROMOTED - conditional on Stage V merged-main verification (DEC-1059)"
+}

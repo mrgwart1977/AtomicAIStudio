@@ -1,0 +1,58 @@
+{
+  "artifact": "rehp1c2final-cevif-candidate-formal",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverables": [13, 14, 15, 21, 22],
+  "created_utc_observed": "2026-12-06T01:25:00Z",
+  "timestamp_provenance": "machine-observed",
+  "J12_cevif": {
+    "E1": {"command": "cd backend && .venv/Scripts/python -m pytest tests/test_governance_tei.py -q -rs", "invoked_utc": "2026-12-05T23:08:29Z", "result": "32 passed, exit 0", "actual_exit": 0},
+    "E2": "NOT INVOKED - E1 passed completely",
+    "correction_cycles": 0,
+    "source_equivalence": "commit 657d7cd created 2026-12-05T23:08:39Z (10s after E1); no edits between E1 and commit; engineering-tested source == committed content",
+    "cevif_state": "COMPLETE"
+  },
+  "J13_immutable_candidate": {
+    "commit": "657d7cd7ad130aaf47519cd5ed1c2128251a6573",
+    "tree": "de862b26fef5caaa8e6df8786bc824bf0b56b29f",
+    "parent": "69881aa30ba893e9fbe1269ec2fa4f2ea631bd9a (exact accepted checkpoint)",
+    "diff": "+1620/-0; exactly 2 new files; zero existing modifications",
+    "branch_history": "single commit on branch since 69881aa; no amendment, rebase, replacement or post-freeze correction (verified: git log 69881aa..HEAD = 1 commit)",
+    "git_blob_shas": {"tei.py": "b27f2a8920658d9da2a9d8ea91865c709f8cd4601bb871f8fb985813ffab0652", "test_governance_tei.py": "77bc94136569c42e935d6642c2af8d7c78b19efc19a7725415638544358b86d3"},
+    "file_byte_shas": {"tei.py": "d1419f0940bb9c6e05b8c7e91be8c3f0cdb3b2daf4c81430b204458524b726c2 (36,906 B)", "test_governance_tei.py": "61b70444f3adbe260e435afd775b96235af64f47c79a080f051646bc00972c94 (26,257 B)"}
+  },
+  "J14_formal_a_d": {
+    "A": {"command": "pytest tests --collect-only -q", "result": "4724 collected, exit 0", "scope": "full suite"},
+    "B": {"command": "pytest tests/test_governance_tei.py -q -rs", "result": "32 passed, exit 0"},
+    "C": {"command": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_uem.py -q -rs", "result": "59 passed, exit 0 (33+14+12)"},
+    "D": {"command": "pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -q -rs", "result": "87 passed, exit 0 (72+15)"},
+    "deviations_in_a_d": "none"
+  },
+  "J20_formal_f": {
+    "command": "pytest tests -q -rs -p governance.reporter --governance-evidence governance-evidence/rehp1c2/evidence-local-candidate-657d7cd.jsonl",
+    "result": "4707 passed, 17 skipped, 0 failed in 1980.59s, exit 0",
+    "canonical_evidence": {"sha256": "4e4dc78398dda4ae8a4fe91d637e3d7b52c9a39bd2e70751d206e81cc924c0f7", "bytes": 2905261, "collection": "complete 4724", "session": "complete exitstatus 0", "interpreter": "CPython 3.14.7 win32 AMD64 pytest 9.2.0"},
+    "group_dispositions": {
+      "tei_32": "all passed", "uem_12": "all passed", "ecg_33": "all passed",
+      "publication_14": "all passed", "verifier_reporter_87": "all passed",
+      "qualification_193": "all passed", "enrollment_227": "224 passed + 3 approved-conditional skips",
+      "protected_2190": "2184 passed + exactly the 6 approved conditional local exceptions (execbind x2 env.symlinks-not-permitted; integrity x1 + enrollment x3 env.symlink-privilege-unavailable)",
+      "l91_x10_a87": "all passed (incl. x12/i80/i81)"
+    },
+    "seventeen_skips": "established local-conditional set; zero unapproved protected skips; zero failures",
+    "technical_validity_vs_compliance": "technically valid evidence; executed during post-trigger continuation (DEV-03) - authorization compliance separately classified"
+  },
+  "J21_formal_g": {
+    "run": "47585098848 pull_request attempt 1 success; head 657d7cd, base 69881aa, tested merge f16d87c (ordered parents base+head, tree de862b26 = candidate)",
+    "contexts": "changes success 10s; frontend/tauri-check/package skipped (path filter, honestly reported); backend-312 success 64m38s; backend-314 success 58m07s",
+    "backend_acceptance_per_leg": {
+      "collection": "4724 complete", "passed": 4714, "skips": "exactly 10 established unprotected identities (identical set both legs, same as merged-main 47574414814)",
+      "tei": "32/32 passed", "protected": "all 2190 passed both legs", "failures": 0,
+      "enforce_steps": "manifest/policy/tested-identity/change-inventory/evidence all no-structural-failures; session_exitstatus 0"
+    },
+    "evidence_artifacts": {
+      "backend_312": "ci-artifacts-pr228-657d7cd/governance-evidence-backend-312-47585098848-1/evidence-backend-312.jsonl sha256 b2db6f91d6eae3d19001cacc4681e5510d5bc04eaeb97cca8527a910698f06b1 (2,904,139 B) headers assert f16d87c/de862b26/run/attempt1/job",
+      "backend_314": "ci-artifacts-pr228-657d7cd/governance-evidence-backend-314-47585098848-1/evidence-backend-314.jsonl sha256 20c3f058097222ba7ebf74aa1460eab7346b675fa763ecb11138aa93936710d4 (2,904,139 B) same assertion binding",
+      "byte_verified": true
+    }
+  }
+}

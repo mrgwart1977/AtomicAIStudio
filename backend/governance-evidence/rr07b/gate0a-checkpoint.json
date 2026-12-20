@@ -1,0 +1,64 @@
+{
+  "artifact": "rr07b-gate0a-diagnostic-authorization-checkpoint",
+  "created_utc": "2026-12-04T19:45:48.688100+00:00",
+  "authorization": "U-5d-0b RR-07-A acceptance + RR-07-B bounded controlled causal verification (owner directive)",
+  "decisions": {
+    "DEC-RR07-01": "independent RR-07 track; C-IV-B candidate NOT amended",
+    "DEC-RR07-02": "correction ratified: opentelemetry-api==1.45.3 in backend/pyproject.toml (implementation held for RR-07-C)",
+    "DEC-RR07-03": "RR-07-B authorized under H1-H8",
+    "DEC-RR07-04": "comprehensive locking/SBOM deferred",
+    "DEC-RR07-05": "RR-07-C/D/E + C-IV-B integration separately gated",
+    "DEC-RR07-06": "RR-06 register reconciled to formally closed"
+  },
+  "accepted_main": {
+    "commit": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "baseline": {
+      "collection": 4631,
+      "protected": 1997,
+      "files": 20,
+      "gov": 85,
+      "membership": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+      "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+    }
+  },
+  "frozen_candidate": {
+    "commit": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "pr": 220,
+    "pr_state": "OPEN unchanged",
+    "failed_run": 47395381228,
+    "jobs": [
+      145259530828,
+      145259530886
+    ]
+  },
+  "rr07a_artifacts_verified": "all 9 files sha256-match retained identities (gate0a b5471e78.., r1 6e9a11d1.., r2r3 e0b3794f.., r4 5da33dde.., r5 6b8fb6a8.., r6 19e1e3bd.., r7r9 ac718964.., r10r12 ac718964..*, custody ac90ed10..)",
+  "scope": {
+    "envs": 2,
+    "installs": "1 planned invocation per env",
+    "behavioral_executions": 2,
+    "python": "3.14 (C:\\Python314\\python.exe 3.14.7)",
+    "location": "disposable venvs under %TEMP%\\rr07b-envs \u2014 outside tracked tree and scanned backend paths"
+  },
+  "expected": {
+    "env_A": "request succeeds (fastapi 0.165.1 + otel-api 1.45.3)",
+    "env_B": "exact TypeError get_logger signature (fastapi 0.165.1 + otel-api 1.46.0)"
+  },
+  "prohibited": [
+    "tracked source mod",
+    "dependency-file mod",
+    "lockfile",
+    "branch",
+    "commit",
+    "PR",
+    "CI",
+    "full regression",
+    "provider calls",
+    "existing env (.venv/.venv-ci-*) modification",
+    "third env",
+    "retry"
+  ],
+  "stop_conditions": "any spec/isolation/install/version/consistency/diagnostic discrepancy; unexpected success in B; different exception in B; extra env/execution need",
+  "evidence_dir": "backend/governance-evidence/rr07b/"
+}

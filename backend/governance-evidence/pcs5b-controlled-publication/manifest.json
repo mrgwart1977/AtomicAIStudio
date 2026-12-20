@@ -1,0 +1,39 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "entries": [
+  {
+   "bytes": 914,
+   "path": "f2-261-clarification.json",
+   "sha256": "b5e6df3d184cfc02c0d8dd2a3896e0f0f62d9b3b81c879261ae90569f5cca7f7"
+  },
+  {
+   "bytes": 1559,
+   "path": "frozen-candidate-semantic-verification.json",
+   "sha256": "7ca72aa1f23c2475d9de24ec28f771e4591e7cf48064e5c776083101bca14153"
+  },
+  {
+   "bytes": 4885,
+   "path": "gate-ledger.json",
+   "sha256": "dc7e1b2f96df0d50df8135abc7bf86ceba2ed74052eebf098a5942be84508b48"
+  },
+  {
+   "bytes": 1528,
+   "path": "historical-pcs-reconciliation.json",
+   "sha256": "4fb09235e6466ca3a6bd19e9c9072298f29581cd02453f91386c3a349ade8462"
+  },
+  {
+   "bytes": 475,
+   "path": "preservation.json",
+   "sha256": "889676fcffe9ffba465933d2d4490c57bae2e99c8c5b317e7f97f854edd18d1a"
+  },
+  {
+   "bytes": 457,
+   "path": "publication-disposition.json",
+   "sha256": "723396a39dfab0ac6870014c115b3bca9a94a7a0a5b62138542a0bdce30bf2c6"
+  }
+ ],
+ "kind": "manifest/v1",
+ "outcome": "C - mandatory prerequisite insufficient (frozen candidate materially incorrect); publication not attempted",
+ "package": "pcs5b-controlled-publication",
+ "seal": "2026-12-13T17:55:00Z"
+}

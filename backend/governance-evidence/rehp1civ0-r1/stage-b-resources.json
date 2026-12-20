@@ -1,0 +1,36 @@
+{
+ "artifact": "rehp1civ0-r1-stage-b-resources",
+ "schema": "rehp1civ0-r1-b/v1",
+ "created_utc_observed": "2026-12-08T05:35:00Z",
+ "timestamp_provenance": "machine-observed; proposals only - no activation, no benchmarks",
+ "deliverables": [14, 15],
+ "nature": "static logical bounds enforced by module code (pre-check + counted consumption); NOT OS-enforced memory/wall-clock guarantees - no cgroup/RLIMIT claims; enforcement = pre-declared limits + _LimitHit refusal",
+ "inherited_ratified": {
+  "uem.CEILINGS": {"artifact_count": 4096, "association_count": 8192, "execution_refs": 1024, "ci_jobs": 512, "ci_attempts": 256, "exception_refs": 256, "string_bytes": 4096, "metadata_depth": 32, "metadata_nodes": 1024},
+  "aec.BOUNDS": {"input_bytes": 262144, "requirements_bytes": 131072, "verification_inputs": 64, "stop_records": 64, "limitation_records": 512, "identity_chars": 128, "traversal_work": 65536, "findings": 2048, "result_bytes": 262144}
+ },
+ "dispositions": {
+  "B1_max_record_bytes": {"proposed": 16384, "unit": "bytes", "scope": "per observe-record/v1 + per supplied record", "inherited": "string_bytes/record precedents", "justification": "records are metadata+identity only; 16KiB covers largest path+metadata sets", "enforce": "evidence_observe validate + aec_eval input", "aggregate": "counted toward B2", "boundary": "record exceeding -> OBSERVATION_REFUSED/UNSUPPORTED_INPUT", "scenario": "T-37"},
+  "B2_aggregate_observed_bytes": {"proposed": 2147483648, "unit": "bytes (2GiB)", "scope": "sum of hashed file bytes per session", "inherited": "none", "justification": "covers largest retained artifact (NSIS ~76.7MB) x26 headroom; prevents unbounded hashing", "enforce": "evidence_observe cumulative counter", "aggregate": "cross-file sum", "boundary": "exhaustion -> REFUSED (no partial)", "scenario": "T-38"},
+  "B3_max_files": {"proposed": 4096, "unit": "files", "scope": "enumerated artifact files per session", "inherited": "uem.CEILINGS.artifact_count=4096", "justification": "aligns with ratified artifact ceiling", "enforce": "enumeration counter", "aggregate": "with B4", "boundary": "REFUSED", "scenario": "T-38"},
+  "B4_max_dir_entries": {"proposed": 65536, "unit": "entries", "scope": "directory entries traversed", "inherited": "traversal_work=65536 pattern", "justification": "bounded traversal consistent with aec traversal_work", "enforce": "enumeration counter", "aggregate": "with B3+B5", "boundary": "REFUSED", "scenario": "T-38"},
+  "B5_max_depth": {"proposed": 16, "unit": "levels", "scope": "directory depth below root", "inherited": "none (metadata_depth=32 analogous)", "justification": "evidence trees are shallow (<=8 observed); 16 gives headroom", "enforce": "recursion depth counter", "boundary": "REFUSED path at depth>16", "scenario": "T-34/T-37"},
+  "B6_max_metadata_depth": {"proposed": 32, "unit": "nodes", "scope": "nested metadata object depth", "inherited": "uem.CEILINGS.metadata_depth=32", "justification": "inherit ratified", "enforce": "validator", "boundary": "refuse record", "scenario": "T-11"},
+  "B7_max_metadata_nodes": {"proposed": 1024, "unit": "nodes", "scope": "total metadata nodes per record", "inherited": "uem.CEILINGS.metadata_nodes=1024", "justification": "inherit ratified", "enforce": "validator node counter", "boundary": "refuse", "scenario": "T-11"},
+  "B8_max_identity_records": {"proposed": 8192, "unit": "records", "scope": "total association/identity records per evaluation", "inherited": "association_count=8192", "justification": "inherit ratified association ceiling for identity+association records", "enforce": "validator", "boundary": "refuse", "scenario": "T-05"},
+  "B9_max_hashing_work": {"proposed": 2147483648, "unit": "bytes hashed", "scope": "total bytes hashed per session (=B2)", "inherited": "none", "justification": "hash-once-per-file; bound same as aggregate bytes; double-read counts twice", "enforce": "cumulative counter incl. re-reads", "aggregate": "shared with B2 accounting", "boundary": "REFUSED", "scenario": "T-38"},
+  "B10_max_diagnostics": {"proposed": 2048, "unit": "findings", "scope": "merged finding count", "inherited": "aec.BOUNDS.findings=2048", "justification": "inherit ratified", "enforce": "merge counter", "boundary": "overflow -> LIMIT_EXCEEDED finding (last)", "scenario": "T-39"},
+  "B11_max_diag_detail": {"proposed": 4096, "unit": "bytes", "scope": "per-finding reason text", "inherited": "bounded_reason 4096-ish precedent", "justification": "inherit bounded_reason precedent", "enforce": "bounded_reason", "boundary": "truncate-with-marker or refuse", "scenario": "T-39"},
+  "B12_max_result_bytes": {"proposed": 262144, "unit": "bytes", "scope": "aec_eval-result/v1 canonical bytes", "inherited": "aec.BOUNDS.result_bytes=262144", "justification": "inherit ratified", "enforce": "post-canonical size check", "boundary": "result exceeding -> REFUSED", "scenario": "T-39"},
+  "B13_simultaneous_memory": {"proposed": "representations-only: records bounded by B1/B8; file bytes NEVER held in memory (streamed hash 64KiB blocks)", "unit": "structural", "scope": "in-memory representation cost", "inherited": "none", "justification": "streaming hash + record-only retention => memory O(records) not O(bytes); no hard OS guarantee claimed", "enforce": "construction rule (no full-file read)", "boundary": "n/a - design constraint", "scenario": "T-38"},
+  "B14_exhaustion_semantics": {"exhaustion": "REFUSED result class + LIMIT_EXCEEDED finding; observation partially performed is marked refused-not-partial", "interruption": "session record absent -> occurrence classified unavailable; no silent complete", "partial": "per-record refusal keeps session refused; never presented as complete", "vs_unavailable": "UNAVAILABLE = evidence absent; REFUSED = bound hit; MALFORMED = structure; UNVERIFIED = identity not checked - four distinct classes"},
+  "B15_authority_table": {
+   "observe-plan": {"plan_bytes": 65536, "expected_entries": 4096, "labels_nodes": 64},
+   "observe-record": {"record_bytes": 16384, "metadata_nodes": 1024, "path_chars": 1024},
+   "session": {"files": 4096, "dirs_entries": 65536, "depth": 16, "file_bytes": 268435456, "aggregate_bytes": 2147483648, "hash_bytes": 2147483648},
+   "evaluation": {"input_bytes": 1048576, "requirements_bytes": 131072, "identity_records": 8192, "findings": 2048, "finding_reason_bytes": 4096, "result_bytes": 262144},
+   "env": {"env_records": 64, "component_nodes": 64},
+   "all_proposed": "UNRATIFIED except inherited uem.CEILINGS/aec.BOUNDS values"
+  }
+ }
+}

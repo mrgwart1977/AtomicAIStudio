@@ -1,0 +1,52 @@
+ADR-EVIDENCE-ARCHIVE-HYBRID — prospective architecture decision
+(OD201 E1 approved-in-principle; NO destination, key, or archive
+creation authorized by this record)
+
+MODEL: hybrid — Git publication (manifests + governance records +
+text evidence, the verifiable chain) + encrypted content-addressed
+archive (artifacts unsuitable for Git) + independent encrypted
+backup + publication-safe index.
+
+OBJECT MODEL: archive object id = SHA-256(plaintext bytes); one
+object per unique content (2,934 known); every original logical
+path + package + manifest reference reconstructable via index;
+dedup by content only; originals never deleted.
+
+ENCRYPTION: established AEAD construction — prospective: 7-Zip
+AES-256 with encrypted headers (already-present toolchain) or
+age/GPG AES-256 — final selection = OWNER DECISION. No custom
+crypto. Keys owner-generated + owner-held; never in Git/reports/
+logs. Key loss = unrecoverable archive (must be stated at creation).
+
+DESTINATIONS (prospective, none approved): primary = dedicated
+owner-controlled local encrypted volume; backup = separate physical
+device/failure domain. NAS optional if owner-controlled. No drive
+letters, paths, or accounts invented. MISSING OWNER DECISIONS:
+primary path, backup path/device, encryption tool choice, key
+custody method.
+
+CAPACITY: unique plaintext ~1.5GB archive tier + ~120MB git tier;
+index ~2-5MB; encryption overhead <1%; staging workspace ~1.5GB;
+restore workspace ~2GB; recommend >=8GB reserved.
+
+INDEX: internal index (full path/package/object/encryption refs)
+vs publication-safe index (object ids + package + logical path +
+size; NO machine paths/credentials).
+
+RETENTION: indefinite pending owner retirement. Immutability =
+cryptographic integrity + access control; NO WORM guarantee on
+generic local storage (recorded limitation — object-lock-capable
+destination would be a future upgrade).
+
+BACKUP: second encrypted copy on independent device; index
+included; restore-verify = decrypt-compare SHA-256 to source.
+
+ACCEPTANCE: 100% object presence, decrypt + plaintext-hash match,
+path reconstruction, manifest-reference resolution, package
+reconstruction, index completeness, verified backup, zero original
+modification, zero credential exposure. NOT sampled — complete.
+
+PROSPECTIVE STAGES: R55B (owner-approved archive creation) ->
+R55C (acceptance verification) -> R56 (publication) -> R57
+(integration+merged-main) -> R58 (effective U3/PCS-6 closure).
+REHP-4 remains unauthorized throughout.

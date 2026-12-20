@@ -1,0 +1,115 @@
+{
+ "artifact": "rehp1e1-mm-artifact-custody",
+ "schema": "rehp1e1-mm-artifacts/v1",
+ "created_utc_observed": "2026-12-12T17:21:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "artifacts": {
+  "16629410058": {
+   "name": "environment-identity-backend-314-48997762362-1",
+   "zip_size": 1616,
+   "zip_sha256": "f74b2b0b83fd694a952a765a34d2e27fc0bea052c244f48f934445ccea7e7224",
+   "expired": false,
+   "members": {
+    "env-backend-314-48997762362-1.json": {
+     "size": 4891,
+     "sha256": "84f72d1b5ee354d2780b50243a5e2b8a614fa3471d143b099a58ab7b4154fb52"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16629275229": {
+   "name": "governance-accept-48997762362-1",
+   "zip_size": 415,
+   "zip_sha256": "6687d9ca4195c7ee45438cf0250afe86966bee756ff9192d6b2a956d99f5064d",
+   "expired": false,
+   "members": {
+    "accept-result.json": {
+     "size": 862,
+     "sha256": "918f8209507ae366367e8efb929bd02f04980b0327c7eb58d58636b53f9b40fa"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16628762485": {
+   "name": "governance-evidence-backend-314-48997762362-1",
+   "zip_size": 185755,
+   "zip_sha256": "86eea4dc84e00ec76ebda733c7c5eedbdd9908f5d26d0babcd4e2569fef8d86d",
+   "expired": false,
+   "members": {
+    "evidence-backend-314.jsonl": {
+     "size": 3117795,
+     "sha256": "9e6f9ed33b03395aae61f610d850a0cf6da5a15e53982a544b3e909d80770aca"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16628608017": {
+   "name": "governance-evidence-backend-312-48997762362-1",
+   "zip_size": 185754,
+   "zip_sha256": "41511e21243d419663d6f31275be037f1553f910ddaa76678caaacab4eb3ae04",
+   "expired": false,
+   "members": {
+    "evidence-backend-312.jsonl": {
+     "size": 3117795,
+     "sha256": "bfb3163c2198400839deb659b53450fbaac60075a24eb704c3e7fa361a2df0aa"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16628094663": {
+   "name": "environment-identity-backend-312-48997762362-1",
+   "zip_size": 1686,
+   "zip_sha256": "bc8955bf6f1710724ba62abfeaca3adcbb2e190a20c3b9f4f4b110acbb16e105",
+   "expired": false,
+   "members": {
+    "env-backend-312-48997762362-1.json": {
+     "size": 5294,
+     "sha256": "07099badf01010179cdfbec5e92fdeb92ea2dbd9c8675e9b21e6a8e1a384d053"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16626837456": {
+   "name": "environment-identity-package-48997762362-1",
+   "zip_size": 1686,
+   "zip_sha256": "5a754e58f391566886e82f7f141131855f16105a99e34e9e29caeef04c659ffa",
+   "expired": false,
+   "members": {
+    "env-package-48997762362-1.json": {
+     "size": 5353,
+     "sha256": "23b71660aae32e93219ec0ae0739760c6eceaed8f2bef6c2ef14568edb6f6432"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625994822": {
+   "name": "classification-48997762362-1",
+   "zip_size": 353,
+   "zip_sha256": "b114d9ec948ef27662408c9a4451caf224a854501dc4d503f305e5f478b0d4f6",
+   "expired": false,
+   "members": {
+    "classify-result.json": {
+     "size": 363,
+     "sha256": "d51fe1c4a540a9192ac960005228e89fb23299b9f5150ffd5a6f2d83d37e9cc0"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  },
+  "16625854974": {
+   "name": "atomic-dream-engine-nsis",
+   "zip_size": 76748995,
+   "zip_sha256": "c6c4430a9da51d021dcbbdc555e8d328b7b693eda580885d956505fec7450849",
+   "expired": false,
+   "members": {
+    "Atomic Dream Engine_0.1.0_x64-setup.exe": {
+     "size": 76744710,
+     "sha256": "bbffe43e843e4edadb2e22b1de2456193ba8ce75057c1fe580d0a1b909f33c10"
+    }
+   },
+   "retained": "raw zip archived under this namespace as custody entry"
+  }
+ },
+ "inventory": "8/8 sealed expected artifacts present; zero unexpected",
+ "installer_policy": "Atomic Dream Engine_0.1.0_x64-setup.exe (76,744,710B, sha256 bbffe43e843e4eda...) retained solely for verification custody - no release, no installation, no production activation",
+ "distinction": "raw archives vs extracted members preserved; externally supplied expectations used for all binding checks"
+}

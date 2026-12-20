@@ -1,0 +1,35 @@
+{
+  "artifact": "rr07b-final-diagnostic-specification",
+  "created_utc": "2026-12-04T19:45:48.688100+00:00",
+  "application_source": "accepted main 2b799c7 diagnostics NOT required \u2014 reproduction uses bare fastapi 0.165.1 request path (telemetry middleware fires without project code); project source identity preserved: HEAD 699e34c on feat/u5d0b-b3c4b-qualification-governance; verified tree ee9f03c",
+  "python": {
+    "exe": "C:\\Python314\\python.exe",
+    "version": "3.14.7 (tags/v3.14.7:823f032)",
+    "note": "CI legs used hostedtoolcache 3.14.10/3.12; 3.14.7 is same minor line; single interpreter used for BOTH envs"
+  },
+  "platform": "Windows x64",
+  "installer": "bundled pip of the creating venv (same pip for both envs)",
+  "package_source": "PyPI default index",
+  "env_creation": [
+    "py -3.14 -m venv %TEMP%\\rr07b-envs\\env-a",
+    "py -3.14 -m venv %TEMP%\\rr07b-envs\\env-b"
+  ],
+  "install_commands": {
+    "env_a": "python -m pip install \"fastapi==0.165.1\" \"opentelemetry-api==1.45.3\" \"httpx\"",
+    "env_b": "python -m pip install \"fastapi==0.165.1\" \"opentelemetry-api==1.46.0\" \"httpx\""
+  },
+  "one_install_invocation_per_env": true,
+  "inventory_comparison": "python -m pip list --format=freeze (both envs) -> normalized name==version diff; only permitted delta: opentelemetry-api 1.45.3<->1.46.0; editable/none project installs (no editable project installed \u2014 bare env)",
+  "consistency_check": "python -m pip check (exit 0 required, complete output preserved)",
+  "diagnostic": {
+    "file": "backend/governance-evidence/rr07b/diag-request.py.txt (inert .txt name per P4; outside scanned *.py set)",
+    "invocation": "env python -X utf8 governance-evidence/rr07b/diag-request.py.txt \u2014 run once per env from backend/ cwd",
+    "operation": "build bare FastAPI() app with GET / route; starlette TestClient(raise_server_exceptions default) performs one in-process request through the ASGI middleware stack \u2014 exercises the implicated telemetry path (_asgi.py get_logger call site)",
+    "expected_A": "HTTP 200 {'ok': True}; exit 0",
+    "expected_B": "TypeError propagated through TestClient: 'get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given' at fastapi/telemetry/_asgi.py:332; nonzero exit",
+    "bounds": "seconds-scale; no network beyond PyPI installs; isolated temp app data not needed"
+  },
+  "isolation": "envs under %TEMP%\\rr07b-envs; existing .venv/.venv-ci-312/.venv-ci-314 untouched; interpreter path invoked explicitly (no shell activation reliance)",
+  "cleanup": "disposable envs may remain for inspection until owner directs; no destructive cleanup of evidence",
+  "stop": "any deviation per authorization \u00a728"
+}

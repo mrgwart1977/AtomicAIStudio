@@ -1,0 +1,58 @@
+{
+ "source": "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/vendor/ffmpeg",
+ "destination": "C:/Projects/atomic-ai-studio/AtomicAIStudio-h12h1/backend/vendor/ffmpeg",
+ "files": 12,
+ "total_bytes": 155397139,
+ "identity_match": true,
+ "source_unchanged": true,
+ "inventory": {
+  "bin/avcodec-63.dll": {
+   "bytes": 91675136,
+   "sha256": "2c8f1b8e5dde2883627f86e8250c34e9e61f63f75ab363d1f4f3ba9981dccdc1"
+  },
+  "bin/avdevice-63.dll": {
+   "bytes": 5008384,
+   "sha256": "01c2bbf6f67bf6cf68c025955a104177ff96edd4323a47d65d151045b5cbaf40"
+  },
+  "bin/avfilter-12.dll": {
+   "bytes": 31876096,
+   "sha256": "83045a99e07991c72abdf641ca7853d568eb7e85f445b7eb519eeb52626881dd"
+  },
+  "bin/avformat-63.dll": {
+   "bytes": 19888128,
+   "sha256": "c9650e190c515b6fe7e02decf38585e87a7868ff16cedbe9d0d0ec46f2278444"
+  },
+  "bin/avutil-61.dll": {
+   "bytes": 3025408,
+   "sha256": "a6830ec0e47a531c9e0737f86d0e0b5ffd69266fe4fa902259294005599b912c"
+  },
+  "bin/ffmpeg.exe": {
+   "bytes": 551424,
+   "sha256": "fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b"
+  },
+  "bin/ffprobe.exe": {
+   "bytes": 269824,
+   "sha256": "813f890c064b9423c2c48f2f419dbd432572ba46669be073dba84ac76d80651d"
+  },
+  "bin/swresample-7.dll": {
+   "bytes": 747008,
+   "sha256": "5ae661fc1809a899147deae2bdcffb9955735d00857042e1df5c5fb9427efe8c"
+  },
+  "bin/swscale-10.dll": {
+   "bytes": 2343936,
+   "sha256": "0426d02aa28383bfc3f804b7ad87b857851178258ef3df400d42a25a533c46ab"
+  },
+  "licenses/BUILDCONF.txt": {
+   "bytes": 2521,
+   "sha256": "ae4eeea8bf0fd81ddea1099ec1a91df69f4cfee529c58fe39dfbaba1bb9c4d8d"
+  },
+  "licenses/LICENSE.txt": {
+   "bytes": 7651,
+   "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+  },
+  "licenses/NOTICE.txt": {
+   "bytes": 1623,
+   "sha256": "fc48d88e91a556cad0fa8fded93c5d2edb78c633be55ab1774ba382a04c385ce"
+  }
+ }
+}

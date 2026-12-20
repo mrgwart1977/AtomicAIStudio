@@ -1,0 +1,42 @@
+{
+ "actual_runtime_used": {
+  "path": "C:\\Python314\\python.exe",
+  "version": "Python 3.14.7",
+  "role": "supervisor + harness + all workloads",
+  "how_selected": "PATH-resolved `python` (first entry C:\\Python314\\python.exe)"
+ },
+ "runtimes_inventoried": [
+  {
+   "path": "C:\\Python314\\python.exe",
+   "version": "3.14.7",
+   "used": true
+  },
+  {
+   "path": "C:\\Users\\gwart\\AppData\\Roaming\\uv\\python\\cpython-3.12.16-windows-x86_64-none\\python.exe",
+   "version": "3.12.16",
+   "used": false,
+   "note": "present; not selected"
+  },
+  {
+   "path": "powershell.exe 5.1 / pwsh",
+   "used": "host-side process queries only"
+  }
+ ],
+ "apis_used": [
+  "Win32 Job Objects (CreateJobObjectW/SetInformationJobObject KILL_ON_JOB_CLOSE/AssignProcessToJobObject/QueryInformationJobObject)",
+  "CreateProcessW CREATE_SUSPENDED + ResumeThread",
+  "TerminateProcess (pre-resume cleanup only)",
+  "TerminateJobObject? NO — used TerminateProcess on job? see supervisor source: per-pid TerminateProcess over QueryInformationJobObject pid list"
+ ],
+ "elevation": "none",
+ "drivers": "none",
+ "installs": "none",
+ "downloads": "none",
+ "compiler_invocations": 0,
+ "rejected_alternatives": [
+  "powershell jobs — weaker containment semantics",
+  "taskkill /T — name/tree heuristic, not job-owned containment",
+  "PS job objects via .NET wrapper — unnecessary layer"
+ ],
+ "note": "D3: earlier source-seal.json mislabeled runtime as 3.12.16; ALL executions used C:\\Python314 3.14.7 — corrected here."
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "original": "backend/governance/budget_ledger.py",
+  "bytes": 37545,
+  "sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc",
+  "prior_r1_sha256": "5dc41f17899c4a9e9d0279bc77880745d551f3eec13cf97bfb10d700aab7b6fc",
+  "changed_vs_r1": false,
+  "copy_match": true,
+  "baseline_blob": "bf1dd23b071c87d0e4c475a340e44b1d18d49e10",
+  "crlf": 956,
+  "lf": 0
+ },
+ {
+  "original": "backend/governance/ecg_runner.py",
+  "bytes": 25121,
+  "sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8",
+  "prior_r1_sha256": "1c8877df0e8a5e4854a24b88e7693fee3f9659a6a51b59193ce80fc3733c8ba8",
+  "changed_vs_r1": false,
+  "copy_match": true,
+  "baseline_blob": "c65e360bc4b03d03a628cc333b6bba2ddd7a8da8",
+  "crlf": 634,
+  "lf": 0
+ },
+ {
+  "original": "backend/governance/ecg_spec.py",
+  "bytes": 18208,
+  "sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55",
+  "prior_r1_sha256": "6e21a4ac2f41879993e6cf4381c0c050d60b3c808caa96b38aa8f23ad20c5e55",
+  "changed_vs_r1": false,
+  "copy_match": true,
+  "baseline_blob": "f3673926ebfe155ee4ce4b73bea03a61ae0dcefa",
+  "crlf": 490,
+  "lf": 0
+ },
+ {
+  "original": "backend/governance/execution_custody.py",
+  "bytes": 12334,
+  "sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d",
+  "prior_r1_sha256": "85f70b990a4420c9f57d6cea47090846c83180e8e5c740090daf8801a1c5af5d",
+  "changed_vs_r1": false,
+  "copy_match": true,
+  "baseline_blob": null,
+  "crlf": 328,
+  "lf": 0
+ },
+ {
+  "original": "backend/tests/test_governance_ecg.py",
+  "bytes": 27513,
+  "sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891",
+  "prior_r1_sha256": "e855ea48a2d21ce94b58a791818aed521d9ff4483da59166652e55e59a28a891",
+  "changed_vs_r1": false,
+  "copy_match": true,
+  "baseline_blob": "6d8b35f136105cadca4a729e2e4e56ea177536ad",
+  "crlf": 663,
+  "lf": 25
+ },
+ {
+  "original": "backend/tests/test_governance_execution_custody.py",
+  "bytes": 18905,
+  "sha256": "2e51a862c4f21da49bd6dd7770d86487b228d3917228917146259760b792e374",
+  "prior_r1_sha256": "9ce8e50c716381c4c624a869e822bf3a66389ad18f1390ad852fcfd07e772318",
+  "changed_vs_r1": true,
+  "copy_match": true,
+  "baseline_blob": null,
+  "crlf": 488,
+  "lf": 0
+ }
+]

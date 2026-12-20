@@ -1,0 +1,27 @@
+{
+  "schema": "pcs6a-standing-holds/v1",
+  "holds": [
+    "dirty worktree at commit b6c84b28 preserved unmodified",
+    "stale local main 3fecfeda preserved unmodified",
+    "impl/rehp3-cipr retained (deletion not authorized)",
+    "docs/pcs5-post-rehp2-sync branch tip bf45329 unmerged, preserved",
+    "Track A",
+    "RGH-1D",
+    "ECG-PCT",
+    "C4 (47 human checks)",
+    "DeepSeek B2b live validation",
+    "M4.1 first real inference / C5",
+    "OD56",
+    "A+/AT-01..10",
+    "deferred REHP-1C requirements AEC-R13..R15",
+    "REHP-4/5/6 not started",
+    "protected membership/policy evolution",
+    "governance schema evolution",
+    "RR-05",
+    "beta3-D/beta3-E qualification",
+    "G1-R1 mandatory prerequisite",
+    "real provider calls / API expenditure / real runtime acquisition / production installation publication / AI runtime execution / trusted enrollment / production activation",
+    "F-2-352 residual timeout monitoring (open continuing obligation)",
+    "no release or operational adoption authority"
+  ]
+}

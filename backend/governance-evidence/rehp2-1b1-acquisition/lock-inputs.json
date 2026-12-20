@@ -1,0 +1,2758 @@
+{
+ "schema": "dep-lock-input/v1",
+ "authority": "DEC-REHP2-1B1-OD85",
+ "provenance_class": "accepted_provider_inventory+owner_approved_selection-pending-ratification",
+ "resolver": {
+  "name": "pip",
+  "version": "26.3"
+ },
+ "environments": {
+  "ci-windows-py3.12": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "alembic-1.20.1-py3-none-any.whl",
+    "expected_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "observed_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "bytes": 270355,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/alembic-1.20.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "alembic",
+     "Version": "1.20.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_doc-0.0.7-py3-none-any.whl",
+    "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "observed_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "bytes": 5286,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_doc-0.0.7-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-doc",
+     "Version": "0.0.7",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_types-0.8.0-py3-none-any.whl",
+    "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "observed_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "bytes": 13427,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_types-0.8.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-types",
+     "Version": "0.8.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "anyio-4.16.0-py3-none-any.whl",
+    "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "observed_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "bytes": 134521,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/anyio-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "anyio",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "av-19.1.0-cp312-abi3-win_amd64.whl",
+    "expected_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "observed_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "bytes": 30079904,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/av-19.1.0-cp312-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "av",
+     "Version": "19.1.0",
+     "Requires-Python": ">=3.12"
+    },
+    "requires_python": ">=3.12",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "certifi-2026.11.20-py3-none-any.whl",
+    "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "observed_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "bytes": 127913,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/certifi-2026.11.20-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "certifi",
+     "Version": "2026.11.20",
+     "Requires-Python": ">=3.7"
+    },
+    "requires_python": ">=3.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "click-8.5.1-py3-none-any.whl",
+    "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "observed_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "bytes": 126163,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/click-8.5.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "click",
+     "Version": "8.5.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "colorama-0.4.6-py2.py3-none-any.whl",
+    "expected_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "observed_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "bytes": 25335,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/colorama-0.4.6-py2.py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "colorama",
+     "Version": "0.4.6",
+     "Requires-Python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
+    },
+    "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "fastapi-0.168.0-py3-none-any.whl",
+    "expected_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "observed_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "bytes": 162023,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/fastapi-0.168.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "fastapi",
+     "Version": "0.168.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "h11-0.16.0-py3-none-any.whl",
+    "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "observed_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "bytes": 37515,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/h11-0.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "h11",
+     "Version": "0.16.0",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpcore-1.0.9-py3-none-any.whl",
+    "expected_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "observed_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "bytes": 78784,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpcore-1.0.9-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpcore",
+     "Version": "1.0.9",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httptools-0.9.0-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+    "observed_sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+    "bytes": 92446,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httptools-0.9.0-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "httptools",
+     "Version": "0.9.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpx-0.29.0-py3-none-any.whl",
+    "expected_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "observed_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "bytes": 73532,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpx-0.29.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpx",
+     "Version": "0.29.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "idna-3.22-py3-none-any.whl",
+    "expected_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "observed_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "bytes": 70668,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/idna-3.22-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "idna",
+     "Version": "3.22",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "iniconfig-2.3.1-py3-none-any.whl",
+    "expected_sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "observed_sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "bytes": 7552,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/iniconfig-2.3.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "iniconfig",
+     "Version": "2.3.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "mako-1.4.3-py3-none-any.whl",
+    "expected_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "observed_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "bytes": 80164,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/mako-1.4.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "Mako",
+     "Version": "1.4.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+    "observed_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+    "bytes": 14303,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "MarkupSafe",
+     "Version": "3.0.4",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "opentelemetry_api-1.45.3-py3-none-any.whl",
+    "expected_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "observed_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "bytes": 60336,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/opentelemetry_api-1.45.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "opentelemetry-api",
+     "Version": "1.45.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "packaging-26.4-py3-none-any.whl",
+    "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "observed_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "bytes": 140049,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/packaging-26.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "packaging",
+     "Version": "26.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    "observed_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    "bytes": 7272166,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pillow",
+     "Version": "13.0.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pluggy-1.7.0-py3-none-any.whl",
+    "expected_sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "observed_sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "bytes": 27082,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pluggy-1.7.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pluggy",
+     "Version": "1.7.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "expected_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "observed_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "bytes": 137737,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "psutil",
+     "Version": "7.2.2",
+     "Requires-Python": ">=3.6"
+    },
+    "requires_python": ">=3.6",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic-2.14.4-py3-none-any.whl",
+    "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "observed_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "bytes": 494865,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic-2.14.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic",
+     "Version": "2.14.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+    "observed_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+    "bytes": 2269672,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pydantic_core",
+     "Version": "2.50.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_settings-2.16.4-py3-none-any.whl",
+    "expected_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "observed_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "bytes": 85055,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_settings-2.16.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic-settings",
+     "Version": "2.16.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pygments",
+    "version": "2.21.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pygments-2.21.0-py3-none-any.whl",
+    "expected_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "observed_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "bytes": 1250147,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pygments-2.21.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "Pygments",
+     "Version": "2.21.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pytest",
+    "version": "9.2.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pytest-9.2.0-py3-none-any.whl",
+    "expected_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "observed_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "bytes": 411776,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pytest-9.2.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pytest",
+     "Version": "9.2.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pytest-asyncio",
+    "version": "1.5.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pytest_asyncio-1.5.0-py3-none-any.whl",
+    "expected_sha256": "557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d",
+    "observed_sha256": "557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d",
+    "bytes": 17215,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pytest_asyncio-1.5.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pytest-asyncio",
+     "Version": "1.5.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "python_dotenv-1.2.4-py3-none-any.whl",
+    "expected_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "observed_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "bytes": 23266,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/python_dotenv-1.2.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "python-dotenv",
+     "Version": "1.2.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+    "observed_sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+    "bytes": 154452,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "PyYAML",
+     "Version": "6.0.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "ruff",
+    "version": "0.17.7",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "ruff-0.17.7-py3-none-win_amd64.whl",
+    "expected_sha256": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+    "observed_sha256": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+    "bytes": 10498656,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/ruff-0.17.7-py3-none-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "ruff",
+     "Version": "0.17.7",
+     "Requires-Python": ">=3.7"
+    },
+    "requires_python": ">=3.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e",
+    "observed_sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e",
+    "bytes": 2453145,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "SQLAlchemy",
+     "Version": "2.1.10",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "starlette-1.10.0-py3-none-any.whl",
+    "expected_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "observed_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "bytes": 80571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/starlette-1.10.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "starlette",
+     "Version": "1.10.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_extensions-4.16.0-py3-none-any.whl",
+    "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "observed_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "bytes": 45571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_extensions-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing_extensions",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_inspection-0.4.5-py3-none-any.whl",
+    "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "observed_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "bytes": 14874,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_inspection-0.4.5-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing-inspection",
+     "Version": "0.4.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "uvicorn-0.56.0-py3-none-any.whl",
+    "expected_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "observed_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "bytes": 88595,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/uvicorn-0.56.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "uvicorn",
+     "Version": "0.56.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "expected_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "observed_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "bytes": 290643,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "watchfiles",
+     "Version": "1.3.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "websockets-17.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5",
+    "observed_sha256": "dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5",
+    "bytes": 219561,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/websockets-17.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "websockets",
+     "Version": "17.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   }
+  ],
+  "ci-windows-py3.14": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "alembic-1.20.1-py3-none-any.whl",
+    "expected_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "observed_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "bytes": 270355,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/alembic-1.20.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "alembic",
+     "Version": "1.20.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_doc-0.0.7-py3-none-any.whl",
+    "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "observed_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "bytes": 5286,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_doc-0.0.7-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-doc",
+     "Version": "0.0.7",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_types-0.8.0-py3-none-any.whl",
+    "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "observed_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "bytes": 13427,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_types-0.8.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-types",
+     "Version": "0.8.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "anyio-4.16.0-py3-none-any.whl",
+    "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "observed_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "bytes": 134521,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/anyio-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "anyio",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "av-19.1.0-cp312-abi3-win_amd64.whl",
+    "expected_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "observed_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "bytes": 30079904,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/av-19.1.0-cp312-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "av",
+     "Version": "19.1.0",
+     "Requires-Python": ">=3.12"
+    },
+    "requires_python": ">=3.12",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "certifi-2026.11.20-py3-none-any.whl",
+    "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "observed_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "bytes": 127913,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/certifi-2026.11.20-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "certifi",
+     "Version": "2026.11.20",
+     "Requires-Python": ">=3.7"
+    },
+    "requires_python": ">=3.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "click-8.5.1-py3-none-any.whl",
+    "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "observed_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "bytes": 126163,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/click-8.5.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "click",
+     "Version": "8.5.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "colorama-0.4.6-py2.py3-none-any.whl",
+    "expected_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "observed_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "bytes": 25335,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/colorama-0.4.6-py2.py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "colorama",
+     "Version": "0.4.6",
+     "Requires-Python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
+    },
+    "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "fastapi-0.168.0-py3-none-any.whl",
+    "expected_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "observed_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "bytes": 162023,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/fastapi-0.168.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "fastapi",
+     "Version": "0.168.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "h11-0.16.0-py3-none-any.whl",
+    "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "observed_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "bytes": 37515,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/h11-0.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "h11",
+     "Version": "0.16.0",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpcore-1.0.9-py3-none-any.whl",
+    "expected_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "observed_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "bytes": 78784,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpcore-1.0.9-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpcore",
+     "Version": "1.0.9",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httptools-0.9.0-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "edd5aa045fa3cc57143db018dd32ce7962bd5b525d05230709015d7e570100aa",
+    "observed_sha256": "edd5aa045fa3cc57143db018dd32ce7962bd5b525d05230709015d7e570100aa",
+    "bytes": 94809,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httptools-0.9.0-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "httptools",
+     "Version": "0.9.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpx-0.29.0-py3-none-any.whl",
+    "expected_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "observed_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "bytes": 73532,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpx-0.29.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpx",
+     "Version": "0.29.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "idna-3.22-py3-none-any.whl",
+    "expected_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "observed_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "bytes": 70668,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/idna-3.22-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "idna",
+     "Version": "3.22",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "iniconfig-2.3.1-py3-none-any.whl",
+    "expected_sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "observed_sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "bytes": 7552,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/iniconfig-2.3.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "iniconfig",
+     "Version": "2.3.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "mako-1.4.3-py3-none-any.whl",
+    "expected_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "observed_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "bytes": 80164,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/mako-1.4.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "Mako",
+     "Version": "1.4.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+    "observed_sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe",
+    "bytes": 14501,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "MarkupSafe",
+     "Version": "3.0.4",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "opentelemetry_api-1.45.3-py3-none-any.whl",
+    "expected_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "observed_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "bytes": 60336,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/opentelemetry_api-1.45.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "opentelemetry-api",
+     "Version": "1.45.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "packaging-26.4-py3-none-any.whl",
+    "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "observed_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "bytes": 140049,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/packaging-26.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "packaging",
+     "Version": "26.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+    "observed_sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+    "bytes": 7281830,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pillow",
+     "Version": "13.0.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pluggy-1.7.0-py3-none-any.whl",
+    "expected_sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "observed_sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "bytes": 27082,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pluggy-1.7.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pluggy",
+     "Version": "1.7.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "expected_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "observed_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "bytes": 137737,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "psutil",
+     "Version": "7.2.2",
+     "Requires-Python": ">=3.6"
+    },
+    "requires_python": ">=3.6",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic-2.14.4-py3-none-any.whl",
+    "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "observed_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "bytes": 494865,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic-2.14.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic",
+     "Version": "2.14.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+    "observed_sha256": "887424ba7c2145e97f131bc2cc73383a8c464d7bcd56eb98bbd941afb6868b95",
+    "bytes": 2278977,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_core-2.50.5-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pydantic_core",
+     "Version": "2.50.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_settings-2.16.4-py3-none-any.whl",
+    "expected_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "observed_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "bytes": 85055,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_settings-2.16.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic-settings",
+     "Version": "2.16.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pygments",
+    "version": "2.21.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pygments-2.21.0-py3-none-any.whl",
+    "expected_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "observed_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "bytes": 1250147,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pygments-2.21.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "Pygments",
+     "Version": "2.21.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pytest",
+    "version": "9.2.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pytest-9.2.0-py3-none-any.whl",
+    "expected_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "observed_sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "bytes": 411776,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pytest-9.2.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pytest",
+     "Version": "9.2.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pytest-asyncio",
+    "version": "1.5.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pytest_asyncio-1.5.0-py3-none-any.whl",
+    "expected_sha256": "557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d",
+    "observed_sha256": "557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d",
+    "bytes": 17215,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pytest_asyncio-1.5.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pytest-asyncio",
+     "Version": "1.5.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "python_dotenv-1.2.4-py3-none-any.whl",
+    "expected_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "observed_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "bytes": 23266,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/python_dotenv-1.2.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "python-dotenv",
+     "Version": "1.2.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pyyaml-6.0.4-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+    "observed_sha256": "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e",
+    "bytes": 157525,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pyyaml-6.0.4-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "PyYAML",
+     "Version": "6.0.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "ruff",
+    "version": "0.17.7",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "ruff-0.17.7-py3-none-win_amd64.whl",
+    "expected_sha256": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+    "observed_sha256": "ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a",
+    "bytes": 10498656,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/ruff-0.17.7-py3-none-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "ruff",
+     "Version": "0.17.7",
+     "Requires-Python": ">=3.7"
+    },
+    "requires_python": ">=3.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "sqlalchemy-2.1.10-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "0d02373b0353a167160d4b9fd380010ed7b2a2cfd406cbe867d2333caf9d0f3b",
+    "observed_sha256": "0d02373b0353a167160d4b9fd380010ed7b2a2cfd406cbe867d2333caf9d0f3b",
+    "bytes": 2455734,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/sqlalchemy-2.1.10-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "SQLAlchemy",
+     "Version": "2.1.10",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "starlette-1.10.0-py3-none-any.whl",
+    "expected_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "observed_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "bytes": 80571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/starlette-1.10.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "starlette",
+     "Version": "1.10.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_extensions-4.16.0-py3-none-any.whl",
+    "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "observed_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "bytes": 45571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_extensions-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing_extensions",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_inspection-0.4.5-py3-none-any.whl",
+    "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "observed_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "bytes": 14874,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_inspection-0.4.5-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing-inspection",
+     "Version": "0.4.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "uvicorn-0.56.0-py3-none-any.whl",
+    "expected_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "observed_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "bytes": 88595,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/uvicorn-0.56.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "uvicorn",
+     "Version": "0.56.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "expected_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "observed_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "bytes": 290643,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "watchfiles",
+     "Version": "1.3.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "websockets-17.4-cp314-cp314-win_amd64.whl",
+    "expected_sha256": "70293c25d79d1f084fdd665894481547575e429d2a75e8d72caec2f6b6b07af8",
+    "observed_sha256": "70293c25d79d1f084fdd665894481547575e429d2a75e8d72caec2f6b6b07af8",
+    "bytes": 219137,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/websockets-17.4-cp314-cp314-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "websockets",
+     "Version": "17.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   }
+  ],
+  "ci-windows-package": [
+   {
+    "name": "alembic",
+    "version": "1.20.1",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "alembic-1.20.1-py3-none-any.whl",
+    "expected_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "observed_sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+    "bytes": 270355,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/alembic-1.20.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "alembic",
+     "Version": "1.20.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "altgraph",
+    "version": "0.17.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "altgraph-0.17.5-py2.py3-none-any.whl",
+    "expected_sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+    "observed_sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+    "bytes": 21228,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/altgraph-0.17.5-py2.py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "altgraph",
+     "Version": "0.17.5"
+    },
+    "requires_python": null,
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_doc-0.0.7-py3-none-any.whl",
+    "expected_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "observed_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "bytes": 5286,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_doc-0.0.7-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-doc",
+     "Version": "0.0.7",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "annotated_types-0.8.0-py3-none-any.whl",
+    "expected_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "observed_sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "bytes": 13427,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/annotated_types-0.8.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "annotated-types",
+     "Version": "0.8.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "anyio",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "anyio-4.16.0-py3-none-any.whl",
+    "expected_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "observed_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "bytes": 134521,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/anyio-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "anyio",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "atomic-dream-engine-backend",
+    "version": "0.1.0",
+    "role": "direct",
+    "install_mode": "editable",
+    "external_artifact_required": false,
+    "local_identity": "editable project (bound to authorized git identity)",
+    "integrity": "not_applicable",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "av",
+    "version": "19.1.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "av-19.1.0-cp312-abi3-win_amd64.whl",
+    "expected_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "observed_sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+    "bytes": 30079904,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/av-19.1.0-cp312-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "av",
+     "Version": "19.1.0",
+     "Requires-Python": ">=3.12"
+    },
+    "requires_python": ">=3.12",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "certifi-2026.11.20-py3-none-any.whl",
+    "expected_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "observed_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "bytes": 127913,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/certifi-2026.11.20-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "certifi",
+     "Version": "2026.11.20",
+     "Requires-Python": ">=3.7"
+    },
+    "requires_python": ">=3.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "click",
+    "version": "8.5.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "click-8.5.1-py3-none-any.whl",
+    "expected_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "observed_sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "bytes": 126163,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/click-8.5.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "click",
+     "Version": "8.5.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "colorama",
+    "version": "0.4.6",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "colorama-0.4.6-py2.py3-none-any.whl",
+    "expected_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "observed_sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "bytes": 25335,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/colorama-0.4.6-py2.py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "colorama",
+     "Version": "0.4.6",
+     "Requires-Python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
+    },
+    "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "fastapi-0.168.0-py3-none-any.whl",
+    "expected_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "observed_sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+    "bytes": 162023,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/fastapi-0.168.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "fastapi",
+     "Version": "0.168.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "h11",
+    "version": "0.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "h11-0.16.0-py3-none-any.whl",
+    "expected_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "observed_sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "bytes": 37515,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/h11-0.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "h11",
+     "Version": "0.16.0",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpcore-1.0.9-py3-none-any.whl",
+    "expected_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "observed_sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "bytes": 78784,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpcore-1.0.9-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpcore",
+     "Version": "1.0.9",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httptools",
+    "version": "0.9.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httptools-0.9.0-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+    "observed_sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+    "bytes": 92446,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httptools-0.9.0-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "httptools",
+     "Version": "0.9.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "httpx",
+    "version": "0.29.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "httpx-0.29.0-py3-none-any.whl",
+    "expected_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "observed_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "bytes": 73532,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/httpx-0.29.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "httpx",
+     "Version": "0.29.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "idna",
+    "version": "3.22",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "idna-3.22-py3-none-any.whl",
+    "expected_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "observed_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "bytes": 70668,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/idna-3.22-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "idna",
+     "Version": "3.22",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "mako",
+    "version": "1.4.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "mako-1.4.3-py3-none-any.whl",
+    "expected_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "observed_sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+    "bytes": 80164,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/mako-1.4.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "Mako",
+     "Version": "1.4.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "markupsafe",
+    "version": "3.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+    "observed_sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+    "bytes": 14303,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/markupsafe-3.0.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "MarkupSafe",
+     "Version": "3.0.4",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "opentelemetry-api",
+    "version": "1.45.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "opentelemetry_api-1.45.3-py3-none-any.whl",
+    "expected_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "observed_sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+    "bytes": 60336,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/opentelemetry_api-1.45.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "opentelemetry-api",
+     "Version": "1.45.3",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "packaging",
+    "version": "26.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "packaging-26.4-py3-none-any.whl",
+    "expected_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "observed_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "bytes": 140049,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/packaging-26.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "packaging",
+     "Version": "26.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pefile",
+    "version": "2024.8.26",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pefile-2024.8.26-py3-none-any.whl",
+    "expected_sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+    "observed_sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+    "bytes": 74766,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pefile-2024.8.26-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pefile",
+     "Version": "2024.8.26",
+     "Requires-Python": ">=3.6.0"
+    },
+    "requires_python": ">=3.6.0",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pillow",
+    "version": "13.0.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    "observed_sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+    "bytes": 7272166,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pillow",
+     "Version": "13.0.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "psutil",
+    "version": "7.2.2",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "expected_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "observed_sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+    "bytes": 137737,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "psutil",
+     "Version": "7.2.2",
+     "Requires-Python": ">=3.6"
+    },
+    "requires_python": ">=3.6",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic-2.14.4-py3-none-any.whl",
+    "expected_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "observed_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "bytes": 494865,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic-2.14.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic",
+     "Version": "2.14.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-core",
+    "version": "2.50.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+    "observed_sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+    "bytes": 2269672,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pydantic_core",
+     "Version": "2.50.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pydantic_settings-2.16.4-py3-none-any.whl",
+    "expected_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "observed_sha256": "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75",
+    "bytes": 85055,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pydantic_settings-2.16.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pydantic-settings",
+     "Version": "2.16.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+    "expected_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+    "observed_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+    "bytes": 1454907,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pyinstaller-6.22.3-py3-none-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "pyinstaller",
+     "Version": "6.22.3",
+     "Requires-Python": "<3.16,>=3.8"
+    },
+    "requires_python": "<3.16,>=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.11",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+    "expected_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+    "observed_sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+    "bytes": 469359,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pyinstaller-hooks-contrib",
+     "Version": "2026.11",
+     "Requires-Python": ">=3.8"
+    },
+    "requires_python": ">=3.8",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "python_dotenv-1.2.4-py3-none-any.whl",
+    "expected_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "observed_sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "bytes": 23266,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/python_dotenv-1.2.4-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "python-dotenv",
+     "Version": "1.2.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pywin32-ctypes",
+    "version": "0.2.3",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+    "expected_sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+    "observed_sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+    "bytes": 30756,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pywin32_ctypes-0.2.3-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "pywin32-ctypes",
+     "Version": "0.2.3",
+     "Requires-Python": ">=3.6"
+    },
+    "requires_python": ">=3.6",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "pyyaml",
+    "version": "6.0.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+    "observed_sha256": "131d11bd9b60d705a6388366d77ed67850995a4d2be85fe149785a257c17e531",
+    "bytes": 154452,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/pyyaml-6.0.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "PyYAML",
+     "Version": "6.0.4",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "setuptools-84.2.1-py3-none-any.whl",
+    "expected_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "observed_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "bytes": 876263,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/setuptools-84.2.1-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "setuptools",
+     "Version": "84.2.1",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "sqlalchemy",
+    "version": "2.1.10",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e",
+    "observed_sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e",
+    "bytes": 2453145,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "SQLAlchemy",
+     "Version": "2.1.10",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "starlette",
+    "version": "1.10.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "starlette-1.10.0-py3-none-any.whl",
+    "expected_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "observed_sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "bytes": 80571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/starlette-1.10.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "starlette",
+     "Version": "1.10.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-extensions",
+    "version": "4.16.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_extensions-4.16.0-py3-none-any.whl",
+    "expected_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "observed_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "bytes": 45571,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_extensions-4.16.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing_extensions",
+     "Version": "4.16.0",
+     "Requires-Python": ">=3.9"
+    },
+    "requires_python": ">=3.9",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "typing_inspection-0.4.5-py3-none-any.whl",
+    "expected_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "observed_sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "bytes": 14874,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/typing_inspection-0.4.5-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "typing-inspection",
+     "Version": "0.4.5",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "role": "direct",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "uvicorn-0.56.0-py3-none-any.whl",
+    "expected_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "observed_sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+    "bytes": 88595,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/uvicorn-0.56.0-py3-none-any.whl",
+    "wheel_metadata": {
+     "Name": "uvicorn",
+     "Version": "0.56.0",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "expected_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "observed_sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "bytes": 290643,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "watchfiles",
+     "Version": "1.3.0",
+     "Requires-Python": ">=3.10"
+    },
+    "requires_python": ">=3.10",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   },
+   {
+    "name": "websockets",
+    "version": "17.4",
+    "role": "transitive",
+    "install_mode": "standard",
+    "external_artifact_required": true,
+    "artifact": "websockets-17.4-cp312-cp312-win_amd64.whl",
+    "expected_sha256": "dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5",
+    "observed_sha256": "dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5",
+    "bytes": 219561,
+    "retained": "backend/governance-evidence/rehp2-1b1-acquisition/artifacts/websockets-17.4-cp312-cp312-win_amd64.whl",
+    "wheel_metadata": {
+     "Name": "websockets",
+     "Version": "17.4",
+     "Requires-Python": ">=3.11"
+    },
+    "requires_python": ">=3.11",
+    "integrity": "declared",
+    "integrity_note": "expected digest declared from index metadata + byte-match observed at acquisition; verified-integrity promotion is a separate authority",
+    "applies_to": [
+     "*"
+    ]
+   }
+  ]
+ },
+ "ambient_record": {
+  "schema": "dep-declared-differences/v1",
+  "purpose": "proposed ambient + packaging-difference declarations for OD83-B enforcement (evidence-stage input only)",
+  "ambient_exclusions": {
+   "ci-windows-py3.12": [
+    "argcomplete",
+    "filelock",
+    "pipx",
+    "platformdirs",
+    "userpath"
+   ],
+   "ci-windows-package": [
+    "argcomplete",
+    "filelock",
+    "pipx",
+    "platformdirs",
+    "userpath"
+   ],
+   "ci-windows-py3.14": []
+  },
+  "ambient_authority": "runner-image pipx toolchain on windows-latest; observed on both py3.12 legs, absent on py3.14 - environment-specific, explicit, no wildcard",
+  "packaging_equivalence": {
+   "reference_lock": "ci-windows-py3.12",
+   "ci_only": [
+    "iniconfig",
+    "pluggy",
+    "pygments",
+    "pytest",
+    "pytest-asyncio",
+    "ruff"
+   ],
+   "pkg_only": [
+    "altgraph",
+    "pefile",
+    "pyinstaller",
+    "pyinstaller-hooks-contrib",
+    "pywin32-ctypes",
+    "setuptools"
+   ],
+   "shared": 33
+  }
+ },
+ "counts": {
+  "ci-windows-py3.12": 40,
+  "ci-windows-py3.14": 40,
+  "ci-windows-package": 40
+ },
+ "limitation": "evidence-stage inputs only; no tracked lockfile created or activated"
+}

@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ0-r1-stage-o-and-mappings",
+ "schema": "rehp1civ0-r1-o/v1",
+ "created_utc_observed": "2026-12-08T05:55:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [18, 19, 20, 21],
+ "o_dispositions": {
+  "O1_independent_scope": {"contract": "expected_scope declared in observe-plan/v1 by independent authority before observation; observer measures only; completeness requirements never derived from observed tree (IV-P23)", "src": "observe-plan + aec_eval", "io": "expected_scope -> requirement_coverage", "failure": "scope-vs-requirement conflict -> CONTRADICTORY_INPUT", "scenarios": ["T-03..T-09"]},
+  "O2_expected_inventory": {"contract": "required/conditional/optional artifact identities with optional expected sha256+bytes; manifest_sets exact-row reconciliation", "src": "observe-plan expected_scope", "io": "to aec evidence.deliverable_coverage", "failure": "REQUIRED_MISSING/CONDITIONAL_MISSING", "scenarios": ["T-03","T-07","T-08"]},
+  "O3_observed_inventory": {"contract": "observe-record/v1 set from bounded enumeration; duplicates preserved as conflicting records; missing vs refused vs restricted classified", "src": "evidence_observe", "io": "to aec_eval observation section", "failure": "OBSERVATION_REFUSED on bounds", "scenarios": ["T-04","T-05","T-12"]},
+  "O4_containment": {"contract": "all paths resolved inside declared root; escape (.., absolute outside, drive-root switch) -> OBSERVATION_REFUSED", "src": "evidence_observe (publication._check_containment reuse)", "failure": "PATH_ESCAPE", "scenarios": ["T-34"]},
+  "O5_reparse_symlink": {"contract": "reparse points and symlinks classified then refused for traversal/measurement (REPARSE_DETECTED); never followed", "src": "evidence_observe (publication._reparse_or_symlink reuse)", "failure": "REPARSE_DETECTED + OBSERVATION_REFUSED", "scenarios": ["T-35"]},
+  "O6_mutation_detection": {"contract": "size+sha256 double-read for retained_bytes class; mismatch -> observation_integrity=conflicting + CONFLICTING_OBSERVATION; single-read where declared acceptable recorded as such", "src": "evidence_observe", "failure": "CONFLICTING_OBSERVATION", "scenarios": ["T-36"]},
+  "O7_session_consistency": {"contract": "one session = one plan_digest + monotonically increasing observed_seq; cross-record consistency checks (same path twice -> conflicting); no snapshot claim", "src": "evidence_observe session record", "failure": "session inconsistency -> findings", "scenarios": ["T-36","T-45"]},
+  "O8_toctou": {"contract": "residual TOCTOU documented: detection limited to double-read window; post-observation mutation undetectable; observation_integrity=unverifiable available", "src": "design limitation", "failure": "never claims absolute immutability", "scenarios": ["T-36"]},
+  "O9_strict_parsing": {"contract": "strict_json_loads: duplicate keys rejected; invalid Unicode rejected; NaN/Inf/non-finite rejected; ambiguous paths normalized-then-refused-if-ambiguous; conflicting representations -> CONTRADICTORY_INPUT", "src": "all three components (evidence_schema reuse)", "failure": "fail-closed Rejected/UNSUPPORTED_INPUT", "scenarios": ["T-10","T-11"]},
+  "O10_result_binding": {"contract": "observe-records bind plan_digest + observed_seq; evaluation binds input_digest + requirements_digest + schema_set; substitution detectable (IV-P21)", "src": "digest chains", "failure": "digest mismatch -> refused", "scenarios": ["T-01","T-02"]},
+  "O11_determinism": {"contract": "sorted enumeration; no time/env reads in evaluators; equivalent inputs -> identical result_digest (IV-R16)", "src": "all", "failure": "nondeterminism = test failure", "scenarios": ["T-40"]},
+  "O12_auth_vs_technical": {"contract": "authorization_compliance dimension independent of technical_result; success never launders violation (IV-R4, S-A nested dim)", "src": "aec_eval integrated_dimensions", "failure": "violation finding alongside success", "scenarios": ["T-18","T-19"]},
+  "O13_exception_isolation": {"contract": "exceptions adjust admissibility class only; compliance history immutable; scope predicates checked per occurrence (IV-P29)", "src": "aec exception machinery", "failure": "INVALID_EXCEPTION on scope breach", "scenarios": ["T-23","T-24"]},
+  "O14_coverage": {"contract": "coverage_disclosure: evaluated/partially_evaluated/unsupported/unevaluated explicit (IV-P27)", "src": "aec_eval-result coverage_disclosure", "failure": "restriction disclosed not hidden", "scenarios": ["T-14","T-39"]},
+  "O15_non_authority": {"contract": "result grants nothing: owner_acceptance=NOT_EVALUATED; no exception activation, promotion, execution eligibility or qualification (IV-P28)", "src": "hard-coded + input-refusal", "failure": "acceptance-asserting input refused", "scenarios": ["T-43"]}
+ },
+ "iv_p21_p30_mapping": {
+  "IV-P21_eval_input_binding": {"maps": "IV-R1+AEC-R1/R24", "contract": "O10 digest-chain binding", "schema": "aec_eval-input/result provenance"},
+  "IV-P22_observation_session": {"maps": "IV-R13", "contract": "O7 session consistency + O6 mutation + O8 residual", "schema": "observe-record observation_integrity"},
+  "IV-P23_discovery_scope": {"maps": "IV-R1/R2", "contract": "O1 independent expected_scope", "schema": "observe-plan expected_scope"},
+  "IV-P24_aggregate_budget": {"maps": "IV-R11/D11", "contract": "B2/B9 aggregate accounting across occurrences", "schema": "observe-bounds/v1"},
+  "IV-P25_parser_ambiguity": {"maps": "IV-R15", "contract": "O9 strict parsing", "schema": "evidence_schema strict_json_loads"},
+  "IV-P26_diag_sanitization": {"maps": "IV-R14/R17", "contract": "D7-D10 sanitization", "schema": "bounded_reason + policy R-S5/R-S6"},
+  "IV-P27_coverage_accounting": {"maps": "IV-R10/R18", "contract": "O14 coverage_disclosure", "schema": "aec_eval-result coverage_disclosure"},
+  "IV-P28_result_non_authority": {"maps": "IV-R12", "contract": "O15", "schema": "owner_acceptance literal + input refusal"},
+  "IV-P29_exception_isolation": {"maps": "IV-R7+AEC-R9", "contract": "O13", "schema": "exception_records scope"},
+  "IV-P30_finding_aggregation": {"maps": "IV-R19+AEC-R32", "contract": "sorted dedup merge; conflicts preserved not collapsed", "schema": "findings[] merge rules"}
+ },
+ "iv_r_mapping_confirmation": "IV-R1..IV-R20 mappings carried from rehp1civ0/findings-register unchanged; IV-P* add no permanent identifiers",
+ "historical_cases": "20 cases reconciled against exact contracts: HC-19 (F181) now explicitly covered by manifest_sets expected_scope + MANIFEST_SET_MISMATCH; HC-17 exception scope via O13; HC-11 unexpected skip via UNEXPECTED_DISPOSITION; 3 PARTIAL (HC-01/03/08) limitations preserved unchanged"
+}

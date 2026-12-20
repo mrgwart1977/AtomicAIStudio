@@ -1,0 +1,203 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "entries": [
+  {
+   "bytes": 1018,
+   "path": "accept-result.json",
+   "sha256": "289b476748bbf39f6ad7727e37785a77e484741cec5694166cab8e90f4425038"
+  },
+  {
+   "bytes": 1093,
+   "path": "acquisition-controls.json",
+   "sha256": "ca3da1b39c6566009dd3cd6c2f89235feda2b2fe0f85e3503a8213a1fd35d389"
+  },
+  {
+   "bytes": 461,
+   "path": "aggregate-governance.json",
+   "sha256": "4ea3fba737f43c43e83afc5588d1826f65814d31a13cb24371a188660b4326b5"
+  },
+  {
+   "bytes": 1126,
+   "path": "candidate-identity.json",
+   "sha256": "537c97a3f442f13f1a32d4286bd491487937d1fab368289d069874c1ee045606"
+  },
+  {
+   "bytes": 825,
+   "path": "canonical-evidence.json",
+   "sha256": "48455a13ad98da94c50a772eaede43da1a7be5e08b215e497a815673c0472054"
+  },
+  {
+   "bytes": 670,
+   "path": "classify-result.json",
+   "sha256": "394f0b260a59cd78e915f76151549d6dd327132f1d123293b93875ea10af842a"
+  },
+  {
+   "bytes": 3758,
+   "path": "dep-backend-312/requirements-.txt",
+   "sha256": "18e15afadc1952c7b4bc9a7cbf984c2b6ea11879c2cad72c3d82c360c80b5c0a"
+  },
+  {
+   "bytes": 170,
+   "path": "dep-backend-312/resolver-.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 309,
+   "path": "dep-backend-312/resolver-acquire-backend-312.json",
+   "sha256": "323435ca6c159b45379a0ba6dfaad3b7a8a6d8cc923690a67fb942f40f011a9c"
+  },
+  {
+   "bytes": 440,
+   "path": "dep-backend-312/resolver-artifact-backend-312.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 7568,
+   "path": "dep-backend-312/wheelhouse-.json",
+   "sha256": "446b871cfe3ba8234a074557fb7564dcaca51f3ad04bf45533ecd6521df818a7"
+  },
+  {
+   "bytes": 8675,
+   "path": "dep-backend-312/wheelhouse-verify-.json",
+   "sha256": "7e180f4303b07b4142c6f15ce7e99706665a4bf70c942f81b31fd785bb6a226a"
+  },
+  {
+   "bytes": 3758,
+   "path": "dep-backend-314/requirements-.txt",
+   "sha256": "7a7c981398309a4bf6ba38ad161cccdb971273431846e7addd8512bccbc68d3f"
+  },
+  {
+   "bytes": 170,
+   "path": "dep-backend-314/resolver-.json",
+   "sha256": "4cd372aec9b11207f0b88198f79df3b2c996ec4126724f8f4d82e35337d0a0b1"
+  },
+  {
+   "bytes": 309,
+   "path": "dep-backend-314/resolver-acquire-backend-314.json",
+   "sha256": "323435ca6c159b45379a0ba6dfaad3b7a8a6d8cc923690a67fb942f40f011a9c"
+  },
+  {
+   "bytes": 440,
+   "path": "dep-backend-314/resolver-artifact-backend-314.json",
+   "sha256": "0104fde8a4ec77cb7db3638e4d4e8b5256906bff8552ee92fcf53738c9fa2021"
+  },
+  {
+   "bytes": 7568,
+   "path": "dep-backend-314/wheelhouse-.json",
+   "sha256": "f8be8dc7f77d1c59ed94a8818c9dbc22deef355eb97b89099e94fdcb2fdc08b0"
+  },
+  {
+   "bytes": 8675,
+   "path": "dep-backend-314/wheelhouse-verify-.json",
+   "sha256": "a5f5b58eaf6ce73e896ace70c759db383a06dae8838b8641ac26b8f3b2a104c7"
+  },
+  {
+   "bytes": 216,
+   "path": "dep-package/reference-producer-package.json",
+   "sha256": "f4828e134517b6735b58b90a0ca250b16806b1a1433ab2018f45de938ee9c692"
+  },
+  {
+   "bytes": 798,
+   "path": "dual-digests.json",
+   "sha256": "23064323378f12bfa805a542bbea75078d6247bf631107a6a855023cface5410"
+  },
+  {
+   "bytes": 1221,
+   "path": "emitter-validator-compatibility.json",
+   "sha256": "8c2eb212b4b449e239543abe47e7b617d9b91512009c96df074a0f70f58b9a1c"
+  },
+  {
+   "bytes": 2344,
+   "path": "failure-analysis.json",
+   "sha256": "530d91cbd75ce9ab718045c2c3141add0cba3465ece072a193e570e213193e2a"
+  },
+  {
+   "bytes": 3479,
+   "path": "findings-governance.json",
+   "sha256": "e6a3dc7e7f2b04949c2fd816ce3d51ee0d9b294a88d87a21636aa6867fbbc1e2"
+  },
+  {
+   "bytes": 5554,
+   "path": "gate-ledger.json",
+   "sha256": "fab3abd66cacf69381827583e3ba0975229cdbe133a40fe7c2b749eda403e0a7"
+  },
+  {
+   "bytes": 590,
+   "path": "historical-custody.json",
+   "sha256": "dbe9fe4ca89e9a998cdebdf2d0f0abd9594f2b0400d2ad058d00b6a55ea4b08f"
+  },
+  {
+   "bytes": 72077,
+   "path": "job-150880831150.log",
+   "sha256": "ef1679aa76aae6fc472f389bc874d54e49621660a53b54309f7394d22065d3f4"
+  },
+  {
+   "bytes": 53334,
+   "path": "job-150880916739.log",
+   "sha256": "98358936a50ed7d9023e21bdc60e92365ec1a67a23e4841c001f1b6908d2405e"
+  },
+  {
+   "bytes": 53461,
+   "path": "job-150880916790.log",
+   "sha256": "400c55f7348176a022c882910b4456b63b4304601c1f9d2a17ba5185a2c87020"
+  },
+  {
+   "bytes": 939622,
+   "path": "job-150880916800.log",
+   "sha256": "c03f725a0cfcbec6181700d7a1a52c80156e911eea40ef012f2efbd24e28fad6"
+  },
+  {
+   "bytes": 27716,
+   "path": "job-150880916867.log",
+   "sha256": "3e6485149d6299c4a5e0a2b41f31e3739bc301d1755320e14ab1b5bda96dd21f"
+  },
+  {
+   "bytes": 26963,
+   "path": "job-150881097147.log",
+   "sha256": "8ed768ca344c946df6a44d4beae242e34049cf705d6bb59aa8526825fb168dc9"
+  },
+  {
+   "bytes": 59861,
+   "path": "job-150881877453.log",
+   "sha256": "ea31edc755e01e3d7b3c512b2ee450055dfc0e370d6a3c7a010e3505195f9e21"
+  },
+  {
+   "bytes": 1103,
+   "path": "lifecycle-evidence.json",
+   "sha256": "c56672bc3859e223218431a9b94ed00614cb40625f19a16c9339ed024c5a2d60"
+  },
+  {
+   "bytes": 901,
+   "path": "preservation.json",
+   "sha256": "a02ad50f8c36fe5d89d638557d2a6c72e318240a2f01ae2102714415e9e01f5a"
+  },
+  {
+   "bytes": 2173,
+   "path": "provider-occurrence.json",
+   "sha256": "848b4dd21df671e54271f30d9b6f88acd2a4c9a85659a2ac4a4947644ed71d93"
+  },
+  {
+   "bytes": 1513,
+   "path": "provider-results.json",
+   "sha256": "80c5c974a144d23099adb45a40fc86efe51d8a99831e7ddeafff27a1796da321"
+  },
+  {
+   "bytes": 629,
+   "path": "publication-chronology.json",
+   "sha256": "30b622286e4d4ab4fa244dd3e72ba6885f082ffcd67e837c8ad5888d7f800569"
+  },
+  {
+   "bytes": 1322,
+   "path": "raw-evidence-inventory.json",
+   "sha256": "c429277d5a89591895c413d903e92f7688cc2424b3df6c3bc3094a897ca25c72"
+  },
+  {
+   "bytes": 962,
+   "path": "scenario-reconciliation.json",
+   "sha256": "f47d2febd7934a1543beb3a73c21db56804c5d77ae1a66bcb61f61ae22c0681b"
+  }
+ ],
+ "kind": "manifest/v1",
+ "namespace": "backend/governance-evidence/rehp2-publication-r2-requalification/",
+ "seal": "2026-12-13T01:37:00Z"
+}

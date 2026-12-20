@@ -1,0 +1,41 @@
+{
+  "schema": "pcs6cr3r1-static/v1",
+  "boundary_verified": "actual candidate diff: 2 files only; ci.yml single hunk at smoke step + upload step; test file appended class only",
+  "contract_static_assessment": {
+    "launch": "preserved identical args",
+    "health": "preserved 90x(3s+1s) + HasExited break",
+    "compat_single": "preserved exactly-one Invoke-RestMethod TimeoutSec 15",
+    "predicate": "models>0 semantics preserved via @($r.models).Count; no hardcoded count",
+    "retry": "none",
+    "acceptance": "unchanged",
+    "contexts_topology": "unchanged (T30 + diff)"
+  },
+  "unresolved_obligations": [
+    {
+      "id": "U1",
+      "item": "err/out tails are LINE-bounded (2000 lines) not BYTE-bounded; 10MiB ceiling met implicitly (~bounded copies) but no hard byte check",
+      "severity": "low-moderate"
+    },
+    {
+      "id": "U2",
+      "item": "err/out tail CONTENT is not redacted — only response excerpt + exception message are; backend logs could theoretically carry sensitive material",
+      "severity": "moderate — needs correction or risk disposition"
+    },
+    {
+      "id": "U3",
+      "item": "pwsh-7 behavior unverified — PS5.1 only; hosted pwsh qualification explicitly not claimed",
+      "severity": "moderate — CI executes under pwsh"
+    },
+    {
+      "id": "U4",
+      "item": "exception_message is written for launch failures via Limit-SmokeText but not explicitly flagged truncated in record",
+      "severity": "low"
+    },
+    {
+      "id": "U5",
+      "item": "wait+refresh cleanup check uses Wait-Process -Timeout 10 — bounded; post-check HasExited covers process-still-running",
+      "severity": "verified"
+    }
+  ],
+  "if_no_files_found_warn_assessment": "SAFE — diag write is mandatory+fail-closed inside the step (T23); warn cannot mask a smoke pass because missing required record already failed the step"
+}

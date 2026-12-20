@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ0-findings-register",
+ "schema": "rehp1civ0-findings/v1",
+ "created_utc_observed": "2026-12-08T04:15:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [47, 48, 49, 50],
+ "preserved": "F1-F180 all preserved unchanged",
+ "f181": {
+  "title": "Consolidated closure manifest census and exact required-set reconciliation",
+  "classification": "demonstrated historical REPORTING imprecision (count omission) - NOT evidence omission, NOT source defect",
+  "disposition": "DISPOSITIONED via f181-corrective-association.json: all 13 required rows were contemporaneously verified; '12 custody manifests' phrase counted only the in-dir batch (11 required + closeout); worktree manifest + local-f canonical were separately recorded",
+  "no_retroactive_credit": true, "original_records_preserved": true
+ },
+ "new_findings": [
+  {"id": "F182", "class": "unresolved architectural question", "item": "observe-record/v1..authority-declaration/v1 - seven proposed new schema authorities need individual ratification; sequencing unresolved", "severity": "informational"},
+  {"id": "F183", "class": "proposed preventive control", "item": "sensitive-evidence redaction policy unspecified in retained docs - owner decision required before implementation", "severity": "informational"},
+  {"id": "F184", "class": "proposed preventive control", "item": "observe-bounds/v1 numerical limits are unratified proposals (files<=4096, aggregate<=2GiB, etc.)", "severity": "informational"},
+  {"id": "F185", "class": "unresolved architectural question", "item": "AEC-R13/R14/R15 remain registered-not-implemented; retained observation-deferred class does not supply definitions - stay deferred through 1C-IV", "severity": "informational"}
+ ],
+ "iv_requirement_mapping": {
+  "IV-R1->AEC-R1/R24": "independent requirement authority - IMPLEMENTED basis",
+  "IV-R2->AEC-R2/R3/R25/R26": "exact inventory reconciliation - IMPLEMENTED basis + F181 extension",
+  "IV-R3->AEC-R8/R21": "occurrence accounting - IMPLEMENTED basis",
+  "IV-R4->AEC-R6/R17/R22/R30": "technical-vs-authorization - IMPLEMENTED basis",
+  "IV-R5->AEC-R18/R19": "mandatory-stop - IMPLEMENTED basis",
+  "IV-R6->TEI-R14+env-key": "environment identity - PARTIAL (new env-identity schema needed)",
+  "IV-R7->AEC-R9": "historical exceptions - IMPLEMENTED basis",
+  "IV-R8->TEI-R1..R10/R13/R14": "temporal - IMPLEMENTED (reuse tei.evaluate)",
+  "IV-R9->AEC-R28+ci_association": "cross-attempt - IMPLEMENTED basis",
+  "IV-R10->AEC-R4/R27": "evidence availability - IMPLEMENTED basis",
+  "IV-R11->UEM-R18+BOUNDS": "bounded observation - new observer limits needed",
+  "IV-R12->AEC-R12/R30": "independent acceptance - IMPLEMENTED hard-coded",
+  "IV-R13->observation-integrity": "NEW class (AEC-R13..15 remain deferred); observer-side",
+  "IV-R14->sensitive-evidence": "NEW class - no retained implementation",
+  "IV-R15->strict-schema": "IMPLEMENTED pattern across L2",
+  "IV-R16->AEC-R11": "determinism - IMPLEMENTED",
+  "IV-R17->finding-codes": "IMPLEMENTED machinery + new code families",
+  "IV-R18->15-dim-envelope": "IMPLEMENTED - wrapper extension proposed not silent",
+  "IV-R19->AEC-R10/R32": "composite - IMPLEMENTED",
+  "IV-R20->static-bounds": "PROPOSED analysis only"
+ },
+ "identifier_activation": "NO new requirement identifiers activated; IV-R* remain assessment-proposal identifiers pending owner ratification",
+ "final_readiness_disposition": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS",
+ "required_owner_decisions": [
+  "OD-1: ratify/revise Alternative D (staged C) and choose single-stage vs two-stage sequencing",
+  "OD-2: ratify exact file boundary (retained 3-file set) or authorize amendments",
+  "OD-3: ratify seven proposed new schema authorities (observe-plan/v1, observe-record/v1, aec_eval-input/v1, aec_eval-result/v1, acceptance-requirements/v1, environment-identity/v1, authority-declaration/v1) or subset",
+  "OD-4: ratify proposed observe-bounds/v1 numerical limits",
+  "OD-5: decide sensitive-evidence redaction policy (F183)",
+  "OD-6: ratify proposed regression identity set (~45 scenarios) and expected Tier-2 inventory delta",
+  "OD-7: confirm AEC-R13/R14/R15 remain deferred",
+  "OD-8: authorize implementation DEC (files, budget, verification gates) separately"
+ ]
+}

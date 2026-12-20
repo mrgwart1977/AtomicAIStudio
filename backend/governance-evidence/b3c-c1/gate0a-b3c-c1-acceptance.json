@@ -1,0 +1,27 @@
+{
+  "checkpoint": "gate0a-b3c-c1-acceptance",
+  "created_utc": "2026-12-04T02:32:17.758921+00:00",
+  "authorization": "C-I conditional technical acceptance, J1-J7, exact-head merge of PR #217, merged-main verification, conditional promotion",
+  "accepted_main": "d159496502b68b814d4e53509e71ee148ead19ae",
+  "accepted_tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b",
+  "candidate": {
+    "commit": "64d4f3acc2b06b4014ead00baced5d0038eca8bd",
+    "tree": "c7f41d5f6d7d3359f97a7b4bdccc8d3db1706d38",
+    "direct_parent": "673822f371095a80b720a6d263360cb3480ccbe4 (tree-identical ancestor of main; disclosed variance)",
+    "pr": 217
+  },
+  "boundary": {
+    "files": [
+      "backend/app/domain/qualification.py",
+      "backend/tests/test_qualification_c1.py"
+    ],
+    "modified": []
+  },
+  "stops": [
+    "main/candidate change",
+    "material H/J blocker",
+    "merge identity mismatch",
+    "CI failure/cancellation",
+    "unexpected inventory"
+  ]
+}

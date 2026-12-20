@@ -1,0 +1,54 @@
+{
+ "accepted_main": "59007da9555a15bccc320fbb01016c8c426c140c",
+ "accepted_tree": "5e0a7ce3304c68cc9559bbec554f1c1cc5a610d4",
+ "iii_b_boundary": [
+  "backend/governance/protected_manifest.json",
+  "backend/governance/disposition_policy.json",
+  "backend/governance/evidence_schema.py",
+  "backend/tests/test_governance_verifier.py"
+ ],
+ "membership": {
+  "accepted": 1770,
+  "enrollment_added": 227,
+  "proposed": 1997,
+  "proposed_files": 20,
+  "proposed_membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+  "removed": 0,
+  "renamed": 0
+ },
+ "owner_decisions_required": [
+  "ratify proposed 1,997-node membership (digest 80bedbab\u2026)",
+  "ratify proposed 6-exception disposition policy (digest d3b7d962\u2026)",
+  "authorize anchor transitions in evidence_schema.py (RATIFIED_MEMBERSHIP_DIGEST, RATIFIED_POLICY_DIGEST, EXPECTED_FILE_HASHES +asserts)",
+  "authorize single disclosed test adaptation: len(excs) 3->6 in test_ratified_production_manifest_and_policy_validate",
+  "authorize III-B implementation sequence and file boundary",
+  "authorize any additional governance tests from the proposed negative matrix"
+ ],
+ "policy": {
+  "env": "local-windows-py3.14",
+  "existing_exceptions": 3,
+  "new_exceptions": [
+   "tests/test_runtime_enrollment_u5d0b4.py::test_g15_generation_reparse_refused",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x03_reparse_root_refused",
+   "tests/test_runtime_enrollment_u5d0b4.py::test_x28_lock_symlink_refused"
+  ],
+  "proposed_exceptions": 6,
+  "proposed_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+  "reason": "env.symlink-privilege-unavailable"
+ },
+ "projected_dispositions": {
+  "ci_each": {
+   "passed": 1997,
+   "protected": 1997,
+   "skips": 0
+  },
+  "local": {
+   "approved_skips": 6,
+   "failures": 0,
+   "passed": 1991,
+   "protected": 1997
+  }
+ },
+ "schema": "u5d0b-b4iiia-proposal-summary/v1",
+ "status": "proposal-unratified"
+}

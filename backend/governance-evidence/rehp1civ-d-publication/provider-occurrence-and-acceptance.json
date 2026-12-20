@@ -1,0 +1,49 @@
+{
+  "record": "od65-provider-occurrence-and-acceptance",
+  "qualifying_occurrence": {
+    "run_id": 48786927774,
+    "run_attempt": 1,
+    "workflow": "CI",
+    "workflow_id": 411668112,
+    "event": "pull_request",
+    "check_suite_id": 131886306611,
+    "head_branch": "docs/rehp1civ-d-consolidated-closeout",
+    "head_sha": "c9229dc81794ce2b032236f7a94055a7e355db42",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T12:55:18Z",
+    "completed_at": "2026-12-11T12:55:41Z",
+    "selection": "exactly one pull_request occurrence on the branch; attempt 1; no manual dispatch/rerun/retry"
+  },
+  "synthetic_merge": {
+    "commit": "4bd7790c690d7df58ee38e49c5c32f71a08349c9",
+    "ordered_parents": ["0f73761c17b4fad6cd7771f7cced53fc0dafc1cc", "c9229dc81794ce2b032236f7a94055a7e355db42"],
+    "tree": "4603a9bae66ab0535fe0d4e16d206a5e00d2c9be",
+    "verified_via": "git fetch refs/pull/246/merge + local object inspection"
+  },
+  "seven_context_outcomes": [
+    {"context": "changes", "conclusion": "success", "executed": true, "started_at": "2026-12-11T12:55:21Z"},
+    {"context": "backend (3.12)", "conclusion": "skipped", "executed": false, "applicable": false},
+    {"context": "backend (3.14)", "conclusion": "skipped", "executed": false, "applicable": false},
+    {"context": "frontend", "conclusion": "skipped", "executed": false, "applicable": false},
+    {"context": "tauri-check", "conclusion": "skipped", "executed": false, "applicable": false},
+    {"context": "package", "conclusion": "skipped", "executed": false, "applicable": false},
+    {"context": "governance-accept", "conclusion": "success", "executed": true, "started_at": "2026-12-11T12:55:35Z"}
+  ],
+  "classification": {
+    "schema": "ci-classify/v1", "status": "ok", "file_count": 3,
+    "files": ["AGENTS.md", "ROADMAP.md", "docs/u5d0b-rehp-1c-iv-consolidated-closeout.md"],
+    "groups": {"backend": false, "frontend": false, "package": false, "tauri": false},
+    "unknown_paths": [], "fallback_reasons": [],
+    "sha256": "3c10534d6647dfb5ee3df7b257473051258a7147dcdd20ffd73bcce748b5e9f8"
+  },
+  "aggregate_semantic_acceptance": {
+    "schema": "ci-accept/v2", "disposition": "PASS", "failures": [],
+    "changes_required": true, "changes_result": "success",
+    "independent_groups_all_false": true,
+    "jobs": {"backend-312": {"applicable": false, "ok": true, "result": "skipped"}, "backend-314": {"applicable": false, "ok": true, "result": "skipped"}, "frontend": {"applicable": false, "ok": true, "result": "skipped"}, "package": {"applicable": false, "ok": true, "result": "skipped"}, "tauri-check": {"applicable": false, "ok": true, "result": "skipped"}},
+    "run_id": "48786927774", "run_attempt": "1",
+    "sha256": "2d07e94ad7cd0932c7ad798e5072979a62468a6449a2f8f2c203f20042122bf6"
+  },
+  "predeclared_vs_actual": "EXACT MATCH - all seven contexts match the predeclared plan; skips are legitimate PR path-skips, reported as skipped, never as executed"
+}

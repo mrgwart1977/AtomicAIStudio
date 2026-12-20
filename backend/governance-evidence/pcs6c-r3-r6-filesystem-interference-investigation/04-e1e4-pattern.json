@@ -1,0 +1,38 @@
+{
+  "schema": "pcs6cr3r6-pattern/v1",
+  "events": [
+    {
+      "id": "E1",
+      "stage": "OD141",
+      "worktree": "AtomicAIStudio-r3r2",
+      "time": "~08:5x (post-hoc discovery)",
+      "est": "10 files deleted, unstaged"
+    },
+    {
+      "id": "E2",
+      "stage": "OD141",
+      "worktree": "AtomicAIStudio-r3r2",
+      "time": "09:12",
+      "est": "same 10 files (post-E1 state)"
+    },
+    {
+      "id": "E3",
+      "stage": "OD142",
+      "worktree": "AtomicAIStudio-r3r2",
+      "time": "~10:0x during V6/V7 window",
+      "est": "same 10 files"
+    },
+    {
+      "id": "E4",
+      "stage": "OD144",
+      "worktree": "AtomicAIStudio-r3r5",
+      "time": "18:18:32.621-18:18:33.483 LIVE-CAPTURED",
+      "est": "10 Deletes within 862ms"
+    }
+  ],
+  "common_affected_set": "exactly the 10 root-level tracked regular files (AGENTS.md CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE README.md ROADMAP.md SECURITY.md THIRD-PARTY-NOTICES.md .gitignore) — all root regular files in a linked worktree",
+  "targeting_pattern": "hits ONLY the worktree in which an active stage is currently executing; main worktree + 26 inactive linked worktrees NEVER affected; .od*-work sibling dirs NEVER affected; untracked __pycache__ inside affected worktree NOT deleted (deleter skips untracked)",
+  "temporal": "only during/around active execution windows in that directory; gaps 50min/8h — not periodic",
+  "established": "same observed deletion PATTERN (files+scope+timing)",
+  "not_established": "same responsible process; same underlying cause"
+}

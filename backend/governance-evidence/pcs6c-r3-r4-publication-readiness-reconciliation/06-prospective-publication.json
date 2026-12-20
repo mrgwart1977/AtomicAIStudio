@@ -1,0 +1,15 @@
+{
+  "schema": "pcs6cr3r4-pub/v1",
+  "status": "PROPOSED — not executed",
+  "if_eligible": {
+    "push": "fix/pcs6-smoke-diagnostic-fidelity-r2",
+    "pr": 1,
+    "occurrence": "1 natural pull_request",
+    "candidate": "55c0c230",
+    "expected": "full substantive qualification (ci.yml changed): hosted pwsh-7, six backend shards, both unions, locked-dep pipelines, D4 obligations, package provenance, frozen smoke w/ sanitized diagnostics, ci-accept/v2 PASS, 7 contexts; NO new backend tests expected (scripts/ci-only)",
+    "preserved": "5,285 population / 394 mandatory inventory; CIPR-10 timing obligation unchanged — first natural occurrence carries it"
+  },
+  "if_not_eligible": {
+    "minimum": "owner disposition path A: accept evidence + record F-2-780 disposition → publication stage; path B: bounded re-verification of 55c0c230 (2 suites, ~54 executions) under fresh authority → publication stage if green"
+  }
+}

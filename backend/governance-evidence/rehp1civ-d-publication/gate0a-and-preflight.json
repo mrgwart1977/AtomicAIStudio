@@ -1,0 +1,30 @@
+{
+  "record": "od65-gate0a-and-preflight",
+  "authority": "DEC-REHP1C4D-OD65 (publication + exact-head provider verification only; no merge/promotion/closure)",
+  "dp_ivd_checks": {
+    "DP-IVD-01": "PASS - complete 20-section authority incl. END marker",
+    "DP-IVD-02": "PASS - rehp1civ-d-publication namespace created fresh (create-only)",
+    "DP-IVD-03": "PASS - 65 packages / 290 entries verified; OD64 manifest d108749c byte-verified, 6 entries PASS, receipt 2026-12-11T12:50:45Z",
+    "DP-IVD-04": "PASS - remote main 0f73761c / base tree bc5991fd",
+    "DP-IVD-05": "PASS - checkpoint 0f73761c (48709067230/1), baseline 4968 / f6b72fad",
+    "DP-IVD-06": "PASS - candidate c9229dc / tree 4603a9ba / parent 0f73761c exact",
+    "DP-IVD-07": "PASS - local branch + worktree clean (0 porcelain)",
+    "DP-IVD-08": "PASS - remote branch absent before push (ls-remote empty)",
+    "DP-IVD-09": "PASS - no open PRs conflicting (gh pr list empty)",
+    "DP-IVD-10": "PASS - exactly 3 tracked doc files, +74/-5",
+    "DP-IVD-11": "PASS - 19/19 content items (OD64 static-review preserved)",
+    "DP-IVD-12": "PASS - AGENTS operational instructions byte-identical; 4 descriptive updates only",
+    "DP-IVD-13": "PASS - ROADMAP single bounded cell",
+    "DP-IVD-14": "PASS - no premature closure claim ('prepared record, not an effective closure')",
+    "DP-IVD-15": "PASS - ruleset 26991619, 7 contexts @15368, strict checks, SHA pinning, empty bypass",
+    "DP-IVD-16": "PASS - predeclared plan published pre-mutation; classifier verified on bound tree",
+    "DP-IVD-17": "PASS - exact authorized argv: git push origin docs/rehp1civ-d-consolidated-closeout",
+    "DP-IVD-18": "PASS - original dirty worktree b6c84b28 intact",
+    "DP-IVD-19": "PASS - OD56 residual-risk continuity",
+    "DP-IVD-20": "PASS - Track A deferred; RGH-1D open",
+    "DP-IVD-21": "PASS - all independent holds preserved",
+    "DP-IVD-22": "PASS - no merge/promotion/closure authority exercised"
+  },
+  "semantic_preflight": "OD64 static-review preserved; candidate re-inspected read-only: 19/19 content items, P11 authority, IV-A/IV-B closure refs, failure accounting, checkpoint/baseline, non-activation language, holds - all PASS",
+  "disposition": "ALL PASS - remote mutation authorized"
+}

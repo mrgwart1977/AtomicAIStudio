@@ -1,0 +1,25 @@
+=== PACKAGE VERIFICATION + CUSTODY (GATE 1, §6-§18) ===
+
+OD211-C1-N1 PACKAGE (re-verified this stage):
+manifest dededf1b806e146df6fa3a4d11d3cf438872845529a21a0b4d6c0d374c01c7a7
+— 20/20 OK, 21 physical, 0 unexpected.
+OD211-C1 PREP: 2c3e9e79c64372097fff622e1b8b6f6215a7923b9e9e1b0bc399080620ecb238
+— 18/18 OK, 19 physical.
+Carried (sealed, previously verified, unchanged): R55C
+ef58e7e3…/22/23 | OD210-C1 f8c33752…/19/20 | R55B8
+1cf65fd1…/15/16 | R55B7 470bef79… | R55B6 165a7232… |
+R55B5 b7906567… | R55B4 0ec01fc6….
+
++20 SEMANTIC CONTRIBUTION — verified, not assumed: N1
+package = 20 manifest-defined entries; semantic
+contribution convention = manifest-member count under
+every applicable model → uniform +20 (checked per model;
+physical manifest not self-member).
+
+ACCEPTED CHECKPOINTS (boundary-labeled):
+  PRE-OD212:  215 | 3,310 | 3,106 | 3,100 | 3,132 | 3,134
+  measured v3: 2,996 (through R55B4 — static carry-forwards
+  beyond; 3,134 is NOT a new measurement, §17).
+NINE VARIANCES on corrected absolutes: 204|210|178|176|
+−26|−28|+32|+34|+2 — ALL HOLD.
+Canonical: no invocation, no v4, no parser rerun.

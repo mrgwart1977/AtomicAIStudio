@@ -1,0 +1,62 @@
+=== EXACT OPERATION + READ ACCOUNTING (§40-§49, GATE 3) ===
+
+WRITES — 327 = exact class derivation (counting unit §70
+unchanged: one logical dest-side create/finalize):
+  dirs 2+2 = 4
+  staged obj tmp-create 78+81 = 159
+  staged obj finalize   78+81 = 159
+  direct-create: primary idx,meta,termidx,receipt = 4;
+    backup receipt = 1 → 5
+  TOTAL 4+159+159+5 = 327 ✓ (primary 162 = 2+78+78+4;
+  backup 165 = 2+81+81+1 — backup's +3 = idx/meta/termidx
+  staged-copies vs primary's direct creates; same total
+  class membership, different mechanism per admitted
+  convention). No cleanup/containment ops occurred (dels=0).
+
+VERIFY-READS — 164 = (59 payload +19 term +idx +meta
++termidx +receipt) per dest = 82×2 ✓. Every required
+content read occurred: driver halts on any mismatch —
+0 failures → all 164 successful; arithmetic backed by
+runstate counters + per-file read-back semantics, not
+inference alone.
+
+SOURCE/TRANSFER READS — ACTUAL (§43; projected ~161 was
+marked approximate; this corrects to exact):
+  PRIMARY = 100: inv json 1 + IDX_B 1 + META_B 1 +
+    59 payload sources + 19 term pre-hash reads (L222)
+    + 19 term copy sources = 3+59+38.
+  BACKUP = 85: inv 1 + IDX_B 1 + META_B 1 + 81 transfer
+    sources (59 objs+idx+meta+termidx+19 term, all from
+    verified primary) + 1 termidx row-parse read (L199).
+  TOTAL = 185 content-class reads + 159 stat calls +
+  5 dir enumerations (1 TERM_SRC + 2+2 dest-side;
+  TERM_SRC listdir outside 'enums' counter scope —
+  counter-scope detail recorded).
+  Delta vs projected 161 = +24: 19 primary term
+  double-reads + 2 backup blob loads + 1 termidx parse +
+  inv/json loads — class was finite-required, unbounded-
+  counted; exact actuals now established. All reads
+  hash-verified or schema-verified as applicable.
+
+§44 STREAMING: each copy_object = one source read that
+simultaneously streams→tmp + inline-hashes consumed bytes
+(compatibility per §73); tmp read-back = the independent
+destination verification — source hash NOT substituted
+for dest verification.
+
+LOCAL EVIDENCE OUTPUT (§46): admitted namespaces =
+.od210-work scratch + successor package dirs. N1-stage:
+2 runstates + 20 package members + manifest + 2 helper
+scripts (devq.ps1/vser.ps1) = bounded; OD212: this
+package (19 files bound). No unbounded local output; no
+concealment — separate class reported here and in file 17.
+
+PEAK CAPACITY (§47): prospective bound ≤~17 MB/dest
+(retained ≤10.10 MB + 1 tmp ≤0.84 MB + FS overhead ≤5.4 MB
++ residue 1 tmp). NOT instrumented — actual peak
+occupancy unmeasured: stated as limitation; conservative
+bound ≪ 91/837 GB free satisfies the admission contract.
+DURATION: shared monotonic T0 (backup read primary
+runstate); 12.47 s covers process-launch gap + all phases
+incl terminal+receipts+verification — no phase excluded,
+no reset.

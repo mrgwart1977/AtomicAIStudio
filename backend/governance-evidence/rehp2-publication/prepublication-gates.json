@@ -1,0 +1,161 @@
+{
+ "authority": "DEC-REHP2-P-OD90",
+ "dispositions": [
+  {
+   "basis": "Complete 24-section authority + END marker received",
+   "disposition": "PASS",
+   "gate": "PB-R2-01"
+  },
+  {
+   "basis": "Fresh namespace rehp2-publication unused",
+   "disposition": "PASS",
+   "gate": "PB-R2-02"
+  },
+  {
+   "basis": "Custody verified: 89/495 + OD89 26 = 90/521",
+   "disposition": "PASS",
+   "gate": "PB-R2-03"
+  },
+  {
+   "basis": "OD89 manifest f6093a22, 26 entries byte-verified, seal 2026-12-12T22:16:51Z",
+   "disposition": "PASS",
+   "gate": "PB-R2-04"
+  },
+  {
+   "basis": "Live remote main = 1e300e38 (ls-remote verified, no advancement)",
+   "disposition": "PASS",
+   "gate": "PB-R2-05"
+  },
+  {
+   "basis": "Candidate bd56b44 / tree 3b389bbb / parent c27ca005 exact; ancestry to foundation verified",
+   "disposition": "PASS",
+   "gate": "PB-R2-06"
+  },
+  {
+   "basis": "Immediate OD89 boundary 8 files +882/-43; cumulative main->candidate 9 files +2986/-7 across 3 commits",
+   "disposition": "PASS",
+   "gate": "PB-R2-07"
+  },
+  {
+   "basis": "Digests independently recomputed from retained collection: 5110 unique, set 41191c28..4691bf, order 3dcaaca2..8abecbc",
+   "disposition": "PASS",
+   "gate": "PB-R2-08"
+  },
+  {
+   "basis": "OD85 + OD87 noncompliances preserved unwaived",
+   "disposition": "PASS",
+   "gate": "PB-R2-09"
+  },
+  {
+   "basis": "Official metadata + retained artifact qualification verified (f3b60b20 byte-match)",
+   "disposition": "PASS",
+   "gate": "PB-R2-10"
+  },
+  {
+   "basis": "Bootstrap contract exact: qualified-wheel verify -> -m pip no-index no-deps -> verify-resolver 26.3",
+   "disposition": "PASS",
+   "gate": "PB-R2-11"
+  },
+  {
+   "basis": "All approved selections preserved; locks carry only authorized corrections",
+   "disposition": "PASS",
+   "gate": "PB-R2-12"
+  },
+  {
+   "basis": "build_bootstrap orthogonal role on all 3 locks; single install identity",
+   "disposition": "PASS",
+   "gate": "PB-R2-13"
+  },
+  {
+   "basis": "Binding audit: commit/run/attempt/producer-job explicit; repository+tree via commit hash binding + run context; interpreter/platform via producer's enforced env_key check; lock digest via producer's enforced drift; inventory integrity via full entry-level comparison; outcome via needs result gate. No dimension genuinely unenforced.",
+   "disposition": "PASS",
+   "gate": "PB-R2-14"
+  },
+  {
+   "basis": "Packaging-only applicability: OD89 authorized explicit handling of inapplicable producers; implemented path emits dep-ref-producer/v1 record + enforced lock diagnostic - explicit, not silent fallback",
+   "disposition": "PASS",
+   "gate": "PB-R2-15"
+  },
+  {
+   "basis": "Workflow graph: package needs [changes, backend-312]; no cycles; aggregate evaluator works on job results",
+   "disposition": "PASS",
+   "gate": "PB-R2-16"
+  },
+  {
+   "basis": "Job-output transport: ~6.5KB base64, empty rejected, malformed JSON refused by strict parser, no secrets in record",
+   "disposition": "PASS",
+   "gate": "PB-R2-17"
+  },
+  {
+   "basis": "compare_packaging_actual semantics: ambient both sides, shared+declared enforced, binding problems classified, lock-only diagnostic separated",
+   "disposition": "PASS",
+   "gate": "PB-R2-18"
+  },
+  {
+   "basis": "D4 v2 evidence: middleware_reached true, provider call observed on both backend legs",
+   "disposition": "PASS",
+   "gate": "PB-R2-19"
+  },
+  {
+   "basis": "Fresh canonical envs qualified post-freeze; distinct from dev envs",
+   "disposition": "PASS",
+   "gate": "PB-R2-20"
+  },
+  {
+   "basis": "Mandatory 32 (PCS4-D authoritative) all present + executed 32/32 pass",
+   "disposition": "PASS",
+   "gate": "PB-R2-21"
+  },
+  {
+   "basis": "Family arithmetic reconciled: listed subtotal 187; OD89's 291 = 187 + verifier(72) + tei(32)",
+   "disposition": "PASS",
+   "gate": "PB-R2-22"
+  },
+  {
+   "basis": "Standalone --require-ratified manifest+policy verifications executed and retained; evidence enforce no-structural-failures",
+   "disposition": "PASS",
+   "gate": "PB-R2-23"
+  },
+  {
+   "basis": "R2C-V1..V8 evidence complete; worktree immutable",
+   "disposition": "PASS",
+   "gate": "PB-R2-24"
+  },
+  {
+   "basis": "Acquisition envelope: approved hosts only, exact artifact population 39/39/38 + resolver, hash-enforced, job timeouts 75/75/30 bound resources",
+   "disposition": "PASS",
+   "gate": "PB-R2-25"
+  },
+  {
+   "basis": "Ruleset 26991619 live: 7 required contexts exact, no bypass actors, enforcement active",
+   "disposition": "PASS",
+   "gate": "PB-R2-26"
+  },
+  {
+   "basis": "Publication plan sealed: push exact head + one PR vs main; provider occurrence observed",
+   "disposition": "PASS",
+   "gate": "PB-R2-27"
+  },
+  {
+   "basis": "A+/AT-01..10, worktrees, branches preserved",
+   "disposition": "PASS",
+   "gate": "PB-R2-28"
+  },
+  {
+   "basis": "OD56 continuity reassessed - no new durability risk (provider failure is a correctness defect, not evidence loss)",
+   "disposition": "PASS",
+   "gate": "PB-R2-29"
+  },
+  {
+   "basis": "Holds intact; no tracked changes, reruns or corrections under this authority",
+   "disposition": "PASS",
+   "gate": "PB-R2-30"
+  }
+ ],
+ "schema": "r2p-gates/v1",
+ "summary": {
+  "fail": 0,
+  "partial": 0,
+  "pass": 30
+ }
+}

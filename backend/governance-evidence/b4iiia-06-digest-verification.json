@@ -1,0 +1,16 @@
+{
+ "accepted_membership_digest": {
+  "expected": "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753",
+  "recomputed": "f0ec242acc77af9f25040426d2b7dd3979e6bc3f4210190249c9505e7f428753"
+ },
+ "accepted_policy_digest": {
+  "expected": "1f2bc55c8d10797ce1aa9dccc6eebf4a7fe0e2e8e69fec43fd06583184f32350",
+  "recomputed": "1f2bc55c8d10797ce1aa9dccc6eebf4a7fe0e2e8e69fec43fd06583184f32350"
+ },
+ "algorithm": "SHA-256 over canonical_json_bytes(sorted(nodeids)) \u2014 governance.evidence_schema.membership_digest",
+ "note": "digests distinguish membership fingerprints from whole-file SHA-256; proposal artifacts are unratified",
+ "policy_algorithm": "SHA-256 over canonical_json_bytes(policy_canonical(policy)) \u2014 schema, default_disposition, sorted enforcement fields only",
+ "proposed_member_count": 1997,
+ "proposed_membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+ "proposed_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+}

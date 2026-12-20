@@ -1,0 +1,303 @@
+{
+ "artifact": "rehp1e0-architecture-and-boundary",
+ "schema": "rehp1e0-architecture/v1",
+ "created_utc_observed": "2026-12-12T13:39:04Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "dec": "DEC-REHP1E0-OD77",
+ "component_inventory": {
+  "modules_on_8539147b": [
+   "aec.py",
+   "aec_eval.py",
+   "budget_ledger.py",
+   "ci_association.py",
+   "disposition_policy.json",
+   "ecg_runner.py",
+   "ecg_spec.py",
+   "environment.py",
+   "evidence_observe.py",
+   "evidence_schema.py",
+   "execution_custody.py",
+   "input_profile.py",
+   "lineage.py",
+   "protected_manifest.json",
+   "publication.py",
+   "reporter.py",
+   "tei.py",
+   "temporal.py",
+   "uem.py",
+   "verify.py"
+  ],
+  "reusable_entry_points": {
+   "environment": "resolved_inventory(), build_record(), record_digest(), record_bytes(), compare_inventories() - env-identity/v1",
+   "evidence_observe": "observe(root, plan) - bounded read-only observation; observe-record/v1; plan_digest(); ObserveRefused/Malformed; reparse/symlink containment; findings bound",
+   "aec_eval": "evaluate_integrated(input) -> aec_eval-result/v1; supplied_records contract (uem_manifests, execution_records, ci_records, exception_records, stop_records, limitation_records, environment_records, temporal_events); observation contract; owner_acceptance ALWAYS NOT_EVALUATED - readiness information only",
+   "aec": "evaluate() - pure completeness evaluation (L2 contract)",
+   "tei/temporal": "tei.evaluate() ordering validation; temporal.envelope()/comparable() uncertainty envelopes",
+   "uem": "canonical_bytes(), record_identity(), manifest_digest(), occurrence_identity() - UEM identities",
+   "ci_association": "ci_ns_dir(), load_bindings/outcomes/associations/artifact_occurrences() - CI namespace records",
+   "verify": "CLI: manifest | policy | collection | evidence (--mode discovery|enforce) | change-inventory | tested-identity - G3 anchors",
+   "ecg_spec/ecg_runner/execution_custody/budget_ledger/lineage/input_profile": "ECG custody core (synthetic direct-child scope)",
+   "publication/reporter/evidence_schema": "create-only publication + reporter + schema substrate"
+  },
+  "limitations": "evaluate_integrated output = readiness info only (no acceptance binding); G3 executes per-leg anchors but emits no integrated occurrence verdict; no supplied-record assembly path exists; binding equality is not provenance attestation"
+ },
+ "g3_coverage_and_gaps": {
+  "covered": "manifest/policy ratified anchors every leg; tested-identity; change-inventory; complete collection; pass-or-approved-skip dispositions; env identity emit+check on 3 surfaces; artifact upload",
+  "remaining_1e_gaps": [
+   "occurrence-level integrated verdict record",
+   "supplied-record assembly from actual occurrences",
+   "cross-record binding-consistency verdict",
+   "observation plan convention for integrated runs",
+   "the integrated ACCEPTANCE operation itself (owner-facing)",
+   "create-only integrated verdict publication"
+  ]
+ },
+ "alternatives": {
+  "A_compose_runner": "NEW thin integrated_verify.py composing observe + evaluate_integrated + verify anchors + env contract + uem identities - composition over duplication; chosen",
+  "B_extend_aec_eval": "mutate ratified aec_eval contract - REJECTED (contract immutability; would require schema version bump + re-ratification)",
+  "C_new_parallel_engine": "duplicate evaluation logic - REJECTED (duplicated engines, drift risk, larger boundary)"
+ },
+ "recommended_architecture": {
+  "module": "backend/governance/integrated_verify.py (pure, bounded, stdlib-only)",
+  "flow": "occurrence refs -> assemble supplied_records (custody dirs + ci_association + env records) -> binding-consistency checks (commit/tree/run/attempt/job/env-key/collection/inventory/manifest/policy; observed/asserted/derived/unknown) -> evidence_observe.observe(root, declared_plan) -> evaluate_integrated(assembled input + observation) -> integrated verdict record (integrated-verify-result/v1) -> create-only write",
+  "contracts": {
+   "input": "occurrence identity refs + custody root + plan + expected bindings (independently supplied)",
+   "output": "integrated-verify-result/v1: verdict PASS/REFUSED/INCONCLUSIVE, findings, component results preserved, bindings report, owner_acceptance=NOT_EVALUATED, deterministic bytes"
+  },
+  "determinism": "no time/env/IO in evaluation path; sorted findings; canonical_bytes serialization; identical inputs -> identical digest",
+  "new_schemas": [
+   "integrated-verify-result/v1",
+   "integrated-verify-input/v1"
+  ]
+ },
+ "failure_disposition_contract": {
+  "success": "all components pass + bindings consistent + observation clean -> verdict PASS (verification verdict, NOT acceptance)",
+  "component_failure": "contained as component-failure finding; verdict cannot be PASS; provenance preserved per component",
+  "missing_mandatory_evidence": "findings -> verdict FAIL/INCONCLUSIVE (never PASS)",
+  "malformed": "ObserveMalformed/AECEvalRejected-class rejection -> REFUSED",
+  "digest_mismatch": "binding finding -> verdict cannot be PASS",
+  "binding_mismatch": "binding finding -> verdict cannot be PASS",
+  "incomplete_collection": "completeness finding -> verdict cannot be PASS",
+  "unapproved_skip": "policy finding -> verdict cannot be PASS",
+  "cancellation": "cancelled status preserved; precedence per existing authorities; never upgraded",
+  "unknown_unobservable": "classified UNKNOWN; never treated as PASS",
+  "legitimate_nonapplicability": "declared n/a honored only within declared scope",
+  "internal_error": "contained -> REFUSED; no crash-to-pass",
+  "conflicting_results": "conflicts preserved, not collapsed -> INCONCLUSIVE",
+  "publication_failure": "create-only write failure -> no verdict claimed; error surfaced",
+  "principle": "no unsuccessful or unknown mandatory condition converts to PASS; owner acceptance never inferred"
+ },
+ "binding_contract": {
+  "dimensions": [
+   "commit",
+   "tree",
+   "run",
+   "attempt",
+   "job",
+   "interpreter",
+   "environment_key",
+   "collection_identity",
+   "inventory_identity",
+   "evidence_schema",
+   "manifest_digest",
+   "policy_digest",
+   "custody_records"
+  ],
+  "classes": [
+   "observed",
+   "asserted",
+   "derived",
+   "unknown"
+  ],
+  "rule": "expected identities independently supplied; binding equality does not attest independent provenance; shared-principal/candidate-controlled limitations preserved"
+ },
+ "synthetic_execution_boundary": {
+  "max_permitted": "synthetic direct-child execution only (existing ECG capability); no process containment; no detached descendants; no production execution; no network; ORPHAN_RISK remains a disclosed limitation not a guarantee",
+  "pct": "ECG-PCT (Windows Job Object-class containment impl+verify) remains a separate mandatory PRE-ADOPTION gate - not required for 1E engineering; zero processes executed during OD77",
+  "g1r1": "G1-R1 independent authority separation remains mandatory before trusted enrollment/qualification/production"
+ },
+ "proposed_implementation_boundary": {
+  "files": [
+   {
+    "path": "backend/governance/integrated_verify.py",
+    "status": "NEW",
+    "responsibility": "integrated verification runner: assembly, binding checks, observe+evaluate invocation, verdict record, create-only writer",
+    "reuses": "evidence_observe, aec_eval, aec, tei, temporal, uem, environment, ci_association, evidence_schema, verify anchors",
+    "serves": "REQ-1E-01..09",
+    "necessity": "the missing integrated operation",
+    "compat": "additive; stdlib-only; no new deps",
+    "verification": "test file below"
+   },
+   {
+    "path": "backend/tests/test_governance_integrated_verify.py",
+    "status": "NEW",
+    "responsibility": "Tier-2 acceptance inventory (scenarios below)",
+    "reuses": "synthetic fixtures + existing record builders",
+    "serves": "REQ-1E-01..10 verification",
+    "necessity": "acceptance evidence",
+    "compat": "Tier-2 only; no Tier-1/policy impact",
+    "verification": "itself"
+   }
+  ],
+  "prohibited": [
+   "protected_manifest.json",
+   "disposition_policy.json",
+   ".github/workflows/ci.yml",
+   "any existing governance module",
+   "any ratified contract/schema",
+   "backend/governance-evidence/** (publication path only via verdict writer)",
+   "the 4 dirty worktree files",
+   "docs/** in implementation stage",
+   "any migration/dependency file"
+  ],
+  "boundary_statement": "exactly 2 new files, 0 modified files; open-ended boundary NOT authorized; if implementation requires more, a supplementary owner decision is mandatory"
+ },
+ "acceptance_inventory": {
+  "scenarios": [
+   [
+    "IV-S01",
+    "valid integrated verification happy path",
+    "REQ-1E-01..06",
+    "positive"
+   ],
+   [
+    "IV-S02",
+    "component result composition (aec+tei findings merge)",
+    "REQ-1E-04",
+    "positive"
+   ],
+   [
+    "IV-S03",
+    "execution binding consistency (commit/tree/run/attempt/job)",
+    "REQ-1E-05",
+    "positive"
+   ],
+   [
+    "IV-S04",
+    "environment binding consistency (env key + inventory digest)",
+    "REQ-1E-05",
+    "positive"
+   ],
+   [
+    "IV-S05",
+    "missing mandatory evidence -> not PASS",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S06",
+    "malformed evidence -> REFUSED",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S07",
+    "digest mismatch -> binding finding",
+    "REQ-1E-05/08",
+    "negative"
+   ],
+   [
+    "IV-S08",
+    "incomplete collection -> completeness finding",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S09",
+    "policy mismatch -> policy finding",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S10",
+    "component failure propagation -> contained, not PASS",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S11",
+    "cancellation propagation preserved",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S12",
+    "unknown/unobservable state -> UNKNOWN never PASS",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S13",
+    "legitimate nonapplicability within declared scope",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S14",
+    "deterministic output (identical inputs -> identical digest)",
+    "REQ-1E-06",
+    "positive"
+   ],
+   [
+    "IV-S15",
+    "create-only publication collision -> refusal",
+    "REQ-1E-07",
+    "negative"
+   ],
+   [
+    "IV-S16",
+    "publication failure -> no verdict claimed",
+    "REQ-1E-07/08",
+    "negative"
+   ],
+   [
+    "IV-S17",
+    "owner-acceptance separation (literal NOT_EVALUATED)",
+    "REQ-1E-06/08",
+    "positive"
+   ],
+   [
+    "IV-S18",
+    "synthetic execution restrictions honored",
+    "REQ-1E-09",
+    "positive"
+   ],
+   [
+    "IV-S19",
+    "conflicting component results -> INCONCLUSIVE, preserved",
+    "REQ-1E-08",
+    "negative"
+   ],
+   [
+    "IV-S20",
+    "backward compatibility (no ratified contract drift)",
+    "REQ-1E-10",
+    "positive"
+   ],
+   [
+    "IV-S21",
+    "cross-record binding mismatch -> finding",
+    "REQ-1E-05",
+    "negative"
+   ],
+   [
+    "IV-S22",
+    "internal evaluation error -> REFUSED not crash",
+    "REQ-1E-08",
+    "negative"
+   ]
+  ],
+  "projected_growth": "~26-30 new Tier-2 nodes (derived from 22 scenarios incl. param cases; exact count fixed at implementation DEC, not arbitrary)",
+  "proposed_test_file": "backend/tests/test_governance_integrated_verify.py"
+ },
+ "future_sequence": {
+  "OD78": "bounded implementation of the 2-file boundary + immutable local candidate verification (local full collection, env record, gov-exec accounting)",
+  "OD79": "controlled publication: branch + PR + predeclared expectations + exact-head provider verification (7 contexts)",
+  "OD80": "guarded integration: exact-head merge + fresh merged-main verification",
+  "OD81": "formal acceptance + baseline promotion (dual-digest fields under OD-E0-01) + authority-conditional closeout",
+  "later": "ECG-PCT implementation+verification (pre-adoption); G1-R1 qualification; RGH-1D final acceptance",
+  "fixtures": "synthetic occurrence fixtures assembled from retained custody records; no new external resources; approved resources only",
+  "mandatory_stops": "any contract mutation need, boundary overflow, unexpected provider behavior, custody loss -> STOP",
+  "no_future_execution": "no future-stage execution authorized by OD77"
+ }
+}

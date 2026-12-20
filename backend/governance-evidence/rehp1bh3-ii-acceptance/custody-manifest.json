@@ -1,0 +1,66 @@
+{
+ "schema": "custody-manifest/v1",
+ "artifact": "rehp1bh3-ii-acceptance-custody-manifest",
+ "assembled_utc_observed": "2026-12-07T16:56:02Z",
+ "authorization": "DEC-REHP-811..835",
+ "candidate": "40863037f89ee03483e848b09278468d5b543f46",
+ "merge_commit": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a parents [6feb456,40863037] tree 6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e; PR233 MERGED 2026-12-07T15:49:04Z",
+ "external_identities": {
+  "push_exit": "0; remote ref == candidate (verified post-push)",
+  "pr_ready_exit": "0; no CI triggered by ready transition (observed)",
+  "merge_exit": "0; --merge --match-head-commit verified",
+  "pr_run": "47843684108/1 pull_request head 4086303 merge cf99645 - all applicable legs green",
+  "main_run": "47858711758/1 push head 1d0647d - all six contexts executed success",
+  "backend_312": "job 146766794417 success 4869/10/0 exit0 tests 3695.61s job 62m45s otel 1.45.3; artifact 16082901954 zip sha256 53858bd7c4e1dd2af48d25b24fad2ecb0ab14494c9379a3ee4f9a38831aae7d4 @178988B",
+  "backend_314": "job 146766794891 success 4869/10/0 exit0 tests 3030.75s job 51m34s otel 1.45.3; artifact 16081662784 zip sha256 86f2ad398f84bad2e860f2922196615593fcf728561492c08ba9b55137da3dfd @178989B",
+  "package": "job 146766794504 success 9m09s; artifact atomic-dream-engine-nsis 16077107677 zip sha256 f95668327841f1ec12771e9e35deb760847985f412b8278376ac94f42f4d62be @76728582B; extracted setup.exe sha256 cea581d28984c7af52488b35ec46a506d9749564426c1874f67c48025355a1c1 @76724309B",
+  "frontend": "job 146766794400 success 31s",
+  "tauri_check": "job 146766794650 success 2m42s",
+  "changes": "job 146766637147 success 10s"
+ },
+ "self_digest": "excluded",
+ "entries": [
+  {
+   "path": "baseline-promotion.json",
+   "sha256": "39c0ad7cbdd55e41f8e47f747fedf2546a00c04e7e46d8368506c75d547b01fd",
+   "bytes": 2281,
+   "role": "promotion",
+   "note": "actual-time conditional baseline promotion record"
+  },
+  {
+   "path": "ci-artifacts-merged-main-1d0647d/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+   "sha256": "cea581d28984c7af52488b35ec46a506d9749564426c1874f67c48025355a1c1",
+   "bytes": 76724309,
+   "role": "installer",
+   "note": "fresh merged-main NSIS installer (hashed, not executed)"
+  },
+  {
+   "path": "ci-artifacts-merged-main-1d0647d/governance-evidence-backend-312-47858711758-1/evidence-backend-312.jsonl",
+   "sha256": "5d46607ba16c4e55d97b143a738ff4d735c92f895d081491ff4648563a5cdbbe",
+   "bytes": 3008150,
+   "role": "ci-312-canonical",
+   "note": "fresh merged-main backend-312 canonical"
+  },
+  {
+   "path": "ci-artifacts-merged-main-1d0647d/governance-evidence-backend-314-47858711758-1/evidence-backend-314.jsonl",
+   "sha256": "6afc9b91985cf3dc66789463e4a9f593a82a67fa21d5151a250ad7274fff40d3",
+   "bytes": 3008150,
+   "role": "ci-314-canonical",
+   "note": "fresh merged-main backend-314 canonical"
+  },
+  {
+   "path": "gate0a-checkpoint.json",
+   "sha256": "d4342f3934a04ee4ce93e990309e7fc014f18f839fb675c37a848c6eccdcb01c",
+   "bytes": 3865,
+   "role": "gate0a-checkpoint",
+   "note": "acceptance checkpoint binding DEC-REHP-811..835"
+  },
+  {
+   "path": "stage-r-dispositions.json",
+   "sha256": "d68c0ff9941f17f1963327e8919df5d7b69786202ae88fe17d298e776de88ab4",
+   "bytes": 8233,
+   "role": "stage-r",
+   "note": "individual R1-R24 + F120-F122 dispositions"
+  }
+ ]
+}

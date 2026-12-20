@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "execution": "6/6 pass on candidate tree",
+ "kind": "workflow-contract-verification/v1",
+ "limitation": "static contract verification, not a full Actions emulator",
+ "nodes": {
+  "test_r2_s136_workflow_expression_syntax": "no single-brace GitHub-context expression; every ${{ }} root is a recognized context/function",
+  "test_r2_s137_rendered_producer_consumer_path_equality": "emit/drift, requirements, d4-smoke/evaluate-smoke path pairs interpolate identically per leg",
+  "test_r2_s138_workflow_output_parent_prerequisites": "every generated dir initialized by the leg's init step before first dep/env write",
+  "test_r2_s139_workflow_cli_and_upload_contracts": "every dep_lock subcommand registered in main(); required upload paths point at produced dirs",
+  "test_r2_s140_workflow_cross_job_binding": "backend-312 envid output -> package needs path intact; dep-ref-producer/v1 binding present",
+  "test_r2_s141_workflow_applicable_failure_handling": "no enforce step or required upload carries continue-on-error; uploads fail closed + retained on failure"
+ }
+}

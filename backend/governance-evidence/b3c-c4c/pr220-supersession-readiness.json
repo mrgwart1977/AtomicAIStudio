@@ -1,0 +1,26 @@
+{
+  "artifact": "c4c-pr220-supersession-readiness",
+  "schema": "b3c-c4c-supersession/v1",
+  "created_utc": "2026-12-05T05:52:00Z",
+  "status": "READINESS SPECIFICATION ONLY — no action taken on PR #220; supersession requires separate explicit owner authorization (C-IV-D or later)",
+  "association": {
+    "original_pr": 220,
+    "original_candidate": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "original_tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "original_parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "original_failed_ci": 47395381228,
+    "original_failure_set": "1,771-node dependency-incompatibility failure set (opentelemetry-api 1.45.x incompatibility)",
+    "rr07": "recovery RR-07-A..E formally closed; dependency correction opentelemetry-api==1.45.3 landed on accepted main",
+    "dependency_corrected_main": "b49607276a2f9105a5f337c89fb3ae80f84fc25b",
+    "integration_candidate": "e2bdfa09fa5a51fc1e7b64103c9cf630b788c8b3 (exact original 3-blob delta replayed onto corrected main)",
+    "integration_pr": 223,
+    "exact_head_verification": "PR-CI 47470068644 success (all enforce steps)",
+    "merged_main_checkpoint": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "merged_main_ci": "47481249582 success — all six contexts executed",
+    "membership_promotion": "1,997 -> 2,190 digest 5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a"
+  },
+  "substance": "PR #223 delivered the identical governance change content that PR #220 proposed; the original failed for dependency reasons since corrected; the original candidate's three blobs landed byte-identical",
+  "proposed_future_disposition": "close PR #220 as superseded by PR #223, retaining its branch and all evidence; recommend a single closing comment recording this association — subject to explicit owner authorization",
+  "current_state": {"pr220": "OPEN head 699e34c unchanged", "branch": "retained", "evidence": "ci-artifacts-pr220-699e34c/ + governance-evidence/c4b-* records preserved"},
+  "forbidden_until_authorized": ["close", "comment", "relabel", "edit", "merge", "rebase", "branch deletion"]
+}

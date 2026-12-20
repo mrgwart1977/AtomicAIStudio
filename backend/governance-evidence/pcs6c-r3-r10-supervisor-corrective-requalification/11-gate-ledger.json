@@ -1,0 +1,52 @@
+{
+ "gates": {
+  "RR10-01": "PASS",
+  "RR10-02": "PASS",
+  "RR10-03": "PASS",
+  "RR10-04": "PASS",
+  "RR10-05": "PASS",
+  "RR10-06": "PASS",
+  "RR10-07": "PASS",
+  "RR10-08": "ASSESSED",
+  "RR10-09": "PASS",
+  "RR10-10": "PASS",
+  "RR10-11": "PASS",
+  "RR10-12": "ASSESSED",
+  "RR10-13": "ASSESSED",
+  "RR10-14": "PASS",
+  "RR10-15": "PASS",
+  "RR10-16": "ASSESSED",
+  "RR10-17": "ASSESSED",
+  "RR10-18": "ASSESSED",
+  "RR10-19": "PASS",
+  "RR10-20": "ASSESSED",
+  "RR10-21": "PASS",
+  "RR10-22": "PASS",
+  "RR10-23": "ASSESSED",
+  "RR10-24": "PASS",
+  "RR10-25": "FAIL",
+  "RR10-26": "PASS",
+  "RR10-27": "PASS",
+  "RR10-28": "ASSESSED",
+  "RR10-29": "PASS",
+  "RR10-30": "PASS"
+ },
+ "derived": {
+  "total": 30,
+  "PASS": 20,
+  "ASSESSED": 9,
+  "FAIL": 1
+ },
+ "notes": {
+  "RR10-08": "failed OD148 artifact+env preserved unmodified",
+  "RR10-12": "OD146 stop disposition carried forward; F-2-791 registered",
+  "RR10-13": "F-2-795/796 registered",
+  "RR10-16": "stdhandle correction implemented+dev-proven; not revalidated under mandatory",
+  "RR10-17": "output preservation corrected in dev; unvalidated under mandatory",
+  "RR10-18": "deadline hierarchy + abort implemented and abort PROVEN; harness crashed post-abort (F-2-796)",
+  "RR10-20": "native RDCW observer implemented; resource defect F-2-795 found under mandatory load",
+  "RR10-23": "T0-T3 instrumentation implemented; no mandatory latency data (VS-01 pre-workload)",
+  "RR10-26": "mandatory-stop enforcement PROVEN (19+9 NOT-EXECUTED)",
+  "RR10-28": "readiness assessed — artifact NOT QUALIFIED"
+ }
+}

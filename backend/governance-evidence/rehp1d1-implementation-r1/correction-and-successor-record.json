@@ -1,0 +1,60 @@
+{
+  "record": "rehp1d1-r1-correction-record",
+  "authority": "DEC-REHP1D1-R1-OD72 + OD-1D-02 (fail-closed env artifact retention; 4th-file static-test authorization)",
+  "f_1d_b1_correction": {
+    "action": "all three env uploads now if-no-files-found: error (fail-closed) under if: always() && !cancelled(); workflow-static test extended (authorized 4th file backend/tests/test_governance_verifier.py): error-marker count 2->5, env emit blocks==3 with check, env upload blocks==3 with error+always()&&!cancelled()+no continue-on-error; existing assertions preserved (upload_blocks==2 governance-evidence, --mode enforce==2, no junitxml)",
+    "semantics": "successful emit + failed execution -> upload still runs (always), file present, retained, job failure unmasked; failed emit -> job already failed, upload runs and reports missing-file error (explicit identification, not obscured); cancelled -> upload skipped (legitimately nonapplicable); successful applicable job cannot silently lack artifact"
+  },
+  "f_1d_15_17": {
+    "F-1D-15": "entries carry name (normalized) AND name_reported (raw) + version + status; both digests cover full canonical entries incl. raw reported names - digest claims match canonical inputs (ENV-R1-04/R1-05)",
+    "F-1D-16": "resolved_inventory.completeness added: 'complete' iff all entries ok AND zero conflicting duplicates; 'incomplete' otherwise - structurally valid records remain diagnostic, never silently upgraded; completeness recompute enforced in validate_record (ENV-R1-06/R1-07/R1-13)",
+    "F-1D-17": "A13 documented-equivalence semantics implemented: compare_records.documented_equivalence {basis:'same interpreter version + same resolved dep set + same source', equal:bool, claim:'documented equivalence class only - not byte-exact/integrity/full-machine'} - replaces blanket not-claimed with the ratified documented class; never infers full equivalence (ENV-R1-08)"
+  },
+  "f_1d_18_20": {
+    "F-1D-18": "31 OD71 nodes = 24 primary scenarios (T04 parameterized x5) + 3 supplementary + ... exact mapping published in OD71 record; +11 R1 nodes this stage",
+    "F-1D-19": "chronology: dev commits in AtomicAIStudio-rehp1d; 9d140454 (first freeze) superseded pre-V7 by 9b2f481a (env-path/warn correction); V1-V8 ran on 9b2f481a",
+    "F-1D-20": "fixture copy: approved vendor ffmpeg dir copied main-worktree -> rehp1d worktree (9 ship files; ffmpeg fcdcbcb2, ffprobe 813f890c); no downloads; venv shared via cwd shadowing (no install)"
+  },
+  "f_1d_21_26": {
+    "F-1D-21": "classifier ci-classify/v1: ^.github/workflows/ -> backend+tauri+package groups; on future PR: changes, backend-312, backend-314, tauri-check, package execute; frontend legitimately skips; governance-accept evaluates; PREDECLARED applicability",
+    "F-1D-22": "OD71 candidate 9b2f481a/tree fd767f89/parent e4dc7d6b; superseded dev commit 9d140454 preserved in branch ancestry",
+    "F-1D-23": "OD71 package 4 entries verified byte-exact (manifest 77bc8ee6, receipt @23:33:40Z)",
+    "F-1D-24": "V4/V5 commands+435/435 reconciled",
+    "F-1D-25": "retain_bytes corrected: process-owned partial name (.partial-<pid>) - concurrent writers can't falsely collide on partial; foreign leftover partial identifiable not silently consumed; final publication still atomic os.link + O_EXCL; ENV-R1-09/R1-10",
+    "F-1D-26": "local binding: commit/tree asserted provenance captured and preserved for local; CI fields null for local; validation rejects local+non-null-CI; ENV-R1-11"
+  },
+  "duplicate_semantics_correction": "identical_duplicates keyed on normalized (name,version) not raw tuple - same normalized identity with differing reported spelling now correctly classified identical (R1-04 defect found+corrected in corrective dev)",
+  "successor": {
+    "commit": "e60e9ce5631fce7538398d714a452c140e63b37e",
+    "tree": "a9491c38561edaa39cee776c9d8670e564ab6eff",
+    "parent": "9b2f481a8e4411ce036f4e2eba104207d8c132c4 (direct descent from verified OD71 candidate - no amend/rebase/rewrite)",
+    "diff_vs_parent": "4 files +177/-34",
+    "cumulative_vs_main": "4 tracked files: environment.py (new), test_governance_environment.py (new), ci.yml (modified), test_governance_verifier.py (modified - authorized 4th file)"
+  },
+  "r1_verification": {
+    "R1-V1": "PASS - ruff clean; YAML parse; boundary exactly 4 files; h7 statics consistent",
+    "R1-V2": "PASS - 5,010 collected = 4,968 + 42 env nodes (31 OD71 + 11 R1)",
+    "R1-V3": "PASS - 42/42 env contract tests",
+    "R1-V4": "PASS - governance batch 446/446 (435 + 11 new)",
+    "R1-V5": "PASS - verifier incl. extended h7 statics",
+    "R1-V6": "PASS - manifest/policy --require-ratified no-structural-failures",
+    "R1-V7": "PASS - canonical python -m pytest tests -q -rs: 5,010 collected; 4,993 passed; 17 skipped (established set); 0 failed; exit 0; 30m09s",
+    "R1-V8": "PASS - clean tracked state; successor immutable; all preservation intact"
+  },
+  "tier2": "404 -> 446 (42 new nodes); Tier-1 2,190+12 + policy unchanged; baseline NOT promoted",
+  "env_r1_mapping": {
+    "ENV-R1-01": "test_h7_workflow_enforcement_statics extension (static, test_governance_verifier.py) + semantics via emit/check hard-fail",
+    "ENV-R1-02": "test_h7 extension (existing assertions preserved+extended)",
+    "ENV-R1-03": "test_r1_03_upload_retention_statics (static check; provider-pending)",
+    "ENV-R1-04": "test_r1_04_normalized_spelling_variants_in_inventory",
+    "ENV-R1-05": "test_r1_05_raw_metadata_in_record_digest_scope",
+    "ENV-R1-06": "test_r1_06_conflicting_duplicates_not_acceptance_eligible",
+    "ENV-R1-07": "test_r1_07_missing_metadata_completeness",
+    "ENV-R1-08": "test_r1_08_documented_equivalence_boundary",
+    "ENV-R1-09": "test_r1_09_concurrent_retention_writers",
+    "ENV-R1-10": "test_r1_10_interrupted_partial_identifiable_not_blocking",
+    "ENV-R1-11": "test_r1_11_local_vs_ci_binding_semantics",
+    "ENV-R1-12": "test_r1_12_independent_binding_rejection",
+    "supplementary": "test_r1_13_incomplete_flag_validated_for_consistency"
+  }
+}

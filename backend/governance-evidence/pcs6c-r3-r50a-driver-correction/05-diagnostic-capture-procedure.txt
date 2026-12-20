@@ -1,0 +1,11 @@
+R50A DIAGNOSTIC-CAPTURE PROCEDURE (prospective, invocation-level)
+Any future admitted driver invocation MUST be launched with simultaneous
+capture so no second invocation is ever needed:
+  python.exe <driver> > <stage>-driver-stdout.log 2> <stage>-driver-stderr.log
+  echo %ERRORLEVEL% > <stage>-driver-exit.txt   (cmd) or $? equivalent
+Capture: stdout, stderr (traceback emits there), exit status, start/exit
+timestamps, PID, and any partial results file the driver wrote before
+failure. Driver failure leaves whatever partial JSON it wrote — preserved,
+not re-generated. In this CLI the equivalent is `python ... 2>&1 | tee log`
+plus ${PIPESTATUS[0]} — the pipeline exit status is the process exit status,
+never masked.

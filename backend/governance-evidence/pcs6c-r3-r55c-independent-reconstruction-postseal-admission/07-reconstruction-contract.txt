@@ -1,0 +1,53 @@
+=== RECONSTRUCTION CONTRACT + PATH VALIDATION (§46-§55) ===
+
+METHOD: FULL UNSAMPLED STREAMING RECONSTRUCTION AND LOGICAL-
+PATH RESOLUTION. Physical materialization NOT authorized —
+0 payload files written anywhere. No full-restore claim.
+
+Per-destination coverage (§47): 3,182 objects + index +
+metadata + 3,926 logical mappings + 744 dup refs + all
+historical-state bindings. No sampling.
+
+STREAMING SEMANTICS (§48): every logical file reconstructible =
+its index row resolves to a destination-local content object
+whose COMPLETE byte stream was read and whose sha256+size equal
+the trusted expected identity — bytes proven, not just listed.
+Index semantics: header binds source inventory sha + counts;
+each row {sha256, bytes, refs[]}. Reconstruction: ref ↦
+objects/<sha256>. Historical-state identity = sha256+size
+binding per logical ref (state fixed at inventory seal).
+
+DEDUP (§49): one full content verify per unique object per
+destination + complete mapping validation — 3,182 physical
+reads vs 3,926 logical mappings reported SEPARATELY (10/11).
+
+INDEPENDENCE (§50-§53): each occurrence self-contained;
+resolver contract = every content open asserted inside its
+own GENROOT (path-prefix enforced in open_content) — original
+sources and the other destination UNOPENABLE by construction;
+no shared cache; shared immutable expectation = sealed
+inventory sha/digest only (identified trust anchor, never a
+content source). Primary↔backup content fallback impossible:
+resolver would refuse. Original sources remained fully
+present — independence established by resolver boundary, not
+by mutation (§52 compliant; no rename/disconnect trick).
+
+TRUST AUTHORITY (§51): sealed expected identities = inventory
+sha 33142759… + index sha 67a39a98… + metadata sha b1bd3b9…
+(index verified byte-for-byte before use as mapping authority).
+
+PATH VALIDATION (§54) over all 3,926 logical refs per dest:
+  escapes '..': 0 | reserved names: 0 | bad-char components: 0
+  case-insensitive collisions: 0 | overlength: 0
+  ABSOLUTE refs: 63 (59 D:\AtomicAIStudio-Tools + 4 repo-abs
+    singletons) — ARCHIVAL identities, not verbatim-materializable;
+    restoration requires root-relocation mapping (documented
+    transformation: <drive>:\ → <restoreroot>\<drive>\);
+    NO ambiguity — each maps to exactly one verified object.
+Logical identity ≠ Windows-materializable path: distinction
+preserved; no silent normalization of historical identifiers.
+
+PHYSICAL-RESTORATION LIMITATION (§55): retention contract
+preserves content bytes + logical path + size only — NOT
+directory attrs/timestamps/ACLs (never retained). No
+mandatory property requires materialization now.

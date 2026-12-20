@@ -1,0 +1,69 @@
+{
+ "artifact": "rehp1civ-b-implementation",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-11T02:20:28Z",
+ "root": "backend/governance-evidence/rehp1civ-b-implementation",
+ "note": "OD58 Outcome D \u2014 historically BLOCKED package; original Formal F failure permanently preserved; sealed under DEC-REHP1C4BI-R1-OD59 s4",
+ "entries": [
+  {
+   "path": "formal-f-mandatory-stop-record.json",
+   "sha256": "49aa5fdaa25378add7c4faeb177b67dd63e4ae5ae7bc237e592c5fa8a2d37701",
+   "bytes": 3238
+  },
+  {
+   "path": "od58-additive-correction.json",
+   "sha256": "419e031da99565fb6fd6f1285b7f40d2583abdba1e7e7c24c50c7b1f003cc854",
+   "bytes": 1654
+  },
+  {
+   "path": "od58-invocation-record.json",
+   "sha256": "4a41ef7460f5819f8a89bac27306185c4f9da07cb48736c09764e2ee2468b234",
+   "bytes": 3535
+  },
+  {
+   "path": "verification-plan.json",
+   "sha256": "8af178d39e9ab260906c90bcf25c1c549346fc9123cfd98d0a5a59df42fafeea",
+   "bytes": 3569
+  },
+  {
+   "path": "raw/A_collect.txt",
+   "sha256": "db3147479ea2d59f90c950c57f96dc409adf14b834b2ecd7844c215a302dea2a",
+   "bytes": 379944
+  },
+  {
+   "path": "raw/B_focused.txt",
+   "sha256": "e52949b8456774b93b4173a1b0d8e4861db87b1e199bcdd21e1628ecfc170aab",
+   "bytes": 1303
+  },
+  {
+   "path": "raw/C_l2.txt",
+   "sha256": "c3adf56e9075311b832fe65e98a4315ef3e1e7299c641b4e79b3c72fff3179f8",
+   "bytes": 1383
+  },
+  {
+   "path": "raw/D_infra.txt",
+   "sha256": "1eb71f0904d4f64d362411f464f4f2cae046f67dccce7fdee579be3a4d596de2",
+   "bytes": 1384
+  },
+  {
+   "path": "raw/E_changeinv.txt",
+   "sha256": "2a95f5e2fbac7b735b3daccf8b3ff0802568d6cccb873f424005e586d31821d3",
+   "bytes": 687
+  },
+  {
+   "path": "raw/E_manifest.txt",
+   "sha256": "e260bd5d69c5a0fcfd276714cf9e4f426a89d150974192254ab395e896f8b01a",
+   "bytes": 111
+  },
+  {
+   "path": "raw/E_policy.txt",
+   "sha256": "577b047a5e82edb75a68c3e04bd97e549e54cfc5f2cbcc41bde4b9fd052f391d",
+   "bytes": 109
+  },
+  {
+   "path": "raw/F_full.txt",
+   "sha256": "77a0b5eb783f087744134ce36b21918609ed551b354dea8a716e80ac145b40b8",
+   "bytes": 12396
+  }
+ ]
+}

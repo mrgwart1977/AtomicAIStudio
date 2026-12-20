@@ -1,0 +1,9 @@
+OD202 REGISTRATION (registered exactly once; OD201 verified present)
+Authority: DEC-PCS6CR3R55B-OD202 — PREPARATION ONLY.
+Zero: behavioral executions / archive creation / encryption / key
+generation / private-identity access / destination writes /
+transfers / repository publication. Read-only + new local
+governance records permitted and used.
+R55A package: pcs6c-r3-r55a-custody-archive-architecture, manifest
+sha256 2b3f9552fc121a582499c33a8f8eb49a74acf43d89725898d6878c9
+2ba5a498d — verified 3/3 (independent hash verification, R55B).

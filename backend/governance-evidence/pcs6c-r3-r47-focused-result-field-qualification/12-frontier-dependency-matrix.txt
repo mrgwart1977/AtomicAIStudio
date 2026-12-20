@@ -1,0 +1,28 @@
+REMAINING-FRONTIER DEPENDENCY ASSESSMENT — VS-16..VS-36 (21 cases)
+Cross-case prerequisites: NONE. Every case builds its own fixtures
+(mkfix), case dir, config, supervisor — self-contained; the only
+shared state is CaseLedger (fresh per ENV) which records, not gates.
+Sequencer cases VS-27/34/36 require co-located sequencer.py (staged
+e6f7b4a0). Roster order matters only for abort-suppression semantics,
+never for prerequisites.
+Per-case independent admissibility (static + pattern evidence):
+  VS-16 delete+still-missing — independent
+  VS-17 poisoned workload sha -> REFUSED-IDENTITY — independent
+  VS-18 latency-qualified — independent (R44 PASS evidence)
+  VS-19 custom kill-tree — independent
+  VS-20 nviol==1 — independent
+  VS-21 io markers — independent
+  VS-22 descendant io — independent
+  VS-23/24/33 transient/delete/burst + violation — independent
+  VS-25 poisoned runtime sha — independent
+  VS-26 hang -> DEADLINE-BREACH (wl_bound_s=3) — independent
+  VS-27/34/36 nested sequencer — independent (sequencer staged)
+  VS-28 post-window mutation — independent
+  VS-29/30/31 observer stats (60s/8s/deletion) — independent
+  VS-32 10-cycle supervisor loop — independent
+  VS-35 ownership-timeout — independent
+RECOMMENDATION: Option A — independent frontier slice
+CASES_ONLY="VS-16,...,VS-36" admissible via native split(","); ~2-3
+min vs ~31min full P3B. Value: exercises all 21 never-under-r5 cases
+cheaply — surfaces any remaining latent defects before paying the
+30-min VS-01 cost in the mandatory final complete P3B.

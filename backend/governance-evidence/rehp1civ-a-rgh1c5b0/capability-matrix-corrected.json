@@ -1,0 +1,170 @@
+{
+ "schema": "rgh1c5b0-capability-matrix/v1",
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "note": "Corrected matrix for a write-collaborator dev principal vs fork-only dev principal vs owner. Sources: GitHub permission docs, REST permission tables, live read-only metadata.",
+ "rows": [
+  [
+   "capability",
+   "dev_collaborator_write",
+   "dev_fork_only",
+   "owner_admin"
+  ],
+  [
+   "read repo contents",
+   "yes",
+   "yes (public)",
+   "yes"
+  ],
+  [
+   "push dev branches",
+   "yes (upstream)",
+   "yes (fork only)",
+   "yes"
+  ],
+  [
+   "protected-main integration",
+   "NO without approval (required_reviews=1); CAN merge after approval",
+   "NEVER (no write)",
+   "yes"
+  ],
+  [
+   "create/update PRs",
+   "yes",
+   "yes (cross-repo)",
+   "yes"
+  ],
+  [
+   "submit reviews",
+   "yes (counts on others' PRs)",
+   "yes (counts only if write — fork dev reviews do NOT satisfy required reviews)",
+   "yes"
+  ],
+  [
+   "dismiss reviews",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "merge approved PR",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "approve own PR",
+   "no (platform)",
+   "no",
+   "no"
+  ],
+  [
+   "releases create/edit/delete",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "tags create/delete",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "modify workflows",
+   "yes",
+   "only in fork",
+   "yes"
+  ],
+  [
+   "workflow dispatch/rerun/cancel",
+   "yes",
+   "no (upstream); yes (fork)",
+   "yes"
+  ],
+  [
+   "artifact read",
+   "yes",
+   "yes (public repo)",
+   "yes"
+  ],
+  [
+   "artifact deletion",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "commit statuses write",
+   "yes (statuses:write)",
+   "no",
+   "yes"
+  ],
+  [
+   "check runs create",
+   "no (apps only)",
+   "no",
+   "no"
+  ],
+  [
+   "repo secrets manage",
+   "no",
+   "no",
+   "yes"
+  ],
+  [
+   "direct secret value retrieval",
+   "no (write-only, none exist)",
+   "no",
+   "no (write-only)"
+  ],
+  [
+   "workflow-mediated secret exposure",
+   "conditional (if secrets configured + can modify workflows)",
+   "no (fork PRs get no secrets)",
+   "conditional"
+  ],
+  [
+   "environments/deployments",
+   "yes (via workflows)",
+   "no",
+   "yes"
+  ],
+  [
+   "packages publish",
+   "yes",
+   "no",
+   "yes"
+  ],
+  [
+   "repo administration/settings",
+   "no",
+   "no",
+   "yes"
+  ],
+  [
+   "rulesets",
+   "no",
+   "no",
+   "yes"
+  ],
+  [
+   "collaborators",
+   "no",
+   "no",
+   "yes"
+  ],
+  [
+   "repo deletion",
+   "no",
+   "no",
+   "yes"
+  ],
+  [
+   "required-check context publication",
+   "indirect (via runs)",
+   "indirect (via runs)",
+   "indirect"
+  ]
+ ]
+}

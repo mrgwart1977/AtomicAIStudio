@@ -1,0 +1,46 @@
+{
+ "artifact": "rehp1civ-a-r551-vfreeze",
+ "schema": "rehp1civ-a-r551-vf/v1",
+ "created_utc_observed": "2026-12-08T19:30:00Z",
+ "candidate": "10951e334456855e9e1a6eb42d0f008bd6f85f3d",
+ "tree": "37ecac221750a39dd5b6b20ce8e4bbeea59f19d9",
+ "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "environment": "backend/.venv-r544 (Python 3.14.7; pytest 9.2.0; sqlalchemy 2.1.10; fastapi 0.165.2; opentelemetry-api 1.45.3; editable->r544 worktree via venv-wide finder)",
+ "fixture": "vendor/ffmpeg/bin sha256 fcdcbcb2496582fc683ab096346d8e2d6c54409c8d2893c55ce51b82bc48cd4b (n9.0.2, 9 files verified)",
+ "workdir": "C:/Projects/atomic-ai-studio/AtomicAIStudio-r544/backend",
+ "python": ".venv-r544/Scripts/python",
+ "inventory": {
+  "V1-R551": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests --collect-only -q",
+   "expect": "exactly 4,931 node ids = 4,929 predecessor + tests/test_c5b_export_cancel.py::test_fr01_atomic_ordinary_failure_arbitration + tests/test_c5b_export_cancel.py::test_fr02_integrity_unknown_and_cleanup_precedence; exit 0",
+   "count": 1
+  },
+  "V2-R551": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests/test_c5b_export_cancel.py tests/test_c5b_export.py tests/test_jobs.py tests/test_a4_motion_clips.py tests/test_c3_staged_export.py -x -q",
+   "expect": "110 passed (14+25+71), 0 failed, exit 0",
+   "count": 1
+  },
+  "V3-R551": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests/test_governance_verifier.py tests/test_governance_reporter.py -x -q",
+   "expect": "all collected pass, 0 failed, exit 0; actual collected count recorded (118 test functions statically counted, parametrization may expand)",
+   "count": 1
+  },
+  "V4-R551": {
+   "ops": [
+    ".venv-r544/Scripts/python -m governance.verify manifest --manifest governance/protected_manifest.json --require-ratified — expect exit 0",
+    ".venv-r544/Scripts/python -m governance.verify policy --policy governance/disposition_policy.json --require-ratified — expect exit 0",
+    ".venv-r544/Scripts/python -m governance.verify change-inventory --base 15367c35c6c93de6b17fd41a3d9a92d49ec7c82f --head HEAD --repo C:/Projects/atomic-ai-studio/AtomicAIStudio-r544 — expect inventory == 3 authorized files"
+   ],
+   "count": "3 verifier invocations within V4 logical stage"
+  },
+  "V5-R551": {
+   "cmd": ".venv-r544/Scripts/python -m pytest tests -q",
+   "expect": "4,931 collected; projected 4,914 passed + 17 skipped + 0 failed (retained F-R5 local evidence 4900p/17s/0f at 4,917 + 14 verified-passing additions); exit 0; ANY unexpected skip/xfail/xpass/failure/missing/extra identity -> STOP",
+   "count": 1
+  }
+ },
+ "evidence_dir": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r551/",
+ "exit_custody": "each op: actual process exit status captured via shell $? immediately — no pipeline masking",
+ "mandatory_stop": "any unexpected result; no retry, no supplement, no repair",
+ "zero_source": true
+}

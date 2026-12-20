@@ -1,0 +1,57 @@
+{
+ "stage": "pcs6c-r3-r11",
+ "doc": "13-execution-accounting",
+ "schema": "accounting/v2",
+ "recorded": "2026-12-16T04:56:04.400216+00:00",
+ "method": "counts measured from cases/*/out/events.jsonl launched-suspended events",
+ "dev": {
+  "case_invocations": 11,
+  "workload_launches": 13,
+  "builds": 0,
+  "invalid_soak_launches_discarded": 4
+ },
+ "mandatory": {
+  "supervisor_invocations": 19,
+  "workload_launches": 16,
+  "per_case": {
+   "VS-01": 1,
+   "VS-02": 1,
+   "VS-03": 1,
+   "VS-04": 1,
+   "VS-05": 0,
+   "VS-06": 1,
+   "VS-07": 1,
+   "VS-08": 0,
+   "VS-09": 1,
+   "VS-10": 1,
+   "VS-11": 1,
+   "VS-12": 1,
+   "VS-13": 1,
+   "VS-14": 1,
+   "VS-14B": 0,
+   "VS-15": 1,
+   "VS-16": 1,
+   "VS-17": 0,
+   "VS-18": 1,
+   "VS-19": 1,
+   "VS-20..36": 0
+  },
+  "notes": {
+   "VS-08": "violation at t=1.0s before workload launch \u2014 integrity precedence, 0 launches",
+   "VS-11": "suspended-create then assign-fail refusal \u2014 suspended-never-resumed counted",
+   "VS-19": "UNAUTHORIZED \u2014 launched after VS-18 unexpected failure (F-2-798)"
+  },
+  "reruns": 0,
+  "duration_s": 1873,
+  "harness_crash": "F-2-799 at VS-20 bookkeeping"
+ },
+ "ceilings": {
+  "mand_launches": "16/80",
+  "combined_launches": "29 + 4 discarded dev = 33/110",
+  "mand_invocations": "20/55",
+  "combined_invocations": "31/100",
+  "builds": "0/4",
+  "duration": "~31min/180min"
+ },
+ "residual_processes": "zero (verified post-crash: no supervisor2/harness2/wl_ alive)"
+}

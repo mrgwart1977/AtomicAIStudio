@@ -1,0 +1,15 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "kind": "program-chronology/v1",
+ "preservation": "all original dispositions preserved; failed candidates and occurrences never reclassified",
+ "stages": {
+  "OD100": "candidate preparation (101/838)",
+  "OD101": "MANDATORY STOP Outcome C - stale closure assertions (102/844)",
+  "OD102": "first corrected successor c90b528 (103/856)",
+  "OD103": "MANDATORY STOP Outcome C - OD77 parent closure record discovered (104/863)",
+  "OD104": "manifest-driven authority reconciliation + successor bf45329 (105/876)",
+  "OD105": "exact publication + PR #250 initial qualification (106/886)",
+  "OD106": "Outcome B - merge a65e2291 verified, occurrence 49157399437/1 cancelled backend-314 75m11s (107/899)",
+  "OD107": "supplementary attempt 49157399437/2 fully qualified (108/922)"
+ }
+}

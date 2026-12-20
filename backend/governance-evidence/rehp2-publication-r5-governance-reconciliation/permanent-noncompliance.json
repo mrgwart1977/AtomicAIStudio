@@ -1,0 +1,10 @@
+{
+ "additional_registration": "F-2-195 \u2014 V7-c canonical execution authority absent (see execution-authority.json); OD93 canonical qualification is authority-noncompliant independent of technical results",
+ "authority": "DEC-REHP2-P-R5-OD95",
+ "basis": "OD94 authorization section 11: \"If mandatory concurrent evidence is absent, stop before push.\" Literal overlapping-operation evidence was absent (no multi-process/thread racing test exists); only sequential post-state coverage was demonstrated. RP-R4-15 was dispositioned PASS on equivalence reasoning; publication proceeded to push 033ad51..ccac2f23 at 2026-12-13 ~05:0xZ.",
+ "distinction": "technical atomicity reasoning (os.link serializes interleavings to tested post-states) is sound engineering argument but does not satisfy the literal executable evidence requirement; the distinction between reasoning and demonstrated overlapping execution is permanent",
+ "finding": "F-2-181",
+ "kind": "noncompliance-record/v1",
+ "permanence": "not waivable, not reclassifiable; preserved forever alongside successful technical evidence",
+ "record": "OD94 PUBLICATION AUTHORIZATION NONCOMPLIANCE \u2014 MANDATORY CONCURRENT PUBLICATION EVIDENCE ABSENT \u2014 REQUIRED PREPUBLICATION STOP NOT OBSERVED."
+}

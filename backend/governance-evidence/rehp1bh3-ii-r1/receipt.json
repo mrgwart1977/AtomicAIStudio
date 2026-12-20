@@ -1,0 +1,23 @@
+{
+ "schema": "custody-receipt/v1",
+ "artifact": "rehp1bh3-ii-r1-outer-receipt",
+ "issued_utc_observed": "2026-12-07T14:21:03Z",
+ "authorization": "DEC-REHP-761..785",
+ "custody_dir": "backend/governance-evidence/rehp1bh3-ii-r1/",
+ "manifest": {
+  "path": "custody-manifest.json",
+  "sha256": "82b45f9d1e54d5f5d8fa06545e8bb6081b6f2d0e2fcbc6606c0e4a0d8d862e65",
+  "bytes": 5143,
+  "self_digest": "excluded by contract",
+  "entries": 19,
+  "independent_verification": "PASS - all sha256+bytes recomputed match"
+ },
+ "key_identities": {
+  "candidate_commit": "40863037f89ee03483e848b09278468d5b543f46",
+  "original_F_canonical": "be9e7d376684e05430b0d91f7d9d4bba5255aacecf755e9558000a093b37662a @3009272B (exit 1)",
+  "original_F_console": "1e5a40a2841ffd21cde66dbfaa9c839c8d97a2817ca2d286261e530ebcdab32a @12370B",
+  "F-R1_canonical": "ee63ea60faad3ecd0883d37ce69259d628f49ec59dc42ead1d1fd400470ca487 @3009272B (exit 0)",
+  "F-R1_console": "0e8e00eef4d15b67999211a0bd145f425b4f144d7da9df3b3c945380e2e003fe @11587B"
+ },
+ "statement": "reconciliation + single conditional F-R1 complete; original failure preserved; no overwrite of original evidence; Formal G held"
+}

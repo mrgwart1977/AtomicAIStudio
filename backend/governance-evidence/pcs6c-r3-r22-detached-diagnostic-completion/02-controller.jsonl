@@ -1,0 +1,6 @@
+{"t": 1797471515.499242, "mono": 403722.281, "phase": "wa", "step": "launch"}
+{"t": 1797471530.9721138, "mono": 403737.75, "phase": "wa", "status": "EXITED", "state": {"status": "EXITED", "child_pid": 23692, "exit_code": 0, "elapsed_s": 15.469}, "heartbeat": true}
+{"t": 1797471530.9721138, "mono": 403737.75, "phase": "wa", "launcher_props": true}
+{"t": 1797471530.9773536, "mono": 403737.75, "phase": "wa", "results": {"WA-01": "PASS", "WA-02": "PASS", "WA-03": "PASS", "WA-04": "PASS", "WA-05": "PASS", "WA-06": "PASS", "WA-08": "PASS", "WA-07": "PASS"}, "all_pass": true}
+{"t": 1797471531.7829168, "mono": 403738.562, "phase": "gate", "cleanup": false, "sweep": "{\n    \"ProcessId\":  48644\n}\n"}
+{"t": 1797471531.7849424, "mono": 403738.562, "phase": "complete", "gate": {"wa": true, "launcher_props": true, "cleanup": false, "vs12_admitted": false, "stop": "cleanup-not-verified"}}

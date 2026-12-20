@@ -1,0 +1,33 @@
+{
+ "artifact": "rehp1bh12-recovery3-pre-correction-spec",
+ "schema": "rehp1bh12rec3-precorr/v1",
+ "deliverables": [28, 29, 30],
+ "created_utc_observed": "2026-12-07T02:25:00Z",
+ "timestamp_provenance": "machine-observed",
+ "eligible_paths": ["backend/governance/budget_ledger.py", "backend/governance/lineage.py"],
+ "corrections": [
+  {"id": "S2-02", "path": "backend/governance/lineage.py",
+   "site": "after recovery_consumed() (~line 358)",
+   "mechanism": "R3-13: ownership determination needs the existing use-record set",
+   "correction": "add recovery_consumptions(root_real, root_id, capability_id) -> list[dict]: enumerate <cap>.used/*.json via existing _read_record (bounded, fail-closed); [] when dir absent",
+   "preserved": "existing schema, bounds, LineageCorrupt semantics; no new record family"},
+  {"id": "S2-01", "path": "backend/governance/budget_ledger.py",
+   "site": "_shared_prechecks capability loop (~line 568): replace 'if lineage.recovery_consumed(...): continue'",
+   "mechanism": "R3-11: own-consumption disqualifies the operation that committed it",
+   "correction": "uses = lineage.recovery_consumptions(...); if uses: own = markers matching schema+capability_id+spec.exec_id+ns_id; require len(uses)==1==len(own) AND committed reservation reservations/<exec_id>.json exists with exec_id match AND recovery_capability==cap_id; otherwise continue (refused). Unconsumed path unchanged.",
+   "preserved": "allowed_exec_ids check, scope check, nva check ordering; all other authority checks; launch-ownership nonce; fail-closed on ambiguity/corruption",
+   "expected_e4": "test_v2_recovery_success_keeps_latch PASS; all others unchanged PASS"}
+ ],
+ "rc_dispositions": {
+  "RC1-RC6": "preserved from first recovery",
+  "RC7_ownership": "use marker + reservation binding + exec + ns + capability all required",
+  "RC8_reservation_binding": "committed reservation must bind the capability id",
+  "RC9_single_use_launch": "nonce/ownership mechanism untouched",
+  "RC10_atomicity": "check inside root critical section; lock order unchanged",
+  "RC11_crash": "no refund/retry; unresolved semantics unchanged",
+  "RC12_corrupt_refusal": "LineageCorrupt propagates; ambiguity -> refuse",
+  "RC13_no_replenish": "cap stays consumed; own marker != reusable authority",
+  "RC14_evidence": "E4 complete stdout/stderr + direct exit capture"
+ },
+ "stage_p3_disposition": "PASS"
+}

@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "base_sha256": null,
+      "classification": "OTHER",
+      "head_sha256": "fa997956b07f9246bbc2d6315060ec00bf51ff2a98af72675f8a044dec8dd302",
+      "path": "backend/governance/aec_eval.py",
+      "status": "A"
+    },
+    {
+      "base_sha256": "e817c5da2af5ee87c41b2510371447a50b866f10f52dc2aa385ef51f5faeebfb",
+      "classification": "OTHER",
+      "head_sha256": "51e04dcccefef608ca3a315aecef5909093ae3081fae6bebcd89b825e54263b7",
+      "path": "backend/tests/test_governance_aec_eval.py",
+      "status": "M"
+    }
+  ],
+  "mode": "change-inventory",
+  "observations": [],
+  "result": "no-structural-failures",
+  "violations": []
+}

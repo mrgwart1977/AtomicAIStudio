@@ -1,0 +1,66 @@
+{
+ "artifact": "rehp1bh4-acceptance-hx-activation",
+ "schema": "rehp1bh4-acceptance-hx/v1",
+ "created_utc_observed": "2026-12-07T22:42:00Z",
+ "timestamp_provenance": "machine-observed UTC at record authoring; occurrence times from mtimes/git/API timestamps",
+ "dec": "DEC-REHP-1027..1033 (HX-01..06 conditional ratification + activation) + DEC-REHP-1034..1044 (F171..F176)",
+ "hx_activations": {
+  "HX-01": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1027",
+   "occurrence_scope": "exactly the historical E1 (h4 worktree ~19:20-19:21:03Z) and Formal B (~19:4x-19:5xZ) focused invocations on candidate 7c48da7",
+   "eligibility_evidence": "frozen 11-file argv executed verbatim (interpreter bound .venv-h4 per F150); actual 329-node exact inventory recovered; original expected-result '175/175' discrepancy established and NOT redefined",
+   "effect": "technical results of those two occurrences accepted for acceptance assessment; original expectation discrepancy preserved as historical violation",
+   "limits": "no retroactive compliance claim; no redefinition of the frozen expected result; no future repetition authorized"
+  },
+  "HX-02": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1028",
+   "occurrence_scope": "the two exact skip dispositions inside E1 and Formal B: test_execbind_u5d0::test_symlink_escape_refused + test_gate_containment_escape_refuses, reason env.symlinks-not-permitted",
+   "eligibility_evidence": "both nodes = ratified conditional local exceptions in policy d3b7d962 under local-windows-py3.14; identities+reasons+policy association exact",
+   "effect": "the two dispositions accepted inside those occurrences only",
+   "limits": "no blanket zero-skip relaxation; focused-stage zero-skip expectation stands as authored expectation (deviation object remains)"
+  },
+  "HX-03": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1029",
+   "occurrence_scope": "candidate commit 7c48da7 creation @19:21:26Z (23s after E1 end) + the exact Formal A, B, C, D, E occurrences that followed in the unresolved window",
+   "eligibility_evidence": "chronology machine-verified; candidate immutable since; A-E retained exits all 0 with expected counts",
+   "effect": "the technical artifacts produced (candidate + A-E evidence) accepted for acceptance assessment",
+   "limits": "original mandatory-stop violation PRESERVED; no retroactive compliance claim"
+  },
+  "HX-04": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1030",
+   "occurrence_scope": "the single editable install .venv-h4 pip install -e . --no-deps @~20:02:30Z",
+   "eligibility_evidence": "installation target .venv-h4 site-packages; project source AtomicAIStudio-h4/backend; installed metadata atomic_dream_engine_backend-0.1.0 dist-info + finder mapping app->h4 worktree; known effects enumerated (3 artifacts, zero dep changes)",
+   "effect": "the post-install environment state and downstream F-attempt2 usability accepted",
+   "limits": "missing installation console accepted as PERMANENT bounded evidence limitation (F173); no inference of absent network/build-isolation/build-deps/hooks; no new installation authority"
+  },
+  "HX-05": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1031",
+   "occurrence_scope": "the exact second Formal F occurrence on candidate 7c48da7 (~20:03-20:38:14Z, canonical binds 7c48da7/01d87df6)",
+   "eligibility_evidence": "4,905 collected; 4,888 passed; 17 exact established skips; 0 failed; complete session; direct exit 0; all protected + all 26 H4 passed; environment = post-install .venv-h4 identity (F174)",
+   "effect": "successful second F accepted as technical evidence obtained outside original verification budget",
+   "limits": "original failed F-attempt1 preserved WITHOUT successful verification credit; NO retrospective F-R1 authorization"
+  },
+  "HX-06": {
+   "activated_utc_observed": "2026-12-07T22:42:00Z",
+   "dec": "DEC-REHP-1032",
+   "occurrence_scope": "the existing non-force push, existing draft PR #234, existing initial PR CI run 47913810264/1, existing artifact retrieval",
+   "eligibility_evidence": "all occurrences already-executed and evidence-retained; identities exact (stage-g-record + gh api + artifact digests)",
+   "effect": "technical CI evidence accepted for acceptance assessment",
+   "limits": "unresolved historical gate violation preserved; NO additional push or CI authority granted by this exception"
+  }
+ },
+ "activation_integrity": "six exceptions activated individually after each R8-R16 eligibility passed (R17); occurrence-scoped; do not establish original execution authorization; do not authorize future repetition; P1-P10 and mandatory-stop requirements unweakened (DEC-1033)",
+ "f_dispositions": {
+  "F171": {"d": "RECONCILED", "ev": "exact membership reconciliation: accepted 149 vs expanded 329 - intersection 137, omitted 12, added 166, new 26; verified as exact identity SETS with zero duplicates, not arithmetic alone (focused-inventories.json)"},
+  "F172": {"d": "RECONCILED", "ev": "all 12 omitted input_profile identities recovered verbatim; dispositions verified: passed x12 in local F-attempt2, PR-CI-312, PR-CI-314; preserved inside H4 core 175"},
+  "F173": {"d": "PRESERVED-LIMITATION", "ev": "editable-install console permanently unavailable; owner-accepted (DEC-1030); no reconstruction presented as original bytes; no fabricated direct exit (exit classified 'reconstructed association'); known vs unknown effects enumerated in R13"},
+  "F174": {"d": "RECONCILED", "ev": "before-install identity (38 wheels, no link) vs after-install identity (38 wheels + editable link @20:02:30Z) distinguished; E1 + Formal B + F-attempt1 bound to BEFORE identity; F-attempt2 bound to AFTER identity; no unchanged-environment claim"},
+  "F175": {"d": "REGISTERED", "ev": "original mandatory-stop violations preserved as motivating cases for future ECG/AEC/CER/REHP-1D safeguards (seven cases); zero implementation under this authorization"},
+  "F176": {"d": "RESOLVED reporting-only", "ev": "stop-manifest actual digest 7d70d56b...@826B matches authoritative byte-exact; R3 prefix '7d70d56d' = transcription typo; corrective association published (f176-corrective-association.json)"}
+ }
+}

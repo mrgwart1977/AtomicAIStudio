@@ -1,0 +1,43 @@
+{
+  "artifact": "rehp1c1rec-closure-preservation",
+  "schema": "rehp1c1rec-verif/v1",
+  "deliverables": [26, 27, 28, 29, 30],
+  "prospective_requirement_register": {
+    "ECG-R23": "Structured verification input preparation - lossless structured handling of opaque node identities; no whitespace/column truncation (registered, not implemented)",
+    "ECG-R24": "Exact invocation-scope binding - intended file scope, expected identities and invocation purpose bound to authorization content (registered)",
+    "ECG-R25": "Explicit pipeline exit provenance - actual verifier process exits preserved separately from downstream formatting/filtering exits (registered)",
+    "AEC-R16": "Verification input completeness and identity - independent evaluation of expected vs observed input membership/identity/source (registered)",
+    "AEC-R17": "Unauthorized invocation detection - execution compliance evaluated independently from eventual success (registered)",
+    "AEC-R18": "Prerequisite and stop-condition enforcement - each invocation evaluated against required prerequisites and authorization gates (registered)",
+    "mapping": "future milestones REHP-1C-II/III/IV and successor engineering stages; no source expansion under this authorization"
+  },
+  "historical_preservation": {
+    "multiset_fingerprint": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+    "pathbound_fingerprint": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+    "recomputed_at_gate0": "MATCH both",
+    "preserved": "all historical evidence sets; retained branches/worktrees; accepted+failed candidates; original rehp1c1 evidence (manifest e9e68a88); original malformed input a90e2412 (167,944 B); both original Formal D invocations; both original Formal E collection invocations; masked-exit limitation; REHP-0 Classification-C limitation; temporal limitations; REHP-1B J1 Classification-B deviation; all ratified limitations; no cleanup; no overwrite; no reconstruction of unavailable bytes"
+  },
+  "contract_and_non_activation": {
+    "fingerprint_units": 10, "contract_families": 8, "migration_head": "0030_u4",
+    "production_trust": false, "execution_eligible": false,
+    "operational_qualification": "unestablished", "trusted_enrollment": "unestablished",
+    "installation_publication": "not_performed",
+    "no_actual_qualification": true, "no_production_activation": true,
+    "cached_identity_evidence_semantics": "preserved"
+  },
+  "actual_deviations_and_limitations": [
+    {"id": "D-scope", "class": "B-shaped procedural", "desc": "Formal D first invocation ran verifier-only scope (72) instead of authorized combined verifier+reporter scope (87); second invocation completed authorized scope 87/87 exit 0; conditionally ratified under DEC-REHP-128 criteria"},
+    {"id": "E-input", "class": "B-shaped procedural", "desc": "Formal E collection malformed input a90e2412 (split(' ')[0] truncation, 13 space-bearing nodeids lost); input-preparation defect, not verifier/source defect (DEC-REHP-129)"},
+    {"id": "E-masked-exit", "class": "permanent evidence limitation", "desc": "Formal E collection first invocation verifier exit masked by tail pipe; actual_verifier_exit UNKNOWN permanently (DEC-REHP-130); downstream observed exit recorded separately"},
+    {"id": "E-repeat", "class": "B-shaped procedural", "desc": "Formal E collection second invocation was unauthorized repetition; conditionally ratified as bounded historical deviation (DEC-REHP-131); not compliant when performed"},
+    {"id": "stop-delay", "class": "procedural record", "desc": "Mandatory stop did not engage immediately after unexpected Formal D scope; recorded per DEC-REHP-132 without erasure"},
+    {"id": "chg-inv-class", "class": "observation", "desc": "uem.py classified OTHER by existing GOVERNANCE_PATHS classifier; future owner-gated classification decision, no discrepancy"}
+  ],
+  "proposed_final_acceptance_authorization": {
+    "candidate": "51142a78c9b2e987bbe39d3afaa29e8fce244241",
+    "status": "READY FOR SEPARATE OWNER ACCEPTANCE AND MERGE AUTHORIZATION",
+    "proposed_inventories": {"backend_collection": 4692, "backend_ci_passed": 4682, "ci_skips": 10, "uem_regression": 12, "rehp1b_combined": 47, "tier2_governance": 146, "qualification": 193, "enrollment": 227, "protected_membership": 2190, "protected_files": 23, "conditional_local_exceptions": 6, "migration": "0030_u4"},
+    "anchors_unchanged": {"membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+    "required_next": "separate explicit owner authorization for final reconciliation, exact-head merge, fresh merged-main verification, conditional checkpoint promotion; no merge/promotion under this authorization"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp1e1-collection-and-digests",
+ "schema": "rehp1e1-collection/v1",
+ "created_utc_observed": "2026-12-12T15:13:34Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "candidate_collection": {
+  "command": "python -m pytest tests --collect-only -q",
+  "nodeids": 5040,
+  "duplicates": 0,
+  "baseline_preserved": "5010/5010 accepted identities present; 0 removals; 0 renames; +30 additions (all in tests/test_governance_integrated_verify.py)",
+  "canonical_set_sha256": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905",
+  "canonical_set_recipe": "nodeid-set-lf-utf8/v1",
+  "collection_order_sha256": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+  "collection_order_recipe": "nodeid-order-lf-utf8/v1",
+  "baseline_digests_preserved": "5010 set: canonical 798a838e; order 2d5444cf (unchanged, separate population); 4968: f6b72fad"
+ }
+}

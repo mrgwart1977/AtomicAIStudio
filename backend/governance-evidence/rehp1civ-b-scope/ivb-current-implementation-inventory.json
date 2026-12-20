@@ -1,0 +1,21 @@
+{
+ "schema": "ivb-current-implementation-inventory/v1",
+ "artifact": "ivb-current-implementation-inventory",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "inspected_tree": "accepted remote main 23ba4f48 / tree 2439e7fb (NOT the dirty worktree)",
+ "present": {
+  "backend/governance/evidence_observe.py": "L1 observer (IV-A deliverable); bounded enumeration/measurement; emits observe-record/v1 + internal session aggregate 'consumed by the evaluator stage, IV-B' per module docstring; deps {os,hashlib,publication,uem,evidence_schema}",
+  "backend/governance/aec.py": "L2 AEC evaluator; INPUT aec-input/v1, REQ aec-requirements/v1, RESULT aec-result/v1 (15 dims); BOUNDS; AECRejected/_LimitHit; evaluate(input_obj)->dict; _check_requirements enforces authority_digest",
+  "backend/governance/tei.py": "L2 temporal evaluator; tei-input/event/causal-edge/result v1",
+  "backend/governance/uem.py + evidence_schema.py": "representation layer; canonical_bytes/strict_json_loads/digests; CEILINGS",
+  "backend/governance/publication.py": "sha256_file/verify_identity/_check_containment/_reparse_or_symlink primitives (observer reuse)",
+  "backend/tests/test_governance_aec_eval.py": "12 N_A observer nodes (9 functions, 3 parametrized): TestSchemaStrictness(2), TestAvailability(2), TestSensitive(1), TestObservation(4), TestDiagnostics(1), TestDeterminism(1) + happy-path coverage"
+ },
+ "absent": {
+  "backend/governance/aec_eval.py": "L3 evaluator — THE IV-B DELIVERABLE; fatal on git show (path does not exist)",
+  "33 N_B evaluator/integration nodes": "TestRequirementsBinding(2), TestInventoryReconciliation(7), TestArtifactAssociation(2), TestExecution(1), TestCompliance(2), TestStop(2+1), TestEnvironment(2), TestException(2), TestCIAttempts(2), TestDispositions(1), TestRecovery(1), TestTemporal(2), TestReceipt(1), TestPublication(1), TestEvidenceRecords(1), TestComposite(1), TestFailure(1), TestAcceptance(1), TestEndToEnd(1)"
+ },
+ "execution_authority_modules_unrelated": "budget_ledger/ecg_runner/ecg_spec/execution_custody/lineage/ci_association — present but FORBIDDEN as imports (dep-graph authority_boundaries)",
+ "no_runtime_behavior_claimed": "source presence != verified runtime behavior; no execution performed under OD57"
+}

@@ -1,0 +1,10 @@
+{
+  "artifact": "rehp1civ-a-rgh1c1b1e-receipt",
+  "schema": "evidence-custody-receipt/v1",
+  "created_utc_observed": "2026-12-09T12:56:09Z",
+  "manifest_sha256": "18b6152fd10fb7d3b8ba0fb16cbcfd30e46ab4b957f871d0d597428ca74f3840",
+  "self_digest_excluded": true,
+  "entry_count": 1,
+  "verification": "all entries byte-verified",
+  "disposition": "EXECUTION BLOCKED \u2014 binaries downloaded+verified+extracted but NOT executed; sigsum provenance limitation awaits owner acceptance; key ceremony + S1-S12 pending"
+}

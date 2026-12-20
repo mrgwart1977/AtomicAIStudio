@@ -1,0 +1,15 @@
+{
+  "artifact": "rehp0-final-gate0a-checkpoint",
+  "schema": "rehp0final-gate0a/v1",
+  "created_utc": "2026-12-05T14:30:00Z",
+  "owner_authorization": "REHP-0 FINAL ASSESSMENT RECONCILIATION, ARCHITECTURAL DECISION RATIFICATION AND REHP-1 IMPLEMENTATION READINESS AUTHORIZATION",
+  "decisions": ["DEC-REHP-13 AltC+staged-D", "DEC-REHP-14 bounded reconciliation of manifest correction", "DEC-REHP-15 installer digest structurally valid", "DEC-REHP-16 custody foundation first", "DEC-REHP-17 G1-R1 mandatory pre-qualification, assess deps early", "DEC-REHP-18 platform/interpreter-specific repro resolution direction", "DEC-REHP-19 independent engineering evidence store", "DEC-REHP-20 promotion/closure records = acceptance authority; tracked checkpoints = labeled snapshots", "DEC-REHP-21 doc-sync PR in principle, readiness only", "DEC-REHP-22 minimal temporal fields in REHP-1 contracts; detailed CIPR deferred", "DEC-REHP-23 REHP-1+REHP-2+G1-R1 = mandatory subset", "DEC-REHP-24 five added REHP-1A requirements", "DEC-REHP-25 reconciliation+readiness only, no implementation"],
+  "accepted_checkpoint": "73aac41d5933d8cec96979aba284a55be461d6f1",
+  "accepted_tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+  "accepted_inventories": {"collection": 4633, "ci_passed": 4623, "ci_skips": 10, "qual_eval": 43, "qual_applic": 54, "qual_evidence": 96, "combined_qual": 193, "enrollment": 227, "protected_membership": 2190, "protected_files": 23, "governance_infra": 87, "conditional_exceptions": 6, "migration_head": "0030_u4", "membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a", "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"},
+  "scope": "R1-R7 read-only reconciliation; REHP-1A readiness ONLY if reconciliation passes; REHP-S0 doc-readiness only",
+  "authorized_operations": ["repo+PR+CI metadata read", "existing evidence inspection", "existing artifact hashing", "governance inventory reconciliation without pytest", "create-only assessment evidence under rehp0-final/"],
+  "restrictions": ["no tracked edits/commits/branches/PRs/merges", "no pytest/enumerations/diagnostics/benchmarks", "no dep installs/resolution/venvs/lockfiles", "no CI reruns/workflow/timeout changes", "no package builds/credential/permission/ruleset changes", "no evidence deletion or finalized-evidence overwrite", "no inventory evolution/promotion/reopening", "no provider calls/qualification/activation"],
+  "stop_conditions": ["R1 classification C/D/E", "material evidence completeness discrepancy", "missing A17-A20 content", "checkpoint/inventory/policy/fingerprint discrepancy", "protection change", "unauthorized tracked modification", "need for execution/install/scope expansion"],
+  "utc_chronology": {"authorization_received": "2026-12-05", "gate0_completed": "2026-12-05T14:29Z", "checkpoint_created": "2026-12-05T14:30:00Z"}
+}

@@ -1,0 +1,180 @@
+# native_liveness_characterization.py — OD171/R32 characterization diagnostic
+# Track A: characterize the ORIGINAL pid-based query (os.kill(pid,0)) on owned
+# probes; Track B: retained-handle reference observation. Compare to identify
+# which native sub-operation produces the observed error / disagreement.
+# Owned disposable probes only; least-privilege opens (QLI/SYNCHRONIZE only -
+# never PROCESS_TERMINATE); never closes borrowed Popen handles; no unrelated
+# process access; no ambient-job handles. stdlib only.
+import json, os, sys, time, subprocess, hashlib
+sys.dont_write_bytecode = True
+import ctypes, ctypes.wintypes as wt
+
+OUT = sys.argv[1]
+CONTEXT = sys.argv[2] if len(sys.argv) > 2 else "detached"
+os.makedirs(OUT, exist_ok=True)
+
+k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+k32.OpenProcess.restype = wt.HANDLE
+k32.OpenProcess.argtypes = [wt.DWORD, wt.BOOL, wt.DWORD]
+k32.CloseHandle.restype = wt.BOOL
+k32.CloseHandle.argtypes = [wt.HANDLE]
+k32.WaitForSingleObject.restype = wt.DWORD
+k32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+k32.GetExitCodeProcess.restype = wt.BOOL
+k32.GetExitCodeProcess.argtypes = [wt.HANDLE, ctypes.POINTER(wt.DWORD)]
+k32.GetProcessId.restype = wt.DWORD
+k32.GetProcessId.argtypes = [wt.HANDLE]
+k32.GetProcessTimes.restype = wt.BOOL
+k32.GetProcessTimes.argtypes = [wt.HANDLE] + [ctypes.POINTER(wt.FILETIME)] * 4
+k32.IsProcessInJob.restype = wt.BOOL
+k32.IsProcessInJob.argtypes = [wt.HANDLE, wt.HANDLE, ctypes.POINTER(wt.BOOL)]
+k32.GetCurrentProcessId.restype = wt.DWORD
+k32.GetCurrentProcessId.argtypes = []
+k32.GetConsoleWindow.restype = wt.HANDLE
+k32.GetConsoleWindow.argtypes = []
+k32.GetConsoleProcessList.restype = wt.DWORD
+k32.GetConsoleProcessList.argtypes = [ctypes.POINTER(wt.DWORD), wt.DWORD]
+
+QLI = 0x1000; SYNC = 0x100000
+SCHED = [0.0, 0.05, 0.5, 5.0]
+
+def openq(mask, pid):
+    ctypes.set_last_error(0)
+    h = k32.OpenProcess(mask, False, pid)
+    gle = ctypes.get_last_error()
+    if not h:
+        return {"ok": False, "gle": gle}
+    hid = k32.GetProcessId(h)
+    k32.CloseHandle(h)
+    return {"ok": True, "gle": gle, "handle_pid": hid}
+
+def handle_obs(sp):
+    """Track B: retained-handle reference observation."""
+    h = wt.HANDLE(int(sp._handle))
+    rec = {"handle_pid": None, "pid_match": None}
+    ctypes.set_last_error(0)
+    hid = k32.GetProcessId(h)
+    rec["handle_pid"] = hid if hid else "unavailable"
+    rec["pid_match"] = (hid == sp.pid) if hid else "unknown"
+    ctypes.set_last_error(0)
+    w = k32.WaitForSingleObject(h, 0)
+    rec["wfso"] = {0x102: "WAIT_TIMEOUT", 0x0: "WAIT_OBJECT_0",
+                   0xFFFFFFFF: "WAIT_FAILED"}.get(w, f"raw-{w}")
+    rec["wfso_gle"] = ctypes.get_last_error()
+    c = wt.DWORD(0)
+    ctypes.set_last_error(0)
+    ok = k32.GetExitCodeProcess(h, ctypes.byref(c))
+    rec["exit_code"] = {"code": c.value, "api_ok": bool(ok),
+                        "gle": ctypes.get_last_error(), "still_active": c.value == 259}
+    ft = [wt.FILETIME() for _ in range(4)]
+    ctypes.set_last_error(0)
+    ok = k32.GetProcessTimes(h, *[ctypes.byref(x) for x in ft])
+    rec["creation_time"] = (ft[0].dwLowDateTime + (ft[0].dwHighDateTime << 32)) if ok else None
+    b = wt.BOOL(False)
+    ctypes.set_last_error(0)
+    ok = k32.IsProcessInJob(h, None, ctypes.byref(b))
+    rec["in_any_job"] = bool(b.value) if ok else "unavailable"
+    rec["poll"] = sp.poll()
+    if rec["wfso"] == "WAIT_TIMEOUT" and rec["pid_match"] is True:
+        rec["reference"] = "RUNNING"
+    elif rec["wfso"] == "WAIT_OBJECT_0" and rec["pid_match"] is True:
+        rec["reference"] = "TERMINATED"
+    elif rec["pid_match"] is False:
+        rec["reference"] = "IDENTITY_MISMATCH"
+    elif rec["wfso"] in ("WAIT_FAILED", None) or str(rec["wfso"]).startswith("raw-"):
+        rec["reference"] = "OBSERVATION_FAILED"
+    else:
+        rec["reference"] = "INDETERMINATE"
+    return rec
+
+def checkpoint(label, sp, t0):
+    """One scheduled checkpoint: Track A (original query + native comparison) +
+    Track B (retained-handle reference). Not simultaneous; mono times recorded."""
+    cp = {"label": label, "t": time.time(), "t_mono": round(time.monotonic() - t0, 4)}
+    q = {}
+    try:
+        os.kill(sp.pid, 0)
+        q["kill_result"] = "ok"
+    except Exception as e:
+        q["kill_result"] = "exception"
+        q["exc_type"] = type(e).__name__
+        q["errno"] = getattr(e, "errno", None)
+        q["winerror"] = getattr(e, "winerror", None)
+        q["str"] = str(e)
+    cp["track_a_kill"] = q
+    cp["openprocess_qli"] = openq(QLI, sp.pid)                    # QLI existence open
+    cp["openprocess_sync"] = openq(SYNC, sp.pid)                # SYNC existence open
+    cp["track_b"] = handle_obs(sp)
+    return cp
+
+def _account():
+    try:
+        return os.getlogin()
+    except Exception:
+        return os.environ.get("USERNAME", "unknown")
+
+def console_ctx():
+    cw = k32.GetConsoleWindow()
+    lst = (wt.DWORD * 8)()
+    n = k32.GetConsoleProcessList(lst, 8)
+    return {"console_window": bool(cw), "console_procs": n if n else "none/unknown"}
+
+def run_control(cid, code):
+    """One control = one owned probe, scheduled checkpoints, safe cleanup."""
+    t0 = time.monotonic()
+    rec = {"control": cid, "context": CONTEXT, "t": time.time(),
+           "pid_self": k32.GetCurrentProcessId(), "console": console_ctx()}
+    sp = subprocess.Popen([sys.executable, "-B", "-c", code])
+    rec["probe"] = {"pid": sp.pid, "cmd": code, "exe": sys.executable,
+                    "flags": "default Popen"}
+    rec["checkpoints"] = []
+    for i, at in enumerate(SCHED):
+        d = t0 + at
+        while time.monotonic() < d:
+            time.sleep(0.005)
+        rec["checkpoints"].append(checkpoint(f"T{i}-{int(at*1000)}ms", sp, t0))
+    cleanup_err = None
+    try:
+        sp.terminate()
+    except Exception as e:
+        cleanup_err = repr(e)
+    w = k32.WaitForSingleObject(wt.HANDLE(int(sp._handle)), 2000)
+    rec["cleanup"] = {"terminate_error": cleanup_err,
+                      "wait_result": w,
+                      "wait_class": {0: "WAIT_OBJECT_0", 0x102: "WAIT_TIMEOUT",
+                                     0xFFFFFFFF: "WAIT_FAILED"}.get(w, f"raw-{w}")}
+    rec["terminal"] = checkpoint("T-term", sp, t0)  # post-cleanup observation
+    return rec
+
+def main():
+    res = {"schema": "nlc/v1", "context": CONTEXT, "t": time.time(),
+           "runtime": {"exe": sys.executable, "version": sys.version.split()[0],
+                       "exe_sha256": hashlib.sha256(open(sys.executable, "rb").read()).hexdigest()},
+           "account": _account(),
+           "source_sha256": hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()}
+    n = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    res["controls"] = []
+    for i in range(n):
+        prefix = "DQ" if CONTEXT == "dq" else CONTEXT.upper()
+        cid = f"{prefix}-{i+1:02d}" if n > 1 else prefix
+        try:
+            res["controls"].append(run_control(cid, "import time;time.sleep(30)"))
+        except Exception as e:
+            res["controls"].append({"control": cid, "fatal": repr(e)})
+            break  # mandatory stop on unexpected failure
+    res["summary"] = {"controls": len(res["controls"]),
+                      "kill_ok": sum(1 for c in res["controls"]
+                                     for cp in c.get("checkpoints", [])
+                                     if cp["track_a_kill"].get("kill_result") == "ok"),
+                      "kill_exc": sum(1 for c in res["controls"]
+                                      for cp in c.get("checkpoints", [])
+                                      if cp["track_a_kill"].get("kill_result") == "exception")}
+    p = os.path.join(OUT, f"nlc-{CONTEXT}-results.json")
+    fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    with os.fdopen(fd, "wb") as f:
+        f.write(json.dumps(res, indent=1).encode()); f.flush(); os.fsync(f.fileno())
+    print(f"NLC {CONTEXT}: {res['summary']}")
+    sys.exit(0)
+
+if __name__ == "__main__":
+    main()

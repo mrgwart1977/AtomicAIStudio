@@ -1,0 +1,89 @@
+{
+ "artifact": "rehp2-1b2-r1-manifest",
+ "schema": "custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "root": "rehp2-1b2-r1-reconciliation",
+ "note": "create-only governed evidence; independent byte-verification performed",
+ "entries": [
+  {
+   "path": "ambient-and-editable.json",
+   "bytes": 1352,
+   "sha256": "08377b8ee167137a0b0826811a3aa32d6e8941f59f5cf23ac392f899c9fba743"
+  },
+  {
+   "path": "artifact-provenance.json",
+   "bytes": 1813,
+   "sha256": "681469fe4a22ef8eb616a9bb06df7db70280f8154ede006eb0601ce9578e6a77"
+  },
+  {
+   "path": "boundary-and-diff.json",
+   "bytes": 1617,
+   "sha256": "47a2636a6ea799871e29f4bc578982d2b5091b95c5295b99193eb016074f5ee7"
+  },
+  {
+   "path": "canonical-reconciliation.json",
+   "bytes": 1482,
+   "sha256": "5e12eb548b549de1aed0c157017537bf588d16704a0fceb4d397451e8a383a2b"
+  },
+  {
+   "path": "chronology.json",
+   "bytes": 1267,
+   "sha256": "fb59813035bd10f989ffd45071e70e29babb9e6ed84d0cce233f6b097e77e9f8"
+  },
+  {
+   "path": "cli-workflow-assessment.json",
+   "bytes": 1245,
+   "sha256": "c6676df37bfc335feaee14298cbe4aca12b1e4414303688489ef449523fe3213"
+  },
+  {
+   "path": "d4-assessment.json",
+   "bytes": 1901,
+   "sha256": "0a6af44cf8374b720618afe387aab34c35b62a848f8f703c476b83b974ce88d8"
+  },
+  {
+   "path": "findings-and-scenarios.json",
+   "bytes": 2844,
+   "sha256": "f7abcf95e761422266964abbb3b4c08458522db1586309c74c62c062e1584035"
+  },
+  {
+   "path": "gate-reconciliation.json",
+   "bytes": 4514,
+   "sha256": "0f54071fc5a44c1ba87d69647a56d46f3893b44555d41f3f1ded3b5c3938e0a5"
+  },
+  {
+   "path": "governance-and-preservation.json",
+   "bytes": 1010,
+   "sha256": "a88372e56d4d1f54536ba07dc737b3bbcbc8c685991393c459ec42167a806c10"
+  },
+  {
+   "path": "lock-inventory.json",
+   "bytes": 1701,
+   "sha256": "3f87524016baf2ecf5d48c160e76ad122025576820d4951532ff64f5237d7aec"
+  },
+  {
+   "path": "outcome.json",
+   "bytes": 775,
+   "sha256": "76d26be908fd081efb08977fe7bdec8b4c7c478cbb3dec1576f3ec24f3d5a7d4"
+  },
+  {
+   "path": "packaging-and-transfer.json",
+   "bytes": 1947,
+   "sha256": "d3c113cb6d1c17be22f058365447162caa60754541976a8b4c37c97df2138dd4"
+  },
+  {
+   "path": "recovery-alternatives.json",
+   "bytes": 2292,
+   "sha256": "8f072c721358a667bf13584d3005cfbb2bef7d5be4769888b575299e84427095"
+  },
+  {
+   "path": "resolver-authority.json",
+   "bytes": 1889,
+   "sha256": "eaeecdc5db0b20dae8746ed31d469c27eeb14eea42f3d23327028e9ce6f24256"
+  },
+  {
+   "path": "wheelhouse-installation-controls.json",
+   "bytes": 1345,
+   "sha256": "64566da487d3ebc633c4315f0be5532998e631887127d0be9ad143add508286c"
+  }
+ ]
+}

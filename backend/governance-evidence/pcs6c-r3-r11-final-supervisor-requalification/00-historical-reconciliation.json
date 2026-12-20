@@ -1,0 +1,62 @@
+{
+ "custody_chain_verified_this_stage": {
+  "pcs6c-r3-r10-supervisor-corrective-requalification": {
+   "entries": 12,
+   "manifest": "3243be63072d8198999dfbbffdf62922b4e5652aa9df547fb03a937bd9e8167c",
+   "result": "12/12"
+  },
+  "pcs6c-r3-r9-verification-supervisor-qualification": {
+   "entries": 13,
+   "manifest": "2aea165c1f8a62a6ce9d79ae0022246ae778dba74bba922130e9d3874648634c",
+   "result": "13/13"
+  },
+  "pcs6c-r3-r8": {
+   "entries": 9,
+   "result": "9/9"
+  },
+  "pcs6c-r3-r7": {
+   "entries": 11,
+   "result": "11/11"
+  },
+  "pcs6c-r3-r6": {
+   "entries": 11,
+   "result": "11/11"
+  },
+  "pcs6c-r3-r5": {
+   "entries": 12,
+   "result": "12/12"
+  },
+  "pcs6c-r3-r4": {
+   "entries": 9,
+   "result": "9/9"
+  },
+  "pcs6c-r3-r3": {
+   "entries": 10,
+   "result": "10/10"
+  },
+  "pcs6c-r3-r2": {
+   "entries": 10,
+   "result": "10/10 resolved"
+  },
+  "pcs6c-r3-r1": {
+   "entries": 9,
+   "result": "9/9"
+  },
+  "verified_subset_this_stage": 106
+ },
+ "accounting_reconciliation": {
+  "od149_verified_count_error": "OD149 report claimed verified subset 96; enumerated sum was 94 (13+9+11+11+12+9+10+10+9 across the then-9 packages) — reporting arithmetic error -> F-2-797",
+  "od148_subsequent_invocations": "OD148 mandatory supervisor invocations=21; after VS-01 failure the correct subsequent count is 20 (VS-02..VS-20 = 19 + VS-14B = 20). OD149 report stated 19 — VS-14B undercount -> F-2-798",
+  "od149_finding_count_error": "OD149 §24 stated 'six newly registered findings'; actual identifiers F-2-790..F-2-796 = seven -> F-2-799",
+  "vs14b_classification": "subordinate execution-budget control under VS-14 — sealed as subordinate control henceforth",
+  "execution_order_od148": "sequential VS-01,02,...,20,14B (14B between 14 and 15); VS-01 supervisor outlived the roster",
+  "execution_order_od149": "VS-01 only; roster aborted; harness crashed at unguarded VS-13 post-check"
+ },
+ "seal_reconstruction_reconciliation": {
+  "od148_prospective_seal": ".od148-sup-env/source-seal.json mtime 21:53:48 — preserved UNCHANGED (still contains the mislabeled 3.12.16 runtime label); never part of a sealed package",
+  "od148_d1_declaration": "backend/.../04-source-executable-seal.json — a NEW create-only namespace record written post-run; NOT an amendment or mutation of any sealed artifact; original prospective seal identity verified unchanged",
+  "od149_reconstruction": "harness crash before qualification-results.json; OD149's 05-qualification-run-record.json written to a NEW create-only path; original failed outputs (VS-01 case dir, console) preserved; no silent overwrite",
+  "material_custody_uncertainty": "none"
+ },
+ "progression_gate": "evidence integrity established; original failed artifacts preserved; no concealment; no protected-env mutation target; no retrospective waiver -> conditions satisfied"
+}

@@ -1,0 +1,29 @@
+{
+ "stage": "pcs6c-r3-r29",
+ "doc": "06-finalization",
+ "schema": "contract/v1",
+ "ordering": [
+  "O1-O5 observations + governing query",
+  "O6 pre-cleanup checkpoint",
+  "O7 intentional terminate",
+  "O8 bounded WFSO(2000) + post-observe",
+  "O9 final record construct+publish",
+  "publication outcome capture",
+  "diagnostic acceptance calculation",
+  "case-result finalization (check)"
+ ],
+ "cleanup_acceptance": {
+  "OBJECT_0+terminate_ok+pid_match": "accepted",
+  "WAIT_TIMEOUT": "rejected",
+  "WAIT_FAILED": "rejected",
+  "raw/missing": "rejected",
+  "terminate_exception": "rejected"
+ },
+ "publication_propagation": "vs12_final returns {published, digest, err, wait_class, cleanup_accepted, observation_ok, diagnostic_ok}; caller captures; no self-publication claim inside record",
+ "roster_mapping": {
+  "F-2-831": "OQ-20 (OBJECT_0/TIMEOUT/FAILED folding)",
+  "F-2-832": "OQ-16 (final write failure -> diagnostic_ok False + published False), OQ-22 (cleanup_err propagation)",
+  "combined": "OQ-15/16/17/18/22 cover evidence+cleanup failure paths"
+ },
+ "recorded": "2026-12-17T14:04:28.552271+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "artifact": "rehp1c1-stop-preservation",
+  "schema": "rehp1c1-verif/v1",
+  "deliverables": [24, 25, 26, 27, 28, 29, 30, 31, 32],
+  "not_executed": ["formal_f", "formal_g_pr_ci", "push", "pr", "dependency/timing observations for new run", "change-inventory op"],
+  "historical_preservation": "both fingerprints MATCH at Gate 0 (586785c5 + 314212c7); all evidence sets, branches (incl. impl/u5d0b-rehp-1b-ecg + this impl branch), candidates and limitations preserved; no cleanup",
+  "contract_nonactivation": "10 units/8 families/0030_u4; production_trust=false, execution_eligible=false, operational_qualification=unestablished, trusted_enrollment=unestablished, installation_publication=not_performed",
+  "actual_deviations_and_limitations": {
+    "D_input_scope_deviation": "verifier-only partial invocation (72) followed by authorized combined scope (87/87) — non-mutating, fully recorded, J1-shape",
+    "E_collection_input_defect": "membership-subset extraction tool truncated space-bearing parameter nodeids -> malformed 2177-line input; two verify-collection invocations on bad input (run1 masked exit via pipe, run2 exit 1 with 13 MISSING_PROTECTED); corrected-input repetition prohibited -> stage halted",
+    "P1_lesson": "run1 exit masking via pipeline repeats the historical masked-exit-status incident class; recorded as deviation, not hidden",
+    "candidate_state": "immutable candidate 51142a7 exists and is locally verified (B 12/12, C 47/47, D 87/87, A 4692) but NOT Formal-E/F/G verified — no acceptance, no merge, no promotion"
+  },
+  "proposed_next_owner_authorization": {
+    "recommendation": "ratify the Formal-E collection deviation (input-preparation defect, non-mutating, preserved) and separately authorize: one corrected-input collection verify, the change-inventory op, Formal F, push/PR/Formal-G",
+    "candidate": "51142a78c9b2e987bbe39d3afaa29e8fce244241 retains validity — source unchanged since freeze"
+  }
+}

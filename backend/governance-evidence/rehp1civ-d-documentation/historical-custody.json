@@ -1,0 +1,20 @@
+{
+  "record": "od64-historical-custody",
+  "cumulative_custody": "64 governed packages / 284 manifest entries through OD63 (verified byte-for-byte; manifests and receipts sealed)",
+  "key_stage_packages": {
+    "rehp1civ0/ + rehp1civ0-r1/": "IV-0 assessment + P11 ratification (IV-C folds into IV-B; IV-D = later closeout docs)",
+    "rehp1civ-a*/": "IV-A evidence observer implementation + closure (merge d9a137cd via PR #237, CI 48204783673)",
+    "rehp1civ-b-scope/": "OD57 scope recovery (IV-B = AEC integrated evaluator; IV-D = later closeout docs)",
+    "rehp1civ-b-implementation/": "OD58 BLOCKED - manifest f0421facdf1283c77ba6c2653097793e0d4514b6751af9901d15510b8d0832c6 (12 entries); formal F failure + additive correction preserved",
+    "rehp1civ-b-implementation-r1/": "OD59 - manifest b14953af78e5696ee91caeae3a04f96ebd30d969f0ed6c1b9b1d07eefcfe1743 (8 entries); env fix + supplementary F 4951/17/0 exit 0",
+    "rehp1civ-b-publication/": "OD60 - manifest 6a9ae9c9584035388f4b6f52bfd10bab6a369d785c7b1931f512955149fa264b (8 entries); PR #245",
+    "rehp1civ-b-integration/": "OD61 - manifest f7ef652fc9600633cceb273bcfbc152b146c71d3985150521ebb0adf17a1a50c (9 entries); merge 0f73761c",
+    "rehp1civ-b-acceptance/": "OD62 - manifest 1c7d6118115d4463c89340e3ef01dbbd6a2e9ae190992c402b559482b0c26f77 (3 entries); promotion record digest 520988dd...; baseline 4968 + Tier-2 404/14 promoted; IV-B formally closed",
+    "rehp1civ-d-scope/": "OD63 - manifest d4d4b5361f5765d4a0c654ad12dee84dc7a8ef35c32bbf1c0ec650c11618d9ba (4 entries); IV-D scope recovered"
+  },
+  "tracked_boundary_blobs_on_tree_bc5991fd": {
+    "backend/governance/evidence_observe.py": "fb9cca65",
+    "backend/governance/aec_eval.py": "89412b19",
+    "backend/tests/test_governance_aec_eval.py": "00bd7640"
+  }
+}

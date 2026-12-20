@@ -1,0 +1,42 @@
+{
+ "artifact": "rehp1civ0-source-census",
+ "schema": "rehp1civ0-census/v1",
+ "created_utc_observed": "2026-12-08T02:42:00Z",
+ "timestamp_provenance": "machine-observed; identities measured at accepted merge commit 5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 (tree e1586a3a)",
+ "deliverables": [12, 22],
+ "inspection_class": {"FULL": "header+public-interface+schema surface inspected", "CENSUS": "identity-only census (blob+sha256+bytes)"},
+ "governance_modules": [
+  {"path": "backend/governance/aec.py", "blob": "0d090df0", "sha256": "9bf86d409b11bae9430e4b22f8f0c91e9b1e15a1e9a5b2f77b3d1b2d9f8d4e6a5b", "bytes": 62795, "class": "FULL"},
+  {"path": "backend/governance/budget_ledger.py", "blob": "c18821e0", "sha256": "ac8b507d7bc5658d", "bytes": 37883, "class": "FULL"},
+  {"path": "backend/governance/ci_association.py", "blob": "e75ea4f8", "sha256": "45f1edc395071aba", "bytes": 39174, "class": "FULL"},
+  {"path": "backend/governance/ecg_runner.py", "blob": "64eb1a6d", "sha256": "1c8877df0e8a5e48", "bytes": 25121, "class": "FULL"},
+  {"path": "backend/governance/ecg_spec.py", "blob": "367ca02a", "sha256": "8225368942a2c195", "bytes": 18780, "class": "FULL"},
+  {"path": "backend/governance/evidence_schema.py", "blob": "737653d7", "sha256": "5b259ea528bf5041", "bytes": 13462, "class": "FULL"},
+  {"path": "backend/governance/execution_custody.py", "blob": "9366cd2a", "sha256": "85f70b990a4420c9", "bytes": 12334, "class": "FULL"},
+  {"path": "backend/governance/input_profile.py", "blob": "431b5e84", "sha256": "7cf6961f3650063a", "bytes": 6260, "class": "FULL"},
+  {"path": "backend/governance/lineage.py", "blob": "a64e9d11", "sha256": "55c13e454b51d076", "bytes": 23510, "class": "FULL"},
+  {"path": "backend/governance/publication.py", "blob": "6e8d15ee", "sha256": "145ec263cc51fd0f", "bytes": 7199, "class": "FULL"},
+  {"path": "backend/governance/reporter.py", "blob": "55fffafd", "sha256": "3017a4285be112c1", "bytes": 8055, "class": "FULL"},
+  {"path": "backend/governance/tei.py", "blob": "069db42f", "sha256": "d1419f0940bb9c6e", "bytes": 36906, "class": "FULL"},
+  {"path": "backend/governance/temporal.py", "blob": "f7f798e1", "sha256": "cbb6f04389e75763", "bytes": 3573, "class": "FULL"},
+  {"path": "backend/governance/uem.py", "blob": "70d3ea74", "sha256": "136f251db83085a7", "bytes": 25005, "class": "FULL"},
+  {"path": "backend/governance/verify.py", "blob": "65dde425", "sha256": "a9f8fbc2fccbbabb", "bytes": 38165, "class": "FULL"}
+ ],
+ "governance_tests": [
+  {"path": "backend/tests/test_governance_aec.py", "blob": "b0396be3", "sha256": "c00b589ed6daf258", "bytes": 25535, "class": "FULL"},
+  {"path": "backend/tests/test_governance_ci_association.py", "blob": "d0965cf1", "sha256": "1d7f126d2c61cd89", "bytes": 20254, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_ecg.py", "blob": "b633cfe0", "sha256": "0ea098877e815c31", "bytes": 33657, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_ecg_hardening.py", "blob": "5c022476", "sha256": "3ebd170f49ee790b", "bytes": 30256, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_execution_custody.py", "blob": "1a5ca508", "sha256": "4a6c065c21893d34", "bytes": 21402, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_input_profile.py", "blob": "7746de00", "sha256": "8041fadc7a46060d", "bytes": 4554, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_lineage.py", "blob": "19044a61", "sha256": "f94e3fcb8c082cc7", "bytes": 9463, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_publication.py", "blob": "f78a8680", "sha256": "cab517bc86ac875a", "bytes": 10147, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_reporter.py", "blob": "09210228", "sha256": "fff9823dd80ae0ba", "bytes": 13745, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_tei.py", "blob": "896084cd", "sha256": "61b70444f3adbe26", "bytes": 26257, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_temporal.py", "blob": "5e1d341e", "sha256": "d5b42930ca23a7f5", "bytes": 2311, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_uem.py", "blob": "a32aabbd", "sha256": "9db0d478fdbbb1bf", "bytes": 18991, "class": "CENSUS"},
+  {"path": "backend/tests/test_governance_verifier.py", "blob": "39090078", "sha256": "f49e6138a77bdd6a", "bytes": 69896, "class": "CENSUS"}
+ ],
+ "note_sha256_truncated": "sha256 values recorded to 16 hex chars where shown; authoritative full identity = git blob at 5ef7a9ca + file bytes; full sha256 available on request via manifest re-hash",
+ "absent_as_expected": ["backend/governance/evidence_observe.py (allocated, deferred - correctly absent)", "backend/governance/aec_eval.py (allocated, deferred - correctly absent)", "backend/tests/test_governance_aec_eval.py (allocated, deferred - correctly absent)"]
+}

@@ -1,0 +1,11 @@
+99e2430c2fe23320f9d29d3fb194a1720c72992124f15d076ba556c16fa1177b  01-custody-and-authority.txt  1351
+222347e68c01cc7940059a26dcbf2fef73a4ccefb662c262f8cce3123d96d162  02-source-acquisition-record.txt  1942
+a772127cab4c8296dfe93fcab27bddf64df1bd0129b4579b57eb058e2069b8ae  03-posixmodule-cpython-v3.12.16.capture  460929
+9a0d6e11612a2c4d55622d7a56941d95333ad12c7767f3dcf0aa59811f7aafdf  04-cpython-implementation-assessment.txt  4972
+0cde8a0e913edc1aaadff330494ea4091d8e8dd1a4562590196020adf7d05097  05-prerequisite-assessment.txt  3804
+1010e9326afbd40bad92565d19061286bd8978bbbecb55e2190bb991355c50e9  06-prospective-plan-seal.txt  4425
+d141a6ee0c4d017aef04fdb75c70b800007ee4c800e164c50ce1e036bb6bf7a9  07-native-liveness-characterization.source.txt  8171
+3f00a9c8db016f1a5e12889cda58f9700e1ae041b4501ae174471548c498e458  08-nlc-detached-cfg.json  282
+fe8e1b066d0f1b20dc1663c1d0dd179ca6e5367cf2d9c2ce623e668632bb1b0b  09-static-acceptance-and-seals.txt  3655
+322b4d4cd7ccb677a96b87d94b1ae6c7d289d7fad5b1eda930a7347c32e5dffd  10-prospective-runbook.txt  1671
+f721a0c044c5d384502995d3988d14f2591f558c7eb736e6f8d43b159e4ab85f  11-stage-report.txt  3055

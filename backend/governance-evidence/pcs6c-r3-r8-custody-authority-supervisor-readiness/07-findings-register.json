@@ -1,0 +1,43 @@
+{
+  "schema": "pcs6cr3r8-findings/v1",
+  "new": [
+    {
+      "id": "F-2-787",
+      "title": "OD146 gate-ledger arithmetic: reported 26P/4A but 5 assessed IDs enumerated; actual 25P/5A",
+      "disposition": "permanent ledger defect",
+      "nature": "ledger"
+    },
+    {
+      "id": "F-2-788",
+      "title": "procmonc64.exe signature qualified post-hoc, not pre-execution (sibling-binary inference)",
+      "disposition": "permanent; binary now verified Valid/Microsoft",
+      "nature": "execution-precondition"
+    },
+    {
+      "id": "F-2-789",
+      "title": "3 elevated invocations vs literal one-session elevation budget",
+      "disposition": "permanent; one logical session, three elevated invocations; owner disposition required",
+      "nature": "boundary"
+    }
+  ],
+  "reclassified": {
+    "F-2-786": "RESOLVED — transcription error in expected-digest; manifest bytes = originally-recorded; custody intact (append-only correction)"
+  },
+  "preserved": {
+    "F-2-766": "OPEN",
+    "F-2-768": "OPEN",
+    "F-2-777": "locally corrected",
+    "F-2-778": "OPEN",
+    "F-2-779": "observed-not-causal",
+    "F-2-780": "permanent",
+    "F-2-781": "demonstrated",
+    "F-2-782": "permanent",
+    "F-2-783": "permanent",
+    "F-2-784": "permanent",
+    "F-2-785": "permanent",
+    "102-execution": "actual",
+    "OD141-V6": "unsuccessful",
+    "OD144-V6": "ineligible",
+    "49464062375/1": "unsuccessful"
+  }
+}

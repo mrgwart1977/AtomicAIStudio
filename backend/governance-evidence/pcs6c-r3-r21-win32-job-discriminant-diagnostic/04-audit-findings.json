@@ -1,0 +1,12 @@
+{
+ "stage": "pcs6c-r3-r21",
+ "doc": "04-audit",
+ "schema": "audit/v1",
+ "pid_alive": "harness2.py:239-240 = os.kill(pid,0); launcher.py:10-16 = OpenProcess(SYNCHRONIZE)+WaitForSingleObject(0) - non-destructive",
+ "os_kill_semantics": "CPython <= pre-#128932: sig=0 == CTRL_C_EVENT -> GenerateConsoleCtrlEvent fails (target not group leader) -> fallthrough -> TerminateProcess(h,0) = DESTRUCTIVE. gh-128932 (merged 2025-01-17, backported 3.12/3.13): sig=0 -> PROCESS_QUERY_LIMITED_INFORMATION existence check = SAFE. 3.12.16 includes fix.",
+ "M9": "NOT ESTABLISHED on this runtime - WA-03: os.kill(pid,0) returned ok, target stayed ALIVE (3.12.16 has fix). Historical hazard class documented; OD150 VS-12 pass was genuine under fixed semantics",
+ "M10": "ESTABLISHED - OD159 diag.py: no argtypes/restype anywhere (HANDLE truncation risk), TerminateJobObject return + last-error never captured, OpenProcess(QLI-only) cannot WaitForSingleObject meaningfully; with correct declarations WA-05..08 all textbook behavior incl. explicit terminate kills plain-job member - PD-09/10 'containment failure' was a diagnostic API artifact, NOT an environment defect",
+ "exit_259": "STILL_ACTIVE - PD-05 'exit':259 and WA-03 'exit_code':259 while target alive confirmed; mislabeled as terminal exit in OD159",
+ "ambient_job": "OD159 IsProcessInJob(True) observations valid as any-job membership; 'machine-wide ambient job' remains INFERENCE - specific job identity never queryable without handle; WA-05..08 sentinel_in_job=False (specific created job) - processes correctly NOT members of new jobs",
+ "recorded": "2026-12-17T01:17:41.549431+00:00"
+}

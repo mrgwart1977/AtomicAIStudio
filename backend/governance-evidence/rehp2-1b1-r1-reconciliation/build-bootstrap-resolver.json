@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp2-1b1r1-bootstrap",
+ "schema": "rehp2-1b1r1-bootstrap/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "setuptools": "84.2.1 py3-none-any wheel QUALIFIED (retained, cp-any) - technically applicable to both backend envs AND package leg; currently approved for package surface only",
+ "build_requirements": "pyproject build-system: requires=['setuptools>=68'], build-backend=setuptools.build_meta; editable install resolves backend via pip build isolation (floating)",
+ "options_for_ratification": [
+  "A: pin setuptools==84.2.1 into env pre-install + pip install --no-build-isolation -e . (fully offline, uses qualified artifact - REQUIRES new selection authority for backend legs)",
+  "B: keep build isolation floating (network resolution of setuptools>=68 persists - weaker reproducibility, no new authority)"
+ ],
+ "prerequisite_note": "option A needs owner ratification - reusing a qualified artifact for a NEW role is a selection-authority question",
+ "resolver_policy_proposed": "fail-closed: verify preinstalled pip==26.3 identity at leg start; unexpected version -> fail; no auto upgrade/downgrade; external resolver bootstrap requires separate authority; provider runner pip availability NOT guaranteed - recorded risk"
+}

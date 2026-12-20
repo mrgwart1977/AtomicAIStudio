@@ -1,0 +1,65 @@
+{
+ "artifact": "rehp1civ-a-rgh1c3a-record",
+ "schema": "rehp1civ-a-rgh1c3a/v1",
+ "created_utc_observed": "2026-12-09T18:40:00Z",
+ "decision_identity": "DEC-RGH1C3A-OD26 — CI classifier fail-closed hardening + independent governance-accept aggregate implementation (namespace verified; bound to DEC-RGH1A-OD17 -> DEC-RGH1B-OD18 -> DEC-RGH1C1-OD19..OD24 -> DEC-RGH1C2-OD25)",
+ "gate0": "PASS — remote main 715d2cace74ce08a7596de74a34cf8dd0556f2a9 unchanged; 25 packages / 108 entries zero-mismatch; worktree b6c84b28 + 4 unstaged digests preserved; local main 3fecfeda; ruleset 26991619 strict=true + sha_pinning=true live; all 6 contexts @15368 preserved",
+ "file_allowlist": {
+  "frozen": [".github/workflows/ci.yml", "scripts/ci/classify.py", "scripts/ci/evaluate.py", "scripts/ci/test_ci_governance.py", "scripts/test-ci-paths.ps1"],
+  "justification": "ci.yml = primary authorized tracked file; classify.py/evaluate.py = CI governance tooling; test_ci_governance.py + test-ci-paths.ps1 = CI-specific regression tests. Zero application-runtime, backend-domain, or protected-test changes.",
+  "reconciled": "V8: exactly 5 files changed, +858/-69 — zero outside allowlist"
+ },
+ "existing_failure_analysis": "changes job emitted `out <group> '<regex>'` booleans where ok=0 (empty BASE, unresolvable base, diff failure, empty files.txt) forced every output true — fail-OPEN classified as detection-uncertainty; empty-diff docs-only PRs produced all-false; no schema, no status field, no rename-status handling beyond name-status pass-through, no independent check of classifier correctness; no aggregate gate existed so a wrong all-false silently skipped required-path verification on PR",
+ "implementation": {
+  "classifier": "scripts/ci/classify.py — contract ci-classify/v1. Fail-CLOSED: unknown path outside RULES+doc-safe, unknown/empty diff status, empty inventory, unresolvable base, diff failure, exception, unsupported event, workflow_dispatch -> status=fallback with ALL groups true + explicit fallback_reasons. Renames expand BOTH old+new paths (R/C with score validation); D/A/M/T accepted; odd statuses flagged. Normalized separators; no shell evaluation of filenames (subprocess arg-list only); strict true/false emission to GITHUB_OUTPUT + status output",
+  "independent_evaluator": "scripts/ci/evaluate.py — contract ci-accept/v1. Independent re-derivation via segment-table logic (deliberately different mechanism than the regex engine). Validates classifier contract (groups in {true,false}, status in {ok,fallback}), independently classifies from raw file inventory, disagreement -> FAIL. Per-job: applicable => result==success; non-applicable => skipped|success; missing/unknown/failed/cancelled/timed-out => FAIL; push => all applicable. Evaluator retrieval failure => all-applicable + recorded failure => FAIL. Shared trust limitation documented: both engines read the same candidate workflow tree — common-mode failure possible; stronger controls (base-controlled workflow, external producer) assessed under CIH-11",
+  "aggregate_job": "governance-accept — needs all six, if: always() && !cancelled(), ubuntu-latest, 5min timeout; reruns evaluator with needs JSON + raw diff; assert-evidence step; uploads accept-result.json (run+attempt bound). NOT added to required checks — RGH-1C4 transition separately gated",
+  "matrix_legs": "backend-312/backend-314 are literal jobs emitting check names 'backend (3.12)'/'backend (3.14)' — evaluator binds each by exact needs.<job>.result (no matrix-summarization ambiguity; no Actions API needed -> zero new permissions)"
+ },
+ "candidate": {
+  "commit": "14f786780c60a689f6dae8a4f702d34c978c3711",
+  "tree": "2a235916d0ecb26a02ac9cd16f260ca39c3ef34b",
+  "parent": "715d2cace74ce08a7596de74a34cf8dd0556f2a9",
+  "branch": "impl/rgh1c3-ci-governance-accept (local only — NO push/PR/merge authorized)",
+  "blobs": {
+   "ci.yml": "f3ebdd29a53fdc82fe8cb1ca742c929fd309b4bb",
+   "classify.py": "3ee68acfa434edab2dd4d99b061cbbc5baabbcce",
+   "evaluate.py": "09312a3719dd08d79aaf4cc25e4575637d9abea6",
+   "test_ci_governance.py": "6080ba980d1df3980a342f4568f5575b4236723f",
+   "test-ci-paths.ps1": "b6136bfd403334a11f3daa5c740f59fb054a7d4f"
+  }
+ },
+ "V_matrix": {
+  "V1": "PASS — YAML parses; 7 jobs incl. governance-accept; triggers {push:main, pull_request, workflow_dispatch}; permissions contents:read",
+  "V2": "PASS — 23 uses: all 40-char SHA; zero secrets refs; zero continue-on-error directives; no pull_request_target",
+  "V3": "PASS — test-ci-paths.ps1: 22 classification + 3 structural guards via real classifier",
+  "V4": "PASS — 50 unittest tests (T01-T48 + contract + statics), 0 failures",
+  "V5": "PASS — all test_governance_* green in full run incl. h7 workflow statics (initially failed on new if-no-files-found count — candidate corrected: replaced by dedicated test -s assert steps; count restored to frozen 2)",
+  "V6": "PASS — 4,932 collected = active baseline exact",
+  "V7": "PASS — 4,932 run: 4,912 pass + 3 isolated failures, all resolved: h7 (candidate-caused, fixed), bundled-ffmpeg (env artifact — vendor/ mirrored into worktree, passes), n2e-cancel (timing flake, passes on retest). 17 skips within policy (10 CI-frozen env set + 6 approved protected conditional + non-protected env skips); zero protected-policy violations",
+  "V8": "PASS — 5-file diff, +858/-69, all inside allowlist",
+  "V9": "PASS — original worktree b6c84b28; 4 unstaged digests: budget_ledger fe0e101c, ecg_runner 64eb1a6d, ecg_spec f704a579, test_governance_ecg 66545413",
+  "V10": "PASS — 25 pkgs/108 entries byte-verified; recorded digests rgh1c2=127e9ae1, b1er2=8ddd832b, keygate=dfd6e21c exact",
+  "V11": "PASS — live: strict=true, sha_pinning=true, 6 contexts @15368, bypass=[], rules 4 preserved, remote main 715d2cac",
+  "V12": "PASS — candidate identities frozen (commit/tree/blobs above)"
+ },
+ "CIH_matrix": {
+  "CIH-01": "IMPLEMENTED+LOCALLY-VERIFIED — fail-closed; fallback explicit, never silent all-false",
+  "CIH-02": "IMPLEMENTED+LOCALLY-VERIFIED — independent segment-table evaluator + disagreement->FAIL",
+  "CIH-03": "IMPLEMENTED+LOCALLY-VERIFIED — authoritative PR base.sha/push before->head diff; unresolvable/failed -> all-applicable or FAIL",
+  "CIH-04": "IMPLEMENTED+LOCALLY-VERIFIED — renames both paths; deletions by original path; unknown status -> fallback",
+  "CIH-05": "IMPLEMENTED — critical paths frozen (RULES + scripts/ci + workflows -> full suite); unknown -> fallback; doc-safe preserved",
+  "CIH-06": "IMPLEMENTED+LOCALLY-VERIFIED — ci-classify/v1 strict contract; absent!=false; malformed -> FAIL",
+  "CIH-07": "IMPLEMENTED+LOCALLY-VERIFIED — per-leg needs.backend-31x.result; missing/failed/cancelled -> FAIL; no API permission needed",
+  "CIH-08": "IMPLEMENTED+LOCALLY-VERIFIED — always()&&!cancelled(); failure taxonomy -> FAIL; no continue-on-error",
+  "CIH-09": "INSPECTION-ONLY documented — workflow-level cancellation before aggregate evaluation yields no completed failure result; transition gate in RGH-1C4 required-check addition",
+  "CIH-10": "IMPLEMENTED — push event -> all applicable; merged-main full suite unchanged (event!=PR clause preserved)",
+  "CIH-11": "ASSESSMENT-ONLY — candidate-controlled workflow boundary documented; same-workflow independence != security authority; stronger controls recorded for RGH-1C4+; no pull_request_target introduced",
+  "CIH-12": "PRESERVED — six contexts unchanged; governance-accept new check only; single workflow — no duplicate producer",
+  "CIH-13": "PRESERVED — all-SHA pinning; contents:read only; zero new permissions/secrets/writes",
+  "CIH-14": "LOCALLY-VERIFIED — T01-T48 deterministic matrix 50 tests; provider execution pending",
+  "CIH-15": "IMPLEMENTED — classify-result.json + accept-result.json schemas frozen; run+attempt bound; no secrets"
+ },
+ "provider_pending": "governance-accept check identity, real needs-result binding, artifact upload, and cancellation behavior require actual GitHub Actions execution — RGH-1C3-B (exact-head PR CI); NOT dynamically verified here",
+ "historical_preservation": "all 25 packages intact; no baseline promotion; no settings change; local main 3fecfeda; original worktree untouched; Track-A durability deferral + BK-01..10 + interim SPOF risk preserved; subsequent stages NOT activated"
+}

@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-PCS5A-OD100",
+ "clarification": "OD99 Section 11 \"OD94 remains the sole execution-authority violation\" is clarified: it meant no additional execution-authority violation was attributable to F-2-235 (the digest defect produced no unauthorized execution). It does NOT erase F-2-195 (V7-c authority-noncompliant re-execution following V7-b canonical enforce refusal).",
+ "distinguished_classes": {
+  "implementation_authorization_noncompliance": "OD85 acquisition + OD87 x2 (bootstrap and file-boundary); preserved permanently",
+  "occurrence_failures": "49034033651/1 (OD90), 49051317057/1 (OD92) - failed CI occurrences, not authorization violations",
+  "publication_authorization_noncompliance": "OD94 - successor published despite absent literal concurrency evidence; preserved permanently",
+  "reporting_defects": "OD91-originated file-bytes digest convention (F-2-235); OD97 resource-arithmetic transcription (70.82% correction); neither is an execution violation",
+  "unauthorized_execution": "V7-c (F-2-195) - authority-noncompliant candidate re-execution; preserved permanently"
+ },
+ "finding": "F-2-251",
+ "kind": "authority-clarification/v1",
+ "no_reclassification": "all records preserved byte-exact; this clarification is append-only; REHP-2 closure unaffected"
+}

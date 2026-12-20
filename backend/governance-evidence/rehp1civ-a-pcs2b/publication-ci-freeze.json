@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-pcs2b-freeze",
+ "schema": "rehp1civ-a-pcs2b-freeze/v1",
+ "created_utc_observed": "2026-12-09T03:17:59Z",
+ "decision_identity": "DEC-PCS2B-OD14 — PCS-2B controlled publication owner decision (OD namespace continued; no identifier reused)",
+ "frozen_before_remote_mutation": true,
+ "candidate": {"commit": "07c1647ed6f23ef5b733a9353d122c3101d150f6", "tree": "5c505cb3ba76336a6760c998f6dd1802723a769b", "branch": "docs/pcs1-checkpoint-sync", "ancestry": "d9a137cd -> 6ae1d1a -> 07c1647"},
+ "base": {"commit": "d9a137cd979ce04de7c922af1fc6965727f097c8", "tree": "30ef95d450100372b6901bcd9339859fb0848df9"},
+ "inventory": "cumulative AGENTS.md +4/-4 + ROADMAP.md +2/-2 = 2 files, 6 insertions, 6 deletions",
+ "workflow": {"path": ".github/workflows/ci.yml", "blob": "cd5d2349087ba2e7de6702da71826a752f6d152a", "triggers": "push:[main] + pull_request + workflow_dispatch", "permissions": "contents:read"},
+ "expected_triggers": {
+  "branch_push": "NO workflow run — push restricted to branches:[main]",
+  "pr_creation": "exactly ONE pull_request run"
+ },
+ "expected_jobs": {
+  "changes": "executed, success — classifier diffs PR merge vs base d9a137cd; changed files = AGENTS.md + ROADMAP.md -> all four outputs false",
+  "backend_312": "path-skipped (backend output false — root docs match no pattern)",
+  "backend_314": "path-skipped",
+  "frontend": "path-skipped",
+  "tauri_check": "path-skipped",
+  "package": "path-skipped"
+ },
+ "expected_run_count": 1,
+ "tested_source": "PR pull_request event -> actions/checkout on refs/pull/N/merge (synthetic merge of d9a137cd + 07c1647; docs-only so merged tree expected = candidate tree 5c505cb3); only the changes job consumes it",
+ "provenance_boundary": "skipped jobs exercise nothing; no backend execution claimed; no execution credit transferred",
+ "mandatory_stops": "any unexpected run/job execution or skip; classifier output true; changes job failure/cancel/timeout; unexpected remote mutation",
+ "boundaries": "no merge, no auto-merge, no baseline promotion, no merged-main CI",
+ "result": "FROZEN"
+}

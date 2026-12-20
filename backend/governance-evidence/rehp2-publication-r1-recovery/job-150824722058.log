@@ -1,0 +1,82 @@
+package	UNKNOWN STEP	﻿2026-12-12T22:24:36.2543300Z Current runner version: '2.338.2'
+package	UNKNOWN STEP	2026-12-12T22:24:36.2779941Z ##[group]Runner Image Provisioner
+package	UNKNOWN STEP	2026-12-12T22:24:36.2780812Z Hosted Compute Agent
+package	UNKNOWN STEP	2026-12-12T22:24:36.2781380Z Version: 20261207.648
+package	UNKNOWN STEP	2026-12-12T22:24:36.2782009Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+package	UNKNOWN STEP	2026-12-12T22:24:36.2782763Z Build Date: 2026-12-07T12:11:09Z
+package	UNKNOWN STEP	2026-12-12T22:24:36.2783416Z Worker ID: {791f7b11-3963-48ea-b4d9-1bb219102c9f}
+package	UNKNOWN STEP	2026-12-12T22:24:36.2784119Z Region: canadaeast
+package	UNKNOWN STEP	2026-12-12T22:24:36.2784641Z Cloud: Azure
+package	UNKNOWN STEP	2026-12-12T22:24:36.2785143Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:36.2786571Z ##[group]Operating System
+package	UNKNOWN STEP	2026-12-12T22:24:36.2787208Z Microsoft Windows Server 2025
+package	UNKNOWN STEP	2026-12-12T22:24:36.2787832Z 10.0.26100
+package	UNKNOWN STEP	2026-12-12T22:24:36.2788312Z Datacenter
+package	UNKNOWN STEP	2026-12-12T22:24:36.2788786Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:36.2789349Z ##[group]Runner Image
+package	UNKNOWN STEP	2026-12-12T22:24:36.2789891Z Image: windows-2025-vs2026
+package	UNKNOWN STEP	2026-12-12T22:24:36.2790490Z Version: 20261207.335.1
+package	UNKNOWN STEP	2026-12-12T22:24:36.2792525Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+package	UNKNOWN STEP	2026-12-12T22:24:36.2794209Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+package	UNKNOWN STEP	2026-12-12T22:24:36.2795205Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:36.2796264Z ##[group]GITHUB_TOKEN Permissions
+package	UNKNOWN STEP	2026-12-12T22:24:36.2798146Z Contents: read
+package	UNKNOWN STEP	2026-12-12T22:24:36.2798766Z Metadata: read
+package	UNKNOWN STEP	2026-12-12T22:24:36.2799275Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:36.2801368Z Secret source: Actions
+package	UNKNOWN STEP	2026-12-12T22:24:36.2802294Z Cache mode: write
+package	UNKNOWN STEP	2026-12-12T22:24:36.2802987Z Prepare workflow directory
+package	UNKNOWN STEP	2026-12-12T22:24:36.3699205Z Prepare all required actions
+package	UNKNOWN STEP	2026-12-12T22:24:36.3750291Z Getting action download info
+package	UNKNOWN STEP	2026-12-12T22:24:36.7442614Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+package	UNKNOWN STEP	2026-12-12T22:24:36.9103072Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+package	UNKNOWN STEP	2026-12-12T22:24:37.1288693Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+package	UNKNOWN STEP	2026-12-12T22:24:37.3688389Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+package	UNKNOWN STEP	2026-12-12T22:24:37.6286359Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+package	UNKNOWN STEP	2026-12-12T22:24:38.1136419Z Complete job name: package
+package	UNKNOWN STEP	2026-12-12T22:24:38.2957717Z ##[group]Run New-Item -ItemType Directory -Force dep-run | Out-Null
+package	UNKNOWN STEP	2026-12-12T22:24:38.2959321Z ^[[36;1mNew-Item -ItemType Directory -Force dep-run | Out-Null^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2960443Z ^[[36;1m$r = "failure"^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2962413Z ^[[36;1m$rec = @{ schema = "dep-ref-producer/v1"; producer_job = "backend-312"; producer_result = $r; run_id = "49034033651"; run_attempt = "1"; commit = "c6d3f805dfffcd391eda0d6f92cf229d4ad2f60b" }^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2964520Z ^[[36;1mif ($r -eq "skipped") {^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2965663Z ^[[36;1m  # backend-312 not applicable this occurrence (e.g. a src-tauri-only^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2967108Z ^[[36;1m  # PR): no producer inventory exists, so the actual-reference check^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2968537Z ^[[36;1m  # is conditionally inapplicable and the expected-lock diagnostic^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2969983Z ^[[36;1m  # remains enforced. Recorded explicitly - never a silent fallback.^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2971499Z ^[[36;1m  $rec.note = "producer skipped; actual-reference check inapplicable"^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2973781Z ^[[36;1m  $rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2975186Z ^[[36;1m  exit 0^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2975907Z ^[[36;1m}^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2977104Z ^[[36;1m$rec | ConvertTo-Json | Out-File -Encoding utf8 "dep-run/reference-producer-package.json"^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.2981026Z ^[[36;1mif ($r -ne "success") { Write-Error "backend-312 reference producer outcome: '$r' - actual packaging reference unavailable"; exit 1 }^[[0m
+package	UNKNOWN STEP	2026-12-12T22:24:38.5975077Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+package	UNKNOWN STEP	2026-12-12T22:24:38.5976660Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:38.6285899Z ##[error]An error occurred trying to start process 'C:\Program Files\PowerShell\7\pwsh.EXE' with working directory 'D:\a\AtomicAIStudio\AtomicAIStudio\backend'. The directory name is invalid.
+package	UNKNOWN STEP	2026-12-12T22:24:38.6855058Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	UNKNOWN STEP	2026-12-12T22:24:38.6856387Z with:
+package	UNKNOWN STEP	2026-12-12T22:24:38.6857154Z   name: dep-enforcement-package-49034033651-1
+package	UNKNOWN STEP	2026-12-12T22:24:38.6858139Z   path: backend/dep-run/
+package	UNKNOWN STEP	2026-12-12T22:24:38.6859174Z   if-no-files-found: error
+package	UNKNOWN STEP	2026-12-12T22:24:38.6860059Z   retention-days: 90
+package	UNKNOWN STEP	2026-12-12T22:24:38.6860903Z   compression-level: 6
+package	UNKNOWN STEP	2026-12-12T22:24:38.6861664Z   overwrite: false
+package	UNKNOWN STEP	2026-12-12T22:24:38.6862475Z   include-hidden-files: false
+package	UNKNOWN STEP	2026-12-12T22:24:38.6863260Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:38.9501148Z (node:8052) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-12T22:24:38.9504262Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-12T22:24:38.9564957Z ##[error]No files were found with the provided path: backend/dep-run/. No artifacts will be uploaded.
+package	UNKNOWN STEP	2026-12-12T22:24:38.9976241Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+package	UNKNOWN STEP	2026-12-12T22:24:38.9979024Z with:
+package	UNKNOWN STEP	2026-12-12T22:24:38.9980291Z   name: environment-identity-package-49034033651-1
+package	UNKNOWN STEP	2026-12-12T22:24:38.9981449Z   path: backend/env-identity/env-package-49034033651-1.json
+package	UNKNOWN STEP	2026-12-12T22:24:38.9982478Z   if-no-files-found: error
+package	UNKNOWN STEP	2026-12-12T22:24:38.9983263Z   retention-days: 90
+package	UNKNOWN STEP	2026-12-12T22:24:38.9984264Z   compression-level: 6
+package	UNKNOWN STEP	2026-12-12T22:24:38.9985004Z   overwrite: false
+package	UNKNOWN STEP	2026-12-12T22:24:38.9985763Z   include-hidden-files: false
+package	UNKNOWN STEP	2026-12-12T22:24:38.9986543Z ##[endgroup]
+package	UNKNOWN STEP	2026-12-12T22:24:39.2157791Z (node:1000) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+package	UNKNOWN STEP	2026-12-12T22:24:39.2161245Z (Use `node --trace-deprecation ...` to show where the warning was created)
+package	UNKNOWN STEP	2026-12-12T22:24:39.2212815Z ##[error]No files were found with the provided path: backend/env-identity/env-package-49034033651-1.json. No artifacts will be uploaded.
+package	UNKNOWN STEP	2026-12-12T22:24:39.2528480Z Cleaning up orphan processes
+package	UNKNOWN STEP	2026-12-12T22:24:39.2810673Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

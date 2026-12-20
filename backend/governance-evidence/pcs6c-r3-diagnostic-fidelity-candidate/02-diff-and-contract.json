@@ -1,0 +1,18 @@
+{
+  "schema": "pcs6cr3-diff/v1",
+  "files_changed": 2,
+  "paths": [
+    ".github/workflows/ci.yml",
+    "scripts/ci/test_ci_governance.py"
+  ],
+  "diffstat": "576 insertions, 14 deletions; ci.yml single hunk at smoke step + new upload step; test file appended TestSmokeDiagnostics class only",
+  "preserved_invariants": {
+    "launch_args": "--port 8899 --token smoketok --data-dir",
+    "health_loop": "90 iterations, TimeoutSec 3, 1s sleep, HasExited break",
+    "compat": "single Invoke-RestMethod TimeoutSec 15 + X-Atomic-Token",
+    "predicate": "models present + @($r.models).Count -gt 0 (semantically identical)",
+    "fail_closed": "throw on all failures; diagnostic write failure fails closed on pass",
+    "cleanup": "Stop-Process -Force owned process only; process-still-running recorded as cleanup-failure secondary"
+  },
+  "no_other_tracked_change": true
+}

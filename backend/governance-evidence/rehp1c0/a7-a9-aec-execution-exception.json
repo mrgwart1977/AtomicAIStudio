@@ -1,0 +1,35 @@
+{
+  "artifact": "rehp1c0-a7-a9",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [8, 9, 10],
+  "a7_aec_specification": {
+    "AEC-R1": "requirements are an independent input object (A4); evaluator never derives acceptance thresholds from observed evidence",
+    "AEC-R2": "exact expected-vs-observed comparison on closed enumerations — no substring/fuzzy matching (F2 pattern precedent)",
+    "AEC-R3": "evidence classified required / conditional-required (predicate-declared) / optional; absent required or unsatisfied-predicate conditional evidence yields MISSING_EVIDENCE finding",
+    "AEC-R4": "artifact identity verification: retained-byte entries verified by re-digest+size (bounded read at observation layer); recorded-identity-only entries can satisfy association requirements but NEVER byte-verification requirements; inferred dispositions flagged",
+    "AEC-R5": "complete association chain: every claimed execution/CI job/artifact resolves to supplied identities (source commit, run, attempt, job, context, artifact digest); dangling references are ASSOCIATION_FAILURE findings",
+    "AEC-R6": "unauthorized execution detection: observed exec identities not present in expected_execution_identities, or exceeding authorized_invocation_budgets, yield UNAUTHORIZED_EXECUTION — independent of their exit status (J1 primary scenario)",
+    "AEC-R7": "budget deviation: actual invocation count per tool vs authorized budget; an input-contract error does NOT replenish budget; later success does not erase the deviation (both recorded)",
+    "AEC-R8": "failed/cancelled/incomplete attempts preserved as first-class evidence classes; absence of an expected failure record is itself a completeness gap (history is input, not noise)",
+    "AEC-R9": "explicit owner exception + limitation association: every observed deviation resolves against supplied exception records; unassociated deviation = UNRATIFIED_DEVIATION",
+    "AEC-R10": "independent evaluation dimensions emitted separately (A13): completeness, integrity, association, execution_compliance, temporal_consistency, exceptions — never collapsed",
+    "AEC-R11": "deterministic, bounded, fail-closed: same inputs -> byte-identical result; all counts/sizes bounded (A14); any unresolvable input yields REFUSED not best-guess",
+    "AEC-R12": "no self-acceptance/automatic promotion: result carries acceptance=NOT_EVALUATED always; evaluator cannot emit ACCEPTED; merge/promotion are external owner-gated acts"
+  },
+  "evaluation_io": {
+    "inputs": "requirements object + supplied UEM record set + supplied artifact-measurement records (pre-observed by L1 layer) + exception records — all in-memory values",
+    "outputs": "result object: per-dimension dispositions, findings list (bounded), requirement coverage table, NOT_EVALUATED acceptance; canonical-encoded",
+    "pure_vs_observation_boundary": "pure evaluator takes observation RECORDS as values; the bounded artifact measurement (digest/size enumeration within dir_entries+max_bytes bounds) is the ONLY filesystem-touching layer, kept in evidence_observe.py; no unrestricted traversal; no subprocess anywhere in evaluation"
+  },
+  "a8_execution_compliance": {
+    "evaluated_dimensions": ["expected vs observed exec identities", "authorization-content association (digest match to supplied authorization)", "actual execution count vs budget", "reservation association presence", "missing terminal evidence", "unauthorized repetition", "corrected-input invocation (counts as new execution under same budget)", "budget exhaustion", "failed and cancelled attempts", "missing actual exit status (UNAVAILABLE, never assumed 0)", "successful later invocation following unauthorized execution (success does not launder the violation)"],
+    "undetectable_limit": "an execution absent from ALL supplied evidence cannot be detected — compliance is evaluated over supplied evidence; the finding class is EXECUTION_INVENTORY_INCOMPLETE, never fabricated completeness",
+    "j1_primary_scenario": "failed input-contract invocation (exit 1, UNAUTHORIZED_ADDITION report) then corrected-input success: expected findings = unauthorized/extra execution recorded + corrected execution compliant + budget deviation noted + historical violation preserved as ratified Class-B exception (association, not erasure)",
+    "authority": "evaluator authority is procedural (owner-supplied requirements); no mechanical compliance result constitutes owner acceptance — G1-R1 separation preserved"
+  },
+  "a9_exception_model": {
+    "record_fields": ["exception_id", "affected_requirement (exact ref)", "observed_deviation (exact finding ref)", "authorization_association", "execution_or_artifact_identity", "ratification_scope (closed enum: this-instance-only)", "conditions", "permanent_limitation flag", "temporal association (event/record refs)"],
+    "disposition_enumeration": ["COMPLIANT", "NONCOMPLIANT_UNRATIFIED", "NONCOMPLIANT_RATIFIED (still noncompliant; ratification is association, not rewriting)", "DEVIATION_UNRATIFIED", "INVALID_EXCEPTION (malformed/scope-violating/wrong-target record)", "UNCERTAIN_ASSOCIATION (ambiguous target)"],
+    "invariants": ["an exception NEVER rewrites historical facts — the deviation finding remains", "an exception NEVER broadens future authorization — scope field is closed set, widening attempt = INVALID_EXCEPTION", "no automatic exception creation — evaluator consumes supplied records only", "no evaluator-generated owner authorization — authorization_association is provenance text, not proof", "wrong-execution association yields UNCERTAIN/INVALID (A17#18)"]
+  }
+}

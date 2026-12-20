@@ -1,0 +1,55 @@
+=== CONDITIONAL CANONICAL V3 AUTHORITY ADOPTION ===
+
+ADOPTION CONDITIONS (OD208 §28 A–K):
+A. Sealed identity: custody_canon_v3 sha256
+   ebb1688e8f12881c82bb26126ba0d04faeda9c49d0268f530ccbc5cfe7b48edb /
+   18,219 B — ESTABLISHED.
+B. Identical-build identical-input pair: 2 invocations, identical
+   source+interpreter+input+args, byte-equal payloads d840d47f…
+   (3,924,622 B each) — VERIFIED from sealed artifacts.
+C. 2,996-vs-2,971: fully explained (25 = 2 nodigest-CI + 23 boundary
+   delta) — see 02.
+D. +2 attribution: rr07a digest-less CI records — established.
+E. R55B5 contribution +15 — statically verified.
+F. Reference dispositions: supported (27/27, 0 loss).
+G. Historical retention: satisfied (all mandatory artifacts accounted).
+H. Residual limitations L1-L3: bounded, conservative-only.
+I. Historical limitations: explicitly preserved (i7 OPEN).
+J. Governance controls: established (invocation-identity sequence
+   control, proof-substitution admission rule, mechanical population
+   separation).
+K. No unresolved material evidence-integrity defect.
+
+DECISION: canonical v3 is ADOPTED as the prospective evidence-custody
+measurement authority — custody measurement model only.
+
+AUTHORITY SCOPE: does NOT replace historical execution provenance,
+retroactively validate historical counts, establish historical
+authorization compliance, eliminate original limitations, authorize
+future canonical invocations or schema changes, authorize publication,
+or establish substantive product qualification.
+
+Bound identities: source ebb1688e/18,219 B; interpreter 246221b5…;
+schema canon-custody/v3 (embedded); input boundary corpus =
+governance-evidence/ dirs ctime-ordered (through-r55b4 sealed);
+classification rules = TXTREC grammar, entry/provenance/placeholder/
+non_manifest/incomplete/external_ci split, digest-corroborated
+resolution chain (manifest-dir→package-root→declared-ns→corpus);
+known limitations L1-L3 documented.
+
+STATIC SUCCESSOR CARRY-FORWARD: permitted under label
+"STATICALLY VERIFIED SUCCESSOR CONTRIBUTION — NOT FRESH CANONICAL
+MEASUREMENT"; manifest-declared file-entry records only; unsupported
+schema or ambiguous classification => stop + separate authority.
+
+ADDITIONAL MEASUREMENT INVOCATIONS: 0 (zero used, zero remaining).
+
+CANONICAL V1 DEFECT: CLOSED-RECONCILED-PROSPECTIVE — all material
+defect classes addressed by adopted successor (json-in-txt, pseudo,
+provenance, exclusion, placeholders, counter ambiguity).
+CANONICAL V2 TECHNICAL DEFECTS: CLOSED-RECONCILED-PROSPECTIVE —
+resolution-chain, digest corroboration, placeholder, blocked-artifact,
+artifact_id-fallback all corrected in adopted v3. Historical
+execution-authority deviation (i9) remains a separately recorded
+governance finding — technical qualification and authorization
+compliance kept distinct.

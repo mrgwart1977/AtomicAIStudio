@@ -1,0 +1,14 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "cause": "OD102 inventory used the OD69 record as the latest closure authority without discovering the OD76/OD77 sequence (OD77 post-dates OD69 by one day and lives under the rehp1e0-architecture namespace)",
+ "discrepancy": "OD102 corrected docs and report describe \"broader REHP-1C parent remains open\" - superseded by OD77 closure issued 2026-12-12 (one day after OD69 record OD102 relied upon)",
+ "disposition": "append-only; OD102 report + matrix preserved byte-exact; committed candidate c90b528 NOT corrected (no edit authorized); publication blocked; REHP-1C NOT reopened for documentation consistency",
+ "finding": "F-2-281",
+ "kind": "authority-clarification/v1",
+ "locations": [
+  "committed blob AGENTS.md fd8f375b (line 28)",
+  "committed blob ROADMAP.md c94c19c5 (line 50)",
+  "OD102 closure-status-matrix.json + semantic-inventory.json (report-level, preserved byte-exact)"
+ ],
+ "severity": "material - committed content misstates a formally closed milestone as open"
+}

@@ -1,0 +1,98 @@
+{
+ "artifact": "rehp2-0-ecosystem-and-architecture",
+ "schema": "rehp2-0-architecture/v1",
+ "created_utc_observed": "2026-12-12T17:43:49Z",
+ "timestamp_provenance": "machine-observed UTC at record creation",
+ "ecosystem_inventory": {
+  "python_backend": "pyproject.toml: fastapi>=0.115, uvicorn[standard]>=0.30, sqlalchemy>=2.0.30, alembic>=1.13, pydantic>=2.7, pydantic-settings>=2.3, psutil>=6.0, pillow>=10.3, httpx>=0.27, av>=13, opentelemetry-api==1.45.3; dev extras pytest>=8.2/pytest-asyncio>=0.23/ruff>=0.5; requires-python>=3.12; setuptools",
+  "python_locks": "NONE - no requirements*.txt/constraints/uv.lock/Pipfile.lock",
+  "observed_resolved": "CI backend-312 leg: 46 distributions, resolved-inventory sha256 715221e673fef0ea2b45bb9944faeb008886af6cd2eab50d57d33fa06753ab3d (incl. atomic-dream-engine-backend identical duplicate - editable install convention); pytest 9.2.0, ruff 0.17.7, sqlalchemy 2.1.10, fastapi 0.168.0 etc.",
+  "frontend": "apps/desktop package.json + package-lock.json (locked); npm ci in CI",
+  "rust": "apps/desktop/src-tauri Cargo.toml + Cargo.lock (locked); cargo build in CI",
+  "packaging": "PyInstaller atomic-backend.spec (onedir; av excluded GPL; hiddenimports uvicorn/websockets/app/email_validator/httptools/watchfiles; datas alembic + vendor/ffmpeg bins+licenses); NSIS installer output",
+  "ffmpeg": "ffmpeg-manifest.json approved pin BtbN n9.0.2-48 win64-lgpl-shared-9.0, archive sha256 + 9 ship files, fetch-ffmpeg.ps1 verifies",
+  "local_runtime": "SD/DeepSeek local inference deps - separately held, not REHP-2 scope",
+  "surfaces": "3 install surfaces: backend-312, backend-314, package(py3.12) + local venvs"
+ },
+ "reproducibility_assessment": {
+  "declaration_consistency": "exists (pyproject floors)",
+  "resolution_consistency": "GAP - floating each run; drift observed historically (sqlalchemy 2.1.9->2.1.10 RR-07 I11)",
+  "installed_inventory_consistency": "exists post-hoc via env-identity/v1 resolved_inventory + sha256",
+  "artifact_integrity": "GAP - no hash pinning at install (pip index mutable)",
+  "build_reproducibility": "partial - pyinstaller + spec deterministic-ish, dep set uncontrolled",
+  "runtime_equivalence": "documented-equivalence class exists for env identity; not dep-level",
+  "key_limits": "version equality != artifact integrity; lock records resolved set, cannot prove wheel provenance without hashes; platform wheels legitimately differ"
+ },
+ "rehp1d_integration": {
+  "reuse": "resolved_inventory() enumeration + inventory_digest() + compare_inventories() multiset diff + compare_records() + resolved-inventory/v1 schema + env emit/check CLI + artifact upload conventions",
+  "distinction": "observed installed inventory (1D) vs prospective dependency lock (REHP-2) - lock = declared expected set; inventory = measured actual",
+  "no_mutation": "all reusable functions used as-is; any existing-contract change would need separate ratification"
+ },
+ "rehp1e_integration": {
+  "composition": "drift verification results can enter integrated-verify as supplied_records + observation records - additive; preserves binding dims, precedence, NOT_EVALUATED, create-only publication",
+  "not_authorized": "no integration changes under OD82"
+ },
+ "ci_packaging_consistency": {
+  "install_inputs": "backend legs 'pip install -e .[dev]'; package 'pip install -e . pyinstaller'",
+  "env_capture_timing": "env emit immediately post-install before any dep mutation - existing discipline reused",
+  "frozen_boundary": "pyinstaller spec excludes av; ffmpeg vendor staged; frozen smoke fail-closed exists",
+  "shared_subset_contract_needed": "package vs CI shared-dep equality requires declaring expected-extras (pyinstaller + its deps + editable-install duplicate) - legitimate differences must be explicit, never silently ignored",
+  "not_sbom": "packaging inventory != frozen executable inventory != SBOM - preserved distinction"
+ },
+ "drift_classification_proposal": {
+  "mandatory_failures": "missing required dep; unexpected dep in locked surface; version mismatch vs lock; conflicting duplicate metadata; resolver failure",
+  "inconclusive": "incomplete resolution evidence; unknown identity; missing canonical evidence; cancellation preserved",
+  "legitimate": "platform/interpreter-specific entry declared in per-env lock; declared expected-extra on packaging surface; documented duplicate (editable install)",
+  "rule": "no failed/incomplete/unknown mandatory condition may produce PASS - consistent with existing verdict contract"
+ },
+ "supply_chain_assessment": {
+  "risks": [
+   "unpinned resolver version",
+   "mutable PyPI artifacts",
+   "no hash pinning",
+   "dependency confusion",
+   "unexpected transitive deps",
+   "cached artifact substitution",
+   "build-time execution",
+   "unauthorized upgrades"
+  ],
+  "required_controls": "lock artifact + hash provenance where recoverable + drift detection + controlled-update procedure + pin registry; vulnerability scanning requiring external calls out of scope",
+  "boundary": "no network resolution/downloads under OD82; secrets untouched"
+ },
+ "alternatives": {
+  "A_compose_existing": "constraints file generated from accepted resolved inventory - lightest; satisfies D3/D6 partially; weak provenance",
+  "B_additive_lock_component_RECOMMENDED": "new governance/dep_lock.py: dep-lock/v1 artifact per env_key (accepted resolved set + interpreter/platform applicability + optional hashes) + drift verifier + lock-fed install; satisfies D3/D5/D6/D7 properly; reuses 1D inventory machinery; stdlib-only",
+  "C_replace_tooling": "uv/pip-tools migration - rejected: replaces working mechanisms without originating justification; supply-chain/tooling risk"
+ },
+ "recommendation": "Alternative B - minimum sufficient architecture; Alternative A acceptable as interim only if owner prefers constraints-file semantics (still needs drift verifier + D4/D5/D7)",
+ "proposed_boundary": {
+  "new_files": [
+   "backend/governance/dep_lock.py - dep-lock/v1 schema, lock load/validate, inventory-vs-lock drift classification, expected-extras contract for packaging surface",
+   "backend/governance-evidence-independent lock artifacts (proposed paths): backend/dep-locks/ci-windows-py3.12.json + ci-windows-py3.14.json (generated from accepted resolved inventories; NOT frozen executable inventory)",
+   "backend/tests/test_governance_dep_lock.py - acceptance scenarios",
+   "backend/governance/dep_pins.json - compat-pin registry (otel-api==1.45.3 mechanism+retirement)"
+  ],
+  "modified_files_requiring_ratification": [
+   ".github/workflows/ci.yml - install lines consume lock + D4 early smoke step + D6 packaging assertion step (Tier-2 governance workflow - separate explicit ratification)",
+   "backend/pyproject.toml - OPTIONAL only if lock tooling needs marker metadata (default: untouched)"
+  ],
+  "prohibited": "no pyproject dep changes, no lockfile regeneration tools, no resolver swap, no existing governance module mutation"
+ },
+ "proposed_acceptance_inventory": [
+  "lock schema validation + deterministic digest",
+  "exact match: resolved==lock -> PASS",
+  "missing dep -> FAIL",
+  "unexpected dep -> FAIL",
+  "version mismatch -> FAIL",
+  "marker/platform applicability -> applicable entries only",
+  "duplicate/conflict handling",
+  "incomplete/unknown evidence -> INCONCLUSIVE",
+  "resolver failure -> FAIL",
+  "cancellation preserved",
+  "packaging shared-subset assertion with declared expected-extras",
+  "D4 smoke outcome semantics (fail-fast)",
+  "env-identity + integrated-verify compatibility (additive)",
+  "create-only evidence retention",
+  "existing contracts preserved (1D/1E regression)"
+ ]
+}

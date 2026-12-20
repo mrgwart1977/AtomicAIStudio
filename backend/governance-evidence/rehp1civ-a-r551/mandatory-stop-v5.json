@@ -1,0 +1,27 @@
+{
+ "artifact": "rehp1civ-a-r551-mandatory-stop",
+ "schema": "rehp1civ-a-r551-stop/v1",
+ "created_utc_observed": "2026-12-08T19:35:00Z",
+ "trigger": "unexpected V5-R551 full-suite test failure",
+ "stage": "Stage V / V5-R551 — one full local backend execution (first and only authorized invocation)",
+ "command": ".venv-r544/Scripts/python -m pytest tests -q (cwd backend/.venv-r544)",
+ "outcome": "1 failed, 4913 passed, 17 skipped, exit 1, 1973.55s",
+ "failed_identity": "tests/test_n1d_composite.py::test_composite_cancel_during_render_cleans_output",
+ "assertion": "assert not out.exists() — partial output j1-export.mp4 retained after observed cancellation (expected: unlinked)",
+ "frozen_expectation": "4,931 collected, projected 4,914p/17s/0f, exit 0 — DEVIATED (1 failed)",
+ "root_cause_readonly": "R5.4-era _cancel_preempts (app/adapters/timeline_export.py:144-146) raises JobCancelled on the observed-cancel branch (r['cancelled']==True) BEFORE the caller's out_path.unlink cleanup branch can run; pre-candidate base 15367c35 had r['cancelled'] -> out_path.unlink -> raise. Masked-exit branch DOES call cleanup (line 149-150); observed-cancel branch does not. Partial output survives -> phantom file. Regression introduced in candidate chain (075b2e94 or later ancestor).",
+ "classification": "probable real production regression in accepted candidate — cleanup ordering on observed-cancel path; pre-existing test (not one of the 26 additions), passed at 4,917-era F-R5 local run",
+ "batches_prior": {
+  "V1-R551": "PASS — 4,931 collected, exit 0, 3.91s (FR01+FR02 present)",
+  "V2-R551": "PASS — 110 passed, exit 0, 118.59s",
+  "V3-R551": "PASS — 87 passed, exit 0, 27.48s",
+  "V4-R551": "PASS — manifest/policy/change-inventory all exit 0; inventory = exactly 3 authorized files with expected blob identities"
+ },
+ "candidate_preserved": "HEAD 10951e33 + tree 37ecac22 unchanged; worktree clean (0 porcelain); no commit/amendment/repair",
+ "actions_after_trigger": "in-flight single invocation allowed to complete for evidence; all subsequent operations stopped; no rerun, no repair, no source change",
+ "owner_decision_required": [
+  "authorize a bounded correction to _cancel_preempts cleanup ordering (call cleanup() before raising JobCancelled on observed-cancel branch) + fresh verification cycle under a successor freeze, or",
+  "accept the candidate with the observed-cancel cleanup regression recorded as a residual (NOT recommended — contradicts the ratified cleanup contract), or",
+  "reject/withdraw the accepted candidate"
+ ]
+}

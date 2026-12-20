@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "candidate_state": "frozen 1faa14cc preserved locally in pcs5a worktree - unmodified",
+ "kind": "transaction-disposition/v1",
+ "no_retry": "no repair, retry or additional execution per Section 23",
+ "pr": "NOT CREATED",
+ "push": "NOT ATTEMPTED - PB5-19/20 FAIL blocked publication precondition",
+ "remote_state": "docs/pcs5-post-rehp2-sync absent remotely (verified); no PR exists; live main a67bafbc unchanged"
+}

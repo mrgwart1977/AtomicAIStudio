@@ -1,0 +1,59 @@
+{
+ "artifact": "rehp1bh4-r1-stage-q",
+ "schema": "rehp1bh4-r1-stage-q/v1",
+ "created_utc_observed": "2026-12-08T03:10:00Z",
+ "timestamp_provenance": "machine-observed local->UTC (-0500)",
+ "authorization": "DEC-REHP-931..960 Stage Q - all Q1-Q16 required before provisioning",
+
+ "dispositions": {
+  "Q1": "PASS - remote main 1d0647d fresh-verified; baseline 4879; custody chain re-verified incl. stop manifest 7d70d56b @826B/3",
+  "Q2": "PASS - original stage-p-readiness.json bytes intact (P18 FAIL, P24 FAIL preserved in manifest 7d70d56b)",
+  "Q3": "PASS (F146 before-state recorded) - see environment_inventory: backend/.venv (3.14.7, fastapi 0.162.2, otel 1.45.2, pyinstaller extras), backend/.venv-ci-312 (3.12.16, fastapi 0.162.4, otel 1.45.2), backend/.venv-ci-314 (3.14.7, fastapi 0.162.4, otel 1.45.2), C:/Python314 system (large unrelated inventory, otel-api 1.45.0), Astral 3.12.16 (bare)",
+  "Q4": "PASS - base interpreter C:\\Python314\\python.exe: CPython 3.14.7, 64bit, sha256 4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9; confirmed via .venv/pyvenv.cfg home=C:\\Python314",
+  "Q5": "PASS - destination C:\\Projects\\atomic-ai-studio\\AtomicAIStudio\\backend\\.venv-h4 absent; covered by .gitignore:11 '.venv*/' (verified via git check-ignore); no symlink/reparse; writable; untracked",
+  "Q6": "PASS (F147) - historical inventories observed via pip freeze per env (recorded in environment_inventory); CI canonical evidence records interpreter/pytest only - full CI package inventory RECORDED-ONLY/unavailable; no complete lock claimed",
+  "Q7": "PASS - pyproject @1d0647d: deps fastapi>=0.115, uvicorn[standard]>=0.30, sqlalchemy>=2.0.30, alembic>=1.13, pydantic>=2.7, pydantic-settings>=2.3, psutil>=6.0, pillow>=10.3, httpx>=0.27, av>=13, opentelemetry-api==1.45.3 (pin verified); dev: pytest>=8.2, pytest-asyncio>=0.23, ruff>=0.5",
+  "Q8": "PASS (bounded) - accepted CI run 47858711758 evidence records CPython 3.14.10/3.12.x + pytest 9.2.0; complete CI package inventory NOT retained - no equivalence claim",
+  "Q9": "CONSTRUCTED + DISCREPANCY DISCLOSED - proposed inventory = pyproject project deps + dev extras resolved to required versions (otel-api 1.45.3, fastapi 0.165.2, sqlalchemy 2.1.10, pytest 9.2.0). DEC-937 DISCREPANCY: historical local inventory materially differs - .venv fastapi 0.162.2 / sqlalchemy 2.1.8; .venv-ci-* fastapi 0.162.4 / sqlalchemy 2.1.8 vs required 0.165.2 / 2.1.10. Prior H3-II evidence already recorded this landscape (0.162.2 observed, 0.165.1 recorded-claim) but no fastapi/sqlalchemy exception was ever authorized. Per DEC-937: disclose AND STOP before installation -> Stage N NOT entered",
+  "Q10": "N/A (blocked) - compatibility reconciliation not required once DEC-937 stop fires; no unresolved conflict observed statically (pyproject >= ranges admit required versions)",
+  "Q11": "DRAFTED - frozen plan in acquisition_plan (not executed)",
+  "Q12": "DRAFTED - frozen plan in installation_plan (not executed)",
+  "Q13": "DRAFTED - venv bootstrap via 'C:/Python314/python.exe -m venv'; no pip/setuptools/wheel upgrades planned",
+  "Q14": "DRAFTED - invocation/evidence plan frozen (not executed)",
+  "Q15": "PASS - zero historical env mutation / source change / test execution this occurrence",
+  "Q16": "FAIL - Q9 DEC-937 discrepancy clause fires -> MANDATORY STOP before package acquisition, environment creation or installation"
+ },
+
+ "dec937_discrepancy": {
+  "clause": "If the historical local inventory differs materially from these requirements, disclose the discrepancy and stop before installation",
+  "observed_vs_required": {
+   "fastapi": {"required": "0.165.2", "local .venv": "0.162.2", "local .venv-ci-312/314": "0.162.4", "note": "minor-train difference; fastapi 0.165.x telemetry/_asgi.py is the documented reason for the otel==1.45.3 pin"},
+   "sqlalchemy": {"required": "2.1.10", "local all": "2.1.8"},
+   "pytest": {"required": "9.2.0", "local all": "9.2.0", "match": true},
+   "opentelemetry-api": {"required": "1.45.3", "local all": "1.45.2", "status": "authorized correction target (F116 historical exception not extended)"}
+  },
+  "assessment": "Material: fastapi minor-version difference sits inside the exact fastapi-telemetry/otel compatibility seam this pin exists for; no historical fastapi/sqlalchemy exception exists. The DEC's premise that 0.165.2/2.1.10 are 'the approved historical verification dependency versions' is not supported by the observed local inventory; retained evidence shows the H3-II acceptance already knew local envs lagged CI-resolved versions",
+  "action": "DISCLOSED; STOP BEFORE INSTALLATION per clause. Proposed inventory itself remains valid and is preserved for resumed authorization."
+ },
+
+ "proposed_inventory": {
+  "note": "pyproject project deps + [dev] extras, resolved to DEC-required versions; transitive deps frozen at install-time-resolved versions recorded post-acquisition",
+  "required_exact": ["opentelemetry-api==1.45.3", "fastapi==0.165.2", "SQLAlchemy==2.1.10", "pytest==9.2.0"],
+  "ranges": ["uvicorn[standard]>=0.30", "alembic>=1.13", "pydantic>=2.7", "pydantic-settings>=2.3", "psutil>=6.0", "pillow>=10.3", "httpx>=0.27", "av>=13", "pytest-asyncio>=0.23", "ruff>=0.5"],
+  "resolution_strategy": "acquire wheels matching observed local transitive set where possible; exact-4 pins override; all artifacts hash-recorded before install"
+ },
+
+ "environment_inventory": {
+  "backend/.venv": {"home": "C:\\Python314", "py": "3.14.7", "fastapi": "0.162.2", "sqlalchemy": "2.1.8", "otel-api": "1.45.2", "pytest": "9.2.0", "extras": "pyinstaller 6.22.3 + hooks, setuptools 84.2.1, pefile, pywin32-ctypes", "editable_install": "atomic_ai_studio_backend @b6c84b2"},
+  "backend/.venv-ci-312": {"py": "3.12.16", "fastapi": "0.162.4", "sqlalchemy": "2.1.8", "otel-api": "1.45.2", "pytest": "9.2.0", "uvicorn": "0.54.0", "editable_install": "atomic_dream_engine_backend @b6c84b2"},
+  "backend/.venv-ci-314": {"py": "3.14.7", "fastapi": "0.162.4", "sqlalchemy": "2.1.8", "otel-api": "1.45.2", "pytest": "9.2.0", "uvicorn": "0.54.0", "editable_install": "atomic_dream_engine_backend @b6c84b2"},
+  "C:/Python314": "system interpreter 3.14.7/64bit sha 4942b86a...; otel-api 1.45.0; broad unrelated inventory (pyinstaller/tooling) - NOT a verification env",
+  "astral_3.12.16": "bare interpreter"
+ },
+
+ "acquisition_plan": "DRAFTED: pip download --dest backend/governance-evidence/rehp1bh4-r1/acquired-wheels --only-binary :all: with exact-4 pins + range deps; record per-artifact name/version/filename/URL/bytes/sha256; official PyPI only",
+ "installation_plan": "DRAFTED: .venv-h4/Scripts/python.exe -m pip install --no-index --find-links acquired-wheels <exact frozen spec list>; console capture; single batch",
+ "validation_plan": "DRAFTED: interpreter identity + py 3.14.7 + importlib.metadata versions for exact-4 + full freeze diff + pip check; no pytest/app execution",
+
+ "final": "STAGE Q STOPPED AT Q9/Q16 (DEC-937 discrepancy) - mandatory stop before provisioning. No acquisition, no env creation, no install, no mutation. All plans frozen for resumed authorization."
+}

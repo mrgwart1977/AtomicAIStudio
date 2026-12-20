@@ -1,0 +1,27 @@
+{
+  "artifact": "rehp1b-preservation-deviations-readiness",
+  "schema": "rehp1b-pdr/v1",
+  "created_utc_observed": "2026-12-05T18:18:00Z",
+  "deliverables": [30, 31, 32, 33],
+  "historical_preservation": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14", "recomputed": "MATCH at Gate 0 (pre-impl); unchanged (impl added no docs/*-evidence files)", "all_historical_evidence_branches_worktrees": "preserved; no destructive cleanup"},
+  "contract_preservation": {"ten_fingerprint_units": "preserved", "eight_contract_families": "preserved", "cached_semantics": "preserved", "migration_head": "0030_u4"},
+  "non_activation": {"production_trust": false, "execution_eligible": false, "operational_qualification": "unestablished", "trusted_enrollment": "unestablished", "installation_publication": "not_performed", "no_actual_qualification": true, "no_production_activation": true},
+  "deviations_and_limitations": [
+    {"id": "L1", "desc": "Formal E collection-verify initial invocation fed full 4680-node file (wrong input contract) -> corrected to 2190-membership subset; invocation input fix only, recorded transparently"},
+    {"id": "L2", "desc": "exec_id excluded from authorization-content digest (documented): namespace binds the multi-execution authorization; per-execution identity lives in reservations"},
+    {"id": "L3", "desc": "post-publish verify-failure regression uses function injection (simulated) — classified; all platform properties (link, locking, junction refusal) verified against real behavior"},
+    {"id": "L4", "desc": "inherited-handle ORPHAN_RISK scenario leaves a bounded sleeping synthetic descendant that exits on its own (~8s) — no reaper claimed; PCT deferred"},
+    {"id": "L5", "desc": "ratified fastapi 0.165.2 drift carried from REHP-S0; CI env zero drift vs ratified observation"},
+    {"id": "L6", "desc": "node count N=47 exceeds ~42 design target (DEC-REHP-76 permits; coverage not sacrificed)"},
+    {"id": "L7", "desc": "collection-verify first-run evidence preserved; junction tests rely on mklink /J (unprivileged, verified working)"},
+    {"id": "L8", "desc": "carried: REHP-0 Classification-C, a3 digest-splice defect, forward-dated labels, unretained overwritten bytes — all permanent nonblocking limitations"}
+  ],
+  "pct_remaining": "ECG-PCT containment (Windows Job Object assessment, descendant cleanup guarantees, process-tree regression) remains a mandatory separately-authorized prerequisite before REHP-1E operational adoption; ORPHAN_RISK flags uncertainty, never establishes cleanup",
+  "acceptance_readiness_spec": {
+    "candidate": "449a11b50a9f9a93e47595ff058b7aa376b5a5ac / tree 24472282 / parent c66274ad / PR #226 head exact",
+    "verified": "E1+E2 CEVIF, Formal A(4680) B(33) C(14) D(87) E(manifest+policy+collection+change-inventory clean) F(4663+17skips exit0) G(run 47547065301 att1, tested merge 269e70dde parents [c66274ad,449a11b], tree=candidate, both backend legs green, three contexts legitimately path-skipped)",
+    "proposed_next": "separate owner authorization for final reconciliation -> exact-head merge (--match-head-commit 449a11b) -> fresh merged-main verification (all six executed on push) -> conditional promotion -> completion",
+    "no_self_acceptance": "candidate evidence is not its own acceptance authority",
+    "held": ["merge", "promotion", "ECG-PCT impl", "operational adoption", "governance evolution"]
+  }
+}

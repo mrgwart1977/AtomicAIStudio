@@ -1,0 +1,42 @@
+=== COMPLETE-RETENTION INVENTORY ADMISSION (§38-§43) ===
+
+Sealed inventory: 07-complete-retention-inventory.json (R55B8),
+sha256 33142759db4fa3e29bbbfed3cbdc7dd5f60f6c70561f9fe5d9f41d70659386df.
+Population (mechanically re-derived, exact):
+  physical source files     3,926  ✓ approved
+  unique payload objects    3,182  ✓
+  duplicate logical refs      744  ✓ (=3,926−3,182)
+  unique payload bytes  2,584,151,598 ✓
+  total logical bytes   2,637,257,461
+  duplicate groups            130
+  EXACT dedup savings    53,105,863 B (= Σ (refs−1)×bytes)
+
+SOURCE POPULATIONS — disjoint partition (no overlap):
+  governance-evidence   3,807 (includes 6 files under nested
+    gov\ci-artifacts-pr220-699e34c — classified gov by
+    containment; CI-related total 49+6=55 reconciled)
+  ci-artifacts-* top-level 49
+  docs\a8-evidence         7
+  D:\AtomicAIStudio-Tools 59
+  repo-root singletons     4
+  TOTAL                 3,926 ✓ — disjoint verified.
+
+Go source tree: excluded (unbuilt upstream source, not
+generated evidence); no member carries mandatory retention
+obligation — verified: Go tree paths absent from gen-1 and
+all sealed inventories. Unrelated ECG work: excluded.
+
+GEN-1 frozen: 4104bbfb3bff0a5ea32539f5b30abe4f39f9ea07a2672cb423df84d6f839ea06
+— 3,677/3,677 re-hash OK, 0 missing, 0 mismatch (re-derived at
+inventory build). Frozen classifications unmodified; this
+execution inventory is a separate authority.
+
+LOGICAL RECONSTRUCTION (§41): every logical ref → unique
+object mapping stored in archive-index.jsonl (3,926 refs,
+sha+bytes+sorted refs per object; schema pcs6cr3r55b8-
+archive-index/v1). No unresolved mandatory path; no ambiguous
+state mapping; dedup applies only to byte-identical objects —
+distinct historical byte states are separate objects.
+
+§43: mandatory Git-candidate evidence retained independent of
+R56 publication eligibility.

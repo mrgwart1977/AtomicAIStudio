@@ -1,0 +1,54 @@
+{
+ "artifact": "rehp1civ-a-r542-manifest",
+ "schema": "rehp1civ-a-r542-manifest/v1",
+ "created_utc_observed": "2026-12-09T00:35:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r542/",
+ "entries": [
+  {
+   "path": "accounting.json",
+   "sha256": "688c5b71cceb67fac4f5e0e999a47cd0095e572c30b6b0e15314aec507807f93",
+   "bytes": 598
+  },
+  {
+   "path": "design-readiness.json",
+   "sha256": "3d90f59ae400848776527ddcb802950c59dd7b48b39fec883d70d3f6769dcfbb",
+   "bytes": 3284
+  },
+  {
+   "path": "efrg-cases.json",
+   "sha256": "d33874acec2ef4f839bbb3b568f18d09a7a222fc378cddcf53c992806b7a1e09",
+   "bytes": 849
+  },
+  {
+   "path": "environment.json",
+   "sha256": "6807caf2a73e278083ae3726c6f4f71a81bda7e6bb91df3421a692717cc6be36",
+   "bytes": 661
+  },
+  {
+   "path": "f341-historical-authority.json",
+   "sha256": "ed7698083086f6f8082e24efad8d989dc041f5722a4b6567896b59811b6c70c0",
+   "bytes": 731
+  },
+  {
+   "path": "findings-f341-f369.json",
+   "sha256": "8771bdab8ba5a10dbdc94ddd3605033c4362ab2934c947ebb2204d9b90e29bc7",
+   "bytes": 1571
+  },
+  {
+   "path": "gate0-verification.json",
+   "sha256": "9e39d28a403ff54a4ef0030ad0fcb90b88658a14000db9215cfbef6c839ace72",
+   "bytes": 590
+  },
+  {
+   "path": "implementation-diff.json",
+   "sha256": "fdaebd0541b5b983c6439d11a475dd0d502f3e59364ac3e754d1b88a75af3cea",
+   "bytes": 1131
+  },
+  {
+   "path": "verification.json",
+   "sha256": "7f355a859d0704c17f63672b9584b795a7cb6843c0e88a4fef7a6a8a10451c4b",
+   "bytes": 1198
+  }
+ ],
+ "entry_count": 9
+}

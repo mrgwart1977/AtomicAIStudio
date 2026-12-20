@@ -1,0 +1,25 @@
+{
+ "V7": {
+  "collected_records": 15365,
+  "failed": 0,
+  "passed": 0,
+  "skipped": 0
+ },
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "d4_smoke_v2": "pass x2 (middleware_reached, provider_call_count=1)",
+ "drift": "pass x3",
+ "env_identity": {
+  "backend_inventory_sha256": "07310619c3ec664a1ec7b430f61cdf5e5fa53d89c9844ee028b3b310ed91b218",
+  "package_inventory_sha256": "056740fdd14e3cd9af30d4f464fca538047aa776f5617f92e6f0882d7b5ac35e"
+ },
+ "envs": "three fresh envs %TEMP%od91/canonical/envs (py3.12, py3.14, package-py3.12); bundled pip 26.2.x -> controlled bootstrap to qualified 26.3; offline --require-hashes installs 39/39/38; editable builds ok",
+ "families": "149 pass (45+42+30+32) + dep_lock 70 + verifier 84",
+ "kind": "canonical-verification/v1",
+ "mandatory32": "32/32 pass",
+ "negatives": [
+  "wrong-commit expectation -> fail",
+  "missing-parent --out -> REFUSED 3"
+ ],
+ "packaging_actual": "pass (strict-validated local records)",
+ "ratified_anchors": "manifest + policy --require-ratified: no-structural-failures"
+}

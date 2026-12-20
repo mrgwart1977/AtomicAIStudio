@@ -1,0 +1,20 @@
+{
+  "receipt": "rehp1c3-recovery-custody-receipt/v1",
+  "issued_at": "2026-12-06T04:56:00Z",
+  "manifest": {
+    "path": "backend/governance-evidence/rehp1c3-recovery/custody-manifest.json",
+    "sha256": "af5142cf12828e33af0c69c60c067f87b713841ed6667f0beb4644e2579e6e62",
+    "bytes": 6853
+  },
+  "confirms": [
+    "all recovery-custody artifacts enumerated with sha256 in custody-manifest.json",
+    "stopped-source preservation byte-exact (.preserved identities match Stage R3 record)",
+    "immutable candidate ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b on 309b25cb7808c613726931366121c270dc5b7f7c, exactly 2 new files",
+    "PR #229 exact-head tested merge 3ed734a5c518ad7a6429a134163cffadf6dd1ba1 parents = base+head verified by tested-identity enforce on both backend legs",
+    "CI run 47604111051 attempt 1 is the single authorized exact-head PR CI attempt; conclusion cancelled (backend-3.14 job timeout), zero test failures observed; no rerun performed or authorized",
+    "backend-312 CI evidence artifact downloaded and hash-pinned (sha256 8154323acc8159f68101d9c89d47fcf962bd0c2a55b53d25c3d2770b6420e306); collection complete 4777; session exitstatus 0",
+    "no backend-314 evidence artifact exists (upload step never ran); failed/cancelled evidence preserved, not reclassified",
+    "boundary accounting: zero E4, zero test modifications, zero merges, zero promotions"
+  ],
+  "hard_stop": "candidate ready for separate owner acceptance/merge authorization only; no merge, promotion, or governance evolution performed"
+}

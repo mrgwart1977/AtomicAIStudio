@@ -1,0 +1,22 @@
+OD173 / PCS-6C-R3-R34 — HISTORICAL DIAGNOSTIC-DEPENDENCY DISPOSITION (§7)
+========================================================================
+PROSPECTIVE SUPERSESSION RECORDED (owner-ratified):
+  * DQ-01..10 + CQ-01..02 characterization occurrence — superseded (never executed).
+  * Historical D1–D5 anomaly-investigation dependencies — retired; their purpose
+    (investigating the original signal-zero observation mechanism) is moot now
+    that the mechanism is recovered at upstream source level.
+  * Historical r3 OQ-01..22 qualification — RETIRED from the prospective
+    recovery critical path as a prerequisite of the corrected harness.
+
+PRESERVED EXACTLY:
+  OQ-01 remains FAIL. OQ-02..22 remain NOT-EXECUTED. Retired obligations are
+  NOT converted into PASS. All sources, configs, evidence and outcomes of the
+  instrumentation line preserved unchanged. No behavioral acceptance granted
+  to retired instrumentation. No unrelated finding closed by retirement. No
+  complete historical causation inferred.
+
+NEW-LINEAGE REQUIRED SEQUENCE (ratified):
+  1. Focused corrected QO qualification (driver+bounded owned controls).
+  2. Separately authorized corrected VS-12-only roster occurrence.
+  3. Fresh complete P3B under f955a2b9 lineage (zero credit transfer).
+  P4–P8 remain under separate existing gates.

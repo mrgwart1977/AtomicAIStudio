@@ -1,0 +1,27 @@
+=== CUSTODY CHECKPOINT RECONCILIATION (§12-§17) ===
+
+OD210-C1 semantic contribution: 19 manifest-defined entries,
+each a file-entry semantic record → +19 STATICALLY VERIFIED
+(manifest = physical member, not a 20th entry). Distinct
+populations preserved: entries 19 / physical 20 / semantic
++19 under all models.
+
+CHECKPOINT (verified):
+  packages                    211 + 1  = 212  ✓
+  historical ledger         3,231 + 19 = 3,250 ✓
+  previously reconciled     3,027 + 19 = 3,046 ✓
+  canonical v1              3,021 + 19 = 3,040 ✓
+  canonical v2              3,053 + 19 = 3,072 ✓
+  canonical v3 provisional  3,055 + 19 = 3,074 ✓ carry-forward
+    (measured boundary 2,996 through R55B4 — ebb1688e/
+    18,219 B/d840d47f/2-of-2 — unchanged; NO v4, NO new
+    invocation)
+
+NINE VARIANCES (all hold):
+  3,250−3,046=204 | 3,250−3,040=210 | 3,250−3,072=178 |
+  3,250−3,074=176 | 3,046−3,072=−26 | 3,046−3,074=−28 |
+  3,072−3,040=+32 | 3,074−3,040=+34 | 3,074−3,072=+2
+
+Canonical attribution preserved: 2,971+2+7+16=2,996; rr07a
+records = digest-less composite CI refs (corrected, not
+placeholders). 27-reference population A21/C5/F1 preserved.

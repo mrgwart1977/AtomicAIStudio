@@ -1,0 +1,69 @@
+{
+  "accounting": {
+    "collection": 4438,
+    "enrollment": 227,
+    "failures": 0,
+    "gov_infra": 85,
+    "l91": "passed",
+    "passed": 4428,
+    "protected": 1997,
+    "protected_skips": 0,
+    "unprotected_skips": 10,
+    "violations": 0,
+    "x10": "passed"
+  },
+  "commit": "d159496502b68b814d4e53509e71ee148ead19ae",
+  "contexts": {
+    "backend-3.12": {
+      "artifact_id": 15781031107,
+      "attempt": 1,
+      "canonical_sha256": "31d59130a0cb8c1d2756d711e5c42847fef44d58012b6f66df29107f616d7985",
+      "canonical_size": 2721061,
+      "conclusion": "success",
+      "custody": "backend/governance-evidence/ci-artifacts-merged-main-d159496-attempt1/",
+      "job_id": 144626129933
+    },
+    "backend-3.14": {
+      "artifact_id": 15786853436,
+      "attempt": 2,
+      "canonical_sha256": "32ed69bad4831bd696636a70d060bb9d8c4c349344075650f66ac181f1434eb3",
+      "canonical_size": 2721061,
+      "conclusion": "success",
+      "custody": "backend/governance-evidence/ci-artifacts-merged-main-d159496-recovery/",
+      "job_id": 144677761798,
+      "original_attempt1": {
+        "conclusion": "cancelled",
+        "duration": "75m15s",
+        "job_id": 144626129960,
+        "reason": "timeout-minutes:75 during session teardown"
+      }
+    },
+    "changes": {
+      "attempt": 1,
+      "conclusion": "success",
+      "job_id": 144626000184
+    },
+    "frontend": {
+      "attempt": 1,
+      "conclusion": "success",
+      "job_id": 144626130002
+    },
+    "package": {
+      "attempt": 1,
+      "conclusion": "success",
+      "job_id": 144626130046
+    },
+    "tauri-check": {
+      "attempt": 1,
+      "conclusion": "success",
+      "job_id": 144626130027
+    }
+  },
+  "disclaimer": "targeted-rerun semantics: attempt 2 created new job IDs for all six contexts; five carry attempt-1 results forward (same startedAt); only backend-3.14 re-executed. No claim of a single successful attempt.",
+  "manifest": "combined cross-attempt acceptance \u2014 run 47210418637",
+  "tree": "a963a4c8a2db23b57ed22307d3edfdd4cb2ab64b",
+  "verify_results": {
+    "attempt1-312": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded (verify-312.json, 684062 B)",
+    "recovery-314": "85d1b5e39487f79b7047cfd32eb71abf0ca952a46a10d3ce8fa715684688bded (verify-314.json, 684062 B) \u2014 byte-identical per P9 (identical dispositions)"
+  }
+}

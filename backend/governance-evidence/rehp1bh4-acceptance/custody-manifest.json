@@ -1,0 +1,95 @@
+{
+ "artifact": "rehp1bh4-acceptance-custody-manifest",
+ "created_utc_observed": "2026-12-07T23:58:00Z",
+ "dec": "DEC-REHP-1026..1065",
+ "entries": [
+  {
+   "bytes": 3184,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/acceptance-record.json",
+   "sha256": "1cb3ef92e0803086cd7349893d30630cdd966453680ba524ef2573781f54e2e0"
+  },
+  {
+   "bytes": 3444,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/baseline-promotion.json",
+   "sha256": "fda1e3eb8c228a063e5e37a4e9f62b31e773f4abf276271a16308a6c68d0b76d"
+  },
+  {
+   "bytes": 1777,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/f176-corrective-association.json",
+   "sha256": "0c2bc551af6526e35806a12484cc85d9dab3eb5d5b5effcdbf1a361581d8d39a"
+  },
+  {
+   "bytes": 118217,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/focused-inventories.json",
+   "sha256": "fe1c0fe873d49b93932538c5f1d37c1695863dd1d27ec53cf036c185d54c60d1"
+  },
+  {
+   "bytes": 6494,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/gate0a-checkpoint.json",
+   "sha256": "93501f3cca189949c8f023f25549993d164b9a195e0dd127f01f3768c2d630a5"
+  },
+  {
+   "bytes": 6369,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/hx-activation-and-findings.json",
+   "sha256": "4e084586e74d843d132213ede26f2056ff5cc3c381f653e00dd0c9003c5321e3"
+  },
+  {
+   "bytes": 2039,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merge-record.json",
+   "sha256": "fb86a20e0f1ebd9b259d672c04d16216421fad1efae93b13e8d71d7ea346a0df"
+  },
+  {
+   "bytes": 613,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/deps-312.txt",
+   "sha256": "d26128f5f96dd790c02f9676d9f865a8b71b30b504f0455ca3c5002040d67872"
+  },
+  {
+   "bytes": 3028596,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/evidence-backend-312.jsonl",
+   "sha256": "e2f23d0ef3c9dfe5cb099b126e9340f152c051ec22e6f1f87b8494ccd3a132d2"
+  },
+  {
+   "bytes": 3028596,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/evidence-backend-314.jsonl",
+   "sha256": "72cc0e527e0f6ea50b43392b5435bc190209c1def612e7ea874fb7fa6d838d8b"
+  },
+  {
+   "bytes": 1385525,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/job-312.log",
+   "sha256": "985b77f9ba9e78413b6fecfb8f7cf4b2034e60b5599ed54878b2e11a44d892a2"
+  },
+  {
+   "bytes": 1385844,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/job-314.log",
+   "sha256": "400e68b42e286869d6c97f605ee34314d6717ceaa9fc9da0d96cea78f5193bd1"
+  },
+  {
+   "bytes": 180504,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/mm-312.zip",
+   "sha256": "b40cc12d151f24d919e177ea4ae2814ccdb1416b544bb046cc58496b0134d93e"
+  },
+  {
+   "bytes": 180505,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/mm-314.zip",
+   "sha256": "c904c2239289c7e2e11ea28c6bf292fecf670e5018502c0b907965620aa64157"
+  },
+  {
+   "bytes": 76722320,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/merged-main-artifacts/mm-nsis.zip",
+   "sha256": "aa248cb16665a59bc1aeef5569b750a45219c5d2f89125da7555652f0472e557"
+  },
+  {
+   "bytes": 11335,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/r1-r30-dispositions.json",
+   "sha256": "09d895625bc01c8b181c66bb1bf969582146c7db18baf38dd64bddf7a52494fb"
+  },
+  {
+   "bytes": 7047,
+   "path": "backend/governance-evidence/rehp1bh4-acceptance/stage-v-record.json",
+   "sha256": "3fcdd04a459b2473352ca96d1020f23e79f1a8655059c061fca4ab9024842a36"
+  }
+ ],
+ "entry_count": 17,
+ "schema": "custody-manifest/v1",
+ "timestamp_provenance": "programmatic assembly - digests measured, not transcribed"
+}

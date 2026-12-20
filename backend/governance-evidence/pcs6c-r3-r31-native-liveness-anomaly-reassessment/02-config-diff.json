@@ -1,0 +1,22 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "02-config-diff",
+ "schema": "diff/v1",
+ "sealed_0f1bc894": {
+  "bytes": 256,
+  "status": "INVALID JSON",
+  "defect": "single backslashes (\\p, \\r, \\o escape sequences) - heredoc collapsed '\\\\' to '\\'",
+  "launcher_behavior": "json.load raised JSONDecodeError line 1 col 18 BEFORE makedirs/lock/child - zero governed effect"
+ },
+ "executed_a5a4071b": {
+  "bytes": 272,
+  "status": "VALID",
+  "cmdline": "python.exe -B oq_vs12_qualification_r2.py -> D:\\pcs6-verify\\run\\od169\\qual-env",
+  "outdir": "D:\\pcs6-verify\\run\\od169\\oq-launch",
+  "deadline_s": 600,
+  "heartbeat_s": 5
+ },
+ "semantic_equivalence": "identical intended content; only byte-encoding differed",
+ "authority_note": "semantic equivalence does NOT establish authority compliance - registered F-2-835; continuation after the failed admission constitutes a deviation recorded under F-2-835/F-2-837",
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

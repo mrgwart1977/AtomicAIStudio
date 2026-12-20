@@ -1,0 +1,11 @@
+{
+ "artifact": "rehp2-1b1r1-inspection",
+ "schema": "rehp2-1b1r1-inspection/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "original_logic": "acq_od85.py: metas = [m for m in zf.namelist() if m.endswith('.dist-info/METADATA')]; reject unless len==1 - counts nested vendored metadata",
+ "corrected_logic": "acq_od85_resume.py + dep-wheel-verify/v1: metas = top-level only (m.count('/')==1 and m.endswith('.dist-info/METADATA')) - authoritative distribution metadata",
+ "first_41_inspection": "performed under ORIGINAL policy; each passed => each had exactly one dist-info ANYWHERE (vendored count 0); re-inspected under unified dep-wheel-verify/v1 in OD86 occurrence: all 51 pass authoritative top-level uniqueness",
+ "correction_classes": "original-inspection / corrected-inspection / digest-only-reverify / complete-metadata-reverify distinguished; OD86 occurrence is complete-metadata-reverify under one identified policy",
+ "provenance_files": "acq_od85.py and acq_od85_resume.py retained under %TEMP%/rehp-dep-od76/ (session workspace); setuptools-84.2.1 .part retained in staging partial dir"
+}

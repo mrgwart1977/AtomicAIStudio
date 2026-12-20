@@ -1,0 +1,67 @@
+{
+  "schema": "pcs6a-static-verification/v1",
+  "checks": [
+    {
+      "id": "V1",
+      "name": "Exact tracked-file boundary and base identity",
+      "result": "PASS",
+      "detail": "git status: exactly 2 modified paths (AGENTS.md, ROADMAP.md); worktree HEAD/tree = 7eeaff37/d6e9db73 before edits; branch docs/pcs6-rehp3-sync unique."
+    },
+    {
+      "id": "V2",
+      "name": "Documentation authority and current-checkpoint reconciliation",
+      "result": "PASS",
+      "detail": "Checkpoint line now carries 7eeaff37/49453834993/PR #252/OD133 activation ts; REHP-2-H and REHP-3 closures added; 'do not describe candidate as substantive checkpoint' honored — labeled-snapshot disclaimer preserved."
+    },
+    {
+      "id": "V3",
+      "name": "Full identifier and digest verification against sealed records",
+      "result": "PASS",
+      "detail": "All inserted identifiers match sealed OD117/OD133 values: 7eeaff37 full SHA, 49453834993, 49209467118, dead9e0f, digests 3a27b1e2/288d08e5/bd1c3d07/5aeb48be/d3b7d962, shards 1,770/1,740/1,775 (sum 5,285), 394 = 247+42+51+32+22, timings 22m37s/24m42s/22m02s/27m34s, DEC ids."
+    },
+    {
+      "id": "V4",
+      "name": "Baseline, mandatory inventory, policy and historical authority preservation",
+      "result": "PASS",
+      "detail": "Tier-1 2190(+12)/23 files and policy d3b7d962 unchanged in text; a67bafbc/5,138 and dead9e0f/5,180 explicitly preserved as historical authority; historical milestone sentences verbatim."
+    },
+    {
+      "id": "V5",
+      "name": "CIPR architecture, performance and findings reconciliation",
+      "result": "PASS",
+      "detail": "N=3 (6 shard + 2 union + 5 fixed = 13 instances, 7 required contexts), partition recipe, locked pipelines, D4/dep-ref-transfer, ci-accept/v2, CIPR-10 MET with both-occurrence timings; OD126 NOT-MET and OD124 preserved."
+    },
+    {
+      "id": "V6",
+      "name": "Roadmap and standing-hold reconciliation",
+      "result": "PASS",
+      "detail": "REHP-3 marked formally closed; REHP-4-6, deferred AEC-R13..15, ECG-PCT, G1-R1 and all other standing holds preserved; no future milestone marked started/accepted."
+    },
+    {
+      "id": "V7",
+      "name": "Documentation-only classification and complete diff review",
+      "result": "PASS",
+      "detail": "Diff = 7 changed lines across 2 markdown files, prose-only; no code/test/fixture/workflow/lockfile/policy/manifest/dependency modification."
+    },
+    {
+      "id": "V8",
+      "name": "Final candidate identity, custody and evidence reconciliation",
+      "result": "PASS",
+      "detail": "Postfreeze: single commit, sole parent 7eeaff37, tree identity and committed diff == working diff; recorded in 09-frozen-candidate-identity.json."
+    }
+  ],
+  "prohibited_invocations": {
+    "pytest": 0,
+    "collection": 0,
+    "provider_execution": 0,
+    "package_build": 0,
+    "dependency_acquisition": 0,
+    "push": 0,
+    "pr": 0,
+    "merge": 0
+  },
+  "summary": {
+    "total": 8,
+    "pass": 8
+  }
+}

@@ -1,0 +1,30 @@
+=== CONSOLIDATED OWNER ADMISSION REQUEST — OD211-C1-N1 ===
+
+Requested: ONE explicit numerical admission of the revised
+supplemental envelope (Option B, 59-file consolidated
+population) authorizing execution stage OD211-C1-N1:
+
+  DESTINATIONS (create-only, roots verified absent):
+    D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-postseal-supplement-001
+    E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-postseal-supplement-001-backup
+
+  PAYLOAD: 59 files → 59 unique objects / 1,673,602 B;
+    supplemental retained/dest exactly 1,689,697 B
+    (index 15,093 sha 2ce7e92f… + metadata 1,002 sha 8f0a6bc9…)
+  TERMINAL (bounded): ≤60 files / ≤8,388,608 B + term-index
+    ≤16,384 B + per-dest receipt ≤4,096 B
+  RETAINED/DEST ≤ 10,098,785 B | COMBINED ≤ 20,197,570 B
+  WRITES ≤491 | VERIFY-READS ≤246 | DURATION ≤300 s combined
+  RETRIES 0 | peak temp ≤841,122 B | driver v2 01e19fc1…
+
+  GUARANTEES: create-only roots; same-volume owned staging +
+    no-overwrite finalize; sealed index/metadata byte-exact;
+    i13 CLOSED; P1–P6 + C1–C5 binding; zero canonical/crypto/
+    behavioral invocations; no retry/overwrite/deletion of
+    non-staging; no repo mutation/publication/spending;
+    execution records retained via receipt + future package.
+
+DECISION REQUESTED: admit / amend / decline the numbers
+above. Upon admission: propose N1 execution stage with
+pre-flight re-verification. NOTHING writes to D: or E:
+before that admission.

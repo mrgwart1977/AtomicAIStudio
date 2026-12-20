@@ -1,0 +1,134 @@
+R53 READINESS ASSESSMENT ARTIFACTS (OD198 / DEC-PCS6CR3R53)
+
+=== FINDING-REGISTER DISPOSITION MATRIX ===
+F-2-825 (single-observation classification, no O3/O5 bracketing):
+  r2-corrected statically; behavioral basis delivered by every corrected-
+  mechanism VS-12/VS-18 observation (R41,R42,R51,R52). PROPOSED:
+  CLOSED-QUALIFIED.
+F-2-826 (signaled+exit259 -> PROCESS_TRANSITION mis-map): r2-corrected;
+  exit-code semantics exercised in r3 OQ battery design + qualified path.
+  PROPOSED: CLOSED-QUALIFIED.
+F-2-827 (IDENTITY_MISMATCH unimplemented): r2-corrected via retained
+  handle + GetProcessId; R52 VS-12 PASS exercises. PROPOSED:
+  CLOSED-QUALIFIED.
+F-2-828 (non-exclusive/non-durable evidence writes): r2-corrected
+  (exclusive create + fsync + binding); exercised at every case.
+  PROPOSED: CLOSED-QUALIFIED.
+F-2-829 (no create-only final record): r2-corrected; final records
+  persisted R41/R42/R51/R52. PROPOSED: CLOSED-QUALIFIED.
+F-2-830 (evidence-failure propagation additive-only): PARTIALLY corrected
+  in r2; final-record leg = F-2-832, r3-corrected; behavioral success-path
+  exercised R52. PROPOSED: CLOSED-QUALIFIED, demonstrated-scope caveat:
+  actual write-FAILURE path statically verified only (no fault injection
+  performed — prohibited).
+F-2-831 (wait-result not folded): r3-corrected (cleanup_accepted folds
+  terminate_ok + WFSO OBJECT_0 + pid_match); R52 VS-12 PASS.
+  PROPOSED: CLOSED-QUALIFIED, same fault-path caveat.
+F-2-832 (final-write propagation defect, OPEN-MATERIAL at r28):
+  r3-corrected (structured outcome; diagnostic_ok folds publication);
+  R52 exercises success path. PROPOSED: CLOSED-QUALIFIED, same caveat.
+F-2-836 (OQ-01 captured false-negative — winerror 6 via os.kill(pid,0)
+  console-group semantics): mechanism corrected (owned_alive(sp) =
+  retained-handle GetProcessId + zero-timeout WFSO) and behaviorally
+  qualified (R41,R42,R51,R52 VS-12 PASS). Historical OQ-01 verdict is
+  unrecoverable-by-construction (child state at that instant cannot be
+  re-adjudicated) — preserved as FAIL permanently. Whether the corrected
+  + qualified mechanism discharges F-2-836 is an OWNER DISPOSITION.
+  PRESERVE OPEN-SIGNIFICANT pending that ruling.
+F-2-837/833/834/835/824: permanent historical records (deviations/
+  preparation-boundary violations) — preserved, no action.
+F-2-778/766/768/797/799/795/796/352: pre-U3 register (r13 standing
+  holds) — recovered, preserved; several carry independent open/
+  outstanding dispositions predating the r3 arc; each requires its own
+  owner disposition — none blocked or discharged by R52.
+
+=== OQ-01..22 REQUIREMENT MATRIX ===
+OQ-01 running-process CONSISTENT_POSITIVE: FAIL (false-negative,
+  winerror 6) — historical; preserved; root cause = F-2-823/F-2-836.
+OQ-02 natural-exit w/ retained handle: NOT-EXECUTED; successor coverage:
+  qualified VS-12 endpoint-sampled survival + VS-35 exit-path.
+OQ-03 non-destructive governing query: successor coverage via every
+  supervisor zero-timeout WFSO query.
+OQ-04 access-denied synthetic capture; OQ-05/06 FALSE-neg/pos brackets;
+  OQ-07 IDENTITY_MISMATCH; OQ-08 indeterminate; OQ-10 WAIT_FAILED;
+  OQ-13 query-failure: fault-path identities — covered STATICALLY in
+  corrected source + probe negative-control legs; no behavioral fault
+  injection performed or authorized.
+OQ-09 running->terminated transition: qualified (every case termination
+  + VS-32 10-cycle create/terminate).
+OQ-11 STILL_ACTIVE; OQ-12 exit-259: exercised in sequencer refused-
+  identity paths + qualified observation semantics.
+OQ-14 job membership: qualified in nested-supervisor evidence.
+OQ-15/16/17 evidence-write failure/exclusive-collision: statically
+  corrected; success-path qualified; failure-path static-only.
+OQ-18 bounded-output rejection; OQ-19 source+occurrence binding:
+  qualified by evidence design + seals.
+OQ-20 bounded post-termination observation: qualified VS-12.
+OQ-21/22 (remaining planned identities): NOT-EXECUTED; partial successor
+  coverage only — explicit owner ruling required.
+DISPOSITION: aggregate successor coverage exists for most identities;
+  an authoritative equivalence rule (or bounded OQ re-run under the
+  corrected mechanism) is an OWNER DECISION — historical OQ verdicts
+  never relabeled.
+
+=== U3 CLOSURE CHARTER ===
+U3 = "pwsh7 OPEN" (r13 standing holds): pwsh-7 REQUIRED for U3 HOSTED
+qualification — a separate obligation from the local pcs6verify
+topology explicitly architected (r12/r13) to proceed without pwsh.
+R52 qualifies the LOCAL path completely; U3's hosted-path requirement
+is NOT discharged by R52. U3 closure requires either (a) owner ruling
+that local-topology qualification supersedes the hosted requirement,
+or (b) a separately authorized pwsh7-hosted qualification stage.
+PRESERVE U3 OPEN.
+
+=== PCS-6 / REHP-4 ===
+PCS-6 blocked: technical custody qualification now complete (R52), but
+unblocking requires owner acceptance + U3/OQ dispositions. PRESERVED.
+REHP-4: unauthorized; requires PCS-6/U3 disposition + owner gate. PRESERVED.
+
+=== CANDIDATE INTEGRATION SCOPE ===
+r6 (harness2_owned_observation_r6.py) is PCS-6C-R3 QUALIFICATION
+infrastructure living in .od189-prep/ — it is not a production
+component and has no application destination. Sole substantive delta
+vs r5: :668-670 primary-vkind cardinality count. Production
+implications: the owned-observation contract (retained-handle
+GetProcessId + zero-timeout WFSO + primary-only cardinality) is the
+qualified contract any future governed caller must satisfy; no
+production code changed. Integration options: (a) adoption of r6 as
+a governed qualification artifact (create-only evidence retention —
+already satisfied); (b) formal adoption into governed qualification
+tooling under separate authorization. No shipping/package impact.
+
+=== DEPENDENCY GRAPH ===
+F-2-825..832 owner closures (evidence-ready) -> F-2-836 owner ruling ->
+OQ successor-equivalence ruling -> U3 disposition (local-supersede vs
+pwsh7-hosted) -> PCS-6 unblocking -> REHP-4 authorization.
+Candidate disposition (evidence vs governed tooling) is parallel,
+non-blocking for U3.
+
+=== MINIMUM REMAINING WORK ===
+A-MANDATORY BLOCKERS (owner decisions only; zero executions needed):
+  1. F-2-836 disposition ruling.
+  2. F-2-825..832 closure acceptance.
+  3. OQ-02..22 successor-equivalence ruling.
+  4. U3 hosted-vs-superseded disposition.
+  5. PCS-6 unblocking decision.
+B-MANDATORY NONBLOCKING: none identified.
+C-RECOMMENDED: none (no optional experiments proposed).
+D-DEFERRED: all existing holds preserved.
+E-PERMANENT: R44 exceedance; R50 inv-2; OQ-01 FAIL; F-2-824/833/834/
+  835/837; F-2-849 instances; all historical verdicts.
+
+=== READINESS CLASSIFICATIONS ===
+R52 behavioral acceptance: READY (verified actual evidence).
+Substantive candidate r6: READY as qualified artifact.
+Outstanding-finding reconciliation: CONDITIONALLY READY (proposals
+  ready; owner rulings required).
+U3 closure: BLOCKED (owner disposition + possibly hosted stage).
+Candidate integration preparation: BLOCKED on candidate-disposition
+  ruling (evidence vs tooling adoption).
+Controlled publication: BLOCKED (depends on integration scope).
+Controlled integration: BLOCKED.
+Promotion: BLOCKED.
+PCS-6 unblocking: BLOCKED (U3 + findings rulings).
+REHP-4: BLOCKED.

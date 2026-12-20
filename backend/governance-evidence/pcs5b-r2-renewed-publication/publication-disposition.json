@@ -1,0 +1,9 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "candidate_state": "c90b528 preserved locally unmodified; predecessor 1faa14cc preserved",
+ "kind": "transaction-disposition/v1",
+ "no_retry": "no repair/retry per Section 23",
+ "pr": "NOT CREATED",
+ "push": "NOT ATTEMPTED",
+ "remote_state": "docs/pcs5-post-rehp2-sync absent remotely; no PR; live main a67bafbc unchanged"
+}

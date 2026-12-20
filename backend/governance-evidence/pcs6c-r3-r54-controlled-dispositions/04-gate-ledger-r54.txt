@@ -1,0 +1,41 @@
+R54 STRUCTURED GATE LEDGER (35 gates, one classification each)
+A-01 authorities verified (repo 21c84a6c tracked; clone b6c84b28
+     with untracked evidence corpus — recorded) ... PASS
+A-02 custody 199/3120 manifest-entry convention verified ... PASS
+A-03 r6 + 4 drivers + protected lineage verified ... PASS
+A-04 R53 ledger 30/30 + underlying evidence sufficiency ... PASS
+A-05 R52 acceptance preserved (37/37, 1800.0s obs) ... PASS
+A-06 R52 resource boundary reconciled (56+~4 <=120) ... PASS
+A-07 zero executions during Stage A ... PASS
+B-01 D1 F-2-836 -> CLOSED-RECONCILED implemented ... PASS
+B-02 D2 F-2-825 -> CLOSED-QUALIFIED implemented ... PASS
+B-03 D2 F-2-826 -> CLOSED-QUALIFIED implemented ... PASS
+B-04 D2 F-2-827 -> CLOSED-QUALIFIED implemented ... PASS
+B-05 D2 F-2-828 -> CLOSED-QUALIFIED implemented ... PASS
+B-06 D2 F-2-829 -> CLOSED-QUALIFIED implemented ... PASS
+B-07 D2 F-2-830 -> CLOSED-QUALIFIED (+fault-path limitation) ... PASS
+B-08 D2 F-2-831 -> CLOSED-QUALIFIED (+fault-path limitation) ... PASS
+B-09 D2 F-2-832 -> CLOSED-QUALIFIED (+fault-path limitation) ... PASS
+C-01 OQ-01 FAIL preserved, requirement SQSE ... PASS
+C-02 OQ-02/03/05/06/07/09/11/12/14/18/19/20/21 -> 13 SQSE ... PASS
+C-03 OQ-04/08/10/13/15/16/17/22 -> 9 SSE (fault-path static) ... PASS
+C-04 OQ matrix 22/22 reconciled, 0 OUTSTANDING ... PASS
+D-01 U3 charter recovered (pwsh7-hosted obligation) ... PASS
+D-02 no independent mandatory pwsh7 dependency found ... PASS
+D-03 topology comparison: mandatory reqs topology-independent ... PASS
+D-04 ADR-U3-TOPOLOGY-SUPERSESSION recorded ... PASS
+D-05 U3 CLOSED-BY-SUPERSESSION (local, publication-pending) ... PASS
+E-01 D5 r6 evidence-retention implemented ... PASS
+E-02 candidate delta clarified (cumulative, not just r5->r6) ... PASS
+E-03 no maintained-tooling adoption target found ... PASS
+E-04 integration classified NOT-APPLICABLE-WITH-AUTHORITY ... PASS
+E-05 8 pre-U3 findings assessed + preserved ... PASS
+E-06 D6 PCS-6: BLOCKED — publication-pending (evidence untracked) ... PASS
+E-07 REHP-4 unauthorized preserved ... PASS
+F-01 zero governed behavioral executions entire R54 ... PASS
+F-02 outcome B selected (publication required) ... PASS
+F-03 new records = 4 files + manifest = 5 manifest entries ... PASS
+ACTUAL: 35 gates expected, 35 present, 35 PASS.
+COUNTS: D-decisions implemented: D1,D2(x8),D3(22),D4(ADR+U3),D5;
+  D6 partial (locally-ready, publication-pending).
+  U3 CLOSED-BY-SUPERSESSION (local). PCS-6 BLOCKED (publication).

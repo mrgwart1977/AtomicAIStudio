@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-PCS5B-R2-OD103",
+ "blobs": {
+  "AGENTS.md": "fd8f375b197aee7adb906bedcc6c49f9d6425a3c",
+  "ROADMAP.md": "c94c19c53da04315063acf614b19793d4bfb600a"
+ },
+ "kind": "committed-document-verification/v1",
+ "verdict": "MATERIALLY INCORRECT - publication prohibited",
+ "verified_correct": "all OD102 corrections (1B-H, IV-D, RGH-1C4/C5, RR-06) present and correct; baseline/digest/checkpoint/holds correct",
+ "verified_incorrect": [
+  {
+   "actual": "REHP-1C parent formally closed OD77 2026-12-12T13:39:04Z",
+   "file": "AGENTS.md",
+   "text": "broader REHP-1C parent remains open"
+  },
+  {
+   "actual": "same",
+   "file": "ROADMAP.md",
+   "text": "broader REHP-1C parent remains open"
+  },
+  {
+   "note": "IV-E-onward phrasing imprecise but non-material: deferred AEC-R13..15 obligations genuinely held"
+  }
+ ]
+}

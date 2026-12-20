@@ -1,0 +1,34 @@
+{
+ "artifact": "rehp1civ-b-acceptance-artifact-preservation",
+ "schema": "preservation-verification/v1",
+ "authority": "DEC-REHP1C4BI-OD62 sections 15-16",
+ "fivb27_33": {
+  "F-IVB-27": "OD61 9-entry inventory in sealed manifest f7ef652f",
+  "F-IVB-28": "5 OD61 artifact IDs+bytes+digests+retention in merged-main-verification.json",
+  "F-IVB-29": "checkpoint-vs-chronology distinguished — prior active checkpoint d156aca8 until this promotion",
+  "F-IVB-30": "env identities: CPython 3.12.10 win32 (ci-windows-py3.12) + py3.14 leg, pytest 9.2.0, win32 platform — evidence headers",
+  "F-IVB-31": "Tier-2 additions = exactly the 33 N_B nodeids in test_governance_aec_eval.py",
+  "F-IVB-32": "IV-B (evaluator) closed; IV-D boundary preserved",
+  "F-IVB-33": "owner_acceptance=NOT_EVALUATED literal in every result — source verified"
+ },
+ "provider_artifact_custody": {
+  "od61_artifacts": [
+   {"name": "classification-48709067230-1", "id": 16483863799, "bytes": 346, "expires": "2027-03-11T03:52:50Z"},
+   {"name": "governance-accept-48709067230-1", "id": 16488568128, "bytes": 415, "expires": "2027-03-11T03:52:50Z"},
+   {"name": "governance-evidence-backend-312-48709067230-1", "id": 16488176227, "bytes": 182781, "expires": "2027-03-11T03:52:50Z"},
+   {"name": "governance-evidence-backend-314-48709067230-1", "id": 16488647548, "bytes": 182782, "expires": "2027-03-11T03:52:50Z"},
+   {"name": "atomic-dream-engine-nsis", "id": 16485620701, "bytes": 76731579, "file_sha256": "287b3b60e4ad81ecc63a22ce07466d2d388c2b591df86fcc6a57f615313f11ef", "expires": "2026-12-25T04:01:19Z"}
+  ],
+  "installer": "retained bytes in custody raw/atomic-dream-engine-nsis/; NOT rebuilt/installed/launched/distributed/released/activated"
+ },
+ "final_preservation": {
+  "remote_main": "0f73761c17b4fad6cd7771f7cced53fc0dafc1cc",
+  "pr245": "MERGED",
+  "candidate_branch": "f7bb5514bce74fbcb38ca7c3f9a02407297fc531 preserved",
+  "ruleset_26991619": "active, 7 contexts @15368, strict, bypass [], AT-01..10",
+  "original_worktree": "impl/u5d0b-rehp-1b-h3-i @ b6c84b28; 4 modified tracked (budget_ledger, ecg_runner, ecg_spec, test_governance_ecg) +2 untracked impl files; +294/-68; local main 3fecfeda — all verified live",
+  "od56": "residual-risk acceptance valid",
+  "track_a": "deferred — OD62 added to future archive scope",
+  "rgh1d": "open"
+ }
+}

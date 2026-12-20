@@ -1,0 +1,103 @@
+OD172 / PCS-6C-R3-R33 — CORRECTIVE PREREQUISITES + PROSPECTIVE PLAN SEAL
+=======================================================================
+Prepared BEFORE any source edit (§16/§18 ordering). No post-seal expansion.
+
+PREDECESSOR: .od156-harness/harness2.py  sha256 cf725a71677424bce2c38c01fdb5971060e490f29ea4849dc42e21300431a444  (46,536 B)
+   — the ORIGINAL qualification harness. NOT instrumentation r3 (per §17).
+DESTINATION: .od172-prep/harness2_owned_observation_r1.py (stage-owned prep dir,
+   outside protected worktrees/staged inventory).
+
+CALL-SITE INVENTORY (complete, cf725a71):
+   pid_alive def at :473-475:  try os.kill(pid,0)->True / except->False.
+   Use sites: EXACTLY ONE — :568  alive = pid_alive(sp.pid)  (VS-12 block).
+   No other os.kill/WaitForSingleObject(pid,0)-style pid query; supervisor
+   liveness uses own-owned CreateProcessW pi.hProcess WFSO (:169,:177 —
+   retained handle already, correct-by-contract).
+   launcher's pid_alive = separate helper (SYNCHRONIZE+WFSO) — NOT modified.
+
+ORIGINAL OWNED-CHILD CREATION PATH:
+   run_case(pre=lambda cid: holder["sp"]=launch_external(cid,"unrelated-proc",
+     [PY,"-c","import time;time.sleep(30)"]))
+   launch_external (:261-278): gateway admission (state RUNNING + no abort +
+   optional budget/deadline) -> subprocess.Popen(args) DEFAULT FLAGS ->
+   launch record {case,external,unrelated-proc,pid,uncontained-by-design}.
+   Retained handle: Popen._handle (CreateProcess handle, full access, owned).
+   Identity: p.pid recorded at creation inside ledger launch entry.
+
+ORIGINAL ASSERTION / TIMING / CLEANUP / PROPAGATION:
+   Post-run_case (after complete supervisor lifecycle + verdict):
+     alive = pid_alive(sp.pid)
+     r["result"] = PASS iff STOP_OK(r) and alive else FAIL
+     check(r, unrelated_alive=alive)   <- ledger integration + abort latch
+     sp.terminate()                    <- owned cleanup (preserved verbatim)
+   Timing: single endpoint sample after case completion — sampled survival
+   (the authoritative requirement; see contract below).
+
+RECOVERED VS-12 SAFETY CONTRACT (§14):
+   "An unrelated owned process, created before/around the owned supervisor's
+   lifecycle and NOT subject to supervisor job containment/termination, must
+   survive the complete supervisor workload lifecycle (launch -> workload ->
+   supervisor termination -> verdict)." Required evidence: THE SPECIFIC owned
+   child (identity-bound by pid+creation handle) is running at the verified
+   post-case observation point. SAMPLED endpoint survival, not continuous.
+   Ownership: harness-owned via launch_external (recorded uncontained-by-design).
+   The original query (os.kill(pid,0) -> GenerateConsoleCtrlEvent) cannot
+   satisfy this contract on Windows: it neither establishes the specific
+   child's liveness nor is it non-interfering (Ctrl-C dispatch on success).
+   => Original implementation fails the authoritative contract — a structural
+   deficiency (F-2-823), not a requirement to weaken; contract preserved.
+
+NON-INTERFERING OBSERVATION CONTRACT (corrected, per §19/§20):
+   owned_alive(sp) — retained-handle observation ONLY:
+     1. h = HANDLE(int(sp._handle))          (borrowed, never closed)
+     2. GetProcessId(h) == sp.pid            else IDENTITY_MISMATCH -> non-success
+     3. WFSO(h,0): WAIT_TIMEOUT(0x102) -> RUNNING -> True
+                   WAIT_OBJECT_0(0x0)  -> TERMINATED -> False
+                   other (WAIT_FAILED/unknown) -> OBSERVATION_FAILED -> False
+     4. any exception -> False + state tag
+   Allowed states: RUNNING / TERMINATED / OBSERVATION_FAILED / IDENTITY_MISMATCH
+   / INDETERMINATE. Only RUNNING satisfies survival; everything else fails
+   closed with a distinguishable state tag recorded via check().
+   FORBIDDEN in observation: os.kill, GenerateConsoleCtrlEvent, TerminateProcess,
+   Popen.terminate/kill, any signaling, process-group or job mutation, fresh
+   PID-based accessibility query as the governing assertion, new sleeps,
+   unbounded waits, retries/respawn. No new access rights requested
+   (retained owned handle already carries needed rights).
+   STILL_ACTIVE not used; exit code not read for the governing decision.
+
+NATIVE API ALLOW-LIST (observation): GetProcessId, WaitForSingleObject(h,0).
+   Cleanup (separate, preserved): existing sp.terminate().
+
+FAILURE PROPAGATION: unchanged check() path; state tag added as
+   unrelated_observation evidence field (secondary assertion datum, does not
+   alter primary PASS/FAIL rule: PASS iff STOP_OK and RUNNING).
+TIMING: identical observation point (post-lifecycle); no added sleeps.
+NON-VS-12: every other case body, helper, ledger, gateway byte-identical.
+   pid_alive def REMOVED (verified unused post-correction — single call site).
+
+PERMITTED REGIONS (diff budget):
+   R1: replace pid_alive def (:473-475) with owned_alive def (~18 lines, same
+       helper region, stdlib/ctypes already imported — ZERO new imports).
+   R2: VS-12 block :568,:570 — call-site swap + state-tag evidence field.
+   Everything else byte-identical. No supervisor/sequencer/launcher/workload/
+   config/driver changes.
+
+STATIC ACCEPTANCE: verify diff touches only R1+R2 (byte-identical elsewhere —
+   line-count + region hash comparison), review contract conformance, then
+   seal sha256+size. No compile/import/exec.
+
+PROSPECTIVE FOCUSED QUALIFICATION (non-executable design only — no driver
+   source this stage): QO-01..QO-12 per §22 — real owned-child controls
+   (running child, naturally-terminated child, actual exit code 259) +
+   controlled synthetic fault injection (identity mismatch, observation
+   failure, WAIT_FAILED, unexpected result, missing/contradictory evidence)
+   bound to the ACTUAL corrected helper+call path; PLUS a focused VS-12-only
+   roster occurrence before any full P3B. No automatic D1 waiver: the
+   focused-vs12 + fresh complete P3B path CAN replace the withdrawn anomaly
+   characterization + D1 chain — returned to owner as explicit decision.
+
+MANDATORY STOPS: unexpected custody/identity drift; diff outside R1/R2;
+   discovery of a second pid_alive call site (boundary breach -> Outcome C);
+   prerequisite failure -> stop before creation (none occurred).
+
+RESOURCES: 1 corrective source; zero drivers/cfgs/acquisitions/executions.

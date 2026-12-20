@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp1civ0-r1-stage-p-implementation",
+ "schema": "rehp1civ0-r1-p/v1",
+ "created_utc_observed": "2026-12-08T06:20:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "deliverables": [25, 26, 27, 28, 29],
+ "dispositions": {
+  "P1_three_file_feasibility": "FEASIBLE - evidence_observe.py (~L1), aec_eval.py (~L3), test_governance_aec_eval.py (45 nodes); schema contracts live as code constants inside the two source modules - no fourth file needed; verified against retained a19 allocation",
+  "P2_existing_preservation": "ALL 15 governance modules + 13 test modules unchanged; protected 2190/23 + digests unchanged",
+  "P3_stage_a_observer": "evidence_observe.py: bounded enumeration, measurement, availability/sensitivity classification, double-read integrity, session record; deps {os,hashlib,publication,uem}; emits observe-record/v1 only",
+  "P4_stage_b_evaluator": "aec_eval.py: input assembly+validation, orchestrate observer call, run aec.evaluate+tei.evaluate, merge findings, emit aec_eval-result/v1; deps {evidence_observe,aec,tei,uem,evidence_schema}; PURE except the single observer call",
+  "P5_stage_c_verification": "test_governance_aec_eval.py: 45 nodes incl. e2e synthetic happy path; tmp_path fixtures only",
+  "P6_stage_d_acceptance": "documentation closeout + consolidated acceptance under existing owner process (separate later DEC)",
+  "P7_stage_boundaries": {
+   "stage_a": {"files": ["backend/governance/evidence_observe.py"], "tests": "observer nodes inside shared test file OR separate - option disclosed", "candidate_scope": "1 source + observer-test portion"},
+   "stage_b": {"files": ["backend/governance/aec_eval.py", "backend/tests/test_governance_aec_eval.py"], "candidate_scope": "orchestrator + 45 nodes"},
+   "combined": {"files": "all 3", "candidate_scope": "one candidate - owner decision"}
+  },
+  "P8_stage_regression_ids": "per stage-t-inventory; observer-specific nodes T-12,T-34..T-38 (+fixture-driven T-05,T-36) could live in stage-A test file if split - owner decision; all 45 in one file is the smaller coherent default",
+  "P9_import_graph": "evidence_observe->{os,hashlib,publication,uem,evidence_schema}; aec_eval->{evidence_observe,aec,tei,uem,evidence_schema}; test->{both+pytest}; NO budget_ledger/ecg_runner/lineage/execution_custody/ci_association imports anywhere - evaluator never holds execution authority",
+  "P10_candidate_strategies": {
+   "A_final_single": "separately gated implementation stages but ONE immutable candidate + one PR + one merged-main verification - fewer cycles, larger single review",
+   "B_per_stage": "each stage: own candidate, PR, merged-main verification, acceptance - more cycles, contained correction risk (a20 precedent)",
+   "comparison": "B matches retained a20 'smallest SAFE decomposition' verdict + 1C-I..III precedent; A concentrates correction risk"
+  },
+  "P11_recommended_strategy": "TWO STAGES + SEPARATE CANDIDATES: IV-A observer (evidence_observe.py + its test portion) then IV-B evaluator (aec_eval.py + remaining test content); IV-C/IV-D merge into IV-B's verification + a later closeout stage - mirrors four-stage decomposition while keeping exact 3-file total; smallest coherent",
+  "P12_env_prerequisites": "future: opentelemetry-api==1.45.3 (already pinned); editable atomic-dream-engine-backend install; Python 3.12.10+3.14.10 legs; subprocess import readiness for governance modules",
+  "P13_editable_subprocess": "future implementation must assert editable install present BEFORE Formal runs (H4 lesson HC-13/14); subprocess import probe of governance modules only - never production app",
+  "P14_invocation_inventory": {
+   "stage_a": ["focused collection of observer nodes", "focused execution observer nodes", "full Formal A-F (A=collect,B=focused,C=protected-policy,D=full 4,950-run,E=custody,F=local canonical) - exact budget per stage DEC"],
+   "stage_b": ["same A-F family on completed boundary"],
+   "all": "each invocation pre-declared with expected outcomes + stop conditions; NO unauthorized repeats (HC-15 lesson)"
+  },
+  "P15_expected_binding": "per invocation: expected collection=4,905+N_stage; expected pass=baseline+N_stage; expected skips=10 CI/17 local EXACT sets; any deviation -> mandatory stop, no silent progression",
+  "P16_correction_rules": "unexpected counts/skips/env-change/failure -> STOP; correction only under new bounded authorization; no silent retry; recovery budget max 1 corrective stage per finding-class as precedent",
+  "P17_evidence_gates": "per stage: gate0+0A, pre-source spec, immutable candidate, PR-CI six contexts, exact-head merge, merged-main six contexts, canonical verification, create-only custody - identical to accepted REHP process",
+  "P18_readiness": "READY-FOR-CONTRACT-RATIFICATION pending owner decisions OD-3..OD-8; implementation itself awaits separate DEC"
+ }
+}

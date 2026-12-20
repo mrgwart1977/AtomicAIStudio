@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "defects": [
+  {
+   "id": "D-PUB-3",
+   "introduced": "c27ca005 (OD87) - latent because acquire-* code paths were never exercised on the provider until run 49051317057; local stage_wheelhouse publishes non-.part sources so residue never produced locally",
+   "mechanism": "_publish_atomic (dep_lock.py:847) os.link(part,dst) but never os.unlink(part); acquire-resolver and acquire-wheelhouse stage via <name>.part; on success the staging file persists in dest dir; verify-wheelhouse enumerates dest and classifies each .part as unexpected -> verdict fail",
+   "prospective_correction": "os.unlink(src) after successful os.link in _publish_atomic, or enumerate+prune .part residue in acquire paths; verify-wheelhouse strictness unchanged (residue IS genuine workspace pollution)",
+   "provider_evidence": "wheelhouse-verify-.json both legs: verdict fail, 39 verified + 39 unexpected *.whl.part; dep-resolver/pip-26.3-py3-none-any.whl.part also left (unobserved - file-level verify only)"
+  },
+  {
+   "id": "D-PUB-4",
+   "introduced": "c27ca005 (OD87) - all 16 occurrences present at dep-chain authoring; OD89 additions used ${{ }} correctly",
+   "mechanism": "16 single-brace '${ github.job }' placeholders in dep-chain commands are pwsh variable syntax (undefined -> empty string), not GitHub interpolation; produce generic filenames (wheelhouse-verify-.json, requirements-.txt), empty --job on d4-smoke, and a broken drift --inventory path env--<run>-<attempt>.json vs emitted env-backend-XXX-<run>-<attempt>.json",
+   "prospective_correction": "rewrite all 16 single-brace occurrences to ${{ github.job }}",
+   "provider_evidence": "dep-enforcement artifacts contain generic filenames; literal unexpanded command echoed in logs; observed impact limited to degraded occurrence-bound naming - evaluate-drift path mismatch unexercised this run"
+  }
+ ],
+ "kind": "failure-analysis/v1",
+ "unexecuted_downstream": "install/drift/D4/tests/comparison unverified on provider - preserved as obligations; D-PUB-4's drift-path failure is a CERTAIN future failure if unrepaired",
+ "verified_fixes": [
+  "D-PUB-1: init step executed on all three legs; dep-enforcement artifact uploaded (previously absent)",
+  "D-PUB-2: producer-outcome gate executed post-checkout and failed closed on producer_result=failure"
+ ]
+}

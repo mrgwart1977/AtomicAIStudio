@@ -1,0 +1,26 @@
+{
+ "artifact": "rehp1civ-d-scope-readiness-decision",
+ "schema": "readiness-decision/v1",
+ "authority": "DEC-REHP1C4D-OD63 section 19",
+ "outcome": "C — IMPLEMENTATION OR OWNER DECISION REQUIRED",
+ "reasoning": "IV-D = the ratified 'later closeout docs' stage (P11/OD57 recovery): consolidated closeout documentation for the integrated REHP-1C-IV program. The document does not exist. All technical/verification prerequisites are satisfied by existing qualifying evidence; the outstanding obligation is a bounded tracked-documentation stage (author closeout doc -> docs PR -> exact-head merge -> fresh merged-main verification -> final closure record), which requires separate owner authorization. No material authority conflict; owner decision needed only on staging scope (doc alone vs doc + descriptive sync).",
+ "proposed_minimum_scope": {
+  "stage_iv_d_1": "authorize consolidated closeout doc creation: NEW docs/u5d0b-rehp-1c-iv-consolidated-closeout.md (recording: IV-0 ratifications, IV-A observer closure, IV-B evaluator closure w/ OD58 preserved failure + OD59 recovery, integrated acceptance, 45-node inventory, permanent limitations, custody 63->N totals, residual risks, remaining holds) + optional bounded AGENTS.md/ROADMAP.md descriptive sync lines (identified in doc-inventory record) IF owner folds GR-132 sync into this stage; then docs PR -> exact-head merge -> merged-main verification -> formal IV-D closure record (create-only decision like OD62)",
+  "budget": "one docs implementation DEC + one publication/integration cycle + one closure record; no test execution beyond standard docs-PR merged-main verification (path-filtered: backend legs likely skipped — docs-only PR precedent; governance-accept executes)",
+  "mandatory_stops": "docs scope deviation, verification failure, identity discrepancy"
+ },
+ "verification_obligations": "NONE additional — no fresh test occurrence required by originating authority for the docs stage",
+ "implementation_obligations": "documentation authoring only (tracked docs file(s)); zero source implementation",
+ "fivb34_41_resolution": {
+  "F-IVB-34": "promotion record sha256 520988dd7a90f5fac35d96bd08881f05af26f6205c895c3236edba94682f0000, 3237 bytes, manifest timestamp 2026-12-11T05:36:38Z",
+  "F-IVB-35": "OD62 3-entry inventory: gate0a-and-reconciliation (3411B), promotion-and-closure-record (3237B), artifact-and-preservation-verification (2378B)",
+  "F-IVB-36": "activation verified: record exists in sealed manifest 1c7d6118 with recorded digest — create-only mechanism activation satisfied",
+  "F-IVB-37": "3.14 env: ci-windows-py3.14, win32, pytest 9.2.0 (evidence headers)",
+  "F-IVB-38": "stale statements inventoried; NOT a material authority conflict",
+  "F-IVB-39": "IV-D authority recovered (above)",
+  "F-IVB-40": "3-file boundary reconciled on accepted tree — complete",
+  "F-IVB-41": "OD62 package reference/dependency closure complete (manifest+receipt verified)"
+ },
+ "gr133_144": "all incorporated: exact IV-D authority recovery; evidence reuse where permitted; 3-file boundary reconciled; closeout≠implementation; activation verified; deferred dims preserved; IV-A/IV-B compat; justification for added verification (none needed); doc-sync deferred to owner scope decision; reference closure complete; next dependency = REHP-1D; no program-wide auto-closure",
+ "remaining_holds": "IV-D closure, REHP-1D/1E/2-6, remaining REHP, AEC-R13..15, C4/47 checks, M4.1, C5, DeepSeek B2b, G1/G1-R1, RR-05, Req-4, REHP-1B-H closure doc, RGH-1C5, RGH-1D, Track A, worktree disposition, production/release/provider-AI/downloads/spending — all preserved"
+}

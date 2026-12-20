@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r17",
+ "doc": "12-gate-ledger",
+ "schema": "gate-ledger/v4",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR17-01": "PASS",
+  "RR17-02": "PASS",
+  "RR17-03": "PASS",
+  "RR17-04": "PASS",
+  "RR17-05": "PASS",
+  "RR17-06": "ASSESSED",
+  "RR17-07": "PASS",
+  "RR17-08": "PASS",
+  "RR17-09": "PASS",
+  "RR17-10": "PASS",
+  "RR17-11": "ASSESSED",
+  "RR17-12": "PASS",
+  "RR17-13": "PASS",
+  "RR17-14": "PASS",
+  "RR17-15": "PASS",
+  "RR17-16": "PASS",
+  "RR17-17": "PASS",
+  "RR17-18": "PASS",
+  "RR17-19": "PASS",
+  "RR17-20": "PASS",
+  "RR17-21": "PASS",
+  "RR17-22": "PASS",
+  "RR17-23": "PASS",
+  "RR17-24": "PASS",
+  "RR17-25": "PASS",
+  "RR17-26": "PASS",
+  "RR17-27": "PASS",
+  "RR17-28": "ASSESSED",
+  "RR17-29": "PASS",
+  "RR17-30": "PASS"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 27,
+  "ASSESSED": 3,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR17-06": "F-2-804 registered - implementation progressed pre-disposition; technical scope valid",
+  "RR17-11": "F-2-806 - py_compile run under both OD155 (dev) and OD156 despite zero-compile ceiling; artifacts removed; no workload/supervisor execution",
+  "RR17-28": "P3B plan ready; execution remains unauthorized"
+ },
+ "recorded": "2026-12-16T14:00:35.874853+00:00"
+}

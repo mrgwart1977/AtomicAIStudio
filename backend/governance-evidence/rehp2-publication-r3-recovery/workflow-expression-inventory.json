@@ -1,0 +1,46 @@
+{
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "correction": "all 26 -> ${{ github.<ctx> }} (regex ${ github.X } -> ${{ github.X }})",
+ "kind": "workflow-expression-inventory/v1",
+ "malformed_found": {
+  "contexts": {
+   "github.job": 22,
+   "github.run_attempt": 2,
+   "github.run_id": 2
+  },
+  "count": 26,
+  "legs": [
+   "backend-312 lines 120-156",
+   "backend-314 lines 273-302"
+  ],
+  "lines": 16
+ },
+ "post_correction_scan": {
+  "double_brace_context_roots": [
+   "github.event.before",
+   "github.event.pull_request.base.sha",
+   "github.event.pull_request.head.sha",
+   "github.event_name",
+   "github.job",
+   "github.ref",
+   "github.run_attempt",
+   "github.run_id",
+   "github.sha",
+   "github.workflow",
+   "hashFiles",
+   "needs",
+   "runner.os",
+   "steps",
+   "toJSON"
+  ],
+  "single_brace_contexts": 0
+ },
+ "remaining_limitation": "pwsh-native ${x} variables (non-context) unaffected; only GitHub-context roots audited",
+ "rendered_semantics": [
+  "github.job -> job key (backend-312/backend-314/package)",
+  "emit-vs-drift path pair now identical",
+  "d4-smoke --out vs evaluate-smoke --outcome identical",
+  "requirements emit vs pip -r path identical",
+  "--job argument binds real job key"
+ ]
+}

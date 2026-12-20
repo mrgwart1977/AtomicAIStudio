@@ -1,0 +1,82 @@
+{
+  "schema": "u5d0b-b4iii-integration-ci-custody/v1",
+  "run": {
+    "id": 47163356900,
+    "attempt": 1,
+    "event": "pull_request",
+    "head_sha": "bd955ae4939bfcaf282072f73df866687b6612ca",
+    "conclusion": "success"
+  },
+  "tested_merge": {
+    "commit": "51eeb912ffca2a5c68034ae42c9797308f0dc51e",
+    "tree": "9635236ff032354c4b9d4eb40bdb63c1e895546f",
+    "parents": [
+      "81643f9d1998625b6d8b8d58ec8a82bbc2fdbb29",
+      "bd955ae4939bfcaf282072f73df866687b6612ca"
+    ]
+  },
+  "jobs": {
+    "changes": 144456615760,
+    "backend-314": 144456763685,
+    "backend-312": 144456763814,
+    "tauri-check": 144456766047,
+    "frontend": 144456766329,
+    "package": 144456767015
+  },
+  "artifacts": {
+    "backend-312": {
+      "id": 15758209560,
+      "archive_size": 162142,
+      "created": "2026-12-03T18:31:30Z",
+      "expires": "2027-03-03T17:31:26Z",
+      "file": "evidence-backend-312.jsonl",
+      "sha256": "ba55a6dbc2b5a146d436e0f4789293b55aa1fc712852b6852294f1d642138dd6",
+      "size": 2720333
+    },
+    "backend-314": {
+      "id": 15758399680,
+      "archive_size": 162143,
+      "created": "2026-12-03T18:31:01Z",
+      "expires": "2027-03-03T17:31:26Z",
+      "file": "evidence-backend-314.jsonl",
+      "sha256": "338eb6dcd7d018801efd6191a662052f81cda110c08de104430374e8cd369da5",
+      "size": 2720333
+    }
+  },
+  "results": {
+    "collected": 4438,
+    "passed": 4428,
+    "skipped": 10,
+    "failed": 0,
+    "protected": {
+      "membership": 1997,
+      "passed": 1997,
+      "skipped": 0
+    },
+    "enrollment": {
+      "executed": 227,
+      "passed": 227
+    },
+    "governance_infra": {
+      "executed": 85,
+      "passed": 85
+    },
+    "violations": 0,
+    "enrollment_skips_in_ci": 0
+  },
+  "governance_steps": [
+    "manifest enforce",
+    "policy enforce",
+    "tested-identity enforce",
+    "change-inventory enforce (PR-scoped, executed)",
+    "evidence enforce",
+    "artifact upload"
+  ],
+  "change_inventory_classification": {
+    "backend/governance/disposition_policy.json": "POLICY_CHANGE",
+    "backend/governance/evidence_schema.py": "GOVERNANCE_INFRA_CHANGE",
+    "backend/governance/protected_manifest.json": "MANIFEST_CHANGE",
+    "backend/tests/test_governance_verifier.py": "GOVERNANCE_TEST_CHANGE"
+  },
+  "recorded_utc": "2026-12-03T18:40:00.834758+00:00"
+}

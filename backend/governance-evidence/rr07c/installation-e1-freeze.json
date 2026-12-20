@@ -1,0 +1,50 @@
+{
+  "artifact": "rr07c-installation-and-e1-evidence",
+  "created_utc": "2026-12-04T20:00:12.279335+00:00",
+  "env": {
+    "path": "%TEMP%\rr07c-verify",
+    "python": "3.14.7",
+    "pip": "26.2.1",
+    "bootstrap": "py -3.14 -m venv"
+  },
+  "install": {
+    "command": "python -m pip install -e \".[dev]\"",
+    "exit": 0,
+    "console": "install-console.txt",
+    "resolved": {
+      "opentelemetry-api": "1.45.3",
+      "fastapi": "0.165.1",
+      "starlette": "1.10.0",
+      "httpx": "0.29.0",
+      "pytest": "9.2.0",
+      "atomic-dream-engine-backend": "0.1.0 (editable)"
+    },
+    "packages": 40
+  },
+  "n1": {
+    "otel_resolved": "1.45.3 == pin",
+    "fastapi": "0.165.1",
+    "pip_check": "No broken requirements found; CHECK_EXIT=0",
+    "inventory": "inv-verify.txt"
+  },
+  "e1": {
+    "toml_parse": "TOML OK, pin present; 11 deps (exit 0)",
+    "smoke": {
+      "command": "diag-request.py.txt",
+      "result": "STATUS 200 {'ok': True}",
+      "exit": 0
+    },
+    "boundary": "git diff --stat: 1 file +6 (backend/pyproject.toml only)",
+    "non_mutation": "tracked status: exactly 1 modified path"
+  },
+  "deviation_disclosure": "formal-b-skips.txt was an additional -rs enumeration invocation beyond the single pre-specified Formal B entry (over-budget procedural deviation; disclosed; non-mutating; skip identities independently re-verified by Formal E canonical evidence)",
+  "freeze": {
+    "commit": "f07ff11e3bec5af4c6b84ec87edb342cf6949ad2",
+    "tree": "a437555c520c332fadbff8afd123cc58ee7a70d9",
+    "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "blob": "02482a0b17da6d171b163a4c373bcdc177f7e566",
+    "blob_sha256": "d89bf3416ff82abc05d27eb9f67347ea3452911852270957d6540c462dc13f23",
+    "frozen_eq_e1": true,
+    "delta": "1 file +6/-0"
+  }
+}

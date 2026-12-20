@@ -1,0 +1,38 @@
+STAGE G — OWNER IDENTITY + RECOVERY PREP (OD206 §73–76)
+
+=== VERIFIED RECIPIENT FORMAT (official age-encryption.org docs) ===
+v1.4.0 keygen DEFAULT = post-quantum keys. Public recipient:
+`age1pq1…` (very long — ML-KEM-768 component; NOT the traditional
+`age1…` legacy form). Private identity: `AGE-SECRET-KEY-PQ-1…`.
+Recipient stanza type: `mlkem768x25519` (hybrid); age-inspect
+reports it as post-quantum. Legacy `age1…`/`AGE-SECRET-KEY-1…`
+keys now warn on every use (still decryptable); future versions
+will block legacy encryption. SSH recipients are unsupported for
+PQ. Plugin PQ recipients: `age1pq1…`/`age1tagpq1…` forms.
+
+=== FUTURE OWNER-OPERATED PROCEDURE (NOT executed under OD206) ===
+1. Verify tooling identity: age.exe sha256 9524968f96e329… and
+   age-keygen.exe sha256 79a2c0a7be8146… (this package, 05).
+2. Choose private-identity location OUTSIDE: repo paths,
+   historical workspace, evidence corpus, canon inputs, archive
+   payloads (both), governance evidence, logs, any Devin-readable
+   automation config, temp archive workspaces — e.g. an encrypted
+   owner-managed volume or offline medium under owner control.
+3. Run (owner-operated):
+   D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe -o <path>
+   -> emits `AGE-SECRET-KEY-PQ-1…` file + prints public
+   `age1pq1…` recipient. (Devin does NOT perform this.)
+4. Copy the public recipient ONLY to Devin; keep private key off.
+5. Establish independent recovery: second copy on a DIFFERENT
+   failure domain than E: backup device (e.g. owner-managed
+   offline storage); verify readability + correspondence to the
+   exact public recipient under owner control.
+6. Provide Devin: exact `age1pq1…` string + custody + recovery
+   confirmations.
+
+=== ISOLATION REQUIREMENTS ===
+Same-account technical isolation: prefer OS-level access control
+or an encrypted container so the private identity is not
+Devin-readable. Devin will not inspect private storage or modify
+permissions. No placeholder identity; no encrypt/decrypt smoke
+test under OD206.

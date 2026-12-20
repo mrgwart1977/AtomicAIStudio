@@ -1,0 +1,110 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "14-gate-ledger",
+ "schema": "gate-ledger/v2",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR12-01": {
+   "verdict": "PASS"
+  },
+  "RR12-02": {
+   "verdict": "PASS"
+  },
+  "RR12-03": {
+   "verdict": "PASS"
+  },
+  "RR12-04": {
+   "verdict": "PASS"
+  },
+  "RR12-05": {
+   "verdict": "PASS"
+  },
+  "RR12-06": {
+   "verdict": "PASS"
+  },
+  "RR12-07": {
+   "verdict": "PASS"
+  },
+  "RR12-08": {
+   "verdict": "PASS"
+  },
+  "RR12-09": {
+   "verdict": "PASS"
+  },
+  "RR12-10": {
+   "verdict": "PASS"
+  },
+  "RR12-11": {
+   "verdict": "PASS"
+  },
+  "RR12-12": {
+   "verdict": "PASS"
+  },
+  "RR12-13": {
+   "verdict": "PASS"
+  },
+  "RR12-14": {
+   "verdict": "PASS"
+  },
+  "RR12-15": {
+   "verdict": "PASS"
+  },
+  "RR12-16": {
+   "verdict": "ASSESSED"
+  },
+  "RR12-17": {
+   "verdict": "ASSESSED"
+  },
+  "RR12-18": {
+   "verdict": "PASS"
+  },
+  "RR12-19": {
+   "verdict": "PASS"
+  },
+  "RR12-20": {
+   "verdict": "PASS"
+  },
+  "RR12-21": {
+   "verdict": "PASS"
+  },
+  "RR12-22": {
+   "verdict": "PASS"
+  },
+  "RR12-23": {
+   "verdict": "PASS"
+  },
+  "RR12-24": {
+   "verdict": "PASS"
+  },
+  "RR12-25": {
+   "verdict": "PASS"
+  },
+  "RR12-26": {
+   "verdict": "PASS"
+  },
+  "RR12-27": {
+   "verdict": "PASS"
+  },
+  "RR12-28": {
+   "verdict": "ASSESSED"
+  },
+  "RR12-29": {
+   "verdict": "PASS"
+  },
+  "RR12-30": {
+   "verdict": "PASS"
+  }
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 27,
+  "ASSESSED": 3,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR12-16": "F-2-795 mechanism confirmed but formal corrective acceptance impossible - carried as known-mechanism/unqualified",
+  "RR12-17": "F-2-796 closure found incomplete (F-2-799 recurrence) - disposition recorded",
+  "RR12-28": "host availability/cost genuinely unknown - owner decision required between options"
+ },
+ "recorded": "2026-12-16T12:18:51.386182+00:00"
+}

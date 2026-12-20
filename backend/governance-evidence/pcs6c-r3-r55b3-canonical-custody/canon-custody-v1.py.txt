@@ -1,0 +1,111 @@
+# canonical-custody/v1 — deterministic read-only custody measurement.
+# Input: governance-evidence root. Output: canon-result.json (+op record).
+# No network, no subprocess, no writes outside OUT_DIR. Deterministic order.
+import os, re, json, hashlib, sys
+
+ROOT = r"C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence"
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+BOUNDARIES = {
+    "through-r54": "pcs6c-r3-r54-controlled-dispositions",
+    "through-r55": "pcs6c-r3-r55-publication-readiness",
+    "through-r55a": "pcs6c-r3-r55a-custody-archive-architecture",
+    "through-r55b": "pcs6c-r3-r55b-archive-preparation",
+    "through-r55b1": "pcs6c-r3-r55b1-final-admission-prep",
+    "through-r55b2": "pcs6c-r3-r55b2-storage-tooling-prep",
+    "through-r55b3": "pcs6c-r3-r55b3-canonical-custody",
+}
+HEX = re.compile(r"^[0-9a-fA-F]{64}$")
+META = re.compile(
+    r"(sha256|hash|digest|checksum|seal|signature|_id$|^id$|commit|tree|parent"
+    r"|invocation|run_id|attempt|multiset|pathbound|path_bound)", re.I)
+
+
+def _json_entries(o, fam):
+    n = 0
+    if isinstance(o, dict):
+        if "sha256" in o and any(k in o for k in ("path", "file", "name", "filename")):
+            fam["json_obj"] += 1
+            return 1
+        for k, v in o.items():
+            if isinstance(v, str) and HEX.match(v):
+                if not META.search(k):
+                    fam["dictmap"] += 1
+                    n += 1
+            else:
+                n += _json_entries(v, fam)
+    elif isinstance(o, list):
+        for v in o:
+            if isinstance(v, str) and HEX.match(v):
+                fam["hexlist"] += 1
+                n += 1
+            else:
+                n += _json_entries(v, fam)
+    return n
+
+
+def measure(boundary_dir):
+    """Measure all dirs with ctime <= ctime(boundary_dir)."""
+    dirs = sorted(d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d)))
+    tb = os.path.getctime(os.path.join(ROOT, boundary_dir))
+    sel = [d for d in dirs if os.path.getctime(os.path.join(ROOT, d)) <= tb]
+    c = {"dirs": len(sel), "files": 0, "bytes": 0, "manifests": 0,
+         "txt_lines": 0, "json_obj": 0, "dictmap": 0, "hexlist": 0,
+         "missing_refs": 0, "over1mb": 0, "git_tier": 0, "git_bytes": 0,
+         "arch_tier": 0, "arch_bytes": 0, "unique_contents": 0, "dup_contents": 0}
+    seen = {}
+    for d in sel:
+        for dp, _, fns in os.walk(os.path.join(ROOT, d)):
+            for fn in sorted(fns):
+                fp = os.path.join(dp, fn)
+                low = fn.lower()
+                sz = os.path.getsize(fp)
+                h = hashlib.sha256(open(fp, "rb").read()).hexdigest()
+                c["files"] += 1
+                c["bytes"] += sz
+                if h in seen:
+                    c["dup_contents"] += 1
+                else:
+                    seen[h] = fp
+                if sz > 1_000_000:
+                    c["over1mb"] += 1
+                    c["arch_tier"] += 1
+                    c["arch_bytes"] += sz
+                else:
+                    c["git_tier"] += 1
+                    c["git_bytes"] += sz
+                if "manifest" in low and low.endswith(".txt"):
+                    c["manifests"] += 1
+                    lines = [l for l in open(fp, errors="ignore").read().splitlines()
+                             if len(l.split()) >= 2]
+                    c["txt_lines"] += len(lines)
+                    for l in lines:
+                        ref = l.split()[1].lstrip("*")
+                        if not os.path.exists(os.path.join(dp, ref)):
+                            c["missing_refs"] += 1
+                elif "manifest" in low and low.endswith(".json"):
+                    c["manifests"] += 1
+                    try:
+                        c["_n"] = c.get("_n", 0) + _json_entries(
+                            json.load(open(fp, errors="ignore")), c)
+                    except Exception:
+                        c["missing_refs"] += 1
+    c["records"] = c["txt_lines"] + c["json_obj"] + c["dictmap"] + c["hexlist"]
+    c["unique_contents"] = len(seen)
+    c["unique_objects_gt1mb"] = sum(1 for h, fp in seen.items() if os.path.getsize(fp) > 1_000_000)
+    del c["_n"]
+    return c
+
+
+def main():
+    out = {"schema": "canon-custody/v1", "boundaries": {}}
+    for b, d in BOUNDARIES.items():
+        if os.path.isdir(os.path.join(ROOT, d)):
+            out["boundaries"][b] = measure(d)
+    p = os.path.join(OUT_DIR, "canon-result.json")
+    json.dump(out, open(p, "w"), indent=1, sort_keys=True)
+    print(json.dumps({b: out["boundaries"][b]["records"] for b in out["boundaries"]}))
+    print("result sha256:", hashlib.sha256(open(p, "rb").read()).hexdigest())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

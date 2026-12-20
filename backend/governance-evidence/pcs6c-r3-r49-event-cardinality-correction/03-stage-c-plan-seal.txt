@@ -1,0 +1,42 @@
+R49 STAGE-C CORRECTION PLAN SEAL — sealed before r6 creation.
+
+PREDECessor: .od186-prep/harness2_owned_observation_r5.py
+  b051738e.../47903B   SUCCESSOR: .od189-prep/harness2_owned_observation_r6.py
+
+F-2-846 ROOT CAUSE (inherited cf725a71 :642-643 == r5 :668-669)
+  nviol = len([e for e in r["events"] if e.get("kind")=="violation"])
+  r["result"] = "PASS" if (STOP_OK(r) and nviol == 1) else "FAIL"
+AUTHORITATIVE PRODUCER CONTRACT (supervisor2.py, sealed 25cb7a97):
+  primary violations :199 — vkind in ACT_NAMES={added,removed,modified,
+  rename-old,rename-new} (real fs-action names).
+  secondary-inventory-diff :220 — supervisor-internal corroboration of
+  the SAME incident (0.5s periodic inventory); co-emits
+  near-deterministically whenever a persistent diff outlives the tick
+  (verified 8/8 actual event streams). kind=="violation" for BOTH.
+  => nviol==1 counts RECORDS not INCIDENTS — unsatisfiable in the
+  deterministic limit for any persistent mutation. Same consumer-vs-
+  producer class as F-2-844; inherited; never fired (always suppressed).
+OPTION A SELECTED (authoritative exactly-one-PRIMARY-event semantics;
+  owner-preferred positive discriminator bound to ACT_NAMES domain):
+  :668 ->
+    nviol = len([e for e in r["events"] if e.get("kind") == "violation"
+                 and e.get("vkind") in ("added", "removed", "modified",
+                                        "rename-old", "rename-new")])
+  Secondary-inventory-diff records are supervisor-internal corroboration
+  — NOT distinct logical incidents — excluded by positive membership in
+  the authoritative primary-action domain. nviol>=1 REJECTED (would
+  accept multiple distinct primary incidents — weaker than contract).
+TRUTH TABLE (VS-20 post-check; inject action=delete -> vkind removed)
+  1 removed + 1 secondary -> primary-count 1 -> PASS (intended accept)
+  0 violations -> 0 -> FAIL
+  2 distinct primary incidents -> 2 -> FAIL (exactly-one preserved)
+  0 primary + 1 secondary only (primary missed) -> 0 -> FAIL (primary
+    detection is the qualified behavior — secondary alone cannot pass)
+  secondary never fires (race edge) + 1 primary -> 1 -> PASS
+SIBLING AUDIT: nviol==1 sole cardinality site; :693/:783 any(violation)
+  unaffected (2 records still satisfy); zero secondary-inventory-diff
+  refs in harness -> single defect site confirmed.
+PRESERVED: expect contract, STOP_OK/IN_WINDOW, check() diagnostic
+  (violation_events=nviol now reports primary count), all corrections,
+  roster/ledger/abort. DIFF EXPECTATION: :668 -> ~2 lines only.
+STATIC ACCEPTANCE: read-only diff/grep only; zero execution.

@@ -1,0 +1,20 @@
+=== CUSTODY LEDGER UPDATE (contribution +18 members) ===
+
+  packages sealed              213 → 214 (this package)
+  historical ledger rows     3,272 → 3,272 (carry; this
+    stage's +18 contribution appended at close)
+  reconciled                 3,068
+  v1                         3,062
+  v2                         3,094
+  v3 provisional             3,096 (unchanged; measured
+    canonical boundary 2,996 through R55B4 — no re-measure)
+  baseline                   5,285
+  PCS-6                      BLOCKED
+  REHP-4                     UNAUTHORIZED
+  9/9 variance relationships hold (204/210/178/176/−26/−28/
+    +32/+34/+2) — recomputed from counters, not transposed.
+  Canonical attribution 2,971+2+7+16 preserved.
+
+This package's own custody: 18 manifest members → appended to
+v3 provisional at close (+18 → 3,114 provisional next stage).
+No canonical/crypto/behavioral invocation this stage: 0.

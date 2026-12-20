@@ -1,0 +1,29 @@
+{
+  "schema": "u5d0b-rr06b-custody-amendment-verification/v1",
+  "bound_amendment": {
+    "path": "backend/governance-evidence/rr06b-custody-amendment/amendment.json",
+    "sha256": "d44ee7e9f45fabcef254362f80bddea2aee4ce8cd636ad7735893042d791690e",
+    "size_bytes": 2455
+  },
+  "operation": "rename probe-rr06a.py -> probe-rr06a.py.txt (mv -n, no overwrite)",
+  "executed_utc": "2026-12-03T12:28:59.145219+00:00",
+  "post_state": {
+    "original_path_absent": true,
+    "amended_path_present": true,
+    "amended_sha256": "d58d8909d5bb401cfc79554568f4eb9853b8025fa5eb80314d0b2192c306a368",
+    "amended_size_bytes": 3069,
+    "sha256_unchanged": true,
+    "size_unchanged": true,
+    "remains_untracked": true,
+    "recoverable_original_bytes": true,
+    "other_rr06a_artifacts_unchanged": {
+      "plan-rr06a.json": "0046b109da73c9ec52c28b6c4f79e59f821554847bd5e6c4b94cc385b00b707b",
+      "probe-rename.json": "b8c24e3035a19ccae40c9423ae192a43ba55d7a92f457a26a2cb453570be4b63",
+      "probe-results.jsonl": "1224796fdb7ba42b4fb0482e258677facd1f5fd5b00aa3bd1974d63b0506c13a"
+    },
+    "no_tracked_file_changed": true,
+    "candidate_commit_unchanged": "b8bf180455c124266e82b28e7243ea5ee7a547d2",
+    "pr214_unchanged": "a533e1fcccabca102aa1c631d7f4d5ab016112ce"
+  },
+  "note": "historical references to backend/governance-evidence/rr06a-probes/probe-rr06a.py resolve through rr06b-custody-amendment/amendment.json"
+}

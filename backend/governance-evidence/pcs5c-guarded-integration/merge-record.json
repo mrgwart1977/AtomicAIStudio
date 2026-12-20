@@ -1,0 +1,25 @@
+{
+ "authority": "DEC-PCS5C-OD106",
+ "boundary_vs_first_parent": "exactly AGENTS.md + ROADMAP.md (compare API) - no executable/workflow/dependency/lock/test/manifest/policy/registry change",
+ "command": [
+  "gh",
+  "pr",
+  "merge",
+  "250",
+  "--merge",
+  "--match-head-commit",
+  "bf453298f7306cb19600782b6a7389c3bc16ef2a"
+ ],
+ "executed_from": "C:\\Projects\\atomic-ai-studio\\AtomicAIStudio",
+ "guard": "exact-head guard matched bf45329; base verified live a67bafbc immediately before invocation",
+ "kind": "merge-record/v1",
+ "main_after": "a65e2291666c812c799b699c9255f8ba72ef2d2e (verified via gh api branches/main)",
+ "merge_commit_M": "a65e2291666c812c799b699c9255f8ba72ef2d2e",
+ "parents": [
+  "a67bafbc246115f35ecfcc5f0a21cd2621dff554",
+  "bf453298f7306cb19600782b6a7389c3bc16ef2a"
+ ],
+ "pr_state": "MERGED",
+ "response": "clean exit 0; PR MERGED",
+ "tree": "7705be962be612a47852caf4da2c4d070c0e0ca3"
+}

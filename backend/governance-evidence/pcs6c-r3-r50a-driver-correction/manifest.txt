@@ -1,0 +1,8 @@
+3343f6c969c69716a7996ded85caef8d5fb454d1e6d5bf0087ffb994c1b89487  01-admission-and-reconciliation.txt  1429
+7d9e1c4ee5c426420673e276561a970d7845a0dc4370d4f47891a4af8884080a  02-extraction-and-dependency-audit.txt  1264
+de81fe99c335930f247aa3e7896b95d60d28afd7c84ae8eaafa1ead3ea20232f  03-stage-c-plan-seal.txt  2165
+350b4e8081ba2bc5c4acefe796eaa267fd3ce31d101009cfb2a85f7c1654f379  04-execution-control-decision-table.txt  2187
+4e63dd5a766ab8a53eeba6fce376a7962e879dfaf5afed52f3bd0e10cbbc70c1  05-diagnostic-capture-procedure.txt  726
+95120b79b1f4583d7b963a4d72d02b9d07aee925efd93b0eefe747833b90fe17  06-r50-to-r50a-driver-diff.txt  888
+fa3b85b4766ebc326ea9f1fda43170d09c886b4ff1aced4a1b6464adc4c8bc7a  07-stage-report.txt  713
+fb9ab6cac2599683d6a35063f23e85e6737b9e0e358f5f0868d18ea2504aeb08  08-gate-ledger.txt  420

@@ -1,0 +1,32 @@
+{
+  "artifact": "c4d-pr224-exact-head-ci-reconciliation",
+  "schema": "b3c-c4d-prci/v1",
+  "created_utc": "2026-12-05T06:19:10Z",
+  "pr": 224,
+  "pr_url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/224",
+  "head": "3c2895968095d00d4412bba37ebd8f317921af81",
+  "base": "da6246a321524881a535f9c0bc7600a4021f9c80",
+  "run": 47487232338,
+  "event": "pull_request",
+  "attempt": 1,
+  "run_conclusion": "success",
+  "tested_merge": {
+    "merge": "1bdb5ba470a070258491861a4001254762d323da",
+    "ordered_parents": ["da6246a321524881a535f9c0bc7600a4021f9c80", "3c2895968095d00d4412bba37ebd8f317921af81"],
+    "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+    "tree_equivalence": "identical to candidate tree — verified by git diff --stat base..merge showing exactly the 4 authorized paths (+396/-10)"
+  },
+  "context_dispositions": {
+    "changes": {"status": "completed", "conclusion": "success", "classification": "executed"},
+    "frontend": {"status": "completed", "conclusion": "skipped", "classification": "legitimately path-skipped (docs-only classifier) — reported as skipped, never executed"},
+    "tauri-check": {"status": "completed", "conclusion": "skipped", "classification": "legitimately path-skipped"},
+    "package": {"status": "completed", "conclusion": "skipped", "classification": "legitimately path-skipped"},
+    "backend (3.12)": {"status": "completed", "conclusion": "skipped", "classification": "legitimately path-skipped"},
+    "backend (3.14)": {"status": "completed", "conclusion": "skipped", "classification": "legitimately path-skipped"}
+  },
+  "expected_pattern": "documentation-only PR: changes executes successfully; all other five contexts legitimately path-skipped — ACTUAL MATCHES EXPECTED EXACTLY",
+  "readiness": "PR created non-draft; no draft-to-ready transition occurred or required",
+  "pr220_unmodified": true,
+  "no_rerun": true,
+  "no_workflow_modification": true
+}

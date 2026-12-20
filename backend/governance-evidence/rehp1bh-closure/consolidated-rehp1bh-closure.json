@@ -1,0 +1,44 @@
+{
+ "artifact": "rehp1bh-consolidated-formal-closure",
+ "schema": "rehp1bh-closure-final/v1",
+ "created_utc_observed": "2026-12-08T01:39:00Z",
+ "closure_effective_time_utc": "2026-12-08T01:39:00Z",
+ "timestamp_provenance": "machine-observed UTC at record creation; no backdating (F179)",
+ "dec": "DEC-REHP-1136..1137 (Stage C2-C4)",
+ "result": "CONSOLIDATED REHP-1B-H FORMALLY CLOSED",
+ "scope": {
+  "stages": ["H12", "H12-H1", "H3-I", "H3-II", "H4"],
+  "plus": "associated readiness, correction, recovery, reconciliation and acceptance stages",
+  "implementation_chain": [
+   {"pr": 230, "stage": "H12", "candidate": "ac37dbee...", "merge": "b6c84b28..."},
+   {"pr": 231, "stage": "H12-H1", "candidate": "06be95b6...", "merge": "3628aa21..."},
+   {"pr": 232, "stage": "H3-I", "candidate": "36b4c6eb...", "merge": "6feb456d..."},
+   {"pr": 233, "stage": "H3-II", "candidate": "40863037...", "merge": "1d0647dd..."},
+   {"pr": 234, "stage": "H4", "candidate": "7c48da73...", "merge": "9ca14949..."},
+   {"pr": 235, "stage": "consolidated-documentation-closeout", "candidate": "754ea47e4ce542534d247a448da3d66fc3a7904e", "merge": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96"}
+  ],
+  "acceptance_evidence": "all applicable custody manifests + acceptance records verified (12 manifests, 104 entries re-hashed this authorization)"
+ },
+ "regression_evolution": "4777 + 36 + 4 + 29 + 33 + 26 = 4905 (identity-level reconciliation retained)",
+ "final_verified_baseline": "4905 collection / 4895+10s CI per leg / 4888+17s local / 2190 protected / 0030_u4",
+ "explicit_non_claims": [
+  "no claim that historical authorization violations became compliant",
+  "no claim that all registered future requirements are implemented",
+  "no retroactive execution credit for failed/interrupted/unauthorized occurrences",
+  "no operational adoption, qualification, trusted enrollment or production activation"
+ ],
+ "c3_remaining_operational_prerequisites": [
+  "ECG-PCT (unresolved)", "REHP-1C-IV (next separately gated)",
+  "deferred AEC corrections", "environment readiness and CER",
+  "REHP-1D", "REHP-1E", "REHP-2..6", "CIPR (high priority preserved)",
+  "G1-R1 (mandatory before enrollment/qualification/activation)",
+  "all remaining operational adoption prerequisites"
+ ],
+ "c4_authority_boundary": "create-only closure records establish actual formal closure effectiveness; no additional documentation commit, no recursive closeout, no additional PR, no operational adoption, no qualification, no production activation",
+ "non_activation_declarations": {
+  "production_trust": false, "execution_eligible": false,
+  "operational_qualification": "unestablished",
+  "trusted_enrollment": "unestablished",
+  "installation_publication": "not_performed"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "artifact": "rehp1civ0-r1-gate0a-checkpoint",
+ "schema": "rehp1civ0-r1-gate0a/v1",
+ "created_utc_observed": "2026-12-08T04:50:00Z",
+ "timestamp_provenance": "machine-observed UTC; GitHub API authoritative for remote events",
+ "dec": "DEC-REHP-1196..1240 (Gate 0 + Gate 0A)",
+ "gate0_checkpoint": {
+  "remote_main": "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96 (fresh ls-remote)",
+  "tree": "e1586a3ab1ec1796ce54c5079b08857c447839a6",
+  "ordered_parents": ["9ca149498185522a21293b1df08e408f896c5565", "754ea47e4ce542534d247a448da3d66fc3a7904e"],
+  "pr235": "MERGED; merged-main CI 47954765231/1 six-contexts success",
+  "baseline": "4905/4895+10s/4888+17s/175/359/2190-23/6/0030_u4 UNCHANGED"
+ },
+ "gate0_custody": {
+  "closure_manifest": "847d4671a666f8d68d78a023472a95939a71a8bdab6fe4668c4c6c623be940dc @3664/22 re-hashed + receipt binds",
+  "assessment_manifest": "ff603d388b4512a923d16d3f4e45b6ad4e2fc920305043f232a9732d32a7179d @1989/12 re-hashed + all entries + receipt binds",
+  "f181": "corrective association verified; disposition preserved as accepted reporting-only",
+  "closure_times": "h4 2026-12-08T01:38:00Z, consolidated 01:39:00Z preserved"
+ },
+ "gate0_invariants": {
+  "membership": "5aeb48be RECOMPUTED 2190", "policy": "d3b7d962 RECOMPUTED 6-exc",
+  "ruleset": "26991619 ACTIVE", "otel": "1.45.3 pin", "ceilings": "75m x2",
+  "migration": "0030_u4", "worktrees": 9, "h3i_six": "ALL MATCH",
+  "fingerprints": "multiset 586785c5 + pathbound 314212c7 RECOMPUTED",
+  "non_activation": "five declarations preserved"
+ },
+ "selections": {
+  "alternative": "D (staged C) selected by owner - Alternatives A/B rejected",
+  "boundary": "3 files in principle: evidence_observe.py + aec_eval.py + test_governance_aec_eval.py",
+  "remaining": "OD-3..OD-8 ratification scope: schemas, bounds, sensitive policy, regression inventory, AEC-R13-15, implementation authorization"
+ },
+ "new_scope": "IV-P21..IV-P30 proposed safeguards + contract-level reconciliation + ratification package (NO activation)",
+ "prohibited": "implementation, executable verification, env mutation, branches, worktrees, candidates, commits, pushes, PRs, merges, schema/regression/numerical activation, baseline promotion",
+ "gate0_result": "ALL CHECKS PASS"
+}

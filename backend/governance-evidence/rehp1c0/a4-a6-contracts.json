@@ -1,0 +1,55 @@
+{
+  "artifact": "rehp1c0-a4-a6",
+  "schema": "rehp1c0-assess/v1",
+  "deliverables": [5, 6, 7],
+  "a4_acceptance_requirement_contract": {
+    "schema": "acceptance-requirements/v1 (proposed)",
+    "principle": "requirements document is an INDEPENDENT input supplied alongside — never derived from — the observed evidence manifest; an evidence manifest that attempts to carry/alter its own requirements is rejected structurally (negative scenario N-matrix #30)",
+    "required_fields": {
+      "schema": "acceptance-requirements/v1 — unknown version refuses",
+      "requirements_id": "opaque identity (_ID_RE)",
+      "owner_authorization_association": "authorization text/identity string — PROVENANCE ONLY, not authenticated proof (content identity ≠ authenticated owner provenance, DEC-REHP-98)",
+      "accepted_checkpoint": {"commit": "hex40", "tree": "hex40", "ci_run": "int/str", "attempt": "int"},
+      "candidate_source_identity": {"commit": "hex40", "parent": "hex40", "tree": "hex40", "branch": "optional label"},
+      "expected_execution_identities": "list of {exec_id pattern, authorization_id, expected argv digest or argv} — count bounded",
+      "authorized_invocation_budgets": "per-verifier/tool budget: {tool, max_invocations} — repetition beyond budget is a deviation regardless of success",
+      "required_evidence_classes": "e.g. [source_identity, execution_terminal, ci_run, ci_job_per_context, artifact_identity, custody_manifest, report]",
+      "conditional_evidence": "{class, condition-predicate-id} — required only when predicate holds (e.g. rerun-attempt evidence required iff attempt>1)",
+      "optional_evidence": "classes permitted but not required",
+      "expected_regression_inventories": "{collection: 4680, passed: 4670, unprotected_skips: 10, per-suite counts} — supplied, not observed-derived",
+      "expected_ci_contexts": "list of context names + expected disposition EXECUTED_SUCCESS; path-skip permitted only under declared docs-only condition",
+      "required_artifact_associations": "map evidence-class -> required artifact identity fields (sha256+size+path-class)",
+      "temporal_requirements": "ordering predicates (e.g. merge < ci_start < promotion) + forward-dating policy + clock-domain expectations",
+      "permitted_exception_classes": "closed set of exception classes eligible for ratification (e.g. procedural-deviation-Class-B); unlisted classes cannot be ratified",
+      "evaluation_bounds": "per-invocation limits within ceilings (A14)"
+    },
+    "canonical_identity": "sha256 over canonical_json_bytes(requirements minus requirements_digest) — same self-exclusion pattern as ecg-spec and custody manifests; version carried in schema field, NOT filename",
+    "anti_self_reference": "evaluator rejects any requirements object observed to be embedded inside the evidence manifest it evaluates (association check by digest), and rejects requirements whose referenced authorization identity is absent from the supplied authorization association set (A17#19, A17#20)"
+  },
+  "a5_uem_contract": {
+    "schema": "unified-evidence-manifest/v1 (proposed)",
+    "UEM-R1": "explicit versioned schema field on every record; unknown version is a hard refusal (never best-effort parse)",
+    "UEM-R2": "deterministic canonical encoding: canonical_json_bytes (sorted keys, compact separators, UTF-8); record digests sha256 over canonical bytes",
+    "UEM-R3": "programmatic artifact inventory assembly: entries produced by code scanning the custody dir (sorted order, size+digest computed) — never hand-authored identity lists",
+    "UEM-R4": "manifest self-digest exclusion: manifest file is enumerated after fixed set; its own digest is excluded from inventory hashing (established recipe, multiset+path-bound)",
+    "UEM-R5": "separate archive vs extracted identities: zip archive digest and per-member extracted digest are distinct records linked by archive_member_of association — neither substitutes for the other",
+    "UEM-R6": "evidence classification + provenance on every record: class enum {actual_retained_complete_bytes, actual_retained_partial_bytes, recorded_identity_only, derived_summary, simulated, missing, unavailable}; provenance {origin, observation_method, clock_domain}",
+    "UEM-R7": "corrective/superseding association: supersedes links point-forward only; originals preserved; a superseded record retains its own identity and disposition",
+    "UEM-R8": "non-replacing publication: finalized manifests published via publication.publish_final (os.link); no overwrite path exists",
+    "UEM-R9": "sensitive-evidence disclosure controls: classification field disclosure_policy {public-safe, redacted-derivative, restricted}; raw sensitive bytes are NEVER embedded — only identity + bounded redacted derivative; low-entropy-secret digests prohibited (digest of short/structured secrets can be brute-forced — such evidence is recorded as restricted, no digest published)",
+    "UEM-R10": "bounded schema evolution: unknown required-field refusal; additive optional fields permitted within version; version transitions via explicit supersession record — historical records never rewritten (A15)",
+    "byte_availability_dispositions": ["actual retained complete bytes", "actual retained partial bytes", "recorded identity only", "derived summary", "simulated", "missing", "unavailable"],
+    "disposition_kinds": ["actual_observed", "inferred (must carry inference_basis + cannot satisfy required byte-verification classes)"],
+    "no_authenticity_from_digest_alone": "a matching digest proves byte-identity for retained bytes; for recorded-identity-only entries it proves nothing about the underlying artifact (J-series unretained-bytes limitation codified)"
+  },
+  "a6_publication_lifecycle": {
+    "states": ["DRAFT_MUTABLE (explicit prospective designation, unstaged)", "FINALIZATION_PREP (canonical bytes assembled in temp, not yet published)", "FINALIZED (published create-only, immutable)", "PUBLICATION_CONFLICT (destination exists — distinct from overwrite)", "PUBLICATION_UNCERTAIN (link outcome indeterminate — treated as failed, original temp preserved)", "VERIFIED_PUBLICATION (post-publish byte re-verification passed)", "SUPERSEDED (linked by a later corrective record; content immutable forever)"],
+    "rules": [
+      "draft designation is PROSPECTIVE only — recorded before/at temp creation; retrospective 'it was only a draft' can never excuse a finalized-evidence overwrite (A17#1/#2)",
+      "finalize via publication.create_temp + publish_final; conflict/unsupported/refused are honest dispositions, never retried-into-overwrite",
+      "originals preserved under supersession; correction = new superseding record, never mutation",
+      "no multi-file atomicity claim; no universal durability claim (same-fs link, no fsync-of-directory guarantee)"
+    ],
+    "rehp1b_primitive_reuse": "create_temp(bounded), publish_final(containment+reparse+os.link+post-verify), verify_identity, sha256_file — directly reused via justified dependency boundary (A16)"
+  }
+}

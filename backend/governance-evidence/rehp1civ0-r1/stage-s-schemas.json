@@ -1,0 +1,230 @@
+{
+ "artifact": "rehp1civ0-r1-stage-s-schemas",
+ "schema": "rehp1civ0-r1-s/v1",
+ "created_utc_observed": "2026-12-08T05:20:00Z",
+ "timestamp_provenance": "machine-observed; INERT ASSESSMENT EVIDENCE - not production or test source; no schema activated",
+ "deliverables": [7, 8, 9, 10, 11, 12, 13],
+ "common_conventions": {
+  "serialization": "canonical_json_bytes (evidence_schema): strict object-pairs, sorted keys, no whitespace, UTF-8, no NaN/Inf, no duplicate keys (strict_json_loads rejects)",
+  "digest": "SHA-256 over canonical bytes of the record with the digest field OMITTED (self-digest excluded); result_digest/record_identity conventions per evidence_schema/uem",
+  "ordering": "all arrays with set semantics serialized sorted by the declared sort key; duplicates rejected at validation (never silently deduplicated)",
+  "unknown_field": "validation refuses records carrying undeclared fields (closed object) - no silent drop",
+  "unknown_version": "schema tag mismatch -> UNSUPPORTED_INPUT finding or fail-closed rejection; no version coercion",
+  "malformed": "structural malformation -> schema-specific Rejected exception (fail-closed), never partial",
+  "contradictory": "conflicting facts inside one record or across records -> CONFLICTING_OBSERVATION/CONTRADICTORY_INPUT finding; never silently normalized",
+  "bounds": "per-schema bounds table; exhaustion -> REFUSED result class, never truncated-complete",
+  "non_authority": "no schema grants acceptance, exceptions, baseline promotion, execution eligibility or operational state"
+ },
+ "schemas": {
+  "S1_observe_plan_v1": {
+   "schema_id": "observe-plan/v1",
+   "purpose": "declares one bounded observation: root, expected scope, bounds, sensitivity policy; independently supplied authority input",
+   "owner": "evidence_observe.py", "authority_source": "caller/orchestrator-supplied declaration (never derived from observed tree)",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "nullable": false, "enum": ["observe-plan/v1"], "constraint": "exact equality"},
+    {"name": "plan_id", "type": "string", "required": true, "nullable": false, "constraint": "1-128 chars, unique per evaluation"},
+    {"name": "root", "type": "string", "required": true, "nullable": false, "constraint": "absolute or repo-relative path inside declared containment; no reparse/symlink components; normalized separators"},
+    {"name": "expected_scope", "type": "object", "required": true, "nullable": false, "constraint": "independently declared expected evidence identities", "fields": [
+      {"name": "required_artifacts", "type": "array<string>", "required": true, "constraint": "repo-relative artifact paths; sorted; unique"},
+      {"name": "conditional_artifacts", "type": "array<object>", "required": false, "default": [], "constraint": "{path, predicate_id, predicate_authority} - applicability declared by authority not evaluator"},
+      {"name": "optional_artifacts", "type": "array<string>", "required": false, "default": []},
+      {"name": "required_manifest_sets", "type": "array<object>", "required": false, "constraint": "{set_id, expected_rows[]: {path,sha256,bytes}} - exact-row reconciliation incl. F181 semantics"}
+    ]},
+    {"name": "bounds", "type": "object", "required": true, "nullable": false, "constraint": "observe-bounds/v1 table (B-stage); every bound declared, no defaults"},
+    {"name": "sensitivity_policy", "type": "object", "required": true, "constraint": "{default_class: open|restricted, restricted_paths[]: array<string>, prohibited_digest_paths[]: array<string>} default-deny: unlisted ambiguous -> restricted"},
+    {"name": "observation_labels", "type": "object", "required": false, "constraint": "opaque caller metadata <=64 nodes; never evaluative"}
+   ],
+   "cross_field_invariants": ["required/conditional/optional path sets pairwise disjoint", "root resolves inside declared containment at validate time", "sensitivity restricted/prohibited paths disjoint"],
+   "identity_rules": "plan_id + canonical digest identifies the plan; observations bind plan_digest",
+   "duplicates": "duplicate paths within a class -> reject; same path in two classes -> reject (disjoint invariant)",
+   "bounds": "plan <=64KiB; expected_scope lists <=4096 entries total; labels <=64 nodes",
+   "sensitive_restrictions": "plan may declare restricted paths; contains no restricted bytes itself",
+   "compat": "new; uses uem closed-object + canonical conventions; no existing schema amended",
+   "regression": "T-03..T-09, T-34..T-38",
+   "non_authority": "declaring a plan never authorizes execution, publication or acceptance"
+  },
+  "S2_observe_record_v1": {
+   "schema_id": "observe-record/v1",
+   "purpose": "one measured filesystem artifact observation: identity, measurement, availability, integrity, sensitivity class",
+   "owner": "evidence_observe.py", "authority_source": "produced by bounded observation only",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["observe-record/v1"]},
+    {"name": "plan_digest", "type": "string", "required": true, "constraint": "sha256 hex 64; binds to observe-plan/v1"},
+    {"name": "artifact_path", "type": "string", "required": true, "nullable": false, "constraint": "repo-relative normalized path; <=1024 chars"},
+    {"name": "availability_class", "type": "string", "required": true, "enum": ["retained_bytes", "recorded_observation", "reconstructed_association", "unavailable", "restricted"]},
+    {"name": "measurement", "type": "object", "required": false, "nullable": true, "constraint": "present iff availability_class=retained_bytes", "fields": [
+      {"name": "sha256", "type": "string", "required": true, "constraint": "64-hex lowercase"},
+      {"name": "bytes", "type": "integer", "required": true, "constraint": ">=0 <= per-file bound"},
+      {"name": "read_class", "type": "string", "required": true, "enum": ["single_read", "double_read_consistent", "double_read_conflict"]}
+    ]},
+    {"name": "recorded_metadata", "type": "object", "required": false, "nullable": true, "constraint": "allowed metadata only (name, kind, size, mtime, digest IF not prohibited); for recorded/restricted/unavailable classes"},
+    {"name": "sensitivity_class", "type": "string", "required": true, "enum": ["open", "restricted"]},
+    {"name": "digest_disclosed", "type": "boolean", "required": true, "constraint": "false when prohibited or restricted-low-entropy"},
+    {"name": "observation_integrity", "type": "string", "required": true, "enum": ["consistent", "race_suspected", "conflicting", "unverifiable"]},
+    {"name": "observed_seq", "type": "integer", "required": true, "constraint": "session sequence index >=0 unique in session"},
+    {"name": "record_digest", "type": "string", "required": true, "constraint": "sha256 over canonical record minus this field"}
+   ],
+   "cross_field_invariants": ["measurement present iff retained_bytes", "restricted class -> digest_disclosed=false unless explicitly permitted path", "double_read_conflict -> observation_integrity=conflicting"],
+   "identity_rules": "record_digest unique per (plan_digest, artifact_path); occurrence vs content distinguished (uem-R12 semantics)",
+   "duplicates": "same artifact_path twice in one session -> second is CONFLICTING_OBSERVATION record, not silent dedup",
+   "bounds": "record <=16KiB; metadata <=64 nodes; paths <=1024 chars",
+   "sensitive_restrictions": "restricted: metadata allowlist only {name,kind,size,mtime}; digest_disclosed=false; raw bytes never in record",
+   "compat": "uem-compatible record family; reuses path/digest conventions of evidence_schema",
+   "regression": "T-12..T-15, T-34..T-36",
+   "non_authority": "measurement is data; presence of a record never implies satisfaction"
+  },
+  "S3_aec_eval_input_v1": {
+   "schema_id": "aec_eval-input/v1",
+   "purpose": "complete evaluation input bundle: independent requirements + expected declarations + supplied records + observation plan/results",
+   "owner": "aec_eval.py", "authority_source": "assembled by orchestrator from independently supplied artifacts + observer output",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["aec_eval-input/v1"]},
+    {"name": "eval_id", "type": "string", "required": true, "constraint": "unique evaluation identifier"},
+    {"name": "requirements", "type": "object", "required": true, "constraint": "acceptance-requirements/v1 record (verbatim, digest-bound)"},
+    {"name": "authority_declarations", "type": "array<object>", "required": false, "default": [], "constraint": "authority-declaration/v1 records"},
+    {"name": "expected_scope", "type": "object", "required": true, "constraint": "from observe-plan expected_scope (digest reference)"},
+    {"name": "supplied_records", "type": "object", "required": true, "constraint": "{uem_manifests[], execution_records[], ci_records[], exception_records[], stop_records[], limitation_records[], environment_records[], temporal_events[]}"},
+    {"name": "observation", "type": "object", "required": false, "nullable": true, "constraint": "{plan_digest, records[]: observe-record/v1, session_id}; null when no fs observation supplied"},
+    {"name": "bounds", "type": "object", "required": true, "constraint": "evaluation bounds table"}
+   ],
+   "cross_field_invariants": ["requirements.authority_digest verified against expected declaration", "observation.plan_digest binds the observation plan used", "no supplied_record may carry requirement-definition fields (refused)"],
+   "identity_rules": "input_digest over canonical bundle minus digest field; binds every component digest",
+   "duplicates": "duplicate record identity across supplied_records -> reject",
+   "bounds": "input <=1MiB aggregate; each section capped by component bounds",
+   "sensitive_restrictions": "observation records honor restricted classes; bundle carries no raw restricted bytes",
+   "compat": "wraps existing aec-input/tei-input structures verbatim; no amendment",
+   "regression": "T-01, T-02, T-40, T-45",
+   "non_authority": "input assembly grants nothing"
+  },
+  "S4_aec_eval_result_v1": {
+   "schema_id": "aec_eval-result/v1",
+   "purpose": "integrated evaluation result: per-evaluator dimensions + observation dims + merged findings + coverage disclosure + input bindings",
+   "owner": "aec_eval.py", "authority_source": "emitted by evaluate_integrated only",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["aec_eval-result/v1"]},
+    {"name": "eval_id", "type": "string", "required": true},
+    {"name": "input_digest", "type": "string", "required": true, "constraint": "binds exact evaluated input bundle"},
+    {"name": "component_results", "type": "object", "required": true, "fields": [
+      {"name": "aec_result", "type": "object", "required": true, "constraint": "verbatim aec-result/v1 (15 dims incl owner_acceptance=NOT_EVALUATED)"},
+      {"name": "tei_result", "type": "object", "required": false, "nullable": true, "constraint": "verbatim tei-result/v1 or null if no temporal input"},
+      {"name": "observation_summary", "type": "object", "required": false, "nullable": true, "fields": [
+        {"name": "plan_digest", "type": "string", "required": true},
+        {"name": "records_observed", "type": "integer"},
+        {"name": "availability_breakdown", "type": "object", "constraint": "count per availability_class"},
+        {"name": "integrity_breakdown", "type": "object", "constraint": "count per observation_integrity class"},
+        {"name": "refused", "type": "boolean"}
+      ]}
+    ]},
+    {"name": "integrated_dimensions", "type": "object", "required": true, "fields": [
+      {"name": "evaluation_status", "type": "string", "enum": ["COMPLETE", "PARTIAL_INPUT", "REFUSED", "EVALUATOR_FAILURE"]},
+      {"name": "observation_integrity", "type": "string", "enum": ["consistent", "race_suspected", "conflicting", "unverifiable", "not_observed"]},
+      {"name": "environment_identity", "type": "string", "enum": ["bound", "transitioned", "uncertain", "unavailable", "not_evaluated"]},
+      {"name": "authorization_compliance", "type": "string", "enum": ["compliant", "violated", "uncertain", "not_evaluated"], "constraint": "INDEPENDENT of technical_result - mirrors aec execution_authorization_compliance (S-A)"},
+      {"name": "owner_acceptance", "type": "string", "enum": ["NOT_EVALUATED"], "constraint": "hard-coded literal; any other value = self-acceptance refused"}
+    ]},
+    {"name": "findings", "type": "array<object>", "required": true, "constraint": "merged across components; sorted (severity_rank, code, refs); bounded_reason text; <=2048"},
+    {"name": "coverage_disclosure", "type": "object", "required": true, "fields": [
+      {"name": "evaluated", "type": "array<string>"}, {"name": "partially_evaluated", "type": "array<string>"},
+      {"name": "unsupported", "type": "array<string>"}, {"name": "unevaluated", "type": "array<string>"}
+    ]},
+    {"name": "provenance", "type": "object", "required": true, "fields": [
+      {"name": "requirements_digest", "type": "string"}, {"name": "observation_plan_digest", "type": "string", "nullable": true},
+      {"name": "schema_set", "type": "array<string>", "constraint": "exact schema ids evaluated"}
+    ]},
+    {"name": "bounds", "type": "object", "required": true},
+    {"name": "result_digest", "type": "string", "required": true}
+   ],
+   "cross_field_invariants": ["input_digest binds exact bundle", "component aec_result embeds verbatim (no dimension reinterpretation)", "integrated dims summarize WITHOUT collapsing component dims", "owner_acceptance literal"],
+   "sa_resolution": "authorization compliance is a NESTED dimension inside integrated_dimensions (not merged into technical_result, not a re-versioned aec dimension) - preserves aec-result/v1 verbatim inside component_results",
+   "duplicates": "duplicate finding identities deduplicated by (code,sorted refs) BUT conflicting findings both preserved (F192 semantics)",
+   "bounds": "result <=256KiB; findings <=2048 merged",
+   "sensitive_restrictions": "findings carry refs+sensitive-safe reasons only",
+   "compat": "WRAPS aec-result/v1 + tei-result/v1 verbatim; zero silent extension of existing schemas",
+   "regression": "T-01,T-40,T-41,T-43,T-45",
+   "non_authority": "result carries zero acceptance/exception/promotion/execution authority (IV-P28)"
+  },
+  "S5_acceptance_requirements_v1": {
+   "schema_id": "acceptance-requirements/v1",
+   "purpose": "independent acceptance-requirements authority record: what evidence is required and what dispositions are expected",
+   "owner": "supplied by owner process (external); validated by aec_eval/aec",
+   "authority_source": "INDEPENDENT - never generated from observed evidence (IV-R1/IV-P23)",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["acceptance-requirements/v1"]},
+    {"name": "requirements_id", "type": "string", "required": true},
+    {"name": "authority_digest", "type": "string", "required": true, "constraint": "sha256 of the owner-declared authority document/record"},
+    {"name": "authority_class", "type": "string", "required": true, "enum": ["owner_dec", "registered_spec", "policy_record"]},
+    {"name": "deliverable_requirements", "type": "array<object>", "required": true, "fields": [
+      {"name": "deliverable_id", "type": "string", "required": true},
+      {"name": "class", "type": "string", "enum": ["required", "conditional", "optional"]},
+      {"name": "expected_identity", "type": "object", "required": false, "constraint": "{sha256,bytes} when byte-exact expectation declared"},
+      {"name": "predicate", "type": "string", "required": false, "constraint": "authority-declared applicability predicate id"},
+      {"name": "required_evidence_classes", "type": "array<string>", "required": false}
+    ]},
+    {"name": "expected_executions", "type": "array<object>", "required": false, "constraint": "{identity, budget, expected_exit_class, expected_dispositions[]}"},
+    {"name": "expected_ci", "type": "array<object>", "required": false, "constraint": "{run,attempt,job,required_disposition}"},
+    {"name": "manifest_sets", "type": "array<object>", "required": false, "constraint": "exact required-row sets (F181)"}
+   ],
+   "cross_field_invariants": ["deliverable_id unique", "conditional requires predicate", "no field may reference observed-evidence location"],
+   "identity_rules": "requirements_digest = sha256 canonical minus digest field",
+   "bounds": "<=128KiB; deliverables <=512; expected_executions <=1024",
+   "sensitive_restrictions": "contains declarations only; no evidence bytes",
+   "compat": "compatible with aec._check_requirements shape (requirements object + authority_digest) - feeds existing input slot verbatim",
+   "regression": "T-01, T-02, T-08, T-09",
+   "non_authority": "requirements declare expectations; satisfaction is evaluated not asserted"
+  },
+  "S6_environment_identity_v1": {
+   "schema_id": "environment-identity/v1",
+   "purpose": "environment identity at an observation point: asserted vs observed vs verified identities and transitions",
+   "owner": "evidence_observe.py (measurement) + aec_eval.py (association)", "authority_source": "measurement + supplied declarations",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["environment-identity/v1"]},
+    {"name": "env_id", "type": "string", "required": true},
+    {"name": "identity_class", "type": "string", "required": true, "enum": ["asserted", "observed", "verified", "transitioned", "unavailable"]},
+    {"name": "components", "type": "object", "required": false, "nullable": true, "constraint": "{python_version, interpreter_key, package_pins{}: {name: version}, editable_install: bool|unknown, env_key}", "note": "present iff class != unavailable"},
+    {"name": "observation_point", "type": "string", "required": false, "constraint": "event/record reference"},
+    {"name": "transition", "type": "object", "required": false, "nullable": true, "fields": [
+      {"name": "from_env_id", "type": "string"}, {"name": "to_env_id", "type": "string"},
+      {"name": "changed_components", "type": "array<string>"}
+    ]},
+    {"name": "readiness_associations", "type": "array<object>", "required": false, "constraint": "{readiness_id, bound_env_id, stale_when_transitioned: true}"}
+   ],
+   "cross_field_invariants": ["transitioned requires transition record", "verified requires independent verification reference", "matching package pins ALONE never upgrades asserted->verified (S-C)"],
+   "identity_rules": "env records ordered by observation_point; transitions form edges",
+   "bounds": "<=64 records; components <=64 nodes",
+   "compat": "reuses interpreter_identity/env_key conventions of evidence_schema",
+   "regression": "T-21, T-22",
+   "non_authority": "env identity is data; never establishes readiness"
+  },
+  "S7_authority_declaration_v1": {
+   "schema_id": "authority-declaration/v1",
+   "purpose": "declared execution/merge/verification authority against which actual operations are reconciled",
+   "owner": "supplied independently", "authority_source": "owner decision records",
+   "fields": [
+    {"name": "schema", "type": "string", "required": true, "enum": ["authority-declaration/v1"]},
+    {"name": "declaration_id", "type": "string", "required": true},
+    {"name": "dec_range", "type": "string", "required": true, "constraint": "e.g. DEC-REHP-1106..1145"},
+    {"name": "authorized_operations", "type": "array<object>", "required": true, "fields": [
+      {"name": "operation_id", "type": "string"}, {"name": "kind", "type": "string", "enum": ["execution", "merge", "publication", "verification", "record_creation", "observation"]},
+      {"name": "budget", "type": "integer"}, {"name": "expected_identities", "type": "array<string>", "required": false}
+    ]},
+    {"name": "zero_operations", "type": "array<string>", "required": false, "constraint": "declared zero-budget operation classes"},
+    {"name": "stop_conditions", "type": "array<string>", "required": false}
+   ],
+   "cross_field_invariants": ["budget=0 ops in zero_operations never permitted", "operation_id unique"],
+   "bounds": "<=64KiB; operations <=512",
+   "compat": "maps to aec executions + expected_execution_identities slots",
+   "regression": "T-18, T-19, T-20",
+   "non_authority": "a declaration is an input to evaluation; it does not itself authorize"
+  }
+ },
+ "schema_compatibility_matrix": {
+  "observe-plan/v1": {"reuses": "uem conventions", "amends": "none", "conflicts": "none"},
+  "observe-record/v1": {"reuses": "uem record family + evidence_schema digest/path", "amends": "none", "conflicts": "none"},
+  "aec_eval-input/v1": {"reuses": "aec-input/v1 sections verbatim", "amends": "none", "conflicts": "none"},
+  "aec_eval-result/v1": {"reuses": "aec-result/v1 + tei-result/v1 verbatim embed", "amends": "none", "conflicts": "none"},
+  "acceptance-requirements/v1": {"reuses": "aec requirements slot shape", "amends": "none", "conflicts": "none"},
+  "environment-identity/v1": {"reuses": "env_key/interpreter conventions", "amends": "none", "conflicts": "none"},
+  "authority-declaration/v1": {"reuses": "expected_execution_identities + budgets", "amends": "none", "conflicts": "none"}
+ },
+ "inert_status": "assessment proposals only - NOT production or test source; no schema activated; each requires explicit owner ratification before implementation"
+}

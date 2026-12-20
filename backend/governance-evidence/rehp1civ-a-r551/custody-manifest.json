@@ -1,0 +1,79 @@
+{
+ "artifact": "rehp1civ-a-r551-manifest",
+ "schema": "rehp1civ-a-r551-manifest/v1",
+ "created_utc_observed": "2026-12-08T19:35:00Z",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r551/",
+ "entries": [
+  {
+   "path": "activation.json",
+   "sha256": "89d6d137a92b1f0bae8ca22c14317b8e5f74922a91cb914ab033df1f238d474b",
+   "bytes": 435
+  },
+  {
+   "path": "gate0-checkpoint.json",
+   "sha256": "ad5f7a4e2b8bad294f240c0741064ff9cff4e3706d930dabfff6c2ca97c36838",
+   "bytes": 2222
+  },
+  {
+   "path": "gate0a-ratification.json",
+   "sha256": "4ce71c663d9dacf82c68fa7f48cbbcee5db780f05a4f7b6485ca7194ead9cf57",
+   "bytes": 1024
+  },
+  {
+   "path": "mandatory-stop-v5.json",
+   "sha256": "008d773983c4a0e3eaa09c094332859a7aee0aa94e10773f0f6c4f8d0ced6823",
+   "bytes": 2595
+  },
+  {
+   "path": "stage-d-dispositions.json",
+   "sha256": "c0c1711890bff5da82552e050a8533a256ef2f9c63363c67dff2db2a7cfd8238",
+   "bytes": 2174
+  },
+  {
+   "path": "stage-r-readiness.json",
+   "sha256": "538ac28455b2f5264d0b5555fee5a1fcc9a11a3d431d46f5a3207e5ac8021662",
+   "bytes": 3864
+  },
+  {
+   "path": "v1-collection.txt",
+   "sha256": "127e53605f2f60849ad92987782cc299df4a87634e0e3adc1b9b90f9a0309984",
+   "bytes": 376691
+  },
+  {
+   "path": "v2-focused.txt",
+   "sha256": "8e8b8608e7e572afbb789e131bfacc6038e4703be0b36c572ec98ca33af6088b",
+   "bytes": 1439
+  },
+  {
+   "path": "v3-governance.txt",
+   "sha256": "cd0a2acda4af0f10b271ca71e697f4e60df11b55f554aa1520eea593189d3e47",
+   "bytes": 1427
+  },
+  {
+   "path": "v4-change-inventory.txt",
+   "sha256": "0920f49f61185f2cf8464bbecc4f52592453563fc1b4f64adf482a68b05adae2",
+   "bytes": 989
+  },
+  {
+   "path": "v4-manifest.txt",
+   "sha256": "e260bd5d69c5a0fcfd276714cf9e4f426a89d150974192254ab395e896f8b01a",
+   "bytes": 111
+  },
+  {
+   "path": "v4-policy.txt",
+   "sha256": "577b047a5e82edb75a68c3e04bd97e549e54cfc5f2cbcc41bde4b9fd052f391d",
+   "bytes": 109
+  },
+  {
+   "path": "v5-failed-full-suite.txt",
+   "sha256": "48219a123d86170a59817c8f78df795f496b48bef74fe1d54361e4dcc7461e53",
+   "bytes": 12709
+  },
+  {
+   "path": "verification-freeze.json",
+   "sha256": "9b02aa581d150c4d10cd0732b89dc3333c9f56eb76ce93e34d84d3be98a65abc",
+   "bytes": 2967
+  }
+ ],
+ "entry_count": 14
+}

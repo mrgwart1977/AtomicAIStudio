@@ -1,0 +1,16 @@
+{
+ "authority": "DEC-REHP2H0-OD109",
+ "gap": "no maintained test exercises genuine multi-process concurrent publication, overlapping windows, both winner orders, or cross-process staging-ownership semantics",
+ "kind": "h1-origin-and-inventory/v1",
+ "originating_evidence": {
+  "OD93-95": "rehp2-* publication chain - atomic publication, owned-staging cleanup, collision behavior, mandatory stops qualified externally",
+  "OD96": "rehp2-publication-r6-prospective-qualification/concurrency/ - harness-source.txt + trials.jsonl (30/30 pass); spawn-context processes, perf_counter_ns release barrier, overlap windows 0.1-1.5ms, A/B/simultaneous modes, both winner orders in every group, exactly-1-winner + explicit FileExistsError refusal + loser .part preserved (caller cleanup) + winner .part consumed + dest digest == winner payload",
+  "distinction": "qualified EXTERNAL one-time evidence; no maintained tracked regression executes this behavior in the suite"
+ },
+ "production_primitives": {
+  "callers": "dep_lock acquisition path L~1065 (wheel .part -> wheelhouse dest) + L~1366 (resolver artifact .part); staging = O_EXCL .part, verified bytes before publish, unlinked on any deviation",
+  "existing_coverage": "test_r2_s129 (sequential collision) + test_governance_publication.py (sequential conflicts + monkeypatched cleanup failure) - ALL SEQUENTIAL, single process",
+  "primary": "governance/dep_lock.py::_publish_atomic(src,dst,*,cleanup_staging=False) L847 - os.link no-replace; collision -> DepLockError; cleanup failure -> explicit incomplete-operation DepLockError (never silent); only callers owning staging may request cleanup",
+  "secondary": "governance/publication.py::publish_final(tmp,dest,allowed_root) L137 - same os.link semantics + containment/reparse refusal + post-publication identity verification; callers ecg_runner._publish_record L56, lineage._publish_record L80 (try/finally caller-owned temp unlink); qualification_evidence.publish_record is a separate synthetic-contract surface"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "od54-checkpoints/v1",
+ "artifact": "rehp1civ-a-rgh1c5b1a-cont",
+ "created_utc_observed": "2026-12-10T21:31:30Z",
+ "checkpoints": {
+  "O54-1": {
+   "status": "RESOLVED — owner declined isolation",
+   "detail": "Owner selected same-PC/same-Windows-session, then evaluated disclosed tradeoffs and chose Option 1 (skip): no implementation, retain Alternative A+. Isolation requirement cannot be met in-session; owner accepted the disclosed permanent limitation.",
+   "isolation_established": false
+  },
+  "O54-2": {
+   "status": "NOT REACHED — superseded by Outcome N",
+   "machine_account": "not provisioned"
+  },
+  "O54-3": {
+   "status": "NOT REACHED — superseded by Outcome N",
+   "fork": "not created"
+  },
+  "O54-4": {
+   "status": "NOT REACHED — superseded by Outcome N",
+   "credential": "not generated; no PAT delivery/activation"
+  },
+  "note": "Normal checkpoint resolution, not technical failure or noncompliance — Outcome N is an expressly authorized disposition"
+ }
+}

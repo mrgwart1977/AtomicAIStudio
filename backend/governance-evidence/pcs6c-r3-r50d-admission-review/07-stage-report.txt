@@ -1,0 +1,13 @@
+R50D STAGE REPORT — BLOCKED AT STAGE-B ADMISSION REVIEW
+Stage A PASS (custody/identities/governance closure).
+Stage B STOP: T5 + T6 confirmed in probe_r50c source — mandatory stop
+before any governed invocation. No session, no vectors, no creations.
+F-2-847: technical obligation OPEN (T1/T2 exec-verified; T3/T4 statically
+corrected in r50c; T5/T6 NEW confirmed uncorrected driver defects).
+  GOVERNANCE -> CLOSED-RECONCILED (implemented per OD193 approval).
+F-2-846: preserved OPEN — STATICALLY CORRECTED.
+OUTCOME: BLOCKED AT ADMISSION REVIEW — zero behavioral execution.
+PROPOSED R50E: bounded driver correction — per-leg expected exception
+  type/provenance assertions for exc_expected vectors (AttributeError,
+  malformed-record .get access) + atomic checkpoint write (temp+os.replace);
+  static acceptance only; then R50F fresh focused qualification.

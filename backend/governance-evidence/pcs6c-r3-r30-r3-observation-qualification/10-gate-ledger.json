@@ -1,0 +1,50 @@
+{
+ "stage": "pcs6c-r3-r30",
+ "doc": "10-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR30-01": "PASS",
+  "RR30-02": "PASS",
+  "RR30-03": "PASS",
+  "RR30-04": "PASS",
+  "RR30-05": "PASS",
+  "RR30-06": "PASS",
+  "RR30-07": "PASS",
+  "RR30-08": "PASS",
+  "RR30-09": "PASS",
+  "RR30-10": "PASS",
+  "RR30-11": "PASS",
+  "RR30-12": "PASS",
+  "RR30-13": "PASS",
+  "RR30-14": "PASS",
+  "RR30-15": "PASS",
+  "RR30-16": "PASS",
+  "RR30-17": "PASS",
+  "RR30-18": "PASS",
+  "RR30-19": "NOT-EXECUTED",
+  "RR30-20": "NOT-EXECUTED",
+  "RR30-21": "NOT-EXECUTED",
+  "RR30-22": "NOT-EXECUTED",
+  "RR30-23": "NOT-EXECUTED",
+  "RR30-24": "NOT-EXECUTED",
+  "RR30-25": "NOT-EXECUTED",
+  "RR30-26": "NOT-EXECUTED",
+  "RR30-27": "PASS",
+  "RR30-28": "PASS",
+  "RR30-29": "PASS",
+  "RR30-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 21,
+  "ASSESSED": 1,
+  "NOT-EXECUTED": 8,
+  "FAIL": 0
+ },
+ "notes": {
+  "OQ-01": "executed once -> FAIL (FALSE_NEGATIVE_OBSERVATION, winerror 6) - unexpected per control expectation; abort latch fired per mandatory-stop rules",
+  "OQ-02..22": "NOT-EXECUTED (abort latch, reason recorded)"
+ },
+ "recorded": "2026-12-17T21:55:09.952555+00:00"
+}

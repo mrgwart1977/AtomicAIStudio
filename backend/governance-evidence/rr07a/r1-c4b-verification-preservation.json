@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-12-04T19:34:10.728237+00:00",
+  "artifact": "R1 C-IV-B successful verification preservation",
+  "gates": {
+    "gate0": "PASS (all artifact SHAs verified)",
+    "gate0a": {
+      "file": "b3c-c4b/gate0a-implementation.json",
+      "sha256": "5b435b1287f158988952f3dcaab05ff9c5c3ffc30ecf6dd0eed59c7b987f64db"
+    },
+    "spec_gate": {
+      "file": "b3c-c4b/pre-implementation-spec.json",
+      "sha256": "0ad99b1ba1b1b38818f2525d4226e757ecd6eda943bb3d8a398c558139682c4e",
+      "result": "PASSED"
+    },
+    "cevif": {
+      "readiness": {
+        "sha256": "e34e854a691828c13eccd6ef8fa0cf4dd1df7f22bc3183be8a75e1751752dfbd"
+      },
+      "e1": {
+        "result": "87/87 exit 0, 30.59s",
+        "console_sha256": "7f15d5dc52a09d8c33592a6481d4ad9719a2049722b399d4fd85d188cacf5daa"
+      },
+      "correction_cycle": "not used",
+      "e2": "not authorized, expired at freeze"
+    },
+    "freeze": {
+      "commit": "699e34c25a49b2208fecf68b946a415a30ebc551",
+      "tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+      "parent": "2b799c7bfafda505c881b4970a9a367d0183c749",
+      "frozen_eq_e1_verified": true,
+      "readiness_sha256": "ae7d8d141f69f4c58ba7d268349eecc492156c761e929e069ac52aa3fc29de1b"
+    },
+    "formal": {
+      "A": "4633 collected",
+      "B": "193/193 qualification",
+      "C": "87/87 gov-infra",
+      "D": "verify clean; MANIFEST_CHANGE/GOVERNANCE_INFRA_CHANGE/GOVERNANCE_TEST_CHANGE",
+      "E": {
+        "result": "4616 passed/17 skipped/exit 0 (35:13)",
+        "evidence": "evidence-c4b-699e34c.jsonl",
+        "sha256": "f9865303ad1eb8bf287f4173e46417b4b43f5539ca1a05e19c660dc80da30fb6",
+        "bytes": 2846682,
+        "enforce": "clean; 2190 protected/2443 unprotected; zero violations"
+      },
+      "F": "FAILED (see R2 artifact)"
+    }
+  },
+  "candidate_inventory": {
+    "collection": 4633,
+    "qualification": 193,
+    "candidate_protected": 2190,
+    "protected_files": 23,
+    "enrollment": 227,
+    "gov_infra": 87,
+    "conditional_local_dispositions": 6,
+    "status": "verified consistent with Formal A-E evidence; NOT promoted to baseline"
+  },
+  "n1_n6": {
+    "N1": "independent C-IV-A inventory comparison passed",
+    "N2": "GQ1/GQ2 added as specified",
+    "N3": "policy bytes+digest unchanged d3b7d962",
+    "N4": "a87 isolation invariants preserved",
+    "N5": "3 expected classifications",
+    "N6": "ratification metadata semantics preserved"
+  },
+  "gq_nodes": [
+    "tests/test_governance_verifier.py::TestQualificationMembershipAdmission::test_qualification_membership_admission_integrity (GQ1)",
+    "tests/test_governance_verifier.py::TestQualificationMembershipAdmission::test_qualification_negative_enforcement (GQ2)"
+  ],
+  "no_rerun": "no verification rerun during RR-07-A (read-only)"
+}

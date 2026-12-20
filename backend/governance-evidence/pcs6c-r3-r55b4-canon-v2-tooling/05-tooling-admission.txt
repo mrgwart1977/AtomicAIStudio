@@ -1,0 +1,80 @@
+WORKSTREAM B — OFFICIAL TOOLING ADMISSION (OD206 §51–72)
+
+=== OFFICIAL RELEASE (verified via official publisher-controlled
+sources — GitHub API + release page) ===
+Release: FiloSottile/age v1.4.0; tag v1.4.0; published
+2026-12-01T14:22:08Z; stable (not draft/prerelease); workflow
+commit/tag 27282b6f4feedd127d810e21e119d1ca61fcbadb; asset
+age-v1.4.0-windows-amd64.zip; official API size 20,272,849 B;
+official API digest sha256:127128b0b996b289f83515cf623665c72026
+0cbfbb3546fbf5954e5f50b7b45f — EXACT MATCH to reported.
+Asset updated 2026-12-01T14:26:34Z; proof asset 1,921 B digest
+sha256:b126e9c46afc129590843203abe6774d81a4e973fc4d46bc835a1b00
+f6a68737. License: BSD-3-Clause (LICENSE member, 2,975 B).
+
+=== PROOF-FORMAT CORRECTION ===
+The .proof file is a SIGSUM transparency proof (ASCII:
+version=2/log/leaf/size/root_hash/signature/cosignature) — NOT a
+GitHub artifact attestation bundle; the R55B3 proposal
+(`gh attestation verify` consuming .proof) is corrected: GitHub
+hosts a SEPARATE attestation for this artifact (1 attestation for
+digest sha256:127128b0…, fetched via API). The .proof is retained
+as gen-2 evidence; sigsum verification would need sigsum-verify
+(NOT authorized — no additional verifier installed). No bypass:
+the GitHub attestation satisfies the required attestation gate.
+
+=== EXISTING VERIFIER PROVENANCE ===
+gh.exe: C:\Program Files\GitHub CLI\gh.exe; 41,785,144 B; sha256
+d303d8ac3f5e9438bf7c977b64dd6425513eae46218f8881d30694f28c1d0dfd;
+version 2.103.3 (2026-10-26) via the one permitted identity
+invocation; existing keyring authentication (account mrgwart1977)
+— no new auth, no credential access, no token handling.
+
+=== ACQUISITION + INTEGRITY ===
+Pre-existing authorized artifact located at
+D:\AtomicAIStudio-Tools\age\_download\ (identity verified):
+zip 20,272,849 B sha256 127128b0… EXACT; .proof 1,921 B
+b126e9c4… EXACT. Zero new downloads performed (artifact already
+acquired under prior staging; verified, not presumed).
+
+=== ATTESTATION VERIFICATION ===
+Command: gh attestation verify age-v1.4.0-windows-amd64.zip
+  --repo FiloSottile/age — EXIT 0 (--format json preserved in
+  gh-attestation-result.json).
+Subject binds all 10 release assets incl. our zip/127128b0.
+Issuer https://token.actions.githubusercontent.com; cert chain
+CN=sigstore-intermediate O=sigstore.dev; SAN policy
+^https://github\.com/FiloSottile/age/; signer workflow
+"Build and upload binaries" (.github/workflows/build.yml
+@refs/tags/v1.4.0); workflow+source digest 27282b6…;
+SLSA provenance v1; Rekor tlog inclusion timestamp
+2026-12-01T09:26:30-05:00; run 46666587690/attempts/1;
+repo id 187403699; runner github-hosted.
+Residual trust: GitHub Actions OIDC + Sigstore Fulcio/Rekor.
+
+=== MEMBER INSPECTION ===
+8 members under top-level `age/`: LICENSE 2,975; age.exe
+7,209,984; age-keygen.exe 4,366,336; age-inspect.exe 4,548,608;
+age-plugin-pq.exe 4,664,832; age-plugin-tag.exe 4,574,208;
+age-plugin-tagpq.exe 4,584,960; age-plugin-batchpass.exe
+4,516,864. No traversal/absolute/link/reserved-name/case
+collisions. Pre-existing v1.4.0\age\ subtree (same member bytes)
+verified and left untouched; no overwrite.
+
+=== INSTALLATION ===
+Non-admin member extraction to D:\AtomicAIStudio-Tools\age\
+v1.4.0\<member> (flattened per §68 exact paths): 8 files
+written, 32,866,767 B total + LICENSE. No PATH changes, no
+elevation, no auto-update, no unrelated software.
+Installed identities: age.exe 7,209,984 B sha256 9524968f96e329
+5ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7;
+age-keygen.exe 4,366,336 B sha256 79a2c0a7be8146525a883ce1e2614
+289f158bc33607e4d5d7f9b4cad6056ef43 (match zip members).
+
+=== VERSION INVOCATIONS (exactly 2, both authorized) ===
+1) D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe --version
+   -> stdout "v1.4.0", exit 0.
+2) D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe --version
+   -> stdout "v1.4.0", exit 0.
+Consistent with approved release. DISPOSITION: OFFICIAL TOOLING
+ADMITTED. Does NOT establish archive-execution readiness.

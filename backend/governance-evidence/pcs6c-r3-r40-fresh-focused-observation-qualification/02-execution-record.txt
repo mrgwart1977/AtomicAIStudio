@@ -1,0 +1,10 @@
+R40 STAGE-C EXECUTION RECORD (single authorized fresh complete occurrence)
+2026-12-18T14:19 local; gwart non-elevated console; host pythonw.exe pid 43460
+invocation: pythonw.exe -B .od178-prep\qo_owned_observation_qualification_r2.py
+  .od176-prep\harness2_owned_observation_r3.py .od179-run\occurrence-01
+exit status 0. Outputs: qo-results.json 5268B, qualification-results.json
+12757B, driver-stdout.log 0B.
+CREATIONS 5 attempted/5 succeeded/0 failed: driver-host 43460 +
+probes 49452(sleep30 p1) 22780(exit3 p2) 36052(exit259 p3) 34356(sleep30 p4
+dedicated integration). QO-10 terminated 49452+34356; leftovers [];
+post-run scan: zero surviving owned processes.

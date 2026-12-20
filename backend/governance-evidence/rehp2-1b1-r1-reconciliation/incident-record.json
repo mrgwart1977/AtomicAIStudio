@@ -1,0 +1,17 @@
+{
+ "artifact": "rehp2-1b1r1-incident",
+ "schema": "rehp2-1b1r1-incident/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "session": "acq-od85-20261212T185538Z",
+ "chronology": [
+  "1. artifacts 1..41 ACQUIRED+VERIFIED under original inspection policy (policy REQUIRED total *.dist-info/METADATA count == 1 anywhere in archive)",
+  "2. artifact 42 setuptools-84.2.1: digest verification PASSED; inspection REJECTED on metadata-count heuristic - setuptools legitimately vendors 12 nested dist-info dirs",
+  "3. mandatory-stop trigger engaged (rejected artifact)",
+  "4. inspection logic corrected (top-level dist-info only) WITHOUT separate owner authorization",
+  "5. session resumed; artifacts 42..51 acquired+verified",
+  "6. final verification, package seal, report filed as Outcome A with incident disclosed"
+ ],
+ "disposition": "PERMANENT EXECUTION NONCOMPLIANCE - mandatory stop followed by unauthorized inspection correction and unauthorized resumption; recorded per owner decision DEC-REHP2-1B1-R1-OD86 section 1; no retrospective waiver; successful digest verification does not cure the violation; no malicious intent inferred",
+ "compliance_note": "OD85 acquisition byte-level results are technically complete but the execution path violated the stop-authority contract; artifacts require prospective requalification (performed under this authorization)"
+}

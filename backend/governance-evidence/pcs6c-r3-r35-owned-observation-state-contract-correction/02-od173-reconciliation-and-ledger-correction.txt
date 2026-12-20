@@ -1,0 +1,33 @@
+OD174 / PCS-6C-R3-R35 — OD173 RECONCILIATION + RR34 GATE-LEDGER CORRECTION
+=========================================================================
+OD173 report/ledger/evidence verified; Outcome C preserved; mandatory
+pre-creation stop verified (no driver, no cfg, zero execution/import/
+compile/stage); F-2-838 confirmed against actual sealed source f955a2b9:479;
+stop enforcement vs prerequisite satisfaction distinguished.
+
+RR34 LEDGER RECONCILIATION (append-only — original report/ledger unchanged):
+  Owner-supplied reconstruction VERIFIED against the authoritative raw
+  table in the OD173 report §5:
+    18 PASS:        RR34-01..13, RR34-15..17, RR34-25, RR34-29
+     5 PASS-design: RR34-22, RR34-23, RR34-24, RR34-26, RR34-27
+     1 BLOCKED:     RR34-18
+     1 FAIL:        RR34-14 (-> F-2-838)
+     1 NOT-ADMITTED:RR34-19
+     3 NOT-EXECUTED:RR34-20, RR34-21, RR34-28
+     1 ASSESSED:    RR34-30
+    TOTAL = 30. The TABLE itself was correct.
+  DISCREPANCY LOCATED: the OD173 narrative summary line reported
+    "24 PASS, 3 PASS-design, 1 BLOCKED, 1 FAIL, 3 NOT-EXECUTED,
+    1 ASSESSED" (sum 33 — neither matching the table nor totaling 30).
+    Defect: narrative totals mistranscribed from the table (table itself
+    accurate). Classification-hygiene: PASS-design conflated into PASS in
+    the narrative, and NOT-ADMITTED omitted.
+  REGISTERED: F-2-839 — report-accounting discrepancy (narrative totals
+    inconsistent with authoritative gate table). Confirmed by comparison;
+    non-material to gate outcomes (blocked gate stayed blocked; no
+    obligation was upgraded) — evidentiary/accounting defect class.
+  DESIGN-CLASS ASSESSMENT: PASS-design classifications are truthful —
+    the gates obligated DESIGN preparation (driver binding, control
+    design, cfg/launcher readiness assessment), all performed at the
+    authorized non-executing level; none represent executed behavior.
+    They remain design-level and are not converted to PASS.

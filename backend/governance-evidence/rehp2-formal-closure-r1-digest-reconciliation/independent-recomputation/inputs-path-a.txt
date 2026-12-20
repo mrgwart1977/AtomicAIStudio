@@ -1,0 +1,6 @@
+json_in=[
+ ('od93-314', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r3-recovery\collected-314.txt'),
+ ('od93-312', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r3-recovery\collected-312.txt'),
+ ('od96-314', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r6-prospective-qualification\collected-314.txt'),
+ ('od96-312', r'C:\Projects\atomic-ai-studio\AtomicAIStudio\backend\governance-evidence\rehp2-publication-r6-prospective-qualification\collected-312.txt'),
+]

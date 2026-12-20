@@ -1,0 +1,127 @@
+{
+  "artifact": "rehp1c2-findings-dispositions",
+  "schema": "rehp1c2-verif/v1",
+  "deliverables": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "created_utc_observed": "2026-12-06T00:05:00Z",
+  "timestamp_provenance": "machine-observed (Get-Date).ToUniversalTime()",
+  "dependency_architecture": {
+    "direction": "tei -> {evidence_schema, uem} only",
+    "imports": "hashlib, json (via evidence_schema), re, math, datetime; no os/sys/io/socket/subprocess/time",
+    "evidence_schema_use": "canonical_json_bytes, sha256_bytes, bounded_reason; RATIFIED digests not redefined",
+    "uem_use": "CEILINGS reuse (temporal_event_refs, association_count, metadata, string); no UEM schema fields redefined",
+    "no_reverse_dependency": true,
+    "no_app_imports": true,
+    "no_io": "no filesystem observation, no subprocess, no network, no wall-clock acquisition, no environment discovery"
+  },
+  "tei_r1_r18_dispositions": {
+    "R1_provenance": {
+      "disposition": "IMPLEMENTED",
+      "basis": "_check_time: every temporal value carries mandatory domain/provenance/precision/value; bare timestamp string is malformation (missing fields -> TEIRejected); missing values require explicit missing_reason",
+      "evidence": "test_t02_distinct_timestamp_provenance, test_t30"
+    },
+    "R2_closed_kinds": {
+      "disposition": "IMPLEMENTED",
+      "basis": "EVENT_KINDS closed enum (9 canonical + 8 scenario roles); bogus kind -> TEIRejected; kind-edge mismatches -> MISLABELED_KIND finding, never silent normalization",
+      "evidence": "test_t07_authoring_label_not_event_observation, test_t24, test_t30"
+    },
+    "R3_monotonic": {
+      "disposition": "IMPLEMENTED",
+      "basis": "monotonic:<id> domain with float_second precision; elapsed ordering on same domain; reversed ordering -> NEGATIVE_ELAPSED",
+      "evidence": "test_t08_monotonic_duration_valid_and_negative"
+    },
+    "R4_domain_association": {
+      "disposition": "IMPLEMENTED",
+      "basis": "explicit domain per value; different monotonic domains NONCOMPARABLE_CLOCK; wall-clock families separated from git_epoch",
+      "evidence": "test_t09_cross_domain_monotonic_noncomparable, test_t28"
+    },
+    "R5_causal_ordering": {
+      "disposition": "IMPLEMENTED",
+      "basis": "requires_before/prerequisite_of/authorization_of/reservation_of/invocation_of forward ordering; definite same-domain reversal -> CAUSAL_VIOLATION",
+      "evidence": "test_t16_contradictory_causal_ordering, test_t25_t27"
+    },
+    "R6_label_detection": {
+      "disposition": "IMPLEMENTED",
+      "basis": "declared_label domain + label_of edges; label text compared to target interval without normalization; outside -> LABEL_INCONSISTENCY (forward-dated and backdated)",
+      "evidence": "test_t05_forward_dated_label_detected, test_t06_backdated_label_detected"
+    },
+    "R7_uncertainty_intervals": {
+      "disposition": "IMPLEMENTED",
+      "basis": "uncertainty_seconds expands every clock value into an [earliest,latest] interval; interval endpoints never collapsed to a point",
+      "evidence": "test_t10_uncertain_skew_no_violation, test_t11"
+    },
+    "R8_cross_attempt": {
+      "disposition": "IMPLEMENTED",
+      "basis": "attempt_successor enforces strictly advancing ci.attempt + source-before-successor time; inherited_from requires INHERITED_FROM_ATTEMPT disposition and source precedence; executed-claim on inherited event -> MISREPRESENTED_INHERITANCE",
+      "evidence": "test_t18_cross_attempt_association_chronology, test_t19_inherited_result_misrepresentation"
+    },
+    "R9_promotion_prerequisites": {
+      "disposition": "IMPLEMENTED",
+      "basis": "prerequisite_of ordering on verification/promotion/completion chains; authoring-label kind can never satisfy an observed-event prerequisite",
+      "evidence": "test_t26_promotion_prerequisite_ordering, test_t27_completion_prerequisite_ordering, test_t07"
+    },
+    "R10_no_fabricated_precision": {
+      "disposition": "IMPLEMENTED",
+      "basis": "declared precision must match supplied fractional digits exactly; declared label requires label_text precision; missing domain requires precision none",
+      "evidence": "test_t04_unsupported_or_fabricated_precision"
+    },
+    "R11": {
+      "disposition": "REGISTERED_NO_RETAINED_DEFINITION",
+      "basis": "registered requirement identity per DEC-REHP-109..123; evaluative substance carried by ratified TEI-R13..R18"
+    },
+    "R12": {
+      "disposition": "REGISTERED_NO_RETAINED_DEFINITION",
+      "basis": "registered requirement identity; substance carried by TEI-R13..R18"
+    },
+    "R13_recovery_chronology": {
+      "disposition": "IMPLEMENTED",
+      "basis": "recovery_of is reverse-order (original precedes recovery); supplies_missing_exit/replaces claims -> LIMITATION_ESCALATION; input never mutated so original failed disposition is preserved",
+      "evidence": "test_t20_recovery_authorization_chronology, test_t21_original_failed_execution_preserved, test_t22"
+    },
+    "R14_authorization_association": {
+      "disposition": "IMPLEMENTED",
+      "basis": "authorization_of/reservation_of/invocation_of ordering edges; ratifies reverse-order (target precedes ratification); owner_ratification kind can never be an authorization source -> MISLABELED_KIND; AEC content evaluation explicitly NOT implemented",
+      "evidence": "test_t24_ratification_not_contemporaneous_authorization"
+    },
+    "R15_mandatory_stop": {
+      "disposition": "IMPLEMENTED",
+      "basis": "stop_trigger_of chronology; invocation definitively after trigger -> DELAYED_STOP (no immediate-stop inference); missing trigger evidence -> MISSING_TEMPORAL_EVIDENCE preserving uncertainty",
+      "evidence": "test_t23_delayed_mandatory_stop_chronology"
+    },
+    "R16_precision_preservation": {
+      "disposition": "IMPLEMENTED",
+      "basis": "interval overlap never yields a definite contradiction; overlap -> UNCERTAIN_SKEW; cross-machine reversal inside declared uncertainty cover -> UNCERTAIN_SKEW",
+      "evidence": "test_t10, test_t11_equal_timestamps_independent_causal_order"
+    },
+    "R17_bounded_causal_graph": {
+      "disposition": "IMPLEMENTED",
+      "basis": "iterative bounded DFS over effective ordering graph (traversal_work 65536); SELF_DEPENDENCY/CYCLE/INVALID_REFERENCE findings; structurally inconsistent graph -> non-success dimension values",
+      "evidence": "test_t13_invalid_event_associations, test_t14_causal_cycle_detected, test_t15_self_dependency_detected, test_t16"
+    },
+    "R18_limitation_non_escalation": {
+      "disposition": "IMPLEMENTED",
+      "basis": "seven limitation classes x prohibited-claims table; forbidden elevation -> LIMITATION_ESCALATION; unknown-provenance claim -> UNSUPPORTED_CLAIM; success never implies completeness/execution-success/acceptance (owner_acceptance NOT_EVALUATED)",
+      "evidence": "test_t22_masked_historical_exit_preserved, test_t31_historical_limitation_non_escalation, test_t32"
+    }
+  },
+  "finding_families": {
+    "provenance_precision": "t03 malformed/naive/invalid timestamp refusal; t04 fabricated-vs-honest precision; t02 provenance preserved",
+    "clock_domain_uncertainty": "t08 monotonic elapsed + negative; t09 cross-domain noncomparable; t10 skew inside uncertainty; t11 equal timestamps cannot prove order; t12 missing evidence explicit",
+    "causal_graph": "t13 invalid refs; t14 cycle; t15 self-dependency; t16 contradiction; t17 no implied ordering",
+    "recovery_chronology": "t20 recovery follows original; t21 original failure preserved + replaces->escalation; t22 masked exit preserved",
+    "authorization_stop": "t23 delayed stop + unestablishable trigger uncertainty; t24 ratification is not authorization",
+    "cross_attempt": "t18 successor ordering; t19 inherited disposition honesty",
+    "publication_promotion": "t25 publish follows finalize; t26 promote follows verification (n26); t27 completion follows promotion",
+    "historical_limitation": "t22, t31 seven-class prohibition table",
+    "resource_bounds": "t29 bound exhaustion -> REFUSED_LIMIT_EXCEEDED + structural refusal on count bounds",
+    "determinism": "t28 identical digests across runs; findings sorted (code, refs)"
+  },
+  "deferred_responsibilities": {
+    "aec_evaluation": "authorization/budget/compliance content evaluation -> REHP-1C-III",
+    "bounded_observation": "measurement/enumeration L1 -> REHP-1C-III",
+    "integrated_orchestration": "aec_eval L3 -> REHP-1C-IV",
+    "operational_adoption": "none (DEC-REHP-158)",
+    "gov_r1": "prospective only (DEC-REHP-156)",
+    "owner_acceptance": "always NOT_EVALUATED; separate owner authority preserved"
+  },
+  "findings_disposition": "individual findings recorded per requirement; no aggregate success substitution"
+}

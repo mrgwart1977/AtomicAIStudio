@@ -1,0 +1,10 @@
+{
+ "stage": "pcs6c-r3-r22",
+ "doc": "09-gate",
+ "schema": "gate/v1",
+ "admission": "DENIED - cleanup verification found ProcessId 48644 (30s sleeper still within lifetime at sweep time)",
+ "correctness": "fail-closed behavior correct per RR22-19: owned-process cleanup unverifiable while residual lived; process expired naturally before verification",
+ "note": "gate timing artifact: sweep ran ~1s after diag COMPLETE while final cleanup sleepers still in their 30s window",
+ "vs12": "NOT EXECUTED - source sealed, config ready, admission blocked",
+ "recorded": "2026-12-17T01:40:28.097580+00:00"
+}

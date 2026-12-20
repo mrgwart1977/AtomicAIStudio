@@ -1,0 +1,22 @@
+=== OD211-C1 GATE LEDGER ===
+
+G0  registration + predecessor verify + remote + custody +22  PASS
+G1  technical acceptance + OD210-C1 Outcome-A preservation   PASS
+G2  i13 register/reconcile + corrected accounting + P1–P6     PASS
+    (i13 CLOSED-RECONCILED-HISTORICAL; Outcome-G-class
+    deviation recorded; technical results preserved)
+G3  consolidated-59 inventory + 0-dup verify + sensitivity    PASS
+    + §54 original-152 op-class reconciliation (VALID)
+G4  finite acyclic terminal architecture (bounded classes +
+    per-dest receipt, narrow exemption)                      PASS
+G5  revised index 15,093/metadata 1,002 byte-exact + driver
+    v2 sealed 01e19fc1… + corrected ceilings (≤491/≤246/300s)
+    + exact numerical proposal                                 PASS
+G6  NUMERICAL ADMISSION — PAUSE (mandatory). No destination
+    writes. Owner must explicitly admit the revised envelope
+    in file 09 before OD211-C1-N1 execution may be proposed.
+    i13 unresolved or material integrity deficiency = block.
+
+Prohibited ops this stage: 0 (all writes = admitted successor
+namespace + .od210-work per P3; no protected-root touch —
+verified: no file outside this dir + .od210-work written).

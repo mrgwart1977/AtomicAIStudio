@@ -1,0 +1,15 @@
+R50B STAGE REPORT — STAGE C FAILED-INCOMPLETE, MANDATORY STOP
+Stages A+B PASS (all admission/seal/assertion/staging requirements).
+Stage C: single authorized session consumed at invocation; extraction
+verified working; 13/23 vectors executed then bookkeeping crash at V14;
+no persisted results; exit 1. Diagnostics complete on first invocation.
+Stage D never admitted; VS-20 NOT-EXECUTED; launcher never invoked;
+.od191-env unused; .od191-stage preserved.
+F-2-847: technical obligation gains THIRD confirmed defect (unguarded
+bookkeeping on malformed input); remains OPEN — STATICALLY CORRECTED,
+BEHAVIORAL QUALIFICATION PENDING. GOVERNANCE obligation: R50B demonstrated
+session-consumed-at-invocation + first-invocation diagnostics + no
+replacement — partial positive control evidence; obligation OPEN pending
+owner disposition.
+F-2-846: preserved OPEN — STATICALLY CORRECTED (no behavioral evidence).
+OUTCOME: FAILED-INCOMPLETE FOCUSED QUALIFICATION (blocked at Stage C).

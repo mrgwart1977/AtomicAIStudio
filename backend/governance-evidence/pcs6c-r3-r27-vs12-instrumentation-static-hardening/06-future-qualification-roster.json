@@ -1,0 +1,164 @@
+{
+ "stage": "pcs6c-r3-r27",
+ "doc": "06-future-qual",
+ "schema": "plan/v1",
+ "expanded_roster": [
+  {
+   "id": "OQ-01",
+   "target": "running process",
+   "kind": "real",
+   "expect": "CONSISTENT_POSITIVE",
+   "creations": 1
+  },
+  {
+   "id": "OQ-02",
+   "target": "natural exit w/ retained handle",
+   "kind": "real",
+   "expect": "signaled + real exit code",
+   "creations": 1
+  },
+  {
+   "id": "OQ-03",
+   "target": "non-destructive governing query",
+   "kind": "real",
+   "expect": "target unaffected",
+   "creations": 1
+  },
+  {
+   "id": "OQ-04",
+   "target": "synthetic access-denied exception capture",
+   "kind": "synthetic",
+   "expect": "exc type/errno/winerror captured",
+   "creations": 0
+  },
+  {
+   "id": "OQ-05",
+   "target": "live target + failed query",
+   "kind": "synthetic",
+   "expect": "FALSE_NEGATIVE_OBSERVATION",
+   "creations": 1
+  },
+  {
+   "id": "OQ-06",
+   "target": "dead target + live query",
+   "kind": "synthetic",
+   "expect": "FALSE_POSITIVE_OBSERVATION",
+   "creations": 1
+  },
+  {
+   "id": "OQ-07",
+   "target": "handle/pid divergence",
+   "kind": "synthetic",
+   "expect": "IDENTITY_MISMATCH",
+   "creations": 0
+  },
+  {
+   "id": "OQ-08",
+   "target": "identity observation unavailable",
+   "kind": "synthetic",
+   "expect": "unknown, not mismatch",
+   "creations": 0
+  },
+  {
+   "id": "OQ-09",
+   "target": "running->terminated mid-query",
+   "kind": "synthetic",
+   "expect": "PROCESS_TRANSITION",
+   "creations": 1
+  },
+  {
+   "id": "OQ-10",
+   "target": "WAIT_FAILED",
+   "kind": "synthetic",
+   "expect": "API_FAILURE",
+   "creations": 0
+  },
+  {
+   "id": "OQ-11",
+   "target": "running STILL_ACTIVE",
+   "kind": "real",
+   "expect": "TIMEOUT+259=running",
+   "creations": 1
+  },
+  {
+   "id": "OQ-12",
+   "target": "actual exit code 259 process",
+   "kind": "real",
+   "expect": "signaled+259=terminated",
+   "creations": 1
+  },
+  {
+   "id": "OQ-13",
+   "target": "exit-code query failure post-termination",
+   "kind": "synthetic",
+   "expect": "distinct class",
+   "creations": 1
+  },
+  {
+   "id": "OQ-14",
+   "target": "valid + unavailable job membership",
+   "kind": "real+synthetic",
+   "expect": "membership vs unavailable",
+   "creations": 2
+  },
+  {
+   "id": "OQ-15",
+   "target": "pre-cleanup write failure",
+   "kind": "synthetic",
+   "expect": "diag_ok False; cleanup proceeds",
+   "creations": 1
+  },
+  {
+   "id": "OQ-16",
+   "target": "final write failure",
+   "kind": "synthetic",
+   "expect": "error recorded; no silent success",
+   "creations": 1
+  },
+  {
+   "id": "OQ-17",
+   "target": "exclusive-create collision",
+   "kind": "synthetic",
+   "expect": "write rejected; FileExistsError",
+   "creations": 0
+  },
+  {
+   "id": "OQ-18",
+   "target": "bounded-output rejection",
+   "kind": "synthetic",
+   "expect": ">256KiB -> diagnostic failure",
+   "creations": 0
+  },
+  {
+   "id": "OQ-19",
+   "target": "source+occurrence identity binding",
+   "kind": "real",
+   "expect": "records bind sha+env+case+pid+ctime",
+   "creations": 1
+  },
+  {
+   "id": "OQ-20",
+   "target": "safe intentional cleanup",
+   "kind": "real",
+   "expect": "post-cleanup terminal state captured",
+   "creations": 1
+  },
+  {
+   "id": "OQ-21",
+   "target": "original assertion preservation",
+   "kind": "real",
+   "expect": "alive drives result identically",
+   "creations": 1
+  },
+  {
+   "id": "OQ-22",
+   "target": "independent failure propagation",
+   "kind": "real",
+   "expect": "any failure -> diagnostic_ok False",
+   "creations": 1
+  }
+ ],
+ "total_process_creations": 14,
+ "next_authority": "DEC-PCS6CR3R28: observation-functionality qualification (OQ-01..OQ-22) THEN DEC-...-R29: bounded selective VS-12 (D1)",
+ "recorded": "2026-12-17T04:05:21.923236+00:00"
+}

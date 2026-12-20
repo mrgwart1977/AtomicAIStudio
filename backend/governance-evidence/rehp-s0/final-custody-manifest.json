@@ -1,0 +1,106 @@
+{
+  "artifact": "rehp-s0-final-custody-manifest",
+  "schema": "rehps0-custody/v1",
+  "created_utc_observed": "2026-12-05T15:10:00Z",
+  "note": "programmatically assembled per DEC-REHP-31; self-digest excluded (deliverable 27 = this manifest, identity in outer receipt)",
+  "accepted_checkpoint": "73aac41d5933d8cec96979aba284a55be461d6f1",
+  "artifacts": [
+    {
+      "path": "doc-implementation-and-candidate.json",
+      "sha256": "9c2f8d640ef1fdeaa64cea124bed836f1fe4cb2cb5762c51fa6df662d2a06d71",
+      "bytes": 1720,
+      "deliverables": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "path": "gate0a-checkpoint.json",
+      "sha256": "28a0933891e0fefc70db0918216f8ad1b7e910740990e47bca2a976d070799f3",
+      "bytes": 2316,
+      "deliverables": [
+        1
+      ]
+    },
+    {
+      "path": "preservation.json",
+      "sha256": "101c51d9e5d960eabe36b720ef00d7432f379d99118a26da2b332584a80c56c4",
+      "bytes": 1141,
+      "deliverables": [
+        26
+      ]
+    },
+    {
+      "path": "rehp-s0-pre-source-spec.json",
+      "sha256": "de88195e3fddd40aac7818bae16788cdd120e2e3563ef343c39cd4cc3f6989f7",
+      "bytes": 1968,
+      "deliverables": [
+        6
+      ]
+    },
+    {
+      "path": "rehp1a-architecture-acceptance.json",
+      "sha256": "d533f1ddb12dee089f8a20740e75225048cb980b4380a910ef71822361946bd1",
+      "bytes": 999,
+      "deliverables": [
+        5
+      ]
+    },
+    {
+      "path": "rehp1b-regression-acceptance.json",
+      "sha256": "26115bad8ac30ecf5c82b8af505326c68e515eeead692d8f651eeb41b5b0927c",
+      "bytes": 3791,
+      "deliverables": [
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "path": "rehp1b-spec-core.json",
+      "sha256": "4c4dae0b72fc11a33e7e07b08db5a9d549ca86e0f197cb8bd127126184d24960",
+      "bytes": 4296,
+      "deliverables": [
+        10,
+        11,
+        12,
+        17,
+        21
+      ]
+    },
+    {
+      "path": "rehp1b-spec-execution.json",
+      "sha256": "61b5f526064cd3c6454eee16dd5212cae90c849e97e2e5ba2aa921efc12c86e9",
+      "bytes": 4844,
+      "deliverables": [
+        13,
+        15,
+        16,
+        20
+      ]
+    },
+    {
+      "path": "rehp1b-spec-publication.json",
+      "sha256": "dd6bc539b25d56df1e7571118b5dc9415722caf279a5a3b7d9d7a994c072d282",
+      "bytes": 4426,
+      "deliverables": [
+        14,
+        18,
+        19,
+        22
+      ]
+    },
+    {
+      "path": "stage-a-reconciliation.json",
+      "sha256": "e528210c94fe6918783df4fba4542d8b5f70bb0551f3b5bd2616116e4708f09c",
+      "bytes": 1837,
+      "deliverables": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "coverage": "27 logical deliverables -> 10 physical artifacts + this manifest"
+}

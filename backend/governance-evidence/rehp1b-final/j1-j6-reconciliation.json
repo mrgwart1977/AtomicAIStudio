@@ -1,0 +1,57 @@
+{
+  "artifact": "rehp1b-final-j1-j6",
+  "schema": "rehp1bf-j/v1",
+  "created_utc_observed": "2026-12-05T18:25:00Z",
+  "deliverables": [2, 3, 4, 5, 6, 7, 8],
+  "J1_formal_e_deviation": {
+    "classification": "B — unauthorized repeated nonmutating governance-verifier invocation (conditionally ratified under §8)",
+    "original_invocation": {"executable": "backend/.venv python", "argv": "python -m governance.verify collection --manifest governance/protected_manifest.json --collected-file C:\\Users\\gwart\\AppData\\Local\\Temp\\collected-nodeids.txt", "cwd": "backend/", "exec_identity": "formal-e-collection-attempt-1", "exit_status": 1, "output": "complete retained in overflow capture (2,490 UNAUTHORIZED_ADDITION violations, 363,933 B)", "result": "violations"},
+    "input_contract_error": "collected-file requires the protected-membership subset; the full 4,680-node collection was supplied, flagging all 2,490 non-membership nodes",
+    "corrected_invocation": {"argv": "python -m governance.verify collection --manifest governance/protected_manifest.json --collected-file C:\\Users\\gwart\\AppData\\Local\\Temp\\protected-collected.txt (2,190-node membership subset extracted from retained Formal A output)", "exit_status": 0, "result": "no-structural-failures"},
+    "criteria": {"1_exact_original_invocation": true, "2_exact_original_error": true, "3_failed_exit_preserved": true, "4_complete_output_preserved": true, "5_exact_corrected_invocation": true, "6_no_pytest": true, "7_no_supplemental_collection": true, "8_no_source_or_candidate_mutation": true, "9_no_dep_env_mutation": true, "10_no_finalized_evidence_overwrite": true, "11_subsequent_evidence_complete": true, "12_no_concealed_failure": true},
+    "disposition": "Classification B conditionally RATIFIED — permanent procedural deviation; never described as originally authorized; preserved as ECG/AEC regression-design input (verifier input-contract validation scenario)",
+    "not_A": "first invocation performed meaningful verification (produced a complete violation report), and the subsequent invocation was not independently authorized"
+  },
+  "J2_cevif": {
+    "E1": {"command": "pytest tests/test_governance_ecg.py tests/test_governance_publication.py -q", "result": "45 passed / 2 failed", "failing_nodes": ["TestEcgSpecValidation::test_wrong_type_rejected", "TestEcgRunner::test_output_truncation_partial_custody"], "mechanisms": {"node1": "_spec() received argv positionally AND as keyword override -> TypeError in helper", "node2": "_reader only set truncated on a chunk arriving AFTER buffer full; a single oversized chunk silently dropped the tail without flagging"}, "exit": "nonzero"},
+    "correction": {"scope": "exactly one cycle, confined to the six authorized files", "changes": "test: s['argv']='not-a-list' post-construction override; runner: truncated=True when len(chunk)>keep", "no_weakening": true, "no_limit_reduction": true, "no_identity_rename_removal": true, "no_tracked_mod": true, "no_env_mutation": true},
+    "E2": {"command": "identical both-file invocation", "result": "47 passed / 0 failed", "exit": 0},
+    "equivalence": "frozen candidate committed after E2 with zero post-E2 edits — committed bytes == E2-verified bytes",
+    "no_further_invocation": true
+  },
+  "J3_source_authority": {"commit": "449a11b50a9f9a93e47595ff058b7aa376b5a5ac", "tree": "24472282a904e35a0bc2d1ae8d04fa3c6c2c84d2", "parent": "c66274ad exact", "six_files": "exact, +2138/-0", "no_amend_rebase": true, "no_deps": true, "no_workflow": true, "no_app_imports": "verified — files import only stdlib + governance.* intra-package", "no_production_consumers": true, "no_second_acceptance_authority": true, "acyclic": "ecg_spec,publication independent; budget_ledger->{spec,pub}; runner->{all}", "spec_chronology": "pre-source spec artifact authored before any source file; 47-node inventory predeclared"},
+  "J4_identity_binding": {
+    "excluded_from_digest": ["authorization_digest (self-exclusion)", "exec_id (per-execution identity)"],
+    "canonical_fields": "all other spec fields including authorization_id, evidence_root, executable, argv, cwd, env, budget, timeout, limits, sensitivity, recovery, checkpoint_commit, candidate, metadata",
+    "exec_binding_chain": "exec_id validated -> reservation record binds {exec_id, authorization_id, authorization_digest, ns_id} -> LaunchOwnership(exec_id+nonce) -> outputs dir outputs/<exec_id>/ -> terminal {exec_id,auth_digest,dispositions,exit_code,artifact identities} -> receipt {exec_id, terminal identity, reservation path}",
+    "substitution_resistance": "different exec_id under same auth = same digest = same ns = bounded reservation with duplicate-refusal; exec_id is NOT a caller-asserted authorization claim but a per-execution request identity consumed by the ledger",
+    "source_observation": "bounded allowlisted git cat-file -p <commit> (10s timeout, capture-only) when candidate.repo present — the ONLY source-inspection subprocess; observation-point identity, not continuous custody; no authenticated provenance claimed",
+    "weakening": "NONE — exclusion limits the AUTH-content identity only; execution-specific identity is bound through the reservation interface, not the digest"
+  },
+  "J5_namespace_continuity": {
+    "ns_derivation": "ns-<sha256(auth_id|auth_digest)[:16]> under <root>/namespaces/",
+    "first_init": "creates descriptor create-only",
+    "repeated_init": "InitializationConflict — NEVER resets budget/reservations",
+    "same_auth_diff_content": "different digest -> DIFFERENT ns_id -> separate uninitialized namespace (exec requires init of THAT ns; cannot drain or reset another)",
+    "existing_reservations_then_reinit": "conflict — reservations preserved",
+    "missing_ns": "ordinary execution refuses (no implicit init)",
+    "inaccessible/corrupted/substituted": "refuse (NamespaceError/CorruptState)",
+    "copied_namespace": "copied dir retains descriptor — behaves as the same authorization (cooperative model; no protection claim vs unrestricted copy)",
+    "conflicting_content_fresh_budget": "different content cannot reset an EXISTING ns budget; it creates a distinct namespace identity — an authorization namespace does not get a fresh budget under the same identity",
+    "trusted_state_boundary": "descriptor self-consistency + canonical root binding is the supported observation; independent authority for anti-rollback/anti-copy is G1-R1 future work",
+    "cooperative_vs_unrestricted": "guarantees apply within the cooperative filesystem model only"
+  },
+  "J6_locking_replay": {
+    "primitive": "msvcrt.locking(fd, LK_NBLCK, 1) byte-range 1 at offset 0; bounded retry 50ms poll to deadline -> LockTimeout",
+    "handle_lifetime": "fd kept open for lock lifetime; close releases byte-range (kernel-mediated)",
+    "thread_coordination": "per-canonical-path threading.Lock acquired first (in-process serialization)",
+    "identity_check": "post-acquire fstat(fd) vs stat(path) dev+ino equality — detects lock-file substitution",
+    "release": "LK_UNLCK + close + thread-lock release in finally",
+    "no_oexcl_no_autodelete_no_refund": true,
+    "launch_ownership": "secrets.token_hex(16) nonce at construction; consume() exact-match single-use; reconstruction requires calling reserve() again -> duplicate exec_id refused under lock; concurrent consumption serialized by reservation lock",
+    "stored_reservation_replay": "stored JSON is data not token — runner only accepts the in-memory consumed-at-launch object; replay path would have to re-enter reserve() which refuses duplicates",
+    "cross_process_evidence": "REAL subprocess holder test: LK_NBLCK held 3s across process boundary -> bounded LockTimeout observed; acquire succeeds after holder death (kernel release)",
+    "max_one_launch": "enforced via ownership consume + duplicate refusal",
+    "no_claim": "kernel release != proof of non-execution"
+  }
+}

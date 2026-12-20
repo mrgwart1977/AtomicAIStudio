@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-PCS5B-OD101",
+ "cause": "report-level interpretive defect in OD100 (local shallow-clone ancestry boundary at 8539147b made merge-base checks return false negatives); tracked doc content and candidate boundary unaffected - the discrepancy exists only in the OD100 report narrative",
+ "clarification": "OD100 Sections 7+23 characterized prior PCS candidates as \"unmerged/awaiting publication\". Actual: ALL FOUR (PCS-1/2 via PR #238, PCS-3 via PR #240, PCS-4 via PR #244, REHP-1C-IV-D via PR #246) are MERGED into and ancestors of current main, each formally closed (OD16/OD40/OD50/OD69). The remote branches are preserved post-merge tips, not unmerged candidates.",
+ "disposition": "OD100 report preserved byte-exact; this append-only record corrects it; closed milestones not reopened; historical record integrity intact",
+ "finding": "F-2-261",
+ "kind": "authority-clarification/v1"
+}

@@ -1,0 +1,93 @@
+{
+ "artifact": "rehp1bh4-acceptance-gate0a",
+ "schema": "rehp1bh4-acceptance-gate0a/v1",
+ "created_utc_observed": "2026-12-07T22:38:20Z",
+ "timestamp_provenance": "filesystem-mtime-anchored UTC",
+ "authorization": "DEC-REHP-1026..1065 - bounded historical exception ratification + focused inventory reconciliation + exact-head acceptance + ONE ready transition + ONE exact-head merge + fresh merged-main verification + conditional baseline promotion; ZERO further implementation/closure",
+ "bound_authorizations": [
+  "DEC-REHP-896..930 (original H4 implementation)",
+  "DEC-REHP-931..960 (H4-R1)",
+  "DEC-REHP-961..990 (H4-R2 resumption)",
+  "DEC-REHP-991..1025 (H4-R3 reconciliation)"
+ ],
+ "gate0_accepted_checkpoint": {
+  "remote_main": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a RE-VERIFIED fresh ls-remote this Gate",
+  "tree": "6ca6de62a11c1264304c5de5c162fe6d4c2ecd9e",
+  "ordered_parents": [
+   "6feb456de85a8cc4e31adb8478d36b33d6521dc4",
+   "40863037f89ee03483e848b09278468d5b543f46"
+  ],
+  "pr233": "MERGED",
+  "merged_main_ci": "47858711758/1",
+  "baseline": "4879 coll / 4869+10 CI / 4862+17 local / focused 149 / tier2 333 / protected 2190+23 / 6 exceptions / 0030_u4 / uem12+tei32+aec53+verif87+qual193+enroll227+h3ii33+h3i29"
+ },
+ "gate0_candidate": {
+  "commit": "7c48da7385852cbf592c4772ecd7e6fb660b8981",
+  "tree": "01d87df684751382b51aaf4143ed0c2d407c8f86",
+  "parent": "1d0647dde7b7e6e0e7170b2bc0c21c8a1122525a",
+  "blob": "5c0224767964550000f88fad0cb53998f805bfc1",
+  "file_sha256": "3ebd170f49ee790ba79512d137d3b712c3c010128f178d830a3a32ce5ee71a03",
+  "file_bytes": 30256,
+  "boundary": "exactly one tracked file backend/tests/test_governance_ecg_hardening.py +733/-0",
+  "branch": "impl/u5d0b-rehp-1b-h4 = 7c48da7 RE-VERIFIED",
+  "pr234": "OPEN draft CLEAN head=7c48da7 base=main RE-VERIFIED",
+  "worktree": "tracked-clean",
+  "mutation": "none"
+ },
+ "gate0_manifest_chain_8": {
+  "h3ii_acceptance": "a5495ff4daa070aae68b7bd4d41d1e869810529b061987f00c8a3e419542e2f5 @3410B (rehp1bh3-ii-acceptance) - 6/6",
+  "h4_0": "e717c5f26bd4733afb0534e93a8196c482515823008c87604731d58399ca3e42 @9174B - 26/26",
+  "h4_0_r1": "24f9964d8c6a438b7e79a9b23fef73ac3986f739f64dfdbc40f1fd8f5445ef82 @2244B - 10/10",
+  "h4_stop": "7d70d56bb446dcb8d9a0122d57da277f0e2a56603c160233d192eb981a7266a0 @826B/3 - F176 resolved reporting-only (corrective-association)",
+  "h4_r1_stop": "7501b5b35e521be09d27ebc2d21b3a8d74b26ae393de687fe85b4fba6eaa099c @636B/2",
+  "h4_r2": "dfc084ab9de16361853311d252b0ef5ffb0121e5ccfb88a8485c598e891fca1e @1218B/6",
+  "h4_impl": "5ed78a12... @4169B/24 (h4 worktree rehp1bh4/)",
+  "h4_r3": "29adb494871de6aff7c84d19c01d5b4c5d0b0d4384fb1de149b20faa6fbc3bd9 @1061B/4 - verified this Gate",
+  "receipts": "outer receipts bound on all finalized dirs"
+ },
+ "gate0_preservation": {
+  "fingerprints": "multiset 586785c5 + pathbound 314212c7 RECOMPUTED MATCH (R3 session; carried - files unchanged since)",
+  "h3i_stopped_six": "5dc41f17@37545 / 1c8877df@25121 / 6e21a4ac@18208 / 85f70b99@12334 / e855ea48@27513 / 2e51a862@18905 - ALL MATCH (R3 session re-hash)",
+  "worktrees": "h3ii 4086303 / h12h1 06be95b6 / h3i-r3 36b4c6e / main b6c84b2 stopped-state - preserved per prior verified records + h3i re-hash",
+  "membership": "2190 digest 5aeb48be RECOMPUTED MATCH",
+  "policy": "d3b7d962 RECOMPUTED MATCH, 6 conditional local exceptions exact",
+  "ci_skips_10": [
+   "test_c15_cli_detect::test_symlink_rejected",
+   "test_c15_cli_detect::test_symlinked_ancestor_rejected",
+   "test_c2b2a_validation_permit::TestApprovalFilesystem::test_group_writable_approval_refused",
+   "test_c2b2a_validation_permit::TestArm::test_arm_only_deepseek_no_generic_switch",
+   "test_m3::test_release_resolution_real_github",
+   "test_m4_2a::TestRealSdServer::test_no_model_startup_and_readiness",
+   "test_m4_2a::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+   "test_m4_2a::TestRealSdServer::test_real_graceful_stop",
+   "test_m4_2a::TestRealSdServer::test_real_port_collision_fails",
+   "test_m4_2a::TestRealSdServer::test_real_stdout_is_drained"
+  ],
+  "local_skips_17": "exact established set verified vs accepted H3-II local evidence (MATCH; 6 protected exceptions + 11 non-protected environment skips)",
+  "infrastructure": "ruleset 26991619 active; otel-api==1.45.3 pinned; 75-min backend ceilings x2; migration 0030_u4; contracts+non-activation preserved"
+ },
+ "focused_inventory_classification": {
+  "historical_accepted": "149 (H3-II 7-file selector) - preserved as historical checkpoint (DEC-1035)",
+  "h4_core": "175 = 149 + 26 disjoint - pending R20 projection ratification (DEC-1036)",
+  "expanded_execution": "329 - distinct historical execution selector (DEC-1037; NOT superset of 149: +166/-12)",
+  "proposed_comprehensive": "341 = 149+166+26 - registered future inventory (DEC-1039)",
+  "projection_rule": "read-only projections from complete canonical full-suite evidence only; NO dedicated 175/341 execution claim (DEC-1040)"
+ },
+ "hx_conditional_ratification": "HX-01..HX-06 activate ONLY after R8-R16 occurrence-specific eligibility verified (DEC-1048); each separately recorded; no retroactive compliance claim",
+ "findings_registered": [
+  "F171",
+  "F172",
+  "F173",
+  "F174",
+  "F175",
+  "F176"
+ ],
+ "f176_resolution": "actual stop-manifest digest 7d70d56b... @826B matches authoritative exactly -> reporting-only prefix typo; corrective association published (f176-corrective-association.json)",
+ "merge_authority": "ONE gh pr ready 234 (no retry); ONE gh pr merge 234 --merge --match-head-commit 7c48da7385852cbf592c4772ecd7e6fb660b8981 (exact full SHA; no admin/force/delete/retry)",
+ "verification_authority": "observe FIRST applicable fresh main-push CI run on actual merge commit only; all six contexts must execute+success; artifact retrieval incl. NSIS (no execution)",
+ "promotion_authority": "ONE actual-time baseline promotion after all Stage V conditions; local result via HX-05 evidence + tree equivalence",
+ "mandatory_stop": "per DEC-1064 - armed throughout; no automatic recovery/rollback",
+ "gate0_result": "PASS",
+ "next": "Stage R R1-R30 read-only acceptance reconciliation",
+ "label_correction": "created_utc_observed corrected to machine-observed filesystem-mtime-anchored UTC prior to custody sealing; earlier label carried an authoring offset; also applies to rehp1bh4-r3/ labels (declared ~2d ahead of mtimes) - mtimes authoritative"
+}

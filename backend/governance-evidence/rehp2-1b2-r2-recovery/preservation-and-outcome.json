@@ -1,0 +1,21 @@
+{
+ "authority": "DEC-REHP2-1B2-R2-OD89",
+ "not_claimed": [
+  "no provider reference transfer executed under OD89",
+  "no provider resolver acquisition/bootstrap executed",
+  "no push, PR, dispatch, merge or promotion"
+ ],
+ "outcome": "A",
+ "outcome_detail": "bounded recovery and fresh local requalification complete; immutable successor ready for separately authorized publication",
+ "preserved": [
+  "OD85 mandatory-stop execution noncompliance",
+  "OD87 unauthorized resolver bootstrap",
+  "OD87 tracked filename boundary noncompliance (original wording)",
+  "OD88 reporting arithmetic errors (original wording)",
+  "all historical technical outcomes and limitations",
+  "foundation 5a839fb2 and OD87 successor c27ca005",
+  "active baseline 5,040 unpromoted",
+  "dirty worktree b6c84b28 and stale local main 3fecfeda"
+ ],
+ "schema": "r2-outcome/v1"
+}

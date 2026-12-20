@@ -1,0 +1,98 @@
+=== PROSPECTIVE OWNER-OPERATION SEAL (OD209 Checkpoint A) ===
+Status: PREPARED — NOT YET EXECUTED. Owner-only operations; Devin
+performs none of them. All variable substitutions are owner-private.
+
+APPROVED TOOLING (exact):
+KEYGEN = D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe
+         4,366,336 B sha256 79a2c0a7be8146525a883ce1e2614289f158bc33607e4d5d7f9b4cad6056ef43
+AGE    = D:\AtomicAIStudio-Tools\age\v1.4.0\age.exe
+         7,209,984 B sha256 9524968f96e3295ff5366c722aa60270e6833f3e4f6886660558fba34fc377a7
+
+SECURITY BOUNDARY PREREQUISITE (must be confirmed before step 1):
+owner-controlled isolation — separate Windows account, separate
+computer, or owner-controlled encrypted medium inaccessible to
+Devin/agent tooling. Same-account ordinary directory/ACL placement
+is INSUFFICIENT (identical filesystem permissions). Terminal not
+operated/observed by Devin; no session recording/screen share
+capturing private material; neither identity nor recovery location
+is inside the repo, governance-evidence workspace, archive roots,
+or an unintended cloud-sync path.
+
+=== EXACT COMMAND TEMPLATES ===
+Variables (owner-private; never supplied to Devin):
+  <IDPATH>   = NEW nonexisting path for the private identity file,
+               inside the owner-controlled boundary.
+  <RECPATH>  = independent recovery medium path for the COPY
+               (different failure domain from <IDPATH>).
+  <WS>       = NEW empty disposable test workspace outside repo/
+               evidence/archive/protected paths.
+Public variable (will be supplied): <RECIPIENT> = the age1pq1…
+string printed by step 1.
+
+STEP 1 — identity generation (owner crypto invocation 1 of max 3):
+  "%KEYGEN%" -o "<IDPATH>"
+  i.e.: "D:\AtomicAIStudio-Tools\age\v1.4.0\age-keygen.exe" -o "<IDPATH>"
+  Expected: creates the identity file containing
+  `AGE-SECRET-KEY-PQ-1…`; stderr prints
+  `Public key: age1pq1…` (very long — ML-KEM-768 component) and may
+  warn about world-readable file (apply owner access control / keep
+  inside the isolated boundary). NO family flag — PQ is v1.4.0
+  default. Stop on failure/unexpected family; NO retry.
+
+STEP 2 — independent recovery copy (custody operation — NOT a
+cryptographic invocation, counted separately):
+  Owner copies the identity file to <RECPATH> on an independent
+  owner-controlled medium (e.g. encrypted removable storage or a
+  different owner-controlled computer). Must survive loss/failure of
+  <IDPATH>'s device. Do not use the E: archive-backup disk as the
+  identity recovery medium. Keep under owner control.
+
+STEP 3 — disposable test plaintext (non-crypto filesystem op):
+  powershell -NoProfile -Command "[IO.File]::WriteAllBytes('<WS>\od209-test.txt',[Text.Encoding]::ASCII.GetBytes('ATOMIC-AI-STUDIO-OD209-RECOVERY-TEST-V1'))"
+  Expected: NEW file, exactly 38 bytes, ASCII, no BOM, no newline.
+  Pre-registered expected sha256:
+  ed640ad4caddaa361e3a5c2a71c991a4b668659d25d918c21504e881bfd03dc5
+
+STEP 4 — disposable test encryption (owner crypto invocation 2):
+  "%AGE%" -r "<RECIPIENT>" -o "<WS>\od209-test.txt.age" "<WS>\od209-test.txt"
+  Recipient passed as one quoted -r argument (~2.2-2.3 KB string —
+  well under the ~32,767-char Windows arg limit). NEW output path.
+  Expected ciphertext <= ~1,300 B (bound: 38 + 1,128 header +
+  16 nonce + 16 chunk-tag + 16 final = ~1,214 B, margin applied).
+  No passphrase mode. Stop on error; NO retry.
+
+STEP 5 — recovery decryption (owner crypto invocation 3):
+  "%AGE%" -d -i "<RECPATH>" -o "<WS>\od209-test-recovered.txt" "<WS>\od209-test.txt.age"
+  MUST use the RECOVERY identity copy (<RECPATH>), not <IDPATH>.
+  Where practicable make <IDPATH> unavailable during this step
+  (unmount/offline the primary medium) without risking its contents.
+  NEW output path. Stop on error; NO retry; no identity substitution.
+
+STEP 6 — nonsecret verification (owner, standard system tools):
+  powershell -NoProfile -Command "Get-Item '<WS>\od209-test.txt','<WS>\od209-test-recovered.txt' | Select Name,Length; (Get-FileHash '<WS>\od209-test.txt').Hash; (Get-FileHash '<WS>\od209-test-recovered.txt').Hash"
+  Expected: Lengths 38 / 38; both hashes =
+  ed640ad4caddaa361e3a5c2a71c991a4b668659d25d918c21504e881bfd03dc5.
+
+=== CEILINGS ===
+keygen 1 | test-encryption 1 | recovery-decryption 1 | total 3 |
+recipient-derivation (-y) 0 | help/version 0 | retry 0 |
+actual evidence encryption 0 | archive writes 0 | backup transfer 0.
+
+=== STOP CONDITIONS ===
+identity generation fails | unexpected recipient family (not
+age1pq1) | recovery copy cannot be established | encryption fails |
+decryption fails | recovered != original | output path exists |
+executable identity differs | private material exposed | any
+unauthorized operation. On stop: no retry, no replacement identity,
+no primary-identity substitution; report nonsecret status only.
+
+=== PERMITTED NONSECRET CONFIRMATION FIELDS (§56) ===
+security boundary established Y/N; admitted tooling used Y/N;
+keygen count + result; family confirmed Y/N; private identity
+exclusive owner control Y/N; recovery copy established Y/N;
+independent storage confirmed Y/N; encryption count + result;
+decryption count + result; recovery identity actually used Y/N;
+plaintext byte count; recovered byte count; plaintext sha256
+equality Y/N; nonsecret plaintext sha256; private material
+disclosed Y/N; actual evidence encrypted Y/N; archive destinations
+written Y/N; retries Y/N; exact public recipient (age1pq1…).

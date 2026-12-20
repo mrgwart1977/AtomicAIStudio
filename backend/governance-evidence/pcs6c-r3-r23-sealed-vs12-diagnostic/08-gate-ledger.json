@@ -1,0 +1,52 @@
+{
+ "stage": "pcs6c-r3-r23",
+ "doc": "08-gate-ledger",
+ "schema": "gate-ledger/v7",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR23-01": "PASS",
+  "RR23-02": "PASS",
+  "RR23-03": "PASS",
+  "RR23-04": "PASS",
+  "RR23-05": "PASS",
+  "RR23-06": "PASS",
+  "RR23-07": "PASS",
+  "RR23-08": "ASSESSED",
+  "RR23-09": "ASSESSED",
+  "RR23-10": "PASS",
+  "RR23-11": "PASS",
+  "RR23-12": "PASS",
+  "RR23-13": "PASS",
+  "RR23-14": "PASS",
+  "RR23-15": "PASS",
+  "RR23-16": "PASS",
+  "RR23-17": "PASS",
+  "RR23-18": "ASSESSED",
+  "RR23-19": "PASS",
+  "RR23-20": "PASS",
+  "RR23-21": "PASS",
+  "RR23-22": "PASS",
+  "RR23-23": "PASS",
+  "RR23-24": "PASS",
+  "RR23-25": "PASS",
+  "RR23-26": "ASSESSED",
+  "RR23-27": "PASS",
+  "RR23-28": "PASS",
+  "RR23-29": "PASS",
+  "RR23-30": "ASSESSED"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 25,
+  "ASSESSED": 5,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR23-08": "controller.py was new executable source beyond the diagnostic-file ceiling - registered deviation (driver infrastructure class, precedent .ps1 drivers)",
+  "RR23-09": "folded preflight was a sequencing deviation - properties verified on WA launch, not a separate control",
+  "RR23-18": "runtime 3482 vs 3481 - explained +1 runtime-generated .pyc; no distribution mutation",
+  "RR23-26": "F-2-812 OPEN - reproduction passed, original cause unexplained",
+  "RR23-30": "Outcome A"
+ },
+ "recorded": "2026-12-17T02:03:33.930809+00:00"
+}

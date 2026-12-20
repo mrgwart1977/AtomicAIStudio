@@ -1,0 +1,14 @@
+{
+ "artifact": "rehp1civ-d-supplementary-verification-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-11T19:22:31Z",
+ "manifest_sha256": "b26d84ebfcfc0c43147cc5171a2511eaca8b3bee976cbff3dc021002ff071049",
+ "entry_count": 9,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 69,
+  "manifest_entries": 322
+ },
+ "track_a_archive_scope": true,
+ "outcome": "PASS - supplementary attempt-2 verification complete"
+}

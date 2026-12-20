@@ -1,0 +1,43 @@
+{
+  "schema": "pcs6c-od135-reconciliation/v1",
+  "mode": "append-only",
+  "items": [
+    {
+      "item": 1,
+      "topic": "literal OD134 digest obligations",
+      "reconciliation": "OD134 sections required documenting 'exact canonical set and order digests' and 'exact membership-plan and assigned-membership digests where required by the existing documentation contract'. The established contract (every prior checkpoint line) uses abbreviated prefix-ellipsis form; the candidate follows it verbatim. Full digests are anchored in sealed namespaces (pcs6a 01-authority-inventory.json; rehp3d records). Literal requirement assessed against authoritative convention — satisfied; no unmet mandatory requirement.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 2,
+      "topic": "OD133 custody-handling note",
+      "reconciliation": "Custody-handling note (local flat -D extraction collision of same-named artifact members) registered in rehp3d-formal-closure evidence; disposition: non-material handling note; authoritative per-artifact copies retained.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 3,
+      "topic": "Node.js deprecation annotation",
+      "reconciliation": "Provider notice: actions checkout/upload-artifact pin SHAs target Node.js 20; runner forces Node.js 24. Provider-managed runtime behavior, not pinned action identity — pins unchanged and authoritative. No action/workflow/dependency change made or authorized.",
+      "disposition": "PRESERVED-NONMATERIAL"
+    },
+    {
+      "item": 4,
+      "topic": "dependency downloads vs evidence acquisition",
+      "reconciliation": "Zero dependency downloads = no package/lockfile/tool acquisition; authorized evidence acquisition (gh api/run download of artifacts) is custody, not dependency download. Boundary maintained.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 5,
+      "topic": "recipes and wheel inventories",
+      "reconciliation": "nodeid-set-lf-utf8/v1, nodeid-order-lf-utf8/v1, partition-sha256-be64modn/v1 confirmed; 39 backend wheels/shard vs 38 package wheels distinct inventories confirmed in candidate and sealed records.",
+      "disposition": "RECONCILED"
+    },
+    {
+      "item": 6,
+      "topic": "F-2-716 vs F-2-757",
+      "reconciliation": "F-2-716 artifact-layout hazard class vs F-2-757 performance finding — cross-reference correction preserved; sealed records unaltered.",
+      "disposition": "RECONCILED"
+    }
+  ],
+  "conclusion": "No unresolved literal documentation requirement; merge may proceed under authorization."
+}

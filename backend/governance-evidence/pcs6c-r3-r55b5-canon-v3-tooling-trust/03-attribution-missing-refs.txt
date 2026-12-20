@@ -1,0 +1,62 @@
+=== EXACT SEMANTIC ATTRIBUTION + MISSING-REFERENCE DISPOSITIONS ===
+
+83-FIELD ATTRIBUTION (preserved from R55B4, verified):
+69 actual file-entry references (64 sha256 items in filename-keyed
+artifact maps + zip_sha256/jsonl_sha256/upload_zip_sha256 families) +
+14 provenance digests = 83 META-excluded fields. Field-count 83,
+reference-count 69, record-count 67 kept distinct.
+Historical 39-field supersession: R55B3's "39 provenance fields" was a
+partial population — the excluded set was 83, of which only 14 are
+provenance; the other 69 are real file refs. Original 39-field reading
+preserved as historical evidence; superseded by the 83-field exact
+partition. Original historical parser NOT recovered (i7 stays OPEN).
+
+33 PSEUDO-LINE ATTRIBUTION: 24 (6 valid-JSON .txt manifests ×4 lines) +
+5 (b3c-c4b\integration\formal\d-manifest.txt) + 4 (rr07c
+formal-d-manifest.txt) = 33. Manifest population = 8 physical files;
+"three formal-e1" overcount corrected (2 exist).
+v2 residual pseudo=5 = the b3c d-manifest exec-log lines; under v3 BOTH
+exec-logs classify non_manifest -> pseudo 0. All 33 accounted; no
+harmless-line assumption — each was a non-record line of a
+manifest-named file, and 9 belonged to non-manifest operational logs.
+
+2 PLACEHOLDERS (explicit bucket, v3):
+- rr07e\custody-manifest.json artifacts[4]: sha256="self-referential —
+  recorded in report" — legitimate placeholder.
+- rr07e\merge\final-custody-manifest.json merge_stage_artifacts[2]:
+  sha256="recorded inline" — legitimate placeholder.
+Neither is an incomplete mandatory record (annotation semantics
+declared); preserved as placeholders, not silent drops.
+
+SEMANTIC ARITHMETIC (v1->v2): +67 recovered records −33 pseudo
+−2 placeholders = +32. v2->v3: records +2 (placeholders now declared),
+semantic_file_records IDENTICAL 2,971@r55b2 — exact cross-check.
+
+MISSING-REFERENCE DISPOSITIONS (27-ref population; see
+05-disposition-registry.json):
+- v2 missing 23 -> v3: 5 resolved_verified (rr07c\recovery package-root),
+  9 external_verified (ci-artifacts-rr07d-merged-main namespace base),
+  3 external_ci (2 artifact_ids + nsis downloaded:false),
+  6 still flagged (4 attempt2 + 2 cross-clone).
+- v3 NEWLY SURFACED 4 digest mismatches v2 silently resolved
+  (v2 performed no digest corroboration): a3-incident-inventory (F —
+  manifest transcription defect; retained bytes verified by 2 sealed
+  inventories), rehp0-final manifest self-ref (A — final_state matches;
+  flagged vs documented incorrect_state), aec.py + test_governance_aec.py
+  (C — candidate-state refs to mutable substantive files).
+- Dispositions: A×21 / C×5 / F×1. Genuine mandatory evidence loss: 0.
+  Unresolved mandatory references: 0.
+
+RESIDUAL V3 CHAIN LIMITATIONS (disclosed):
+- Namespace-ancestor bases not admitted (attempt2 keys parent-relative
+  to declared leaf) — 4 refs corroborated manually sha-MATCH.
+- Sibling-workspace base not admitted (cross-clone external_retained) —
+  2 refs corroborated sha+size MATCH.
+- Multi-state records (incorrect+final digest) flagged on first sha
+  field — 1 ref final-state-verified.
+All are conservative over-flags, never concealment.
+
+BLOCKED ARTIFACT: rr07c\formal-d-manifest.txt — determined NON-MANIFEST
+operational log (exec record: cmd + embedded JSON + EXIT=0); v3
+classifies non_manifest — blocker correctly removed via supported
+schema interpretation, not a blanket ignore.

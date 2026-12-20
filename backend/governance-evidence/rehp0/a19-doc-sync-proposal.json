@@ -1,0 +1,18 @@
+{
+  "artifact": "rehp0-a19-doc-sync-proposal",
+  "schema": "rehp0-a19/v1",
+  "created_utc": "2026-12-05T15:04:00Z",
+  "current_discrepancy": "merged AGENTS.md (blob a47ab705) line reads 'Accepted technical checkpoint: main da6246a…' and ROADMAP reads 'closure-ready, not effective' / β3-C 'not formally closed' — both are correct AT CANDIDATE AUTHORING TIME but stale post-closure (checkpoint now 73aac41, b3-C formally closed, PR #220 closed-superseded)",
+  "nature": "EXPECTED snapshot lag (A10) — the immutable candidate cannot name its own merge; not an error, but tracked anchors now diverge from the create-only authority records",
+  "proposed_smallest_update": {
+    "paths": ["AGENTS.md", "ROADMAP.md", "CHANGELOG.md"],
+    "AGENTS.md": "update accepted-checkpoint line to 73aac41 + add snapshot-semantics wording ('tracked anchor reflects the checkpoint at the most recent authorized docs-sync; live authority = newest create-only promotion record'); held-work line: remove 'consolidated b3-C formal closure' + 'PR #220 supersession' (now done), keep b3-D/b3-E + all other holds",
+    "ROADMAP.md": "β3-C row -> 'formally closed' + closure record reference; add REHP-0 assessment row (assessment complete, implementation separately gated)",
+    "CHANGELOG.md": "append closure-effective note to the β3-C entry OR leave as-is if the entry is itself a historical record — recommend a one-line 'formally closed 2026-12-05' amendment",
+    "no_fifth_path": "no new doc file needed — the b3c closeout doc is the canonical record; a closure record exists in evidence"
+  },
+  "standalone_pr_justified": "YES — a small dedicated sync PR is justified NOW rather than waiting for a later docs milestone, because the AGENTS.md anchor is the file agents READ for live anchors and it's currently 2 checkpoints stale; small bounded diff, no other changes",
+  "proposed_pr": {"branch": "docs/u5d0b-rehp0-checkpoint-sync", "delta": "3 files, ~5-8 lines changed", "head": "from 73aac41", "merge": "exact-head + merged-main verification per established procedure", "separate_authorization": "required"},
+  "alternative": "defer to the next authorized docs milestone — acceptable but leaves a 2-checkpoint-stale anchor in the primary operational file",
+  "no_edits_now": true, "no_branch": true, "no_pr": true
+}

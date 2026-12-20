@@ -1,0 +1,26 @@
+OD175 / PCS-6C-R3-R36 — CONDENSED STAGE RECORD
+=============================================
+Authority: DEC-PCS6CR3R36-OD175 (24 sections). ZERO executions/imports/
+compilation/acquisitions/drivers/configs/staging/sign-ins this stage.
+
+F-2-839 CLOSED (reconciliation complete; original discrepancy permanent).
+TQ-09..12: TQ-09/11 PASS; TQ-12 PASS w/ reserved-INDETERMINATE acceptance;
+TQ-10 => F-2-840 OPEN: `r == 0xFFFFFFFF` dead branch under c_int marshalling
+(real WAIT_FAILED = -1; designed waitfailed-gle class unreachable natively;
+synthetic 0xFFFFFFFF would mask). Correction requires UNAUTHORIZED r3
+successor => halt before asset creation. No driver/cfg created.
+
+FINDINGS: F-2-840 OPEN; F-2-838 OPEN pending behavioral acceptance; F-2-839
+closed-as-reconciled; F-2-812/823/836 OPEN; F-2-825..832 pending; permanents
+preserved; F-2-778 + all others preserved.
+
+OUTCOME: C — correction boundary requires explicit owner decision:
+authorize bounded r3 successor fixing the WAIT_FAILED signedness comparison
+(one expression inside owned_alive; entry 04) then re-run QO preparation;
+alternatives (accept mislabel / restype declaration change) noted — restype
+change is a SHARED-binding alteration, not permitted without broader
+authorization; the local-comparison fix is the minimal-boundary option.
+
+MINIMUM NEXT AUTHORIZATION: DEC-PCS6CR3R37 — bounded r3 corrective-successor
+preparation + static acceptance (predecessor r2 d13548e4; single-expression
+signedness correction), then separately-gated re-run of QO preparation.

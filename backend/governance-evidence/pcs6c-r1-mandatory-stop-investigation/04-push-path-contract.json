@@ -1,0 +1,34 @@
+{
+  "schema": "pcs6cr1-push-contract/v1",
+  "source": ".github/workflows/ci.yml at fd4280cbf49798afae5f5a7adcd98584db01b26d",
+  "gate_expression": "always() && !cancelled() && (github.event_name != 'pull_request' || needs.changes.outputs.X != 'false')",
+  "truth_table": {
+    "pull_request_docs_only": {
+      "changes": "run+success",
+      "backend_matrix": "skipped (backend=false)",
+      "unions": "skipped",
+      "frontend/tauri/package": "skipped",
+      "governance-accept": "run; unions skipped-ok"
+    },
+    "pull_request_substantive": {
+      "changes": "run",
+      "backend_matrix": "run (6)",
+      "unions": "run (2)",
+      "frontend/tauri/package": "run",
+      "governance-accept": "run; full acceptance"
+    },
+    "push_docs_only": {
+      "changes": "run",
+      "backend_matrix": "run (6) — gate short-circuits on event != pull_request",
+      "unions": "run",
+      "frontend/tauri/package": "run",
+      "governance-accept": "run; full acceptance"
+    },
+    "push_substantive": {
+      "changes": "run",
+      "all": "run — identical to push_docs_only"
+    }
+  },
+  "classifier_vs_applicability": "classify.py outputs (ci-classify/v1) are consulted ONLY on the pull_request path; on push the event comparison short-circuits true — classifier flags remain correct but are not the effective gate",
+  "aggregate_interaction": "evaluate.py marks groups applicable on push regardless of classifier (independent.groups still records classifier flags); union prerequisite enforcement applies fully on push"
+}

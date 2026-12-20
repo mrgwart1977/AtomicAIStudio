@@ -1,0 +1,51 @@
+R42 STAGE-B PROSPECTIVE PLAN SEAL — sealed 2026-12-18 before execution.
+
+AUTHORITY
+  origin/main 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253 + 49464062375/1
+  substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+  custody: R40 9b565248 9/9 + R41 d5ff952e 10/10 verified (181/2956)
+
+CANDIDATE
+  .od181-stage/harness2_owned_observation_r3.py = 9a52d641/47750B byte-copy
+  supervisor 25cb7a97 + sequencer e6f7b4a0 + workloads 7 files — all
+  byte-identical stage copies; originals immutable. 10/10 verified.
+
+FULL ROSTER (authoritative — recovered from source, not arithmetic)
+  FULL_ROSTER = VS-01..VS-36 (36) + VS-14B (subordinate, ordered after
+  VS-14) = 37 case identities. Effective config: NO argv[2] ->
+  CASES_ONLY=None -> todo=FULL_ROSTER. No roster filter, env var,
+  sequencer config or stale carryover — verified by source inspection.
+  Fresh ENV .od181-env/p3b-r42 — new CaseLedger/L, fresh fixtures per
+  case, no inherited state.
+
+EXECUTION CONTRACT (recovered, per case)
+  begin_case -> per-case cfg/fixtures -> supervisor via OwnedSupervisor
+  (suspended->job KILL_ON_CLOSE->resume) -> inject (barrier-bound) ->
+  sup.wait(per-case deadline) -> verdict.json -> expect()/post-check ->
+  ledger transition + abort-on-unexpected-fail. Per-case deadline =
+  observe + wl_bound + 60.
+  VS-12 within P3B: same :583-595 block — retained-handle unrelated-proc,
+  owned_alive, STOP_OK∧alive, check(), sp.terminate().
+
+TOPOLOGY: pcs6verify detached console via launcher ab473dd7; host
+  python.exe 246221b5 (PY=sys.executable; pythonw NOT the contract host).
+  Executing principal: owner console (established protocol).
+
+RESOURCES (roster-derived, not a multiplied ceiling)
+  predicted: launcher 1 + harness 1 + supervisors ~40 (one per case +
+  direct launches in VS-19/32/35 + nested sequencer chains in VS-27/34/36)
+  + workloads >=37 (in-jobs; wl_tree/wl_child spawn children) +
+  unrelated-proc 1 + diagnostics ~4-8 (powershell probes in VS-09/10
+  paths). Predicted order ~85-110 total. Every launch is atomic-gateway
+  counted in L.launches — post-run reconciliation is exact. Bound:
+  script-defined launch paths only; no discretionary creations; no retry.
+
+TIMING
+  dominated by VS-01 observe 1800s (case deadline 1920s). Predicted
+  total ~35-45 min. Launcher deadline_s=3600 (outer bound only).
+  No unbounded waits.
+
+STOP: genuine abort -> halt + authorized cleanup only; no continuation.
+
+EVIDENCE: .od181-env/p3b-r42/qualification-results.json + cases/*/out/*
+  + launcher-state. SEALED — no post-seal expansion.

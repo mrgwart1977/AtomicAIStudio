@@ -1,0 +1,16 @@
+{
+  "schema": "pcs6cr3r2-state/v1",
+  "worktree": "AtomicAIStudio-r3r2",
+  "branch": "fix/pcs6-smoke-diagnostic-fidelity-r2",
+  "head": "859e505264145cd441d85e7ba56a6776aced813c",
+  "uncommitted_boundary": {
+    "M": [
+      ".github/workflows/ci.yml",
+      "scripts/ci/test_ci_governance.py"
+    ],
+    "diffstat": "+285/-29 (pre-seal diff 2063895c)"
+  },
+  "predecessor_preserved": "859e505 unamended; fix/pcs6-smoke-diagnostic-fidelity + AtomicAIStudio-r3 intact",
+  "freeze": "NOT PERFORMED — mandatory stop latched",
+  "publication": "none"
+}

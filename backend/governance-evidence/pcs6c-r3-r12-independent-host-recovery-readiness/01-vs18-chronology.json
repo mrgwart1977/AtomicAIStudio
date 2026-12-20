@@ -1,0 +1,47 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "01-vs18-chronology",
+ "schema": "chronology/v1",
+ "common_origin": "all timestamps normalized to epoch (supervisor t_abs) - comparable",
+ "sequence": [
+  {
+   "t": 0.0124,
+   "event": "observer-native-ready (ReadDirectoryChangesW-sync)"
+  },
+  {
+   "t": 0.0126,
+   "event": "observe-start min=1.5s"
+  },
+  {
+   "t": 1.5132,
+   "event": "observe-complete elapsed=1.5005s"
+  },
+  {
+   "t": 1.5227,
+   "event": "workload launched-suspended pid=2508"
+  },
+  {
+   "t": 1.5239,
+   "event": "contained+resumed"
+  },
+  {
+   "t": 1.8668,
+   "event": "workload-exited"
+  },
+  {
+   "t": 2.3869,
+   "event": "observer-shutdown submitted=1 completed=0 cancelled=1"
+  },
+  {
+   "t": 2.389,
+   "event": "inventory-post diffs=0"
+  },
+  {
+   "t": 3.671,
+   "event": "fixture-10 actually mutated (mtime, ~1.28s AFTER observer shutdown)"
+  }
+ ],
+ "conclusion": "The required concurrent completion-vs-integrity-violation condition NEVER occurred - mutation landed entirely outside the supervisor lifecycle. The ~1.77s scheduling overrun beyond requested at=1.9s indicates threading.Timer/sleep scheduling latency, not just a too-late constant.",
+ "disposition": "VS-18 preserved FAIL - not reclassified",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

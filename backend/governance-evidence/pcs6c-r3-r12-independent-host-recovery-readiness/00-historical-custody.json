@@ -1,0 +1,23 @@
+{
+ "stage": "pcs6c-r3-r12",
+ "doc": "00-historical-custody",
+ "schema": "custody/v1",
+ "verified_packages": 11,
+ "verified_entries": 178,
+ "detail": {
+  "pcs6c-r3-r11": "72/72 manifest.txt c4dce8dc(sealed LF-canonical) / a717e0f1(on-disk CRLF)",
+  "pcs6c-r3-r10": "12/12 3243be63",
+  "pcs6c-r3-r9": "13/13 2aea165c",
+  "pcs6c-r3-r8": "9/9 abdc5d36",
+  "pcs6c-r3-r7": "11/11 db231fce",
+  "pcs6c-r3-r6": "11/11 fafe5c08",
+  "pcs6c-r3-r5": "12 manifest.json/v1",
+  "pcs6c-r3-r4": "9 manifest.json/v1",
+  "pcs6c-r3-r3": "10 manifest.json/v1",
+  "pcs6c-r3-r2": "10 manifest.json/v1",
+  "pcs6c-r3-r1": "9 manifest.json/v1"
+ },
+ "discrepancy_note": "OD150 manifest.txt sealed digest computed over LF-canonical content; on-disk file is CRLF (Windows text-mode write). All 72 referenced content entries byte-verify. Convention-only difference - no custody loss. Same class as earlier LF-nodeid digest convention.",
+ "cumulative_pre_stage": "151 packages / 2,031 entries (reported)",
+ "recorded": "2026-12-16T12:17:40.729485+00:00"
+}

@@ -1,0 +1,272 @@
+{
+  "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+  "candidate_commit": "0601b94120ddb2fc1799da46aad2511cd66eba65",
+  "events": [
+    {
+      "canonical_event": {
+        "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+        "basis": {
+          "descriptor_digest": "rgen:v0:0000000000000000000000000000000000000000000000000000000000000000",
+          "flavor": "f",
+          "generation_id": "gen-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "member_count": 1,
+          "publication_record_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "revalidated_at": 0,
+          "runtime_key": "k"
+        },
+        "contract": "renroll:v0",
+        "declarations": {
+          "execution_eligible": false,
+          "installation_publication": "not_performed",
+          "operational_qualification": "unestablished",
+          "production_trust": false,
+          "trusted_enrollment": "unestablished"
+        },
+        "event_id": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8",
+        "event_type": "enroll",
+        "instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276",
+        "operation": "op-v",
+        "permit": {
+          "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+          "nonce": "pm-v1",
+          "not_after": 1796252294,
+          "operation": "enroll",
+          "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8",
+          "target_instance": null
+        },
+        "permit_digest": "enr-pmt:9951e23364ca6b831951ffc174c4be8a4887c2a4b4a4ab4ee416cfaabee97920",
+        "policy": {
+          "contract": "renroll:v0",
+          "platform": "windows_local",
+          "record": "policy",
+          "require_committed": true,
+          "require_integrity": true,
+          "v": 1
+        },
+        "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+        "predecessor": null,
+        "provenance": {
+          "acquisition_authority": null,
+          "acquisition_digest": null,
+          "association_class": null
+        },
+        "seq": 1,
+        "subject": {
+          "contract": "renroll:v0",
+          "generation_id": "gen-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "omitted": [],
+          "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+          "reference_digest": "rref:v0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "selected": [
+            "core"
+          ]
+        },
+        "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8"
+      },
+      "event_id": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8",
+      "event_type": "enroll",
+      "independent_digest": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8",
+      "seq": 1,
+      "serialized_sha256": "56c548dcb6b15822c04bfc084b8f0a74b6bc5152ec59e845956da961ea853eed"
+    },
+    {
+      "canonical_event": {
+        "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+        "basis": {
+          "reason": null,
+          "reason_code": "withdrawal"
+        },
+        "contract": "renroll:v0",
+        "declarations": {
+          "execution_eligible": false,
+          "installation_publication": "not_performed",
+          "operational_qualification": "unestablished",
+          "production_trust": false,
+          "trusted_enrollment": "unestablished"
+        },
+        "event_id": "enr-ev:aeb85b07c86a131607e21926d5cc9ec082c5f9d291cf6830625834705b4c50c3",
+        "event_type": "revoke",
+        "instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276",
+        "operation": "op-0000000000000001",
+        "permit": {
+          "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+          "nonce": "pm-v2",
+          "not_after": 1796252294,
+          "operation": "revoke",
+          "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8",
+          "target_instance": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276"
+        },
+        "permit_digest": "enr-pmt:100a9855f2422f858106b7798fc4c39c0efa6d4a263b52ac0a81ef8869b478ef",
+        "policy": {
+          "contract": "renroll:v0",
+          "platform": "windows_local",
+          "record": "policy",
+          "require_committed": true,
+          "require_integrity": true,
+          "v": 1
+        },
+        "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+        "predecessor": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8",
+        "provenance": {
+          "terminated_event_id": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8"
+        },
+        "seq": 2,
+        "subject": {
+          "contract": "renroll:v0",
+          "generation_id": "gen-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "omitted": [],
+          "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+          "reference_digest": "rref:v0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "selected": [
+            "core"
+          ]
+        },
+        "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8"
+      },
+      "event_id": "enr-ev:aeb85b07c86a131607e21926d5cc9ec082c5f9d291cf6830625834705b4c50c3",
+      "event_type": "revoke",
+      "independent_digest": "enr-ev:aeb85b07c86a131607e21926d5cc9ec082c5f9d291cf6830625834705b4c50c3",
+      "seq": 2,
+      "serialized_sha256": "b8cb779aeb3ffa9eba65ab9e93e69b0de45a01e0665f0b4b5a466fb65196a257"
+    },
+    {
+      "canonical_event": {
+        "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+        "basis": {
+          "reason": null,
+          "reason_code": "withdrawal"
+        },
+        "contract": "renroll:v0",
+        "declarations": {
+          "execution_eligible": false,
+          "installation_publication": "not_performed",
+          "operational_qualification": "unestablished",
+          "production_trust": false,
+          "trusted_enrollment": "unestablished"
+        },
+        "event_id": "enr-ev:b379afa5b7e2ea96b28be964928288a4c480fcae7d922f1380c5522e0db4be0e",
+        "event_type": "invalidate",
+        "instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276",
+        "operation": "op-0000000000000001",
+        "permit": {
+          "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+          "nonce": "pm-v3",
+          "not_after": 1796252294,
+          "operation": "invalidate",
+          "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8",
+          "target_instance": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276"
+        },
+        "permit_digest": "enr-pmt:0bd4ffa3be1e2c8552810c27ed41f14d1cb0ae14d21fce2917d61388e767c9d3",
+        "policy": {
+          "contract": "renroll:v0",
+          "platform": "windows_local",
+          "record": "policy",
+          "require_committed": true,
+          "require_integrity": true,
+          "v": 1
+        },
+        "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+        "predecessor": "enr-ev:aeb85b07c86a131607e21926d5cc9ec082c5f9d291cf6830625834705b4c50c3",
+        "provenance": {
+          "terminated_event_id": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8"
+        },
+        "seq": 3,
+        "subject": {
+          "contract": "renroll:v0",
+          "generation_id": "gen-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "omitted": [],
+          "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+          "reference_digest": "rref:v0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "selected": [
+            "core"
+          ]
+        },
+        "subject_digest": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8"
+      },
+      "event_id": "enr-ev:b379afa5b7e2ea96b28be964928288a4c480fcae7d922f1380c5522e0db4be0e",
+      "event_type": "invalidate",
+      "independent_digest": "enr-ev:b379afa5b7e2ea96b28be964928288a4c480fcae7d922f1380c5522e0db4be0e",
+      "seq": 3,
+      "serialized_sha256": "1b2342d39b13d75aa34485edee77a4041b94d113a2a175deb1039bf93f522000"
+    },
+    {
+      "canonical_event": {
+        "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+        "basis": {
+          "descriptor_digest": "rgen:v0:0000000000000000000000000000000000000000000000000000000000000000",
+          "flavor": "f",
+          "generation_id": "gen-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "member_count": 1,
+          "publication_record_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "reason": null,
+          "reason_code": "supersession",
+          "revalidated_at": 0,
+          "runtime_key": "k",
+          "superseding_instance_id": "enr-inst:7a80ea7722f7e655aef464509be9851e6b9d8c9d264a79ece70914eb854ad2ab",
+          "superseding_subject_digest": "enr-subj:4ed6857a1fbe58db5f29e0f0248159218b695aac6ab81b39f3b3181facaf63b0",
+          "terminated_instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276"
+        },
+        "contract": "renroll:v0",
+        "declarations": {
+          "execution_eligible": false,
+          "installation_publication": "not_performed",
+          "operational_qualification": "unestablished",
+          "production_trust": false,
+          "trusted_enrollment": "unestablished"
+        },
+        "event_id": "enr-ev:ea5efbee6db31fe9bd39f5daf233e958ba2e2845798ad57afa54b47350c2e1e5",
+        "event_type": "supersede",
+        "instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276",
+        "operation": "op-0000000000000001",
+        "permit": {
+          "authority_id": "enr-auth:b9294e0bc25b7347ad40271287f2ae0ee6b36fb749aa2b2d71d0964c5f92b984",
+          "nonce": "pm-v4",
+          "not_after": 1796252294,
+          "operation": "supersede",
+          "subject_digest": "enr-subj:4ed6857a1fbe58db5f29e0f0248159218b695aac6ab81b39f3b3181facaf63b0",
+          "target_instance": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276"
+        },
+        "permit_digest": "enr-pmt:ea446d1522d44add430b3b8e371fce8f0dd922b42b895d05a9fc74b96744fd00",
+        "policy": {
+          "contract": "renroll:v0",
+          "platform": "windows_local",
+          "record": "policy",
+          "require_committed": true,
+          "require_integrity": true,
+          "v": 1
+        },
+        "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+        "predecessor": "enr-ev:b379afa5b7e2ea96b28be964928288a4c480fcae7d922f1380c5522e0db4be0e",
+        "provenance": {
+          "acquisition_authority": null,
+          "acquisition_digest": null,
+          "association_class": null,
+          "terminated_event_id": "enr-ev:a9b3b1d6236b46a3cfc608d5cdc1b516d24c49485e13b0748ac327022216c5f8"
+        },
+        "seq": 4,
+        "subject": {
+          "contract": "renroll:v0",
+          "generation_id": "gen-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "omitted": [],
+          "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+          "reference_digest": "rref:v0:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "selected": [
+            "core"
+          ]
+        },
+        "subject_digest": "enr-subj:4ed6857a1fbe58db5f29e0f0248159218b695aac6ab81b39f3b3181facaf63b0"
+      },
+      "event_id": "enr-ev:ea5efbee6db31fe9bd39f5daf233e958ba2e2845798ad57afa54b47350c2e1e5",
+      "event_type": "supersede",
+      "independent_digest": "enr-ev:ea5efbee6db31fe9bd39f5daf233e958ba2e2845798ad57afa54b47350c2e1e5",
+      "seq": 4,
+      "serialized_sha256": "13d90326f8f0cd46f892b83dd1276ae138b1d1d480488920a6d4984a41e07836"
+    }
+  ],
+  "instance_id": "enr-inst:3d55a75f99981d823e741fadfd872f7999a7c46b17f616bf07aef169a4e20276",
+  "policy_digest": "enr-pol:2f77b06245a31e10673f4c4c549a3d0d45fc0c0eaa0984ba7841ff9cbf9015eb",
+  "subject_digest_1": "enr-subj:10612f30b03cd1734fa23ee0a20f1486343a75c7411515120adb7d1d4b6541f8",
+  "subject_digest_2": "enr-subj:4ed6857a1fbe58db5f29e0f0248159218b695aac6ab81b39f3b3181facaf63b0",
+  "superseding_instance_id": "enr-inst:7a80ea7722f7e655aef464509be9851e6b9d8c9d264a79ece70914eb854ad2ab",
+  "vector_set": "u5d0b-b4ii-canonical-v1"
+}

@@ -1,0 +1,13 @@
+R50C EXCEPTION-CLASSIFICATION MATRIX (static)
+leg outcome                        | classification      | vector result
+bookkeeping returns count          | expected value      | compared to exp_nviol (new only)
+bookkeeping raises (outside-domain)| expected exception  | satisfies exc_expected legs
+substantive returns expected result| PASS leg            | required for ok
+substantive raises expected exc    | PASS leg (exc-class)| required for exc_expected ok
+substantive returns wrong result   | unexpected          | ok=False -> R50D mandatory stop
+substantive raises unexpected exc  | unexpected          | ok=False -> R50D mandatory stop
+infrastructure crash (outside leg) | driver defect       | partial results persisted;
+                                   |   complete=False -> FAIL/STOP
+persist() write failure            | evidence defect     | surfaces as exception -> stop
+RULE: leg() classifies, never auto-passes — unexpected exceptions always
+  yield ok=False. No blanket conversion of failures into qualification.

@@ -1,0 +1,24 @@
+{
+  "schema": "pcs6c-standing-holds/v1",
+  "holds": [
+    "dirty worktree b6c84b28 preserved",
+    "stale local main 3fecfeda preserved",
+    "impl/rehp3-cipr retained",
+    "docs/pcs6-rehp3-sync retained (no deletion authorized)",
+    "Track A",
+    "RGH-1D",
+    "ECG-PCT",
+    "C4 (47 human checks)",
+    "DeepSeek B2b",
+    "M4.1/C5",
+    "OD56",
+    "A+/AT-01..10",
+    "deferred AEC-R13..15",
+    "REHP-4/5/6 not started",
+    "F-2-352 residual timeout monitoring",
+    "shared-principal + candidate-controlled limitations",
+    "no actor-separation claim",
+    "no release/operational adoption authority",
+    "NEW: package smoke failure on occurrence 49464062375/1 preserved as provider evidence (frozen backend /api/compatibility empty) — open discrepancy for owner disposition"
+  ]
+}

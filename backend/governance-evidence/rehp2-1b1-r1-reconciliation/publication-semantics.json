@@ -1,0 +1,11 @@
+{
+ "artifact": "rehp2-1b1r1-publication",
+ "schema": "rehp2-1b1r1-pub/v1",
+ "created_utc_observed": "2026-12-12T19:09:16Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "mechanism": "exclusive .part staging + os.path.exists(dest) pre-check + os.replace(part, dest)",
+ "assessment": "os.replace OVERWRITES an existing destination - NOT an atomic no-replace; actual safety relied on: single-threaded sequential session, fresh empty durable dir, per-artifact existence pre-check",
+ "observed": "zero collisions occurred (fresh dir, unique filenames)",
+ "limitation": "absence of observed collisions != guaranteed no-replace contract; check-then-replace is not race-safe under concurrent publishers; recorded limitation for future hardening (os.link/os.open O_EXCL recommended)",
+ "no_modification": "no historical artifact overwritten/moved/renamed under this authorization"
+}

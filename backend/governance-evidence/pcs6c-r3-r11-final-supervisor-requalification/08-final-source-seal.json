@@ -1,0 +1,80 @@
+{
+ "stage": "pcs6c-r3-r11",
+ "doc": "08-final-source-seal",
+ "schema": "source-seal/v2",
+ "runtime": {
+  "path": "C:\\Python314\\python.exe",
+  "sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "version": "3.14.7",
+  "arch": "x64"
+ },
+ "sources": {
+  "supervisor2.py": "25cb7a97667d99aea48526d030bfd721a39ab9257b21c610072c61c13d529baa",
+  "harness2.py": "9be30453a3b6342348a49b264106c83d59feef2ce873bf9c948a64261154102e",
+  "sequencer.py": "9bf992d65c5ee031198b9377b429382f9a73a260495a0668b985b42bb6432641",
+  "make_fixtures.py": "6ff83d37e49498ae373afd9aa36221bd717eb33c962d5d4f9f1d1af30706b802"
+ },
+ "workloads": {
+  "wl_normal.py": "948a3258635eb06bb4f1f1ae4553f808e542c8c244be43b0a722a49b070c01a1",
+  "wl_long.py": "20b030bc902af16a9a433ee1c59383960381626eea832b8cf3aedf2157882cd9",
+  "wl_io.py": "3ef269f82b71f7ba6d3572059842e6c113ad1c685cd17fd822440f06aad993dc",
+  "wl_touch.py": "cd77bd2544fec1a3032a39eadb5facd890f13572032e6f9450c9e8284d137cd9",
+  "wl_child.py": "71f5a391bc83416d4f1fb3cfe293774c693c9899c425e2b0abf967c37fd9ed5a",
+  "wl_tree.py": "1aa06743a674138ff8e967905035fc87b5f3703d4b4d2942a48511744b1480a9",
+  "wl_desc_io.py": "8e19fda96a9aad4f81ea6fd7bfb043fe67f5c0bc4005cf152a6482b13721eb45"
+ },
+ "dev_qualification": "07-dev-qualification.json all_required_passed=True",
+ "mandatory_roster": {
+  "cases": 36,
+  "original": [
+   "VS-01",
+   "VS-02",
+   "VS-03",
+   "VS-04",
+   "VS-05",
+   "VS-06",
+   "VS-07",
+   "VS-08",
+   "VS-09",
+   "VS-10",
+   "VS-11",
+   "VS-12",
+   "VS-13",
+   "VS-14",
+   "VS-15",
+   "VS-16",
+   "VS-17",
+   "VS-18",
+   "VS-19",
+   "VS-20",
+   "VS-14B",
+   "VS-21",
+   "VS-22",
+   "VS-23",
+   "VS-24",
+   "VS-25",
+   "VS-26",
+   "VS-27",
+   "VS-28"
+  ],
+  "supplemental": [
+   "VS-29",
+   "VS-30",
+   "VS-31",
+   "VS-32",
+   "VS-33",
+   "VS-34",
+   "VS-35",
+   "VS-36"
+  ]
+ },
+ "budgets": {
+  "mand_workload_launches": 80,
+  "mand_case_invocations": 55,
+  "combined_launches": 110,
+  "combined_invocations": 100,
+  "max_minutes": 180
+ },
+ "invariants_preserved": "all 23 OD149 invariants incl STARTF_USESTDHANDLES, suspended-create-assign-resume, KILL_ON_CLOSE, T0-T3, integrity precedence",
+ "sealed_at": "2026-12-16T04:16:19.768974+00:00"
+}

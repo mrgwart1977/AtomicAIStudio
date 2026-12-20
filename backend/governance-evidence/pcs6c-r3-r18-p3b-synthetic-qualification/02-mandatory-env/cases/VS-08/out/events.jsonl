@@ -1,0 +1,12 @@
+{"t": 0.0, "t_abs": 1797459880.878761, "kind": "init", "case": "VS-08", "mechanism": "ReadDirectoryChangesW"}
+{"t": 0.0, "t_abs": 1797459880.8798225, "kind": "runtime-verified", "path": "D:\\pcs6-verify\\runtime\\python312\\python.exe", "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90", "version": "3.12.16"}
+{"t": 0.0, "t_abs": 1797459880.8858962, "kind": "inventory-pre", "n": 12, "missing": 0}
+{"t": 0.0, "t_abs": 1797459880.8869133, "kind": "observer-native-ready", "mechanism": "ReadDirectoryChangesW-sync"}
+{"t": 0.0, "t_abs": 1797459880.8869133, "kind": "observe-start", "min_seconds": 4}
+{"t": 1.015, "t_abs": 1797459881.8890262, "kind": "fs-event", "action": "removed", "path": "fixture-03.txt"}
+{"t": 1.015, "t_abs": 1797459881.890466, "kind": "violation", "vkind": "removed", "path": "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-08\\fixtures\\fixture-03.txt"}
+{"t": 1.015, "t_abs": 1797459881.8914628, "kind": "stop-latch", "reason": "fixture-removed"}
+{"t": 1.015, "t_abs": 1797459881.8914628, "kind": "observer-shutdown", "submitted": 1, "completed": 1, "cancelled": 0, "failed": 0, "outstanding": 0, "outstanding_max": 1}
+{"t": 1.015, "t_abs": 1797459881.8929596, "kind": "violation", "vkind": "secondary-inventory-diff", "path": "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-08\\fixtures\\fixture-03.txt"}
+{"t": 1.015, "t_abs": 1797459881.894638, "kind": "observe-abort", "reason": "fixture-removed"}
+{"t": 1.015, "t_abs": 1797459881.894638, "kind": "verdict-pre", "verdict": "STOP-INTEGRITY"}

@@ -1,0 +1,59 @@
+{
+ "artifact": "rehp2-1b0-readiness",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T18:49:01Z",
+ "root": "backend/governance-evidence/rehp2-1b0-readiness",
+ "note": "OD84 read-only foundation reconciliation + acquisition readiness; Outcome A; no mutations/executions/acquisitions performed",
+ "entries": [
+  {
+   "path": "gate-reconciliation.json",
+   "sha256": "a86df6ca2e2f73032a20a6923b6f637e319aab7de4cc92ed13659c393ce47e77",
+   "bytes": 2005
+  },
+  {
+   "path": "foundation-reconciliation.json",
+   "sha256": "21569f5f4afc987143d3692fd406eddd9ab126f32c9a44142694ea3816eefdfc",
+   "bytes": 4805
+  },
+  {
+   "path": "contract-assessment.json",
+   "sha256": "7d649e4e4431371c9b1912218abbe56c0a1793fb17307c8eed5cc80542868cc1",
+   "bytes": 5428
+  },
+  {
+   "path": "bootstrap-inventories.json",
+   "sha256": "647a742865c2efc2491b4d11847b78fc4b496468be651445291bbeb5ad3e0cb3",
+   "bytes": 2670
+  },
+  {
+   "path": "proposed-selections.json",
+   "sha256": "3a20d06ffb2b3d7dc118f7fd3155890418d52502f91f5c56c02137cc8c1096f4",
+   "bytes": 29359
+  },
+  {
+   "path": "resolver-and-build.json",
+   "sha256": "ce9bf5a2c03cec5a764e1a7c1e2b737328dd843109c29b7b2203875761ff907c",
+   "bytes": 2573
+  },
+  {
+   "path": "acquisition-plan.json",
+   "sha256": "82a0183d81eae461a8a038bb38c88626603d385e6708d6e6bc0ecdc0a65b9e57",
+   "bytes": 2293
+  },
+  {
+   "path": "future-boundary-and-scenarios.json",
+   "sha256": "c4eff2abbaa1b494b82ef7fdcedf588ad9cf687206c83cd96b31de2b721fbe3c",
+   "bytes": 2198
+  },
+  {
+   "path": "findings-and-governance.json",
+   "sha256": "ab10eca432840303a9d6f1b1d9b785c097565b7d8122ac74c47c4eca2882728c",
+   "bytes": 4384
+  },
+  {
+   "path": "outcome.json",
+   "sha256": "fe36b819a8bac67c02417890db3ae0045d196fc23a0f1d35604b4a076d202df2",
+   "bytes": 1205
+  }
+ ]
+}

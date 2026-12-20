@@ -1,0 +1,86 @@
+[
+  {
+    "component": "powershell-cim",
+    "elapsed_s": 0.668,
+    "rc": 0,
+    "stdout_tail": "\nName                       DriverVersion\n----                       -------------\nNVIDIA GeForce RTX 3060 Ti 32.0.16.1724 \n\n\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "powershell-cim",
+    "elapsed_s": 0.641,
+    "rc": 0,
+    "stdout_tail": "\nName                       DriverVersion\n----                       -------------\nNVIDIA GeForce RTX 3060 Ti 32.0.16.1724 \n\n\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "powershell-cim",
+    "elapsed_s": 0.635,
+    "rc": 0,
+    "stdout_tail": "\nName                       DriverVersion\n----                       -------------\nNVIDIA GeForce RTX 3060 Ti 32.0.16.1724 \n\n\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi",
+    "elapsed_s": 0.159,
+    "rc": 0,
+    "stdout_tail": "eam.exe      N/A      |\n|    0   N/A  N/A           45848    C+G   ...\\cef.win64\\steamwebhelper.exe      N/A      |\n|    0   N/A  N/A           48764    C+G   ...indows\\System32\\ShellHost.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi",
+    "elapsed_s": 0.093,
+    "rc": 0,
+    "stdout_tail": "eam.exe      N/A      |\n|    0   N/A  N/A           45848    C+G   ...\\cef.win64\\steamwebhelper.exe      N/A      |\n|    0   N/A  N/A           48764    C+G   ...indows\\System32\\ShellHost.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi",
+    "elapsed_s": 0.082,
+    "rc": 0,
+    "stdout_tail": "eam.exe      N/A      |\n|    0   N/A  N/A           45848    C+G   ...\\cef.win64\\steamwebhelper.exe      N/A      |\n|    0   N/A  N/A           48764    C+G   ...indows\\System32\\ShellHost.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "ffmpeg-version",
+    "elapsed_s": 0.099,
+    "rc": 0,
+    "stdout_tail": "\nlibavutil      61.  1.102 / 61.  1.102\nlibavcodec     63.  1.102 / 63.  1.102\nlibavformat    63.  1.102 / 63.  1.102\nlibavdevice    63.  1.102 / 63.  1.102\nlibavfilter    12.  1.102 / 12.  1.102\nlibswscale     10.  1.102 / 10.  1.102\nlibswresample   7.  1.102 /  7.  1.102\n\nExiting with exit code 0\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "ffmpeg-version",
+    "elapsed_s": 0.038,
+    "rc": 0,
+    "stdout_tail": "\nlibavutil      61.  1.102 / 61.  1.102\nlibavcodec     63.  1.102 / 63.  1.102\nlibavformat    63.  1.102 / 63.  1.102\nlibavdevice    63.  1.102 / 63.  1.102\nlibavfilter    12.  1.102 / 12.  1.102\nlibswscale     10.  1.102 / 10.  1.102\nlibswresample   7.  1.102 /  7.  1.102\n\nExiting with exit code 0\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "ffmpeg-version",
+    "elapsed_s": 0.047,
+    "rc": 0,
+    "stdout_tail": "\nlibavutil      61.  1.102 / 61.  1.102\nlibavcodec     63.  1.102 / 63.  1.102\nlibavformat    63.  1.102 / 63.  1.102\nlibavdevice    63.  1.102 / 63.  1.102\nlibavfilter    12.  1.102 / 12.  1.102\nlibswscale     10.  1.102 / 10.  1.102\nlibswresample   7.  1.102 /  7.  1.102\n\nExiting with exit code 0\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi-path",
+    "elapsed_s": 0.085,
+    "rc": 0,
+    "stdout_tail": "C:\\Windows\\System32\\nvidia-smi.exe\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi-path",
+    "elapsed_s": 0.08,
+    "rc": 0,
+    "stdout_tail": "C:\\Windows\\System32\\nvidia-smi.exe\n",
+    "stderr_tail": ""
+  },
+  {
+    "component": "nvidia-smi-path",
+    "elapsed_s": 0.071,
+    "rc": 0,
+    "stdout_tail": "C:\\Windows\\System32\\nvidia-smi.exe\n",
+    "stderr_tail": ""
+  }
+]

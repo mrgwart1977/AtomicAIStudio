@@ -1,0 +1,51 @@
+{
+ "stage": "pcs6c-r3-r14",
+ "doc": "11-gate-ledger",
+ "schema": "gate-ledger/v2",
+ "generated": "mechanical from 30 unique IDs",
+ "gates": {
+  "RR14-01": "PASS",
+  "RR14-02": "PASS",
+  "RR14-03": "PASS",
+  "RR14-04": "PASS",
+  "RR14-05": "PASS",
+  "RR14-06": "PASS",
+  "RR14-07": "PASS",
+  "RR14-08": "PASS",
+  "RR14-09": "PASS",
+  "RR14-10": "PASS",
+  "RR14-11": "PASS",
+  "RR14-12": "PASS",
+  "RR14-13": "PASS",
+  "RR14-14": "PASS",
+  "RR14-15": "PASS",
+  "RR14-16": "PASS",
+  "RR14-17": "PASS",
+  "RR14-18": "PASS",
+  "RR14-19": "PASS",
+  "RR14-20": "PASS",
+  "RR14-21": "PASS",
+  "RR14-22": "ASSESSED",
+  "RR14-23": "ASSESSED",
+  "RR14-24": "PASS",
+  "RR14-25": "PASS",
+  "RR14-26": "ASSESSED",
+  "RR14-27": "ASSESSED",
+  "RR14-28": "PASS",
+  "RR14-29": "PASS",
+  "RR14-30": "PASS"
+ },
+ "totals": {
+  "total": 30,
+  "PASS": 26,
+  "ASSESSED": 4,
+  "FAIL": 0
+ },
+ "notes": {
+  "RR14-22": "effective-access assessed incl. F-2-801 deviation; behavioral verification on protected dirs confirmed for gwart writes; pcs6verify-side behavioral access outstanding (no sign-in yet)",
+  "RR14-23": "profile does not exist until first logon - automation-separation claims bounded to pre-profile state",
+  "RR14-26": "3.14.7 accessible; 3.12.16 requires P2 relocation/ACL - recorded as P2 obligation",
+  "RR14-27": "residual interference reduced (ACL boundary + non-worktree pattern departure) but elevated/SYSTEM deleter unmitigated"
+ },
+ "recorded": "2026-12-16T12:43:57.027332+00:00"
+}

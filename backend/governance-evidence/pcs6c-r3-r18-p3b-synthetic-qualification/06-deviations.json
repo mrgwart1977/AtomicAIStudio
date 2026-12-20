@@ -1,0 +1,10 @@
+{
+ "stage": "pcs6c-r3-r18",
+ "doc": "06-deviations",
+ "schema": "findings/v1",
+ "F-2-807": "second sign-in required after first session failed staging verification (manifest omission of harness2-r17.diff) - owner-executed, registered",
+ "F-2-808": "first staging attempt created then left an unexpected staged file state; corrected manifest to include the diff artifact (11 files) - registered",
+ "F-2-809": "mandatory occurrence externally terminated mid-VS-13 by console/session teardown - OPEN pending owner disposition (cause attributed to window closure; environmental interference class E1-E4 remains unidentified)",
+ "no_new_source_changes": true,
+ "recorded": "2026-12-16T22:57:37.644540+00:00"
+}

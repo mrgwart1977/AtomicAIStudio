@@ -1,0 +1,13 @@
+{
+ "artifact": "rehp1civ-d-timeout-investigation-receipt",
+ "schema": "evidence-custody-receipt/v1",
+ "created_utc_observed": "2026-12-11T18:02:44Z",
+ "manifest_sha256": "15788791c6e2e67dcd21ee88a6c954e32044c484a87bb3d2d2a4fb0b35a1251a",
+ "entry_count": 6,
+ "byte_verification": "PASS",
+ "cumulative": {
+  "packages": 68,
+  "manifest_entries": 313
+ },
+ "track_a_archive_scope": true
+}

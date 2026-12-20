@@ -1,0 +1,26 @@
+{
+  "schema": "pcs6cr3r4-verif-int/v1",
+  "v6": {
+    "command": "python(3.12.16 uv) -m unittest discover -s scripts/ci -p test_*.py",
+    "window": "~09:45-09:51 (362s)",
+    "root_files_state": "present at start (seal clean 09:42); possibly deleted mid-run — INDETERMINATE",
+    "restoration_during": "none",
+    "result": "138/138"
+  },
+  "v7": {
+    "command": "python(3.14.7 venv) -m unittest discover -s scripts/ci -p test_*.py",
+    "window": "~09:52-09:58 (363s)",
+    "root_files_state": "possibly absent throughout — INDETERMINATE (E3 occurred somewhere in (09:42,10:1x))",
+    "restoration_during": "none",
+    "result": "138/138"
+  },
+  "dependency_assessment": {
+    "method": "static read of all 138-method suite",
+    "root_file_reads": "NONE — every open() targets WF (ci.yml), temp dirs or scripts/ci internals; os.listdir only on temp/env dirs",
+    "readme_hit": "line 52 `files_of(\"docs/handoff/spec.md\",\"README.md\")` is a PATH-STRING literal fed to the classifier — never reads the file",
+    "git_invocations": "none in suite",
+    "tree_enumeration": "none over repo root",
+    "conclusion": "ZERO direct or indirect dependency on the 10 affected paths — deletion could not alter any test behavior"
+  },
+  "eligibility": "technical observations authentic; boundary content verified at seal/commit/now; verification evidence ELIGIBLE on content and dependency grounds; residual: unidentified actor + indeterminate in-run presence chronology"
+}

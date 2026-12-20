@@ -1,0 +1,2 @@
+ee23be6a1429e6af3788edc8b75aa38e1cff30888b3413069ccb216d84055c7f *gate-ledger-r53.txt
+c1c618ae202865544d35d6b86ed0b66dcb065ab1eb0f52346ea05630c24cb23e *readiness-assessment-r53.txt

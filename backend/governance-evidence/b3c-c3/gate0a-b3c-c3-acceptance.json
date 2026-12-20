@@ -1,0 +1,79 @@
+{
+  "artifact": "u5d0b-b3c-c3-gate0a-acceptance-checkpoint",
+  "chronology": "post-delivery-report, pre-K1-K10-substantive-reconciliation, pre-merge",
+  "owner_authorization": "final technical acceptance + K1-K10 + exact-head merge + merged-main verification + conditional promotions",
+  "accepted_premerge": {
+    "main": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+    "tree": "1d11ff29675f25bd6864fdc488bf0ef6b605aa72",
+    "baselines": {
+      "collection": 4535,
+      "c1": 43,
+      "c2": 54,
+      "qualification": 97,
+      "enrollment": 227,
+      "protected": 1997,
+      "protected_files": 20,
+      "gov_infra": 85,
+      "conditional": 6,
+      "migration_head": "0030_u4"
+    },
+    "membership_digest": "80bedbabcb680a4c66d3ec281c197ba10bd808715eaaac288124070d69320db5",
+    "policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "authorized_candidate": {
+    "commit": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+    "tree": "924773f18c285a333095bc43086562868525c30d",
+    "parent": "83a8fce024eb4251fff2e40c8719f1df7480999c",
+    "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery2",
+    "boundary": {
+      "new": [
+        "backend/app/domain/qualification_evidence.py",
+        "backend/tests/test_qualification_c3.py"
+      ],
+      "modified": [
+        "backend/tests/test_qualification_c1.py",
+        "backend/tests/test_qualification_c2.py"
+      ],
+      "insertions": 1648,
+      "deletions": 0
+    }
+  },
+  "authoritative_pr": {
+    "number": 219,
+    "url": "https://github.com/mrgwart1977/AtomicAIStudio/pull/219",
+    "state": "OPEN",
+    "head": "d103b39c545c92b2b48cb5b345a7984748b8b43c",
+    "base": "main",
+    "mergeable": "MERGEABLE",
+    "merge_state": "CLEAN",
+    "draft": false
+  },
+  "failed_candidates": {
+    "bdf0e3f": {
+      "tree": "56cc3169e0441201b71e8b2d7324a71f124026f6",
+      "branch": "feat/u5d0b-b3c3-qualification-evidence"
+    },
+    "a8f9145": {
+      "tree": "a0c3b17f6e492bab2935a70a564607ef11acd496",
+      "branch": "feat/u5d0b-b3c3-qualification-evidence-recovery"
+    }
+  },
+  "gate0_results": "all verified: origin/main=83a8fce (tree 1d11ff29); HEAD=d103b39 on recovery2; tracked-clean; PR219 open/mergeable/head-exact; 4-path diff 1648+0; c1/c2 diffs = +2 registry lines each; both failed SHAs absent from all remote refs; only PR touching = 219; ruleset 26991619 active; six required contexts confirmed; migration head 0030_u4",
+  "correction_history": "F1 fixture profile_id; F2 malformed-result guard; F3 oversized-record bound isolation (34x4000); F4 mkdir exist_ok + unconditional revalidation; J7/J8 ten regressions",
+  "j1_j12": "all satisfied on third candidate; E1 96/96 (no E2); formal A-G passed once each",
+  "formal_ag": {
+    "A": "4631 collected",
+    "B": "96/96",
+    "C": "97/97",
+    "D": "85/85",
+    "E": "verify clean",
+    "F": "4614/17sk exit0",
+    "G": "run 47358480443 exact-head, both backends 4621/10"
+  },
+  "k_requirements": "K1-K10 read-only reconciliation; create-only artifacts; no source edits; no test invocations",
+  "merge_authorization": "one merge-commit merge, exact-head match d103b39, PR 219; no squash/rebase/delete",
+  "merged_main_requirements": "six contexts execute+success on fresh push run; 4631/4621/10 per backend; all inventories preserved; zero violations",
+  "promotion_criteria": "checkpoint promotion iff merge+CI verified; collection baseline 4631/193 qualification; no protected membership evolution",
+  "stop_conditions": "material K1-K10 discrepancy; PR identity/base drift; merge/tree/parent mismatch; context failure; canonical/governance/historical/contract discrepancy",
+  "custody_root": "backend/governance-evidence/b3c-c3/ + ci-artifacts-*"
+}

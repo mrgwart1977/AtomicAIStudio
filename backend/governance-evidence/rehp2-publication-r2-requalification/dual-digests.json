@@ -1,0 +1,30 @@
+{
+ "active": {
+  "collection": 5040,
+  "order": "30641d3fbc18de1eb99d324e0c1a3431ffbd9182c4a3fdf8d4478e22e5f041c1",
+  "promoted": false,
+  "set": "8147b18e3fd5c8c2f9fc975803e76ef98ac4479ac6a788d564fb554494c8c905"
+ },
+ "authority": "DEC-REHP2-P-R2-OD92",
+ "kind": "dual-digest-authority/v1",
+ "progression": {
+  "5040->5070": 30,
+  "5070->5090": 20,
+  "5090->5110": 20,
+  "5110->5122": 12
+ },
+ "recipes": [
+  "nodeid-set-lf-utf8/v1",
+  "nodeid-order-lf-utf8/v1"
+ ],
+ "reconciliation_5110_5122": {
+  "added": 12,
+  "added_membership": "11 dep_lock nodes + 1 lifecycle statics node",
+  "removed": 0
+ },
+ "successor": {
+  "collection": 5122,
+  "order": "188e4100a5511dab7d48329d00fd4261c38381ff1c56b982ede4b1853259a1ee",
+  "set": "e237b387063af1d8cd25836aafac3b276d9097a9705b861821648683e4c8c957"
+ }
+}

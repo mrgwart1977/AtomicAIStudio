@@ -1,0 +1,55 @@
+{
+  "changes": {
+    "required": true,
+    "result": "success"
+  },
+  "disposition": "FAIL",
+  "event": "pull_request",
+  "failures": [
+    "classification-disagreement:backend,frontend,tauri,package",
+    "applicable-not-success:backend-312=skipped",
+    "applicable-not-success:backend-314=skipped",
+    "applicable-not-success:frontend=skipped",
+    "applicable-not-success:tauri-check=skipped",
+    "applicable-not-success:package=skipped"
+  ],
+  "independent": {
+    "groups": {
+      "backend": true,
+      "frontend": true,
+      "package": true,
+      "tauri": true
+    },
+    "notes": []
+  },
+  "jobs": {
+    "backend-312": {
+      "applicable": true,
+      "ok": false,
+      "result": "skipped"
+    },
+    "backend-314": {
+      "applicable": true,
+      "ok": false,
+      "result": "skipped"
+    },
+    "frontend": {
+      "applicable": true,
+      "ok": false,
+      "result": "skipped"
+    },
+    "package": {
+      "applicable": true,
+      "ok": false,
+      "result": "skipped"
+    },
+    "tauri-check": {
+      "applicable": true,
+      "ok": false,
+      "result": "skipped"
+    }
+  },
+  "run_attempt": "1",
+  "run_id": "48561774474",
+  "schema": "ci-accept/v2"
+}

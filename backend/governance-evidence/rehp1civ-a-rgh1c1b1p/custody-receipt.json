@@ -1,0 +1,10 @@
+{
+  "artifact": "rehp1civ-a-rgh1c1b1p-receipt",
+  "schema": "evidence-custody-receipt/v1",
+  "created_utc_observed": "2026-12-09T12:51:55Z",
+  "manifest_sha256": "1b1dcac67042987b053897fbcabda98063be7d292f3e288d2f51b40a9ed17198",
+  "self_digest_excluded": true,
+  "entry_count": 1,
+  "verification": "all entries byte-verified at publication",
+  "disposition": "PREPARATION COMPLETE \u2014 installation/keygen/smoke execution NOT authorized"
+}

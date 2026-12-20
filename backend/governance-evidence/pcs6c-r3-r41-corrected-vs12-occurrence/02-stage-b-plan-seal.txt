@@ -1,0 +1,52 @@
+R41 STAGE-B PROSPECTIVE PLAN SEAL — sealed 2026-12-18 before execution.
+
+AUTHORITY (re-verified Stage A)
+  origin/main 21c84a6c/fd4280cb/[7eeaff37,da358b4]/PR253 + 49464062375/1
+  substantive 7eeaff37/d6e9db73/49453834993-1/5285/394/2190+12/d3b7d962
+  R40 package 9b565248 verified 9/9 (180/2946 cumulative)
+
+CANDIDATE (sealed, immutable)
+  staged .od180-stage/harness2_owned_observation_r3.py
+  9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a 47750B
+  byte-copy of .od176-prep original; predecessors r2/r1/cf725a71 preserved
+
+STAGE (isolated, create-only; originals preserved byte-for-byte)
+  .od180-stage/supervisor2.py      25cb7a97 (byte-copy)
+  .od180-stage/workloads/*.py      7 files byte-copies (wl_long 20b030bc …)
+  .od180-stage/cfg-vs12-r41.json   launcher cfg (this stage's only new config)
+  .od180-stage/launcher-state/     launcher state dir
+  .od180-env/vs12-r41/             fresh unique ENV (harness writes cases/)
+
+RECOVERED AUTHORITATIVE VS-12 CONTRACT (from actual r3 source)
+  argv: <ENV> <CASES_ONLY> — CASES_ONLY="VS-12" -> ledger marks other 36
+  cases NOT-EXECUTED "not in CASES_ONLY roster" (authorized exclusion,
+  not suppression, not PASS credit).
+  run_case: begin_case -> pre() launch_external("unrelated-proc",
+  [PY,-c,time.sleep(30)]) retained-Popen owned child -> fixtures(12) ->
+  launch_supervisor (suspended->job KILL_ON_CLOSE->resume; PY SUP_PY
+  --config) -> inject delete fixture-06 at resumed+0.3s -> sup.wait
+  (deadline = 1.5+60+60=121.5s) -> verdict.json -> STOP_OK verdict;
+  then owned_alive(sp) on retained handle -> :593 PASS iff
+  STOP_OK(r) AND alive -> check() -> sp.terminate() cleanup.
+  PASS eligibility = "STOP" -prefixed verdict AND valid RUNNING
+  observation. No continuous survival claim.
+
+EXECUTION TOPOLOGY (authoritative contract)
+  pcs6verify detached console via launcher ab473dd7 — the exact context
+  in which F-2-812's os.kill false-negative occurred; owned_alive is
+  context-independent by design but acceptance is demonstrated in the
+  authoritative detached topology. Workload/supervisor host = python.exe
+  246221b5 (PY=sys.executable). pythonw NOT used (not the contract host).
+  Executing principal: owner in pcs6verify console (established protocol).
+
+PROCESSES (predicted <= 8; no retries)
+  launcher-host 1 + harness 1 + supervisor 1 + workload(wl_long 120s) 1 +
+  unrelated-proc 1 = 5 predicted. No diagnostic children in VS-12 path.
+  Envelope: <=8 creations, <=240s launcher deadline, 121.5s case deadline.
+
+STOP CONDITIONS: any admission drift/identity mismatch/unexpected
+  verdict/unexpected observation/unreconciled survivor -> halt + cleanup.
+
+EVIDENCE: .od180-env/vs12-r41/qualification-results.json +
+  cases/VS-12/out/{verdict.json,events.jsonl,sup-*.log} + launcher-state.
+SEALED — no post-seal expansion.

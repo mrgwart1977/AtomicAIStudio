@@ -1,0 +1,26 @@
+STAGE A — COMMON AUTHORITY + PROTECTED EVIDENCE (OD206 §9–16)
+
+Remote authority (fresh API verification 2026-12-19):
+  main sha 21c84a6ce0ac582be22a2eb2e8159cf813cd3564; tree fd4280cbf49
+  78afae5f5a7adcd98584db01b26d; parents [7eeaff37f3623e2a6fe0446da9be
+  2fc88c661cbd, da358b48983f279afa13f79fd9e7bcceea96c396]; PR #253;
+  CI reference 49464062375/1. NO DRIFT.
+Substantive authority preserved: 7eeaff37 / d6e9db73 / PR #252 /
+  CI 49453834993/1 / baseline 5,285 / 394 / 2,190+12 / d3b7d962 /
+  2026-12-15T04:11:37Z. No implementation/integration/promotion.
+Evidence chain re-verified (all manifest n/n, hashes exact):
+  R54 4/4 8569df2e… / R55 2/2 e0bc8090… / R55A 3/3 2b3f9552… /
+  R55B 6/6 44c5438f… / R55B1 7/7 b56b1f9f… / R55B2 7/7 144558fb… /
+  R55B3 7/7 2651544d…
+Qualification lineage preserved: r6 harness be144644/48,061B; drivers
+  bc670141/cdbc6b2d/3e0c95dc/7ead2ee2; runtime D:\pcs6-verify\
+  python312\python.exe (3.12.16). No r7 authorized; canon v2 is
+  governance infrastructure, not a qualification successor.
+Workspace preserved: HEAD b6c84b28; 4 modified tracked files
+  (budget_ledger.py, ecg_runner.py, ecg_spec.py,
+  test_governance_ecg.py); untracked execution_custody.py,
+  test_governance_execution_custody.py, governance-evidence/,
+  ci-artifacts-merged-main-69881aa/ — all untouched; no reset/stash/
+  checkout/commit performed.
+R52 acceptance preserved unchanged. Existing dispositions (F-2-836,
+  F-2-825..832, OQ 1–22, U3, PCS-6, REHP-4) preserved as ratified.

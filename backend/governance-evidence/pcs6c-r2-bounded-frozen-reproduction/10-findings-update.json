@@ -1,0 +1,26 @@
+{
+  "schema": "pcs6cr2-findings/v1",
+  "updates": [
+    {
+      "id": "F-2-766",
+      "state": "OPEN — not reproduced locally; mechanism narrowed to runner-conditioned cold-path latency exceeding 15s OR transient error swallowed by catch{}; historical occurrence remains failed"
+    },
+    {
+      "id": "F-2-768",
+      "state": "OPEN — deficiency confirmed empirically: catch{} discards status/payload; stderr dumped only on health failure; message misattributes assertion target"
+    },
+    {
+      "id": "F-2-769",
+      "title": "Local non-reproduction of cold-path timeout under 20 bounded launches",
+      "class": "ci/reliability",
+      "state": "OPEN",
+      "detail": "all cold compat <=3.8s; runner-specific contention class remains the best-supported enabling condition without local proof"
+    }
+  ],
+  "preserved": [
+    "F-2-765",
+    "F-2-767",
+    "occurrence 49464062375/1 permanently unsuccessful",
+    "all prior holds"
+  ]
+}

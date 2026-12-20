@@ -1,0 +1,45 @@
+=== EXTERNAL COMPLETION-RECORD CUSTODY (§59-§62, §64-§65,
+GATE 5) ===
+
+AUTHORITY (§61) — explicit owner-admitted, not driver-
+or agent-invented:
+ (a) OD211-C1/08 approved architecture: "Population D
+     retained via the receipt + the ordinary governance-
+     evidence stream (the future N1 completion package
+     under later bounded authority)" — owner APPROVED.
+ (b) OD211-C1-N1 §64-§65: external completion record +
+     explicit durable-retention disposition required —
+     disposition = admitted successor package custody.
+ (c) §146-147: completion package = "admitted create-only
+     successor evidence output" in named namespace.
+ => class E convention is OWNER-ADMITTED, narrow, finite;
+    the receipts (not the package) are the only index-
+    exempt terminators — the package is NOT claimed as
+    an exempt terminator (§62 satisfied).
+
+ACTUAL CUSTODY OF N1 COMPLETION PACKAGE (21 files):
+  - sealed manifest dededf1b…, 20/20 verified (this stage)
+  - location: historical workspace C: — ONE physical copy,
+    uncommitted (as is the entire evidence stream)
+  - independent durable copies: 0 at this moment
+  - durable-copy pathway: separately gated R56 publication
+    (NOT treated as already-custody, §60)
+  - content redundancy: the archival facts it records are
+    independently durable via receipts/indexes/objects on
+    D:+E:; the detailed narrative = stream custody pending
+    R56 — SAME convention+exposure as all 215 predecessor
+    packages (themselves uncommitted until publication,
+    with their bytes preserved inside the archive
+    generations as supplemental+terminal members)
+  - dependency on historical workspace: yes until R56 —
+    stated plainly; dependency on future publication:
+    yes for independent durability — identified as the
+    bounded residual, consistent with §64's own framing.
+
+§65 ASSESSMENT: classification B — mandatory evidence is
+retained under an explicitly admitted external convention;
+archival generations themselves carry full independent
+dual-device durability; the external record's residual
+single-copy exposure is the owner-designed stream
+mechanism resolved by the separately-gated R56 — not a
+retention gap, not a waiver, not concealed.

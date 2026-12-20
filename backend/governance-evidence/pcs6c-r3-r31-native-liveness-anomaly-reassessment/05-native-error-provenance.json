@@ -1,0 +1,25 @@
+{
+ "stage": "pcs6c-r3-r31",
+ "doc": "05-error-provenance",
+ "schema": "assessment/v1",
+ "winerror_6": "ERROR_INVALID_HANDLE",
+ "errno_9": "EBADF (Python winerror->errno mapping)",
+ "distinct_from": {
+  "ACCESS_DENIED": 5,
+  "INVALID_PARAMETER": 87,
+  "WAIT_FAILED": "API result, not GLE",
+  "exit_status": "259 = STILL_ACTIVE flag, not error"
+ },
+ "cpython_3_12_16_implementation": {
+  "source": "Modules/posixmodule.c os_kill_impl -> Windows branch (retained od160 evidence + gh-128932 fix note)",
+  "behavior": "sig==0 -> OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION) existence check (post-gh-128932; merged 2025-01-17, backported 3.12) - SAFE, non-destructive (M9 refuted)",
+  "error_paths": [
+   "OpenProcess returns NULL -> PyErr_SetFromWindowsErr(GetLastError()) - propagates actual GLE",
+   "possible follow-on GetExitCodeProcess/WFSO check depending on exact backport content"
+  ],
+  "ambiguity": "winerror 6 could be (a) OpenProcess itself returning GLE 6 (undocumented for valid same-account pid; ambient-job/restriction candidate), or (b) a successful open resolving to a terminated object if the implementation checks exit state - then pid resolved elsewhere than the retained handle's object (identity divergence)",
+  "limitation": "exact compiled source text of the local 3.12.16 build unavailable locally; minimum future acquisition = read-only fetch of the matching CPython tag source under separate authority",
+  "not_established": "no CPython defect claimed; no external kill established"
+ },
+ "recorded": "2026-12-17T22:16:04.784000+00:00"
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "od56-residual-risk-acceptance/v1",
+ "artifact": "bounded-residual-risk-acceptance",
+ "authority": "DEC-RGH1DEV-OD56",
+ "created_utc_observed": "2026-12-10T21:39:46Z",
+ "owner_explicit_acceptance": {
+  "scope": "bounded development progression while permanent evidence durability deferred — NOT a declaration of adequate durability",
+  "accepted_risks": [
+   "existing evidence storage single-point-of-failure exposure",
+   "potential local storage failure or corruption",
+   "accidental deletion or unauthorized modification",
+   "loss of evidence not retained independently",
+   "expiration of provider-hosted CI artifacts and logs",
+   "incomplete recovery capability following a destructive incident",
+   "increased evidence inventory as development continues"
+  ],
+  "explicit_non_claims": [
+   "existing manifests/local copies do NOT constitute independent disaster recovery",
+   "permanent encrypted evidence durability NOT established",
+   "no acceptance of new or materially increased risks inferred"
+  ]
+ },
+ "boundaries": [
+  "conditional on A+ compliance, native governance, custody verification, mechanical authorities, milestone-specific authorization, verification gates",
+  "revocable; no unlimited milestone sequence; each milestone carries OD56 substitution + risk status",
+  "each formal milestone closure reports residual-risk assumption validity (GR-79)",
+  "mandatory owner reconsideration on evidence loss, custody corruption, storage failure, material drift, increased risk (GR-83 stop)"
+ ]
+}

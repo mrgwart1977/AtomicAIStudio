@@ -1,0 +1,15 @@
+{
+ "verdict": "STOP-INTEGRITY",
+ "detail": "fixture-removed",
+ "diffs": [
+  "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-10\\fixtures\\fixture-05.txt"
+ ],
+ "term_latency_s": 0.0,
+ "first_violation": {
+  "vkind": "removed",
+  "path": "d:\\pcs6-verify\\run\\p3b\\mandatory-env\\cases\\vs-10\\fixtures\\fixture-05.txt",
+  "t": 2.0,
+  "t_abs": 1797459888.0569468
+ },
+ "events_count": 17
+}

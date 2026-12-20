@@ -1,0 +1,54 @@
+{
+  "artifact": "c4c-merged-main-verification",
+  "schema": "b3c-c4c-mmv/v1",
+  "created_utc": "2026-12-05T05:51:06Z",
+  "run": {
+    "id": 47481249582, "event": "push", "branch": "main",
+    "head": "da6246a321524881a535f9c0bc7600a4021f9c80",
+    "tree": "1d78e5604acc9ef12eb7c1800f989b842687b655",
+    "attempt": 1, "workflow": "CI", "status": "completed", "conclusion": "success",
+    "started": "2026-12-05T04:56:39Z", "ended": "2026-12-05T05:49:38Z",
+    "no_dispatch_no_rerun_no_cross_attempt": true, "timeouts_min": 75
+  },
+  "contexts_all_executed_success": {
+    "changes": {"id": 145552477840, "wall": "04:56:42->04:56:51"},
+    "frontend": {"id": 145552526489, "wall": "04:56:54->04:57:23"},
+    "tauri-check": {"id": 145552526414, "wall": "04:56:54->05:00:45"},
+    "package": {"id": 145552526419, "wall": "04:56:54->05:06:02"},
+    "backend-3.12": {"id": 145552526478, "wall": "04:56:53->05:45:47", "pytest_internal_s": 2871.22},
+    "backend-3.14": {"id": 145552526440, "wall": "04:56:53->05:49:37", "pytest_internal_s": 3111.45}
+  },
+  "canonical_sessions": {
+    "py312": {"artifact": "ci-artifacts-merged-main-da6246a/governance-evidence-backend-312-47481249582-1/evidence-backend-312.jsonl", "sha256": "ee916ea2944c7a932e9e74b0fea0a947591269484dec3a279de3b674b7702756", "bytes": 2845560, "asserted": "da6246a3/1d78e560/backend-312/47481249582/att1/ci-windows-py3.12 CPython 3.12.10", "collected": 4633, "passed": 4623, "skipped": 10, "failed": 0, "exitstatus": 0},
+    "py314": {"artifact": "ci-artifacts-merged-main-da6246a/governance-evidence-backend-314-47481249582-1/evidence-backend-314.jsonl", "sha256": "d60299a6982c67a2d80b51b2b605553467f7cec3e6bb141f70d8030bce0be168", "bytes": 2845560, "asserted": "da6246a3/1d78e560/backend-314/47481249582/att1/ci-windows-py3.14 CPython 3.14.10", "collected": 4633, "passed": 4623, "skipped": 10, "failed": 0, "exitstatus": 0},
+    "skip_sets": "identical across envs; exact established 10 unprotected (c15-cli symlink x2, group-writable approval, arm_only_deepseek_no_generic_switch [established conditional DeepSeek skip], m3 real-github, m4_2a real-server x5)",
+    "member_checks": {"protected_2190": "all passed both envs", "qualification_193": "all passed both envs (43+54+96)", "enrollment_227": "all passed both envs", "gov_infra_87": "all passed both envs", "l91_x10_a87": "passed", "unexpected_skip_xfail_xpass": "none", "governance_violations": 0}
+  },
+  "enforcement_chains": "both backend legs: manifest-enforce success, policy-enforce success, tested-identity-enforce success, tests success, evidence-verify-enforce success, upload success (change-inventory correctly absent on push — PR-scoped only)",
+  "merged_main_governance": {
+    "membership_digest_recomputed": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a MATCH",
+    "policy_digest_recomputed": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b MATCH unchanged"
+  },
+  "packaging": {
+    "chain": "FFmpeg sha256-verified fetch -> pyinstaller frozen sidecar -> FFmpeg staged fail-closed verify -> fail-closed smoke (frozen backend /health + /api/compatibility) -> stage into Tauri bundle -> NSIS build -> artifact upload",
+    "artifact": "ci-artifacts-merged-main-da6246a/atomic-dream-engine-nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+    "sha256": "d51dffe6af955d0dfee7ded1a9247e39c87f07a89490fff0b7e5065c11cb8253",
+    "bytes": 76720855,
+    "env_deps": "opentelemetry-api-1.45.3 fastapi-0.165.1 sqlalchemy-2.1.10 pyinstaller-6.22.3",
+    "human_acceptance": "not claimed — no C4 checks, no real inference, no provider calls"
+  },
+  "dependency_reconciliation": {
+    "backend_312": "opentelemetry-api-1.45.3 fastapi-0.165.1 sqlalchemy-2.1.10 pytest-9.2.0 ruff-0.17.6",
+    "backend_314": "identical relevant versions",
+    "package": "identical relevant versions",
+    "vs_rr07e_accepted": "identical — no actual drift",
+    "local_env": "otel 1.45.3, fastapi 0.165.1, sqlalchemy 2.1.9 (previously ratified local-vs-CI difference); b3c-c4c/local-env-inventory.txt",
+    "no_new_material_difference": true
+  },
+  "performance": {
+    "walls": {"b312": "48:54", "b314": "52:44"}, "internals_s": {"b312": 2871.22, "b314": 3111.45},
+    "headroom": "~26/~22 min under 75-min timeouts",
+    "vs_cohort": "rr07e merged-main internals 3894.53/2663.85; pr223 run internals 3731.68/3048.87 — py-env ordering varies run-to-run; observed variability, unestablished cause; no diagnosis executed"
+  },
+  "stage_c_disposition": "PASS"
+}

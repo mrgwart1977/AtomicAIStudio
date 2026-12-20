@@ -1,0 +1,14 @@
+{
+ "active_main": "1e300e38c8c5539eaf6897a37938e1f46262c85e (unchanged)",
+ "authority": "DEC-REHP2-P-R1-OD91",
+ "baseline": "5,040 unpromoted",
+ "candidate_collection": 5122,
+ "dirty_worktree_b6c84b28": "4 modified tracked files +294/-68 preserved",
+ "failed_occurrence": "49034033651/1 permanently preserved",
+ "holds": "REHP-1C/1D/1E closures, Tier-1 2190+12, Tier-2 476/16, ECG-PCT, G1-R1, REQ-1D-10, AEC-R13..15, C4/47, M4.1, C5, DeepSeek B2b, RR-05, Req-4 dynamic coverage, REQ-2-08, D8, Track A deferred, RGH-1D open",
+ "kind": "preservation/v1",
+ "pr_249": "OPEN, unchanged",
+ "remote_branch": "bd56b44 preserved (local recovery branch advanced to 033ad51 only)",
+ "stale_main": "3fecfeda preserved",
+ "worktrees": "all preserved"
+}

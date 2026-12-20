@@ -1,0 +1,24 @@
+{
+ "artifact": "rehp1civ-a-r552-r553-proposal",
+ "schema": "rehp1civ-a-r552-p3/v1",
+ "created_utc_observed": "2026-12-09T01:20:00Z",
+ "NOT_ACTIVATED": true,
+ "proposed_stage": "R5.5-3 — controlled integration (requires separate owner authorization)",
+ "bound": {
+  "candidate": "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0",
+  "tree": "30ef95d450100372b6901bcd9339859fb0848df9",
+  "pr": "https://github.com/mrgwart1977/AtomicAIStudio/pull/237",
+  "base_checkpoint": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+  "ci_evidence": "run 48195415522 all-green (3 executed + 3 path-skipped) — satisfies pre-integration acceptance gate"
+ },
+ "merge_method": "OD-7 prescribed: actual merge commit via gh pr merge 237 --merge --match-head-commit 7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0; NO squash/rebase/fast-forward/auto-merge",
+ "expected_merge": {"parents": ["15367c35c6c93de6b17fd41a3d9a92d49ec7c82f", "7f88cbbc1d9278d6d7f4fe735c98108bd7e41fc0"], "tree": "30ef95d450100372b6901bcd9339859fb0848df9 — determinable: ancestor-descendant merge yields descendant tree"},
+ "merged_main_verification": {
+  "fresh_push_run": "observe the new push-event CI on the merge commit; all six legs must execute (main path filters all true on a merge push? — verify: push event changes job diffs vs before=previous main head -> backend-only again -> same 3+3 pattern expected; freeze per-leg in the DEC)",
+  "per_leg_expectations": "FRESH FREEZE REQUIRED in R5.5-3 DEC — do not reuse this PR's freeze; expected backend collection 4,932; backend skips = the CI-evidenced 10-skip set (both legs); 0 failed; FR01/FR02 + all regression identities pass",
+  "note": "merged-main push-event run tests the merge commit directly (github.sha = pushed commit) — direct exact-head evidence, NOT merge-ref"
+ },
+ "mandatory_stop": "remote-main advancement before merge (re-reconcile), head mismatch at merge, merge-tree != 30ef95d4, any merged-main leg failure/skip-deviation, evidence custody failure",
+ "promotion_restrictions": "F243 block + RC-U substance classification remain until R5.5-4 promotion DEC after merged-main green; F237 supersession record may be written only after qualifying merged-main evidence + owner authority",
+ "historical": "all failures/evidence preserved; PR CI success does NOT erase F237 (merged-main occurrence) or V5-R551"
+}

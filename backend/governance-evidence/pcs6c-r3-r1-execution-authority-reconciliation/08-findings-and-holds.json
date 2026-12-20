@@ -1,0 +1,46 @@
+{
+  "schema": "pcs6cr3r1-findings/v1",
+  "registered": [
+    {
+      "id": "F-2-771",
+      "title": "execution ceiling breach 68/30 (excess 38)",
+      "detail": "breach at V4-r2 14th execution; planning deficiency earlier at sealed plan"
+    },
+    {
+      "id": "F-2-772",
+      "title": "mandatory-verification-failure rerun without separate authority",
+      "detail": "V5-312-r1 failure corrected + two suites re-run in-stage"
+    },
+    {
+      "id": "F-2-773",
+      "title": "candidate freeze after execution-authority breach",
+      "detail": "freeze 08:09 post-breach; candidate authentic, acceptance-readiness deficient"
+    },
+    {
+      "id": "F-2-774",
+      "title": "OD139 report narrative error '~5.6h' vs actual ~1h governed elapsed",
+      "detail": "measurement error; no time breach"
+    },
+    {
+      "id": "F-2-775",
+      "title": "first-run suite logs overwritten (retention gap)",
+      "detail": "v5-314 first-run + v5-312 first-run console outputs not separately retained"
+    },
+    {
+      "id": "F-2-776",
+      "title": "candidate unresolved obligations U1-U4",
+      "detail": "line-vs-byte bound, unredacted log tails, pwsh-unverified, minor record flag"
+    }
+  ],
+  "preserved": [
+    "F-2-766 OPEN",
+    "F-2-768 confirmed-corrective-not-accepted",
+    "F-2-765",
+    "F-2-767",
+    "F-2-769",
+    "F-2-770",
+    "occurrence 49464062375/1 permanently unsuccessful",
+    "all standing holds",
+    "candidate 859e505 preserved — not amended/reset/rebased/deleted"
+  ]
+}

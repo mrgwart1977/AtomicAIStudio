@@ -1,0 +1,70 @@
+{
+  "artifact": "rr07a-assessment-custody-manifest",
+  "created_utc": "2026-12-04T19:39:19.907508+00:00",
+  "namespace": "backend/governance-evidence/rr07a/",
+  "associated_identities": {
+    "accepted_main": "2b799c7bfafda505c881b4970a9a367d0183c749",
+    "accepted_tree": "924773f18c285a333095bc43086562868525c30d",
+    "frozen_candidate": "699e34c25a49b2208fecf68b946a415a30ebc551",
+    "candidate_tree": "ee9f03c66e53c41cd0e4765fbd6f0e515e7ee9ce",
+    "pr": 220,
+    "failed_run": 47395381228,
+    "jobs": [
+      145259530828,
+      145259530886
+    ],
+    "proposed_membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a"
+  },
+  "artifacts": {
+    "gate0a-assessment-checkpoint.json": {
+      "sha256": "b5471e78970f6b68562ea8df6c897842626c33b1fcf91f3c0aa2ee66344f89bb",
+      "bytes": 3283
+    },
+    "r1-c4b-verification-preservation.json": {
+      "sha256": "6e9a11d139776d0ee575cb9cc0f3e6cffba3cf5e7c7d487f0ccf034bd17da68e",
+      "bytes": 2786
+    },
+    "r10-r12-sequencing-integration.json": {
+      "sha256": "ac71896446218c2ec5bec7dad8298c0eff9c01865a972cfea78600ed3241ddee",
+      "bytes": 4319
+    },
+    "r2-r3-failed-ci-reconciliation.json": {
+      "sha256": "e0b3794ffd015cdd2189f37f449a95e75545a3007a5a29d5d8e1cf9b5efbc0f1",
+      "bytes": 3374
+    },
+    "r4-dependency-inventory-comparison.json": {
+      "sha256": "5da33dde7423471558410033119e18393abcd570d4cd0c2aeca0f5f6cd9c42d0",
+      "bytes": 2797
+    },
+    "r5-upstream-compatibility-assessment.json": {
+      "sha256": "6b8fb6a81a3fc2558fe86c998a08823c4c36106a2b38d65f79ca53247d42c207",
+      "bytes": 2928
+    },
+    "r6-dependency-declaration-assessment.json": {
+      "sha256": "19e1e3bdfa4a9440b949462eaf2693b29749f60591d707f26d84476dbfa62aaf",
+      "bytes": 2460
+    }
+  },
+  "retained_failure_evidence": {
+    "ci-artifacts-pr220-699e34c/backend-312": {
+      "evidence_jsonl": "sha256 85ae7ff8857a98d0aed78f786b9bcfc3fb48baa273860b8d6b87acc05cff9e2c / 2845533 B",
+      "job_log": "sha256 61a79c3f9b4c63eb6f82cc5530b7a441e8c6628d6029bcc0fed3a7d90c122c68 / 27232951 B",
+      "artifact_zip": "sha256 8c817d08b8f82991e0a124121156a95cc01f6645072931439b3848b11830283c",
+      "artifact_id": 15880295121
+    },
+    "ci-artifacts-pr220-699e34c/backend-314": {
+      "evidence_jsonl": "sha256 c0a50a65947ea3e0cc68715669a46eadffb5e3614289c7b89744899dac780282 / 2845533 B",
+      "job_log": "sha256 212c373067e4096d4346d8625ffb4561ecfa0c466a3d95327f42d99439f838c5 / 27213955 B",
+      "artifact_zip": "sha256 9349b54f194335cab9cced49fa30fc88717e72a7a3bb23956ea59fed0072b4e9",
+      "artifact_id": 15877667707
+    },
+    "prior_failure_artifact": "b3c-c4b/ci-failure-reconciliation.json sha256 2c8809f8858b20e524c99d00445e61a237cf29a1cb234a389605929c6ba16216"
+  },
+  "historical_fingerprints": {
+    "multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1",
+    "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14",
+    "recomputed_utc": "2026-12-04T19:39:19.907508+00:00",
+    "result": "MATCH \u2014 all 14 untracked docs/{a8,c1,c2}-evidence/ artifacts byte-preserved"
+  },
+  "p_discipline": "P1-P10 applied; read-only operations only; no test/diagnostic execution; no package/environment/source changes; no masked exit statuses"
+}

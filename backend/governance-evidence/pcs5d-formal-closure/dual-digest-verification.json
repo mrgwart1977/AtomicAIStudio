@@ -1,0 +1,8 @@
+{
+ "authority": "DEC-PCS5D-OD108",
+ "backend_312": "collection 5138; set dd02126eca79bf52076457ce4ca28f54bc81c737a8b7e363a695c25203f34527 EXACT; order 30c7991a6dc3aa516fea4806f26ae31e235c1e910256d3fd761bd3c15fd2df1b EXACT",
+ "backend_314": "collection 5138; set/order digests EXACT (identical canonical membership and order)",
+ "kind": "digest-verification/v1",
+ "method": "independent recomputation from retained attempt-2 evidence node IDs; UTF-8, LF-joined, no trailing LF; duplicates rejected",
+ "no_substitution": "artifact file-byte hashes never substituted; no promotion"
+}

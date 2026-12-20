@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1civ-a-r4-integrity",
+ "schema": "rehp1civ-a-r4-int/v1",
+ "created_utc_observed": "2026-12-08T14:35:00Z",
+ "actual_merge_commit": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "actual_tree": "d261c1897f7cb31cbd4e948526fa0a1746d06f84",
+ "actual_parents": [
+  "5ef7a9cad1b7087a02cc12efdd02ca2685d61b96",
+  "a4c639370cb65a96dd1726ab97fe90494b44422f"
+ ],
+ "remote_main": "15367c35c6c93de6b17fd41a3d9a92d49ec7c82f",
+ "checks": {
+  "tree_eq_candidate": "PASS d261c189==d261c189",
+  "tree_eq_tested_synthetic": "PASS == tested 25ec2b25 tree",
+  "parents_exact_order": "PASS [base,candidate]",
+  "candidate_ancestry": "PASS",
+  "base_ancestry": "PASS",
+  "no_unreviewed_changes": "PASS"
+ },
+ "note": "actual merge sha differs from synthetic CI sha - expected, not a failure"
+}

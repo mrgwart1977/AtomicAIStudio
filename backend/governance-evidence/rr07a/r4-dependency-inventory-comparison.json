@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-12-04T19:34:31.945874+00:00",
+  "artifact": "R4 dependency inventory comparison",
+  "inventory_completeness": "partial \u2014 CI legs reconstructed from retained 'Successfully installed' job-log lines (complete resolved install sets for the project install step); local envs from pip list --format=freeze (read-only metadata)",
+  "environments": {
+    "ci_merged_main_312": {
+      "run": 47370655947,
+      "job": 145172438991,
+      "conclusion": "success",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.45.3",
+        "starlette": "1.10.0",
+        "httpx": "0.29.0",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "pydantic-settings": "2.16.4",
+        "pytest": "9.2.0",
+        "pytest-asyncio": "1.5.0",
+        "uvicorn": "0.55.0"
+      }
+    },
+    "ci_merged_main_314": {
+      "run": 47370655947,
+      "job": 145172439014,
+      "conclusion": "success",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.45.3",
+        "starlette": "1.10.0"
+      }
+    },
+    "ci_pr220_312": {
+      "run": 47395381228,
+      "job": 145259530828,
+      "conclusion": "failure",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.46.0"
+      }
+    },
+    "ci_pr220_314": {
+      "run": 47395381228,
+      "job": 145259530886,
+      "conclusion": "failure",
+      "resolved": {
+        "fastapi": "0.165.1",
+        "opentelemetry-api": "1.46.0"
+      }
+    },
+    "local_venv_formalE": {
+      "python": "3.14",
+      "resolved": {
+        "fastapi": "0.162.2",
+        "opentelemetry-api": "1.45.2",
+        "starlette": "1.10.0",
+        "httpx": "0.28.1",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pydantic-settings": "2.16.2",
+        "pytest": "9.2.0",
+        "pytest-asyncio": "1.4.1.post1",
+        "uvicorn": "0.54.0"
+      },
+      "result": "formal E green"
+    },
+    "local_venv_ci_312": {
+      "resolved": {
+        "fastapi": "0.162.4",
+        "opentelemetry-api": "1.45.2",
+        "starlette": "1.10.0"
+      }
+    },
+    "local_venv_ci_314": {
+      "resolved": {
+        "fastapi": "0.162.4",
+        "opentelemetry-api": "1.45.2",
+        "starlette": "1.10.0"
+      }
+    }
+  },
+  "full_resolved_diff_green312_vs_fail312": {
+    "only_difference": "opentelemetry-api 1.45.3 -> 1.46.0",
+    "all_other_packages": "byte-identical name-version set"
+  },
+  "full_resolved_diff_green314_vs_fail314": {
+    "only_difference": "opentelemetry-api 1.45.3 -> 1.46.0"
+  },
+  "key_finding": "exactly ONE package differs between green merged-main and failed PR runs in BOTH environments; every request-scoped test fails deterministically; non-request cohorts (qualification/enrollment/governance) unaffected"
+}

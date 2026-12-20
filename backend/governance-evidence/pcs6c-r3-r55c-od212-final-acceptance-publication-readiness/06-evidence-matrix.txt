@@ -1,0 +1,44 @@
+=== MANDATORY POST-CUTOFF EVIDENCE MATRIX (§57-§59,
+§61-§62, GATE 5) ===
+Classes per §58 §57-roster; dispositions A-G per §58.
+E = external completion-record convention (owner-admitted:
+OD211-C1-N1 §146-147 admitted successor namespace +
+approved acyclic architecture OD211-C1/08 + §64-65);
+D = terminal index/receipt on D:+E:; C = terminal payload.
+Artifact shas = N1 manifest values (full sha in manifest
+dededf1b…; abbreviated here).
+
+ # class (§57)                    artifact                         sha-prefix  loc          disp
+ 1 N1 owner authorization          N1/00-n1-registration             9dd2d8b6  pkg ws        E
+ 2 registration                    N1/00                             9dd2d8b6  pkg ws        E
+ 3 recovered sealed identities     N1/01-predecessor-verification    c94dae65  pkg ws        E
+ 4 custody reconciliation           N1/02-custody-reconciliation     21ac648f  pkg ws        E
+ 5 i14 finding disposition         N1/02                             21ac648f  pkg ws        E
+ 6 i13 acceptance                  N1/02 + 13-authority-preservation  21ac648f  pkg ws        E
+ 7 binding controls confirm        N1/02 + prep/04 (C: also term #5) 8f0d198c  D+E+pkg       C+E
+ 8 final numerical admission       N1/05-final-admission             81ccd181  pkg ws        E
+ 9 op-class ledger                 N1/05 + 10                        81ccd181  pkg ws        E
+10 execution seal                  N1/07-execution-seal              7495973c  pkg ws        E
+11 primary execution evidence      runstate-primary + N1/09          —         work+pkg      E
+12 primary verification evidence   primary receipt + N1/09           89b7c3a9  D+E+pkg       D+E
+13 backup execution evidence       runstate-backup + N1/09           —         work+pkg      E
+14 backup verification evidence    backup receipt + N1/09            d6185650  D+E+pkg       D+E
+15 supp logical reconstruction     supp-index 2ce7e92f… + N1/09      2ce7e92f  D+E+pkg       C/D+E
+16 terminal roster                 N1/04-terminal-roster + termidx   c0a8bf67  pkg +D+E      D+E
+17 terminal execution evidence     N1/09 + runstates                 3ef84ae9  pkg+work      E
+18 terminal verification evidence  receipts + N1/09                  89b7c3a9  D+E+pkg       D+E
+19 terminal index identities       termidx 900d9eec… + N1/09,13      900d9eec  D+E+pkg       D+E
+20 terminal receipt identities     both receipts + N1/09             see §54   D+E+pkg       D+E
+21 final actual accounting         N1/10-actual-accounting           a87daa13  pkg ws        E
+22 final acceptance record         N1/11-final-acceptance + 17       ecf17228  pkg ws        E
+23 applicable manifests            all 5 pkg manifests + supp/term   —         all pkg+D+E   C/D+E
+    + supplemental metadata          + indexes + meta 8f0a6bc9…
+24 failure/suppression evidence    none occurred — runstates         —         work+pkg      F (N/A
+                                     fail:null recorded                        with authority)
+
+LEGEND: loc "pkg ws" = sealed N1 completion package in
+workspace evidence stream; "D+E" = durable dual-device
+copies in supplemental generations; "work" = .od210-work
+runstates (scratch custody, E-class, members of evidence
+stream; receipts carry their attested facts on D+E).
+NO class silently omitted; none G (unresolved).

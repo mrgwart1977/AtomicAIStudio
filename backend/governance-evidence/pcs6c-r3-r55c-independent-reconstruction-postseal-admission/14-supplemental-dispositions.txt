@@ -1,0 +1,32 @@
+=== 36 PENDING PHYSICAL-FILE DISPOSITIONS (§91-§96) ===
+
+Population: 16 R55B8 prep + 20 OD210-C1 completion files =
+36 physical files / 34 manifest-defined entries + 2 manifests.
+Full per-file inventory: 13-supplemental-inventory.json
+(sha256+size+package+logical_ref per file, mechanically built).
+
+UNIFORM CLASSIFICATIONS (all 36 — per-file values in 13):
+  logical identity: backend\governance-evidence\<pkg>\<name>
+  manifest membership: all 36 (15+19 entries, 2 manifests)
+  semantic class: file-entry records
+  mandatory retention: YES
+  sensitivity disposition: ADMISSIBLE — same program-generated
+    text/json/jsonl evidence class as admitted corpus; per-file
+    sha known; no private identities/credentials (produced
+    under §127-constrained generation)
+  existing archive representation: NONE — verified: 0 of 36
+    shas match any base-generation object; 0 internal dup
+    groups → 36 NEW unique objects / 1,614,366 B new bytes
+  duplicate relationship: none
+  required supplemental mapping: one logical ref per file →
+    supplemental objects/<sha256>
+
+DEDUP RECONCILIATION (§93): exact digest equality vs all
+3,182 base objects — 0 hits. No disappearance through dedup;
+all 36 mandatory files carry a physical object requirement.
+Sensitivity note: no blanket extension-PASS — provenance =
+this program's own sealed evidence lineage.
+
+ACYCLIC CUTOFF (§97): population = exactly these 36 files;
+this R55C package's own files NOT included (future successor
+contributions, 18).

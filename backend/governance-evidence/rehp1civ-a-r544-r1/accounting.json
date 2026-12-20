@@ -1,0 +1,21 @@
+{
+ "artifact": "rehp1civ-a-r544r1-accounting",
+ "schema": "rehp1civ-a-r544r1-acct/v1",
+ "created_utc_observed": "2026-12-09T03:20:00Z",
+ "exercised": {
+  "gate0": 1,
+  "gate0a": 1,
+  "readiness": 1,
+  "correction": 1,
+  "successor_freeze": 1,
+  "V1": 1,
+  "V2": 1,
+  "V3": 1,
+  "V4": 1,
+  "V5": 1,
+  "V6": 1,
+  "candidate_commit": 1
+ },
+ "zero_items": "all zero-authorization items at zero \u2014 no test changes, no new identities beyond the 2 ratified FR, no pushes/PR/CI/merge, no second correction, no rerun",
+ "within_budget": true
+}

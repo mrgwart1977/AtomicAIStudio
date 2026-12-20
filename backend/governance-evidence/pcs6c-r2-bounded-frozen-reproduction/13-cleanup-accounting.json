@@ -1,0 +1,8 @@
+{
+  "schema": "pcs6cr2-cleanup/v1",
+  "removed_after_retention": ".od138-work/src (source+dist+build), .od138-work/runs (data dirs), except harvested files copied into namespace",
+  "retained_governed": "namespace entries + .od138-work/harness (script bytes also sealed as harness-*.py/ps1)",
+  "process_teardown": "20/20 terminated; 0 residual listeners on 8899/ephemeral ports; verified via Get-Process/netstat",
+  "no_global_config_change": true,
+  "no_user_state_touched": true
+}

@@ -1,0 +1,20 @@
+{
+  "artifact": "c4d-immutable-candidate-identity",
+  "schema": "b3c-c4d-candidate/v1",
+  "created_utc": "2026-12-05T06:11:20Z",
+  "commit": "3c2895968095d00d4412bba37ebd8f317921af81",
+  "tree": "e453b1f8990aaba2d3f3be68d3cae9d8db52dae9",
+  "direct_parent": "da6246a321524881a535f9c0bc7600a4021f9c80",
+  "branch": "docs/u5d0b-b3c-consolidated-closeout",
+  "message": "docs: consolidated U-5d-0b b3-C closeout (C-IV-D) — closure-ready, not closed",
+  "diff_stats": {"files": 4, "insertions": 396, "deletions": 10},
+  "paths": [
+    {"path": "docs/u5d0b-b3c-consolidated-closeout.md", "op": "A", "mode": "100644", "old_blob": null, "new_blob": "abe0038fdd5ccfd81ecc79ab6631711475136e3e", "size": 20841, "content_sha256": "2452d6c2b85e13c6"},
+    {"path": "ROADMAP.md", "op": "M", "mode": "100644", "old_blob": "5974d801378bef19ce90392e2661e3e9152e0a91", "new_blob": "283d006a5b2dbbeee63cd7408f6bac251289cf76", "size": 21487, "content_sha256": "c840a7d314b6efe1"},
+    {"path": "CHANGELOG.md", "op": "M", "mode": "100644", "old_blob": "7b54946691ddb06d661ef6cbf8e36ea1fb84e88e", "new_blob": "73bd0ef0cc61654f22313d37ab8da148dae693b4", "size": 45994, "content_sha256": "379df20982450f02"},
+    {"path": "AGENTS.md", "op": "M", "mode": "100644", "old_blob": "e7811305becd6755bd781ddc1cd8a65667fb4419", "new_blob": "a47ab705bde05aa6fe2edb6c3cb854b3e88360f0", "size": 12682, "content_sha256": "5a905e3cbf3e0d21"}
+  ],
+  "boundary_verification": "exactly 4 authorized documentation paths; zero source/test/dependency/governance/workflow/migration changes; evidence dirs untracked by convention and uncommitted",
+  "consistency_verification": "git diff --check clean; all referenced PR numbers (217-223), commits, CI runs (47395381228/47470068644/47481249582/47448900963/47457973110/47242559169), inventories (4633/2190/193/227/23/87/6), digests (5aeb48be/d3b7d962), 1771-failure identity, migration head, non-activation declarations cross-checked against verified main evidence; run 47457973110 re-verified push/b496072 all-six-success",
+  "freeze": "no amendment, no rebase, no correction commit"
+}

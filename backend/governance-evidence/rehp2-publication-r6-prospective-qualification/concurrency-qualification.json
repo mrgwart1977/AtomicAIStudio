@@ -1,0 +1,20 @@
+{
+ "assertions": [
+  "exactly one winner",
+  "exactly one refused loser",
+  "dest digest == winner payload",
+  "no overwrite/corruption",
+  "winner .part consumed",
+  "loser .part preserved for caller-owned cleanup",
+  "no cross-writer deletion"
+ ],
+ "authority": "DEC-REHP2-P-R6-OD96",
+ "interpretation": "favored trials define ordering bias; genuinely concurrent execution cannot guarantee favored winner \u2014 requirement is both orderings exercised per group, satisfied",
+ "kind": "concurrency-qualification/v1",
+ "mode_results": {
+  "A-favored": "both orderings observed",
+  "B-favored": "both orderings observed",
+  "simultaneous": "both orderings observed"
+ },
+ "result": "30/30 trials pass; 30/30 genuine overlapping executions demonstrated (interval intersection, 0.1-1.5ms windows); both winner orderings in every group"
+}

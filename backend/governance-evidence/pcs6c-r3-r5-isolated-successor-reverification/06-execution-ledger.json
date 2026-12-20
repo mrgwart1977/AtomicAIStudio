@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6cr3r5-ledger/v1",
+  "stop_latch": "ENGAGED at post-V6 integrity check",
+  "invocations": [
+    {
+      "id": "V6-312",
+      "cmd": "python(3.12.16) -m unittest discover -s scripts/ci -p test_*.py",
+      "nested": 27,
+      "result": "138/138 OK in 350.856s — TECHNICAL pass under integrity-violated environment",
+      "accepted_as_mandatory_evidence": false
+    }
+  ],
+  "not_executed": [
+    "V7",
+    "any rerun",
+    "any restoration"
+  ],
+  "accounting": {
+    "dev": 0,
+    "mandatory_nested": 27,
+    "total": 27,
+    "ceiling": 60,
+    "suites": 1
+  }
+}

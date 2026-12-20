@@ -1,0 +1,10 @@
+{
+ "artifact": "rehp1bh4-0-r1-receipt",
+ "schema": "custody-receipt/v1",
+ "created_utc_observed": "2026-12-08T01:00:05Z",
+ "manifest_sha256": "24f9964d8c6a438b7e79a9b23fef73ac3986f739f64dfdbc40f1fd8f5445ef82",
+ "manifest_bytes": 2244,
+ "entry_count": 10,
+ "dec": "DEC-REHP-866..895",
+ "disposition": "CONDITIONALLY READY SUBJECT TO SPECIFIED OWNER DECISIONS"
+}

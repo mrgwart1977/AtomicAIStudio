@@ -1,0 +1,60 @@
+{
+ "artifact": "rehp1civ-a-r3-manifest",
+ "schema": "rehp1civ-a-r3-manifest/v1",
+ "created_utc_observed": "2026-12-08T13:30:00Z",
+ "dec": "DEC-REHP-1C-IV-A-R3",
+ "root": "AtomicAIStudio/backend/governance-evidence/rehp1civ-a-r3/",
+ "entries": [
+  {
+   "path": "execution-accounting.json",
+   "sha256": "7e44a39fa94e90fd4472c60c55600600a01385c796c9c907e82d264cdcd68060",
+   "bytes": 499
+  },
+  {
+   "path": "f223-skip-reconciliation.json",
+   "sha256": "5ff5136fbdb67665eae1ed102335f496ed933fc50833dfb637d2eb2d97529e2f",
+   "bytes": 1722
+  },
+  {
+   "path": "f224-dependency-provenance.json",
+   "sha256": "db6efe42874899cb799f5496c0e57f5afe3d048d0c7774233d81312d1a07d5ad",
+   "bytes": 692
+  },
+  {
+   "path": "f225-candidate-ci-tree.json",
+   "sha256": "4dbf1dbfb045c0d80daf05e2caf707fdf8c79efb447e809e8b4e9a4658f3f4a7",
+   "bytes": 743
+  },
+  {
+   "path": "f226-historical-authority.json",
+   "sha256": "4dd5837bf4bbaf1dbff9d94d8abe2ae7d38b082fe0351c713e67d9f912ce5cca",
+   "bytes": 586
+  },
+  {
+   "path": "f227-custody-reconciliation.json",
+   "sha256": "0940655eef092b6ef3164cb8b71bf55f02d3c48777924bcb92837d27097677c9",
+   "bytes": 652
+  },
+  {
+   "path": "f228-ci-applicability.json",
+   "sha256": "35f5652cdd44ab6cfa40b1cc409453d11f0397ed6f050dc1ced47035e51e8b49",
+   "bytes": 596
+  },
+  {
+   "path": "f229-pr-readiness.json",
+   "sha256": "54cc9f549109703f10f5f4f473d63f7979feee36ac0b91a93e5395b9042a7f03",
+   "bytes": 670
+  },
+  {
+   "path": "f230-identity-reconciliation.json",
+   "sha256": "043ac5bebcf21c7aa02e841ceb5efa3a070fd92f94bd4219dae681372900bfe5",
+   "bytes": 607
+  },
+  {
+   "path": "gate0-verification.json",
+   "sha256": "7be3bb011d43cffe4432454dad7761b8addbda1068c175ff80d3c6efb54fe693",
+   "bytes": 808
+  }
+ ],
+ "entry_count": 10
+}

@@ -1,0 +1,128 @@
+{
+ "artifact": "rehp1bh4-0-r1-retained-scenarios",
+ "schema": "retained-inventory/v1",
+ "source": "rehp1bh4-0/stage-a-assessment.json verbatim extraction",
+ "sha256_source": "f82fbd4f37a07d0e999457c9d5ac872618cdacb9d82e9cf1fe1738ba1dfde3e6",
+ "scenarios": [
+  {
+   "id": "H4-S01",
+   "scenario": "Committed stop races binding publish - stop wins root.lock section -> binding refused",
+   "expected": "StopEngaged; no binding; no capacity obligation",
+   "basis": "_ci_prechecks inside root.lock"
+  },
+  {
+   "id": "H4-S02",
+   "scenario": "Eligibility double-consumption (two bindings race one grant)",
+   "expected": "second consumption sees existing marker -> LineageViolation; first binding proceeds",
+   "basis": "create-only use marker inside root.lock"
+  },
+  {
+   "id": "H4-S03",
+   "scenario": "Stop committed between binding and marker",
+   "expected": "marker refused StopEngaged; binding stays as open obligation until outcome never arrives -> permanent open obligation (discharged only by outcome - owner reconciliation implied, NOT auto)",
+   "basis": "marker prechecks re-evaluate stops"
+  },
+  {
+   "id": "H4-S04",
+   "scenario": "Marker committed then stop engaged before external initiation",
+   "expected": "marker legitimately precedes; external invocation proceeds unboundedly (caller action); subsequent state detective-only; no retroactive prevention claimed",
+   "basis": "F103/F126 design"
+  },
+  {
+   "id": "H4-S05",
+   "scenario": "Outcome submitted claiming 'matched' while deterministic classification computes 'mismatched'",
+   "expected": "CIValidationRefused - claimed status contradicts observation",
+   "basis": "publish_outcome contradiction guard"
+  },
+  {
+   "id": "H4-S06",
+   "scenario": "Outcome/artifact/late-assoc published for absent binding_id",
+   "expected": "CICorrupt binding-absent -> fail closed",
+   "basis": "load_binding precondition"
+  },
+  {
+   "id": "H4-S07",
+   "scenario": "9th artifact occurrence for one binding",
+   "expected": "CICapacityExhausted (>=8)",
+   "basis": "ARTIFACT_OCCURRENCES_BOUND"
+  },
+  {
+   "id": "H4-S08",
+   "scenario": "17th late association for one binding",
+   "expected": "CICapacityExhausted (>=16, marker excluded)",
+   "basis": "LATE_ASSOCIATIONS_BOUND"
+  },
+  {
+   "id": "H4-S09",
+   "scenario": "5th concurrent open binding (4 open obligations exist)",
+   "expected": "CICapacityExhausted ops bound",
+   "basis": "CI_OPS_BOUND under ns.lock"
+  },
+  {
+   "id": "H4-S10",
+   "scenario": "Binding whose projected usage+open_remaining+headroom would exceed 7,405,568",
+   "expected": "CICapacityExhausted before publish",
+   "basis": "projected accounting"
+  },
+  {
+   "id": "H4-S11",
+   "scenario": "Simultaneous near-cap exec reservation + CI ops on same physical filesystem with insufficient real disk",
+   "expected": "logical caps admit both; publication fails closed at temp/link; no physical reservation claimed (documented limitation, honest disposition)",
+   "basis": "A25 analysis"
+  },
+  {
+   "id": "H4-S12",
+   "scenario": "Stop engaged during terminal evidence section",
+   "expected": "terminal section completes under ns.lock (post-stop evidence preservation - ratified H3-0-R1 alternative C); subsequent launches refused",
+   "basis": "terminal section never takes root.lock"
+  },
+  {
+   "id": "H4-S13",
+   "scenario": "Duplicate exec_id reservation (same ns)",
+   "expected": "DuplicateExecution at reservation enumerate",
+   "basis": "reserve()"
+  },
+  {
+   "id": "H4-S14",
+   "scenario": "Re-launch attempt after terminal using stored reservation",
+   "expected": "ReplayRefused/ownership consumed - stored reservation is never a launch permit",
+   "basis": "LaunchOwnership nonce in-memory only"
+  },
+  {
+   "id": "H4-S15",
+   "scenario": "Exit UNKNOWN (unavailable) while capture claims complete",
+   "expected": "distinct dispositions preserved: exit value_state='unknown', capture dims independent; no inference upgrade",
+   "basis": "ECG-R45/R11-amend"
+  },
+  {
+   "id": "H4-S16",
+   "scenario": "Conflicting republish of an association/record (different bytes, same dest)",
+   "expected": "CustodyConflict / CIBindingConflict / PublicationConflict - never overwrite",
+   "basis": "create-only publish"
+  },
+  {
+   "id": "H4-S17",
+   "scenario": "Corrupted committed record encountered by any loader",
+   "expected": "LineageCorrupt/CustodyCorrupt/CICorrupt/CorruptState - fail closed",
+   "basis": "_read_record/_bounded_read_json"
+  },
+  {
+   "id": "H4-S18",
+   "scenario": "Cross-clock-domain ordering attempted (system vs monotonic) or null-uncertainty ordering",
+   "expected": "temporal.comparable()==False - no ordering claim",
+   "basis": "comparable()"
+  },
+  {
+   "id": "H4-S19",
+   "scenario": "'accepted'/'promoted' late association without independent authority source",
+   "expected": "CIValidationRefused - independent source required",
+   "basis": "publish_late_association guard"
+  },
+  {
+   "id": "H4-S20",
+   "scenario": "Nested operation carving budget beyond parent's declared allowance",
+   "expected": "BudgetExhausted (carved_total+carve > allowance)",
+   "basis": "_check_nested"
+  }
+ ]
+}

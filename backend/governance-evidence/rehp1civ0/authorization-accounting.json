@@ -1,0 +1,31 @@
+{
+ "artifact": "rehp1civ0-authorization-accounting",
+ "schema": "rehp1civ0-accounting/v1",
+ "created_utc_observed": "2026-12-08T04:20:00Z",
+ "timestamp_provenance": "machine-observed UTC",
+ "dec": "DEC-REHP-1146..1195 (section 15)",
+ "consumed_once": [
+  "1 read-only Gate 0 (gate0a gate0_* sections)",
+  "1 F181 exact-set reconciliation + 1 corrective association (f181-corrective-association.json)",
+  "1 Gate 0A (gate0a-checkpoint.json)",
+  "1 source+historical reconciliation (stage-r + source-census + dependency-graph)",
+  "1 alternatives assessment (stage-a-alternatives.json)",
+  "1 detailed requirement assessment (stage-d-requirements.json)",
+  "1 historical case assessment (stage-h-cases.json)",
+  "1 implementation design (stage-p-implementation.json)",
+  "1 regression inventory (stage-t-regression-inventory.json)",
+  "create-only evidence + manifest ops (rehp1civ0/)"
+ ],
+ "zero_budget_items_all_zero": [
+  "production/test/doc source modifications: 0",
+  "new regression identities activated / collection / execution / verifier / probes / benchmarks / historical diagnostic execution: 0",
+  "package acquisition/installation / env mutation / dependency/workflow/timeout/migration changes: 0",
+  "protected membership / disposition policy / historical exception changes: 0",
+  "branch / worktree / candidate / commit / push / PR / merge / CI dispatch / rollback: 0",
+  "baseline promotion / focused inventory evolution / credential changes: 0",
+  "evidence deletion / finalized overwrite / installer or application execution / provider calls / external CI submission: 0",
+  "operational adoption / qualification / enrollment / activation: 0"
+ ],
+ "permitted_used": "read-only source inspection + programmatic hashing (git blob + sha256 measurements) ONLY; zero module/test/diagnostic execution",
+ "result": "AUTHORIZATION BUDGET COMPLIED - no unresolved unauthorized operation"
+}

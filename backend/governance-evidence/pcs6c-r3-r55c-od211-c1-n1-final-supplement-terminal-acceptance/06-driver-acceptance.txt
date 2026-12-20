@@ -1,0 +1,45 @@
+=== DRIVER STATIC ACCEPTANCE (§44-§49, GATE 3/6) ===
+
+Driver v2 od211c1_supp_driver.py — sha 01e19fc147f7e3cf3e0fdb78591f82096a936e60c8c284fd9da888e159898819,
+10,009 B — re-hashed this stage, matches sealed identity.
+
+§48 STATIC-REVIEW CHECKLIST (line-referenced):
+  exact source roster: inventory files[].package/name/
+    sha256/bytes (L177-182); term roster from TERM_SRC
+    enumeration (L213-230) — ✓
+  exact destination roots: argv GENROOT, expected-absent
+    asserted (L162-163) — ✓
+  protected-root exclusion: terminal source read-only;
+    all writes under GENROOT/WORK runstate only — ✓
+  create-only: mkdir_new asserts absent (L79-83); 'xb'
+    opens (L110,142); MoveFileExW flags=0 no-overwrite
+    (L130) — ✓
+  same-volume owned staging: .tmp-<uuid>-<sha> inside
+    objects dir (L105) — ✓
+  stable copy-time identity: stat+single-pass hash while
+    streaming (L102-117), mismatch→delete tmp+stop
+    (L124-127) — ✓
+  consumed-byte + size verification: L117, L124 — ✓
+  full destination verification: tmp read-back before
+    finalize (L128); sealed files read-back (L148); genroot
+    + objects population enumeration (L252-262) — ✓
+  dest-local logical reconstruction: roster asserted ==
+    inventory ∪ term set, both dests (L253-255) — ✓
+  numerical limits: w()/vr() ceilings (L45-55), TERM bounds
+    (L215-216, L224-225), duration tick() (L57-59,178) — ✓
+  stop conditions: stop() → runstate + exit 2 (L37-42) — ✓
+  exact actual accounting: S counters + runstate flush
+    (L28-34) — ✓
+  acyclic receipt: last write, attests completed sets only
+    (L237-248) — ✓
+  no retry/overwrite/non-staging delete: none present — ✓
+
+SUPPRESSION SEMANTICS (§124): two independent invocations —
+backup is a separate process executed only after primary
+acceptance verified externally; terminal is same-process
+after supplemental+verification within each run (driver
+orders it last before receipt) — consistent with §108-115
+(supplemental verified before terminal phase begins;
+backup terminal copies from verified primary set).
+Compilation: historical py-compile accounted (file 03);
+no additional compilation.

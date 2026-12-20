@@ -1,0 +1,60 @@
+{
+ "accepted_main": {
+  "commit": "59007da9555a15bccc320fbb01016c8c426c140c",
+  "tree": "5e0a7ce3304c68cc9559bbec554f1c1cc5a610d4"
+ },
+ "cleanup_strategy": "try/finally: write release.flag (unblocks surviving seam wait), bounded kill+wait(5s) on error path, communicate() to drain pipes",
+ "correction_boundary": {
+  "file": "backend/tests/test_runtime_enrollment_u5d0b4.py",
+  "files": 1,
+  "new_test_identities": 0,
+  "scope": "test_l91_forced_termination_during_publication only"
+ },
+ "created_utc": "2026-12-03T12:04:21.842718+00:00",
+ "evidence_custody": "governance-evidence/rr06b-<attempt>/ unique dirs",
+ "expected_accounting": "collection 4436; enrollment 227 (224 passed + 3 conditional local skips unprotected on main); protected 1770 (1767 passed + 3 approved); governance 83; full regression 4419 passed/17 skipped exit 0",
+ "frozen_pr214": {
+  "branch": "feat/u5d0b-b4iii-protected-membership",
+  "ci": "47029212334",
+  "head": "a533e1fcccabca102aa1c631d7f4d5ab016112ce",
+  "state": "OPEN+DRAFT",
+  "tree": "8f1bf0597be4abffe74972af4489626b3f892ecf"
+ },
+ "h_decisions": {
+  "H1": "wait only on legitimate contention response: state=='uncertain' AND uncertain_cause=='ledger_busy' (envelope-level), recognizing refusals containing enrollment_locked; any other response fails immediately",
+  "H2": "time.monotonic() deadline 10s; ~50ms observation interval bounded by remaining deadline; explicit deadline-exhaustion failure; no wall-clock; no unconditional sleep; deadline never reset",
+  "H3": "definitive observation required before indexing; assert historical_disposition=='revoked' preserved; transient refusal/timeout never passes; no skip/xfail/retry",
+  "H4": "cleanup: drain child pipes + release.flag written in finally to unblock any surviving child wait; bounded cp.kill()+wait on exception path; shared helpers untouched",
+  "H5": "predetermined matrix: 10x l91, 1x enrollment file, 1x verifier, 1x reporter, 1x full regression, 1x exact-head CI",
+  "H6": "no universal crash-durability/power-loss claims; ~20ms is sample observation not universal maximum; synthetic-authority model preserved"
+ },
+ "held_activities": [
+  "merge",
+  "integration into PR #214",
+  "baseline promotion",
+  "B4 closure",
+  "beta3-C/D/E",
+  "G1-R1",
+  "M4.1",
+  "C4/C5",
+  "B2b",
+  "RR-05",
+  "provider spend",
+  "real enrollment",
+  "production activation"
+ ],
+ "historical_causation_qualification": "mechanism reproduced and bounded; historical causation strongly supported not proven (original envelope not retained); no production defect identified",
+ "original_test_identity": "tests/test_runtime_enrollment_u5d0b4.py::test_l91_forced_termination_during_publication",
+ "rr06a_findings": "post-confirmed-exit OS byte-range-lock release lag (~1-20ms observed) -> legitimate transient uncertain/ledger_busy envelope -> unguarded v['historical_disposition'] KeyError",
+ "schema": "u5d0b-gate0a-rr06b/v1",
+ "stop_on_failure": "preserve failed execution + evidence + exit status; stop; report; no isolated rerun, no substitute CI, no candidate modification",
+ "sync_algorithm": "cp.kill(); rc=cp.wait(timeout=30); deadline=monotonic()+10; loop: v=verify_enrollment(er,iid); if v uncertain/ledger_busy(or enrollment_locked refusal) -> sleep min(0.05, remaining) and continue; elif definitive -> break; else -> fail immediately with bounded diagnostic; after deadline -> fail explicitly",
+ "verification_matrix": [
+  "10x corrected l91",
+  "1x test_runtime_enrollment_u5d0b4.py",
+  "1x test_governance_verifier.py",
+  "1x test_governance_reporter.py",
+  "1x full local canonical regression at immutable commit",
+  "1x exact-head PR CI"
+ ]
+}

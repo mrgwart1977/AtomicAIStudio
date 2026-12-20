@@ -1,0 +1,8 @@
+{
+  "schema": "pcs6cr3r9-findings/v1",
+  "contemporaneous_stop": {
+    "OD146": "continue-decision on believed-discrepancy — resolved: custody intact in fact; documented not waived",
+    "assessment": "conditions satisfied: actual integrity established; no material custody uncertainty; no concealed operation"
+  },
+  "preserved": "F-2-766..789 all preserved incl. corrected F-2-786"
+}

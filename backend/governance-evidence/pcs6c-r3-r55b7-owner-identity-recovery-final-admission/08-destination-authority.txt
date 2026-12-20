@@ -1,0 +1,21 @@
+=== DESTINATION AUTHORITY (read-only inspection) ===
+
+PRIMARY: D:\AtomicAIStudio\EvidenceArchive — parent D:\AtomicAIStudio
+exists; EvidenceArchive path DOES NOT EXIST (no conflict, not
+created). Volume D: 976,629,756 KiB total, 98,052,216 KiB
+(=100,405,469,184 B) free — Disk 0, WDC WD10EZEX-75WN4A1 HDD.
+
+BACKUP: E:\AtomicAIStudio\EvidenceBackup — parent E:\AtomicAIStudio
+DOES NOT EXIST (clean, not created). Volume E: 976,759,804 KiB
+total, 879,744,392 KiB (=900,858,257,408 B) free — Disk 2, TOSHIBA
+External USB 3.0.
+
+PHYSICAL INDEPENDENCE: C=Disk1 NVMe Micron 2300 | D=Disk0 WD HDD |
+E=Disk2 Toshiba USB — three distinct physical devices, read-only
+confirmed. No geographic/immutable/WORM claims.
+
+SAME-VOLUME TEMP ARCHITECTURE: preserved (gen-specific owned temp
+paths on the destination volume; collision detection; no overwrite;
+paths NOT created under OD209).
+
+Archive-destination writes this stage: ZERO. Test writes: ZERO.

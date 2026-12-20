@@ -1,0 +1,39 @@
+{
+ "artifact": "rehp2-1b2-r1-canonical",
+ "schema": "rehp2-1b2-r1-canonical/v1",
+ "created_utc_observed": "2026-12-12T21:10:51Z",
+ "findings": [
+  "F-2-83",
+  "F-2-98"
+ ],
+ "v7": {
+  "collected": 5090,
+  "passed": 5073,
+  "skipped": 17,
+  "failed": 0,
+  "errors": 0,
+  "exit": 0,
+  "seconds": 1916.39,
+  "evidence_sha256": "7bd1ceb4ea8ae3f8341b93f6ee9176c29613cea62901f7d210d5ca294fd956f4",
+  "evidence_bytes": 3150123
+ },
+ "dual_digests_recomputed": {
+  "set": "bbedfaba6a03c09be8eda945146caacb7b05400890a89e9b5597a0c23e6f502e",
+  "order": "ec9fd93c6c2c8d346eac6a30b38ee4fdeb8393a951ec50479699193cf19981d8",
+  "source": "retained collected.txt (383,964 B, 5,090 unique nodeids, 0 duplicates)"
+ },
+ "mandatory_families": {
+  "historical_mandatory_32": "REQ-1E-01..10 + IV-S01..22 authoritative stage identities; ratified evaluator = test_governance_tei.py (32 nodes) - ran in V4, all pass",
+  "iv_45": "test_governance_aec_eval.py 45/45",
+  "environment_42": "test_governance_environment.py 42/42",
+  "integrated_verify_30": "test_governance_integrated_verify.py 30/30",
+  "dep_lock_50": "test_governance_dep_lock.py 50/50 (30 foundation + 20 OD87 supplementary)"
+ },
+ "collection_preservation": {
+  "5040_to_5070": "foundation +30 dep_lock nodes (recorded)",
+  "5070_to_5090": "+20 dep_lock nodes; verified zero removals/renames via exact test-name diff (comm: 30 retained, 20 added); verifier 122->122 assertion-only edits",
+  "removed": 0,
+  "renamed": 0,
+  "duplicates": 0
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "ivb-finding-applicability/v1",
+ "artifact": "ivb-historical-finding-applicability",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "directly_applicable": [
+  "F181 manifest-set identity (same-count mismatch scenario in N_B)",
+  "F186-F192 IV-0 findings (schemas/bounds/policy/inventory/ratifications — resolved into ratified design)",
+  "F193 cumulative accounting; F196 metadata allowlist; F197 classify-before-read; F198 authority-declaration-as-data; F199 schema-slot reconciliation (aec-requirements projection); F200 explicit unavailable recording; F1264 inability-to-observe != absence",
+  "HC-13/14 editable-install assertion pre-Formal runs; HC-15 no unauthorized repeats; J2-B no repeated nonmutating probes"
+ ],
+ "indirectly_applicable": [
+  "RR-07 pin (env prerequisite); F-CI12 (publication authorization discipline); verification-input isolation (carried in verification plan)",
+  "frozen environmental skips (env.symlinks-not-permitted x2, env.symlink-privilege-unavailable x4 — local-windows-py3.14)"
+ ],
+ "not_applicable_to_ivb": [
+  "F237/F238 (historical dispositions, unrelated subsystem)",
+  "F243 release block; F264 permanent limitation; RC-U; Req-4 inspection-only; historical cancellation/export defects",
+  "RGH-1C4 native limitations; PCS-4 qualifications; F-AS actor-separation findings (process-layer, not evaluator scope)"
+ ],
+ "requires_separate_authority": "none — no closed finding needs reopening for IV-B",
+ "no_rescission": true
+}

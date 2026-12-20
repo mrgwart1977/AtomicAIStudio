@@ -1,0 +1,6 @@
+668c668,670
+<             nviol = len([e for e in r["events"] if e.get("kind") == "violation"])
+---
+>             nviol = len([e for e in r["events"] if e.get("kind") == "violation"
+>                          and e.get("vkind") in ("added", "removed", "modified",
+>                                                 "rename-old", "rename-new")])

@@ -1,0 +1,133 @@
+{
+  "artifact": "rehp1c2final-custody-manifest",
+  "schema": "rehp1c2final-verif/v1",
+  "deliverable": 40,
+  "created_utc_observed": "2026-12-06T02:40:00Z",
+  "timestamp_provenance": "machine-observed",
+  "artifacts": [
+    {
+      "path": "cevif-candidate-formal.json",
+      "sha256": "83ca18b043646085d74c1a7600a52028b32f29698a0734ac299ec37739d2fc4b",
+      "bytes": 4920
+    },
+    {
+      "path": "deviations-reconciliation.json",
+      "sha256": "9b4600f823bcc371df586269d891de9c2ab0f7ac089431ae247e8f5d185e3f1d",
+      "bytes": 6724
+    },
+    {
+      "path": "gate0a-checkpoint.json",
+      "sha256": "ae93d4956806ba87c2e663b7e8ab9de79c25fd97709d74b5300c4e6aa1a27fdb",
+      "bytes": 7002
+    },
+    {
+      "path": "merge-evidence.json",
+      "sha256": "e1c2b7191758e2a3c272fbabc79b428a13f43a4781f9db0657462ff537a23aeb",
+      "bytes": 1953
+    },
+    {
+      "path": "promotion-completion.json",
+      "sha256": "f256f124740ec66ca9975989b288f910d00ed0fd59d49d67783ee2a01bcc7132",
+      "bytes": 2448
+    },
+    {
+      "path": "prospective-registers.json",
+      "sha256": "42871c7ab2f6bc5cff665c5fd95227344a1b2511e49fc54c2910040589229019",
+      "bytes": 4731
+    },
+    {
+      "path": "ratification-recurrence.json",
+      "sha256": "1667119e4fcd36f103965d0291e912b2c158addcf6865751c2b5e6b2314e0099",
+      "bytes": 5283
+    },
+    {
+      "path": "readiness-preservation.json",
+      "sha256": "14f1ea468f01254d9a181f6b15cf63e0efb8da0a232620b040a2a6cac41f3938",
+      "bytes": 3600
+    },
+    {
+      "path": "stage-a-disposition.json",
+      "sha256": "c30295a3406460724c6bb47654f267080a402a73316745132c327603886c805a",
+      "bytes": 1777
+    },
+    {
+      "path": "stage-a-reconciliation.json",
+      "sha256": "65bdc06a936e46f807263fd506bab8056e9795ec2855d572fe470e4601faa84e",
+      "bytes": 3577
+    },
+    {
+      "path": "stage-c-dl/e312/evidence-backend-312.jsonl",
+      "sha256": "33da710b1c74ba135d1a77ba7c5d84aa7fe124d513bc519b57bb55ecfe4bc67e",
+      "bytes": 2904139
+    },
+    {
+      "path": "stage-c-dl/e314/evidence-backend-314.jsonl",
+      "sha256": "66c92e78b27791e85efab6c73c23ecce69d4c2c69acd2e67ed830db7bd4397c7",
+      "bytes": 2904139
+    },
+    {
+      "path": "stage-c-dl/nsis/Atomic Dream Engine_0.1.0_x64-setup.exe",
+      "sha256": "8e0e3d6efebdc172b067545a6c54f9b7dd19233406d2c3ba1602168dee28391b",
+      "bytes": 76729625
+    },
+    {
+      "path": "stage-c-verification.json",
+      "sha256": "84e8933036bc62f5b676e3a20846c564c408e3f8f7ec6afb4a9b9a431bf19684",
+      "bytes": 5646
+    },
+    {
+      "path": "tei-findings.json",
+      "sha256": "c3b959748fef5ad0098364cb2135ece9e2035911208cbd7349612c8f88679cc4",
+      "bytes": 8091
+    }
+  ],
+  "artifact_count": 15,
+  "logical_deliverable_map": {
+    "1": "gate0a-checkpoint.json",
+    "2": "gate0a-checkpoint.json",
+    "3": "stage-a-reconciliation.json",
+    "4": "stage-a-reconciliation.json",
+    "5": "stage-a-reconciliation.json",
+    "6": "tei-findings.json",
+    "7": "tei-findings.json",
+    "8": "tei-findings.json",
+    "9": "tei-findings.json",
+    "10": "tei-findings.json",
+    "11": "tei-findings.json",
+    "12": "stage-a-reconciliation.json",
+    "13": "cevif-candidate-formal.json",
+    "14": "cevif-candidate-formal.json",
+    "15": "cevif-candidate-formal.json",
+    "16": "deviations-reconciliation.json",
+    "17": "deviations-reconciliation.json",
+    "18": "deviations-reconciliation.json",
+    "19": "deviations-reconciliation.json",
+    "20": "deviations-reconciliation.json",
+    "21": "cevif-candidate-formal.json",
+    "22": "stage-c-verification.json",
+    "23": "ratification-recurrence.json",
+    "24": "ratification-recurrence.json",
+    "25": "stage-a-disposition.json",
+    "26": "prospective-registers.json",
+    "27": "prospective-registers.json",
+    "28": "merge-evidence.json",
+    "29": "merge-evidence.json",
+    "30": "stage-c-verification.json",
+    "31": "stage-c-verification.json",
+    "32": "stage-c-verification.json",
+    "33": "stage-c-verification.json",
+    "34": "stage-c-verification.json",
+    "35": "promotion-completion.json",
+    "36": "promotion-completion.json",
+    "37": "readiness-preservation.json",
+    "38": "readiness-preservation.json",
+    "39": "readiness-preservation.json",
+    "40": "custody-manifest.json (self-excluded digest)"
+  },
+  "retained_downloaded_evidence": [
+    "stage-c-dl/e312/evidence-backend-312.jsonl",
+    "stage-c-dl/e314/evidence-backend-314.jsonl",
+    "stage-c-dl/nsis/Atomic Dream Engine_0.1.0_x64-setup.exe"
+  ],
+  "self_digest_excluded": true
+}

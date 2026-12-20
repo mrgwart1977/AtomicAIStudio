@@ -1,0 +1,45 @@
+{
+  "schema": "rehp1c3-final/custody-manifest-v1",
+  "recorded_at": "2026-12-06T16:05:00Z",
+  "scope": "U-5d-0b REHP-1C-III final acceptance sequence (DEC-REHP-233-247) - all artifacts under backend/governance-evidence/rehp1c3-final/",
+  "subject": {
+    "accepted_checkpoint_prior": "309b25cb7808c613726931366121c270dc5b7f7c",
+    "merged_main": "d7aba6cc8772df6996f8faa56eb93fdb4ef9f2c7",
+    "merged_main_tree": "0976b3d4ac29a7e4962d571f4f83a956638a7e3f",
+    "merged_main_run": 47662118069,
+    "pr": 229,
+    "candidate": "ec31cd14b01ba9a5b5c797bc1f9b4ebb26561f8b"
+  },
+  "deliverable_mapping": {
+    "1": "gate0a-checkpoint.json",
+    "2-26,43": "stage-a-reconciliation.json (J1-J20 individual findings)",
+    "27": "stage-a-disposition.json",
+    "28-37": "stage-c-verification.json",
+    "29,31-36": "stage-c-verification.json + ci-artifacts-merged-main/* (raw logs, canonical evidence bytes, installer bytes)",
+    "38-42,44": "promotion-completion.json",
+    "45": "custody-manifest.json (this file; self-digest excluded)"
+  },
+  "files": [
+    {"file": "gate0a-checkpoint.json", "sha256": "d9e29149a6f750748e3ccb89064090c67fbe73c2227222874d14de2c165b1485", "bytes": 5321},
+    {"file": "stage-a-reconciliation.json", "sha256": "8d0aeb9770b3a34251cf3d7068301c5bb852a591e4a92c08a8cd43e37ac3838f", "bytes": 21795},
+    {"file": "stage-a-disposition.json", "sha256": "a6eaad9c58645086f64889c1890db78437f55dd32b7f80170e0ce44dd793f826", "bytes": 1796},
+    {"file": "stage-c-verification.json", "sha256": "938106ed7b258ec98ddeb2bd0653d5af0ac5c39dff98112d31d1591b2f55bd9c", "bytes": 7826},
+    {"file": "promotion-completion.json", "sha256": "7efe85e54a0a65f96b6d4040ccdecb54e569a56f6da37a9e22798788cea59797", "bytes": 6379},
+    {"file": "ci-artifacts-merged-main/ci-job-312-146121840962.log", "sha256": "776d54fcb18ce1caf77df5b30582f641fb1895492e17fc09862e8ff62d674b58", "bytes": 2345001},
+    {"file": "ci-artifacts-merged-main/ci-job-314-146121840967.log", "sha256": "b505e41b41e024bd13b5b67ee31e805c93f3a8cc911a692f7041c8b4e00369c8", "bytes": 2345468},
+    {"file": "ci-artifacts-merged-main/governance-evidence-backend-312-47662118069-1/evidence-backend-312.jsonl", "sha256": "c5c75cd2d9dc231404d842b921bc130414f445624c14b7986c94ed31029594d7", "bytes": 2936480},
+    {"file": "ci-artifacts-merged-main/governance-evidence-backend-314-47662118069-1/evidence-backend-314.jsonl", "sha256": "ac0fbdb3945b3268a59b7f0e724f4d45752934e58f781e2b9b2afe889a19ae6b", "bytes": 2936480},
+    {"file": "ci-artifacts-merged-main/installer/Atomic Dream Engine_0.1.0_x64-setup.exe", "sha256": "632cc5295177f9d13c5ec58e7447d554623ab08d9ed0f968a3faeb50c7f74b06", "bytes": 76733735}
+  ],
+  "external_custody_refs": [
+    "backend/governance-evidence/rehp1c3/ (stop-preservation)",
+    "backend/governance-evidence/rehp1c3-recovery/ (manifest af5142cf12828e33af0c69c60c067f87b713841ed6667f0beb4644e2579e6e62)",
+    "backend/governance-evidence/rehp1c3-ci-recovery/ (manifest b00be95f8b1a8c23d0c424621943e4df8133c495b74dbf6516daeca807c800ef)"
+  ],
+  "invariants": [
+    "exactly one merge invocation consumed; zero readiness transitions; zero retries",
+    "one normal fresh merged-main attempt consumed; zero reruns",
+    "zero source/test/workflow/dependency/timeout modifications",
+    "all budgets exhausted records preserved; no evidence deletions or finalized overwrites"
+  ]
+}

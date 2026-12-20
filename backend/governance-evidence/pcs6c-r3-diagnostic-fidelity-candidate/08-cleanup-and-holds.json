@@ -1,0 +1,25 @@
+{
+  "schema": "pcs6cr3-cleanup/v1",
+  "worktree": "AtomicAIStudio-r3 retained (holds the frozen candidate; removal only under separate authority)",
+  "temp": "smoke-t-* fixture dirs under TEMP cleaned by OS; .od139-work retained until publication decision",
+  "processes": "all fixture servers/exes terminated; no residual listeners",
+  "holds": [
+    "dirty worktree b6c84b28",
+    "stale main 3fecfeda",
+    "impl/rehp3-cipr",
+    "docs/pcs6-rehp3-sync",
+    "Track A",
+    "RGH-1D",
+    "ECG-PCT",
+    "C4",
+    "DeepSeek B2b",
+    "M4.1/C5",
+    "OD56",
+    "A+/AT",
+    "F-2-352 monitoring",
+    "occurrence 49464062375/1 unsuccessful",
+    "PCS-6 closure gated",
+    "F-2-765..771 open",
+    "no release/adoption"
+  ]
+}

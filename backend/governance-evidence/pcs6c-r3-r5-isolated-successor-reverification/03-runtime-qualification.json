@@ -1,0 +1,8 @@
+{
+  "schema": "pcs6cr3r5-runtime/v1",
+  "v6": "cpython-3.12.16-windows-x86_64-none (Roaming uv)",
+  "v7_interpreter": "3.14.7 backend/.venv (NOT EXECUTED)",
+  "powershell": "5.1",
+  "pwsh7": "absent — U3 provider obligation",
+  "csc": "OS-bundled v4.0.30319"
+}

@@ -1,0 +1,24 @@
+{
+ "actual": "4 files, +368/-20 - exactly the authorized set",
+ "authority": "DEC-REHP2-P-R3-OD93",
+ "authorized": [
+  ".github/workflows/ci.yml",
+  "backend/governance/dep_lock.py",
+  "backend/tests/test_governance_dep_lock.py",
+  "backend/tests/test_governance_verifier.py"
+ ],
+ "kind": "implementation-boundary/v1",
+ "no_new_tracked_files": true,
+ "untouched": [
+  "dep-locks/*",
+  "dep_pins.json",
+  "pyproject.toml",
+  "environment.py emitter",
+  "REHP-1D/1E modules",
+  "classifier/evaluator",
+  "frontend",
+  "tauri",
+  "packaging spec",
+  "runtime app"
+ ]
+}

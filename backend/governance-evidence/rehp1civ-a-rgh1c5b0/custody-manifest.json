@@ -1,0 +1,38 @@
+{
+ "artifact": "rehp1civ-a-rgh1c5b0",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-10T20:03:25Z",
+ "root": "backend/governance-evidence/rehp1civ-a-rgh1c5b0",
+ "entries": [
+  {
+   "path": "alternatives-a-g-comparison.json",
+   "sha256": "00535e4146515c01fb9836ce985a94ab402ac2e3a8aabbd394d5769fd0ae928d",
+   "bytes": 3200
+  },
+  {
+   "path": "capability-matrix-corrected.json",
+   "sha256": "15028e7588c7557987e36a6ba95dfa0b1b2d350b0ca1a5dea2d1b1799c6153ca",
+   "bytes": 2735
+  },
+  {
+   "path": "f-as-reconciliation.json",
+   "sha256": "ea0cc5d59bd78130c0222ea47fe6e65fd55c96cb6bd528efde68efbcbfdac203",
+   "bytes": 10141
+  },
+  {
+   "path": "rgh1c5b0-design.json",
+   "sha256": "3e48bfddf597a36c87bb961cd96d6bc9766ff5e3c482c56443bd2f7be85d0bd9",
+   "bytes": 4481
+  },
+  {
+   "path": "target-architectures.json",
+   "sha256": "59327d3ffd1d199e77135e6deac3fbb804ab2215e8e9f05a1aef085ea67813c8",
+   "bytes": 3361
+  },
+  {
+   "path": "verification-scenarios.json",
+   "sha256": "533d0cf6dc35e2f20f8b0600b2457a201024b71c0414cbc34222efb50beae2ad",
+   "bytes": 1456
+  }
+ ]
+}

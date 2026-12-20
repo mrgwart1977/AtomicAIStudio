@@ -1,0 +1,245 @@
+{
+ "schema": "qo-r38/v2",
+ "t": 1797621569.2654655,
+ "harness": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od176-prep\\harness2_owned_observation_r3.py",
+  "sha256": "9a52d641a837824edd33e9209810395a3aafc4f7ea1ee3da01aa4f112e7e621a"
+ },
+ "driver": {
+  "path": "C:\\Projects\\atomic-ai-studio\\.od178-prep\\qo_owned_observation_qualification_r2.py",
+  "sha256": "7a4d5342f3f304ff9ab71591461ba2ea9a8f8206f7b2c300f99cc9277ff3f0dd"
+ },
+ "runtime": {
+  "exe": "D:\\pcs6-verify\\runtime\\python312\\pythonw.exe",
+  "version": "3.12.16",
+  "exe_sha256": "da3619599a88ea75e15ae743bb8a544f432035a717b46dd3533605eca65bdee1"
+ },
+ "account": "gwart",
+ "creations": [
+  {
+   "kind": "driver-host",
+   "ok": true,
+   "pid": 43460,
+   "note": "pythonw.exe driver process",
+   "t_mono": 0.0
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 49452,
+   "note": "QO-01/QO-03/QO-10",
+   "t_mono": 0.016
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 22780,
+   "note": "QO-02",
+   "t_mono": 0.329
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 36052,
+   "note": "QO-08",
+   "t_mono": 0.344
+  },
+  {
+   "kind": "probe",
+   "ok": true,
+   "pid": 34356,
+   "note": "QO-11 integration (dedicated)",
+   "t_mono": 0.407
+  }
+ ],
+ "controls": {
+  "QO-01": {
+   "state": "PASS",
+   "expect": "(True,'running')",
+   "observed": [
+    true,
+    "running"
+   ],
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-02": {
+   "state": "PASS",
+   "expect": "(False,'terminated')",
+   "observed": [
+    false,
+    "terminated"
+   ],
+   "origin": "REAL",
+   "detail": [
+    "pre-observation wait result recorded; exit poll=3"
+   ]
+  },
+  "QO-03": {
+   "state": "PASS",
+   "expect": "WFSO=WAIT_TIMEOUT(0x102) and poll()=None after observation",
+   "observed": {
+    "post_obs_wfso": 258,
+    "poll": null
+   },
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-04": {
+   "state": "PASS",
+   "expect": "(False,'identity-mismatch')",
+   "observed": [
+    false,
+    "identity-mismatch"
+   ],
+   "origin": "INJECTED",
+   "detail": [
+    "injected GetProcessId->pid+1; actual helper decision invoked"
+   ]
+  },
+  "QO-05": {
+   "state": "PASS",
+   "expect": "0-return rejects; applicable GLE captured; unavailable->gle-0",
+   "observed": {
+    "gle6": [
+     false,
+     "observation-failed-getprocessid-gle-6"
+    ],
+    "gle0": [
+     false,
+     "observation-failed-getprocessid-gle-0"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-06": {
+   "state": "PASS",
+   "expect": "-1 and 0xFFFFFFFF -> waitfailed-gle-*; 0x102->running; 0->terminated",
+   "observed": {
+    "signed_-1_gle6": [
+     false,
+     "observation-failed-waitfailed-gle-6"
+    ],
+    "unsigned_ffffffff_gle0": [
+     false,
+     "observation-failed-waitfailed-gle-0"
+    ],
+    "timeout": [
+     true,
+     "running"
+    ],
+    "object_0": [
+     false,
+     "terminated"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": [
+    "injected values are NOT native observations \u2014 conversion contract covered, native representation recorded separately"
+   ]
+  },
+  "QO-07": {
+   "state": "PASS",
+   "expect": "unexpected raw -> waitresult-<raw>, never WAIT_FAILED",
+   "observed": {
+    "r_0x1234": [
+     false,
+     "observation-failed-waitresult-4660"
+    ],
+    "r_2": [
+     false,
+     "observation-failed-waitresult-2"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-08": {
+   "state": "PASS",
+   "expect": "(False,'terminated')",
+   "observed": [
+    false,
+    "terminated"
+   ],
+   "origin": "REAL",
+   "detail": [
+    "exit code 259 must not read as running; signaled handle is authoritative termination evidence"
+   ]
+  },
+  "QO-09": {
+   "state": "PASS",
+   "expect": "invalid/contradictory evidence -> OBSERVATION_FAILED, fail-closed",
+   "observed": {
+    "bad_handle": [
+     false,
+     "observation-failed-ValueError"
+    ],
+    "wait_raises": [
+     false,
+     "observation-failed-RuntimeError"
+    ]
+   },
+   "origin": "INJECTED",
+   "detail": []
+  },
+  "QO-10": {
+   "state": "PASS",
+   "expect": "bounded cleanup completes; zero owned processes remain",
+   "observed": {
+    "terminated": [
+     49452,
+     34356
+    ],
+    "leftovers": []
+   },
+   "origin": "REAL",
+   "detail": []
+  },
+  "QO-11": {
+   "state": "PASS",
+   "expect": "real check(): STOP+RUNNING->PASS; non-STOP+RUNNING->FAIL+abort",
+   "observed": {
+    "pos": {
+     "result": "PASS",
+     "alive": true,
+     "obs": "running",
+     "state": "PASS",
+     "abort": false
+    },
+    "neg": {
+     "result": "FAIL",
+     "alive": true,
+     "obs": "running",
+     "abort": true,
+     "origin": "VS-12"
+    }
+   },
+   "origin": "INTEGRATION",
+   "detail": [
+    "result expression is contract-replicated (verified statically in QO-12); check()/L/begin_case are actual; legs isolated on independent CaseLedger instances"
+   ]
+  },
+  "QO-12": {
+   "state": "PASS",
+   "expect": "STOP_OK+alive acceptance, helper present, call site bound, no original query in observation path",
+   "observed": {
+    "acceptance_expr": true,
+    "no_os_kill_in_helper": true,
+    "helper_present": true,
+    "call_site": true
+   },
+   "origin": "STATIC",
+   "detail": []
+  }
+ },
+ "abort": null,
+ "summary": {
+  "executed": 12,
+  "passed": 12,
+  "failed": 0,
+  "creations_total": 5,
+  "creations_ok": 5,
+  "aborted": false
+ }
+}

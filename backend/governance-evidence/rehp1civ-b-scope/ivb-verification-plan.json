@@ -1,0 +1,12 @@
+{
+ "schema": "ivb-verification-plan/v1",
+ "artifact": "ivb-verification-plan",
+ "authority": "DEC-REHP1C4BS-OD57",
+ "created_utc_observed": "2026-12-10T21:48:36Z",
+ "requirement_to_node": "each IVB-P01..P20 maps to explicit N_B nodeids (see traceability artifact); full 33-node inventory = stage-t-inventory verbatim digest b1a6de07",
+ "test_classes": "deterministic unit (schema/strictness, inventory, env, exceptions), integration (composite, e2e happy path), contract (verbatim component embedding), failure-path (contained, refused), concurrency n/a (pure evaluator), recovery/association, negative controls (embedded-requirements refusal, acceptance-asserting refusal, success-with-violation)",
+ "regression_preservation": "4,935 baseline preserved (32-node mandatory inventory incl. all established controls; 2,190+12 N_A Tier-1; 371 Tier-2 -> projected 404; frozen skips unchanged)",
+ "projected_arithmetic": "collection 4,935 + 33 = 4,968 (if all N_B qualify); pre-declared expected counts per invocation per P15",
+ "input_integrity": "binds exact candidate commit/tree/parent, loaded+test source, config, env, deps, fixtures, invocation, exit status, collected set, outcomes, skips, raw evidence; no input mutation during qualifying run; no nonqualifying aggregation; no auto-rerun",
+ "future_gates": "implementation DEC -> immutable candidate -> publication+PR auth -> exact-head provider verification (7 contexts incl governance-accept semantic PASS) -> guarded merge -> fresh merged-main verification -> closure -> baseline promotion (separate)"
+}

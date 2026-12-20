@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1e0-architecture",
+ "schema": "evidence-custody-manifest/v1",
+ "created_utc_observed": "2026-12-12T13:39:04Z",
+ "root": "backend/governance-evidence/rehp1e0-architecture",
+ "note": "OD77 - REHP-1E integrated verification architecture + requirement ratification readiness: OD-E0-01 dual-digest governance ratified prospectively (canonical_set_sha256 nodeid-set-lf-utf8/v1 + collection_order_sha256 nodeid-order-lf-utf8/v1); OD-E0-02 Outcome B - broader REHP-1C parent FORMALLY CLOSED via create-only record on existing evidence; REHP-1B-H corrected to CLOSED; proposed 2-file 1E implementation boundary + 22-scenario acceptance inventory; REHP-1E source implementation NOT authorized; ECG-PCT/G1-R1 preserved",
+ "entries": [
+  {
+   "path": "authority-and-requirements.json",
+   "sha256": "95ecec8d140521c0702291aab578f86228bd08cb7822863768527c6ba2ab2aeb",
+   "bytes": 16580
+  },
+  {
+   "path": "serialization-governance.json",
+   "sha256": "c71943586fd33926cf4648350a65f355071e5f81d5ac4998f858ece499ac8049",
+   "bytes": 2360
+  },
+  {
+   "path": "rehp1c-parent-closure-record.json",
+   "sha256": "b99d2a1c155376a4931785d56e54374f578ec76a6b7c61e048da9170f7198a71",
+   "bytes": 2652
+  },
+  {
+   "path": "architecture-and-boundary.json",
+   "sha256": "0104c1fde48f498ad1d284dce5f42cc784a6cb050bd672261189c441af9e0350",
+   "bytes": 12242
+  }
+ ]
+}

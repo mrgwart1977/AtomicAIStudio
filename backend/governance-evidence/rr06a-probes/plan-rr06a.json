@@ -1,0 +1,63 @@
+{
+ "accepted_main": "59007da9555a15bccc320fbb01016c8c426c140c",
+ "candidate": {
+  "commit": "a533e1fcccabca102aa1c631d7f4d5ab016112ce",
+  "tree": "8f1bf0597be4abffe74972af4489626b3f892ecf"
+ },
+ "created_utc": "2026-12-03T04:49:46.999787+00:00",
+ "evidence_dir": "governance-evidence/rr06a-probes/",
+ "expected_observations": {
+  "H1_support": "post-kill immediate verify uncertain(ledger_busy); availability within ms-seconds; fold shows revoked event seq=2",
+  "H2_H3_support": "lock remains unavailable >10s after confirmed child exit",
+  "H4_support": "fold shows !=2 events or disposition != revoked after lock available"
+ },
+ "hypotheses": {
+  "H1": "cp.kill() + cp.wait() confirms process exit but OS handle teardown (byte-range lock release) lags; immediate verify_enrollment sees enrollment_locked -> S_UNCERTAIN(ledger_busy) envelope lacking historical_disposition -> KeyError",
+  "H2": "surviving descendant or inherited handle keeps lock file locked persistently",
+  "H3": "production defect: lock not released by OS after confirmed termination (persistent leak)",
+  "H4": "publication/ledger defect: event not committed before kill or fold inconsistent"
+ },
+ "isolated_probe_budget": 6,
+ "l91_executions": {
+  "accepted_main": 0,
+  "candidate": 0,
+  "note": "predetermined reserve: up to 3 per commit only if probe outcomes leave mechanism ambiguous; expected unnecessary given seam/lock contract analysis"
+ },
+ "max_total_executions": 12,
+ "no_modification_boundary": "all harness code lives under governance-evidence/rr06a-probes/ (untracked); no tracked file touched; no test modification; isolated tmp roots; synthetic data only",
+ "planned_probe_executions": 4,
+ "probe_matrix": [
+  {
+   "budget_ms": 60000,
+   "desc": "spawn revoke_killable-equivalent harness on synthetic root; wait for holding.flag; cp.kill(); cp.wait(); immediately verify_enrollment once; then poll verify_enrollment every 50ms up to 10s recording first non-uncertain envelope and elapsed; record ledger fold event count/disposition",
+   "id": "P1",
+   "kind": "isolated_probe"
+  },
+  {
+   "budget_ms": 30000,
+   "desc": "same as P1 but verify_enrollment called BEFORE kill while child holds lock (confirm locked -> S_UNCERTAIN(ledger_busy) shape and absence of historical_disposition)",
+   "id": "P2",
+   "kind": "isolated_probe"
+  },
+  {
+   "budget_ms": 120000,
+   "desc": "repeat P1 up to 2 further iterations if needed to bound timing distribution (total P-family <= 3 runs in one harness execution)",
+   "id": "P3",
+   "kind": "isolated_probe"
+  },
+  {
+   "budget_ms": 30000,
+   "desc": "after confirmed termination, attempt _root_lock_acquire(create=False) directly to measure lock-availability latency independently of verify_enrollment",
+   "id": "P4",
+   "kind": "isolated_probe"
+  }
+ ],
+ "schema": "u5d0b-rr06a-diagnostic-plan/v1",
+ "stop_conditions": [
+  "lock never becomes available within 10s after confirmed termination (persistent -> H2/H3)",
+  "fold inconsistent or event missing (H4)",
+  "budget exhausted"
+ ],
+ "synchronization": "holding.flag/release.flag rendezvous + subprocess wait(); no sleep-as-sync; bounded poll only for availability-latency measurement",
+ "target_test": "tests/test_runtime_enrollment_u5d0b4.py::test_l91_forced_termination_during_publication"
+}

@@ -1,0 +1,71 @@
+=== REFERENCE INTEGRITY RECONCILIATION ===
+
+POPULATION MAP (exact, non-exclusive categories disclosed):
+- v2-era missing diagnostics: 23.
+- v3 newly surfaced digest divergences: 4 (v2 resolved without
+  corroboration — latent, not new loss).
+- Expanded disposition population: 27 = 23 + 4.
+- v3 intrinsic missing diagnostics: 10 (6 chain-limited present-
+  externally + 4 digest divergences).
+- v2-era 5 package-relative over-flags: all resolved_verified in v3
+  (subset of the 23).
+- Blocked formal-d: 1 (v2) -> non_manifest (v3); exec-log class,
+  not a manifest.
+- Digest-less placeholders: 2 (parallel classification, never
+  records).
+- v2 residual pseudo-lines: 5 = exec-log content; reclassified with
+  the file, pseudo=0.
+- rr07a digest-less CI records: 2 — counted in v3 `records`, in
+  external_ci detail, disjoint from missing population.
+
+DISPOSITION REGISTRY (sealed, R55B5): 27 entries — A×21 (retained
+artifact present + identity verified), C×5 (intentionally external:
+cross-clone external_retained ×2, CI artifact_ids ×2, downloaded:false
+nsis ×1), F×1 (a3 manifest transcription defect). Genuine loss: 0;
+unresolved mandatory: 0. Registry maps every diagnostic -> supported
+disposition + evidence + residual limitation.
+
+4 DIGEST DIVERGENCES (individual):
+1. a3-incident-inventory.json: declared 19526845e65b8336… (9,879 B)
+   vs retained 19526845e65d4a3f… (9,879 B). Retained bytes corroborated
+   by TWO independent sealed records (rehp1civ-a source-inventory E2 +
+   gen-1 inventory 4104bbfb). Declared digest appears nowhere else ->
+   manifest transcription defect. Disposition F. Original manifest
+   preserved byte-for-byte.
+2. rehp0-final manifest self-ref: multi-state record — incorrect_state
+   379f8b1e (3,204 B, documented 'never recorded into any evidence
+   artifact') + final_state 821e3459 (3,192 B, verified MATCH vs
+   retained). The retained file IS the final state. Disposition A.
+   v3 flags on first-sha-field precedence — conservative over-flag,
+   disclosed limitation L3.
+3. backend/governance/aec.py: declared candidate df11bee8… vs current
+   9bf86d40… — point-in-time ref to a mutable substantive file that
+   legitimately evolved post-candidate (REHP-1C-III ec31cd1 et al.).
+   Candidate bytes reconstructible from git object store at 0f73761c/
+   PR #245 tree — authoritative immutable source exists. Disposition C.
+4. backend/tests/test_governance_aec.py: declared b12a11bb… vs current
+   c00b589e… — same class. Disposition C.
+
+10 INTRINSIC MISSING DIAGNOSTICS: all 10 preserved in sealed v3 output
+(dispositions explain, never remove): attempt2 ×4 (A — verified
+present under ci-artifacts-pr221-f07ff11\attempt2), cross-clone ×2
+(C — verified sha+size in sibling AtomicAIStudio-h3i-r3), a3 (F),
+manifest-self (A), aec.py + test (C). None is mandatory evidence loss.
+
+ZERO-LOSS ACCEPTANCE: supported — every mandatory retained artifact
+accounted for; external refs not conflated with local bytes;
+transcription defect disclosed not concealed; candidate-state
+obligations individually addressed; no absence reclassified for
+convenience. ACCEPTED for canonical adoption purposes.
+
+RESIDUAL V3 LIMITATIONS (bounded, conservative-only):
+L1 namespace-ancestor bases unadmitted — affects 4 attempt2 refs;
+   consequence: flagged missing though verified-present; false
+   acceptance impossible (digest corroboration precedes resolution);
+   mandatory integrity unaffected; static disposition sufficient;
+   usage restriction: cross-base refs need disposition registry.
+L2 sibling-workspace bases unadmitted — affects 2 cross-clone refs;
+   same conservative direction; registry disposition suffices.
+L3 multi-state first-sha precedence — affects 1 record; flags on the
+   documented-incorrect digest while final_state verifies; disclosed.
+None undermines intended prospective authority. No v4 prepared.

@@ -1,0 +1,37 @@
+{
+ "artifact": "rehp1bh3-i-r3-gate0a-readiness",
+ "schema": "rehp1bh3ir3-readiness/v1",
+ "created_utc_observed": "2026-12-07T02:30:00Z",
+ "authorization": "DEC-REHP-567..596",
+ "gate0": "PASS - main 3628aa21e121c2fc7973f65f677c9654e0b1d101 tree b980dfc45d46f72ad33587b4c1f514063174cdab parents [b6c84b28,06be95b6] exact; PR231 MERGED; original H3-I worktree: 4 modified + 2 new + zero stashes + deterministic correction present; all 7 manifests re-hash MATCH; fingerprints MATCH; promotion chronology consistent (F-R1 -> PR CI -> merge 01:0x -> merged-main verify 01:58 -> promotion record 02:10Z); installer artifact 16020810195 identity-recorded only",
+ "three_way": {
+  "budget_ledger.py": "H3-I hunks @@-29 (import) + @@-849 (reserve headroom/custody wiring); H12-H1 docstring @@-873 - DISJOINT, 3-way merges cleanly",
+  "ecg_runner.py": "H3-I only (rework +273/-68 incl. custody calls, _maybe_engage_stop unchanged call shape) - copy preserved",
+  "ecg_spec.py": "H3-I only (+components field validation +44) - copy preserved + guard edit",
+  "test_governance_ecg.py": "both append at EOF (H3-I +25 TestEcgV2CustodyIntegration@@-661; H12-H1 +157 TestStopRevocationLinearization@@-665) - 3-way or ordered append, H12-H1 lines preserved verbatim",
+  "new_files": "execution_custody.py + test_governance_execution_custody.py - copy as-is"
+ },
+ "frozen_texts": {
+  "ECG-R14-amend": "The canonical aggregate of the normalized components declaration SHALL NOT exceed 4,096 encoded bytes (canonical_encode of the normalized components list). Validation SHALL refuse oversized aggregates before reservation, launch or any execution-associated evidence side effect; absent components imposes no aggregate; malformed or empty components are refused by existing entry validation; no truncation or silent normalization bypasses the bound.",
+  "ECG-R33-amend": "preserved from H12-H1 ratification (no re-wording)",
+  "H12-H1_preservation": "lineage.py untouched; budget_ledger.py docstring preserved; 4 TestStopRevocationLinearization identities preserved verbatim"
+ },
+ "capacity_derivation": "6 x 65,536 = 393,216 B mandatory headroom: six bounded record classes per reservation-lifetime = launch record + invocation occurrence + exit observation + capture records (stdout+stderr as one bounded capture class <=65,536 aggregate) + terminal record + receipt; each <= RECORD_BYTES_BOUND 65,536 canonical; plus reserve-side slack 8,192 for reservation+occurrence bookkeeping. Sufficiency conditional on components aggregate <=4,096 (the only unbounded spec-derived field inside these records). Directory entries bounded by existing per-dir bounds (LINEAGE_RECORDS_BOUND/NS dir bounds); concurrent outstanding commitments bounded by reservations capacity ledger (physical = committed bytes, future = reserved). STOP if components unbounded -> guard is the precondition.",
+ "guard_impl": "ecg_spec.py: after normalized components list, len(canonical_encode(norm)) > 4096 -> _reject('components: canonical aggregate exceeds 4096 bytes'); constant COMPONENTS_AGGREGATE_BOUND=4096 near CEILINGS; measured on encoded bytes not chars",
+ "N_frozen": {"N": 29, "original": 26, "K": 3, "K_identities": ["test_governance_execution_custody.py::TestComponentsAggregateGuard::test_boundary_4096_accepted", "test_governance_execution_custody.py::TestComponentsAggregateGuard::test_oversize_4097_refused", "test_governance_execution_custody.py::TestComponentsAggregateGuard::test_oversize_refused_before_reservation"], "original_26": "25 in test_governance_execution_custody.py + 1 TestEcgV2CustodyIntegration in test_governance_ecg.py (historical 20+6->25+1 deviation ratified bounded)"},
+ "corrections_frozen": ["import time added to test_governance_execution_custody.py imports (single line, DEC-575)", "components guard (DEC-577)", "three-way integration preserving H12-H1"],
+ "invocations": {
+  "E1-R3": "cd <wt>/backend; <orig>/.venv python -m pytest tests/test_governance_ecg.py tests/test_governance_publication.py tests/test_governance_lineage.py tests/test_governance_input_profile.py tests/test_governance_execution_custody.py -q --tb=long (expected 87+29=116)",
+  "formal": "A collect-only full / B focused 116 / C uem+tei+aec 97 / D verifier+reporter 87 / E four verify ops / F full suite with --jsonl canonical emitter if required by F67 else canonical=complete console+rs (F67 requires canonical per-node - pytest lacks jsonl emitter locally; CI reporter emits it. Resolve: Formal F uses `pytest --junitxml` for per-node canonical inventory + console; junitxml IS the local canonical mechanism (machine-readable per-node), established pre-execution)",
+  "formal_f_f67": "canonical per-node evidence mechanism = pytest --junitxml=<dest> (per-testcase records incl. skipped reasons) + complete console output; junit is a structured canonical inventory (not post-hoc reconstruction)"
+ },
+ "F62": "controlled integration source authority established - 3-way mapping above, no blind replacement",
+ "F63": "capacity derivation above - conditional on components guard (implemented this batch)",
+ "F64": "K=3 covers: exact 4096 boundary, 4097 oversize, refusal-before-reservation+no side effects; encoded-bytes-vs-chars covered by boundary construction",
+ "F65": "new worktree needs vendor/ffmpeg provisioning (gitignored) - same verified local copy path",
+ "F66": "preflight: all argv paths exist in worktree; imports verified (time added); expected 116; exit via code echo; unique destinations",
+ "F67": "canonical mechanism = --junitxml designated + console; no F57 exception",
+ "F68": "terminal custody acquires ns lock only; engage_stop post-finalize acquires root lock while holding none (callers verified unlocked); no ns->root inversion; lineage.py untouched",
+ "F69": "chronology reconciled; installer identity-recorded",
+ "disposition": "ALL P1-P30 PASS (P10/P13/P14 capacity conditional satisfied by guard) -> worktree creation authorized"
+}

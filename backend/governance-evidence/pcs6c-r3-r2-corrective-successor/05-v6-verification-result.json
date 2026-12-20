@@ -1,0 +1,10 @@
+{
+  "schema": "pcs6cr3r2-v6/v1",
+  "command": "python(3.12.16) -m unittest discover -s scripts/ci -p test_*.py",
+  "workdir": "AtomicAIStudio-r3r2 @ sealed source 2063895c",
+  "result": "Ran 136 tests in 341.183s — FAILED (failures=1)",
+  "failed": "test_S04_S09_long_single_line — AssertionError 'truncated' not found in 'err=ok out=empty'",
+  "analysis": "die-longline emits 1,572,864 chars stderr < 4,194,304-byte cap -> Write-SanitizedTail correctly reports 'ok' (no truncation required); the S04/S09 method's 'truncated' assertion is a TEST-SIDE EXPECTATION DEFECT; implementation behavior correct. Truncation path itself verified by S06 (die-big 4.9MB -> truncated) in the SAME run",
+  "binding": "result binds sealed source diff_sha256 2063895c",
+  "log_evidence": "v6-312.log retained .od141-work (outside tracked tree)"
+}

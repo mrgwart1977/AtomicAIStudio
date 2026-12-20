@@ -1,0 +1,75 @@
+{
+  "schema": "pcs6cr2-ledger/v1",
+  "executed": [
+    {
+      "id": "I1",
+      "build": 1,
+      "exit": 0
+    },
+    {
+      "id": "I2",
+      "smoke_exact": 5,
+      "result": "5 PASS"
+    },
+    {
+      "id": "I3",
+      "source_cold": 5,
+      "requests": "5 cold + 10 warm"
+    },
+    {
+      "id": "I4",
+      "frozen_cold": 10,
+      "requests": "10 cold + 20 warm"
+    },
+    {
+      "id": "I5",
+      "component": 12,
+      "detail": "3 CIM + 3 nvidia-smi + 3 ffmpeg + 3 where.exe"
+    }
+  ],
+  "totals": {
+    "launches": 20,
+    "cold": 15,
+    "warm": 30,
+    "components": 12,
+    "max_http_deadline_s": 60,
+    "smoke_timeout_s": 15
+  },
+  "anomalies": [
+    {
+      "event": "pwsh absent locally",
+      "disposition": "shell substituted powershell 5.1 (equivalent semantics); recorded as env difference",
+      "budget_impact": 0
+    },
+    {
+      "event": "harness em-dash encoding parse failure on first smoke attempt",
+      "disposition": "5 unexecuted parse-error attempts (no backend launched); rewritten ASCII-clean; retried 5/5",
+      "budget_impact": "0 launches (parser rejected before Start-Process)"
+    }
+  ],
+  "prohibited": {
+    "pytest": 0,
+    "collection": 0,
+    "tracked_edit": 0,
+    "commit": 0,
+    "push": 0,
+    "pr": 0,
+    "merge": 0,
+    "provider_occurrence": 0,
+    "dependency_download": 0,
+    "provider_call": 0,
+    "baseline_activation": 0,
+    "settings_mutation": 0,
+    "spending": 0
+  },
+  "budget_check": {
+    "launches": "20/20",
+    "smoke": "5/5",
+    "source_cold": "5/5",
+    "frozen_cold": "10/10",
+    "warm": "30/30",
+    "components": "12/20",
+    "build": "1/1",
+    "all_within": true
+  }
+}

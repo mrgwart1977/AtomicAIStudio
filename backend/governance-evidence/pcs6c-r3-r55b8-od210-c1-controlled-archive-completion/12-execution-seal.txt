@@ -1,0 +1,44 @@
+=== FINAL EXECUTION SEAL (§66-§70) ===
+
+SEAL BINDS:
+authority         OD210 + OD210-C1
+predecessor pkg   manifest 1cf65fd1cdb59d4c053167555aa35b85c444770b47248a8ef48bdd08ac51d808 (15/15)
+inventory         sha256 33142759db4fa3e29bbbfed3cbdc7dd5f60f6c70561f9fe5d9f41d70659386df
+                  3,926 files / 3,182 objects / 744 dup refs /
+                  2,584,151,598 B unique
+index             707,927 B  sha 67a39a984d62dc9bbcce2c2a3aadd8fd7b18cd5c92b239af6877138a6f1d2f22
+metadata            786 B  sha b1bd3b923df4b58f81fdcffe4e2ec2e24aa3efd8dd19f4fad6ffdbb3d960274b
+driver            .od210-work\od210c1_archive_driver.py
+                  sha256 d6eeddcdc058f4e83ad78d370a2d9311f6ad9856bed755c3f56c0adbd804320f
+                  (statically reviewed; no behavioral test run)
+destinations      D:\AtomicAIStudio\EvidenceArchive\pcs6c-r3-complete-plaintext
+                  E:\AtomicAIStudio\EvidenceBackup\pcs6c-r3-complete-plaintext-backup
+volumes           D=5E903D13 (Disk0 WD10EZEX) E=B656AADA (Disk2 Toshiba USB3)
+layout            objects\<sha256> CAS + archive-index.jsonl +
+                  execution-metadata.json at genroot
+temp arch         objects\.tmp-<uuid8>-<sha> → MoveFileExW(f=0)
+limits            writes ≤12,740 (admitted 12,739); vreads
+                  ≤6,368 (admitted 6,368); duration ≤3,600 s
+                  combined; retries 0; occurrences 1+1
+procedures        preflight (serial, absent-checks, reparse,
+                  capacity ≥2.66 GB) → 3/4 dir creates →
+                  per-object: stat→tmp-create→stream-copy+
+                  inline-sha→size/sha check→tmp verify-reread
+                  →no-overwrite rename→count; index+meta via
+                  O_EXCL create+verify; structure enumeration.
+stop conditions   source/stat/sha/size mismatch, collision,
+                  reparse, serial/capacity failure, ceiling or
+                  duration exhaustion, unexpected behavior —
+                  §91 all armed; on stop: preserve completed
+                  objects + failure evidence, delete only own
+                  in-flight .tmp, report; no retry.
+backup clause     independent occurrence post-primary-verify;
+                  source = verified primary objects + primary
+                  index/meta bytes (byte-identical transfer).
+
+ADMISSION RESULT (§70): see bottom — Gates 0–4 passed by
+files 01–08; Gate-5 prerequisites 09–12 complete.
+
+GATE 5 PASS — EXECUTION ADMITTED
+  (recorded post-verification; actual write counts pending
+   execution — reported in 13/14)

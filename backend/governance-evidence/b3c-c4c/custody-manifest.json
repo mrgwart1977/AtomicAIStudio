@@ -1,0 +1,26 @@
+{
+  "artifact": "c4c-custody-manifest",
+  "schema": "b3c-c4c-custody/v1",
+  "created_utc": "2026-12-05T05:54:00Z",
+  "scope": "complete C-IV-C evidence custody — stage A reconciliation through stage E readiness",
+  "artifacts": [
+    {"path": "backend/governance-evidence/b3c-c4c/gate0a-premerge-checkpoint.json", "sha256": "75321f20358873d416849416af7343712a8c6ae4f23e2ad8abdbf6a808050f63", "bytes": 5276, "role": "gate-0a checkpoint (deliverable 1)"},
+    {"path": "backend/governance-evidence/b3c-c4c/j1-j12-final-reconciliation.json", "sha256": "9329676bd6c4b9f5672978a71700ec3f25b9f0aa1ab028f271ab411bc8ca0e45", "bytes": 17070, "role": "J1-J12 reconciliation + J1 chronology + J2 deviation + J3 budget + J4 equivalence + J5 local A-E + J6/J7 formal-F + J8 deps + J9 anchors + J10 perf + J11 preservation + J12 readiness (deliverables 2-10)"},
+    {"path": "backend/governance-evidence/b3c-c4c/local-env-inventory.txt", "sha256": "1b88fdf8c76126f8918ec5751dd94e75ef44eb3023640704eb1cfa0e4cf3d930", "bytes": 744, "role": "J8 local resolved inventory (deliverable 9)"},
+    {"path": "backend/governance-evidence/b3c-c4c/merge-identity-checkpoint.json", "sha256": "1088e78e07b98b7435203cd0ec2421bf6639167020f51f3b5fd4a937c950bdaf", "bytes": 1474, "role": "merge command evidence + merged-main identity (deliverables 11-12)"},
+    {"path": "backend/governance-evidence/b3c-c4c/merged-main-verification.json", "sha256": "d915ab3b2743bf8d95391bd77a630ead7ff72923b7d96bc859339f022a3c3a83", "bytes": 4565, "role": "Stage C verification + both canonical sessions + packaging (deliverables 13-15)"},
+    {"path": "backend/governance-evidence/b3c-c4c/checkpoint-and-membership-promotion.json", "sha256": "f9ffa33c239a337e835a7f6757bcd043b32a695c8e60fa5641683a4f63fe736f", "bytes": 2512, "role": "Stage D promotion record (deliverables 16-17)"},
+    {"path": "backend/governance-evidence/b3c-c4c/pr220-supersession-readiness.json", "sha256": "f78dbb162cb0dcbefaabc29e9d1879801dad761f52357d78ddf4f6403791aba8", "bytes": 2154, "role": "PR #220 supersession readiness (deliverable 18)"},
+    {"path": "backend/governance-evidence/b3c-c4c/c4d-closure-readiness.json", "sha256": "35271212eb7cf2063fb5ec117bbe7223ed4832d9db1c510ea29e3e7bed025d50", "bytes": 2597, "role": "C-IV-D consolidated closure readiness (deliverable 19)"}
+  ],
+  "upstream_evidence": {
+    "b3c-c4b_integration_dir": "gate0a 44399004(4886B) i1-i12 3786b485(6110B) spec 2e193fdf(6939B) custody 154270c1(5323B) readiness c329d3bf(2771B) + 14 formal/*.txt incl preserved attempt-1 aebc8a46(356555B exit1)",
+    "local_canonical": "backend/governance-evidence/c4b-integration-evidence.jsonl ae332052586cb0decfe435e3e58d992dac0d3b157f03285693debf44f77070e4 (2846682B)",
+    "pr223_ci": "ci-artifacts-pr223-e2bdfa0/: evidence-312 1d14bdb4(2845560B) evidence-314 83946e62(2845560B) + backend-312.log + backend-314.log",
+    "merged_main_ci": "ci-artifacts-merged-main-da6246a/: evidence-312 ee916ea2(2845560B) evidence-314 d60299a6(2845560B) + backend-312.log(19080L) + backend-314.log(19087L) + package.log(931L) + NSIS setup.exe d51dffe6(76720855B)"
+  },
+  "distinguish_archive_vs_extracted": "artifact directories are the downloaded archives; contained .jsonl files are extracted evidence, hashed separately",
+  "post_promotion_fingerprints": {"multiset": "586785c5d8cdb830bbf7e91e049b7203b03b117bf2074d00b78cc7f7d4ee79a1 MATCH", "pathbound": "314212c77afd82c63d0dc55bfd15ef31f48bf802b40f2eb95620bef956167f14 MATCH"},
+  "principles": "P1-P10 applied: real exit statuses, create-only unique paths, exec-ids pre-allocated, no runnable .py evidence under backend/, complete in-invocation reporting, authorization discipline, canonical/failed/incomplete classification, full identities, artifact association, historical isolation",
+  "no_overwrite_no_fabrication": true
+}

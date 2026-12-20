@@ -1,0 +1,13 @@
+{
+  "schema": "pcs6cr3r3-verif/v1",
+  "v1": "predecessor+source+env reconciled",
+  "v2": "boundary: test-file-only edits; ci.yml byte-identical",
+  "v3": "n/a — ci.yml unchanged (OD141 PARSE-OK preserved)",
+  "v4": "3/3 PASS",
+  "v5": "sealed 0c6ecf6b (supersedes OD141 2063895c only by test-file delta)",
+  "v6": "138/138 PASS 3.12.16 (27 nested smoke executions)",
+  "v7": "138/138 PASS 3.14.7 (27 nested)",
+  "v8": "invariants: 2-file boundary, secrets absent, budgets within, clean state",
+  "v9": "successor 55c0c2301cb4ea33b703d08bedfcfac651057401 created",
+  "binding": "both suites bound identical sealed content f8a8d842+33add6aa"
+}

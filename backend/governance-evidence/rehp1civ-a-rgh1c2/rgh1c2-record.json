@@ -1,0 +1,29 @@
+{
+ "artifact": "rehp1civ-a-rgh1c2-record",
+ "schema": "rehp1civ-a-rgh1c2/v1",
+ "created_utc_observed": "2026-12-09T16:05:00Z",
+ "decision_identity": "DEC-RGH1C2-OD25 — two-track RGH execution + native governance hardening (namespace verified; bound to OD17→OD24 chain)",
+ "two_track": "Track A evidence durability/permanent recovery DEFERRED (owner lacks two independent secure USB devices; S1-O + permanent KC-02/KC-03 remain open obligations — durability risk accepted temporarily); Track B native governance + CI acceptance proceeds now. Final RGH-1D blocked until Track A completes.",
+ "BK_requirements": "BK-01 dual-PIPESTATUS (S6 finding: age exits 0 on upstream failure); BK-02 atomic create-only publication (S9 finding: age -o overwrites — wrapper exclusive-create required); BK-03 independent member validation (bsdtar insufficient); BK-04 execution lease; BK-05 exact inventory reconciliation incl. drift detection; BK-06 interruption containment; BK-07 external trusted digest; BK-08 representative-volume verification; BK-09 Windows fs validation (ADS/reparse/reserved names); BK-10 fail-closed state machine — FROZEN as Stage B1 activation requirements",
+ "gate0": "PASS — remote main 715d2cac; 24 packages / 107 entries zero-mismatch; worktree b6c84b28 preserved; local main 3fecfeda",
+ "NG01_strict": {
+  "preflight": "ruleset 26991619 recovered (deletion + non_fast_forward + pull_request + required_status_checks); zero open PRs → no stale-candidate conflict; immutable-candidate policy reaffirmed",
+  "mutation": "PUT /repos/mrgwart1977/AtomicAIStudio/rulesets/26991619 — complete object preserved, single field changed",
+  "result": "strict_required_status_checks_policy false→true; SEMANTIC DIFF = exactly one field, zero collateral"
+ },
+ "NG02_shapin": {
+  "preflight": "ci.yml only workflow; all 20 uses: are full 40-char SHAs; no local actions, no reusable workflows → compatible, no tracked changes needed",
+  "mutation": "PUT /repos/.../actions/permissions {enabled:true, allowed_actions:all, sha_pinning_required:true}",
+  "result": "sha_pinning_required false→true; enabled+allowed_actions preserved verbatim"
+ },
+ "final_reconciliation": {
+  "strict": true, "sha_pinning": true,
+  "required_checks": "all 6 contexts @integration 15368 preserved (backend 3.12/3.14, frontend, tauri-check, package, changes)",
+  "pull_request": "approvals=0, thread-resolution, unattributed-change approval — preserved",
+  "deletion+non_ff": "preserved", "bypass": "[]", "enforcement": "active",
+  "allowed_actions": "all preserved (OD-F)", "merge_methods": "merge/squash/rebase preserved", "approvals": 0
+ },
+ "NG_matrix": {"NG01":"PASS","NG02":"PASS","NG03":"PASS (26991619)","NG04":"PASS","NG05":"PASS (6 contexts@15368)","NG06":"PASS","NG07":"PASS (empty bypass)","NG08":"PASS","NG09":"PASS","NG10":"PASS","NG11":"PASS (exact single-field diffs)","NG12":"PASS (zero collateral)","NG13":"PASS (main 715d2cac)","NG14":"PASS (worktree preserved)","NG15":"PASS (24/107 custody)","NG16":"PRESERVED (deferral)","NG17":"RECORDED (dynamic enforcement not exercised — no test PR/CI)","NG18":"PRESERVED"},
+ "limitations": "settings verified by configuration only — no live enforcement exercised (no test PR/push/dispatch authorized); strict-checks+sha-pinning do NOT resolve classifier fail-open risk — RGH-1C3 required; durability SPOF persists on local disk until Track A",
+ "disposition": "PASS — both authorized native mutations applied+verified, all protections preserved"
+}

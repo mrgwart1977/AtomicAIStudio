@@ -1,0 +1,20 @@
+{
+  "event": "push",
+  "fallback_reasons": [],
+  "file_count": 4,
+  "files": [
+    ".github/workflows/ci.yml",
+    "backend/governance/environment.py",
+    "backend/tests/test_governance_environment.py",
+    "backend/tests/test_governance_verifier.py"
+  ],
+  "groups": {
+    "backend": true,
+    "frontend": true,
+    "package": true,
+    "tauri": true
+  },
+  "schema": "ci-classify/v1",
+  "status": "ok",
+  "unknown_paths": []
+}
