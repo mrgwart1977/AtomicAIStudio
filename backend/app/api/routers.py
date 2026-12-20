@@ -76,6 +76,7 @@ from app.schemas.api import (
     ManagedCopyReleaseOut,
     ModelArtifactDetailOut,
     ModelArtifactOut,
+    ModelAdoptRequest,
     ModelCatalogEntryOut,
     ModelImportOut,
     ModelImportRequest,
@@ -1935,6 +1936,80 @@ def remove_model(model_key: str, request: Request, db: Session = Depends(get_db)
         raise HTTPException(422, str(exc)) from exc
     db.commit()
     return result
+
+
+@api_router.get("/api/models/{model_key}/local-detect")
+def model_local_detect(model_key: str, request: Request,
+                       db: Session = Depends(get_db)):  # noqa: B008
+    """OD221 — cheap presence probe for the adopt affordance: existence +
+    declared size at the canonical managed location. No hashing."""
+    from app.domain import model_adopt
+    spec = model_catalog.get(model_key)
+    if spec is None:
+        raise HTTPException(404, "unknown model")
+    return model_adopt.detect_local(db, request.app.state.settings, spec)
+
+
+@api_router.post("/api/models/{model_key}/adopt")
+def adopt_model(model_key: str, request: Request,
+                body: ModelAdoptRequest | None = None,
+                db: Session = Depends(get_db)):  # noqa: B008
+    """OD221 — queue a durable ops.model.adopt job: register a catalog
+    model from already-on-disk bytes. Zero network — mode "managed"
+    verifies files already in the models folder; mode "path" verifies +
+    copies one user-pointed file. Same guards as install."""
+    from app.domain.model_import import ImportRefused, validate_source_path
+
+    spec = model_catalog.get(model_key)
+    if spec is None:
+        raise HTTPException(404, "unknown model")
+    if spec.support == "planned":
+        raise HTTPException(
+            422, f"{spec.display_name} is a planned {spec.modality} model — no local support in this build")
+    if not spec.license.get("commercial_ok", True):
+        raise HTTPException(422, f"{spec.display_name} is license-restricted and cannot be installed")
+    if not spec.files:
+        raise HTTPException(422, f"{spec.display_name} has no adoptable artifact in this build")
+
+    body = body or ModelAdoptRequest()
+    mode = body.mode or "managed"
+    if mode not in ("managed", "path"):
+        raise HTTPException(422, "mode_not_supported")
+    resolved: str | None = None
+    if mode == "path":
+        try:
+            resolved = str(validate_source_path(body.path or ""))
+        except ImportRefused as e:
+            raise HTTPException(422, e.code) from None
+        if len(spec.files) != 1:
+            raise HTTPException(422, "multi_artifact_unsupported")
+    elif body.path:
+        raise HTTPException(422, "unexpected_path")
+
+    installs = model_files.installs_by_key(db)
+    cur = installs.get(model_key) or {}
+    if cur.get("status") == "installed":
+        raise HTTPException(409, "model is already installed")
+    in_flight = db.execute(
+        select(GenerationJob).where(
+            GenerationJob.adapter_id.in_(
+                ("ops.model.download", "ops.model.adopt")),
+            GenerationJob.model_key == model_key,
+            GenerationJob.status.in_(("queued", "running")),
+        )
+    ).scalars().first()
+    if in_flight is not None:
+        raise HTTPException(409, "an install or adoption for this model is already in progress")
+    job = request.app.state.job_engine.enqueue(
+        db, project_id=None, adapter_id="ops.model.adopt", kind="model_adopt",
+        request={"model_key": model_key, "mode": mode,
+                 **({"source_path": resolved} if resolved else {})},
+        idempotency_key=f"modeladopt:{model_key}:{new_id()[:8]}",
+        model_key=model_key,
+    )
+    db.commit()
+    request.app.state.job_engine.wake()
+    return {"job_id": job.id, "status": job.status}
 
 
 @api_router.put("/api/settings/models-dir", response_model=ModelsDirOut)

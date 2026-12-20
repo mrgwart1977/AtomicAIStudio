@@ -1075,6 +1075,21 @@ export interface ModelInstall {
   created_at?: string | null;
 }
 
+/** OD221 — presence probe for the adopt affordance (existence + size
+ *  only; the adopt job re-verifies every byte). */
+export interface ModelLocalDetectOut {
+  model_key: string;
+  files: Array<{
+    name: string;
+    role: string;
+    present: boolean;
+    size_bytes: number;
+    expected_bytes: number;
+    size_match: boolean;
+  }>;
+  all_present: boolean;
+}
+
 export interface ModelCatalogEntry {
   key: string;
   display_name: string;
