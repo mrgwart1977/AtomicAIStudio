@@ -1,0 +1,32 @@
+=== R56 PREDECESSOR VERIFICATION + STARTING CUSTODY
+(§6-§16, GATE 0) ===
+
+R56 PACKAGE (§6) — VERIFIED LIVE:
+manifest sha256
+7903c733416ea0f188a3ef271b04df5434a925835d39f4aca1a31115b4ac9449
+— EXACT match to admitted value; sha256sum -c: 19/19 OK;
+physical files: 20 (19 members + manifest). No sealed-
+package modification.
+
+NEAREST PREDECESSORS (§9-§11) — re-verified live
+(bounded, create-only reads):
+  OD212    4330ecef… 18/18 OK, 19 physical — EXACT
+  N1       dededf1b… 20/20 OK, 21 physical — EXACT
+  OD211-C1 2c3e9e79… 18/18 OK, 19 physical — EXACT
+EARLIER (§12): R55C ef58e7e3…, OD210-C1 f8c33752…,
+R55B8 1cf65fd1…, R55B7 470bef79…, R55B6 165a7232…,
+R55B5 b7906567…, R55B4 0ec01fc6… — preserved via existing
+sealed verification evidence (§12 permits; no repeated
+cycles). Predecessor manifests verified within their own
+sealed packages.
+
+STARTING CHECKPOINT (§13) — verified arithmetic:
+  217 | 3,347 | 3,143 | 3,137 | 3,169 | 3,171 | 2,996
++19 SEMANTIC CONTRIBUTION (§14): R56 = 19 manifest
+members / 20 physical; semantic +19 under every model.
+The 3,774 published evidence files are COPIES of existing
+evidence — 0 new historical entries (§14 honored).
+NINE VARIANCES recomputed: 204|210|178|176|−26|−28|+32|
++34|+2 — ALL HOLD on absolutes.
+Measured boundary: 2,996 through R55B4; provisional
+carry-forward 3,171; no canonical invocation/v4 (§16).

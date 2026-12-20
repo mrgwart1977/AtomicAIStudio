@@ -1,0 +1,39 @@
+=== REPOSITORY + CANDIDATE AUTHORITY (§42-§50, GATE 1) ===
+
+REMOTE MAIN (§42) — ls-remote verified NO DRIFT:
+  21c84a6ce0ac582be22a2eb2e8159cf813cd3564
+  tree fd4280cbf49798afae5f5a7adcd98584db01b26d
+  parents [7eeaff37f3623e2a6fe0446da9be2fc88c661cbd,
+           da358b48983f279afa13f79fd9e7bcceea96c396]
+  PR #253; CI authority 49464062375/1.
+
+SUBSTANTIVE (§43): 7eeaff37 / d6e9db73 / PR #252 /
+CI 49453834993/1 / baseline 5,285 / secondary 394 /
+2,190+12 / Tier-1 d3b7d962 / 2026-12-15T04:11:37Z —
+preserved; no promotion.
+
+CANDIDATE (§44) — remote-verified exact:
+  6d4d73f8909d2e232f194bc4d24218d87ff09c97
+  tree 702b4f15770ddfedb47b1dd1ece6cf3fe3c2735a (full)
+  parent 21c84a6ce0ac582be22a2eb2e8159cf813cd3564
+
+BRANCH (§45): pcs6c-r3-r56-evidence-publication →
+6d4d73f8 EXACT (ls-remote). No new/replace/force/delete.
+
+PR #254 (§46) — verified: OPEN; not merged; not closed;
+not draft; head branch pcs6c-r3-r56-evidence-publication @
+6d4d73f8; base main @ 21c84a6c; evaluated merge ref
+3b52226b5beeac7b96dd23100cd8bd362eb69386 (pull_request
+synthetic merge — recorded, not mislabeled as direct-head);
+mergeable=true. No PR mutation performed.
+
+WORKSPACES (§48-§49): historical b6c84b28 untouched (zero
+mutations); AtomicAIStudio-r56-pub preserved read-only —
+no materialization/staging/commit/repo-mutation; used for
+sealed-evidence reads only.
+
+CANDIDATE IMMUTABILITY (§50): CI runs against the
+existing immutable candidate; zero changes to code,
+evidence, workflow, deps, config, cache, history.
+
+AUTHORITY DRIFT CHECK: NONE — all anchors exact.

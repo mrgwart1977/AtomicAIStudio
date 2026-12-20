@@ -1,0 +1,27 @@
+=== REMOTE-CONTENT VERIFICATION (§123-§124) ===
+
+REF BINDING: ls-remote
+refs/heads/pcs6c-r3-r56-evidence-publication =
+6d4d73f8909d2e232f194bc4d24218d87ff09c97 — exact.
+
+PROVIDER-SIDE ENUMERATION (not commit-reference alone):
+GitHub API recursive tree on pushed tree
+702b4f15770ddfedb47b1dd1ece6cf3fe3c2735a:
+  blob entries under backend/governance-evidence/ = 3,774
+  path-set == frozen allowlist EXACTLY (diff = 0)
+  per-blob sha1 == local staged index sha1 for ALL 3,774
+  (mismatches = 0)
+Chain: source bytes → git hash-object → staged index →
+commit 6d4d73f8 → remote branch head → remote tree/blobs —
+cryptographically bound end-to-end, byte-exact.
+
+EFFECT: the retained evidence stream now EXISTS on the
+remote as first-class blob/tree content (public repo) — the
+N1 completion package + OD212 package are part of it (see
+11-external-custody). Branch-level remote custody
+established; main-level integration NOT established —
+ruleset protection held: failed required contexts blocked
+merge path (correctly — no bypass attempted).
+
+Archive-only 151 binaries correctly ABSENT from remote
+(retention stays on D:/E: physical custody).

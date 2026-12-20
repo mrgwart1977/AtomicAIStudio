@@ -1,0 +1,38 @@
+=== EVIDENCE RETENTION + SUCCESSOR CUSTODY (§140-§148) ===
+
+SUCCESSOR PACKAGE (§140): this dir — prospective create-
+only namespace; zero sealed-predecessor modification.
+
+OUTPUT ADMISSION (§141): namespace = this dir only;
+artifact classes = admission/execution/acceptance/
+disposition records + manifest; write bounds ~20 members
++ manifest; protected-root exclusion honored (no writes
+outside admitted namespace); no-overwrite (all 'xb'/
+create-new files); finite disposition = E-class stream
+custody + successor durable obligation.
+
+REMOTE CI EVIDENCE (§143): run/job identities + conclusion
+records + exact error excerpts captured in members 07/09/
+10/11; provider retention not assumed indefinite — the
+authoritative local record is this package; no archive
+transfer (§40 honored).
+
+CUSTODY MATH (§144-§146): starting 217 / 3,347 / 3,143 /
+3,137 / 3,169 / 3,171 / 2,996. This package N=19 manifest
+members (00-18) + manifest = 20 physical. Contribution
++19 under each model (published remote copies of existing
+evidence are NOT new historical entries — §145):
+  packages 218 | ledger 3,366 | reconciled 3,162 |
+  v1 3,156 | v2 3,188 | v3 provisional 3,190 |
+  measured 2,996 (unchanged boundary).
+Nine variances recomputed on successor absolutes:
+  204 | 210 | 178 | 176 | −26 | −28 | +32 | +34 | +2 —
+  ALL HOLD (uniform +19 preserves every difference).
+
+MANIFEST CONVENTION (§147): sha256sum -b per member;
+manifest excludes itself; verify N/N.
+
+NO AUTO-PUBLICATION (§148): this package is NOT part of
+candidate 6d4d73f8; no commit/push authorized; durable
+disposition = single-copy C: stream pending separately
+gated successor stage — same class as R56 package.

@@ -1,0 +1,50 @@
+=== PROSPECTIVE OPERATION + CI ENVELOPE (§86-§92, GATE 3) ===
+
+OPERATION ENVELOPE (bounded; logical op classes):
+  workspace creation      1 (fresh clone dir — NOT worktree,
+    protects historical repo metadata)
+  repo acquisition        1 (fetch --depth 1 origin <sha>;
+    full identity+tree verified from commit object)
+  ref creation            1 local branch
+  file materialization    ≤3,800 copies (from historical
+    workspace sources — read-only sources preserved)
+  file verification       ≤3,800 sha checks
+  git staging             1 pathspec-from-file batch (exact
+    allowlist; no -A/wildcards)
+  diff inspection         1 full staged-diff verification
+  commit                  1
+  push                    1 (branch only; no force/main/tag)
+  PR creation             1
+  CI campaign             1 PR-triggered workflow run
+  CI monitoring           bounded polls, ≤ deadline
+  remote verification     ls-remote + api reads (bounded ≤30)
+  local evidence output   this package (19 files bound)
+
+OCCURRENCE CEILINGS (§87): workspace 1 | branch 1 |
+commit 1 | push 1 | PR 1 | CI campaign 1 logical —
+workflow topology reconciled: single ci.yml pull_request
+run; internal matrix: changes + backend-312(3sh+union) +
+backend-314(3sh+union) + frontend + tauri-check + package
++ governance-accept ≈ 12 job instances, 7 required
+contexts. Push-to-branch does NOT trigger (push:
+branches:[main]) — PR creation is the single trigger.
+Retries: 0.
+
+CI SAFETY (§89): standard backend/frontend/tauri/package
+checks — offline wheelhouse, no provider calls, no paid
+inference, no deployment, no spending; governance-accept =
+evaluation job (same restrictions).
+
+CAPACITY (§90): C: ~96 GB free; need = partial clone
+(~repo blobs at head ≈ ~1-2 GB) + 428 MB candidate +
+git objects ≈ <3 GB; network: fetch ~head-tree blobs +
+push ~430 MB (bounded by allowlist bytes + git overhead).
+
+DURATION: staging+commit ≤ ~5 min; push ≤ ~30 min bound;
+CI observation deadline = 90 min from PR creation (no
+indefinite polling, §91); total stage ≤ ~3 h wall.
+
+STOP CONDITIONS: §146-§147 all armed; specific =
+authority drift, workspace contamination, diff mismatch,
+ambiguous push, CI fail/incomplete-at-deadline,
+protection discrepancy, unexpected job population.

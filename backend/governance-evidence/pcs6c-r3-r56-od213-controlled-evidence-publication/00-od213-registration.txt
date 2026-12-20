@@ -1,0 +1,24 @@
+=== OD213 / R56 REGISTRATION (GATE 0, §1-§5, §136) ===
+Registered once. Bound to OD212 + OD211-C1-N1 + OD211-C1 +
+OD211 + OD210-C1 + OD210 + R55C + predecessors. Owner
+decision: CONDITIONAL R56 EXECUTION ONLY AFTER ALL
+MANDATORY ADMISSION CONDITIONS PASS. No retrospective
+authorization inferred.
+
+Admitted write namespaces (bound before output, §5/§151):
+  (a) this dir — create-only successor evidence, ~19
+      manifest members + manifest.txt
+  (b) .od210-work scratch (registry/allowlist scripts +
+      artifacts — established admitted scratch)
+  (c) NEW isolated publication workspace
+      C:\Projects\atomic-ai-studio\AtomicAIStudio-r56-pub
+      (verified absent at creation)
+Admitted remote mutations (explicitly bounded): ONE branch
+create+push, ONE commit, ONE PR, ONE CI campaign. All other
+classes read-only or prohibited (§172 roster).
+
+OD212 verified: manifest 4330ecefdbf8759bd3682ab706e0cfe9557be6cd82edcbc749b4519af31c47f3
+— 18/18 OK, 19 physical, 0 unexpected.
+Charter (OD212/13) reviewed: consistent with OD213; OD213
+controls where charter is silent (e.g., binary class
+boundaries refined by G-C10 — no expansion).

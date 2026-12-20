@@ -1,0 +1,38 @@
+=== LIVE BRANCH PROTECTION (§51-§55, GATE 1) ===
+
+RULESET (§51) — live re-verified read-only:
+"Atomic Dream Engine - Main Protection" id 26991619,
+enforcement active. Rules: deletion + non_fast_forward +
+pull_request + required_status_checks — unchanged from
+OD213 admission.
+
+SEVEN-CONTEXT ROSTER (§52) — exact names + provider:
+  changes              GitHub Actions job (ci.yml, changes)
+  frontend             GitHub Actions job (ci.yml, frontend)
+  tauri-check          GitHub Actions job (ci.yml, tauri)
+  package              GitHub Actions job (ci.yml, package)
+  backend (3.12)       union job (ci.yml, backend-312)
+  backend (3.14)       union job (ci.yml, backend-314)
+  governance-accept    aggregate job (ci.yml, accept)
+Evaluation ref: pull_request merge ref (PR-scoped checks);
+required semantics: non-failure (success/neutral/skipped
+satisfy; failure blocks; missing blocks).
+
+ORIGINAL CAMPAIGN RESULT (§53) — exact individual
+statuses preserved:
+  changes        EXECUTED success
+  backend (3.12) EXECUTED success (3 shards + union)
+  frontend       SKIPPED (path filter) — not executed
+  tauri-check    SKIPPED (path filter) — not executed
+  package        SKIPPED (path filter) — not executed
+  backend (3.14) FAILED (post-action; union)
+  governance-accept FAILED (needs-propagation, exit 1)
+  = 5/7 satisfied (2 executed + 3 skipped-neutral); 2/7
+  failed. Skipped checks reported AS skipped — never as
+  executed PASS (§53/§93 honored).
+
+PROTECTION CHANGES (§54): none — live contract identical
+to admitted contract (context names, provider, ref
+semantics unchanged). NO BYPASS (§55): no disable, no
+artificial status, no settings change, no admin path, no
+stale-result substitution.

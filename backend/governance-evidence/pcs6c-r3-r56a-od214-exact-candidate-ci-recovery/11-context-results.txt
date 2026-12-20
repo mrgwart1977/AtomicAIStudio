@@ -1,0 +1,31 @@
+=== REQUIRED-CONTEXT RESULTS — BOTH ATTEMPTS (§88-§95,
+§100, GATE 5) ===
+
+EXACT CONTEXT ACCOUNTING (provider = GitHub Actions job on
+PR #254 / candidate 6d4d73f8 / merge ref 3b52226b):
+
+  context          | attempt 1        | attempt 2
+  -----------------|------------------|----------------
+  changes          | EXECUTED success | EXECUTED success
+  backend (3.12)   | EXECUTED success | EXECUTED success
+  frontend         | SKIPPED-neutral  | SKIPPED-neutral
+  tauri-check      | SKIPPED-neutral  | SKIPPED-neutral
+  package          | SKIPPED-neutral  | SKIPPED-neutral
+  backend (3.14)   | FAILURE          | FAILURE
+  governance-accept| FAILURE          | FAILURE
+
+Executed-success contexts: 2 (changes, backend (3.12)).
+Permitted skipped-neutral: 3. Failed: 2.
+ALL SEVEN SATISFIED: NO — backend (3.14) +
+governance-accept failed on BOTH attempts (§92/§95
+predicate NOT met → successor acceptance REJECTED).
+
+HISTORICAL vs SUCCESSOR (§89): original attempt-1 result
+preserved separately — NEGATIVE R56 outcome unchanged;
+attempt-2 evidence does not overwrite attempt-1 records
+or reclassify R56.
+
+FINAL AUTHORITY REVALIDATION (§100) — post-completion:
+main 21c84a6c | branch 6d4d73f8 | PR #254 OPEN head
+6d4d73f8 | ruleset unchanged | candidate immutable —
+ZERO drift; results bind the exact immutable candidate.

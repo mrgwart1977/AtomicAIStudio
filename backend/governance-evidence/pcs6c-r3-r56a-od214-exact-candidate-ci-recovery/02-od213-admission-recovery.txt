@@ -1,0 +1,62 @@
+=== OD213 ADMISSION DISPOSITIONS — RECOVERED FROM SEALED
+R56 EVIDENCE (§17-§27, GATE 0) ===
+
+SOURCE/TRANSFER-READ AUTHORITY (§18-§20) — recovered from
+sealed R56 member 02-read-reconciliation.txt:
+  projected ≈161 (80 primary + 81 backup); actual 185
+  (primary 100 + backup 85); bridge +24 =
+    19 terminal double-reads + 2 inventory loads +
+    2 backup blob loads + 1 termidx row-parse — EVERY
+    component identified, zero unexplained remainder.
+  ORIGINAL-NUMERICAL STATUS (§19): classification (C) —
+    "≈161" was a projection WITHOUT the independently
+    bounded maximum the OD211-C1-N1 §72 contract required;
+    no numeric ceiling existed, no headroom reuse occurred
+    (491-write/246-vread/300s ceilings are different
+    classes). Every actual read was admitted-class.
+  MATERIALITY: none — admission-control precision
+    deficiency at seal level; not an execution-envelope
+    violation (no binding maximum existed to exceed).
+  i16 STATUS (§21): REGISTERED F-2-849 i16 —
+    CLOSED-RECONCILED (sealed R56 files 02 + 13). Not
+    inferred from i17's existence; exact clause bound.
+    Historical deficiency preserved; no waiver.
+
+EXTERNAL-RECORD CONVENTION (§23): recovered from R56
+member 03-external-custody.txt — owner-admitted via
+OD211-C1-N1 §§64-65 + §§146-147 + approved acyclic
+architecture; temporary single-copy stream custody
+expressly permitted pending this publication stage;
+local-plus-remote retention accepted as the admitted
+completion mechanism (remote-git ≠ second local disk —
+limitations preserved).
+
+VISIBILITY (§24): public — RE-VERIFIED live via gh api:
+visibility="public". Determination used for OD213: same.
+No material disclosure deficiency (G-C10 adjudicated all
+flags; no undisclosed-sensitive content).
+
+SEVEN-CONTEXT ROSTER + PROVIDERS (§25): recovered R56
+member 04-repo-protection.txt: changes, frontend,
+tauri-check, package, backend (3.12), backend (3.14),
+governance-accept — provider GitHub Actions ci.yml,
+ruleset 26991619 enforcement. Re-verified live (file 07).
+
+R56 FILE-17 DECISIONS (§8): requests D1 i17-disposition /
+D2 PR+branch retention / D3 successor custody + R57/R58.
+OD214 answers: D1→Option B re-campaign; D2→preserved
+(PR/branch retained, no deletion/merge/close); D3→R56A
+records this package's finite disposition; R57/R58 remain
+gated. OD214 controls; no residual ambiguity.
+
+FINITE SUCCESSOR RETENTION (§26/§39): R56 package (20
+physical, post-candidate) single-copy on C: — SAME E-class
+as predecessors; R56A package identical class; remote CI
+evidence = provider-retained + locally recorded identities;
+final acceptance attestations = stream members; future
+R57/R58 evidence = separately gated. No blanket exemption
+— each generation carries forward ONE bounded obligation;
+no new archive/publication cycle created (§40-§41).
+
+GATE 0 COMPLETION (§27): all predicates PASS — no
+material unresolved deficiency blocks OD214.

@@ -1,0 +1,26 @@
+=== ACTUAL INITIATION (§81-§84, GATE 4) ===
+
+FINAL PRE-EXECUTION VERIFICATION (§81) — all PASS:
+main 21c84a6c | branch 6d4d73f8 | PR #254 OPEN head
+6d4d73f8 | ruleset unchanged | run 50570729319 attempt=1
+completed/failure (no intervening rerun) | no unresolved
+predecessor deficiency | envelope complete.
+
+ONE INITIATION (§82) — the sole admitted remote mutation:
+  Request: POST
+    /repos/mrgwart1977/AtomicAIStudio/actions/runs/
+    50570729319/rerun  (full-rerun, all jobs — NOT
+    failed-job-only)
+  Timestamp: 2026-12-20T03:34:15Z
+  Result: HTTP accepted (empty {} body) — UNAMBIGUOUS
+  Returned identity: run 50570729319 → run_attempt 2
+    (verified +8s: status in_progress, head_sha 6d4d73f8)
+
+SUCCESSOR IDENTITY (§84) — bound:
+  run 50570729319 attempt 2 | same workflow 411668112
+  (ci.yml at candidate commit) | event pull_request |
+  head_sha 6d4d73f8 exact | evaluated ref = PR #254 merge
+  3b52226b (synthetic — correctly labeled) | job roster =
+  13-instance topology | 7 required contexts.
+
+Initiation requests used: 1/1. Second initiation: none.

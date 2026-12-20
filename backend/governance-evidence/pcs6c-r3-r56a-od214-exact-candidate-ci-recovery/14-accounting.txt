@@ -1,0 +1,45 @@
+=== EXACT OPERATION ACCOUNTING (§162-§165) ===
+
+ADMITTED ACTUALS vs BOUNDS:
+  read-only predecessor verifications     ~12 (manifests
+    + sealed evidence reads)              bounded
+  read-only repo/protection/CI queries    ~20 (ls-remote,
+    gh api, pr view)                      ≤30
+  existing log acquisitions               6 job logs +
+    metadata reads                        bounded
+  RERUN INITIATION REQUESTS               1/1
+  COMPLETE SUCCESSOR CAMPAIGNS            1/1
+  workflow occurrences                    1 (attempt 2)
+  run attempts                            +1 (attempt 2)
+  declared/instantiated/executed jobs     13/13/13 slots
+    (10 executed + 3 skipped)
+  successful jobs                         5 (changes,
+    3×3.12 shards, 3.12 union)
+  failed jobs                             5 (3×3.14 shards,
+    3.14 union, governance-accept)
+  skipped/neutral jobs                    3
+  required contexts                       7 (5 satisfied)
+  monitoring operations                   ~22 polls ≤60
+  artifact/metadata acquisitions          ~8 ≤30
+  local evidence-output files             19 members +
+    manifest                              create-only
+  duration                                ~30 min campaign;
+    stage ~1.5h
+  failures/suppressions/unexpected        0/0/0 local ops
+
+PROHIBITED-CLASS COUNTERS (§164): ALL ZERO — no new
+workspace/clone/branch/materialization/staging/commit/
+push/PR/workflow-mod/dep-mod/cache-manip/diagnostic/
+compilation/repair/retry/dispatch/force-push/main-push/
+branch-delete/PR-close/merge/ruleset-mod/check-bypass/
+substantive-change/ECG/historical-ws-mutation/
+protected-root-write/cleanup/overwrite/evidence-delete/
+reconstruction/archive-ops/canonical/crypto/private-id/
+tooling-op/provider-call/spending/integration/promotion/
+closure/REHP-4.
+The ONE rerun initiation is specifically authorized remote
+execution — not counted as prohibited mutation (§164).
+
+HISTORICAL COUNTERS (§165): preserved nonzero (i13
+1-byte create + delete; i16 seal-precision; i17 now 2
+occurrences) — not merged into OD214 actuals.

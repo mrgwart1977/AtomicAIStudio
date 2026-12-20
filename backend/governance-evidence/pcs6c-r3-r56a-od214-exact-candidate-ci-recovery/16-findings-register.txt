@@ -1,0 +1,25 @@
+=== FINDINGS REGISTER STATE (§107-§112) ===
+
+F-2-849 i17: **OPEN** — recurrence established (6/6 py3.14
+shard occurrences, identical post-action error, both
+attempts); scope = exact-candidate failed-CI acceptance +
+underlying cause; deterministic, not transient; candidate
+content excluded; mechanism hypothesized
+(pip-version-dependent cache-dir creation on 3.14 offline
+installs) unproven; no corrective work authorized.
+Reopening/escalation: any third occurrence class, new
+infra finding, or owner-directed investigation.
+
+F-2-849 i16: CLOSED-RECONCILED — historical seal-precision
+deficiency, +24 bridge bound, zero materiality.
+i15/i14/i13: CLOSED-RECONCILED-HISTORICAL — preserved
+exactly (i15: 1,761,603+1,761,602=3,523,205 B; i14
+boundary disposition + labeling controls; i13
+placeholder-create+delete 2 unauthorized ops, corrected
+Outcome-G class, reconstruction COMPLETE-VERIFIED).
+i7: OPEN — BOUNDED CONDITIONALLY NONBLOCKING, conditions
+and reopening triggers unchanged.
+Earlier findings: all preserved per §111.
+Controls C1–C5 + P1–P6 + §18 labeling: applied throughout
+OD214 — ledger-first, per-attempt admission, exact-path,
+create-only, stop-and-return, boundary labels.

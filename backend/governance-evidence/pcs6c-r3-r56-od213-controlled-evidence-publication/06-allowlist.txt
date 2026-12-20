@@ -1,0 +1,38 @@
+=== FROZEN PUBLICATION ALLOWLIST (GATE 3, §79-§85) ===
+
+FROZEN BOUNDARY: registry built at T0 before this package
+existed — 3,925 source files; publish subset = all
+non-binary members.
+
+ALLOWLIST ARTIFACT: r56-allowlist.jsonl — 3,774 rows
+sha256 dc38d21c081fde5c63e99b0ebf415db3b66978fd03e1ef803eddd5ecb8a91bc6
+each row: {path, sha256, bytes}; dest path = source path
+(no rewrites). Seal identity above.
+ARCHIVE-ONLY LIST: r56-archive-only.jsonl — 151 rows
+sha256 11be0d8a611892d3fd4f2fd0182e00121cd0853a731d75455ff09ec5df202b4a
+
+CANDIDATE POPULATION (§80): approved 3,774 files /
+428,027,516 B | new files 3,774 | modified 0 | deleted 0 |
+renamed 0 | binary in candidate 0 | text/data 3,774 |
+archive-only refs 151 | exclusions: 151 binaries +
+everything outside backend/governance-evidence/**.
+
+PATH VALIDATION (§81): 0 issues — no traversal, no
+reserved names (CON/PRN/AUX/NUL/COM/LPT), no case-folding
+collisions, no invalid chars, no trailing dot/space, no
+duplicate destinations, containment = under
+backend/governance-evidence/ only.
+
+GIT REPRESENTATION (§82): repo has NO .gitattributes;
+clone configured core.autocrlf=false BEFORE staging →
+git blob bytes = source bytes EXACTLY (verified at
+staging: staged sha1 == computed blob-sha1 of source
+bytes per file). No filters/LFS/submodules.
+
+EXISTING-FILE HANDLING (§83): create-only — every allowlist
+dest is a NEW path under backend/governance-evidence/
+(absent at base tree fd4280cb — verified by ls-tree on
+the dir: untracked dir entirely). No overwrites, no
+broad replacement, no admitted modifications.
+
+FREEZE (§84): allowlist closed; any needed change = stop.

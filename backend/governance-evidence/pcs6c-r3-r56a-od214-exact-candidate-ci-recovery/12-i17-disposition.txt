@@ -1,0 +1,38 @@
+=== i17 SUCCESSOR DISPOSITION (§96, §101-§106) ===
+
+RECURRENCE ESTABLISHED (§96): the IDENTICAL missing-pip-
+cache post-action failure recurred on all three py3.14
+shards — 6/6 shard occurrences across both attempts, same
+step, same error string, same path, same propagation.
+i17 remains **OPEN** — scope now carries BOTH the exact-
+candidate failed-CI acceptance AND the underlying cause.
+
+EVIDENCE-SUPPORTED CLASSIFICATION (existing logs only,
+§61 updated by attempt-2 data):
+  OBSERVED: missing cache dir + post-run cache-handling
+    failure + deterministic propagation — PROVEN.
+  NOW-SUPPORTED BY RECURRENCE: the failure is
+    DETERMINISTIC on py3.14 legs, not transient — 6/6
+    identical, across two independent runner allocations.
+    Consistent with pip-version-dependent cache-dir
+    creation under py3.14 offline installs (3.12 legs
+    succeed) — mechanism-level root cause remains
+    HYPOTHESIZED; workflow/cache input defect (E) now
+    materially supported but unproven without diagnostic
+    work (prohibited §64/§106).
+  CANDIDATE CONTENT: excluded as cause — evidence-only
+    adds cannot affect runner pip-cache state.
+
+SMALLEST NECESSARY ASSESSMENT (§96) for owner:
+  The py3.14 legs use setup-python pip-cache save; under
+  py3.14 the offline wheelhouse install leaves
+  %LOCALAPPDATA%\pip\cache nonexistent → post-action
+  errors → required-context failure. Options (separately
+  gated): (a) investigate+correct the ci.yml setup-python
+  cache config for the 3.14 legs (workflow modification —
+  HELD, needs authorization); (b) accept py3.14-leg
+  check-context exclusion via ruleset change (governance
+  change — HELD); (c) pin/setup-python input change to
+  non-pip cache mode for 3.14 (workflow change — HELD).
+  None executed here. i17 OPEN pending owner decision;
+  no corrective implementation (§106).

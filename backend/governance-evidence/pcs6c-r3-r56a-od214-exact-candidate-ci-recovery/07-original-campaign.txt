@@ -1,0 +1,43 @@
+=== ORIGINAL CI CAMPAIGN + FAILURE (§56-§64, GATE 2) ===
+
+RUN 50570729319 (§56) — live re-verified:
+  workflow CI (id 411668112) | event pull_request |
+  run_number 644 | ATTEMPT 1 (confirmed — no intervening
+  rerun) | head_sha 6d4d73f8 | head_branch
+  pcs6c-r3-r56-evidence-publication | evaluated ref =
+  synthetic merge 3b52226b (PR#254 merge_commit_sha) |
+  created 2026-12-20T02:30:48Z | completed ~02:58:47Z |
+  conclusion failure | 13 jobs (declared=instantiated).
+
+NEGATIVE RESULT (§57) — preserved: 3× py3.14 shard
+failures → backend (3.14) union failure →
+governance-accept failure; 5/7 contexts satisfied (3 via
+skipped-neutral); auto-retries 0. NOT rewritten.
+
+FAILURE MECHANISM (§58-§60) — from existing logs only:
+  'Post Run actions/setup-python@a26af69b…' step:
+  ##[error]Cache folder path is retrieved for pip but
+  doesn't exist on disk:
+  c:\users\runneradmin\appdata\local\pip\cache
+  identical on shard jobs 156041921237/…245/…247; all
+  substantive steps (Tests, every governance enforce step,
+  artifact uploads) = success on all jobs; propagation:
+  shards→union→accept 'Union results (enforce)':
+  backend-312-union success / backend-314-union failure →
+  exit 1.
+
+MECHANISM vs ROOT CAUSE (§61): (A) missing cache dir and
+(B) post-run cache-handling failure = OBSERVED; (C)
+propagation = SUPPORTED; (D) environment/pip-version
+variance = HYPOTHESIZED only; (E) workflow/cache config
+defect = not established. A successful re-campaign alone
+does not prove D/E — preserved explicitly.
+
+COMPARATOR (§62): 49464062375/1 green on 21c84a6c —
+historical success does not prove transience.
+i17 (§63): REGISTERED — OPEN; scope = exact-candidate
+failed-CI acceptance + unresolved underlying cause; no
+forced infrastructure-only conclusion.
+DIAGNOSTIC BOUNDARY (§64): existing logs/metadata/
+workflow reads only — ZERO diagnostic executions, zero
+local test runs, zero cache reproduction.

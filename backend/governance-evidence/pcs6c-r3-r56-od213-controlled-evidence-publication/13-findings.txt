@@ -1,0 +1,28 @@
+=== FINDINGS REGISTER UPDATE (F-2-849) ===
+
+i17 REGISTERED — OPEN-BOUNDED: GitHub Actions
+actions/setup-python post-job pip-cache save failed on all
+three py3.14 CI shards (run 50570729319): 'Cache folder
+path is retrieved for pip but doesn't exist on disk:
+c:\users\runneradmin\appdata\local\pip\cache'. All job
+steps incl. Tests + every governance enforce step
+succeeded; only post-cleanup errored. Class:
+provider-infrastructure / post-action. Effects observed:
+shard job conclusion failure → union failure →
+governance-accept failure → required-context failure.
+NOT attributable to candidate content (evidence-only adds;
+3.12 leg identical steps green; main run 49464062375
+green). Disposition options for owner: (a) accept as
+infrastructure flake and authorize a bounded re-campaign;
+(b) accept branch-level publication as the durable
+disposition; (c) investigate setup-python version/pin
+(separate scope — held work G1-class). No self-resolution
+attempted under R56.
+
+i16 CLOSED-RECONCILED (file 02): exact +24 bridge bound;
+admission-control precision deficiency, zero material
+authority loss.
+
+i7 OPEN bounded-nonblocking — unchanged.
+i13/i14/i15 CLOSED-RECONCILED-HISTORICAL — unchanged.
+P1–P6, C1–C5, §18 controls — applied; see 15/16 files.

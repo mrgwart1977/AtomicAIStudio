@@ -1,0 +1,40 @@
+=== R56 PUBLICATION ACCEPTANCE (§28-§34, GATE 0) ===
+
+G-C10 POPULATION (§28): registry 076c8599f2567827a480b6f25313dd19cb264f6324cbf2a66eecc9b945a6137e
+— reviewed 3,925 = A-publish 3,774 + B-archive-only 151 +
+unresolved 0. Mechanical reconcile 3,774+151 = 3,925 ✓.
+
+PUBLISHED CANDIDATE (§29): sealed R56 evidence — exactly
+3,774 additions, 0 modifications, 0 deletions, 0 blob
+mismatches, 0 unrelated/ECG content (delta vs HEAD all-A).
+Not reconstructed; sealed diff evidence controls.
+
+242-LOG FORCED STAGING (§30): sealed R56 member
+08-execution.txt + .gitignore:18 '*.log' — all 242 files
+G-C10-approved, all in frozen allowlist dc38d21c…, exact
+path identities via pathspec-from-file, `git add -f`
+introduced ZERO additional paths (check-ignore census:
+exactly 242 matches, all '*.log', no other rule), within
+admitted staging envelope, fully recorded. Forced staging
+of admitted files ≠ force-push/protection bypass —
+DISTINCT classes. Historical authority: SUPPORTED; no
+deficiency to waive.
+
+REMOTE CONTENT (§31-§32): provider-side tree enumeration
+on 702b4f15 (full tree
+702b4f15770ddfedb47b1dd1ece6cf3fe3c2735a):
+  3,774 blobs under backend/governance-evidence/;
+  path-set == allowlist (diff 0); per-blob sha1 ==
+  staged-index sha1 for all 3,774 (mismatches 0).
+  3,774 = ADDED evidence blobs, NOT the whole repo tree
+  (4,632 tracked total). 151 archive-only binaries NOT
+  published — correctly absent; no all-archive-on-remote
+  claim.
+
+PUBLICATION ACTUALS (§33): workspace 1 (AtomicAIStudio-
+r56-pub) | commit 1 | push 1 | branch 1 | PR 1 | original
+campaign 1 | auto-retries 0 — preserved verbatim.
+
+ACCEPTANCE (§34): controlled evidence publication
+ACCEPTED independently of the negative CI result —
+owner selection B honored.

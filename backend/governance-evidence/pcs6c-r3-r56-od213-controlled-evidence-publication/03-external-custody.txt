@@ -1,0 +1,44 @@
+=== EXTERNAL-RECORD CONVENTION + EXPOSURE + COMPLETION
+PLAN (§41-§50, GATE 0) ===
+
+CONVENTION (§41): explicit owner-admitted — OD211-C1-N1
+§§64-65 (external completion record + durable-disposition
+requirement) + §§146-147 (admitted successor namespace) +
+owner-approved acyclic architecture (OD211-C1/08). Not
+driver-defined, not agent-invented.
+
+TEMPORARY SINGLE-COPY AUTHORITY (§44): the same decisions
+admitted the record to workspace stream custody pending
+the separately-gated publication stage — temporary
+exposure permitted by design; completion condition = R56
+publication (THIS stage) or another admitted retention op.
+
+AFFECTED POPULATION (§42-§43 — exact, not general):
+  N1 package   21 physical files (20 members + manifest)
+    manifest dededf1b… — member shas in its manifest
+  OD212 package 19 physical files (18 members + manifest)
+    manifest 4330ecef…
+  Total: 40 physical files, ~50 KB — class E records.
+  Verified copy count today: 1 (workspace C:); independent
+  storage domains: 1. Sensitivity: ADMISSIBLE (stream
+  class). Publication eligibility: A (see G-C10 registry).
+  OD213 package: post-cutoff → same E-class stream
+  custody; NOT in this candidate (§153) — residual
+  recorded in successor custody file.
+
+COMPLETION PATH (§45): R56 publishes
+backend/governance-evidence/** incl. both packages →
+remote Git copy = additional independent retention domain
+(§46 qualifications preserved: remote-git ≠ second local
+disk, ≠ WORM, ≠ indefinite availability — the admitted
+contract accepts remote custody as the completion
+mechanism; dual-device archival custody of the CONTENT the
+records describe is already established). Post-publish
+verification: remote blob/tree enumeration + sha binding
+(file 12) — not commit-reference alone (§124).
+
+§47 satisfied: publication retains actual artifact BYTES
+(not references). §48: no sensitive record needs
+suppression — none unresolved in G-C10. §49: finite
+convention preserved — no new archive generation created
+for these records; no endless cycle.

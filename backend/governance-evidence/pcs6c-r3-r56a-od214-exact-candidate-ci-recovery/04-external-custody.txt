@@ -1,0 +1,38 @@
+=== BRANCH-LEVEL DURABLE CUSTODY (§35-§41, GATE 0) ===
+
+EXTERNAL COMPLETION RECORDS (§35) — 40/40 dual-domain
+verified via remote tree enumeration (sealed R56 file 11):
+  N1     21 physical — every member's blob sha present on
+         remote tree 702b4f15 under .../pcs6c-r3-r55c-
+         od211-c1-n1-final-supplement-terminal-acceptance/
+  OD212  19 physical — same class under .../pcs6c-r3-r55c-
+         od212-final-acceptance-publication-readiness/
+  Each artifact: logical identity + sha256 (sealed member
+  manifests) + byte size + local path (C: stream) + remote
+  path + remote blob sha + candidate-commit membership +
+  original authority (OD211-C1-N1 §§64-65/§§146-147).
+
+ACCEPTANCE (§36): local-plus-remote branch custody
+ACCEPTED within the admitted contract — the failed CI
+campaign does not invalidate actual remote retention.
+LIMITATIONS (§37) preserved verbatim: branch ≠ main; ≠
+WORM; ≠ indefinite availability; ≠ second physical disk;
+archive-only files separately retained; directory-tree
+restoration unqualified.
+
+R56 PACKAGE EXPOSURE (§38): 20 physical files created
+POST-candidate → NOT in commit 6d4d73f8; actual retention
+= single-copy C: workspace stream. Temporary single-copy
+exposure — NOT completed durable custody; same class
+obligation its predecessors carried.
+
+R56A PROSPECTIVE DISPOSITION (§39): this package (~20
+members) — identical E-class: local stream custody now,
+successor durable disposition pending separately gated
+stage. Remote CI attempt evidence: provider-side run/job/
+log identities recorded locally; no indefinite provider
+retention assumed (§143); key conclusion identities +
+excerpts carried in members 09/12/13. NO additional
+retention operation authorized (§40) — no archive write/
+transfer/commit/push/PR/physical-disk op. Outstanding
+obligation preserved, not declared complete.

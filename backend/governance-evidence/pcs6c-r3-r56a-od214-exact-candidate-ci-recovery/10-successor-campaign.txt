@@ -1,0 +1,42 @@
+=== SUCCESSOR CAMPAIGN RECORD (§85-§91, GATE 5) ===
+
+RUN 50570729319 ATTEMPT 2 — completed ~2026-12-20T04:04:16Z
+(initiated 03:34:15Z; duration ≈30 min, inside 90-min
+deadline). Conclusion: FAILURE. One coherent campaign —
+no assembling from unrelated runs (§91).
+
+JOB POPULATION (attempt 2, exact — 13 instantiated):
+  156059283047 changes                 success
+  156059403413 backend (3.12) shard 0  success
+  156059403404 backend (3.12) shard 1  success
+  156059403460 backend (3.12) shard 2  success
+  156066816088 backend (3.12) union    success
+  156059403526 backend (3.14) shard 0  FAILURE
+  156059403405 backend (3.14) shard 1  FAILURE
+  156059403430 backend (3.14) shard 2  FAILURE
+  156065863961 backend (3.14) union    FAILURE
+  156059405273 frontend                skipped
+  156059404675 tauri-check             skipped
+  156066977401 package                 skipped
+  156066976644 governance-accept       FAILURE
+
+STEP-LEVEL (attempt-2 shard 0 verified): every substantive
+step success incl. 'Tests' + all governance enforce steps +
+artifact uploads; ONLY non-success steps = #55 'Post Run
+actions/setup-python' (failure) + #22 alternate
+tested-identity step (skipped — duplicate-slot step,
+normal). Same pattern as attempt 1.
+
+FAILURE RECURRENCE (§96) — CONFIRMED IDENTICAL on all
+three 3.14 shards (logs preserved):
+  03:56:10Z shard0 / 03:57:04Z shard1 / 03:59:37Z shard2:
+  ##[error]Cache folder path is retrieved for pip but
+  doesn't exist on disk:
+  c:\users\runneradmin\appdata\local\pip\cache
+PROPAGATION: union 'backend (3.14)' failure →
+governance-accept 'Union results (enforce)' exit 1 — same
+path as attempt 1.
+
+NO unexpected execution beyond the 13-job roster; no
+material governance violation; zero controllable ops after
+conclusion observed.

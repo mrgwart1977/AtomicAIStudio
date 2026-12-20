@@ -1,0 +1,23 @@
+=== PROHIBITED-CLASS ROSTER — ZERO EXERCISED (§172) ===
+
+Attested for the full OD213/R56 execution:
+  git push to main                0   (branch only)
+  force-push / history rewrite    0
+  commit count                    1   (envelope)
+  push count                      1   (envelope)
+  PR count                        1   (envelope)
+  merge attempts                  0   (gh pr merge unused)
+  auto-merge / admin-bypass       0
+  branch or PR deletion           0   (preserved as evidence)
+  CI retry / re-run / rerun-failed 0  (single campaign)
+  workflow or ruleset mutation    0
+  repo settings mutation          0
+  new-archive / archive writes    0
+  substantive source change       0   (diff = 3,774 A only)
+  historical workspace mutation   0   (b6c84b28 untouched —
+                                     clone-based isolation)
+  provider/inference calls        0
+  spending                        0
+  secrets exposure                0   (all flags false-pos)
+Verification basis: command transcript + remote state +
+staged-diff audit + ruleset unchanged (read-only API).
