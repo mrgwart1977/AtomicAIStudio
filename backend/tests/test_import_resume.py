@@ -119,6 +119,46 @@ def test_resumed_ingest_reuses_verified_prefix(client, settings, tmp_path):
     assert not part.exists() and not meta.exists()
 
 
+def test_corrupt_meta_sidecar_discarded(client, settings, tmp_path):
+    src = _src(tmp_path)
+    part, meta = _crash_mid_copy(client, settings, src)
+    meta.write_bytes(b"{ not json !!!")
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    reg = _reg(client, settings)
+    offset, _ = reg._resume_part(part, meta, src, src.stat().st_size, sha)
+    assert offset == 0
+    assert not part.exists() and not meta.exists()
+    assert _ingest(client, settings, src) == sha
+
+
+def test_crash_after_copy_completes_publishes_blob(client, settings,
+                                                   tmp_path):
+    """Copy finished, crash before os.replace: the recorded prefix is the
+    whole file — resume verifies it and publishes without re-copying."""
+    src = _src(tmp_path, nbytes=CHUNK + 99)
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    dest = _dest(settings, sha)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    meta = dest.with_name(dest.name + ".part.json")
+    data = src.read_bytes()
+    part.write_bytes(data)
+    st = src.stat()
+    from app.domain.storage import atomic_write
+    atomic_write(meta, json.dumps({
+        "source": str(src.resolve()),
+        "source_size": st.st_size,
+        "source_mtime_ns": st.st_mtime_ns,
+        "expected_sha": sha,
+        "bytes_written": len(data),
+        "prefix_sha": sha,
+    }).encode())
+
+    assert _ingest(client, settings, src) == sha
+    assert dest.read_bytes() == data
+    assert not part.exists() and not meta.exists()
+
+
 def test_resume_discards_changed_source(client, settings, tmp_path):
     src = _src(tmp_path)
     part, meta = _crash_mid_copy(client, settings, src)
