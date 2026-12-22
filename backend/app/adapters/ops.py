@@ -103,12 +103,15 @@ class AssetImportAdapter(_OpsBase):
             project = session.get(Project, handle.project_id)
             loc = self._storage.get_location(session, project.storage_location_id if project else None)
             try:
-                af = self._storage.ingest(session, src, location=loc)
+                af = self._storage.ingest(session, src, location=loc,
+                                          cancel_check=handle.check_cancel)
                 session.commit()
             finally:
                 # Only files the bridge workflow itself materialized are
                 # ever deleted — ownership is proven by tempdir + prefix,
-                # never by a caller-supplied flag alone.
+                # never by a caller-supplied flag alone. Cleanup runs on
+                # failure too: bridge temps are ephemeral prompt content
+                # that must never litter the temp dir (test_c15_bridge).
                 if handle.request.get("delete_source_after") and _is_bridge_tmp(src):
                     src.unlink(missing_ok=True)
             out_path = self._storage.file_path(session, af)
