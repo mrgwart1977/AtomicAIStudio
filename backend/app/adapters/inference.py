@@ -50,16 +50,40 @@ _ANY_FRAC_RE = re.compile(r"\b(\d{1,3})\s*/\s*(\d{1,4})\b")
 _OOM_PATTERNS = ("out of memory", "failed to allocate", "vulkan_error", "vk_outofdevice",
                  "ggml_vulkan: no", "cuda_error", "cublas")
 
+# Issue #24 — worker stderr tails are persisted into job detail; local
+# paths and credential-shaped tokens are redacted first.
+_SECRET_RE = re.compile(
+    r"(sk-[A-Za-z0-9_\-]{6,}|Bearer\s+\S+|"
+    r"(?:api[_-]?key|token|secret|password)\s*[=:]\s*\S+)",
+    re.IGNORECASE)
+_LOCAL_PATH_RE = re.compile(r"(?:[A-Za-z]:[\\/]|\\\\)[^\s\"'|<>]+")
+
+
+def _redact_line(text: str) -> str:
+    t = _SECRET_RE.sub("[redacted]", text)
+    t = _LOCAL_PATH_RE.sub("<path>", t)
+    return t[:300]
+
 
 def _friendly_error(log_tail: str, model: ModelSpec | None) -> str:
     low = log_tail.lower()
     if any(p in low for p in _OOM_PATTERNS):
         hint = " — try a smaller resolution, fewer steps, or the CPU lane"
-        return f"the device ran out of memory during generation{hint}"
-    if "no vulkan" in low or "failed to initialize vulkan" in low:
-        return "the Vulkan backend failed to initialize — update the GPU driver or use the CPU lane"
-    tail = log_tail.strip().splitlines()[-1][:300] if log_tail.strip() else "worker exited with an error"
-    return f"generation failed: {tail}"
+        head = f"the device ran out of memory during generation{hint}"
+    elif "no vulkan" in low or "failed to initialize vulkan" in low:
+        head = ("the Vulkan backend failed to initialize — update the "
+                "GPU driver or use the CPU lane")
+    else:
+        head = ""
+    lines = [l for l in log_tail.strip().splitlines() if l.strip()]
+    tail = " | ".join(_redact_line(l) for l in lines[-4:])[:600]
+    if head:
+        return f"{head} (worker tail: {tail})" if tail else head
+    last = _redact_line(lines[-1]) if lines else "worker exited with an error"
+    msg = f"generation failed: {last[:300]}"
+    if len(lines) > 1:
+        msg += f" (worker tail: {tail})"
+    return msg
 
 
 def _device_env(flavor: str, gpu_index: int | None) -> dict[str, str]:

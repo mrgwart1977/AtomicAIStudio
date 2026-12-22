@@ -31,6 +31,9 @@ from app.db.models import AppSetting, AssetFile, AssetVersion, Asset, Project
 SETTING_KEY = "backup_dir"
 # Manifest + zip container slack added to raw blob bytes when estimating.
 ESTIMATE_OVERHEAD = 16 * 1024 * 1024
+# Per-unique-blob container slack (zip local/central headers, manifest
+# rows) — small files still cost entries.
+ENTRY_OVERHEAD = 8 * 1024
 
 
 class DestinationError(Exception):
@@ -84,18 +87,24 @@ def estimate_package_bytes(session: Session, project_id: str) -> int:
     """Bytes the export will stream: unique ready blobs + overhead.
     Deduplicated on sha256 like the package itself."""
     rows = session.execute(
-        select(AssetFile.byte_size)
+        select(AssetFile.sha256, AssetFile.byte_size)
         .join(AssetVersion, AssetVersion.sha256 == AssetFile.sha256)
         .join(Asset, AssetVersion.asset_id == Asset.id)
         .where(Asset.project_id == project_id, Asset.status != "deleted",
                AssetFile.status == "ready")
     ).all()
-    seen = set()
+    seen: set[str] = set()
     total = 0
-    for (size,) in rows:
+    for sha, size in rows:
+        if sha in seen:
+            continue
+        seen.add(sha)
         total += size
-    # Deflate typically shrinks; estimate conservatively (worst-case near-raw).
-    return total + ESTIMATE_OVERHEAD
+    # Deflate typically shrinks; estimate conservatively (worst-case
+    # near-raw) plus a payload-proportional margin so an incompressible
+    # payload can't undershoot the free-space/FAT32 gates (issue #15).
+    margin = max(ESTIMATE_OVERHEAD, total // 32)
+    return total + len(seen) * ENTRY_OVERHEAD + margin
 
 
 # ---------- validation ----------
