@@ -77,7 +77,7 @@ class MockCloudTextAdapter:
                      "model_id": req.get("model_id"),
                      "prompt_chars": len(req.get("prompt") or "")},
             est_cost_usd=req.get("est_cost_usd"),
-            max_cost_usd=req.get("est_cost_usd"),
+            max_cost_usd=req.get("max_cost_usd"),
         )
 
         # 1) Persist submission intent BEFORE any (simulated) submission.

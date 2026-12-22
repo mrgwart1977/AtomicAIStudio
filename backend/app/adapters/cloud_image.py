@@ -210,7 +210,7 @@ class SimCloudImageAdapter:
             adapter_id=self.profile.adapter_id,
             request=self._intent_request(req),
             est_cost_usd=req.get("est_cost_usd"),
-            max_cost_usd=req.get("est_cost_usd"),
+            max_cost_usd=req.get("max_cost_usd"),
         )
 
         yield {"progress": 0.02,

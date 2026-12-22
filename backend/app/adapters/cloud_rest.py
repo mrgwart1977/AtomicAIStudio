@@ -161,7 +161,7 @@ class RestCloudTextAdapter:
                      "cost_table": req.get("cost_table"),
                      "max_output_tokens": req.get("max_output_tokens")},
             est_cost_usd=req.get("est_cost_usd"),
-            max_cost_usd=req.get("est_cost_usd"),
+            max_cost_usd=req.get("max_cost_usd"),
         )
 
         yield {"progress": 0.02,

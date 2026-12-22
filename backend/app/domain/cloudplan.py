@@ -113,9 +113,13 @@ def resolved_plan(session: Session, project, *, provider_key: str,
     cred_status = None
     if vault is not None and provider.get("credential_fields"):
         cs = vault.status(provider_key)
+        # vault.status exposes `readable` (+`unreadable_reason`), never an
+        # `unreadable` key — unreadable = configured but decrypt-probe
+        # failed, matching registry.compute_status.
         cred_status = {"configured": bool(cs.get("configured")),
                        "fields": list(cs.get("fields") or []),
-                       "unreadable": bool(cs.get("unreadable"))}
+                       "unreadable": bool(cs.get("configured")
+                                          and not cs.get("readable"))}
 
     # Execution route: which registered adapter would run this task —
     # and therefore which environment the reservation would book in.
@@ -129,9 +133,13 @@ def resolved_plan(session: Session, project, *, provider_key: str,
     env_book = env if env in ("simulated", "live") else "simulated"
     est_micro = _spend.usd_to_micro(est_cost_usd) \
         if est_cost_usd is not None else 0
+    # The reservation actually books ceiling(max_usd) when bounded, else
+    # ceiling(est_usd) — spend.admit semantics. The plan must headroom
+    # THAT amount, never min(est, cap): a max above the estimate would
+    # understate the hold and report headroom admission later refuses.
     cap_micro = _spend.usd_to_micro(max_cost_usd) \
         if max_cost_usd is not None else est_micro
-    held_micro = min(est_micro, cap_micro) if cap_micro else est_micro
+    held_micro = cap_micro
     summary = _spend.summary(session, project_id=project.id,
                              environment=env_book) if project else None
     budgets = []
