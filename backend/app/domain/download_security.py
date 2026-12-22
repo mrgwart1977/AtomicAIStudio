@@ -393,25 +393,78 @@ def acquire_download_lock(dest):
 
     ``<dest>.lock`` is created O_EXCL — a second writer (another backend
     process, a CLI invocation) refuses instead of interleaving bytes into
-    the same .part. The payload records holder pid/time for diagnostics.
-    Caller must pair with release_download_lock() in a finally."""
+    the same .part. The payload records holder pid/time: a lock whose
+    recorded holder no longer exists is stale (its process crashed mid-
+    download) and is reclaimed — a live holder always refuses. Caller
+    must pair with release_download_lock() in a finally."""
     import json as _json
     import os
     import time as _time
     from pathlib import Path
     dest = Path(dest)
     lock = dest.with_suffix(dest.suffix + ".lock")
+    for _ in range(2):
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                         0o666)
+        except FileExistsError:
+            if not _reclaim_stale_lock(lock):
+                raise EgressRefused(
+                    "locked",
+                    f"{lock.name} exists — another process is writing "
+                    "this artifact (or a previous run crashed); refusing "
+                    "to interleave writes")
+            continue
+        with os.fdopen(fd, "w") as fh:
+            fh.write(_json.dumps({"pid": os.getpid(), "ts": _time.time()}))
+        return lock
+    raise EgressRefused("locked", f"{lock.name} could not be acquired")
+
+
+def _reclaim_stale_lock(lock) -> bool:
+    """True when `lock` names a dead holder and was unlinked.
+
+    The recorded holder pid is the authority — a dead holder's lock can
+    never be released, so refusing forever would strand resumable state.
+    An unreadable payload or a live pid means we cannot prove staleness:
+    refuse instead of stealing."""
+    import json as _json
+    from pathlib import Path
     try:
-        fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o666)
-    except FileExistsError:
-        raise EgressRefused(
-            "locked",
-            f"{lock.name} exists — another process is writing this "
-            "artifact (or a previous run crashed); refusing to interleave "
-            "writes")
-    with os.fdopen(fd, "w") as fh:
-        fh.write(_json.dumps({"pid": os.getpid(), "ts": _time.time()}))
-    return lock
+        meta = _json.loads(Path(lock).read_text())
+        pid = int(meta.get("pid") or 0)
+    except (OSError, ValueError, TypeError):
+        return False
+    if pid <= 0 or _pid_alive(pid):
+        return False
+    try:
+        Path(lock).unlink()
+        return True
+    except OSError:
+        return False
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        import psutil
+        return psutil.pid_exists(pid)
+    except ImportError:
+        pass
+    import os
+    if os.name == "nt":
+        import ctypes
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        h = ctypes.windll.kernel32.OpenProcess(
+            PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not h:
+            return False
+        ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(h))
+        return True
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, OverflowError, ValueError):
+        return False
 
 
 def release_download_lock(lock) -> None:

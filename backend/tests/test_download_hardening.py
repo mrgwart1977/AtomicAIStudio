@@ -99,6 +99,34 @@ def test_download_to_refuses_while_locked(tmp_path):
         ds.release_download_lock(lock)
 
 
+def test_stale_lock_dead_holder_reclaimed(tmp_path):
+    """A lock whose recorded holder no longer exists is stale — the next
+    download reclaims it rather than refusing forever."""
+    dest = tmp_path / "m.bin"
+    lock = dest.with_suffix(dest.suffix + ".lock")
+    lock.write_text(json.dumps({"pid": 4294967, "ts": 0}))  # dead/absurd pid
+    acquired = ds.acquire_download_lock(dest)
+    try:
+        assert acquired == lock
+        payload = json.loads(lock.read_text())
+        assert payload["pid"] == os.getpid()  # ours now
+    finally:
+        ds.release_download_lock(acquired)
+
+
+def test_lock_unreadable_payload_refused(tmp_path):
+    """A lock with no readable holder can't prove staleness — refuse."""
+    dest = tmp_path / "m.bin"
+    lock = dest.with_suffix(dest.suffix + ".lock")
+    lock.write_text("not json")
+    try:
+        with pytest.raises(EgressRefused) as ei:
+            ds.acquire_download_lock(dest)
+        assert ei.value.code == "locked"
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def test_download_to_releases_lock_on_success(tmp_path):
     body = b"GGUF" + b"x" * 32
     dest = tmp_path / "models" / "m.gguf"
