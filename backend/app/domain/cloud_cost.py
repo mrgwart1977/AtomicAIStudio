@@ -66,14 +66,20 @@ def estimate_text_cost(model: dict, prompt: str) -> dict[str, Any]:
 
     ``cost_table`` may be absent (est unknown) — the caller decides
     whether an unknown estimate is acceptable (it is NOT for a real
-    billable call; the mock tolerates it)."""
+    billable call; the mock tolerates it). Pricing evidence obeys the
+    same fail-closed staleness gate as estimate_image_cost: a missing,
+    malformed, future-dated or >90-day ``checked`` stamp yields no
+    estimate rather than quoting untrusted rates."""
     est_input = max(1, len(prompt or "") // _CHARS_PER_TOKEN)
     est_output = _ASSUMED_OUTPUT_TOKENS
     table = (model or {}).get("cost_table") or {}
     in_rate = table.get("input_per_mtok")
     out_rate = table.get("output_per_mtok")
+    checked = table.get("checked")
+    age = _price_age_days(checked)
     est_usd = None
-    if in_rate is not None and out_rate is not None:
+    if (in_rate is not None and out_rate is not None
+            and age is not None and age <= _PRICE_MAX_AGE_DAYS):
         est_usd = round(est_input * in_rate / 1e6
                         + est_output * out_rate / 1e6, 6)
     return {
@@ -84,7 +90,9 @@ def estimate_text_cost(model: dict, prompt: str) -> dict[str, Any]:
         # estimate, never a charge. Durable spend limits are NOT
         # enforced in C2.0a (no spend_ledger yet).
         "is_estimate": True,
-        "rates_checked": table.get("checked"),
+        "rates_checked": checked,
+        "price_age_days": age,
+        "price_fresh": age is not None and age <= _PRICE_MAX_AGE_DAYS,
     }
 
 

@@ -170,7 +170,9 @@ def prepare_prompt(provider: dict, strat: dict, payload: dict) -> tuple[str, dic
     template = (settings.get("prompt_template") or "").strip()
     if template and "{prompt}" in template:
         text = template.replace("{prompt}", prompt)
-        if negative and "{negative_prompt}" in template:
+        if "{negative_prompt}" in template:
+            # Replace even when no negative prompt was given — a literal
+            # "{negative_prompt}" must never reach the pasted text.
             text = text.replace("{negative_prompt}", negative)
             negative = ""
     else:
