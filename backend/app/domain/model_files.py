@@ -762,6 +762,9 @@ def _download_to_locked(dest: Path, url: str, *, expected_size: int | None,
             # points, then verify the opened object before a byte lands.
             with ds.open_part_file(part, append=bool(have)) as fh:
                 ds.verify_opened_file(fh, part, dest.parent)
+                if not have:
+                    fh.seek(0)
+                    fh.truncate(0)
                 while True:
                     if cancel_check is not None:
                         cancel_check()

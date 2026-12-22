@@ -425,16 +425,16 @@ def open_part_file(path, *, append: bool):
     component itself (issue #178). Windows: CreateFileW with
     FILE_FLAG_OPEN_REPARSE_POINT (opens the link object, never the
     target). POSIX: O_NOFOLLOW. Always pair with verify_opened_file()
-    before writing."""
+    before writing — the returned handle is never truncated here:
+    OPEN_ALWAYS/O_TRUNC-free open means a swapped leaf is REFUSED at
+    verify time, not silently replaced; the caller truncates only after
+    verification passes."""
     import os
     from pathlib import Path
     path = Path(path)
     if os.name == "nt":
         return _open_no_reparse_nt(path, append)
-    if append:
-        flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND
-    else:
-        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    flags = os.O_WRONLY | os.O_CREAT | (os.O_APPEND if append else 0)
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
     return os.fdopen(os.open(str(path), flags, 0o666),
@@ -450,12 +450,14 @@ def _open_no_reparse_nt(path, append: bool):
     GENERIC_READ_WRITE = 0xC0000000
     FILE_SHARE_READ = 0x00000001
     OPEN_ALWAYS = 4
-    CREATE_ALWAYS = 2
     FILE_ATTRIBUTE_NORMAL = 0x80
     FILE_FLAG_OPEN_REPARSE_POINT = 0x00200000
+    # OPEN_ALWAYS — never CREATE_ALWAYS: a create-always open on a
+    # reparse-point leaf would DELETE the link and substitute a fresh
+    # regular file before verify_opened_file could refuse it.
     handle = k32.CreateFileW(
         str(path), GENERIC_READ_WRITE, FILE_SHARE_READ, None,
-        OPEN_ALWAYS if append else CREATE_ALWAYS,
+        OPEN_ALWAYS,
         FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT, None)
     if not handle or handle == 0xFFFFFFFFFFFFFFFF:
         err = ctypes.get_last_error()
