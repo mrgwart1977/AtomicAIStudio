@@ -6259,6 +6259,10 @@ def _job_request(session: Session, project: Project, command_type: str,
             "execution_target": "cloud",
             "est_cost_usd": est["est_cost_usd"],
             "est_input_tokens": est["est_input_tokens"],
+            # The bound rides request_json too — the durable
+            # SubmissionIntent reads it from the request (spend.admit
+            # books the same value from payload at commit).
+            "max_cost_usd": payload.get("max_cost_usd"),
             # Catalog rates for the REST adapter's usage→cost map —
             # a locally calculated basis, never provider billing.
             "cost_table": model.get("cost_table"),
@@ -6305,6 +6309,7 @@ def _job_request(session: Session, project: Project, command_type: str,
             "seed": payload.get("seed"),
             "count": 1,
             "est_cost_usd": est["est_cost_usd"],
+            "max_cost_usd": payload.get("max_cost_usd"),
             "cost_table": model.get("cost_table"),
             "cost_is_estimate": True,
             "data_out": _cc.data_out_summary(provider, prompt),
@@ -6441,6 +6446,7 @@ def _job_request(session: Session, project: Project, command_type: str,
                 else (ref_set.seed if ref_set else None),
             "count": 1,
             "est_cost_usd": est["est_cost_usd"],
+            "max_cost_usd": payload.get("max_cost_usd"),
             "cost_table": model.get("cost_table"),
             "cost_is_estimate": True,
             "data_out": _cc.data_out_summary(
@@ -6567,6 +6573,7 @@ def _job_request(session: Session, project: Project, command_type: str,
             "seed": payload.get("seed"),
             "count": 1,
             "est_cost_usd": est["est_cost_usd"],
+            "max_cost_usd": payload.get("max_cost_usd"),
             "cost_table": model.get("cost_table"),
             "cost_is_estimate": True,
             "data_out": _cc.data_out_summary(
