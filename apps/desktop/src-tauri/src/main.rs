@@ -146,7 +146,19 @@ fn pick_free_port() -> u16 {
 /// Locate the backend sidecar. The frozen PyInstaller binary bundled
 /// with the installer is authoritative; the dev venv / PATH Python are
 /// only fallbacks for `cargo run` without bundled resources.
-fn backend_command(port: u16, token: &str, data_dir: &Path) -> Option<Command> {
+///
+/// `stderr_log` is a well-known file the sidecar's stderr is redirected
+/// into (issue #38): the GUI shell owns no console, so without it a
+/// startup failure is invisible. A pipe would need a drain thread — a
+/// file the backend never rotates is both simpler and survives a crash
+/// before logging init.
+fn backend_command(
+    port: u16,
+    token: &str,
+    data_dir: &Path,
+    stderr_log: &Path,
+) -> Option<Command> {
+    let stderr_target = std::fs::File::create(stderr_log).ok();
     // 1. Frozen backend binary (PyInstaller onedir, bundled as a resource).
     if let Ok(exe) = std::env::current_exe() {
         let bundled = exe
@@ -161,7 +173,11 @@ fn backend_command(port: u16, token: &str, data_dir: &Path) -> Option<Command> {
                 token,
                 "--data-dir",
                 &data_dir.to_string_lossy(),
-            ]);
+            ])
+            .stdout(Stdio::null());
+            if let Some(f) = stderr_target {
+                cmd.stderr(Stdio::from(f));
+            }
             return Some(cmd);
         }
     }
@@ -197,10 +213,82 @@ fn backend_command(port: u16, token: &str, data_dir: &Path) -> Option<Command> {
     .current_dir(&backend_dir)
     .env("PYTHONPATH", &backend_dir)
     .env("PYTHONUNBUFFERED", "1")
-    .stdout(Stdio::null())
-    .stderr(Stdio::null());
+    .stdout(Stdio::null());
+    if let Some(f) = stderr_target {
+        cmd.stderr(Stdio::from(f));
+    } else {
+        cmd.stderr(Stdio::null());
+    }
     Some(cmd)
 }
+
+/// Bounded tail of a file — never loads a whole log.
+fn tail_text(path: &Path, max_bytes: u64) -> String {
+    use std::io::Seek;
+    let mut f = match std::fs::File::open(path) {
+        Ok(f) => f,
+        Err(_) => return String::new(),
+    };
+    let len = f.metadata().map(|m| m.len()).unwrap_or(0);
+    if f.seek(std::io::SeekFrom::Start(len.saturating_sub(max_bytes))).is_err() {
+        return String::new();
+    }
+    let mut buf = Vec::new();
+    if f.read_to_end(&mut buf).is_err() {
+        return String::new();
+    }
+    String::from_utf8_lossy(&buf).into_owned()
+}
+
+/// The failure classes the GUI must name (issue #38). Matching is a
+/// substring check on exception names the backend emits to its log —
+/// stable contract strings, not message text.
+fn classify_startup_failure(detail: &str) -> &'static str {
+    if detail.contains("DataDirLockError") {
+        "Another Atomic Dream Engine instance is already running with \
+         this data directory."
+    } else if detail.contains("UnsupportedRevisionError") {
+        "This database was created by a newer version — please update \
+         the app."
+    } else {
+        "The backend could not start."
+    }
+}
+
+/// Last non-empty line of a log tail, truncated — bounded detail for the
+/// dialog without dumping a traceback into a message box.
+fn last_detail_line(text: &str) -> Option<String> {
+    text.lines()
+        .rev()
+        .map(str::trim)
+        .find(|l| !l.is_empty())
+        .map(|l| l.chars().take(200).collect())
+}
+
+/// Minimal blocking error dialog for a fatal startup failure — the app
+/// window does not exist yet, so a native message box is the only thing
+/// the user can see. No-op off Windows.
+#[cfg(windows)]
+fn fatal_dialog(title: &str, message: &str) {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        MessageBoxW, MB_ICONERROR, MB_OK, MB_SYSTEMMODAL,
+    };
+    let to_wide = |s: &str| -> Vec<u16> {
+        std::ffi::OsStr::new(s).encode_wide().chain(Some(0)).collect()
+    };
+    unsafe {
+        MessageBoxW(
+            std::ptr::null_mut(),
+            to_wide(message).as_ptr(),
+            to_wide(title).as_ptr(),
+            MB_OK | MB_ICONERROR | MB_SYSTEMMODAL,
+        );
+    }
+}
+
+#[cfg(not(windows))]
+fn fatal_dialog(_title: &str, _message: &str) {}
 
 fn wait_for_backend(child: &mut Child, port: u16, timeout: Duration) -> Result<(), String> {
     let start = Instant::now();
@@ -261,8 +349,11 @@ fn main() {
     let port = pick_free_port();
     let dir = data_dir();
     std::fs::create_dir_all(&dir).ok();
+    let logs_dir = dir.join("logs");
+    std::fs::create_dir_all(&logs_dir).ok();
+    let stderr_log = logs_dir.join("sidecar-stderr.log");
 
-    let mut cmd = backend_command(port, &token, &dir).unwrap_or_else(|| {
+    let mut cmd = backend_command(port, &token, &dir, &stderr_log).unwrap_or_else(|| {
         eprintln!("[atomic] backend not found (no packaged binary, no dev source)");
         std::process::exit(2);
     });
@@ -284,6 +375,26 @@ fn main() {
         // Clean up the half-started child rather than orphaning it.
         let mut c = child;
         let _ = c.kill();
+        // Name the failure class for the user (issue #38) — the GUI shell
+        // has no console, so without a dialog a dead backend is invisible.
+        // Detail is bounded tails of the captured stderr + backend log;
+        // the message shows a classified sentence, one bounded detail
+        // line, and the log path — never raw output.
+        let stderr_tail = tail_text(&stderr_log, 64 * 1024);
+        let backend_tail = tail_text(&logs_dir.join("atomic-backend.log"), 64 * 1024);
+        let detail = format!("{stderr_tail}\n{backend_tail}");
+        let mut msg = String::from(classify_startup_failure(&detail));
+        if let Some(line) = last_detail_line(&stderr_tail)
+            .or_else(|| last_detail_line(&backend_tail))
+        {
+            msg.push_str("\n\n");
+            msg.push_str(&line);
+        }
+        msg.push_str(&format!(
+            "\n\nDetails: {}",
+            logs_dir.join("atomic-backend.log").display()
+        ));
+        fatal_dialog("Atomic Dream Engine — startup failed", &msg);
         std::process::exit(3);
     }
 
@@ -311,4 +422,61 @@ fn main() {
                 }
             }
         });
+}
+
+#[cfg(test)]
+mod tests {
+    //! Issue #38 — startup-failure classification + bounded diagnostics.
+    use super::*;
+
+    #[test]
+    fn classify_data_dir_lock() {
+        let detail = "Traceback...\napp.domain.instance_lock.DataDirLockError: \
+                      data directory is locked by another instance\n";
+        assert!(classify_startup_failure(detail).contains("already running"));
+    }
+
+    #[test]
+    fn classify_unsupported_revision() {
+        let detail = "app.main.UnsupportedRevisionError: database revision 99 \
+                      is newer than this app supports\n";
+        assert!(classify_startup_failure(detail).contains("newer version"));
+    }
+
+    #[test]
+    fn classify_generic() {
+        assert_eq!(classify_startup_failure("random noise"),
+                   "The backend could not start.");
+        assert_eq!(classify_startup_failure(""),
+                   "The backend could not start.");
+    }
+
+    #[test]
+    fn last_detail_line_picks_final_nonempty() {
+        let tail = "line one\n\n  \nfinal detail here\n\n";
+        assert_eq!(last_detail_line(tail).as_deref(), Some("final detail here"));
+        assert_eq!(last_detail_line(""), None);
+        assert_eq!(last_detail_line("  \n\n"), None);
+    }
+
+    #[test]
+    fn last_detail_line_is_bounded() {
+        let tail = format!("{}\n", "x".repeat(500));
+        assert_eq!(last_detail_line(&tail).unwrap().chars().count(), 200);
+    }
+
+    #[test]
+    fn tail_text_bounded_and_missing_ok() {
+        let dir = std::env::temp_dir().join(format!(
+            "atomic-tail-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("t.log");
+        let payload = "a".repeat(3000);
+        std::fs::write(&f, &payload).unwrap();
+        let tail = tail_text(&f, 1024);
+        assert_eq!(tail.len(), 1024);
+        assert!(tail.chars().all(|c| c == 'a'));
+        assert_eq!(tail_text(&dir.join("missing.log"), 1024), "");
+        std::fs::remove_dir_all(&dir).ok();
+    }
 }
