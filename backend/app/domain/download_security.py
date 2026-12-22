@@ -366,6 +366,219 @@ def ensure_not_symlink(path) -> None:
                             f"{Path(path).name} is a symlink — refused")
 
 
+# --------------------------------------------------- fs safety (issue #178)
+
+_FILE_ATTRIBUTE_REPARSE_POINT = 0x400
+
+
+def ensure_not_reparse(path) -> None:
+    """Refuse a path that is ANY reparse point — junction, symlink, or
+    cloud placeholder. ``Path.is_symlink`` alone misses Windows junctions
+    (the mount-point reparse tag reports as a plain directory) and
+    OneDrive-style placeholders, whose open would either follow to an
+    attacker-controlled location or recall unpinned remote bytes."""
+    import os
+    from pathlib import Path
+    try:
+        st = os.lstat(path)
+    except (OSError, ValueError):
+        return  # absent paths have nothing to follow
+    if getattr(st, "st_file_attributes", 0) & _FILE_ATTRIBUTE_REPARSE_POINT:
+        raise EgressRefused(
+            "symlink", f"{Path(path).name} is a reparse point — refused")
+
+
+def acquire_download_lock(dest):
+    """Exclusive cross-process lock for one download target.
+
+    ``<dest>.lock`` is created O_EXCL — a second writer (another backend
+    process, a CLI invocation) refuses instead of interleaving bytes into
+    the same .part. The payload records holder pid/time: a lock whose
+    recorded holder no longer exists is stale (its process crashed mid-
+    download) and is reclaimed — a live holder always refuses. Caller
+    must pair with release_download_lock() in a finally."""
+    import json as _json
+    import os
+    import time as _time
+    from pathlib import Path
+    dest = Path(dest)
+    lock = dest.with_suffix(dest.suffix + ".lock")
+    for _ in range(2):
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+                         0o666)
+        except FileExistsError:
+            if not _reclaim_stale_lock(lock):
+                raise EgressRefused(
+                    "locked",
+                    f"{lock.name} exists — another process is writing "
+                    "this artifact (or a previous run crashed); refusing "
+                    "to interleave writes")
+            continue
+        with os.fdopen(fd, "w") as fh:
+            fh.write(_json.dumps({"pid": os.getpid(), "ts": _time.time()}))
+        return lock
+    raise EgressRefused("locked", f"{lock.name} could not be acquired")
+
+
+def _reclaim_stale_lock(lock) -> bool:
+    """True when `lock` names a dead holder and was unlinked.
+
+    The recorded holder pid is the authority — a dead holder's lock can
+    never be released, so refusing forever would strand resumable state.
+    An unreadable payload or a live pid means we cannot prove staleness:
+    refuse instead of stealing."""
+    import json as _json
+    from pathlib import Path
+    try:
+        meta = _json.loads(Path(lock).read_text())
+        pid = int(meta.get("pid") or 0)
+    except (OSError, ValueError, TypeError):
+        return False
+    if pid <= 0 or _pid_alive(pid):
+        return False
+    try:
+        Path(lock).unlink()
+        return True
+    except OSError:
+        return False
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        import psutil
+        return psutil.pid_exists(pid)
+    except ImportError:
+        pass
+    import os
+    if os.name == "nt":
+        import ctypes
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        h = ctypes.windll.kernel32.OpenProcess(
+            PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not h:
+            return False
+        ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(h))
+        return True
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, OverflowError, ValueError):
+        return False
+
+
+def release_download_lock(lock) -> None:
+    from pathlib import Path
+    Path(lock).unlink(missing_ok=True)
+
+
+def open_part_file(path, *, append: bool):
+    """Open the .part file WITHOUT following a reparse point on the leaf —
+    closes the ensure_not_symlink → open TOCTOU gap for the file
+    component itself (issue #178). Windows: CreateFileW with
+    FILE_FLAG_OPEN_REPARSE_POINT (opens the link object, never the
+    target). POSIX: O_NOFOLLOW. Always pair with verify_opened_file()
+    before writing — the returned handle is never truncated here:
+    OPEN_ALWAYS/O_TRUNC-free open means a swapped leaf is REFUSED at
+    verify time, not silently replaced; the caller truncates only after
+    verification passes."""
+    import os
+    from pathlib import Path
+    path = Path(path)
+    if os.name == "nt":
+        return _open_no_reparse_nt(path, append)
+    flags = os.O_WRONLY | os.O_CREAT | (os.O_APPEND if append else 0)
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    return os.fdopen(os.open(str(path), flags, 0o666),
+                     "ab" if append else "wb")
+
+
+def _open_no_reparse_nt(path, append: bool):
+    import ctypes
+    import msvcrt
+    import os
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateFileW.restype = ctypes.c_void_p
+    GENERIC_READ_WRITE = 0xC0000000
+    FILE_SHARE_READ = 0x00000001
+    OPEN_ALWAYS = 4
+    FILE_ATTRIBUTE_NORMAL = 0x80
+    FILE_FLAG_OPEN_REPARSE_POINT = 0x00200000
+    # OPEN_ALWAYS — never CREATE_ALWAYS: a create-always open on a
+    # reparse-point leaf would DELETE the link and substitute a fresh
+    # regular file before verify_opened_file could refuse it.
+    handle = k32.CreateFileW(
+        str(path), GENERIC_READ_WRITE, FILE_SHARE_READ, None,
+        OPEN_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT, None)
+    if not handle or handle == 0xFFFFFFFFFFFFFFFF:
+        err = ctypes.get_last_error()
+        raise OSError(err, os.strerror(err), str(path))
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_RDWR)
+    except OSError:
+        k32.CloseHandle(ctypes.c_void_p(handle))
+        raise
+    fh = os.fdopen(fd, "r+b")
+    if append:
+        fh.seek(0, os.SEEK_END)
+    return fh
+
+
+def verify_opened_file(fh, path, root) -> None:
+    """Post-open identity + containment gate for the .part object.
+
+    The handle must describe the same object ``os.stat(path)`` reports
+    (dev+ino where the filesystem reports a real index — on Windows an
+    open reparse point has a different identity than the followed link
+    target, so a swapped leaf refuses), and its final on-disk name must
+    resolve inside the models root (an ancestor junction swapped
+    mid-open resolves outside)."""
+    import os
+    from pathlib import Path
+    # The .part leaf is contractually a plain file — a reparse point at
+    # the leaf means the opened object can never be the intended one,
+    # regardless of what the filesystem reports for identity.
+    ensure_not_reparse(path)
+    try:
+        st_path = os.stat(path)
+        st_fd = os.fstat(fh.fileno())
+    except OSError:
+        return
+    if st_path.st_ino and st_fd.st_ino and \
+            (st_path.st_dev, st_path.st_ino) != (st_fd.st_dev, st_fd.st_ino):
+        raise EgressRefused(
+            "path_traversal",
+            "opened object does not match the .part path")
+    final = _final_path_nt(fh)
+    if final is not None:
+        root_r = Path(root).resolve()
+        final_r = Path(final)
+        if final_r != root_r and root_r not in final_r.parents:
+            raise EgressRefused(
+                "path_traversal",
+                "opened .part object resolves outside the models root")
+
+
+def _final_path_nt(fh):
+    """GetFinalPathNameByHandle on Windows — the real on-disk path of the
+    OPENED object; ancestor junction/symlink substitutions resolve
+    through it. None on non-Windows."""
+    import os
+    if os.name != "nt":
+        return None
+    import ctypes
+    import msvcrt
+    from pathlib import Path
+    buf = ctypes.create_unicode_buffer(4096)
+    n = ctypes.windll.kernel32.GetFinalPathNameByHandleW(
+        msvcrt.get_osfhandle(fh.fileno()), buf, 4096, 0)
+    if not n or n >= 4096:
+        return None
+    return str(Path(buf.value.removeprefix("\\\\?\\")))
+
+
 def reconcile_sidecar(meta: dict | None, *, url: str,
                       expected_size: int | None) -> bool:
     """Decide whether stored sidecar state may be reused.

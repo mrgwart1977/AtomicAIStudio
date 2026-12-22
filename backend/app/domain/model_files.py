@@ -685,13 +685,35 @@ def download_to(dest: Path, url: str, *, expected_size: int | None = None,
         DISCARDED.
     Returns {bytes, sha256}."""
     from app.domain import download_security as ds
-    from app.net import egress
 
     dest.parent.mkdir(parents=True, exist_ok=True)
+    # Issue #178 — an exclusive <dest>.lock serializes writers ACROSS
+    # processes; a second process refuses rather than interleaving bytes.
+    lock = ds.acquire_download_lock(dest)
+    try:
+        return _download_to_locked(
+            dest, url, expected_size=expected_size, progress=progress,
+            cancel_check=cancel_check, timeout=timeout,
+            allowed_hosts=allowed_hosts, deadline_s=deadline_s,
+            stall_s=stall_s, verify=verify, resolver=resolver,
+            connect=connect, wrap=wrap, conn_factory=conn_factory)
+    finally:
+        ds.release_download_lock(lock)
+
+
+def _download_to_locked(dest: Path, url: str, *, expected_size: int | None,
+                        progress, cancel_check, timeout: int,
+                        allowed_hosts: tuple[str, ...], deadline_s: float,
+                        stall_s: float | None, verify, resolver, connect,
+                        wrap, conn_factory) -> dict:
+    from app.domain import download_security as ds
+    from app.net import egress
+
     part = dest.with_suffix(dest.suffix + ".part")
     sidecar = part.with_suffix(part.suffix + ".json")
     for p in (part, sidecar, dest):
         ds.ensure_not_symlink(p)
+        ds.ensure_not_reparse(p)
 
     # Sidecar reconciliation — reuse state only when it agrees with the
     # catalog-approved source; mismatched partial state is discarded.
@@ -720,11 +742,12 @@ def download_to(dest: Path, url: str, *, expected_size: int | None = None,
     while True:
         attempt += 1
         # Defense in depth: a local attacker could substitute .part/
-        # sidecar/dest between attempts — re-check each iteration. This
-        # shrinks but does not close the check→open TOCTOU window (a
-        # handle-based check would be needed for that).
+        # sidecar/dest between attempts — re-check each iteration. The
+        # leaf-component check→open gap is closed by open_part_file's
+        # no-reparse open + verify_opened_file's handle gate below.
         for p in (part, sidecar, dest):
             ds.ensure_not_symlink(p)
+            ds.ensure_not_reparse(p)
         conn = None
         try:
             conn, resp, start, total = ds.open_download_stream(
@@ -735,7 +758,13 @@ def download_to(dest: Path, url: str, *, expected_size: int | None = None,
             if have and start == 0:
                 have = 0  # server ignored Range — restart cleanly
             last_data = time.monotonic()
-            with open(part, "ab" if have else "wb") as fh:
+            # Issue #178 — open the leaf without following reparse
+            # points, then verify the opened object before a byte lands.
+            with ds.open_part_file(part, append=bool(have)) as fh:
+                ds.verify_opened_file(fh, part, dest.parent)
+                if not have:
+                    fh.seek(0)
+                    fh.truncate(0)
                 while True:
                     if cancel_check is not None:
                         cancel_check()
