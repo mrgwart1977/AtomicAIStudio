@@ -482,6 +482,10 @@ def verify_opened_file(fh, path, root) -> None:
     mid-open resolves outside)."""
     import os
     from pathlib import Path
+    # The .part leaf is contractually a plain file — a reparse point at
+    # the leaf means the opened object can never be the intended one,
+    # regardless of what the filesystem reports for identity.
+    ensure_not_reparse(path)
     try:
         st_path = os.stat(path)
         st_fd = os.fstat(fh.fileno())
