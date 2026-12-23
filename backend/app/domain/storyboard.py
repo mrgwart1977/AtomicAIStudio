@@ -1092,9 +1092,15 @@ def storyboard(session: Session, project_id: str, *, include_archived: bool = Tr
 
     gen: dict[str, dict] = {}
     if shot_id_set:
+        job_linked = (
+            func.json_extract(GenerationJob.request_json,
+                              "$.shot_generate.shot_id").isnot(None)
+            | func.json_extract(GenerationJob.request_json,
+                                "$.shot_id").isnot(None)
+        )
         jobs = session.execute(
             select(GenerationJob)
-            .where(GenerationJob.project_id == project_id)
+            .where(GenerationJob.project_id == project_id, job_linked)
             .order_by(GenerationJob.created_at.desc())
         ).scalars().all()
         for j in jobs:
@@ -1104,9 +1110,16 @@ def storyboard(session: Session, project_id: str, *, include_archived: bool = Tr
                             "latest_job_status": j.status,
                             "latest_job_kind": j.kind,
                             "latest_job_at": j.created_at}
+        prov_linked = (
+            func.json_extract(Asset.provenance_json,
+                              "$.request.shot_generate.shot_id").isnot(None)
+            | func.json_extract(Asset.provenance_json,
+                                "$.request.shot_id").isnot(None)
+        )
         media_assets = session.execute(
             select(Asset).where(Asset.project_id == project_id,
-                                Asset.kind.in_(["image", "video"]))
+                                Asset.kind.in_(["image", "video"]),
+                                prov_linked)
         ).scalars().all()
         counts: dict[str, int] = {}
         latest: dict[str, Asset] = {}
