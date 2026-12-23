@@ -404,7 +404,11 @@ MODELS: dict[str, ModelSpec] = {
         vram_baseline_bytes=int(14.0 * GIB),
         vram_weight_bytes=int(11.9 * GIB),
         support="experimental",
-        notes="High-end tier — listed so the manager shows an honest 'unsupported on this GPU' story.",
+        notes="High-end tier — listed so the manager shows an honest 'unsupported on this GPU' story. "
+              "Verified upstream artifacts exist (BFL repo is HF gated=auto — download requires an "
+              "accepted license + token), but the image adapter launches single-file -m only: FLUX "
+              "needs --diffusion-model/--vae/--clip_l/--t5xxl, so no supported-runtime artifact is "
+              "declared yet.",
     ),
     "flux.dev": ModelSpec(
         key="flux.dev",
@@ -437,7 +441,9 @@ MODELS: dict[str, ModelSpec] = {
         vram_baseline_bytes=int(14.0 * GIB),
         vram_weight_bytes=int(11.9 * GIB),
         support="experimental",
-        notes="Higher quality than schnell but non-commercial — visible for awareness, not installable.",
+        notes="Higher quality than schnell but non-commercial — visible for awareness, not installable. "
+              "HF gated=auto (license acceptance + token required); same single-file -m adapter gap as "
+              "flux.schnell — multi-component argv support is the prerequisite for a verified artifact.",
     ),
     "qwen.image": ModelSpec(
         key="qwen.image",
@@ -507,9 +513,12 @@ MODELS: dict[str, ModelSpec] = {
         adapter_id="gen.video.sdcpp",
         fmt="safetensors",
         source={
+            # Upstream repo renamed — Comfy-Org/Wan_2.1_ComfyUI_repackaged
+            # now redirects to Comfy-Org/Wan-2.1 (verified HF API
+            # 2026-12-23; identical artifacts, sha256 unchanged).
             "provider": "huggingface",
-            "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged + city96/umt5-xxl-encoder-gguf",
-            "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+            "repo": "Comfy-Org/Wan-2.1 + city96/umt5-xxl-encoder-gguf",
+            "url": "https://huggingface.co/Comfy-Org/Wan-2.1",
         },
         license={
             "name": "Apache 2.0",
@@ -524,14 +533,14 @@ MODELS: dict[str, ModelSpec] = {
             ModelFile(
                 name="wan2.1_t2v_1.3B_fp16.safetensors",
                 size_bytes=2838303560,
-                url="https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
+                url="https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
                 sha256="be531024cd9018cb5b48c40cfbb6a6191645b1c792eb8bf4f8c1c6e10f924dc5",
                 role="diffusion",
             ),
             ModelFile(
                 name="wan_2.1_vae.safetensors",
                 size_bytes=253815318,
-                url="https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+                url="https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
                 sha256="2fc39d31359a4b0a64f55876d8ff7fa8d780956ae2cb13463b0223e15148976b",
                 role="vae",
             ),
@@ -608,11 +617,11 @@ MODELS: dict[str, ModelSpec] = {
             "url": "https://huggingface.co/Lightricks/LTX-2.5",
         },
         license={
-            "name": "LTX-2.x Community License",
+            "name": "LTX-2.x Community License Agreement",
             "url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/LICENSE",
             "commercial_ok": True,
             "notes": "Free commercial/production use under $10M annual revenue; fine-tune transfer may "
-                     "require a paid license. Verified official release (Aug 11, 2026).",
+                     "require a paid license. Verified official release (Aug 11, 2026); HF gated=auto.",
         },
         files=(),
         requirements={
