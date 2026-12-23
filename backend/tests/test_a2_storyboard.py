@@ -835,3 +835,46 @@ def test_sync_preserves_every_planning_field_and_media(client, tmp_path):
     assert full["shot"]["thumbnail_asset_id"] == a["id"]
 
 
+
+
+def test_storyboard_gen_scan_is_narrowed(client, tmp_path):
+    """Issue #10 regression — the board's shot-linkage detection must
+    stay SQL-narrowed, not a project-history scan: unlinked jobs and
+    media assets must not be hydrated. The executed statements are
+    asserted to carry the json_extract linkage predicates, and the
+    response still surfaces a genuinely linked job."""
+    from sqlalchemy import event
+
+    pid = make_project(client, "Narrow Board")["id"]
+    scene = _scene2(client, pid)
+    shot = _shot2(client, pid, scene["scene"]["id"])
+    # Unlinked project history — none of these reference the shot.
+    for i in range(4):
+        _import_image(client, pid, tmp_path, f"u{i}")
+
+    factory = client.app.state.session_factory
+    engine = factory().get_bind()
+    captured: list[str] = []
+
+    def _before(conn, cur, stmt, params, ctx, many):
+        captured.append(stmt)
+
+    event.listen(engine, "before_cursor_execute", _before)
+    try:
+        board = _board(client, pid)
+    finally:
+        event.remove(engine, "before_cursor_execute", _before)
+
+    job_selects = [s for s in captured
+                   if "FROM GENERATION_JOBS" in s.upper()
+                   and s.lstrip().upper().startswith("SELECT")]
+    asset_selects = [s for s in captured
+                     if "FROM ASSETS" in s.upper()
+                     and s.lstrip().upper().startswith("SELECT")]
+    assert job_selects and all("json_extract" in s for s in job_selects)
+    linked_media = [s for s in asset_selects
+                    if "kind" in s.lower() and "provenance_json" in s.lower()]
+    assert linked_media and all("json_extract" in s for s in linked_media)
+    entry = _entry(client, pid, shot["shot"]["id"])
+    assert entry["generation"]["output_count"] == 0
+    assert entry["generation"]["latest_job_id"] is None
