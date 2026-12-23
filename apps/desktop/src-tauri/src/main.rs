@@ -143,6 +143,20 @@ fn pick_free_port() -> u16 {
         .port()
 }
 
+/// Issue #9 — test-only env overrides are honored in debug builds
+/// only. The packaged release binary ignores them, so a stale or
+/// injected environment can never pin the sidecar token, select the
+/// backend source tree, or choose the interpreter. `ATOMIC_DATA_DIR`
+/// is deliberately NOT routed through this gate: the installed
+/// acceptance harness sets it for staging isolation.
+fn dev_env(name: &str) -> Option<String> {
+    if cfg!(debug_assertions) {
+        std::env::var(name).ok()
+    } else {
+        None
+    }
+}
+
 /// Locate the backend sidecar. The frozen PyInstaller binary bundled
 /// with the installer is authoritative; the dev venv / PATH Python are
 /// only fallbacks for `cargo run` without bundled resources.
@@ -183,19 +197,19 @@ fn backend_command(
     }
 
     // 2. Development: run the Python module. ATOMIC_BACKEND_DIR can
-    //    override; otherwise resolve relative to the crate directory.
-    let backend_dir = std::env::var("ATOMIC_BACKEND_DIR")
+    //    override (debug builds only); otherwise resolve relative to
+    //    the crate directory.
+    let backend_dir = dev_env("ATOMIC_BACKEND_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../backend"));
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../backend"));
     if !backend_dir.join("app/main.py").exists() {
         return None;
     }
     // Interpreter resolution: explicit env override → project venv → PATH.
     // PATH alone is not enough — the system interpreter may lack FastAPI.
     let venv_py = backend_dir.join(".venv").join("Scripts").join("python.exe");
-    let python = std::env::var("ATOMIC_PYTHON")
+    let python = dev_env("ATOMIC_PYTHON")
         .map(PathBuf::from)
-        .ok()
         .filter(|p| p.exists())
         .or_else(|| venv_py.exists().then_some(venv_py))
         .unwrap_or_else(|| PathBuf::from("python"));
@@ -339,13 +353,20 @@ fn get_backend_info(state: tauri::State<'_, SidecarState>) -> BackendInfo {
     state.info.clone()
 }
 
-fn main() {
-    // ATOMIC_SIDECAR_TOKEN lets integration tests drive the API directly;
-    // production launches generate a fresh per-launch UUID.
-    let token = std::env::var("ATOMIC_SIDECAR_TOKEN")
-        .ok()
+/// The sidecar session token: `ATOMIC_SIDECAR_TOKEN` in debug builds
+/// only (issue #9); every other launch — including all packaged
+/// builds — generates a fresh per-launch UUID.
+fn sidecar_token() -> String {
+    dev_env("ATOMIC_SIDECAR_TOKEN")
         .filter(|t| t.len() >= 8)
-        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
+        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string())
+}
+
+fn main() {
+    // ATOMIC_SIDECAR_TOKEN lets integration tests drive the API
+    // directly (debug builds only); every other launch — including
+    // all packaged builds — generates a fresh per-launch UUID.
+    let token = sidecar_token();
     let port = pick_free_port();
     let dir = data_dir();
     std::fs::create_dir_all(&dir).ok();
@@ -463,6 +484,36 @@ mod tests {
     fn last_detail_line_is_bounded() {
         let tail = format!("{}\n", "x".repeat(500));
         assert_eq!(last_detail_line(&tail).unwrap().chars().count(), 200);
+    }
+
+    #[test]
+    fn sidecar_token_honors_dev_env_in_debug() {
+        // cfg!(debug_assertions) is always on under `cargo test`, so
+        // this exercises the debug-only branch. A unique var name
+        // keeps the process-wide env mutation from racing other tests.
+        let key = "ATOMIC_SIDECAR_TOKEN_TEST_9A";
+        std::env::set_var(key, "tokentest-pin-42");
+        // dev_env reads exactly the named variable.
+        assert_eq!(dev_env(key).as_deref(), Some("tokentest-pin-42"));
+        std::env::remove_var(key);
+        assert_eq!(dev_env(key), None);
+        // The real hook: set → pinned; unset → fresh UUID.
+        std::env::set_var("ATOMIC_SIDECAR_TOKEN", "tokentest-pin-42");
+        assert_eq!(sidecar_token(), "tokentest-pin-42");
+        std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
+        let uuid = sidecar_token();
+        assert_eq!(uuid.len(), 36);
+        assert_ne!(uuid, "tokentest-pin-42");
+    }
+
+    #[test]
+    fn sidecar_token_rejects_short_values() {
+        // len < 8 is filtered even in debug — "dev" must not pin it.
+        std::env::set_var("ATOMIC_SIDECAR_TOKEN", "dev");
+        let t = sidecar_token();
+        std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
+        assert_ne!(t, "dev");
+        assert_eq!(t.len(), 36);
     }
 
     #[test]

@@ -124,7 +124,15 @@ Status values: `open` · `in-progress` · `blocked` · `resolved`
 
 - **What:** `ATOMIC_SIDECAR_TOKEN` (fixed automation token) and
   `ATOMIC_PYTHON` (interpreter override) ship in the release binary.
-- **Why open:** decision pending — keep documented / debug-gate / remove.
+- **Decision (recorded):** gate behind debug builds. Both overrides —
+  plus `ATOMIC_BACKEND_DIR`, the same dev-fallback hook that makes the
+  interpreter override reachable — are read only when
+  `cfg!(debug_assertions)`; the packaged release binary always mints a
+  per-launch UUID and never consults the environment for the backend
+  source tree or interpreter. `ATOMIC_DATA_DIR` is retained in
+  release: it selects a data location (not code or credentials) and is
+  a live contract of the installed acceptance harness
+  (`scripts/cdp-*.cjs` set it for staging isolation).
 - **Acceptance:** decision recorded and enforced in the packaged build.
 
 ## 6. Large-project performance & scalability validation — #10
