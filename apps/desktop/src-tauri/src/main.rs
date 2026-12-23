@@ -487,23 +487,31 @@ mod tests {
     }
 
     #[test]
-    fn sidecar_token_honors_dev_env_in_debug() {
-        // cfg!(debug_assertions) is always on under `cargo test`, so
-        // this exercises the debug-only branch. A unique var name
-        // keeps the process-wide env mutation from racing other tests.
+    fn sidecar_token_env_gate_matches_build_mode() {
+        // Mode-aware: `cargo test` (debug) must honor the pin;
+        // `cargo test --release` must ignore it and mint a UUID —
+        // the runtime enforcement half of the issue #9 decision.
         let key = "ATOMIC_SIDECAR_TOKEN_TEST_9A";
         std::env::set_var(key, "tokentest-pin-42");
-        // dev_env reads exactly the named variable.
-        assert_eq!(dev_env(key).as_deref(), Some("tokentest-pin-42"));
+        if cfg!(debug_assertions) {
+            assert_eq!(dev_env(key).as_deref(), Some("tokentest-pin-42"));
+        } else {
+            assert_eq!(dev_env(key), None);
+        }
         std::env::remove_var(key);
         assert_eq!(dev_env(key), None);
-        // The real hook: set → pinned; unset → fresh UUID.
         std::env::set_var("ATOMIC_SIDECAR_TOKEN", "tokentest-pin-42");
-        assert_eq!(sidecar_token(), "tokentest-pin-42");
+        let pinned = sidecar_token();
         std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
-        let uuid = sidecar_token();
-        assert_eq!(uuid.len(), 36);
-        assert_ne!(uuid, "tokentest-pin-42");
+        if cfg!(debug_assertions) {
+            assert_eq!(pinned, "tokentest-pin-42");
+        } else {
+            assert_ne!(pinned, "tokentest-pin-42");
+            assert_eq!(pinned.len(), 36);
+        }
+        let fresh = sidecar_token();
+        assert_eq!(fresh.len(), 36);
+        assert_ne!(fresh, "tokentest-pin-42");
     }
 
     #[test]
@@ -514,6 +522,50 @@ mod tests {
         std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
         assert_ne!(t, "dev");
         assert_eq!(t.len(), 36);
+    }
+
+    #[test]
+    fn backend_env_overrides_match_build_mode() {
+        // ATOMIC_BACKEND_DIR + ATOMIC_PYTHON select the backend source
+        // tree and interpreter in debug builds only. In release the
+        // crate-relative default is used regardless of the env.
+        let alt = std::env::temp_dir()
+            .join(format!("atomic-alt-bend-{}", std::process::id()));
+        std::fs::create_dir_all(alt.join("app")).unwrap();
+        std::fs::write(alt.join("app").join("main.py"), "").unwrap();
+        let fake_py = alt.join("fake-python.exe");
+        std::fs::write(&fake_py, "").unwrap();
+        std::env::set_var("ATOMIC_BACKEND_DIR", &alt);
+        std::env::set_var("ATOMIC_PYTHON", &fake_py);
+        let log = alt.join("stderr.log");
+        let cmd = backend_command(1, "t", Path::new("."), &log)
+            .expect("repo backend must resolve");
+        let program = cmd.get_program().to_string_lossy().to_string();
+        if cfg!(debug_assertions) {
+            assert_eq!(cmd.get_current_dir().unwrap(), &alt);
+            assert_eq!(program, fake_py.to_string_lossy());
+        } else {
+            let default_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("../../../backend");
+            assert_eq!(cmd.get_current_dir().unwrap(), &default_dir);
+            assert_ne!(program, fake_py.to_string_lossy());
+        }
+        std::env::remove_var("ATOMIC_BACKEND_DIR");
+        std::env::remove_var("ATOMIC_PYTHON");
+        let _ = std::fs::remove_dir_all(&alt);
+    }
+
+    #[test]
+    fn data_dir_override_honored_in_both_modes() {
+        // ATOMIC_DATA_DIR is intentionally NOT gated (issue #9): the
+        // installed acceptance harness sets it for staging isolation.
+        // It selects a data location — never code or credentials.
+        let dir = std::env::temp_dir()
+            .join(format!("atomic-ddir-{}", std::process::id()));
+        std::env::set_var("ATOMIC_DATA_DIR", &dir);
+        assert_eq!(data_dir(), dir);
+        std::env::remove_var("ATOMIC_DATA_DIR");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
