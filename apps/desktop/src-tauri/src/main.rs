@@ -143,6 +143,20 @@ fn pick_free_port() -> u16 {
         .port()
 }
 
+/// Issue #9 — test-only env overrides are honored in debug builds
+/// only. The packaged release binary ignores them, so a stale or
+/// injected environment can never pin the sidecar token, select the
+/// backend source tree, or choose the interpreter. `ATOMIC_DATA_DIR`
+/// is deliberately NOT routed through this gate: the installed
+/// acceptance harness sets it for staging isolation.
+fn dev_env(name: &str) -> Option<String> {
+    if cfg!(debug_assertions) {
+        std::env::var(name).ok()
+    } else {
+        None
+    }
+}
+
 /// Locate the backend sidecar. The frozen PyInstaller binary bundled
 /// with the installer is authoritative; the dev venv / PATH Python are
 /// only fallbacks for `cargo run` without bundled resources.
@@ -183,19 +197,19 @@ fn backend_command(
     }
 
     // 2. Development: run the Python module. ATOMIC_BACKEND_DIR can
-    //    override; otherwise resolve relative to the crate directory.
-    let backend_dir = std::env::var("ATOMIC_BACKEND_DIR")
+    //    override (debug builds only); otherwise resolve relative to
+    //    the crate directory.
+    let backend_dir = dev_env("ATOMIC_BACKEND_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../backend"));
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../backend"));
     if !backend_dir.join("app/main.py").exists() {
         return None;
     }
     // Interpreter resolution: explicit env override → project venv → PATH.
     // PATH alone is not enough — the system interpreter may lack FastAPI.
     let venv_py = backend_dir.join(".venv").join("Scripts").join("python.exe");
-    let python = std::env::var("ATOMIC_PYTHON")
+    let python = dev_env("ATOMIC_PYTHON")
         .map(PathBuf::from)
-        .ok()
         .filter(|p| p.exists())
         .or_else(|| venv_py.exists().then_some(venv_py))
         .unwrap_or_else(|| PathBuf::from("python"));
@@ -339,13 +353,20 @@ fn get_backend_info(state: tauri::State<'_, SidecarState>) -> BackendInfo {
     state.info.clone()
 }
 
-fn main() {
-    // ATOMIC_SIDECAR_TOKEN lets integration tests drive the API directly;
-    // production launches generate a fresh per-launch UUID.
-    let token = std::env::var("ATOMIC_SIDECAR_TOKEN")
-        .ok()
+/// The sidecar session token: `ATOMIC_SIDECAR_TOKEN` in debug builds
+/// only (issue #9); every other launch — including all packaged
+/// builds — generates a fresh per-launch UUID.
+fn sidecar_token() -> String {
+    dev_env("ATOMIC_SIDECAR_TOKEN")
         .filter(|t| t.len() >= 8)
-        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
+        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string())
+}
+
+fn main() {
+    // ATOMIC_SIDECAR_TOKEN lets integration tests drive the API
+    // directly (debug builds only); every other launch — including
+    // all packaged builds — generates a fresh per-launch UUID.
+    let token = sidecar_token();
     let port = pick_free_port();
     let dir = data_dir();
     std::fs::create_dir_all(&dir).ok();
@@ -463,6 +484,88 @@ mod tests {
     fn last_detail_line_is_bounded() {
         let tail = format!("{}\n", "x".repeat(500));
         assert_eq!(last_detail_line(&tail).unwrap().chars().count(), 200);
+    }
+
+    #[test]
+    fn sidecar_token_env_gate_matches_build_mode() {
+        // Mode-aware: `cargo test` (debug) must honor the pin;
+        // `cargo test --release` must ignore it and mint a UUID —
+        // the runtime enforcement half of the issue #9 decision.
+        let key = "ATOMIC_SIDECAR_TOKEN_TEST_9A";
+        std::env::set_var(key, "tokentest-pin-42");
+        if cfg!(debug_assertions) {
+            assert_eq!(dev_env(key).as_deref(), Some("tokentest-pin-42"));
+        } else {
+            assert_eq!(dev_env(key), None);
+        }
+        std::env::remove_var(key);
+        assert_eq!(dev_env(key), None);
+        std::env::set_var("ATOMIC_SIDECAR_TOKEN", "tokentest-pin-42");
+        let pinned = sidecar_token();
+        std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
+        if cfg!(debug_assertions) {
+            assert_eq!(pinned, "tokentest-pin-42");
+        } else {
+            assert_ne!(pinned, "tokentest-pin-42");
+            assert_eq!(pinned.len(), 36);
+        }
+        let fresh = sidecar_token();
+        assert_eq!(fresh.len(), 36);
+        assert_ne!(fresh, "tokentest-pin-42");
+    }
+
+    #[test]
+    fn sidecar_token_rejects_short_values() {
+        // len < 8 is filtered even in debug — "dev" must not pin it.
+        std::env::set_var("ATOMIC_SIDECAR_TOKEN", "dev");
+        let t = sidecar_token();
+        std::env::remove_var("ATOMIC_SIDECAR_TOKEN");
+        assert_ne!(t, "dev");
+        assert_eq!(t.len(), 36);
+    }
+
+    #[test]
+    fn backend_env_overrides_match_build_mode() {
+        // ATOMIC_BACKEND_DIR + ATOMIC_PYTHON select the backend source
+        // tree and interpreter in debug builds only. In release the
+        // crate-relative default is used regardless of the env.
+        let alt = std::env::temp_dir()
+            .join(format!("atomic-alt-bend-{}", std::process::id()));
+        std::fs::create_dir_all(alt.join("app")).unwrap();
+        std::fs::write(alt.join("app").join("main.py"), "").unwrap();
+        let fake_py = alt.join("fake-python.exe");
+        std::fs::write(&fake_py, "").unwrap();
+        std::env::set_var("ATOMIC_BACKEND_DIR", &alt);
+        std::env::set_var("ATOMIC_PYTHON", &fake_py);
+        let log = alt.join("stderr.log");
+        let cmd = backend_command(1, "t", Path::new("."), &log)
+            .expect("repo backend must resolve");
+        let program = cmd.get_program().to_string_lossy().to_string();
+        if cfg!(debug_assertions) {
+            assert_eq!(cmd.get_current_dir().unwrap(), &alt);
+            assert_eq!(program, fake_py.to_string_lossy());
+        } else {
+            let default_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("../../../backend");
+            assert_eq!(cmd.get_current_dir().unwrap(), &default_dir);
+            assert_ne!(program, fake_py.to_string_lossy());
+        }
+        std::env::remove_var("ATOMIC_BACKEND_DIR");
+        std::env::remove_var("ATOMIC_PYTHON");
+        let _ = std::fs::remove_dir_all(&alt);
+    }
+
+    #[test]
+    fn data_dir_override_honored_in_both_modes() {
+        // ATOMIC_DATA_DIR is intentionally NOT gated (issue #9): the
+        // installed acceptance harness sets it for staging isolation.
+        // It selects a data location — never code or credentials.
+        let dir = std::env::temp_dir()
+            .join(format!("atomic-ddir-{}", std::process::id()));
+        std::env::set_var("ATOMIC_DATA_DIR", &dir);
+        assert_eq!(data_dir(), dir);
+        std::env::remove_var("ATOMIC_DATA_DIR");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
