@@ -1,0 +1,54 @@
+NVIDIA CUDA Toolkit — Third-Party Component Notices
+====================================================
+
+This application optionally deploys the following NVIDIA proprietary
+runtime libraries ("NVIDIA CUDA Components") into the app's local
+runtime directory (<data_dir>/runtimes/sdcpp-cuda/) as part of the
+user-approved stable-diffusion.cpp CUDA runtime download:
+
+    cudart64_12.dll     NVIDIA CUDA Runtime component   (CUDA 12.8.90)
+    cublas64_12.dll     NVIDIA CUDA BLAS component      (no embedded version resource)
+    cublasLt64_12.dll   NVIDIA CUDA BLAS component      (no embedded version resource)
+
+These files are NOT licensed under the Apache License 2.0 or any other
+license governing this application. They are and remain the property of
+NVIDIA Corporation and are provided to you under the terms of the
+NVIDIA CUDA Toolkit End User License Agreement:
+
+    https://docs.nvidia.com/cuda/eula/index.html
+
+Per Attachment A of that Agreement, these libraries are designated
+redistributable components of the CUDA Toolkit for Windows.
+
+Redistribution conditions observed by this application:
+
+  * The libraries are distributed in unmodified object-code form, byte
+    identical to NVIDIA's published binaries.
+  * They are made accessible only to this application (app-local
+    deployment); they are not installed system-wide and are not offered
+    as a standalone package or SDK.
+  * The application adds material functionality beyond the libraries
+    themselves (the libraries enable the optional CUDA inference backend
+    only; the Vulkan and CPU backends do not use them).
+  * NVIDIA copyright and proprietary notices are preserved; nothing in
+    this distribution implies NVIDIA sponsorship or endorsement.
+  * Your use of the NVIDIA CUDA Components is subject to the NVIDIA
+    CUDA Toolkit EULA, including its limitations of liability and its
+    exclusion of use in Critical Applications (as defined therein).
+
+Provenance and integrity (verified 2026-12-23):
+
+  Source release : stable-diffusion.cpp release master-1073-991f825
+                   https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1073-991f825
+  Runtime bundle : sd-master-991f825-bin-win-cuda12-x64.zip (366,981,878 bytes)
+  DLL bundle     : cudart-sd-bin-win-cu12-x64.zip
+                   sha256 fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d
+  File hashes    : cudart64_12.dll   sha256 c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344
+                   cublas64_12.dll   sha256 9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99
+                   cublasLt64_12.dll sha256 b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7
+                   (byte-identical between the installed files and the
+                   cudart bundle above)
+
+Copyright (c) NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+The CUDA Toolkit is protected by copyright laws and international
+treaties, as well as other intellectual property laws.

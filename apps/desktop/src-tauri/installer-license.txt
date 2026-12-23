@@ -1,0 +1,46 @@
+ATOMIC DREAM ENGINE — LICENSE TERMS AND THIRD-PARTY NOTICES
+
+The Atomic Dream Engine application is licensed under the Apache License,
+Version 2.0 (see the LICENSE file distributed with the source code).
+
+This installer and the installed product contain or deploy third-party
+components that are NOT licensed under Apache-2.0 and remain governed by
+their own terms. The following provisions apply in place of Apache-2.0
+for those components:
+
+NVIDIA CUDA TOOLKIT COMPONENTS
+------------------------------
+If you choose to install the optional CUDA inference runtime, the
+application deploys NVIDIA proprietary runtime libraries
+(cudart64_12.dll, cublas64_12.dll, cublasLt64_12.dll — CUDA Runtime and
+CUDA BLAS components) app-locally, in unmodified object-code form.
+These libraries are Copyright (c) NVIDIA CORPORATION & AFFILIATES and
+are licensed to you under the NVIDIA CUDA Toolkit End User License
+Agreement (https://docs.nvidia.com/cuda/eula/index.html), not under
+Apache-2.0. Your use of them is subject to that Agreement, including
+its limitation-of-liability terms and its exclusion of use in Critical
+Applications. They are accessible only to this application and are not
+distributed as a standalone package. Full notices and provenance hashes
+ship in the installed product under backend/notices/nvidia-cuda/.
+
+FFMPEG / LIBAV COMPONENTS
+-------------------------
+Bundled FFmpeg/FFprobe binaries and libav* DLLs (BtbN build,
+win64-lgpl-shared) are licensed under LGPL-2.1-or-later. The build
+enables no GPL or nonfree components. License texts ship in the
+installed product under backend/ffmpeg/licenses/. You may replace the
+DLLs with your own LGPL-compatible build; shared linkage is preserved.
+
+DOWNLOADED RUNTIMES AND MODEL WEIGHTS
+-------------------------------------
+Stable-diffusion.cpp, model weights (SD 1.5, SDXL, Wan 2.1, and others),
+and optional runtimes are downloaded only with your approval and are
+never redistributed by this installer. Each retains its original license
+(MIT, Apache-2.0, CreativeML OpenRAIL-M, OpenRAIL++-M, or others as
+recorded in the app's model catalog); several carry use restrictions
+that flow to generated outputs.
+
+A complete component inventory is in THIRD-PARTY-NOTICES.md in the
+source repository.
+
+By installing this software you acknowledge these terms.

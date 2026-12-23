@@ -36,6 +36,7 @@
       "icons/128x128@2x.png",
       "icons/icon.ico"
     ],
+    "licenseFile": "installer-license.txt",
     "publisher": "Atomic Dream Engine",
     "shortDescription": "AI filmmaking studio",
     "category": "Video"
