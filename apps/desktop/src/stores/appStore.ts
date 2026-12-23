@@ -20,6 +20,12 @@ import type {
 
 const TERMINAL_STATUSES = new Set<Job["status"]>(["succeeded", "failed", "cancelled"]);
 
+/** Asset browser page size — bounded so arbitrarily large projects never
+ * load their full asset set into the UI at once (issue #266). */
+const ASSETS_PAGE_SIZE = 200;
+/** Monotonic request id for refreshAssets stale-response discards. */
+let assetsReqSeq = 0;
+
 function jobRank(status: string): number {
   return TERMINAL_STATUSES.has(status as Job["status"]) ? 2
     : status === "running" ? 1 : 0;
@@ -65,6 +71,10 @@ interface AppState {
   jobs: Record<string, Job>;
   assetsPage: AssetPage | null;
   assetKindFilter: string;
+  assetQuery: string;
+  assetMissingOnly: boolean;
+  assetsOffset: number;
+  assetsLoading: boolean;
   entities: Record<string, Entity[]>;
   entityRevisions: Record<string, EntityRevision[]>;
   backups: BackupRun[];
@@ -93,6 +103,9 @@ interface AppState {
   hydrateJobs: () => Promise<void>;
   setPromptDraft: (t: string) => void;
   setAssetKindFilter: (k: string) => void;
+  setAssetQuery: (q: string) => void;
+  setAssetMissingOnly: (v: boolean) => void;
+  gotoAssetsPage: (n: number) => void;
   refreshProjects: () => Promise<void>;
   refreshProjectData: () => Promise<void>;
   refreshEntities: (etype: string) => Promise<void>;
@@ -119,6 +132,10 @@ export const useApp = create<AppState>((set, get) => ({
   jobs: {},
   assetsPage: null,
   assetKindFilter: "",
+  assetQuery: "",
+  assetMissingOnly: false,
+  assetsOffset: 0,
+  assetsLoading: false,
   entities: { character: [], world: [], location: [] },
   entityRevisions: {},
   backups: [],
@@ -184,7 +201,23 @@ export const useApp = create<AppState>((set, get) => ({
   },
   setPromptDraft: (promptDraft) => set({ promptDraft }),
   setAssetKindFilter: (assetKindFilter) => {
-    set({ assetKindFilter });
+    set({ assetKindFilter, assetsOffset: 0 });
+    void get().refreshAssets();
+  },
+  setAssetQuery: (assetQuery) => {
+    set({ assetQuery, assetsOffset: 0 });
+    void get().refreshAssets();
+  },
+  setAssetMissingOnly: (assetMissingOnly) => {
+    set({ assetMissingOnly, assetsOffset: 0 });
+    void get().refreshAssets();
+  },
+  gotoAssetsPage: (n) => {
+    const page = get().assetsPage;
+    const pages = page ? Math.max(1, Math.ceil(page.total / ASSETS_PAGE_SIZE)) : 1;
+    const target = Math.min(Math.max(0, n), pages - 1);
+    if (target * ASSETS_PAGE_SIZE === get().assetsOffset) return;
+    set({ assetsOffset: target * ASSETS_PAGE_SIZE });
     void get().refreshAssets();
   },
   setCurrentProject: (id) => {
@@ -195,6 +228,10 @@ export const useApp = create<AppState>((set, get) => ({
       // its next WS event.
       jobs: keepAppLevel(s.jobs),
       assetsPage: null,
+      assetQuery: "",
+      assetMissingOnly: false,
+      assetsOffset: 0,
+      assetsLoading: false,
       entities: { character: [], world: [], location: [] },
       entityRevisions: {},
       backups: [],
@@ -268,11 +305,22 @@ export const useApp = create<AppState>((set, get) => ({
   refreshAssets: async () => {
     const pid = get().currentProjectId;
     if (!pid) return;
-    const kind = get().assetKindFilter;
-    const assetsPage = await apiFetch<AssetPage>(
-      `/api/projects/${pid}/assets?limit=200${kind ? `&kind=${kind}` : ""}`,
-    );
-    set({ assetsPage });
+    const { assetKindFilter, assetQuery, assetMissingOnly, assetsOffset } = get();
+    const params = new URLSearchParams({ limit: String(ASSETS_PAGE_SIZE), offset: String(assetsOffset) });
+    if (assetKindFilter) params.set("kind", assetKindFilter);
+    if (assetQuery.trim()) params.set("q", assetQuery.trim());
+    if (assetMissingOnly) params.set("status", "missing");
+    // Stale-response guard: latest request wins; a slow earlier response
+    // (e.g. a page flip racing a search) must not overwrite newer state.
+    const seq = ++assetsReqSeq;
+    set({ assetsLoading: true });
+    try {
+      const assetsPage = await apiFetch<AssetPage>(`/api/projects/${pid}/assets?${params}`);
+      if (seq === assetsReqSeq) set({ assetsPage, assetsLoading: false });
+    } catch (e) {
+      if (seq === assetsReqSeq) set({ assetsLoading: false });
+      throw e;
+    }
   },
   refreshBackups: async () => {
     const pid = get().currentProjectId;
