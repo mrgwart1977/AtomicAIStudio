@@ -43,7 +43,8 @@ guarantee about future or downstream dependency changes.
 | Stable Diffusion 1.5 weights | CreativeML OpenRAIL-M | User-approved download; **use restrictions apply — read the license** |
 | SDXL 1.0 weights | OpenRAIL++-M | User-approved download; use restrictions apply |
 | ComfyUI (planned runtime) | GPL-3.0 | External user install only — never vendored or copied into this codebase |
-| NVIDIA CUDA / Vulkan runtimes | NVIDIA / Khronos terms | Provided by the user's drivers; nothing redistributed |
+| Vulkan runtime | Khronos terms | Provided by the user's drivers; nothing redistributed |
+| **NVIDIA CUDA runtime DLLs** (`cudart64_12.dll`, `cublas64_12.dll`, `cublasLt64_12.dll`) | **NVIDIA proprietary — CUDA Toolkit EULA** ([terms](https://docs.nvidia.com/cuda/eula/index.html)) | Attachment-A redistributables. Deployed **app-locally** inside the user-approved sd.cpp CUDA runtime download (`runtimes/sdcpp-cuda/`) — unmodified, sha256-verified, accessible only to this app, never standalone or system-wide. **Not** covered by Apache-2.0; use is subject to the NVIDIA CUDA Toolkit EULA (incl. its Critical-Applications exclusion). Notices + provenance ship in the installed product at `backend/notices/nvidia-cuda/`. |
 
 **Model weights are not covered by Apache-2.0.** Every model retains its
 original license; several OpenRAIL-family licenses carry use restrictions

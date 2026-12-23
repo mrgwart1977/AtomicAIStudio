@@ -24,6 +24,10 @@ hiddenimports = (
 
 datas = [
     ("app/db/alembic", "backend_res/alembic"),
+    # NVIDIA CUDA Toolkit redistribution notices — shipped unconditionally
+    # so the installed product always carries the EULA attribution for the
+    # CUDA runtime DLLs users may download via the sdcpp-cuda flavor.
+    ("notices/nvidia-cuda", "nvidia-cuda"),
 ]
 
 # Approved FFmpeg binaries (owner-approved, sha256-verified — see
