@@ -51,7 +51,12 @@ bridge.scan_watch_folder = stalled
 svc = ImportWatchService(sf, shutdown_grace_s=0.5,
                          pressure=lambda: "ok")
 asyncio.run(svc._tick())                # schedules the stalled scan
-deadline = threading.Event()
 assert svc._pending, "scan was not scheduled"
+print("PROBE_SCAN_SCHEDULED", flush=True)
 asyncio.run(svc.stop())                 # must return within its grace
+# Marker: everything after this line is the interval under test — the
+# process must now exit without joining the wedged worker. Startup cost
+# (interpreter + imports + setup) happens BEFORE the marker so slow CI
+# runners can never masquerade as an exit hang.
+print("PROBE_EXITING", flush=True)
 sys.exit(0)                             # must not hang joining the worker
