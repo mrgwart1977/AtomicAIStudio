@@ -584,20 +584,63 @@ class TestDisableReenableRace:
         shutdown regardless of daemon flags. This probe runs the real
         service under the same interpreter pytest runs on, stalls the
         worker for 120s, stops, and sys.exit()s. If anything joins the
-        worker, subprocess.run times out."""
+        worker, the process never exits.
+
+        The 30s bound covers ONLY the interval after the probe's
+        PROBE_EXITING marker (post-stop shutdown). Process startup —
+        interpreter launch plus importing the app stack (~3s warm, far
+        more on a cold AV-scanned CI runner) — is bounded separately and
+        reported as a distinct failure so a slow runner can never be
+        misread as a worker-join hang."""
         import subprocess
         import sys
         probe = Path(__file__).parent / "_watch_exit_probe.py"
+        proc = subprocess.Popen(
+            [sys.executable, "-u", str(probe)],
+            cwd=str(Path(__file__).resolve().parents[1]),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
-            r = subprocess.run(
-                [sys.executable, str(probe)],
-                cwd=str(Path(__file__).resolve().parents[1]),
-                capture_output=True, text=True, timeout=30)
-        except subprocess.TimeoutExpired:
-            pytest.fail("backend process hung >30s exiting with a "
-                        "stalled scan — worker thread is not safely "
-                        "abandoned at interpreter shutdown")
-        assert r.returncode == 0, r.stderr[-2000:]
+            import queue as _queue
+            lines: _queue.Queue[str] = _queue.Queue()
+            assert proc.stdout is not None
+
+            def _pump():
+                for ln in proc.stdout:
+                    lines.put(ln)
+
+            pump = threading.Thread(target=_pump, daemon=True)
+            pump.start()
+            marker_deadline = time.monotonic() + 120
+            marked = False
+            while time.monotonic() < marker_deadline:
+                try:
+                    line = lines.get(timeout=0.5)
+                except _queue.Empty:
+                    if proc.poll() is not None:
+                        break
+                    continue
+                if line.startswith("PROBE_EXITING"):
+                    marked = True
+                    break
+            if not marked:
+                proc.kill()
+                stderr_tail = (proc.stderr.read() if proc.stderr else "")[-2000:]
+                pytest.fail(
+                    "watch-exit probe never reached its exit point "
+                    "(startup/setup did not complete in 120s — "
+                    "environmental, not a worker-join hang): " + stderr_tail)
+            try:
+                proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                pytest.fail("backend process hung >30s exiting with a "
+                            "stalled scan — worker thread is not safely "
+                            "abandoned at interpreter shutdown")
+            assert proc.returncode == 0, (proc.stderr.read() if proc.stderr
+                                          else "")[-2000:]
+        finally:
+            if proc.poll() is None:
+                proc.kill()
 
 
 class TestLifecycle:
