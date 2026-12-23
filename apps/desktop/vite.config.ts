@@ -9,6 +9,13 @@ export default defineConfig({
   server: {
     port: 1420,
     strictPort: true,
+    watch: {
+      // src-tauri/target is Cargo output (~1 GB, rewritten live during
+      // `tauri dev` compiles) — watching it races Cargo on Windows and
+      // EBUSY-crashes the dev server. Rust sources keep their own
+      // rebuild trigger via the tauri CLI, not vite.
+      ignored: ["**/src-tauri/target/**"],
+    },
   },
   envPrefix: ["VITE_", "TAURI_"],
   build: {
