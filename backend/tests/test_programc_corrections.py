@@ -221,3 +221,112 @@ def test_submission_intent_rest_adapter_keeps_bound(client, tmp_path,
     ev = _drive_first_event(adapter, handle)
     assert ev is not None
     assert captured["max_cost_usd"] == 0.05
+
+
+# ---------- 6. max_cost_usd lands in the durable job request ----------
+
+def _commit(client, pid, command_type, payload):
+    rev = client.get(f"/api/projects/{pid}").json()["revision"]
+    return client.post(
+        f"/api/projects/{pid}/commands/commit",
+        json={"command_type": command_type, "payload": payload,
+              "scope": "project", "expected_revision": rev,
+              "idempotency_key": f"pcc-{pid[:6]}-{command_type}"})
+
+
+def _request_json(client, job_id):
+    from app.db.models import GenerationJob
+    with Session(client.app.state.engine) as s:
+        return s.get(GenerationJob, job_id).request_json
+
+
+def test_text_cloud_request_json_carries_the_bound(client):
+    """spend.admit books the bound from payload — the durable
+    request_json must carry it too, or the recorded SubmissionIntent
+    reports unbounded intent for a bounded submission."""
+    pid = make_project(client)["id"]
+    _enable(client, "rytr")
+    r = _commit(client, pid, "generate.text.cloud",
+                {"provider_key": "rytr", "prompt": "Write a scene beat.",
+                 "execution_target": "cloud", "max_cost_usd": 0.05})
+    assert r.status_code == 200, r.text
+    req = _request_json(client, r.json()["job_id"])
+    assert req["max_cost_usd"] == 0.05
+
+
+def test_image_cloud_request_json_carries_the_bound(client):
+    pid = make_project(client)["id"]
+    _enable(client, "openai-images")
+    r = _commit(client, pid, "generate.image.cloud",
+                {"provider_key": "openai-images", "model_id": "gpt-image-1",
+                 "prompt": "a lighthouse on a cliff at dusk",
+                 "execution_target": "cloud", "max_cost_usd": 0.05})
+    assert r.status_code == 200, r.text
+    req = _request_json(client, r.json()["job_id"])
+    assert req["max_cost_usd"] == 0.05
+
+
+# ---------- 7. REST adapter refuses non-idempotent resubmission -------
+
+def test_rest_adapter_refuses_retry_resubmission(client, tmp_path):
+    """Every REST spec is idempotency="none" — a crash/interrupt
+    re-queue (job_attempt_no > 1) must never silently duplicate remote
+    work: the attempt reports ambiguous+hold and submit is never
+    reached. cloud_image already enforced this; cloud_rest did not."""
+    from app.adapters.base import JobHandle
+    adapter = client.app.state.adapter_registry.get("cloud.text.rest")
+    provider_key = min(adapter.providers)
+    provider = adapter.providers[provider_key]
+    assert provider.spec.idempotency == "none"
+
+    submitted = []
+    orig_submit = provider.submit
+
+    async def spy(intent):
+        submitted.append(intent)
+        return await orig_submit(intent)
+
+    provider.submit = spy
+    try:
+        handle = JobHandle(
+            job_id="retry-job", project_id="p",
+            request={"provider_key": provider_key,
+                     "job_idempotency_key": "k3",
+                     "prompt": "hi", "job_attempt_no": 2},
+            work_dir=str(tmp_path))
+
+        events = []
+
+        async def _run():
+            try:
+                async for ev in adapter.run(handle):
+                    events.append(ev)
+            except RuntimeError as exc:
+                events.append(exc)
+        asyncio.run(_run())
+
+        assert submitted == []              # submit never reached
+        refusal = events[-2]["detail"]
+        assert refusal["resubmit_refused"] is True
+        assert refusal["remote_outcome"] == "ambiguous"
+        assert refusal["spend_action"]["type"] == "hold"
+        assert isinstance(events[-1], RuntimeError)
+
+        # First attempts still submit — the guard only fires on retry.
+        handle1 = JobHandle(
+            job_id="first-job", project_id="p",
+            request={"provider_key": provider_key,
+                     "job_idempotency_key": "k4",
+                     "prompt": "hi", "job_attempt_no": 1},
+            work_dir=str(tmp_path))
+
+        async def _two():
+            n = 0
+            async for _ev in adapter.run(handle1):
+                n += 1
+                if n >= 2:
+                    return
+        asyncio.run(_two())
+        assert len(submitted) == 1
+    finally:
+        provider.submit = orig_submit

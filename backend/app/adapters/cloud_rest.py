@@ -176,6 +176,31 @@ class RestCloudTextAdapter:
                    "simulated": True,
                    "transport_simulated": True}}}
 
+        # Never auto-resubmit a non-idempotent remote call (same rule
+        # cloud_image enforces): a crash/interrupt re-queue re-enters
+        # run(), and every REST spec is idempotency="none" — submitting
+        # again would silently duplicate remote work the engine cannot
+        # dedupe. A retried attempt marks the outcome ambiguous for
+        # explicit reconcile; only an owner-approved retry may create a
+        # second billable submission (remote.py contract).
+        if (int(req.get("job_attempt_no") or 1) > 1
+                and provider.spec.idempotency == "none"):
+            yield {"progress": 0.05,
+                   "message": "interrupted attempt — remote state "
+                              "unknown; reconcile required",
+                   "detail": self._fail_detail(
+                       None, "ambiguous",
+                       spend_action={"type": "hold",
+                                     "note": "attempt restarted after "
+                                             "interrupt — a remote "
+                                             "submission may exist; "
+                                             "never auto-resubmitted"},
+                       extra={"resubmit_refused": True,
+                              "attempt_no": req.get("job_attempt_no")})}
+            raise RuntimeError(
+                "non-idempotent remote contract will not be "
+                "auto-resubmitted — reconcile the prior attempt")
+
         # Submit — RemoteError.charge_evidence decides hold vs release.
         # Ambiguous outcomes are NEVER retried (idempotency "none" for
         # both providers — the durable job key is the only dedupe).
