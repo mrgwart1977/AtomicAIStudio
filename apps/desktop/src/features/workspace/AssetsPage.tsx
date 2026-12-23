@@ -65,6 +65,13 @@ export function AssetsPage() {
   const page = useApp((s) => s.assetsPage);
   const kindFilter = useApp((s) => s.assetKindFilter);
   const setKindFilter = useApp((s) => s.setAssetKindFilter);
+  const assetQuery = useApp((s) => s.assetQuery);
+  const setAssetQuery = useApp((s) => s.setAssetQuery);
+  const missingOnly = useApp((s) => s.assetMissingOnly);
+  const setMissingOnly = useApp((s) => s.setAssetMissingOnly);
+  const assetsOffset = useApp((s) => s.assetsOffset);
+  const assetsLoading = useApp((s) => s.assetsLoading);
+  const gotoAssetsPage = useApp((s) => s.gotoAssetsPage);
   const refreshAssets = useApp((s) => s.refreshAssets);
   const refreshProject = useApp((s) => s.refreshProjectData);
 
@@ -74,10 +81,17 @@ export function AssetsPage() {
   const [importPath, setImportPath] = useState("");
   const [importKind, setImportKind] = useState("auto");
   const [shared, setShared] = useState<SharedAsset[] | null>(null);
-  const [missingOnly, setMissingOnly] = useState(false);
+  const [qInput, setQInput] = useState("");
+  const [pageJump, setPageJump] = useState("");
   const [detailId, setDetailId] = useState<string | null>(null);
 
-  const items = (page?.items ?? []).filter((a) => !missingOnly || a.status === "missing");
+  // Server-side filtering/paging — the API returns at most one page of
+  // items; never accumulate all assets in the browser.
+  const items = page?.items ?? [];
+  const pageSize = page?.limit || 200;
+  const totalPages = page ? Math.max(1, Math.ceil(page.total / pageSize)) : 1;
+  const currentPage = Math.floor(assetsOffset / pageSize);
+  const hasFilter = Boolean(kindFilter || (assetQuery ?? "").trim() || missingOnly);
 
   async function run(type: string, payload: Record<string, unknown>): Promise<boolean> {
     if (!project) return false;
@@ -203,10 +217,35 @@ export function AssetsPage() {
             <option key={k} value={k}>{k || "All kinds"}</option>
           ))}
         </select>
+        <form
+          className="flex items-center gap-1.5"
+          onSubmit={(e) => { e.preventDefault(); setAssetQuery(qInput); }}
+        >
+          <input
+            value={qInput}
+            onChange={(e) => setQInput(e.target.value)}
+            placeholder="Search by name…"
+            aria-label="Search assets by name"
+            className="w-48 rounded-md border border-line bg-card px-2 py-1.5 text-sm"
+          />
+          <button type="submit" className="rounded-md border border-line px-2 py-1.5 text-sm text-muted hover:text-fg">
+            Search
+          </button>
+          {assetQuery && (
+            <button
+              type="button"
+              onClick={() => { setQInput(""); setAssetQuery(""); }}
+              className="rounded-md border border-line px-2 py-1.5 text-sm text-muted hover:text-fg"
+            >
+              Clear
+            </button>
+          )}
+        </form>
         <label className="flex items-center gap-1.5 text-xs text-muted">
           <input type="checkbox" checked={missingOnly} onChange={(e) => setMissingOnly(e.target.checked)} />
           Missing files only
         </label>
+        {assetsLoading && <span className="text-xs text-faint">Loading…</span>}
       </div>
 
       {error && <p className="mt-3 rounded border border-danger/40 bg-danger/10 p-2 text-sm text-danger" role="alert">{error}</p>}
@@ -283,10 +322,54 @@ export function AssetsPage() {
           </div>
         ))}
       </div>
-      {items.length === 0 && (
+      {items.length === 0 && !assetsLoading && (
         <p className="mt-8 text-center text-sm text-muted">
-          {missingOnly ? "No missing files." : "No assets yet — import a file or generate one."}
+          {hasFilter ? "No assets match the current filters." : "No assets yet — import a file or generate one."}
         </p>
+      )}
+
+      {/* pagination — server-side pages of at most `pageSize` items */}
+      {page && (page.total > pageSize || currentPage > 0) && (
+        <div className="mt-5 flex items-center justify-center gap-2 text-sm text-muted" data-testid="assets-pager">
+          <button
+            onClick={() => gotoAssetsPage(currentPage - 1)}
+            disabled={currentPage === 0 || assetsLoading}
+            className="rounded-md border border-line px-3 py-1.5 hover:text-fg disabled:opacity-40"
+          >
+            Previous
+          </button>
+          <span className="px-2">
+            Page {currentPage + 1} of {totalPages}
+            {page.total > 0 && ` — ${assetsOffset + 1}–${assetsOffset + items.length} of ${page.total}`}
+          </span>
+          <button
+            onClick={() => gotoAssetsPage(currentPage + 1)}
+            disabled={currentPage >= totalPages - 1 || assetsLoading}
+            className="rounded-md border border-line px-3 py-1.5 hover:text-fg disabled:opacity-40"
+          >
+            Next
+          </button>
+          <form
+            className="flex items-center gap-1.5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const n = parseInt(pageJump, 10);
+              if (Number.isFinite(n)) gotoAssetsPage(n - 1);
+              setPageJump("");
+            }}
+          >
+            <input
+              value={pageJump}
+              onChange={(e) => setPageJump(e.target.value.replace(/[^0-9]/g, ""))}
+              placeholder="Page #"
+              aria-label="Jump to page"
+              className="w-20 rounded-md border border-line bg-card px-2 py-1.5 text-sm"
+            />
+            <button type="submit" className="rounded-md border border-line px-2 py-1.5 text-sm text-muted hover:text-fg">
+              Go
+            </button>
+          </form>
+        </div>
       )}
 
       {/* shared library drawer */}

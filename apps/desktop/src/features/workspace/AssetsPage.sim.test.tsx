@@ -45,6 +45,13 @@ const store: Record<string, unknown> = {
   },
   assetKindFilter: "",
   setAssetKindFilter: vi.fn(),
+  assetQuery: "",
+  setAssetQuery: vi.fn(),
+  assetMissingOnly: false,
+  setAssetMissingOnly: vi.fn(),
+  assetsOffset: 0,
+  assetsLoading: false,
+  gotoAssetsPage: vi.fn(),
   refreshAssets: vi.fn(() => Promise.resolve()),
   refreshProjectData: vi.fn(() => Promise.resolve()),
 };
@@ -80,5 +87,55 @@ describe("AssetsPage — simulated provenance honesty", () => {
     const detail = screen.getByTestId("asset-detail-a-real");
     expect(detail.textContent).not.toContain("SIMULATION");
     expect(detail.textContent).toContain("local");
+  });
+});
+
+describe("AssetsPage — pagination & search (issue #266)", () => {
+  const ORIGINAL_ITEMS = store.assetsPage;
+  beforeEach(() => {
+    store.assetsPage = ORIGINAL_ITEMS;
+    store.assetQuery = "";
+    store.assetMissingOnly = false;
+    store.assetsOffset = 0;
+    store.assetsLoading = false;
+  });
+
+  it("renders the pager and navigates via Next / page jump", async () => {
+    store.assetsPage = {
+      total: 500, offset: 0, limit: 200,
+      items: store.assetsPage?.items ?? [],
+    };
+    render(createElement(AssetsPage));
+    await waitFor(() => screen.getByTestId("assets-pager"));
+    expect(screen.getByText(/Page 1 of 3/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Next"));
+    expect(store.gotoAssetsPage).toHaveBeenCalledWith(1);
+    fireEvent.change(screen.getByLabelText("Jump to page"), { target: { value: "3" } });
+    fireEvent.click(screen.getByText("Go"));
+    expect(store.gotoAssetsPage).toHaveBeenCalledWith(2);
+  });
+
+  it("hides the pager when everything fits on one page", async () => {
+    store.assetsPage = {
+      total: 2, offset: 0, limit: 200,
+      items: store.assetsPage?.items ?? [],
+    };
+    render(createElement(AssetsPage));
+    await waitFor(() => screen.getByText("beat.txt"));
+    expect(screen.queryByTestId("assets-pager")).toBeNull();
+  });
+
+  it("submits a name search and clears it", async () => {
+    render(createElement(AssetsPage));
+    fireEvent.change(screen.getByLabelText("Search assets by name"), { target: { value: "shot_12" } });
+    fireEvent.click(screen.getByText("Search"));
+    expect(store.setAssetQuery).toHaveBeenCalledWith("shot_12");
+  });
+
+  it("shows a filter-aware empty message instead of the import hint", async () => {
+    store.assetsPage = { total: 0, offset: 0, limit: 200, items: [] };
+    store.assetQuery = "nothing";
+    render(createElement(AssetsPage));
+    await waitFor(() => screen.getByText(/No assets match the current filters/));
   });
 });
