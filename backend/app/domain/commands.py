@@ -15,7 +15,7 @@ import json
 import uuid
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.db.models import (
@@ -5253,6 +5253,21 @@ def commit(session: Session, project: Project, *, command_type: str, payload: di
     if expected_revision != project.revision:
         raise CommandError(409, f"revision conflict: expected {expected_revision}, current {project.revision}")
 
+    # The hydrated project can be stale (the get_project dependency may
+    # have read before a competing commit landed). Re-check against a
+    # fresh, live read so the loser exits before writing anything into a
+    # stale-snapshot transaction (which would surface as a 500 "database
+    # is locked" on write-upgrade, not a clean 409).
+    if session_factory is not None:
+        with session_factory() as fresh:
+            live_revision = fresh.execute(
+                select(Project.revision).where(Project.id == project.id)
+            ).scalar_one()
+        if live_revision != expected_revision:
+            raise CommandError(
+                409, f"revision conflict: expected {expected_revision}, "
+                     f"current {live_revision}")
+
     warnings = _validate(session, project, command_type, payload)
     before_revision = project.revision
     audit: dict[str, Any] = {"before": {}, "after": {}, "warnings": warnings}
@@ -5985,7 +6000,27 @@ def commit(session: Session, project: Project, *, command_type: str, payload: di
     else:
         raise CommandError(422, f"unsupported command_type '{command_type}'")
 
-    project.revision += 1
+    # Atomic optimistic-concurrency enforcement: the revision bump is a
+    # guarded UPDATE, not a blind ORM writeback. `project` was hydrated by
+    # the request dependency and can be stale — two competing commands may
+    # both pass the Python check above on the same expected revision. The
+    # WHERE clause makes the database the arbiter: exactly one writer can
+    # advance `revision` from `before_revision`; the loser gets 0 rows and
+    # this transaction rolls back (no duplicate revision rows, no partial
+    # mutations, no post_commit job dispatch).
+    bumped = session.execute(
+        update(Project)
+        .where(Project.id == project.id, Project.revision == before_revision)
+        .values(revision=before_revision + 1)
+    ).rowcount
+    if bumped != 1:
+        current = session.execute(
+            select(Project.revision).where(Project.id == project.id)
+        ).scalar_one()
+        raise CommandError(
+            409, f"revision conflict: expected {expected_revision}, "
+                 f"current {current}")
+    project.revision = before_revision + 1
     session.add(
         ProjectRevision(
             id=new_id(), project_id=project.id, revision=project.revision,

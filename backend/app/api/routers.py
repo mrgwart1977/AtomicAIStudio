@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, WebSocket
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy import asc, desc, func, or_, select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_project
@@ -2504,24 +2505,34 @@ async def commit_command(
     db: Session = Depends(get_db),
 ):
     try:
-        result = cmd.commit(
-            db, project,
-            command_type=body.command_type, payload=body.payload, scope=body.scope,
-            origin=body.origin, target_type=body.target_type, target_id=body.target_id,
-            expected_revision=body.expected_revision, idempotency_key=body.idempotency_key,
-            job_engine=request.app.state.job_engine,
-            storage=request.app.state.storage,
-            vault=request.app.state.provider_vault,
-            session_factory=getattr(
-                request.app.state, "session_factory", None),
-            data_dir=getattr(
-                getattr(request.app.state, "settings", None),
-                "data_dir", None),
-        )
-    except cmd.CommandError as exc:
-        raise HTTPException(exc.status_code, exc.detail) from exc
-    command: CreativeCommand = result["command"]
-    db.commit()
+        try:
+            result = cmd.commit(
+                db, project,
+                command_type=body.command_type, payload=body.payload, scope=body.scope,
+                origin=body.origin, target_type=body.target_type, target_id=body.target_id,
+                expected_revision=body.expected_revision, idempotency_key=body.idempotency_key,
+                job_engine=request.app.state.job_engine,
+                storage=request.app.state.storage,
+                vault=request.app.state.provider_vault,
+                session_factory=getattr(
+                    request.app.state, "session_factory", None),
+                data_dir=getattr(
+                    getattr(request.app.state, "settings", None),
+                    "data_dir", None),
+            )
+        except cmd.CommandError as exc:
+            raise HTTPException(exc.status_code, exc.detail) from exc
+        command: CreativeCommand = result["command"]
+        db.commit()
+    except OperationalError as exc:
+        # Concurrent writer contention (incl. stale-snapshot write-upgrade)
+        # surfaces as "database is locked" — it is a commit conflict, not a
+        # server failure: the transaction rolled back in full.
+        if "locked" in str(exc):
+            raise HTTPException(
+                409, "revision conflict: concurrent commit in progress — "
+                     "the action was not applied; retry") from exc
+        raise
     post_commit = result.get("post_commit")
     if post_commit is not None:
         # B2a validate_run — the live dispatch runs only AFTER the

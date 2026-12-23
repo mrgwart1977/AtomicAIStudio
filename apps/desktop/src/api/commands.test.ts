@@ -115,4 +115,45 @@ describe("commitCommand revision pin", () => {
     expect(apiFetch).toHaveBeenCalledTimes(1); // no silent retry
     expect(useApp.getState().projects[0].revision).toBe(3); // pin unchanged
   });
+
+  it("a 409 revision conflict refreshes project data before surfacing", async () => {
+    // apiFetch's real error shape is `409: {"detail":"revision conflict…"}`;
+    // recovery must refresh the store so the next action pins a live
+    // revision, then surface a clear message — never re-fire the command.
+    const calls: string[] = [];
+    apiFetch.mockImplementation((url: string) => {
+      calls.push(url);
+      if (url.endsWith("/commands/commit"))
+        return Promise.reject(new Error('409: {"detail":"revision conflict: expected 3, current 4"}'));
+      if (url.endsWith("/jobs")) return Promise.resolve([]);
+      if (url.endsWith("/api/projects")) return Promise.resolve([{ ...PROJECT, revision: 4 }]);
+      return Promise.resolve({ ...PROJECT, revision: 4 });
+    });
+    await expect(commitCommand("p1", 3, "project.rename", { name: "x" }))
+      .rejects.toThrow("try the action again");
+    // exactly one commit POST; subsequent calls are the refresh reads
+    expect(calls.filter((u) => u.endsWith("/commands/commit"))).toHaveLength(1);
+    expect(calls.length).toBeGreaterThan(1);
+  });
+
+  it("concurrent identical commits share one request", async () => {
+    // Dev StrictMode / duplicate drop events double-fire handlers — the
+    // same mutation must not leave the client twice.
+    apiFetch.mockResolvedValue(RESULT(4));
+    const [a, b] = await Promise.all([
+      commitCommand("p1", 3, "scene.move", { scene_id: "s", to_index: 1 }),
+      commitCommand("p1", 3, "scene.move", { scene_id: "s", to_index: 1 }),
+    ]);
+    expect(a).toBe(b); // both callers got the same result
+    expect(apiFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("distinct commands are never deduped", async () => {
+    apiFetch.mockResolvedValue(RESULT(4));
+    await Promise.all([
+      commitCommand("p1", 3, "scene.move", { scene_id: "s", to_index: 1 }),
+      commitCommand("p1", 3, "scene.move", { scene_id: "s", to_index: 2 }),
+    ]);
+    expect(apiFetch).toHaveBeenCalledTimes(2);
+  });
 });
