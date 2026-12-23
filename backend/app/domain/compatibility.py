@@ -62,15 +62,41 @@ def classify_profile(hw: dict) -> dict:
 
 # ------------------------------------------------------------- estimation
 
+# Largest px_ratio with real peak-VRAM capture backing (H1 — sd15.fp16
+# measured 512²–1024² on an RTX 3060 Ti; issue #26). The measured growth
+# exponent was ~0.95 — essentially linear in pixel count (feature-map
+# scaling), NOT the sqrt the heuristic assumed: the sqrt curve stayed
+# conservative at every measured size but its safety margin collapsed
+# monotonically (~700 → ~100 MiB) and crosses into UNDER-estimate just
+# past r=4. Beyond the calibrated point the estimate switches to a
+# conservative linear bound — continuous at r=4, never below the sqrt
+# value — so admission sizing can no longer trend unsafe on larger
+# hardware. Saturating at 32× act_base keeps estimates honest-but-finite
+# for absurd sizes instead of producing unusable messaging.
+_CALIBRATED_PX_RATIO = 4.0
+_ACT_LINEAR_CAP = 32.0
+
+
+def _act_scale(px_ratio: float) -> float:
+    """Activation scale factor: sqrt(px_ratio) within the measured range
+    (px_ratio ≤ 4 → SD ≤1024², SDXL ≤2048²); a conservative linear bound
+    beyond it (slope act_base/2 anchored at the calibrated point),
+    saturated so extreme sizes stay finite."""
+    linear_bound = min(px_ratio / 2.0, _ACT_LINEAR_CAP)
+    return max(px_ratio ** 0.5, linear_bound)
+
+
 def estimate_vram(spec: ModelSpec, width: int = 512, height: int = 512,
                   batch: int = 1, residency_mode: str | None = None) -> int | None:
     """Estimated peak VRAM for one generation — ESTIMATE, not a guarantee.
 
-    Model: resident weights (catalog anchor) + activation that scales
-    sub-linearly with pixel count relative to each model's native baseline —
-    sd.cpp streams VAE decode in tiles and most UNet activations are
-    reused, so sqrt(px_ratio) is a conservative-but-realistic heuristic.
-    Batch scales activation further (weights load once).
+    Model: resident weights (catalog anchor) + activation scaled against
+    each model's native baseline. Within the measured range (px_ratio ≤
+    _CALIBRATED_PX_RATIO) the scaling is sqrt(px_ratio) — sd.cpp streams
+    VAE decode in tiles and most UNet activations are reused. Past that
+    point real measurements (issue #26) show growth is closer to linear
+    in pixels, so a conservative linear bound takes over — see
+    _act_scale. Batch scales activation further (weights load once).
 
     residency_mode: 'cpu_offload' (weights stream from RAM → activations +
     ~30% weight buffer), 'gpu' (all component bytes resident on device),
@@ -81,7 +107,7 @@ def estimate_vram(spec: ModelSpec, width: int = 512, height: int = 512,
     native_px = 1024 * 1024 if spec.family == "sdxl" else 512 * 512
     act_base = spec.vram_baseline_bytes - spec.vram_weight_bytes
     px_ratio = (width * height) / native_px
-    act = act_base * (px_ratio ** 0.5) * max(1, batch)
+    act = act_base * _act_scale(px_ratio) * max(1, batch)
     mode = residency_mode or (
         "cpu_offload" if spec.capabilities.get("weight_offload_cpu") else "gpu")
     # real component bytes when files exist (anchors underestimate for

@@ -66,6 +66,34 @@ CREATE TABLE worker_attempts (
 
 Owner decision required before Phase 2 writes it.
 
+**§9 decision (H2, 2026-12-23): NOT REQUIRED — migration declined.**
+`progress_json.attempts` already durably persists per-attempt
+`attempt_id`, `worker_id`, `attempt_no`, `started_at`, `ended_at` and
+`outcome` — verified on real hardware (worker `6c6885c90010` recorded
+with outcome `cancelled`, `533aa4fba7c6` with `succeeded`). The only
+capability a dedicated table adds is cross-job queryability ("which
+jobs ran on worker W"), which has no current consumer and no #23
+acceptance requirement. The migration remains available if a concrete
+query need emerges; it is not a prerequisite for issue #23 closure.
+
+## H1/H2 hardware-validation record (RTX 3060 Ti, sd15.fp16, sdcpp-cuda)
+
+Phase 2B exercised on real weights (backend at baseline `03ed7087` +
+estimate bound from this branch, `ATOMIC_PERSISTENT_INFERENCE_ENABLED=1`):
+
+- Worker reuse: one `sd-server.exe` served 5 sequential 512² jobs —
+  identical `worker_id`, warm attempt ~3.5–3.7 s vs subprocess ~6.2 s.
+- Residency: ~2.1 GiB VRAM held between jobs (registry estimate
+  weight+2 GiB ≈ 4 GiB — over-reserves, fail-closed direction).
+- Cancel contract: mid-request cancel → job `cancelled`, worker
+  recycled (process terminated, reservations released) — matches the
+  documented "no mid-request cancel" contract.
+- Respawn-after-cancel (H2-C, 3 submissions): cancelled worker
+  `6c6885c90010` retired; next job spawned fresh worker `533aa4fba7c6`
+  and succeeded; output persisted; no orphan processes.
+- Pool admission, LRU/idle/pressure eviction, heartbeats and
+  fail-closed residency accounting exercised without defect.
+
 ## B.1 — Runtime feasibility investigation (gate)
 
 **Verified on the pinned sd.cpp runtime (master-1073, `runtimes/sdcpp`):**

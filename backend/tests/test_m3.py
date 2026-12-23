@@ -783,6 +783,73 @@ def test_estimate_vram_realistic_scaling():
     assert huge > 6 * 2**30  # still honestly queued on a 6-GiB-usable card
 
 
+def test_estimate_vram_measured_range_unchanged():
+    """Issue #26: the conservative bound only engages past the largest
+    measured px_ratio (4 → SD 1024²). Every size inside the calibrated
+    range must return byte-identical estimates to the sqrt formula."""
+    from app.domain import compatibility, model_catalog
+    spec = model_catalog.get("sd15.fp16")
+    act_base = spec.vram_baseline_bytes - spec.vram_weight_bytes
+    weights = sum(f.size_bytes for f in spec.files)
+    for w in (256, 384, 512, 640, 768, 896, 1024):
+        est = compatibility.estimate_vram(spec, w, w, 1)
+        r = (w * w) / (512 * 512)
+        assert est == int(weights + act_base * r ** 0.5)
+
+
+def test_estimate_vram_bound_beyond_calibrated():
+    """Issue #26: past the calibrated point the sqrt heuristic was shown
+    by measured runs to trend unsafe (measured activation growth ≈
+    linear in pixels, margin collapsed 700→100 MiB by 1024²). The
+    estimate must exceed the pure-sqrt value and bound the measured
+    linear-growth model — the direction that keeps admission safe."""
+    from app.domain import compatibility, model_catalog
+    spec = model_catalog.get("sd15.fp16")
+    act_base = spec.vram_baseline_bytes - spec.vram_weight_bytes
+    weights = sum(f.size_bytes for f in spec.files)
+    for w in (1280, 1536, 2048):
+        r = (w * w) / (512 * 512)
+        est = compatibility.estimate_vram(spec, w, w, 1)
+        sqrt_only = int(weights + act_base * r ** 0.5)
+        assert est > sqrt_only, f"{w}²: bound must exceed sqrt extrapolation"
+        # measured linear-growth model fitted on H1 runs:
+        # incr ≈ 2081 + 689*r MiB — estimate must stay above it.
+        measured_mib = 2081 + 689 * r
+        assert est >= int(measured_mib * 2**20), \
+            f"{w}²: estimate below measured-growth trend"
+        # continuity at the boundary: bound is act_base*r/2 anchored at r=4
+        assert est == int(weights + act_base * (r / 2.0))
+
+
+def test_estimate_vram_bound_saturates_extreme():
+    """Absurd sizes saturate instead of producing unusable messaging —
+    and never fall below the sqrt value (fail-closed direction)."""
+    from app.domain import compatibility, model_catalog
+    spec = model_catalog.get("sd15.fp16")
+    act_base = spec.vram_baseline_bytes - spec.vram_weight_bytes
+    weights = sum(f.size_bytes for f in spec.files)
+    for w in (4096, 8192):
+        r = (w * w) / (512 * 512)
+        est = compatibility.estimate_vram(spec, w, w, 1)
+        assert est >= int(weights + act_base * r ** 0.5)
+        assert est < 64 * 2**30  # sane-messaging contract preserved
+
+
+def test_estimate_vram_sdxl_bound_engages_past_2k():
+    """SDXL's native baseline is 1024² — the bound engages only past
+    px_ratio 4 (>2048²); its native/typical sizes are unchanged."""
+    from app.domain import compatibility, model_catalog
+    spec = model_catalog.get("sdxl.base")
+    if spec is None or not spec.vram_baseline_bytes:
+        return  # catalog variant without anchors — nothing to assert
+    act_base = spec.vram_baseline_bytes - spec.vram_weight_bytes
+    weights = sum(f.size_bytes for f in spec.files) or spec.vram_weight_bytes
+    for w in (1024, 1536, 2048):
+        r = (w * w) / (1024 * 1024)
+        est = compatibility.estimate_vram(spec, w, w, 1)
+        assert est == int(weights + act_base * r ** 0.5)
+
+
 def test_pick_flavor_excludes_broken_installs(client, tmp_path, monkeypatch):
     """An installed-but-broken flavor (missing DLLs) is not auto-picked and
     produces an actionable error when manually requested."""
