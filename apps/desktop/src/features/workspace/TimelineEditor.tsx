@@ -11,6 +11,7 @@ import {
   TRACK_KINDS, KIND_LABEL,
 } from "./timelineMath";
 import { apiFetch } from "../../api/client";
+import { useApp } from "../../stores/appStore";
 import {
   clipWaveWindow, getWaveformManifest, getWaveformSlice,
   invalidateWaveform, pickLevel,
@@ -95,8 +96,30 @@ export function TimelineEditor({ detail, active, busy, onRun, onRemoveClip }: {
   onRemoveClip: (clip: TimelineClip, ripple: boolean) => void;
 }) {
   const [ppf, setPpf] = useState(6);                 // px per frame (zoom)
-  const [playheadF, setPlayheadF] = useState(0);
-  const [selClipId, setSelClipId] = useState<string | null>(null);
+  // I4 — clip selection + playhead seed from / publish to the shared
+  // editing-workspace context so the Animation and Guided Edit
+  // surfaces focus the same clip and frame.
+  const [playheadF, setPlayheadF] = useState(
+    () => useApp.getState().editFrame);
+  const [selClipId, setSelClipId] = useState<string | null>(
+    () => useApp.getState().editClipId);
+  useEffect(() => {
+    useApp.getState().setEditFrame(playheadF);
+  }, [playheadF]);
+  useEffect(() => {
+    useApp.getState().selectEditClip(selClipId);
+  }, [selClipId]);
+  // I4-Q — the shared context also carries the compatible clip
+  // selection set + the focused clip's track so the other editing
+  // workspaces see the same selection shape.
+  useEffect(() => {
+    const st = useApp.getState();
+    st.selectEditClips(selClipId ? [selClipId] : []);
+    st.selectEditTrack(
+      selClipId
+        ? detail.clips.find((c) => c.id === selClipId)?.track_id ?? null
+        : null);
+  }, [selClipId, detail]);
   const [renamingTrack, setRenamingTrack] = useState<string | null>(null);
   const [autoTracks, setAutoTracks] = useState<Set<string>>(new Set());
   const [ripple, setRipple] = useState(false);

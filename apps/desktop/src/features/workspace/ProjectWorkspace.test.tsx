@@ -22,6 +22,8 @@ vi.mock("./OverviewPage", () => ({ OverviewPage: () => null }));
 vi.mock("./SettingsPage", () => ({ SettingsPage: () => null }));
 vi.mock("./StoryboardPage", () => ({ StoryboardPage: () => null }));
 vi.mock("./TimelinePage", () => ({ TimelinePage: () => null }));
+vi.mock("./GuidedEditPage", () => ({ GuidedEditPage: () => null }));
+vi.mock("./anim/AnimationPage", () => ({ AnimationPage: () => null }));
 
 const store: Record<string, unknown> = {
   workspaceTab: "cloud",
@@ -37,7 +39,8 @@ vi.mock("../../stores/appStore", () => ({
 }));
 
 const TAB_LABELS = [
-  "Overview", "Storyboard", "Timeline", "Generate", "Cloud", "Cast",
+  "Overview", "Storyboard", "Guided Edit", "Professional", "Animation",
+  "Generate", "Cloud", "Cast",
   "Worlds", "Locations", "Assets", "Backups", "Settings",
 ];
 
@@ -48,7 +51,7 @@ describe("ProjectWorkspace — tab navigation at minimum width", () => {
     store.workspaceTab = "cloud";
   });
 
-  it("renders all eleven tabs as real, focusable buttons", () => {
+  it("renders all thirteen tabs as real, focusable buttons", () => {
     render(createElement(ProjectWorkspace));
     const nav = screen.getByRole("navigation", { name: "Workspace" });
     for (const label of TAB_LABELS) {
