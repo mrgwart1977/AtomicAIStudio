@@ -48,8 +48,8 @@ const fmtNum = (v: number): string =>
 /** Displayed coordinate of a key in the channel's own editing domain:
  * clip-local frame for clip_local channels, absolute source frame for
  * source_content channels. */
-const keyCoord = (ch: AnimChannelRow, storedFrame: number,
-                  clip: TimelineClip): number | null => {
+const keyCoord = (ch: AnimChannelRow,
+                  storedFrame: number): number | null => {
   if (ch.time_domain === "clip_local") {
     return storedFrame + ch.origin_tl_frames;
   }
@@ -513,7 +513,7 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
 
   useEffect(() => {
     if (selChan && selKeyData) {
-      const g = keyCoord(selChan, selKeyData.frame, clip);
+      const g = keyCoord(selChan, selKeyData.frame);
       setKeyDraft({
         frame: g === null ? "" : String(Math.round(g)),
         value: String(selKeyData.value),
@@ -567,7 +567,7 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
           return (
             <ChannelLane key={param} param={param} ch={ch} clip={clip}
               detail={detail} clipLocal={clipLocal} extent={extent}
-              busy={busy} batchMode={batchMode} edit={edit}
+              busy={busy} edit={edit}
               setConfirm={setConfirm} selKey={selKey}
               setSelKey={setSelKey} evaluated={evaluated}
               staticDrafts={staticDrafts}
@@ -659,11 +659,11 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
 }
 
 function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
-  busy, batchMode, edit, setConfirm, selKey, setSelKey, evaluated,
+  busy, edit, setConfirm, selKey, setSelKey, evaluated,
   staticDrafts, setStaticDrafts }: {
   param: string; ch: AnimChannelRow | null; clip: TimelineClip;
   detail: TimelineDetail; clipLocal: number; extent: number;
-  busy: boolean; batchMode: boolean;
+  busy: boolean;
   edit: (op: AnimOp, opts?: { stage?: boolean }) => Promise<void>;
   setConfirm: (c: { title: string; body: string; run: () => void } | null) => void;
   selKey: { channelId: string; keyId: string } | null;
@@ -829,7 +829,7 @@ function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
           aria-label={`${param} keyframes`}>
           {ch.keys.map((k) => {
             const g = keyDisplayFrame(ch, k.frame, clip, detail);
-            const coord = keyCoord(ch, k.frame, clip);
+            const coord = keyCoord(ch, k.frame);
             if (g === null) {
               return (
                 <span key={k.id}

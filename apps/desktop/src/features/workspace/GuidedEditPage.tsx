@@ -252,7 +252,8 @@ export function GuidedEditPage() {
             </button>
             <span className="text-[11px] text-faint">
               timeline frame {editFrame} · clip-local {clipLocal}
-              {clipLocal < 0 || clipLocal >= clipTlExtent(selClip, detail)
+              {detail != null && (clipLocal < 0
+                || clipLocal >= clipTlExtent(selClip, detail))
                 ? " (outside the clip)" : ""}
             </span>
           </div>
