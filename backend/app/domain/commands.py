@@ -140,6 +140,8 @@ SUPPORTED_COMMANDS = {
     "timeline.crossfade.set", "timeline.crossfade.clear",
     # N3-A — per-track gain automation (absolute timeline frames)
     "timeline.track.automation",
+    # I2 — clip duplication (lane copy with animation state)
+    "timeline.clip.duplicate",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
 }
@@ -2391,7 +2393,8 @@ def _validate_timeline(session: Session, project: Project,
     elif command_type in ("timeline.clip.remove", "timeline.clip.move",
                           "timeline.clip.trim", "timeline.clip.split",
                           "timeline.clip.gain", "timeline.clip.fade",
-                          "timeline.clip.automation"):
+                          "timeline.clip.automation",
+                          "timeline.clip.duplicate"):
         if not payload.get("clip_id"):
             raise CommandError(422, "clip_id is required")
         if command_type == "timeline.clip.gain":
@@ -3893,6 +3896,7 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
         session.add(nl)
         loc_map[loc.id] = nl.id
     asset_map: dict[str, str] = {}
+    version_map: dict[str, str] = {}
     for a in session.execute(
         select(Asset).where(Asset.project_id == project.id, Asset.status != "deleted")
     ).scalars():
@@ -3914,6 +3918,7 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
             )
             session.add(nv)
             session.flush()
+            version_map[v.id] = nv.id
             if a.current_version_id == v.id:
                 na.current_version_id = nv.id
 
@@ -3986,6 +3991,84 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
             entity_id=new_ent, asset_id=new_asset, role=link.role,
             label=link.label, position=link.position, weight=link.weight,
         ))
+
+    # I2-C — timeline subtree (IA-R08 technical correction): timelines
+    # are project-owned rows like every graph above — a duplicated
+    # project must carry its edit decisions, not silently drop them.
+    # Structure mirrors duplicate_timeline's semantics (tracks → clips
+    # → crossfades → clip animation channels → one fresh revision
+    # snapshot per cloned timeline), with clip source/scene/shot
+    # references remapped into the cloned asset graph. Undo/redo
+    # stacks point at revision rows that do not exist for the clone,
+    # so they start empty — same as timeline.duplicate.
+    from app.db.models import Timeline, TimelineClip, TimelineCrossfade, TimelineTrack
+    from app.domain import anim_store as _anim_store
+    from app.domain import timeline as _tld
+
+    for tl in session.execute(
+        select(Timeline).where(Timeline.project_id == project.id)
+    ).scalars():
+        ntl = Timeline(
+            id=new_id(), project_id=clone.id, name=tl.name,
+            description=tl.description, fps_num=tl.fps_num,
+            fps_den=tl.fps_den, status=tl.status)
+        session.add(ntl)
+        session.flush()
+        tl_track_map: dict[str, str] = {}
+        for tr in _tld.list_tracks(session, tl.id):
+            ntr = TimelineTrack(
+                id=new_id(), project_id=clone.id, timeline_id=ntl.id,
+                kind=tr.kind, position=tr.position, name=tr.name,
+                visible=tr.visible, locked=tr.locked, muted=tr.muted,
+                gain_db=tr.gain_db, solo=tr.solo,
+                automation_json=tr.automation_json,
+                automation_interp=tr.automation_interp)
+            session.add(ntr)
+            tl_track_map[tr.id] = ntr.id
+        session.flush()
+        tl_clip_map: dict[str, str] = {}
+        for c in _tld.list_clips(session, tl.id):
+            nid = new_id()
+            tl_clip_map[c.id] = nid
+            session.add(TimelineClip(
+                id=nid, project_id=clone.id, timeline_id=ntl.id,
+                track_id=tl_track_map.get(c.track_id or ""),
+                position=c.position, start_frames=c.start_frames,
+                source_asset_id=asset_map.get(c.source_asset_id,
+                                              c.source_asset_id),
+                source_version_id=version_map.get(
+                    c.source_version_id, c.source_version_id),
+                source_sha256=c.source_sha256,
+                in_frame=c.in_frame, out_frame=c.out_frame,
+                src_frames=c.src_frames, src_fps_num=c.src_fps_num,
+                src_fps_den=c.src_fps_den, src_duration_s=c.src_duration_s,
+                src_has_audio=c.src_has_audio,
+                gain_db=c.gain_db,
+                fade_in_units=c.fade_in_units,
+                fade_in_curve=c.fade_in_curve,
+                fade_out_units=c.fade_out_units,
+                fade_out_curve=c.fade_out_curve,
+                automation_json=c.automation_json,
+                automation_interp=c.automation_interp,
+                shot_id=shot_map.get(c.shot_id or ""),
+                scene_id=scene_map.get(c.scene_id or "")))
+        session.flush()
+        for old_id, nid in tl_clip_map.items():
+            _anim_store.copy_clip_animation(
+                session, clone.id, old_id, nid)
+        for x in _tld.list_crossfades(session, tl.id):
+            if (x.out_clip_id in tl_clip_map
+                    and x.in_clip_id in tl_clip_map):
+                session.add(TimelineCrossfade(
+                    id=new_id(), project_id=clone.id, timeline_id=ntl.id,
+                    out_clip_id=tl_clip_map[x.out_clip_id],
+                    in_clip_id=tl_clip_map[x.in_clip_id],
+                    tl_start=x.tl_start, tl_frames=x.tl_frames,
+                    curve=x.curve))
+        session.flush()
+        _tld.write_timeline_revision(
+            session, ntl, command_id=command.id,
+            summary="Duplicated with project")
 
     session.add(
         AuditEvent(
@@ -4956,6 +5039,18 @@ def _commit_timeline(session: Session, project: Project, command: CreativeComman
                           to_track_id=payload.get("to_track_id"),
                           start_frames=payload.get("start_frames"),
                           command_id=command.id)
+        elif command_type == "timeline.clip.duplicate":
+            try:
+                clip = tld.get_clip(session, t, payload["clip_id"])
+            except KeyError:
+                raise CommandError(404, "clip not found on this timeline") from None
+            try:
+                dup = tld.duplicate_clip(session, t, clip,
+                                         command_id=command.id)
+            except tld.TimelineError as exc:
+                raise CommandError(422, str(exc)) from exc
+            audit["after"]["clip_id"] = dup.id
+            audit["after"]["start_frames"] = dup.start_frames
         elif command_type == "timeline.track.add":
             tr = tld.add_track(
                 session, t, kind=payload.get("kind", "video"),
