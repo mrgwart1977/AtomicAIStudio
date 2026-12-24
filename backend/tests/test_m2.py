@@ -548,9 +548,9 @@ def test_backup_roundtrip_preserves_storyboard(client, tmp_path):
         manifest = json.loads(zf.read("manifest.json"))
     # A1 — v3 adds screenplay sections; A3 — v4 adds keyframes; A4 —
     # v5 adds motion clips; A5 — v6 adds dialogue segments; A6 —
-    # v7 adds the timeline EDL + assembly plans; older
-    # readers ignore unknown sections.
-    assert manifest["format_version"] == 7
+    # v7 adds the timeline EDL + assembly plans; I2 — v8 adds
+    # anim_channels; older readers ignore unknown sections.
+    assert manifest["format_version"] == 8
     assert len(manifest["entities"]["scenes"]) == 1
     assert len(manifest["entities"]["shots"]) == 1
     assert len(manifest["entities"]["shot_characters"]) == 1

@@ -139,7 +139,7 @@ CommandType = Literal[
     "timeline.clip.move", "timeline.clip.trim",
     "timeline.track.add", "timeline.track.update",
     "timeline.track.reorder", "timeline.track.remove",
-    "timeline.clip.place",
+    "timeline.clip.place", "timeline.clip.duplicate",
     "timeline.clip.split", "timeline.gap.close", "timeline.gap.insert",
     "timeline.clip.gain",
     "timeline.clip.fade", "timeline.clip.automation",
@@ -1249,6 +1249,10 @@ class TimelineClipOut(BaseModel):
     fade_out_curve: str = "linear"
     automation_json: str = "[]"
     automation_interp: str = "linear"
+    # I2 — persisted animation state (anim_channels rows): {version,
+    # channels:[{id, param, time_domain, enabled, static_value,
+    # origin_tl_frames, keys:[{id, frame, value, interp, curve?}]}]}.
+    animation: dict | None = None
     shot_id: str | None
     scene_id: str | None
     created_at: datetime

@@ -3465,7 +3465,12 @@ def get_timeline(timeline_id: str,
         raise HTTPException(404, "timeline not found in this project") from None
     d = {c.name: getattr(tl, c.name) for c in tl.__table__.columns}
     clips = tld.list_clips(db, tl.id)
-    d["clips"] = clips
+    # I2 — persisted animation state rides the clip payload.
+    from app.domain import anim_store
+    d["clips"] = [{**{c.name: getattr(cl, c.name)
+                      for c in cl.__table__.columns},
+                   "animation": anim_store.clip_anim_state(db, cl.id)}
+                  for cl in clips]
     # N1-A — tracks describe the lanes clips are placed on
     d["tracks"] = tld.list_tracks(db, tl.id)
     # N2-D — crossfade records with read-time feasibility

@@ -245,9 +245,13 @@ def track_snapshot(t: TimelineTrack) -> dict[str, Any]:
     }
 
 
-def clip_snapshot(c: TimelineClip) -> dict[str, Any]:
+def clip_snapshot(session: Session, c: TimelineClip) -> dict[str, Any]:
+    from app.domain import anim_store
     return {
         "id": c.id,
+        # I2 — persisted animation state (channels + origin); empty
+        # state serializes as {"version":1,"channels":[]}.
+        "anim": anim_store.clip_anim_state(session, c.id),
         "track_id": c.track_id,
         "position": c.position,
         "start_frames": c.start_frames,
@@ -276,7 +280,8 @@ def timeline_snapshot(session: Session, tl: Timeline) -> dict[str, Any]:
         "fps_num": tl.fps_num, "fps_den": tl.fps_den,
         "status": tl.status,
         "tracks": [track_snapshot(t) for t in list_tracks(session, tl.id)],
-        "clips": [clip_snapshot(c) for c in list_clips(session, tl.id)],
+        "clips": [clip_snapshot(session, c)
+                  for c in list_clips(session, tl.id)],
         "crossfades": [{"id": x.id, "out_clip_id": x.out_clip_id,
                         "in_clip_id": x.in_clip_id,
                         "tl_start": x.tl_start, "tl_frames": x.tl_frames,
@@ -970,6 +975,12 @@ def duplicate_timeline(session: Session, tl: Timeline, *,
             automation_interp=c.automation_interp,
             shot_id=c.shot_id, scene_id=c.scene_id))
     session.flush()
+    # I2 — duplicated clips get identity-creating copies of their
+    # animation state (new channel/key ids, identical geometry).
+    from app.domain import anim_store
+    for old_id, nid in clip_map.items():
+        anim_store.copy_clip_animation(session, tl.project_id,
+                                       old_id, nid)
     for x in list_crossfades(session, tl.id):
         session.add(TimelineCrossfade(
             id=new_id(), project_id=tl.project_id, timeline_id=dup.id,
@@ -1106,6 +1117,18 @@ def _restore_snapshot(session: Session, tl: Timeline,
         if legacy:
             acc = Fraction(start) + clip_tl_extent(clip, tl)
     session.flush()
+    # I2 — reconcile each restored clip's animation state to the
+    # snapshot: identity-preserving restore for channels the snapshot
+    # records, rows absent from the snapshot are removed, and a clip
+    # whose snapshot predates animation ("anim" missing) restores the
+    # empty state. Rows of clips deleted above are already gone via
+    # the timeline_clips cascade.
+    from app.domain import anim_store
+    snap_anim = {c.get("id"): c.get("anim") for c in snap_clips
+                 if c.get("id")}
+    for c in list_clips(session, tl.id):
+        anim_store.restore_clip_animation(
+            session, c, snap_anim.get(c.id))
     _renumber(session, tl.id)
     # N2-D — restore the crossfade set to the snapshot exactly:
     # records absent from the snapshot are dropped, missing ones are
@@ -1449,6 +1472,10 @@ def remove_clip(session: Session, tl: Timeline, clip: TimelineClip, *,
     track = (get_track(session, tl, clip.track_id)
              if clip.track_id else None)
     _check_track_unlocked(track)
+    # I2 — clip-scoped animation rows are removed with the clip
+    # (explicit, matching the FK cascade; rows can never orphan).
+    from app.domain import anim_store
+    anim_store.delete_clip_animation(session, clip.id)
     if ripple_scope is not None and track is not None:
         scope = _check_ripple_scope(ripple_scope)
         occ_end = _ceil_end(clip, tl)
@@ -1594,10 +1621,67 @@ def trim_clip(session: Session, tl: Timeline, clip: TimelineClip, *,
         _check_track_overlap(
             session, track, tl, start=clip.start_frames,
             extent=clip_tl_extent(clip, tl), ignore_clip_id=clip.id)
+    # I2 — animation continuity: the clip's animation coordinate
+    # space is anchored at its (unchanged) timeline start; stored
+    # keyframes are never rewritten — the retained interval's edges
+    # are recorded per channel via the I1 contract. Runs only after
+    # every refusal above so a refused trim can never half-write
+    # animation state.
+    from app.domain import anim_store
+    anim_store.on_trim(session, Fraction(tl.fps_num, tl.fps_den), clip,
+                       new_in=i, new_out=o)
     session.flush()
     _touch(session, tl, command_id=command_id,
            summary="Ripple-trimmed clip" if ripple_scope is not None
            else "Trimmed clip")
+
+
+def duplicate_clip(session: Session, tl: Timeline, clip: TimelineClip,
+                   *, command_id: str | None = None) -> TimelineClip:
+    """I2-B — duplicate a clip onto its own lane at the packed end
+    position. The copy re-uses the pinned source reference
+    (version/sha/geometry as captured at insert), and its animation
+    state is an identity-creating copy: new channel and keyframe ids,
+    identical stored geometry — the copy's clip_local channel
+    coordinates re-anchor to ITS timeline start.
+    """
+    if tl.status != "active":
+        raise TimelineError("timeline is archived")
+    track = (get_track(session, tl, clip.track_id)
+             if clip.track_id else None)
+    if track is None:
+        raise TimelineError("clip has no track")
+    _check_track_unlocked(track)
+    nc = TimelineClip(
+        id=new_id(), project_id=clip.project_id,
+        timeline_id=clip.timeline_id, track_id=clip.track_id,
+        source_asset_id=clip.source_asset_id,
+        source_version_id=clip.source_version_id,
+        source_sha256=clip.source_sha256,
+        in_frame=clip.in_frame, out_frame=clip.out_frame,
+        src_frames=clip.src_frames, src_fps_num=clip.src_fps_num,
+        src_fps_den=clip.src_fps_den, src_duration_s=clip.src_duration_s,
+        src_has_audio=clip.src_has_audio,
+        gain_db=clip.gain_db,
+        fade_in_units=clip.fade_in_units,
+        fade_in_curve=clip.fade_in_curve,
+        fade_out_units=clip.fade_out_units,
+        fade_out_curve=clip.fade_out_curve,
+        automation_json=clip.automation_json,
+        automation_interp=clip.automation_interp,
+        shot_id=clip.shot_id, scene_id=clip.scene_id)
+    extent = clip_tl_extent(nc, tl)
+    nc.start_frames = _packed_start(session, track, tl)
+    _check_track_overlap(
+        session, track, tl, start=nc.start_frames, extent=extent)
+    session.add(nc)
+    session.flush()
+    from app.domain import anim_store
+    anim_store.copy_clip_animation(session, clip.project_id,
+                                   clip.id, nc.id)
+    _renumber(session, tl.id)
+    _touch(session, tl, command_id=command_id, summary="Duplicated clip")
+    return nc
 
 
 # ---------- N1-C: split / ripple / gap ops ----------
@@ -1750,6 +1834,14 @@ def split_clip(session: Session, tl: Timeline, clip: TimelineClip, *,
     clip.automation_json = json.dumps(left_pts, separators=(",", ":"))
     session.add(right)
     session.flush()
+    # I2 — animation continuity: both fragments keep every stored
+    # keyframe (plus the I1 boundary key); the right fragment's
+    # clip_local channels keep the original coordinate space via a
+    # negative origin offset.
+    from app.domain import anim_store
+    anim_store.on_split(session, clip, right,
+                        Fraction(tl.fps_num, tl.fps_den),
+                        at_tl=at, src_at=clip.in_frame + off_i)
     _renumber(session, tl.id)
     _touch(session, tl, command_id=command_id, summary="Split clip")
     return right
@@ -1949,6 +2041,7 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
     (track position, start_frames, id); gaps are computed per lane as
     integer frames between consecutive clip ends."""
     tracks = list_tracks(session, tl.id)
+    from app.domain import anim_store
     tracks_out = [{
         "id": t.id, "kind": t.kind, "position": t.position,
         "name": t.name, "visible": t.visible, "locked": t.locked,
@@ -2012,6 +2105,11 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
                 "automation": automation_points(c),
                 "automation_interp": getattr(c, "automation_interp",
                                              "linear"),
+                # I2 — persisted animation channels (anim_channels):
+                # channel/keyframes with stable ids + the clip_local
+                # coordinate origin; deterministic for a given state.
+                "animation": anim_store.clip_anim_state(
+                    session, c.id),
                 "source": {
                     "fps_num": c.src_fps_num, "fps_den": c.src_fps_den,
                     "frames": c.src_frames,

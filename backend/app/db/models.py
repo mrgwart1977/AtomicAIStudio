@@ -1245,6 +1245,41 @@ class TimelineCrossfade(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class AnimChannel(Base):
+    """AVEP-1-I2 — durable animation channel for one timeline clip.
+
+    One row = one animated (or statically overridden) transform
+    parameter on one clip; the canonical parameter registry and all
+    evaluation semantics live in ``app.domain.animation`` (the I1
+    contract layer) — this table is storage only. ``keys_json`` is the
+    canonical JSON keyframe list ``[{id, frame, value, interp,
+    curve?}]`` with stable per-key identities.
+
+    ``origin_tl_frames`` is the channel coordinate origin expressed in
+    clip-local timeline frames: channel frame 0 sits at clip-local
+    frame ``origin_tl_frames`` (negative = the animation origin
+    precedes the clip's own start — the right fragment of a split
+    inherits the original coordinate space with a negative origin, so
+    stored keyframes are never rewritten). Meaningful for the
+    ``clip_local`` time domain; ``source_content`` keys are anchored
+    to absolute source frames via the clip's in_frame and keep 0.
+    """
+
+    __tablename__ = "anim_channels"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    clip_id: Mapped[str] = mapped_column(ForeignKey("timeline_clips.id", ondelete="CASCADE"), index=True)
+    param: Mapped[str] = mapped_column(String(40))
+    time_domain: Mapped[str] = mapped_column(String(20), default="clip_local")
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    static_value: Mapped[float | None] = mapped_column(Float, nullable=True)
+    origin_tl_frames: Mapped[int] = mapped_column(Integer, default=0)
+    keys_json: Mapped[str] = mapped_column(Text, default="[]")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    __table_args__ = (UniqueConstraint("clip_id", "param", name="uq_anim_channel"),)
+
+
 class DiscoveryRoot(Base):
     """U-3 — a user-approved directory the model scanner may enumerate.
 

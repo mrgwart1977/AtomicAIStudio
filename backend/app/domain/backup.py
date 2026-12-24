@@ -31,6 +31,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.models import (
+    AnimChannel,
     AssemblyItem,
     AssemblyPlan,
     Asset,
@@ -65,9 +66,10 @@ from app.domain.storage import iter_chunks
 # sections (A1); v4 adds keyframes (A3); v5 adds motion clips (A4);
 # v6 adds dialogue segments (A5); v7 adds the timeline EDL
 # (timelines/tracks/clips/crossfades) and A6 assembly plans/items —
-# an applied first cut round-trips with the project.
+# an applied first cut round-trips with the project. v8 adds
+# anim_channels (I2 — per-clip animation state round-trips).
 # Older packages still import — missing sections restore as empty.
-FORMAT_VERSION = 7
+FORMAT_VERSION = 8
 # Iteration order is the restore order — dependencies come first
 # (assets are restored separately BEFORE this loop because
 # shots.thumbnail_asset_id and entity_assets.asset_id point at them).
@@ -101,6 +103,9 @@ ENTITY_TABLES = {
     "timeline_tracks": TimelineTrack,
     "timeline_clips": TimelineClip,
     "timeline_crossfades": TimelineCrossfade,
+    # I2 — clip animation channels bind their clip (restored above);
+    # keyframe state is opaque JSON on the row and rides untouched.
+    "anim_channels": AnimChannel,
     # A6 — assembly plans bind a timeline; items bind the plan plus
     # shots/scenes/dialogue/motion clips/assets/tracks/clips — every
     # dependency restores above.

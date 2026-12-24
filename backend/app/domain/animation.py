@@ -202,11 +202,15 @@ def apply_matrix(m: Matrix, x: float, y: float) -> tuple[float, float]:
 @dataclass(frozen=True)
 class Keyframe:
     """One keyframe. ``interp`` describes the segment LEAVING this key
-    (key → next key); the last key's interp is inert metadata."""
+    (key → next key); the last key's interp is inert metadata.
+    ``id`` is the stable persistent identity assigned by the
+    persistence increment (I2) — the pure contract layer treats it as
+    an opaque pass-through string like the channel ``id``."""
     frame: int
     value: float
     interp: str = "linear"
     curve: dict | None = None  # reserved — future bezier/ease metadata
+    id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -466,7 +470,8 @@ def channel_to_json(ch: Channel) -> dict:
         "enabled": ch.enabled, "static_value": ch.static_value,
         "id": ch.id,
         "keys": [{"frame": k.frame, "value": k.value, "interp": k.interp,
-                  **({"curve": k.curve} if k.curve is not None else {})}
+                  **({"curve": k.curve} if k.curve is not None else {}),
+                  **({"id": k.id} if k.id is not None else {})}
                  for k in ch.keys]}
 
 
@@ -479,5 +484,5 @@ def channel_from_json(d: dict) -> Channel:
         static_value=d.get("static_value"), id=d.get("id"),
         keys=tuple(Keyframe(frame=k.get("frame"), value=k.get("value"),
                             interp=k.get("interp", "linear"),
-                            curve=k.get("curve"))
+                            curve=k.get("curve"), id=k.get("id"))
                    for k in d.get("keys", ())))
