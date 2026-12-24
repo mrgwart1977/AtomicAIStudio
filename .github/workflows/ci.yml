@@ -567,6 +567,9 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Run frontend tests
+        working-directory: apps/desktop
+        run: npm test
 
   tauri-check:
     needs: changes
