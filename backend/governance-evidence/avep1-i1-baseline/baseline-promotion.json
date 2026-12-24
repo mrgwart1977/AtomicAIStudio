@@ -1,0 +1,77 @@
+{
+  "artifact": "avep1-i1-baseline-promotion",
+  "schema": "avep1-i1-baseline-promotion/v1",
+  "created_utc": "2026-12-24T04:05:00Z",
+  "authority": "binding owner directive — consolidated backend baseline promotion (Option B) and controlled baseline documentation updates",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "d870a5c78bfb308d15906f797fdceab9002a4fde",
+      "tree": "874e1b62afc6172777cf5949dc7fb5b7fc1a2120",
+      "parents": ["4fd1c5d694a68ce3bb5d5e0838456c2269c35e08", "8ec5db9e29c7388610c502883290fa193744c1c5"],
+      "merged_utc": "2026-12-24T03:08:36Z"
+    },
+    "implementation": {
+      "pr": 273,
+      "candidate": "8ec5db9e29c7388610c502883290fa193744c1c5",
+      "base": "4fd1c5d694a68ce3bb5d5e0838456c2269c35e08",
+      "pre_merge_ci": "51487291167/1",
+      "scope": "5 added files, +1584 lines; backend/app/domain/animation.py, backend/tests/test_avep1_animation.py, backend/tests/data/anim_conformance_vectors.json, apps/desktop/src/features/workspace/anim/animEval.ts, animEval.test.ts"
+    },
+    "merged_main_ci": {
+      "run": 51497697963,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package, backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5413,
+      "python_3_12": 5413,
+      "python_3_14": 5413,
+      "partition": [1817, 1779, 1817],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "1c33559f0e8c706c3d867bdbcc9bbfcc87a2685b410c41689a5e51ea0b8885ec",
+      "canonical_order_sha256": "cb465a754ae3dad6d99b3a507d10a38ed3f2ead2832890463e5694ea5bdd89cd",
+      "plan_sha256": "54a1a42d5ff5a4fda7bdeee5bc488d52151e39c575bde659b8a15424aa0658cc",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main union evidence, byte-identical across both interpreter unions",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures"
+    },
+    "previous": {
+      "checkpoint": "7eeaff37f3623e2a6fe0446da9be2fc88c661cbd",
+      "collection": 5285,
+      "canonical_set_sha256_abbrev": "3a27b1e2…",
+      "canonical_order_sha256_abbrev": "288d08e5…",
+      "plan_sha256_abbrev": "bd1c3d07…",
+      "decision": "DEC-REHP3D-OD133",
+      "merged_main_ci": "49453834993/1"
+    },
+    "intermediate_observed": {
+      "checkpoint": "4fd1c5d694a68ce3bb5d5e0838456c2269c35e08",
+      "collection": 5365,
+      "ci_run": 51444310612,
+      "partition": [1796, 1767, 1802],
+      "note": "+80 net collection growth across PRs #254-#272 with no in-repository promotion record; documentary provenance limitation accepted by owner for prospective consolidated promotion; per-test identity changes not established"
+    },
+    "delta_vs_last_formal_promotion": "+128 net = +80 unpromoted interim + +48/-0 AVEP-1-I1 suite"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "scope_notes": "backend-specific promotion; no complete frontend regression baseline exists — merged-main frontend CI performs dependency install + production build only (AVEP-CI-F01 OPEN); the 11 focused frontend animation tests are local implementation evidence, not CI-enforced",
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate under original wrapper+subordinate convention; ~64 tool calls reported); AVEP-1-I1-BR BR-B 29/6 category exceedance — all three preserved without retrospective authorization; historical accounting uncertainty accepted by owner",
+  "documentation_checkpoint_note": "this create-only record accompanies a documentation-only candidate; the substantive checkpoint remains d870a5c78bfb308d15906f797fdceab9002a4fde — the documentation merge commit does not replace it",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "i2_status": "AVEP-1-I2 (persistence and lifecycle integration) preferred successor — NOT authorized; IA-R08 _duplicate_project timelines omission carried forward as open finding"
+}
