@@ -22,6 +22,7 @@ clip inside the caller's transaction) and validated end-to-end.
 """
 from __future__ import annotations
 
+import copy
 import json
 from fractions import Fraction
 from typing import Any
@@ -29,7 +30,7 @@ from typing import Any
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.db.models import AnimChannel, TimelineClip, new_id
+from app.db.models import AnimChannel, Timeline, TimelineClip, new_id
 from app.domain import animation as A
 from app.domain.timeline import TimelineError
 
@@ -398,6 +399,611 @@ def copy_clip_animation(session: Session, project_id: str,
         session.add(_channel_to_row(
             project_id, dst_clip_id, dup, row.origin_tl_frames))
     session.flush()
+
+
+# ---------- I3 governed editing operations ----------
+#
+# The UCC command surface never mutates channel rows directly: every
+# authorized operation is staged on an in-memory copy of the clip's
+# persisted state ({version, channels:[{id, param, time_domain,
+# enabled, static_value, origin_tl_frames, keys:[{id, frame, value,
+# interp, curve?}]}]) by ``plan_ops``, which applies the operations in
+# declared order, validates end-to-end and returns the proposed new
+# state plus a structured effect per operation. The preview path runs
+# the identical planner and discards the states (non-mutating); the
+# commit path writes each touched clip once via ``set_clip_animation``
+# and lets the caller push one coherent timeline revision — so an
+# individual command and a ``timeline.anim.batch`` element share the
+# exact same semantics.
+
+# The eight foundational operations timeline.anim.batch may contain.
+OP_NAMES = ("transform.set", "transform.reset",
+            "anim.set", "anim.delete", "anim.move",
+            "anim.enable", "anim.reset", "anim.interp")
+
+# Bounded batch envelope — a smaller existing command-payload limit
+# would take precedence; none exists today.
+BATCH_MAX_OPS = 128
+
+# Domains a request may express ``frame`` in. Omitted, the request
+# frame uses the channel's declared-domain semantic (displayed
+# clip-local frame / absolute source frame). "channel" is the stored
+# channel frame verbatim — the escape hatch for addressing retained
+# out-of-visible-range keys by coordinate.
+FRAME_DOMAINS = ("clip_local", "source_content", "channel")
+
+# Op-level field whitelist — anything else in an operation is rejected
+# as an unknown payload field (envelope keys live on the command).
+_OP_FIELDS: dict[str, frozenset] = {
+    "transform.set": frozenset({"op", "clip_id", "values"}),
+    "transform.reset": frozenset({"op", "clip_id", "params"}),
+    "anim.set": frozenset({"op", "clip_id", "param", "channel_id",
+                           "key_id", "frame", "frame_domain", "value",
+                           "interp", "replace"}),
+    "anim.delete": frozenset({"op", "clip_id", "param", "channel_id",
+                              "key_id"}),
+    "anim.move": frozenset({"op", "clip_id", "param", "channel_id",
+                            "key_id", "frame", "frame_domain", "value",
+                            "interp", "replace"}),
+    "anim.enable": frozenset({"op", "clip_id", "param", "channel_id",
+                              "enabled"}),
+    "anim.reset": frozenset({"op", "clip_id", "param", "channel_id",
+                             "clear_keys", "reset_static",
+                             "remove_channel"}),
+    "anim.interp": frozenset({"op", "clip_id", "param", "channel_id",
+                              "key_id", "interp"}),
+}
+
+
+def _op_str(v: Any, name: str) -> str:
+    if not isinstance(v, str) or not v:
+        _fail(f"{name} must be a non-empty string")
+    return v
+
+
+def _op_int(v: Any, name: str, lo: int, hi: int) -> int:
+    if isinstance(v, bool) or not isinstance(v, int):
+        _fail(f"{name} must be an integer")
+    if not (lo <= v <= hi):
+        _fail(f"{name} must be {lo}..{hi}")
+    return v
+
+
+def _op_bool(v: Any, name: str) -> bool:
+    if not isinstance(v, bool):
+        _fail(f"{name} must be a boolean")
+    return v
+
+
+def _op_param_target(raw: dict, *, required: bool) -> tuple:
+    """Channel-scoped targeting: ``param`` and/or ``channel_id``; when
+    both are present their consistency is verified against the resolved
+    channel in _find_channel. A bare keyframe id is never accepted as a
+    channel target."""
+    param = raw.get("param")
+    channel_id = raw.get("channel_id")
+    if param is not None:
+        param = _op_str(param, "param")
+        if param not in A.PARAMS:
+            _fail(f"unknown parameter '{param}'")
+    if channel_id is not None:
+        channel_id = _op_str(channel_id, "channel_id")
+    if required and param is None and channel_id is None:
+        _fail("param or channel_id is required")
+    return param, channel_id
+
+
+def _op_interp(v: Any, name: str = "interp") -> str:
+    if v not in A.INTERP_MODES:
+        _fail(f"{name} must be one of "
+              + ", ".join(A.INTERP_MODES))
+    return v
+
+
+def _op_frame_domain(v: Any) -> str:
+    if v not in FRAME_DOMAINS:
+        _fail("frame_domain must be one of "
+              + ", ".join(FRAME_DOMAINS))
+    return v
+
+
+def _normalize_op(raw: Any, idx: int) -> dict:
+    """Envelope + field validation for one staged operation."""
+    if not isinstance(raw, dict):
+        _fail(f"operation {idx} must be an object")
+    name = raw.get("op")
+    if name not in OP_NAMES:
+        _fail(f"operation {idx}: unknown operation '{name}'")
+    extra = set(raw) - _OP_FIELDS[name]
+    if extra:
+        _fail(f"operation {idx}: unknown field(s) "
+              + ", ".join(sorted(extra)))
+    o: dict[str, Any] = {
+        "op": name,
+        "clip_id": _op_str(raw.get("clip_id"), "clip_id")}
+    if name == "transform.set":
+        values = raw.get("values")
+        if not isinstance(values, dict) or not values:
+            _fail("values must be a non-empty object")
+        try:
+            o["values"] = A.validate_params(values)
+        except A.AnimError as exc:
+            _fail(str(exc))
+        return o
+    if name == "transform.reset":
+        params = raw.get("params")
+        if not isinstance(params, list) or not params:
+            _fail("params must be a non-empty list")
+        o["params"] = [_op_str(p, "param") for p in params]
+        for p in o["params"]:
+            if p not in A.PARAMS:
+                _fail(f"unknown parameter '{p}'")
+        if len(set(o["params"])) != len(o["params"]):
+            _fail("params contains duplicates")
+        return o
+    param, channel_id = _op_param_target(raw, required=True)
+    o["param"], o["channel_id"] = param, channel_id
+    if name == "anim.set":
+        o["key_id"] = (None if raw.get("key_id") is None
+                       else _op_str(raw["key_id"], "key_id"))
+        if "frame" in raw:
+            o["frame"] = _op_int(raw["frame"], "frame", 0, 1 << 30)
+        o["frame_domain"] = (_op_frame_domain(raw["frame_domain"])
+                             if raw.get("frame_domain") is not None
+                             else None)
+        if "value" in raw:
+            try:
+                o["value"] = A.validate_params({param: raw["value"]})[
+                    param] if param is not None else _finite(raw["value"])
+            except A.AnimError as exc:
+                _fail(str(exc))
+        if raw.get("interp") is not None:
+            o["interp"] = _op_interp(raw["interp"])
+        o["replace"] = (bool(raw["replace"])
+                        if isinstance(raw.get("replace"), bool)
+                        else raw.get("replace"))
+        if o["replace"] is not None and not isinstance(o["replace"], bool):
+            _fail("replace must be a boolean")
+        if o["key_id"] is None:
+            if "frame" not in o or "value" not in o:
+                _fail("anim.set without key_id requires frame and value")
+            if param is None:
+                _fail("anim.set without key_id requires param")
+        elif "frame" not in o and "value" not in o \
+                and "interp" not in o:
+            _fail("anim.set with key_id must change frame, value "
+                  "or interp")
+        return o
+    if name == "anim.delete":
+        o["key_id"] = _op_str(raw.get("key_id"), "key_id")
+        return o
+    if name == "anim.move":
+        o["key_id"] = _op_str(raw.get("key_id"), "key_id")
+        o["frame"] = _op_int(raw.get("frame"), "frame", 0, 1 << 30)
+        o["frame_domain"] = (_op_frame_domain(raw["frame_domain"])
+                             if raw.get("frame_domain") is not None
+                             else None)
+        if "value" in raw:
+            try:
+                o["value"] = A.validate_params({param: raw["value"]})[
+                    param] if param is not None else _finite(raw["value"])
+            except A.AnimError as exc:
+                _fail(str(exc))
+        if raw.get("interp") is not None:
+            o["interp"] = _op_interp(raw["interp"])
+        o["replace"] = raw.get("replace")
+        if o["replace"] is not None and not isinstance(o["replace"], bool):
+            _fail("replace must be a boolean")
+        return o
+    if name == "anim.enable":
+        o["enabled"] = _op_bool(raw.get("enabled"), "enabled")
+        return o
+    if name == "anim.reset":
+        for f in ("clear_keys", "reset_static", "remove_channel"):
+            if raw.get(f) is not None:
+                o[f] = _op_bool(raw[f], f)
+        return o
+    if name == "anim.interp":
+        o["interp"] = _op_interp(raw.get("interp"))
+        if raw.get("key_id") is not None:
+            o["key_id"] = _op_str(raw["key_id"], "key_id")
+        return o
+    return o
+
+
+def _finite(v: Any) -> float:
+    try:
+        return A._finite_number(v, "value")
+    except A.AnimError as exc:
+        _fail(str(exc))
+
+
+def _find_channel(state: dict, param: str | None,
+                  channel_id: str | None) -> dict | None:
+    ch = None
+    for chd in state["channels"]:
+        if channel_id is not None and chd["id"] == channel_id:
+            ch = chd
+            break
+        if channel_id is None and chd["param"] == param:
+            ch = chd
+            break
+    if ch is not None and param is not None and ch["param"] != param:
+        _fail(f"channel '{channel_id}' is the '{ch['param']}' channel, "
+              f"not '{param}' — conflicting targets")
+    return ch
+
+
+def _ensure_channel(state: dict, param: str,
+                    time_domain: str = "clip_local") -> dict:
+    ch = _find_channel(state, param, None)
+    if ch is None:
+        ch = {"id": None, "param": param, "time_domain": time_domain,
+              "enabled": True, "static_value": None,
+              "origin_tl_frames": 0, "keys": []}
+        state["channels"].append(ch)
+        state["channels"].sort(key=lambda c: c["param"])
+    return ch
+
+
+def _resolve_frame(clip: TimelineClip, tl_fps: Fraction, chd: dict,
+                   frame: int, frame_domain: str | None) -> int:
+    """Map a request frame to the channel's stored frame.
+
+    The default interpretation (``frame_domain`` omitted) is the
+    channel's declared-domain SEMANTIC: for a ``clip_local`` channel
+    the request frame is the displayed clip-local frame and the stored
+    frame is ``g - origin`` (a split fragment's negative origin lands
+    it back in the original coordinate space — the displayed frame is
+    NOT the stored frame); for a ``source_content`` channel it is the
+    absolute source frame. Explicit ``frame_domain`` values convert:
+    "clip_local" is the displayed frame, "source_content" an absolute
+    source frame, "channel" the stored frame verbatim. Cross-domain
+    mappings must land integral or the edit refuses — no silent
+    quantization. Reserved channel domains are refused — only
+    clip_local and source_content are operational (I2's boundary).
+    """
+    dom = chd["time_domain"]
+    if frame_domain == "channel":
+        if dom not in _OPERATIONAL_DOMAINS:
+            _fail(f"channel '{chd.get('id')}' uses reserved time domain "
+                  f"'{dom}' — editing it is not supported")
+        return frame
+    effective = frame_domain or dom
+    if effective == "clip_local":
+        if dom == "clip_local":
+            stored = frame - chd["origin_tl_frames"]
+            if stored < 0:
+                _fail(f"clip-local frame {frame} resolves to channel "
+                      f"frame {stored} (< 0)")
+            return stored
+        if dom == "source_content":
+            src_fps = Fraction(clip.src_fps_num, clip.src_fps_den)
+            sf = (Fraction(clip.in_frame)
+                  + Fraction(frame) * src_fps / tl_fps)
+            if sf.denominator != 1:
+                _fail(f"clip-local frame {frame} maps to fractional "
+                      f"source frame {sf} — quantize at a render "
+                      f"boundary instead")
+            return int(sf)
+        _fail(f"channel uses reserved time domain '{dom}' — editing it "
+              "is not supported")
+    if effective == "source_content":
+        if dom == "source_content":
+            return frame
+        if dom == "clip_local":
+            src_fps = Fraction(clip.src_fps_num, clip.src_fps_den)
+            cl = Fraction(frame - clip.in_frame) * tl_fps / src_fps
+            if cl.denominator != 1:
+                _fail(f"source frame {frame} maps to fractional "
+                      f"clip-local frame {cl} — quantize at a render "
+                      f"boundary instead")
+            stored = int(cl) - chd["origin_tl_frames"]
+            if stored < 0:
+                _fail(f"source frame {frame} resolves to channel "
+                      f"frame {stored} (< 0)")
+            return stored
+        _fail(f"channel uses reserved time domain '{dom}' — editing it "
+              "is not supported")
+    _fail(f"unsupported frame domain '{effective}'")
+
+
+def _find_key(chd: dict, key_id: str) -> dict | None:
+    for k in chd["keys"]:
+        if k.get("id") == key_id:
+            return k
+    return None
+
+
+def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
+              o: dict) -> dict:
+    """Apply one normalized op to the staged persisted-shape ``state``
+    and return its structured effect for preview/audit."""
+    name = o["op"]
+    eff: dict[str, Any] = {"op": name, "clip_id": clip.id}
+
+    if name in ("transform.set", "transform.reset"):
+        changes = []
+        if name == "transform.set":
+            for param, value in o["values"].items():
+                ch = _ensure_channel(state, param)
+                before = ch["static_value"]
+                ch["static_value"] = value
+                animated = bool(ch["enabled"] and ch["keys"])
+                entry = {"param": param, "channel_id": ch["id"],
+                         "before": before, "after": value,
+                         "channel_created": ch["id"] is None,
+                         "static_only": not animated}
+                if animated:
+                    entry["note"] = (
+                        "channel is animated — the value updates the "
+                        "static fallback; evaluated output stays driven "
+                        "by keyframes")
+                changes.append(entry)
+        else:
+            for param in o["params"]:
+                ch = _find_channel(state, param, None)
+                if ch is None:
+                    changes.append({"param": param, "channel_id": None,
+                                    "before": None, "after": None,
+                                    "note": "no channel — parameter is "
+                                            "already neutral"})
+                    continue
+                before = ch["static_value"]
+                ch["static_value"] = None
+                changes.append({"param": param, "channel_id": ch["id"],
+                                "before": before,
+                                "after": A.PARAMS[param].default,
+                                "note": "static fallback restored to "
+                                        "the qualified neutral value"})
+        eff.update(action=name, changes=changes)
+        return eff
+
+    ch = _find_channel(state, o.get("param"), o["channel_id"])
+    if ch is None:
+        if name == "anim.set" and o["key_id"] is None:
+            # Channel creation is part of first-keyframe authoring.
+            dom = ("source_content"
+                   if o.get("frame_domain") == "source_content"
+                   else "clip_local")
+            ch = _ensure_channel(state, o["param"], dom)
+        else:
+            _fail(f"channel not found on clip '{clip.id}' for "
+                  + (f"channel_id '{o['channel_id']}'"
+                     if o["channel_id"] else f"param '{o['param']}'"))
+    eff["channel_id"] = ch["id"]
+    eff["param"] = ch["param"]
+
+    if "value" in o:
+        # Range-check the staged value against the RESOLVED channel's
+        # param — targeting by channel_id alone skips the param-bound
+        # check in _normalize_op.
+        try:
+            o["value"] = A.validate_params(
+                {ch["param"]: o["value"]})[ch["param"]]
+        except A.AnimError as exc:
+            _fail(str(exc))
+
+    def _resolved(frame, domain):
+        try:
+            return _resolve_frame(clip, tl_fps, ch, frame, domain)
+        except AnimStoreError:
+            raise
+        except A.AnimError as exc:
+            _fail(str(exc))
+
+    if name == "anim.set":
+        if o["key_id"] is not None:
+            key = _find_key(ch, o["key_id"])
+            if key is None:
+                _fail(f"keyframe '{o['key_id']}' not found on channel "
+                      f"'{ch['id']}'")
+            before = dict(key)
+            if "frame" in o:
+                new_f = _resolved(o["frame"], o.get("frame_domain"))
+                displaced = None
+                if new_f != key["frame"]:
+                    other = next((k for k in ch["keys"]
+                                  if k is not key and k["frame"] == new_f),
+                                 None)
+                    if other is not None:
+                        if not o.get("replace"):
+                            _fail(f"keyframe collision at channel frame "
+                                  f"{new_f} — pass replace=true to "
+                                  f"displace '{other.get('id')}'")
+                        ch["keys"].remove(other)
+                        displaced = other.get("id")
+                key["frame"] = new_f
+                eff["displaced_key_id"] = displaced
+            if "value" in o:
+                key["value"] = o["value"]
+            if "interp" in o:
+                key["interp"] = o["interp"]
+            ch["keys"].sort(key=lambda k: k["frame"])
+            eff.update(action="update_key", key_id=key["id"],
+                       resolved_frame=key["frame"],
+                       resolved_frame_domain=ch["time_domain"],
+                       before=before, after=dict(key))
+            return eff
+        stored = _resolved(o["frame"], o.get("frame_domain"))
+        displaced = None
+        existing = next((k for k in ch["keys"] if k["frame"] == stored),
+                        None)
+        if existing is not None:
+            if not o.get("replace"):
+                _fail(f"keyframe collision at channel frame {stored} "
+                      f"— pass replace=true to displace "
+                      f"'{existing.get('id')}'")
+            ch["keys"].remove(existing)
+            displaced = existing.get("id")
+        key = {"frame": stored, "value": o["value"],
+               "interp": o.get("interp", "linear")}
+        ch["keys"].append(key)
+        ch["keys"].sort(key=lambda k: k["frame"])
+        eff.update(action="create_key",
+                   # Identity is generated at write time — the preview
+                   # reports a provisional reference, never a fake id.
+                   key_id=None, provisional_key=True,
+                   resolved_frame=stored,
+                   resolved_frame_domain=ch["time_domain"],
+                   displaced_key_id=displaced,
+                   after={"frame": stored, "value": o["value"],
+                          "interp": key["interp"]})
+        return eff
+
+    if name == "anim.delete":
+        key = _find_key(ch, o["key_id"])
+        if key is None:
+            _fail(f"keyframe '{o['key_id']}' not found on channel "
+                  f"'{ch['id']}'")
+        ch["keys"].remove(key)
+        eff.update(action="delete_key", key_id=o["key_id"],
+                   destructive=True, before=dict(key),
+                   after={"key_count": len(ch["keys"]),
+                          "static_value": ch["static_value"]})
+        return eff
+
+    if name == "anim.move":
+        key = _find_key(ch, o["key_id"])
+        if key is None:
+            _fail(f"keyframe '{o['key_id']}' not found on channel "
+                  f"'{ch['id']}'")
+        stored = _resolved(o["frame"], o.get("frame_domain"))
+        before = dict(key)
+        displaced = None
+        if stored != key["frame"]:
+            other = next((k for k in ch["keys"]
+                          if k is not key and k["frame"] == stored), None)
+            if other is not None:
+                if not o.get("replace"):
+                    _fail(f"keyframe collision at channel frame "
+                          f"{stored} — pass replace=true to displace "
+                          f"'{other.get('id')}'")
+                ch["keys"].remove(other)
+                displaced = other.get("id")
+        key["frame"] = stored
+        if "value" in o:
+            key["value"] = o["value"]
+        if "interp" in o:
+            key["interp"] = o["interp"]
+        ch["keys"].sort(key=lambda k: k["frame"])
+        eff.update(action="move_key", key_id=key["id"],
+                   resolved_frame=stored,
+                   resolved_frame_domain=ch["time_domain"],
+                   displaced_key_id=displaced,
+                   before=before, after=dict(key))
+        return eff
+
+    if name == "anim.enable":
+        before = ch["enabled"]
+        ch["enabled"] = o["enabled"]
+        eff.update(action="enable_channel", before=before,
+                   after=o["enabled"],
+                   note=("channel disabled — static fallback applies"
+                         if not o["enabled"]
+                         else "channel enabled — keyframe evaluation "
+                              "resumes"))
+        return eff
+
+    if name == "anim.reset":
+        clear = o.get("clear_keys", True)
+        reset_static = o.get("reset_static", False)
+        remove = o.get("remove_channel", False)
+        before = {"keys": len(ch["keys"]),
+                  "static_value": ch["static_value"],
+                  "enabled": ch["enabled"]}
+        if remove:
+            state["channels"].remove(ch)
+            eff.update(action="remove_channel", destructive=True,
+                       removed_keyframes=before["keys"], before=before,
+                       after=None)
+            return eff
+        if clear:
+            ch["keys"] = []
+        if reset_static:
+            ch["static_value"] = None
+        eff.update(action="reset_channel", destructive=bool(clear),
+                   removed_keyframes=(before["keys"] if clear else 0),
+                   before=before,
+                   after={"keys": len(ch["keys"]),
+                          "static_value": (
+                              A.PARAMS[ch["param"]].default
+                              if reset_static else ch["static_value"]),
+                          "enabled": ch["enabled"]})
+        return eff
+
+    if name == "anim.interp":
+        if o.get("key_id") is not None:
+            key = _find_key(ch, o["key_id"])
+            if key is None:
+                _fail(f"keyframe '{o['key_id']}' not found on channel "
+                      f"'{ch['id']}'")
+            before = key["interp"]
+            key["interp"] = o["interp"]
+            eff.update(action="set_interp", key_id=o["key_id"],
+                       scope="key", before=before, after=o["interp"])
+            return eff
+        if not ch["keys"]:
+            _fail("channel has no keyframes to re-interpolate")
+        before = sorted({k["interp"] for k in ch["keys"]})
+        for k in ch["keys"]:
+            k["interp"] = o["interp"]
+        eff.update(action="set_interp", scope="channel",
+                   affected_keys=len(ch["keys"]),
+                   before=before, after=o["interp"])
+        return eff
+
+    _fail(f"unknown operation '{name}'")
+
+
+def plan_ops(session: Session, tl: Timeline, ops: list) -> dict:
+    """Stage a list of normalized-form ops against one timeline.
+
+    Operations are evaluated in declared order against the staged
+    result of the preceding operations. Returns the touched clips,
+    their proposed states and the structured effects. Nothing here
+    writes — the preview path discards ``states``; the commit path
+    persists it via ``commit_ops``. Intra-batch references: channels
+    and params targeted by earlier ops resolve normally (the staged
+    channel exists); keyframes created earlier in the same batch carry
+    no identity yet and so cannot be referenced — a deterministic
+    boundary, not an ambiguous one.
+    """
+    from app.domain import timeline as tld
+    if not isinstance(ops, list) or not ops:
+        _fail("operations must be a non-empty list")
+    if len(ops) > BATCH_MAX_OPS:
+        _fail(f"at most {BATCH_MAX_OPS} operations per batch "
+              f"(got {len(ops)})")
+    tl_fps = Fraction(tl.fps_num, tl.fps_den)
+    clips: dict[str, TimelineClip] = {}
+    states: dict[str, dict] = {}
+    effects: list[dict] = []
+    for idx, raw in enumerate(ops):
+        o = _normalize_op(raw, idx)
+        clip = clips.get(o["clip_id"])
+        if clip is None:
+            clip = tld.get_clip(session, tl, o["clip_id"])
+            clips[o["clip_id"]] = clip
+            states[o["clip_id"]] = copy.deepcopy(
+                clip_anim_state(session, clip.id))
+        effects.append(_stage_op(states[o["clip_id"]], clip, tl_fps, o))
+    return {"clips": clips, "states": states, "effects": effects}
+
+
+def commit_ops(session: Session, tl: Timeline, ops: list, *,
+               command_id: str | None, summary: str) -> list[dict]:
+    """Validate, stage and persist a set of ops in the caller's
+    transaction, then push ONE coherent timeline revision — identical
+    semantics for an individual command and a batch element."""
+    from app.domain import timeline as tld
+    if tl.status != "active":
+        _fail("timeline is archived")
+    plan = plan_ops(session, tl, ops)
+    for clip_id, state in plan["states"].items():
+        set_clip_animation(session, plan["clips"][clip_id], state)
+    tld._touch(session, tl, command_id=command_id, summary=summary)
+    return plan["effects"]
 
 
 def restore_clip_animation(session: Session, clip: TimelineClip,
