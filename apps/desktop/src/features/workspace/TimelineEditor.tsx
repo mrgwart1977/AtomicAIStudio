@@ -109,6 +109,17 @@ export function TimelineEditor({ detail, active, busy, onRun, onRemoveClip }: {
   useEffect(() => {
     useApp.getState().selectEditClip(selClipId);
   }, [selClipId]);
+  // I4-Q — the shared context also carries the compatible clip
+  // selection set + the focused clip's track so the other editing
+  // workspaces see the same selection shape.
+  useEffect(() => {
+    const st = useApp.getState();
+    st.selectEditClips(selClipId ? [selClipId] : []);
+    st.selectEditTrack(
+      selClipId
+        ? detail.clips.find((c) => c.id === selClipId)?.track_id ?? null
+        : null);
+  }, [selClipId, detail]);
   const [renamingTrack, setRenamingTrack] = useState<string | null>(null);
   const [autoTracks, setAutoTracks] = useState<Set<string>>(new Set());
   const [ripple, setRipple] = useState(false);

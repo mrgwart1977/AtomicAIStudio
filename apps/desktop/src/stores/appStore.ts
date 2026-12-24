@@ -4,6 +4,7 @@ import type {
   AdapterProfile,
   AssetPage,
   BackupRun,
+  CommandProposal,
   Entity,
   EntityAssetLink,
   EntityRevision,
@@ -61,6 +62,18 @@ export type WorkspaceTab =
   | "guided_edit" | "animation";
 export type WorkspaceMode = "guided" | "standard" | "advanced";
 
+/** I4-Q — a previewed governed animation edit awaiting approval,
+ * preserved across workspace switches. `ops` are the normalized staged
+ * ops (AnimOp shapes); the proposal is the planner's verbatim effect
+ * set — approval applies exactly this, never a re-derived payload. */
+export interface PendingEditProposal {
+  workspace: string;
+  ops: Record<string, unknown>[];
+  proposal: CommandProposal;
+  timelineId: string;
+  timelineRevision: number;
+}
+
 interface AppState {
   ready: boolean;
   wsConnected: boolean;
@@ -97,6 +110,21 @@ interface AppState {
   editTimelineId: string | null;
   editClipId: string | null;
   editFrame: number;
+  /** I4-Q — selected track (follows the focused clip where the
+   * surface has no independent track picker). */
+  editTrackId: string | null;
+  /** I4-Q — compatible multi-selection: the full clip selection set
+   * (editClipId is the primary/focused member). */
+  editClipIds: string[];
+  /** I4-Q — a staged governed-edit proposal awaiting explicit
+   * approval. Kept in the shared store so switching workspaces NEVER
+   * silently discards it; a surface restores it when its timeline
+   * matches. Approval stays bound to the planner's own effects —
+   * restoring does not approve anything. */
+  pendingEdit: PendingEditProposal | null;
+  /** I4-Q — staged ops queued for one atomic anim.batch (before
+   * preview). Same switch-preservation rule as pendingEdit. */
+  editBatchDraft: { timelineId: string; ops: Record<string, unknown>[] } | null;
   setReady: (v: boolean) => void;
   setWsConnected: (v: boolean) => void;
   setPage: (p: Page) => void;
@@ -130,6 +158,12 @@ interface AppState {
   selectEditTimeline: (id: string | null) => void;
   selectEditClip: (id: string | null) => void;
   setEditFrame: (f: number) => void;
+  selectEditTrack: (id: string | null) => void;
+  selectEditClips: (ids: string[]) => void;
+  setPendingEdit: (p: PendingEditProposal | null) => void;
+  setEditBatchDraft: (
+    d: { timelineId: string; ops: Record<string, unknown>[] } | null,
+  ) => void;
   currentProject: () => ProjectCard | undefined;
 }
 
@@ -164,6 +198,10 @@ export const useApp = create<AppState>((set, get) => ({
   editTimelineId: null,
   editClipId: null,
   editFrame: 0,
+  editTrackId: null,
+  editClipIds: [],
+  pendingEdit: null,
+  editBatchDraft: null,
   setReady: (ready) => set({ ready }),
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setPage: (page) => {
@@ -257,6 +295,10 @@ export const useApp = create<AppState>((set, get) => ({
       editTimelineId: null,
       editClipId: null,
       editFrame: 0,
+      editTrackId: null,
+      editClipIds: [],
+      pendingEdit: null,
+      editBatchDraft: null,
     }));
     if (id) {
       void apiFetch<{ text: string }>(`/api/projects/${id}/prompt-draft`)
@@ -381,15 +423,30 @@ export const useApp = create<AppState>((set, get) => ({
     set({ models, gpuState, artifacts });
   },
   setGenerateShotId: (generateShotId) => set({ generateShotId }),
-  // A timeline switch invalidates the clip/playhead that belonged to
-  // the previous timeline — but republishing the SAME timeline (a
-  // surface mounting with the shared selection) keeps them.
+  // A timeline switch invalidates the clip/track selections that
+  // belonged to the previous timeline — but republishing the SAME
+  // timeline (a surface mounting with the shared selection) keeps
+  // them. The pending proposal and batch draft are timeline-pinned
+  // envelopes: they survive the switch so the user can return to the
+  // proposal's timeline and still see it.
   selectEditTimeline: (editTimelineId) =>
     set((s) => (s.editTimelineId === editTimelineId
       ? { editTimelineId }
-      : { editTimelineId, editClipId: null, editFrame: 0 })),
+      : { editTimelineId, editClipId: null, editFrame: 0,
+          editTrackId: null, editClipIds: [] })),
   selectEditClip: (editClipId) => set({ editClipId }),
   setEditFrame: (editFrame) =>
     set({ editFrame: Math.max(0, Math.floor(editFrame)) }),
+  selectEditTrack: (editTrackId) => set({ editTrackId }),
+  selectEditClips: (editClipIds) =>
+    set((s) => {
+      const ids = [...new Set(editClipIds)];
+      return ids.length === s.editClipIds.length &&
+          ids.every((id, i) => s.editClipIds[i] === id)
+        ? s
+        : { ...s, editClipIds: ids };
+    }),
+  setPendingEdit: (pendingEdit) => set({ pendingEdit }),
+  setEditBatchDraft: (editBatchDraft) => set({ editBatchDraft }),
   currentProject: () => get().projects.find((p) => p.id === get().currentProjectId),
 }));

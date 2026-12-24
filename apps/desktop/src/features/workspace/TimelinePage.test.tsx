@@ -28,35 +28,54 @@ let CURRENT = PROJECT;
 const EDIT = {
   timelineId: null as string | null,
   clipId: null as string | null,
+  clipIds: [] as string[],
+  trackId: null as string | null,
   frame: 0,
+  pending: null as unknown,
+  batchDraft: null as unknown,
 };
 vi.mock("../../stores/appStore", () => ({
   useApp: (sel: (s: unknown) => unknown) => sel({
     currentProject: () => CURRENT,
     refreshProjectData: () => Promise.resolve(),
+    currentProjectId: "p1",
     editTimelineId: EDIT.timelineId,
     editClipId: EDIT.clipId,
+    editClipIds: EDIT.clipIds,
+    editTrackId: EDIT.trackId,
     editFrame: EDIT.frame,
+    pendingEdit: EDIT.pending,
+    editBatchDraft: EDIT.batchDraft,
     ...EDIT_ACTIONS,
   }),
 }));
 const EDIT_ACTIONS = {
   selectEditTimeline: (id: string | null) => {
     if (EDIT.timelineId !== id) {
-      EDIT.timelineId = id; EDIT.clipId = null; EDIT.frame = 0;
+      EDIT.timelineId = id; EDIT.clipId = null; EDIT.clipIds = [];
+      EDIT.trackId = null; EDIT.frame = 0;
     }
   },
   selectEditClip: (id: string | null) => { EDIT.clipId = id; },
+  selectEditClips: (ids: string[]) => { EDIT.clipIds = ids; },
+  selectEditTrack: (id: string | null) => { EDIT.trackId = id; },
   setEditFrame: (f: number) => { EDIT.frame = f; },
+  setPendingEdit: (p: unknown) => { EDIT.pending = p; },
+  setEditBatchDraft: (d: unknown) => { EDIT.batchDraft = d; },
 };
 // TimelinePage calls useApp.getState() for the live revision; the
 // editor's seed/publish path reads the shared edit context from it.
 import { useApp } from "../../stores/appStore";
 (useApp as unknown as { getState: () => unknown }).getState = () => ({
   currentProject: () => CURRENT,
+  currentProjectId: "p1",
   editTimelineId: EDIT.timelineId,
   editClipId: EDIT.clipId,
+  editClipIds: EDIT.clipIds,
+  editTrackId: EDIT.trackId,
   editFrame: EDIT.frame,
+  pendingEdit: EDIT.pending,
+  editBatchDraft: EDIT.batchDraft,
   ...EDIT_ACTIONS,
 });
 
@@ -95,6 +114,8 @@ describe("TimelinePage", () => {
   beforeEach(() => {
     cleanup(); vi.clearAllMocks(); CURRENT = PROJECT;
     EDIT.timelineId = null; EDIT.clipId = null; EDIT.frame = 0;
+    EDIT.clipIds = []; EDIT.trackId = null;
+    EDIT.pending = null; EDIT.batchDraft = null;
     apiFetch.mockImplementation(route);
     commitCommand.mockResolvedValue({});
   });

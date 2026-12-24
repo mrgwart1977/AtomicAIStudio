@@ -60,6 +60,11 @@ export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
 export const EDITABLE_DOMAINS = new Set(["clip_local", "source_content"]);
 export const PARAM_NAMES = Object.keys(PARAMS);
 
+/** I3 hard limit — the batch command rejects > 128 ops; the surface
+ * caps the staged queue at the same bound instead of previewing a
+ * batch that can never commit. */
+export const BATCH_MAX_OPS = 128;
+
 export type AnimOp = Record<string, unknown> & { op: AnimOpName };
 
 /* ── op builders (normalized staged-op form) ─────────────────────── */

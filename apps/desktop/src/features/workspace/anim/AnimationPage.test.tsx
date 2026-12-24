@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   cleanup, fireEvent, render, screen, waitFor,
 } from "@testing-library/react";
-import { createElement } from "react";
+import { act, createElement } from "react";
 import { AnimationPage } from "./AnimationPage";
 
 const apiFetch = vi.fn();
@@ -27,34 +27,61 @@ let CURRENT: typeof PROJECT | null = PROJECT;
 const EDIT = {
   timelineId: null as string | null,
   clipId: null as string | null,
+  clipIds: [] as string[],
+  trackId: null as string | null,
   frame: 0,
+  pending: null as PendingEditProposal | null,
+  batchDraft: null as
+    { timelineId: string; ops: Record<string, unknown>[] } | null,
 };
 const EDIT_ACTIONS = {
+  // Timeline switch clears clip/track/frame but preserves the
+  // timeline-pinned pending/draft envelopes — mirroring appStore.
   selectEditTimeline: (id: string | null) => {
     if (EDIT.timelineId !== id) {
-      EDIT.timelineId = id; EDIT.clipId = null; EDIT.frame = 0;
+      EDIT.timelineId = id; EDIT.clipId = null; EDIT.clipIds = [];
+      EDIT.trackId = null; EDIT.frame = 0;
     }
   },
   selectEditClip: (id: string | null) => { EDIT.clipId = id; },
+  selectEditClips: (ids: string[]) => { EDIT.clipIds = ids; },
+  selectEditTrack: (id: string | null) => { EDIT.trackId = id; },
   setEditFrame: (f: number) => { EDIT.frame = f; },
+  setPendingEdit: (p: PendingEditProposal | null) => {
+    EDIT.pending = p;
+  },
+  setEditBatchDraft: (
+    d: { timelineId: string; ops: Record<string, unknown>[] } | null,
+  ) => { EDIT.batchDraft = d; },
   setWorkspaceTab: vi.fn(),
 };
 vi.mock("../../../stores/appStore", () => ({
   useApp: (sel: (s: unknown) => unknown) => sel({
     currentProject: () => CURRENT,
     refreshProjectData: () => Promise.resolve(),
+    currentProjectId: "p1",
     editTimelineId: EDIT.timelineId,
     editClipId: EDIT.clipId,
+    editClipIds: EDIT.clipIds,
+    editTrackId: EDIT.trackId,
     editFrame: EDIT.frame,
+    pendingEdit: EDIT.pending,
+    editBatchDraft: EDIT.batchDraft,
     ...EDIT_ACTIONS,
   }),
 }));
 import { useApp } from "../../../stores/appStore";
+import type { PendingEditProposal } from "../../../stores/appStore";
 (useApp as unknown as { getState: () => unknown }).getState = () => ({
   currentProject: () => CURRENT,
+  currentProjectId: "p1",
   editTimelineId: EDIT.timelineId,
   editClipId: EDIT.clipId,
+  editClipIds: EDIT.clipIds,
+  editTrackId: EDIT.trackId,
   editFrame: EDIT.frame,
+  pendingEdit: EDIT.pending,
+  editBatchDraft: EDIT.batchDraft,
   ...EDIT_ACTIONS,
 });
 
@@ -91,10 +118,17 @@ const CLIP = {
   ] },
 };
 
+const TL2 = { ...TL, id: "t2", name: "Cut 2", revision: 1 };
+
 function detail() {
   return { ...TL, tracks: [V1], clips: [CLIP], crossfades: [],
            total_duration_s: 2, undo_label: "Set animation keyframe",
            redo_label: null };
+}
+
+function detail2() {
+  return { ...TL2, tracks: [], clips: [], crossfades: [],
+           total_duration_s: 0, undo_label: null, redo_label: null };
 }
 
 function route(url: string) {
@@ -107,6 +141,8 @@ describe("AnimationPage", () => {
   beforeEach(() => {
     cleanup(); vi.clearAllMocks(); CURRENT = PROJECT;
     EDIT.timelineId = null; EDIT.clipId = null; EDIT.frame = 0;
+    EDIT.clipIds = []; EDIT.trackId = null;
+    EDIT.pending = null; EDIT.batchDraft = null;
     apiFetch.mockImplementation(route);
     commitCommand.mockResolvedValue({ revision: 8 });
     previewCommand.mockResolvedValue({
@@ -212,5 +248,93 @@ describe("AnimationPage", () => {
     await screen.findByRole("alert");
     expect(screen.getByRole("button", { name: "Refresh timeline" }))
       .toBeTruthy();
+  });
+
+  it("a staged proposal is parked on timeline switch and restored on return", async () => {
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines")) return Promise.resolve([TL, TL2]);
+      if (url.includes("/timelines/t2")) return Promise.resolve(detail2());
+      if (url.includes("/timelines/t1")) return Promise.resolve(detail());
+      return Promise.resolve(null);
+    });
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-pos_x");
+    fireEvent.click(await waitFor(() =>
+      lane.querySelector("button[title*='add keyframe']")!));
+    await screen.findByTestId("anim-pending");
+    // switching timelines parks the proposal: the envelope stays in
+    // the store while the panel leaves the view
+    fireEvent.click(screen.getByRole("button", { name: /Cut 2/ }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("anim-pending")).toBeNull());
+    expect(EDIT.pending?.timelineId).toBe("t1");
+    // returning restores the same pinned proposal — no re-preview
+    previewCommand.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: /Cut 1/ }));
+    const panel = await screen.findByTestId("anim-pending");
+    expect(panel.textContent).toMatch(/Add animation keyframe/);
+    expect(previewCommand).not.toHaveBeenCalled();
+  });
+
+  it("the batch queue refuses ops past the 128-op atomic bound", async () => {
+    EDIT.batchDraft = { timelineId: "t1",
+      ops: Array.from({ length: 128 }, (_, i) => ({ op: `o${i}` })) };
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByTestId("batch-toggle"));
+    // the parked draft restores onto its timeline
+    const panel = await screen.findByTestId("batch-panel");
+    expect(panel.textContent).toMatch(/128\/128/);
+    // one more staged op cannot grow the queue past the bound
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-pos_x");
+    fireEvent.click(await waitFor(() =>
+      lane.querySelector("button[title*='add keyframe']")!));
+    await screen.findByRole("alert");
+    expect(screen.getByRole("alert").textContent).toMatch(/at most 128/);
+    expect(EDIT.batchDraft?.ops.length).toBe(128);
+  });
+
+  it("ctrl-click builds a compatible multi-selection and publishes it", async () => {
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines")) return Promise.resolve([TL]);
+      if (url.includes("/timelines/t1")) {
+        return Promise.resolve(
+          { ...detail(), clips: [CLIP, { ...CLIP, id: "c2" }] });
+      }
+      return Promise.resolve(null);
+    });
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    await screen.findByTestId("clip-animator");
+    expect(EDIT.trackId).toBe("v1"); // owning track follows the clip
+    fireEvent.click(screen.getByRole("button", { name: /c2/ }),
+      { ctrlKey: true });
+    expect(EDIT.clipIds).toEqual(["c1", "c2"]);
+    expect(EDIT.clipId).toBe("c2"); // focused clip = last clicked
+  });
+
+  it("a late timeline response cannot overwrite the switched context", async () => {
+    let releaseT1: (d: unknown) => void = () => {};
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines")) return Promise.resolve([TL, TL2]);
+      if (url.includes("/timelines/t2")) return Promise.resolve(detail2());
+      if (url.includes("/timelines/t1")) {
+        return new Promise((res) => { releaseT1 = res; });
+      }
+      return Promise.resolve(null);
+    });
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    // t1's detail request is still in flight; the user switches to t2
+    fireEvent.click(screen.getByRole("button", { name: /Cut 2/ }));
+    await screen.findByRole("heading", { name: "Cut 2" });
+    // t1's response lands late — the superseded request is dropped
+    await act(async () => { releaseT1(detail()); });
+    expect(screen.getByRole("heading", { name: "Cut 2" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /c1/ })).toBeNull();
   });
 });

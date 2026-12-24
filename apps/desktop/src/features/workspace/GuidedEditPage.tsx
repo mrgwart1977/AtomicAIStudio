@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { apiFetch } from "../../api/client";
 import type {
-  CommandProposal, Timeline, TimelineClip, TimelineDetail,
+  Timeline, TimelineClip, TimelineDetail,
 } from "../../api/types";
 import { useApp } from "../../stores/appStore";
+import type { PendingEditProposal } from "../../stores/appStore";
 import { clipTlEnd, clipTlExtent, programEndFrames } from "./timelineMath";
 import { PARAMS } from "./anim/animEval";
 import {
@@ -47,8 +48,17 @@ export function GuidedEditPage() {
   useEffect(() => {
     storeFrame(editFrame);
   }, [editFrame, storeFrame]);
+  // I4-Q — the compatible selection set follows the focused clip for
+  // cross-workspace coherence.
+  useEffect(() => {
+    const st = useApp.getState();
+    st.selectEditClips(selClipId ? [selClipId] : []);
+  }, [selClipId]);
   const pickTimeline = (id: string | null) => {
     setSelected(id); setSelClipId(null); setEditFrame(0);
+    // Deterministic fallback: the parked proposal stays in the store
+    // and restores if its timeline is selected again.
+    setPending(null);
   };
 
   const [timelines, setTimelines] = useState<Timeline[]>([]);
@@ -56,22 +66,70 @@ export function GuidedEditPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [pending, setPending] = useState<
-    { op: AnimOp; proposal: CommandProposal } | null>(null);
+  // I4-Q — a staged proposal lives in the shared store so a workspace
+  // switch never silently discards it; it restores when its timeline
+  // is selected again (approval still applies exactly the pinned
+  // preview, never a re-derived payload).
+  const [pending, setPending] = useState<PendingEditProposal | null>(() => {
+    const s = useApp.getState();
+    return s.pendingEdit && s.pendingEdit.timelineId === s.editTimelineId
+      ? s.pendingEdit : null;
+  });
   const [param, setParam] = useState("pos_x");
   const [value, setValue] = useState("0");
   const [done, setDone] = useState<string | null>(null);
 
+  // The owning track follows the focused clip.
+  useEffect(() => {
+    const st = useApp.getState();
+    st.selectEditTrack(
+      selClipId && detail
+        ? detail.clips.find((c) => c.id === selClipId)?.track_id ?? null
+        : null);
+  }, [selClipId, detail]);
+  // Publish the staged proposal into the shared store; on clear only
+  // remove an envelope this timeline could own.
+  useEffect(() => {
+    const st = useApp.getState();
+    if (pending) { st.setPendingEdit(pending); return; }
+    const cur = st.pendingEdit;
+    if (cur && cur.timelineId === st.editTimelineId) {
+      st.setPendingEdit(null);
+    }
+  }, [pending]);
+  useEffect(() => {
+    const st = useApp.getState();
+    if (!pending && st.pendingEdit &&
+        st.pendingEdit.timelineId === selected) {
+      setPending(st.pendingEdit);
+    }
+  }, [selected, pending]);
+
   const pid = project?.id;
+  // I4-Q — late-response guards: superseded requests (project or
+  // timeline switched mid-flight) never overwrite the live context.
+  const fetchSeq = useRef({ list: 0, detail: 0 });
   const refreshList = useCallback(async () => {
     if (!pid) return;
-    setTimelines(await apiFetch<Timeline[]>(
-      `/api/projects/${pid}/timelines`));
+    const p = pid;
+    const seq = ++fetchSeq.current.list;
+    const rows = await apiFetch<Timeline[]>(
+      `/api/projects/${p}/timelines`);
+    if (seq !== fetchSeq.current.list ||
+        useApp.getState().currentProjectId !== p) return;
+    setTimelines(rows);
   }, [pid]);
   const refreshDetail = useCallback(async () => {
     if (!pid || !selected) { setDetail(null); return; }
-    setDetail(await apiFetch<TimelineDetail>(
-      `/api/projects/${pid}/timelines/${selected}`));
+    const p = pid;
+    const sel = selected;
+    const seq = ++fetchSeq.current.detail;
+    const d = await apiFetch<TimelineDetail>(
+      `/api/projects/${p}/timelines/${sel}`);
+    if (seq !== fetchSeq.current.detail ||
+        useApp.getState().currentProjectId !== p ||
+        useApp.getState().editTimelineId !== sel) return;
+    setDetail(d);
   }, [pid, selected]);
 
   useEffect(() => {
@@ -115,7 +173,8 @@ export function GuidedEditPage() {
     setError(null); setDone(null); setBusy(true);
     try {
       const proposal = await previewOp(project.id, op, detail);
-      setPending({ op, proposal });
+      setPending({ workspace: "guided_edit", ops: [op], proposal,
+        timelineId: detail.id, timelineRevision: detail.revision });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setPending(null);
@@ -124,7 +183,8 @@ export function GuidedEditPage() {
 
   async function applyPending() {
     if (!project || !detail || !pending) return;
-    const ok = await run(() => commitOp(project.id, pending.op, detail));
+    const ops = pending.ops as AnimOp[];
+    const ok = await run(() => commitOp(project.id, ops[0], detail));
     if (ok) {
       setPending(null);
       setDone(`${pending.proposal.summary} — applied (r${
@@ -347,6 +407,14 @@ export function GuidedEditPage() {
           <h3 className="text-xs font-semibold text-teal">
             {pending.proposal.summary}
           </h3>
+          {pending.workspace !== "guided_edit" && (
+            <p className="mt-0.5 text-[10px] text-faint">
+              Staged in {pending.workspace === "animation"
+                ? "the Animation workspace" : pending.workspace} —
+              preserved across the workspace switch; approval applies
+              the same pinned proposal.
+            </p>
+          )}
           <ul className="mt-1 space-y-0.5 text-[11px] text-muted">
             {(pending.proposal.resolved_anim?.operations ?? [])
               .map((eff, i) => (

@@ -2,7 +2,7 @@
   "artifact": "avep1-i3-baseline-promotion",
   "schema": "avep1-i3-baseline-promotion/v1",
   "created_utc": "2026-12-24T21:54:00Z",
-  "authority": "binding owner directive — AVEP-1-I4 implementation directive (bounded I3 docs-sync work package: consolidated backend baseline promotion record for the merged and qualified I3 checkpoint, published inside the I4 implementation scope; no merge or closure action implied)",
+  "authority": "promotion authority: binding AVEP-1-I3-M baseline-promotion authorization (merged-main verification at run 51664521940/1); record publication: bounded I3 docs-sync work package inside the AVEP-1-I4 implementation directive — record publication is not promotion authorization; no merge or closure action implied",
   "promotion": {
     "substantive_checkpoint": {
       "commit": "2bbb068fa0a24a33c82aa569b09292c9cfb5be4d",
@@ -57,8 +57,9 @@
     "delta_vs_previous": "+46/-0 = the complete AVEP-1-I3 suite (tests/test_avep1_i3_animation_commands.py)"
   },
   "findings": {
-    "AVEP-I2-F01": "OPEN — documentary migration revision identifier mismatch (documented 0031_i2_anim_channels vs actual 0031_i2); LOW severity, nonblocking; technical correction integrated at the merged I3 checkpoint; formal closure separately gated",
-    "AVEP-I3-F01": "OPEN — Windows cancel reproduction observation held for a separate reproduction authorization; the I4 implementation scope does not include reproduction execution; formal closure separately gated",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — documentary migration revision identifier mismatch (documented 0031_i2_anim_channels vs actual 0031_i2); LOW severity, nonblocking; technical correction integrated at the merged I3 checkpoint; closure under the binding I4-Q disposition",
+    "AVEP-I3-F01": "OPEN — Windows cancel reproduction observation recorded 550/2, held for a separate reproduction authorization; formal closure separately gated",
+    "AVEP-I4-F01": "OPEN — directive transmission/retention gap, MEDIUM severity, documentary/execution governance; registered under the I4-Q qualification directive; closure separately gated",
     "AVEP-CI-F01": "CLOSED-QUALIFIED via PR #275 — frontend baseline effective"
   },
   "unchanged_inventories": {
@@ -74,5 +75,5 @@
   "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance — all preserved without retrospective authorization; I2 and I3 occurrences reported compliant — no new nonconformance",
   "no_manifest_or_policy_modification": true,
   "no_backdating": true,
-  "i4_status": "AVEP-1-I4 (unified workspaces + Animation workspace + nine-command governed bridge) authorized — implementation in flight on impl/avep-1-i4-unified-workspaces; separate exact-head merge approval pending; NOT merged, NOT closed; no I4 baseline promotion"
+  "i4_status": "AVEP-1-I4 (unified workspaces + Animation workspace + nine-command governed bridge) — implementation + I4-Q bounded corrections complete on impl/avep-1-i4-unified-workspaces, draft PR #278; separate exact-head merge approval pending; NOT merged, NOT closed; no I4 baseline promotion"
 }

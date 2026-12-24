@@ -24,33 +24,53 @@ let CURRENT: typeof PROJECT | null = PROJECT;
 const EDIT = {
   timelineId: null as string | null,
   clipId: null as string | null,
+  clipIds: [] as string[],
+  trackId: null as string | null,
   frame: 0,
+  pending: null as PendingEditProposal | null,
 };
 const EDIT_ACTIONS = {
   selectEditTimeline: (id: string | null) => {
     if (EDIT.timelineId !== id) {
-      EDIT.timelineId = id; EDIT.clipId = null; EDIT.frame = 0;
+      EDIT.timelineId = id; EDIT.clipId = null; EDIT.clipIds = [];
+      EDIT.trackId = null; EDIT.frame = 0;
     }
   },
   selectEditClip: (id: string | null) => { EDIT.clipId = id; },
+  selectEditClips: (ids: string[]) => { EDIT.clipIds = ids; },
+  selectEditTrack: (id: string | null) => { EDIT.trackId = id; },
   setEditFrame: (f: number) => { EDIT.frame = f; },
+  setPendingEdit: (p: PendingEditProposal | null) => {
+    EDIT.pending = p;
+  },
 };
 vi.mock("../../stores/appStore", () => ({
   useApp: (sel: (s: unknown) => unknown) => sel({
     currentProject: () => CURRENT,
     refreshProjectData: () => Promise.resolve(),
+    currentProjectId: "p1",
     editTimelineId: EDIT.timelineId,
     editClipId: EDIT.clipId,
+    editClipIds: EDIT.clipIds,
+    editTrackId: EDIT.trackId,
     editFrame: EDIT.frame,
+    pendingEdit: EDIT.pending,
+    editBatchDraft: null,
     ...EDIT_ACTIONS,
   }),
 }));
 import { useApp } from "../../stores/appStore";
+import type { PendingEditProposal } from "../../stores/appStore";
 (useApp as unknown as { getState: () => unknown }).getState = () => ({
   currentProject: () => CURRENT,
+  currentProjectId: "p1",
   editTimelineId: EDIT.timelineId,
   editClipId: EDIT.clipId,
+  editClipIds: EDIT.clipIds,
+  editTrackId: EDIT.trackId,
   editFrame: EDIT.frame,
+  pendingEdit: EDIT.pending,
+  editBatchDraft: null,
   ...EDIT_ACTIONS,
 });
 
@@ -75,6 +95,7 @@ const CLIP = {
       keys: [{ id: "k0", frame: 0, value: 0, interp: "linear" }] },
   ] },
 };
+const TL2 = { ...TL, id: "t2", name: "Cut 2", revision: 1 };
 
 function route(url: string) {
   if (url.endsWith("/timelines")) return Promise.resolve([TL]);
@@ -95,6 +116,7 @@ describe("GuidedEditPage", () => {
   beforeEach(() => {
     cleanup(); vi.clearAllMocks(); CURRENT = PROJECT;
     EDIT.timelineId = null; EDIT.clipId = null; EDIT.frame = 0;
+    EDIT.clipIds = []; EDIT.trackId = null; EDIT.pending = null;
     apiFetch.mockImplementation(route);
     commitCommand.mockResolvedValue({ revision: 8 });
     previewCommand.mockResolvedValue({
@@ -169,5 +191,42 @@ describe("GuidedEditPage", () => {
       "p1", 7, "timeline.undo", {
         timeline_id: "t1",
         expected_timeline: { id: "t1", revision: 3 } }, "timeline"));
+  });
+
+  it("a staged proposal is parked on timeline switch and restored on return", async () => {
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines"))
+        return Promise.resolve([TL, TL2]);
+      if (url.includes("/timelines/t2")) {
+        return Promise.resolve({ ...TL2, tracks: [], clips: [],
+          crossfades: [], total_duration_s: 0,
+          undo_label: null, redo_label: null });
+      }
+      if (url.includes("/timelines/t1")) {
+        return Promise.resolve({ ...TL, tracks: [], clips: [CLIP],
+          crossfades: [], total_duration_s: 2,
+          undo_label: "Set transform", redo_label: null });
+      }
+      return Promise.resolve(null);
+    });
+    render(createElement(GuidedEditPage));
+    await pickClip();
+    fireEvent.change(screen.getByLabelText("Transform value"),
+      { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button",
+      { name: "Set the pos_x value…" }));
+    await screen.findByTestId("guided-pending");
+    // switching timelines parks the proposal — the envelope stays in
+    // the store while the panel leaves the view
+    fireEvent.click(screen.getByRole("button", { name: /Cut 2/ }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("guided-pending")).toBeNull());
+    expect(EDIT.pending?.timelineId).toBe("t1");
+    // returning restores the same pinned proposal — no re-preview
+    previewCommand.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: /Cut 1/ }));
+    const panel = await screen.findByTestId("guided-pending");
+    expect(panel.textContent).toMatch(/Set transform value/);
+    expect(previewCommand).not.toHaveBeenCalled();
   });
 });

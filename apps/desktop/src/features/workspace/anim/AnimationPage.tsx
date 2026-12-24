@@ -1,13 +1,13 @@
 import {
-  useCallback, useEffect, useMemo, useState,
+  useCallback, useEffect, useMemo, useRef, useState,
 } from "react";
 import clsx from "clsx";
 import { apiFetch } from "../../../api/client";
 import type {
-  AnimChannelRow, CommandProposal, Timeline, TimelineClip,
-  TimelineDetail,
+  AnimChannelRow, Timeline, TimelineClip, TimelineDetail,
 } from "../../../api/types";
 import { useApp } from "../../../stores/appStore";
+import type { PendingEditProposal } from "../../../stores/appStore";
 import { ConfirmDialog } from "../../../components/ConfirmDialog";
 import {
   clipTlEnd, clipTlExtent, laneClips, programEndFrames,
@@ -15,7 +15,7 @@ import {
 import { INTERP_MODES, PARAMS } from "./animEval";
 import type { AnimOp } from "./animBridge";
 import {
-  channelEvalFrame, clipLocalAt, commitBatch, commitOp,
+  BATCH_MAX_OPS, channelEvalFrame, clipLocalAt, commitBatch, commitOp,
   commitUndoRedo, describeEffect, EDITABLE_DOMAINS,
   evaluatedParams, isStaleError, keyDisplayFrame, opAnimDelete,
   opAnimEnable, opAnimInterp, opAnimMove, opAnimReset, opAnimSet,
@@ -73,6 +73,13 @@ export function AnimationPage() {
     () => useApp.getState().editClipId);
   const [editFrame, setEditFrame] = useState(
     () => useApp.getState().editFrame);
+  const [selClipIds, setSelClipIds] = useState<string[]>(() => {
+    const s = useApp.getState();
+    return s.editClipIds.length ? s.editClipIds
+      : s.editClipId ? [s.editClipId] : [];
+  });
+  const [selTrackId, setSelTrackId] = useState<string | null>(
+    () => useApp.getState().editTrackId);
   useEffect(() => {
     selectEditTimeline(selected);
   }, [selected, selectEditTimeline]);
@@ -82,25 +89,57 @@ export function AnimationPage() {
   useEffect(() => {
     storeFrame(editFrame);
   }, [editFrame, storeFrame]);
+  useEffect(() => {
+    useApp.getState().selectEditClips(selClipIds);
+  }, [selClipIds]);
+  useEffect(() => {
+    useApp.getState().selectEditTrack(selTrackId);
+  }, [selTrackId]);
   /** Pick another timeline: downstream targets invalidate
    * deterministically (the store action clears them too, but the
    * local mirror must not lag a render behind). */
   const pickTimeline = (id: string | null) => {
-    setSelected(id); setSelClipId(null); setSelKey(null);
-    setEditFrame(0);
+    setSelected(id); setSelClipId(null); setSelClipIds([]);
+    setSelTrackId(null); setSelKey(null); setEditFrame(0);
+    // Deterministic fallback on timeline switch: the local staged
+    // views reset; the parked envelopes stay in the store and restore
+    // if the user returns to their timeline.
+    setPending(null); setQueue([]);
   };
-  const pickClip = (id: string | null) => {
+  /** Clip pick. Plain click = focused single selection; ctrl/cmd-click
+   * toggles set membership (compatible multi-selection — the focused
+   * clip stays last-clicked). The owning track follows the clip. */
+  const pickClip = (id: string | null, additive = false) => {
     setSelClipId(id); setSelKey(null);
+    setSelClipIds((cur) => (id === null ? [] : additive
+      ? (cur.includes(id) ? cur.filter((c) => c !== id) : [...cur, id])
+      : [id]));
+    if (id !== null && !additive) {
+      setSelTrackId(
+        detail?.clips.find((c) => c.id === id)?.track_id ?? null);
+    }
   };
+  const pickTrack = (id: string | null) => setSelTrackId(id);
 
   const [timelines, setTimelines] = useState<Timeline[]>([]);
   const [detail, setDetail] = useState<TimelineDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [pending, setPending] = useState<
-    { ops: AnimOp[]; proposal: CommandProposal } | null>(null);
-  const [queue, setQueue] = useState<AnimOp[]>([]);
+  // I4-Q — the staged proposal + batch draft live in the shared store:
+  // switching workspaces never silently discards them. They seed on
+  // mount and re-restore whenever their pinned timeline is selected
+  // again; a proposal for ANOTHER timeline stays parked in the store.
+  const [pending, setPending] = useState<PendingEditProposal | null>(() => {
+    const s = useApp.getState();
+    return s.pendingEdit && s.pendingEdit.timelineId === s.editTimelineId
+      ? s.pendingEdit : null;
+  });
+  const [queue, setQueue] = useState<AnimOp[]>(() => {
+    const s = useApp.getState();
+    return s.editBatchDraft && s.editBatchDraft.timelineId === s.editTimelineId
+      ? (s.editBatchDraft.ops as AnimOp[]) : [];
+  });
   const [batchMode, setBatchMode] = useState(false);
   const [selKey, setSelKey] = useState<
     { channelId: string; keyId: string } | null>(null);
@@ -109,15 +148,31 @@ export function AnimationPage() {
   const [staticDrafts, setStaticDrafts] = useState<Record<string, string>>({});
 
   const pid = project?.id;
+  // I4-Q — late-response guards: a superseded request (project or
+  // timeline switched mid-flight, or an older refresh) must never
+  // overwrite the live state of the current context.
+  const fetchSeq = useRef({ list: 0, detail: 0 });
   const refreshList = useCallback(async () => {
     if (!pid) return;
-    setTimelines(await apiFetch<Timeline[]>(
-      `/api/projects/${pid}/timelines`));
+    const p = pid;
+    const seq = ++fetchSeq.current.list;
+    const rows = await apiFetch<Timeline[]>(
+      `/api/projects/${p}/timelines`);
+    if (seq !== fetchSeq.current.list ||
+        useApp.getState().currentProjectId !== p) return;
+    setTimelines(rows);
   }, [pid]);
   const refreshDetail = useCallback(async () => {
     if (!pid || !selected) { setDetail(null); return; }
-    setDetail(await apiFetch<TimelineDetail>(
-      `/api/projects/${pid}/timelines/${selected}`));
+    const p = pid;
+    const sel = selected;
+    const seq = ++fetchSeq.current.detail;
+    const d = await apiFetch<TimelineDetail>(
+      `/api/projects/${p}/timelines/${sel}`);
+    if (seq !== fetchSeq.current.detail ||
+        useApp.getState().currentProjectId !== p ||
+        useApp.getState().editTimelineId !== sel) return;
+    setDetail(d);
   }, [pid, selected]);
 
   useEffect(() => {
@@ -130,6 +185,55 @@ export function AnimationPage() {
     refreshDetail()
       .catch((e) => setError(e instanceof Error ? e.message : String(e)));
   }, [refreshDetail]);
+  // Publish the staged proposal into the shared store; on clear only
+  // remove an envelope this timeline could own — never another
+  // timeline's parked proposal.
+  useEffect(() => {
+    const st = useApp.getState();
+    if (pending) { st.setPendingEdit(pending); return; }
+    const cur = st.pendingEdit;
+    if (cur && cur.timelineId === st.editTimelineId) {
+      st.setPendingEdit(null);
+    }
+  }, [pending]);
+  useEffect(() => {
+    const st = useApp.getState();
+    if (!pending && st.pendingEdit &&
+        st.pendingEdit.timelineId === selected) {
+      setPending(st.pendingEdit);
+    }
+  }, [selected, pending]);
+  // The batch draft is one timeline-pinned slot, keyed by the
+  // timeline the user staged it on — read live from the store so a
+  // switch can never clear another timeline's parked draft (deps are
+  // [queue] only: the clear branch must fire on user dequeue, not on
+  // selection changes, or it would erase the draft before restore).
+  // The batch draft is one timeline-pinned slot, keyed by the
+  // timeline the user staged it on — read live from the store. The
+  // clear branch fires only on a real dequeue (non-empty → empty on
+  // the owning timeline); a fresh [] produced by a timeline switch
+  // must not erase the parked draft before the restore effect runs.
+  const prevQueueLen = useRef(0);
+  useEffect(() => {
+    const st = useApp.getState();
+    const owner = st.editTimelineId;
+    if (queue.length && owner) {
+      st.setEditBatchDraft(
+        { timelineId: owner, ops: queue as Record<string, unknown>[] });
+    } else if (!queue.length && prevQueueLen.current > 0 &&
+               st.editBatchDraft?.timelineId === owner) {
+      st.setEditBatchDraft(null);
+    }
+    prevQueueLen.current = queue.length;
+  }, [queue]);
+  useEffect(() => {
+    const st = useApp.getState();
+    if (!queue.length && st.editBatchDraft &&
+        st.editBatchDraft.timelineId === selected) {
+      setQueue(st.editBatchDraft.ops as AnimOp[]);
+    }
+  }, [selected]);
+
   // A refresh can drop the focused clip or key (remove/revert/reset).
   useEffect(() => {
     if (selClipId && detail &&
@@ -175,12 +279,24 @@ export function AnimationPage() {
    * the proposal panel so the approval sees the planner's effects. */
   async function edit(op: AnimOp, { stage = false } = {}) {
     if (!project || !detail) return;
-    if (batchMode) { setQueue((q) => [...q, op]); return; }
+    if (batchMode) {
+      // I3 bound — one atomic batch commits at most 128 ops; prevent
+      // growing a queue that could never commit, don't let it fail
+      // at preview time.
+      if (queue.length >= BATCH_MAX_OPS) {
+        setError(`Batch limit reached — one atomic batch commits at ` +
+          `most ${BATCH_MAX_OPS} operations; preview or clear the ` +
+          "queue first.");
+        return;
+      }
+      setQueue((q) => [...q, op]); return;
+    }
     if (stage) {
       setError(null); setBusy(true);
       try {
         const proposal = await previewOp(project.id, op, detail);
-        setPending({ ops: [op], proposal });
+        setPending({ workspace: "animation", ops: [op], proposal,
+          timelineId: detail.id, timelineRevision: detail.revision });
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally { setBusy(false); }
@@ -191,7 +307,7 @@ export function AnimationPage() {
 
   async function applyPending() {
     if (!project || !detail || !pending) return;
-    const { ops } = pending;
+    const ops = pending.ops as AnimOp[];
     const ok = await run(() => (ops.length === 1
       ? commitOp(project.id, ops[0], detail)
       : commitBatch(project.id, ops, detail)));
@@ -203,7 +319,8 @@ export function AnimationPage() {
     setError(null); setBusy(true);
     try {
       const proposal = await previewBatch(project.id, queue, detail);
-      setPending({ ops: queue, proposal });
+      setPending({ workspace: "animation", ops: queue, proposal,
+        timelineId: detail.id, timelineRevision: detail.revision });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally { setBusy(false); }
@@ -346,19 +463,28 @@ export function AnimationPage() {
                     if (!lane.length) return null;
                     return (
                       <div key={t.id} className="flex flex-wrap items-center gap-1">
-                        <span className="w-16 truncate text-[10px] text-faint"
-                          title={t.name}>{t.name}</span>
+                        <button
+                          onClick={() => pickTrack(t.id)}
+                          aria-pressed={selTrackId === t.id}
+                          title={`track ${t.name} — click to select the track`}
+                          className={clsx(
+                            "w-16 truncate rounded px-1 text-left text-[10px]",
+                            selTrackId === t.id
+                              ? "text-teal" : "text-faint hover:text-muted")}
+                        >{t.name}</button>
                         {lane.map((c) => (
                           <button key={c.id}
-                            onClick={() =>
-                              { pickClip(c.id); }}
-                            aria-pressed={selClipId === c.id}
-                            title={`${c.id} · tl ${c.start_frames}–${clipTlEnd(c, detail)}f`}
+                            onClick={(e) =>
+                              pickClip(c.id, e.ctrlKey || e.metaKey)}
+                            aria-pressed={selClipIds.includes(c.id)}
+                            title={`${c.id} · tl ${c.start_frames}–${clipTlEnd(c, detail)}f · ctrl-click to multi-select`}
                             className={clsx(
                               "rounded border px-2 py-0.5 text-[11px]",
                               selClipId === c.id
                                 ? "border-teal bg-teal/10 text-teal"
-                                : "border-line text-muted hover:text-fg")}
+                                : selClipIds.includes(c.id)
+                                  ? "border-teal/50 text-teal/80"
+                                  : "border-line text-muted hover:text-fg")}
                           >
                             {c.id.slice(-6)}
                             <span className="ml-1 text-[9px] text-faint">
@@ -374,14 +500,16 @@ export function AnimationPage() {
                     <span className="w-16 text-[10px] text-faint">untracked</span>
                     {detail.clips.filter((c) => !c.track_id).map((c) => (
                       <button key={c.id}
-                        onClick={() =>
-                          { pickClip(c.id); }}
-                        aria-pressed={selClipId === c.id}
+                        onClick={(e) =>
+                          pickClip(c.id, e.ctrlKey || e.metaKey)}
+                        aria-pressed={selClipIds.includes(c.id)}
                         className={clsx(
                           "rounded border px-2 py-0.5 text-[11px]",
                           selClipId === c.id
                             ? "border-teal bg-teal/10 text-teal"
-                            : "border-line text-muted hover:text-fg")}
+                            : selClipIds.includes(c.id)
+                              ? "border-teal/50 text-teal/80"
+                              : "border-line text-muted hover:text-fg")}
                       >{c.id.slice(-6)}</button>
                     ))}
                   </div>
@@ -407,7 +535,8 @@ export function AnimationPage() {
               <div className="mt-3 rounded border border-teal/40 bg-teal/5 p-3"
                 data-testid="batch-panel">
                 <h3 className="text-xs font-semibold text-teal">
-                  Queued batch ({queue.length} op{queue.length === 1 ? "" : "s"})
+                  Queued batch ({queue.length}/{BATCH_MAX_OPS} ops — one
+                  atomic commit, one undo unit)
                 </h3>
                 <ul className="mt-1 space-y-0.5 text-[11px] text-muted">
                   {queue.map((o, i) => (
@@ -444,6 +573,14 @@ export function AnimationPage() {
                 <h3 className="text-xs font-semibold text-amber-200">
                   Review — {pending.proposal.summary}
                 </h3>
+                {pending.workspace !== "animation" && (
+                  <p className="mt-0.5 text-[10px] text-faint">
+                    Staged in {pending.workspace === "guided_edit"
+                      ? "Guided Edit" : pending.workspace} — preserved
+                    across the workspace switch; approval applies the
+                    same pinned proposal.
+                  </p>
+                )}
                 <ul className="mt-1 space-y-0.5 text-[11px] text-muted">
                   {(pending.proposal.resolved_anim?.operations ?? [])
                     .map((eff, i) => (
