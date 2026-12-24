@@ -1,0 +1,216 @@
+// AVEP-1-I4 — Animation workspace: authoritative clip.animation read,
+// channel lanes + keyframe inspector over the nine governed commands,
+// preview→apply for destructive edits, undo/redo, stale refresh.
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  cleanup, fireEvent, render, screen, waitFor,
+} from "@testing-library/react";
+import { createElement } from "react";
+import { AnimationPage } from "./AnimationPage";
+
+const apiFetch = vi.fn();
+const commitCommand = vi.fn();
+const previewCommand = vi.fn();
+
+vi.mock("../../../api/client", () => ({
+  apiFetch: (...a: unknown[]) => apiFetch(...a),
+}));
+vi.mock("../../../api/commands", () => ({
+  commitCommand: (...a: unknown[]) => commitCommand(...a),
+  previewCommand: (...a: unknown[]) => previewCommand(...a),
+}));
+
+const PROJECT = { id: "p1", revision: 7, name: "Demo", status: "active" };
+let CURRENT: typeof PROJECT | null = PROJECT;
+// A real-enough shared store — the page is exercised against the same
+// edit context the other workspaces use.
+const EDIT = {
+  timelineId: null as string | null,
+  clipId: null as string | null,
+  frame: 0,
+};
+const EDIT_ACTIONS = {
+  selectEditTimeline: (id: string | null) => {
+    if (EDIT.timelineId !== id) {
+      EDIT.timelineId = id; EDIT.clipId = null; EDIT.frame = 0;
+    }
+  },
+  selectEditClip: (id: string | null) => { EDIT.clipId = id; },
+  setEditFrame: (f: number) => { EDIT.frame = f; },
+  setWorkspaceTab: vi.fn(),
+};
+vi.mock("../../../stores/appStore", () => ({
+  useApp: (sel: (s: unknown) => unknown) => sel({
+    currentProject: () => CURRENT,
+    refreshProjectData: () => Promise.resolve(),
+    editTimelineId: EDIT.timelineId,
+    editClipId: EDIT.clipId,
+    editFrame: EDIT.frame,
+    ...EDIT_ACTIONS,
+  }),
+}));
+import { useApp } from "../../../stores/appStore";
+(useApp as unknown as { getState: () => unknown }).getState = () => ({
+  currentProject: () => CURRENT,
+  editTimelineId: EDIT.timelineId,
+  editClipId: EDIT.clipId,
+  editFrame: EDIT.frame,
+  ...EDIT_ACTIONS,
+});
+
+const TL = {
+  id: "t1", project_id: "p1", name: "Cut 1", description: "",
+  fps_num: 24, fps_den: 1, status: "active", revision: 3,
+  created_at: "t", updated_at: "t",
+};
+const V1 = {
+  id: "v1", project_id: "p1", timeline_id: "t1", kind: "video",
+  name: "V1", position: 0, visible: true, locked: false, muted: false,
+  created_at: "t",
+};
+const CLIP = {
+  id: "c1", project_id: "p1", timeline_id: "t1", track_id: "v1",
+  start_frames: 0, position: 0, source_asset_id: "a1",
+  source_version_id: "v1", source_sha256: "s", in_frame: 0,
+  out_frame: 48, src_frames: 48, src_fps_num: 24, src_fps_den: 1,
+  src_duration_s: 2, src_has_audio: true, gain_db: 0,
+  fade_in_units: 0, fade_in_curve: "linear", fade_out_units: 0,
+  fade_out_curve: "linear", automation_json: "[]",
+  automation_interp: "linear", shot_id: null, scene_id: null,
+  created_at: "t",
+  animation: { version: 1, channels: [
+    { id: "ch-pos", param: "pos_x", time_domain: "clip_local",
+      enabled: true, static_value: null, origin_tl_frames: 0,
+      keys: [
+        { id: "k0", frame: 0, value: 0, interp: "linear" },
+        { id: "k1", frame: 24, value: 24, interp: "linear" },
+      ] },
+    { id: "ch-op", param: "opacity", time_domain: "clip_local",
+      enabled: false, static_value: 0.75, origin_tl_frames: 0,
+      keys: [] },
+  ] },
+};
+
+function detail() {
+  return { ...TL, tracks: [V1], clips: [CLIP], crossfades: [],
+           total_duration_s: 2, undo_label: "Set animation keyframe",
+           redo_label: null };
+}
+
+function route(url: string) {
+  if (url.endsWith("/timelines")) return Promise.resolve([TL]);
+  if (url.includes("/timelines/t1")) return Promise.resolve(detail());
+  return Promise.resolve(null);
+}
+
+describe("AnimationPage", () => {
+  beforeEach(() => {
+    cleanup(); vi.clearAllMocks(); CURRENT = PROJECT;
+    EDIT.timelineId = null; EDIT.clipId = null; EDIT.frame = 0;
+    apiFetch.mockImplementation(route);
+    commitCommand.mockResolvedValue({ revision: 8 });
+    previewCommand.mockResolvedValue({
+      summary: "Add animation keyframe",
+      resolved_anim: { operations: [{
+        op: "anim.set", clip_id: "c1", action: "create_key",
+        param: "pos_x", key_id: null, provisional_key: true,
+        resolved_frame: 24, resolved_frame_domain: "clip_local",
+      }], clips: ["c1"] },
+      affected: [], warnings: [],
+    });
+  });
+
+  it("lists timelines and renders the authoritative channel lanes", async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    // all eight params get a lane; channels render from clip.animation
+    for (const p of ["pos_x", "scale_x", "rotation_deg", "opacity",
+                     "anchor_x", "pos_y", "scale_y", "anchor_y"]) {
+      expect(await screen.findByTestId(`lane-${p}`)).toBeTruthy();
+    }
+    expect(screen.getByTestId("anim-eval")).toBeTruthy();
+    expect(screen.getByTestId("clip-animator")).toBeTruthy();
+  });
+
+  it("add-key previews the staged op then commits pinned", async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-pos_x");
+    fireEvent.click(await waitFor(() =>
+      lane.querySelector("button[title*='add keyframe']")!));
+    await screen.findByTestId("anim-pending");
+    // proposal shows the planner's resolved effect verbatim
+    expect(previewCommand).toHaveBeenCalledWith(
+      "p1", "timeline.anim.set", expect.objectContaining({
+        timeline_id: "t1", clip_id: "c1", param: "pos_x",
+        frame: 0, interp: "linear",
+        expected_timeline: { id: "t1", revision: 3 } }));
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.anim.set", expect.objectContaining({
+        clip_id: "c1",
+        expected_timeline: { id: "t1", revision: 3 } }), "timeline"));
+    expect(EDIT.clipId).toBe("c1"); // shared context kept
+  });
+
+  it("keyframe inspector moves a key via anim.move with the pin", async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-pos_x");
+    // click the second key marker (k1 @ clip-local 24)
+    const keys = await waitFor(() =>
+      lane.querySelectorAll("button[title*='k1']"));
+    fireEvent.click(keys[0]);
+    const insp = await screen.findByTestId("key-inspector");
+    fireEvent.change(insp.querySelector("input[aria-label='Keyframe frame']")!,
+      { target: { value: "30" } });
+    fireEvent.change(insp.querySelector("input[aria-label='Keyframe value']")!,
+      { target: { value: "9" } });
+    fireEvent.click(screen.getByRole("button", { name: "Move / update" }));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.anim.move", expect.objectContaining({
+        timeline_id: "t1", clip_id: "c1", channel_id: "ch-pos",
+        key_id: "k1", frame: 30, frame_domain: "clip_local",
+        value: 9 }), "timeline"));
+  });
+
+  it("channel enable toggles through anim.enable", async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-opacity");
+    fireEvent.click(lane.querySelector(
+      "input[aria-label='Enable opacity channel']")!);
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.anim.enable", expect.objectContaining({
+        clip_id: "c1", channel_id: "ch-op", enabled: true,
+        expected_timeline: { id: "t1", revision: 3 } }), "timeline"));
+  });
+
+  it("undo rides the pinned command path", async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByTestId("anim-undo"));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.undo", {
+        timeline_id: "t1",
+        expected_timeline: { id: "t1", revision: 3 } }, "timeline"));
+  });
+
+  it("stale preview errors surface the refresh affordance", async () => {
+    previewCommand.mockRejectedValue(new Error(
+      "422: timeline changed since preview — re-preview"));
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const lane = await screen.findByTestId("lane-pos_x");
+    fireEvent.click(await waitFor(() =>
+      lane.querySelector("button[title*='add keyframe']")!));
+    await screen.findByRole("alert");
+    expect(screen.getByRole("button", { name: "Refresh timeline" }))
+      .toBeTruthy();
+  });
+});

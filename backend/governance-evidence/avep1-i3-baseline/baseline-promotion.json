@@ -1,0 +1,78 @@
+{
+  "artifact": "avep1-i3-baseline-promotion",
+  "schema": "avep1-i3-baseline-promotion/v1",
+  "created_utc": "2026-12-24T21:54:00Z",
+  "authority": "binding owner directive — AVEP-1-I4 implementation directive (bounded I3 docs-sync work package: consolidated backend baseline promotion record for the merged and qualified I3 checkpoint, published inside the I4 implementation scope; no merge or closure action implied)",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "2bbb068fa0a24a33c82aa569b09292c9cfb5be4d",
+      "tree": "3fe3a634b9a76052dc0df301ff9f3276ae80fd1c",
+      "parents": ["709dac366975e819729e1f035151f1665946a83f", "58bdbc5e244e1a963b5bb36cd9727ffdf0685ee6"],
+      "merged_utc": "2026-12-24T20:48:34Z",
+      "note": "merge commit tree is byte-identical to the accepted candidate tree — clean merge, no drift"
+    },
+    "implementation": {
+      "pr": 277,
+      "candidate": "58bdbc5e244e1a963b5bb36cd9727ffdf0685ee6",
+      "base": "709dac366975e819729e1f035151f1665946a83f",
+      "pre_merge_ci": "51655165183/1",
+      "scope": "7 files, +1829/-4; backend/app/domain/anim_store.py (staged-op planner + channel/keyframe helpers — preview and commit run the identical plan), backend/app/domain/commands.py (eight foundational commands timeline.transform.set/reset, timeline.anim.set/delete/move/enable/reset/interp + bounded atomic timeline.anim.batch ≤128 ops with strict typed validation and resolved_anim structured preview), backend/app/schemas/api.py, backend/tests/test_avep1_i3_animation_commands.py (new, 46 tests), backend/governance-evidence/avep1-i2-baseline/baseline-promotion.json (I2 promotion record under its own directive), AGENTS.md, ROADMAP.md"
+    },
+    "merged_main_ci": {
+      "run": 51664521940,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package, backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_job": 159701733648,
+      "frontend_result": "45 test files / 716 tests passed, tsc clean, production build ok"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5505,
+      "python_3_12": 5505,
+      "python_3_14": 5505,
+      "partition": [1840, 1811, 1854],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "84c8f05f9e07e917caae18d0454a8f3a70a65f91a7935c61b5a86b7a198477b2",
+      "canonical_order_sha256": "7201f035d3f6f2ccf3fbc6d9156506ecdbf25f99d892aa7369d973c9f9abcac2",
+      "plan_sha256": "ff24c2a6903266d9fc3059fd7154fe59b9291a20f198d20933be8effe6bdc5a9",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main backend-312 union partition verification, run 51664521940 attempt 1; backend-314 union canonical_count 5505 identical",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures"
+    },
+    "previous": {
+      "checkpoint": "709dac366975e819729e1f035151f1665946a83f",
+      "collection": 5459,
+      "canonical_set_sha256_abbrev": "d0156b58…",
+      "canonical_order_sha256_abbrev": "32b2b5f8…",
+      "plan_sha256_abbrev": "ee30bb27…",
+      "decision": "consolidated AVEP-1-I2 baseline promotion under binding owner directive",
+      "merged_main_ci": "51640543412/1",
+      "promotion_record": "backend/governance-evidence/avep1-i2-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "+46/-0 = the complete AVEP-1-I3 suite (tests/test_avep1_i3_animation_commands.py)"
+  },
+  "findings": {
+    "AVEP-I2-F01": "OPEN — documentary migration revision identifier mismatch (documented 0031_i2_anim_channels vs actual 0031_i2); LOW severity, nonblocking; technical correction integrated at the merged I3 checkpoint; formal closure separately gated",
+    "AVEP-I3-F01": "OPEN — Windows cancel reproduction observation held for a separate reproduction authorization; the I4 implementation scope does not include reproduction execution; formal closure separately gated",
+    "AVEP-CI-F01": "CLOSED-QUALIFIED via PR #275 — frontend baseline effective"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "scope_notes": "backend-specific promotion; frontend baseline 716 tests across 45 files preserved unchanged (fresh merged-main execution at job 159701733648 confirmed)",
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance — all preserved without retrospective authorization; I2 and I3 occurrences reported compliant — no new nonconformance",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "i4_status": "AVEP-1-I4 (unified workspaces + Animation workspace + nine-command governed bridge) authorized — implementation in flight on impl/avep-1-i4-unified-workspaces; separate exact-head merge approval pending; NOT merged, NOT closed; no I4 baseline promotion"
+}

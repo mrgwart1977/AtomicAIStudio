@@ -23,8 +23,16 @@ function fmtS(s: number): string {
 export function TimelinePage() {
   const project = useApp((s) => s.currentProject());
   const refreshProject = useApp((s) => s.refreshProjectData);
+  const selectEditTimeline = useApp((s) => s.selectEditTimeline);
   const [timelines, setTimelines] = useState<Timeline[]>([]);
-  const [selected, setSelected] = useState<string | null>(null);
+  // I4 — the selected timeline mirrors the shared editing-workspace
+  // context: seeded on mount (the Animation/Guided Edit surfaces keep
+  // the same target), published on change.
+  const [selected, setSelected] = useState<string | null>(
+    () => useApp.getState().editTimelineId);
+  useEffect(() => {
+    selectEditTimeline(selected);
+  }, [selected, selectEditTimeline]);
   const [detail, setDetail] = useState<TimelineDetail | null>(null);
   const [revisions, setRevisions] = useState<TimelineRevision[]>([]);
   const [loading, setLoading] = useState(true);

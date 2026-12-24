@@ -313,6 +313,13 @@ export interface CommandProposal {
    * state (id/revision/prompt/settings/continuity) the approval pins
    * as expected_keyframe at commit. */
   resolved_keyframe?: Record<string, unknown> | null;
+  /** I3 — animation-editing commands only: the staged operation
+   * effects {operations: [...], clips: [...]} — resolved channel/
+   * keyframe targets, resolved stored frames, collision disposition
+   * and destructive flags computed by the identical planner commit
+   * runs. Provisional (generated) identities are marked, never
+   * fabricated. */
+  resolved_anim?: { operations: AnimEffect[]; clips: string[] } | null;
   /** A4 — clip.* commands: the motion clip's generation-relevant
    * state the approval pins as expected_clip at commit. */
   resolved_clip?: Record<string, unknown> | null;
@@ -1625,9 +1632,67 @@ export interface TimelineClip {
   automation_json: string;
   /** N2-F — keyframe interpolation: "linear" (dB ramp) | "step". */
   automation_interp: string;
+  /** AVEP-1-I2 — persisted animation state (anim_channels rows):
+   * {version, channels:[{id, param, time_domain, enabled, static_value,
+   * origin_tl_frames, keys:[{id, frame, value, interp, curve?}]}]}. */
+  animation?: ClipAnimState | null;
   shot_id: string | null;
   scene_id: string | null;
   created_at: string;
+}
+
+/** AVEP-1 — persisted animation contracts (anim_channels projection). */
+export interface AnimKeyframe {
+  id: string;
+  /** Stored CHANNEL frame — the displayed clip-local frame is
+   * frame + origin_tl_frames for clip_local channels. */
+  frame: number;
+  value: number;
+  interp: "hold" | "linear" | "ease_in_out" | string;
+  curve?: Record<string, unknown> | null;
+}
+
+export interface AnimChannelRow {
+  id: string;
+  param: string;
+  /** clip_local | source_content are operational; composition and
+   * normalized are representation-reserved (read-only). */
+  time_domain: string;
+  enabled: boolean;
+  static_value: number | null;
+  /** Coordinate carry — displayed clip-local = stored + origin. */
+  origin_tl_frames: number;
+  keys: AnimKeyframe[];
+}
+
+export interface ClipAnimState {
+  version: number;
+  channels: AnimChannelRow[];
+}
+
+/** I3 — one staged animation operation's preview effect (resolved_anim
+ * .operations[]; also the batch operation element shape). */
+export interface AnimEffect {
+  op: string;
+  clip_id: string;
+  action?: string;
+  param?: string;
+  channel_id?: string | null;
+  key_id?: string | null;
+  resolved_frame?: number;
+  resolved_frame_domain?: string;
+  displaced_key_id?: string | null;
+  provisional_key?: boolean;
+  channel_created?: boolean;
+  static_only?: boolean;
+  destructive?: boolean;
+  removed_keyframes?: number;
+  affected_keys?: number;
+  scope?: string;
+  note?: string;
+  before?: unknown;
+  after?: unknown;
+  changes?: Array<Record<string, unknown>>;
 }
 
 export interface TimelineCrossfade {

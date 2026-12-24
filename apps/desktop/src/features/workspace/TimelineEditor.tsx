@@ -11,6 +11,7 @@ import {
   TRACK_KINDS, KIND_LABEL,
 } from "./timelineMath";
 import { apiFetch } from "../../api/client";
+import { useApp } from "../../stores/appStore";
 import {
   clipWaveWindow, getWaveformManifest, getWaveformSlice,
   invalidateWaveform, pickLevel,
@@ -95,8 +96,19 @@ export function TimelineEditor({ detail, active, busy, onRun, onRemoveClip }: {
   onRemoveClip: (clip: TimelineClip, ripple: boolean) => void;
 }) {
   const [ppf, setPpf] = useState(6);                 // px per frame (zoom)
-  const [playheadF, setPlayheadF] = useState(0);
-  const [selClipId, setSelClipId] = useState<string | null>(null);
+  // I4 — clip selection + playhead seed from / publish to the shared
+  // editing-workspace context so the Animation and Guided Edit
+  // surfaces focus the same clip and frame.
+  const [playheadF, setPlayheadF] = useState(
+    () => useApp.getState().editFrame);
+  const [selClipId, setSelClipId] = useState<string | null>(
+    () => useApp.getState().editClipId);
+  useEffect(() => {
+    useApp.getState().setEditFrame(playheadF);
+  }, [playheadF]);
+  useEffect(() => {
+    useApp.getState().selectEditClip(selClipId);
+  }, [selClipId]);
   const [renamingTrack, setRenamingTrack] = useState<string | null>(null);
   const [autoTracks, setAutoTracks] = useState<Set<string>>(new Set());
   const [ripple, setRipple] = useState(false);

@@ -57,7 +57,8 @@ function keepAppLevel(jobs: Record<string, Job>): Record<string, Job> {
 export type Page = "home" | "projects" | "models" | "providers" | "project";
 export type WorkspaceTab =
   | "first_film" | "overview" | "screenplay" | "storyboard" | "timeline" | "cast" | "worlds" | "locations"
-  | "generate" | "cloud" | "assets" | "backups" | "settings";
+  | "generate" | "cloud" | "assets" | "backups" | "settings"
+  | "guided_edit" | "animation";
 export type WorkspaceMode = "guided" | "standard" | "advanced";
 
 interface AppState {
@@ -88,6 +89,14 @@ interface AppState {
   gpuState: GpuSchedulerState | null;
   generateShotId: string | null;
   promptDraft: string;
+  /** AVEP-1-I4 — shared editing-workspace context: which timeline,
+   * clip and timeline-frame playhead the unified editing surfaces
+   * (Guided Edit / Professional / Animation) are focused on. Each
+   * surface owns its local view state but publishes/seeds these so
+   * switching workspaces carries the edit target across. */
+  editTimelineId: string | null;
+  editClipId: string | null;
+  editFrame: number;
   setReady: (v: boolean) => void;
   setWsConnected: (v: boolean) => void;
   setPage: (p: Page) => void;
@@ -118,6 +127,9 @@ interface AppState {
   refreshHardware: () => Promise<void>;
   refreshModels: () => Promise<void>;
   setGenerateShotId: (id: string | null) => void;
+  selectEditTimeline: (id: string | null) => void;
+  selectEditClip: (id: string | null) => void;
+  setEditFrame: (f: number) => void;
   currentProject: () => ProjectCard | undefined;
 }
 
@@ -149,6 +161,9 @@ export const useApp = create<AppState>((set, get) => ({
   gpuState: null,
   generateShotId: null,
   promptDraft: "",
+  editTimelineId: null,
+  editClipId: null,
+  editFrame: 0,
   setReady: (ready) => set({ ready }),
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setPage: (page) => {
@@ -238,6 +253,10 @@ export const useApp = create<AppState>((set, get) => ({
       storyboard: [],
       entityAssets: [],
       promptDraft: "",
+      // I4 — the shared editing target is project-scoped.
+      editTimelineId: null,
+      editClipId: null,
+      editFrame: 0,
     }));
     if (id) {
       void apiFetch<{ text: string }>(`/api/projects/${id}/prompt-draft`)
@@ -362,5 +381,15 @@ export const useApp = create<AppState>((set, get) => ({
     set({ models, gpuState, artifacts });
   },
   setGenerateShotId: (generateShotId) => set({ generateShotId }),
+  // A timeline switch invalidates the clip/playhead that belonged to
+  // the previous timeline — but republishing the SAME timeline (a
+  // surface mounting with the shared selection) keeps them.
+  selectEditTimeline: (editTimelineId) =>
+    set((s) => (s.editTimelineId === editTimelineId
+      ? { editTimelineId }
+      : { editTimelineId, editClipId: null, editFrame: 0 })),
+  selectEditClip: (editClipId) => set({ editClipId }),
+  setEditFrame: (editFrame) =>
+    set({ editFrame: Math.max(0, Math.floor(editFrame)) }),
   currentProject: () => get().projects.find((p) => p.id === get().currentProjectId),
 }));

@@ -4,6 +4,8 @@ import { AssetsPage } from "./AssetsPage";
 import { BackupsPage } from "./BackupsPage";
 import { EntityPage } from "./EntityPage";
 import { WizardPage } from "../wizard/WizardPage";
+import { GuidedEditPage } from "./GuidedEditPage";
+import { AnimationPage } from "./anim/AnimationPage";
 import { CloudPage } from "./CloudPage";
 import { GeneratePage } from "./GeneratePage";
 import { OverviewPage } from "./OverviewPage";
@@ -17,7 +19,13 @@ const TABS: { id: WorkspaceTab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "screenplay", label: "Screenplay" },
   { id: "storyboard", label: "Storyboard" },
-  { id: "timeline", label: "Timeline" },
+  // I4 — the unified editing workspaces: Guided Edit (bounded,
+  // step-by-step), Professional (the timeline editor), Animation
+  // (channel/keyframe editing). They share the edit target — timeline,
+  // clip and playhead — through the app store.
+  { id: "guided_edit", label: "Guided Edit" },
+  { id: "timeline", label: "Professional" },
+  { id: "animation", label: "Animation" },
   { id: "generate", label: "Generate" },
   { id: "cloud", label: "Cloud" },
   { id: "cast", label: "Cast" },
@@ -89,7 +97,9 @@ export function ProjectWorkspace() {
         {tab === "overview" && <OverviewPage />}
         {tab === "screenplay" && <ScreenplayPage />}
         {tab === "storyboard" && <StoryboardPage />}
+        {tab === "guided_edit" && <GuidedEditPage />}
         {tab === "timeline" && <TimelinePage />}
+        {tab === "animation" && <AnimationPage />}
         {tab === "generate" && <GeneratePage />}
         {tab === "cloud" && <CloudPage />}
         {tab === "cast" && <EntityPage etype="character" title="Cast" />}
