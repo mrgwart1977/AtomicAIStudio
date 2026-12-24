@@ -142,9 +142,29 @@ SUPPORTED_COMMANDS = {
     "timeline.track.automation",
     # I2 — clip duplication (lane copy with animation state)
     "timeline.clip.duplicate",
+    # I3 — governed animation editing (UCC-integrated, I1/I2 semantics)
+    "timeline.transform.set", "timeline.transform.reset",
+    "timeline.anim.set", "timeline.anim.delete",
+    "timeline.anim.move", "timeline.anim.enable",
+    "timeline.anim.reset", "timeline.anim.interp",
+    "timeline.anim.batch",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
 }
+
+# I3 — animation-editing command → staged op name (anim_store). The
+# batch element surface reuses the same eight operations verbatim.
+ANIM_EDIT_COMMANDS = {
+    "timeline.transform.set": "transform.set",
+    "timeline.transform.reset": "transform.reset",
+    "timeline.anim.set": "anim.set",
+    "timeline.anim.delete": "anim.delete",
+    "timeline.anim.move": "anim.move",
+    "timeline.anim.enable": "anim.enable",
+    "timeline.anim.reset": "anim.reset",
+    "timeline.anim.interp": "anim.interp",
+}
+ANIM_COMMAND_TYPES = frozenset(ANIM_EDIT_COMMANDS) | {"timeline.anim.batch"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
                        "generate.image.persistent", "generate.video",
                        "generate.text.cloud", "generate.image.cloud",
@@ -526,6 +546,24 @@ def _summary(command_type: str, payload: dict) -> str:
             if op == "automation":
                 return "Set track automation"
             return f"{op.capitalize()} track"
+        # I3 — animation/transform editing
+        if command_type == "timeline.transform.set":
+            return "Set static transform on clip"
+        if command_type == "timeline.transform.reset":
+            return "Reset static transform on clip"
+        if command_type == "timeline.anim.batch":
+            return (f"Apply {len(payload.get('operations') or [])} "
+                    "animation edits atomically")
+        if command_type.startswith("timeline.anim."):
+            op = command_type.rsplit(".", 1)[1]
+            if op == "interp":
+                return "Set animation interpolation"
+            if op == "enable":
+                return ("Enable" if payload.get("enabled", True)
+                        else "Disable") + " animation channel"
+            if op == "reset":
+                return "Reset animation channel"
+            return f"{op.capitalize()} animation keyframe"
         return f"{command_type.split('.', 1)[1].capitalize()} timeline"
     parts = _entity_parts(command_type)
     if parts:
@@ -2543,6 +2581,12 @@ def _validate_timeline(session: Session, project: Project,
                 or not (tx.CRF_MIN <= crf <= tx.CRF_MAX)):
             raise CommandError(
                 422, f"crf must be an integer {tx.CRF_MIN}..{tx.CRF_MAX}")
+    elif command_type in ANIM_COMMAND_TYPES:
+        # I3 — strict payload fields + the identical staged planner the
+        # commit path runs, so a preview shows the real refusal.
+        if tl.status != "active":
+            raise CommandError(422, "timeline is archived")
+        _plan_anim(session, project, command_type, payload)
 
 
 def _get_timeline(session: Session, project: Project, payload: dict):
@@ -2552,6 +2596,55 @@ def _get_timeline(session: Session, project: Project, payload: dict):
             session, project.id, payload.get("timeline_id") or "")
     except KeyError:
         raise CommandError(404, "timeline not found in this project") from None
+
+
+# I3 — envelope fields every animation-editing command may carry.
+_ANIM_ENVELOPE = frozenset({"timeline_id", "expected_timeline"})
+
+
+def _anim_ops_for(command_type: str, payload: dict) -> list[dict]:
+    """Translate an I3 command payload into staged-op form (the same
+    normalized surface ``timeline.anim.batch`` elements use)."""
+    from app.domain import anim_store
+    if command_type == "timeline.anim.batch":
+        ops = payload.get("operations")
+        if not isinstance(ops, list) or not ops:
+            raise CommandError(422, "operations must be a non-empty list")
+        if len(ops) > anim_store.BATCH_MAX_OPS:
+            raise CommandError(
+                422, f"at most {anim_store.BATCH_MAX_OPS} operations "
+                     f"per batch (got {len(ops)})")
+        if set(payload) - _ANIM_ENVELOPE - {"operations"}:
+            raise CommandError(422, "unknown payload field(s) on batch")
+        return ops
+    op = ANIM_EDIT_COMMANDS[command_type]
+    allowed = anim_store._OP_FIELDS[op] - {"op"} | _ANIM_ENVELOPE
+    extra = set(payload) - allowed
+    if extra:
+        raise CommandError(
+            422, f"unknown payload field(s) on {command_type}: "
+                 + ", ".join(sorted(extra)))
+    o = {"op": op, "clip_id": payload.get("clip_id")}
+    for f in anim_store._OP_FIELDS[op] - {"op", "clip_id"}:
+        if f in payload:
+            o[f] = payload[f]
+    return [o]
+
+
+def _plan_anim(session: Session, project: Project,
+               command_type: str, payload: dict) -> dict:
+    """Run the shared staged planner — read-only; surfaces the real
+    refusal at preview exactly as commit would."""
+    from app.domain import anim_store
+    tl = _get_timeline(session, project, payload)
+    try:
+        return anim_store.plan_ops(
+            session, tl, _anim_ops_for(command_type, payload))
+    except anim_store.AnimStoreError as exc:
+        raise CommandError(422, str(exc)) from exc
+    except KeyError:
+        raise CommandError(
+            404, "clip not found on this timeline") from None
 
 
 # ---- M2 validation helpers (project isolation is the invariant) ----
@@ -3547,6 +3640,21 @@ def preview(session: Session, project: Project, *, command_type: str, payload: d
                     # N1-A — honest unsupported-layout refusal at
                     # preview, not a misleading pin or a 500.
                     out["warnings"].append(str(exc))
+        except CommandError:
+            pass
+    if command_type in ANIM_COMMAND_TYPES:
+        # I3 — the approval sees the staged operation effects:
+        # resolved channel/keyframe targets, resolved stored frames,
+        # collision disposition and destructive flags — computed by the
+        # identical planner commit runs; nothing here mutates.
+        try:
+            plan = _plan_anim(session, project, command_type, payload)
+            out["resolved_anim"] = {
+                "operations": plan["effects"],
+                "clips": sorted(plan["clips"])}
+            out["affected"] = out["affected"] + [
+                {"type": "clip", "id": cid,
+                 "change": "animation edit"} for cid in sorted(plan["clips"])]
         except CommandError:
             pass
     if command_type.startswith("keyframe.") \
@@ -5179,6 +5287,26 @@ def _commit_timeline(session: Session, project: Project, command: CreativeComman
                 session, t, track_id=payload["track_id"],
                 at_frame=payload["at_frame"], frames=payload["frames"],
                 command_id=command.id)
+        elif command_type in ANIM_COMMAND_TYPES:
+            # I3 — one staged plan, one transactional write, ONE
+            # coherent timeline revision per command (batch included).
+            from app.domain import anim_store
+            try:
+                effects = anim_store.commit_ops(
+                    session, t, _anim_ops_for(command_type, payload),
+                    command_id=command.id,
+                    summary=_summary(command_type, payload))
+            except anim_store.AnimStoreError as exc:
+                raise CommandError(422, str(exc)) from exc
+            except KeyError:
+                raise CommandError(
+                    404, "clip not found on this timeline") from None
+            audit["after"]["anim_ops"] = [
+                {k: e[k] for k in (
+                    "op", "clip_id", "channel_id", "param", "action",
+                    "key_id", "resolved_frame", "displaced_key_id")
+                 if k in e}
+                for e in effects]
         audit["after"]["timeline_id"] = t.id
     except tld.TimelineError as exc:
         raise CommandError(422, str(exc)) from exc

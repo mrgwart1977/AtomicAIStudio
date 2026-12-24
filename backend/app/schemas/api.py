@@ -145,6 +145,11 @@ CommandType = Literal[
     "timeline.clip.fade", "timeline.clip.automation",
     "timeline.crossfade.set", "timeline.crossfade.clear",
     "timeline.track.automation",
+    "timeline.transform.set", "timeline.transform.reset",
+    "timeline.anim.set", "timeline.anim.delete",
+    "timeline.anim.move", "timeline.anim.enable",
+    "timeline.anim.reset", "timeline.anim.interp",
+    "timeline.anim.batch",
     "timeline.export",
 ]
 
@@ -194,6 +199,13 @@ class CommandProposalOut(BaseModel):
     # C5-A — timeline ops only: {id, revision, clip_count} the approval
     # pins via expected_timeline at commit.
     resolved_timeline: dict[str, Any] | None = None
+    # I3 — animation-editing commands only: the staged operation
+    # effects {operations: [...], clips: [...]} — resolved channel/
+    # keyframe targets, resolved stored frames, collision disposition
+    # and destructive flags computed by the identical planner commit
+    # runs. Provisional (generated) identities are marked, never
+    # fabricated.
+    resolved_anim: dict[str, Any] | None = None
     # A1 — shotlist.scaffold/sync only: the full deterministic diff
     # (adds/updates/archive-only removals/manual-edit conflicts) the
     # approval surfaces; destructive entries apply only via explicit

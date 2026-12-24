@@ -1,0 +1,81 @@
+{
+  "artifact": "avep1-i2-baseline-promotion",
+  "schema": "avep1-i2-baseline-promotion/v1",
+  "created_utc": "2026-12-24T19:40:00Z",
+  "authority": "binding owner directive — AVEP-1-I3 implementation directive §2 decisions F+H (conditional backend baseline promotion and IA-R08 project-duplication obligation closure, conditions met at merged-main qualification)",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "709dac366975e819729e1f035151f1665946a83f",
+      "tree": "223d515520c8cb45431b7d7e3376beb2d14358e3",
+      "parents": ["1c1e2b6db1f11b579fd6dc76257b74ef8e0b1ba3", "c6f499f81f7ba6fe15ba263095fead6467b36e53"],
+      "merged_utc": "2026-12-24T18:06:48Z",
+      "note": "merge commit tree is byte-identical to the accepted candidate tree — clean merge, no drift"
+    },
+    "implementation": {
+      "pr": 276,
+      "candidate": "c6f499f81f7ba6fe15ba263095fead6467b36e53",
+      "base": "1c1e2b6db1f11b579fd6dc76257b74ef8e0b1ba3",
+      "pre_merge_ci": "51612517563/1",
+      "scope": "14 files, +1516/-18; backend/app/domain/anim_store.py (new), backend/app/db/alembic/versions/0031_i2_anim_channels.py (new, revision 0031_i2, down 0030_u4), backend/tests/test_avep1_i2_animation.py (new, 46 tests), backend/app/db/models.py (AnimChannel), backend/app/domain/animation.py (additive Keyframe.id pass-through), backend/app/domain/timeline.py, backend/app/domain/commands.py (timeline.clip.duplicate + _duplicate_project subtree clone — IA-R08 correction), backend/app/domain/backup.py (FORMAT_VERSION 8), backend/app/schemas/api.py, backend/app/api/routers.py, backend/tests/test_m2.py + test_m11.py (format pins), AGENTS.md, ROADMAP.md"
+    },
+    "merged_main_ci": {
+      "run": 51640543412,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS artifact 17791333931), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_job": 159621992954,
+      "frontend_result": "45 test files / 716 tests passed, animEval.test.ts 11/11, tsc clean, production build ok"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5459,
+      "python_3_12": 5459,
+      "python_3_14": 5459,
+      "partition": [1828, 1795, 1836],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "d0156b58583f06308d88a3ac8aac293486d0ba4cee71d87430465377bb479baa",
+      "canonical_order_sha256": "32b2b5f83506b1b9246fa1db3519e2f3111b2b4a099b0138bdc46cbfcc97a2bd",
+      "plan_sha256": "ee30bb278845dc56f5b4afa92191fcab2d5002e06fd721227c2fd5f276dbe603",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main backend-312 union partition verification, run 51640543412 attempt 1; backend-314 union canonical_count 5459 identical",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures"
+    },
+    "previous": {
+      "checkpoint": "d870a5c78bfb308d15906f797fdceab9002a4fde",
+      "collection": 5413,
+      "canonical_set_sha256_abbrev": "1c33559f…",
+      "canonical_order_sha256_abbrev": "cb465a75…",
+      "plan_sha256_abbrev": "54a1a42d…",
+      "decision": "consolidated AVEP-1-I1 baseline promotion under binding owner directive",
+      "merged_main_ci": "51497697963/1",
+      "promotion_record": "backend/governance-evidence/avep1-i1-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "+46/-0 = the complete AVEP-1-I2 suite (tests/test_avep1_i2_animation.py)"
+  },
+  "ia_r08": {
+    "project_duplication_obligation": "CLOSED-QUALIFIED — technical correction (_duplicate_project full-subtree clone incl. anim channels) integrated at exact head and regression-qualified on merged main; original registration and omission history preserved",
+    "other_obligations": "persistence/UCC/rendering/export obligations remain open — this closure is scoped to project duplication only"
+  },
+  "findings": {
+    "AVEP-I2-F01": "OPEN — documentary migration revision identifier mismatch (documented 0031_i2_anim_channels vs actual 0031_i2); LOW severity, nonblocking; correction authorized inside the I3 candidate scope, formal closure separately gated",
+    "AVEP-CI-F01": "CLOSED-QUALIFIED via PR #275 — frontend baseline effective"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "scope_notes": "backend-specific promotion; frontend baseline 716 tests across 45 files preserved unchanged (fresh merged-main execution at job 159621992954 confirmed)",
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance — all three preserved without retrospective authorization; I2 occurrences (implementation, I2-Q, I2-M) reported compliant — no new nonconformance",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "i3_status": "AVEP-1-I3 (governed UCC animation integration) authorized — implementation candidate in flight; separate exact-head merge approval pending"
+}
