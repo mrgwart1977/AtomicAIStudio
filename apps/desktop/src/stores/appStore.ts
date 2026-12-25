@@ -74,6 +74,25 @@ export interface PendingEditProposal {
   timelineRevision: number;
 }
 
+/** I5 — per-timeline assistant session. Kept keyed by timeline so the
+ * panel's recommendation/override context survives workspace switches
+ * while remaining isolated between timelines; cleared wholesale on a
+ * project switch (no cross-project leakage). Session-level continuity
+ * only — no new persistence. */
+export interface AssistantSession {
+  recipeId: string | null;
+  prompt: string;
+  overrides: Record<string, unknown>;
+  /** canonical JSON fingerprint of the ops a staged proposal was
+   * previewed from — changing recipe/overrides invalidates it. */
+  stagedOpsJson: string | null;
+  note: string | null;
+}
+export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
+  recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
+  note: null,
+};
+
 interface AppState {
   ready: boolean;
   wsConnected: boolean;
@@ -125,6 +144,11 @@ interface AppState {
   /** I4-Q — staged ops queued for one atomic anim.batch (before
    * preview). Same switch-preservation rule as pendingEdit. */
   editBatchDraft: { timelineId: string; ops: Record<string, unknown>[] } | null;
+  /** I5 — persistent contextual assistant: open/collapsed UI state
+   * (survives workspace switches; project-independent chrome) and the
+   * per-timeline recommendation/override context. */
+  assistantOpen: boolean;
+  assistantSessions: Record<string, AssistantSession>;
   setReady: (v: boolean) => void;
   setWsConnected: (v: boolean) => void;
   setPage: (p: Page) => void;
@@ -164,6 +188,10 @@ interface AppState {
   setEditBatchDraft: (
     d: { timelineId: string; ops: Record<string, unknown>[] } | null,
   ) => void;
+  setAssistantOpen: (v: boolean) => void;
+  setAssistantSession: (
+    timelineId: string, s: AssistantSession | null,
+  ) => void;
   currentProject: () => ProjectCard | undefined;
 }
 
@@ -202,6 +230,8 @@ export const useApp = create<AppState>((set, get) => ({
   editClipIds: [],
   pendingEdit: null,
   editBatchDraft: null,
+  assistantOpen: false,
+  assistantSessions: {},
   setReady: (ready) => set({ ready }),
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setPage: (page) => {
@@ -299,6 +329,9 @@ export const useApp = create<AppState>((set, get) => ({
       editClipIds: [],
       pendingEdit: null,
       editBatchDraft: null,
+      // I5 — assistant context is project-scoped too: no prompts,
+      // recommendations or proposals leak across projects.
+      assistantSessions: {},
     }));
     if (id) {
       void apiFetch<{ text: string }>(`/api/projects/${id}/prompt-draft`)
@@ -448,5 +481,13 @@ export const useApp = create<AppState>((set, get) => ({
     }),
   setPendingEdit: (pendingEdit) => set({ pendingEdit }),
   setEditBatchDraft: (editBatchDraft) => set({ editBatchDraft }),
+  setAssistantOpen: (assistantOpen) => set({ assistantOpen }),
+  setAssistantSession: (timelineId, s) =>
+    set((st) => {
+      const next = { ...st.assistantSessions };
+      if (s === null) delete next[timelineId];
+      else next[timelineId] = s;
+      return { assistantSessions: next };
+    }),
   currentProject: () => get().projects.find((p) => p.id === get().currentProjectId),
 }));

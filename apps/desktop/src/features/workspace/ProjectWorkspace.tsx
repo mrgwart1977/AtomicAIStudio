@@ -6,6 +6,7 @@ import { EntityPage } from "./EntityPage";
 import { WizardPage } from "../wizard/WizardPage";
 import { GuidedEditPage } from "./GuidedEditPage";
 import { AnimationPage } from "./anim/AnimationPage";
+import { AssistantPanel } from "./assistant/AssistantPanel";
 import { CloudPage } from "./CloudPage";
 import { GeneratePage } from "./GeneratePage";
 import { OverviewPage } from "./OverviewPage";
@@ -35,6 +36,13 @@ const TABS: { id: WorkspaceTab; label: string }[] = [
   { id: "backups", label: "Backups" },
   { id: "settings", label: "Settings" },
 ];
+
+/** I5 — the three unified editing workspaces host the persistent
+ * contextual assistant as a shared sibling panel, so its open state
+ * and per-timeline session survive workspace switches. */
+const EDITING_TABS: ReadonlySet<WorkspaceTab> = new Set([
+  "guided_edit", "timeline", "animation",
+]);
 
 export function ProjectWorkspace() {
   const project = useApp((s) => s.currentProject());
@@ -92,23 +100,31 @@ export function ProjectWorkspace() {
           ))}
         </nav>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {tab === "first_film" && <WizardPage />}
-        {tab === "overview" && <OverviewPage />}
-        {tab === "screenplay" && <ScreenplayPage />}
-        {tab === "storyboard" && <StoryboardPage />}
-        {tab === "guided_edit" && <GuidedEditPage />}
-        {tab === "timeline" && <TimelinePage />}
-        {tab === "animation" && <AnimationPage />}
-        {tab === "generate" && <GeneratePage />}
-        {tab === "cloud" && <CloudPage />}
-        {tab === "cast" && <EntityPage etype="character" title="Cast" />}
-        {tab === "worlds" && <EntityPage etype="world" title="Worlds" />}
-        {tab === "locations" && <EntityPage etype="location" title="Locations" />}
-        {tab === "assets" && <AssetsPage />}
-        {tab === "backups" && <BackupsPage />}
-        {tab === "settings" && <SettingsPage />}
-      </div>
+      {EDITING_TABS.has(tab) ? (
+        <div className="flex min-h-0 flex-1">
+          <div className="min-w-0 flex-1 overflow-y-auto">
+            {tab === "guided_edit" && <GuidedEditPage />}
+            {tab === "timeline" && <TimelinePage />}
+            {tab === "animation" && <AnimationPage />}
+          </div>
+          <AssistantPanel />
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          {tab === "first_film" && <WizardPage />}
+          {tab === "overview" && <OverviewPage />}
+          {tab === "screenplay" && <ScreenplayPage />}
+          {tab === "storyboard" && <StoryboardPage />}
+          {tab === "generate" && <GeneratePage />}
+          {tab === "cloud" && <CloudPage />}
+          {tab === "cast" && <EntityPage etype="character" title="Cast" />}
+          {tab === "worlds" && <EntityPage etype="world" title="Worlds" />}
+          {tab === "locations" && <EntityPage etype="location" title="Locations" />}
+          {tab === "assets" && <AssetsPage />}
+          {tab === "backups" && <BackupsPage />}
+          {tab === "settings" && <SettingsPage />}
+        </div>
+      )}
     </div>
   );
 }

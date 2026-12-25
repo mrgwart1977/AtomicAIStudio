@@ -15,12 +15,14 @@ import {
 import { INTERP_MODES, PARAMS } from "./animEval";
 import type { AnimOp } from "./animBridge";
 import {
-  BATCH_MAX_OPS, channelEvalFrame, clipLocalAt, commitBatch, commitOp,
+  BATCH_MAX_OPS, clipLocalAt, commitBatch, commitOp,
   commitUndoRedo, describeEffect, EDITABLE_DOMAINS,
-  evaluatedParams, isStaleError, keyDisplayFrame, opAnimDelete,
+  evaluatedParams, isStaleError, opAnimDelete,
   opAnimEnable, opAnimInterp, opAnimMove, opAnimReset, opAnimSet,
-  opTransformReset, opTransformSet, previewBatch, previewOp,
+  previewBatch, previewOp,
 } from "./animBridge";
+import { AnimLanes, type KeyRef } from "./AnimLanes";
+import { TransformInspector } from "./TransformInspector";
 
 /** AVEP-1-I4 — Animation workspace.
  *
@@ -100,7 +102,8 @@ export function AnimationPage() {
    * local mirror must not lag a render behind). */
   const pickTimeline = (id: string | null) => {
     setSelected(id); setSelClipId(null); setSelClipIds([]);
-    setSelTrackId(null); setSelKey(null); setEditFrame(0);
+    setSelTrackId(null); setSelKey(null); setSelKeys([]);
+    setEditFrame(0);
     // Deterministic fallback on timeline switch: the local staged
     // views reset; the parked envelopes stay in the store and restore
     // if the user returns to their timeline.
@@ -110,7 +113,7 @@ export function AnimationPage() {
    * toggles set membership (compatible multi-selection — the focused
    * clip stays last-clicked). The owning track follows the clip. */
   const pickClip = (id: string | null, additive = false) => {
-    setSelClipId(id); setSelKey(null);
+    setSelClipId(id); setSelKey(null); setSelKeys([]);
     setSelClipIds((cur) => (id === null ? [] : additive
       ? (cur.includes(id) ? cur.filter((c) => c !== id) : [...cur, id])
       : [id]));
@@ -143,9 +146,11 @@ export function AnimationPage() {
   const [batchMode, setBatchMode] = useState(false);
   const [selKey, setSelKey] = useState<
     { channelId: string; keyId: string } | null>(null);
+  // I5 — compatible multi-keyframe selection for the graphical lanes
+  // (selKey stays the focused member for the numeric key inspector).
+  const [selKeys, setSelKeys] = useState<KeyRef[]>([]);
   const [confirm, setConfirm] =
     useState<{ title: string; body: string; run: () => void } | null>(null);
-  const [staticDrafts, setStaticDrafts] = useState<Record<string, string>>({});
 
   const pid = project?.id;
   // I4-Q — late-response guards: a superseded request (project or
@@ -238,16 +243,22 @@ export function AnimationPage() {
   useEffect(() => {
     if (selClipId && detail &&
         !detail.clips.some((c) => c.id === selClipId)) {
-      setSelClipId(null); setSelKey(null);
+      setSelClipId(null); setSelKey(null); setSelKeys([]);
     }
   }, [detail, selClipId, setSelClipId]);
   useEffect(() => {
-    if (!selKey || !detail) return;
-    const still = detail.clips.some((c) =>
-      (c.animation?.channels ?? []).some((ch) =>
-        ch.id === selKey.channelId &&
-        ch.keys.some((k) => k.id === selKey.keyId)));
-    if (!still) setSelKey(null);
+    if (!detail) return;
+    const alive = new Set<string>();
+    for (const c of detail.clips) {
+      for (const ch of c.animation?.channels ?? []) {
+        for (const k of ch.keys) alive.add(k.id);
+      }
+    }
+    if (selKey && !alive.has(selKey.keyId)) setSelKey(null);
+    setSelKeys((cur) => {
+      const next = cur.filter((k) => alive.has(k.keyId));
+      return next.length === cur.length ? cur : next;
+    });
   }, [detail, selKey]);
 
   const selTl = timelines.find((t) => t.id === selected) ?? null;
@@ -320,6 +331,33 @@ export function AnimationPage() {
     try {
       const proposal = await previewBatch(project.id, queue, detail);
       setPending({ workspace: "animation", ops: queue, proposal,
+        timelineId: detail.id, timelineRevision: detail.revision });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally { setBusy(false); }
+  }
+
+  /** I5 — lane gestures and multi-key edits stage as ONE governed
+   * proposal: a single op previews as its own command, several as one
+   * atomic anim.batch. Nothing here commits; the approval applies the
+   * pinned preview. In batch mode they append to the shared queue. */
+  async function stage(ops: AnimOp[]) {
+    if (!project || !detail || !ops.length) return;
+    if (batchMode) {
+      if (queue.length + ops.length > BATCH_MAX_OPS) {
+        setError(`Batch limit — the queue holds ${queue.length} op(s) ` +
+          `and one atomic batch commits at most ${BATCH_MAX_OPS}; ` +
+          "preview or clear it first.");
+        return;
+      }
+      setQueue((q) => [...q, ...ops]); return;
+    }
+    setError(null); setBusy(true);
+    try {
+      const proposal = ops.length === 1
+        ? await previewOp(project.id, ops[0], detail)
+        : await previewBatch(project.id, ops, detail);
+      setPending({ workspace: "animation", ops, proposal,
         timelineId: detail.id, timelineRevision: detail.revision });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -521,11 +559,18 @@ export function AnimationPage() {
               <ClipAnimator
                 clip={selClip} detail={detail} clipLocal={clipLocal}
                 evaluated={evaluated}
-                selKey={selKey} setSelKey={setSelKey}
-                staticDrafts={staticDrafts}
-                setStaticDrafts={setStaticDrafts}
+                selKey={selKey}
+                selKeys={selKeys}
+                onSelectKeys={(keys, focus) => {
+                  setSelKeys(keys);
+                  setSelKey(focus
+                    ? { channelId: focus.channelId, keyId: focus.keyId }
+                    : null);
+                }}
+                onPlayhead={setEditFrame} onIssue={setError}
+                proposedOps={pending?.ops ?? []}
                 busy={busy} batchMode={batchMode}
-                edit={edit} setConfirm={setConfirm}
+                edit={edit} stage={stage} setConfirm={setConfirm}
                 onOpenProfessional={() => setTab("timeline")}
               />
             )}
@@ -621,19 +666,22 @@ export function AnimationPage() {
   );
 }
 
-/* ── selected clip: channel lanes + inspector + statics ──────────── */
+/* ── selected clip: graphical lanes + inspector + channel settings ── */
 
 function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
-  setSelKey, staticDrafts, setStaticDrafts, busy, batchMode, edit,
-  setConfirm, onOpenProfessional }: {
+  selKeys, onSelectKeys, onPlayhead, onIssue, proposedOps,
+  busy, batchMode, edit, stage, setConfirm, onOpenProfessional }: {
   clip: TimelineClip; detail: TimelineDetail; clipLocal: number;
   evaluated: { values: Record<string, number>; unresolved: string[] };
   selKey: { channelId: string; keyId: string } | null;
-  setSelKey: (k: { channelId: string; keyId: string } | null) => void;
-  staticDrafts: Record<string, string>;
-  setStaticDrafts: (d: Record<string, string>) => void;
+  selKeys: KeyRef[];
+  onSelectKeys: (keys: KeyRef[], focus: KeyRef | null) => void;
+  onPlayhead: (tlFrame: number) => void;
+  onIssue: (msg: string) => void;
+  proposedOps: Array<Record<string, unknown>>;
   busy: boolean; batchMode: boolean;
   edit: (op: AnimOp, opts?: { stage?: boolean }) => Promise<void>;
+  stage: (ops: AnimOp[]) => Promise<void>;
   setConfirm: (c: { title: string; body: string; run: () => void } | null) => void;
   onOpenProfessional: () => void;
 }) {
@@ -697,18 +745,31 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
         ))}
       </div>
 
-      {/* channel lanes */}
+      {/* I5 — interactive graphical lanes: shared ruler/playhead,
+          zoom/scroll, draggable keyframe markers with deterministic
+          snapping, single + multi selection, and retained hidden keys.
+          Gestures stage governed proposals — nothing commits raw. */}
+      <AnimLanes clip={clip} detail={detail} clipLocal={clipLocal}
+        extent={extent} selKeys={selKeys} onSelectKeys={onSelectKeys}
+        onPlayhead={onPlayhead} onStage={stage} busy={busy}
+        onIssue={onIssue}
+        evaluatedValue={(p) => evaluated.values[p]} />
+
+      {/* I5 — the transform inspector: all eight canonical params
+          with units, linked scale, statics, key insertion and the
+          static/animated/disabled/evaluated/proposed state chips. */}
+      <TransformInspector clip={clip} detail={detail}
+        clipLocal={clipLocal} extent={extent} evaluated={evaluated}
+        proposedOps={proposedOps} busy={busy} edit={edit} />
+
+      {/* channel settings — enable/reset/remove (per-parameter values
+          and keys live in the inspector + graphical lanes above) */}
       <div className="mt-3 space-y-1" data-testid="anim-lanes">
         {Object.keys(PARAMS).map((param) => {
           const ch = byParam.get(param) ?? null;
           return (
             <ChannelLane key={param} param={param} ch={ch} clip={clip}
-              detail={detail} clipLocal={clipLocal} extent={extent}
-              busy={busy} edit={edit}
-              setConfirm={setConfirm} selKey={selKey}
-              setSelKey={setSelKey} evaluated={evaluated}
-              staticDrafts={staticDrafts}
-              setStaticDrafts={setStaticDrafts} />
+              busy={busy} edit={edit} setConfirm={setConfirm} />
           );
         })}
       </div>
@@ -795,37 +856,17 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
   );
 }
 
-function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
-  busy, edit, setConfirm, selKey, setSelKey, evaluated,
-  staticDrafts, setStaticDrafts }: {
+/** Channel-level settings row: the domain badge, the non-destructive
+ * enable toggle and the scoped reset/remove (both staged for approval).
+ * Per-parameter statics and keyframes live in the transform inspector
+ * and the graphical lanes above — no duplicate entry points. */
+function ChannelLane({ param, ch, clip, busy, edit, setConfirm }: {
   param: string; ch: AnimChannelRow | null; clip: TimelineClip;
-  detail: TimelineDetail; clipLocal: number; extent: number;
   busy: boolean;
   edit: (op: AnimOp, opts?: { stage?: boolean }) => Promise<void>;
   setConfirm: (c: { title: string; body: string; run: () => void } | null) => void;
-  selKey: { channelId: string; keyId: string } | null;
-  setSelKey: (k: { channelId: string; keyId: string } | null) => void;
-  evaluated: { values: Record<string, number>; unresolved: string[] };
-  staticDrafts: Record<string, string>;
-  setStaticDrafts: (d: Record<string, string>) => void;
 }) {
   const editable = !ch || EDITABLE_DOMAINS.has(ch.time_domain);
-  const animated = !!ch && ch.enabled && ch.keys.length > 0;
-  const spec = PARAMS[param];
-  const evalFrame = ch
-    ? channelEvalFrame(ch, clipLocal, clip, detail) : null;
-  // Adding a key at the playhead needs an integral mapping into the
-  // channel's domain; clip_local is always integral, source_content
-  // only at render boundaries.
-  const canAddAtPlayhead = editable && clipLocal >= 0
-    && (!ch || ch.time_domain !== "source_content" || evalFrame !== null);
-  const addFrame = ch?.time_domain === "source_content"
-    ? evalFrame : clipLocal;
-  const staticVal = ch?.static_value;
-  const draft = staticDrafts[param]
-    ?? (staticVal !== null && staticVal !== undefined
-      ? String(staticVal) : String(spec.default));
-
   return (
     <div className={clsx(
       "rounded border px-2 py-1",
@@ -850,78 +891,17 @@ function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
                 aria-label={`Enable ${param} channel`} />
               on
             </label>
+            <span className="text-[9px] text-faint">
+              {ch.keys.length} key{ch.keys.length === 1 ? "" : "s"}
+            </span>
           </>
         ) : (
-          <span className="text-[9px] text-faint">no channel</span>
+          <span className="text-[9px] text-faint">
+            no channel — add keys in the inspector or lanes
+          </span>
         )}
-        <label className="text-muted"
-          title={animated
-            ? "static fallback — the channel's keyframes drive the " +
-              "evaluated value, not this"
-            : "static transform value (transform.set)"}>
-          static
-          <input type="number" step="any" value={draft}
-            disabled={busy || !editable}
-            onChange={(e) => setStaticDrafts(
-              { ...staticDrafts, [param]: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                const v = Number(draft);
-                if (Number.isFinite(v) && v !== staticVal) {
-                  void edit(opTransformSet(clip.id, { [param]: v }));
-                }
-              }
-            }}
-            aria-label={`${param} static value`}
-            className="ml-1 w-20 rounded border border-line bg-panel px-1 py-0.5" />
-        </label>
-        <button disabled={busy || !editable ||
-            (Number(draft) === staticVal || !Number.isFinite(Number(draft)))}
-          onClick={() => void edit(
-            opTransformSet(clip.id, { [param]: Number(draft) }))}
-          title="transform.set — update the static fallback"
-          className="rounded border border-line px-1.5 py-0.5 text-[10px] text-muted hover:text-teal disabled:opacity-40">
-          set
-        </button>
-        {staticVal !== null && staticVal !== undefined && (
-          <button disabled={busy || !editable}
-            onClick={() => void edit(
-              opTransformReset(clip.id, [param]))}
-            title={`transform.reset — restore ${param} to the neutral ${spec.default}`}
-            className="rounded border border-line px-1.5 py-0.5 text-[10px] text-muted hover:text-amber-300 disabled:opacity-40">
-            ↺
-          </button>
-        )}
-        <button disabled={busy || !editable || !canAddAtPlayhead}
-          onClick={() => void edit(opAnimSet(clip.id, {
-            param, frame: addFrame ?? 0,
-            value: evaluated.values[param] ?? spec.default,
-            interp: "linear",
-          }), { stage: true })}
-          title={canAddAtPlayhead
-            ? `add keyframe at ${ch?.time_domain === "source_content" ? "source" : "clip-local"} frame ${addFrame}`
-            : "playhead must sit inside the clip at a frame that " +
-              "maps integrally into this channel's domain"}
-          className="rounded border border-line px-1.5 py-0.5 text-[10px] text-muted hover:text-teal disabled:opacity-40">
-          ＋ @{addFrame ?? "—"}
-        </button>
         {ch && editable && (
-          <>
-            <select aria-label={`${param} channel interpolation`}
-              defaultValue=""
-              disabled={busy || !ch.keys.length}
-              onChange={(e) => {
-                if (e.target.value) {
-                  void edit(opAnimInterp(clip.id, {
-                    channelId: ch.id, interp: e.target.value }));
-                  e.target.value = "";
-                }
-              }}
-              className="rounded border border-line bg-panel px-1 py-0.5 text-[10px] text-muted">
-              <option value="" disabled>interp…</option>
-              {INTERP_MODES.map((m) =>
-                <option key={m} value={m}>{m} all keys</option>)}
-            </select>
+          <span className="ml-auto flex items-center gap-1">
             <button disabled={busy}
               onClick={() => setConfirm({
                 title: `Reset ${param} channel`,
@@ -949,7 +929,7 @@ function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
               className="rounded border border-red-500/40 px-1.5 py-0.5 text-[10px] text-red-300 disabled:opacity-40">
               remove…
             </button>
-          </>
+          </span>
         )}
         {!editable && (
           <span className="text-[9px] text-amber-300/80"
@@ -959,48 +939,6 @@ function ChannelLane({ param, ch, clip, detail, clipLocal, extent,
           </span>
         )}
       </div>
-
-      {/* key strip — markers at displayed coordinates */}
-      {ch && (
-        <div className="relative mt-1 h-5 rounded bg-panel/60"
-          aria-label={`${param} keyframes`}>
-          {ch.keys.map((k) => {
-            const g = keyDisplayFrame(ch, k.frame, clip, detail);
-            const coord = keyCoord(ch, k.frame);
-            if (g === null) {
-              return (
-                <span key={k.id}
-                  className="absolute top-1 text-[9px] text-amber-300/70"
-                  style={{ left: 4 }}>◆?</span>
-              );
-            }
-            const inClip = g >= 0 && g < extent;
-            return (
-              <button key={k.id}
-                disabled={!editable}
-                onClick={() => setSelKey(
-                  selKey?.keyId === k.id
-                    ? null : { channelId: ch.id, keyId: k.id })}
-                title={`${k.id} · ${ch.time_domain === "source_content" ? "src" : "cl"} ${coord}f → ${fmtNum(k.value)} · ${k.interp}${inClip ? "" : " (outside clip extent — retained)"}`}
-                aria-pressed={selKey?.keyId === k.id}
-                className={clsx(
-                  "absolute top-0.5 -translate-x-1/2 rounded-sm px-0.5 text-[11px] leading-4",
-                  selKey?.keyId === k.id
-                    ? "bg-teal text-ink"
-                    : inClip
-                      ? "text-teal hover:bg-teal/20"
-                      : "text-faint hover:bg-panel",
-                  !editable && "cursor-not-allowed opacity-50")}
-                style={{ left: `${Math.max(0, Math.min(100, (g / extent) * 100))}%` }}
-              >◆</button>
-            );
-          })}
-          <span className="absolute top-1.5 -translate-x-1/2 border-l border-teal/60"
-            style={{ left: `${Math.max(0, Math.min(100, (clipLocal / extent) * 100))}%`,
-                     height: 12 }}
-            aria-hidden />
-        </div>
-      )}
     </div>
   );
 }

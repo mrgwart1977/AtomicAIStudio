@@ -1,0 +1,86 @@
+{
+  "artifact": "avep1-i4-baseline-promotion",
+  "schema": "avep1-i4-baseline-promotion/v1",
+  "created_utc": "2026-12-25T00:00:00Z",
+  "authority": "promotion authority: binding AVEP-1-I4-M baseline-promotion authorization (merged-main verification at run 51689936561/1); record publication: bounded I4 documentation-synchronization work package inside the AVEP-1-I5 implementation directive — record publication is not promotion authorization; this is documentary synchronization of an already effective promotion, not a new promotion occurrence; no merge or closure action implied",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "90570e0ea548a907b23138909c9ff08c49530504",
+      "tree": "08a4839ae8d8ddab545885ff1796e0553fffd991",
+      "parents": ["2bbb068fa0a24a33c82aa569b09292c9cfb5be4d", "7e80e135db7625f1ca4e3dd6e8b0f52ce007b58b"],
+      "merged_utc": "2026-12-24T23:56:13Z",
+      "note": "merge commit tree is byte-identical to the accepted candidate tree — clean merge, no drift"
+    },
+    "implementation": {
+      "pr": 278,
+      "candidate": "7e80e135db7625f1ca4e3dd6e8b0f52ce007b58b",
+      "base": "2bbb068fa0a24a33c82aa569b09292c9cfb5be4d",
+      "scope": "unified editing workspaces (Guided Edit / Professional / Animation) over shared authoritative edit context — timeline/clip/multi-clip/track/playhead; Animation workspace channel/keyframe surface; shared staged-op + timeline-pinned pending-proposal + batch-draft envelopes; the nine governed I3 commands via preview→approval→commit with expected_timeline pinning; timeline-scoped undo/redo"
+    },
+    "merged_main_ci": {
+      "run": 51689936561,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "tested_sha": "90570e0ea548a907b23138909c9ff08c49530504",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS installer built and uploaded), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_result": "48 test files / 747 tests passed, tsc clean, production build ok"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5505,
+      "python_3_12": 5505,
+      "python_3_14": 5505,
+      "partition": [1840, 1811, 1854],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "84c8f05f9e07e917caae18d0454a8f3a70a65f91a7935c61b5a86b7a198477b2",
+      "canonical_order_sha256": "7201f035d3f6f2ccf3fbc6d9156506ecdbf25f99d892aa7369d973c9f9abcac2",
+      "plan_sha256": "ff24c2a6903266d9fc3059fd7154fe59b9291a20f198d20933be8effe6bdc5a9",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main backend-312 union partition verification, run 51689936561 attempt 1; backend-314 union canonical_count 5505 identical",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures",
+      "violations": []
+    },
+    "frontend_baseline": {
+      "previous": { "tests": 716, "files": 45 },
+      "promoted": { "tests": 747, "files": 48 },
+      "delta": "+31 tests / +3 files — the AVEP-1-I4 workspace suites",
+      "anim_eval": "11 tests preserved (11/11)"
+    },
+    "previous": {
+      "checkpoint": "2bbb068fa0a24a33c82aa569b09292c9cfb5be4d",
+      "collection": 5505,
+      "canonical_set_sha256_abbrev": "84c8f05f…",
+      "canonical_order_sha256_abbrev": "7201f035…",
+      "plan_sha256_abbrev": "ff24c2a6…",
+      "decision": "AVEP-1-I3 baseline promotion under binding owner directive (consolidated record published under the I4 directive)",
+      "merged_main_ci": "51664521940/1",
+      "promotion_record": "backend/governance-evidence/avep1-i3-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "backend +0/-0 — I4 is frontend-scoped; backend canonical collection preserved verbatim at 5,505 per interpreter"
+  },
+  "findings": {
+    "AVEP-I4-F01": "CLOSED-RECONCILED — directive transmission/retention gap (MEDIUM, documentary/execution governance); reconciled under I4-M conditional authority with the I5 owner's decision H; closure effective with this promotion record",
+    "AVEP-I4-F02": "OPEN — operational-allocation accounting approximation in I4-M reporting, provisional MEDIUM, nonblocking; exact accounting unavailable for the historical occurrence; separate authorization required for any reclassification",
+    "AVEP-I3-F01": "OPEN — Windows cancel reproduction observation recorded 550/2, held for a separate reproduction authorization; formal closure separately gated",
+    "AVEP-CI-F01": "CLOSED-QUALIFIED via PR #275 — frontend baseline effective",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — documentary migration revision identifier mismatch; closure under the binding I4-Q disposition"
+  },
+  "milestone_disposition": "AVEP-1-I4 definitively closed (I4-MA) — binding owner decisions A–O under the AVEP-1-I5 directive accepted the consolidated I4-M report, the exact PR #278 integration at 90570e0e, the qualifying merged-main CI 51689936561/1 and all I4-M01–20 PASS dispositions",
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance — all preserved without retrospective authorization; I4 occurrences reported compliant — no new nonconformance beyond AVEP-I4-F02 (registered, nonblocking)",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "i5_status": "AVEP-1-I5 (interactive animation lanes + transform inspector + persistent contextual assistant) — in flight on impl/avep-1-i5-animation-controls-assistant; separate exact-head merge approval pending; NOT merged, NOT closed; no I5 baseline promotion"
+}
