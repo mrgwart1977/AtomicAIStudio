@@ -416,10 +416,12 @@ def copy_clip_animation(session: Session, project_id: str,
 # individual command and a ``timeline.anim.batch`` element share the
 # exact same semantics.
 
-# The eight foundational operations timeline.anim.batch may contain.
+# The operations timeline.anim.batch may contain — the eight
+# foundational I3 operations plus the AVEP-2-I1 curve operation.
 OP_NAMES = ("transform.set", "transform.reset",
             "anim.set", "anim.delete", "anim.move",
-            "anim.enable", "anim.reset", "anim.interp")
+            "anim.enable", "anim.reset", "anim.interp",
+            "anim.curve")
 
 # Bounded batch envelope — a smaller existing command-payload limit
 # would take precedence; none exists today.
@@ -439,12 +441,12 @@ _OP_FIELDS: dict[str, frozenset] = {
     "transform.reset": frozenset({"op", "clip_id", "params"}),
     "anim.set": frozenset({"op", "clip_id", "param", "channel_id",
                            "key_id", "frame", "frame_domain", "value",
-                           "interp", "replace"}),
+                           "interp", "curve", "replace"}),
     "anim.delete": frozenset({"op", "clip_id", "param", "channel_id",
                               "key_id"}),
     "anim.move": frozenset({"op", "clip_id", "param", "channel_id",
                             "key_id", "frame", "frame_domain", "value",
-                            "interp", "replace"}),
+                            "interp", "curve", "replace"}),
     "anim.enable": frozenset({"op", "clip_id", "param", "channel_id",
                               "enabled"}),
     "anim.reset": frozenset({"op", "clip_id", "param", "channel_id",
@@ -452,6 +454,11 @@ _OP_FIELDS: dict[str, frozenset] = {
                              "remove_channel"}),
     "anim.interp": frozenset({"op", "clip_id", "param", "channel_id",
                               "key_id", "interp"}),
+    # AVEP-2-I1 — per-endpoint tangent editing, easing application,
+    # linkage and reset on a key's curve metadata.
+    "anim.curve": frozenset({"op", "clip_id", "param", "channel_id",
+                             "key_id", "in", "out", "easing", "link",
+                             "reset"}),
 }
 
 
@@ -507,6 +514,46 @@ def _op_frame_domain(v: Any) -> str:
     return v
 
 
+def _op_curve(v: Any, name: str = "curve") -> dict:
+    """Staged ``curve`` metadata — the identical structural rules the
+    persisted contract enforces (A.check_curve_dict)."""
+    try:
+        return A.check_curve_dict(v)
+    except A.AnimError as exc:
+        _fail(str(exc))
+
+
+def _op_tangent_side(v: Any, name: str) -> dict:
+    """One ``in``/``out`` operand of anim.curve — {mode?, s?, w?}.
+    ``unified`` is never authored side-by-side here (linkage is the
+    pairwise ``link`` operation)."""
+    if not isinstance(v, dict):
+        _fail(f"{name} must be an object")
+    extra = set(v) - {"mode", "s", "w"}
+    if extra:
+        _fail(f"{name}: unknown field(s) " + ", ".join(sorted(extra)))
+    o: dict[str, Any] = {}
+    if "mode" in v:
+        if v["mode"] not in A.TANGENT_MODES:
+            _fail(f"{name}.mode must be one of "
+                  + ", ".join(A.TANGENT_MODES))
+        if v["mode"] == "unified":
+            _fail(f"{name}.mode 'unified' is applied pairwise — "
+                  "use link instead")
+        o["mode"] = v["mode"]
+    if "s" in v:
+        o["s"] = _finite(v["s"])
+    if "w" in v:
+        w = _finite(v["w"])
+        if not 0.0 <= w <= 1.0:
+            _fail(f"{name}.w must be in [0,1] — the handle would "
+                  "cross the segment endpoint")
+        o["w"] = w
+    if not o:
+        _fail(f"{name}: no tangent fields to apply")
+    return o
+
+
 def _normalize_op(raw: Any, idx: int) -> dict:
     """Envelope + field validation for one staged operation."""
     if not isinstance(raw, dict):
@@ -559,6 +606,8 @@ def _normalize_op(raw: Any, idx: int) -> dict:
                 _fail(str(exc))
         if raw.get("interp") is not None:
             o["interp"] = _op_interp(raw["interp"])
+        if raw.get("curve") is not None:
+            o["curve"] = _op_curve(raw["curve"])
         o["replace"] = (bool(raw["replace"])
                         if isinstance(raw.get("replace"), bool)
                         else raw.get("replace"))
@@ -570,9 +619,9 @@ def _normalize_op(raw: Any, idx: int) -> dict:
             if param is None:
                 _fail("anim.set without key_id requires param")
         elif "frame" not in o and "value" not in o \
-                and "interp" not in o:
-            _fail("anim.set with key_id must change frame, value "
-                  "or interp")
+                and "interp" not in o and "curve" not in o:
+            _fail("anim.set with key_id must change frame, value, "
+                  "interp or curve")
         return o
     if name == "anim.delete":
         o["key_id"] = _op_str(raw.get("key_id"), "key_id")
@@ -591,6 +640,8 @@ def _normalize_op(raw: Any, idx: int) -> dict:
                 _fail(str(exc))
         if raw.get("interp") is not None:
             o["interp"] = _op_interp(raw["interp"])
+        if raw.get("curve") is not None:
+            o["curve"] = _op_curve(raw["curve"])
         o["replace"] = raw.get("replace")
         if o["replace"] is not None and not isinstance(o["replace"], bool):
             _fail("replace must be a boolean")
@@ -607,6 +658,30 @@ def _normalize_op(raw: Any, idx: int) -> dict:
         o["interp"] = _op_interp(raw.get("interp"))
         if raw.get("key_id") is not None:
             o["key_id"] = _op_str(raw["key_id"], "key_id")
+        return o
+    if name == "anim.curve":
+        o["key_id"] = _op_str(raw.get("key_id"), "key_id")
+        if raw.get("in") is not None:
+            o["in"] = _op_tangent_side(raw["in"], "in")
+        if raw.get("out") is not None:
+            o["out"] = _op_tangent_side(raw["out"], "out")
+        if raw.get("easing") is not None:
+            e = _op_str(raw["easing"], "easing")
+            if e not in A.EASINGS:
+                _fail("easing must be one of "
+                      + ", ".join(sorted(A.EASINGS)))
+            o["easing"] = e
+        for f in ("reset", "link"):
+            if raw.get(f) is not None:
+                o[f] = _op_bool(raw[f], f)
+        n_actions = sum(1 for f in ("easing", "reset", "link")
+                        if f in o)
+        if n_actions > 1 or (n_actions and ("in" in o or "out" in o)):
+            _fail("anim.curve takes exactly one action — in/out side "
+                  "edits, easing, link or reset")
+        if n_actions == 0 and "in" not in o and "out" not in o:
+            _fail("anim.curve requires an action — in/out, easing, "
+                  "link or reset")
         return o
     return o
 
@@ -715,6 +790,60 @@ def _find_key(chd: dict, key_id: str) -> dict | None:
     return None
 
 
+def _contract_keys(chd: dict) -> tuple[A.Keyframe, ...]:
+    return tuple(A.Keyframe(frame=k["frame"], value=k["value"],
+                            interp=k.get("interp", "linear"),
+                            curve=k.get("curve"), id=k.get("id"))
+                 for k in chd["keys"])
+
+
+def _validate_staged_channel(chd: dict) -> None:
+    """End-to-end contract check on the staged channel — every mutating
+    op runs it, so a staged curve/segment violation refuses at preview
+    with the actionable message, never surfaces only at commit."""
+    try:
+        A.Channel(param=chd["param"], time_domain=chd["time_domain"],
+                  enabled=chd["enabled"],
+                  static_value=chd["static_value"], id=chd["id"],
+                  keys=_contract_keys(chd))
+    except A.AnimError as exc:
+        _fail(f"{chd['param']}: {exc}")
+
+
+def _derived_tangents(chd: dict) -> dict[tuple, tuple[float, float]]:
+    """{(key-position, side): resolved (s,w)} for DERIVED-mode tangent
+    sides that shape a bezier segment — the live automatic-tangent
+    state a neighbor edit can recompute (flat is constant, excluded)."""
+    keys = _contract_keys(chd)
+    out: dict[tuple, tuple[float, float]] = {}
+    for i, k in enumerate(chd["keys"]):
+        for side in ("in", "out"):
+            active = (keys[i].interp == "bezier" if side == "out"
+                      else i > 0 and keys[i - 1].interp == "bezier")
+            if not active:
+                continue
+            mode = A.curve_side(keys[i], side).get("mode", "auto")
+            if mode in ("auto", "linear"):
+                out[(i, side)] = A.resolve_tangent(keys, i, side)
+    return out
+
+
+def _tangent_recompute(pre: dict, post: dict, chd: dict) -> list[dict]:
+    """Before/after report of derived-tangent recomputation caused by
+    the staged mutation — included in the governed proposal so an
+    automatic change is never silent."""
+    keys = chd["keys"]
+    out = []
+    for (i, side), after in post.items():
+        before = pre.get((i, side))
+        if before != after:
+            out.append({"key_id": keys[i].get("id"), "side": side,
+                        "before": (None if before is None else
+                                   {"s": before[0], "w": before[1]}),
+                        "after": {"s": after[0], "w": after[1]}})
+    return out
+
+
 def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
               o: dict) -> dict:
     """Apply one normalized op to the staged persisted-shape ``state``
@@ -773,6 +902,17 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                      if o["channel_id"] else f"param '{o['param']}'"))
     eff["channel_id"] = ch["id"]
     eff["param"] = ch["param"]
+    pre_tan = _derived_tangents(ch)
+
+    def _finish() -> dict:
+        """Post-mutation invariants: staged channel revalidates
+        end-to-end (preview shows the real refusal) and any derived
+        tangent recomputation caused by the edit is reported."""
+        _validate_staged_channel(ch)
+        rec = _tangent_recompute(pre_tan, _derived_tangents(ch), ch)
+        if rec:
+            eff["auto_recomputed"] = rec
+        return eff
 
     if "value" in o:
         # Range-check the staged value against the RESOLVED channel's
@@ -819,12 +959,14 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                 key["value"] = o["value"]
             if "interp" in o:
                 key["interp"] = o["interp"]
+            if "curve" in o:
+                key["curve"] = o["curve"]
             ch["keys"].sort(key=lambda k: k["frame"])
             eff.update(action="update_key", key_id=key["id"],
                        resolved_frame=key["frame"],
                        resolved_frame_domain=ch["time_domain"],
                        before=before, after=dict(key))
-            return eff
+            return _finish()
         stored = _resolved(o["frame"], o.get("frame_domain"))
         displaced = None
         existing = next((k for k in ch["keys"] if k["frame"] == stored),
@@ -838,6 +980,8 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
             displaced = existing.get("id")
         key = {"frame": stored, "value": o["value"],
                "interp": o.get("interp", "linear")}
+        if "curve" in o:
+            key["curve"] = o["curve"]
         ch["keys"].append(key)
         ch["keys"].sort(key=lambda k: k["frame"])
         eff.update(action="create_key",
@@ -848,8 +992,10 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                    resolved_frame_domain=ch["time_domain"],
                    displaced_key_id=displaced,
                    after={"frame": stored, "value": o["value"],
-                          "interp": key["interp"]})
-        return eff
+                          "interp": key["interp"],
+                          **({"curve": key["curve"]}
+                             if "curve" in key else {})})
+        return _finish()
 
     if name == "anim.delete":
         key = _find_key(ch, o["key_id"])
@@ -861,7 +1007,7 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                    destructive=True, before=dict(key),
                    after={"key_count": len(ch["keys"]),
                           "static_value": ch["static_value"]})
-        return eff
+        return _finish()
 
     if name == "anim.move":
         key = _find_key(ch, o["key_id"])
@@ -886,13 +1032,15 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
             key["value"] = o["value"]
         if "interp" in o:
             key["interp"] = o["interp"]
+        if "curve" in o:
+            key["curve"] = o["curve"]
         ch["keys"].sort(key=lambda k: k["frame"])
         eff.update(action="move_key", key_id=key["id"],
                    resolved_frame=stored,
                    resolved_frame_domain=ch["time_domain"],
                    displaced_key_id=displaced,
                    before=before, after=dict(key))
-        return eff
+        return _finish()
 
     if name == "anim.enable":
         before = ch["enabled"]
@@ -903,7 +1051,7 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                          if not o["enabled"]
                          else "channel enabled — keyframe evaluation "
                               "resumes"))
-        return eff
+        return _finish()
 
     if name == "anim.reset":
         clear = o.get("clear_keys", True)
@@ -917,7 +1065,7 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
             eff.update(action="remove_channel", destructive=True,
                        removed_keyframes=before["keys"], before=before,
                        after=None)
-            return eff
+            return _finish()
         if clear:
             ch["keys"] = []
         if reset_static:
@@ -930,7 +1078,7 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                               A.PARAMS[ch["param"]].default
                               if reset_static else ch["static_value"]),
                           "enabled": ch["enabled"]})
-        return eff
+        return _finish()
 
     if name == "anim.interp":
         if o.get("key_id") is not None:
@@ -941,8 +1089,11 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
             before = key["interp"]
             key["interp"] = o["interp"]
             eff.update(action="set_interp", key_id=o["key_id"],
-                       scope="key", before=before, after=o["interp"])
-            return eff
+                       scope="key", before=before, after=o["interp"],
+                       **({"note": "segment now uses automatic "
+                                   "tangents — customize via anim.curve"}
+                          if o["interp"] == "bezier" else {}))
+            return _finish()
         if not ch["keys"]:
             _fail("channel has no keyframes to re-interpolate")
         before = sorted({k["interp"] for k in ch["keys"]})
@@ -950,8 +1101,162 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
             k["interp"] = o["interp"]
         eff.update(action="set_interp", scope="channel",
                    affected_keys=len(ch["keys"]),
-                   before=before, after=o["interp"])
-        return eff
+                   before=before, after=o["interp"],
+                   **({"note": "segments now use automatic tangents — "
+                               "customize via anim.curve"}
+                      if o["interp"] == "bezier" else {}))
+        return _finish()
+
+    if name == "anim.curve":
+        idx = next(i for i, k in enumerate(ch["keys"])
+                   if k.get("id") == o["key_id"]) if any(
+                       k.get("id") == o["key_id"]
+                       for k in ch["keys"]) else None
+        if idx is None:
+            _fail(f"keyframe '{o['key_id']}' not found on channel "
+                  f"'{ch['id']}'")
+        key = ch["keys"][idx]
+        keys = _contract_keys(ch)
+        before_curve = copy.deepcopy(key.get("curve"))
+
+        def _segs() -> list[dict]:
+            """Identities of the segments each side shapes."""
+            segs = []
+            if idx > 0:
+                segs.append({"side": "in",
+                             "left_key_id": ch["keys"][idx - 1].get("id"),
+                             "right_key_id": key.get("id")})
+            if idx + 1 < len(ch["keys"]):
+                segs.append({"side": "out",
+                             "left_key_id": key.get("id"),
+                             "right_key_id": ch["keys"][idx + 1].get("id")})
+            return segs
+
+        def _resolved() -> dict:
+            ks = _contract_keys(ch)
+            return {side: {"s": s, "w": w}
+                    for side in ("in", "out")
+                    for s, w in (A.resolve_tangent(ks, idx, side),)}
+
+        if o.get("reset"):
+            key.pop("curve", None)
+            eff.update(action="reset_curve", key_id=key.get("id"),
+                       before_curve=before_curve,
+                       after_curve=copy.deepcopy(key.get("curve")),
+                       affected_segments=_segs(),
+                       resolved_tangents=_resolved(),
+                       note="tangents return to deterministic "
+                            "automatic defaults")
+            return _finish()
+
+        if "link" in o:
+            if o["link"]:
+                # Link: both sides unified, one shared slope — prefer
+                # an explicit s operand is not part of link; use the
+                # out side's resolved slope (deterministic canonical
+                # choice), weights preserved (manual/unified) or the
+                # derived default.
+                s_link = A.resolve_tangent(keys, idx, "out")[0]
+                cur = key.get("curve") or {}
+                def _w(sd):
+                    m = (sd or {}).get("mode")
+                    return (sd["w"] if m in ("manual", "unified")
+                            else A.DERIVED_WEIGHT)
+                key["curve"] = {
+                    "in": {"mode": "unified", "s": s_link,
+                           "w": _w(cur.get("in"))},
+                    "out": {"mode": "unified", "s": s_link,
+                            "w": _w(cur.get("out"))}}
+                action = "link_tangent"
+            else:
+                # Break: each side becomes manual carrying its current
+                # resolved (s, w) — identical curve, now independently
+                # editable.
+                si = A.resolve_tangent(keys, idx, "in")
+                so_ = A.resolve_tangent(keys, idx, "out")
+                key["curve"] = {
+                    "in": {"mode": "manual", "s": si[0], "w": si[1]},
+                    "out": {"mode": "manual", "s": so_[0], "w": so_[1]}}
+                action = "break_tangent"
+            eff.update(action=action, key_id=key.get("id"),
+                       before_curve=before_curve,
+                       after_curve=copy.deepcopy(key["curve"]),
+                       affected_segments=_segs(),
+                       resolved_tangents=_resolved())
+            return _finish()
+
+        if "easing" in o:
+            if idx + 1 >= len(ch["keys"]):
+                _fail("easing applies to a leaving segment — "
+                      f"keyframe '{o['key_id']}' is the channel's "
+                      "last key")
+            nxt = ch["keys"][idx + 1]
+            so_, si = A.easing_tangents(o["easing"], key["value"],
+                                        nxt["value"],
+                                        nxt["frame"] - key["frame"])
+            nxt_before = copy.deepcopy(nxt.get("curve"))
+            key["interp"] = "bezier"
+            key["curve"] = {**(key.get("curve") or {}),
+                            "out": so_}
+            nxt["curve"] = {**(nxt.get("curve") or {}),
+                            "in": si}
+            eff.update(action="apply_easing", easing=o["easing"],
+                       key_id=key.get("id"),
+                       affected_segments=[{
+                           "side": "out",
+                           "left_key_id": key.get("id"),
+                           "right_key_id": nxt.get("id")}],
+                       before_curve=before_curve,
+                       after_curve=copy.deepcopy(key["curve"]),
+                       neighbor_key_id=nxt.get("id"),
+                       neighbor_before_curve=nxt_before,
+                       neighbor_after_curve=copy.deepcopy(
+                           nxt["curve"]),
+                       resolved_tangents=_resolved())
+            return _finish()
+
+        # in/out side edits.
+        cur = dict(key.get("curve") or {})
+        for side in ("in", "out"):
+            if side not in o:
+                continue
+            spec = o[side]
+            prev = dict(cur.get(side) or {"mode": "auto"})
+            mode = spec.get("mode", prev["mode"])
+            if mode in ("manual", "unified"):
+                # Bake: s/w default to the side's resolved values so a
+                # derived→manual transition never reshapes the curve.
+                rs, rw = A.resolve_tangent(keys, idx, side)
+                cur[side] = {
+                    "mode": mode,
+                    "s": spec.get("s",
+                                  prev.get("s", rs)),
+                    "w": spec.get("w",
+                                  prev.get("w", rw))}
+                # Unified linkage: an authored slope propagates to the
+                # partner side (weights stay per-side) — reported via
+                # after_curve.
+                if mode == "unified":
+                    other = "out" if side == "in" else "in"
+                    if (cur.get(other) or {}).get("mode") == "unified":
+                        cur[other] = {"mode": "unified",
+                                      "s": cur[side]["s"],
+                                      "w": cur[other]["w"]}
+            else:
+                if "s" in spec or "w" in spec:
+                    _fail(f"{side}: s/w apply only to manual tangents")
+                cur[side] = {"mode": mode}
+        key["curve"] = cur or None
+        if key["curve"] is None:
+            key.pop("curve")
+        # A unified write propagates the slope to the partner side —
+        # _validate_staged_channel enforces the pair invariant.
+        eff.update(action="set_tangent", key_id=key.get("id"),
+                   before_curve=before_curve,
+                   after_curve=copy.deepcopy(key.get("curve")),
+                   affected_segments=_segs(),
+                   resolved_tangents=_resolved())
+        return _finish()
 
     _fail(f"unknown operation '{name}'")
 

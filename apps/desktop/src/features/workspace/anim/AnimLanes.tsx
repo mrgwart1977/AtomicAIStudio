@@ -310,7 +310,7 @@ export function AnimLanes({
           <span className="text-faint">{ppf.toFixed(1)} px/f</span>
         </span>
         <span className="ml-2 text-faint" aria-label="Legend">
-          ■ hold · ◆ linear · ◈ ease in/out
+          ■ hold · ◆ linear · ◈ ease in/out · ∿ bezier
         </span>
       </div>
 

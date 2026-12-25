@@ -1,0 +1,106 @@
+{
+  "artifact": "avep1-i6-baseline-promotion",
+  "schema": "avep1-i6-baseline-promotion/v1",
+  "created_utc": "2026-12-25T17:40:00Z",
+  "authority": "promotion authority: binding AVEP-1-I6-M baseline-promotion authorization (merged-main verification at run 51814184005/1); record publication: bounded documentation-synchronization work package inside the AVEP-2-I1 implementation directive (owner decision L) — record publication is not promotion authorization; the effective promotion occurred before this repository publication and this record is documentary synchronization of an already effective promotion, not a new promotion occurrence; AVEP-2-I1 does not establish or imply the historical I6 promotion; no merge or closure action implied",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "54d80c9d0fa37b25e4d87ef4e145cc7d9418655c",
+      "tree": "2f0af4db518be63e968602652a637b71fc8525b1",
+      "parents": ["aef31420b41229bf6f6e256032e9a76d53204aeb", "6a0950d2122a22bb02bd08ac4ab744416e125b8f"],
+      "merged_utc": "2026-12-25T16:25:03Z",
+      "note": "merge commit tree is byte-identical to the accepted candidate tree — clean merge, no drift"
+    },
+    "implementation": {
+      "pr": 280,
+      "candidate": "6a0950d2122a22bb02bd08ac4ab744416e125b8f",
+      "base": "aef31420b41229bf6f6e256032e9a76d53204aeb",
+      "scope": "transform-aware rendering/export — evaluated animation state drives the rendered output (position/scale/rotation/opacity via the canonical evaluator) with fail-closed admission and rendered lifecycle qualification"
+    },
+    "merged_main_ci": {
+      "run": 51814184005,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "tested_sha": "54d80c9d0fa37b25e4d87ef4e145cc7d9418655c",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS installer built and uploaded), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_result": "54 test files / 828 tests passed, tsc clean, production build ok"
+    },
+    "historical_candidate_ci": {
+      "run": 51806733933,
+      "attempt": 1,
+      "synthetic_tested_commit": "d38ee9b7a39fa4876ae0b4d4201724b5778d48a2",
+      "note": "preserved separately as historical authority — the qualifying authority is the merged-main push occurrence"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5567,
+      "python_3_12": 5567,
+      "python_3_14": 5567,
+      "partition": [1860, 1832, 1875],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "ac96cd4446aeb76d84ac1dc96c9425a9ae5aa3830fc0f9b8eab1adf386dc2dc6",
+      "canonical_order_sha256": "87ee92ea1dd1dec5f71ecd9161caf9c57f07e908e226986af01730ad89e7c1dc",
+      "plan_sha256": "ed41f2e14b736790f80ef80e898121d8fc6a97b930024045322838782f10d0bd",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main backend union partition verification, run 51814184005 attempt 1; both interpreters report canonical_count 5567",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures",
+      "violations": []
+    },
+    "frontend_baseline": {
+      "previous": { "tests": 827, "files": 54 },
+      "promoted": { "tests": 828, "files": 54 },
+      "delta": "+1 test / +0 files — the I6 corrective addition",
+      "anim_eval": "11 tests preserved (11/11)"
+    },
+    "previous": {
+      "checkpoint": "aef31420b41229bf6f6e256032e9a76d53204aeb",
+      "collection": 5505,
+      "canonical_set_sha256_abbrev": "84c8f05f…",
+      "canonical_order_sha256_abbrev": "7201f035…",
+      "plan_sha256_abbrev": "ff24c2a6…",
+      "decision": "AVEP-1-I5 baseline promotion under binding owner directive (record published under the I5 directive)",
+      "merged_main_ci": "51718358147/1",
+      "promotion_record": "backend/governance-evidence/avep1-i5-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "backend +62/-0 canonical members — the 51 original I6 additions plus 11 corrective additions; frontend +1 test (827→828)"
+  },
+  "milestone_disposition": "AVEP-1-I6 integrated at 54d80c9 via PR #280 — merged-main CI 51814184005/1 executed all thirteen jobs green with the full seven required contexts; baseline promoted on verified merged-main evidence under the original effective promotion authority I6-QM; definitive I6-QMA closeout and foundational animation I1–I6 definitive completion accepted by the owner with retained reservations (I6-L01–04, accepted nonblocking; I6-QR01–07 reconciled with retained limitations; I6-D01 corrective delivery accepted without formal finding closure); formal closeout documentation remains separately gated",
+  "retained_limitations": {
+    "I6-L01": "simultaneous opacity measurement precision — combined animated scenario does not independently quantify the exact decoded 0.40 opacity value",
+    "I6-L02": "active-process cancellation and source-integrity evidence precision — durable running state does not independently prove exact active-child timing; source-asset preservation does not independently prove byte-identical media integrity",
+    "I6-L03": "audio composition and timing coverage — focused corrective scenarios do not independently exhaust every mixing, fade and fractional-frame-rate combination",
+    "I6-L04": "integration-gate reporting format — thirty-two integration gates enumerated in compact form rather than a complete individual evidence table",
+    "note": "all four accepted nonblocking; not newly corrected functionality; do not reopen I6 solely because these limitations remain"
+  },
+  "findings": {
+    "AVEP-CI-F01": "CLOSED-QUALIFIED — preserved",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — documentary migration revision identifier mismatch; preserved",
+    "IA-R08": "project duplication obligation CLOSED-QUALIFIED; remaining obligations preserved",
+    "AVEP-I3-F01": "OPEN — provisionally nonblocking; reproduction execution separately gated",
+    "AVEP-I4-F01": "CLOSED-RECONCILED — preserved",
+    "AVEP-I4-F02": "OPEN — provisional MEDIUM, nonblocking; operational-allocation accounting approximation",
+    "AVEP-I6-F01": "OPEN — provisional MEDIUM, nonblocking",
+    "AVEP-I6-F02": "OPEN — provisional MEDIUM, nonblocking",
+    "I6-D01": "OPEN — provisional LOW; corrective delivery accepted without formal finding closure",
+    "AVEP-I6-F03": "OPEN — provisional MEDIUM, nonblocking; CI watch observation accounting ambiguity — one gh run watch wrapper invocation was reported during I6-QM; underlying status observations unknown; no confirmed numerical allocation exceedance asserted"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394,
+    "approved_policy_skip_semantics": "unchanged — existing approved conditional local-skip dispositions preserved verbatim"
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance; AVEP-I4-F02, AVEP-I6-F01, AVEP-I6-F02, AVEP-I6-F03 and I6-D01 registered OPEN — all preserved without retrospective authorization; no new nonconformance registered under this record",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "publication_authority": "AVEP-2-I1 (binding owner decision L)",
+  "avep2_status": "AVEP-2-I1 (advanced interpolation) — in flight on impl/avep-2-i1-advanced-interpolation; separate exact-head merge approval pending; NOT merged, NOT closed; no AVEP-2 baseline promotion"
+}

@@ -23,8 +23,8 @@ import type {
 } from "../../../api/types";
 import { useApp } from "../../../stores/appStore";
 import {
-  evaluate, NEUTRAL, PARAMS, type Channel, type Keyframe,
-  type TimeDomain,
+  evaluate, NEUTRAL, PARAMS, type Channel, type InterpMode,
+  type Keyframe, type TimeDomain,
 } from "./animEval";
 
 export const ANIM_COMMAND_TYPES = [
@@ -32,6 +32,7 @@ export const ANIM_COMMAND_TYPES = [
   "timeline.anim.set", "timeline.anim.delete",
   "timeline.anim.move", "timeline.anim.enable",
   "timeline.anim.reset", "timeline.anim.interp",
+  "timeline.anim.curve",
   "timeline.anim.batch",
 ] as const;
 export type AnimCommandType = (typeof ANIM_COMMAND_TYPES)[number];
@@ -42,7 +43,7 @@ export type AnimCommandType = (typeof ANIM_COMMAND_TYPES)[number];
 export type AnimOpName =
   | "transform.set" | "transform.reset"
   | "anim.set" | "anim.delete" | "anim.move"
-  | "anim.enable" | "anim.reset" | "anim.interp";
+  | "anim.enable" | "anim.reset" | "anim.interp" | "anim.curve";
 
 export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "transform.set": "timeline.transform.set",
@@ -53,6 +54,7 @@ export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "anim.enable": "timeline.anim.enable",
   "anim.reset": "timeline.anim.reset",
   "anim.interp": "timeline.anim.interp",
+  "anim.curve": "timeline.anim.curve",
 };
 
 /** Domains the command surface can edit (I2 boundary — composition and
@@ -140,6 +142,24 @@ export const opAnimInterp = (clipId: string, f: {
   ...(f.channelId !== undefined ? { channel_id: f.channelId } : {}),
   ...(f.keyId !== undefined ? { key_id: f.keyId } : {}),
   interp: f.interp,
+});
+/** AVEP-2-I1 — per-endpoint tangent editing / easing / linkage /
+ *  reset on a key's curve metadata. Exactly one action per op:
+ *  in/out side edits, easing, link or reset. */
+export const opAnimCurve = (clipId: string, f: {
+  param?: string; channelId?: string; keyId: string;
+  in?: Record<string, unknown>; out?: Record<string, unknown>;
+  easing?: string; link?: boolean; reset?: boolean;
+}): AnimOp => ({
+  op: "anim.curve", clip_id: clipId,
+  ...(f.param !== undefined ? { param: f.param } : {}),
+  ...(f.channelId !== undefined ? { channel_id: f.channelId } : {}),
+  key_id: f.keyId,
+  ...(f.in !== undefined ? { in: f.in } : {}),
+  ...(f.out !== undefined ? { out: f.out } : {}),
+  ...(f.easing !== undefined ? { easing: f.easing } : {}),
+  ...(f.link !== undefined ? { link: f.link } : {}),
+  ...(f.reset !== undefined ? { reset: f.reset } : {}),
 });
 
 /* ── payload / pin ───────────────────────────────────────────────── */
@@ -304,9 +324,12 @@ const toContractChannel = (ch: AnimChannelRow): Channel => ({
   id: ch.id,
   keys: ch.keys.map((k): Keyframe => ({
     frame: k.frame, value: k.value,
-    interp: (k.interp === "hold" || k.interp === "ease_in_out"
-      ? k.interp : "linear"),
-    curve: k.curve ?? undefined,
+    // Committed interp passes through verbatim — including "bezier"
+    // (AVEP-2-I1) and any future mode the backend knows; evaluate()
+    // refuses an unknown mode honestly rather than silently
+    // re-interpreting it as linear.
+    interp: k.interp as InterpMode,
+    curve: (k.curve ?? undefined) as Keyframe["curve"],
   })),
 });
 

@@ -200,6 +200,9 @@ def eval_at(ch: A.Channel, t: Fraction | int) -> float:
     if lo.interp == "hold":
         return lo.value
     u = (t - lo.frame) / (keys[hi].frame - lo.frame)  # exact Fraction
+    if lo.interp == "bezier":
+        # Same canonical evaluation, solved at the rational position.
+        return A.bezier_segment(keys, hi - 1, float(u))
     if lo.interp == "ease_in_out":
         u = u * u * (3 - 2 * u)
     return float(lo.value + u * (keys[hi].value - lo.value))
@@ -218,7 +221,10 @@ def _param_value(ch: A.Channel | None, param: str, cf_expr: str,
     # Constant-fold: keys all carrying one value evaluate to that value
     # at every frame (leading/trailing holds included) — emit the const
     # so provably-neutral channels keep the byte-identical legacy path.
-    if len({k.value for k in ch.keys}) == 1:
+    # A bezier segment is NOT provably constant from endpoint values
+    # alone (non-zero tangents arc between equal endpoints) — excluded.
+    if (len({k.value for k in ch.keys}) == 1
+            and all(k.interp != "bezier" for k in ch.keys)):
         return ch.keys[0].value
     if ch.time_domain == "clip_local":
         origin = ctx["origins"].get(param, 0)
@@ -249,6 +255,14 @@ def _piecewise(keys: tuple[A.Keyframe, ...], f: str) -> str:
 def _seg(lo: A.Keyframe, hi: A.Keyframe, f: str) -> str:
     if lo.interp == "hold":
         return _num(lo.value)
+    if lo.interp == "bezier":
+        # AVEP-2-I1: custom-curve FFmpeg emission is not authorized —
+        # the admission gate (check_clip_renderable) refuses first;
+        # this is defense-in-depth so a custom curve can NEVER reach
+        # an unqualified linear/ease rendering path silently.
+        _fail(f"custom Bézier interpolation (frames "
+              f"{lo.frame}..{hi.frame}) is not renderable — "
+              "advanced curve rendering is AVEP-2-I5 scope")
     span = hi.frame - lo.frame
     u = f"(({f}-({lo.frame}))/{span})"
     dv = hi.value - lo.value
@@ -350,6 +364,18 @@ def check_clip_renderable(c: dict, tl_fps: Fraction) -> None:
     channels = parse_channels(anim, c["clip_id"])
     if not channels:
         return
+    # AVEP-2-I1 fail-closed export admission: a committed custom
+    # Bézier on an enabled, operational-domain channel affects the
+    # evaluated output, which the legacy expression path cannot emit
+    # — refuse with an actionable message; never fall back to linear.
+    for param, ch in channels.items():
+        if (ch.enabled
+                and ch.time_domain in ("clip_local", "source_content")
+                and any(k.interp == "bezier" for k in ch.keys)):
+            _fail(f"clip {c['clip_id']}: {param} uses custom Bézier "
+                  "interpolation — advanced curve rendering is "
+                  "AVEP-2-I5 scope; restore a supported interpolation "
+                  "(hold/linear/ease_in_out) to export")
     occ0 = int(c["start_frame"])
     occ1 = int(c["occ_end_frame"])
     if occ1 <= occ0:

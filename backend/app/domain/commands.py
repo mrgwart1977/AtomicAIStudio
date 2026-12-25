@@ -147,13 +147,14 @@ SUPPORTED_COMMANDS = {
     "timeline.anim.set", "timeline.anim.delete",
     "timeline.anim.move", "timeline.anim.enable",
     "timeline.anim.reset", "timeline.anim.interp",
+    "timeline.anim.curve",
     "timeline.anim.batch",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
 }
 
 # I3 — animation-editing command → staged op name (anim_store). The
-# batch element surface reuses the same eight operations verbatim.
+# batch element surface reuses the same operations verbatim.
 ANIM_EDIT_COMMANDS = {
     "timeline.transform.set": "transform.set",
     "timeline.transform.reset": "transform.reset",
@@ -163,6 +164,7 @@ ANIM_EDIT_COMMANDS = {
     "timeline.anim.enable": "anim.enable",
     "timeline.anim.reset": "anim.reset",
     "timeline.anim.interp": "anim.interp",
+    "timeline.anim.curve": "anim.curve",
 }
 ANIM_COMMAND_TYPES = frozenset(ANIM_EDIT_COMMANDS) | {"timeline.anim.batch"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
@@ -558,6 +560,8 @@ def _summary(command_type: str, payload: dict) -> str:
             op = command_type.rsplit(".", 1)[1]
             if op == "interp":
                 return "Set animation interpolation"
+            if op == "curve":
+                return "Edit animation curve tangents"
             if op == "enable":
                 return ("Enable" if payload.get("enabled", True)
                         else "Disable") + " animation channel"

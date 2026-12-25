@@ -164,12 +164,13 @@ export function parseIntent(text: string, fps: number): ParsedIntent {
 
   /* interpolation. */
   const interpM = text.match(
-    /\b(linear)\b|\b(hold|stepped?)\b|\b(ease[-_ ]?in[-_ ]?out|eased?|smooth(?:ly)?)\b/i);
+    /\b(linear)\b|\b(hold|stepped?)\b|\b(bezier)\b|\b(ease[-_ ]?in[-_ ]?out|eased?|smooth(?:ly)?)\b/i);
   if (interpM) {
-    const w = (interpM[1] ?? interpM[2] ?? interpM[3]).toLowerCase()
-      .replace(/[-_ ]/g, "");
+    const w = (interpM[1] ?? interpM[2] ?? interpM[3] ?? interpM[4])
+      .toLowerCase().replace(/[-_ ]/g, "");
     const it: InterpMode = w === "linear" ? "linear"
       : w === "hold" || w === "step" || w === "stepped" ? "hold"
+      : w === "bezier" ? "bezier"
       : "ease_in_out";
     if (!INTERP_MODES.includes(it)) {
       issues.push(`interpolation '${interpM[0]}' is not supported`);
@@ -210,6 +211,7 @@ export function parseIntent(text: string, fps: number): ParsedIntent {
     "fade", "fades", "zoom", "zooms", "slide", "slides", "rotat",
     "rotate", "rotation", "tilt", "grow", "shrink", "linear", "hold",
     "step", "stepped", "ease", "eased", "eases", "smooth", "smoothly",
+    "bezier",
     "left", "right", "top", "bottom", "upwards", "downwards", "upward",
     "downward", "replace", "replacing", "displace", "whole", "entire",
     "full", "start", "beginning", "first", "half", "part", "final",
@@ -223,7 +225,7 @@ export function parseIntent(text: string, fps: number): ParsedIntent {
       .map((w) => `'${w}'`).join(", ")} — supported wording: a recipe ` +
       "(fade/zoom/slide/rotate), a duration (3s / 12f), a magnitude " +
       "(10% / 5° / 160px), a direction (from the left…), an " +
-      "interpolation (linear/hold/ease), or 'replace existing keys'");
+      "interpolation (linear/hold/ease/bezier), or 'replace existing keys'");
   }
 
   if (!recipe && !issues.length &&

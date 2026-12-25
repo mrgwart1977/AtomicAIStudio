@@ -168,9 +168,10 @@ def test_typed_payload_validation(client):
        {**base, "values": {"opacity": 1.5}}, expect=422)
     _p(client, pid, "timeline.transform.set",
        {**base, "values": {"opacity": -0.1}}, expect=422)
-    # unsupported interpolation
+    # unsupported interpolation (bezier is supported since AVEP-2-I1 —
+    # "bogus" is the still-refused representative)
     _p(client, pid, "timeline.anim.interp",
-       {**base, "param": "pos_x", "interp": "bezier"}, expect=422)
+       {**base, "param": "pos_x", "interp": "bogus"}, expect=422)
     # unsupported frame domain (reserved future domain)
     _p(client, pid, "timeline.anim.set",
        {**base, "param": "pos_x", "frame": 10, "value": 1.0,

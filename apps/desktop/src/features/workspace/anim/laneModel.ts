@@ -99,6 +99,7 @@ export const INTERP_GLYPH: Record<string, { glyph: string; label: string }> = {
   hold: { glyph: "■", label: "hold" },
   linear: { glyph: "◆", label: "linear" },
   ease_in_out: { glyph: "◈", label: "ease in/out" },
+  bezier: { glyph: "∿", label: "bezier" },
 };
 export const interpGlyph = (interp: string) =>
   INTERP_GLYPH[interp] ?? { glyph: "◇", label: interp };
