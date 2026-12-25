@@ -13,8 +13,19 @@ on DECODED OUTPUT FRAMES (position, scale, rotation, reflection,
 opacity, interpolation modes, domain mapping, lifecycle continuity,
 audio preservation, compositing order). Skips when binaries aren't
 staged or PyAV isn't importable.
+
+Layer 4 (AVEP-1-I6-Q): rendered lifecycle continuity (split / move /
+clip + project duplication / undo / redo / backup restoration),
+simultaneous multi-channel animation, actual staged-render continuity,
+objective A/V event synchronization, N3 automation gain in a
+transformed export, and deterministic animated-export cancellation.
 """
+import json
+import math
 import subprocess
+import time
+import zipfile
+from array import array
 from fractions import Fraction
 from pathlib import Path
 
@@ -901,3 +912,605 @@ class TestRealAnimRender:
         fp = _frame(out_plain, 10)
         extrema = ImageChops.difference(fa, fp).getextrema()
         assert max(e[1] for e in extrema) <= 4
+
+
+# ─────────────── Layer 4 — I6-Q rendered lifecycle ─────────────────
+#
+# Decoded-output qualification of the authoritative operations the I6-M
+# merge gate found unqualified (I6-R09): split, positional move, clip
+# duplication, project duplication, undo/redo, backup restore, staged
+# subplan continuity, objective A/V sync and real-job cancellation.
+
+
+def _img_diff(a, b) -> int:
+    """Max absolute per-channel delta between two RGB PIL images."""
+    from PIL import ImageChops
+    return max(hi for _, hi in ImageChops.difference(a, b).getextrema())
+
+
+def _probe_near(img, x, y, check, r=6) -> bool:
+    """Any pixel within Chebyshev distance r of (x,y) satisfies the
+    color check — sub-pixel transform boundaries land within the
+    tolerance patch instead of asserting one exact pixel."""
+    w, h = img.size
+    cx, cy = round(x), round(y)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            xx, yy = cx + dx, cy + dy
+            if 0 <= xx < w and 0 <= yy < h and check(
+                    img.getpixel((xx, yy))):
+                return True
+    return False
+
+
+def _expected_xy(px_: float, py_: float, v: dict) -> tuple:
+    """Canvas landing point of fitted-frame pixel (px,py) under the
+    canonical forward affine M(q) = base + pos + a + R·S·(q − a).
+    On the exact-fit 160x120 canvas base = (0,0) and FW/FH = 160/120."""
+    rad = math.radians(v.get("rotation_deg", 0.0))
+    ax = v.get("anchor_x", 0.5) * 160
+    ay = v.get("anchor_y", 0.5) * 120
+    u, w_ = px_ - ax, py_ - ay
+    sx, sy = v.get("scale_x", 1.0), v.get("scale_y", 1.0)
+    c, s = math.cos(rad), math.sin(rad)
+    return (v.get("pos_x", 0.0) + ax + c * sx * u - s * sy * w_,
+            v.get("pos_y", 0.0) + ay + s * sx * u + c * sy * w_)
+
+
+def _pcm_s16(ffmpeg: str, path: Path, tmp: Path) -> array:
+    """The output's audio decoded to mono 48 kHz s16 samples."""
+    raw = tmp / (path.stem + "-pcm.raw")
+    r = subprocess.run(
+        [ffmpeg, "-y", "-v", "error", "-i", str(path), "-vn",
+         "-ac", "1", "-ar", "48000", "-f", "s16le", str(raw)],
+        capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    return array("h", raw.read_bytes())
+
+
+def _rms(buf, lo: int, hi: int) -> float:
+    seg = buf[lo:hi]
+    if not seg:
+        return 0.0
+    return math.sqrt(sum(v * v for v in seg) / len(seg))
+
+
+def _av_pulse(ffmpeg: str, path: Path) -> Path:
+    """160x120@24 quadrant video (2 s) + an 880 Hz tone gated on at
+    exactly t=1.25 s — the objective audio event aligned with the
+    animated position jump at tl frame 30 in test_av_event_sync."""
+    enc = tx.h264_encoder(ffmpeg, supervise.run)
+    filt = ("color=c=0x202020:s=160x120:r=24:d=2,"
+            "drawbox=x=0:y=0:w=80:h=60:c=red:t=fill,"
+            "drawbox=x=80:y=0:w=80:h=60:c=green:t=fill,"
+            "drawbox=x=0:y=60:w=80:h=60:c=blue:t=fill")
+    r = subprocess.run(
+        [ffmpeg, "-y", "-v", "error", "-f", "lavfi", "-i", filt,
+         "-f", "lavfi", "-i",
+         "sine=frequency=880:duration=2,volume=0:enable='lt(t,1.25)'",
+         "-c:v", enc, "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-shortest", str(path)],
+        capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    return path
+
+
+@pytest.mark.usefixtures("media_tools")
+class TestRenderedLifecycle:
+    """I6-Q Option-B corrective qualification — lifecycle operations,
+    staged subplans, A/V sync and cancellation asserted on decoded
+    output. Same canvas conventions as TestRealAnimRender: source
+    profile = 160x120 exact fit, quadrant centers TL(40,30) TR(120,30)
+    BL(40,90) BR(120,90), 48 frames @24 fps per 2 s clip."""
+
+    def _setup(self, client, dev_ffmpeg, tmp_path, *, dur=2.0,
+               audio=False, synth=None):
+        pid = make_project(client)["id"]
+        t = _tl(client, pid)
+        src = (synth(dev_ffmpeg, tmp_path / "q.mp4") if synth else
+               _quarters(dev_ffmpeg, tmp_path / "q.mp4", dur=dur,
+                         audio=audio))
+        asset = _cas_video(client, pid, src, "q.mp4")
+        _commit(client, pid, "timeline.clip.insert",
+                {"timeline_id": t["id"], "asset_id": asset["id"]})
+        cid = _detail(client, pid, t["id"])["clips"][0]["id"]
+        return pid, t["id"], cid
+
+    def _render(self, client, pid, tid, profile="source"):
+        """Render and return (output path, new rendered-asset id)."""
+        p = _preview(client, pid, "timeline.export",
+                     {"timeline_id": tid, "profile": profile})
+        rt = p["resolved_timeline"]
+        r = _commit(client, pid, "timeline.export",
+                    {"timeline_id": tid, "profile": profile,
+                     "expected_timeline": {"id": tid,
+                                           "revision": rt["revision"]},
+                     "expected_edl_sha": rt["edl_sha256"]})
+        jid = r["job_id"]
+        job = wait_for_job(client, pid, jid, timeout=300)
+        assert job["status"] == "succeeded", job.get("error")
+        items = client.get(f"/api/projects/{pid}/assets").json()["items"]
+        # Correlate deterministically by the job-scoped output name —
+        # project.duplicate can clone an earlier rendered asset into a
+        # project, so "newest by id-diff" is ambiguous.
+        out = next(a for a in items if a["origin"] == "rendered"
+                   and a["uri"].endswith(f"{jid}-export.mp4"))
+        return (Path(client.app.state.settings.data_dir) / out["uri"],
+                out["id"])
+
+    # ---- Q1: lifecycle continuity on decoded output ----
+
+    def test_split_continuity_rendered(self, client, dev_ffmpeg,
+                                       tmp_path):
+        """Q1.1 + Q1.8 — an ease-in-out pos_x segment crossing the
+        split point (tl 30 of 48): after the governed split the render
+        decodes identically at every sampled frame — the right
+        fragment's rebased origin + boundary key reproduce the curve —
+        and the right fragment remains independently animatable."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "ease_in_out"},
+            {"frame": 48, "value": 48.0, "interp": "ease_in_out"}])]})
+        out0, _ = self._render(client, pid, tid)
+        f0 = {n: _frame(out0, n) for n in (0, 15, 30, 40, 47)}
+
+        _commit(client, pid, "timeline.clip.split",
+                {"timeline_id": tid, "clip_id": cid, "at_frame": 30})
+        clips = sorted(_detail(client, pid, tid)["clips"],
+                       key=lambda c: c["start_frames"])
+        assert len(clips) == 2
+        assert clips[0]["start_frames"] == 0
+        assert clips[1]["start_frames"] == 30
+        assert clips[1]["id"] != cid
+
+        out1, _ = self._render(client, pid, tid)
+        # no lost/duplicated boundary frames: same total extent
+        assert engine.probe(out1)["frames"] == 48
+        for n, f in f0.items():
+            assert _img_diff(f, _frame(out1, n)) <= 3, (
+                f"frame {n}: post-split render diverged")
+
+        # Governed edit on the right fragment only — clip-local frame
+        # 10 = tl 40 (frame operand is clip-local; the stored key
+        # lands at channel frame 40 through the fragment's −30 origin).
+        _commit(client, pid, "timeline.anim.set",
+                {"timeline_id": tid, "clip_id": clips[1]["id"],
+                 "param": "pos_x", "frame": 10, "value": 90.0,
+                 "interp": "hold"})
+        out2, _ = self._render(client, pid, tid)
+        # Left-half frames keep their ease values — semantic probes,
+        # not raw diffs: x264 rc-lookahead (~40f) reallocates bits in
+        # earlier frames when later content changes, so cross-edit
+        # renders of identical content differ by up to ~15 LSB.
+        f0p = _frame(out2, 0)
+        assert _is_red(_px(f0p, 10, 30))          # pos 0: TL-red at rest
+        f15 = _frame(out2, 15)
+        assert _is_red(_px(f15, 25, 30))          # pos≈11: red band
+        assert _is_dark(_px(f15, 4, 30))          # pos≈11: vacated edge
+        # Right fragment visibly re-animated: the new key reshapes the
+        # ease segment ending at stored 40 → tl 32 evaluates ≈80.6
+        # (was 35.6) — TL-red's left edge moved well past x=75.
+        f32 = _frame(out2, 32)
+        assert _is_dark(_px(f32, 75, 30))
+        assert _is_red(_px(f32, 100, 30))
+        # tl ≥40 — the hold key engages: pos pinned at 90.
+        for n in (40, 47):
+            f = _frame(out2, n)
+            assert _is_red(_px(f, 95, 30))        # TL-red shifted +90
+            assert _is_dark(_px(f, 85, 30))       # vacated left edge
+
+    def test_positional_move_continuity_rendered(self, client,
+                                                 dev_ffmpeg,
+                                                 tmp_path):
+        """Q1.2 — nonzero positional move: the moved render equals the
+        original render shifted by the move delta (animation phase
+        follows the clip, no restart), with a bare-canvas gap."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch(
+            "pos_x", domain="source_content", keys=[
+                {"frame": 0, "value": 0.0, "interp": "linear"},
+                {"frame": 48, "value": 48.0, "interp": "linear"}])]})
+        self._render(client, pid, tid)
+        _commit(client, pid, "timeline.clip.move",
+                {"timeline_id": tid, "clip_id": cid,
+                 "start_frames": 24})
+        out1, _ = self._render(client, pid, tid)
+        assert engine.probe(out1)["frames"] == 72
+        assert _is_dark(_px(_frame(out1, 12), 40, 30))  # gap is bare
+        # Clip content frame n renders at tl frame n+24 with pos=n
+        # (linear 0→48): semantic probes verify identical animation
+        # phase at the shifted position — robust to rc-lookahead
+        # reallocations across the changed stream length.
+        for n in (0, 15, 30, 47):
+            f = _frame(out1, n + 24)
+            assert _is_red(_px(f, n + 40, 30)), (
+                f"frame {n}: red band not at pos {n}")
+            if n + 120 <= 158:
+                assert _is_green(_px(f, n + 120, 30))
+
+    def test_clip_duplicate_rendered_independent(self, client,
+                                                 dev_ffmpeg, tmp_path):
+        """Q1.3 — governed clip duplication renders an identical
+        animated copy at +48 frames with new channel identities; a
+        governed edit on the duplicate changes only its frames."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "linear"},
+            {"frame": 48, "value": 48.0, "interp": "linear"}])]})
+        _commit(client, pid, "timeline.clip.duplicate",
+                {"timeline_id": tid, "clip_id": cid})
+        clips = sorted(_detail(client, pid, tid)["clips"],
+                       key=lambda c: c["start_frames"])
+        assert len(clips) == 2
+        orig, dup = clips
+        assert dup["id"] != cid and dup["start_frames"] == 48
+        oc = {c["param"]: c["id"] for c in
+              (orig.get("animation") or {}).get("channels") or []}
+        dc = {c["param"]: c["id"] for c in
+              (dup.get("animation") or {}).get("channels") or []}
+        assert oc["pos_x"] != dc["pos_x"]  # independent identities
+
+        out0, _ = self._render(client, pid, tid)
+        # Copy decodes the same animated values at +48 frames — pos=n
+        # at tl frame 48+n. Semantic probes: two clip instances run
+        # through separate graph inputs/encode blocks, so raw pixel
+        # diffs see codec-edge noise (a ±55-LSB band at the blue
+        # quadrant's 2-px edges) while animation values must match.
+        for n in (0, 15, 30, 47):
+            f = _frame(out0, n + 48)
+            assert _is_red(_px(f, n + 40, 30)), (
+                f"dup frame {48 + n}: red band not at pos {n}")
+            if n + 120 <= 158:
+                assert _is_green(_px(f, n + 120, 30))
+
+        _commit(client, pid, "timeline.anim.set",
+                {"timeline_id": tid, "clip_id": dup["id"],
+                 "param": "pos_x", "frame": 0, "value": 80.0,
+                 "interp": "hold", "replace": True})
+        out1, _ = self._render(client, pid, tid)
+        # Original half untouched — semantic probes (pos=n at frame n);
+        # raw diffs would see rc-lookahead reallocations from the
+        # changed dup content in the same stream.
+        for n in (0, 15, 30, 47):
+            f = _frame(out1, n)
+            assert _is_red(_px(f, n + 40, 30))
+            if n + 120 <= 158:
+                assert _is_green(_px(f, n + 120, 30))
+        f70 = _frame(out1, 70)  # dup frame 22: pos held at 80
+        assert _is_red(_px(f70, 90, 30))   # TL-red shifted +80
+        assert _is_dark(_px(f70, 75, 30))  # vacated left edge
+
+    def test_project_duplicate_rendered_independent(self, client,
+                                                    dev_ffmpeg,
+                                                    tmp_path):
+        """Q1.4 — project.duplicate renders identical animated output;
+        an edit inside the copy leaves the source project untouched."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "linear"},
+            {"frame": 48, "value": 48.0, "interp": "linear"}])]})
+        out0, _ = self._render(client, pid, tid)
+
+        r = _commit(client, pid, "project.duplicate", {"name": "Dup"})
+        pid2 = r["duplicate_project_id"]
+        t2 = client.get(f"/api/projects/{pid2}/timelines").json()[0]
+        d2 = _detail(client, pid2, t2["id"])
+        assert t2["id"] != tid and d2["clips"][0]["id"] != cid
+        out1, _ = self._render(client, pid2, t2["id"])
+        for n in (0, 15, 30, 47):
+            assert _img_diff(_frame(out0, n), _frame(out1, n)) <= 3
+
+        cid2 = d2["clips"][0]["id"]
+        _commit(client, pid2, "timeline.anim.set",
+                {"timeline_id": t2["id"], "clip_id": cid2,
+                 "param": "pos_x", "frame": 0, "value": 80.0,
+                 "interp": "hold", "replace": True})
+        out2, _ = self._render(client, pid2, t2["id"])
+        assert _is_red(_px(_frame(out2, 0), 90, 30))  # copy: +80 shift
+        f0o = _frame(out0, 0)  # original render unchanged
+        assert _is_red(_px(f0o, 10, 30))
+        assert not _is_red(_px(f0o, 90, 30))
+        chans = (_detail(client, pid, tid)["clips"][0]
+                 .get("animation") or {}).get("channels") or []
+        pos = next(c for c in chans if c["param"] == "pos_x")
+        assert pos["keys"][0]["value"] == 0.0
+
+    def test_undo_redo_rendered(self, client, dev_ffmpeg, tmp_path):
+        """Q1.5 + Q1.6 — timeline undo/redo restore the rendered
+        animation exactly: baseline → governed anim.set → undo → redo
+        all produce the corresponding decoded output."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "linear"},
+            {"frame": 48, "value": 48.0, "interp": "linear"}])]})
+        # Snapshot-embedding commit: anim rows are set through the
+        # service path AFTER the insert revision — one governed command
+        # (the same construction the I2 undo test uses) embeds them in
+        # the newest revision snapshot that undo restores.
+        _commit(client, pid, "timeline.clip.move",
+                {"timeline_id": tid, "clip_id": cid, "start_frames": 0})
+        out_base, _ = self._render(client, pid, tid)
+
+        _commit(client, pid, "timeline.anim.set",
+                {"timeline_id": tid, "clip_id": cid, "param": "pos_x",
+                 "frame": 0, "value": 80.0, "interp": "hold",
+                 "replace": True})
+        out_edit, _ = self._render(client, pid, tid)
+        assert _is_red(_px(_frame(out_edit, 10), 90, 30))
+
+        _commit(client, pid, "timeline.undo", {"timeline_id": tid})
+        out_undo, _ = self._render(client, pid, tid)
+        for n in (0, 15, 30, 47):
+            assert _img_diff(_frame(out_base, n),
+                             _frame(out_undo, n)) <= 3
+
+        _commit(client, pid, "timeline.redo", {"timeline_id": tid})
+        out_redo, _ = self._render(client, pid, tid)
+        for n in (0, 15, 30, 47):
+            assert _img_diff(_frame(out_edit, n),
+                             _frame(out_redo, n)) <= 3
+
+    def test_backup_restore_rendered(self, client, dev_ffmpeg,
+                                     tmp_path):
+        """Q1.7 — backup export + package import restore the committed
+        animation (format v8 manifest carries anim_channels); the
+        restored project's timeline renders the same frames under a
+        remapped clip identity."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [
+            _qch("pos_x", keys=[
+                {"frame": 0, "value": 0.0, "interp": "linear"},
+                {"frame": 48, "value": 48.0, "interp": "linear"}]),
+            _qch("opacity", static=1.0)]})
+        out0, _ = self._render(client, pid, tid)
+
+        r = _commit(client, pid, "backup.export", {"kind": "backup"})
+        job = wait_for_job(client, pid, r["job_id"], timeout=120)
+        assert job["status"] == "succeeded", job.get("error")
+        pkg = Path(job["result_json"]["package_path"])
+        with zipfile.ZipFile(pkg) as zf:
+            manifest = json.loads(zf.read("manifest.json"))
+        assert manifest["format_version"] == 8
+        assert {row["param"] for row in
+                manifest["entities"]["anim_channels"]} == {
+                    "pos_x", "opacity"}
+
+        imp = client.post("/api/packages/import",
+                          json={"package_path": str(pkg)})
+        assert imp.status_code == 200, imp.text
+        pid2 = imp.json()["project_id"]
+        job = wait_for_job(client, pid2, imp.json()["job_id"],
+                           timeout=120)
+        assert job["status"] == "succeeded", job.get("error")
+        t2 = client.get(f"/api/projects/{pid2}/timelines").json()[0]
+        dc = _detail(client, pid2, t2["id"])["clips"][0]
+        assert dc["id"] != cid  # remapped identity
+        chans = (dc.get("animation") or {}).get("channels") or []
+        assert {c["param"] for c in chans} == {"pos_x", "opacity"}
+        out1, _ = self._render(client, pid2, t2["id"])
+        for n in (0, 15, 30, 47):
+            assert _img_diff(_frame(out0, n), _frame(out1, n)) <= 3
+
+    # ---- Q2: simultaneous channels + staged continuity ----
+
+    def test_simultaneous_channels_rendered(self, client, dev_ffmpeg,
+                                            tmp_path):
+        """Q2.1 — pos_x, scale, rotation and opacity animating
+        simultaneously about a corner anchor: decoded markers agree
+        with the single composed canonical affine at the initial
+        frame, the interior keyframe boundary and the final frame."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [
+            _qch("pos_x", keys=[
+                {"frame": 0, "value": 0.0, "interp": "linear"},
+                {"frame": 24, "value": 20.0, "interp": "linear"},
+                {"frame": 48, "value": 40.0, "interp": "linear"}]),
+            _qch("scale_x", keys=[
+                {"frame": 0, "value": 1.0, "interp": "linear"},
+                {"frame": 48, "value": 0.5, "interp": "linear"}]),
+            _qch("scale_y", keys=[
+                {"frame": 0, "value": 1.0, "interp": "linear"},
+                {"frame": 48, "value": 0.5, "interp": "linear"}]),
+            _qch("rotation_deg", keys=[
+                {"frame": 0, "value": 0.0, "interp": "linear"},
+                {"frame": 48, "value": 90.0, "interp": "linear"}]),
+            _qch("anchor_x", static=0.0), _qch("anchor_y", static=0.0),
+            _qch("opacity", keys=[
+                {"frame": 0, "value": 1.0, "interp": "linear"},
+                {"frame": 48, "value": 0.4, "interp": "linear"}])]})
+        out, _ = self._render(client, pid, tid)
+
+        f0 = _frame(out, 0)  # unmodified layout
+        assert _is_red(_px(f0, 40, 30)) and _is_green(_px(f0, 120, 30))
+
+        # Interior keyframe boundary at cf 24: pos 20, scale .75,
+        # rot 45°, opacity .7 — the TL-red source point (40,30) must
+        # land at the composed-affine prediction.
+        ex, ey = _expected_xy(40, 30, {
+            "pos_x": 20.0, "scale_x": 0.75, "scale_y": 0.75,
+            "rotation_deg": 45.0, "anchor_x": 0.0, "anchor_y": 0.0})
+        f24 = _frame(out, 24)
+        assert _probe_near(f24, ex, ey,
+                           lambda p: p[0] > p[1] + 20
+                           and p[0] > p[2] + 20), (
+            f"red marker expected near ({ex:.0f},{ey:.0f}); "
+            "composed transform diverged")
+
+        # Final frame: pos≈39.2, scale≈0.51, rot≈88°, opacity≈0.41.
+        ex2, ey2 = _expected_xy(40, 30, {
+            "pos_x": 20.0 + (40.0 - 20.0) * 23 / 24,
+            "scale_x": 1.0 - 0.5 * 47 / 48,
+            "scale_y": 1.0 - 0.5 * 47 / 48,
+            "rotation_deg": 90.0 * 47 / 48,
+            "anchor_x": 0.0, "anchor_y": 0.0})
+        f47 = _frame(out, 47)
+        assert _probe_near(f47, ex2, ey2,
+                           lambda p: p[0] > p[1] + 15
+                           and p[0] > p[2] + 15), (
+            f"dimmed red marker expected near ({ex2:.0f},{ey2:.0f})")
+
+    def test_staged_render_matches_uninterrupted(self, client,
+                                                 dev_ffmpeg, tmp_path,
+                                                 monkeypatch):
+        """Q2.2 — ADE_STAGE_MAX_INPUTS=2 with three ever-active sources
+        forces a real ffv1/pcm intermediate stage boundary at tl 36
+        through the ease-in-out pos_x segment; the staged render
+        decodes identically to the uninterrupted render — the
+        anim_cf0 rebase keeps the phase."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "ease_in_out"},
+            {"frame": 48, "value": 48.0, "interp": "ease_in_out"}])]})
+        # Two further UNIQUE sources on overlay lanes, non-overlapping
+        # — max simultaneous 2 (capacity OK) but ever-active 3 → the
+        # window must split inside the animated clip at tl 36.
+        # 160x30 strips letterbox to the canvas's middle band so row 20
+        # still exposes the animated base at every frame.
+        ov = _track(client, pid, tid, kind="overlay", name="ov")
+        b = _quarters(dev_ffmpeg, tmp_path / "b.mp4", dur=0.5,
+                      size="160x30")
+        _commit(client, pid, "timeline.clip.place",
+                {"timeline_id": tid, "track_id": ov["id"],
+                 "asset_id": _cas_video(client, pid, b, "b.mp4")["id"],
+                 "start_frames": 24})
+        ov2 = _track(client, pid, tid, kind="overlay", name="ov2")
+        c = _quarters(dev_ffmpeg, tmp_path / "c.mp4", dur=0.5,
+                      size="160x30")
+        _commit(client, pid, "timeline.clip.place",
+                {"timeline_id": tid, "track_id": ov2["id"],
+                 "asset_id": _cas_video(client, pid, c, "c.mp4")["id"],
+                 "start_frames": 36})
+
+        out0, _ = self._render(client, pid, tid)
+        monkeypatch.setenv("ADE_STAGE_MAX_INPUTS", "2")
+        out1, _ = self._render(client, pid, tid)
+        assert engine.probe(out1)["frames"] == 48
+        # Measured animation phase: TL-red's left edge = rendered pos_x
+        # (row 20 stays above both overlays). Boundary region
+        # 33–40 brackets the tl-36 split: a rebasing bug would restart
+        # the phase at ~0 there; identical edges prove continuity.
+        # Two separate graph invocations decode identical content with
+        # ≤2-px edge-band codec noise — the edge position is the
+        # qualified observable, not LSB equality.
+        def edge(path, n):
+            f = _frame(path, n)
+            for x in range(160):
+                if _is_red(f.getpixel((x, 20))):
+                    return x
+            return None
+        for n in (0, 10, 15, 20, 23, 24, 25, 30, 33, 35, 36, 37, 40, 47):
+            e0, e1 = edge(out0, n), edge(out1, n)
+            assert e0 is not None and e1 is not None
+            assert abs(e0 - e1) <= 2, (
+                f"frame {n}: rendered pos diverges "
+                f"({e0} vs {e1}) across the stage boundary")
+        # continuity across the boundary: ease(36/48) ≈ 40.5 — a
+        # restart would put the staged edge back at ~0.
+        assert 38 <= edge(out1, 36) <= 43
+
+    # ---- Q3: objective A/V sync + N3 automation in transform ----
+
+    def test_av_event_sync(self, client, dev_ffmpeg, tmp_path):
+        """Q3.1 — objective event alignment: a hold-jump pos_x (+60 at
+        tl 30 = 1.25 s) against an 880 Hz pulse starting at source
+        t=1.25 s. Both onsets are MEASURED on the decoded output."""
+        pid, tid, cid = self._setup(
+            client, dev_ffmpeg, tmp_path, synth=_av_pulse)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "hold"},
+            {"frame": 30, "value": 60.0, "interp": "hold"}])]})
+        out, _ = self._render(client, pid, tid)
+
+        # Video event: +60 shift first paints red over the green half
+        # at tl frame 30.
+        fv = next(n for n in range(48)
+                  if _is_red(_px(_frame(out, n), 100, 30)))
+        assert fv == 30
+        # Audio event: first window whose RMS crosses the floor.
+        pcm = _pcm_s16(dev_ffmpeg, out, tmp_path)
+        ta = next(i / 48000
+                  for i in range(0, len(pcm) - 240, 240)
+                  if _rms(pcm, i, i + 240) > 2000)
+        offset = ta - fv / 24.0
+        # Expected 0. Justified bound: AAC encoder priming ≈ 1024–2048
+        # samples (~21–43 ms @48 kHz) + one tl frame (41.7 ms) + onset
+        # window quantization (~10 ms) → |offset| ≤ 0.10 s.
+        assert abs(offset) <= 0.10, (
+            f"A/V event offset {offset * 1000:.0f} ms exceeds the "
+            "justified 100 ms bound")
+
+    def test_n3_automation_gain_rendered(self, client, dev_ffmpeg,
+                                         tmp_path):
+        """Q3.2 + Q3.3 — a step −18 dB lane automation at tl 24 folds
+        into the transformed clip's embedded audio: measured output
+        RMS drops to 10^(−18/20) ≈ 0.126 of the pre-gain level."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path,
+                                    audio=True)
+        _set_anim(client, cid, {"channels": [
+            _qch("pos_x", static=30.0)]})
+        v1 = _detail(client, pid, tid)["tracks"][0]["id"]
+        _commit(client, pid, "timeline.track.automation",
+                {"timeline_id": tid, "track_id": v1,
+                 "points": [{"at_tl_frames": 0, "gain_db": 0},
+                            {"at_tl_frames": 24, "gain_db": -18}],
+                 "interp": "step"})
+        out, _ = self._render(client, pid, tid)
+        pcm = _pcm_s16(dev_ffmpeg, out, tmp_path)
+        early = _rms(pcm, int(0.20 * 48000), int(0.90 * 48000))
+        late = _rms(pcm, int(1.30 * 48000), int(1.90 * 48000))
+        assert early > 1000  # audible base level (440 Hz sine through
+        # the limiter chain: measured ≈2.0 k RMS ≈ −21 dBFS)
+        ratio = late / early
+        # Expected 0.126; bound ±3 dB ≈ [0.09, 0.18] for AAC frame
+        # quantization + resampler ringing at the step boundary
+        # (windows sit ≥0.1 s inside each constant-gain region).
+        assert 0.09 <= ratio <= 0.18, (
+            f"automation gain ratio {ratio:.3f} outside "
+            "[0.09, 0.18] (−18 dB ± 3 dB)")
+
+    # ---- Q4: deterministic animated-export cancellation ----
+
+    def test_animated_export_cancel_cleanup(self, client, dev_ffmpeg,
+                                            tmp_path):
+        """Q4 — a heavy animated export (720p profile → a real geq
+        render taking seconds) is cancelled while RUNNING via the
+        governed jobs API; the terminal state is 'cancelled', no
+        rendered asset is created, and the job work dir is clean."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "linear"},
+            {"frame": 48, "value": 40.0, "interp": "linear"}])]})
+        p = _preview(client, pid, "timeline.export",
+                     {"timeline_id": tid, "profile": "720p"})
+        rt = p["resolved_timeline"]
+        r = _commit(client, pid, "timeline.export",
+                    {"timeline_id": tid, "profile": "720p",
+                     "expected_timeline": {"id": tid,
+                                           "revision": rt["revision"]},
+                     "expected_edl_sha": rt["edl_sha256"]})
+        jid = r["job_id"]
+        # Deterministic admission gate: poll the durable job row until
+        # it leaves 'queued' — the geq 720p render holds 'running' for
+        # ≫ the poll period; a terminal state before 'running' would
+        # mean the job never started.
+        status = "queued"
+        for _ in range(600):
+            job = next(j for j in client.get(
+                f"/api/projects/{pid}/jobs").json() if j["id"] == jid)
+            status = job["status"]
+            if status != "queued":
+                break
+            time.sleep(0.1)
+        assert status == "running", (
+            f"job not admitted to running state (status={status})")
+        resp = client.post(f"/api/jobs/{jid}/cancel")
+        assert resp.status_code == 200, resp.text
+        job = wait_for_job(client, pid, jid, timeout=120)
+        assert job["status"] == "cancelled"
+        items = client.get(f"/api/projects/{pid}/assets").json()["items"]
+        assert not any(a["origin"] == "rendered" for a in items)
+        work = (Path(client.app.state.settings.data_dir)
+                / "jobs" / pid)
+        leftovers = ([f.name for f in work.glob(f"{jid}-*")]
+                     if work.is_dir() else [])
+        assert not leftovers, f"uncleaned export artifacts: {leftovers}"
