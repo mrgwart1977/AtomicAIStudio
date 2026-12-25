@@ -216,6 +216,24 @@ describe("bezier curve contract", () => {
       .toThrow(AnimError);
   });
 
+  it("QM: reflected scale valid; continuous zero touch refused", () => {
+    // entirely-negative reflected-scale curve — VALID
+    const neg = makeChannel("scale_x", [
+      { frame: 0, value: -1, interp: "bezier",
+        curve: { out: { mode: "manual", s: 0.0, w: 0.36 } } },
+      { frame: 10, value: -2, interp: "hold",
+        curve: { in: { mode: "manual", s: 5.6, w: 0.34 } } }]);
+    expect(evaluate(neg, 6)).toBeLessThan(-2);
+    // same-sign positive endpoints, interior extremum touches zero —
+    // the singular state is refused even though no endpoint is zero
+    expect(() => makeChannel("scale_y", [
+      { frame: 0, value: 1, interp: "bezier",
+        curve: { out: { mode: "manual", s: -0.4, w: 1 / 3 } } },
+      { frame: 10, value: 1, interp: "hold",
+        curve: { in: { mode: "manual", s: 0.4, w: 1 / 3 } } }]))
+      .toThrow(AnimError);
+  });
+
   it("easing registry resolves to concrete manual tangents", () => {
     const [out, inn] = easingTangents("ease_in_out", 0, 1, 24);
     for (const sd of [out, inn]) {

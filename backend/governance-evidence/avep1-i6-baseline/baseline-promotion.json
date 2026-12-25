@@ -1,7 +1,7 @@
 {
   "artifact": "avep1-i6-baseline-promotion",
   "schema": "avep1-i6-baseline-promotion/v1",
-  "created_utc": "2026-12-25T17:40:00Z",
+  "created_utc": "2026-12-25T17:41:51Z",
   "authority": "promotion authority: binding AVEP-1-I6-M baseline-promotion authorization (merged-main verification at run 51814184005/1); record publication: bounded documentation-synchronization work package inside the AVEP-2-I1 implementation directive (owner decision L) — record publication is not promotion authorization; the effective promotion occurred before this repository publication and this record is documentary synchronization of an already effective promotion, not a new promotion occurrence; AVEP-2-I1 does not establish or imply the historical I6 promotion; no merge or closure action implied",
   "promotion": {
     "substantive_checkpoint": {

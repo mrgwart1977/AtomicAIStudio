@@ -489,8 +489,13 @@ const checkBezierSegment = (
     }
   }
   if (param === "scale_x" || param === "scale_y") {
+    // Mirrors _check_bezier_segment: mixed signs = continuous
+    // crossing; an extremum within epsilon of zero = continuous touch;
+    // a consistently negative set is a VALID reflected-scale curve.
+    const eps = BOUND_EPS * Math.max(1.0, ...vals.map(Math.abs));
     const pos = vals.map((v) => v > 0.0);
-    if (vals.includes(0.0) || (pos.some(Boolean) && !pos.every(Boolean))) {
+    const touch = vals.some((v) => Math.abs(v) <= eps);
+    if (touch || (pos.some(Boolean) && !pos.every(Boolean))) {
       fail(`${param}: bezier segment frames ${lo.frame}->${hi.frame} ` +
            "crosses or touches zero — a singular scale state cannot " +
            "be authored");

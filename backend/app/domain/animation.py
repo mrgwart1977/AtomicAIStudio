@@ -96,12 +96,19 @@ INTERP_MODES = ("hold", "linear", "ease_in_out", "bezier")
 # metadata (never silently discarded).
 #
 # Weight bound proof (time-monotonicity): with w_in, w_out ∈ [0, 1],
-# normalized control abscissae (0, w_out, 1 − w_in, 1) make
-# B_x'(s) = 3[(1−s)²a + 2(1−s)s(1−a−b) + s²b] ≥ 0 on [0,1] for all
-# a,b ∈ [0,1] (the discriminant (a+b−1)² − ab ≤ 0 since
-# ab ≥ (a+b−1)² for a,b ∈ [0,1]; equality only at a=b=1, s=½ — an
-# isolated flat point, never a sign change). So w ≤ 1 is a COMPLETE
-# time-monotonicity guarantee; w > 1 or w < 0 is malformed.
+# normalized internal control abscissae are a = w_out and
+# b = 1 − w_in ∈ [0, 1], giving
+#     x'(u)/3 = a(1−u)² + 2(b−a)u(1−u) + (1−b)u² .
+# When handles cross (w_in + w_out > 1 → b < a) the middle Bernstein
+# derivative coefficient 2(b−a) is negative, so a coefficientwise
+# argument does NOT suffice. Instead: for fixed u the expression is
+# AFFINE in (a, b), so its minimum over the square [0,1]² occurs at a
+# corner — the four corner values u², 2u(1−u), (1−2u)², (1−u)² are all
+# ≥ 0. x' is therefore nonnegative everywhere and vanishes only at
+# isolated points (e.g. a=b=1, u=½), so x is strictly increasing and
+# uniquely invertible for every valid nonzero-duration segment. w ≤ 1
+# is a COMPLETE time-monotonicity guarantee; w > 1 or w < 0 is
+# malformed.
 TANGENT_MODES = ("manual", "unified", "auto", "linear", "flat")
 TANGENT_SIDES = ("in", "out")
 
@@ -609,10 +616,15 @@ def _check_bezier_segment(param: str, keys: tuple[Keyframe, ...],
                       f"{lo.frame}->{hi.frame} overshoots the maximum "
                       f"{spec.maximum} (reaches {v})")
     if param in ("scale_x", "scale_y"):
-        # Every extremum is known: a mixed-sign or exactly-zero set is
-        # a genuine continuous crossing/touch — a collapsed transform.
+        # Every extremum is known: a mixed-sign set is a continuous
+        # crossing; an extremum within epsilon of zero is a continuous
+        # touch (the singular state is captured even when float
+        # evaluation lands a hair to either side of exact zero). A
+        # consistently negative set is a VALID reflected-scale curve.
+        eps = _BOUND_EPS * max(1.0, max(abs(v) for v in vals))
         pos = [v > 0.0 for v in vals]
-        if 0.0 in vals or (any(pos) and not all(pos)):
+        touch = any(abs(v) <= eps for v in vals)
+        if touch or (any(pos) and not all(pos)):
             _fail(f"{param}: bezier segment frames "
                   f"{lo.frame}->{hi.frame} crosses or touches zero — "
                   "a singular scale state cannot be authored")
@@ -723,12 +735,27 @@ def _with_boundary(keys: tuple[Keyframe, ...], channel: Channel,
     carries the evaluated value and the crossing segment's interp so the
     retained interval stays self-describing.
 
-    Curve-family segments (ease_in_out now, bezier later) get NO plain
-    boundary key: a key inside a curve segment re-parameterizes it and
-    changes the evaluated output. Their continuity comes from the
-    preserved original endpoints (the non-destructive rule); Wave-2
-    curves may add segment metadata via the ``curve`` field."""
+    Curve-family segments (ease_in_out, bezier) get NO plain boundary
+    key: a key inside a curve segment re-parameterizes it and changes
+    the evaluated output. Their continuity comes from the preserved
+    original endpoints (the non-destructive rule)."""
     if any(k.frame == frame for k in keys):
+        return keys
+    # Neighbor-dependent tangent modes (auto: Fritsch–Carlson over the
+    # surrounding keys; linear: secant to the adjacent key) make a new
+    # key a potential neighborhood change that silently re-shapes a
+    # resolved bezier segment — a lifecycle operation must never alter
+    # the visible curve, so no boundary key is inserted while any
+    # bezier segment endpoint still resolves through neighbors. Fixed
+    # tangents (manual, unified, flat) are unaffected by added
+    # neighbors; non-bezier channels carry no tangent semantics at all.
+    def _neighbor_dependent(k: Keyframe, side: str) -> bool:
+        return curve_side(k, side).get("mode", "auto") in (
+            "auto", "linear")
+    if any((k.interp == "bezier" and _neighbor_dependent(k, "out"))
+           or (i > 0 and keys[i - 1].interp == "bezier"
+               and _neighbor_dependent(k, "in"))
+           for i, k in enumerate(keys)):
         return keys
     interp = _segment_interp(channel, frame)
     if interp not in _BOUNDARY_SAFE:
