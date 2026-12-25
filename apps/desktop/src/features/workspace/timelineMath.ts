@@ -158,6 +158,12 @@ export function exportEligibility(detail: TimelineDetail): {
   if (t.muted) {
     return { ok: false, reason: "the populated track is muted" };
   }
+  // I6 — committed animation channels render through the v2 composite
+  // path; ade-edl/1 has no animation.
+  if (laneClips(detail.clips, t.id).some(
+        (c) => (c.animation?.channels?.length ?? 0) > 0)) {
+    return { ok: false, reason: "a clip carries committed animation" };
+  }
   let runEnd = 0;
   for (const c of laneClips(detail.clips, t.id)) {
     if (c.start_frames < runEnd - EPS) {
@@ -184,9 +190,10 @@ export function exportMode(detail: TimelineDetail): {
   mode: "sequential" | "composite" | "blocked";
   lanes: number;
   audio: "none" | "embedded" | "tracks";
+  animated: number;
   reason: string | null;
 } {
-  const none = { audio: "none" as const };
+  const none = { audio: "none" as const, animated: 0 };
   if (detail.clips.length === 0) {
     return { mode: "blocked", lanes: 0, ...none,
              reason: "the timeline holds no clips" };
@@ -200,6 +207,10 @@ export function exportMode(detail: TimelineDetail): {
     return { mode: "blocked", lanes: 0, ...none,
              reason: "no visible lane holds clips — nothing to export" };
   }
+  const visibleIds = new Set(visible.map((t) => t.id));
+  const animated = detail.clips.filter(
+    (c) => c.track_id != null && visibleIds.has(c.track_id)
+        && (c.animation?.channels?.length ?? 0) > 0).length;
   // Audibility mirrors the backend: visible + unmuted + in the solo
   // set when any lane is soloed.
   const soloSet = new Set(
@@ -225,7 +236,7 @@ export function exportMode(detail: TimelineDetail): {
   const audibleVideo = visible.some(
     (t) => t.kind !== "audio" && audible(t));
   return {
-    mode: "composite", lanes: visible.length,
+    mode: "composite", lanes: visible.length, animated,
     audio: audibleAudio ? "tracks" : audibleVideo ? "embedded" : "none",
     reason: null };
 }

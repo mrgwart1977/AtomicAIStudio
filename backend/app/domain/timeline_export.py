@@ -25,6 +25,8 @@ from fractions import Fraction
 from math import ceil as _ceil
 from typing import Any
 
+from app.domain import anim_render
+
 #: Validated initial profile set.
 PROFILES: dict[str, dict[str, Any]] = {
     "source": {"width": None, "height": None,
@@ -290,7 +292,7 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
         occ_end = _ceil(start + extent)  # lane occupancy rule (ceil)
         probe = probes.get(c["clip_id"]) or {}
         has_audio = bool(probe.get("audio"))
-        out_clips.append({
+        entry = {
             "clip_id": c["clip_id"], "sha256": c["sha256"],
             "track_position": int(t["position"]),
             "muted": bool(t.get("muted")),
@@ -300,7 +302,20 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
             "tl_end_s": (start + extent) / tl_fps,
             "in_s": in_s, "dur_s": dur_s,
             "has_audio": has_audio,
-        })
+            # I6 — committed animation state + the geometry the render
+            # expressions evaluate against. `anim_cf0` is the clip-local
+            # frame at stream position 0 (0 here; staged subplans
+            # rebase it when a clip's stream starts mid-clip).
+            "animation": c.get("animation"),
+            "in_frame": in_f,
+            "src_fps_num": src_fps.numerator,
+            "src_fps_den": src_fps.denominator,
+            "src_w": int(src.get("width") or 0),
+            "src_h": int(src.get("height") or 0),
+            "anim_cf0": 0,
+        }
+        anim_render.check_clip_renderable(entry, tl_fps)
+        out_clips.append(entry)
         if has_audio and audible:
             audio_clips[c["clip_id"]] = {
                 "clip_id": c["clip_id"], "sha256": c["sha256"],
@@ -479,8 +494,8 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     """
     W, H = canvas["width"], canvas["height"]
     fps = f"{canvas['fps_num']}/{canvas['fps_den']}"
-    dur = plan["program_frames"] / Fraction(canvas["fps_num"],
-                                            canvas["fps_den"])
+    tl_fps = Fraction(canvas["fps_num"], canvas["fps_den"])
+    dur = plan["program_frames"] / tl_fps
     dur_s = _flt(float(dur))
     clips = plan["clips"]
     a_inputs = plan.get("audio_clips") or []
@@ -525,6 +540,10 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     for i, c in enumerate(clips):
         in_s = float(c["in_s"])
         end_s = float(c["in_s"] + c["dur_s"])
+        # I6 — committed animation renders through the geq inverse-
+        # affine remap on a transparent canvas-padded frame; None keeps
+        # the byte-identical legacy fit chain (IA-R04).
+        achain = anim_render.clip_chain(c, canvas, tl_fps)
         parts.append(
             f"[{vspec(paths[c['clip_id']])}]trim="
             f"start={_flt(in_s)}:end={_flt(end_s)},"
@@ -534,14 +553,19 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
             # everything not starting at the origin (eof_action=pass).
             f"setpts=PTS-STARTPTS+{_flt(c['tl_start_s'])}/TB,"
             f"fps={fps},"
-            f"scale=w={W}:h={H}:force_original_aspect_ratio=decrease"
-            f"[c{i}]")
+            + (achain if achain is not None else
+               f"scale=w={W}:h={H}:force_original_aspect_ratio=decrease")
+            + f"[c{i}]")
         nxt = "v" if i == len(clips) - 1 else f"o{i}"
         # Frame-index window [S, E): n is the output frame number at the
         # timeline rate — exact, no float-second boundary leak.
+        # Animated clips already sit on a full-canvas RGBA frame — the
+        # overlay position is the canvas origin (the geq remap carries
+        # the whole placement + transform).
+        pos = "x=0:y=0" if achain is not None else \
+            "x=(main_w-overlay_w)/2:y=(main_h-overlay_h)/2"
         parts.append(
-            f"[{cur}][c{i}]overlay=x=(main_w-overlay_w)/2:"
-            f"y=(main_h-overlay_h)/2:eof_action=pass:"
+            f"[{cur}][c{i}]overlay={pos}:eof_action=pass:"
             f"enable='gte(n,{c['start_frame']})"
             f"*lt(n,{c['occ_end_frame']})'[{nxt}]")
         cur = nxt
@@ -549,7 +573,6 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     # becomes a full-timeline stream via sample-exact leading silence,
     # then amix duration=first against a full-length silent base.
     a_inputs = plan.get("audio_clips") or []
-    tl_fps = Fraction(plan["fps_num"], plan["fps_den"])
     for a in a_inputs:
         a["stream"] = aspec(paths[a["clip_id"]])
     if a_inputs:
@@ -868,6 +891,9 @@ def stage_subplan(plan: dict, F: int, M: int) -> dict:
         nc["occ_end_frame"] = int(min(e, Mf) - Ff)
         nc["tl_start_s"] = (max(s, Ff) - Ff) / tl_fps
         nc["tl_end_s"] = (min(e, Mf) - Ff) / tl_fps
+        # I6 — clip-local animation frame at this stage's stream
+        # position 0 = consumed clip-local frames (integer tl frames).
+        nc["anim_cf0"] = int(c.get("anim_cf0") or 0) + int(skip)
         clips.append(nc)
     audio: list[dict[str, Any]] = []
     for a in plan.get("audio_clips") or []:

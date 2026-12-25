@@ -34,7 +34,8 @@ from typing import Any
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.db.models import (Asset, AssetVersion, EntityRevision, Scene, Shot,
+from app.db.models import (AnimChannel, Asset, AssetVersion,
+                           EntityRevision, Scene, Shot,
                            Timeline, TimelineClip, TimelineCrossfade,
                            TimelineTrack, new_id, utcnow)
 
@@ -1964,6 +1965,14 @@ def v1_layout_reason(session: Session, tl: Timeline) -> str | None:
     if t.muted:
         return ("the populated track is muted — ade-edl/1 has no "
                 "mute flag and would export sound")
+    lane_clips = track_clips(session, t.id)
+    if (session.query(AnimChannel.id)
+            .filter(AnimChannel.clip_id.in_([c.id for c in lane_clips]))
+            .first() is not None):
+        # I6 — committed animation channels render through the v2
+        # composite path; v1 would silently drop them.
+        return ("a clip carries committed animation channels — "
+                "ade-edl/1 has no animation; use ade-edl/2")
     run_end = Fraction(0)
     for c in track_clips(session, t.id):
         if Fraction(c.start_frames) < run_end:
