@@ -149,6 +149,7 @@ CommandType = Literal[
     "timeline.anim.set", "timeline.anim.delete",
     "timeline.anim.move", "timeline.anim.enable",
     "timeline.anim.reset", "timeline.anim.interp",
+    "timeline.anim.curve",
     "timeline.anim.batch",
     "timeline.export",
 ]

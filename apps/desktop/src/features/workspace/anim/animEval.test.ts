@@ -16,14 +16,17 @@ import {
   canonicalJson,
   channelFromJson,
   channelToJson,
+  checkCurveDict,
   convertFrame,
   duplicateChannel,
+  easingTangents,
   evaluate,
   evaluateTransform,
   isNeutral,
   makeChannel,
   moveChannel,
   REL_TOL,
+  resolveTangent,
   splitChannel,
   transformMatrix,
   trimChannel,
@@ -148,5 +151,105 @@ describe("shared conformance vectors", () => {
         }
       }
     }
+  });
+});
+
+/* ── AVEP-2-I1 — bezier curve contract (mirrors test_avep2_i1_curves) ── */
+describe("bezier curve contract", () => {
+  it("manual tangents reproduce a straight ramp", () => {
+    const ch = makeChannel("pos_x", [
+      { frame: 0, value: 0, interp: "bezier",
+        curve: { out: { mode: "manual", s: 1.0, w: 1 / 3 } } },
+      { frame: 10, value: 10, interp: "hold",
+        curve: { in: { mode: "manual", s: 1.0, w: 1 / 3 } } }]);
+    for (let f = 0; f <= 10; f++) expect(evaluate(ch, f)).toBeCloseTo(f, 9);
+  });
+
+  it("flat/flat reproduces the ease_in_out smoothstep", () => {
+    const bez = makeChannel("pos_x", [
+      { frame: 0, value: 0, interp: "bezier",
+        curve: { out: { mode: "flat" } } },
+      { frame: 10, value: 10, interp: "hold",
+        curve: { in: { mode: "flat" } } }]);
+    const eio = makeChannel("pos_x", [
+      { frame: 0, value: 0, interp: "ease_in_out" },
+      { frame: 10, value: 10, interp: "hold" }]);
+    for (let f = 0; f <= 10; f++) {
+      expect(Math.abs(evaluate(bez, f) - evaluate(eio, f)))
+        .toBeLessThanOrEqual(ABS_TOL);
+    }
+  });
+
+  it("auto tangent is Fritsch-Carlson: zero at interior extrema", () => {
+    const keys = [
+      { frame: 0, value: 0, interp: "bezier" as const },
+      { frame: 10, value: 10, interp: "bezier" as const },
+      { frame: 20, value: 0, interp: "hold" as const }];
+    expect(resolveTangent(keys, 1, "in")[0]).toBe(0);
+    expect(resolveTangent(keys, 1, "out")[0]).toBe(0);
+  });
+
+  it("curve validation refusals", () => {
+    expect(() => makeChannel("pos_x", [
+      { frame: 0, value: 0, interp: "bezier",
+        curve: { out: { mode: "manual", s: 1.0, w: 1.5 } } },
+      { frame: 10, value: 10, interp: "hold" }])).toThrow(AnimError);
+    expect(() => checkCurveDict(
+      { out: { mode: "auto", s: 0 } })).toThrow(AnimError);
+    expect(() => checkCurveDict(
+      { in: { mode: "unified", s: 1, w: 0.3 },
+        out: { mode: "unified", s: 2, w: 0.3 } })).toThrow(AnimError);
+  });
+
+  it("bounded param overshoot and scale zero-crossing refuse", () => {
+    expect(() => makeChannel("opacity", [
+      { frame: 0, value: 0.5, interp: "bezier",
+        curve: { out: { mode: "manual", s: -2.0, w: 0.4 } } },
+      { frame: 10, value: 0.5, interp: "hold",
+        curve: { in: { mode: "manual", s: 0.0, w: 0.4 } } }]))
+      .toThrow(AnimError);
+    expect(() => makeChannel("scale_x", [
+      { frame: 0, value: 1, interp: "bezier",
+        curve: { out: { mode: "manual", s: -1.0, w: 0.9 } } },
+      { frame: 10, value: -1, interp: "hold",
+        curve: { in: { mode: "manual", s: -1.0, w: 0.9 } } }]))
+      .toThrow(AnimError);
+  });
+
+  it("QM: reflected scale valid; continuous zero touch refused", () => {
+    // entirely-negative reflected-scale curve — VALID
+    const neg = makeChannel("scale_x", [
+      { frame: 0, value: -1, interp: "bezier",
+        curve: { out: { mode: "manual", s: 0.0, w: 0.36 } } },
+      { frame: 10, value: -2, interp: "hold",
+        curve: { in: { mode: "manual", s: 5.6, w: 0.34 } } }]);
+    expect(evaluate(neg, 6)).toBeLessThan(-2);
+    // same-sign positive endpoints, interior extremum touches zero —
+    // the singular state is refused even though no endpoint is zero
+    expect(() => makeChannel("scale_y", [
+      { frame: 0, value: 1, interp: "bezier",
+        curve: { out: { mode: "manual", s: -0.4, w: 1 / 3 } } },
+      { frame: 10, value: 1, interp: "hold",
+        curve: { in: { mode: "manual", s: 0.4, w: 1 / 3 } } }]))
+      .toThrow(AnimError);
+  });
+
+  it("easing registry resolves to concrete manual tangents", () => {
+    const [out, inn] = easingTangents("ease_in_out", 0, 1, 24);
+    for (const sd of [out, inn]) {
+      expect(sd.mode).toBe("manual");
+      expect(sd.w).toBeGreaterThanOrEqual(0);
+      expect(sd.w).toBeLessThanOrEqual(1);
+    }
+    expect(() => easingTangents("nope", 0, 1, 24)).toThrow(AnimError);
+  });
+
+  it("unknown interp evaluates honestly — refuses, not coerced", () => {
+    const ch = makeChannel("pos_x", [
+      { frame: 0, value: 0, interp: "linear" },
+      { frame: 10, value: 10, interp: "linear" }]);
+    const bad = { ...ch, keys: ch.keys.map((k, i) =>
+      i === 0 ? { ...k, interp: "bogus" as never } : k) };
+    expect(() => evaluate(bad, 5)).toThrow(AnimError);
   });
 });

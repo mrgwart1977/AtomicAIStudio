@@ -35,8 +35,9 @@ Lifecycle (IA-R03): all stored keyframes survive trim and split, so the
 retained interval evaluates identically to the original (the keys that
 shape a boundary-crossing segment are never deleted). Boundary
 keyframes are inserted so each retained interval is self-describing;
-future curve types may additionally carry segment metadata in the
-reserved ``curve`` field instead of relying on boundary keys alone.
+curve-family segments (``bezier``) carry their tangent metadata in the
+``curve`` field on the endpoint keys and get NO boundary key — their
+continuity comes from the preserved original endpoints.
 """
 from __future__ import annotations
 
@@ -47,7 +48,92 @@ from fractions import Fraction
 from typing import Any
 
 TIME_DOMAINS = ("clip_local", "source_content", "composition", "normalized")
-INTERP_MODES = ("hold", "linear", "ease_in_out")
+INTERP_MODES = ("hold", "linear", "ease_in_out", "bezier")
+
+# ── AVEP-2-I1 — advanced interpolation contract ──────────────────────
+#
+# ``interp`` still belongs to the SEGMENT LEAVING a keyframe; tangent
+# metadata belongs to the relevant ENDPOINT and rides the keyframe's
+# ``curve`` field (reserved since I1). One canonical representation —
+# no separately stored normalized control points: each side is
+#
+#     {"mode": <TANGENT_MODE>, "s": <slope>, "w": <weight>}
+#
+# where ``s`` is the value-units-per-frame slope of the tangent handle
+# and ``w`` the fraction of the segment's frame span the handle
+# extends. A bezier segment lo→hi (span = hi.frame − lo.frame) has
+# control points
+#
+#     P0 = (lo.frame, lo.value)
+#     P1 = P0 + w_out·span·(1, s_out)
+#     P2 = P3 − w_in·span·(1, s_in)
+#     P3 = (hi.frame, hi.value)
+#
+# evaluated parametrically: the frame-to-curve-parameter inversion is
+# the bounded solver below — the Bézier parameter is NEVER assumed to
+# equal normalized timeline time.
+#
+# Tangent modes (per side):
+#   manual   — authored (s, w) stored.
+#   unified  — authored (s, w) stored; the linkage mode: BOTH sides of
+#              the key must be unified and carry the same slope (C1).
+#              Weights stay per-side.
+#   auto     — derived at evaluation: Fritsch–Carlson/PCHIP slope
+#              (weighted harmonic mean of the adjacent secants, zero at
+#              local extrema and constant neighbours — monotonicity
+#              preserving, no accidental overshoot). Boundary keys use
+#              the adjacent secant. Weight is DERIVED_WEIGHT.
+#   linear   — derived: the slope of the adjacent segment's secant
+#              (right segment for "out", left for "in"); a first key's
+#              "in" or a last key's "out" resolves to 0. Weight is
+#              DERIVED_WEIGHT.
+#   flat     — derived: slope 0 at the endpoint. Weight is
+#              DERIVED_WEIGHT.
+#
+# A key without ``curve`` (or without the relevant side) defaults to
+# ``auto`` for a bezier segment — and stays inert otherwise. ``curve``
+# on a key whose adjacent segment is not bezier is preserved inert
+# metadata (never silently discarded).
+#
+# Weight bound proof (time-monotonicity): with w_in, w_out ∈ [0, 1],
+# normalized internal control abscissae are a = w_out and
+# b = 1 − w_in ∈ [0, 1], giving
+#     x'(u)/3 = a(1−u)² + 2(b−a)u(1−u) + (1−b)u² .
+# When handles cross (w_in + w_out > 1 → b < a) the middle Bernstein
+# derivative coefficient 2(b−a) is negative, so a coefficientwise
+# argument does NOT suffice. Instead: for fixed u the expression is
+# AFFINE in (a, b), so its minimum over the square [0,1]² occurs at a
+# corner — the four corner values u², 2u(1−u), (1−2u)², (1−u)² are all
+# ≥ 0. x' is therefore nonnegative everywhere and vanishes only at
+# isolated points (e.g. a=b=1, u=½), so x is strictly increasing and
+# uniquely invertible for every valid nonzero-duration segment. w ≤ 1
+# is a COMPLETE time-monotonicity guarantee; w > 1 or w < 0 is
+# malformed.
+TANGENT_MODES = ("manual", "unified", "auto", "linear", "flat")
+TANGENT_SIDES = ("in", "out")
+
+# Control distance for derived tangents — one third of the segment run,
+# the standard Hermite control distance.
+DERIVED_WEIGHT = 1.0 / 3.0
+
+# Built-in deterministic easing registry — canonical unit-segment
+# control points (x1,y1,x2,y2) of the cubic-bezier easing curve.
+# Applying an easing resolves these to concrete manual (s, w) tangents
+# for the actual segment's span and value delta — inspectable canonical
+# curve data, not an opaque preset.
+EASINGS: dict[str, tuple[tuple[float, float], tuple[float, float]]] = {
+    "ease_in":      ((0.42, 0.0),  (1.0, 1.0)),
+    "ease_out":     ((0.0, 0.0),   (0.58, 1.0)),
+    "ease_in_out":  ((0.42, 0.0),  (0.58, 1.0)),
+    "anticipation": ((0.36, 0.0),  (0.66, -0.56)),
+    "overshoot":    ((0.34, 1.56), (0.64, 1.0)),
+}
+
+# Bound-comparison tolerance for continuous-domain curve validation —
+# a curve may exceed a parameter bound by less than this epsilon only
+# because of float rounding at an exact-limit extremum (conformance
+# tolerance is abs 1e-6; this epsilon is strictly inside it).
+_BOUND_EPS = 1e-9
 
 ABS_TOL = 1e-6
 REL_TOL = 1e-9
@@ -209,7 +295,7 @@ class Keyframe:
     frame: int
     value: float
     interp: str = "linear"
-    curve: dict | None = None  # reserved — future bezier/ease metadata
+    curve: dict | None = None  # AVEP-2-I1 tangent metadata {"in","out"}
     id: str | None = None
 
 
@@ -243,7 +329,7 @@ class Channel:
             if spec.maximum is not None and f > spec.maximum:
                 _fail(f"{self.param}: static value above maximum")
         prev = -1
-        for k in self.keys:
+        for i, k in enumerate(self.keys):
             if isinstance(k.frame, bool) or not isinstance(k.frame, int):
                 _fail("keyframe frame must be an integer")
             if k.frame < 0:
@@ -260,6 +346,11 @@ class Channel:
                 _fail(f"{self.param}: keyframe value below minimum")
             if spec.maximum is not None and f > spec.maximum:
                 _fail(f"{self.param}: keyframe value above maximum")
+            if k.curve is not None:
+                _check_curve(k)
+        for i in range(len(self.keys) - 1):
+            if self.keys[i].interp == "bezier":
+                _check_bezier_segment(self.param, self.keys, i)
 
 
 def make_channel(param: str, keys: list[Keyframe] | tuple[Keyframe, ...],
@@ -300,9 +391,14 @@ def evaluate(channel: Channel, frame: int) -> float:
     if lo.interp == "hold":
         return lo.value
     t = (frame - lo.frame) / (keys[hi].frame - lo.frame)
+    if lo.interp == "linear":
+        return lo.value + t * (keys[hi].value - lo.value)
     if lo.interp == "ease_in_out":
         t = t * t * (3.0 - 2.0 * t)
-    return lo.value + t * (keys[hi].value - lo.value)
+        return lo.value + t * (keys[hi].value - lo.value)
+    if lo.interp == "bezier":
+        return bezier_segment(keys, hi - 1, t)
+    _fail(f"unknown interp '{lo.interp}'")
 
 
 def evaluate_transform(channels: dict[str, Channel], frame: int) -> dict[str, float]:
@@ -312,6 +408,265 @@ def evaluate_transform(channels: dict[str, Channel], frame: int) -> dict[str, fl
         if name not in PARAMS:
             _fail(f"channel on unknown parameter '{name}'")
         out[name] = evaluate(ch, frame)
+    return out
+
+
+# ── Tangent engine (AVEP-2-I1) ───────────────────────────────────────
+
+
+def _secant(keys: tuple[Keyframe, ...], i: int) -> float:
+    """Slope of segment keys[i]→keys[i+1] in value-units per frame."""
+    return ((keys[i + 1].value - keys[i].value)
+            / (keys[i + 1].frame - keys[i].frame))
+
+
+def _auto_slope(keys: tuple[Keyframe, ...], i: int) -> float:
+    """Deterministic automatic tangent slope at keys[i].
+
+    Fritsch–Carlson/PCHIP: the weighted harmonic mean of the adjacent
+    secants (weights 2h_next+h_prev and h_next+2h_prev handle unequal
+    spacing); 0 at local extrema, opposite-sign or zero secants — the
+    monotonicity-preserving rule that prevents accidental overshoot.
+    Boundary keys take the adjacent secant.
+    """
+    n = len(keys)
+    if n < 2:
+        return 0.0
+    if i == 0:
+        return _secant(keys, 0)
+    if i == n - 1:
+        return _secant(keys, n - 2)
+    dl, dr = _secant(keys, i - 1), _secant(keys, i)
+    if dl == 0.0 or dr == 0.0 or (dl < 0) != (dr < 0):
+        return 0.0
+    hl = keys[i].frame - keys[i - 1].frame
+    hr = keys[i + 1].frame - keys[i].frame
+    w1 = 2.0 * hr + hl
+    w2 = hr + 2.0 * hl
+    return (w1 + w2) / (w1 / dl + w2 / dr)
+
+
+def curve_side(key: Keyframe, side: str) -> dict:
+    """The normalized ``curve[side]`` spec — absent → ``auto``."""
+    c = key.curve
+    if not isinstance(c, dict):
+        return {"mode": "auto"}
+    sd = c.get(side)
+    return sd if isinstance(sd, dict) else {"mode": "auto"}
+
+
+def resolve_tangent(keys: tuple[Keyframe, ...], i: int, side: str
+                    ) -> tuple[float, float]:
+    """Resolved (slope, weight) for keys[i]'s ``side`` — the single
+    authoritative derivation shared by evaluation, parameter-domain
+    validation and governed-edit effect reporting. Assumes a validated
+    channel (mode/members checked by _check_curve)."""
+    sd = curve_side(keys[i], side)
+    mode = sd.get("mode", "auto")
+    if mode in ("manual", "unified"):
+        return sd["s"], sd["w"]
+    if mode == "flat":
+        return 0.0, DERIVED_WEIGHT
+    if mode == "linear":
+        if side == "out":
+            s = _secant(keys, i) if i + 1 < len(keys) else 0.0
+        else:
+            s = _secant(keys, i - 1) if i > 0 else 0.0
+        return s, DERIVED_WEIGHT
+    return _auto_slope(keys, i), DERIVED_WEIGHT
+
+
+def _invert_bezier_time(x1: float, x2: float, u: float) -> float:
+    """Solve B_x(s) = u for s — deterministic fixed-iteration bracketed
+    inversion (48 bisection halvings → ~2⁻⁴⁹ residual bound, far inside
+    the conformance tolerance). B_x is monotonic for validated curves
+    (w ∈ [0,1] proof in the module contract) so the bracket always
+    contracts; endpoints are never reached here (u ∈ (0,1))."""
+    lo, hi = 0.0, 1.0
+    for _ in range(48):
+        s = 0.5 * (lo + hi)
+        t = 1.0 - s
+        xs = 3.0 * t * t * s * x1 + 3.0 * t * s * s * x2 + s * s * s
+        if xs < u:
+            lo = s
+        else:
+            hi = s
+    return 0.5 * (lo + hi)
+
+
+def bezier_segment(keys: tuple[Keyframe, ...], i: int, u: float) -> float:
+    """Value of the bezier segment keys[i]→keys[i+1] at normalized
+    segment time u ∈ (0,1) — exact endpoints, deterministic segment
+    selection, no linear fallback."""
+    lo, hi = keys[i], keys[i + 1]
+    span = hi.frame - lo.frame
+    so, wo = resolve_tangent(keys, i, "out")
+    si, wi = resolve_tangent(keys, i + 1, "in")
+    s = _invert_bezier_time(wo, 1.0 - wi, u)
+    t = 1.0 - s
+    y1 = lo.value + wo * span * so
+    y2 = hi.value - wi * span * si
+    return (t * t * t * lo.value + 3.0 * t * t * s * y1
+            + 3.0 * t * s * s * y2 + s * s * s * hi.value)
+
+
+# ── Curve validation ─────────────────────────────────────────────────
+
+
+def _check_side(sd: Any, where: str) -> None:
+    if not isinstance(sd, dict):
+        _fail(f"curve.{where} must be an object")
+    extra = set(sd) - {"mode", "s", "w"}
+    if extra:
+        _fail(f"curve.{where}: unknown field(s) "
+              + ", ".join(sorted(extra)))
+    mode = sd.get("mode")
+    if mode not in TANGENT_MODES:
+        _fail(f"curve.{where}: unknown tangent mode {mode!r}")
+    if mode in ("manual", "unified"):
+        if "s" not in sd or "w" not in sd:
+            _fail(f"curve.{where}: {mode} tangents require s and w")
+        _finite_number(sd["s"], f"curve.{where}.s")
+        w = _finite_number(sd["w"], f"curve.{where}.w")
+        if not 0.0 <= w <= 1.0:
+            _fail(f"curve.{where}.w: {w} outside [0,1] — the handle "
+                  "would cross the segment endpoint (non-monotonic "
+                  "time geometry)")
+    elif "s" in sd or "w" in sd:
+        _fail(f"curve.{where}: derived mode '{mode}' carries no stored "
+              "s/w — redundant authoritative state")
+
+
+def _check_curve(k: Keyframe) -> None:
+    c = k.curve
+    if not isinstance(c, dict):
+        _fail("curve must be an object")
+    extra = set(c) - set(TANGENT_SIDES)
+    if extra:
+        _fail(f"curve: unknown side(s) {', '.join(sorted(extra))}")
+    si = c.get("in")
+    so = c.get("out")
+    if si is not None:
+        _check_side(si, "in")
+    if so is not None:
+        _check_side(so, "out")
+    # Linkage: unified is pairwise — both sides, identical slope.
+    mi = (si or {}).get("mode")
+    mo = (so or {}).get("mode")
+    if "unified" in (mi, mo):
+        if mi != "unified" or mo != "unified":
+            _fail("unified tangents must apply to both sides of a key")
+        if si["s"] != so["s"]:
+            _fail("unified tangents require equal stored slopes")
+
+
+def _bezier_y_extrema(keys: tuple[Keyframe, ...], i: int) -> list[float]:
+    """All candidate range values of B_y over the segment — endpoints
+    plus every interior stationary point (B_y' is quadratic; roots are
+    analytic, no sampling)."""
+    lo, hi = keys[i], keys[i + 1]
+    span = hi.frame - lo.frame
+    so, wo = resolve_tangent(keys, i, "out")
+    si, wi = resolve_tangent(keys, i + 1, "in")
+    y0, y3 = lo.value, hi.value
+    y1 = y0 + wo * span * so
+    y2 = y3 - wi * span * si
+    d0, d1, d2 = y1 - y0, y2 - y1, y3 - y2
+    vals = [y0, y3]
+    a = d0 - 2.0 * d1 + d2
+    b = 2.0 * (d1 - d0)
+    roots: list[float] = []
+    if a == 0.0:
+        if b != 0.0:
+            roots.append(-d0 / b)
+    else:
+        disc = b * b - 4.0 * a * d0
+        if disc > 0.0:
+            r = math.sqrt(disc)
+            roots += [(-b + r) / (2.0 * a), (-b - r) / (2.0 * a)]
+        elif disc == 0.0:
+            roots.append(-b / (2.0 * a))
+    for s in roots:
+        if 0.0 < s < 1.0:
+            t = 1.0 - s
+            vals.append(t * t * t * y0 + 3.0 * t * t * s * y1
+                        + 3.0 * t * s * s * y2 + s * s * s * y3)
+    return vals
+
+
+def _check_bezier_segment(param: str, keys: tuple[Keyframe, ...],
+                          i: int) -> None:
+    """Continuous parameter-domain validation for the bezier segment
+    keys[i]→keys[i+1] — analytic extrema, not frame sampling."""
+    lo, hi = keys[i], keys[i + 1]
+    spec = PARAMS[param]
+    vals = _bezier_y_extrema(keys, i)
+    if spec.minimum is not None:
+        eps = _BOUND_EPS * max(1.0, abs(spec.minimum))
+        for v in vals:
+            if v < spec.minimum - eps:
+                _fail(f"{param}: bezier segment frames "
+                      f"{lo.frame}->{hi.frame} overshoots the minimum "
+                      f"{spec.minimum} (reaches {v})")
+    if spec.maximum is not None:
+        eps = _BOUND_EPS * max(1.0, abs(spec.maximum))
+        for v in vals:
+            if v > spec.maximum + eps:
+                _fail(f"{param}: bezier segment frames "
+                      f"{lo.frame}->{hi.frame} overshoots the maximum "
+                      f"{spec.maximum} (reaches {v})")
+    if param in ("scale_x", "scale_y"):
+        # Every extremum is known: a mixed-sign set is a continuous
+        # crossing; an extremum within epsilon of zero is a continuous
+        # touch (the singular state is captured even when float
+        # evaluation lands a hair to either side of exact zero). A
+        # consistently negative set is a VALID reflected-scale curve.
+        eps = _BOUND_EPS * max(1.0, max(abs(v) for v in vals))
+        pos = [v > 0.0 for v in vals]
+        touch = any(abs(v) <= eps for v in vals)
+        if touch or (any(pos) and not all(pos)):
+            _fail(f"{param}: bezier segment frames "
+                  f"{lo.frame}->{hi.frame} crosses or touches zero — "
+                  "a singular scale state cannot be authored")
+
+
+def check_curve_dict(curve: Any) -> dict | None:
+    """Structural validation for a staged ``curve`` payload — the same
+    rules _check_curve enforces on stored state. Returns the dict for
+    storage; ``None`` passes through (no metadata)."""
+    if curve is None:
+        return None
+    _check_curve(Keyframe(frame=0, value=0.0, curve=curve))
+    return curve
+
+
+def easing_tangents(name: str, v0: float, v1: float, span: int
+                    ) -> tuple[dict, dict]:
+    """Resolve a built-in easing to concrete manual (s, w) side specs
+    for a segment (v0→v1 over ``span`` frames) — deterministic, so the
+    governed proposal shows the exact authored curve data."""
+    if name not in EASINGS:
+        _fail(f"unknown easing '{name}' — supported: "
+              + ", ".join(sorted(EASINGS)))
+    (x1, y1), (x2, y2) = EASINGS[name]
+    dv = v1 - v0
+    so = y1 * dv / (x1 * span) if x1 > 0.0 else 0.0
+    si = (1.0 - y2) * dv / ((1.0 - x2) * span) if x2 < 1.0 else 0.0
+    return ({"mode": "manual", "s": so, "w": x1},
+            {"mode": "manual", "s": si, "w": 1.0 - x2})
+
+
+def derived_tangent_report(keys: tuple[Keyframe, ...], i: int
+                           ) -> list[dict]:
+    """Resolved tangent state for keys[i] — the inspectable readout of
+    each side's mode and effective (s,w) after derivation, for the
+    governed surface and effect reporting."""
+    out = []
+    for side in ("in", "out"):
+        sd = curve_side(keys[i], side)
+        s, w = resolve_tangent(keys, i, side)
+        out.append({"side": side, "mode": sd.get("mode", "auto"),
+                    "s": s, "w": w})
     return out
 
 
@@ -380,12 +735,27 @@ def _with_boundary(keys: tuple[Keyframe, ...], channel: Channel,
     carries the evaluated value and the crossing segment's interp so the
     retained interval stays self-describing.
 
-    Curve-family segments (ease_in_out now, bezier later) get NO plain
-    boundary key: a key inside a curve segment re-parameterizes it and
-    changes the evaluated output. Their continuity comes from the
-    preserved original endpoints (the non-destructive rule); Wave-2
-    curves may add segment metadata via the ``curve`` field."""
+    Curve-family segments (ease_in_out, bezier) get NO plain boundary
+    key: a key inside a curve segment re-parameterizes it and changes
+    the evaluated output. Their continuity comes from the preserved
+    original endpoints (the non-destructive rule)."""
     if any(k.frame == frame for k in keys):
+        return keys
+    # Neighbor-dependent tangent modes (auto: Fritsch–Carlson over the
+    # surrounding keys; linear: secant to the adjacent key) make a new
+    # key a potential neighborhood change that silently re-shapes a
+    # resolved bezier segment — a lifecycle operation must never alter
+    # the visible curve, so no boundary key is inserted while any
+    # bezier segment endpoint still resolves through neighbors. Fixed
+    # tangents (manual, unified, flat) are unaffected by added
+    # neighbors; non-bezier channels carry no tangent semantics at all.
+    def _neighbor_dependent(k: Keyframe, side: str) -> bool:
+        return curve_side(k, side).get("mode", "auto") in (
+            "auto", "linear")
+    if any((k.interp == "bezier" and _neighbor_dependent(k, "out"))
+           or (i > 0 and keys[i - 1].interp == "bezier"
+               and _neighbor_dependent(k, "in"))
+           for i, k in enumerate(keys)):
         return keys
     interp = _segment_interp(channel, frame)
     if interp not in _BOUNDARY_SAFE:

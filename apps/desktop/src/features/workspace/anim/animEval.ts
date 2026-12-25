@@ -14,8 +14,43 @@
 
 export const TIME_DOMAINS = ["clip_local", "source_content", "composition", "normalized"] as const;
 export type TimeDomain = (typeof TIME_DOMAINS)[number];
-export const INTERP_MODES = ["hold", "linear", "ease_in_out"] as const;
+export const INTERP_MODES = ["hold", "linear", "ease_in_out", "bezier"] as const;
 export type InterpMode = (typeof INTERP_MODES)[number];
+
+/* ── AVEP-2-I1 — tangent engine mirror ────────────────────────────────
+ * Mirrors backend/app/domain/animation.py exactly: tangent metadata is
+ * per-endpoint (`curve` on the keyframe), the canonical representation
+ * is (s slope in value-units/frame, w weight as a fraction of the
+ * segment's frame span), w ∈ [0,1] is the complete monotonic-time
+ * guarantee, derived modes store no s/w, and the frame→curve-parameter
+ * inversion is the identical fixed-iteration bisection.
+ */
+export const TANGENT_MODES = ["manual", "unified", "auto", "linear", "flat"] as const;
+export type TangentMode = (typeof TANGENT_MODES)[number];
+export type TangentSide = "in" | "out";
+export const DERIVED_WEIGHT = 1.0 / 3.0;
+
+/** Canonical unit-segment control points (x1,y1,x2,y2) — resolved to
+ *  concrete manual (s,w) tangents for the actual segment at apply time. */
+export const EASINGS: Record<string, [[number, number], [number, number]]> = {
+  ease_in: [[0.42, 0.0], [1.0, 1.0]],
+  ease_out: [[0.0, 0.0], [0.58, 1.0]],
+  ease_in_out: [[0.42, 0.0], [0.58, 1.0]],
+  anticipation: [[0.36, 0.0], [0.66, -0.56]],
+  overshoot: [[0.34, 1.56], [0.64, 1.0]],
+};
+
+const BOUND_EPS = 1e-9;
+
+export interface TangentSpec {
+  mode: TangentMode;
+  s?: number;
+  w?: number;
+}
+export interface CurveSpec {
+  in?: TangentSpec;
+  out?: TangentSpec;
+}
 
 export const ABS_TOL = 1e-6;
 export const REL_TOL = 1e-9;
@@ -152,8 +187,8 @@ export interface Keyframe {
   frame: number;
   value: number;
   interp: InterpMode;
-  /** Reserved — future bezier/ease segment metadata. */
-  curve?: Record<string, unknown> | null;
+  /** AVEP-2-I1 — per-endpoint tangent metadata {"in","out"}. */
+  curve?: CurveSpec | Record<string, unknown> | null;
 }
 
 export interface Channel {
@@ -181,7 +216,7 @@ const checkChannel = (ch: Channel): void => {
   };
   if (ch.static_value !== null) checkBound(finiteNumber(ch.static_value, ch.param), "static value");
   let prev = -1;
-  for (const k of ch.keys) {
+  ch.keys.forEach((k) => {
     if (!Number.isInteger(k.frame) || k.frame < 0) {
       fail("keyframe frame must be a non-negative integer");
     }
@@ -193,8 +228,75 @@ const checkChannel = (ch: Channel): void => {
       fail(`unknown interp '${k.interp}'`);
     }
     checkBound(finiteNumber(k.value, ch.param), "keyframe value");
+    if (k.curve !== undefined && k.curve !== null) checkCurve(k.curve);
+  });
+  ch.keys.forEach((k, i) => {
+    if (i + 1 < ch.keys.length && k.interp === "bezier") {
+      checkBezierSegment(ch.param, ch.keys, i);
+    }
+  });
+};
+
+const checkSide = (sd: unknown, where: string): TangentSpec => {
+  if (sd === null || typeof sd !== "object" || Array.isArray(sd)) {
+    fail(`curve.${where} must be an object`);
+  }
+  const o = sd as Record<string, unknown>;
+  for (const k of Object.keys(o)) {
+    if (k !== "mode" && k !== "s" && k !== "w") {
+      fail(`curve.${where}: unknown field '${k}'`);
+    }
+  }
+  const mode = o.mode;
+  if (!(TANGENT_MODES as readonly string[]).includes(mode as string)) {
+    fail(`curve.${where}: unknown tangent mode '${mode}'`);
+  }
+  if (mode === "manual" || mode === "unified") {
+    if (o.s === undefined || o.w === undefined) {
+      fail(`curve.${where}: ${mode} tangents require s and w`);
+    }
+    finiteNumber(o.s, `curve.${where}.s`);
+    const w = finiteNumber(o.w, `curve.${where}.w`);
+    if (w < 0 || w > 1) {
+      fail(`curve.${where}.w: ${w} outside [0,1] — the handle ` +
+           "would cross the segment endpoint (non-monotonic time geometry)");
+    }
+  } else if (o.s !== undefined || o.w !== undefined) {
+    fail(`curve.${where}: derived mode '${mode}' carries no stored ` +
+         "s/w — redundant authoritative state");
+  }
+  return o as unknown as TangentSpec;
+};
+
+const checkCurve = (c: unknown): void => {
+  if (c === null || typeof c !== "object" || Array.isArray(c)) {
+    fail("curve must be an object");
+  }
+  const o = c as Record<string, unknown>;
+  for (const k of Object.keys(o)) {
+    if (k !== "in" && k !== "out") fail(`curve: unknown side '${k}'`);
+  }
+  const si = o.in !== undefined && o.in !== null ? checkSide(o.in, "in") : undefined;
+  const so = o.out !== undefined && o.out !== null ? checkSide(o.out, "out") : undefined;
+  const mi = si?.mode;
+  const mo = so?.mode;
+  if (mi === "unified" || mo === "unified") {
+    if (mi !== "unified" || mo !== "unified") {
+      fail("unified tangents must apply to both sides of a key");
+    }
+    if (si!.s !== so!.s) {
+      fail("unified tangents require equal stored slopes");
+    }
   }
 };
+
+/** Structural validation for a staged curve payload — the same rules
+ *  the persisted contract enforces. */
+export function checkCurveDict(curve: unknown): CurveSpec | null {
+  if (curve === undefined || curve === null) return null;
+  checkCurve(curve);
+  return curve as CurveSpec;
+}
 
 export function makeChannel(
   param: string,
@@ -232,9 +334,192 @@ export function evaluate(channel: Channel, frame: number): number {
   while (keys[hi].frame <= frame) hi += 1;
   const lo = keys[hi - 1];
   if (lo.interp === "hold") return lo.value;
-  let t = (frame - lo.frame) / (keys[hi].frame - lo.frame);
-  if (lo.interp === "ease_in_out") t = t * t * (3.0 - 2.0 * t);
-  return lo.value + t * (keys[hi].value - lo.value);
+  const t = (frame - lo.frame) / (keys[hi].frame - lo.frame);
+  if (lo.interp === "linear") return lo.value + t * (keys[hi].value - lo.value);
+  if (lo.interp === "ease_in_out") {
+    const s = t * t * (3.0 - 2.0 * t);
+    return lo.value + s * (keys[hi].value - lo.value);
+  }
+  if (lo.interp === "bezier") return bezierSegment(keys, hi - 1, t);
+  return fail(`unknown interp '${lo.interp}'`);
+}
+
+/* ── Tangent engine (mirrors animation.py) ────────────────────────── */
+
+const secant = (keys: readonly Keyframe[], i: number): number =>
+  (keys[i + 1].value - keys[i].value) / (keys[i + 1].frame - keys[i].frame);
+
+/** Fritsch–Carlson/PCHIP automatic slope at keys[i] — identical rule
+ *  and ordering to the Python mirror (zero at extrema and constant or
+ *  opposite-sign neighbours; adjacent secant at boundaries). */
+const autoSlope = (keys: readonly Keyframe[], i: number): number => {
+  const n = keys.length;
+  if (n < 2) return 0.0;
+  if (i === 0) return secant(keys, 0);
+  if (i === n - 1) return secant(keys, n - 2);
+  const dl = secant(keys, i - 1), dr = secant(keys, i);
+  if (dl === 0.0 || dr === 0.0 || (dl < 0) !== (dr < 0)) return 0.0;
+  const hl = keys[i].frame - keys[i - 1].frame;
+  const hr = keys[i + 1].frame - keys[i].frame;
+  const w1 = 2.0 * hr + hl;
+  const w2 = hr + 2.0 * hl;
+  return (w1 + w2) / (w1 / dl + w2 / dr);
+};
+
+export function curveSide(key: Keyframe, side: TangentSide): TangentSpec {
+  const c = key.curve as Record<string, unknown> | null | undefined;
+  if (c === null || typeof c !== "object") return { mode: "auto" };
+  const sd = c[side];
+  return (sd !== null && typeof sd === "object"
+    ? sd : { mode: "auto" }) as TangentSpec;
+}
+
+/** Resolved (slope, weight) for keys[i]'s side — the same authoritative
+ *  derivation as the Python mirror. */
+export function resolveTangent(
+  keys: readonly Keyframe[], i: number, side: TangentSide,
+): [number, number] {
+  const sd = curveSide(keys[i], side);
+  const mode = sd.mode ?? "auto";
+  if (mode === "manual" || mode === "unified") {
+    return [sd.s as number, sd.w as number];
+  }
+  if (mode === "flat") return [0.0, DERIVED_WEIGHT];
+  if (mode === "linear") {
+    const s = side === "out"
+      ? (i + 1 < keys.length ? secant(keys, i) : 0.0)
+      : (i > 0 ? secant(keys, i - 1) : 0.0);
+    return [s, DERIVED_WEIGHT];
+  }
+  return [autoSlope(keys, i), DERIVED_WEIGHT];
+}
+
+/** Solve B_x(s)=u — the same deterministic fixed-iteration bisection
+ *  (48 halvings) as the Python mirror. */
+function invertBezierTime(x1: number, x2: number, u: number): number {
+  let lo = 0.0, hi = 1.0;
+  for (let n = 0; n < 48; n++) {
+    const s = 0.5 * (lo + hi);
+    const t = 1.0 - s;
+    const xs = 3.0 * t * t * s * x1 + 3.0 * t * s * s * x2 + s * s * s;
+    if (xs < u) lo = s; else hi = s;
+  }
+  return 0.5 * (lo + hi);
+}
+
+/** Value of the bezier segment keys[i]→keys[i+1] at normalized u —
+ *  identical expression ordering to the Python mirror. */
+export function bezierSegment(
+  keys: readonly Keyframe[], i: number, u: number,
+): number {
+  const lo = keys[i], hi = keys[i + 1];
+  const span = hi.frame - lo.frame;
+  const [so, wo] = resolveTangent(keys, i, "out");
+  const [si, wi] = resolveTangent(keys, i + 1, "in");
+  const s = invertBezierTime(wo, 1.0 - wi, u);
+  const t = 1.0 - s;
+  const y1 = lo.value + wo * span * so;
+  const y2 = hi.value - wi * span * si;
+  return t * t * t * lo.value + 3.0 * t * t * s * y1
+    + 3.0 * t * s * s * y2 + s * s * s * hi.value;
+}
+
+/** Analytic value extrema of B_y over the segment — endpoints plus the
+ *  quadratic roots of B_y'(s); mirrors _bezier_y_extrema. */
+const bezierYExtrema = (
+  keys: readonly Keyframe[], i: number,
+): number[] => {
+  const lo = keys[i], hi = keys[i + 1];
+  const span = hi.frame - lo.frame;
+  const [so, wo] = resolveTangent(keys, i, "out");
+  const [si, wi] = resolveTangent(keys, i + 1, "in");
+  const y0 = lo.value, y3 = hi.value;
+  const y1 = y0 + wo * span * so;
+  const y2 = y3 - wi * span * si;
+  const d0 = y1 - y0, d1 = y2 - y1, d2 = y3 - y2;
+  const vals = [y0, y3];
+  const a = d0 - 2.0 * d1 + d2;
+  const b = 2.0 * (d1 - d0);
+  const roots: number[] = [];
+  if (a === 0.0) {
+    if (b !== 0.0) roots.push(-d0 / b);
+  } else {
+    const disc = b * b - 4.0 * a * d0;
+    if (disc > 0.0) {
+      const r = Math.sqrt(disc);
+      roots.push((-b + r) / (2.0 * a), (-b - r) / (2.0 * a));
+    } else if (disc === 0.0) {
+      roots.push(-b / (2.0 * a));
+    }
+  }
+  for (const s of roots) {
+    if (s > 0.0 && s < 1.0) {
+      const t = 1.0 - s;
+      vals.push(t * t * t * y0 + 3.0 * t * t * s * y1
+        + 3.0 * t * s * s * y2 + s * s * s * y3);
+    }
+  }
+  return vals;
+};
+
+/** Continuous parameter-domain validation for the bezier segment —
+ *  mirrors _check_bezier_segment (analytic extrema, no sampling). */
+const checkBezierSegment = (
+  param: string, keys: readonly Keyframe[], i: number,
+): void => {
+  const lo = keys[i], hi = keys[i + 1];
+  const spec = PARAMS[param];
+  const vals = bezierYExtrema(keys, i);
+  if (spec.minimum !== null) {
+    const eps = BOUND_EPS * Math.max(1.0, Math.abs(spec.minimum));
+    for (const v of vals) {
+      if (v < spec.minimum - eps) {
+        fail(`${param}: bezier segment frames ${lo.frame}->${hi.frame} ` +
+             `overshoots the minimum ${spec.minimum} (reaches ${v})`);
+      }
+    }
+  }
+  if (spec.maximum !== null) {
+    const eps = BOUND_EPS * Math.max(1.0, Math.abs(spec.maximum));
+    for (const v of vals) {
+      if (v > spec.maximum + eps) {
+        fail(`${param}: bezier segment frames ${lo.frame}->${hi.frame} ` +
+             `overshoots the maximum ${spec.maximum} (reaches ${v})`);
+      }
+    }
+  }
+  if (param === "scale_x" || param === "scale_y") {
+    // Mirrors _check_bezier_segment: mixed signs = continuous
+    // crossing; an extremum within epsilon of zero = continuous touch;
+    // a consistently negative set is a VALID reflected-scale curve.
+    const eps = BOUND_EPS * Math.max(1.0, ...vals.map(Math.abs));
+    const pos = vals.map((v) => v > 0.0);
+    const touch = vals.some((v) => Math.abs(v) <= eps);
+    if (touch || (pos.some(Boolean) && !pos.every(Boolean))) {
+      fail(`${param}: bezier segment frames ${lo.frame}->${hi.frame} ` +
+           "crosses or touches zero — a singular scale state cannot " +
+           "be authored");
+    }
+  }
+};
+
+/** Resolve a built-in easing to concrete manual (s,w) side specs for a
+ *  segment (v0→v1 over span frames) — mirrors easing_tangents. */
+export function easingTangents(
+  name: string, v0: number, v1: number, span: number,
+): [TangentSpec, TangentSpec] {
+  if (!(name in EASINGS)) {
+    fail(`unknown easing '${name}' — supported: `
+         + Object.keys(EASINGS).sort().join(", "));
+  }
+  const [p1, p2] = EASINGS[name];
+  const [x1, y1] = p1;
+  const [x2, y2] = p2;
+  const dv = v1 - v0;
+  const so = x1 > 0.0 ? (y1 * dv) / (x1 * span) : 0.0;
+  const si = x2 < 1.0 ? ((1.0 - y2) * dv) / ((1.0 - x2) * span) : 0.0;
+  return [{ mode: "manual", s: so, w: x1 },
+          { mode: "manual", s: si, w: 1.0 - x2 }];
 }
 
 export function evaluateTransform(
