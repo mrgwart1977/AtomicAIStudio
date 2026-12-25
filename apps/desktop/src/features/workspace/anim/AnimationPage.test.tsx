@@ -173,9 +173,9 @@ describe("AnimationPage", () => {
     render(createElement(AnimationPage));
     fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
     fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
-    const lane = await screen.findByTestId("lane-pos_x");
+    const row = await screen.findByTestId("tinsp-pos_x");
     fireEvent.click(await waitFor(() =>
-      lane.querySelector("button[title*='add keyframe']")!));
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
     await screen.findByTestId("anim-pending");
     // proposal shows the planner's resolved effect verbatim
     expect(previewCommand).toHaveBeenCalledWith(
@@ -195,11 +195,13 @@ describe("AnimationPage", () => {
     render(createElement(AnimationPage));
     fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
     fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
-    const lane = await screen.findByTestId("lane-pos_x");
-    // click the second key marker (k1 @ clip-local 24)
+    const lane = await screen.findByTestId("glane-pos_x");
+    // press the second key marker (k1 @ clip-local 24) — a zero-delta
+    // pointer gesture selects it for the numeric inspector
     const keys = await waitFor(() =>
-      lane.querySelectorAll("button[title*='k1']"));
-    fireEvent.click(keys[0]);
+      lane.querySelectorAll("button[aria-label*='k1']"));
+    fireEvent.pointerDown(keys[0], { clientX: 100 });
+    fireEvent.pointerUp(keys[0], { clientX: 100 });
     const insp = await screen.findByTestId("key-inspector");
     fireEvent.change(insp.querySelector("input[aria-label='Keyframe frame']")!,
       { target: { value: "30" } });
@@ -242,9 +244,9 @@ describe("AnimationPage", () => {
     render(createElement(AnimationPage));
     fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
     fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
-    const lane = await screen.findByTestId("lane-pos_x");
+    const row = await screen.findByTestId("tinsp-pos_x");
     fireEvent.click(await waitFor(() =>
-      lane.querySelector("button[title*='add keyframe']")!));
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
     await screen.findByRole("alert");
     expect(screen.getByRole("button", { name: "Refresh timeline" }))
       .toBeTruthy();
@@ -260,9 +262,9 @@ describe("AnimationPage", () => {
     render(createElement(AnimationPage));
     fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
     fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
-    const lane = await screen.findByTestId("lane-pos_x");
+    const row = await screen.findByTestId("tinsp-pos_x");
     fireEvent.click(await waitFor(() =>
-      lane.querySelector("button[title*='add keyframe']")!));
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
     await screen.findByTestId("anim-pending");
     // switching timelines parks the proposal: the envelope stays in
     // the store while the panel leaves the view
@@ -289,9 +291,9 @@ describe("AnimationPage", () => {
     expect(panel.textContent).toMatch(/128\/128/);
     // one more staged op cannot grow the queue past the bound
     fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
-    const lane = await screen.findByTestId("lane-pos_x");
+    const row = await screen.findByTestId("tinsp-pos_x");
     fireEvent.click(await waitFor(() =>
-      lane.querySelector("button[title*='add keyframe']")!));
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
     await screen.findByRole("alert");
     expect(screen.getByRole("alert").textContent).toMatch(/at most 128/);
     expect(EDIT.batchDraft?.ops.length).toBe(128);

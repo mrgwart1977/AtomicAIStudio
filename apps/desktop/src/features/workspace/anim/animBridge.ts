@@ -207,6 +207,39 @@ export async function commitBatch(
     batchPayload(ops, detail), "timeline");
 }
 
+/** I5 — one call for "preview these ops": a single op previews as its
+ * own command; several ops preview as one atomic anim.batch (the same
+ * 128-op bound the I3 contract enforces — the caller refuses bigger
+ * queues before staging). */
+export async function previewOps(
+  projectId: string, ops: AnimOp[], detail: TimelineDetail,
+): Promise<CommandProposal> {
+  if (ops.length === 1) return previewOp(projectId, ops[0], detail);
+  return previewBatch(projectId, ops, detail);
+}
+
+/** I5 — matching commit path: single op → its command; several → the
+ * one-atomic-unit batch. */
+export async function commitOps(
+  projectId: string, ops: AnimOp[], detail: TimelineDetail,
+) {
+  if (ops.length === 1) return commitOp(projectId, ops[0], detail);
+  return commitBatch(projectId, ops, detail);
+}
+
+/** I5 — a staged proposal is stale once the timeline it was previewed
+ * against has advanced (committed edits change what approval would
+ * apply). The pin lives in the envelope so every surface enforces the
+ * same rule: a stale proposal requires a fresh preview, never a
+ * commit. */
+export function proposalStale(
+  pending: { timelineRevision: number } | null | undefined,
+  detail: TimelineDetail | null | undefined,
+): boolean {
+  if (!pending || !detail) return false;
+  return detail.revision !== pending.timelineRevision;
+}
+
 /** Undo/redo ride the same pinned command path as the professional
  * surface — timeline.undo/redo honor expected_timeline. */
 export async function commitUndoRedo(
