@@ -262,6 +262,27 @@ describe("exportEligibility (mirrors v1_layout_reason)", () => {
     const d = det([TRACK("o1", { kind: "overlay" })], [CLIP("a", { track_id: "o1" })]);
     expect(exportEligibility(d).reason).toMatch(/overlay/);
   });
+  it("a clip with committed animation channels refuses v1 (I6)", () => {
+    // ade-edl/1 has no animation field — the clip renders through the
+    // v2 composite path instead of silently exporting neutral.
+    const anim = { version: 1, channels: [
+      { id: "ch", param: "pos_x", time_domain: "clip_local",
+        enabled: true, static_value: null, origin_tl_frames: 0,
+        keys: [{ id: "k0", frame: 0, value: 0, interp: "linear" }] },
+    ] };
+    const d = det([TRACK("v1")], [CLIP("a", { animation: anim })]);
+    const r = exportEligibility(d);
+    expect(r.ok).toBe(false);
+    expect(r.reason).toMatch(/animation/);
+    const m = exportMode(d);
+    expect(m.mode).toBe("composite");
+    expect(m.animated).toBe(1);
+    // channels:[] is the empty state — no committed animation.
+    const d2 = det([TRACK("v1")],
+      [CLIP("a", { animation: { version: 1, channels: [] } })]);
+    expect(exportEligibility(d2).ok).toBe(true);
+    expect(exportMode(d2).animated).toBe(0);
+  });
   it("mixed-rate contiguous lane still exports (ceil packing)", () => {
     // 48f@24 (end 48) + 60f@30000/1001 starting at 48 (end 96.048)
     // + 48f@24 packed at ceil(96.048)=97 — contiguous under the rule.

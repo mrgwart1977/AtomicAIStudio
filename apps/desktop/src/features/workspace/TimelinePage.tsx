@@ -343,7 +343,10 @@ export function TimelinePage() {
                           ? " Audible audio lanes mix into the output."
                           : exportModeInfo.audio === "embedded"
                             ? " Video-lane audio mixes into the output."
-                            : " No audible audio — the video is silent."}`}
+                            : " No audible audio — the video is silent."}${
+                        exportModeInfo.animated > 0
+                          ? ` Committed animation on ${exportModeInfo.animated} clip(s) renders into the output.`
+                          : ""}`}
                   className={`rounded border px-1.5 py-0.5 text-[10px] ${
                     exportModeInfo.mode === "blocked"
                       ? "border-line text-faint"
@@ -353,7 +356,9 @@ export function TimelinePage() {
                   {exportModeInfo.mode === "sequential"
                     ? "Exports as one video"
                     : exportModeInfo.mode === "composite"
-                      ? `Exports ${exportModeInfo.lanes} lanes — composite`
+                      ? `Exports ${exportModeInfo.lanes} lanes${
+                        exportModeInfo.animated > 0 ? " + animation" : ""
+                      } — composite`
                       : "Nothing visible to export"}
                 </span>
               )}
@@ -405,7 +410,10 @@ export function TimelinePage() {
                         ? " Audible audio lanes mix in with gains, fades, crossfades and automation."
                         : exportModeInfo.audio === "embedded"
                           ? " Video-lane audio mixes in at each lane's gain."
-                          : " Output is silent — no audible audio lanes."}`
+                          : " Output is silent — no audible audio lanes."}${
+                      exportModeInfo.animated > 0
+                        ? ` Committed animation on ${exportModeInfo.animated} clip(s) renders into the output.`
+                        : ""}`
                     : "Render this cut to a single MP4 video file."}
                 </p>
                 {exportModeInfo.mode === "blocked" && (

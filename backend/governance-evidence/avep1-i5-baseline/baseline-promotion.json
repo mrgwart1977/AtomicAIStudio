@@ -1,0 +1,87 @@
+{
+  "artifact": "avep1-i5-baseline-promotion",
+  "schema": "avep1-i5-baseline-promotion/v1",
+  "created_utc": "2026-12-25T05:39:03Z",
+  "authority": "promotion authority: binding AVEP-1-I5-M baseline-promotion authorization (merged-main verification at run 51718358147/1); record publication: bounded I5 documentation-synchronization work package inside the AVEP-1-I6 implementation directive — record publication is not promotion authorization; this is documentary synchronization of an already effective promotion, not a new promotion occurrence; no merge or closure action implied",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "aef31420b41229bf6f6e256032e9a76d53204aeb",
+      "tree": "a73ba9999841ef6de8ccf3e814d0845750e0e11d",
+      "parents": ["90570e0ea548a907b23138909c9ff08c49530504", "86270098662100041a7b674b0df43ca54dd8f0d1"],
+      "merged_utc": "2026-12-25T03:37:53Z",
+      "note": "merge commit tree is byte-identical to the accepted candidate tree — clean merge, no drift"
+    },
+    "implementation": {
+      "pr": 279,
+      "candidate": "86270098662100041a7b674b0df43ca54dd8f0d1",
+      "base": "90570e0ea548a907b23138909c9ff08c49530504",
+      "scope": "interactive animation lanes over committed animation state — per-clip channel/keyframe lane surface; transform inspector for the canonical eight-parameter transform; persistent contextual assistant panel with timeline-scoped proposals"
+    },
+    "merged_main_ci": {
+      "run": 51718358147,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "tested_sha": "aef31420b41229bf6f6e256032e9a76d53204aeb",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS installer built and uploaded), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_result": "54 test files / 827 tests passed, tsc clean, production build ok"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5505,
+      "python_3_12": 5505,
+      "python_3_14": 5505,
+      "partition": [1840, 1811, 1854],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "84c8f05f9e07e917caae18d0454a8f3a70a65f91a7935c61b5a86b7a198477b2",
+      "canonical_order_sha256": "7201f035d3f6f2ccf3fbc6d9156506ecdbf25f99d892aa7369d973c9f9abcac2",
+      "plan_sha256": "ff24c2a6903266d9fc3059fd7154fe59b9291a20f198d20933be8effe6bdc5a9",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "emitted by merged-main backend-312 union partition verification, run 51718358147 attempt 1; backend-314 union canonical_count 5505 identical",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures",
+      "violations": []
+    },
+    "frontend_baseline": {
+      "previous": { "tests": 747, "files": 48 },
+      "promoted": { "tests": 827, "files": 54 },
+      "delta": "+80 tests / +6 files — the AVEP-1-I5 lane, inspector and assistant suites",
+      "anim_eval": "11 tests preserved (11/11)"
+    },
+    "previous": {
+      "checkpoint": "90570e0ea548a907b23138909c9ff08c49530504",
+      "collection": 5505,
+      "canonical_set_sha256_abbrev": "84c8f05f…",
+      "canonical_order_sha256_abbrev": "7201f035…",
+      "plan_sha256_abbrev": "ff24c2a6…",
+      "decision": "AVEP-1-I4 baseline promotion under binding owner directive (consolidated record published under the I5 directive)",
+      "merged_main_ci": "51689936561/1",
+      "promotion_record": "backend/governance-evidence/avep1-i4-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "backend +0/-0 — I5 is frontend-scoped; backend canonical collection preserved verbatim at 5,505 per interpreter"
+  },
+  "findings": {
+    "AVEP-I4-F02": "OPEN — operational-allocation accounting approximation in I4-M reporting, provisional MEDIUM, nonblocking; exact accounting unavailable for the historical occurrence; separate authorization required for any reclassification",
+    "AVEP-I3-F01": "OPEN — Windows cancel reproduction observation recorded 550/2, held for a separate reproduction authorization; formal closure separately gated",
+    "AVEP-I4-F01": "CLOSED-RECONCILED — directive transmission/retention gap; reconciled under I4-M conditional authority with the I5 owner's decision H",
+    "AVEP-CI-F01": "CLOSED-QUALIFIED via PR #275 — frontend baseline effective",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — documentary migration revision identifier mismatch; closure under the binding I4-Q disposition",
+    "AVEP-I5-F00": "no new findings registered under I5 in this record"
+  },
+  "milestone_disposition": "AVEP-1-I5 integrated at aef31420 via PR #279 — merged-main CI 51718358147/1 executed all thirteen jobs green with the full seven required contexts; baseline promoted on verified merged-main evidence; formal closeout documentation remains separately gated",
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance; AVEP-I4-F02 registered OPEN — all preserved without retrospective authorization; no new nonconformance registered under this record",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "i6_status": "AVEP-1-I6 (transform-aware rendering/export) — in flight on impl/avep-1-i6-transform-render-export; separate exact-head merge approval pending; NOT merged, NOT closed; no I6 baseline promotion"
+}
