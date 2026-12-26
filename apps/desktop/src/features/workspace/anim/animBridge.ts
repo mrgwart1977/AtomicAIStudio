@@ -33,6 +33,8 @@ export const ANIM_COMMAND_TYPES = [
   "timeline.anim.move", "timeline.anim.enable",
   "timeline.anim.reset", "timeline.anim.interp",
   "timeline.anim.curve",
+  // AVEP-2-I3 — governed advanced keyframe-operation command.
+  "timeline.anim.transform",
   "timeline.anim.batch",
 ] as const;
 export type AnimCommandType = (typeof ANIM_COMMAND_TYPES)[number];
@@ -43,7 +45,8 @@ export type AnimCommandType = (typeof ANIM_COMMAND_TYPES)[number];
 export type AnimOpName =
   | "transform.set" | "transform.reset"
   | "anim.set" | "anim.delete" | "anim.move"
-  | "anim.enable" | "anim.reset" | "anim.interp" | "anim.curve";
+  | "anim.enable" | "anim.reset" | "anim.interp" | "anim.curve"
+  | "anim.transform";
 
 export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "transform.set": "timeline.transform.set",
@@ -55,6 +58,7 @@ export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "anim.reset": "timeline.anim.reset",
   "anim.interp": "timeline.anim.interp",
   "anim.curve": "timeline.anim.curve",
+  "anim.transform": "timeline.anim.transform",
 };
 
 /** Domains the command surface can edit (I2 boundary — composition and
@@ -160,6 +164,72 @@ export const opAnimCurve = (clipId: string, f: {
   ...(f.easing !== undefined ? { easing: f.easing } : {}),
   ...(f.link !== undefined ? { link: f.link } : {}),
   ...(f.reset !== undefined ? { reset: f.reset } : {}),
+});
+
+/** AVEP-2-I3 — the six advanced keyframe operation families of the
+ * shared authoritative planner (anim_transform). One op = one clip +
+ * one family; `targets` name the affected channel key sets by
+ * canonical identity. The planner validates the FINAL simultaneous
+ * arrangement — collisions, domain and tangent rules surface as real
+ * 422s at preview exactly as commit would. */
+export type TransformFamily =
+  | "scale" | "reverse" | "stagger" | "distribute" | "ripple"
+  | "paste";
+
+export interface TransformTarget {
+  param?: string; channelId?: string; keyIds: string[]; group?: number;
+}
+
+export interface TransformFields {
+  family: TransformFamily;
+  targets?: TransformTarget[];
+  /** scale — positive finite factor; decimals are sent verbatim (the
+   * backend maps them to exact rationals). */
+  factor?: number;
+  /** scale — {kind: "first"|"last"|"center"} or
+   * {kind: "frame", frame: <declared-domain frame>}. */
+  pivot?: { kind: "first" | "last" | "center" | "frame"; frame?: number };
+  /** "round" adopts reviewed nearest-frame placement when exact
+   * integer placement is impossible; absent, non-integral maps are
+   * refused. */
+  rounding?: "round";
+  interval?: number;       // stagger — per-group frame offset
+  direction?: "forward" | "backward";
+  start?: number;          // stagger — leading offset before groups
+  delta?: number;          // ripple — nonzero frame shift
+  includeSubsequent?: boolean;  // ripple — default true
+  atFrame?: number;        // paste — declared-domain position
+  frameDomain?: string;    // explicit domain override for frames
+  data?: Record<string, unknown>;  // paste — versioned clipboard
+  map?: { source_param: string; target_param?: string }[];
+  replace?: boolean;
+}
+
+export const opAnimTransform = (clipId: string,
+                                f: TransformFields): AnimOp => ({
+  op: "anim.transform", clip_id: clipId, family: f.family,
+  ...(f.targets !== undefined
+    ? { targets: f.targets.map((t) => ({
+        ...(t.param !== undefined ? { param: t.param } : {}),
+        ...(t.channelId !== undefined ? { channel_id: t.channelId } : {}),
+        key_ids: t.keyIds,
+        ...(t.group !== undefined ? { group: t.group } : {}),
+      })) }
+    : {}),
+  ...(f.factor !== undefined ? { factor: f.factor } : {}),
+  ...(f.pivot !== undefined ? { pivot: f.pivot } : {}),
+  ...(f.rounding !== undefined ? { rounding: f.rounding } : {}),
+  ...(f.interval !== undefined ? { interval: f.interval } : {}),
+  ...(f.direction !== undefined ? { direction: f.direction } : {}),
+  ...(f.start !== undefined ? { start: f.start } : {}),
+  ...(f.delta !== undefined ? { delta: f.delta } : {}),
+  ...(f.includeSubsequent !== undefined
+    ? { include_subsequent: f.includeSubsequent } : {}),
+  ...(f.atFrame !== undefined ? { at_frame: f.atFrame } : {}),
+  ...(f.frameDomain !== undefined ? { frame_domain: f.frameDomain } : {}),
+  ...(f.data !== undefined ? { data: f.data } : {}),
+  ...(f.map !== undefined ? { map: f.map } : {}),
+  ...(f.replace !== undefined ? { replace: f.replace } : {}),
 });
 
 /* ── payload / pin ───────────────────────────────────────────────── */
@@ -369,6 +439,7 @@ export function evaluatedParams(
  * — the planner's words, not re-interpreted semantics. */
 export function describeEffect(eff: AnimEffect): string {
   const bits: string[] = [eff.op];
+  if (eff.family) bits.push(`[${eff.family}]`);
   if (eff.action) bits.push(eff.action.replace(/_/g, " "));
   if (eff.param) bits.push(`on ${eff.param}`);
   if (eff.key_id) bits.push(`key ${eff.key_id}`);

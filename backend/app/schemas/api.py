@@ -150,6 +150,8 @@ CommandType = Literal[
     "timeline.anim.move", "timeline.anim.enable",
     "timeline.anim.reset", "timeline.anim.interp",
     "timeline.anim.curve",
+    # AVEP-2-I3 — governed advanced keyframe-operation command.
+    "timeline.anim.transform",
     "timeline.anim.batch",
     "timeline.export",
 ]

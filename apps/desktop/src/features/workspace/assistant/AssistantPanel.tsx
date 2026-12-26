@@ -18,8 +18,9 @@ import {
 } from "./recipes";
 import {
   GRAPH_TRIGGER, graphContext, graphValueAction, parseGraphIntent,
-  planGraphActions, type GraphCtx,
+  planGraphActions, transformGraphAction, type GraphCtx,
 } from "./graphAssist";
+import { animClipboard } from "../anim/animOps";
 
 /** AVEP-1-I5 — persistent contextual creative assistant.
  *
@@ -227,6 +228,34 @@ export function AssistantPanel() {
       const gp = parseGraphIntent(text, gctx);
       let issues = gp.issues;
       let act: ReturnType<typeof graphValueAction> | null = null;
+      if (gp.transform && clip && detail) {
+        /* AVEP-2-I3 — advanced-operation request: resolve against the
+         * pinned canonical selection (transformGraphAction refuses
+         * absent selection/clipboard rather than redirecting). */
+        const all = selForGraph?.keys.length ? selForGraph.keys
+          : gctx ? [{ channelId: gctx.channel.id, keyId: gctx.key.id,
+                      param: gctx.sel.param }] : [];
+        const res = transformGraphAction(clip, detail, all,
+          gp.transform, animClipboard.get(), clipLocal);
+        issues = [...issues, ...res.issues];
+        setParsed({ recipe: null, overrides: {},
+          understood: gp.understood, issues });
+        if (!res.action) return;
+        const discarded = discardAssistantStaged();
+        const first = all[0];
+        patchSession({
+          graphRequest: {
+            label: res.action.label,
+            ops: res.action.ops as Record<string, unknown>[],
+            target: first
+              ? { channelId: first.channelId, keyId: first.keyId,
+                  param: first.param }
+              : { channelId: "", keyId: "", param: "" },
+            count: res.action.ops.length },
+          note: discarded,
+          ...(discarded ? { stagedOpsJson: null } : {}) });
+        return;
+      }
       if (gp.actionId && gctx) {
         const all = selForGraph!.keys.length ? selForGraph!.keys
           : [{ channelId: gctx.channel.id, keyId: gctx.key.id,

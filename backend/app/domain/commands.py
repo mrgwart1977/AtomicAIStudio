@@ -148,6 +148,8 @@ SUPPORTED_COMMANDS = {
     "timeline.anim.move", "timeline.anim.enable",
     "timeline.anim.reset", "timeline.anim.interp",
     "timeline.anim.curve",
+    # AVEP-2-I3 — governed advanced keyframe-operation command.
+    "timeline.anim.transform",
     "timeline.anim.batch",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
@@ -165,6 +167,9 @@ ANIM_EDIT_COMMANDS = {
     "timeline.anim.reset": "anim.reset",
     "timeline.anim.interp": "anim.interp",
     "timeline.anim.curve": "anim.curve",
+    # AVEP-2-I3 — one governed advanced-operation command; the
+    # family field selects the transformation.
+    "timeline.anim.transform": "anim.transform",
 }
 ANIM_COMMAND_TYPES = frozenset(ANIM_EDIT_COMMANDS) | {"timeline.anim.batch"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
@@ -567,6 +572,10 @@ def _summary(command_type: str, payload: dict) -> str:
                         else "Disable") + " animation channel"
             if op == "reset":
                 return "Reset animation channel"
+            if op == "transform":
+                fam = payload.get("family")
+                return ((str(fam).capitalize() + " animation keyframes")
+                        if fam else "Transform animation keyframes")
             return f"{op.capitalize()} animation keyframe"
         return f"{command_type.split('.', 1)[1].capitalize()} timeline"
     parts = _entity_parts(command_type)
@@ -5308,7 +5317,8 @@ def _commit_timeline(session: Session, project: Project, command: CreativeComman
             audit["after"]["anim_ops"] = [
                 {k: e[k] for k in (
                     "op", "clip_id", "channel_id", "param", "action",
-                    "key_id", "resolved_frame", "displaced_key_id")
+                    "key_id", "resolved_frame", "displaced_key_id",
+                    "family")
                  if k in e}
                 for e in effects]
         audit["after"]["timeline_id"] = t.id

@@ -46,15 +46,19 @@ const CH = (over: Partial<AnimChannelRow> = {}): AnimChannelRow => ({
   ...over,
 });
 
-describe("ten-command surface", () => {
-  it("exposes all ten governed command types", () => {
-    expect(ANIM_COMMAND_TYPES).toHaveLength(10);
+describe("eleven-command surface", () => {
+  it("exposes all eleven governed command types", () => {
+    expect(ANIM_COMMAND_TYPES).toHaveLength(11);
     expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.batch");
     // AVEP-2-I1 — the curve-editing command family
     expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.curve");
-    expect(Object.keys(COMMAND_FOR_OP)).toHaveLength(9);
+    // AVEP-2-I3 — the advanced keyframe-operation family
+    expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.transform");
+    expect(Object.keys(COMMAND_FOR_OP)).toHaveLength(10);
     expect(COMMAND_FOR_OP["anim.set"]).toBe("timeline.anim.set");
     expect(COMMAND_FOR_OP["anim.curve"]).toBe("timeline.anim.curve");
+    expect(COMMAND_FOR_OP["anim.transform"])
+      .toBe("timeline.anim.transform");
     expect(COMMAND_FOR_OP["transform.reset"])
       .toBe("timeline.transform.reset");
   });
