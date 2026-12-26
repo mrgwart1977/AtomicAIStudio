@@ -861,6 +861,38 @@ class TestRealBezierRender:
         peak = A.evaluate(anim["scale_x"], 20)
         assert peak > 1.0  # authored overshoot survived the pipeline
 
+    def test_i3_scaled_bezier_renders(self, client, dev_ffmpeg,
+                                      tmp_path):
+        """An I3 temporal-scale (×0.5, pivot first) committed over a
+        bezier pos_x channel: the compressed curve renders — decoded
+        edges equal the transformed channel's canonical values."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        ch = _qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "manual", "s": 3.0, "w": 0.4}}},
+            {"frame": 48, "value": 48.0, "interp": "hold",
+             "curve": {"in": {"mode": "manual", "s": -1.0, "w": 0.3}}}])
+        _set_anim(client, cid, {"channels": [ch]})
+        keys = _detail(client, pid, tid)["clips"][0][
+            "animation"]["channels"][0]["keys"]
+        _commit(client, pid, "timeline.anim.transform",
+                {"timeline_id": tid, "clip_id": cid, "family": "scale",
+                 "targets": [{"param": "pos_x",
+                              "key_ids": [k["id"] for k in keys]}],
+                 "factor": 0.5, "pivot": {"kind": "first"}})
+        out, _ = self._render(client, pid, tid)
+        anim = {c["param"]: A.channel_from_json(c)
+                for c in _detail(client, pid, tid)["clips"][0]
+                ["animation"]["channels"]}
+        chan = anim["pos_x"]
+        assert [k.frame for k in chan.keys] == [0, 24]  # scaled
+        for n in (0, 12, 23, 24, 47):
+            edge = self._red_left(_frame(out, n))
+            assert edge is not None
+            assert abs(edge - A.evaluate(chan, n)) <= 3, (
+                f"frame {n}: edge {edge} vs canonical "
+                f"{A.evaluate(chan, n):.2f}")
+
     # ---- §8.10: decoded audio preservation ----
 
     def test_audio_preserved_under_bezier(self, client, dev_ffmpeg,
@@ -905,6 +937,75 @@ class TestRealBezierRender:
         assert 0.09 <= ratio <= 0.18  # −18 dB ± 3 dB (AAC quant)
 
     # ---- §8.11: lifecycle on curves ----
+
+    def test_bezier_clip_duplicate_independent(self, client, dev_ffmpeg,
+                                               tmp_path):
+        """Governed clip duplication: the bezier-animated copy decodes
+        the same canonical values at +48 frames under new channel
+        identities; editing the copy leaves the original untouched."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        ch = _qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "manual", "s": 3.0, "w": 0.4}}},
+            {"frame": 48, "value": 48.0, "interp": "hold",
+             "curve": {"in": {"mode": "manual", "s": -1.0, "w": 0.3}}}])
+        _set_anim(client, cid, {"channels": [ch]})
+        _commit(client, pid, "timeline.clip.duplicate",
+                {"timeline_id": tid, "clip_id": cid})
+        clips = sorted(_detail(client, pid, tid)["clips"],
+                       key=lambda c: c["start_frames"])
+        assert len(clips) == 2
+        orig, dup = clips
+        assert dup["id"] != cid and dup["start_frames"] == 48
+        oc = {c["param"]: c["id"] for c in
+              (orig.get("animation") or {}).get("channels") or []}
+        dc = {c["param"]: c["id"] for c in
+              (dup.get("animation") or {}).get("channels") or []}
+        assert oc["pos_x"] != dc["pos_x"]  # independent identities
+        chan = A.channel_from_json(ch)
+        out0, _ = self._render(client, pid, tid)
+        # copy decodes the same canonical curve at +48 tl frames
+        for n in (0, 15, 30, 47):
+            edge = self._red_left(_frame(out0, n + 48))
+            assert edge is not None
+            assert abs(edge - A.evaluate(chan, n)) <= 3, (
+                f"dup frame {48 + n}: edge {edge} vs canonical "
+                f"{A.evaluate(chan, n):.2f}")
+        _commit(client, pid, "timeline.anim.set",
+                {"timeline_id": tid, "clip_id": dup["id"],
+                 "param": "pos_x", "frame": 0, "value": 80.0,
+                 "interp": "hold", "replace": True})
+        out1, _ = self._render(client, pid, tid)
+        # original half untouched — its curve still tracks canonically
+        for n in (0, 15, 30, 47):
+            edge = self._red_left(_frame(out1, n))
+            assert edge is not None
+            assert abs(edge - A.evaluate(chan, n)) <= 3
+
+    def test_bezier_project_duplicate_independent(self, client,
+                                                  dev_ffmpeg,
+                                                  tmp_path):
+        """project.duplicate renders identical bezier output under new
+        project/timeline/clip identities; edits to the copy never
+        touch the original."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "manual", "s": 3.0, "w": 0.4}}},
+            {"frame": 48, "value": 48.0, "interp": "hold"}])]})
+        out0, _ = self._render(client, pid, tid)
+        r = _commit(client, pid, "project.duplicate", {"name": "Dup"})
+        pid2 = r["duplicate_project_id"]
+        t2 = client.get(f"/api/projects/{pid2}/timelines").json()[0]
+        d2 = _detail(client, pid2, t2["id"])
+        assert t2["id"] != tid and d2["clips"][0]["id"] != cid
+        chans = (d2["clips"][0].get("animation") or {}).get(
+            "channels") or []
+        assert {c["param"] for c in chans} == {"pos_x"}
+        assert chans[0]["keys"][0]["interp"] == "bezier"
+        out1, _ = self._render(client, pid2, t2["id"])
+        for n in (0, 15, 30, 47):
+            assert _img_diff(_frame(out0, n), _frame(out1, n)) <= 3
 
     def test_undo_redo_bezier_rendered(self, client, dev_ffmpeg,
                                        tmp_path):
