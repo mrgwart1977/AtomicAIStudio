@@ -97,11 +97,22 @@ export interface AssistantSession {
     target: { channelId: string; keyId: string; param: string };
     count: number;
   } | null;
+  /** AVEP-2-I4 — resolved preset request: the pinned governed
+   * anim.preset_apply ops the assistant produced from a preset
+   * recommendation or a bounded preset-addressed prompt — pinned at
+   * interpret time, staged through the same preview → approval →
+   * commit envelope as every other proposal. */
+  presetRequest: {
+    label: string;
+    ops: Record<string, unknown>[];
+    presetId: string;
+    count: number;
+  } | null;
   note: string | null;
 }
 export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
-  graphRequest: null, note: null,
+  graphRequest: null, presetRequest: null, note: null,
 };
 
 interface AppState {

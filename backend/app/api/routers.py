@@ -3528,6 +3528,44 @@ def timeline_revisions(timeline_id: str,
             for r in tld.revision_history(db, tl.id)]
 
 
+# ---------- animation presets (AVEP-2-I4) ----------
+
+@api_router.get("/api/projects/{project_id}/anim-presets")
+def list_anim_presets(
+    project: Project = Depends(get_project), db: Session = Depends(get_db),
+    q: str | None = None, category: str | None = None,
+    scope: str | None = None, favorite: bool | None = None,
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+    """The preset library: immutable built-ins + project + shared user
+    definitions. Bounded, deterministic order (favorite, name, id)."""
+    from app.domain import anim_presets
+    from app.domain.anim_store import AnimStoreError
+    try:
+        return anim_presets.list_presets(
+            db, project, q=q, category=category, scope=scope,
+            favorite=favorite, limit=limit, offset=offset)
+    except AnimStoreError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@api_router.get("/api/projects/{project_id}/anim-presets/{preset_id}")
+def get_anim_preset(preset_id: str,
+                    project: Project = Depends(get_project),
+                    db: Session = Depends(get_db)):
+    from app.domain import anim_presets
+    try:
+        d = anim_presets.get_preset(db, project.id, preset_id)
+    except KeyError:
+        raise HTTPException(404, "preset not found in this "
+                                "project") from None
+    if d["scope"] == "builtin":
+        favs = set(anim_presets._builtin_favorites(project))
+        d = {**d, "favorite": d["id"] in favs}
+    return d
+
+
 # ---------- bibles ----------
 # NOTE: registered after all literal /api/projects/{id}/<name> routes —
 # FastAPI matches in order and {etype} would otherwise shadow them.

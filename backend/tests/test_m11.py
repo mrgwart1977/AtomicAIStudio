@@ -509,8 +509,9 @@ def test_format_v1_compat_roundtrip(client, tmp_path):
     # A1 — v3 adds screenplay sections; A3 — v4 adds keyframes; A4 —
     # v5 adds motion clips; A5 — v6 adds dialogue segments; A6 —
     # v7 adds the timeline EDL + assembly plans; I2 — v8 adds
-    # anim_channels; older readers ignore unknown sections.
-    assert manifest["format_version"] == 8
+    # anim_channels; I4 — v9 adds anim_presets; older readers
+    # ignore unknown sections.
+    assert manifest["format_version"] == 9
 
     # Synthesize a true v1 manifest: drop the M2 entity sections and stamp
     # version 1 — exactly what an M1.1 exporter produced.

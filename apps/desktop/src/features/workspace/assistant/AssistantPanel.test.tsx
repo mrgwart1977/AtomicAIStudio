@@ -31,7 +31,8 @@ vi.mock("../../../stores/appStore", async () => {
     useApp: store,
     EMPTY_ASSISTANT_SESSION: {
       recipeId: null, prompt: "", overrides: {},
-      stagedOpsJson: null, graphRequest: null, note: null },
+      stagedOpsJson: null, graphRequest: null, presetRequest: null,
+      note: null },
   };
 });
 import { useApp } from "../../../stores/appStore";
@@ -463,6 +464,108 @@ describe("AssistantPanel — graph-context assist", () => {
     // projection is never mistaken for applied state
     expect(screen.getByTestId("assistant-graph").textContent)
       .toMatch(/key k2/);
+  });
+});
+
+/* AVEP-2-I4 — contextual preset assist: library-aware
+ * recommendations ranked on the real clip, a bounded preset grammar
+ * for prompt overrides, and pinned preset_apply ops that ride the
+ * same preview → approval → commit envelope as every proposal. */
+describe("AssistantPanel — preset assist", () => {
+  const PUSH_IN = {
+    id: "builtin.cinematic-push-in", revision: 1, schema_version: 1,
+    scope: "builtin", name: "Cinematic Push In", category: "cinematic",
+    description: "Camera-like settle-in.", favorite: false,
+    provenance: { source: "builtin" },
+    template: {
+      duration: { frames: 32, fps_num: 24, fps_den: 1 },
+      channels: [
+        { param: "scale_x", keys: [
+          { dt: 0, value_param: "from_scale", interp: "ease_in_out" },
+          { dt: 32, value: 1, interp: "ease_in_out" }] },
+        { param: "scale_y", keys: [
+          { dt: 0, value_param: "from_scale", interp: "ease_in_out" },
+          { dt: 32, value: 1, interp: "ease_in_out" }] },
+        { param: "opacity", keys: [
+          { dt: 0, value: 0, interp: "ease_in_out" },
+          { dt: 32, value: 1, interp: "ease_in_out" }] }],
+      params: [{ name: "from_scale", type: "number", default: 0.8,
+                 minimum: 0.05, maximum: 4 }],
+      compatibility: { export_compatible: true } } };
+  const PLIB = { items: [PUSH_IN], total: 1, categories: ["cinematic"] };
+  const proute = (url: string) =>
+    url.includes("/anim-presets") ? Promise.resolve(PLIB)
+      : route(url);
+
+  beforeEach(() => {
+    cleanup(); vi.clearAllMocks(); seed();
+    apiFetch.mockImplementation(proute);
+    commitCommand.mockResolvedValue({ revision: 4 });
+    previewCommand.mockResolvedValue(PREVIEW);
+  });
+
+  it("recommends presets against the real clip — click pins a request", async () => {
+    mount();
+    const recs = await screen.findByTestId("assistant-presets");
+    expect(recs.textContent).toMatch(/Cinematic Push In/);
+    fireEvent.click(screen.getByRole("button",
+      { name: /Cinematic Push In/ }));
+    await waitFor(() => {
+      const req = sessions().t1?.presetRequest;
+      expect(req?.presetId).toBe("builtin.cinematic-push-in");
+      expect(req?.count).toBe(1);
+      expect(req?.ops[0]).toMatchObject({
+        op: "anim.preset_apply", clip_id: "c1",
+        preset_id: "builtin.cinematic-push-in",
+        preset_revision: 1 });
+    });
+    fireEvent.click(screen.getByTestId("assistant-preset-preview"));
+    await waitFor(() => expect(previewCommand).toHaveBeenCalledWith(
+      "p1", "timeline.anim.preset_apply", expect.objectContaining({
+        preset_id: "builtin.cinematic-push-in", at_frame: 0,
+        duration: 32, preset_revision: 1,
+        expected_timeline: { id: "t1", revision: 3 } })));
+    expect(pendingEdit()?.workspace).toBe("assistant");
+  });
+
+  it("a preset prompt parses overrides and pins the governed op", async () => {
+    mount();
+    await screen.findByTestId("assistant-recipes");
+    fireEvent.change(screen.getByLabelText("Assistant prompt"),
+      { target: { value: "use a cinematic push-in over two seconds," +
+          " increase scale by 15%, and preserve existing rotation" } });
+    fireEvent.click(screen.getByRole("button", { name: "Interpret" }));
+    await waitFor(() => {
+      const op = sessions().t1?.presetRequest?.ops[0];
+      expect(op).toMatchObject({
+        preset_id: "builtin.cinematic-push-in", duration: 48,
+        params: { from_scale: 0.92 },
+        exclude_params: ["rotation_deg"] });
+    });
+    const parsed = screen.getByTestId("assistant-parse");
+    expect(parsed.textContent).toMatch(/Cinematic Push In/);
+    fireEvent.click(screen.getByTestId("assistant-preset-preview"));
+    await screen.findByTestId("assistant-pending");
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.anim.preset_apply",
+      expect.objectContaining({
+        preset_id: "builtin.cinematic-push-in", duration: 48,
+        expected_timeline: { id: "t1", revision: 3 } }), "timeline"));
+    await waitFor(() => expect(pendingEdit()).toBeNull());
+  });
+
+  it("an unmatchable preset request is refused honestly — never staged", async () => {
+    mount();
+    await screen.findByTestId("assistant-recipes");
+    fireEvent.change(screen.getByLabelText("Assistant prompt"),
+      { target: { value: "use the wobble preset" } });
+    fireEvent.click(screen.getByRole("button", { name: "Interpret" }));
+    const parsed = await screen.findByTestId("assistant-parse");
+    expect(parsed.textContent).toMatch(/no preset matched/);
+    expect(sessions().t1?.presetRequest ?? null).toBeNull();
+    expect(previewCommand).not.toHaveBeenCalled();
+    expect(pendingEdit()).toBeNull();
   });
 });
 

@@ -154,6 +154,11 @@ CommandType = Literal[
     "timeline.anim.transform",
     "timeline.anim.batch",
     "timeline.export",
+    # AVEP-2-I4 — preset application + library management.
+    "timeline.anim.preset_apply",
+    "anim.preset.create", "anim.preset.update",
+    "anim.preset.duplicate", "anim.preset.favorite",
+    "anim.preset.delete",
 ]
 
 

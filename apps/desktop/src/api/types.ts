@@ -1698,6 +1698,67 @@ export interface AnimEffect {
   before?: unknown;
   after?: unknown;
   changes?: Array<Record<string, unknown>>;
+  /** AVEP-2-I4 — anim.preset_apply effects: the resolved library
+   * identity, bound parameters, effective placement and the
+   * planner's disclosed semantics (reversal, rounding, intensity,
+   * bound params, exclusions). */
+  preset_id?: string;
+  preset_name?: string;
+  preset_revision?: number;
+  preset_scope?: string;
+  params_used?: Record<string, number>;
+  duration?: number;
+  intensity?: number;
+  direction?: string;
+  disclosures?: string[];
+  replace?: boolean;
+}
+
+/** AVEP-2-I4 — one library definition (built-in registry entry or a
+ * user row) as the GET /anim-presets endpoints return it. `template`
+ * is the canonical atomic-anim-preset/v1 body: template-relative dt
+ * offsets, value literals or value_param bindings. */
+export interface AnimPresetTemplateKey {
+  dt: number;
+  value?: number;
+  value_param?: string;
+  interp: string;
+  curve?: Record<string, unknown>;
+}
+export interface AnimPresetTemplateChannel {
+  param: string;
+  keys: AnimPresetTemplateKey[];
+}
+export interface AnimPresetParam {
+  name: string;
+  type: "number";
+  default: number;
+  minimum?: number;
+  maximum?: number;
+  semantic?: string;
+}
+export interface AnimPreset {
+  id: string;
+  revision: number;
+  schema_version: number;
+  /** "builtin" | "project" | "shared". */
+  scope: string;
+  name: string;
+  description: string;
+  category: string;
+  template: {
+    duration: { frames: number; fps_num: number; fps_den: number };
+    channels: AnimPresetTemplateChannel[];
+    params: AnimPresetParam[];
+    compatibility: { export_compatible?: boolean; notes?: string };
+  };
+  provenance: Record<string, unknown>;
+  favorite: boolean;
+}
+export interface AnimPresetList {
+  items: AnimPreset[];
+  total: number;
+  categories: string[];
 }
 
 export interface TimelineCrossfade {

@@ -421,7 +421,7 @@ def copy_clip_animation(session: Session, project_id: str,
 OP_NAMES = ("transform.set", "transform.reset",
             "anim.set", "anim.delete", "anim.move",
             "anim.enable", "anim.reset", "anim.interp",
-            "anim.curve", "anim.transform")
+            "anim.curve", "anim.transform", "anim.preset_apply")
 
 # Bounded batch envelope — a smaller existing command-payload limit
 # would take precedence; none exists today.
@@ -470,6 +470,14 @@ _OP_FIELDS: dict[str, frozenset] = {
         "rounding", "interval", "direction", "start", "delta",
         "include_subsequent", "at_frame", "frame_domain", "data",
         "map", "replace"}),
+    # AVEP-2-I4 — governed preset application: the request names a
+    # library identity + parameters; normalize (anim_presets, needs
+    # session+timeline) compiles the validated template to a versioned
+    # clipboard payload staged through the I3 paste machinery.
+    "anim.preset_apply": frozenset({
+        "op", "clip_id", "preset_id", "at_frame", "frame_domain",
+        "duration", "intensity", "direction", "rounding", "replace",
+        "map", "params", "exclude_params", "preset_revision"}),
 }
 
 
@@ -910,6 +918,13 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
         from app.domain import anim_transform
         return anim_transform.apply(state, clip, tl_fps, o)
 
+    if name == "anim.preset_apply":
+        # AVEP-2-I4 — compiled preset payload staged through the same
+        # I3 paste-family machinery (the normalized op already carries
+        # the resolved definition's rendered channels).
+        from app.domain import anim_presets
+        return anim_presets.apply(state, clip, tl_fps, o)
+
     ch = _find_channel(state, o.get("param"), o["channel_id"])
     if ch is None:
         if name == "anim.set" and o["key_id"] is None:
@@ -1307,7 +1322,13 @@ def plan_ops(session: Session, tl: Timeline, ops: list) -> dict:
     states: dict[str, dict] = {}
     effects: list[dict] = []
     for idx, raw in enumerate(ops):
-        o = _normalize_op(raw, idx)
+        if isinstance(raw, dict) and raw.get("op") == "anim.preset_apply":
+            # AVEP-2-I4 — normalization needs the preset library
+            # (session) and the timeline (fps + project scope).
+            from app.domain import anim_presets
+            o = anim_presets.normalize_apply(session, tl, raw, idx)
+        else:
+            o = _normalize_op(raw, idx)
         clip = clips.get(o["clip_id"])
         if clip is None:
             clip = tld.get_clip(session, tl, o["clip_id"])

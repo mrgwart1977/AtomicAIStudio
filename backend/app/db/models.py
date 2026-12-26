@@ -1280,6 +1280,44 @@ class AnimChannel(Base):
     __table_args__ = (UniqueConstraint("clip_id", "param", name="uq_anim_channel"),)
 
 
+class AnimPreset(Base):
+    """AVEP-2-I4 — durable user animation preset definition.
+
+    One row = one user-saved ``atomic-anim-preset/v1`` definition.
+    Built-in presets are NOT rows — they live in the immutable code
+    registry (``app.domain.anim_presets.BUILTINS``) and are reported
+    alongside rows by the library endpoint. ``project_id`` NULL means
+    the shared scope (visible to every project on this install, never
+    project-owned, never packaged); a project id scopes the row to
+    that project (cascade-delete, duplication, backup round-trip).
+
+    ``template_json`` is the canonical template: {duration, channels,
+    params, compatibility} — the definition minus row identity. Key
+    offsets are template-relative frames at the declared template fps;
+    identity fields of source capture live only in provenance_json.
+    ``revision`` bumps on every metadata/template change — governed
+    commands pin it so a stale library view refuses rather than
+    overwriting."""
+
+    __tablename__ = "anim_presets"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    project_id: Mapped[str | None] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
+    scope: Mapped[str] = mapped_column(String(10), default="project",
+                                       index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    description: Mapped[str] = mapped_column(Text, default="")
+    category: Mapped[str] = mapped_column(String(40), default="general")
+    schema_version: Mapped[int] = mapped_column(Integer, default=1)
+    template_json: Mapped[str] = mapped_column(Text, default="{}")
+    provenance_json: Mapped[str] = mapped_column(Text, default="{}")
+    favorite: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class DiscoveryRoot(Base):
     """U-3 — a user-approved directory the model scanner may enumerate.
 
