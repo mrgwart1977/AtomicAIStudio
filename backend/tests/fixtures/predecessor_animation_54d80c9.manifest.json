@@ -1,0 +1,27 @@
+{
+  "schema": "predecessor-fixture/v1",
+  "purpose": "Authentic frozen predecessor animation contract for the AVEP-2-I1 predecessor-compatibility regression (test_predecessor_checkpoint_refuses_bezier_data). Byte-identical to the historical repository source; loaded in isolation so the test carries no runtime dependency on Git objects, repository metadata or checkout depth.",
+  "historical_source": {
+    "repository": "mrgwart1977/AtomicAIStudio",
+    "commit": "54d80c9d0fa37b25e4d87ef4e145cc7d9418655c",
+    "tree": "2f0af4db518be63e968602652a637b71fc8525b1",
+    "files": [
+      {
+        "original_path": "backend/app/domain/animation.py",
+        "git_blob": "8926aad5b586c49cbe1116600e3713fdee742e51",
+        "sha256": "4cfe3b4333d79918699a75081d52877f6f5d537da5bb67de077fd4cd02e8ddd0",
+        "lines": 488,
+        "frozen_as": "predecessor_animation_54d80c9.py",
+        "copyright_license_notice": "No copyright or license notice is present in the historical source file."
+      }
+    ]
+  },
+  "dependency_inventory": {
+    "application_internal": [],
+    "standard_library_only": ["json", "math", "dataclasses", "fractions", "typing"],
+    "note": "The frozen module imports only the Python standard library; no historical application-internal dependencies are required to execute the authentic validation path."
+  },
+  "loading_mechanism": "importlib.util.spec_from_file_location loads the frozen file under module name 'pred_animation_54d80c9'; the module is registered in sys.modules before exec_module so the historical @dataclass declarations resolve __module__ correctly. No historical validator logic is modified, wrapped or substituted; the test harness supplies only the module name and file location, which live outside the frozen bytes.",
+  "historical_vs_harness": "predecessor_animation_54d80c9.py is byte-identical frozen historical source (verified against the authoritative Git blob at fixture acquisition). All fixture-adjacent code — module loading, payload construction and assertions — is new test-harness code residing in tests/test_avep2_i1_curves.py, not in the frozen file.",
+  "test_only": "This fixture is used exclusively by backend tests. It is not an application runtime dependency, is not imported by production code, and is not a production package component."
+}

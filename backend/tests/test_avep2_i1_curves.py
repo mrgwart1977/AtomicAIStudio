@@ -504,6 +504,27 @@ def test_scale_curve_preview_and_batch_atomic_rollback(client):
 
 # ---------- Q4 — predecessor fail-closed compatibility ----------
 
+def _load_predecessor_animation():
+    """Load the frozen predecessor animation contract byte-verbatim from
+    tests/fixtures (provenance: predecessor_animation_54d80c9.manifest.json;
+    historical commit 54d80c9…, blob 8926aad5…, sha256 4cfe3b43…). The
+    module is registered in sys.modules before exec so the historical
+    @dataclass declarations resolve __module__; no validator logic is
+    modified. No Git objects, checkout depth or repository metadata are
+    required. Any load failure surfaces as an error — never as a
+    mistaken compatibility rejection."""
+    import importlib.util
+    import sys
+    fixture = (Path(__file__).resolve().parent
+               / "fixtures" / "predecessor_animation_54d80c9.py")
+    spec = importlib.util.spec_from_file_location(
+        "pred_animation_54d80c9", fixture)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["pred_animation_54d80c9"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def test_predecessor_checkpoint_refuses_bezier_data():
     """Q4: at accepted predecessor 54d80c9 the Channel contract refuses
     persisted 'bezier' interpolation. Every ingestion surface —
@@ -512,25 +533,17 @@ def test_predecessor_checkpoint_refuses_bezier_data():
     construction, so the old build fails closed with an error instead
     of silently reinterpreting, discarding or destructively mutating
     advanced data."""
-    import importlib.util
-    import subprocess
-    import tempfile
-    repo = Path(__file__).resolve().parents[2]
-    src = subprocess.run(
-        ["git", "show",
-         ("54d80c9d0fa37b25e4d87ef4e145cc7d9418655c:"
-          "backend/app/domain/animation.py")],
-        cwd=repo, capture_output=True, text=True, check=True).stdout
-    with tempfile.TemporaryDirectory() as td:
-        p = Path(td) / "pred_animation.py"
-        p.write_text(src, encoding="utf-8")
-        spec = importlib.util.spec_from_file_location(
-            "pred_animation", p)
-        mod = importlib.util.module_from_spec(spec)
-        import sys
-        sys.modules["pred_animation"] = mod
-        spec.loader.exec_module(mod)
+    mod = _load_predecessor_animation()
     curve = {"out": {"mode": "auto"}, "in": {"mode": "auto"}}
+    legacy = mod.channel_from_json({
+        "param": "pos_x", "time_domain": "clip_local",
+        "enabled": True, "static_value": None,
+        "origin_tl_frames": 0,
+        "keys": [{"id": "a", "frame": 0, "value": 0.0,
+                  "interp": "linear", "curve": None},
+                 {"id": "b", "frame": 10, "value": 1.0,
+                  "interp": "hold", "curve": None}]})
+    assert mod.evaluate(legacy, 5) == pytest.approx(0.5)
     with pytest.raises(mod.AnimError, match="unknown interp"):
         mod.Channel(param="pos_x", time_domain="clip_local",
                     enabled=True, static_value=None, id="c", keys=(
