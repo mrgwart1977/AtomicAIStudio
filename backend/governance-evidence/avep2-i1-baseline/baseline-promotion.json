@@ -1,0 +1,128 @@
+{
+  "artifact": "avep2-i1-baseline-promotion",
+  "schema": "avep1-i6-baseline-promotion/v1",
+  "created_utc": "2026-12-26T02:58:49Z",
+  "authority": "promotion authority: binding AVEP-2-I1-QMF baseline-promotion authorization (merged-main verification at run 51879008516/1); record publication: bounded documentation-synchronization work package J inside the AVEP-2-I2 implementation directive (owner decision L) — record publication is not promotion authorization; the effective promotion occurred before this repository publication and this record is documentary synchronization of an already effective promotion, not a new promotion occurrence; AVEP-2-I2 does not establish or imply the historical I1 promotion; no merge or closure action implied",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "cca16cf7fef025a40cc19c77b93bd67929be29b0",
+      "tree": "fbd618c6823cedbae146683a398d6174c379aec1",
+      "parents": ["397f7fbb11c9a4af5f17e696a7c917e053062588", "177c4f6a921cbac8375686654e18c6fbc639c337"],
+      "merged_utc": "2026-12-26T01:41:39Z",
+      "note": "corrective merge of PR #282 onto the PR #281 integration merge 397f7fbb — the substantive I1 implementation landed at 397f7fbb and the corrected history-independent predecessor-compatibility test landed at 177c4f6a"
+    },
+    "implementation": {
+      "pr": 281,
+      "corrective_pr": 282,
+      "pr_281_history": "PR #281 integrated the substantive AVEP-2-I1 implementation (advanced interpolation: cubic Bezier segment evaluation with resolved tangent contract — manual/unified/auto/linear/flat tangent modes, weighted tangents, built-in easings anticipation/overshoot, timeline.anim.curve governed command, TypeScript evaluator mirror, rendered-plan fail-closed admission for committed unsupported advanced curves); its merged-main CI 51834954315/1 FAILED on the mandatory predecessor-compatibility test (test_predecessor_checkpoint_refuses_bezier_data) because the test imported the live backend/app/domain/animation.py — a historical-commit-checkout portability defect, not a production defect; PR #281's merge 397f7fbb remains the integration base and is preserved as historical authority",
+      "candidate": "177c4f6a921cbac8375686654e18c6fbc639c337",
+      "base": "397f7fbb11c9a4af5f17e696a7c917e053062588",
+      "scope": "AVEP-2-I1 corrective fix-forward: frozen byte-verbatim predecessor fixture backend/tests/fixtures/predecessor_animation_54d80c9.py (blob 8926aad5b586c49cbe1116600e3713fdee742e51, SHA-256 4cfe3b43…, 488 lines, stdlib-only) + manifest predecessor-fixture/v1; test loads via importlib spec under sys.modules pred_animation_54d80c9 — history-independent, verified in a gitless source-only copy on Python 3.12 and 3.14; rejection assertions and positive legacy control preserved verbatim"
+    },
+    "merged_main_ci": {
+      "run": 51879008516,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "tested_sha": "cca16cf7fef025a40cc19c77b93bd67929be29b0",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS installer built and uploaded), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_result": "54 test files / 836 tests passed, tsc clean, production build ok",
+      "corrected_test": "test_predecessor_checkpoint_refuses_bezier_data passed in setup/call/teardown phases on both interpreters",
+      "failed_merged_main_ci": {
+        "run": 51834954315,
+        "attempt": 1,
+        "note": "PR #281 merged-main occurrence — backend legs failed on the predecessor-compatibility test portability defect; preserved as historical authority, never reclassified"
+      },
+      "historical_candidate_ci": {
+        "run": 51875315652,
+        "attempt": 1,
+        "note": "PR #282 candidate synthetic-merge occurrence — preserved separately as historical authority; the qualifying authority is the merged-main push occurrence"
+      }
+    },
+    "nsis_artifact": {
+      "name": "atomic-dream-engine-nsis",
+      "artifact_id": "17886566734",
+      "installer": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+      "reported_size_mib": 73.27
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5600,
+      "python_3_12": 5600,
+      "python_3_14": 5600,
+      "partition": [1871, 1842, 1887],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "09be479ba6a522bed292a7872758b4f87c880cf0778d98d9e5696d730b18c81e",
+      "canonical_order_sha256": "e73ae329557d0f0adbfc7c50813e93868cf41b2f4a5505a336cda722daf381dc",
+      "plan_sha256": "abc7d37d866bc74fea446bc9ad184a14b7ad6ab6af05f8f228d139993f592e4b",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "canonical set/order digests and per-interpreter counts emitted by merged-main backend union partition verification, run 51879008516 attempt 1, both interpreters; the full plan_sha256 was derived deterministically via plan_sha256(collection_set_sha256, 3) under partition-sha256-be64modn/v1 — reproduced byte-exactly by a local canonical collection of this commit (5,600 node IDs, identical set/order digests and shard membership 1,871/1,842/1,887); the QMF report had abbreviated the plan digest to abc7d37d… — resolved here by deterministic derivation from retained authoritative evidence, not by historical requalification",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures",
+      "violations": []
+    },
+    "execution_distinction": {
+      "canonical_membership": 5600,
+      "actual_executed_cases": "the qualifying merged-main backend legs executed the full canonical collection in three deterministic shards per interpreter (shard assignment 1,871/1,842/1,887); canonical membership is the identity set, executed cases are the per-run dispositions, and approved skips are ratified conditional dispositions — a retained shard-1 job log on one leg reported 1,838 passed; this record does not assert the residual composition of that count beyond the union-level green disposition",
+      "approved_skips": "existing approved policy skips under disposition-policy/v2 preserved verbatim — no new exceptions"
+    },
+    "frontend_baseline": {
+      "previous": { "tests": 828, "files": 54 },
+      "promoted": { "tests": 836, "files": 54 },
+      "delta": "+8 tests / +0 files — the I1 advanced-interpolation frontend additions (animEval curve conformance, animBridge anim.curve ops, inspector tangent controls)",
+      "anim_eval": "curve conformance tests preserved"
+    },
+    "previous": {
+      "checkpoint": "54d80c9d0fa37b25e4d87ef4e145cc7d9418655c",
+      "collection": 5567,
+      "canonical_set_sha256_abbrev": "ac96cd44…",
+      "canonical_order_sha256_abbrev": "87ee92ea…",
+      "plan_sha256_abbrev": "ed41f2e1…",
+      "decision": "AVEP-1-I6 baseline promotion under binding owner directive (record published under the AVEP-2-I1 directive)",
+      "merged_main_ci": "51814184005/1",
+      "promotion_record": "backend/governance-evidence/avep1-i6-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "backend +33/−0 canonical members (5,567→5,600 per interpreter) — the I1 advanced-interpolation suite; frontend +8 tests (828→836) across 54 files; shard membership 1,860/1,832/1,875 → 1,871/1,842/1,887"
+  },
+  "milestone_disposition": "AVEP-2-I1 advanced interpolation integrated at 397f7fbb via PR #281 with failed merged-main CI 51834954315/1 (predecessor-test portability defect), corrected by PR #282 merging at cca16cf7 — merged-main CI 51879008516/1 executed all thirteen jobs green with the full seven required contexts; baseline promoted on verified merged-main evidence under the effective promotion authority AVEP-2-I1-QMF; definitive I1 closeout (QMFA) accepted by the owner under the binding AVEP-2-I2 decisions A–O (decision B); formal closeout documentation remains separately gated",
+  "owner_authorized_finding_dispositions": {
+    "AVEP-2-I1-QM-F01": "CLOSED-QUALIFIED — the premature PR #281 readiness transition (made before the portability defect surfaced on merged-main CI); formally closed by explicit owner decision H of the AVEP-2-I2 directive; chronology preserved",
+    "AVEP-2-I1-R04": "RESOLVED-QUALIFIED — predecessor-compatibility test made history-independent via the frozen byte-verbatim fixture; remaining reservation dispositions preserved",
+    "AVEP-2-I1-F01": "OPEN — provisional MEDIUM, nonblocking; preserved",
+    "AVEP-2-I1-L01": "FFmpeg build-dependent neutral-render comparison observation — preserved without claiming conclusively demonstrated root cause",
+    "AVEP-2-I1-L02": "historical grouped-gate reporting limitation — preserved",
+    "AVEP-2-I1-L03": "abbreviated canonical-provenance and membership/execution/skip reporting limitation — registered as a retained nonblocking historical reporting limitation; remains registered even though this record now publishes the complete documentary provenance (the limitation records that the QMF report abbreviated it, not that it cannot be derived)"
+  },
+  "findings": {
+    "AVEP-CI-F01": "CLOSED-QUALIFIED — preserved",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — documentary migration revision identifier mismatch; preserved",
+    "IA-R08": "project duplication obligation CLOSED-QUALIFIED; remaining obligations preserved",
+    "AVEP-I3-F01": "OPEN — provisionally nonblocking; reproduction execution separately gated",
+    "AVEP-I4-F01": "CLOSED-RECONCILED — preserved",
+    "AVEP-I4-F02": "OPEN — provisional MEDIUM, nonblocking; operational-allocation accounting approximation",
+    "AVEP-I6-F01": "OPEN — provisional MEDIUM, nonblocking",
+    "AVEP-I6-F02": "OPEN — provisional MEDIUM, nonblocking",
+    "AVEP-I6-F03": "OPEN — provisional MEDIUM, nonblocking; CI watch observation accounting ambiguity",
+    "I6-D01": "OPEN — provisional LOW; corrective delivery accepted without formal finding closure",
+    "AVEP-2-I1-QM-F01": "CLOSED-QUALIFIED — owner-authorized closure (decision H)",
+    "AVEP-2-I1-F01": "OPEN — provisional MEDIUM, nonblocking"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394,
+    "approved_policy_skip_semantics": "unchanged — existing approved conditional local-skip dispositions preserved verbatim"
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance; AVEP-I4-F02, AVEP-I6-F01, AVEP-I6-F02, AVEP-I6-F03 and I6-D01 registered OPEN; AVEP-2-I1 QMF operational compliance including its disclosed read-only retry — all preserved without retrospective authorization; no new nonconformance registered under this record",
+  "windows_cancellation_evidence": "preserved: 550 passed / 2 failed; subsequent 412/412 affected regression; subsequent 438/438 corrective affected regression; previously disclosed unauthorized historical reproduction — no reproduction performed under this record",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "publication_authority": "AVEP-2-I2 (binding owner decision L)",
+  "avep2_status": "AVEP-2-I1 (advanced interpolation) — definitively closed (QMFA) under the binding AVEP-2-I2 owner decisions; AVEP-2-I2 (professional graph editor) in flight on impl/avep-2-i2-professional-graph-editor; NOT merged, NOT closed; no AVEP-2-I2 baseline promotion"
+}

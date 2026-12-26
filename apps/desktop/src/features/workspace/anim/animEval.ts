@@ -425,8 +425,10 @@ export function bezierSegment(
 }
 
 /** Analytic value extrema of B_y over the segment — endpoints plus the
- *  quadratic roots of B_y'(s); mirrors _bezier_y_extrema. */
-const bezierYExtrema = (
+ *  quadratic roots of B_y'(s); mirrors _bezier_y_extrema. Exported for
+ *  the I2 graph editor's fit-range computation (overshoot must not be
+ *  silently clipped from the visible value range). */
+export const bezierYExtrema = (
   keys: readonly Keyframe[], i: number,
 ): number[] => {
   const lo = keys[i], hi = keys[i + 1];

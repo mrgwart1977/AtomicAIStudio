@@ -45,6 +45,7 @@ export function AssistantPanel() {
   const frame = useApp((s) => s.editFrame);
   const tab = useApp((s) => s.workspaceTab);
   const pendingShared = useApp((s) => s.pendingEdit);
+  const graphSel = useApp((s) => s.editGraphSel);
   const sessions = useApp((s) => s.assistantSessions);
   const setSession = useApp((s) => s.setAssistantSession);
 
@@ -274,6 +275,31 @@ export function AssistantPanel() {
                       .filter((c) => c.enabled && c.keys.length > 0)
                       .map((c) => c.param).join(", ")})`
                   : " — all neutral"}</p>
+              {/* I2 — graph selection context: the focused curve-graph
+                  keyframe published by the Animation workspace. */}
+              {graphSel && graphSel.clipId === clip.id &&
+                  graphSel.timelineId === detail.id && (() => {
+                const gch = clip.animation?.channels.find(
+                  (c) => c.id === graphSel.channelId);
+                const gk = gch?.keys.find((k) => k.id === graphSel.keyId);
+                const sideMode = (s: string) => {
+                  const c = gk?.curve as Record<string, unknown> | null;
+                  const sd = c?.[s] as Record<string, unknown> | null;
+                  return String(sd?.mode ?? "auto");
+                };
+                return (
+                  <p data-testid="assistant-graph-context">
+                    Graph selection: <strong className="text-fg">
+                      {graphSel.param}</strong> key {graphSel.keyId}
+                    {gk ? ` · ${gk.interp}` : ""}
+                    {gk ? ` · tangents in:${sideMode("in")}` +
+                      ` out:${sideMode("out")}` : ""}
+                    {` · ${gch?.time_domain ?? "?"} domain`}
+                    {graphSel.count > 1
+                      ? ` · ${graphSel.count} keys selected` : ""}
+                  </p>
+                );
+              })()}
               <p className="text-faint">Viewing: {WORKSPACE_LABEL[tab] ?? tab}</p>
             </div>
           )}
