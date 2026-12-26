@@ -33,6 +33,11 @@ const EDIT = {
   pending: null as PendingEditProposal | null,
   batchDraft: null as
     { timelineId: string; ops: Record<string, unknown>[] } | null,
+  graphSel: null as {
+    timelineId: string; clipId: string; channelId: string;
+    keyId: string; param: string; count: number;
+    keys: { channelId: string; keyId: string; param: string }[];
+  } | null,
 };
 const EDIT_ACTIONS = {
   // Timeline switch clears clip/track/frame but preserves the
@@ -53,6 +58,9 @@ const EDIT_ACTIONS = {
   setEditBatchDraft: (
     d: { timelineId: string; ops: Record<string, unknown>[] } | null,
   ) => { EDIT.batchDraft = d; },
+  setEditGraphSel: (s: typeof EDIT.graphSel) => {
+    EDIT.graphSel = s;
+  },
   setWorkspaceTab: vi.fn(),
 };
 vi.mock("../../../stores/appStore", () => ({
@@ -67,6 +75,7 @@ vi.mock("../../../stores/appStore", () => ({
     editFrame: EDIT.frame,
     pendingEdit: EDIT.pending,
     editBatchDraft: EDIT.batchDraft,
+    editGraphSel: EDIT.graphSel,
     ...EDIT_ACTIONS,
   }),
 }));
@@ -82,6 +91,7 @@ import type { PendingEditProposal } from "../../../stores/appStore";
   editFrame: EDIT.frame,
   pendingEdit: EDIT.pending,
   editBatchDraft: EDIT.batchDraft,
+  editGraphSel: EDIT.graphSel,
   ...EDIT_ACTIONS,
 });
 
@@ -338,5 +348,191 @@ describe("AnimationPage", () => {
     await act(async () => { releaseT1(detail()); });
     expect(screen.getByRole("heading", { name: "Cut 2" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /c1/ })).toBeNull();
+  });
+
+  // ── AVEP-2-I2 — professional curve graph through the governed
+  //    page: same shared selection/playhead/proposal pipeline, never
+  //    a parallel commit path.
+  it("the curve graph shares selection, playhead and governed staging",
+    async () => {
+      render(createElement(AnimationPage));
+      fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+      fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+      const graph = await screen.findByTestId("anim-curve-graph");
+      expect(graph).toBeTruthy();
+      expect(screen.getByTestId("graph-lane-px")).toBeTruthy();
+      // canonical curve geometry rendered for the channel
+      expect(screen.getByTestId("graph-curve-pos_x")).toBeTruthy();
+      // a zero-delta gesture on a graph key selects it — the shared
+      // selection feeds BOTH the lane inspector and the graph panel
+      const k = screen.getByTestId("gkey-k1");
+      fireEvent.pointerDown(k, { clientX: 400, clientY: 20 });
+      fireEvent.pointerUp(k, { clientX: 400, clientY: 20 });
+      await screen.findByTestId("key-inspector");
+      await screen.findByTestId("graph-key-panel");
+      // the assistant-facing presentation selection was published
+      await waitFor(() => expect(EDIT.graphSel).toMatchObject({
+        timelineId: "t1", clipId: "c1", channelId: "ch-pos",
+        keyId: "k1", param: "pos_x", count: 1,
+        keys: [{ channelId: "ch-pos", keyId: "k1", param: "pos_x" }] }));
+      // a 2D drag stages ONE governed move proposal — nothing commits
+      const startY = 20;
+      fireEvent.pointerDown(k, { clientX: 400, clientY: startY });
+      fireEvent.pointerMove(k, { clientX: 441, clientY: startY + 40 });
+      fireEvent.pointerUp(k, { clientX: 441, clientY: startY + 40 });
+      await screen.findByTestId("anim-pending");
+      await waitFor(() => expect(previewCommand).toHaveBeenCalledWith(
+        "p1", "timeline.anim.move", expect.objectContaining({
+          clip_id: "c1", channel_id: "ch-pos", key_id: "k1",
+          frame: 27, frame_domain: "channel" })));
+      expect(commitCommand).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+      await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+        "p1", 7, "timeline.anim.move", expect.objectContaining({
+          key_id: "k1" }), "timeline"));
+    });
+
+  it("graph double-click insertion previews anim.set on the lane " +
+     "channel", async () => {
+      render(createElement(AnimationPage));
+      fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+      fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+      await screen.findByTestId("anim-curve-graph");
+      // ppf = 800/58 with the jsdom fallback width; 166px → frame ~10
+      fireEvent.doubleClick(screen.getByTestId("graph-lane-px"),
+        { clientX: 166, clientY: 75 });
+      await screen.findByTestId("anim-pending");
+      await waitFor(() => expect(previewCommand).toHaveBeenCalledWith(
+        "p1", "timeline.anim.set", expect.objectContaining({
+          clip_id: "c1", param: "pos_x", frame: 10,
+          frame_domain: "clip_local" })));
+    });
+
+  it("a graph marquee + multi-key drag stages one atomic anim.batch",
+    async () => {
+      render(createElement(AnimationPage));
+      fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+      fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+      await screen.findByTestId("anim-curve-graph");
+      const l = screen.getByTestId("graph-lane-px");
+      // marquee the whole lane → both keys selected
+      fireEvent.pointerDown(l, { clientX: 5, clientY: 148 });
+      fireEvent.pointerMove(l, { clientX: 790, clientY: 2 });
+      fireEvent.pointerUp(l);
+      // drag the focused key +2 frames → both selected keys move
+      const k = screen.getByTestId("gkey-k0");
+      fireEvent.pointerDown(k, { clientX: 300, clientY: 100 });
+      fireEvent.pointerMove(k, { clientX: 328, clientY: 100 });
+      fireEvent.pointerUp(k, { clientX: 328, clientY: 100 });
+      await screen.findByTestId("anim-pending");
+      await waitFor(() => expect(previewCommand).toHaveBeenCalledWith(
+        "p1", "timeline.anim.batch", expect.objectContaining({
+          timeline_id: "t1",
+          operations: [
+            expect.objectContaining({
+              op: "anim.move", clip_id: "c1", key_id: "k0", frame: 2 }),
+            expect.objectContaining({
+              op: "anim.move", clip_id: "c1", key_id: "k1", frame: 26 }),
+          ] })));
+      expect(commitCommand).not.toHaveBeenCalled();
+    });
+
+  /* I2-QM (R04) — governed lifecycle focus: cancel-unchanged,
+   * stale reject, duplicate-apply impossibility, pinned ownership,
+   * redo, atomic rollback retention. */
+
+  const stageAddKey = async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const row = await screen.findByTestId("tinsp-pos_x");
+    fireEvent.click(await waitFor(() =>
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
+    await screen.findByTestId("anim-pending");
+  };
+
+  it("discarding a staged proposal changes nothing — no commit, " +
+     "no phantom state", async () => {
+    await stageAddKey();
+    expect(previewCommand).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("anim-pending")).toBeNull());
+    expect(commitCommand).not.toHaveBeenCalled();
+    expect(EDIT.pending).toBeNull();
+    // the lane keeps showing committed state — no optimistic residue
+    expect(screen.getByTestId("anim-curve-graph")).toBeTruthy();
+  });
+
+  it("a stale-rejected commit keeps the proposal pinned for " +
+     "re-preview — never silently retried", async () => {
+    commitCommand.mockRejectedValue(new Error(
+      "422: expected revision 3 but timeline is at revision 4 — stale"));
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await screen.findByRole("alert");
+    // the refusal surfaced the refresh affordance AND kept the
+    // pinned envelope — an apply must never half-commit
+    expect(screen.getByRole("button", { name: "Refresh timeline" }))
+      .toBeTruthy();
+    expect(screen.getByTestId("anim-pending")).toBeTruthy();
+    expect(EDIT.pending?.timelineId).toBe("t1");
+  });
+
+  it("one approval = one commit — a duplicate apply is impossible", async () => {
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("anim-pending")).toBeNull());
+    expect(commitCommand).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(EDIT.pending).toBeNull();
+  });
+
+  it("a proposal pinned to another timeline never applies here", async () => {
+    EDIT.pending = {
+      workspace: "animation",
+      ops: [{ op: "anim.set", clip_id: "c9", param: "pos_x",
+              frame: 0, frame_domain: "clip_local", value: 1 }],
+      proposal: { summary: "Other timeline", warnings: [],
+                  resolved_anim: { operations: [] } },
+      timelineId: "t2", timelineRevision: 9 };
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    await screen.findByTestId("anim-curve-graph");
+    // t2's parked envelope stays parked — no panel, no apply surface
+    expect(screen.queryByTestId("anim-pending")).toBeNull();
+    expect(EDIT.pending?.timelineId).toBe("t2");
+    expect(commitCommand).not.toHaveBeenCalled();
+  });
+
+  it("redo rides the same pinned command path as undo", async () => {
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines")) return Promise.resolve([TL]);
+      if (url.includes("/timelines/t1"))
+        return Promise.resolve({ ...detail(),
+          redo_label: "Move animation keyframe" });
+      return Promise.resolve(null);
+    });
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByTestId("anim-redo"));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.redo", {
+        timeline_id: "t1",
+        expected_timeline: { id: "t1", revision: 3 } }, "timeline"));
+  });
+
+  it("a failed batch commit retains the whole pinned proposal — " +
+     "atomic, never partially applied", async () => {
+    commitCommand.mockRejectedValue(new Error("batch rejected"));
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await screen.findByRole("alert");
+    // nothing was cleared: the envelope still holds every pinned op
+    expect(EDIT.pending?.ops).toHaveLength(1);
+    expect(screen.getByTestId("anim-pending").textContent)
+      .toMatch(/Add animation keyframe/);
   });
 });

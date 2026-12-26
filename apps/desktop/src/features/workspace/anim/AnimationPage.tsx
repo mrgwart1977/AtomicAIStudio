@@ -22,6 +22,8 @@ import {
   previewBatch, previewOp,
 } from "./animBridge";
 import { AnimLanes, type KeyRef } from "./AnimLanes";
+import { AnimGraph } from "./AnimGraph";
+import { GraphKeyPanel } from "./GraphKeyPanel";
 import { TransformInspector } from "./TransformInspector";
 
 /** AVEP-1-I4 — Animation workspace.
@@ -696,6 +698,20 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
     { frame: string; value: string } | null>(null);
   const [replace, setReplace] = useState(false);
 
+  /** I2 — publish the graph keyframe selection (focused key + the
+   * full multi-key canonical identities) so the contextual assistant
+   * can describe and act on the curve selection (presentation only). */
+  useEffect(() => {
+    const f = selKeys.length ? selKeys[selKeys.length - 1] : null;
+    useApp.getState().setEditGraphSel(f ? {
+      timelineId: detail.id, clipId: clip.id,
+      channelId: f.channelId, keyId: f.keyId, param: f.param,
+      count: selKeys.length,
+      keys: selKeys.map((k) => ({
+        channelId: k.channelId, keyId: k.keyId, param: k.param })),
+    } : null);
+  }, [selKeys, detail.id, clip.id]);
+
   useEffect(() => {
     if (selChan && selKeyData) {
       const g = keyCoord(selChan, selKeyData.frame);
@@ -754,6 +770,24 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
         onPlayhead={onPlayhead} onStage={stage} busy={busy}
         onIssue={onIssue}
         evaluatedValue={(p) => evaluated.values[p]} />
+
+      {/* I2 — professional curve graph: value-versus-time per
+          unit-family lane, canonical resolved geometry, tangent
+          handles, marquee + 2D key editing. Same shared selection,
+          playhead and governed staging — transient gestures only. */}
+      <AnimGraph clip={clip} detail={detail} clipLocal={clipLocal}
+        extent={extent} selKeys={selKeys} onSelectKeys={onSelectKeys}
+        onPlayhead={onPlayhead} onStage={stage} busy={busy}
+        onIssue={onIssue}
+        evaluatedValue={(p) => evaluated.values[p]}
+        proposedOps={proposedOps} />
+      {selChan && selKeyData && (
+        <GraphKeyPanel clip={clip} detail={detail}
+          channel={selChan} keyRow={selKeyData}
+          pending={proposedOps.some(
+            (o) => o.key_id === selKeyData.id)}
+          busy={busy} edit={edit} stage={stage} onIssue={onIssue} />
+      )}
 
       {/* I5 — the transform inspector: all eight canonical params
           with units, linked scale, statics, key insertion and the

@@ -16,6 +16,10 @@ import { parseIntent } from "./intent";
 import {
   planRecipe, RECIPES, type Overrides, type RecipeId,
 } from "./recipes";
+import {
+  GRAPH_TRIGGER, graphContext, graphValueAction, parseGraphIntent,
+  planGraphActions, type GraphCtx,
+} from "./graphAssist";
 
 /** AVEP-1-I5 — persistent contextual creative assistant.
  *
@@ -45,6 +49,7 @@ export function AssistantPanel() {
   const frame = useApp((s) => s.editFrame);
   const tab = useApp((s) => s.workspaceTab);
   const pendingShared = useApp((s) => s.pendingEdit);
+  const graphSel = useApp((s) => s.editGraphSel);
   const sessions = useApp((s) => s.assistantSessions);
   const setSession = useApp((s) => s.setAssistantSession);
 
@@ -83,6 +88,27 @@ export function AssistantPanel() {
   const extent = clip ? clipTlExtent(clip, detail!) : 0;
   const fps = detail ? detail.fps_num / detail.fps_den : 0;
   const clipLocal = clip ? frame - clip.start_frames : 0;
+
+  /** I2-QM (R03) — resolve the published curve-graph selection
+   * against authoritative committed state. Ops covered by the shared
+   * pending proposal mark the key pending — committed values are
+   * reported, never the staged projection. */
+  const selForGraph = graphSel && clip && detail &&
+    graphSel.timelineId === detail.id &&
+    graphSel.clipId === clip.id ? graphSel : null;
+  const gctx: GraphCtx | null = useMemo(() =>
+    clip && detail && selForGraph
+      ? graphContext(clip, detail, selForGraph,
+          pendingShared && pendingShared.timelineId === tlId
+            ? pendingShared.ops : [])
+      : null,
+  [clip, detail, selForGraph, pendingShared, tlId]);
+  const gactions = useMemo(() => gctx
+    ? planGraphActions(gctx,
+        selForGraph!.keys.length ? selForGraph!.keys
+          : [{ channelId: gctx.channel.id, keyId: gctx.key.id,
+               param: gctx.sel.param }])
+    : [], [gctx, selForGraph]);
 
   const plan = useMemo(() => {
     if (!session.recipeId || !clip || !detail) return null;
@@ -131,18 +157,17 @@ export function AssistantPanel() {
   const pickRecipe = (id: string | null) => {
     const discarded = discardAssistantStaged();
     setParsed(null);
-    patchSession({ recipeId: id, note: discarded,
+    patchSession({ recipeId: id, graphRequest: null, note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
-  const previewPlan = () => {
-    if (!project || !detail || !plan || !plan.ok || !plan.ops.length) {
-      return;
-    }
+  /** Preview a resolved op list through the governed bridge — recipe
+   * plans and graph-context requests share this single path. */
+  const previewOpsList = (ops: AnimOp[]) => {
+    if (!project || !detail || !ops.length) return;
     setError(null); setBusy(true);
-    void previewOps(project.id, plan.ops as AnimOp[], detail)
+    void previewOps(project.id, ops, detail)
       .then((proposal) => {
-        const ops = plan.ops as AnimOp[];
         useApp.getState().setPendingEdit({
           workspace: "assistant", ops: ops as Record<string, unknown>[],
           proposal, timelineId: detail.id,
@@ -152,6 +177,11 @@ export function AssistantPanel() {
       .catch((e) =>
         setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setBusy(false));
+  };
+
+  const previewPlan = () => {
+    if (!plan || !plan.ok || !plan.ops.length) return;
+    previewOpsList(plan.ops as AnimOp[]);
   };
 
   const applyPending = () => {
@@ -187,8 +217,46 @@ export function AssistantPanel() {
   };
 
   const interpret = () => {
-    if (!session.prompt.trim()) return;
-    const p = parseIntent(session.prompt, fps || 24);
+    const text = session.prompt.trim();
+    if (!text) return;
+    /* I2-QM (R03) — prompts addressing the graph selection route to
+     * the bounded graph grammar; resolved ops pin the canonical
+     * selection AT INTERPRET TIME (a later selection change cannot
+     * redirect the request — divergence is disclosed below). */
+    if (GRAPH_TRIGGER.test(text)) {
+      const gp = parseGraphIntent(text, gctx);
+      let issues = gp.issues;
+      let act: ReturnType<typeof graphValueAction> | null = null;
+      if (gp.actionId && gctx) {
+        const all = selForGraph!.keys.length ? selForGraph!.keys
+          : [{ channelId: gctx.channel.id, keyId: gctx.key.id,
+               param: gctx.sel.param }];
+        act = gp.actionId === "set-value"
+          ? graphValueAction(gctx, gp.value ?? NaN)
+          : planGraphActions(gctx, all)
+              .find((a) => a.id === gp.actionId) ?? null;
+        if (!act || !act.ops.length) {
+          issues = [...issues, `the requested action does not apply ` +
+            `to key ${gctx.key.id} as committed`];
+          act = null;
+        }
+      }
+      setParsed({ recipe: null, overrides: {},
+        understood: gp.understood, issues });
+      if (!act) return;
+      const discarded = discardAssistantStaged();
+      patchSession({
+        graphRequest: {
+          label: act.label,
+          ops: act.ops as Record<string, unknown>[],
+          target: { channelId: gctx!.channel.id, keyId: gctx!.key.id,
+            param: gctx!.sel.param },
+          count: act.ops.length },
+        note: discarded,
+        ...(discarded ? { stagedOpsJson: null } : {}) });
+      return;
+    }
+    const p = parseIntent(text, fps || 24);
     setParsed(p);
     // A prompt that names a recipe replaces the whole request
     // (recipe + its parsed overrides); a prompt with only overrides
@@ -205,6 +273,7 @@ export function AssistantPanel() {
     patchSession({
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
+      graphRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -274,6 +343,16 @@ export function AssistantPanel() {
                       .filter((c) => c.enabled && c.keys.length > 0)
                       .map((c) => c.param).join(", ")})`
                   : " — all neutral"}</p>
+              {/* I2 — graph selection context: the focused curve-graph
+                  keyframe published by the Animation workspace. */}
+              {selForGraph && (
+                <p data-testid="assistant-graph-context">
+                  Graph selection: <strong className="text-fg">
+                    {selForGraph.param}</strong> key {selForGraph.keyId}
+                  {selForGraph.count > 1
+                    ? ` · ${selForGraph.count} keys selected` : ""}
+                </p>
+              )}
               <p className="text-faint">Viewing: {WORKSPACE_LABEL[tab] ?? tab}</p>
             </div>
           )}
@@ -293,6 +372,121 @@ export function AssistantPanel() {
         {session.note && (
           <p className="rounded border border-teal/40 bg-teal/5 px-2 py-1.5 text-teal"
             data-testid="assistant-note">{session.note}</p>
+        )}
+
+        {/* I2-QM (R03) — substantive graph-context integration: the
+            bounded governed actions that apply to the ACTUAL selected
+            key (identity, interp, tangent modes, domain, pending
+            state). Resolved requests pin the canonical target at
+            interpret time; staged changes are disclosed, never
+            mistaken for committed state. */}
+        {clip && selForGraph && (
+          <section className="rounded border border-line bg-card p-2"
+            data-testid="assistant-graph">
+            <h3 className="text-[10px] font-semibold uppercase text-faint">
+              Graph selection
+            </h3>
+            {gctx ? (
+              <div className="mt-1 space-y-1 text-muted">
+                <p>
+                  <strong className="text-fg">{gctx.sel.param}</strong>
+                  {" key "}{gctx.key.id}
+                  {" · frame "}{Number.isFinite(gctx.frame)
+                    ? Math.round(gctx.frame * 100) / 100 : "—"}
+                  {" · "}{gctx.channel.time_domain} domain
+                  {gctx.sel.count > 1
+                    ? ` · ${gctx.sel.count} keys selected` : ""}
+                </p>
+                <p>
+                  interp <strong className="text-fg">{gctx.key.interp}</strong>
+                  {" · tangents in:"}
+                  {String((gctx.key.curve as Record<string, unknown>
+                    | undefined)?.in &&
+                    String(((gctx.key.curve as Record<string, unknown>)
+                      .in as Record<string, unknown>).mode ?? "auto")
+                    || "auto")}
+                  {" out:"}
+                  {String((gctx.key.curve as Record<string, unknown>
+                    | undefined)?.out &&
+                    String(((gctx.key.curve as Record<string, unknown>)
+                      .out as Record<string, unknown>).mode ?? "auto")
+                    || "auto")}
+                  {gctx.unified ? " (unified)" : ""}
+                </p>
+                {gctx.pending && (
+                  <p className="text-amber-300"
+                    data-testid="assistant-graph-pending">
+                    staged under the pending proposal — committed state
+                    shown here; the proposal panel holds the staged
+                    change
+                  </p>
+                )}
+                {session.graphRequest &&
+                    session.graphRequest.target.keyId !== gctx.key.id && (
+                  <p className="text-amber-300"
+                    data-testid="assistant-graph-diverged">
+                    selection moved — the resolved request stays pinned
+                    to key {session.graphRequest.target.keyId};
+                    re-interpret to retarget
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-1 pt-0.5"
+                  data-testid="assistant-graph-actions">
+                  {gactions.map((a) => (
+                    <button key={a.id} title={a.why}
+                      onClick={() => {
+                        const discarded = discardAssistantStaged();
+                        patchSession({
+                          graphRequest: {
+                            label: a.label,
+                            ops: a.ops as Record<string, unknown>[],
+                            target: {
+                              channelId: gctx.channel.id,
+                              keyId: gctx.key.id,
+                              param: gctx.sel.param },
+                            count: a.ops.length },
+                          note: discarded,
+                          ...(discarded ? { stagedOpsJson: null } : {}) });
+                      }}
+                      aria-pressed={
+                        session.graphRequest?.label === a.label &&
+                        session.graphRequest.target.keyId === gctx.key.id}
+                      className={clsx("rounded border px-2 py-0.5",
+                        session.graphRequest?.label === a.label &&
+                          session.graphRequest.target.keyId === gctx.key.id
+                          ? "border-teal bg-teal/10 text-teal"
+                          : "border-line text-muted hover:text-fg")}>
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+                {session.graphRequest && (
+                  <div className="rounded border border-line/60 bg-panel/50 p-2"
+                    data-testid="assistant-graph-plan">
+                    <p className="text-muted">
+                      {session.graphRequest.label} — {`${
+                        session.graphRequest.count}`} governed
+                      op{session.graphRequest.count === 1 ? "" : "s"} on
+                      key {session.graphRequest.target.keyId}
+                      {" "}(channel {session.graphRequest.target.channelId})
+                    </p>
+                    <button disabled={busy}
+                      onClick={() => previewOpsList(
+                        session.graphRequest!.ops as AnimOp[])}
+                      className="mt-1.5 rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                      data-testid="assistant-graph-preview">
+                      Preview this graph edit
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="mt-1 text-muted">
+                the published selection no longer matches a committed
+                key — reselect in the curve graph
+              </p>
+            )}
+          </section>
         )}
 
         {/* recommendations */}
@@ -405,6 +599,21 @@ export function AssistantPanel() {
                 preview is required before approval.
               </p>
             )}
+            {(() => {
+              /* I2-QM (R03) — a moved graph selection cannot redirect
+               * the pinned ops; disclose the divergence honestly. */
+              const stagedKeys = new Set(pending.ops
+                .map((o) => String(o.key_id ?? ""))
+                .filter((k) => k && k !== "null" && k !== "undefined"));
+              return gctx && stagedKeys.size > 0 &&
+                  !stagedKeys.has(gctx.key.id) ? (
+                <p className="mt-1 text-[10px] text-amber-300"
+                  data-testid="assistant-pending-diverged">
+                  the graph selection moved to key {gctx.key.id} — this
+                  proposal stays pinned to its staged keys
+                </p>
+              ) : null;
+            })()}
             <ul className="mt-1 space-y-0.5 text-muted">
               {(pending.proposal.resolved_anim?.operations ?? [])
                 .map((eff, i) => (

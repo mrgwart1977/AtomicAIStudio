@@ -86,11 +86,22 @@ export interface AssistantSession {
   /** canonical JSON fingerprint of the ops a staged proposal was
    * previewed from — changing recipe/overrides invalidates it. */
   stagedOpsJson: string | null;
+  /** I2-QM (R03) — resolved graph-context request: the bounded
+   * governed ops the assistant produced from the published graph
+   * selection, PINNED at interpret time. A later selection change
+   * cannot redirect it; divergence is disclosed, never silently
+   * retargeted. */
+  graphRequest: {
+    label: string;
+    ops: Record<string, unknown>[];
+    target: { channelId: string; keyId: string; param: string };
+    count: number;
+  } | null;
   note: string | null;
 }
 export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
-  note: null,
+  graphRequest: null, note: null,
 };
 
 interface AppState {
@@ -144,6 +155,19 @@ interface AppState {
   /** I4-Q — staged ops queued for one atomic anim.batch (before
    * preview). Same switch-preservation rule as pendingEdit. */
   editBatchDraft: { timelineId: string; ops: Record<string, unknown>[] } | null;
+  /** I2 — curve-graph keyframe selection, published by the
+   * Animation workspace so the contextual assistant can describe and
+   * act on the graph context (channel/param/interp/tangent state).
+   * `channelId`/`keyId`/`param` name the FOCUSED key; `keys` carries
+   * the full multi-key selection in canonical identity form.
+   * Timeline-pinned; cleared on timeline/project switch like the
+   * other edit-context fields. Presentation only — never an
+   * authoritative selection. */
+  editGraphSel: {
+    timelineId: string; clipId: string; channelId: string;
+    keyId: string; param: string; count: number;
+    keys: { channelId: string; keyId: string; param: string }[];
+  } | null;
   /** I5 — persistent contextual assistant: open/collapsed UI state
    * (survives workspace switches; project-independent chrome) and the
    * per-timeline recommendation/override context. */
@@ -185,6 +209,7 @@ interface AppState {
   selectEditTrack: (id: string | null) => void;
   selectEditClips: (ids: string[]) => void;
   setPendingEdit: (p: PendingEditProposal | null) => void;
+  setEditGraphSel: (s: AppState["editGraphSel"]) => void;
   setEditBatchDraft: (
     d: { timelineId: string; ops: Record<string, unknown>[] } | null,
   ) => void;
@@ -230,6 +255,7 @@ export const useApp = create<AppState>((set, get) => ({
   editClipIds: [],
   pendingEdit: null,
   editBatchDraft: null,
+  editGraphSel: null,
   assistantOpen: false,
   assistantSessions: {},
   setReady: (ready) => set({ ready }),
@@ -329,6 +355,7 @@ export const useApp = create<AppState>((set, get) => ({
       editClipIds: [],
       pendingEdit: null,
       editBatchDraft: null,
+      editGraphSel: null,
       // I5 — assistant context is project-scoped too: no prompts,
       // recommendations or proposals leak across projects.
       assistantSessions: {},
@@ -466,8 +493,9 @@ export const useApp = create<AppState>((set, get) => ({
     set((s) => (s.editTimelineId === editTimelineId
       ? { editTimelineId }
       : { editTimelineId, editClipId: null, editFrame: 0,
-          editTrackId: null, editClipIds: [] })),
-  selectEditClip: (editClipId) => set({ editClipId }),
+          editTrackId: null, editClipIds: [], editGraphSel: null })),
+  selectEditClip: (editClipId) =>
+    set({ editClipId, editGraphSel: null }),
   setEditFrame: (editFrame) =>
     set({ editFrame: Math.max(0, Math.floor(editFrame)) }),
   selectEditTrack: (editTrackId) => set({ editTrackId }),
@@ -480,6 +508,7 @@ export const useApp = create<AppState>((set, get) => ({
         : { ...s, editClipIds: ids };
     }),
   setPendingEdit: (pendingEdit) => set({ pendingEdit }),
+  setEditGraphSel: (editGraphSel) => set({ editGraphSel }),
   setEditBatchDraft: (editBatchDraft) => set({ editBatchDraft }),
   setAssistantOpen: (assistantOpen) => set({ assistantOpen }),
   setAssistantSession: (timelineId, s) =>
