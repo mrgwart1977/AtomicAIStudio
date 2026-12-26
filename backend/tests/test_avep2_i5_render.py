@@ -344,6 +344,65 @@ class TestCapabilityAdmission:
                 {"frame": 3, "value": -1.0, "interp": "linear"}])]}
         ar.check_clip_renderable(_plan_clip(anim, occ=48), FPS24)
 
+    def test_sixty_second_workload_admission(self):
+        """R05 — the practical 60 s @ 30 FPS envelope: 1,800 rendered
+        frames. A single curve over the whole clip admits (1,800 ≤
+        8,192, expression ~287 KiB < 512 KiB); all eight params curved
+        (14,400 evals) refuses with the actionable bound diagnostic;
+        mixed bezier+linear admits (linear needs no evals); the bound
+        is per-clip, so two 60 s clips each carrying a curve admit."""
+        fps30 = Fraction(30)
+        mk = lambda anim, occ=1800: _plan_clip(
+            anim, occ=occ, sfps=(30, 1))
+        simple = {"channels": [_chan("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "manual", "s": 2.0, "w": 0.4}}},
+            {"frame": 1800, "value": 40.0, "interp": "hold"}])]}
+        c1 = mk(simple)
+        ar.check_clip_renderable(c1, fps30)
+        complex8 = {"channels": [
+            _chan(p, keys=[
+                {"frame": 0, "value": v0, "interp": "bezier",
+                 "curve": {"out": {"mode": "flat"}}},
+                {"frame": 1800, "value": v1, "interp": "hold"}])
+            for p, v0, v1 in (("pos_x", 0.0, 10.0), ("pos_y", 0.0, 10.0),
+                              ("scale_x", 1.0, 1.1),
+                              ("scale_y", 1.0, 1.1),
+                              ("rotation_deg", 0.0, 5.0),
+                              ("anchor_x", 0.5, 0.55),
+                              ("anchor_y", 0.5, 0.55),
+                              ("opacity", 1.0, 0.9))]}
+        with pytest.raises(ValueError, match="14400 evaluated output "
+                                             "frames"):
+            ar.check_clip_renderable(mk(complex8), fps30)
+        mixed = {"channels": [
+            _chan("pos_x", keys=[
+                {"frame": 0, "value": 0.0, "interp": "bezier",
+                 "curve": {"out": {"mode": "flat"}}},
+                {"frame": 1800, "value": 10.0, "interp": "hold"}]),
+            _chan("pos_y", keys=[
+                {"frame": 0, "value": 0.0, "interp": "linear"},
+                {"frame": 1800, "value": 40.0, "interp": "linear"}])]}
+        ar.check_clip_renderable(mk(mixed), fps30)
+        # exact boundary: 8,192 admits, 8,193 refuses
+        for span, admitted in ((8192, True), (8193, False)):
+            a = {"channels": [_chan("pos_x", keys=[
+                {"frame": 0, "value": 0.0, "interp": "bezier",
+                 "curve": {"out": {"mode": "flat"}}},
+                {"frame": span, "value": 10.0, "interp": "hold"}])]}
+            if admitted:
+                ar.check_clip_renderable(mk(a, occ=span + 1), fps30)
+            else:
+                with pytest.raises(ValueError, match="render bound"):
+                    ar.check_clip_renderable(mk(a, occ=span + 1), fps30)
+        # aggregate: the bound is per-clip, not per-export
+        c2 = mk({"channels": [_chan("pos_y", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "flat"}}},
+            {"frame": 1800, "value": 10.0, "interp": "hold"}])]})
+        c2["clip_id"] = "c2"
+        ar.check_clip_renderable(c2, fps30)
+
     def test_malformed_and_budget_still_refuse(self):
         with pytest.raises(ValueError, match="malformed|frame"):
             ar.check_clip_renderable(_plan_clip({"channels": [
@@ -679,15 +738,20 @@ class TestRealBezierRender:
 
     # ---- §8.5: fractional FPS + exact frame counts ----
 
-    def test_fractional_fps_bezier_decoded(self, client, dev_ffmpeg,
-                                           tmp_path):
-        """30000/1001 timeline: a bezier pos ramp lands on exact
-        output-frame positions — exact frame count 60 for a 2 s clip
-        at 29.97 fps."""
+    @pytest.mark.parametrize("num,den,frames", [
+        (30, 1, 60),            # integer 30 fps
+        (30000, 1001, 60),      # 29.97 — NTSC fractional
+        (24000, 1001, 48),      # 23.976 — NTSC film
+    ])
+    def test_fps_rates_bezier_decoded(self, client, dev_ffmpeg,
+                                      tmp_path, num, den, frames):
+        """24 (every other test), 30, 24000/1001 and 30000/1001:
+        a bezier pos ramp lands on exact output-frame positions at
+        each rate — exact output frame counts, no drift."""
         pid = make_project(client)["id"]
-        t = _tl(client, pid, fps_num=30000, fps_den=1001)
+        t = _tl(client, pid, fps_num=num, fps_den=den)
         src = _quarters(dev_ffmpeg, tmp_path / "q.mp4", dur=2.0,
-                        rate=30)
+                        rate=round(num / den) or 30)
         asset = _cas_video(client, pid, src, "q.mp4")
         _commit(client, pid, "timeline.clip.insert",
                 {"timeline_id": t["id"], "asset_id": asset["id"]})
@@ -695,16 +759,16 @@ class TestRealBezierRender:
         ch = _qch("pos_x", keys=[
             {"frame": 0, "value": 0.0, "interp": "bezier",
              "curve": {"out": {"mode": "manual", "s": 2.5, "w": 0.4}}},
-            {"frame": 60, "value": 96.0, "interp": "hold"}])
+            {"frame": frames, "value": 96.0, "interp": "hold"}])
         _set_anim(client, cid, {"channels": [ch]})
         out, _ = self._render(client, pid, t["id"])
         meta = engine.probe(out)
         assert meta["ok"]
-        assert meta["frames"] == 60  # ⌈60·1001/1001⌉ exact
+        assert meta["frames"] == frames
         chan = A.channel_from_json(ch)
-        edge = self._red_left(_frame(out, 59))
+        edge = self._red_left(_frame(out, frames - 1))
         assert edge is not None
-        assert abs(edge - A.evaluate(chan, 59)) <= 3
+        assert abs(edge - A.evaluate(chan, frames - 1)) <= 3
 
     # ---- §8.6: trim/split continuity + movement phase ----
 
@@ -892,6 +956,104 @@ class TestRealBezierRender:
             assert abs(edge - A.evaluate(chan, n)) <= 3, (
                 f"frame {n}: edge {edge} vs canonical "
                 f"{A.evaluate(chan, n):.2f}")
+
+    def test_i3_reversed_bezier_renders(self, client, dev_ffmpeg,
+                                      tmp_path):
+        """I3 keyframe reversal committed over a bezier channel: the
+        reversed curve decodes — the ramp-down trajectory is the
+        canonical mirror of the authored ramp-up."""
+        pid, tid, cid = self._setup(client, dev_ffmpeg, tmp_path)
+        _set_anim(client, cid, {"channels": [_qch("pos_x", keys=[
+            {"frame": 0, "value": 0.0, "interp": "bezier",
+             "curve": {"out": {"mode": "manual", "s": 3.0, "w": 0.4}}},
+            {"frame": 48, "value": 64.0, "interp": "linear",
+             "curve": {"in": {"mode": "manual", "s": -1.0, "w": 0.3}}}])]})
+        keys = _detail(client, pid, tid)["clips"][0][
+            "animation"]["channels"][0]["keys"]
+        _commit(client, pid, "timeline.anim.transform",
+                {"timeline_id": tid, "clip_id": cid, "family": "reverse",
+                 "targets": [{"param": "pos_x",
+                              "key_ids": [k["id"] for k in keys]}]})
+        out, _ = self._render(client, pid, tid)
+        anim = {c["param"]: A.channel_from_json(c)
+                for c in _detail(client, pid, tid)["clips"][0]
+                ["animation"]["channels"]}
+        chan = anim["pos_x"]
+        for n in (0, 12, 24, 36, 47):
+            edge = self._red_left(_frame(out, n))
+            assert edge is not None
+            assert abs(edge - A.evaluate(chan, n)) <= 3, (
+                f"frame {n}: edge {edge} vs canonical "
+                f"{A.evaluate(chan, n):.2f}")
+        # reversed: high early, low late — mirror of the authored ramp
+        assert A.evaluate(chan, 6) > A.evaluate(chan, 42)
+
+    def test_i3_families_commit_renderable_bezier(self, client,
+                                                  dev_ffmpeg,
+                                                  tmp_path):
+        """Stagger, distribute, ripple and clipboard-paste committed
+        over bezier channels all pass capability admission — rendering
+        compatibility at the admission boundary (the render pipeline
+        is provenance-agnostic: only the committed canonical shape
+        reaches it)."""
+        pid = make_project(client)["id"]
+        t = _tl(client, pid)
+        cids = []
+        for fam in ("stagger", "distribute", "ripple", "paste"):
+            src = _quarters(dev_ffmpeg, tmp_path / f"{fam}.mp4",
+                            dur=2.0)
+            _commit(client, pid, "timeline.clip.insert",
+                    {"timeline_id": t["id"],
+                     "asset_id": _cas_video(client, pid, src,
+                                            f"{fam}.mp4")["id"]})
+        for i, c in enumerate(_detail(client, pid, t["id"])["clips"]):
+            _set_anim(client, c["id"], {"channels": [_qch(
+                "pos_x", ch_id=f"ch-pos_x-{i}", keys=[
+                    {"frame": 0, "value": 0.0, "interp": "bezier",
+                     "curve": {"out": {"mode": "manual", "s": 2.0,
+                                       "w": 0.4}}},
+                    {"frame": 24, "value": 20.0, "interp": "bezier",
+                     "curve": {"out": {"mode": "flat"},
+                               "in": {"mode": "flat"}}},
+                    {"frame": 48, "value": 40.0, "interp": "linear"}])]})
+            cids.append(c["id"])
+
+        def kids(cid):
+            d = _detail(client, pid, t["id"])
+            c = next(x for x in d["clips"] if x["id"] == cid)
+            return [k["id"] for k in
+                    c["animation"]["channels"][0]["keys"]]
+
+        ops = [("stagger", {"targets": [{"param": "pos_x",
+                                         "key_ids": kids(cids[0])}],
+                            "interval": 4}, cids[0]),
+               ("distribute", {"targets": [{"param": "pos_x",
+                                            "key_ids": kids(cids[1])}]},
+                cids[1]),
+               ("ripple", {"targets": [{"param": "pos_x",
+                                        "key_ids": kids(cids[2])[:1]}],
+                           "delta": 8}, cids[2]),
+               ("paste", {"data": {"version": 1, "channels": [
+                   {"param": "pos_y", "time_domain": "clip_local",
+                    "fps_num": 24, "fps_den": 1,
+                    "keys": [
+                        {"dt": 0, "value": 0.0, "interp": "bezier",
+                         "curve": {"out": {"mode": "manual",
+                                           "s": 2.0, "w": 0.4}}},
+                        {"dt": 24, "value": 30.0,
+                         "interp": "linear"}]}]}, "at_frame": 0},
+                cids[3])]
+        for fam, fields, cid in ops:
+            _commit(client, pid, "timeline.anim.transform",
+                    {"timeline_id": t["id"], "clip_id": cid,
+                     "family": fam, **fields})
+        # every committed channel remains render-admissible
+        for c in _detail(client, pid, t["id"])["clips"]:
+            ar.check_clip_renderable(
+                {"clip_id": c["id"], "start_frame": c["start_frames"],
+                 "occ_end_frame": c["start_frames"] + 48,
+                 "in_frame": 0, "src_fps_num": 24, "src_fps_den": 1,
+                 "animation": c["animation"]}, Fraction(24))
 
     # ---- §8.10: decoded audio preservation ----
 
@@ -1152,7 +1314,7 @@ class TestRealBezierRender:
              "curve": {"out": {"mode": "flat"}}},
             {"frame": 48, "value": 64.0, "interp": "hold"}])]})
         # Tighten the declared bound below this clip's curve extent —
-        # the identical refusal path the production 3072 bound takes.
+        # the identical refusal path the production 8192 bound takes.
         monkeypatch.setattr(ar, "ANIM_EVAL_FRAMES", 8)
         p = _preview(client, pid, "timeline.export",
                      {"timeline_id": tid})
