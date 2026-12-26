@@ -1304,7 +1304,8 @@ class AnimPreset(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     project_id: Mapped[str | None] = mapped_column(
         ForeignKey("projects.id", ondelete="CASCADE"), nullable=True, index=True)
-    scope: Mapped[str] = mapped_column(String(10), default="project")
+    scope: Mapped[str] = mapped_column(String(10), default="project",
+                                       index=True)
     name: Mapped[str] = mapped_column(String(120))
     description: Mapped[str] = mapped_column(Text, default="")
     category: Mapped[str] = mapped_column(String(40), default="general")

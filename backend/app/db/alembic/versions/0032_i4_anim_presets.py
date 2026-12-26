@@ -54,19 +54,25 @@ def upgrade() -> None:
             sa.CheckConstraint("scope IN ('project','shared')",
                                name="ck_anim_preset_scope"),
         )
-        op.create_index("ix_anim_presets_project_id", "anim_presets",
-                        ["project_id"])
-        op.create_index("ix_anim_presets_scope", "anim_presets",
-                        ["scope"])
-        op.create_index("ix_anim_presets_favorite", "anim_presets",
-                        ["favorite"])
+    # Index creation is separate + existence-guarded: a table created
+    # via Base.metadata.create_all (model index=True columns) may
+    # pre-exist without every index.
+    insp = sa.inspect(op.get_bind())
+    existing = {ix["name"] for ix in insp.get_indexes("anim_presets")}
+    for name, cols in (("ix_anim_presets_project_id", ["project_id"]),
+                       ("ix_anim_presets_scope", ["scope"]),
+                       ("ix_anim_presets_favorite", ["favorite"])):
+        if name not in existing:
+            op.create_index(name, "anim_presets", cols)
 
 
 def downgrade() -> None:
     conn = op.get_bind()
     insp = sa.inspect(conn)
     if insp.has_table("anim_presets"):
-        op.drop_index("ix_anim_presets_favorite", table_name="anim_presets")
-        op.drop_index("ix_anim_presets_scope", table_name="anim_presets")
-        op.drop_index("ix_anim_presets_project_id", table_name="anim_presets")
+        existing = {ix["name"] for ix in insp.get_indexes("anim_presets")}
+        for name in ("ix_anim_presets_favorite", "ix_anim_presets_scope",
+                     "ix_anim_presets_project_id"):
+            if name in existing:
+                op.drop_index(name, table_name="anim_presets")
         op.drop_table("anim_presets")
