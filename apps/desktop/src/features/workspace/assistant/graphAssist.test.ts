@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import type { AnimChannelRow, TimelineClip } from "../../../api/types";
 import {
   graphContext, graphValueAction, GRAPH_TRIGGER, parseGraphIntent,
-  planGraphActions, type GraphSelRef,
+  planGraphActions, transformGraphAction, type GraphSelRef,
 } from "./graphAssist";
 
 const CHAN: AnimChannelRow = {
@@ -210,5 +210,93 @@ describe("graphAssist — bounded instruction grammar", () => {
     const noSeg = parseGraphIntent("ease into the selected key",
       ctx(sel({ keyId: "k1" }))!);
     expect(noSeg.issues.join(" ")).toMatch(/no incoming bezier/);
+  });
+});
+
+describe("AVEP-2-I3 — transform intents + resolution", () => {
+  const all = [
+    { channelId: "ch-x", keyId: "k1", param: "pos_x" },
+    { channelId: "ch-x", keyId: "k2", param: "pos_x" },
+    { channelId: "ch-x", keyId: "k3", param: "pos_x" },
+  ];
+
+  it("parses the bounded operation grammar", () => {
+    const c = ctx()!;
+    expect(parseGraphIntent(
+      "reverse the selected keys", c).transform)
+      .toEqual({ family: "reverse" });
+    expect(parseGraphIntent(
+      "stagger these channels by four frames", c).transform)
+      .toEqual({ family: "stagger", interval: 4 });
+    expect(parseGraphIntent(
+      "distribute these keys evenly", c).transform)
+      .toEqual({ family: "distribute" });
+    expect(parseGraphIntent(
+      "ripple subsequent keys by eight frames", c).transform)
+      .toEqual({ family: "ripple", delta: 8 });
+    expect(parseGraphIntent(
+      "make this animation twice as fast", c).transform)
+      .toEqual({ family: "scale", factor: 0.5 });
+    expect(parseGraphIntent(
+      "make it twice as slow", c).transform)
+      .toEqual({ family: "scale", factor: 2 });
+    expect(parseGraphIntent(
+      "paste the copied keys at the playhead", c).transform?.family)
+      .toBe("paste");
+    expect(parseGraphIntent(
+      "duplicate the selection by 12 frames", c).transform)
+      .toEqual({ family: "paste", offset: 12 });
+  });
+
+  it("asks for missing parameters and refuses ambiguous mixes", () => {
+    const c = ctx()!;
+    const noNum = parseGraphIntent("stagger these channels", c);
+    expect(noNum.transform).toBeUndefined();
+    expect(noNum.issues.join(" ")).toMatch(/stagger needs an interval/);
+    const mixed = parseGraphIntent(
+      "reverse the keys and make them linear", c);
+    expect(mixed.transform).toBeUndefined();
+    expect(mixed.actionId).toBeNull();
+    expect(mixed.issues.join(" ")).toMatch(/several different/);
+    const two = parseGraphIntent("reverse and ripple by 4", c);
+    expect(two.transform).toBeUndefined();
+    expect(two.issues.join(" ")).toMatch(/several different/);
+  });
+
+  it("transformGraphAction pins canonical identities into one op", () => {
+    const res = transformGraphAction(CLIP, TL, all,
+      { family: "reverse" }, null, 12);
+    expect(res.issues).toEqual([]);
+    const op = res.action!.ops[0] as Record<string, unknown>;
+    expect(op.op).toBe("anim.transform");
+    expect(op.family).toBe("reverse");
+    expect(op.targets).toEqual([
+      { channel_id: "ch-x", key_ids: ["k1", "k2", "k3"] }]);
+    const sc = transformGraphAction(CLIP, TL, all,
+      { family: "scale", factor: 0.5 }, null, 12);
+    expect((sc.action!.ops[0] as { factor: number }).factor).toBe(0.5);
+    const rip = transformGraphAction(CLIP, TL, all,
+      { family: "ripple", delta: -4 }, null, 12);
+    expect((rip.action!.ops[0] as { delta: number }).delta).toBe(-4);
+  });
+
+  it("discloses absent selection/clipboard instead of redirecting", () => {
+    const noSel = transformGraphAction(CLIP, TL, [],
+      { family: "reverse" }, null, 12);
+    expect(noSel.action).toBeNull();
+    expect(noSel.issues.join(" ")).toMatch(/no keyframes are selected/);
+    const noCb = transformGraphAction(CLIP, TL, all,
+      { family: "paste" }, null, 12);
+    expect(noCb.action).toBeNull();
+    expect(noCb.issues.join(" ")).toMatch(/clipboard is empty/);
+    const cb = { version: 1, key_count: 2,
+      channels: [{ param: "pos_x", time_domain: "clip_local",
+                   fps_num: 24, fps_den: 1, keys: [] }] };
+    const pst = transformGraphAction(CLIP, TL, [],
+      { family: "paste" }, cb as never, 12);
+    expect(pst.action).not.toBeNull();
+    const op = pst.action!.ops[0] as Record<string, unknown>;
+    expect(op.at_frame).toBe(12);       // at the playhead
+    expect(op.frame_domain).toBe("clip_local");
   });
 });

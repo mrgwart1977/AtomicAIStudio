@@ -17,8 +17,12 @@ import type {
 } from "../../../api/types";
 import {
   keyDisplayFrame, opAnimCurve, opAnimDelete, opAnimInterp,
-  opAnimSet, type AnimOp,
+  opAnimSet, opAnimTransform, type AnimOp,
+  type TransformFamily,
 } from "../anim/animBridge";
+import {
+  duplicateOp, groupTargets, type AnimClipboardData,
+} from "../anim/animOps";
 import { INTERP_MODES, PARAMS } from "../anim/animEval";
 
 export interface GraphSelRef {
@@ -237,13 +241,26 @@ export interface ParsedGraphIntent {
   issues: string[];
   /** for set-value — the requested value. */
   value?: number;
+  /** AVEP-2-I3 — an advanced-operation request resolved by
+   * transformGraphAction (scale/reverse/stagger/distribute/ripple/
+   * paste/duplicate) instead of a per-key action. */
+  transform?: TransformSpec;
+}
+
+export interface TransformSpec {
+  family: TransformFamily;
+  factor?: number;
+  interval?: number;
+  delta?: number;
+  /** duplicate — frames after the first selected key. */
+  offset?: number;
 }
 
 /** Whether a prompt addresses the graph selection (trigger words).
  * Recipe prompts are unaffected — routing happens before the recipe
  * grammar, and only on an explicit graph reference. */
 export const GRAPH_TRIGGER =
-  /\b(selected|selection|graph|key|keys|keyframe|keyframes|tangent|tangents|handle|handles|curve|curves|bezier|hold)\b/i;
+  /\b(selected|selection|graph|key|keys|keyframe|keyframes|tangent|tangents|handle|handles|curve|curves|bezier|hold|reverse|reversed|stagger|staggered|distribut\w+|ripple|rippled|paste|duplicat\w+|twice|faster|slower)\b/i;
 
 /** Parse the bounded graph-instruction grammar. `ctx` may be null —
  * availability issues are reported against the real selection state,
@@ -279,6 +296,110 @@ export function parseGraphIntent(
   const deleteM = text.match(/\bdelete\b|\bremove\b/i);
   const unifyM = text.match(/\bunif(?:y|ied)\b|\blink\b/i);
   const breakM = text.match(/\bbreak\b|\bindependent\b|\bseparate\b/i);
+
+  // AVEP-2-I3 — advanced-operation intents (§7H bounded grammar).
+  // These run BEFORE the per-key chain: "reverse"/"stagger"/etc. name
+  // whole-selection families, never a single-key action.
+  const num = (s: string | undefined): number | undefined => {
+    if (s === undefined) return undefined;
+    const w = s.toLowerCase();
+    if (/^-?\d+(?:\.\d+)?$/.test(w)) return Number(w);
+    return WORD_NUM[w];
+  };
+  const reverseM = text.match(/\breverse(?:d)?\b/i);
+  const WNUM = "one|two|three|four|five|six|seven|eight|nine|ten" +
+    "|eleven|twelve";
+  const staggerM = text.match(
+    new RegExp(`\\bstagger(?:ed|ing)?\\b[^0-9]{0,40}?` +
+      `\\b(-?\\d+|${WNUM})\\b`, "i"));
+  const staggerV = staggerM !== null ||
+    /\bstagger(?:ed|ing)?\b/i.test(text);
+  const distributeM = text.match(
+    /\bdistribut(?:e|ed|ing)\b|\bspace\s+(?:them|keys?|keyframes|these|those)\s*evenly\b|\bevenly\b/i);
+  const rippleM = text.match(
+    new RegExp(`\\bripple(?:d|ing)?\\b[^0-9]{0,40}?` +
+      `\\b(-?\\d+|${WNUM})\\b`, "i"));
+  const rippleV = rippleM !== null ||
+    /\bripple(?:d|ing)?\b/i.test(text);
+  const speedM = text.match(
+    /\b(twice|half|\d+(?:\.\d+)?)\s*(?:x|×|times)?\s+(?:as\s+)?(fast(?:er)?|slow(?:er)?)\b/i);
+  const speedBare = text.match(
+    /\b(faster|slower|speed\s*up|slow(?:er|ing)?(?:\s*down)?|quicker)\b/i);
+  const pasteM = text.match(/\bpaste\b/i);
+  const dupeM = text.match(
+    new RegExp(`\\bduplicat(?:e|ing)\\b[^0-9]{0,40}?` +
+      `\\b(-?\\d+|${WNUM})\\b`, "i"));
+  const dupeV = dupeM !== null ||
+    /\bduplicat(?:e|ing)\b/i.test(text);
+
+  const transforms: TransformSpec[] = [];
+  if (reverseM) {
+    transforms.push({ family: "reverse" });
+    understood.push("reverse the selected keys");
+  }
+  if (staggerV) {
+    const n = num(staggerM?.[1]);
+    if (n === undefined) {
+      issues.push("stagger needs an interval — e.g. 'stagger these " +
+        "channels by 4 frames'");
+    } else {
+      transforms.push({ family: "stagger", interval: n });
+      understood.push(`stagger channel groups by ${n} frame(s)`);
+    }
+  }
+  if (distributeM) {
+    transforms.push({ family: "distribute" });
+    understood.push("distribute the selected keys evenly");
+  }
+  if (rippleV) {
+    const n = num(rippleM?.[1]);
+    if (n === undefined) {
+      issues.push("ripple needs a frame delta — e.g. 'ripple " +
+        "subsequent keys by 8 frames'");
+    } else {
+      transforms.push({ family: "ripple", delta: n });
+      understood.push(`ripple by ${n} frame(s)`);
+    }
+  }
+  if (speedM) {
+    const mult = speedM[1].toLowerCase() === "twice" ? 2
+      : speedM[1].toLowerCase() === "half" ? 0.5
+      : Number(speedM[1]);
+    const faster = /fast/i.test(speedM[2]);
+    // "twice as fast"/"2x faster" → compress by 1/mult;
+    // "twice as slow"/"2x slower" → stretch by mult;
+    // "half as fast" → stretch by 2; "half as slow" → compress by 0.5.
+    const factor = faster ? 1 / mult : mult;
+    transforms.push({ family: "scale", factor });
+    understood.push(`temporal scale ×${factor} ` +
+      `(${speedM[1]} ${faster ? "faster" : "slower"})`);
+  } else if (speedBare && !staggerV && !rippleV) {
+    const w = speedBare[1].toLowerCase();
+    const faster = /fast|speed|quick/.test(w);
+    transforms.push({ family: "scale", factor: faster ? 0.5 : 2 });
+    understood.push(`temporal scale ×${faster ? 0.5 : 2} ` +
+      `(${faster ? "twice as fast" : "half as fast"})`);
+  }
+  if (pasteM) transforms.push({ family: "paste" });
+  if (dupeV) {
+    transforms.push({ family: "paste",
+      offset: num(dupeM?.[1]) });
+    understood.push("duplicate the selected keys" +
+      (num(dupeM?.[1]) !== undefined
+        ? ` by ${num(dupeM?.[1])} frame(s)` : ""));
+  }
+  const otherIntent = !!(deleteM || convertM || resetM || breakM ||
+    unifyM || easingM || interpM || smoothM || val);
+  if (transforms.length > 1
+      || (transforms.length === 1 && otherIntent)) {
+    issues.push("several different operations in one prompt — say " +
+      "one at a time");
+    return { actionId: null, understood, issues };
+  } else if (transforms.length === 1) {
+    if (pasteM) understood.push("paste the copied animation");
+    return { actionId: null, understood, issues,
+             transform: transforms[0] };
+  }
 
   if (deleteM) {
     claim("delete", "delete the selected key(s)");
@@ -349,14 +470,121 @@ export function parseGraphIntent(
   // Meaningful leftovers — reported, never silently ignored.
   const masked = text
     .replace(/\b(?:selected|selection|graph|key|keys|keyframe|keyframes|tangent|tangents|handle|handles|curve|curves|the|this|it|of|on|a|an|to|at|its|please|make|use|for|me|my|into|onto|both|sides|side|in|out|value)\b/gi, " ")
-    .replace(/-?\d+(\.\d+)?\s*(px|%|deg(ree)?s?)?/g, " ")
-    .replace(/linear|hold|step|stepped|bezier|ease|eased|eases|in_out|smooth|smoothly|auto|automatic|flat|level|unify|unified|link|linked|break|broken|independent|separate|reset|resetting|convert|export|delete|remove|anticipation|overshoot|incoming|outgoing|interpolation|interp/gi, " ");
+    .replace(/-?\d+(\.\d+)?\s*(px|%|deg(ree)?s?|frames?|f)?/g, " ")
+    .replace(/linear|hold|step|stepped|bezier|ease|eased|eases|in_out|smooth|smoothly|auto|automatic|flat|level|unify|unified|link|linked|break|broken|independent|separate|reset|resetting|convert|export|delete|remove|anticipation|overshoot|incoming|outgoing|interpolation|interp|reverse|reversed|stagger|staggered|staggering|distribute|distributed|distributing|evenly|ripple|rippled|rippling|paste|duplicate|duplicating|faster|slower|twice|half|speed|quicker|fast|slow|times|by|subsequent|each|group|groups|channels?|copied|copy/gi, " ");
   const left = masked.match(/[a-z]{4,}/gi)
     ?.filter((w) => w.toLowerCase() !== "with" && w.toLowerCase() !== "from") ?? [];
   if (left.length) {
     issues.push(`didn't understand: ${left.join(", ")} — supported: ` +
       "interp modes, named easings, smooth/unify/break/reset " +
-      "tangents, set value, convert for export, delete");
+      "tangents, set value, convert for export, delete, " +
+      "scale/reverse/stagger/distribute/ripple/paste/duplicate");
   }
   return { actionId, understood, issues };
+}
+
+/* ── AVEP-2-I3: transform-intent resolution ─────────────────────── */
+
+const WORD_NUM: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
+  eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+};
+
+/** Resolve a parsed transform intent against the ACTUAL committed
+ * selection — canonical channel/key identities pinned at interpret
+ * time — into one governed anim.transform op. Returns issues rather
+ * than silently redirecting: missing clipboard, absent selection and
+ * ambiguous parameters are all disclosed. */
+export function transformGraphAction(
+  clip: TimelineClip,
+  detail: Pick<TimelineDetail, "fps_num" | "fps_den">,
+  all: readonly { channelId: string; keyId: string; param: string }[],
+  spec: TransformSpec,
+  clipboard: AnimClipboardData | null,
+  clipLocal: number,
+): { action: GraphAction | null; issues: string[] } {
+  const issues: string[] = [];
+  const targets = groupTargets(clip, all);
+
+  if (spec.family === "paste") {
+    if (spec.offset !== undefined) {
+      // Duplicate — copy the live selection and place at
+      // first-selected + offset (clip-local display coordinate).
+      if (!targets.length) {
+        issues.push("nothing is selected to duplicate — select keys " +
+          "in the curve graph or lanes first");
+        return { action: null, issues };
+      }
+      const op = duplicateOp(clip, detail,
+        all.map((k) => ({ channelId: k.channelId, keyId: k.keyId,
+                          param: k.param })),
+        spec.offset ?? 1);
+      if (typeof op === "string") {
+        issues.push(op);
+        return { action: null, issues };
+      }
+      return {
+        action: {
+          id: "xform:duplicate",
+          label: `Duplicate ${all.length} key(s)` +
+            (spec.offset ? ` by ${spec.offset} frame(s)` : ""),
+          why: "paste-family duplication — fresh key identities, " +
+            "staged for approval",
+          ops: [op],
+        },
+        issues,
+      };
+    }
+    if (!clipboard) {
+      issues.push("the animation clipboard is empty — copy keys " +
+        "with the 'copy' button in keyframe ops first");
+      return { action: null, issues };
+    }
+    return {
+      action: {
+        id: "xform:paste",
+        label: `Paste ${clipboard.key_count} copied key(s) at ` +
+          `frame ${Math.round(clipLocal)}`,
+        why: "versioned clipboard payload — the planner validates " +
+          "rate conversion, domains and collisions",
+        ops: [opAnimTransform(clip.id, {
+          family: "paste",
+          data: clipboard as unknown as Record<string, unknown>,
+          atFrame: Math.round(clipLocal), frameDomain: "clip_local",
+        })],
+      },
+      issues,
+    };
+  }
+
+  if (!targets.length) {
+    issues.push("no keyframes are selected — the operation needs " +
+      "selected keys to transform");
+    return { action: null, issues };
+  }
+  const fields: Parameters<typeof opAnimTransform>[1] = {
+    family: spec.family, targets,
+    ...(spec.factor !== undefined ? { factor: spec.factor } : {}),
+    ...(spec.interval !== undefined ? { interval: spec.interval } : {}),
+    ...(spec.delta !== undefined ? { delta: spec.delta } : {}),
+  };
+  const label = spec.family === "scale"
+    ? `Scale ${all.length} key(s) ×${spec.factor}`
+    : spec.family === "reverse"
+      ? `Reverse ${all.length} key(s)`
+      : spec.family === "stagger"
+        ? `Stagger ${targets.length} channel group(s) by ` +
+          `${spec.interval}f`
+        : spec.family === "distribute"
+          ? `Distribute ${all.length} key(s) evenly`
+          : `Ripple by ${spec.delta}f`;
+  return {
+    action: {
+      id: `xform:${spec.family}`, label,
+      why: "anim.transform — one governed op, validated as the final " +
+        "simultaneous arrangement",
+      ops: [opAnimTransform(clip.id, fields)],
+    },
+    issues,
+  };
 }

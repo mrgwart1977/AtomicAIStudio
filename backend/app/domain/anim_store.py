@@ -421,7 +421,7 @@ def copy_clip_animation(session: Session, project_id: str,
 OP_NAMES = ("transform.set", "transform.reset",
             "anim.set", "anim.delete", "anim.move",
             "anim.enable", "anim.reset", "anim.interp",
-            "anim.curve")
+            "anim.curve", "anim.transform")
 
 # Bounded batch envelope — a smaller existing command-payload limit
 # would take precedence; none exists today.
@@ -459,6 +459,17 @@ _OP_FIELDS: dict[str, frozenset] = {
     "anim.curve": frozenset({"op", "clip_id", "param", "channel_id",
                              "key_id", "in", "out", "easing", "link",
                              "reset"}),
+    # AVEP-2-I3 — one governed advanced-operation contract: the six
+    # keyframe-transform families (scale/reverse/stagger/distribute/
+    # ripple/paste) planned as FINAL simultaneous per-channel
+    # arrangements — sequential anim.move batches cannot express
+    # them (intermediate-position collisions). Bounded by
+    # anim_transform.TRANSFORM_MAX_KEYS.
+    "anim.transform": frozenset({
+        "op", "clip_id", "family", "targets", "factor", "pivot",
+        "rounding", "interval", "direction", "start", "delta",
+        "include_subsequent", "at_frame", "frame_domain", "data",
+        "map", "replace"}),
 }
 
 
@@ -561,6 +572,11 @@ def _normalize_op(raw: Any, idx: int) -> dict:
     name = raw.get("op")
     if name not in OP_NAMES:
         _fail(f"operation {idx}: unknown operation '{name}'")
+    if name == "anim.transform":
+        # AVEP-2-I3 — family-specific envelope + parameter shape is
+        # owned by the shared advanced-operation planner module.
+        from app.domain import anim_transform
+        return anim_transform.normalize(raw, idx)
     extra = set(raw) - _OP_FIELDS[name]
     if extra:
         _fail(f"operation {idx}: unknown field(s) "
@@ -887,6 +903,12 @@ def _stage_op(state: dict, clip: TimelineClip, tl_fps: Fraction,
                                         "the qualified neutral value"})
         eff.update(action=name, changes=changes)
         return eff
+
+    if name == "anim.transform":
+        # AVEP-2-I3 — clip-level multi-channel op: the shared planner
+        # computes every target channel's final arrangement.
+        from app.domain import anim_transform
+        return anim_transform.apply(state, clip, tl_fps, o)
 
     ch = _find_channel(state, o.get("param"), o["channel_id"])
     if ch is None:

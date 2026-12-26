@@ -1690,6 +1690,11 @@ export interface AnimEffect {
   affected_keys?: number;
   scope?: string;
   note?: string;
+  /** AVEP-2-I3 — anim.transform effects: the operation family and
+   * its per-channel resolved results (moved/displaced counts,
+   * boundary segments, rounding + tangent disclosures). */
+  family?: string;
+  targets?: Array<Record<string, unknown>>;
   before?: unknown;
   after?: unknown;
   changes?: Array<Record<string, unknown>>;
