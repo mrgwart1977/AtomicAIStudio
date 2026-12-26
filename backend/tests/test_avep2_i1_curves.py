@@ -373,9 +373,14 @@ def test_anim_curve_missing_key_refuses(client):
               "key_id": "nope", "out": {"mode": "flat"}}, expect=422)
 
 
-# ── Render admission (WP-I): fail-closed on committed bezier ─────────
+# ── Render admission (WP-I / AVEP-2-I5): capability-based ────────────
 
-def test_render_admission_refuses_bezier():
+def test_render_admission_admits_supported_bezier():
+    """AVEP-2-I5 replaced the blanket refusal: a validated committed
+    Bézier on an enabled, operational-domain channel inside the
+    evaluated-frame bound is ADMITTED (renders through the
+    evaluated-frame path). Fail-closed now means the declared bound +
+    singular states — never a silent fallback."""
     clip = {"clip_id": "c1", "start_frame": 0, "occ_end_frame": 10,
             "in_frame": 0, "src_fps_num": 24, "src_fps_den": 1,
             "animation": {"channels": [
@@ -387,8 +392,7 @@ def test_render_admission_refuses_bezier():
                           {"frame": 10, "value": 10.0,
                            "interp": "hold"}]}]}}
     from fractions import Fraction
-    with pytest.raises(ValueError):
-        anim_render.check_clip_renderable(clip, Fraction(24, 1))
+    anim_render.check_clip_renderable(clip, Fraction(24, 1))
     # disabled channel — inert, admitted
     clip["animation"]["channels"][0]["enabled"] = False
     anim_render.check_clip_renderable(clip, Fraction(24, 1))
@@ -696,9 +700,9 @@ def test_auto_bezier_source_content_domain_continuity(client):
 
 def test_unified_break_and_legacy_restore(client):
     """Q6: unified->broken preserves the resolved curve exactly;
-    restoring legacy interpolation restores committed export
-    eligibility; a refused pending proposal never touches committed
-    state."""
+    committed bezier state is export-admissible under I5 capability
+    admission; a refused pending proposal never touches committed
+    state; restoring legacy interpolation keeps admission."""
     pid = make_project(client)["id"]
     tid, cid = _tl_and_clip(client, pid)
     px = _pchan(_anim_state(client, pid, tid, cid)["channels"], "pos_x")
@@ -722,14 +726,16 @@ def test_unified_break_and_legacy_restore(client):
     clip = {"clip_id": cid, "start_frame": 0, "occ_end_frame": 72,
             "in_frame": 0, "src_fps_num": 24, "src_fps_den": 1,
             "animation": _anim_state(client, pid, tid, cid)}
-    with pytest.raises(Exception, match="zier"):
-        anim_render.check_clip_renderable(clip, Fraction(24, 1))
+    # I5 capability admission: a supported committed bezier renders —
+    # no refusal.
+    anim_render.check_clip_renderable(clip, Fraction(24, 1))
     _preview(client, pid, "timeline.anim.interp",
              {"timeline_id": tid, "clip_id": cid, "param": "pos_x",
               "key_id": px["keys"][0]["id"], "interp": "bogus"},
              expect=422)
-    with pytest.raises(Exception, match="zier"):
-        anim_render.check_clip_renderable(clip, Fraction(24, 1))
+    # the refused pending proposal never touched committed state —
+    # the committed bezier remains admitted
+    anim_render.check_clip_renderable(clip, Fraction(24, 1))
     _commit(client, pid, "timeline.anim.interp",
             {"timeline_id": tid, "clip_id": cid, "param": "pos_x",
              "key_id": px["keys"][0]["id"], "interp": "linear"})

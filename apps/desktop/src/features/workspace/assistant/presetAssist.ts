@@ -84,9 +84,10 @@ export function recommendPresets(
     }
     if (p.scope === "builtin") score += 1;
     if (p.favorite) { score += 3; reasons.push("favorite"); }
-    if (p.template.compatibility.export_compatible === false) {
-      reasons.push("advanced-curve variant — committed export stays " +
-        "fail-closed");
+    if (p.template.channels.some((c) => c.keys.some(
+      (k) => k.interp === "bezier"))) {
+      reasons.push("advanced-curve variant — rendered by the " +
+        "evaluated-frame export path");
     }
     if (keyed.size === 0 &&
         ["fade-in", "smooth-entrance", "slide-in-left"]
@@ -357,9 +358,10 @@ export function planPresetApply(
     (ov.direction === "reverse" ? " · reversed" : "") +
     (ov.intensity !== undefined && ov.intensity !== 1
       ? ` · intensity ${ov.intensity}` : ""));
-  if (preset.template.compatibility.export_compatible === false) {
-    explain.push("contains advanced curves — committed export stays " +
-      "fail-closed");
+  if (preset.template.channels.some((c) => c.keys.some(
+    (k) => k.interp === "bezier"))) {
+    explain.push("contains advanced curves — rendered by the " +
+      "evaluated-frame export path");
   }
   if (ov.excludeParams?.length) {
     explain.push(`preserving existing ${ov.excludeParams.join(", ")} ` +

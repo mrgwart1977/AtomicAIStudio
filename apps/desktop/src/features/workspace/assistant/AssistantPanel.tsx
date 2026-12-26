@@ -661,8 +661,8 @@ export function AssistantPanel() {
                         <span className="font-medium">{preset.name}</span>
                         <span className="ml-1 text-[9px] text-faint">
                           {preset.category} · {preset.scope}
-                          {preset.template.compatibility
-                              .export_compatible === false
+                          {preset.template.channels.some((c) =>
+                            c.keys.some((k) => k.interp === "bezier"))
                             ? " · advanced curve" : ""}</span>
                         <span className="mt-0.5 block text-[9px] text-faint">
                           {reasons[0]}</span>

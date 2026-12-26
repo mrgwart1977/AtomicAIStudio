@@ -23,8 +23,7 @@ import type {
 } from "../../../api/types";
 import { useApp } from "../../../stores/appStore";
 import {
-  evaluate, NEUTRAL, PARAMS, type Channel, type InterpMode,
-  type Keyframe, type TimeDomain,
+  evaluate, NEUTRAL, PARAMS, channelFromRow,
 } from "./animEval";
 
 export const ANIM_COMMAND_TYPES = [
@@ -429,22 +428,7 @@ export function channelEvalFrame(
   return null;
 }
 
-const toContractChannel = (ch: AnimChannelRow): Channel => ({
-  param: ch.param,
-  time_domain: ch.time_domain as TimeDomain,
-  enabled: ch.enabled,
-  static_value: ch.static_value,
-  id: ch.id,
-  keys: ch.keys.map((k): Keyframe => ({
-    frame: k.frame, value: k.value,
-    // Committed interp passes through verbatim — including "bezier"
-    // (AVEP-2-I1) and any future mode the backend knows; evaluate()
-    // refuses an unknown mode honestly rather than silently
-    // re-interpreting it as linear.
-    interp: k.interp as InterpMode,
-    curve: (k.curve ?? undefined) as Keyframe["curve"],
-  })),
-});
+const toContractChannel = channelFromRow;
 
 /**
  * Resolved transform at a clip-local frame — mirrors the backend's

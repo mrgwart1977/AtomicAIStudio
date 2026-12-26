@@ -108,9 +108,13 @@ def test_builtin_library_covers_required_categories(client):
 
 
 def test_advanced_curve_variant_honestly_marked(client):
+    """AVEP-2-I5: the advanced-curve variant is export-COMPATIBLE under
+    capability admission (evaluated-frame path, bounded) — the flag is
+    honest about the supported rendering contract and the note names
+    the path."""
     pid = make_project(client)["id"]
     adv = _get_preset(client, pid, "builtin.subtle-bounce-adv")
-    assert adv["template"]["compatibility"]["export_compatible"] is False
+    assert adv["template"]["compatibility"]["export_compatible"] is True
     assert "Bezier" in adv["template"]["compatibility"]["notes"] \
         or "B" in adv["template"]["compatibility"]["notes"]
     plain = _get_preset(client, pid, "builtin.subtle-bounce")
