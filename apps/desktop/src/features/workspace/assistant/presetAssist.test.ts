@@ -82,7 +82,7 @@ const ADV = preset({ id: "builtin.subtle-bounce-adv",
                                 interp: "bezier" },
                               { dt: 26, value: 1 }])],
     params: [{ name: "from_scale", type: "number", default: 0.6 }],
-    compatibility: { export_compatible: false,
+    compatibility: { export_compatible: true,
                      notes: "advanced curve" } },
 } as Partial<AnimPreset>);
 const DOOR = preset({ id: "up.door-swing", scope: "project",
@@ -145,12 +145,13 @@ describe("recommendPresets — context-consuming", () => {
       r.reasons.join(" ").includes("exceeds the clip"))).toBe(true);
   });
 
-  it("marks advanced-curve variants fail-closed, boosts favorites", () => {
+  it("labels advanced-curve variants honestly, boosts favorites", () => {
     const favAdv = preset({ ...ADV, favorite: true });
     const recs = recommendPresets(CTX, [...LIB, favAdv], 6);
     const adv = recs.find((r) => r.preset.id ===
       "builtin.subtle-bounce-adv")!;
-    expect(adv.reasons.join(" ")).toMatch(/fail-closed/);
+    expect(adv.reasons.join(" ")).toMatch(/advanced-curve/);
+    expect(adv.reasons.join(" ")).not.toMatch(/fail-closed/);
     expect(adv.reasons).toContain("favorite");
   });
 });

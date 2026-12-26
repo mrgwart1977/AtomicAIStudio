@@ -7,6 +7,7 @@
  * backend re-validates and stays the source of truth. */
 
 import type { TimelineClip, TimelineDetail, TimelineTrack } from "../../api/types";
+import { channelFromRow, evalAt } from "./anim/animEval";
 
 /** Kinds the data model supports (mirrors backend TRACK_KINDS). */
 export const TRACK_KINDS = ["video", "audio", "overlay"] as const;
@@ -178,6 +179,88 @@ export function exportEligibility(detail: TimelineDetail): {
   return { ok: true, reason: null };
 }
 
+/** AVEP-2-I5 — capability admission mirror. The backend's
+ * `anim_render.check_clip_renderable` refuses these committed states at
+ * export (a scale collapse on a rendered frame, or curve-bearing
+ * channels whose evaluated output frames exceed the declared bound).
+ * Surface them here so eligibility AGREES for supported/unsupported
+ * cases — the job stays authoritative; this is honest messaging, never
+ * a promise. Mirrors `anim_render.ANIM_EVAL_FRAMES`. */
+export const ANIM_EVAL_FRAMES = 8192;
+
+/** Exact ceil of the rational n/d in integer space — a float
+ * n/d can round onto an integer boundary the true quotient misses. */
+const ceilDiv = (n: number, d: number): number =>
+  n >= 0 ? Math.floor((n + d - 1) / d) : -Math.floor(-n / d);
+
+/** Why this clip's committed animation cannot export, or null — the
+ * same checks the backend's capability admission makes (order and
+ * conditions mirrored so eligibility agrees). */
+export function animExportBlock(
+  c: Pick<TimelineClip, "id" | "start_frames" | "in_frame" | "out_frame"
+    | "src_fps_num" | "src_fps_den" | "animation">,
+  detail: Pick<TimelineDetail, "fps_num" | "fps_den">,
+): string | null {
+  const channels = c.animation?.channels ?? [];
+  if (channels.length === 0) return null;
+  // Rendered clip-local frames [0, span) — cf0 is 0 pre-staging. The
+  // occupancy is the backend's exact-rational ceil (composite_plan's
+  // occ_end = ⌈start+extent⌉), computed in integer space — no float
+  // EPS at the boundary.
+  const extentN = (c.out_frame - c.in_frame) * c.src_fps_den
+    * detail.fps_num;
+  const extentD = c.src_fps_num * detail.fps_den;
+  const occEnd = c.start_frames + ceilDiv(extentN, extentD);
+  const span = occEnd - c.start_frames;
+  const tlNum = detail.fps_num, tlDen = detail.fps_den;
+  // src_fps/tl_fps as an exact rational: pos(cf) = in + cf·rnum/rden.
+  const rnum = c.src_fps_num * tlDen, rden = c.src_fps_den * tlNum;
+  let evalFrames = 0;
+  for (const ch of channels) {
+    const operational = ch.time_domain === "clip_local"
+      || ch.time_domain === "source_content";
+    if (!ch.enabled || ch.keys.length === 0 || !operational) continue;
+    if (ch.param === "scale_x" || ch.param === "scale_y") {
+      const o = ch.origin_tl_frames ?? 0;
+      const evalCh = channelFromRow(ch);
+      for (let cf = 0; cf < span; cf++) {
+        const v = ch.time_domain === "clip_local"
+          ? evalAt(evalCh, cf - o, 1)
+          : evalAt(evalCh,
+                   c.in_frame * rden + cf * rnum, rden);
+        if (v === 0) {
+          return `${ch.param} evaluates to zero at clip-local frame `
+            + `${cf} — a collapsed transform cannot be rendered`;
+        }
+      }
+    }
+    if (ch.keys.some((k) => k.interp === "bezier")) {
+      // _eval_entries: rendered output positions inside each bezier
+      // segment — integer stored frames (clip_local) or the exact
+      // cf-range (source_content).
+      const o = ch.origin_tl_frames ?? 0;
+      for (let i = 0; i + 1 < ch.keys.length; i++) {
+        if (ch.keys[i].interp !== "bezier") continue;
+        const lo = ch.keys[i].frame, hi = ch.keys[i + 1].frame;
+        if (ch.time_domain === "clip_local") {
+          evalFrames += Math.max(0,
+            Math.min(hi, span - o) - Math.max(lo, -o));
+        } else {
+          evalFrames += Math.max(0,
+            Math.min(span, ceilDiv((hi - c.in_frame) * rden, rnum))
+            - Math.max(0, ceilDiv((lo - c.in_frame) * rden, rnum)));
+        }
+      }
+    }
+  }
+  if (evalFrames > ANIM_EVAL_FRAMES) {
+    return `advanced curves require ${evalFrames} evaluated output `
+      + `frames — exceeds the ${ANIM_EVAL_FRAMES}-frame render bound; `
+      + "shorten the clip or the curve-bearing segments";
+  }
+  return null;
+}
+
 /** N1-D/N2-E — what the exporter will actually do with this layout.
  * "sequential" → ade-edl/1 (copy/encode paths).
  * "composite"  → ade-edl/2 multitrack render: every VISIBLE lane with
@@ -230,6 +313,15 @@ export function exportMode(detail: TimelineDetail): {
     return { mode: "blocked", lanes: 0, ...none,
              reason: "a crossfade is detached from its clips — undo "
                + "the move or clear the crossfade before exporting" };
+  }
+  // I5 — committed animation the exporter cannot render (capability
+  // admission: scale collapse or the evaluated-frame bound) fails
+  // closed — surface it before the job runs.
+  const animBlock = detail.clips.filter(
+    (c) => c.track_id != null && visibleIds.has(c.track_id))
+    .map((c) => animExportBlock(c, detail)).find((r) => r !== null);
+  if (animBlock) {
+    return { mode: "blocked", lanes: 0, ...none, reason: animBlock };
   }
   const audibleAudio = visible.some(
     (t) => t.kind === "audio" && audible(t));

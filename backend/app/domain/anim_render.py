@@ -64,6 +64,17 @@ from app.domain import animation as A
 #: in a job-dir file, so the bound is generous but finite).
 EXPR_BUDGET = 1 << 19  # 512 KiB
 
+#: AVEP-2-I5 — declared render-time evaluation bound: total evaluated
+#: output-frame entries across a clip's curve-bearing channels. Custom
+#: Bézier segments cannot be emitted as closed-form ffmpeg expressions
+#: (canonical evaluation is a parametric curve solved per frame), so
+#: each rendered frame inside a Bézier segment contributes ONE exact
+#: evaluated leaf to a balanced lookup table; this bound keeps the
+#: generated expressions + evaluation work finite. Configurations
+#: beyond it refuse at admission with an actionable diagnostic — never
+#: a silent linear/ease fallback.
+ANIM_EVAL_FRAMES = 8192
+
 _DEG2RAD = math.pi / 180.0
 
 #: Params that form the affine transform (all but opacity).
@@ -226,16 +237,19 @@ def _param_value(ch: A.Channel | None, param: str, cf_expr: str,
     if (len({k.value for k in ch.keys}) == 1
             and all(k.interp != "bezier" for k in ch.keys)):
         return ch.keys[0].value
+    curved = any(k.interp == "bezier" for k in ch.keys)
     if ch.time_domain == "clip_local":
         origin = ctx["origins"].get(param, 0)
         # stored frame = cf − origin (eval_clip_transform semantics)
         f = cf_expr if origin == 0 else f"({cf_expr}-({origin}))"
-        return _piecewise(ch.keys, f)
+        return (_piecewise_eval(ch, f, cf_expr, ctx) if curved
+                else _piecewise(ch.keys, f))
     # source_content — exact rational source position, never quantized
     in_f, sn, sd = ctx["in_frame"], ctx["sn"], ctx["sd"]
     f = (f"({in_f}+{cf_expr}*{sn})" if sd == 1
          else f"({in_f}+{cf_expr}*{sn}/{sd})")
-    return _piecewise(ch.keys, f)
+    return (_piecewise_eval(ch, f, cf_expr, ctx) if curved
+            else _piecewise(ch.keys, f))
 
 
 def _piecewise(keys: tuple[A.Keyframe, ...], f: str) -> str:
@@ -256,18 +270,135 @@ def _seg(lo: A.Keyframe, hi: A.Keyframe, f: str) -> str:
     if lo.interp == "hold":
         return _num(lo.value)
     if lo.interp == "bezier":
-        # AVEP-2-I1: custom-curve FFmpeg emission is not authorized —
-        # the admission gate (check_clip_renderable) refuses first;
-        # this is defense-in-depth so a custom curve can NEVER reach
-        # an unqualified linear/ease rendering path silently.
+        # AVEP-2-I5: curve-bearing channels route through
+        # _piecewise_eval → _eval_table, never here — this stays
+        # defense-in-depth so a custom curve can NEVER reach an
+        # unqualified linear/ease rendering path silently.
         _fail(f"custom Bézier interpolation (frames "
-              f"{lo.frame}..{hi.frame}) is not renderable — "
-              "advanced curve rendering is AVEP-2-I5 scope")
+              f"{lo.frame}..{hi.frame}) must render through the "
+              "evaluated-frame path")
     span = hi.frame - lo.frame
     u = f"(({f}-({lo.frame}))/{span})"
     dv = hi.value - lo.value
     body = u if lo.interp == "linear" else f"{u}*{u}*(3-2*{u})"
     return f"{_num(lo.value)}+({_num(dv)})*{body}"
+
+
+# ── AVEP-2-I5 — evaluated-frame emission for custom Bézier ──────────
+#
+# Canonical Bézier evaluation is PARAMETRIC: the curve's time component
+# B_x(s) is solved for s (bisection) then the value component B_y(s) is
+# evaluated — ffmpeg's expression language has no loop/solver, so a
+# closed-form emission is impossible. The qualified architecture is
+# bounded render-time evaluation: every output frame's channel value is
+# computed by the canonical Python evaluator at that frame's EXACT
+# position (integer for clip_local, exact Fraction for source_content)
+# and emitted as a constant leaf in a balanced ``if(lt())`` lookup.
+#
+# Exactness: output frames are integral — a leaf per rendered frame is
+# the canonical value itself, not an interpolation of it. FFmpeg's
+# if() short-circuits the untaken branch, so a balanced tree evaluates
+# in O(log n) comparisons per pixel (a linear chain would be O(n)).
+# Non-Bézier segments keep their compact closed-form expressions.
+
+
+def _bst(vals: list[tuple[int, str]], key: str) -> str:
+    """Balanced lazy-if lookup over sorted integer keys — O(log n) per
+    evaluation. ``vals`` = [(frame, const-text)] covering every key a
+    routed frame can take."""
+    if len(vals) == 1:
+        return vals[0][1]
+    m = len(vals) // 2
+    return (f"if(lt({key},{vals[m][0]}),"
+            f"{_bst(vals[:m], key)},{_bst(vals[m:], key)})")
+
+
+def _seg_eval_range(ch: A.Channel, lo: A.Keyframe, hi: A.Keyframe,
+                    ctx: dict) -> range:
+    """Integer range of rendered output positions inside the bezier
+    segment lo→hi — the frames that need evaluated leaves.
+
+    clip_local: the table keys on the stored frame f = cf − origin, so
+    the range is the segment's stored frames ∩ the rendered span.
+    source_content: positions are rational — the table keys on the
+    integral output frame cf instead; the cf-range of a segment is
+    exact: pos(cf) = in_f + cf·rate is monotonic in cf, so the range is
+    [⌈(lo−in)/rate⌉, ⌈(hi−in)/rate⌉) ∩ the rendered span."""
+    cf0, span = ctx["cf0"], ctx["span"]
+    if ch.time_domain == "clip_local":
+        o = ctx["origins"].get(ch.param, 0)
+        return range(max(lo.frame, cf0 - o),
+                     min(hi.frame, cf0 + span - o))
+    in_f, rate = ctx["in_frame"], ctx["rate"]
+    return range(max(cf0, math.ceil((Fraction(lo.frame) - in_f) / rate)),
+                 min(cf0 + span,
+                     math.ceil((Fraction(hi.frame) - in_f) / rate)))
+
+
+def eval_frame_values(ch: A.Channel, lo: A.Keyframe, hi: A.Keyframe,
+                      ctx: dict) -> list[tuple[int, float]]:
+    """The (table-key, canonical value) leaves a bezier segment emits.
+
+    clip_local: keys are stored frames; values are A.evaluate() — the
+    canonical integer-frame contract, byte-identical to preview.
+    source_content: keys are integral output frames cf; values are
+    eval_at() at the EXACT rational position in_f + cf·src_fps/tl_fps.
+    """
+    rng = _seg_eval_range(ch, lo, hi, ctx)
+    if ch.time_domain == "clip_local":
+        return [(s, A.evaluate(ch, s)) for s in rng]
+    in_f, rate = ctx["in_frame"], ctx["rate"]
+    return [(cf, eval_at(ch, in_f + cf * rate)) for cf in rng]
+
+
+def _eval_table(ch: A.Channel, lo: A.Keyframe, hi: A.Keyframe,
+                f: str, cf_expr: str, ctx: dict) -> str:
+    """Per-output-frame constant table for one bezier segment — each
+    leaf is the canonical evaluator's own value at that frame's exact
+    position. An empty range is unreachable (no rendered frame lands
+    inside the segment) — the endpoint value keeps the expr well-formed.
+    """
+    vals = eval_frame_values(ch, lo, hi, ctx)
+    if not vals:
+        return _num(lo.value)
+    key = f if ch.time_domain == "clip_local" else cf_expr
+    return _bst([(k, _num(v)) for k, v in vals], key)
+
+
+def _seg_eval(ch: A.Channel, lo: A.Keyframe, hi: A.Keyframe,
+              f: str, cf_expr: str, ctx: dict) -> str:
+    if lo.interp == "bezier":
+        return _eval_table(ch, lo, hi, f, cf_expr, ctx)
+    return _seg(lo, hi, f)
+
+
+def _piecewise_eval(ch: A.Channel, f: str, cf_expr: str,
+                    ctx: dict) -> str:
+    """_piecewise for a curve-bearing channel — identical outer shape
+    (lte/lt thresholds, flat outside the key range); bezier segments
+    emit evaluated-frame tables, every other segment keeps its closed
+    form."""
+    keys = ch.keys
+    n = len(keys)
+    if n == 1:
+        return _num(keys[0].value)
+    expr = _num(keys[-1].value)
+    for i in range(n - 2, -1, -1):
+        expr = (f"if(lt({f},{keys[i + 1].frame}),"
+                f"{_seg_eval(ch, keys[i], keys[i + 1], f, cf_expr, ctx)},"
+                f"{expr})")
+    return f"if(lte({f},{keys[0].frame}),{_num(keys[0].value)},{expr})"
+
+
+def _eval_entries(ch: A.Channel, ctx: dict) -> int:
+    """Evaluated output-frame entries this channel's bezier segments
+    contribute — the admission bound's cardinality."""
+    total = 0
+    keys = ch.keys
+    for i in range(len(keys) - 1):
+        if keys[i].interp == "bezier":
+            total += len(_seg_eval_range(ch, keys[i], keys[i + 1], ctx))
+    return total
 
 
 # ── fitted geometry — replicates scale=…:force_original_aspect_ratio
@@ -305,7 +436,10 @@ def clip_anim_spec(c: dict, canvas: dict, tl_fps: Fraction
     ctx = {
         "in_frame": int(c.get("in_frame") or 0),
         "sn": rate.numerator, "sd": rate.denominator,
+        "rate": rate,
         "origins": channel_origins(anim),
+        "cf0": cf0,
+        "span": int(c["occ_end_frame"]) - int(c["start_frame"]),
     }
     w, h = canvas["width"], canvas["height"]
     fw, fh = fit_dims(int(c.get("src_w") or 0), int(c.get("src_h") or 0),
@@ -364,18 +498,6 @@ def check_clip_renderable(c: dict, tl_fps: Fraction) -> None:
     channels = parse_channels(anim, c["clip_id"])
     if not channels:
         return
-    # AVEP-2-I1 fail-closed export admission: a committed custom
-    # Bézier on an enabled, operational-domain channel affects the
-    # evaluated output, which the legacy expression path cannot emit
-    # — refuse with an actionable message; never fall back to linear.
-    for param, ch in channels.items():
-        if (ch.enabled
-                and ch.time_domain in ("clip_local", "source_content")
-                and any(k.interp == "bezier" for k in ch.keys)):
-            _fail(f"clip {c['clip_id']}: {param} uses custom Bézier "
-                  "interpolation — advanced curve rendering is "
-                  "AVEP-2-I5 scope; restore a supported interpolation "
-                  "(hold/linear/ease_in_out) to export")
     occ0 = int(c["start_frame"])
     occ1 = int(c["occ_end_frame"])
     if occ1 <= occ0:
@@ -406,6 +528,23 @@ def check_clip_renderable(c: dict, tl_fps: Fraction) -> None:
                 _fail(f"clip {c['clip_id']}: {param} evaluates to zero "
                       f"at clip-local frame {cf} — a collapsed "
                       "transform cannot be rendered")
+    # AVEP-2-I5 capability admission: curve-bearing channels render via
+    # exact per-frame evaluation — admitted only inside the declared
+    # evaluated-frame bound. Fail closed beyond it (no silent fallback
+    # to a lower-fidelity curve emission).
+    ctx = {"origins": origins, "in_frame": in_f, "rate": rate,
+           "cf0": int(c.get("anim_cf0") or 0), "span": occ1 - occ0}
+    eval_frames = 0
+    for param, ch in channels.items():
+        if (ch.enabled and ch.keys
+                and ch.time_domain in ("clip_local", "source_content")
+                and any(k.interp == "bezier" for k in ch.keys)):
+            eval_frames += _eval_entries(ch, ctx)
+    if eval_frames > ANIM_EVAL_FRAMES:
+        _fail(f"clip {c['clip_id']}: advanced curves require "
+              f"{eval_frames} evaluated output frames — exceeds the "
+              f"{ANIM_EVAL_FRAMES}-frame render bound; shorten the clip "
+              "or the curve-bearing segments")
 
 
 def clip_chain(c: dict, canvas: dict, tl_fps: Fraction) -> str | None:

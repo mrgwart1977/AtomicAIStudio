@@ -1,0 +1,136 @@
+{
+  "artifact": "avep2-i4-baseline-promotion",
+  "schema": "avep1-i6-baseline-promotion/v1",
+  "created_utc": "2026-12-26T20:41:32Z",
+  "authority": "promotion authority: binding AVEP-2-I4 owner decisions and merged-main verification at run 51986179754/1 (accepted under the binding AVEP-2-I5 owner decisions C–E); record publication: bounded documentation-synchronization work package J inside the AVEP-2-I5 implementation directive (owner decision L) — record publication is not promotion authorization; the effective promotion occurred before this repository publication and this record is documentary synchronization of an already effective promotion, not a new promotion occurrence; AVEP-2-I5 does not establish or imply the historical I4 promotion; no merge or closure action implied",
+  "promotion": {
+    "substantive_checkpoint": {
+      "commit": "45bcc76f01fff3e15887ab05e7056fe6e18243d7",
+      "tree": "070d40ee1b11a3c94db07a05f97761d095eb56ad",
+      "parents": ["f4376b2f7f868d622d068e31a4f27a5f1c0951fc", "a8c997c38932c4f83d9f705a948a6c940384f24e"],
+      "merged_utc": "2026-12-26T17:58:04Z",
+      "note": "exact-head merge of PR #285 onto the I3 checkpoint f4376b2f — merge-commit authority preserved verbatim"
+    },
+    "implementation": {
+      "pr": 285,
+      "candidate": "a8c997c38932c4f83d9f705a948a6c940384f24e",
+      "base": "f4376b2f7f868d622d068e31a4f27a5f1c0951fc",
+      "scope": "AVEP-2-I4 reusable animation presets and contextual assistant: governed preset registry (built-in, user-captured, shared provenance), canonical animation template application with duration/intensity/direction/FPS customization, preset capture from committed clip animation, project-scoped preset persistence with backup round-trip, governed preview/commit command surface (anim.preset.*, timeline.anim.preset_apply), bounded assistant preset intents, applied-state independence from subsequent preset update/deletion, honest export-compatibility marking",
+      "candidate_ci": {
+        "run": 51979200728,
+        "attempt": 1,
+        "note": "PR #285 candidate synthetic-merge occurrence — preserved separately as historical authority; the qualifying authority is the merged-main push occurrence"
+      }
+    },
+    "merged_main_ci": {
+      "run": 51986179754,
+      "attempt": 1,
+      "event": "push",
+      "branch": "main",
+      "conclusion": "success",
+      "tested_sha": "45bcc76f01fff3e15887ab05e7056fe6e18243d7",
+      "executed_checks": 13,
+      "passed_checks": 13,
+      "topology": "push-event: changes, frontend, tauri-check, package (NSIS installer built and uploaded), backend 3.12 shards 0-2 + union, backend 3.14 shards 0-2 + union, governance-accept",
+      "frontend_result": "62 test files / 980 tests passed, tsc clean, production build ok"
+    },
+    "nsis_artifact": {
+      "name": "atomic-dream-engine-nsis",
+      "artifact_id": "17927702995",
+      "archive_bytes": 76928410,
+      "installer_filename": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+      "archive_sha256_prefix": "063f4c86…",
+      "executable_sha256_prefix": "4731e8dc…",
+      "note": "archive and executable digests are distinct values — the archive digest is the SHA-256 of the uploaded artifact archive and is not characterized as a standalone executable digest; only the reported prefixes are retained in authority — the full digests are not available in retained evidence and are NOT invented here (abbreviation limitation explicitly preserved)"
+    },
+    "backend_collection": {
+      "canonical_count_per_interpreter": 5688,
+      "python_3_12": 5688,
+      "python_3_14": 5688,
+      "partition": [1895, 1871, 1922],
+      "partition_recipe": "partition-sha256-be64modn/v1",
+      "canonical_set_sha256": "a82378b6fa4d03a2aa2706314e18e36e5310cebba2ebc984830f14fcd130a2a4",
+      "canonical_order_sha256": "b3eb8343c6410801f60b4bfd10691ed634db10764719ba57f8641b69de33f208",
+      "plan_sha256": "58dfbcfbe6dceb2979fa08d110d6f1482db8b99e7353217165a985e515c1daf8",
+      "recipes": ["nodeid-set-lf-utf8/v1", "nodeid-order-lf-utf8/v1"],
+      "digest_provenance": "canonical set/order digests, plan digest, shard membership and per-interpreter counts emitted by merged-main backend union partition verification, run 51986179754 attempt 1, both interpreters — +48 canonical members vs I3 (the I4 preset architecture and assistant qualification suite), zero removals",
+      "session_exitstatus": 0,
+      "structural_result": "no-structural-failures",
+      "violations": []
+    },
+    "execution_distinction": {
+      "canonical_membership": 5688,
+      "actual_executed_cases": "the qualifying merged-main backend legs executed the full canonical collection in three deterministic shards per interpreter (shard assignment 1,895/1,871/1,922); canonical membership is the identity set, executed cases are the per-run dispositions, and approved skips are ratified conditional dispositions — this record does not assert unavailable exact per-shard executed/skip decomposition beyond the union-level green disposition",
+      "approved_skips": "existing approved policy skips under disposition-policy/v2 preserved verbatim — no new exceptions"
+    },
+    "frontend_baseline": {
+      "previous": { "tests": 953, "files": 60 },
+      "promoted": { "tests": 980, "files": 62 },
+      "delta": "+27 tests / +2 files (−0 removals) relative to I3 — the I4 preset and assistant suite (the I4-L04 +37/+27 reporting discrepancy is reconciled as +27 net with zero removals)",
+      "anim_eval": "curve conformance and graph editor tests preserved; preset library and assistant-panel surfaces added"
+    },
+    "previous": {
+      "checkpoint": "f4376b2f7f868d622d068e31a4f27a5f1c0951fc",
+      "collection": 5640,
+      "canonical_set_sha256_abbrev": "5ddb9677…",
+      "canonical_order_sha256_abbrev": "32f366bd…",
+      "plan_sha256_abbrev": "30751278…",
+      "decision": "AVEP-2-I3 baseline promotion under binding owner directive (record published under the AVEP-2-I4 directive)",
+      "merged_main_ci": "51963053784/1",
+      "promotion_record": "backend/governance-evidence/avep2-i3-baseline/baseline-promotion.json"
+    },
+    "delta_vs_previous": "backend +48/−0 canonical members (5,640→5,688 per interpreter; new canonical digests a82378b6…/b3eb8343…/58dfbcfb…); frontend +27 tests (953→980) and +2 files (60→62); shard membership repartitioned under the same recipe 1,883/1,856/1,901 → 1,895/1,871/1,922",
+    "schema_state": {
+      "migration_head": "0032_i4",
+      "backup_format": 9
+    }
+  },
+  "milestone_disposition": "AVEP-2-I4 reusable animation presets and contextual assistant merged exact-head at 45bcc76f via PR #285 — merged-main CI 51986179754/1 executed all thirteen jobs green with the full required-context set; baseline promoted on verified merged-main evidence under the effective I4 promotion authority; definitive I4 closeout accepted by the owner under the binding AVEP-2-I5 decisions A–O (decision B); the I4 qualification-merge acceptance was taken with explicit nonblocking reservations (decision A); formal closeout documentation remains separately gated",
+  "owner_authorized_finding_dispositions": {
+    "AVEP-2-I4-R01-R08": "final dispositions accepted under owner decision G with evidence limitations — preserved verbatim; no retroactive individual compliance asserted",
+    "AVEP-2-I4-gate-reporting": "grouped-gate documentary exception accepted under owner decision I without retroactively asserting individual compliance"
+  },
+  "registered_limitations": {
+    "AVEP-2-I4-L01": "preserved verbatim per owner decision H — local bundled-FFmpeg regression failure; reported environmental explanation, causation not independently established",
+    "AVEP-2-I4-L02": "preserved verbatim per owner decision H — two transient jsdom failures with reported isolated passes",
+    "AVEP-2-I4-L03": "preserved verbatim per owner decision H — abbreviated original performance workload cardinality, subsequently clarified",
+    "AVEP-2-I4-L04": "preserved verbatim per owner decision H — frontend +37/+27 reporting discrepancy, reconciled as +27 net with zero removals; abbreviated original provenance",
+    "AVEP-2-I4-L05": "preserved verbatim per owner decision H — abbreviated individual gate evidence and historical limitation identity transcription error",
+    "AVEP-2-I4-L06": "registered under owner decision H — temporary mathematical qualification not retained as permanent regression coverage; incompletely quantified quantized evaluated-value deviation",
+    "AVEP-2-I4-L07": "registered under owner decision H — in-process service restart and integrated interaction evidence limitations; actual desktop interaction and displayed target-specific preview equivalence incompletely evidenced",
+    "AVEP-2-I4-L08": "registered under owner decision H — grouped 72-gate reporting, inconsistent no-grouping assertion, abbreviated execution counts and installer digest reporting"
+  },
+  "findings": {
+    "AVEP-CI-F01": "CLOSED-QUALIFIED — preserved",
+    "AVEP-I2-F01": "CLOSED-QUALIFIED — preserved",
+    "IA-R08": "project duplication obligation CLOSED-QUALIFIED; remaining obligations preserved",
+    "AVEP-I3-F01": "OPEN — preserved; reproduction execution separately gated",
+    "AVEP-I4-F02": "OPEN — provisional MEDIUM, nonblocking; operational-allocation accounting approximation — preserved",
+    "AVEP-I6-F01": "OPEN — provisional MEDIUM, nonblocking — preserved",
+    "AVEP-I6-F02": "OPEN — provisional MEDIUM, nonblocking — preserved",
+    "AVEP-I6-F03": "OPEN — provisional MEDIUM, nonblocking; CI watch observation accounting ambiguity — preserved",
+    "AVEP-2-I1-F01": "OPEN — provisional MEDIUM, nonblocking — preserved",
+    "AVEP-2-I1-QM-F01": "CLOSED-QUALIFIED — preserved",
+    "AVEP-2-I2-QM-F01": "CLOSED-RECONCILED — preserved",
+    "AVEP-2-I2-QM-F02": "OPEN — provisional MEDIUM, nonblocking; preserved by explicit owner decision",
+    "AVEP-2-I2-QM-F03": "CLOSED-RECONCILED — preserved"
+  },
+  "unchanged_inventories": {
+    "protected": 2190,
+    "protected_files": 23,
+    "mandatory_regression_inventory": 394,
+    "approved_policy_skip_semantics": "unchanged — existing approved conditional local-skip dispositions preserved verbatim"
+  },
+  "unchanged_digests": {
+    "membership": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+    "policy": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b"
+  },
+  "migration_and_backup_authority": "migration head 0032_i4 and backup format v9 accepted as effective under owner decision J; the preserved migration downgrade defect history is retained; no migration or backup-format change is implied by this record",
+  "operational_compliance": "reported AVEP-2-I4 aggregate operational compliance accepted under owner decision K with the chronology reservation preserved — this record does not restate counts that were not separately verified and does not invent unavailable exact execution/skip counts",
+  "nonconformance_preservation": "AVEP-1-IA 65/64; AVEP-1-I1-M confirmed exceedance of authorized 40 (exact count indeterminate); AVEP-1-I1-BR BR-B 29/6 category exceedance; AVEP-I4-F02, AVEP-I6-F01, AVEP-I6-F02, AVEP-I6-F03, AVEP-2-I1-F01 and AVEP-2-I2-QM-F02 registered OPEN; reported I4 aggregate operational compliance accepted with its chronology reservation — all preserved without retrospective authorization; no new nonconformance registered under this record; no additional formal finding closure under owner decision M",
+  "windows_cancellation_evidence": "preserved: 550 passed / 2 failed; subsequent 412/412 affected regression; subsequent 438/438 corrective affected regression; previously disclosed unauthorized historical reproduction — no reproduction performed under this record and none authorized by it",
+  "no_manifest_or_policy_modification": true,
+  "no_backdating": true,
+  "publication_authority": "AVEP-2-I5 (binding owner decision L)",
+  "avep2_status": "AVEP-2-I1 (advanced interpolation) — definitively closed; AVEP-2-I2 (professional graph editor) — definitively closed; AVEP-2-I3 (advanced keyframe operations) — definitively closed; AVEP-2-I4 (reusable animation presets and contextual assistant) — definitively closed under the binding AVEP-2-I5 owner decisions (decision B); AVEP-2-I5 (advanced animation rendering and export integration) in flight on impl/avep-2-i5-advanced-rendering; NOT merged, NOT closed; no AVEP-2-I5 baseline promotion"
+}

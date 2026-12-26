@@ -256,17 +256,16 @@ def validate_template(raw: Any) -> dict[str, Any]:
             ocompat["notes"] = _op_str(
                 compat["notes"], "compatibility.notes")[:500]
     # Derived honesty flag: a template containing any custom-bezier
-    # segment can never advertise export compatibility — the committed
-    # result fails the I6 fail-closed admission check.
+    # segment renders through the AVEP-2-I5 evaluated-frame export path
+    # — export-compatible under capability admission (bounded evaluated
+    # frames); kept visible so callers can disclose the curve class.
     if any(k["interp"] == "bezier" for c in out_channels
            for k in c["keys"]):
-        ocompat["export_compatible"] = False
         ocompat.setdefault(
             "notes", "contains custom Bézier segments — advanced-curve "
-                     "variant requiring future rendering support; "
-                     "export admission stays fail-closed")
-    else:
-        ocompat.setdefault("export_compatible", True)
+                     "variant rendered by the evaluated-frame export "
+                     "path (bounded admission)")
+    ocompat.setdefault("export_compatible", True)
     return {"duration": {"frames": frames, "fps_num": fps_num,
                          "fps_den": fps_den},
             "channels": out_channels,
@@ -425,12 +424,12 @@ BUILTINS: tuple[dict, ...] = (
                   _CH("scale_y", [_bk(0, 1), _bk(28, 0.92)]),
                   _CH("opacity", [_bk(0, 1), _bk(28, 0)])],
              [_bp("distance", -60.0, -4000.0, 4000.0)]),
-    # Advanced-curve variant — custom Bézier segment: honest
-    # compatibility metadata (export stays fail-closed for it).
+    # Advanced-curve variant — custom Bézier segment: rendered by the
+    # AVEP-2-I5 evaluated-frame export path (bounded admission).
     _builtin("subtle-bounce-adv", "Subtle Bounce (Bézier)", "motion",
              "The subtle bounce with authored Bézier easing — "
-             "advanced-curve variant: requires future rendering "
-             "support; export admission remains fail-closed.",
+             "advanced-curve variant rendered by the evaluated-frame "
+             "export path.",
              26, [_CH("scale_x", [_bk(0, vp="from_scale",
                                      interp="bezier",
                                      curve={"out": {"mode": "manual",

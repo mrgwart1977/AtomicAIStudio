@@ -201,10 +201,12 @@ export function PresetLibrary({ clip, clipLocal, busy, stage }: {
                 {p.category}</span>
               <span className="rounded border border-line px-1 text-[9px] text-faint">
                 {p.scope}</span>
-              {p.template.compatibility.export_compatible === false && (
+              {p.template.channels.some((c) => c.keys.some(
+                (k) => k.interp === "bezier")) && (
                 <span className="rounded border border-amber/40 px-1 text-[9px] text-amber-300"
                   title={p.template.compatibility.notes ??
-                    "contains advanced curves — export stays fail-closed"}>
+                    "contains advanced curves — rendered by the "
+                      + "evaluated-frame export path"}>
                   advanced curve</span>)}
               <span className="ml-auto flex gap-1">
                 <button className={BTN} disabled={busy}

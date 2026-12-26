@@ -12,6 +12,8 @@
  * backend/tests/data/anim_conformance_vectors.json.
  */
 
+import type { AnimChannelRow } from "../../../api/types";
+
 export const TIME_DOMAINS = ["clip_local", "source_content", "composition", "normalized"] as const;
 export type TimeDomain = (typeof TIME_DOMAINS)[number];
 export const INTERP_MODES = ["hold", "linear", "ease_in_out", "bezier"] as const;
@@ -405,6 +407,58 @@ function invertBezierTime(x1: number, x2: number, u: number): number {
     if (xs < u) lo = s; else hi = s;
   }
   return 0.5 * (lo + hi);
+}
+
+/** Persisted API row → evaluator Channel — committed interp passes
+ * through verbatim (including "bezier" and any future mode the backend
+ * knows); evaluate()/evalAt() refuses an unknown mode honestly rather
+ * than silently re-interpreting it as linear. */
+export const channelFromRow = (ch: AnimChannelRow): Channel => ({
+  param: ch.param,
+  time_domain: ch.time_domain as TimeDomain,
+  enabled: ch.enabled,
+  static_value: ch.static_value,
+  id: ch.id,
+  keys: ch.keys.map((k): Keyframe => ({
+    frame: k.frame, value: k.value,
+    interp: k.interp as InterpMode,
+    curve: (k.curve ?? undefined) as Keyframe["curve"],
+  })),
+});
+
+/** Render-boundary evaluation — mirrors anim_render.eval_at: the value
+ * of `channel` at the EXACT position `num/den` frames. Integer
+ * positions equal evaluate(); fractional positions (source_content
+ * under a non-aligned rate) apply the same canonical segment rules at
+ * the rational point — never quantized. Comparisons stay in exact
+ * integer space (num vs frame·den) so boundary landings agree with the
+ * backend bit-for-bit; u converts to double exactly as Python's
+ * float(Fraction) does (one correctly-rounded division). */
+export function evalAt(
+  channel: Channel, num: number, den: number,
+): number {
+  if (!channel.enabled || channel.keys.length === 0) {
+    return staticOf(channel);
+  }
+  const keys = channel.keys;
+  if (num <= keys[0].frame * den) return keys[0].value;
+  if (num >= keys[keys.length - 1].frame * den) {
+    return keys[keys.length - 1].value;
+  }
+  let hi = 1;
+  while (keys[hi].frame * den <= num) hi += 1;
+  const lo = keys[hi - 1];
+  if (lo.interp === "hold") return lo.value;
+  const u = (num - lo.frame * den) / ((keys[hi].frame - lo.frame) * den);
+  if (lo.interp === "linear") {
+    return lo.value + u * (keys[hi].value - lo.value);
+  }
+  if (lo.interp === "ease_in_out") {
+    const s = u * u * (3.0 - 2.0 * u);
+    return lo.value + s * (keys[hi].value - lo.value);
+  }
+  if (lo.interp === "bezier") return bezierSegment(keys, hi - 1, u);
+  return fail(`unknown interp '${lo.interp}'`);
 }
 
 /** Value of the bezier segment keys[i]→keys[i+1] at normalized u —
