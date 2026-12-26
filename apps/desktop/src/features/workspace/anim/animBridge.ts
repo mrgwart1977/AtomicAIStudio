@@ -36,6 +36,10 @@ export const ANIM_COMMAND_TYPES = [
   // AVEP-2-I3 — governed advanced keyframe-operation command.
   "timeline.anim.transform",
   "timeline.anim.batch",
+  // AVEP-2-I4 — governed preset application + library management.
+  "timeline.anim.preset_apply",
+  "anim.preset.create", "anim.preset.update", "anim.preset.duplicate",
+  "anim.preset.favorite", "anim.preset.delete",
 ] as const;
 export type AnimCommandType = (typeof ANIM_COMMAND_TYPES)[number];
 
@@ -46,7 +50,7 @@ export type AnimOpName =
   | "transform.set" | "transform.reset"
   | "anim.set" | "anim.delete" | "anim.move"
   | "anim.enable" | "anim.reset" | "anim.interp" | "anim.curve"
-  | "anim.transform";
+  | "anim.transform" | "anim.preset_apply";
 
 export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "transform.set": "timeline.transform.set",
@@ -59,6 +63,7 @@ export const COMMAND_FOR_OP: Record<AnimOpName, AnimCommandType> = {
   "anim.interp": "timeline.anim.interp",
   "anim.curve": "timeline.anim.curve",
   "anim.transform": "timeline.anim.transform",
+  "anim.preset_apply": "timeline.anim.preset_apply",
 };
 
 /** Domains the command surface can edit (I2 boundary — composition and
@@ -204,6 +209,44 @@ export interface TransformFields {
   map?: { source_param: string; target_param?: string }[];
   replace?: boolean;
 }
+
+/** AVEP-2-I4 — governed preset application fields. `atFrame` is a
+ * clip-local displayed frame (the template's u=0 lands there);
+ * `duration` retargets the template duration in target clip-local
+ * frames — non-integral offset maps refuse under 'exact' unless
+ * `rounding: "round"` explicitly adopts disclosed nearest-frame
+ * placement. `params` bind the preset's declared parameter schema;
+ * `presetRevision` pins the library definition the preview saw. */
+export interface PresetApplyFields {
+  presetId: string;
+  atFrame: number;
+  duration?: number;
+  intensity?: number;
+  direction?: "forward" | "reverse";
+  rounding?: "round";
+  replace?: boolean;
+  params?: Record<string, number>;
+  excludeParams?: string[];
+  presetRevision?: number;
+  map?: { source_param: string; target_param?: string }[];
+}
+
+export const opPresetApply = (clipId: string,
+                              f: PresetApplyFields): AnimOp => ({
+  op: "anim.preset_apply", clip_id: clipId, preset_id: f.presetId,
+  at_frame: f.atFrame,
+  ...(f.duration !== undefined ? { duration: f.duration } : {}),
+  ...(f.intensity !== undefined ? { intensity: f.intensity } : {}),
+  ...(f.direction !== undefined ? { direction: f.direction } : {}),
+  ...(f.rounding !== undefined ? { rounding: f.rounding } : {}),
+  ...(f.replace !== undefined ? { replace: f.replace } : {}),
+  ...(f.params !== undefined ? { params: f.params } : {}),
+  ...(f.excludeParams !== undefined
+    ? { exclude_params: f.excludeParams } : {}),
+  ...(f.presetRevision !== undefined
+    ? { preset_revision: f.presetRevision } : {}),
+  ...(f.map !== undefined ? { map: f.map } : {}),
+});
 
 export const opAnimTransform = (clipId: string,
                                 f: TransformFields): AnimOp => ({
@@ -439,6 +482,27 @@ export function evaluatedParams(
  * — the planner's words, not re-interpreted semantics. */
 export function describeEffect(eff: AnimEffect): string {
   const bits: string[] = [eff.op];
+  if (eff.preset_id) {
+    bits.push(`preset '${eff.preset_name ?? eff.preset_id}'` +
+      ` r${eff.preset_revision ?? "?"} (${eff.preset_scope})`);
+    if (eff.duration !== undefined) bits.push(`${eff.duration}f`);
+    if (eff.direction === "reverse") bits.push("reversed");
+    if (eff.intensity !== undefined && eff.intensity !== 1) {
+      bits.push(`×${eff.intensity}`);
+    }
+    for (const t of eff.targets ?? []) {
+      const tt = t as Record<string, unknown>;
+      if (tt.param) {
+        bits.push(`→ ${tt.param} +${tt.pasted_keys ?? 0}k` +
+          (tt.channel_created ? " (new channel)" : "") +
+          ((tt.displaced_key_ids as unknown[] | undefined)?.length
+            ? ` −${(tt.displaced_key_ids as unknown[]).length} displaced`
+            : ""));
+      }
+    }
+    for (const d of eff.disclosures ?? []) bits.push(`· ${d}`);
+    return bits.join(" ");
+  }
   if (eff.family) bits.push(`[${eff.family}]`);
   if (eff.action) bits.push(eff.action.replace(/_/g, " "));
   if (eff.param) bits.push(`on ${eff.param}`);

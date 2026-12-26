@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { apiFetch } from "../../../api/client";
-import type { TimelineClip, TimelineDetail } from "../../../api/types";
+import type {
+  AnimPreset, TimelineClip, TimelineDetail,
+} from "../../../api/types";
 import {
   useApp, EMPTY_ASSISTANT_SESSION, type AssistantSession,
   type PendingEditProposal,
@@ -21,6 +23,11 @@ import {
   planGraphActions, transformGraphAction, type GraphCtx,
 } from "./graphAssist";
 import { animClipboard } from "../anim/animOps";
+import { fetchPresets } from "../anim/presetBridge";
+import {
+  parsePresetIntent, planPresetApply, PRESET_TRIGGER,
+  recommendPresets,
+} from "./presetAssist";
 
 /** AVEP-1-I5 — persistent contextual creative assistant.
  *
@@ -65,6 +72,10 @@ export function AssistantPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ReturnType<typeof parseIntent> | null>(null);
+  /** AVEP-2-I4 — the preset library this project's recommendations
+   * and preset-addressed prompts resolve against. Refetched when the
+   * project or panel opens; builtin/user scopes both surface. */
+  const [presetLib, setPresetLib] = useState<AnimPreset[]>([]);
 
   const pid = project?.id;
   const seq = useRef(0);
@@ -83,6 +94,15 @@ export function AssistantPanel() {
     refreshDetail().catch(
       (e) => setError(e instanceof Error ? e.message : String(e)));
   }, [refreshDetail]);
+
+  useEffect(() => {
+    if (!pid || !open) { setPresetLib([]); return; }
+    let live = true;
+    fetchPresets(pid, { limit: 100 })
+      .then((l) => { if (live) setPresetLib(l.items); })
+      .catch(() => { if (live) setPresetLib([]); });
+    return () => { live = false; };
+  }, [pid, open]);
 
   const clip: TimelineClip | null = detail?.clips.find(
     (c) => c.id === clipId) ?? null;
@@ -116,6 +136,23 @@ export function AssistantPanel() {
     return planRecipe(session.recipeId as RecipeId,
       { clip, detail, extent }, session.overrides as Overrides);
   }, [session.recipeId, session.overrides, clip, detail, extent]);
+
+  /** AVEP-2-I4 — contextual preset recommendations: consume the
+   * ACTUAL clip (keyed channels, extent, export posture) and rank the
+   * live library with reasons; a click pins a presetRequest. */
+  const presetRecs = useMemo(() =>
+    clip && detail && presetLib.length
+      ? recommendPresets(
+          { clip, detail, extent, clipLocal }, presetLib, 4)
+      : [], [clip, detail, extent, clipLocal, presetLib]);
+
+  /** Bounded multi-clip surface — the actual selection, capped; the
+   * plan explains the pinning. */
+  const presetClips = useMemo(() => {
+    if (!detail || !clip) return [];
+    const sel = clipIds.length ? clipIds : [clip.id];
+    return detail.clips.filter((c) => sel.includes(c.id)).slice(0, 8);
+  }, [detail, clip, clipIds]);
 
   /** The shared pending envelope — the panel only acts on it when it
    * belongs to THIS timeline and (for session fingerprinting) was
@@ -158,7 +195,29 @@ export function AssistantPanel() {
   const pickRecipe = (id: string | null) => {
     const discarded = discardAssistantStaged();
     setParsed(null);
-    patchSession({ recipeId: id, graphRequest: null, note: discarded,
+    patchSession({ recipeId: id, graphRequest: null, presetRequest: null,
+      note: discarded, ...(discarded ? { stagedOpsJson: null } : {}) });
+  };
+
+  /** AVEP-2-I4 — stage a pinned preset apply from a recommendation or
+   * a resolved prompt: same previewOpsList bridge, same session
+   * fingerprint, same explicit-approval requirement. */
+  const stagePresetRequest = (preset: AnimPreset,
+                              ov: Parameters<typeof planPresetApply>[3]) => {
+    if (!clip || !detail || !presetClips.length) return;
+    const res = planPresetApply(preset, presetClips,
+      { clip, detail, extent, clipLocal }, ov);
+    setParsed({ recipe: null, overrides: {},
+      understood: res.explain, issues: res.issues });
+    if (!res.ok) return;
+    const discarded = discardAssistantStaged();
+    patchSession({
+      presetRequest: {
+        label: res.explain[0] ?? `preset ${preset.name}`,
+        ops: res.ops as Record<string, unknown>[],
+        presetId: preset.id, count: res.ops.length },
+      graphRequest: null,
+      note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
@@ -243,7 +302,7 @@ export function AssistantPanel() {
         if (!res.action) return;
         const discarded = discardAssistantStaged();
         const first = all[0];
-        patchSession({
+        patchSession({ presetRequest: null,
           graphRequest: {
             label: res.action.label,
             ops: res.action.ops as Record<string, unknown>[],
@@ -274,7 +333,7 @@ export function AssistantPanel() {
         understood: gp.understood, issues });
       if (!act) return;
       const discarded = discardAssistantStaged();
-      patchSession({
+      patchSession({ presetRequest: null,
         graphRequest: {
           label: act.label,
           ops: act.ops as Record<string, unknown>[],
@@ -283,6 +342,22 @@ export function AssistantPanel() {
           count: act.ops.length },
         note: discarded,
         ...(discarded ? { stagedOpsJson: null } : {}) });
+      return;
+    }
+    /* AVEP-2-I4 — prompts addressing the preset library route to the
+     * bounded preset grammar. Resolved requests pin the ops at
+     * interpret time against the ACTUAL selected clips; ambiguity or
+     * out-of-range parameters become issues, never mutations. */
+    if (PRESET_TRIGGER.test(text) && clip && detail &&
+        (presetLib.length > 0 || /\bpresets?\b/i.test(text))) {
+      const pp = parsePresetIntent(text, presetLib,
+        { fps: fps || 24, extent, clipLocal });
+      if (!pp.preset) {
+        setParsed({ recipe: null, overrides: {},
+          understood: pp.understood, issues: pp.issues });
+        return;
+      }
+      stagePresetRequest(pp.preset, pp.overrides);
       return;
     }
     const p = parseIntent(text, fps || 24);
@@ -302,7 +377,7 @@ export function AssistantPanel() {
     patchSession({
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
-      graphRequest: null,
+      graphRequest: null, presetRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -562,6 +637,60 @@ export function AssistantPanel() {
                 )}
               </div>
             )}
+            {/* AVEP-2-I4 — contextual preset recommendations, ranked
+                against this clip's actual channels/extent; clicking
+                pins a presetRequest (still preview→approval→commit). */}
+            {presetRecs.length > 0 && (
+              <div className="mt-2" data-testid="assistant-presets">
+                <h4 className="text-[10px] font-semibold uppercase text-faint">
+                  Suggested presets</h4>
+                <ul className="mt-1 space-y-1">
+                  {presetRecs.map(({ preset, reasons, suggested }) => (
+                    <li key={preset.id}>
+                      <button
+                        onClick={() => stagePresetRequest(preset, {
+                          duration: suggested.duration,
+                          atFrame: suggested.atFrame })}
+                        aria-pressed={
+                          session.presetRequest?.presetId === preset.id}
+                        title={preset.description}
+                        className={clsx("w-full rounded border px-2 py-1 text-left",
+                          session.presetRequest?.presetId === preset.id
+                            ? "border-teal bg-teal/10 text-teal"
+                            : "border-line text-muted hover:text-fg")}>
+                        <span className="font-medium">{preset.name}</span>
+                        <span className="ml-1 text-[9px] text-faint">
+                          {preset.category} · {preset.scope}
+                          {preset.template.compatibility
+                              .export_compatible === false
+                            ? " · advanced curve" : ""}</span>
+                        <span className="mt-0.5 block text-[9px] text-faint">
+                          {reasons[0]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {session.presetRequest && (
+              <div className="mt-2 rounded border border-line/60 bg-panel/50 p-2"
+                data-testid="assistant-preset-plan">
+                <p className="text-muted">
+                  {session.presetRequest.label} — {`${
+                    session.presetRequest.count}`} governed op
+                  {session.presetRequest.count === 1 ? "" : "s"} pinned
+                  at request time across {`${
+                    session.presetRequest.count}`} clip
+                  {session.presetRequest.count === 1 ? "" : "s"}</p>
+                <button disabled={busy}
+                  onClick={() => previewOpsList(
+                    session.presetRequest!.ops as AnimOp[])}
+                  className="mt-1.5 rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                  data-testid="assistant-preset-preview">
+                  Preview this preset apply
+                </button>
+              </div>
+            )}
           </section>
         )}
 
@@ -575,7 +704,9 @@ export function AssistantPanel() {
             <p className="mt-0.5 text-[9px] text-faint">
               Supported: “last 3 seconds” · “15% zoom” · “from the
               right” · “use linear” · “rotate 5 degrees” · “replace
-              existing keys”. A prompt is a request, never an approval.
+              existing keys” · presets: “use a cinematic push-in over
+              two seconds, increase scale by 15%, preserve existing
+              rotation”. A prompt is a request, never an approval.
             </p>
             <div className="mt-1.5 flex gap-1">
               <input value={session.prompt}

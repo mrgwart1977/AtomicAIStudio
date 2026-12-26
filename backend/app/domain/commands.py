@@ -151,6 +151,12 @@ SUPPORTED_COMMANDS = {
     # AVEP-2-I3 — governed advanced keyframe-operation command.
     "timeline.anim.transform",
     "timeline.anim.batch",
+    # AVEP-2-I4 — governed preset application + preset library
+    # management (project/shared scope; built-ins immutable).
+    "timeline.anim.preset_apply",
+    "anim.preset.create", "anim.preset.update",
+    "anim.preset.duplicate", "anim.preset.favorite",
+    "anim.preset.delete",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
 }
@@ -170,6 +176,9 @@ ANIM_EDIT_COMMANDS = {
     # AVEP-2-I3 — one governed advanced-operation command; the
     # family field selects the transformation.
     "timeline.anim.transform": "anim.transform",
+    # AVEP-2-I4 — one governed preset-application command; preset_id
+    # selects the library definition.
+    "timeline.anim.preset_apply": "anim.preset_apply",
 }
 ANIM_COMMAND_TYPES = frozenset(ANIM_EDIT_COMMANDS) | {"timeline.anim.batch"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
@@ -432,6 +441,18 @@ def _summary(command_type: str, payload: dict) -> str:
             op = command_type.rsplit(".", 1)[1]
             return f"{op.capitalize()} character in scene cast"
         return f"{command_type.split('.', 1)[1].capitalize()} scene"
+    if command_type == "anim.preset.create":
+        return f"Create animation preset '{payload.get('name', '')}'"
+    if command_type == "anim.preset.update":
+        return "Update animation preset metadata"
+    if command_type == "anim.preset.duplicate":
+        return "Duplicate animation preset into the library"
+    if command_type == "anim.preset.favorite":
+        return ("Favorite animation preset"
+                if payload.get("favorite") else
+                "Unfavorite animation preset")
+    if command_type == "anim.preset.delete":
+        return "Delete animation preset from the library"
     if command_type.startswith("shot."):
         if command_type == "shot.create":
             return f"Create shot '{payload.get('title') or payload.get('shot_type', 'medium')}'"
@@ -2331,7 +2352,44 @@ def _validate(session: Session, project: Project, command_type: str, payload: di
                 raise CommandError(404, f"{etype} not found in this project") from None
     if command_type.startswith("timeline."):
         _validate_timeline(session, project, command_type, payload)
+    if command_type.startswith("anim.preset."):
+        _validate_anim_preset(session, project, command_type, payload)
     return warnings
+
+
+def _validate_anim_preset(session: Session, project: Project,
+                          command_type: str, payload: dict) -> None:
+    """AVEP-2-I4 — shape checks + existence for the governed preset
+    library commands. Template/capture deep validation runs inside
+    anim_presets at commit so preview surfaces the same refusal."""
+    from app.domain import anim_presets as ap
+    from app.domain.anim_store import AnimStoreError
+    pid = payload.get("preset_id")
+    if command_type in ("anim.preset.update", "anim.preset.delete",
+                        "anim.preset.favorite"):
+        if pid and str(pid).startswith("builtin."):
+            if command_type == "anim.preset.favorite":
+                if pid not in ap.BUILTIN_BY_ID:
+                    raise CommandError(
+                        404, "preset not found in this project") from None
+                return
+            raise CommandError(
+                422, f"'{pid}' is a built-in preset — built-ins are "
+                     "immutable; duplicate it into your library to "
+                     "edit")
+        try:
+            ap._require_user_row(session, project.id, pid)
+        except KeyError:
+            raise CommandError(
+                404, "preset not found in this project") from None
+        except AnimStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+    if command_type == "anim.preset.duplicate":
+        try:
+            ap.get_preset(session, project.id, str(pid or ""))
+        except KeyError:
+            raise CommandError(
+                404, "preset not found in this project") from None
 
 
 def _validate_timeline(session: Session, project: Project,
@@ -4191,6 +4249,12 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
             session, ntl, command_id=command.id,
             summary="Duplicated with project")
 
+    # AVEP-2-I4 — project-scoped presets duplicate to fresh
+    # independent identities; shared presets are global, untouched.
+    from app.domain import anim_presets
+    anim_presets.copy_project_presets(session, project.id, clone.id)
+    session.flush()
+
     session.add(
         AuditEvent(
             id=new_id(), project_id=clone.id, event_type="project.duplicated_from",
@@ -4198,6 +4262,36 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
         )
     )
     return clone
+
+
+def _commit_anim_preset(session: Session, project: Project,
+                        command: CreativeCommand, command_type: str,
+                        payload: dict, audit: dict) -> None:
+    """AVEP-2-I4 — governed preset library mutations. Each function
+    performs its own revision/ownership/immutability checks inside the
+    same command transaction; failure rolls everything back."""
+    from app.domain import anim_presets as ap
+    from app.domain.anim_store import AnimStoreError
+    try:
+        if command_type == "anim.preset.create":
+            out = ap.create_preset(session, project, payload)
+        elif command_type == "anim.preset.update":
+            out = ap.update_preset(session, project, payload)
+        elif command_type == "anim.preset.duplicate":
+            out = ap.duplicate_preset(session, project, payload)
+        elif command_type == "anim.preset.favorite":
+            out = ap.favorite_preset(session, project, payload)
+        elif command_type == "anim.preset.delete":
+            out = ap.delete_preset(session, project, payload)
+        else:  # pragma: no cover — dispatch is SUPPORTED_COMMANDS-bound
+            raise CommandError(400, f"unsupported preset command "
+                                    f"'{command_type}'")
+    except KeyError:
+        raise CommandError(404, "preset not found in this "
+                                "project") from None
+    except AnimStoreError as exc:
+        raise CommandError(422, str(exc)) from exc
+    audit["after"]["preset"] = out
 
 
 def _inspect_reference_image(session: Session, asset_id: str, storage) -> None:
@@ -5791,6 +5885,10 @@ def commit(session: Session, project: Project, *, command_type: str, payload: di
           and command_type != "timeline.export"):
         _commit_timeline(session, project, command, command_type, payload,
                          audit)
+
+    elif command_type.startswith("anim.preset."):
+        _commit_anim_preset(session, project, command, command_type,
+                            payload, audit)
 
     elif parts:
         _commit_entity(session, project, command, parts[0], parts[1], payload, audit)

@@ -1270,7 +1270,7 @@ class TestRenderedLifecycle:
         pkg = Path(job["result_json"]["package_path"])
         with zipfile.ZipFile(pkg) as zf:
             manifest = json.loads(zf.read("manifest.json"))
-        assert manifest["format_version"] == 8
+        assert manifest["format_version"] == 9
         assert {row["param"] for row in
                 manifest["entities"]["anim_channels"]} == {
                     "pos_x", "opacity"}

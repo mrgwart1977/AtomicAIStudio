@@ -25,6 +25,7 @@ import { AnimLanes, type KeyRef } from "./AnimLanes";
 import { AnimGraph } from "./AnimGraph";
 import { GraphKeyPanel } from "./GraphKeyPanel";
 import { AnimOpsPanel } from "./AnimOpsPanel";
+import { PresetLibrary } from "./PresetLibrary";
 import { TransformInspector } from "./TransformInspector";
 
 /** AVEP-1-I4 — Animation workspace.
@@ -787,6 +788,13 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
           stagger / distribute / ripple / clipboard, all staged through
           the same governed preview → approval → commit path. */}
       <AnimOpsPanel clip={clip} detail={detail} selKeys={selKeys}
+        clipLocal={clipLocal} busy={busy} stage={stage} />
+
+      {/* AVEP-2-I4 — reusable preset library: browse/search/favorite,
+          guided apply + professional parameters, capture of selected
+          canonical animation — all staged through the same governed
+          preview → approval → commit path. */}
+      <PresetLibrary clip={clip}
         clipLocal={clipLocal} busy={busy} stage={stage} />
 
       {selChan && selKeyData && (

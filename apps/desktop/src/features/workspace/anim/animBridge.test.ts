@@ -46,19 +46,24 @@ const CH = (over: Partial<AnimChannelRow> = {}): AnimChannelRow => ({
   ...over,
 });
 
-describe("eleven-command surface", () => {
-  it("exposes all eleven governed command types", () => {
-    expect(ANIM_COMMAND_TYPES).toHaveLength(11);
+describe("governed command surface", () => {
+  it("exposes all seventeen governed command types", () => {
+    expect(ANIM_COMMAND_TYPES).toHaveLength(17);
     expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.batch");
     // AVEP-2-I1 — the curve-editing command family
     expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.curve");
     // AVEP-2-I3 — the advanced keyframe-operation family
     expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.transform");
-    expect(Object.keys(COMMAND_FOR_OP)).toHaveLength(10);
+    // AVEP-2-I4 — preset application + the library commands
+    expect(ANIM_COMMAND_TYPES).toContain("timeline.anim.preset_apply");
+    expect(ANIM_COMMAND_TYPES).toContain("anim.preset.create");
+    expect(Object.keys(COMMAND_FOR_OP)).toHaveLength(11);
     expect(COMMAND_FOR_OP["anim.set"]).toBe("timeline.anim.set");
     expect(COMMAND_FOR_OP["anim.curve"]).toBe("timeline.anim.curve");
     expect(COMMAND_FOR_OP["anim.transform"])
       .toBe("timeline.anim.transform");
+    expect(COMMAND_FOR_OP["anim.preset_apply"])
+      .toBe("timeline.anim.preset_apply");
     expect(COMMAND_FOR_OP["transform.reset"])
       .toBe("timeline.transform.reset");
   });
