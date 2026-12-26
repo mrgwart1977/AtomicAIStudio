@@ -185,6 +185,35 @@ describe("graphModel — tangent handle conversion", () => {
     expect("error" in err && err.error).toMatch(/crossed the key/);
   });
 
+  /* I2-QM (R05) — the crossing distinction: TIME-geometry crossings
+   * (the opposite side of the key, past the far endpoint) are refused;
+   * a VALUE crossing inside the segment is a valid internal crossing —
+   * the curve develops an interior extremum, which is exactly what an
+   * overshooting tangent is for. */
+  it("a value crossing inside the segment is VALID — the slope sign " +
+     "flip produces an internal extremum, not an error", () => {
+    // out-handle: tip stays inside the frame span but dips BELOW the
+    // far endpoint's value → the curve undershoots mid-segment
+    const under = tipToTangent(0, 0, 6, -8, "out", 24, 0.5) as
+      { s: number; w: number };
+    expect(under.w).toBeCloseTo(0.25, 9);
+    expect(under.s).toBeCloseTo(-8 / 6, 9);
+    expect("error" in under).toBe(false);
+    // in-handle: tip inside the span but ABOVE both endpoints →
+    // an interior maximum — same valid internal crossing
+    const over = tipToTangent(24, 12, 18, 30, "in", 24, -0.25) as
+      { s: number; w: number };
+    expect(over.w).toBeCloseTo(0.25, 9);
+    expect(over.s).toBeCloseTo((30 - 12) / (18 - 24), 9);
+    expect("error" in over).toBe(false);
+    // the boundary itself is inside the contract — w = 1 exactly is
+    // the far endpoint, not past it
+    const at = tipToTangent(0, 0, 24, 4, "out", 24, 0.5) as
+      { s: number; w: number };
+    expect(at.w).toBeCloseTo(1, 9);
+    expect("error" in at).toBe(false);
+  });
+
   it("a zero-width handle keeps the resolved slope (w=0 → slope is " +
      "shape-neutral)", () => {
     const r = tipToTangent(0, 0, 0, 9, "out", 24, 0.5) as
@@ -313,5 +342,70 @@ describe("graphModel — ticks, marquee, units", () => {
     expect(valueBoundIssue("pos_x", Number.NaN))
       .toMatch(/must be finite/);
     expect(valueBoundIssue("pos_x", -500)).toBeNull();
+    // I2-QM (R05) — reflected scale: a consistently negative scale is
+    // VALID (mirroring); the singular-scale refusal lives at the
+    // bezier-segment level (animEval checkBezierSegment), not in the
+    // per-value bound — a staged negative key value must not be
+    // refused by the unit bound.
+    expect(valueBoundIssue("scale_x", -2)).toBeNull();
+    expect(valueBoundIssue("scale_y", -0.001)).toBeNull();
+    expect(valueBoundIssue("scale_x", -1e4 - 1)).toMatch(/below minimum/);
+  });
+});
+
+describe("graphModel — performance envelope", () => {
+  /* I2-QM (R06) — representative measurement, NOT a regression
+   * benchmark: the bounds assert boundedness at an order of magnitude
+   * wide enough for the slowest CI leg (they catch a pathological
+   * blow-up, not ms-level drift); the measured values are reported
+   * inside the assertion messages for honest interpretation. */
+
+  const PARAMS8 = ["pos_x", "pos_y", "scale_x", "scale_y",
+                   "rotation_deg", "anchor_x", "anchor_y", "opacity"];
+  const scene = (keysPer: number) => PARAMS8.map((p, i) =>
+    chan({ id: `ch-${p}`, param: p, keys:
+      Array.from({ length: keysPer }, (_, j) => ({
+        id: `${p}${j}`, frame: j * 6,
+        value: Math.sin(j * 0.7 + i) * 0.4 + 0.5,
+        interp: j % 3 === 1 ? "bezier" : j % 5 === 0 ? "hold"
+          : "ease_in_out",
+        curve: j % 3 === 1
+          ? { in: { mode: "manual", s: 0.6, w: 0.35 },
+              out: { mode: "manual", s: -0.4, w: 0.3 } }
+          : undefined,
+      })) as never }));
+
+  const timeMs = (fn: () => void): number => {
+    const t0 = performance.now(); fn(); return performance.now() - t0;
+  };
+
+  it("normal scene — 8 lanes × 12 keys (typical clip) resolves fast " +
+     "enough for per-gesture interactivity", () => {
+    const chans = scene(12);
+    let pts = 0;
+    const ms = timeMs(() => {
+      for (const ch of chans) {
+        pts += channelCurve(ch, CLIP, TL, -12, 600, 8, 480)
+          .paths.flat().length;
+      }
+    });
+    expect(pts).toBeGreaterThan(0);
+    expect(ms, `normal-scene build measured ${ms.toFixed(1)}ms`)
+      .toBeLessThan(2000);
+  });
+
+  it("stress scene — 8 lanes × 96 keys incl. bezier segments at " +
+     "zoomed density stays inside the per-test budget", () => {
+    const chans = scene(96);
+    let pts = 0;
+    const ms = timeMs(() => {
+      for (const ch of chans) {
+        pts += channelCurve(ch, CLIP, TL, -12, 700, 24, 480)
+          .paths.flat().length;
+      }
+    });
+    expect(pts).toBeGreaterThan(96 * 8); // real geometry, not a stub
+    expect(ms, `stress-scene build measured ${ms.toFixed(1)}ms`)
+      .toBeLessThan(4000);
   });
 });

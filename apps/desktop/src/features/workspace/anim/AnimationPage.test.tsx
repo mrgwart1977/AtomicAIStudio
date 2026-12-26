@@ -436,4 +436,103 @@ describe("AnimationPage", () => {
           ] })));
       expect(commitCommand).not.toHaveBeenCalled();
     });
+
+  /* I2-QM (R04) — governed lifecycle focus: cancel-unchanged,
+   * stale reject, duplicate-apply impossibility, pinned ownership,
+   * redo, atomic rollback retention. */
+
+  const stageAddKey = async () => {
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    const row = await screen.findByTestId("tinsp-pos_x");
+    fireEvent.click(await waitFor(() =>
+      row.querySelector("button[title*='insert a pos_x keyframe']")!));
+    await screen.findByTestId("anim-pending");
+  };
+
+  it("discarding a staged proposal changes nothing — no commit, " +
+     "no phantom state", async () => {
+    await stageAddKey();
+    expect(previewCommand).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("anim-pending")).toBeNull());
+    expect(commitCommand).not.toHaveBeenCalled();
+    expect(EDIT.pending).toBeNull();
+    // the lane keeps showing committed state — no optimistic residue
+    expect(screen.getByTestId("anim-curve-graph")).toBeTruthy();
+  });
+
+  it("a stale-rejected commit keeps the proposal pinned for " +
+     "re-preview — never silently retried", async () => {
+    commitCommand.mockRejectedValue(new Error(
+      "422: expected revision 3 but timeline is at revision 4 — stale"));
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await screen.findByRole("alert");
+    // the refusal surfaced the refresh affordance AND kept the
+    // pinned envelope — an apply must never half-commit
+    expect(screen.getByRole("button", { name: "Refresh timeline" }))
+      .toBeTruthy();
+    expect(screen.getByTestId("anim-pending")).toBeTruthy();
+    expect(EDIT.pending?.timelineId).toBe("t1");
+  });
+
+  it("one approval = one commit — a duplicate apply is impossible", async () => {
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() =>
+      expect(screen.queryByTestId("anim-pending")).toBeNull());
+    expect(commitCommand).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(EDIT.pending).toBeNull();
+  });
+
+  it("a proposal pinned to another timeline never applies here", async () => {
+    EDIT.pending = {
+      workspace: "animation",
+      ops: [{ op: "anim.set", clip_id: "c9", param: "pos_x",
+              frame: 0, frame_domain: "clip_local", value: 1 }],
+      proposal: { summary: "Other timeline", warnings: [],
+                  resolved_anim: { operations: [] } },
+      timelineId: "t2", timelineRevision: 9 };
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /c1/ }));
+    await screen.findByTestId("anim-curve-graph");
+    // t2's parked envelope stays parked — no panel, no apply surface
+    expect(screen.queryByTestId("anim-pending")).toBeNull();
+    expect(EDIT.pending?.timelineId).toBe("t2");
+    expect(commitCommand).not.toHaveBeenCalled();
+  });
+
+  it("redo rides the same pinned command path as undo", async () => {
+    apiFetch.mockImplementation((url: string) => {
+      if (url.endsWith("/timelines")) return Promise.resolve([TL]);
+      if (url.includes("/timelines/t1"))
+        return Promise.resolve({ ...detail(),
+          redo_label: "Move animation keyframe" });
+      return Promise.resolve(null);
+    });
+    render(createElement(AnimationPage));
+    fireEvent.click(await screen.findByRole("button", { name: /Cut 1/ }));
+    fireEvent.click(await screen.findByTestId("anim-redo"));
+    await waitFor(() => expect(commitCommand).toHaveBeenCalledWith(
+      "p1", 7, "timeline.redo", {
+        timeline_id: "t1",
+        expected_timeline: { id: "t1", revision: 3 } }, "timeline"));
+  });
+
+  it("a failed batch commit retains the whole pinned proposal — " +
+     "atomic, never partially applied", async () => {
+    commitCommand.mockRejectedValue(new Error("batch rejected"));
+    await stageAddKey();
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await screen.findByRole("alert");
+    // nothing was cleared: the envelope still holds every pinned op
+    expect(EDIT.pending?.ops).toHaveLength(1);
+    expect(screen.getByTestId("anim-pending").textContent)
+      .toMatch(/Add animation keyframe/);
+  });
 });
