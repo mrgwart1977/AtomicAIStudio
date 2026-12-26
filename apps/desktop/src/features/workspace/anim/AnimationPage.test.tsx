@@ -36,6 +36,7 @@ const EDIT = {
   graphSel: null as {
     timelineId: string; clipId: string; channelId: string;
     keyId: string; param: string; count: number;
+    keys: { channelId: string; keyId: string; param: string }[];
   } | null,
 };
 const EDIT_ACTIONS = {
@@ -372,7 +373,8 @@ describe("AnimationPage", () => {
       // the assistant-facing presentation selection was published
       await waitFor(() => expect(EDIT.graphSel).toMatchObject({
         timelineId: "t1", clipId: "c1", channelId: "ch-pos",
-        keyId: "k1", param: "pos_x", count: 1 }));
+        keyId: "k1", param: "pos_x", count: 1,
+        keys: [{ channelId: "ch-pos", keyId: "k1", param: "pos_x" }] }));
       // a 2D drag stages ONE governed move proposal — nothing commits
       const startY = 20;
       fireEvent.pointerDown(k, { clientX: 400, clientY: startY });

@@ -698,14 +698,18 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
     { frame: string; value: string } | null>(null);
   const [replace, setReplace] = useState(false);
 
-  /** I2 — publish the focused graph keyframe so the contextual
-   * assistant can describe the curve selection (presentation only). */
+  /** I2 — publish the graph keyframe selection (focused key + the
+   * full multi-key canonical identities) so the contextual assistant
+   * can describe and act on the curve selection (presentation only). */
   useEffect(() => {
     const f = selKeys.length ? selKeys[selKeys.length - 1] : null;
     useApp.getState().setEditGraphSel(f ? {
       timelineId: detail.id, clipId: clip.id,
       channelId: f.channelId, keyId: f.keyId, param: f.param,
-      count: selKeys.length } : null);
+      count: selKeys.length,
+      keys: selKeys.map((k) => ({
+        channelId: k.channelId, keyId: k.keyId, param: k.param })),
+    } : null);
   }, [selKeys, detail.id, clip.id]);
 
   useEffect(() => {

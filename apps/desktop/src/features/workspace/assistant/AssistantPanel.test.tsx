@@ -31,7 +31,7 @@ vi.mock("../../../stores/appStore", async () => {
     useApp: store,
     EMPTY_ASSISTANT_SESSION: {
       recipeId: null, prompt: "", overrides: {},
-      stagedOpsJson: null, note: null },
+      stagedOpsJson: null, graphRequest: null, note: null },
   };
 });
 import { useApp } from "../../../stores/appStore";
@@ -52,6 +52,9 @@ const seed = (over: Record<string, unknown> = {}) => {
     editTimelineId: "t1", editClipId: "c1", editClipIds: ["c1"],
     editTrackId: "v1", editFrame: 0,
     pendingEdit: null, assistantOpen: true, assistantSessions: {},
+    editGraphSel: null,
+    setEditGraphSel: (v: unknown) =>
+      store.setState({ editGraphSel: v }),
     setAssistantOpen: (v: boolean) =>
       store.setState({ assistantOpen: v }),
     setAssistantSession: (tl: string, s: unknown) =>
@@ -75,7 +78,11 @@ const pendingEdit = () =>
 const sessions = () =>
   store.getState().assistantSessions as Record<string, {
     recipeId: string | null; stagedOpsJson: string | null;
-    overrides: Record<string, unknown> }>;
+    overrides: Record<string, unknown>;
+    graphRequest: { label: string;
+      ops: Record<string, unknown>[];
+      target: { channelId: string; keyId: string; param: string };
+      count: number } | null }>;
 
 const CHAN = {
   id: "ch-op", param: "opacity", time_domain: "clip_local",
@@ -313,6 +320,149 @@ describe("AssistantPanel — prompt overrides + honesty", () => {
     const parsed = await screen.findByTestId("assistant-parse");
     expect(parsed.textContent).toMatch(/two durations/);
     expect(previewCommand).not.toHaveBeenCalled();
+  });
+});
+
+/* I2-QM (R03) — substantive graph-context integration: the published
+ * curve-graph selection resolves to canonical identities, the bounded
+ * applicable actions plan governed ops pinned at interpret time, and
+ * everything rides the same shared preview→approval→commit bridge. */
+describe("AssistantPanel — graph-context assist", () => {
+  const GCHAN = {
+    id: "ch-x", param: "pos_x", time_domain: "clip_local",
+    enabled: true, static_value: null, origin_tl_frames: 0,
+    keys: [
+      { id: "k1", frame: 0, value: 0, interp: "bezier",
+        curve: { out: { mode: "unified" } } },
+      { id: "k2", frame: 12, value: 10, interp: "bezier",
+        curve: { in: { mode: "unified" }, out: { mode: "unified" } } },
+      { id: "k3", frame: 24, value: 20, interp: "hold" },
+    ] };
+  const GCLIP = { ...CLIP,
+    animation: { version: 1, channels: [GCHAN] } };
+  const gdetail = (rev = 3) => ({ ...detail(rev), clips: [GCLIP] });
+  const groute = (url: string) => url.includes("/timelines/t1")
+    ? Promise.resolve(gdetail()) : Promise.resolve(null);
+  const gsel = (keyId = "k2", count = 1) => ({
+    timelineId: "t1", clipId: "c1", channelId: "ch-x",
+    keyId, param: "pos_x", count,
+    keys: [{ channelId: "ch-x", keyId, param: "pos_x" }] });
+
+  beforeEach(() => {
+    cleanup(); vi.clearAllMocks();
+    seed({ editGraphSel: gsel() });
+    apiFetch.mockImplementation(groute);
+    commitCommand.mockResolvedValue({ revision: 4 });
+    previewCommand.mockResolvedValue(PREVIEW);
+  });
+
+  it("resolves the real selected key — identity, state, actions", async () => {
+    mount();
+    const graph = await screen.findByTestId("assistant-graph");
+    expect(graph.textContent).toMatch(/pos_x/);
+    expect(graph.textContent).toMatch(/key k2/);
+    expect(graph.textContent).toMatch(/frame 12/);
+    expect(graph.textContent).toMatch(/clip_local domain/);
+    expect(graph.textContent).toMatch(/bezier/);
+    expect(graph.textContent).toMatch(/unified/);
+    const actions = screen.getByTestId("assistant-graph-actions");
+    for (const label of ["Smooth tangents", "Ease out of key",
+        "Ease into key", "Break tangents", "Reset tangents",
+        "Convert for export", "Delete this key"]) {
+      expect(actions.textContent).toContain(label);
+    }
+  });
+
+  it("an action pins resolved canonical ops — preview rides the bridge", async () => {
+    mount();
+    const actions = await screen.findByTestId("assistant-graph-actions");
+    fireEvent.click(screen.getByRole("button", { name: "Ease out of key" }));
+    await waitFor(() => {
+      const req = sessions().t1?.graphRequest;
+      expect(req?.ops).toEqual([{ op: "anim.curve", clip_id: "c1",
+        key_id: "k2", easing: "ease_out" }]);
+      expect(req?.target).toEqual(
+        { channelId: "ch-x", keyId: "k2", param: "pos_x" });
+    });
+    const plan = screen.getByTestId("assistant-graph-plan");
+    expect(plan.textContent).toMatch(/Ease out of key/);
+    expect(plan.textContent).toMatch(/key k2/);
+    fireEvent.click(screen.getByTestId("assistant-graph-preview"));
+    await waitFor(() => expect(previewCommand).toHaveBeenCalledWith(
+      "p1", "timeline.anim.curve", expect.objectContaining({
+        timeline_id: "t1", clip_id: "c1", key_id: "k2",
+        easing: "ease_out",
+        expected_timeline: { id: "t1", revision: 3 } })));
+    expect(pendingEdit()?.workspace).toBe("assistant");
+    expect(pendingEdit()?.timelineRevision).toBe(3);
+    void actions;
+  });
+
+  it("a graph prompt routes to the bounded grammar — never a recipe", async () => {
+    mount();
+    await screen.findByTestId("assistant-recipes");
+    fireEvent.change(screen.getByLabelText("Assistant prompt"),
+      { target: { value: "ease out of the selected key" } });
+    fireEvent.click(screen.getByRole("button", { name: "Interpret" }));
+    await waitFor(() => {
+      expect(sessions().t1?.graphRequest?.ops).toEqual(
+        [{ op: "anim.curve", clip_id: "c1", key_id: "k2",
+           easing: "ease_out" }]);
+    });
+    expect(sessions().t1.recipeId).toBeNull();
+    expect(screen.getByTestId("assistant-graph-plan").textContent)
+      .toMatch(/Ease out of key/);
+  });
+
+  it("refuses inapplicable + unsupported graph requests honestly", async () => {
+    seed({ editGraphSel: gsel("k1") });   // first key — no in-segment
+    mount();
+    await screen.findByTestId("assistant-graph");
+    fireEvent.change(screen.getByLabelText("Assistant prompt"),
+      { target: { value: "ease into the selected key" } });
+    fireEvent.click(screen.getByRole("button", { name: "Interpret" }));
+    const parsed = await screen.findByTestId("assistant-parse");
+    expect(parsed.textContent).toMatch(/no incoming bezier/);
+    expect(sessions().t1?.graphRequest ?? null).toBeNull();
+    expect(previewCommand).not.toHaveBeenCalled();
+  });
+
+  it("a moved selection cannot redirect pinned ops — divergence shown", async () => {
+    mount();
+    await screen.findByTestId("assistant-graph-actions");
+    fireEvent.click(screen.getByRole("button", { name: "Break tangents" }));
+    await waitFor(() => expect(sessions().t1?.graphRequest?.target.keyId)
+      .toBe("k2"));
+    store.setState({ editGraphSel: gsel("k1") });
+    const div = await screen.findByTestId("assistant-graph-diverged");
+    expect(div.textContent).toMatch(/pinned to key k2/);
+    // the pinned request still targets k2 — never silently retargeted
+    expect(sessions().t1.graphRequest?.ops[0]?.key_id).toBe("k2");
+  });
+
+  it("a stale selection is disclosed — no phantom actions", async () => {
+    seed({ editGraphSel: gsel("gone") });
+    mount();
+    const graph = await screen.findByTestId("assistant-graph");
+    expect(graph.textContent).toMatch(/no longer matches/);
+    expect(screen.queryByTestId("assistant-graph-actions")).toBeNull();
+  });
+
+  it("a key under the shared proposal is marked staged, not applied", async () => {
+    seed({ editGraphSel: gsel(), pendingEdit: {
+      workspace: "animation",
+      ops: [{ op: "anim.set", clip_id: "c1", key_id: "k2", value: 5 }],
+      proposal: { summary: "Set animation keyframes", warnings: [],
+                  resolved_anim: { operations: [] } },
+      timelineId: "t1", timelineRevision: 3 } });
+    mount();
+    await screen.findByTestId("assistant-graph");
+    const note = await screen.findByTestId("assistant-graph-pending");
+    expect(note.textContent).toMatch(/staged under the pending/);
+    // committed value is still what the context reports — the staged
+    // projection is never mistaken for applied state
+    expect(screen.getByTestId("assistant-graph").textContent)
+      .toMatch(/key k2/);
   });
 });
 

@@ -86,11 +86,22 @@ export interface AssistantSession {
   /** canonical JSON fingerprint of the ops a staged proposal was
    * previewed from — changing recipe/overrides invalidates it. */
   stagedOpsJson: string | null;
+  /** I2-QM (R03) — resolved graph-context request: the bounded
+   * governed ops the assistant produced from the published graph
+   * selection, PINNED at interpret time. A later selection change
+   * cannot redirect it; divergence is disclosed, never silently
+   * retargeted. */
+  graphRequest: {
+    label: string;
+    ops: Record<string, unknown>[];
+    target: { channelId: string; keyId: string; param: string };
+    count: number;
+  } | null;
   note: string | null;
 }
 export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
-  note: null,
+  graphRequest: null, note: null,
 };
 
 interface AppState {
@@ -144,15 +155,18 @@ interface AppState {
   /** I4-Q — staged ops queued for one atomic anim.batch (before
    * preview). Same switch-preservation rule as pendingEdit. */
   editBatchDraft: { timelineId: string; ops: Record<string, unknown>[] } | null;
-  /** I2 — focused curve-graph keyframe selection, published by the
-   * Animation workspace so the contextual assistant can describe the
-   * current graph context (channel/param/interp/tangent state).
+  /** I2 — curve-graph keyframe selection, published by the
+   * Animation workspace so the contextual assistant can describe and
+   * act on the graph context (channel/param/interp/tangent state).
+   * `channelId`/`keyId`/`param` name the FOCUSED key; `keys` carries
+   * the full multi-key selection in canonical identity form.
    * Timeline-pinned; cleared on timeline/project switch like the
    * other edit-context fields. Presentation only — never an
    * authoritative selection. */
   editGraphSel: {
     timelineId: string; clipId: string; channelId: string;
     keyId: string; param: string; count: number;
+    keys: { channelId: string; keyId: string; param: string }[];
   } | null;
   /** I5 — persistent contextual assistant: open/collapsed UI state
    * (survives workspace switches; project-independent chrome) and the
