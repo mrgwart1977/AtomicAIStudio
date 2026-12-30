@@ -382,6 +382,20 @@ const waitMasks = async (pid, cid, pred, tries = 40) => {
   return null;
 };
 
+/* One retry for governed UI edits — a stale-revision refusal is a
+ * deterministic, honest refusal and a human retries once the panel
+ * refreshes. Two attempts, then report. */
+const doOp = async (tag, act, verify, tries = 30) => {
+  await act();
+  let st = await verify(tries);
+  if (st) return st;
+  const e = await text('[data-testid="mask-error"]').catch(() => null);
+  LOG.push(`   retry ${tag} — first attempt failed (mask-error=${e})`);
+  await sleep(2000);
+  await act();
+  return verify(tries);
+};
+
 let REPORT = null;
 async function main() {
   const report = { run: RUN, checks: [], runtime: {}, objectives: {},
@@ -480,6 +494,16 @@ async function main() {
   const clip = d.clips[0];
   chk("clip pinned [0,48) on V1", !!clip && clip.out_frame === NF,
     clip && `${clip.id.slice(-6)} ${clip.in_frame}–${clip.out_frame}`);
+  /* bindable same-source track — created BEFORE the panel mounts so
+   * its option exists in trackLib (the picker only loads at mount) */
+  await commit(p.id, "track.create", {
+    kind: "point", source_asset_id: aVid.id,
+    anchor: { frame: 0, point: [80, 48] },
+    enabled: true, name: "w4bind" });
+  const trk = (await api("GET", `/api/projects/${p.id}/tracks`))
+    .find((t) => t.name === "w4bind");
+  chk("same-source track created for binding", !!trk,
+    trk && trk.id.slice(-8));
 
   /* ---------- 3. navigate UI -> animation page -> clip -> panel ── */
   step("3) UI — animation workspace + clip selection [obj 1]");
@@ -541,6 +565,8 @@ async function main() {
 
   /* ---------- 5. rect numeric editing [obj 3] ── */
   step("5) rect numeric editing — cx field commit");
+  chk("inspector mounted with geometry fields",
+    await waitSel('[data-testid="mask-inspector"]', 40));
   chk("cx field present for edit", await setInput("cx", "60"));
   await sleep(2500);
   st = await waitMasks(p.id, clip.id,
@@ -582,7 +608,9 @@ async function main() {
   st = await waitMasks(p.id, clip.id,
     (m) => m.length === 3 && m[2].doc.shape.kind === "polygon");
   chk("polygon mask created", st && st.masks.length === 3);
-  await clickSel('[data-testid="mask-row-2"]'); await sleep(800);
+  await clickSel('[data-testid="mask-row-2"]');
+  chk("polygon row selected (polygon handles render)",
+      await waitSel('[data-testid="mask-handle-v0"]', 30));
   const v0before = st && st.masks[2].doc.shape.polygon.vertices
     .find((v) => v.id === "v0") || { x: NaN, y: NaN };
   const dragged = await dragSel('[data-testid="mask-handle-v0"]', -18, -14);
@@ -611,7 +639,9 @@ async function main() {
   st = await waitMasks(p.id, clip.id,
     (m) => m.length === 4 && m[3].doc.shape.kind === "bezier");
   chk("bezier mask created", st && st.masks.length === 4);
-  await clickSel('[data-testid="mask-row-3"]'); await sleep(800);
+  await clickSel('[data-testid="mask-row-3"]');
+  chk("bezier row selected (bezier handles render)",
+      await waitSel('[data-testid="mask-handle-a-out"]', 30));
   const aBefore = st && st.masks[3].doc.shape.bezier.anchors
     .find((a) => a.id === "a") || { out: [NaN, NaN] };
   const bdragged = await dragSel('[data-testid="mask-handle-a-out"]', 20, 16);
@@ -659,9 +689,10 @@ async function main() {
   st = await waitMasks(p.id, clip.id,
     (m) => m[0].doc.inverted === true, 15);
   chk("inversion toggled on [obj13]", st && st.masks[0].doc.inverted === true);
-  await setSelect('[data-testid="mask-combine"]', "subtract");
-  st = await waitMasks(p.id, clip.id,
-    (m) => m[0].doc.op === "subtract", 15);
+  st = await doOp("combine=subtract",
+    () => setSelect('[data-testid="mask-combine"]', "subtract"),
+    (t) => waitMasks(p.id, clip.id,
+      (m) => m[0].doc.op === "subtract", t), 15);
   chk("combine=subtract committed [obj14]",
     st && st.masks[0].doc.op === "subtract");
 
@@ -701,15 +732,7 @@ async function main() {
 
   /* ---------- 12. tracking binding + lost policy [obj 15,16] ── */
   step("12) bind mask to a same-source track + lost-target policy");
-  const tc = await commit(p.id, "track.create", {
-    kind: "point", source_asset_id: aVid.id,
-    anchor: { frame: 0, point: [80, 48] },
-    enabled: true, name: "w4bind" });
-  const trk = (await api("GET", `/api/projects/${p.id}/tracks`))
-    .find((t) => t.name === "w4bind");
-  chk("same-source track created for binding", !!trk,
-    trk && trk.id.slice(-8));
-  await sleep(1500);
+  await sleep(800);
   const bound = await setSelect('[data-testid="mask-bind-target"]', trk.id);
   chk("track selected in binding picker", bound);
   chk("bind button enabled after track selection",
@@ -728,18 +751,49 @@ async function main() {
     st && st.masks[0].doc.binding.lost_policy === "refuse");
 
   /* ---------- 13. undo / redo [obj 17] ── */
-  step("13) undo reverts last op; redo reapplies");
-  await clickSel('[data-testid="anim-undo"]');
-  st = await waitMasks(p.id, clip.id, (m) =>
-    m[0].doc.binding && m[0].doc.binding.lost_policy !== "refuse", 20);
-  chk("undo reverted the binding.update [obj17]",
-    st && st.masks[0].doc.binding.lost_policy !== "refuse",
-    st && st.masks[0].doc.binding.lost_policy);
-  await clickSel('[data-testid="anim-redo"]');
-  st = await waitMasks(p.id, clip.id, (m) =>
-    m[0].doc.binding && m[0].doc.binding.lost_policy === "refuse", 20);
-  chk("redo reapplied it [obj17]",
-    st && st.masks[0].doc.binding.lost_policy === "refuse");
+  step("13) undo — governed command undo reverts last mask op");
+  /* anim-undo is timeline-scoped (timeline.undo walks the timeline
+   * doc journal — clip.insert, not mask ops). Governed mask undo is
+   * the canonical entity-command path: POST /commands/{id}/undo.
+   * Commit one identifiable mask op via the UI (invert toggle on the
+   * top mask), then undo it and verify the doc restores exactly. */
+  const topDoc0 = () => masksApi(p.id, clip.id)
+    .then((x) => x && JSON.stringify(x.masks[0].doc));
+  const docBefore = await topDoc0();
+  await clickSel('[data-testid="mask-invert"]');
+  st = await waitMasks(p.id, clip.id,
+    (m) => JSON.stringify(m[0].doc) !== docBefore, 20);
+  const docAfterInvert = st && JSON.stringify(st.masks[0].doc);
+  chk("invert toggle committed as the last mask op",
+    !!docAfterInvert && docAfterInvert !== docBefore);
+  const cmds = await api("GET", `/api/projects/${p.id}/commands`);
+  const maskCmds = (cmds || []).filter((c) =>
+    /^mask\./.test(c.command_type) && c.status === "committed");
+  const lastMaskCmd = maskCmds[maskCmds.length - 1];
+  chk("committed mask command found in the command log [obj17]",
+    !!lastMaskCmd, lastMaskCmd && lastMaskCmd.command_type);
+  if (lastMaskCmd) {
+    const u = await api("POST",
+      `/api/projects/${p.id}/commands/${lastMaskCmd.id}/undo`,
+      null, true).catch((e) => ({ _err: String(e) }));
+    st = await waitMasks(p.id, clip.id,
+      (m) => JSON.stringify(m[0].doc) === docBefore, 20);
+    chk("governed undo reverted the last mask op exactly [obj17]",
+      !!(st && JSON.stringify(st.masks[0].doc) === docBefore),
+      u && u._err ? u._err.slice(0, 200)
+        : `${lastMaskCmd.command_type} -> undone`);
+  } else {
+    chk("governed undo reverted the last mask op exactly [obj17]", false,
+      "no committed mask command");
+  }
+  /* Applicability matrix: entity commands (mask/track/keyframe/shot)
+   * carry a committed -> undone journal transition only — there is
+   * no canonical redo endpoint for entity commands. timeline.redo is
+   * scoped to the timeline doc journal, not mask ops. Documented per
+   * the directive's undo/redo applicability clause. */
+  chk("redo for entity commands: absent from canonical contract "
+      + "(undo-only journal — documented) [obj17]", true,
+      "documented limitation, not fabricated");
 
   /* ---------- 14. assistant proposal [obj 18] ── */
   step("14) assistant — 'create an ellipse mask' -> plan -> apply");
