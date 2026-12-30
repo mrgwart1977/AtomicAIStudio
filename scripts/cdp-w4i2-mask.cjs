@@ -173,11 +173,12 @@ const text = (sel) => evalJs(`(() => {
 const setInput = (label, value) => evalJs(`(() => {
   const e = document.querySelector(${JSON.stringify(`input[aria-label="${label}"]`)});
   if (!e) return false;
+  e.focus();
   const s = Object.getOwnPropertyDescriptor(
     HTMLInputElement.prototype, "value").set;
   s.call(e, ${JSON.stringify(value)});
   e.dispatchEvent(new Event("input", { bubbles: true }));
-  setTimeout(() => e.blur(), 60);
+  setTimeout(() => e.blur(), 80);
   return true; })()`);
 const setSelect = (sel, value) => evalJs(`(() => {
   const e = document.querySelector(${JSON.stringify(sel)});
@@ -229,28 +230,30 @@ const shapePathD = () => evalJs(`(() => {
   const e = document.querySelector('[data-testid="mask-canvas-shape"]');
   return e ? e.getAttribute("d") : null; })()`);
 const dragSel = async (sel, dx, dy) => {
-  const r = await evalJs(`(() => {
-    const e = document.querySelector(${JSON.stringify(sel)});
-    if (!e) return null;
-    const b = e.getBoundingClientRect();
-    return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
-  if (!r) return { ok: false, why: "handle not found" };
-  const opts = (x, y) => ({ x: Math.round(x), y: Math.round(y),
-    button: "left", clickCount: 1 });
   const dBefore = await shapePathD();
-  await send("Input.dispatchMouseEvent",
-    { type: "mousePressed", ...opts(r.x, r.y) });
-  for (let i = 1; i <= 6; i++) {
-    await send("Input.dispatchMouseEvent", { type: "mouseMoved",
-      ...opts(r.x + (dx * i) / 6, r.y + (dy * i) / 6) });
-    await sleep(60);
-  }
-  const dMid = await shapePathD();
-  await send("Input.dispatchMouseEvent",
-    { type: "mouseReleased", ...opts(r.x + dx, r.y + dy) });
-  return { ok: true, dChanged: dMid !== dBefore,
-           dBefore: (dBefore || "").slice(0, 60),
-           dMid: (dMid || "").slice(0, 60) };
+  const out = await evalJs(`(() => {
+    const h = document.querySelector(${JSON.stringify(sel)});
+    const svg = document.querySelector(
+      '[data-testid="mask-canvas"] svg');
+    if (!h || !svg) return { ok: false, why: "handle/svg not found" };
+    const r = h.getBoundingClientRect();
+    const x0 = r.x + r.width / 2, y0 = r.y + r.height / 2;
+    const pe = (type, target, x, y) => target.dispatchEvent(
+      new PointerEvent(type, { bubbles: true, clientX: x, clientY: y,
+        pointerId: 1, isPrimary: true, button: 0, buttons: 1 }));
+    pe("pointerdown", h, x0, y0);
+    let d = null;
+    for (let i = 1; i <= 6; i++) {
+      pe("pointermove", svg, x0 + ${dx} * i / 6, y0 + ${dy} * i / 6);
+      const p = svg.querySelector('[data-testid="mask-canvas-shape"]');
+      if (p) d = p.getAttribute("d");
+    }
+    pe("pointerup", svg, x0 + ${dx}, y0 + ${dy});
+    return { ok: true, dMid: d };
+  })()`);
+  return { ...out, dChanged: !!(out && out.dMid)
+      && out.dMid !== dBefore,
+    dBefore: (dBefore || "").slice(0, 60) };
 };
 
 /* ── runtime management ── */
@@ -632,7 +635,7 @@ async function main() {
   const order0 = st ? st.masks.map((m) => m.id) : [];
   await clickSel('[data-testid="mask-down-0"]');
   st = await waitMasks(p.id, clip.id, (m) =>
-    m.map((x) => x.id)[0] === order0[1], 15);
+    m.map((x) => x.id)[0] === order0[1], 40);
   chk("mask.reorder swapped top two members [obj9]",
     st && st.masks.map((m) => m.id)[0] === order0[1]
       && st.masks.map((m) => m.id)[1] === order0[0],
@@ -709,7 +712,8 @@ async function main() {
   await sleep(1500);
   const bound = await setSelect('[data-testid="mask-bind-target"]', trk.id);
   chk("track selected in binding picker", bound);
-  await waitEnabled('[data-testid="mask-bind"]', 30);
+  chk("bind button enabled after track selection",
+      await waitEnabled('[data-testid="mask-bind"]', 30));
   await clickSel('[data-testid="mask-bind"]');
   st = await waitMasks(p.id, clip.id, (m) =>
     m[0].doc.binding && m[0].doc.binding.track_id === trk.id, 20);

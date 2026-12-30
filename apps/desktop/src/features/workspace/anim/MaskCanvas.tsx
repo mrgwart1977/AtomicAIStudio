@@ -91,7 +91,10 @@ export function MaskCanvas({ shape, srcW, srcH, busy, onChange }: {
                  handle?: "in" | "out") => {
     if (busy) return;
     e.stopPropagation();
-    (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    try {
+      (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+    } catch { /* capture is best-effort — drag still works via
+                 bubbling on the svg */ }
     drag.current = { kind: k, id, handle };
   };
 
