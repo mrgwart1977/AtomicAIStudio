@@ -951,7 +951,10 @@ def mask_alpha(mask: dict, frame: int, w: int, h: int,
     return bytes(a), {**status, "mask": mask.get("id"),
                       "status": "evaluated", "frame": frame,
                       "feather": feather, "expansion": expansion,
-                      "opacity": op}
+                      "opacity": op,
+                      "resolved_shape": geom,
+                      "transform": {"dx": dx, "dy": dy,
+                                    "sx": sx, "sy": sy}}
 
 
 def _alpha_from_distance(cov: bytes, w: int, h: int,

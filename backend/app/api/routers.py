@@ -4205,7 +4205,8 @@ def mask_eval(mask_id: str,
     src_w = int(probe.get("width") or 0)
     src_h = int(probe.get("height") or 0)
     out = {"mask_id": row.id, "frame": frame, "available": False,
-           "status": None, "alpha_stats": None}
+           "status": None, "alpha_stats": None,
+           "shape": None, "binding": None, "coverage": None}
     if not row.enabled:
         out["status"] = {"status": "disabled"}
         return out
@@ -4216,10 +4217,7 @@ def mask_eval(mask_id: str,
     try:
         alpha, status = M.mask_alpha(doc, frame, src_w, src_h,
                                      track_docs)
-    except M.MaskRefused as exc:
-        out["status"] = {"status": "refused", "reason": str(exc)}
-        return out
-    except M.MaskError as exc:
+    except (M.MaskRefused, M.MaskError) as exc:
         out["status"] = {"status": "refused", "reason": str(exc)}
         return out
     if alpha is None:
@@ -4230,6 +4228,15 @@ def mask_eval(mask_id: str,
     out["alpha_stats"] = {"w": src_w, "h": src_h,
                           "covered_px": nonzero,
                           "opaque_px": hi}
+    out["shape"] = status.pop("resolved_shape", None)
+    out["binding"] = {
+        "enabled": b.get("enabled", False),
+        "status": status.get("binding"),
+        "reason": status.get("reason"),
+        "transform": status.pop("transform", None)}
+    out["coverage"] = {"inside": hi, "edge": nonzero - hi,
+                       "alpha_mean": round(
+                           sum(alpha) / (src_w * src_h * 255.0), 6)}
     out["status"] = status
     out["available"] = True
     return out

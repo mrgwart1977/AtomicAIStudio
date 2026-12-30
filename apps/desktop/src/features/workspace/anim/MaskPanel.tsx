@@ -731,7 +731,7 @@ export function MaskPanel({ clip, clipLocal,
           {live && (
             <div className="flex flex-wrap items-center gap-2"
               data-testid="mask-correct">
-              <button disabled={dis}
+              <button disabled={dis || !live.shape}
                 onClick={() => void ops([opCorrect({
                   frame: srcLocal,
                   shape: live.shape as MaskShape })])}
