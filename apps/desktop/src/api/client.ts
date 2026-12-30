@@ -162,6 +162,25 @@ export async function trackEvalRange(
     `?from=${fromFrame}&to=${toFrame}`);
 }
 
+/** AVEP-4-I2 — a clip's ordered maskstack/v1 (≤64 rows). Mutations
+ * go through the governed mask.* commands only. */
+export async function listClipMasks(
+  projectId: string, clipId: string,
+): Promise<import("./types").MaskStackOut> {
+  return apiFetch(
+    `/api/projects/${projectId}/clips/${clipId}/masks`);
+}
+
+/** Read-only mask evaluation at one SOURCE frame — resolved shape,
+ * binding status and alpha-plane statistics. Refusals carry explicit
+ * status, never a fabricated coverage claim. */
+export async function maskEvalAt(
+  projectId: string, maskId: string, frame: number,
+): Promise<import("./types").MaskEvalOut> {
+  return apiFetch(
+    `/api/projects/${projectId}/masks/${maskId}/eval?frame=${frame}`);
+}
+
 /** Source→timeline→canvas mapping for one source frame on a
  * clip-bound track — exact Fraction mapping + letterbox fit; null
  * answers for ungoverned cases, never approximate coordinates. */

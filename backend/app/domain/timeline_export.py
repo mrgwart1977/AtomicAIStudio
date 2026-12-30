@@ -312,6 +312,10 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
             # (I5): pinned geometry + evaluated-frame leaves under the
             # shared evaluation bound; disabled/absent stays inert.
             "spatial": c.get("spatial"),
+            # AVEP-4-I2 — resolved maskstack/v1 (null without masks);
+            # enabled masks render through the canonical alpha
+            # pipeline via a generated mask stream + alphamerge.
+            "masks": c.get("masks"),
             "in_frame": in_f,
             "src_fps_num": src_fps.numerator,
             "src_fps_den": src_fps.denominator,
@@ -380,6 +384,10 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
             # staged subplan rebases it to its window start).
             "paths": camera_ctx["paths"],
             "camera_ctx": camera_ctx,
+            # AVEP-4-I2 — pinned atomic-track/v1 docs for enabled
+            # mask bindings (immutable render authority, same class
+            # as pinned paths).
+            "mask_tracks": edl.get("mask_tracks") or {},
             "tl_frame_origin": 0}
 
 
@@ -494,7 +502,8 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
                          encoder: str = "libx264",
                          script_path: str | None = None,
                          limiter: bool = True,
-                         audio_codec: str = "aac"):
+                         audio_codec: str = "aac",
+                         mask_paths: dict[str, str] | None = None):
     """One-pass multitrack render. `paths` maps clip_id -> resolved
     source file (pinned-sha CAS path). Graph:
 
@@ -534,6 +543,19 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     argv = [ffmpeg, "-y", "-hide_banner", "-v", "error"]
     for p in inputs:
         argv += ["-i", p]
+    # AVEP-4-I2 — generated mask alpha streams: one lossless ffv1
+    # input per mask-enabled clip (the adapter writes them into the
+    # job work dir). Index-ordered after every source input.
+    mask_paths = mask_paths or {}
+    masked = [c for c in clips
+              if mask_paths.get(c["clip_id"])
+              and any(m.get("enabled", True)
+                      for m in ((c.get("masks") or {})
+                                .get("masks") or []))]
+    midx = {c["clip_id"]: len(inputs) + k
+            for k, c in enumerate(masked)}
+    for c in masked:
+        argv += ["-i", mask_paths[c["clip_id"]]]
     vc: dict[str, int] = {p: 0 for p in inputs}
     ac: dict[str, int] = {p: 0 for p in inputs}
     parts: list[str] = []
@@ -569,18 +591,49 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
         # the byte-identical legacy fit chain (IA-R04).
         achain = anim_render.clip_chain(c, canvas, tl_fps,
                                         paths=plan.get("paths"))
-        parts.append(
-            f"[{vspec(paths[c['clip_id']])}]trim="
-            f"start={_flt(in_s)}:end={_flt(end_s)},"
-            # PTS carries the clip's TIMELINE position — overlay draws
-            # the secondary while main pts is inside it; resetting to
-            # 0 would consume every clip at output frame 0 and drop
-            # everything not starting at the origin (eof_action=pass).
-            f"setpts=PTS-STARTPTS+{_flt(c['tl_start_s'])}/TB,"
-            f"fps={fps},"
-            + (achain if achain is not None else
-               f"scale=w={W}:h={H}:force_original_aspect_ratio=decrease")
-            + f"[c{i}]")
+        tail = (achain if achain is not None else
+                f"scale=w={W}:h={H}:force_original_aspect_ratio=decrease")
+        if c["clip_id"] in midx:
+            # AVEP-4-I2 — canonical mask alpha application: the
+            # generated mask stream (clip-span frames at source fps,
+            # frame i ↔ source frame in_frame+i) is windowed by the
+            # same in_s offset, rate-matched, then multiplied into the
+            # clip's alpha — α_out = α_src·α_mask, preserving source
+            # transparency exactly and introducing no unintended
+            # opaque pixels. Application happens clip-locally BEFORE
+            # placement/animation/spatial transforms — the documented
+            # composition order.
+            src_fps = Fraction(int(c["src_fps_num"]),
+                               int(c["src_fps_den"]))
+            origin = Fraction(int(c["in_frame"])) / src_fps
+            rel = in_s - origin          # mask-stream window start
+            parts.append(
+                f"[{vspec(paths[c['clip_id']])}]trim="
+                f"start={_flt(in_s)}:end={_flt(end_s)},"
+                f"setpts=PTS-STARTPTS+{_flt(c['tl_start_s'])}/TB,"
+                f"fps={fps},format=rgba,split=2[cva{i}][cvb{i}]")
+            parts.append(
+                f"[{midx[c['clip_id']]}:v]trim="
+                f"start={_flt(rel)}:end={_flt(rel + c['dur_s'])},"
+                f"setpts=PTS-STARTPTS,fps={fps},"
+                f"format=gray[cm{i}]")
+            parts.append(f"[cva{i}]alphaextract[cae{i}]")
+            parts.append(
+                f"[cae{i}][cm{i}]blend=all_mode='multiply'"
+                f"[cam{i}]")
+            parts.append(
+                f"[cvb{i}][cam{i}]alphamerge,{tail}[c{i}]")
+        else:
+            parts.append(
+                f"[{vspec(paths[c['clip_id']])}]trim="
+                f"start={_flt(in_s)}:end={_flt(end_s)},"
+                # PTS carries the clip's TIMELINE position — overlay
+                # draws the secondary while main pts is inside it;
+                # resetting to 0 would consume every clip at output
+                # frame 0 and drop everything not starting at the
+                # origin (eof_action=pass).
+                f"setpts=PTS-STARTPTS+{_flt(c['tl_start_s'])}/TB,"
+                f"fps={fps},{tail}[c{i}]")
         nxt = "v" if i == len(clips) - 1 else f"o{i}"
         # Frame-index window [S, E): n is the output frame number at the
         # timeline rate — exact, no float-second boundary leak.
@@ -995,18 +1048,21 @@ def stage_subplan(plan: dict, F: int, M: int) -> dict:
             "paths": plan.get("paths"),
             "camera_ctx": plan.get("camera_ctx"),
             "camera_eval": plan.get("camera_eval"),
+            "mask_tracks": plan.get("mask_tracks"),
             "tl_frame_origin": F}
 
 
 def build_stage_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
                      canvas: dict, out_path: str,
-                     script_path: str) -> tuple[list[str], str]:
+                     script_path: str,
+                     mask_paths: dict[str, str] | None = None
+                     ) -> tuple[list[str], str]:
     """Intermediate render: same composite graph minus the limiter —
     ffv1 + pcm_f32le, lossless."""
     argv, graph = build_composite_argv(
         ffmpeg, plan, paths, canvas, crf=0, out_path=out_path,
         encoder="ffv1", script_path=script_path, limiter=False,
-        audio_codec="pcm_f32le")
+        audio_codec="pcm_f32le", mask_paths=mask_paths)
     return argv, graph
 
 

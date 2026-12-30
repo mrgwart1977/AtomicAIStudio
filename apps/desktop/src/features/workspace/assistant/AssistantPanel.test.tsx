@@ -24,6 +24,10 @@ vi.mock("../../../api/client", () => ({
    * no tracking rows staged in these tests). */
   listTracks: () => Promise.resolve([]),
   listAssetVersions: () => Promise.resolve([]),
+  /* AVEP-4-I2 — the clip mask stack (empty: no mask rows staged). */
+  listClipMasks: (_p: string, cid: string) => Promise.resolve(
+    { clip_id: cid, masks: [],
+      stack: { contract: "maskstack/v1", masks: [] } }),
 }));
 vi.mock("../../../api/commands", () => ({
   commitCommand: (...a: unknown[]) => commitCommand(...a),

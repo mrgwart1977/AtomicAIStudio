@@ -190,6 +190,11 @@ SUPPORTED_COMMANDS = {
     "track.create", "track.update", "track.duplicate",
     "track.delete", "track.ops",
     "track.run", "track.retrack", "track.results.apply",
+    # AVEP-4-I2 — canonical masking foundation: clip-scoped ordered
+    # mask stacks (own revision trail), governed geometry/keyframe/
+    # binding edits + bounded atomic batches.
+    "mask.create", "mask.update", "mask.duplicate",
+    "mask.delete", "mask.reorder", "mask.ops",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
     # P-4 — bounded rendered preview segment (durable job) + governed
@@ -255,6 +260,12 @@ TRACK_COMMANDS = {
     "track.create", "track.update", "track.duplicate",
     "track.delete", "track.ops",
     "track.run", "track.retrack", "track.results.apply"}
+# AVEP-4-I2 — clip-entity mask commands (own revision trail; mask.ops
+# is the bounded transactional batch for geometry/keyframe/binding/
+# property corrections).
+MASK_COMMANDS = {
+    "mask.create", "mask.update", "mask.duplicate",
+    "mask.delete", "mask.reorder", "mask.ops"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
                        "generate.image.persistent", "generate.video",
                        "generate.text.cloud", "generate.image.cloud",
@@ -401,6 +412,10 @@ UNDOABLE = {
     # cannot be unspent; identity lifecycle is irreversible — same
     # rule as keyframes and cameras).
     "track.update", "track.ops", "track.results.apply",
+    # AVEP-4-I2 — mask doc edits reverse from bounded before-
+    # snapshots; create/duplicate/delete are identity lifecycle and
+    # stay irreversible (same contract family as tracking).
+    "mask.update", "mask.ops", "mask.reorder",
 }
 
 PROJECT_FORMAT_FIELDS = ("kind", "aspect_ratio", "width", "height", "fps_num", "fps_den", "style")
@@ -763,6 +778,15 @@ def _summary(command_type: str, payload: dict) -> str:
         if op == "results.apply":
             return "Apply tracking results"
         return f"{op.replace('.', ' ').capitalize()} track"
+    if command_type.startswith("mask."):
+        # AVEP-4-I2 — masking entity mutations
+        op = command_type.split(".", 1)[1]
+        if op == "ops":
+            return (f"Apply {len(payload.get('operations') or [])} "
+                    "mask edits")
+        if op == "reorder":
+            return "Reorder the mask stack"
+        return f"{op.replace('.', ' ').capitalize()} mask"
     return command_type
 
 
@@ -2576,6 +2600,8 @@ def _validate(session: Session, project: Project, command_type: str, payload: di
         _validate_camerafollow(session, project, command_type, payload)
     if command_type.startswith("track."):
         _validate_track(session, project, command_type, payload)
+    if command_type.startswith("mask."):
+        _validate_mask(session, project, command_type, payload)
     return warnings
 
 
@@ -2994,6 +3020,123 @@ def _validate_track(session: Session, project: Project,
                                str(payload["job_id"]),
                                payload.get("proposal_sha256"))
         except ts.TrackStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+
+
+def _validate_mask(session: Session, project: Project,
+                   command_type: str, payload: dict) -> None:
+    """AVEP-4-I2 — shape + existence checks for mask.*; the full
+    document validation and op staging run inside mask_store so
+    preview surfaces the identical refusal."""
+    from app.domain import mask as M
+    from app.domain import mask_store as ms
+    allowed = {
+        "mask.create": {"clip_id", "shape", "name", "position",
+                        "enabled", "opacity", "feather", "expansion",
+                        "inverted", "op", "animation", "binding"},
+        "mask.update": {"mask_id", "name", "enabled", "shape",
+                        "opacity", "feather", "expansion", "inverted",
+                        "op", "animation", "binding",
+                        "expected_mask_revision"},
+        "mask.duplicate": {"mask_id", "name"},
+        "mask.delete": {"mask_id", "expected_mask_revision"},
+        "mask.reorder": {"clip_id", "mask_ids"},
+        "mask.ops": {"mask_id", "expected_mask_revision",
+                     "operations"},
+    }[command_type]
+    extra = set(payload) - allowed
+    if extra:
+        raise CommandError(
+            422, f"unknown payload field(s) on {command_type}: "
+                 + ", ".join(sorted(extra)))
+    if command_type == "mask.create":
+        clip_id = str(payload.get("clip_id") or "")
+        try:
+            clip = ms._clip_row(session, project.id, clip_id)
+        except ms.MaskStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+        if payload.get("shape") is None:
+            raise CommandError(422, "mask.create requires shape")
+        try:
+            doc = {"shape": payload["shape"]}
+            for f in ("opacity", "feather", "expansion", "inverted",
+                      "op", "animation", "binding"):
+                if payload.get(f) is not None:
+                    doc[f] = payload[f]
+            doc["contract"] = M.MASK_CONTRACT
+            doc["id"] = "preview"
+            M.validate_mask_doc(doc)
+        except M.MaskError as exc:
+            raise CommandError(422, str(exc)) from exc
+        if payload.get("enabled") is not None and not isinstance(
+                payload["enabled"], bool):
+            raise CommandError(422, "enabled must be a boolean")
+        if payload.get("position") is not None:
+            p = payload["position"]
+            if not isinstance(p, int) or isinstance(p, bool) or p < 0:
+                raise CommandError(
+                    422, "position must be a non-negative integer")
+        count = len(ms.stack_rows(session, clip.id))
+        if count >= M.MAX_MASKS_PER_CLIP:
+            raise CommandError(
+                422, f"at most {M.MAX_MASKS_PER_CLIP} masks per clip")
+        return
+    if command_type == "mask.reorder":
+        clip_id = str(payload.get("clip_id") or "")
+        try:
+            ms._clip_row(session, project.id, clip_id)
+        except ms.MaskStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+        ids = payload.get("mask_ids")
+        if not isinstance(ids, list) or not all(
+                isinstance(x, str) for x in ids):
+            raise CommandError(
+                422, "mask_ids must be a list of mask ids")
+        rows = ms.stack_rows(session, clip_id)
+        if sorted(ids) != sorted(r.id for r in rows):
+            raise CommandError(
+                422, "mask_ids must be exactly the clip's current "
+                     "stack membership")
+        return
+    try:
+        row = ms._mask_row(session, project.id,
+                           str(payload.get("mask_id") or ""))
+    except KeyError:
+        raise CommandError(
+            404, "mask not found in this project") from None
+    pin = payload.get("expected_mask_revision")
+    if pin is not None:
+        if not isinstance(pin, int) or isinstance(pin, bool):
+            raise CommandError(
+                422, "expected_mask_revision must be an integer")
+        if pin != row.revision:
+            raise CommandError(
+                422, "mask revision conflict: expected "
+                     f"{pin}, current {row.revision} — refresh and "
+                     "re-preview")
+    if command_type == "mask.update":
+        fields = ("shape", "opacity", "feather", "expansion",
+                  "inverted", "op", "animation", "binding", "name",
+                  "enabled")
+        if not any(payload.get(f) is not None for f in fields):
+            raise CommandError(422, "nothing to update")
+        doc = dict(ms._spec_meta(row))
+        for f in ("shape", "opacity", "feather", "expansion",
+                  "inverted", "op", "animation", "binding"):
+            if payload.get(f) is not None:
+                doc[f] = payload[f]
+        if payload.get("name") is not None:
+            doc["name"] = str(payload["name"])[:120]
+        doc["id"] = row.id
+        doc["contract"] = M.MASK_CONTRACT
+        try:
+            M.validate_mask_doc(doc)
+        except M.MaskError as exc:
+            raise CommandError(422, str(exc)) from exc
+    if command_type == "mask.ops":
+        try:
+            ms.plan_mask_ops(session, row, payload.get("operations"))
+        except ms.MaskStoreError as exc:
             raise CommandError(422, str(exc)) from exc
 
 
@@ -4733,6 +4876,15 @@ def preview(session: Session, project: Project, *, command_type: str, payload: d
                 session, project, command_type, payload)
         except CommandError:
             pass
+    if command_type.startswith("mask."):
+        # AVEP-4-I2 — the approval pins the resolved mask document
+        # (revision + contract state) so a commit on a stale view
+        # refuses; mask.ops previews the staged op effects.
+        try:
+            out["resolved_mask"] = _mask_resolved_state(
+                session, project, command_type, payload)
+        except CommandError:
+            pass
     if command_type.startswith("keyframe.") \
             and command_type != "keyframe.create":
         # A3 — the approval pins keyframe state (revision + gen-relevant
@@ -5300,8 +5452,16 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
     # AVEP-4-I1 — tracks copy under their remapped source assets;
     # timeline/clip bindings remap through the cloned maps.
     from app.domain import tracking_store as _ts
-    _ts.copy_project_tracks(session, project.id, clone.id,
-                            asset_map, _tl_idmap, _all_clip_map)
+    _track_idmap = _ts.copy_project_tracks(
+        session, project.id, clone.id,
+        asset_map, _tl_idmap, _all_clip_map)
+    session.flush()
+
+    # AVEP-4-I2 — masks copy under their remapped clips; binding
+    # track refs remap through the cloned tracks.
+    from app.domain import mask_store as _ms
+    _ms.copy_project_masks(session, project.id, clone.id,
+                           _all_clip_map, _track_idmap)
     session.flush()
 
     # AVEP-3-I2 — project-scoped durable spatial templates duplicate to
@@ -5659,6 +5819,41 @@ def _track_resolved_state(session: Session, project: Project,
     return out
 
 
+def _mask_resolved_state(session: Session, project: Project,
+                         command_type: str, payload: dict) -> dict:
+    """AVEP-4-I2 — the approval-visible mask state: the resolved
+    member document + stack context; mask.ops includes the staged
+    op effects the identical planner computes."""
+    from app.domain import mask_store as ms
+    if command_type == "mask.create":
+        clip = ms._clip_row(session, project.id,
+                            str(payload.get("clip_id") or ""))
+        return {"clip_id": clip.id, "name": payload.get("name") or "",
+                "position": (len(ms.stack_rows(session, clip.id))
+                             if payload.get("position") is None
+                             else payload.get("position")),
+                "enabled": bool(payload.get("enabled", True))}
+    if command_type == "mask.reorder":
+        clip = ms._clip_row(session, project.id,
+                            str(payload.get("clip_id") or ""))
+        rows = ms.stack_rows(session, clip.id)
+        return {"clip_id": clip.id,
+                "stack": [{"id": r.id, "position": r.position,
+                           "revision": r.revision} for r in rows],
+                "requested_order": payload.get("mask_ids")}
+    row = ms._mask_row(session, project.id,
+                       str(payload.get("mask_id") or ""))
+    out = ms.mask_state(session, row)
+    if command_type == "mask.ops":
+        try:
+            plan = ms.plan_mask_ops(session, row,
+                                    payload.get("operations"))
+            out["operations"] = plan["effects"]
+        except ms.MaskStoreError:
+            pass  # _validate_mask already ran the same planner
+    return out
+
+
 def _commit_track(session: Session, project: Project,
                   command: CreativeCommand, command_type: str,
                   payload: dict, audit: dict) -> None:
@@ -5731,6 +5926,93 @@ def _commit_track(session: Session, project: Project,
         raise CommandError(422, str(exc)) from exc
     except KeyError as exc:
         raise CommandError(404, "track not found in this project"
+                           ) from exc
+
+
+def _commit_mask(session: Session, project: Project,
+                 command: CreativeCommand, command_type: str,
+                 payload: dict, audit: dict) -> None:
+    """AVEP-4-I2 — governed mask mutations inside the same command
+    transaction; failure rolls everything back."""
+    from app.domain import mask_store as ms
+    try:
+        if command_type == "mask.create":
+            row = ms.create_mask(
+                session, project.id,
+                clip_id=str(payload.get("clip_id") or ""),
+                shape=payload.get("shape"),
+                name=str(payload.get("name") or ""),
+                position=payload.get("position"),
+                enabled=payload.get("enabled", True),
+                opacity=payload.get("opacity"),
+                feather=payload.get("feather"),
+                expansion=payload.get("expansion"),
+                inverted=payload.get("inverted"),
+                op=payload.get("op"),
+                animation=payload.get("animation"),
+                binding=payload.get("binding"),
+                command_id=command.id,
+                summary=_summary(command_type, payload))
+            audit["after"]["mask"] = ms.mask_state(session, row)
+            return
+        if command_type == "mask.reorder":
+            clip = ms._clip_row(session, project.id,
+                                str(payload.get("clip_id") or ""))
+            before = [{"id": r.id, "position": r.position}
+                      for r in ms.stack_rows(session, clip.id)]
+            audit["before"]["mask_stack"] = before
+            ms.reorder_stack(session, project.id, clip.id,
+                             payload.get("mask_ids") or [])
+            audit["after"]["mask_stack"] = [
+                {"id": r.id, "position": r.position}
+                for r in ms.stack_rows(session, clip.id)]
+            return
+        row = ms._mask_row(session, project.id,
+                           str(payload.get("mask_id") or ""))
+        pin = payload.get("expected_mask_revision")
+        if pin is not None and pin != row.revision:
+            raise CommandError(
+                422, "mask revision conflict: expected "
+                     f"{pin}, current {row.revision} — refresh and "
+                     "re-preview")
+        if command_type == "mask.update":
+            audit["before"]["mask"] = ms.mask_state(session, row)
+            out = ms.mask_state(session, ms.update_mask(
+                session, row, name=payload.get("name"),
+                enabled=payload.get("enabled"),
+                shape=payload.get("shape"),
+                opacity=payload.get("opacity"),
+                feather=payload.get("feather"),
+                expansion=payload.get("expansion"),
+                inverted=payload.get("inverted"),
+                op=payload.get("op"),
+                animation=payload.get("animation"),
+                binding=payload.get("binding"),
+                command_id=command.id,
+                summary=_summary(command_type, payload)))
+            audit["after"]["mask"] = out
+        elif command_type == "mask.duplicate":
+            dup = ms.duplicate_mask(
+                session, row, name=payload.get("name"),
+                command_id=command.id)
+            audit["after"]["mask"] = ms.mask_state(session, dup)
+        elif command_type == "mask.delete":
+            ts_state = ms.mask_state(session, row)
+            audit["before"]["mask"] = ts_state
+            ms.delete_mask(session, row)
+            audit["after"]["mask"] = {"deleted": row.id}
+        else:  # mask.ops
+            audit["before"]["mask"] = ms.mask_state(session, row)
+            effects, meta = ms.commit_mask_ops(
+                session, row, payload.get("operations"),
+                command_id=command.id,
+                summary=_summary(command_type, payload))
+            audit["after"]["mask"] = ms.mask_state(session, row)
+            audit["after"]["mask_ops"] = effects
+    except ms.MaskStoreError as exc:
+        raise CommandError(422, str(exc)) from exc
+    except KeyError as exc:
+        raise CommandError(404, "mask not found in this project"
                            ) from exc
 
 
@@ -7486,6 +7768,12 @@ def commit(session: Session, project: Project, *, command_type: str, payload: di
         _commit_track(session, project, command, command_type,
                       payload, audit)
 
+    elif command_type.startswith("mask."):
+        # AVEP-4-I2 — mask mutations are synchronous doc/row writes
+        # inside the governed transaction.
+        _commit_mask(session, project, command, command_type,
+                     payload, audit)
+
     elif command_type.startswith("camera."):
         _commit_camera(session, project, command, command_type,
                        payload, audit)
@@ -8131,6 +8419,13 @@ def _export_edl(session: Session, tl) -> dict:
     for c in tld.list_clips(session, tl.id):
         cam = (_cs.clip_camera(session, tl, c).get("camera")) or {}
         if cam.get("enabled"):
+            return tld.edl_json_v2(session, tl)
+    # AVEP-4-I2 — ade-edl/1 does not express mask state; a clip
+    # carrying an ENABLED mask routes to v2 (maskstack/v1 + pinned
+    # binding docs). Disabled/absent stacks stay neutral → v1.
+    from app.domain import mask_store as _msx
+    for c in tld.list_clips(session, tl.id):
+        if any(r.enabled for r in _msx.stack_rows(session, c.id)):
             return tld.edl_json_v2(session, tl)
     try:
         return tld.edl_json(session, tl)
@@ -9039,6 +9334,8 @@ def undo(session: Session, project: Project, *, command_id: str) -> CreativeComm
         _undo_storyboard(session, project, command, before, after)
     elif command.command_type.startswith("track."):
         _undo_track(session, project, command, before, after)
+    elif command.command_type.startswith("mask."):
+        _undo_mask(session, project, command, before, after)
     else:
         parts = _entity_parts(command.command_type)
         if parts:
@@ -9112,6 +9409,46 @@ def _undo_track(session: Session, project: Project,
     session.flush()
     ts._write_track_revision(session, row, command_id=command.id,
                              summary="Undo")
+
+
+def _undo_mask(session: Session, project: Project,
+               command: CreativeCommand, before: dict,
+               after: dict) -> None:
+    """AVEP-4-I2 — reverse mask mutations from their audit records:
+    the committed doc restores exactly; reorder restores the stack's
+    positions row-by-row."""
+    from app.domain import mask_store as ms
+    stack = before.get("mask_stack")
+    if stack is not None:
+        for ent in stack:
+            try:
+                r = ms._mask_row(session, project.id, ent["id"])
+            except KeyError:
+                continue
+            r.position = ent["position"]
+            r.revision += 1
+            r.updated_at = utcnow()
+            session.flush()
+            ms._write_mask_revision(
+                session, r, command_id=command.id,
+                summary="Undo reorder")
+        return
+    mid = (before.get("mask") or {}).get("id") \
+        or (after.get("mask") or {}).get("id")
+    if not mid:
+        return
+    try:
+        row = ms._mask_row(session, project.id, mid)
+    except KeyError:
+        return  # the mask itself is gone — nothing to restore
+    bm = before.get("mask") or {}
+    ms.restore_mask_doc(session, row, {
+        "doc": bm.get("doc") or {},
+        "name": bm.get("name"),
+        "enabled": bm.get("enabled"),
+        "position": bm.get("position")})
+    ms._write_mask_revision(session, row, command_id=command.id,
+                            summary="Undo")
 
 
 def _undo_storyboard(session: Session, project: Project, command: CreativeCommand,

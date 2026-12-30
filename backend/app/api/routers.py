@@ -4136,6 +4136,105 @@ def track_map(track_id: str,
     return out
 
 
+# ---------- masks (AVEP-4-I2) ----------
+
+@api_router.get("/api/projects/{project_id}/clips/{clip_id}/masks")
+def clip_masks(clip_id: str,
+               project: Project = Depends(get_project),
+               db: Session = Depends(get_db)):
+    """The clip's ordered maskstack/v1 — bounded per clip (≤64).
+    Mutations go through the governed mask.* commands."""
+    from app.domain import mask_store
+    try:
+        clip = mask_store._clip_row(db, project.id, clip_id)
+    except mask_store.MaskStoreError as exc:
+        raise HTTPException(404, str(exc)) from None
+    stack = mask_store.clip_mask_state(db, clip.id)
+    rows = mask_store.stack_rows(db, clip.id)
+    return {"clip_id": clip.id,
+            "masks": [mask_store.mask_state(db, r) for r in rows],
+            "stack": stack or {"contract": "maskstack/v1",
+                               "masks": []}}
+
+
+@api_router.get("/api/projects/{project_id}/masks/{mask_id}")
+def get_mask(mask_id: str,
+             project: Project = Depends(get_project),
+             db: Session = Depends(get_db)):
+    from app.domain import mask_store
+    try:
+        row = mask_store._mask_row(db, project.id, mask_id)
+    except KeyError:
+        raise HTTPException(404, "mask not found in this "
+                                "project") from None
+    return mask_store.mask_state(db, row)
+
+
+@api_router.get("/api/projects/{project_id}/masks/{mask_id}/eval")
+def mask_eval(mask_id: str,
+              project: Project = Depends(get_project),
+              db: Session = Depends(get_db),
+              frame: int = Query(0, ge=0)):
+    """Read-only mask evaluation at one SOURCE frame — resolved
+    geometry + binding status + alpha-plane statistics. Never a
+    fabricated coverage claim: refuses carry explicit status."""
+    from app.db.models import AssetVersion, TimelineClip
+    from app.domain import mask as M
+    from app.domain import mask_store
+    from app.domain import tracking_store as ts
+    try:
+        row = mask_store._mask_row(db, project.id, mask_id)
+    except KeyError:
+        raise HTTPException(404, "mask not found in this "
+                                "project") from None
+    clip = db.get(TimelineClip, row.clip_id)
+    doc = mask_store.mask_doc(row)
+    b = doc.get("binding") or {}
+    track_docs = {}
+    if b.get("enabled") and b.get("track_id"):
+        try:
+            trow = ts._track_row(db, project.id, b["track_id"])
+            track_docs[trow.id] = ts.track_doc(db, trow)
+        except KeyError:
+            track_docs = {}
+    # clip rows pin source fps/frames; dims come from the version probe
+    ver = db.get(AssetVersion, clip.source_version_id) \
+        if clip is not None else None
+    probe = ((ver.media_json or {}).get("probe") or {}) \
+        if ver is not None else {}
+    src_w = int(probe.get("width") or 0)
+    src_h = int(probe.get("height") or 0)
+    out = {"mask_id": row.id, "frame": frame, "available": False,
+           "status": None, "alpha_stats": None}
+    if not row.enabled:
+        out["status"] = {"status": "disabled"}
+        return out
+    if src_w <= 0 or src_h <= 0:
+        out["status"] = {"status": "refused",
+                         "reason": "source geometry unknown"}
+        return out
+    try:
+        alpha, status = M.mask_alpha(doc, frame, src_w, src_h,
+                                     track_docs)
+    except M.MaskRefused as exc:
+        out["status"] = {"status": "refused", "reason": str(exc)}
+        return out
+    except M.MaskError as exc:
+        out["status"] = {"status": "refused", "reason": str(exc)}
+        return out
+    if alpha is None:
+        out["status"] = status
+        return out
+    nonzero = sum(1 for v in alpha if v)
+    hi = sum(1 for v in alpha if v == 255)
+    out["alpha_stats"] = {"w": src_w, "h": src_h,
+                          "covered_px": nonzero,
+                          "opaque_px": hi}
+    out["status"] = status
+    out["available"] = True
+    return out
+
+
 # ---------- bibles ----------
 # NOTE: registered after all literal /api/projects/{id}/<name> routes —
 # FastAPI matches in order and {etype} would otherwise shadow them.

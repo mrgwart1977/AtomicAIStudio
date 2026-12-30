@@ -2262,6 +2262,72 @@ export interface TrackProposal {
   proposal_sha256: string;
 }
 
+/* ── AVEP-4-I2 — canonical masks ────────────────────────────────── */
+
+/** One member of a clip's maskstack/v1 — a maskshape/v1 document row
+ * revisioned like the camera/track libraries. Geometry lives in
+ * doc.shape (SOURCE coordinate space); doc.animation channels key
+ * geometry/opacity/feather/expansion; doc.binding pins an optional
+ * atomic-track/v1 link. */
+export interface MaskRow {
+  id: string;
+  clip_id: string;
+  position: number;
+  name: string;
+  enabled: boolean;
+  doc: {
+    contract?: string;      // "maskshape/v1"
+    id?: string;
+    enabled?: boolean;
+    name?: string;
+    shape: Record<string, unknown> & { kind: string };
+    opacity?: number;
+    feather?: number;
+    expansion?: number;
+    inverted?: boolean;
+    op?: "add" | "subtract" | "intersect";
+    animation?: Record<string, unknown[]>;
+    binding?: {
+      enabled?: boolean;
+      track_id?: string | null;
+      ref_frame?: number;
+      ref_pos?: [number, number];
+      ref_rect?: [number, number, number, number];
+      offset?: [number, number];
+      mode?: string;
+      confidence_min?: number;
+      lost_policy?: "hold_last" | "use_authored" | "refuse";
+      track_revision?: number;
+    } | null;
+  };
+  revision: number;
+  created_at: string;
+  updated_at: string;
+}
+
+/** GET .../clips/{id}/masks — the clip's ordered stack. */
+export interface MaskStackOut {
+  clip_id: string;
+  masks: MaskRow[];
+  stack: { contract: string; masks: Record<string, unknown>[] };
+}
+
+/** GET .../masks/{id}/eval?frame=N — resolved geometry + binding
+ * status + alpha-plane statistics at one SOURCE frame. */
+export interface MaskEvalOut {
+  mask_id: string;
+  frame: number;
+  shape: Record<string, unknown> & { kind: string };
+  binding?: {
+    enabled?: boolean;
+    status?: string;
+    reason?: string | null;
+    transform?: { dx?: number; sx?: number; sy?: number } | null;
+  } | null;
+  coverage?: { inside?: number; edge?: number;
+               alpha_mean?: number } | null;
+}
+
 /** I3 — one staged animation operation's preview effect (resolved_anim
  * .operations[]; also the batch operation element shape). */
 export interface AnimEffect {

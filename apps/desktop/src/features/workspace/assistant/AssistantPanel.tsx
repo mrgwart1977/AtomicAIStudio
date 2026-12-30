@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
 import { apiFetch } from "../../../api/client";
 import type {
-  AnimPreset, CommandProposal, TimelineClip, TimelineDetail,
-  TrackingTrackRow,
+  AnimPreset, CommandProposal, MaskRow, TimelineClip,
+  TimelineDetail, TrackingTrackRow,
 } from "../../../api/types";
 import {
   useApp, EMPTY_ASSISTANT_SESSION, type AssistantSession,
@@ -62,11 +62,20 @@ import {
   previewTrack, trackOpsPayload, trackRetrackPayload,
   trackRunPayload,
 } from "../anim/trackBridge";
+import {
+  MASK_TRIGGER, MASK_GUARD, parseMaskIntent, planMask,
+} from "./maskAssist";
+import {
+  commitMask, createMaskPayload, deleteMaskPayload,
+  duplicateMaskPayload, maskOpsPayload, maskReorderPayload,
+  previewMask, type MaskShape,
+} from "../anim/maskBridge";
 import { explainInterval } from "../preview/hybridSelect";
 import { commitCommand, previewCommand } from "../../../api/commands";
 import { visualProgramEnd } from "../preview/frameMap";
 import {
-  listAssetVersions, listCameras, listCameraFollows, listTracks,
+  listAssetVersions, listCameras, listCameraFollows, listClipMasks,
+  listTracks,
 } from "../../../api/client";
 
 /** AVEP-1-I5 — persistent contextual creative assistant.
@@ -144,6 +153,13 @@ export function AssistantPanel() {
   const [trackStepProposal, setTrackStepProposal] =
     useState<CommandProposal | null>(null);
   const [trackLib, setTrackLib] = useState<TrackingTrackRow[]>([]);
+  /** AVEP-4-I2 — the current masking-plan step's preview + the
+   * clip's mask stack (the planner resolves the selected/existing
+   * target vs a create). */
+  const [maskStepProposal, setMaskStepProposal] =
+    useState<CommandProposal | null>(null);
+  const [maskLib, setMaskLib] = useState<MaskRow[]>([]);
+  const editMaskId = useApp((s) => s.editMaskId);
 
   const pid = project?.id;
   const seq = useRef(0);
@@ -243,6 +259,18 @@ export function AssistantPanel() {
     return () => { live = false; };
   }, [pid, open, clipAssetKey]);
 
+  /* AVEP-4-I2 — the clip's mask stack decides selected-vs-existing-
+   * target and supplies each step's pinned expected_mask_revision. */
+  useEffect(() => {
+    if (!pid || !open || !clip) { setMaskLib([]); return; }
+    const cid = clip.id;
+    let live = true;
+    listClipMasks(pid, cid)
+      .then((o) => { if (live) setMaskLib(o.masks); })
+      .catch(() => { if (live) setMaskLib([]); });
+    return () => { live = false; };
+  }, [pid, open, clip?.id]);
+
   /** I2-QM (R03) — resolve the published curve-graph selection
    * against authoritative committed state. Ops covered by the shared
    * pending proposal mark the key pending — committed values are
@@ -330,7 +358,7 @@ export function AssistantPanel() {
     setParsed(null);
     patchSession({ recipeId: id, graphRequest: null, presetRequest: null,
       spatialRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null,
       note: discarded, ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
@@ -767,6 +795,127 @@ export function AssistantPanel() {
         : "tracking plan cancelled — nothing was committed" });
   };
 
+  /** AVEP-4-I2 — ordered masking plan execution: create → ops →
+   * reorder → duplicate → delete as separate governed commands,
+   * strictly in order, each with its own preview → Apply. The mask
+   * id resolves after the create step commits (the refetched stack
+   * names the new row); every non-create step pins
+   * expected_mask_revision to the row's CURRENT revision — a
+   * concurrent edit refuses the step rather than overwriting it. */
+  const maskStepPayload = () => {
+    const r = session.maskRequest;
+    if (!r || !clip || !detail) return null;
+    if (clip.id !== r.clipId) return null;
+    const command = r.stepCommands[r.stepIndex];
+    if (command === "mask.create") {
+      if (!r.create) return null;
+      return { command: "mask.create" as const,
+        payload: createMaskPayload({
+          clipId: clip.id,
+          shape: r.create.shape as MaskShape,
+          name: r.create.name as string | undefined,
+          enabled: r.create.enabled as boolean | undefined,
+          opacity: r.create.opacity as number | undefined,
+          feather: r.create.feather as number | undefined,
+          expansion: r.create.expansion as number | undefined,
+          inverted: r.create.inverted as boolean | undefined,
+          combine: r.create.combine as "add" | "subtract" |
+            "intersect" | undefined }) };
+    }
+    const mid = r.createdMaskId ?? r.targetMaskId;
+    const row = maskLib.find((m) => m.id === mid) ?? null;
+    if (!mid || !row) return null;
+    if (command === "mask.ops") {
+      return { command: "mask.ops" as const,
+        payload: maskOpsPayload({ maskId: mid,
+          ops: r.ops as Parameters<typeof maskOpsPayload>[0]["ops"],
+          expectedMaskRevision: row.revision }) };
+    }
+    if (command === "mask.reorder" && r.reorder) {
+      return { command: "mask.reorder" as const,
+        payload: maskReorderPayload({ clipId: clip.id,
+          maskIds: r.reorder }) };
+    }
+    if (command === "mask.duplicate") {
+      return { command: "mask.duplicate" as const,
+        payload: duplicateMaskPayload(mid) };
+    }
+    if (command === "mask.delete") {
+      return { command: "mask.delete" as const,
+        payload: deleteMaskPayload(mid, row.revision) };
+    }
+    return null;
+  };
+
+  const previewMaskStep = () => {
+    const r = session.maskRequest;
+    const step = maskStepPayload();
+    if (!project || !r || !step) return;
+    setError(null); setBusy(true); setMaskStepProposal(null);
+    void previewMask(project.id, step.command, step.payload)
+      .then(setMaskStepProposal)
+      .catch((e) =>
+        setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setBusy(false));
+  };
+
+  const applyMaskStep = () => {
+    const r = session.maskRequest;
+    const step = maskStepPayload();
+    if (!project || !r || !step || !maskStepProposal) return;
+    void run(() => commitMask(project.id, step.command, step.payload)
+      .then(async () => {
+        setMaskStepProposal(null);
+        let created = r.createdMaskId;
+        if (step.command === "mask.create") {
+          /* CommitResult carries no created-entity id — the
+           * refetched stack names the row that did not exist when
+           * the plan was staged. */
+          try {
+            const out = await listClipMasks(project.id, clip!.id);
+            setMaskLib(out.masks);
+            const mine = out.masks.find(
+              (m) => !maskLib.some((old) => old.id === m.id));
+            if (mine) created = mine.id;
+          } catch { /* unresolved id surfaces on the next step */ }
+        }
+        patchSession({
+          maskRequest: { ...r,
+            stepIndex: r.stepIndex + 1, createdMaskId: created },
+          note: r.stepIndex + 1 >= r.stepLabels.length
+            ? "masking plan complete — the clip's stack state is " +
+              "governed; enabled members render in export"
+            : `step ${r.stepIndex + 1} committed — ` +
+              `${r.stepLabels[r.stepIndex + 1]} next` });
+      })).then((ok) => {
+        if (!ok && r.stepIndex > 0) {
+          patchSession({ note:
+            `step ${r.stepIndex + 1} failed — ${r.stepIndex} earlier ` +
+            "step(s) already committed; the plan is PARTIAL" +
+            (r.createdMaskId
+              ? ` — mask '${r.createdMaskId}' remains on the stack`
+              : "") +
+            "; undo per step from the workspace header or cancel " +
+            "the plan" });
+        }
+      });
+  };
+
+  const cancelMaskPlan = () => {
+    const r = session.maskRequest;
+    if (!r) return;
+    setMaskStepProposal(null);
+    patchSession({ maskRequest: null,
+      note: r.stepIndex > 0
+        ? `masking plan cancelled — ${r.stepIndex} of ` +
+          `${r.stepLabels.length} steps were already committed ` +
+          "(no automatic rollback)" +
+          (r.createdMaskId
+            ? `; mask '${r.createdMaskId}' remains on the stack`
+            : "")
+        : "masking plan cancelled — nothing was committed" });
+  };
+
   /* AVEP-P4 — preview request execution: ONE governed command
    * (timeline.preview.render / .clear) with its own preview → Apply.
    * Timeline-scoped — the plan pins timelineId at interpret time; a
@@ -888,7 +1037,7 @@ export function AssistantPanel() {
         ops: res.ops as Record<string, unknown>[],
         presetId: preset.id, count: res.ops.length },
       graphRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -981,7 +1130,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          followRequest: null, trackRequest: null,
+          followRequest: null, trackRequest: null, maskRequest: null,
           previewRequest: {
             label: pPlan.label, command: pPlan.command,
             startFrame: pPlan.startFrame, endFrame: pPlan.endFrame,
@@ -1043,7 +1192,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          previewRequest: null, trackRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null,
           followRequest: {
             label: fPlan.steps.map((s) => s.label).join(" → "),
             ops: fPlan.ops.map((o) => ({ ...o })),
@@ -1054,6 +1203,78 @@ export function AssistantPanel() {
             createdFollowId: null,
             clipId: clip.id },
           note: discarded ?? fPlan.explain[0] ?? null,
+          ...(discarded ? { stagedOpsJson: null } : {}) });
+      }
+      return;
+    }
+    /* AVEP-4-I2 — prompts addressing masking route to the bounded
+     * mask grammar: shape create/props/combine/invert/stack order/
+     * keys/correction/bind/lost-policy → an ORDERED governed plan
+     * (create → ops → reorder → duplicate → delete). Checked BEFORE
+     * the track grammar — 'bind the mask to track X' names a track
+     * but is mask intent; tracking prompts without a mask word are
+     * untouched. No step writes tracking rows — binding reads them. */
+    if (MASK_TRIGGER.test(text) && !MASK_GUARD.test(text) &&
+        clip && detail) {
+      const mi = parseMaskIntent(text);
+      const selRow = maskLib.find((m) => m.id === editMaskId)
+        ?? maskLib[0] ?? null;
+      if (!clipProbe && !maskLib.length &&
+          mi.overrides.createKind) {
+        setParsed({ recipe: null, overrides: {},
+          understood: mi.understood,
+          issues: [...mi.issues,
+            "the clip's source probe is not resolved yet — retry in " +
+            "a moment; the planner never guesses source geometry"] });
+        return;
+      }
+      /* pin-correction needs a real evaluated shape — only a mask
+       * with no animation/binding evaluates identically to its
+       * stored base shape; anything else issues honestly. */
+      const selDoc = selRow?.doc;
+      const animKeys = Object.values(selDoc?.animation ?? {})
+        .some((k) => (k as unknown[]).length > 0);
+      const bound = !!selDoc?.binding?.enabled;
+      const evalShape = selDoc && !animKeys && !bound
+        ? selDoc.shape as MaskShape : null;
+      const mPlan = planMask(mi, {
+        masks: maskLib.map((m) => ({
+          id: m.id, name: m.name, enabled: m.enabled,
+          revision: m.revision,
+          kind: (m.doc?.shape?.kind as string) ?? "?" })),
+        selectedMaskId: editMaskId,
+        srcFrame: Math.max(0, clip.in_frame + clipLocal),
+        sourceW: clipProbe?.w ?? 0,
+        sourceH: clipProbe?.h ?? 0,
+        tracks: trackLib
+          .filter((t) => t.source_asset_id === clip.source_asset_id)
+          .map((t) => ({ id: t.id, name: t.name, kind: t.kind })),
+        evalShape });
+      setParsed({ recipe: null, overrides: {},
+        understood: mi.understood,
+        issues: [...mi.issues, ...mPlan.issues] });
+      if (mPlan.ok) {
+        const discarded = discardAssistantStaged();
+        setMaskStepProposal(null);
+        patchSession({
+          graphRequest: null, presetRequest: null,
+          spatialRequest: null, cameraRequest: null,
+          followRequest: null, previewRequest: null,
+          trackRequest: null,
+          maskRequest: {
+            label: mPlan.steps.map((s) => s.label).join(" → "),
+            ops: mPlan.ops.map((o) => ({ ...o })),
+            stepLabels: mPlan.steps.map((s) => s.label),
+            stepCommands: mPlan.steps.map((s) => s.command),
+            create: mPlan.create
+              ? ({ ...mPlan.create } as Record<string, unknown>)
+              : null,
+            reorder: mPlan.reorder ? [...mPlan.reorder] : null,
+            stepIndex: 0,
+            createdMaskId: null,
+            targetMaskId: mPlan.targetMaskId,
+            clipId: clip.id },
+          note: discarded ?? mPlan.explain[0] ?? null,
           ...(discarded ? { stagedOpsJson: null } : {}) });
       }
       return;
@@ -1167,7 +1388,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, followRequest: null,
-          previewRequest: null, trackRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null,
           cameraRequest: {
             label: cPlan.steps.map((s) => s.label).join(" → "),
             ops: cPlan.ops.map((o) => ({ ...o })),
@@ -1208,7 +1429,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null,
+          trackRequest: null, maskRequest: null,
           spatialRequest: {
             label: spPlan.steps.map((s) => s.label).join(" → "),
             geometry: spPlan.geometry as unknown as
@@ -1247,7 +1468,7 @@ export function AssistantPanel() {
         const first = all[0];
         patchSession({ presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null,
+          trackRequest: null, maskRequest: null,
           graphRequest: {
             label: res.action.label,
             ops: res.action.ops as Record<string, unknown>[],
@@ -1280,7 +1501,7 @@ export function AssistantPanel() {
       const discarded = discardAssistantStaged();
       patchSession({ presetRequest: null, cameraRequest: null,
         followRequest: null, previewRequest: null,
-        trackRequest: null,
+        trackRequest: null, maskRequest: null,
         graphRequest: {
           label: act.label,
           ops: act.ops as Record<string, unknown>[],
@@ -1309,7 +1530,7 @@ export function AssistantPanel() {
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
       graphRequest: null, presetRequest: null, cameraRequest: null,
-      followRequest: null, previewRequest: null, trackRequest: null,
+      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -2053,6 +2274,114 @@ export function AssistantPanel() {
                     plan complete — the track's state is governed;
                     engine rows only become durable when its proposal
                     is applied in the Tracking panel
+                  </p>
+                )}
+              </div>
+            )}
+            {/* AVEP-4-I2 — ordered masking plan: create → ops →
+                reorder → duplicate → delete as separate governed
+                commands, strictly in order, each with its own
+                preview → Apply. */}
+            {session.maskRequest && (
+              <div className="mt-2 rounded border border-line/60 bg-panel/50 p-2"
+                data-testid="assistant-mask-plan">
+                <p className="text-muted">
+                  {session.maskRequest.label}
+                </p>
+                <ol className="mt-1 space-y-0.5 text-muted">
+                  {session.maskRequest.stepLabels.map((l, i) => (
+                    <li key={i}
+                      data-testid={`assistant-mask-step-${i}`}
+                      className={i === session.maskRequest!.stepIndex
+                        ? "text-fg" : i < session.maskRequest!.stepIndex
+                          ? "text-faint line-through" : "text-faint"}>
+                      {i + 1}. {l}
+                      {i < session.maskRequest!.stepIndex
+                        ? " — committed" : ""}
+                    </li>
+                  ))}
+                </ol>
+                {session.maskRequest.stepIndex <
+                  session.maskRequest.stepLabels.length ? (
+                  <>
+                    {clip &&
+                      clip.id !== session.maskRequest.clipId ? (
+                      <p className="mt-1 text-amber-300"
+                        data-testid="assistant-mask-stale">
+                        this plan was staged for clip{" "}
+                        {session.maskRequest.clipId} — the selected
+                        clip changed; it is never retargeted silently.
+                        Reselect that clip to continue, or cancel.
+                      </p>
+                    ) : (
+                    <>
+                    {maskStepProposal && (
+                      <div className="mt-1.5 rounded border border-amber/50 bg-amber/5 p-1.5"
+                        data-testid="assistant-mask-step-preview">
+                        <p className="text-amber-200">
+                          {maskStepProposal.summary}
+                        </p>
+                        {(maskStepProposal.warnings ?? [])
+                          .map((w, i) => (
+                            <p key={i} className="mt-0.5 text-amber-300">
+                              {w}</p>
+                          ))}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex gap-1">
+                      {maskStepProposal ? (
+                        <button disabled={busy}
+                          onClick={applyMaskStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-mask-step-apply">
+                          Apply step {session.maskRequest.stepIndex + 1}
+                        </button>
+                      ) : (
+                        <button disabled={busy}
+                          onClick={previewMaskStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-mask-step-preview-btn">
+                          Preview step {
+                            session.maskRequest.stepIndex + 1} — {
+                            session.maskRequest.stepLabels[
+                              session.maskRequest.stepIndex]}
+                        </button>
+                      )}
+                      {maskStepProposal && (
+                        <button disabled={busy}
+                          onClick={() => setMaskStepProposal(null)}
+                          className="rounded border border-line px-2.5 py-1 text-muted">
+                          Back
+                        </button>
+                      )}
+                    </div>
+                    </>
+                    )}
+                    <div className="mt-1 flex items-center gap-2">
+                      <button disabled={busy}
+                        onClick={cancelMaskPlan}
+                        className="rounded border border-line px-2 py-0.5
+                          text-faint hover:text-red-300
+                          disabled:opacity-40"
+                        data-testid="assistant-mask-cancel">
+                        Cancel plan
+                      </button>
+                      {session.maskRequest.stepIndex > 0 && (
+                        <span className="text-faint"
+                          data-testid="assistant-mask-partial">
+                          partial —{" "}
+                          {session.maskRequest.stepIndex} of{" "}
+                          {session.maskRequest.stepLabels.length}{" "}
+                          steps committed
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1 text-teal"
+                    data-testid="assistant-mask-done">
+                    plan complete — enabled masks on the clip's stack
+                    render in export; review them in the Masking panel
                   </p>
                 )}
               </div>

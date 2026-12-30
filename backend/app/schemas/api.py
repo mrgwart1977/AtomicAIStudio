@@ -181,6 +181,9 @@ CommandType = Literal[
     "track.create", "track.update", "track.duplicate",
     "track.delete", "track.ops",
     "track.run", "track.retrack", "track.results.apply",
+    # AVEP-4-I2 — canonical masking + rotoscoping foundation.
+    "mask.create", "mask.update", "mask.duplicate",
+    "mask.delete", "mask.ops", "mask.reorder",
     # P-4 — rendered-segment interactive preview.
     "timeline.preview.render", "timeline.preview.clear",
 ]
@@ -258,6 +261,10 @@ class CommandProposalOut(BaseModel):
     # carry the resolved interval + admission identity; apply carries
     # the verified proposal identity.
     resolved_track: dict[str, Any] | None = None
+    # AVEP-4-I2 — mask.* commands pin the resolved mask document
+    # (revision + contract state) via expected_mask_revision;
+    # mask.ops adds the staged operation effects.
+    resolved_mask: dict[str, Any] | None = None
     # A1 — shotlist.scaffold/sync only: the full deterministic diff
     # (adds/updates/archive-only removals/manual-edit conflicts) the
     # approval surfaces; destructive entries apply only via explicit

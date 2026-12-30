@@ -720,7 +720,7 @@ def test_backup_v12_roundtrip(client, tmp_path):
     pkg = Path(done["result_json"]["package_path"])
     with zipfile.ZipFile(pkg) as zf:
         manifest = json.loads(zf.read("manifest.json"))
-    assert manifest["format_version"] == 14
+    assert manifest["format_version"] == 15
     assert len(manifest["entities"]["cameras"]) == 1
     assert len(manifest["entities"]["camera_assignments"]) == 1
 
