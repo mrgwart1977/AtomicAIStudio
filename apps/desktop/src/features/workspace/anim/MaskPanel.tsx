@@ -25,7 +25,8 @@ import {
   commitMask, createMaskPayload, deleteMaskPayload,
   duplicateMaskPayload, maskOpsPayload, maskReorderPayload,
   opBind, opCorrect, opEnable, opGeometrySet, opKeyAdd, opKeyDelete,
-  opKeyMove, opKeyUpdate, opPropsSet, opUnbind, previewMask,
+  opKeyMove, opKeyUpdate, opPropsSet, opUnbind, opBindingUpdate,
+  previewMask,
   type MaskOp, type MaskShape,
 } from "./maskBridge";
 import { MaskCanvas } from "./MaskCanvas";
@@ -654,8 +655,22 @@ export function MaskPanel({ clip, clipLocal,
                       ? `bound to '${boundTrack.name || boundTrack.id}'`
                       : `bound to ${bind.track_id}`}
                     {bind.mode ? ` · ${bind.mode}` : ""}
-                    {bind.lost_policy ? ` · ${bind.lost_policy}` : ""}
                   </span>
+                  <label className="text-muted">On lost target
+                    <select value={bind.lost_policy ?? "hold_last"}
+                      disabled={dis}
+                      onChange={(e) => void ops([opBindingUpdate({
+                        lostPolicy: e.target.value as
+                          "hold_last" | "use_authored" | "refuse" })])}
+                      aria-label="Lost-target policy"
+                      data-testid="mask-lost-policy"
+                      className="ml-1 rounded border border-line bg-card
+                        px-1 py-0.5">
+                      <option value="hold_last">hold last</option>
+                      <option value="use_authored">use authored</option>
+                      <option value="refuse">refuse</option>
+                    </select>
+                  </label>
                   <button disabled={dis}
                     onClick={() => void ops([opUnbind()])}
                     className="rounded border border-line px-1.5
