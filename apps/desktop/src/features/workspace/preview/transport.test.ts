@@ -3,7 +3,7 @@
 // disposal. Deterministic: injected raf + clock.
 import { describe, expect, it, vi } from "vitest";
 import type { TimelineClip, TimelineDetail, TimelineTrack } from "../../../api/types";
-import { DRIFT_FRAMES, PreviewTransport } from "./transport";
+import { DRIFT_DEADBAND_FRAMES, PRESENT_LEAD_FRAMES, PreviewTransport } from "./transport";
 import type { PreviewCoordinator } from "./coordinator";
 import type { AudioPreviewEngine } from "../audioPreview";
 import type { DrawOp } from "./compositor";
@@ -69,6 +69,9 @@ class FakeCoord {
   }>();
   async requestFrame(n: number) { this.requested.push(n); return n; }
   repaintPresented(n: number) { this.repainted.push(n); return n; }
+  prewarmed: [number, number][] = [];
+  prewarmAhead(n: number, h: number) { this.prewarmed.push([n, h]); }
+  hasDrawable(_id: string) { return false; }
   videoEl(id: string) { return this.video.get(id) ?? null; }
   /** P-4 — rendered-segment surfaces; the fake has no segments. */
   segmentRowFor(_n: number) { return null; }
@@ -118,6 +121,31 @@ describe("PreviewTransport", () => {
     engine!.tlS = 2.0;                    // audio says t=2s
     expect(tr.frame()).toBe(48);          // 2.0 × 24
     expect(tr.positionS()).toBe(2);
+  });
+
+  it("re-anchors after the audio await — a still-starting engine "
+      + "leaves no wall-clock overshoot in the position or the seed",
+    async () => {
+    /* P6-R/R2 — eng.load's wall time must not leak into the
+     * transport position: when the race resolves before the engine
+     * is actually playing, positionS() would otherwise run
+     * baseS + load-window ahead of the audio clock that lands
+     * moments later, and elements seeded from it sit that far ahead
+     * of every frame they should present (the run-16/23 presented-
+     * lead signature). Re-anchoring after the await keeps the
+     * monotonic fallback continuous with the audio start. */
+    const eng = new FakeEngine();
+    const r = rig(DETAIL(), eng);
+    eng.load = async () => { r.advance(1.4); };
+    eng.play = async (s: number) => {
+      eng.calls.push(`play:${s}`); eng.state = "ready";
+    };
+    await r.tr.play(24);
+    expect(r.tr.positionS()).toBeCloseTo(1.0, 9);
+    /* when the engine flips to playing it starts near baseS — the
+     * audio clock then continues the same position, no snap-back. */
+    eng.tlS = 1.0; eng.state = "playing";
+    expect(r.tr.positionS()).toBeCloseTo(1.0, 9);
   });
 
   it("falls back to the monotonic clock on silent timelines", async () => {
@@ -232,6 +260,14 @@ describe("PreviewTransport", () => {
       .toEqual([`aud:${20 / 24}`]);
   });
 
+  it("a landed paused seek prewarms the bounded horizon", async () => {
+    /* P6-R/R3 — once the frame is verified, the neighborhood warms
+     * while the user inspects; a superseded seek warms nothing. */
+    const { tr, coord } = rig(DETAIL(), null);
+    await tr.seek(30);
+    expect(coord.prewarmed).toEqual([[30, 288]]);
+  });
+
   it("drift correction re-seeks an off-window video element", async () => {
     const { tr, coord, rafQ } = rig(DETAIL(), null);
     const el = vEl();
@@ -242,13 +278,14 @@ describe("PreviewTransport", () => {
       matrix: [1, 0, 0, 1, 0, 0], fittedW: 0, fittedH: 0,
       bx: 0, by: 0, opacity: 1,
     }];
-    await tr.play(0);         // el.currentTime set to seekS, then drifted
-    el.currentTime = 5.0;     // ~120 frames off — beyond ±1.5
+    await tr.play(0);         // el.currentTime seeded to seekS+lead
+    el.currentTime = 5.0;     // ~120 frames off — beyond the hard bound
     rafQ.pop()!();            // tick: same frame → drift check runs
-    expect(el.currentTime).toBeCloseTo(0.5 / 24, 9);
+    // Hard seek lands the biased target: frame start + present lead.
+    expect(el.currentTime).toBeCloseTo(PRESENT_LEAD_FRAMES / 24, 9);
   });
 
-  it("a video inside the drift window is left alone", async () => {
+  it("a video slightly ahead is rate-nudged down, not re-seeked", async () => {
     const { tr, coord, rafQ } = rig(DETAIL(), null);
     const el = vEl();
     coord.video.set("c0", el);
@@ -259,11 +296,109 @@ describe("PreviewTransport", () => {
       bx: 0, by: 0, opacity: 1,
     }];
     await tr.play(0);
-    const mapped = 0.5 / 24;
-    // drift exactly at half the tolerance — no correction
-    el.currentTime = mapped + DRIFT_FRAMES * (1 / 24) * 0.5;
+    const mapped = PRESENT_LEAD_FRAMES / 24;  // biased target: frame start + lead
+    // Ahead of the biased target by ~0.75 frames — inside the nudge
+    // band: position untouched, playbackRate slows to reconverge.
+    el.currentTime = mapped + PRESENT_LEAD_FRAMES / 24;
     rafQ.pop()!();
-    expect(el.currentTime).not.toBeCloseTo(mapped, 9);
+    expect(el.currentTime).not.toBeCloseTo(mapped - 1 / 24, 9);
+    expect(el.playbackRate).toBeLessThan(1);
+  });
+
+  it("a video trailing past the deadband is rate-nudged up", async () => {
+    const { tr, coord, rafQ } = rig(DETAIL(), null);
+    const el = vEl();
+    coord.video.set("c0", el);
+    coord.currentOps = [{
+      clipId: "c0", kind: "clip", frameIdx: 0,
+      winLo: 0, winHi: 1 / 24, seekS: 0.5 / 24,
+      matrix: [1, 0, 0, 1, 0, 0], fittedW: 0, fittedH: 0,
+      bx: 0, by: 0, opacity: 1,
+    }];
+    await tr.play(0);
+    // ~1 frame BEHIND the biased target — the P-6 systematic lag
+    // signature: the scheduler speeds the element up, no seek stall.
+    el.currentTime = PRESENT_LEAD_FRAMES / 24 - 1.0 / 24;
+    rafQ.pop()!();
+    expect(el.playbackRate).toBeGreaterThan(1);
+  });
+
+  it("a video stuck in 'seeking' still gets rate correction", async () => {
+    /* P6-R/R2 — run-23: an element whose seeking flag never cleared
+     * kept a ~8-frame lead all session long because the drift loop
+     * skipped it entirely. Rate correction now still applies (only
+     * the hard currentTime write stays gated on !seeking). */
+    const { tr, coord, rafQ } = rig(DETAIL(), null);
+    const el = vEl();
+    coord.video.set("c0", el);
+    coord.currentOps = [{
+      clipId: "c0", kind: "clip", frameIdx: 0,
+      winLo: 0, winHi: 1 / 24, seekS: 0.5 / 24,
+      matrix: [1, 0, 0, 1, 0, 0], fittedW: 0, fittedH: 0,
+      bx: 0, by: 0, opacity: 1,
+    }];
+    await tr.play(0);
+    el.seeking = true;                      // flag stuck — never cleared
+    el.currentTime = PRESENT_LEAD_FRAMES / 24 + 7.6 / 24;  // the observed ~8-frame lead
+    const before = el.currentTime;
+    rafQ.pop()!();
+    expect(el.currentTime).toBe(before);    // no position write mid-seek
+    expect(el.playbackRate).toBeLessThan(1); // but the nudge did land
+  });
+
+  it("a video inside the deadband restores rate 1.0", async () => {
+    const { tr, coord, rafQ } = rig(DETAIL(), null);
+    const el = vEl();
+    coord.video.set("c0", el);
+    coord.currentOps = [{
+      clipId: "c0", kind: "clip", frameIdx: 0,
+      winLo: 0, winHi: 1 / 24, seekS: 0.5 / 24,
+      matrix: [1, 0, 0, 1, 0, 0], fittedW: 0, fittedH: 0,
+      bx: 0, by: 0, opacity: 1,
+    }];
+    await tr.play(0);
+    el.playbackRate = 1.3;   // a prior nudge must restore
+    // inside the deadband: position within ±deadband of biased target
+    el.currentTime = PRESENT_LEAD_FRAMES / 24 + DRIFT_DEADBAND_FRAMES * 0.5 / 24;
+    rafQ.pop()!();
+    expect(el.playbackRate).toBe(1);
+  });
+
+  it("steers the presented identity when rVFC mediaTime is fresh", async () => {
+    /* R2 — runs 27-29: the canvas bitmap trails currentTime by a
+     * variable pipeline depth, so a fresh rVFC mediaTime (the same
+     * frame the canvas reads) outranks position. */
+    const { tr, coord, rafQ } = rig(DETAIL(), null);
+    const el = vEl() as ReturnType<typeof vEl> & {
+      requestVideoFrameCallback:
+        (cb: (n: number, m: { mediaTime: number }) => void) => number;
+    };
+    const cbs: ((n: number, m: { mediaTime: number }) => void)[] = [];
+    el.requestVideoFrameCallback = (cb) => { cbs.push(cb); return cbs.length; };
+    coord.video.set("c0", el);
+    coord.currentOps = [{
+      clipId: "c0", kind: "clip", frameIdx: 0,
+      winLo: 0, winHi: 1 / 24, seekS: 0.5 / 24,
+      matrix: [1, 0, 0, 1, 0, 0], fittedW: 0, fittedH: 0,
+      bx: 0, by: 0, opacity: 1,
+    }];
+    await tr.play(10);
+    rafQ.pop()!();            // first tick arms rVFC tracking
+    const fire = (mediaTime: number) =>
+      cbs.forEach((cb) => cb(0, { mediaTime }));
+    // Position sits on the biased target but the presented bitmap
+    // trails ~2 frames behind — position-mode would hold rate 1;
+    // presented-mode must speed the element up.
+    el.currentTime = 10 / 24 + PRESENT_LEAD_FRAMES / 24;
+    fire(10 / 24 - 2 / 24);
+    rafQ.pop()!();
+    expect(el.playbackRate).toBeGreaterThan(1);
+    // Presented lands inside the {f, f+1} window — rate restores even
+    // though position now reads behind the biased target.
+    el.currentTime = 10 / 24 + PRESENT_LEAD_FRAMES / 24 - 3 / 24;
+    fire(10 / 24 + 0.6 / 24);
+    rafQ.pop()!();
+    expect(el.playbackRate).toBe(1);
   });
 
   it("dispose stops the loop; a stale tick does nothing", async () => {

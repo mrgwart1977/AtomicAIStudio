@@ -194,3 +194,102 @@ describe("P-5 — unified hybrid mode + coverage intents", () => {
     expect(p.mode).toBe("rendered");
   });
 });
+
+describe("P-6 — sustained preparation intents", () => {
+  it("every directive-representative request routes the trigger", () => {
+    for (const s of [
+      "prepare the next 30 seconds for smooth cinematic playback",
+      "prepare the selected scene at balanced quality",
+      "prioritize my current editing area",
+      "prepare upcoming playback",
+      "use fast preview for this sequence",
+      "use high-quality preview for the selected shot",
+      "explain why playback is buffering",
+      "regenerate the affected preview coverage",
+      "cancel obsolete preview preparation",
+      "explain current cache or resource limitations",
+    ]) {
+      expect(PREVIEW_TRIGGER.test(s), s).toBe(true);
+    }
+  });
+  it("'prepare the next 30 seconds' plans a bounded render span", () => {
+    const p = planPreview(parsePreviewIntent(
+      "prepare the next 30 seconds for smooth cinematic playback",
+      CTX), PCTX);
+    expect(p.ok).toBe(true);
+    expect(p.command).toBe("timeline.preview.render");
+    expect(p.startFrame).toBe(100);
+    // 30s at 24fps (720) exceeds the 512-frame segment bound — the
+    // plan stays inside admission and discloses the bound.
+    expect(p.endFrame).toBe(100 + PREVIEW_MAX_SEGMENT_FRAMES);
+    expect(p.explain.join()).toMatch(/frame bound/i);
+  });
+  it("editing-area/selected-scene/upcoming resolve to the playhead", () => {
+    for (const s of [
+      "prioritize my current editing area",
+      "prepare the selected scene at balanced quality",
+      "prepare upcoming playback",
+    ]) {
+      const i = parsePreviewIntent(s, CTX);
+      expect(i.action, s).toBe("render");
+      expect(i.intervalKind, s).toBe("playhead");
+      expect(i.issues, s).toEqual([]);
+    }
+  });
+  it("'use fast/high preview' binds quality + the playhead area", () => {
+    const fast = planPreview(parsePreviewIntent(
+      "use fast preview for this sequence", CTX), PCTX);
+    expect(fast.ok).toBe(true);
+    expect(fast.command).toBe("timeline.preview.render");
+    expect(fast.profile).toBe("p540");
+    const high = planPreview(parsePreviewIntent(
+      "use high-quality preview for the selected shot", CTX), PCTX);
+    expect(high.ok).toBe(true);
+    expect(high.profile).toBe("p1080");
+  });
+  it("'regenerate the affected preview coverage' → render plan", () => {
+    const p = planPreview(parsePreviewIntent(
+      "regenerate the affected preview coverage", CTX), PCTX);
+    expect(p.ok).toBe(true);
+    expect(p.command).toBe("timeline.preview.render");
+  });
+  it("buffering/resource questions are honest coverage answers", () => {
+    for (const s of [
+      "explain why playback is buffering",
+      "explain current cache or resource limitations",
+    ]) {
+      const p = planPreview(parsePreviewIntent(s, CTX), PCTX);
+      expect(p.ok, s).toBe(true);
+      expect(p.coverage, s).toBe(true);
+      expect(p.command, s).toBeNull();
+    }
+  });
+  it("cancel plans the bounded preparation-cancellation path", () => {
+    for (const s of [
+      "cancel preview preparation",
+      "cancel obsolete preview preparation",
+    ]) {
+      const p = planPreview(parsePreviewIntent(s, CTX), PCTX);
+      expect(p.ok, s).toBe(true);
+      expect(p.cancelPreparation, s).toBe(true);
+      expect(p.command, s).toBeNull();   // presentation-level, no governed command
+      expect(p.explain.join(), s).toMatch(/manual renders.*untouched/i);
+    }
+  });
+  it("cancel + render in one prompt is honestly ambiguous", () => {
+    const i = parsePreviewIntent(
+      "cancel preview preparation then render preview", CTX);
+    expect(i.action).toBeNull();
+    expect(i.issues.join()).toMatch(/one preview action/i);
+    const p = planPreview(i, PCTX);
+    expect(p.ok).toBe(false);
+  });
+  it("non-preview 'prepare'/'explain' prompts do not route", () => {
+    for (const s of [
+      "prepare dinner", "explain quantum mechanics",
+      "preview the camera move",
+    ]) {
+      expect(PREVIEW_TRIGGER.test(s), s).toBe(false);
+    }
+  });
+});

@@ -157,7 +157,8 @@ describe("explainInterval", () => {
 });
 
 describe("planPrefetch — the bounded canonical mirror", () => {
-  const LIM = { lookahead: 512, maxAuto: 2, maxSegmentFrames: 512 };
+  const LIM = { lookahead: 512, maxAuto: 2, maxSegmentFrames: 512,
+    backMargin: 128 };
   const req = (start: number, end: number,
                kw: Partial<CoverageInterval> = {}) =>
     iv({ start, end, requires_rendered: true, reasons: ["cam"],
@@ -168,7 +169,12 @@ describe("planPrefetch — the bounded canonical mirror", () => {
       req(200, 300, { rendered: "generating" }),
       req(300, 400, { rendered: "failed" }),
       req(400, 500, { rendered: "stale" })];
+    // P-6 — the default adaptive paused plan keeps the bounded back
+    // margin (the whole playhead interval when it fits the window);
+    // 'fixed' reproduces the original forward-only slice exactly.
     expect(planPrefetch("auto", ivs, 50, LIM))
+      .toEqual([{ start_frame: 0, end_frame: 100 }]);
+    expect(planPrefetch("auto", ivs, 50, LIM, 0, 0, "fixed"))
       .toEqual([{ start_frame: 50, end_frame: 100 }]);
     expect(planPrefetch("original", ivs, 50, LIM)).toEqual([]);
     expect(planPrefetch("proxy", ivs, 50, LIM)).toEqual([]);
@@ -194,14 +200,18 @@ describe("planPrefetch — the bounded canonical mirror", () => {
     const ivs = [req(0, 100), req(100, 200), req(200, 300)];
     const reqs = planPrefetch("auto", ivs, 50, LIM);
     expect(reqs).toEqual([
-      { start_frame: 50, end_frame: 100 },
+      { start_frame: 0, end_frame: 100 },
       { start_frame: 100, end_frame: 200 }]);
     expect(reqs.length).toBeLessThanOrEqual(2);
   });
 
   it("never reaches beyond the lookahead horizon", () => {
     const ivs = [req(0, 2000), req(8000, 8100)];
+    // P-6 paused adaptive window [1000-128, 1000+512] — the slice
+    // stays bounded by maxSegmentFrames AND the horizons both ways.
     expect(planPrefetch("auto", ivs, 1000, LIM))
+      .toEqual([{ start_frame: 872, end_frame: 1384 }]);
+    expect(planPrefetch("auto", ivs, 1000, LIM, 0, 0, "fixed"))
       .toEqual([{ start_frame: 1000, end_frame: 1512 }]);
   });
 

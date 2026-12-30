@@ -258,6 +258,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_methods=["*"],
         allow_headers=["*"],
+        # P6-N — the dev page is cross-origin from the backend; without
+        # this the verified-delivery identity headers are unreadable.
+        expose_headers=[
+            "X-NF-Contract", "X-NF-Source-Frame", "X-NF-Requested-Frame",
+            "X-NF-Source-Sha", "X-NF-Width", "X-NF-Height",
+            "X-NF-Elapsed-Ms", "X-NF-Gen", "X-NF-Session", "X-NF-Skipped",
+        ],
     )
     app.include_router(open_router)
     app.include_router(api_router, dependencies=[Depends(require_token)])

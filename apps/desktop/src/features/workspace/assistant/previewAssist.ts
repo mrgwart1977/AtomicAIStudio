@@ -24,12 +24,23 @@
  *             timeline mutation)
  *   explain   "preview coverage" | "why is the preview
  *             red/unavailable" | "what source is the preview
- *             using" (P-5 — an honest explanation of the decided
- *             source at the playhead; no command)
+ *             using" | "why is playback buffering" | "explain cache
+ *             or resource limits" (P-5/P-6 — an honest explanation
+ *             of the decided source/prepared state; no command)
+ *   prepare   "prepare the next 30 seconds" | "prepare the selected
+ *             scene" | "prioritize my editing area" | "prepare
+ *             upcoming playback" (P-6 — resolves to the same bounded
+ *             governed render request; 'prioritize my editing area'
+ *             resolves to the playhead interval)
+ *   cancel    "cancel preview preparation" | "cancel obsolete
+ *             preview preparation" (P-6 — cancels outstanding
+ *             automatic preparation jobs the coordinator issued;
+ *             manual renders are untouched; a presentation-level
+ *             action, no governed command)
  */
 
 export const PREVIEW_TRIGGER =
-  /\b(?:render(?:ed)?|clear|drop|regenerate|re-?render)s?\s+(?:the\s+)?(?:rendered\s+)?preview|preview\s+(?:segment|cache|render|mode|coverage|quality)|rendered\s+preview|(?:use|prefer)\s+proxies|automatic\s+preview|proxy\s+preview|(?:switch|set|change)\s+(?:the\s+)?preview\s+(?:to\s+)?(?:auto|automatic|original|proxy|proxies|rendered|cinematic)|why\s+is\s+(?:the\s+)?preview|what\s+source/i;
+  /\b(?:render(?:ed)?|clear|drop|regenerate|re-?render|prepare|cancel|prioriti[sz]e)s?\s+(?:the\s+|my\s+|upcoming\s+)?(?:rendered\s+)?(?:preview|preparation|playback)|preview\s+(?:segment|cache|render|mode|coverage|quality|preparation)|rendered\s+preview|(?:use|prefer)\s+proxies|automatic\s+preview|proxy\s+preview|(?:switch|set|change)\s+(?:the\s+)?preview\s+(?:to\s+)?(?:auto|automatic|original|proxy|proxies|rendered|cinematic)|why\s+is\s+(?:the\s+)?(?:preview|playback)|what\s+source|obsolete\s+preview|editing\s+area|preview\s+cache|resource\s+limits?|prepares?\s+(?:the\s+)?(?:next|selected|upcoming|current|following)|use\s+(?:a\s+)?(?:fast|balanced|high(?:-?quality)?|540p|720p|1080p)\s+preview|explain\s+why\b|why\s+playback\s+is\s+buffer/i;
 
 /** Mirror of the backend previewsegment/v1 MAX_SEGMENT_FRAMES bound —
  * the grammar plans inside admission so a valid plan can never 422 on
@@ -39,7 +50,7 @@ export const PREVIEW_MAX_SEGMENT_FRAMES = 512;
 export type HybridMode = "auto" | "original" | "proxy" | "rendered";
 
 export interface PreviewIntent {
-  action: "render" | "clear" | "coverage" | null;
+  action: "render" | "clear" | "coverage" | "cancel" | null;
   startFrame: number | null;
   endFrame: number | null;
   profile: "p540" | "p720" | "p1080" | null;
@@ -69,6 +80,13 @@ const KNOWN = new Set([
   "auto", "automatic", "original", "originals", "proxy", "proxies",
   "cinematic", "mode", "switch", "change", "prefer", "coverage",
   "source", "unavailable", "red", "why", "what", "using",
+  // P-6 — sustained preparation vocabulary.
+  "prepare", "preparing", "preparation", "cancel", "cancelled",
+  "prioritize", "prioritise", "buffer", "buffering", "upcoming",
+  "editing", "area", "obsolete", "smooth", "sequence", "selected",
+  "scene", "shot", "limit", "limits", "limitation", "limitations",
+  "resource", "resources", "current", "playback", "explain",
+  "affected",
 ]);
 
 export function parsePreviewIntent(
@@ -139,30 +157,47 @@ export function parsePreviewIntent(
     }
   }
 
-  /* P-5 — coverage explanation: 'preview coverage', 'why is the
-   * preview red/unavailable', 'what source is the preview using' —
-   * an honest answer, never a command. */
+  /* P-5/P-6 — coverage/preparation explanation: 'preview coverage',
+   * 'why is the preview red/unavailable', 'what source is the
+   * preview using', 'why is playback buffering', 'explain cache or
+   * resource limits' — an honest answer, never a command. */
   const covM = free(text.match(
-    /\bpreview\s+coverage\b|\bwhy\s+is\s+(?:the\s+)?preview\b|what\s+source\b/i));
+    /\bpreview\s+coverage\b|\bwhy\s+is\s+(?:the\s+)?preview\b|\bwhy\s+is\s+(?:the\s+)?playback\s+buffer|\bwhy\s+playback\s+is\s+buffer|buffering\b|what\s+source\b|\bcache\s+(?:or\s+)?resource|resource\s+limits?\b|\bexplain\s+(?:the\s+)?(?:cache|resource|why)/i));
   if (covM) {
     out.action = "coverage";
     understood.push("action: explain preview coverage/source");
     eat(covM);
   }
 
+  /* P-6 — cancel outstanding preparation: 'cancel preview
+   * preparation', 'cancel obsolete preview preparation'. A
+   * presentation-level action — only requests this coordinator
+   * issued are cancelled; manual renders are untouched. */
+  const cancelM = free(text.match(
+    /\bcancels?\b[^.]*?\b(?:preview|preparation|prefetch|render)/i));
   /* action — one per prompt; render and clear together = ambiguous.
    * `free` keeps a 'rendered' inside an eaten mode span from
    * double-firing as the render action. */
   const clearM = free(text.match(
     /\b(?:clear|drop|delete|remove)s?\b[^.]*?\bpreview|preview\s+(?:cache|segments?)\b/i));
   const renderM = free(text.match(
-    /\b(?:re-?)?render(?:ed|ing)?s?\b|\bregenerates?\b|\bpre-?renders?\b/i));
+    /\b(?:re-?)?render(?:ed|ing)?s?\b|\bregenerates?\b|\bpre-?renders?\b|\bprepares?\b|\bprioriti[sz]es?\b|\buse\s+(?:a\s+)?(?:fast|balanced|high(?:-?quality)?|540p|720p|1080p)\s+preview\b/i));
+  if (cancelM && (renderM || clearM)) {
+    issues.push("mentions both preparing/rendering and cancelling "
+      + "— say one preview action at a time");
+    return out;
+  }
   if (clearM && renderM) {
     issues.push("mentions both rendering and clearing — say one "
       + "preview action at a time");
     return out;
   }
-  if (clearM) {
+  if (cancelM) {
+    out.action = "cancel";
+    understood.push("action: cancel outstanding preview "
+      + "preparation");
+    eat(cancelM);
+  } else if (clearM) {
     out.action = "clear";
     understood.push("action: clear rendered preview cache");
     eat(clearM);
@@ -207,7 +242,7 @@ export function parsePreviewIntent(
   const wholeM = free(text.match(
     /\b(?:the\s+)?(?:whole|entire|full)\s+(?:timeline|preview)\b/i));
   const playheadM = free(text.match(
-    /\b(?:around|at|from)\s+(?:the\s+)?playhead\b|\bthis\s+part\b/i));
+    /\b(?:around|at|from)\s+(?:the\s+)?playhead\b|\bthis\s+(?:part|sequence|shot|scene)\b|\b(?:my|current)\s+editing\s+area\b|\bselected\s+(?:scene|shot|sequence)\b|\bupcoming\s+playback\b/i));
 
   const intervals = [rangeM ?? fromToM, nextF ?? nextS, wholeM,
     playheadM].filter(Boolean);
@@ -291,6 +326,11 @@ export interface PreviewPlan {
    * source at the playhead — the panel computes it from the live
    * coverage map; no command, nothing to approve. */
   coverage: boolean;
+  /** P-6 — 'cancel' asks the panel to invoke the coordinator's
+   * bounded preparation cancellation (governed job-cancel per issued
+   * request; manual renders untouched). Presentation-level — no
+   * governed command, still an explicit Apply. */
+  cancelPreparation: boolean;
   label: string;
   explain: string[];
   issues: string[];
@@ -310,10 +350,19 @@ export function planPreview(
   const issues = [...intent.issues];
   const explain: string[] = [];
   const base = { startFrame: null, endFrame: null, profile: null,
-    mode: intent.mode, coverage: false };
+    mode: intent.mode, coverage: false, cancelPreparation: false };
   if (!intent.action && !intent.mode) {
     return { ...base, ok: false, command: null,
       label: "", explain, issues };
+  }
+  if (intent.action === "cancel") {
+    return { ...base, ok: issues.length === 0, command: null,
+      cancelPreparation: true,
+      label: "Cancel outstanding preview preparation",
+      explain: ["cancels every in-flight automatic preparation job "
+        + "the coordinator issued (bounded governed job-cancel) — "
+        + "manual renders, verified coverage and the timeline are "
+        + "untouched"], issues };
   }
   if (intent.action === "coverage") {
     return { ...base, ok: issues.length === 0, command: null,

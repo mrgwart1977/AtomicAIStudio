@@ -96,12 +96,17 @@ export function AnimationPage() {
     selectEditClip(selClipId);
   }, [selClipId, selectEditClip]);
   useEffect(() => {
-    storeFrame(editFrame);
+    /* Guarded publish — only write the store on genuine divergence
+     * (a transport-driven playhead ticks every frame; an unguarded
+     * echo can ping-pong into a nested-update loop). */
+    if (useApp.getState().editFrame !== editFrame) storeFrame(editFrame);
   }, [editFrame, storeFrame]);
   // P1-I12 — the shared preview transport also writes the playhead;
   // mirror it back so the scrub row stays authoritative.
   const sharedFrame = useApp((s) => s.editFrame);
-  useEffect(() => { setEditFrame(sharedFrame); }, [sharedFrame]);
+  useEffect(() => {
+    setEditFrame((cur) => (cur === sharedFrame ? cur : sharedFrame));
+  }, [sharedFrame]);
   useEffect(() => {
     useApp.getState().selectEditClips(selClipIds);
   }, [selClipIds]);

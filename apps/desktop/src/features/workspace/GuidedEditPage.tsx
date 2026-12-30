@@ -49,12 +49,17 @@ export function GuidedEditPage() {
     selectEditClip(selClipId);
   }, [selClipId, selectEditClip]);
   useEffect(() => {
-    storeFrame(editFrame);
+    /* Guarded publish — only write the store on genuine divergence
+     * (a transport-driven playhead ticks every frame; an unguarded
+     * echo can ping-pong into a nested-update loop). */
+    if (useApp.getState().editFrame !== editFrame) storeFrame(editFrame);
   }, [editFrame, storeFrame]);
   // P1-I12 — the shared preview transport also writes the playhead;
   // mirror it back so the step-3 readout stays authoritative.
   const sharedFrame = useApp((s) => s.editFrame);
-  useEffect(() => { setEditFrame(sharedFrame); }, [sharedFrame]);
+  useEffect(() => {
+    setEditFrame((cur) => (cur === sharedFrame ? cur : sharedFrame));
+  }, [sharedFrame]);
   // I4-Q — the compatible selection set follows the focused clip for
   // cross-workspace coherence.
   useEffect(() => {

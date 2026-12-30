@@ -14,6 +14,7 @@ reads, so each test names exactly what makes an interval faithful.
 import pytest
 
 from app.domain import hybrid_preview as hpd
+from app.domain import preview as pvd
 
 # ── contract ────────────────────────────────────────────────────────
 
@@ -278,7 +279,12 @@ def test_plan_prefetch_auto_targets_required_missing_only():
            _iv(start=400, end=600, requires_rendered=True,
                proxy="n/a", original="ineligible",
                rendered="failed")]           # never auto-retried
+    # P-6 — the default adaptive paused plan keeps the bounded back
+    # margin (the whole playhead interval when it fits the window);
+    # 'fixed' reproduces the original forward-only slice exactly.
     assert hpd.plan_prefetch("auto", ivs, 50) == [
+        {"start_frame": 0, "end_frame": 100}]
+    assert hpd.plan_prefetch("auto", ivs, 50, strategy="fixed") == [
         {"start_frame": 50, "end_frame": 100}]
     assert hpd.plan_prefetch("original", ivs, 50) == []
     assert hpd.plan_prefetch("proxy", ivs, 50) == []
@@ -311,8 +317,9 @@ def test_plan_prefetch_max_auto_requests():
            for s in (0, 100, 200, 300)]
     reqs = hpd.plan_prefetch("auto", ivs, 50)
     assert len(reqs) <= hpd.MAX_AUTO_REQUESTS == 2
-    # playhead interval first, then ascending
-    assert reqs[0] == {"start_frame": 50, "end_frame": 100}
+    # playhead interval first (whole interval within the paused
+    # window's back margin), then ascending
+    assert reqs[0] == {"start_frame": 0, "end_frame": 100}
     assert reqs[1] == {"start_frame": 100, "end_frame": 200}
 
 
@@ -322,8 +329,14 @@ def test_plan_prefetch_lookahead_horizon():
            _iv(start=8000, end=8100, requires_rendered=True,
                proxy="n/a", original="ineligible")]
     reqs = hpd.plan_prefetch("auto", ivs, 1000)
-    # the far-future interval beyond the horizon is never reached
-    assert reqs == [{"start_frame": 1000, "end_frame": 1512}]
+    # the far-future interval beyond the horizon is never reached;
+    # the paused adaptive window is bounded by the back margin behind
+    # and lookahead+segment-cap ahead (P-6).
+    assert reqs == [{"start_frame": 1000 - hpd.PREFETCH_BACK_MARGIN_FRAMES,
+                     "end_frame": 1000 - hpd.PREFETCH_BACK_MARGIN_FRAMES
+                     + pvd.MAX_SEGMENT_FRAMES}]
+    assert hpd.plan_prefetch("auto", ivs, 1000, strategy="fixed") == [
+        {"start_frame": 1000, "end_frame": 1512}]
 
 
 # ── the serving route ───────────────────────────────────────────────

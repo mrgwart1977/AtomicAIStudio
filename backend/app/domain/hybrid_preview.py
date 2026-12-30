@@ -52,6 +52,21 @@ PROXY_STATES = ("ready", "partial", "missing", "n/a")
 PREFETCH_LOOKAHEAD_FRAMES = pvd.MAX_SEGMENT_FRAMES   # one window ahead
 MAX_AUTO_REQUESTS = 2        # outstanding auto requests per timeline
 
+# P-6 — preparation strategies for sustained long-form preview
+# (Package D/G). `adaptive` (the recommended default) tracks the
+# playhead direction: forward playback prepares ahead, reverse
+# scrubbing prepares behind, and a paused/editing playhead keeps a
+# small trailing margin so a resume or a short step-back does not
+# re-prepare. `fixed` preserves the P-5 forward-only window. `off`
+# disables automatic preparation entirely (manual renders only).
+PREFETCH_STRATEGIES = ("adaptive", "fixed", "off")
+DEFAULT_PREP_STRATEGY = "adaptive"
+#: Trailing margin behind a paused/editing playhead under `adaptive`
+#: (frames) — bounded; never applies while a direction is active.
+PREFETCH_BACK_MARGIN_FRAMES = 128
+#: Preparation directions the adaptive window accepts.
+PREP_DIRECTIONS = ("forward", "reverse", "paused")
+
 
 def contract_for(*, project_id: str, timeline_id: str,
                  timeline_revision: int, edl_sha256: str,
@@ -402,51 +417,111 @@ def coverage_doc(*, session, tl, storage,
             "reserve_bytes": pvd.RESERVE_BYTES,
             "prefetch_lookahead_frames": PREFETCH_LOOKAHEAD_FRAMES,
             "max_auto_requests": MAX_AUTO_REQUESTS,
+            # P-6 — sustained preparation policy surface (additive;
+            # strategy 'fixed' reproduces the original forward-only
+            # window exactly).
+            "prefetch_strategies": list(PREFETCH_STRATEGIES),
+            "default_preparation_strategy": DEFAULT_PREP_STRATEGY,
+            "prefetch_back_margin_frames": PREFETCH_BACK_MARGIN_FRAMES,
+            "preparation_directions": list(PREP_DIRECTIONS),
         },
     }
 
 
+def preparation_window(playhead: int, direction: int = 0,
+                       strategy: str = DEFAULT_PREP_STRATEGY
+                       ) -> tuple[int, int] | None:
+    """The half-open frame window [lo, hi) the bounded preparation
+    currently covers — pure and mirrored by
+    `hybridCoverage.ts#preparationWindow`.
+
+    `direction` is the caller's current travel: +1 forward playback,
+    -1 reverse scrubbing, 0 paused/editing. `adaptive` tracks it
+    (forward lookahead, reverse look-behind, paused keeps the bounded
+    back margin); `fixed` is the original forward-only window; `off`
+    covers nothing."""
+    if strategy == "off":
+        return None
+    if strategy == "adaptive" and direction < 0:
+        return (playhead - PREFETCH_LOOKAHEAD_FRAMES, playhead)
+    if strategy == "adaptive" and direction == 0:
+        return (playhead - PREFETCH_BACK_MARGIN_FRAMES,
+                playhead + PREFETCH_LOOKAHEAD_FRAMES)
+    return (playhead, playhead + PREFETCH_LOOKAHEAD_FRAMES)
+
+
+def obsolete_requests(issued: list[dict[str, int]], playhead: int,
+                      direction: int = 0,
+                      strategy: str = DEFAULT_PREP_STRATEGY
+                      ) -> list[dict[str, int]]:
+    """Issued automatic requests wholly outside the active
+    preparation window — reprioritization after a seek or direction
+    change leaves them obsolete; the caller cancels them through the
+    governed job-cancel path. Mirrored by
+    `hybridCoverage.ts#obsoleteRequests`."""
+    w = preparation_window(playhead, direction, strategy)
+    if w is None:
+        return [dict(r) for r in issued]
+    lo, hi = w
+    return [dict(r) for r in issued
+            if not (int(r["start_frame"]) < hi
+                    and int(r["end_frame"]) > lo)]
+
+
 def plan_prefetch(mode: str, intervals: list[dict[str, Any]],
                   playhead: int,
-                  outstanding_frames: int = 0) -> list[dict[str, int]]:
+                  outstanding_frames: int = 0,
+                  direction: int = 0,
+                  strategy: str = DEFAULT_PREP_STRATEGY
+                  ) -> list[dict[str, int]]:
     """The bounded playhead-aware prefetch plan — pure and mirrored
     by `hybridCoverage.ts#planPrefetch`.
 
     Priorities: (1) the interval containing the playhead, then
-    (2) intervals overlapping the directional lookahead window
-    [playhead, playhead + PREFETCH_LOOKAHEAD_FRAMES). Only
-    `rendered`-required intervals with no verified coverage are
-    requested under `auto`; `rendered` mode additionally requests
-    original-eligible missing coverage. `original`/`proxy` modes
-    never auto-request. Failed/stale rows are NOT auto-retried — a
-    failed generation needs an explicit user action (no automatic
-    retries outside bounded policy)."""
-    if mode not in ("auto", "rendered") or outstanding_frames \
-            >= PREFETCH_LOOKAHEAD_FRAMES:
+    (2) intervals overlapping the active preparation window in travel
+    order (forward: ascending start; reverse: descending end; paused:
+    ascending start). Only `rendered`-required intervals with no
+    verified coverage are requested under `auto`; `rendered` mode
+    additionally requests original-eligible missing coverage.
+    `original`/`proxy` modes and the `off` strategy never
+    auto-request. Failed/stale rows are NOT auto-retried — a failed
+    generation needs an explicit user action (no automatic retries
+    outside bounded policy)."""
+    w = preparation_window(playhead, direction, strategy)
+    if mode not in ("auto", "rendered") or w is None:
+        return []
+    lo, hi = w
+    if outstanding_frames >= PREFETCH_LOOKAHEAD_FRAMES:
         return []
     budget = PREFETCH_LOOKAHEAD_FRAMES - outstanding_frames
-    horizon = playhead + PREFETCH_LOOKAHEAD_FRAMES
     wants = {
         "auto": lambda iv: iv["requires_rendered"],
         "rendered": lambda iv: True,
     }[mode]
     targets = [iv for iv in intervals
                if iv["rendered"] in ("missing",)
-               and wants(iv) and iv["end"] > playhead
-               and iv["start"] < horizon]
+               and wants(iv) and iv["end"] > lo
+               and iv["start"] < hi]
     # Priority: the interval containing the playhead first, then
-    # ascending start order (deterministic).
-    targets.sort(key=lambda iv: (not (iv["start"] <= playhead
-                                      < iv["end"]), iv["start"]))
+    # travel order (deterministic).
+    targets.sort(key=lambda iv: (
+        not (iv["start"] <= playhead < iv["end"]),
+        -iv["end"] if direction < 0 else iv["start"]))
     reqs: list[dict[str, int]] = []
     for iv in targets:
-        s = (playhead if int(iv["start"]) <= playhead < int(iv["end"])
-             else int(iv["start"]))
-        # Clip each request to the segment bound AND the remaining
-        # prefetch budget — a larger uncovered interval gets a bounded
-        # forward window, not a refusal.
-        e = min(int(iv["end"]), s + pvd.MAX_SEGMENT_FRAMES,
-                s + budget)
+        # The requested span is the bounded slice of (iv ∩ window)
+        # nearest the playhead — forward takes the low end, reverse
+        # the high end (ending at the playhead when it contains it).
+        s0 = max(int(iv["start"]), lo)
+        e0 = min(int(iv["end"]), hi)
+        if e0 <= s0:
+            continue
+        if direction < 0:
+            s = max(s0, e0 - pvd.MAX_SEGMENT_FRAMES, e0 - budget)
+            e = e0
+        else:
+            s = s0
+            e = min(e0, s + pvd.MAX_SEGMENT_FRAMES, s + budget)
         if e <= s or len(reqs) >= MAX_AUTO_REQUESTS:
             break
         reqs.append({"start_frame": s, "end_frame": e})

@@ -29,6 +29,7 @@ import {
 import { PreviewTransport, type TransportState } from "./transport";
 import { visualProgramEnd } from "./frameMap";
 import type { Ctx2d } from "./compositor";
+import type { PrepStrategy } from "./hybridCoverage";
 
 /** P-3 — fixed profile menu (mirrors backend proxy.PROFILES). */
 const PROXY_PROFILES = [
@@ -142,6 +143,10 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
     { used: number; quota: number } | null>(null);
   const [segErr, setSegErr] = useState<string | null>(null);
   const [segBusy, setSegBusy] = useState(false);
+  /* P-6 — preparation strategy (adaptive recommended; the coverage
+   * doc's prefetch_strategies govern the valid set). */
+  const [prepStrategy, setPrepStrategy] =
+    useState<PrepStrategy>("adaptive");
 
   const getEngine = useCallback((): AudioPreviewEngine | null => {
     if (engine) return engine();
@@ -160,14 +165,42 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
     return coordRef.current;
   }, []);
 
+  /* P-6 — direction-aware sustained prefetch. The transport's
+   * per-frame seek callback is the throttled invocation point during
+   * playback (every PREFETCH_TICK_FRAMES); serialized seeks invoke
+   * with the travel direction so the adaptive window reprioritizes
+   * and obsolete issued requests cancel (never left running). */
+  const lastPrefetchAt = useRef(-1e9);
+  const lastSeekAt = useRef(-1);
+  const PREFETCH_TICK_FRAMES = 128;
+  const requestSegRef = useRef<(s: number, e: number,
+    origin?: string) => Promise<unknown>>(() => Promise.resolve());
+  const onTransportSeek = useCallback((f: number) => {
+    const prev = lastSeekAt.current;
+    lastSeekAt.current = f;
+    setEditFrame(f);
+    const t = transportRef.current;
+    const direction = t?.state === "playing" ? 1
+      : f === prev ? 0 : Math.sign(f - prev);
+    if (Math.abs(f - lastPrefetchAt.current) >= PREFETCH_TICK_FRAMES
+        || (t?.state !== "playing"
+            && Math.abs(f - prev) >= PREFETCH_TICK_FRAMES)) {
+      lastPrefetchAt.current = f;
+      coordRef.current?.maybePrefetch(
+        f, (s, e) => requestSegRef.current(s, e, "auto-preview"),
+        direction);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setEditFrame]);
+
   const transport = useCallback((): PreviewTransport => {
     if (!transportRef.current) {
       transportRef.current = new PreviewTransport(
         coord(), detail, projectId, getEngine,
-        { onSeek: setEditFrame, onState: setTstate });
+        { onSeek: onTransportSeek, onState: setTstate });
     }
     return transportRef.current;
-  }, [coord, detail, projectId, getEngine, setEditFrame]);
+  }, [coord, detail, projectId, getEngine, onTransportSeek]);
 
   /* P-3 — proxy rows for the selector + panel. Fetched on attach and
    * re-pulled when a proxy-lane job changes STATE (progress ticks ride
@@ -184,7 +217,7 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
         await c.refreshProxies(r.proxies);
         await c.refreshCoverage();
         c.maybePrefetch(useApp.getState().editFrame,
-          (s, e) => requestSeg(s, e));
+          (s, e) => requestSeg(s, e, "auto-preview"));
         void c.requestFrame(useApp.getState().editFrame);
       }
     } catch (e) {
@@ -220,7 +253,7 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
         // P-5 — bounded prefetch runs after coverage refresh only:
         // invocation is throttled by refresh events, never per-frame.
         c.maybePrefetch(useApp.getState().editFrame,
-          (s, e) => requestSeg(s, e));
+          (s, e) => requestSeg(s, e, "auto-preview"));
         void c.requestFrame(useApp.getState().editFrame);
       }
     } catch (e) {
@@ -249,9 +282,10 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
         profile: segmentProfile ?? "p720",
         revision: revisionOf(),
         origin,
-      }).then(() => undefined),
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [projectId, detail.id, segmentProfile]);
+  requestSegRef.current = requestSeg;
 
   /* P-5 — push the unified mode + quality into the coordinator. The
    * quality change re-fetches the coverage map (classification is
@@ -271,6 +305,12 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
       c.requestFrame(useApp.getState().editFrame));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [segmentProfile]);
+
+  /* P-6 — push the preparation strategy into the coordinator. */
+  useEffect(() => {
+    coord().setPreparationStrategy(prepStrategy);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prepStrategy]);
 
   /* Deletes commit synchronously (no job) — every governed commit
    * bumps the project revision, so it is the honest refresh trigger
@@ -358,6 +398,11 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
     segments, editFrame, segmentProfile ?? "p720");
   const segInFlight = segments.filter((s) => s.status === "generating");
   const covIntervals = coordRef.current?.coverageIntervals ?? [];
+  /* P-6 — live preparation status (read-only surface; the job list
+   * remains the authority). */
+  const prepStatus = coordRef.current?.preparationStatus()
+    ?? { strategy: prepStrategy, issued: 0, issuedRequests: [],
+      issuedJobs: [], generatingRows: 0, generatingFrames: 0 };
 
   /* Attach whenever the committed detail identity or revision changes —
    * the coordinator binds the exact revision; obsolete work is dropped
@@ -403,7 +448,7 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
     const w = window as unknown as Record<string, unknown>;
     w.__p1Preview = {
       coord: () => coordRef.current,
-      transport: () => transportRef.current,
+      transport: () => transport(),
       engine: () => getEngine(),
       canvas: () => canvasRef.current,
       detail: () => detail,
@@ -420,6 +465,26 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
       sourceFor: (n: number) => coord().sourceFor(n),
       decision: () =>
         coord().sourceFor(useApp.getState().editFrame),
+      /* P-6 — preparation introspection + bounded cancellation
+       * (read-only status; cancel is the governed job-cancel path
+       * for coordinator-issued auto requests only). */
+      preparation: () => coord().preparationStatus(),
+      cancelPreparation: () => coord().cancelPreparation(),
+      setPrepStrategy: (s: PrepStrategy) =>
+        coord().setPreparationStrategy(s),
+      /* P6-N — native-assisted decode-path selection (harness
+       * drives "off" | "prefer" | "assist"; read-back verifies). */
+      nativeMode: () => coord().nativeMode,
+      setNativeMode: (m: "off" | "prefer" | "assist") =>
+        coord().setNativeMode(m),
+      decodePaths: () => coord().decodePaths(),
+      /* P6-R — which element each bound drawable paints + its probe
+       * history (read-only; the harness reads it at failure rows). */
+      boundDrawables: () => coord().boundDrawableTestIds(),
+      probeHistory: () =>
+        (window as unknown as
+          { __p6probe?: Record<string, [number, string][]> })
+          .__p6probe ?? {},
     };
     return () => { delete w.__p1Preview; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -525,6 +590,29 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
                 <option key={p.id} value={p.id}>{p.label}</option>
               ))}
             </select>
+            {/* P-6 — preparation strategy: adaptive is the
+             * recommended default (direction-aware lookahead +
+             * bounded back margin); fixed is the P-5 forward-only
+             * window; off disables automatic preparation. */}
+            <select aria-label="Preparation strategy"
+              data-testid="prep-strategy"
+              className="rounded border border-line bg-panel px-1 py-0.5 text-[10px] text-muted"
+              value={prepStrategy}
+              onChange={(e) => setPrepStrategy(
+                e.target.value as PrepStrategy)}
+              title="Preview preparation — Adaptive prepares around the playhead in the direction of travel within bounded limits; Fixed prepares forward only; Off disables automatic preparation">
+              <option value="adaptive">Adaptive prep</option>
+              <option value="fixed">Fixed prep</option>
+              <option value="off">No auto prep</option>
+            </select>
+            {prepStatus.generatingRows + prepStatus.issued > 0 && (
+              <button data-testid="prep-cancel"
+                onClick={() => coordRef.current?.cancelPreparation()}
+                className="rounded border border-line px-1.5 py-0.5 text-[10px] text-muted hover:text-red disabled:opacity-40"
+                title="Cancel outstanding automatic preview preparation (manual renders are untouched)">
+                cancel prep
+              </button>
+            )}
             <button data-testid="render-segment"
               disabled={segBusy || visualEnd === 0}
               onClick={onRenderSegment}
@@ -559,6 +647,18 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
                 {fmtBytes(segStorage.used)} / {fmtBytes(segStorage.quota)}
               </span>
             )}
+            {/* P-6 — preparation status: outstanding auto requests,
+             * generating rows and their frame total at the active
+             * quality. */}
+            <span className="text-[10px] text-faint"
+              data-testid="prep-status"
+              title={`preparation strategy: ${prepStatus.strategy} — bounded lookahead, deduplicated requests, obsolete requests cancelled on reprioritization`}>
+              {prepStatus.generatingRows + prepStatus.issued > 0
+                ? `prep ${prepStatus.generatingRows} job`
+                  + `${prepStatus.generatingRows === 1 ? "" : "s"} · `
+                  + `${prepStatus.generatingFrames}f`
+                : ""}
+            </span>
             {videoAssetIds.length > 0 && (
               <button data-testid="proxy-panel-toggle"
                 onClick={() => setProxyPanel((v) => !v)}

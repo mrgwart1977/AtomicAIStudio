@@ -1,0 +1,163 @@
+{
+  "artifact": "p5-baseline-promotion",
+  "contract": "hybridpreview/v1",
+  "occurrence": "P5-QM",
+  "owner_authorization": "P5-QM directive (Option B) -- focused final qualification, controlled integration, definitive closeout: missing qualification reconciliation, exact-head merge of PR296, actual merged-main qualification, one backend P-5 promotion, one frontend P-5 promotion and one definitive P-5 closeout authorized only after actual merged-main qualification and installer provenance",
+  "actual_authority": {
+    "repository": "mrgwart1977/AtomicAIStudio",
+    "merged_main_commit": "f3d8595a4e2e3b4c1148801b5a2137084df7d3f7",
+    "merge_parents": [
+      "90e5775e83848b88b3a076ace68f0e0f33a9fa6e",
+      "d72f5516ed41980bec905186d4e59cea0c2f62af"
+    ],
+    "merge_tree": "5d720c540f91d462c2d37a3052c3a871feb6b86f",
+    "mergedAt": "2026-12-28T23:58:15Z",
+    "tested_merge_identity": "d38d403406b9afa12cb0e8b4643c03891e7b4e31",
+    "tree_equivalence": "merged tree == tested-merge tree == candidate head tree (5d720c54)"
+  },
+  "candidate_lineage": {
+    "pr": 296,
+    "branch": "impl/p5-hybrid-preview",
+    "worktree": "AtomicAIStudio-p5",
+    "final_candidate": "d72f5516ed41980bec905186d4e59cea0c2f62af",
+    "candidate_parents": [
+      "37e38cc2",
+      "90e5775e"
+    ],
+    "candidate_ci": {
+      "run": 52404740876,
+      "attempt": 1,
+      "event": "pull_request",
+      "result": "all executed jobs success; tauri-check + package path-skipped (honest, not installer-qualified)"
+    },
+    "preserved_defect_evidence": "G13 duplicate-prefetch-generation defect found and corrected on final head (d72f551 issued-request overlap dedupe); run-4 41/42 sole failure was harness field bug (kind vs adapter_id); product condition verified run-5 jobs=1 + isolated DB forensics; WV2 split-evidence runs 4+5 on identical code preserved, never reclassified"
+  },
+  "merged_main_ci": {
+    "run": 52412817848,
+    "attempt": 1,
+    "event": "push",
+    "created": "2026-12-28T23:58:18Z",
+    "jobs_13_all_executed_success": [
+      "changes",
+      "frontend",
+      "tauri-check",
+      "backend (3.12) shard 0",
+      "backend (3.12) shard 1",
+      "backend (3.12) shard 2",
+      "backend (3.12)",
+      "backend (3.14) shard 0",
+      "backend (3.14) shard 1",
+      "backend (3.14) shard 2",
+      "backend (3.14)",
+      "package",
+      "governance-accept"
+    ],
+    "package_executed": true,
+    "tauri_check_executed": true,
+    "zero_unhandled_frontend_errors": true,
+    "governance_accept": "ci-accept/v2 disposition PASS, all five job groups applicable+success, zero failures",
+    "path_classification": "push event, 17 files classified, all groups applicable -- zero path-skips"
+  },
+  "canonical_identities": {
+    "backend_canonical_count_per_interpreter": 5965,
+    "canonical_set_sha256": "7a0348c87a7ed820277e057e8b7ce2abcbae714dd04df868488645e518147e5a",
+    "canonical_order_sha256": "a5afa0d1f750112393fda5f85c57735dbbf98f4154c50c0836a4d687aeaff4be",
+    "plan_sha256": "981d3f981ddba33bd725493a5 (partition-sha256-be64modn/v1, n=3)",
+    "shard_partition": [
+      1994,
+      1957,
+      2014
+    ],
+    "frontend": {
+      "tests": 1333,
+      "files": 85
+    },
+    "membership_delta_vs_p4": {
+      "additions": 24,
+      "removals": 0,
+      "added_files": [
+        "tests/test_p5_hybrid_preview.py (24 nodes -- hybrid contract, deterministic source selection, coverage map, bounded prefetch, mixed-source transport)"
+      ]
+    },
+    "frontend_delta_vs_p4": "+34 tests / +1 file (hybridSelect.test.ts) vs baseline 1,299/84",
+    "migration_head": "0038_p4",
+    "migration_predecessor": "0037_i4",
+    "backup_format_version": 13
+  },
+  "actual_execution_results": {
+    "interpreters": [
+      "3.12",
+      "3.14"
+    ],
+    "canonical_nodes_per_interpreter": 5965,
+    "passed_per_interpreter": 5955,
+    "skipped_per_interpreter": 10,
+    "failed": 0,
+    "note": "node-level union evidence from merged-main run 52412817848; identical on both interpreters; shard headers assert commit f3d8595a / tree 5d720c54; union partition-verify result no-structural-failures, session exit 0, zero violations, enforce mode",
+    "skip_identities": {
+      "inherited_conditionals_10": [
+        "tests/test_c15_cli_detect.py::test_symlink_rejected (skipif win32)",
+        "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+        "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch (runtime pytest.skip)",
+        "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused (skipif non-posix)",
+        "tests/test_m3.py::test_release_resolution_real_github (ATOMIC_TEST_NETWORK opt-in)",
+        "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness (requires_sd_server)",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped (requires_sd_server)",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop (requires_sd_server)",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails (requires_sd_server)",
+        "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained (requires_sd_server)"
+      ],
+      "all_unprotected_non_protected_members": true,
+      "none_introduced_or_altered_by_p5": true,
+      "identical_to_p4_merged_main_skip_set": true
+    }
+  },
+  "protected_obligations": {
+    "manifest_membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a (2190 nodes / 23 files -- byte-preserved across the merge)",
+    "disposition_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b (byte-preserved)",
+    "union_verification": "enforce mode, no-structural-failures, session exit 0 on both interpreters (partition-verify-backend-312-union.json + partition-verify-backend-314-union.json, run 52412817848); all protected members passed or held approved conditional dispositions",
+    "mandatory_inventory": "inherited invariant 394 (deselected non-canonical per shard as designed); P-5 shard deselects exactly canonical-minus-shard (3971/4008/3951); environment inventory sha256 86914429c1fd60e5b6259fdd238f860f7c7e50f47b405f20dbd205dcc73c5673 via designated reference",
+    "governance_accept_merged_main": "success (ci-accept/v2 disposition PASS, run 52412817848 attempt 1)"
+  },
+  "installer_provenance": {
+    "artifact_name": "atomic-dream-engine-nsis",
+    "artifact_id": 18099959300,
+    "archive_filename": "atomic-dream-engine-nsis.zip",
+    "archive_bytes": 77230168,
+    "archive_sha256": "86ed10b28fc475970465c007bd351406299177969250d75d1eb00277311dca82",
+    "installer_executable": "Atomic Dream Engine_0.1.0_x64-setup.exe",
+    "installer_bytes": 77225684,
+    "installer_sha256": "f2e9a7069fe467fdfb417d0d2af8ff15755cdf8fe423f544669d45a5b24d7ea6",
+    "source": "merged-main run 52412817848 package job, NSIS bundle",
+    "ci_association": "run 52412817848 commit f3d8595a4e2e3b4c1148801b5a2137084df7d3f7",
+    "installer_execution": "not authorized -- not performed"
+  },
+  "promotion": {
+    "backend": "P-5 effective: 5,965 canonical nodes per interpreter (3.12 + 3.14), migration head 0038_p4 (unchanged), backup format v13",
+    "frontend": "P-5 effective: 1,333 tests / 85 files",
+    "promoted_from": "P-4 effective (5,941/interpreter, 1,299/84, migration 0038_p4, backup v13)",
+    "promotion_record_location": "retained evidence only -- docs/i4-evidence/apprun-p5-qm/p5-promotion-record.json (repository publication deferred to a separately authorized successor development PR; no additional PR created)"
+  },
+  "corrections_exercised": {
+    "duplicate_prefetch_generation": "two concurrent attach-prefetch ops.preview.render jobs ~350 ms apart committed identical renders; row fingerprint dedupe blocked the row, not the generation; closed with a client-side issued-request set in coordinator.ts, overlap-based matching pruned on covering-row observation (d72f551 + coordinator.test.ts regression)"
+  },
+  "findings": {
+    "p5_f01": "OPEN -- duplicate-prefetch-generation defect; consequence reconciled in coverage: correction verified on final source (run-5 ops.preview.render jobs=1 PASS; run-4/5 DB exactly one attach job); no formal closure",
+    "p5_f02": "OPEN -- A/V measurement-reporting reservation; consequence reconciled in coverage: fixture 24/1 fps (frame 41.667 ms), method |transport.frame() - engine().positionS() x 24|, run-4 roster 9 samples f65-f102 across rendered->proxy boundary @60, max 38 ms = 0.91 frames -- below one frame at tested fps; P4-QM <8 ms preserved historical",
+    "p4_f01_f09": "OPEN -- preserved unchanged; no retrospective compliance claimed",
+    "historical": "all I1/I2/I3/I4/I5 and P-1/P-2/P-3/P-4 findings, limitations and dispositions preserved unchanged; no formal closure exercised (0)"
+  },
+  "limitations": "WV2 launch budget exhausted at 8/8 -- final-source evidence is split across runs 4+5 on identical code (run-4 covered steps 9-13, run-5 covered corrected G13 check); run-5 terminated at step 9 on harness transient __p1Preview remount gap (harness-level, not product); P5-L01..L17 preserved individually; installer execution not authorized; standing restrictions unchanged",
+  "chronology": {
+    "directive_retained": "docs/i4-evidence/apprun-p5-qm/p5-qm-directive.md sha256 2994ee0751e0ead99d3db345149f530f23c205ab36f111e8e81267ff23ec75e5 (43,445 B / 1,089 lines); original P-5 directive docs/i4-evidence/apprun-p5/p5-directive.md sha256 8712c3019d611a3563ab21162aa6340ee829e8b8c4708450b783b1ae4b1dbfcb (53,411 B / 1,375 lines) reverified byte-identical; 36-gate annex sha256 4366b3e3 (verbatim)",
+    "transitions": "zero corrective operations exercised under P5-QM (no commits/pushes/reversions/transitions/renders/WV2/backend-exec/frontend-exec); one conditional exact-head merge exercised",
+    "merge": "exact-head merge via --match-head-commit d72f5516ed41980bec905186d4e59cea0c2f62af -> merge commit f3d8595a4e2e3b4c1148801b5a2137084df7d3f7 at 2026-12-28T23:58:15Z",
+    "promotions": "backend + frontend P-5 promotions exercised 2026-12-28 after merged-main all-13-job success and installer provenance",
+    "record_written": "2026-12-28, post merged-main qualification"
+  },
+  "closeout": {
+    "disposition": "definitive P-5 closeout exercised once",
+    "outcome": "P5-QM-A",
+    "standing_restrictions": "all preserved: no P-6 or successor progression; all historical findings OPEN; no promotion from candidate CI; no I1-I5/P-1-P-4 repromotion; protected membership/policy unchanged; installer execution never authorized"
+  }
+}

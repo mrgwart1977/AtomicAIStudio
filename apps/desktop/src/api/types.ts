@@ -899,6 +899,11 @@ export interface PreviewCoverageDoc {
     reserve_bytes: number;
     prefetch_lookahead_frames: number;
     max_auto_requests: number;
+    /** P-6 — sustained preparation policy surface (additive). */
+    prefetch_strategies: string[];
+    default_preparation_strategy: string;
+    prefetch_back_margin_frames: number;
+    preparation_directions: string[];
   };
 }
 

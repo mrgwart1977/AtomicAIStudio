@@ -9,8 +9,8 @@ import time
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, WebSocket, WebSocketDisconnect, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, WebSocket, WebSocketDisconnect, status
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.exc import OperationalError
@@ -3993,6 +3993,17 @@ def follow_eval(timeline_id: str,
     return out
 
 
+@api_router.get("/api/projects/{project_id}/native-decode/stats")
+def native_decode_stats(
+    project: Project = Depends(get_project),
+):
+    """P6-N §10 — actual resource counters + the mechanical limits.
+    Registered before the {etype} catch-alls (literal routes must
+    precede them — see the bibles note below)."""
+    from app.domain import native_decode as nd
+    return nd.REGISTRY.stats()
+
+
 # ---------- bibles ----------
 # NOTE: registered after all literal /api/projects/{id}/<name> routes —
 # FastAPI matches in order and {etype} would otherwise shadow them.
@@ -4058,6 +4069,243 @@ def entity_versions(
         .where(EntityRevision.entity_type == etype, EntityRevision.entity_id == entity_id)
         .order_by(EntityRevision.revision.desc())
     ).scalars().all()
+
+
+# ---------- P6-N — native-assisted verified frame delivery ----------
+
+def _nf_rep(db: Session, request: Request, project_id: str,
+            rep: dict) -> tuple[Path, str]:
+    """Resolve the request's representation identity to
+    (cas path, content sha256). Project isolation, stale-revision and
+    integrity refusals are server-side — the contract's claimed sha is
+    verified against the current row, never trusted."""
+    from app.db.models import AssetFile, PreviewSegment
+    from app.domain import preview as pvd
+    from app.domain import proxy as pxd
+    storage = request.app.state.storage
+    kind = rep.get("kind")
+    if kind == "original":
+        a = db.get(Asset, rep.get("asset_id") or "")
+        if a is None or a.project_id != project_id:
+            raise HTTPException(404, "asset not found in this project")
+        ver = db.get(AssetVersion, a.current_version_id)
+        sha = ver.sha256 if ver else a.sha256
+        if rep.get("sha256") and rep["sha256"] != sha:
+            raise HTTPException(
+                409, "source version moved — the request binds a "
+                     "superseded content fingerprint")
+        path = storage.asset_path(db, a)
+        if path is None or not path.exists():
+            raise HTTPException(404, "source file missing on disk")
+        return path, sha
+    if kind == "proxy":
+        row = db.get(MediaProxy, rep.get("proxy_id") or "")
+        if row is None or row.project_id != project_id:
+            raise HTTPException(404, "proxy not found in this project")
+        if row.status != "ready" or pxd.is_stale(db, row):
+            raise HTTPException(409, "proxy is not servable "
+                                     f"({row.status})")
+        if rep.get("sha256") and rep["sha256"] != row.proxy_sha256:
+            raise HTTPException(409, "proxy content fingerprint mismatch")
+        v = pxd.verify_blob(db, storage, row.proxy_sha256)
+        if v != "ok":
+            raise HTTPException(409, f"proxy blob integrity: {v}")
+        af = db.get(AssetFile, row.proxy_sha256)
+        path = storage.file_path(db, af)
+        if not path.exists():
+            raise HTTPException(404, "proxy blob missing on disk")
+        return path, row.proxy_sha256
+    if kind == "segment":
+        row = db.get(PreviewSegment, rep.get("segment_id") or "")
+        if row is None or row.project_id != project_id:
+            raise HTTPException(404, "preview segment not found in this "
+                                     "project")
+        if row.status != "ready":
+            raise HTTPException(409, f"preview segment is {row.status}")
+        cur = _current_edl_sha(db, project_id, row.timeline_id)
+        if cur is None or pvd.is_stale(row, cur):
+            raise HTTPException(409, "preview segment is stale")
+        if rep.get("sha256") and rep["sha256"] != row.segment_sha256:
+            raise HTTPException(409, "segment content fingerprint mismatch")
+        v = pvd.verify_blob(db, storage, row.segment_sha256)
+        if v != "ok":
+            raise HTTPException(409, f"segment blob integrity: {v}")
+        af = db.get(AssetFile, row.segment_sha256)
+        path = storage.file_path(db, af)
+        if not path.exists():
+            raise HTTPException(404, "segment blob missing on disk")
+        return path, row.segment_sha256
+    raise HTTPException(422, f"unknown representation kind {kind!r}")
+
+
+def _nf_headers(res: dict, req: dict, sha: str) -> dict[str, str]:
+    return {
+        "X-NF-Contract": "native-frame/v1",
+        "X-NF-Source-Frame": str(res["frame"]),
+        "X-NF-Requested-Frame": str(req.get("source_frame")),
+        "X-NF-Source-Sha": sha,
+        "X-NF-Width": str(res["w"]), "X-NF-Height": str(res["h"]),
+        "X-NF-Elapsed-Ms": str(res.get("elapsed_ms", 0)),
+        "X-NF-Gen": str(req.get("request_gen", "")),
+    }
+
+
+def _nf_check_contract(db: Session, project: Project, body: dict) -> dict:
+    """Contract + bound checks shared by the one-shot and session paths.
+    Returns the request dict on success — every refusal is an honest
+    4xx, never a substituted frame."""
+    from app.db.models import Timeline
+    if body.get("contract") != "native-frame/v1":
+        raise HTTPException(422, "contract must be native-frame/v1")
+    tl = db.get(Timeline, body.get("timeline_id") or "")
+    if tl is None or tl.project_id != project.id:
+        raise HTTPException(404, "timeline not found in this project")
+    rev = body.get("timeline_revision")
+    if rev is not None and int(rev) != tl.revision:
+        raise HTTPException(409, "timeline revision moved — re-bind")
+    n = body.get("source_frame")
+    if not isinstance(n, int) or n < 0:
+        raise HTTPException(422, "source_frame must be a non-negative int")
+    w, h = body.get("width"), body.get("height")
+    if not (isinstance(w, int) and isinstance(h, int)
+            and 0 < w <= 1920 and 0 < h <= 1080):
+        raise HTTPException(
+            422, "width/height must be positive ints within 1920x1080")
+    return body
+
+
+@api_router.post("/api/projects/{project_id}/native-frame")
+def native_frame(
+    request: Request, body: dict = Body(...),
+    project: Project = Depends(get_project), db: Session = Depends(get_db),
+):
+    """P6-N N1 — one-shot exact-frame delivery: decode ONE verified
+    source frame of an admitted representation (original asset, proxy
+    or rendered segment) and return raw RGBA. The response's
+    X-NF-Source-Frame is the decoded frame's OWN pts-derived index —
+    established, never inferred."""
+    from app.domain import native_decode as nd
+    body = _nf_check_contract(db, project, body)
+    rep = body.get("representation") or {}
+    path, sha = _nf_rep(db, request, project.id, rep)
+    if not nd.free_space_ok(path):
+        raise HTTPException(503, "free-space reserve violated — decode "
+                                 "refused")
+    probe = nd.probe_source(path, sha)
+    if not probe.cfr:
+        raise HTTPException(
+            422, "non-CFR source — exact frame-index mapping is "
+                 "unestablished; use a qualified representation")
+    if (int(body.get("fps_num") or 0), int(body.get("fps_den") or 0)) \
+            != (probe.fps.numerator, probe.fps.denominator):
+        raise HTTPException(
+            409, f"fps claim {body.get('fps_num')}/{body.get('fps_den')} "
+                 f"!= probed {probe.fps.numerator}/{probe.fps.denominator}")
+    token = body.get("cancel_token") or ""
+    cancel_ev = nd.register_cancel(token) if token else None
+    try:
+        with nd.admitted():
+            res = nd.decode_frame(
+                path, probe, int(body["source_frame"]),
+                int(body["width"]), int(body["height"]), cancel_ev)
+    except nd.NativeDecodeError as e:
+        raise HTTPException(422, str(e)) from None
+    finally:
+        if token:
+            nd.release_cancel(token)
+    return Response(content=res["rgba"],
+                    media_type="application/octet-stream",
+                    headers=_nf_headers(res, body, sha))
+
+
+@api_router.post("/api/projects/{project_id}/native-frame/cancel")
+def native_frame_cancel(
+    body: dict = Body(...),
+    project: Project = Depends(get_project),
+):
+    """P6-N — cancellation identity: set the cancel event of a pending
+    decode so its supervised ffmpeg terminates inside the deadline."""
+    from app.domain import native_decode as nd
+    return {"cancelled": nd.cancel(str(body.get("cancel_token") or ""))}
+
+
+@api_router.post("/api/projects/{project_id}/native-sessions")
+def native_session_open(
+    request: Request, body: dict = Body(...),
+    project: Project = Depends(get_project), db: Session = Depends(get_db),
+):
+    """P6-N N2 — bounded persistent decode session anchored at a source
+    frame; sequential reads stream verified frames from one process."""
+    from app.domain import native_decode as nd
+    body = _nf_check_contract(db, project, body)
+    rep = body.get("representation") or {}
+    path, sha = _nf_rep(db, request, project.id, rep)
+    probe = nd.probe_source(path, sha)
+    if not probe.cfr:
+        raise HTTPException(
+            422, "non-CFR source — exact frame-index mapping is "
+                 "unestablished; use a qualified representation")
+    try:
+        with nd.admitted():
+            s = nd.REGISTRY.open(project.id, path, probe,
+                                 int(body["source_frame"]),
+                                 int(body["width"]), int(body["height"]))
+    except nd.NativeDecodeError as e:
+        raise HTTPException(422, str(e)) from None
+    return {"session_id": s.id, "anchor": s.anchor,
+            "width": s.w, "height": s.h,
+            "source_sha256": sha}
+
+
+@api_router.post("/api/projects/{project_id}/native-sessions/{session_id}/frame")
+def native_session_frame(
+    session_id: str, body: dict = Body(...),
+    project: Project = Depends(get_project),
+):
+    """P6-N — deliver the verified frame `source_frame` from an open
+    session. Backward targets refuse — re-anchor a new session."""
+    from app.domain import native_decode as nd
+    n = body.get("source_frame")
+    if not isinstance(n, int) or n < 0:
+        raise HTTPException(422, "source_frame must be a non-negative int")
+    s = nd.REGISTRY.get(session_id)
+    if s is None:
+        raise HTTPException(404, "decode session not found")
+    token = body.get("cancel_token") or ""
+    cancel_ev = nd.register_cancel(token) if token else None
+    try:
+        with nd.admitted():
+            res = s.read(n, timeout_s=float(
+                body.get("timeout_s") or nd.FRAME_READ_TIMEOUT_S),
+                cancel=cancel_ev)
+    except nd.NativeDecodeError as e:
+        raise HTTPException(422, str(e)) from None
+    finally:
+        if token:
+            nd.release_cancel(token)
+    return Response(content=res["rgba"],
+                    media_type="application/octet-stream",
+                    headers={
+                        "X-NF-Contract": "native-frame/v1",
+                        "X-NF-Source-Frame": str(res["frame"]),
+                        "X-NF-Requested-Frame": str(n),
+                        "X-NF-Session": session_id,
+                        "X-NF-Width": str(res["w"]),
+                        "X-NF-Height": str(res["h"]),
+                        "X-NF-Elapsed-Ms": str(res.get("elapsed_ms", 0)),
+                        "X-NF-Skipped": str(res.get("skipped", 0)),
+                    })
+
+
+@api_router.delete("/api/projects/{project_id}/native-sessions/{session_id}")
+def native_session_close(
+    session_id: str,
+    project: Project = Depends(get_project),
+):
+    """P6-N — explicit resource release: terminate the supervised
+    decoder inside the cancellation deadline."""
+    from app.domain import native_decode as nd
+    return {"closed": nd.REGISTRY.close(session_id)}
 
 
 # ---------- websocket ----------

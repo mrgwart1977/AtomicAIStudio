@@ -192,6 +192,9 @@ export interface AssistantSession {
     /** P-5 — the plan asks for an honest coverage explanation at the
      * playhead; the panel reads the live coverage map. */
     coverage?: boolean;
+    /** P-6 — the plan asks to cancel outstanding automatic preview
+     * preparation (coordinator-issued jobs only; presentation-level). */
+    cancelPreparation?: boolean;
     /** tl frame the plan was pinned to (interpret-time playhead). */
     pinnedFrame: number;
     timelineId: string;

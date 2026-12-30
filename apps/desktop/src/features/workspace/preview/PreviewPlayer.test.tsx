@@ -163,4 +163,34 @@ describe("PreviewPlayer", () => {
       expect(screen.getByTestId("preview-state").textContent)
         .toBe("idle"));
   });
+
+  it("P-6 — preparation strategy control + hook surfaces", async () => {
+    render(createElement(PreviewPlayer,
+      { detail: DETAIL(), projectId: "p" }));
+    await waitFor(() =>
+      expect(screen.getByTestId("preview-state").textContent)
+        .toBe("ready"));
+    // Adaptive is the recommended default; all three strategies are
+    // offered and pushed into the coordinator.
+    const sel = screen.getByTestId(
+      "prep-strategy") as HTMLSelectElement;
+    expect(sel.value).toBe("adaptive");
+    expect([...sel.options].map((o) => o.value))
+      .toEqual(["adaptive", "fixed", "off"]);
+    const hook = w().__p1Preview as {
+      preparation?: () => { strategy: string; issued: number };
+      setPrepStrategy?: (s: "adaptive" | "fixed" | "off") => void;
+      cancelPreparation?: () => void;
+    } | undefined;
+    expect(hook?.preparation?.().strategy).toBe("adaptive");
+    hook?.setPrepStrategy?.("fixed");
+    expect(hook?.preparation?.().strategy).toBe("fixed");
+    // With no issued preparation requests, cancellation is a no-op —
+    // no governed cancel POST fires.
+    apiFetch.mockClear();
+    hook?.cancelPreparation?.();
+    expect(apiFetch.mock.calls.filter((c) =>
+      String(c[0]).includes("/cancel"))).toHaveLength(0);
+    expect(screen.getByTestId("prep-status")).toBeTruthy();
+  });
 });

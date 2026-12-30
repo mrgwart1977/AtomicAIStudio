@@ -29,6 +29,51 @@ export interface PrefetchRequest {
   end_frame: number;
 }
 
+/** P-6 — preparation strategies (mirrors PREFETCH_STRATEGIES):
+ * `adaptive` tracks travel direction (forward lookahead / reverse
+ * look-behind / paused keeps a bounded back margin); `fixed` is the
+ * original forward-only window; `off` disables automatic
+ * preparation. */
+export type PrepStrategy = "adaptive" | "fixed" | "off";
+
+/** Mirrors hybrid_preview.preparation_window EXACTLY — the half-open
+ * window [lo, hi) the bounded preparation currently covers.
+ * direction: +1 forward, -1 reverse, 0 paused/editing. `limits`
+ * carries lookahead + backMargin. */
+export function preparationWindow(
+  playhead: number,
+  direction: number,
+  strategy: PrepStrategy,
+  limits: { lookahead: number; backMargin: number },
+): [number, number] | null {
+  if (strategy === "off") return null;
+  if (strategy === "adaptive" && direction < 0) {
+    return [playhead - limits.lookahead, playhead];
+  }
+  if (strategy === "adaptive" && direction === 0) {
+    return [playhead - limits.backMargin, playhead + limits.lookahead];
+  }
+  return [playhead, playhead + limits.lookahead];
+}
+
+/** Mirrors hybrid_preview.obsolete_requests EXACTLY — issued
+ * automatic requests wholly outside the active preparation window;
+ * reprioritization after a seek/direction change leaves them
+ * obsolete (the caller cancels through the governed job-cancel
+ * path). */
+export function obsoleteRequests(
+  issued: PrefetchRequest[],
+  playhead: number,
+  direction: number,
+  strategy: PrepStrategy,
+  limits: { lookahead: number; backMargin: number },
+): PrefetchRequest[] {
+  const w = preparationWindow(playhead, direction, strategy, limits);
+  if (w === null) return issued.map((r) => ({ ...r }));
+  const [lo, hi] = w;
+  return issued.filter((r) => !(r.start_frame < hi && r.end_frame > lo));
+}
+
 /** Mirrors hybrid_preview.plan_prefetch EXACTLY.
  *
  * Targets: only intervals with NO rendered coverage in flight
@@ -36,9 +81,11 @@ export interface PrefetchRequest {
  * (never re-requested), 'failed'/'stale' rows are never auto-retried
  * (a failed generation needs an explicit user action). Mode gating:
  * auto → rendered-required intervals only; rendered → all uncovered
- * intervals; original/proxy → nothing. Order: the playhead interval
- * first, then ascending start. Each request is clipped to
- * `max_segment_frames` AND the remaining lookahead budget.
+ * intervals; original/proxy → nothing; `off` strategy → nothing.
+ * Order: the playhead interval first, then travel order (forward:
+ * ascending start; reverse: descending end). Each request is the
+ * bounded slice of (interval ∩ window) nearest the playhead,
+ * clipped to `max_segment_frames` AND the remaining budget.
  */
 export function planPrefetch(
   mode: HybridMode,
@@ -48,28 +95,39 @@ export function planPrefetch(
     lookahead: number;
     maxAuto: number;
     maxSegmentFrames: number;
+    backMargin: number;
   },
   outstandingFrames = 0,
+  direction = 0,
+  strategy: PrepStrategy = "adaptive",
 ): PrefetchRequest[] {
-  if (mode !== "auto" && mode !== "rendered") return [];
+  const w = preparationWindow(playhead, direction, strategy, limits);
+  if ((mode !== "auto" && mode !== "rendered") || w === null) return [];
+  const [lo, hi] = w;
   let budget = limits.lookahead - outstandingFrames;
   if (budget <= 0) return [];
-  const horizon = playhead + limits.lookahead;
   const wants = (iv: CoverageInterval) =>
     mode === "auto" ? iv.requires_rendered : true;
   const targets = ivs.filter((iv) =>
     iv.rendered === "missing" && wants(iv)
-    && iv.end > playhead && iv.start < horizon);
+    && iv.end > lo && iv.start < hi);
   targets.sort((a, b) =>
     Number(!(a.start <= playhead && playhead < a.end))
       - Number(!(b.start <= playhead && playhead < b.end))
-    || a.start - b.start);
+    || (direction < 0 ? b.end - a.end : a.start - b.start));
   const reqs: PrefetchRequest[] = [];
   for (const iv of targets) {
-    const s = iv.start <= playhead && playhead < iv.end
-      ? playhead : iv.start;
-    const e = Math.min(iv.end, s + limits.maxSegmentFrames,
-      s + budget);
+    const s0 = Math.max(iv.start, lo);
+    const e0 = Math.min(iv.end, hi);
+    if (e0 <= s0) continue;
+    let s: number, e: number;
+    if (direction < 0) {
+      s = Math.max(s0, e0 - limits.maxSegmentFrames, e0 - budget);
+      e = e0;
+    } else {
+      s = s0;
+      e = Math.min(e0, s + limits.maxSegmentFrames, s + budget);
+    }
     if (e <= s || reqs.length >= limits.maxAuto) break;
     reqs.push({ start_frame: s, end_frame: e });
     budget -= e - s;

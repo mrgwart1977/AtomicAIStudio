@@ -1,0 +1,5 @@
+The lead must stay below one frame:
+ * presented = floor(clock + lead − lag), so a lead <1 can never
+ * overshoot the window's f+1 edge while it widens the trailing
+ * slack a decode-starved element may absorb. */
+export const PRESENT_LEAD_FRAMES = 0.75;

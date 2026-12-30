@@ -125,7 +125,8 @@ def _resume_main_thread(pid: int) -> None:
 def spawn_supervised(argv: list[str], *, env: dict | None = None,
                      cwd: str | None = None,
                      stdout=subprocess.PIPE,
-                     stdin=None) -> subprocess.Popen:
+                     stdin=None,
+                     stderr=subprocess.STDOUT) -> subprocess.Popen:
     """Spawn a worker suspended → assign to a kill-on-close Job Object →
     resume. Eliminates the spawn-to-assignment race entirely and FAILS
     CLOSED: if supervision can't be established the worker never runs.
@@ -133,11 +134,11 @@ def spawn_supervised(argv: list[str], *, env: dict | None = None,
     CREATE_SUSPENDED = 0x00000004
     if not _IS_WINDOWS:
         proc = subprocess.Popen(argv, env=env, cwd=cwd, stdin=stdin,
-                                stdout=stdout, stderr=subprocess.STDOUT)
+                                stdout=stdout, stderr=stderr)
         _live_workers.add(proc.pid)
         return proc
     proc = subprocess.Popen(argv, env=env, cwd=cwd, stdin=stdin,
-                            stdout=stdout, stderr=subprocess.STDOUT,
+                            stdout=stdout, stderr=stderr,
                             creationflags=CREATE_SUSPENDED)
     try:
         job = _create_kill_on_close_job()

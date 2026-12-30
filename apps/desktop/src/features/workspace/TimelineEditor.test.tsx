@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { createElement } from "react";
 import { TimelineEditor } from "./TimelineEditor";
+import { useApp } from "../../stores/appStore";
 import type { TimelineClip, TimelineDetail, TimelineTrack } from "../../api/types";
 
 const apiFetch = vi.fn();
@@ -1021,5 +1022,28 @@ describe("TimelineEditor", () => {
     const ruler = screen.getByTestId("timeline-ruler");
     expect(ruler.getAttribute("role")).toBe("slider");
     expect(ruler.getAttribute("aria-valuetext")).toContain("Playhead");
+  });
+
+  it("P-6: audio-driven playhead publishes floor(pos*fps) — the same "
+    + "normalization the transport and the store use", async () => {
+    setup();
+    const eng = (window as unknown as Record<string, {
+      engineRef: { current: {
+        state: string; positionS: () => number;
+        onStateChange: ((s: string) => void) | null } | null } }>)
+      .__n2fPreview.engineRef.current!;
+    /* Both playback paths share this engine: the transport publishes
+     * floor(positionS*fps) through onSeek→setEditFrame while this
+     * rAF driver publishes the playhead locally. At a ≥.5 fractional
+     * position a round-vs-floor disagreement here flapped the shared
+     * store ±1 every tick — the sustained-write echo that tripped
+     * React's maximum-update-depth guard mid-run (~f900, ~50s in). */
+    eng.state = "playing";
+    eng.positionS = () => 100.75 / 24;   // frame 100.75 @24fps
+    await waitFor(() => expect(eng.onStateChange).toBeTruthy());
+    eng.onStateChange!("playing");
+    await waitFor(() =>
+      expect(useApp.getState().editFrame).toBe(100));
+    useApp.setState({ editFrame: 0 });
   });
 });

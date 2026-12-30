@@ -603,6 +603,19 @@ export function AssistantPanel() {
   const applyPreviewMode = () => {
     const r = session.previewRequest;
     if (!r) return;
+    /* P-6 — cancel outstanding automatic preparation through the
+     * coordinator's governed job-cancel path (presentation-level:
+     * only coordinator-issued auto jobs; manual renders untouched). */
+    if (r.cancelPreparation) {
+      const w = window as unknown as {
+        __p1Preview?: { cancelPreparation?: () => void } };
+      w.__p1Preview?.cancelPreparation?.();
+      patchSession({ previewRequest: null,
+        note: "outstanding preview preparation cancelled — manual "
+          + "renders, verified coverage and the timeline are "
+          + "untouched" });
+      return;
+    }
     const st = useApp.getState();
     if (r.mode) st.setPreviewMode(r.mode);
     if (r.profile) st.setPreviewSegmentProfile(
@@ -785,7 +798,7 @@ export function AssistantPanel() {
         understood: pi.understood,
         issues: [...pi.issues, ...pPlan.issues] });
       if (pPlan.ok && (pPlan.command || pPlan.mode != null
-                       || pPlan.coverage)) {
+                       || pPlan.coverage || pPlan.cancelPreparation)) {
         const discarded = discardAssistantStaged();
         setPreviewStepProposal(null);
         patchSession({
@@ -797,6 +810,7 @@ export function AssistantPanel() {
             startFrame: pPlan.startFrame, endFrame: pPlan.endFrame,
             profile: pPlan.profile,
             mode: pPlan.mode, coverage: pPlan.coverage,
+            cancelPreparation: pPlan.cancelPreparation,
             pinnedFrame: pinFrame, timelineId: detail.id },
           note: discarded ?? (pPlan.explain.join(" ") || null),
           ...(discarded ? { stagedOpsJson: null } : {}) });
@@ -1733,7 +1747,9 @@ export function AssistantPanel() {
                     onClick={applyPreviewMode}
                     className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
                     data-testid="assistant-preview-apply">
-                    Apply — set preview selection
+                    {session.previewRequest.cancelPreparation
+                      ? "Apply — cancel preparation"
+                      : "Apply — set preview selection"}
                   </button>
                   <button disabled={busy}
                     onClick={cancelPreviewPlan}
@@ -1744,8 +1760,12 @@ export function AssistantPanel() {
                   </button>
                 </div>
                 <p className="mt-1 text-[9px] text-faint">
-                  changes the preview source preference only — the
-                  timeline, proxies and segments are untouched
+                  {session.previewRequest.cancelPreparation
+                    ? "cancels outstanding automatic preparation jobs "
+                      + "only — manual renders, verified coverage and "
+                      + "the timeline are untouched"
+                    : "changes the preview source preference only — the"
+                      + " timeline, proxies and segments are untouched"}
                 </p>
               </>
             ) : (

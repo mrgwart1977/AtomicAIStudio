@@ -26,13 +26,17 @@ import {
   VideoFrameSource, rvfcSupported,
   type Drawable, type FrameResult, type FrameSource,
 } from "./frameSource";
-import { fitDims, programEnd } from "./frameMap";
+import {
+  NativeFrameSource, NativeSegmentFrameSource, nativeStats,
+} from "./nativeSource";
+import { fitDims, programEnd, sourceMapping } from "./frameMap";
 import { coveringSegment } from "./previewSegments";
 import {
-  SourceLatch, type SourceDecision,
+  SourceLatch, intervalAt, selectSource, type SourceDecision,
 } from "./hybridSelect";
 import {
-  fetchCoverage, generatingFrames, planPrefetch,
+  fetchCoverage, generatingFrames, obsoleteRequests, planPrefetch,
+  type PrepStrategy,
 } from "./hybridCoverage";
 
 export type PreviewState =
@@ -97,10 +101,25 @@ export class PreviewCoordinator {
   /** Bounded pool keyed on segment row id (at most 4 live segment
    * elements — larger than a playhead's adjacent-coverage working
    * set; eviction disposes element + object URL). */
-  private segSources = new SourcePool<SegmentFrameSource>(
+  private segSources = new SourcePool<SegmentFrameSource
+      | NativeSegmentFrameSource>(
     4, (id) => this.makeSegSource(id));
   /** Presented drawable of the segment currently painting, if any. */
   private segDrawable: Drawable | null = null;
+  /* R1-B — verified presentation: a segment element can present to
+   * the compositor (rVFC advancing, readyState 4, currentTime in
+   * sync) while its drawImage bitmap stays transparent — the run-16
+   * F11 signature. Such a row is presentation-broken for this
+   * session: it is excluded from coverage selection (an alternate
+   * verified representation — another profile's covering row, or the
+   * honest unavailable/composite surface — must serve instead), its
+   * source disposed, and never silently painted black. The set is
+   * bounded by the segment row count and cleared whenever rows are
+   * re-fetched or the quality/mode selection changes. */
+  private segExcluded = new Set<string>();
+  private segPaintMiss = 0;
+  private segPaintMissId: string | null = null;
+  private static readonly SEG_PAINT_MISS_LIMIT = 6;
   /** Canonical source geometry per clip (original probe dims) — the
    * transform contract NEVER uses decoded proxy dims (Package C: the
    * proxy representation must not change anchor/fit/framing). */
@@ -122,6 +141,25 @@ export class PreviewCoordinator {
   private diagnostics: string[] = [];
   private disposed = false;
   private verifiedMode = true; // flips if any video lacks rVFC verify
+  /* P6-N — native-assisted verified frame delivery: "off" keeps the
+   * element runtime only; "prefer" decodes clip + segment sources
+   * through the supervised FFmpeg path; "assist" keeps elements
+   * primary but escalates a per-clip source to native delivery when
+   * its element fails or its bitmap never lands (the F11/starvation
+   * class) — escalation is sticky per source, never a hidden global
+   * switch. */
+  nativeMode: "off" | "prefer" | "assist" = "off";
+  /* One in-flight native delivery during playback — a second tick
+   * while it runs is an honest held frame, never a queue. */
+  private nativePlayPending = false;
+  /* P6-NQ — per-clip consecutive ticks where a playing element's
+   * presented position sits far off the frame the clock requires:
+   * a starved decoder paints 'painted' (luma cannot see staleness)
+   * while its content is seconds stale. */
+  private nativeDriftTicks = new Map<string, number>();
+  private static readonly NATIVE_DRIFT_S = 0.5;
+  private static readonly NATIVE_DRIFT_TICKS = 6;
+  private srcSha = new Map<string, string>();
 
   constructor(private hooks: CoordinatorHooks = {}) {}
 
@@ -170,13 +208,74 @@ export class PreviewCoordinator {
     // under a proxy-capable hybrid mode); frame indices/windows are
     // identical by contract.
     const px = this.proxyFor(c.source_asset_id);
+    if (this.nativeMode === "prefer") {
+      const nat = this.makeNative(clipId, px?.id ?? null);
+      if (nat) return nat;
+    }
     return new VideoFrameSource(this.projectId, c.source_asset_id,
       c.src_fps_num, c.src_fps_den, px?.id ?? null);
   }
 
-  private makeSegSource(rowId: string): SegmentFrameSource {
+  /** P6-N — a verified-delivery source for a clip's video asset
+   * under the current decode tier; null when canonical source dims
+   * are unknown (native delivery needs exact output geometry). */
+  private makeNative(clipId: string,
+    proxyId: string | null): NativeFrameSource | null {
+    const c = this.detail!.clips.find((x) => x.id === clipId);
+    const geo = c ? this.srcDims.get(clipId) : null;
+    if (!c || !geo) return null;
+    const profH = { p540: 540, p720: 720, p1080: 1080 }[
+      this.effProfile()] ?? 1080;
+    const pxRow = proxyId
+      ? this.proxies.find((p) => p.id === proxyId) : null;
+    return new NativeFrameSource(this.projectId,
+      pxRow
+        ? { kind: "proxy", proxy_id: pxRow.id,
+            sha256: pxRow.proxy_sha256 ?? undefined }
+        : { kind: "original", asset_id: c.source_asset_id,
+            sha256: this.srcSha.get(clipId) },
+      geo.w, geo.h, c.src_fps_num, c.src_fps_den,
+      this.detail!.id, this.boundRevision, profH);
+  }
+
+  /** P6-N — the live decode path per pooled clip ("native" |
+   * "element" | "image"); read-only, for the hybrid-runtime surface. */
+  decodePaths(): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const c of this.detail?.clips ?? []) {
+      const s = this.pool.peek(c.id);
+      if (s) out[c.id] = s instanceof NativeFrameSource ? "native"
+        : s instanceof ImageFrameSource ? "image" : "element";
+    }
+    return out;
+  }
+
+  /** P6-N — switch the decode-path mode. Pool contents are disposed
+   * so a parked element never presents under native preference and
+   * vice versa; callers re-request the current frame. */
+  setNativeMode(mode: "off" | "prefer" | "assist"): void {
+    if (this.nativeMode === mode) return;
+    this.nativeMode = mode;
+    this.gen++;
+    this.pool.disposeAll();
+    this.drawables.clear();
+    this.segSources.disposeAll();
+    this.segDrawable = null;
+    this.nativeDriftTicks.clear();
+  }
+
+  private makeSegSource(rowId: string, forceNative = false)
+      : SegmentFrameSource | NativeSegmentFrameSource {
     const row = this.segments.find((r) => r.id === rowId);
     if (!row) throw new Error(`segment row ${rowId} is no longer listed`);
+    if (this.nativeMode === "prefer" || forceNative) {
+      return new NativeSegmentFrameSource(
+        this.projectId, row.timeline_id, row.id,
+        row.segment_sha256, row.start_frame, row.fps_num, row.fps_den,
+        row.width ?? this.canvas.w, row.height ?? this.canvas.h,
+        this.boundRevision,
+        { p540: 540, p720: 720, p1080: 1080 }[row.profile] ?? 1080);
+    }
     return new SegmentFrameSource(
       this.projectId, row.timeline_id, row.id,
       row.start_frame, row.fps_num, row.fps_den);
@@ -192,13 +291,22 @@ export class PreviewCoordinator {
    * unified mode. With a loaded coverage map this is the latched
    * deterministic rule; without it, the legacy P-4 semantics apply
    * (explicit rendered toggle → covering segment, else composite). */
+  /** R1-B — segment rows minus the presentation-broken exclusions;
+   * every coverage lookup runs through this so a failed-presenting
+   * row can never be re-adopted. */
+  private liveSegments(): PreviewSegment[] {
+    return this.segExcluded.size === 0 ? this.segments
+      : this.segments.filter((r) => !this.segExcluded.has(r.id));
+  }
+
   private decisionFor(n: number): SourceDecision {
     if (this.coverage) {
       return this.latch.resolve(
         this.coverage.intervals, n, this.hybridMode);
     }
     if (this.renderedMode) {
-      const seg = coveringSegment(this.segments, n, this.segmentProfile);
+      const seg = coveringSegment(this.liveSegments(), n,
+        this.segmentProfile);
       if (seg) {
         return { source: "rendered", reason: "rendered mode" };
       }
@@ -218,6 +326,10 @@ export class PreviewCoordinator {
     this.gen++;
     this.segSources.disposeAll();
     this.segDrawable = null;
+    this.segExcluded.clear();
+    this.segPaintMiss = 0;
+    this.segPaintMissId = null;
+    this.nativeDriftTicks.clear();
     this.refreshDiagnostics();
   }
 
@@ -235,10 +347,27 @@ export class PreviewCoordinator {
   /** The ready segment serving absolute tl frame `n` under the
    * decided source — null unless the selection resolved to
    * `rendered` (legacy path: rendered mode + covering segment). */
+  /** R1-B — the serving cover for `n`: the bound-profile pick, then
+   * an any-profile fallback ONLY when the bound-profile cover was
+   * excluded as presentation-broken. A simply-missing profile row
+   * still never substitutes (the quality contract stands). */
+  private servingSegment(n: number): PreviewSegment | null {
+    const rows = this.liveSegments();
+    const prof = this.coverage ? this.effProfile() : this.segmentProfile;
+    let seg = coveringSegment(rows, n, prof);
+    if (!seg && this.coverage) {
+      const broken = this.segments.some((r) =>
+        this.segExcluded.has(r.id)
+        && r.start_frame <= n && n < r.end_frame
+        && r.profile === this.effProfile());
+      if (broken) seg = coveringSegment(rows, n, null);
+    }
+    return seg;
+  }
+
   segmentFor(n: number): PreviewSegment | null {
     if (this.decisionFor(n).source !== "rendered") return null;
-    return coveringSegment(this.segments, n,
-      this.coverage ? this.effProfile() : this.segmentProfile);
+    return this.servingSegment(n);
   }
 
   /** P-4/P-5 — toggle rendered-segment mode (legacy surface maps to
@@ -262,6 +391,10 @@ export class PreviewCoordinator {
     this.gen++;
     this.segSources.disposeAll();
     this.segDrawable = null;
+    this.segExcluded.clear();
+    this.segPaintMiss = 0;
+    this.segPaintMissId = null;
+    this.nativeDriftTicks.clear();
     this.refreshDiagnostics();
   }
 
@@ -294,17 +427,98 @@ export class PreviewCoordinator {
    * request before the first's generating row lands. Keys prune on
    * refreshSegments once a covering row exists to govern the plan. */
   private issuedPrefetch = new Set<string>();
+  /** Issued request key → the generating row's job id (filled from
+   * refreshSegments rows) — the obsolete-cancellation handle. */
+  private issuedJobs = new Map<string, string>();
+  /** P-6 — the active preparation strategy (adaptive default; the
+   * coverage doc's surface governs the valid set). */
+  private prepStrategy: PrepStrategy = "adaptive";
+
+  /** P-6 — switch the preparation strategy. `off` stops automatic
+   * preparation; a fresh invocation applies the new window. */
+  setPreparationStrategy(s: PrepStrategy): void {
+    if (this.prepStrategy === s) return;
+    this.prepStrategy = s;
+    if (s === "off") this.issuedPrefetch.clear();
+  }
+  get preparationStrategy(): PrepStrategy { return this.prepStrategy; }
+
+  /** P-6 — preparation status for the player surfaces: outstanding
+   * auto-request keys (+ their generating job ids where known),
+   * generating rows at the active quality, and their frame totals
+   * (read-only; the job list is the authority). */
+  preparationStatus(): {
+    strategy: PrepStrategy;
+    issued: number;
+    issuedRequests: string[];
+    issuedJobs: string[];
+    generatingRows: number;
+    generatingFrames: number;
+  } {
+    const gen = this.segments.filter((r) =>
+      r.status === "generating" && r.profile === this.effProfile());
+    return {
+      strategy: this.prepStrategy,
+      issued: new Set([...this.issuedPrefetch,
+        ...this.issuedJobs.keys()]).size,
+      issuedRequests: [...this.issuedPrefetch],
+      issuedJobs: [...this.issuedJobs.values()],
+      generatingRows: gen.length,
+      generatingFrames: gen.reduce(
+        (a, r) => a + (r.end_frame - r.start_frame), 0),
+    };
+  }
+
+  /** P-6 — direction-aware bounded prefetch. `direction` mirrors the
+   * caller's travel (+1 forward play, -1 reverse scrub, 0 paused).
+   * Before planning, issued requests that fell wholly outside the
+   * active preparation window are cancelled through the governed
+   * job-cancel path (obsolete-request cancellation — reprioritized,
+   * never left running). */
   maybePrefetch(playhead: number,
                 requestSegment: (start: number, end: number)
-                  => Promise<unknown>): void {
+                  => Promise<unknown>,
+                direction = 0): void {
     if (!this.coverage) return;
     const lim = this.coverage.limits;
+    const windowLim = {
+      lookahead: lim.prefetch_lookahead_frames,
+      // A doc predating the P-6 contract has no back margin — a 0
+      // bound degrades the paused window to the fixed-window shape,
+      // never to an unbounded one.
+      backMargin: lim.prefetch_back_margin_frames ?? 0,
+    };
+    // Obsolete-request cancellation: an issued request that no longer
+    // intersects the active window is reprioritized away — cancel its
+    // job when one is known, then drop the key so a re-entry plans
+    // fresh. The union covers requests still awaiting their first row
+    // AND requests whose generating row already landed (its job is
+    // still cancellable through the governed path).
+    const issuedKeys = new Set(
+      [...this.issuedPrefetch, ...this.issuedJobs.keys()]);
+    for (const r of obsoleteRequests(
+      [...issuedKeys].map((k) => {
+        const [s, e] = k.split("-").map(Number);
+        return { start_frame: s, end_frame: e };
+      }), playhead, direction, this.prepStrategy, windowLim)) {
+      const key = `${r.start_frame}-${r.end_frame}`;
+      const jid = this.issuedJobs.get(key);
+      if (jid) {
+        apiFetch(`/api/jobs/${jid}/cancel`, { method: "POST" })
+          .catch(() => { /* cancel refusal — job state stays honest */ });
+        this.issuedJobs.delete(key);
+      }
+      this.issuedPrefetch.delete(key);
+    }
+    if (this.prepStrategy === "off") return;
     const reqs = planPrefetch(this.hybridMode,
       this.coverage.intervals, playhead, {
         lookahead: lim.prefetch_lookahead_frames,
         maxAuto: lim.max_auto_requests,
         maxSegmentFrames: lim.max_segment_frames,
-      }, generatingFrames(this.segments, this.effProfile()));
+        backMargin: lim.prefetch_back_margin_frames ?? 0,
+      }, generatingFrames(this.segments, this.effProfile()),
+      direction, this.prepStrategy);
     for (const r of reqs) {
       const key = `${r.start_frame}-${r.end_frame}`;
       if (this.issuedPrefetch.has(key)
@@ -313,19 +527,84 @@ export class PreviewCoordinator {
             return s < r.end_frame && e > r.start_frame;
           })) continue;
       this.issuedPrefetch.add(key);
-      requestSegment(r.start_frame, r.end_frame)
-        .catch(() => { /* governed refusal — visible in job state */ });
+      /* P6-R/R2 — bind the cancellable job id AT COMMIT time, not at
+       * row-observation time: the obsolete pass drops a prefetch key
+       * whose window moved on — if the generating row has not been
+       * seen yet the job id is lost and the job runs to completion
+       * uncancelled (run-27: cancel check found a still-running
+       * auto job with cancel_requested=0). A commit resolving after
+       * the span went obsolete cancels its job immediately; one that
+       * lands while the span is still wanted records the id so a
+       * LATER obsolete pass can cancel through the governed path. */
+      void requestSegment(r.start_frame, r.end_frame).then((res) => {
+        const jid = (res as { jobId?: string | null } | null
+          | undefined)?.jobId ?? null;
+        if (!jid) return;
+        const wanted = [...this.issuedPrefetch, ...this.issuedJobs.keys()]
+          .some((k) => {
+            const [s, e] = k.split("-").map(Number);
+            return s < r.end_frame && e > r.start_frame;
+          });
+        if (wanted) {
+          const prev = this.issuedJobs.get(key);
+          if (prev && prev !== jid) {
+            apiFetch(`/api/jobs/${prev}/cancel`, { method: "POST" })
+              .catch(() => { /* superseded render — cancel */ });
+          }
+          this.issuedJobs.set(key, jid);
+        } else {
+          apiFetch(`/api/jobs/${jid}/cancel`, { method: "POST" })
+            .catch(() => { /* cancel refusal — state stays honest */ });
+        }
+      }).catch(() => { /* governed refusal — visible in job state */ });
     }
   }
 
+  /** P-6 — cancel every outstanding automatic preparation request
+   * (the governed cancel path per generating job; manual renders are
+   * untouched — only requests this coordinator issued). */
+  cancelPreparation(): void {
+    for (const jid of new Set(this.issuedJobs.values())) {
+      apiFetch(`/api/jobs/${jid}/cancel`, { method: "POST" })
+        .catch(() => { /* */ });
+    }
+    this.issuedPrefetch.clear();
+    this.issuedJobs.clear();
+  }
+
   /** Prune issued-prefetch keys once a real row covers the request —
-   * from then on the row's own status governs the plan. */
+   * from then on the row's own status governs the plan. A covering
+   * GENERATING row records its job id under the request key, so an
+   * obsolete-plan or explicit cancellation still reaches the governed
+   * job-cancel path even after the dedupe key prunes (P-6); once the
+   * job's row leaves 'generating' the association drops — a terminal
+   * job has nothing to cancel. */
   private pruneIssued(rows: PreviewSegment[]): void {
-    for (const key of this.issuedPrefetch) {
+    for (const key of [...this.issuedPrefetch]) {
       const [s, e] = key.split("-").map(Number);
-      if (rows.some((r) => r.profile === this.effProfile()
-          && r.start_frame <= s && r.end_frame >= e))
-        this.issuedPrefetch.delete(key);
+      const cover = rows.find((r) => r.profile === this.effProfile()
+        && r.start_frame <= s && r.end_frame >= e);
+      if (!cover) continue;
+      this.issuedPrefetch.delete(key);
+      if (cover.status === "generating" && cover.job_id) {
+        const prev = this.issuedJobs.get(key);
+        if (prev && prev !== cover.job_id) {
+          apiFetch(`/api/jobs/${prev}/cancel`, { method: "POST" })
+            .catch(() => { /* orphaned job — governed cancel */ });
+        }
+        this.issuedJobs.set(key, cover.job_id);
+      }
+    }
+    for (const [key, jid] of [...this.issuedJobs]) {
+      const row = rows.find((r) => r.job_id === jid);
+      /* A commit-bound job id must survive until its row appears —
+       * dropping a not-yet-observed mapping loses the cancellable
+       * and strands the running job (same gap as run-27). Only a
+       * row that exists AND left 'generating' means the job reached
+       * a terminal state — nothing left to cancel. */
+      if (row && row.status !== "generating") {
+        this.issuedJobs.delete(key);
+      }
     }
   }
 
@@ -350,6 +629,11 @@ export class PreviewCoordinator {
       this.gen++;
       this.segSources.disposeAll();
       this.segDrawable = null;
+      this.segExcluded.clear();
+      this.segPaintMiss = 0;
+      this.segPaintMissId = null;
+    this.nativeDriftTicks.clear();
+      this.nativeDriftTicks.clear();
     }
     this.refreshDiagnostics();
   }
@@ -375,28 +659,75 @@ export class PreviewCoordinator {
   }
 
   /** The composite's current decode tier — flips only when the
-   * per-frame decision changes (never per-op); a flip disposes
-   * pooled elements so newly-created sources bind the new tier. */
+   * per-frame decision changes (never per-op). E2-D retention: a
+   * flip no longer disposes pooled elements — the other tier's
+   * sources stay pooled-but-parked (paused, rep-invisible, inside
+   * the same MAX_VIDEO_SOURCES bound) so a flip back reuses a warm
+   * decoder instead of paying a full cold reacquire. Sources of the
+   * wrong tier are dropped lazily on access; real lifecycle events
+   * (profile select, proxy refresh, dispose) still disposeAll. */
   private compositeSource: "original" | "proxy" | null = null;
   /** The proxy profile decode-tier sources bind (explicit select or
    * the unified quality under a 'proxy' decision); null = original. */
   private decodeProf: string | null = null;
 
-  /** Resolve the composite decode tier for this frame's decision and
-   * recycle pooled sources on a flip. Explicit sourceProfile stays
-   * the sticky override (refused semantics preserved). */
+  /** Resolve the composite decode tier for this frame's decision;
+   * on a flip the pooled elements pause in place (parked) rather
+   * than being disposed. Explicit sourceProfile stays the sticky
+   * override (refused semantics preserved). */
   private compositeDecode(decision: SourceDecision): string | null {
     const want: "original" | "proxy" = this.sourceProfile
       ? "proxy"
       : (decision.source === "proxy" ? "proxy" : "original");
     if (this.compositeSource !== want) {
       this.compositeSource = want;
-      this.pool.disposeAll();
+      this.pool.forEach((s) => {
+        if (s instanceof VideoFrameSource) {
+          try { s.element()?.pause(); } catch { /* parked */ }
+        }
+      });
       this.drawables.clear();
     }
     this.decodeProf = this.sourceProfile
       ?? (want === "proxy" ? this.effProfile() : null);
     return this.decodeProf;
+  }
+
+  /** P6-R — read-only: clipId → bound drawable's element testid, so
+   * the harness can see WHICH element the composite paints when a
+   * canvas read fails. */
+  boundDrawableTestIds(): [string, string | null][] {
+    return [...this.drawables].map(([clipId, d]) => [
+      clipId,
+      d?.draw instanceof HTMLVideoElement
+        ? d.draw.getAttribute("data-testid")
+        : d?.draw instanceof ImageBitmap ? "native-bitmap" : null,
+    ]);
+  }
+
+  /** A drawable whose video element was detached (its source disposed
+   * after the drawable was captured) can only ever paint the stale
+   * last-presented frame — treat it as absent so the paint path drops
+   * it instead of freezing the canvas on a dead element. Image
+   * drawables are never DOM-attached — the check is video-only. */
+  private liveDrawable(d: Drawable | null | undefined): Drawable | null {
+    if (d?.draw instanceof HTMLVideoElement && !d.draw.isConnected) {
+      return null;
+    }
+    return d ?? null;
+  }
+
+  /** A pooled source for the CURRENT decode tier: a same-tier
+   * parked source restores warm; a wrong-tier source is dropped and
+   * recreated — never presented under the wrong representation. */
+  private srcFor(clipId: string): FrameSource {
+    const s = this.pool.peek(clipId);
+    const wrongTier = (s instanceof VideoFrameSource
+        && s.rep !== this.compositeSource)
+      || (s instanceof NativeFrameSource
+        && s.repKind !== this.compositeSource);
+    if (wrongTier) this.pool.remove(clipId);
+    return this.pool.get(clipId);
   }
 
   /** Ops where the selected representation exists. Under an explicit
@@ -512,6 +843,11 @@ export class PreviewCoordinator {
       if (!this.isAttachCurrent(g)) return;
       this.proxies = px.proxies ?? [];
       this.segments = sg.segments ?? [];
+      this.segExcluded.clear();
+      this.segPaintMiss = 0;
+      this.segPaintMissId = null;
+    this.nativeDriftTicks.clear();
+      this.nativeDriftTicks.clear();
       this.coverage = cov;
       const assets: Record<string, Asset> = {};
       this.assetsMeta = {};
@@ -520,9 +856,12 @@ export class PreviewCoordinator {
         this.assetsMeta[a.id] = { name: a.name, kind: a.kind };
       }
       this.srcDims.clear();
+      this.srcSha.clear();
       for (const c of detail.clips) {
-        const p = (assets[c.source_asset_id]?.media_json?.probe
-          ?? {}) as { width?: number; height?: number };
+        const a = assets[c.source_asset_id];
+        if (a?.sha256) this.srcSha.set(c.id, a.sha256);
+        const p = (a?.media_json?.probe ?? {}) as
+          { width?: number; height?: number };
         if (p.width && p.height) {
           this.srcDims.set(c.id, { w: p.width, h: p.height });
         }
@@ -576,7 +915,8 @@ export class PreviewCoordinator {
   /** Render output frame n into the bound canvas. Latest-request-wins:
    * an older generation never paints after a newer request. Returns
    * the painted frame or null when superseded/failed. */
-  async requestFrame(n: number): Promise<number | null> {
+  async requestFrame(n: number, playbackHint = false)
+      : Promise<number | null> {
     const ctx = this.ctx, detail = this.detail, ad = this.admission;
     if (!ctx || !detail || !ad || !ad.rateOk || this.disposed) {
       return null;
@@ -590,15 +930,26 @@ export class PreviewCoordinator {
     // the engine's composite paints directly (verified presented-
     // frame identity); per-clip ops never run on covered frames.
     const decision = this.decisionFor(n);
-    const seg = decision.source === "rendered"
-      ? coveringSegment(this.segments, n,
-          this.coverage ? this.effProfile() : this.segmentProfile)
+    /* R1-B — the serving cover, with bounded recovery: a verified
+     * element whose presented frame never reaches the canvas bitmap
+     * (probe 'blank') is presentation-broken — exclude the row and
+     * retry the next covering row (bounded: each exclusion is once
+     * and permanent for the session, so the loop cannot cycle). */
+    let seg = decision.source === "rendered"
+      ? this.servingSegment(n)
       : null;
-    if (seg) {
+    while (seg) {
+      const ssrc = this.segSources.get(seg.id);
+      /* Slow `seeked` landings still repaint — the element's real
+       * presented frame must reach the canvas once it exists. */
+      ssrc.latePresent = () => {
+        if (this.isCurrent(g) && this.segDrawable) {
+          this.drawSegment(this.segDrawable);
+        }
+      };
       let res: FrameResult;
       try {
-        res = await this.segSources.get(seg.id).frameAt(
-          n, g, this.isCurrent);
+        res = await ssrc.frameAt(n, g, this.isCurrent);
       } catch (e) {
         res = { ok: false, verified: false,
           reason: (e as Error).message };
@@ -610,6 +961,17 @@ export class PreviewCoordinator {
         this.setState("failed");
         this.hooks.onDiagnostics?.(this.diagnostics);
         return null;
+      }
+      if (res.verified === true && ssrc.paintProbe() === "blank") {
+        this.diagnostics.push(
+          `segment ${seg.id.slice(-6)} presents but its frame never`
+          + " reaches the canvas — excluding this element");
+        this.hooks.onDiagnostics?.(this.diagnostics);
+        this.segExcluded.add(seg.id);
+        this.segSources.remove(seg.id);
+        this.segDrawable = null;
+        seg = this.servingSegment(n);
+        continue;
       }
       if (res.verified === false) {
         this.setFidelity(
@@ -631,7 +993,12 @@ export class PreviewCoordinator {
     // the honest mark). Otherwise restore the interactive label
     // (a rendered/unavailable claim must not linger on composited
     // frames).
-    if (decision.source === "unavailable") {
+    if (decision.source === "unavailable"
+        || decision.source === "rendered") {
+      /* 'rendered' with no serving cover means every covering row
+       * was excluded as presentation-broken — the composite still
+       * paints its decodable content but the required representation
+       * is honestly declared unavailable, never silently swapped. */
       this.setFidelity("unavailable — requires rendered preview");
     } else {
       this.setFidelity(ad.hasVisual
@@ -647,16 +1014,71 @@ export class PreviewCoordinator {
     for (const op of ops) {
       if (op.kind !== "clip") continue;
       if (!this.isCurrent(g)) return null;
-      const src = this.pool.get(op.clipId);
+      const src = this.srcFor(op.clipId);
+      /* Slow `seeked` landings still repaint — a cold source whose
+       * verify bound expires mid-seek must not freeze the pre-seek
+       * composite on the canvas. */
+      src.latePresent = () => {
+        const c = this.ctx;
+        if (!c || !this.isCurrent(g) || !this.ops.length) return;
+        drawPlan(c, this.ops,
+          (o) => this.liveDrawable(this.drawables.get(o.clipId))
+            ?? this.liveDrawable(
+              this.pool.peek(o.clipId)?.current() ?? null),
+          this.canvas);
+      };
       let res: FrameResult;
       try {
-        res = await src.frameAt(
-          op.frameIdx, op.winLo, op.winHi, g, this.isCurrent);
+        res = src instanceof NativeFrameSource
+          ? await src.frameAt(
+              op.frameIdx, op.winLo, op.winHi, g, this.isCurrent, n,
+              playbackHint)
+          : await src.frameAt(
+              op.frameIdx, op.winLo, op.winHi, g, this.isCurrent);
       } catch (e) {
         // e.g. a selected proxy's blob vanished server-side after the
         // row was listed — honest decode failure, never silent.
         res = { ok: false, verified: false,
           reason: (e as Error).message };
+      }
+      /* P6-N assist — an element that failed outright, returned an
+       * UNVERIFIED frame (starved pipeline: `seeked` never proved
+       * identity — the drawn content can be a stale held frame),
+       * or verified yet still delivers a TRANSPARENT bitmap (the
+       * F11/starved-slot signature) escalates to verified native
+       * delivery for this clip, sticky in the pool. 'black' alone
+       * never escalates — an opaque dark frame can be legitimate
+       * content (P6-F15); the native path resolves the ambiguity by
+       * actually delivering. */
+      if (this.nativeMode === "assist"
+          && src instanceof VideoFrameSource
+          && this.admission?.byClip[op.clipId]?.mode !== "image"
+          && (!res.ok || res.verified === false
+            || (res.verified && src.paintProbe() === "blank"))) {
+        const nat = this.makeNative(op.clipId,
+          this.proxyFor(
+            this.detail!.clips.find((x) => x.id === op.clipId)!
+              .source_asset_id)?.id ?? null);
+        if (nat) {
+          /* put() refuses to displace a pooled source — the starved
+           * element must be removed first or the native source is
+           * disposed on the spot and the escalation silently no-ops. */
+          const why = !res.ok ? "failed"
+            : res.verified === false ? "unverified" : "blank";
+          this.diagnostics.push(
+            `clip ${op.clipId.slice(-6)} element ${why}`
+            + " — escalating to verified native delivery");
+          this.hooks.onDiagnostics?.(this.diagnostics);
+          this.pool.remove(op.clipId);
+          this.pool.put(op.clipId, nat);
+          try {
+            res = await nat.frameAt(
+              op.frameIdx, op.winLo, op.winHi, g, this.isCurrent, n);
+          } catch (e) {
+            res = { ok: false, verified: false,
+              reason: (e as Error).message };
+          }
+        }
       }
       if (!this.isCurrent(g)) return null;
       if (!res.ok) {
@@ -688,7 +1110,14 @@ export class PreviewCoordinator {
     });
     this.ops = finalOps;
     drawPlan(ctx, finalOps,
-      (op) => this.drawables.get(op.clipId) ?? null, this.canvas);
+      (op) => this.liveDrawable(this.drawables.get(op.clipId))
+      /* P6-R/R3 — a prewarmed but not-yet-bound element still paints
+       * its parked frame: falling back to the pooled source's
+       * current() covers the boundary-adoption window (runs 27/30
+       * painted black while the bind was in flight). */
+      ?? this.liveDrawable(
+        this.pool.peek(op.clipId)?.current() ?? null),
+      this.canvas);
     this.hooks.onPresented?.(n);
     return n;
   }
@@ -720,6 +1149,74 @@ export class PreviewCoordinator {
       if (!d || dead) return null;
       this.segDrawable = d;
       this.drawSegment(d);
+      /* R1-B — verified presentation while playing: an element that
+       * presents to the compositor but never delivers a readable
+       * bitmap is presentation-broken — after a bounded miss window,
+       * exclude its row so the alternate verified cover (or the
+       * honest fallback) serves instead. Bounded: each row excludes
+       * once and stays excluded for the session. */
+      if (fresh && src instanceof SegmentFrameSource) {
+        const el = src.element();
+        if (el && !el.paused) {
+          if (this.segPaintMissId !== seg.id) {
+            this.segPaintMiss = 0;
+            this.segPaintMissId = seg.id;
+          }
+          const p = src.paintProbe();
+          if (p === "painted") {
+            this.segPaintMiss = 0;
+          } else if (p === "blank"
+              && ++this.segPaintMiss
+                  >= PreviewCoordinator.SEG_PAINT_MISS_LIMIT) {
+            this.diagnostics.push(
+              `segment ${seg.id.slice(-6)} presents but never paints`
+              + " — excluding this element");
+            this.hooks.onDiagnostics?.(this.diagnostics);
+            this.segExcluded.add(seg.id);
+            this.segSources.remove(seg.id);
+            this.segDrawable = null;
+            this.segPaintMiss = 0;
+            return null;
+          }
+        }
+      }
+      /* P6-NQ — segment starvation escalation under assist: the same
+       * drift signature as clip ops — a playing segment element that
+       * presents 'painted' while its decode position sits far off the
+       * clocked frame escalates to verified native segment delivery
+       * (sticky); the starved element is released. */
+      if (this.nativeMode === "assist"
+          && src instanceof SegmentFrameSource) {
+        const el = src.element();
+        const posS = (n - seg.start_frame)
+          * seg.fps_den / seg.fps_num;
+        const driftS = el ? Math.abs(el.currentTime - posS) : 0;
+        const key = `seg:${seg.id}`;
+        const starved = el != null && !el.seeking
+          && driftS > PreviewCoordinator.NATIVE_DRIFT_S;
+        if (starved) {
+          const t = (this.nativeDriftTicks.get(key) ?? 0) + 1;
+          this.nativeDriftTicks.set(key, t);
+          if (t >= PreviewCoordinator.NATIVE_DRIFT_TICKS) {
+            try {
+              const nat = this.makeSegSource(seg.id, true);
+              this.diagnostics.push(
+                `segment ${seg.id.slice(-6)} starved `
+                + `${driftS.toFixed(2)}s off the clock — escalating `
+                + "to verified native delivery");
+              this.hooks.onDiagnostics?.(this.diagnostics);
+              this.segSources.remove(seg.id);
+              this.segSources.put(seg.id, nat);
+              this.segDrawable = null;
+              if (el) try { el.pause(); } catch { /* best effort */ }
+            } catch { /* row gone — next tick re-decides */ }
+            this.nativeDriftTicks.delete(key);
+            return null;
+          }
+        } else {
+          this.nativeDriftTicks.delete(key);
+        }
+      }
       /* A held paint across a decode gap is not a fresh presentation
        * of n — report the element's actual presented index, never the
        * requested one, and claim nothing when the paint was held. */
@@ -737,7 +1234,11 @@ export class PreviewCoordinator {
     // playback too: an unavailable interval must not keep showing a
     // prior 'interactive — approximate' claim.
     const repaintDecision = this.decisionFor(n);
-    if (repaintDecision.source === "unavailable") {
+    if (repaintDecision.source === "unavailable"
+        || repaintDecision.source === "rendered") {
+      /* Same honesty rule as requestFrame — a rendered-required span
+       * whose covers were all excluded declares the requirement
+       * unavailable; the composite still paints decodable content. */
       this.setFidelity("unavailable — requires rendered preview");
     } else {
       this.setFidelity(ad.hasVisual
@@ -760,9 +1261,181 @@ export class PreviewCoordinator {
     });
     this.ops = finalOps;
     const r = drawPlan(ctx, finalOps,
-      (op) => this.drawables.get(op.clipId) ?? null, this.canvas);
+      (op) => this.liveDrawable(this.drawables.get(op.clipId))
+      /* P6-R/R3 — a prewarmed but not-yet-bound element still paints
+       * its parked frame: falling back to the pooled source's
+       * current() covers the boundary-adoption window (runs 27/30
+       * painted black while the bind was in flight). */
+      ?? this.liveDrawable(
+        this.pool.peek(op.clipId)?.current() ?? null),
+      this.canvas);
+    /* P6-NQ — mid-playback starvation escalation under assist: a
+     * playing element that paints 'painted' while its decode position
+     * sits far off the frame the clock requires is presenting stale
+     * content — the luma probe cannot see it, and no seek-path probe
+     * runs during playback. Sustained drift escalates the clip to the
+     * verified native path (sticky) and pauses the starved element so
+     * its decoder stops competing for the pipeline. */
+    if (this.nativeMode === "assist") {
+      const driftSeen = new Set<string>();
+      for (const op of finalOps) {
+        if (op.kind !== "clip") continue;
+        driftSeen.add(op.clipId);
+        if (this.pool.peek(op.clipId) instanceof NativeFrameSource
+            || this.admission?.byClip[op.clipId]?.mode === "image") {
+          this.nativeDriftTicks.delete(op.clipId);
+          continue;
+        }
+        /* pool.peek, not source() — rep-gating must not hide a
+         * starved wrong-tier element from the drift check. */
+        const s = this.pool.peek(op.clipId);
+        const el = s instanceof VideoFrameSource ? s.element() : null;
+        const clip = clipById.get(op.clipId);
+        const map = clip ? sourceMapping(clip, detail, n) : null;
+        const driftS = el && map
+          ? Math.abs(el.currentTime - map.seekS) : 0;
+        const starved = el != null && map != null && !el.seeking
+          && driftS > PreviewCoordinator.NATIVE_DRIFT_S;
+        if (starved) {
+          const t = (this.nativeDriftTicks.get(op.clipId) ?? 0) + 1;
+          this.nativeDriftTicks.set(op.clipId, t);
+          if (t >= PreviewCoordinator.NATIVE_DRIFT_TICKS) {
+            const nat = this.makeNative(op.clipId,
+              this.proxyFor(clip!.source_asset_id)?.id ?? null);
+            if (nat) {
+              this.diagnostics.push(
+                `clip ${op.clipId.slice(-6)} starved ${driftS.toFixed(2)}s`
+                + " off the clock — escalating to verified native delivery");
+              this.hooks.onDiagnostics?.(this.diagnostics);
+              this.pool.remove(op.clipId);
+              this.pool.put(op.clipId, nat);
+              try { el.pause(); } catch { /* best effort */ }
+            }
+            this.nativeDriftTicks.delete(op.clipId);
+          }
+        } else {
+          this.nativeDriftTicks.delete(op.clipId);
+        }
+      }
+      for (const k of [...this.nativeDriftTicks.keys()]) {
+        if (!driftSeen.has(k)) this.nativeDriftTicks.delete(k);
+      }
+    }
+    /* P6-N N3 — native playback delivery: each clock-advanced frame
+     * is fetched through the verified path, bounded to ONE in-flight
+     * delivery — a tick that lands while a decode is still running
+     * holds the last verified frame (the audio clock never waits;
+     * a held frame is an honest hold, never a substitution). */
+    if (this.nativeMode !== "off"
+        && ops.some((o) => o.kind === "clip"
+          && this.pool.peek(o.clipId) instanceof NativeFrameSource)) {
+      if (this.nativePlayPending) {
+        nativeStats.heldTicks++;   // clock advanced past an in-flight
+      } else {                     // decode — an honest held frame
+        this.nativePlayPending = true;
+        /* Clock-lead: the delivery pipeline (session read + bitmap
+         * bind + paint) costs about one frame — request the frame the
+         * clock will HAVE at present so the painted identity lands
+         * inside the ±1 window instead of trailing it. */
+        const lead = n + 1 < this.programEndFrames ? n + 1 : n;
+        void this.requestFrame(lead, true)
+          .finally(() => { this.nativePlayPending = false; });
+      }
+    }
     this.hooks.onPresented?.(n);
     return r.pending.length ? null : n;
+  }
+
+  /** P-6-E2 — bounded decode prewarm: while the transport plays,
+   * materialize + position the sources the playhead needs inside
+   * `horizonF` — the next covering segment row (a rendered span's
+   * whole-canvas cold decode is the worst held state) and clip ops
+   * at the horizon edge whose source isn't pooled yet. Bounded:
+   * never exceeds the pool caps (evicting a live/parked decoder for
+   * speculation is a worse trade — a full pool simply skips), and
+   * look-ahead decisions run through the PURE select rule so the
+   * documented latch state is never advanced early. The real
+   * requestFrame at entry still verifies identity — warm only pays
+   * the metadata + position cost ahead of the deadline. */
+  prewarmAhead(n: number, horizonF: number): void {
+    const detail = this.detail, ad = this.admission;
+    if (!detail || !ad || !ad.rateOk || this.disposed) return;
+    /* Next segment row covering within the horizon — 'rendered'
+     * decision decided purely (no latch mutation). */
+    const decidePure = (m: number): SourceDecision => {
+      if (this.coverage) {
+        const iv = intervalAt(this.coverage.intervals, m);
+        return iv ? selectSource(this.hybridMode, iv)
+          : { source: "unavailable",
+            reason: `frame ${m} is outside the visual program` };
+      }
+      if (this.renderedMode) {
+        const s = coveringSegment(this.liveSegments(), m,
+          this.segmentProfile);
+        if (s) return { source: "rendered", reason: "rendered mode" };
+      }
+      return { source: "original", reason: "interactive composite" };
+    };
+    for (const row of this.liveSegments()) {
+      if (row.start_frame <= n || row.start_frame > n + horizonF
+          || decidePure(row.start_frame).source !== "rendered") {
+        continue;
+      }
+      if (this.segSources.peek(row.id)) {
+        this.segSources.get(row.id).warm();
+        continue;
+      }
+      if (this.segSources.size >= this.segSources.cap) {
+        /* Evict a strictly-past row — finished segments are dead
+         * weight for forward play (a backward seek re-acquires
+         * honestly). Never evict a live or future decoder for
+         * speculation. */
+        const past = this.segments.find((r) =>
+          r.end_frame <= n && this.segSources.peek(r.id));
+        if (!past) break;
+        this.segSources.remove(past.id);
+      }
+      this.segSources.get(row.id).warm();
+    }
+    /* Clip ops at the horizon edge: build the future-tier source
+     * ahead of the boundary — a cold boundary composite otherwise
+     * holds black for the element's whole metadata+seek latency. */
+    if (decidePure(n + horizonF).source === "rendered"
+        || decidePure(n + horizonF).source === "unavailable") {
+      return; // the segment (or an honest unavailable) covers it
+    }
+    const want: "original" | "proxy" = this.sourceProfile ? "proxy"
+      : (decidePure(n + horizonF).source === "proxy"
+        ? "proxy" : "original");
+    const prof = this.sourceProfile
+      ?? (want === "proxy" ? this.effProfile() : null);
+    for (const op of compositePlan(detail, ad, n + horizonF)) {
+      if (op.kind !== "clip") continue;
+      if (this.pool.peek(op.clipId)) continue;
+      if (this.pool.size >= this.pool.cap) break;
+      const c = detail.clips.find((x) => x.id === op.clipId);
+      if (!c) continue;
+      if (ad.byClip[op.clipId]?.mode === "image") {
+        const s = new ImageFrameSource(
+          this.projectId, c.source_asset_id);
+        this.pool.put(op.clipId, s); s.warm(); continue;
+      }
+      const px = prof ? this.proxies.find((p) =>
+        p.asset_id === c.source_asset_id && p.profile === prof
+        && p.status === "ready" && p.file_url) : null;
+      const s = new VideoFrameSource(this.projectId,
+        c.source_asset_id, c.src_fps_num, c.src_fps_den,
+        px?.id ?? null);
+      this.pool.put(op.clipId, s);
+      /* Warm at the position the boundary will actually need: a
+       * future clip's ENTRY frame (seeking to the horizon's mapped
+       * frame would force a second cold seek back to the start);
+       * a live-but-unpooled clip warms at its horizon position. */
+      const entry = c.start_frames > n
+        ? sourceMapping(c, detail, c.start_frames)?.seekS
+        : null;
+      s.warm(entry ?? op.seekS);
+    }
   }
 
   /** P-4 — paint a whole-canvas segment drawable: black base, then
@@ -775,7 +1448,8 @@ export class PreviewCoordinator {
     ctx.save();
     ctx.globalAlpha = 1; ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, this.canvas.w, this.canvas.h);
-    if (d?.draw) {
+    if (d?.draw
+        && !(d.draw instanceof HTMLVideoElement && !d.draw.isConnected)) {
       try {
         const [fw, fh] = fitDims(d.w, d.h, this.canvas.w, this.canvas.h);
         ctx.drawImage(d.draw, 0, 0, d.w, d.h,
@@ -803,15 +1477,29 @@ export class PreviewCoordinator {
     return this.segmentFor(n);
   }
 
-  /** Source handle for transport playback/drift correction. */
+  /** Source handle for transport playback/drift correction —
+   * rep-gated: a parked wrong-tier element must never be steered or
+   * presented. */
   source(clipId: string): FrameSource | undefined {
-    return this.pool.peek(clipId);
+    const s = this.pool.peek(clipId);
+    if (s instanceof VideoFrameSource
+        && s.rep !== this.compositeSource) return undefined;
+    if (s instanceof NativeFrameSource
+        && s.repKind !== this.compositeSource) return undefined;
+    return s;
   }
 
   /** Present the video element of a clip for playback (no seek). */
   videoEl(clipId: string) {
     const s = this.source(clipId);
     return s instanceof VideoFrameSource ? s.element() : null;
+  }
+
+  /** Whether a decoded drawable is cached for a clip — static sources
+   * paint from it without ever playing. */
+  hasDrawable(clipId: string): boolean {
+    const d = this.drawables.get(clipId);
+    return !!d && !!d.draw;
   }
 
   /** Register a live drawable for a clip (transport-driven). */
@@ -828,10 +1516,17 @@ export class PreviewCoordinator {
     this.pool.disposeAll();
     this.drawables.clear();
     this.srcDims.clear();
+    this.srcSha.clear();
     this.proxies = [];
     this.segments = [];
     this.segSources.disposeAll();
     this.segDrawable = null;
+    this.segExcluded.clear();
+    this.segPaintMiss = 0;
+    this.segPaintMissId = null;
+    this.nativeDriftTicks.clear();
+    this.issuedPrefetch.clear();
+    this.issuedJobs.clear();
     this.renderedMode = false;
     this.ctx = null; this.detail = null; this.ops = [];
     this.setState("idle");
