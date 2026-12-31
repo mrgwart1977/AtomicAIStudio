@@ -837,6 +837,16 @@ async function main() {
   chk("override dx=5 dy=-3 committed (contribution stays enabled)",
     !!rows, rows && JSON.stringify(
       bindingFor(rows, cam.id).spec.override));
+  /* D23 — applicable override reset: unchecking commits enabled:false
+   * without touching spec.targets or the track observations. */
+  await syncRev(rows, cam.id);
+  chk("override reset control interactive",
+    await clickInput("Tracking-camera override"));
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.override.enabled === false; }, 20);
+  chk("override reset committed — targets unmutated",
+    !!rows && bindingFor(rows, cam.id).spec.targets.length === 2);
 
   /* ---------- 11. enable + badge ── */
   step("11) enable toggle — binding live on an enabled camera");
@@ -1104,7 +1114,7 @@ async function main() {
     tuning: "tau 0.4 + dz 0.1 + damping 0.2 + speed 300 + accel 1500 + axes x",
     zoom: "adaptive zoom enabled, max 1.8",
     policy: "confidence 0.3 + refuse->hold_last + reacquire 8 + strict drift",
-    override: "window [0,47] + manual override dx5 dy-3 + contrib gate",
+    override: "window [0,47] + manual override dx5 dy-3 + contrib gate + reset",
     enable: "enabled on an enabled camera; badge preview-off",
     eval: "panel + backend eval resolved, 2/2 valid, point-only disclosed",
     undo: "journal undo reversed ops exactly; redo restored rev+1",
