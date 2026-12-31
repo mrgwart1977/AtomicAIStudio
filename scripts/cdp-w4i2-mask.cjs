@@ -48,7 +48,7 @@ const DESKTOP = path.join(WORKTREE, "apps", "desktop");
 const PY = path.resolve(
   "C:/Projects/atomic-ai-studio/AtomicAIStudio/backend/.venv/Scripts/python.exe");
 
-const GUARD = path.resolve(
+const GUARD = process.env.W4I2_GUARD || path.resolve(
   "C:/Projects/atomic-ai-studio/AtomicAIStudio-avep3i4/docs/i4-evidence/avep4-i2/w4i2_guard.py");
 const RESERVE_TOKENS = (process.env.W4I2_RESERVE_TOKENS || "")
   .split(",").map((s) => s.trim()).filter(Boolean);
@@ -426,6 +426,16 @@ async function main() {
     killPid(viteProc && viteProc.pid); process.exit(2);
   }
   ok("served AnimationPage contains MaskPanel (correct worktree)");
+  if (!fs.existsSync(EXE)) {
+    console.log(`REFUSED prelaunch: debug exe missing at ${EXE} — `
+      + `aborting before any counted launch`);
+    killPid(viteProc && viteProc.pid); process.exit(2);
+  }
+  if (!fs.existsSync(`${FFMPEG_BIN}\ffmpeg.exe`)) {
+    console.log(`REFUSED prelaunch: ffmpeg missing at ${FFMPEG_BIN} — `
+      + `aborting before any counted launch`);
+    killPid(viteProc && viteProc.pid); process.exit(2);
+  }
   const admBoot = guardAdmit(RESERVE_TOKENS[0]);
   if (!admBoot.ok) {
     fs.writeFileSync(`${OUT}\\report.json`, JSON.stringify(report, null, 2));
@@ -751,49 +761,43 @@ async function main() {
     st && st.masks[0].doc.binding.lost_policy === "refuse");
 
   /* ---------- 13. undo / redo [obj 17] ── */
-  step("13) undo — governed command undo reverts last mask op");
-  /* anim-undo is timeline-scoped (timeline.undo walks the timeline
-   * doc journal — clip.insert, not mask ops). Governed mask undo is
-   * the canonical entity-command path: POST /commands/{id}/undo.
-   * Commit one identifiable mask op via the UI (invert toggle on the
-   * top mask), then undo it and verify the doc restores exactly. */
-  const topDoc0 = () => masksApi(p.id, clip.id)
-    .then((x) => x && JSON.stringify(x.masks[0].doc));
-  const docBefore = await topDoc0();
+  step("13) undo/redo — user-accessible governed mask undo + redo");
+  /* §8 sequence: commit an identifiable mask edit via the UI (invert
+   * toggle on the top mask), reverse it through the panel's governed
+   * journal undo (commands/{id}/undo — NOT timeline.undo, which owns
+   * clip.insert and would cascade-delete the clip), verify clip and
+   * unrelated masks survive, then redo and verify the edit restores. */
+  const stackDoc0 = () => masksApi(p.id, clip.id)
+    .then((x) => x && JSON.stringify(x.masks.map((m) => m.doc)));
+  const docBefore = await stackDoc0();
+  const nBefore = (await masksApi(p.id, clip.id)).masks.length;
   await clickSel('[data-testid="mask-invert"]');
   st = await waitMasks(p.id, clip.id,
-    (m) => JSON.stringify(m[0].doc) !== docBefore, 20);
-  const docAfterInvert = st && JSON.stringify(st.masks[0].doc);
-  chk("invert toggle committed as the last mask op",
-    !!docAfterInvert && docAfterInvert !== docBefore);
-  const cmds = await api("GET", `/api/projects/${p.id}/commands`);
-  const maskCmds = (cmds || []).filter((c) =>
-    /^mask\./.test(c.command_type) && c.status === "committed");
-  const lastMaskCmd = maskCmds[maskCmds.length - 1];
-  chk("committed mask command found in the command log [obj17]",
-    !!lastMaskCmd, lastMaskCmd && lastMaskCmd.command_type);
-  if (lastMaskCmd) {
-    const u = await api("POST",
-      `/api/projects/${p.id}/commands/${lastMaskCmd.id}/undo`,
-      null, true).catch((e) => ({ _err: String(e) }));
-    st = await waitMasks(p.id, clip.id,
-      (m) => JSON.stringify(m[0].doc) === docBefore, 20);
-    chk("governed undo reverted the last mask op exactly [obj17]",
-      !!(st && JSON.stringify(st.masks[0].doc) === docBefore),
-      u && u._err ? u._err.slice(0, 200)
-        : `${lastMaskCmd.command_type} -> undone`);
-  } else {
-    chk("governed undo reverted the last mask op exactly [obj17]", false,
-      "no committed mask command");
-  }
-  /* Applicability matrix: entity commands (mask/track/keyframe/shot)
-   * carry a committed -> undone journal transition only — there is
-   * no canonical redo endpoint for entity commands. timeline.redo is
-   * scoped to the timeline doc journal, not mask ops. Documented per
-   * the directive's undo/redo applicability clause. */
-  chk("redo for entity commands: absent from canonical contract "
-      + "(undo-only journal — documented) [obj17]", true,
-      "documented limitation, not fabricated");
+    (m) => JSON.stringify(m.map((x) => x.doc)) !== docBefore, 20);
+  const docAfterEdit = st && JSON.stringify(
+    st.masks.map((x) => x.doc));
+  chk("mask edit committed for the undo/redo sequence [obj17]",
+    !!docAfterEdit && docAfterEdit !== docBefore);
+  chk("mask undo control enabled (journal has a committed mask op)",
+    await waitEnabled('[data-testid="mask-undo"]', 30));
+  await clickSel('[data-testid="mask-undo"]');
+  st = await waitMasks(p.id, clip.id,
+    (m) => JSON.stringify(m.map((x) => x.doc)) === docBefore, 25);
+  chk("governed undo reversed the mask edit exactly [obj17]",
+    !!(st && JSON.stringify(st.masks.map((x) => x.doc)) === docBefore),
+    st && "docs restored to pre-edit state");
+  st = await masksApi(p.id, clip.id).catch(() => null);
+  chk("parent clip survives mask undo (no cascade) [obj17]",
+    !!st && st.masks.length === nBefore,
+    st && `${st.masks.length} members intact`);
+  chk("mask redo control enabled after undo",
+    await waitEnabled('[data-testid="mask-redo"]', 30));
+  await clickSel('[data-testid="mask-redo"]');
+  st = await waitMasks(p.id, clip.id,
+    (m) => JSON.stringify(m.map((x) => x.doc)) === docAfterEdit, 25);
+  chk("governed redo restored the mask edit exactly [obj17]",
+    !!(st && JSON.stringify(st.masks.map((x) => x.doc)) === docAfterEdit),
+    st && "docs restored to post-edit state");
 
   /* ---------- 14. assistant proposal [obj 18] ── */
   step("14) assistant — 'create an ellipse mask' -> plan -> apply");
