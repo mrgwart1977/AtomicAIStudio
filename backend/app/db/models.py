@@ -1578,6 +1578,39 @@ class CameraFollow(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class TrackingCameraBinding(Base):
+    """AVEP-4-I3 — canonical tracking-camera binding
+    (``trackcamera/v1``).
+
+    One row binds one camera to one versioned deterministic
+    tracking-assisted camera configuration — stable identity, own
+    revision counter + ``entity_revisions`` trail; a project entity
+    like the camera itself (not timeline state). ``camera_id`` is
+    UNIQUE + RESTRICT: a binding is never silently rebound and a
+    tracked camera is never deleted out from under its configuration.
+    ``timeline_id`` is an optional scoping association (SET NULL —
+    deleting the timeline never silently re-scopes the binding).
+    Targets are canonical ``atomic-track/v1`` identities (+ the clips
+    they observe) inside the spec document — resolution is
+    deterministic (a foreign/deleted/out-of-scope target is
+    unavailable, never silently reassigned). Mutually exclusive with
+    an enabled ``camerafollow/v1`` on the same camera — at most one
+    automatic camera-motion contribution composes at once."""
+
+    __tablename__ = "tracking_camera_bindings"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    camera_id: Mapped[str] = mapped_column(ForeignKey("cameras.id", ondelete="RESTRICT"), unique=True, index=True)
+    timeline_id: Mapped[str | None] = mapped_column(ForeignKey("timelines.id", ondelete="SET NULL"), nullable=True, index=True)
+    contract: Mapped[str] = mapped_column(String(30), default="trackcamera/v1")
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    spec_json: Mapped[str] = mapped_column(Text, default="{}")
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class CameraAssignment(Base):
     """AVEP-3-I3 — shot-level camera activation for one timeline.
 

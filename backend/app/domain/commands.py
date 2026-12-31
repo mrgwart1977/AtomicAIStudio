@@ -183,6 +183,12 @@ SUPPORTED_COMMANDS = {
     "camerafollow.create", "camerafollow.update",
     "camerafollow.duplicate", "camerafollow.delete",
     "camerafollow.ops",
+    # AVEP-4-I3 — tracking-camera bindings: project entities bound
+    # 1:1 to cameras (own revision trail) driving canonical
+    # atomic-track/v1 observations.
+    "trackcamera.create", "trackcamera.update",
+    "trackcamera.duplicate", "trackcamera.delete",
+    "trackcamera.ops",
     # AVEP-4-I1 — canonical tracking foundation: project-entity
     # tracked targets on pinned video sources (own revision trail),
     # governed corrections + durable tracking jobs + governed results
@@ -266,6 +272,14 @@ TRACK_COMMANDS = {
 MASK_COMMANDS = {
     "mask.create", "mask.update", "mask.duplicate",
     "mask.delete", "mask.reorder", "mask.ops"}
+# AVEP-4-I3 — project-entity tracking-camera binding commands (own
+# revision trail — the same class as the camera-follow library;
+# trackcamera.ops is the bounded transactional batch for spec
+# corrections).
+TRACKCAMERA_COMMANDS = {
+    "trackcamera.create", "trackcamera.update",
+    "trackcamera.duplicate", "trackcamera.delete",
+    "trackcamera.ops"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
                        "generate.image.persistent", "generate.video",
                        "generate.text.cloud", "generate.image.cloud",
@@ -416,6 +430,10 @@ UNDOABLE = {
     # snapshots; create/duplicate/delete are identity lifecycle and
     # stay irreversible (same contract family as tracking).
     "mask.update", "mask.ops", "mask.reorder",
+    # AVEP-4-I3 — tracking-camera binding edits reverse from bounded
+    # before-snapshots; create/duplicate/delete are identity
+    # lifecycle (same rule as the camera/follow libraries).
+    "trackcamera.update", "trackcamera.ops",
 }
 
 # Entity commands whose undone state can be canonically re-applied.
@@ -423,7 +441,10 @@ UNDOABLE = {
 # command audit (before/after), so an undone commit restores the
 # after-state exactly. Other entity families have no canonical redo —
 # the established journal transition is committed -> undone only.
-REDOABLE = {"mask.update", "mask.ops", "mask.reorder"}
+# AVEP-4-I3 — tracking-camera spec edits carry the same bounded
+# before/after snapshots.
+REDOABLE = {"mask.update", "mask.ops", "mask.reorder",
+            "trackcamera.update", "trackcamera.ops"}
 
 PROJECT_FORMAT_FIELDS = ("kind", "aspect_ratio", "width", "height", "fps_num", "fps_den", "style")
 # Direct project columns writable via project.update_settings (beyond formats).
@@ -772,6 +793,13 @@ def _summary(command_type: str, payload: dict) -> str:
             return (f"Apply {len(payload.get('operations') or [])} "
                     "follow edits")
         return f"{op.capitalize()} camera follow"
+    if command_type.startswith("trackcamera."):
+        # AVEP-4-I3 — tracking-camera binding entity mutations
+        op = command_type.rsplit(".", 1)[1]
+        if op == "ops":
+            return (f"Apply {len(payload.get('operations') or [])} "
+                    "tracking-camera edits")
+        return f"{op.capitalize()} tracking camera"
     if command_type.startswith("track."):
         # AVEP-4-I1 — tracking entity mutations
         op = command_type.split(".", 1)[1]
@@ -2605,6 +2633,8 @@ def _validate(session: Session, project: Project, command_type: str, payload: di
         _validate_camera(session, project, command_type, payload)
     if command_type.startswith("camerafollow."):
         _validate_camerafollow(session, project, command_type, payload)
+    if command_type.startswith("trackcamera."):
+        _validate_trackcamera(session, project, command_type, payload)
     if command_type.startswith("track."):
         _validate_track(session, project, command_type, payload)
     if command_type.startswith("mask."):
@@ -2893,6 +2923,127 @@ def _validate_camerafollow(session: Session, project: Project,
             cfs.plan_follow_ops(session, row,
                                 payload.get("operations"))
         except cfs.FollowStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+
+
+def _validate_trackcamera(session: Session, project: Project,
+                          command_type: str, payload: dict) -> None:
+    """AVEP-4-I3 — shape + existence + revision pin for the governed
+    tracking-camera binding library. Spec deep validation, track/clip
+    existence and op staging run inside track_camera_store so preview
+    surfaces the identical refusal."""
+    from app.domain import track_camera_store as tcs
+    from app.domain import camera_store as cs
+    from app.domain import track_camera as TC
+    allowed = {
+        "trackcamera.create": {"camera_id", "timeline_id", "spec",
+                               "enabled"},
+        "trackcamera.update": {"binding_id", "spec", "enabled",
+                               "timeline_id",
+                               "expected_binding_revision"},
+        "trackcamera.duplicate": {"binding_id", "camera_id"},
+        "trackcamera.delete": {"binding_id",
+                               "expected_binding_revision"},
+        "trackcamera.ops": {"binding_id", "expected_binding_revision",
+                            "operations"},
+    }[command_type]
+    extra = set(payload) - allowed
+    if extra:
+        raise CommandError(
+            422, f"unknown payload field(s) on {command_type}: "
+                 + ", ".join(sorted(extra)))
+    if command_type == "trackcamera.create":
+        try:
+            cam = cs._camera_row(session, project.id,
+                                 str(payload.get("camera_id") or ""))
+        except KeyError:
+            raise CommandError(
+                404, "camera not found in this project") from None
+        if payload.get("enabled") is not None and not isinstance(
+                payload["enabled"], bool):
+            raise CommandError(422, "enabled must be a boolean")
+        try:
+            specd = TC.validate_spec(
+                payload.get("spec")
+                if payload.get("spec") is not None
+                else {"version": TC.SCHEMA_VERSION})
+        except TC.TrackCameraError as exc:
+            raise CommandError(422, str(exc)) from exc
+        try:
+            if payload.get("timeline_id") is not None:
+                tcs._check_timeline(session, project.id,
+                                    payload["timeline_id"])
+            tcs._check_target_refs(session, project.id, specd)
+            if tcs._binding_for_camera(session, cam.id) is not None:
+                raise CommandError(
+                    422, f"camera '{cam.id}' already has a tracking-"
+                         "camera binding")
+            if tcs.follow_conflicts_enable(session, cam.id):
+                raise CommandError(
+                    422, f"camera '{cam.id}' has an enabled camera "
+                         "follow — disable it before enabling a "
+                         "tracking-camera binding")
+        except tcs.TrackCameraStoreError as exc:
+            raise CommandError(422, str(exc)) from exc
+        return
+    try:
+        row = tcs._binding_row(session, project.id,
+                               str(payload.get("binding_id") or ""))
+    except KeyError:
+        raise CommandError(
+            404, "tracking-camera binding not found in this project"
+        ) from None
+    pin = payload.get("expected_binding_revision")
+    if pin is not None:
+        if not isinstance(pin, int) or isinstance(pin, bool):
+            raise CommandError(
+                422, "expected_binding_revision must be an integer")
+        if pin != row.revision:
+            raise CommandError(
+                422, "binding revision conflict: expected "
+                     f"{pin}, current {row.revision} — refresh and "
+                     "re-preview")
+    if command_type == "trackcamera.duplicate":
+        try:
+            cam = cs._camera_row(session, project.id,
+                                 str(payload.get("camera_id") or ""))
+        except KeyError:
+            raise CommandError(
+                404, "target camera not found in this project"
+            ) from None
+        if tcs._binding_for_camera(session, cam.id) is not None:
+            raise CommandError(
+                422, f"camera '{cam.id}' already has a tracking-"
+                     "camera binding")
+    if command_type == "trackcamera.update":
+        if payload.get("spec") is not None:
+            try:
+                tcs._check_target_refs(
+                    session, project.id,
+                    TC.validate_spec(payload["spec"]))
+            except (TC.TrackCameraError,
+                    tcs.TrackCameraStoreError) as exc:
+                raise CommandError(422, str(exc)) from exc
+        if payload.get("enabled") is not None and not isinstance(
+                payload["enabled"], bool):
+            raise CommandError(422, "enabled must be a boolean")
+        tl = payload.get("timeline_id")
+        if tl is not None:
+            if not isinstance(tl, str):
+                raise CommandError(
+                    422, "timeline_id must be a string")
+            try:
+                tcs._check_timeline(session, project.id, tl)
+            except tcs.TrackCameraStoreError as exc:
+                raise CommandError(422, str(exc)) from exc
+        if (payload.get("spec") is None and payload.get("enabled") is None
+                and "timeline_id" not in payload):
+            raise CommandError(422, "nothing to update")
+    if command_type == "trackcamera.ops":
+        try:
+            tcs.plan_binding_ops(session, row,
+                                 payload.get("operations"))
+        except tcs.TrackCameraStoreError as exc:
             raise CommandError(422, str(exc)) from exc
 
 
@@ -4872,6 +5023,15 @@ def preview(session: Session, project: Project, *, command_type: str, payload: d
                 session, _frow, command_type, payload)
         except CommandError:
             pass
+    if command_type.startswith("trackcamera."):
+        # AVEP-4-I3 — the approval pins the resolved binding document
+        # (revision + spec) so a commit on a stale library view
+        # refuses; trackcamera.ops previews the staged op effects.
+        try:
+            out["resolved_trackcamera"] = _trackcamera_resolved_state(
+                session, project, command_type, payload)
+        except CommandError:
+            pass
     if command_type.startswith("track."):
         # AVEP-4-I1 — the approval pins the resolved track document
         # (revision + contract state) so a commit on a stale library
@@ -5471,6 +5631,15 @@ def _duplicate_project(session: Session, project: Project, new_name: str, comman
                            _all_clip_map, _track_idmap)
     session.flush()
 
+    # AVEP-4-I3 — tracking-camera bindings copy under their remapped
+    # cameras + timelines; target track/clip refs remap through the
+    # cloned maps.
+    from app.domain import track_camera_store as _tcs
+    _tcs.copy_project_bindings(
+        session, project.id, clone.id,
+        _cam_idmap, _tl_idmap, _all_clip_map, _track_idmap)
+    session.flush()
+
     # AVEP-3-I2 — project-scoped durable spatial templates duplicate to
     # fresh independent identities; shared templates are global,
     # untouched.
@@ -5753,6 +5922,112 @@ def _commit_camerafollow(session: Session, project: Project,
                     "after") if k in e}
                 for e in effects]
     except cfs.FollowStoreError as exc:
+        raise CommandError(422, str(exc)) from exc
+
+
+def _resolve_binding_row(session: Session, project: Project,
+                         payload: dict):
+    from app.domain import track_camera_store as tcs
+    try:
+        return tcs._binding_row(session, project.id,
+                                str(payload.get("binding_id") or ""))
+    except KeyError:
+        raise CommandError(
+            404, "tracking-camera binding not found in this project"
+        ) from None
+
+
+def _trackcamera_resolved_state(session: Session, project: Project,
+                                command_type: str,
+                                payload: dict) -> dict:
+    """Preview surface for trackcamera.* commands — the resolved
+    binding document plus, for trackcamera.ops, the staged effects
+    the identical planner computes."""
+    from app.domain import track_camera_store as tcs
+    from app.domain import track_camera as TC
+    if command_type == "trackcamera.create":
+        try:
+            specd = TC.validate_spec(
+                payload.get("spec")
+                if payload.get("spec") is not None
+                else {"version": TC.SCHEMA_VERSION})
+        except TC.TrackCameraError:
+            specd = {}
+        return {"camera_id": payload.get("camera_id"),
+                "timeline_id": payload.get("timeline_id"),
+                "enabled": bool(payload.get("enabled", False)),
+                "targets": len(specd.get("targets") or [])}
+    row = _resolve_binding_row(session, project, payload)
+    out = tcs.binding_state(row)
+    if command_type == "trackcamera.ops":
+        try:
+            plan = tcs.plan_binding_ops(session, row,
+                                        payload.get("operations"))
+            out["operations"] = plan["effects"]
+        except tcs.TrackCameraStoreError:
+            pass  # _validate_trackcamera already ran the same planner
+    return out
+
+
+def _commit_trackcamera(session: Session, project: Project,
+                        command: CreativeCommand, command_type: str,
+                        payload: dict, audit: dict) -> None:
+    """AVEP-4-I3 — governed tracking-camera binding mutations inside
+    the same command transaction; failure rolls everything back."""
+    from app.domain import track_camera_store as tcs
+    try:
+        if command_type == "trackcamera.create":
+            cam = _resolve_camera_row(session, project,
+                                      {"camera_id":
+                                       payload.get("camera_id")})
+            row = tcs.create_binding(
+                session, project.id, cam, spec=payload.get("spec"),
+                enabled=payload.get("enabled", False),
+                timeline_id=payload.get("timeline_id"),
+                command_id=command.id,
+                summary=_summary(command_type, payload))
+            audit["after"]["trackcamera"] = tcs.binding_state(row)
+            return
+        row = _resolve_binding_row(session, project, payload)
+        pin = payload.get("expected_binding_revision")
+        if pin is not None and pin != row.revision:
+            raise CommandError(
+                422, "binding revision conflict: expected "
+                     f"{pin}, current {row.revision} — refresh and "
+                     "re-preview")
+        audit["before"]["trackcamera"] = tcs.binding_state(row)
+        if command_type == "trackcamera.update":
+            out = tcs.binding_state(tcs.update_binding(
+                session, row, spec=payload.get("spec"),
+                enabled=payload.get("enabled"),
+                timeline_id=(payload.get("timeline_id")
+                             if "timeline_id" in payload else ...),
+                command_id=command.id,
+                summary=_summary(command_type, payload)))
+            audit["after"]["trackcamera"] = out
+        elif command_type == "trackcamera.duplicate":
+            cam = _resolve_camera_row(session, project,
+                                      {"camera_id":
+                                       payload.get("camera_id")})
+            dup = tcs.duplicate_binding(
+                session, row, camera=cam, command_id=command.id,
+                summary=_summary(command_type, payload))
+            audit["after"]["trackcamera"] = tcs.binding_state(dup)
+        elif command_type == "trackcamera.delete":
+            tcs.delete_binding(session, row)
+            audit["after"]["trackcamera"] = {"deleted": row.id}
+        else:  # trackcamera.ops
+            effects = tcs.commit_binding_ops(
+                session, row, payload.get("operations"),
+                command_id=command.id,
+                summary=_summary(command_type, payload))
+            audit["after"]["trackcamera"] = tcs.binding_state(row)
+            audit["after"]["trackcamera_ops"] = [
+                {k: e[k] for k in (
+                    "op", "action", "track_id", "field", "before",
+                    "after") if k in e}
+                for e in effects]
+    except tcs.TrackCameraStoreError as exc:
         raise CommandError(422, str(exc)) from exc
 
 
@@ -7767,6 +8042,13 @@ def commit(session: Session, project: Project, *, command_type: str, payload: di
         _commit_camerafollow(session, project, command, command_type,
                              payload, audit)
 
+    elif command_type.startswith("trackcamera."):
+        # AVEP-4-I3 — tracking-camera binding mutations are
+        # synchronous spec/row writes inside the governed
+        # transaction.
+        _commit_trackcamera(session, project, command, command_type,
+                            payload, audit)
+
     elif command_type.startswith("track.") and command_type not in (
             "track.run", "track.retrack"):
         # AVEP-4-I1 — track.run/retrack enqueue durable jobs (the
@@ -9341,6 +9623,8 @@ def undo(session: Session, project: Project, *, command_id: str) -> CreativeComm
         _undo_storyboard(session, project, command, before, after)
     elif command.command_type.startswith("track."):
         _undo_track(session, project, command, before, after)
+    elif command.command_type.startswith("trackcamera."):
+        _undo_trackcamera(session, project, command, before, after)
     elif command.command_type.startswith("mask."):
         _undo_mask(session, project, command, before, after)
     else:
@@ -9395,8 +9679,8 @@ def redo(session: Session, project: Project, *, command_id: str) -> CreativeComm
     if command.command_type not in REDOABLE:
         raise CommandError(
             409, "this command has no canonical redo — governed mask "
-                 "operations are the established redoable entity "
-                 "commands")
+                 "and tracking-camera operations are the established "
+                 "redoable entity commands")
 
     txn = session.execute(
         select(CommandTransaction).where(CommandTransaction.command_id == command.id)
@@ -9407,6 +9691,8 @@ def redo(session: Session, project: Project, *, command_id: str) -> CreativeComm
 
     if command.command_type.startswith("mask."):
         _redo_mask(session, project, command, before, after)
+    elif command.command_type.startswith("trackcamera."):
+        _redo_trackcamera(session, project, command, before, after)
 
     command.status = "committed"
     session.add(
@@ -9532,6 +9818,53 @@ def _undo_mask(session: Session, project: Project,
         "position": bm.get("position")})
     ms._write_mask_revision(session, row, command_id=command.id,
                             summary="Undo")
+
+
+def _undo_trackcamera(session: Session, project: Project,
+                      command: CreativeCommand, before: dict,
+                      after: dict) -> None:
+    """AVEP-4-I3 — reverse tracking-camera binding mutations from
+    their audit records: the committed binding document restores
+    exactly (spec + enabled + timeline scope)."""
+    from app.domain import track_camera_store as tcs
+    bid = (before.get("trackcamera") or {}).get("id") \
+        or (after.get("trackcamera") or {}).get("id")
+    if not bid:
+        return
+    try:
+        row = tcs._binding_row(session, project.id, bid)
+    except KeyError:
+        return  # the binding itself is gone — nothing to restore
+    b = before.get("trackcamera") or {}
+    tcs.restore_binding_doc(session, row, {
+        "spec": b.get("spec"),
+        "enabled": b.get("enabled"),
+        "timeline_id": b.get("timeline_id")})
+    tcs._write_binding_revision(session, row, command_id=command.id,
+                                summary="Undo")
+
+
+def _redo_trackcamera(session: Session, project: Project,
+                      command: CreativeCommand, before: dict,
+                      after: dict) -> None:
+    """AVEP-4-I3 — re-apply the committed after-state undo reversed:
+    the after-snapshot lands exactly (symmetric to
+    _undo_trackcamera)."""
+    from app.domain import track_camera_store as tcs
+    bid = (after.get("trackcamera") or {}).get("id")
+    if not bid:
+        return
+    try:
+        row = tcs._binding_row(session, project.id, bid)
+    except KeyError:
+        return  # the binding itself is gone — nothing to restore
+    a = after.get("trackcamera") or {}
+    tcs.restore_binding_doc(session, row, {
+        "spec": a.get("spec"),
+        "enabled": a.get("enabled"),
+        "timeline_id": a.get("timeline_id")})
+    tcs._write_binding_revision(session, row, command_id=command.id,
+                                summary="Redo")
 
 
 def _undo_storyboard(session: Session, project: Project, command: CreativeCommand,

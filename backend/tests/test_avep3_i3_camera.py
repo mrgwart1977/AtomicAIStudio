@@ -720,7 +720,7 @@ def test_backup_v12_roundtrip(client, tmp_path):
     pkg = Path(done["result_json"]["package_path"])
     with zipfile.ZipFile(pkg) as zf:
         manifest = json.loads(zf.read("manifest.json"))
-    assert manifest["format_version"] == 15
+    assert manifest["format_version"] == 16
     assert len(manifest["entities"]["cameras"]) == 1
     assert len(manifest["entities"]["camera_assignments"]) == 1
 
@@ -750,7 +750,7 @@ def test_legacy_project_neutral(client):
     cid = _clip(client, pid, t["id"])
     st = _cam_of_clip(client, pid, t["id"], cid)
     assert st == {"version": 1, "camera": None, "assignment": None,
-                  "source": None, "follow": None}
+                  "source": None, "follow": None, "trackcamera": None}
     e = client.get(f"/api/projects/{pid}/timelines/{t['id']}/edl"
                    ).json()
     assert e["format"] == "ade-edl/1"      # no camera → stays v1

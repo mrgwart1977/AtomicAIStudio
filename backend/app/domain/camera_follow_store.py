@@ -163,6 +163,16 @@ def create_follow(session: Session, project_id: str, camera: Camera, *,
     if _follow_for_camera(session, camera.id) is not None:
         _fail(f"camera '{camera.id}' already has a follow "
               "configuration")
+    # AVEP-4-I3 — mutual exclusion with an enabled tracking-camera
+    # binding: only one automatic camera-motion contribution may
+    # compose on a camera.
+    if enabled:
+        from app.domain import track_camera_store as tcs
+        if tcs.follow_conflicts_enable(session, camera.id):
+            _fail(f"camera '{camera.id}' has an enabled "
+                  "tracking-camera binding — disable it before "
+                  "enabling a camera follow (one automatic "
+                  "camera-motion contribution per camera)")
     try:
         specd = F.empty_spec() if spec is None else F.validate_spec(spec)
     except F.FollowError as exc:
@@ -198,6 +208,15 @@ def update_follow(session: Session, row: CameraFollow, *,
     if enabled is not None:
         if not isinstance(enabled, bool):
             _fail("enabled must be a boolean")
+        # AVEP-4-I3 — mutual exclusion with an enabled tracking-
+        # camera binding on this camera.
+        if enabled:
+            from app.domain import track_camera_store as tcs
+            if tcs.follow_conflicts_enable(session, row.camera_id):
+                _fail(f"camera '{row.camera_id}' has an enabled "
+                      "tracking-camera binding — disable it before "
+                      "enabling a camera follow (one automatic "
+                      "camera-motion contribution per camera)")
         row.enabled = enabled
     row.revision += 1
     row.updated_at = utcnow()
@@ -555,6 +574,15 @@ def plan_follow_ops(session: Session, row: CameraFollow,
         if prow is None:
             _fail(f"spatial path '{specd['path']['path_id']}' not "
                   "found in this project")
+    # AVEP-4-I3 — mutual exclusion with an enabled tracking-camera
+    # binding on this camera (the staged enable refuses here too).
+    if staged["enabled"]:
+        from app.domain import track_camera_store as tcs
+        if tcs.follow_conflicts_enable(session, row.camera_id):
+            _fail(f"camera '{row.camera_id}' has an enabled "
+                  "tracking-camera binding — disable it before "
+                  "enabling a camera follow (one automatic "
+                  "camera-motion contribution per camera)")
     return {"state": specd, "enabled": staged["enabled"],
             "effects": effects}
 

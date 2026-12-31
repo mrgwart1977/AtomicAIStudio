@@ -79,6 +79,7 @@ from app.domain import anim_render
 from app.domain import animation as A
 from app.domain import camera as C
 from app.domain import camera_follow as F
+from app.domain import track_camera as TC
 from app.domain import spatial as S
 
 RENDER_CONTRACT = "i5render/v1"
@@ -279,11 +280,13 @@ def make_target_resolver(ctx: dict, comp_w: float, comp_h: float,
 
 def frame_camera_params(ctx: dict, tl_frame: int, comp_w: float,
                         comp_h: float, tl_fps: Fraction,
-                        resolver) -> dict[str, float] | None:
+                        resolver, track_resolver=None
+                        ) -> dict[str, float] | None:
     """The composed camera params at absolute timeline frame
     ``tl_frame`` — ``camera_matrix``-ready, or None when no enabled
-    camera covers the frame (neutral). Follow ``refused`` is a
-    committed-unrenderable state → plan-time failure."""
+    camera covers the frame (neutral). Follow ``refused`` and
+    tracking-camera ``refused``/``stale`` are committed-unrenderable
+    states → plan-time failure."""
     res = resolve_active(ctx, tl_frame)
     st = res["camera_state"] or {}
     cam = st.get("camera") or {}
@@ -314,8 +317,184 @@ def frame_camera_params(ctx: dict, tl_frame: int, comp_w: float,
                   "'refuse'")
         if r["status"] == "resolved":
             return {"params": r["params"], "work": work}
+    # AVEP-4-I3 — a committed enabled tracking-camera binding composes
+    # on the authored camera through the SAME slot the follow uses
+    # (mutual exclusion is enforced at enable time — both can never be
+    # enabled on one camera). timeline_id scoping: a binding scoped
+    # to a different timeline is inert here (declared, deterministic).
+    tc = st.get("trackcamera") or {}
+    if tc.get("enabled") and track_resolver is not None:
+        tc_tl = tc.get("timeline_id")
+        if tc_tl is not None and tc_tl != ctx.get("timeline_id"):
+            pass  # scoped to another timeline — inert, honest
+        else:
+            import functools
+            tc_spec = tc.get("spec") or {}
+            resolve = functools.partial(
+                track_resolver,
+                conf_min=(tc_spec.get("confidence") or {})
+                .get("min", 0.0))
+            r = TC.eval_trackcamera(
+                tc_spec, tl_frame, resolve_obs=resolve,
+                eval_authored=authored, comp_w=comp_w, comp_h=comp_h,
+                fps=float(tl_fps))
+            work += int((r.get("diagnostics") or {}).get("work") or 0)
+            if r["status"] in ("refused", "stale"):
+                _fail(f"tracking-camera binding '{tc.get('id')}' "
+                      f"cannot resolve at timeline frame {tl_frame} "
+                      f"({r.get('reason') or r['status']}) — the "
+                      "committed policy refuses")
+            if r["params"] is not None:
+                return {"params": r["params"], "work": work}
     a = authored(tl_frame)
     return {"params": a, "work": work}
+
+
+def make_track_resolver(ctx: dict, comp_w: float, comp_h: float,
+                        tl_fps: Fraction):
+    """Document-level ``resolve_obs(target, tl_frame, conf_min=…)`` —
+    the render mirror of ``track_camera_store.resolve_obs_target``
+    over the pinned EDL: clip association → lane visibility →
+    occupancy → exact source frame → pinned ``atomic-track/v1``
+    evaluation → eligibility → source-pixel → comp-space mapping
+    through the document's evaluated clip transform chain. Identical
+    math to the store mirror; only the pinned document differs. The
+    binding's confidence gate arrives per call (it is spec-level, not
+    target-level)."""
+    from app.domain import tracking as T
+    clip_map = {c["clip_id"]: c for c in ctx["clips"]}
+    track_vis = {t["id"]: bool(t.get("visible", True))
+                 for t in ctx["tracks"].values()}
+    track_docs = ctx.get("trackcamera_tracks") or {}
+
+    def resolve(target: dict, tl_frame: int, *,
+                conf_min: float = 0.0) -> dict:
+        tid = target.get("track_id")
+        tdoc = track_docs.get(tid)
+        if tdoc is None:
+            return {"valid": False, "state": "missing",
+                    "reason": "track not pinned in the document "
+                              "(unresolvable at commit)",
+                    "confidence": None, "kind": None,
+                    "src_frame": None, "x": None, "y": None,
+                    "bounds": None}
+        clip_id = target.get("clip_id") or tdoc.get("clip_id")
+        c = clip_map.get(clip_id)
+        if c is None:
+            return {"valid": False, "state": "out_of_range",
+                    "reason": "bound clip unavailable on this "
+                              "timeline", "confidence": None,
+                    "kind": None, "src_frame": None, "x": None,
+                    "y": None, "bounds": None}
+        if not track_vis.get(c.get("track_id") or "", False):
+            return {"valid": False, "state": "out_of_range",
+                    "reason": "bound clip's lane is hidden",
+                    "confidence": None, "kind": None,
+                    "src_frame": None, "x": None, "y": None,
+                    "bounds": None}
+        occ_end = Fraction(int(c["start_frames"])) + _clip_extent(c)
+        cf = tl_frame - int(c["start_frames"])
+        if cf < 0 or tl_frame >= occ_end:
+            return {"valid": False, "state": "out_of_range",
+                    "reason": "timeline frame outside clip occupancy",
+                    "confidence": None, "kind": None,
+                    "src_frame": None, "x": None, "y": None,
+                    "bounds": None}
+        src_fps = Fraction(
+            int((c.get("source") or {}).get("fps_num")
+                or tl_fps.numerator),
+            int((c.get("source") or {}).get("fps_den")
+                or tl_fps.denominator))
+        src_rel = Fraction(cf) * src_fps / tl_fps
+        src_frame = int(c.get("in_frame") or 0) + int(src_rel)
+        if src_frame < int(c.get("in_frame") or 0) \
+                or src_frame >= int(c.get("out_frame") or 0):
+            return {"valid": False, "state": "out_of_range",
+                    "reason": "timeline frame maps outside the "
+                              "clip's source range",
+                    "confidence": None, "kind": None,
+                    "src_frame": int(src_frame), "x": None,
+                    "y": None, "bounds": None}
+        obs = T.eval_observation(tdoc, src_frame)
+        st = TC.observation_state(
+            obs, conf_min=conf_min,
+            pinned_revision=target.get("track_revision"),
+            current_revision=tdoc.get("revision"))
+        if not st["valid"]:
+            st.update({"reason": f"observation {st['state']} at "
+                               f"source frame {src_frame}",
+                       "src_frame": src_frame, "x": None, "y": None,
+                       "bounds": None})
+            return st
+        geom = {"point": obs["point"]} if obs.get("point") is not None \
+            else {"rect": obs["rect"]} if obs.get("rect") is not None \
+            else None
+        if geom is None:
+            return {"valid": False, "state": st["state"],
+                    "reason": "eligible observation carries no "
+                              "geometry",
+                    "confidence": st["confidence"], "kind": st["kind"],
+                    "src_frame": src_frame, "x": None, "y": None,
+                    "bounds": None}
+        params = _clip_params(c, cf, tl_fps)
+        b = ((c.get("spatial") or {}).get("binding")) or {}
+        if b.get("enabled"):
+            pdoc = _path_doc(ctx, b.get("path_id"))
+            if pdoc is None:
+                _fail(f"trackcamera target clip {clip_id}: enabled "
+                      "spatial binding's path geometry is not "
+                      "pinned in the document")
+            dom = b.get("time_domain", "clip_local")
+            if dom == "clip_local":
+                bf = cf - int(b.get("origin_tl_frames") or 0)
+                stg = b
+            elif dom == "source_content":
+                bf = (Fraction(int(c.get("in_frame") or 0))
+                      + Fraction(cf) * src_fps / tl_fps)
+                stg = b
+            else:  # reserved domains — static progress only
+                bf = int(b.get("origin_tl_frames") or 0)
+                stg = dict(b)
+                stg["keys"] = []
+            params = S.apply_spatial(
+                params, S.binding_effect(pdoc, stg, bf))
+        src_w = int((c.get("source") or {}).get("width") or 0)
+        src_h = int((c.get("source") or {}).get("height") or 0)
+        if src_w <= 0 or src_h <= 0:
+            return {"valid": False, "state": st["state"],
+                    "reason": "source geometry unmeasurable — "
+                              "mapping refuses closed",
+                    "confidence": st["confidence"], "kind": st["kind"],
+                    "src_frame": src_frame, "x": None, "y": None,
+                    "bounds": None}
+        fw, fh = anim_render.fit_dims(src_w, src_h, int(comp_w),
+                                      int(comp_h))
+        scale = fw / src_w
+        bx, by = (comp_w - fw) / 2.0, (comp_h - fh) / 2.0
+        m = A.transform_matrix(params, fw, fh)
+
+        def _map(x: float, y: float) -> tuple[float, float]:
+            px, py = A.apply_matrix(m, x * scale, y * scale)
+            return (px + bx, py + by)
+
+        bounds = None
+        if "rect" in geom:
+            r = geom["rect"]
+            pts = [_map(r[0], r[1]), _map(r[0] + r[2], r[1]),
+                   _map(r[0] + r[2], r[1] + r[3]),
+                   _map(r[0], r[1] + r[3])]
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            bounds = (min(xs), min(ys), max(xs), max(ys))
+            pos = _map(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0)
+        else:
+            pos = _map(geom["point"][0], geom["point"][1])
+        return {"valid": True, "state": st["state"],
+                "confidence": st["confidence"], "kind": st["kind"],
+                "src_frame": src_frame, "reason": None,
+                "x": pos[0], "y": pos[1], "bounds": bounds}
+
+    return resolve
 
 
 _IDENTITY_INV = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
@@ -349,11 +528,22 @@ def program_camera(plan: dict, ctx: dict, canvas: dict,
     comp_h = float(canvas["height"])
     n_frames = math.ceil(plan["program_frames"])
     resolver = make_target_resolver(ctx, comp_w, comp_h, tl_fps)
+    # AVEP-4-I3 — the track-observation resolver is only built when a
+    # committed enabled binding exists (the pinned docs live on the
+    # document context); conf_min is per-binding so the resolver
+    # reads it from each evaluated spec through the closure below.
+    has_tc = any((((c.get("camera") or {}).get("trackcamera")) or {})
+                 .get("enabled") for c in ctx["clips"]) or bool(
+        (((ctx.get("camera_timeline") or {}).get("trackcamera"))
+         or {}).get("enabled"))
+    track_resolver = make_track_resolver(
+        ctx, comp_w, comp_h, tl_fps) if has_tc else None
     frames: list[tuple] = []
     work = 0
     for t in range(n_frames):
         r = frame_camera_params(ctx, t, comp_w, comp_h, tl_fps,
-                                resolver)
+                                resolver,
+                                track_resolver=track_resolver)
         work += 1 if r is None else r["work"]
         if work > RENDER_CAMERA_WORK_MAX:
             _fail(f"camera/follow evaluation exceeds the "

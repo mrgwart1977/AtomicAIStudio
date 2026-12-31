@@ -184,6 +184,10 @@ CommandType = Literal[
     # AVEP-4-I2 — canonical masking + rotoscoping foundation.
     "mask.create", "mask.update", "mask.duplicate",
     "mask.delete", "mask.ops", "mask.reorder",
+    # AVEP-4-I3 — tracking-assisted cameras.
+    "trackcamera.create", "trackcamera.update",
+    "trackcamera.duplicate", "trackcamera.delete",
+    "trackcamera.ops",
     # P-4 — rendered-segment interactive preview.
     "timeline.preview.render", "timeline.preview.clear",
 ]
@@ -265,6 +269,11 @@ class CommandProposalOut(BaseModel):
     # (revision + contract state) via expected_mask_revision;
     # mask.ops adds the staged operation effects.
     resolved_mask: dict[str, Any] | None = None
+    # AVEP-4-I3 — trackcamera.* commands pin the resolved binding
+    # document (revision + contract state) via
+    # expected_binding_revision; trackcamera.ops adds the staged
+    # operation effects.
+    resolved_trackcamera: dict[str, Any] | None = None
     # A1 — shotlist.scaffold/sync only: the full deterministic diff
     # (adds/updates/archive-only removals/manual-edit conflicts) the
     # approval surfaces; destructive entries apply only via explicit

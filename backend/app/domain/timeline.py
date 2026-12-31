@@ -2291,6 +2291,38 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
                 # as track-unavailable (declared state, not silent)
             from app.domain import tracking_store as _ts
             mask_tracks_out[tid] = _ts.track_doc(session, trow)
+    # AVEP-4-I3 — immutable render authority for tracking-camera
+    # bindings: the resolved atomic-track/v1 doc for every ENABLED
+    # binding's target tracks is pinned inside the document — the
+    # same contract class as pinned paths and mask_tracks. Track
+    # revisions at pin time ride inside each doc (the binding's own
+    # revision-pinned values stay in its serialized spec).
+    trackcamera_tracks_out: dict[str, Any] = {}
+
+    def _pin_trackcamera_tracks(cam_state: dict) -> None:
+        tc = (cam_state or {}).get("trackcamera") or {}
+        cam = (cam_state or {}).get("camera") or {}
+        if not (cam.get("enabled") and tc.get("enabled")):
+            return
+        for t in (tc.get("spec") or {}).get("targets") or []:
+            tid = t.get("track_id")
+            if not tid or tid in trackcamera_tracks_out:
+                continue
+            trow = session.execute(
+                select(TrackingTrack).where(
+                    TrackingTrack.id == tid,
+                    TrackingTrack.project_id == tl.project_id)
+            ).scalar_one_or_none()
+            if trow is None:
+                continue  # unresolvable reference — binding evaluates
+                # as track-unavailable (declared state, not silent)
+            from app.domain import tracking_store as _ts
+            trackcamera_tracks_out[tid] = _ts.track_doc(
+                session, trow)
+
+    for c in clips_out:
+        _pin_trackcamera_tracks(c.get("camera"))
+    _pin_trackcamera_tracks(cam_tl)
     return {
         "format": EDL_FORMAT_V2,
         "timeline_id": tl.id,
@@ -2308,6 +2340,10 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
         "camera_timeline": cam_tl,
         "paths": paths_out,
         "mask_tracks": mask_tracks_out,
+        # AVEP-4-I3 — pinned atomic-track/v1 docs for enabled
+        # tracking-camera bindings (immutable render authority, same
+        # class as pinned paths/mask_tracks).
+        "trackcamera_tracks": trackcamera_tracks_out,
         # N2-D — crossfade records, ordered by window start. Each
         # reports read-time feasibility via `satisfied` — a record
         # whose window detached (moves, etc.) stays honest, never

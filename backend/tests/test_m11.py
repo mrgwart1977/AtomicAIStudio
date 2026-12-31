@@ -514,7 +514,7 @@ def test_format_v1_compat_roundtrip(client, tmp_path):
     # AVEP-3-I3 — v12 adds cameras; AVEP-3-I4 — v13 adds
     # camera_follows; AVEP-4-I1 — v14 adds tracking; older readers
     # ignore unknown sections.
-    assert manifest["format_version"] == 15
+    assert manifest["format_version"] == 16
 
     # Synthesize a true v1 manifest: drop the M2 entity sections and stamp
     # version 1 — exactly what an M1.1 exporter produced.

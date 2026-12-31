@@ -374,6 +374,10 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
         "tracks": tracks,
         "paths": edl.get("paths") or {},
         "camera_timeline": edl.get("camera_timeline") or {},
+        # AVEP-4-I3 — the binding's timeline scope + pinned track docs
+        # for enabled tracking-camera bindings.
+        "timeline_id": edl.get("timeline_id"),
+        "trackcamera_tracks": edl.get("trackcamera_tracks") or {},
     }
     return {"clips": out_clips,
             "audio_clips": list(audio_clips.values()),

@@ -1225,7 +1225,7 @@ class TestRealBezierRender:
         pkg = Path(job["result_json"]["package_path"])
         with zipfile.ZipFile(pkg) as zf:
             manifest = json.loads(zf.read("manifest.json"))
-        assert manifest["format_version"] == 15
+        assert manifest["format_version"] == 16
         rows = [row for row in manifest["entities"]["anim_channels"]
                 if row["param"] == "pos_x"]
         keys = rows[0]["keys_json"]
