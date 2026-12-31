@@ -223,6 +223,41 @@ const setPlayhead = (frame) => evalJs(`(async () => {
   const { useApp } = await import("/src/stores/appStore.ts");
   useApp.setState({ editFrame: ${frame} });
   return true; })()`);
+/* Row click → canvas handle render: a .click() on a disabled row
+ * (dis = busy || localBusy, held while the previous governed op's
+ * refresh+onChanged are still in flight) is a SILENT no-op — the
+ * selection never changes and the canvas keeps drawing the prior
+ * mask. Wait for the row to be enabled, click, verify the expected
+ * handle family rendered; retry a few rounds. */
+const selectRow = async (i, handleSel) => {
+  for (let a = 0; a < 4; a++) {
+    await waitEnabled(`[data-testid="mask-row-${i}"]`, 40);
+    await clickSel(`[data-testid="mask-row-${i}"]`);
+    if (await waitSel(handleSel, 15)) return true;
+    await sleep(500);
+  }
+  return false;
+};
+/* A disabled input accepts focus()/dispatchEvent but its onBlur
+ * never fires — the commit silently no-ops. Probe enabled first. */
+const setField = async (label, value) => {
+  await waitEnabled(`input[aria-label="${label}"]`, 40);
+  return setInput(label, value);
+};
+/* Failure dump: the panel's error surface, a probe control's
+ * disabled flag, and the store's edit-mask selection. */
+const diagPanel = async (tag) => {
+  const e = await text('[data-testid="mask-error"]').catch(() => null);
+  const dis = await evalJs(`(() => {
+    const b = document.querySelector('[data-testid="mask-row-0"]');
+    return b ? b.disabled : null; })()`).catch(() => null);
+  const em = await evalJs(`(async () => {
+    const { useApp } = await import("/src/stores/appStore.ts");
+    const v = useApp.getState().editMaskId;
+    return v ? String(v).slice(-6) : null; })()`).catch(() => null);
+  LOG.push(`   diag ${tag} mask-error=${JSON.stringify(e)}`
+    + ` row0.disabled=${dis} editMaskId=${em}`);
+};
 /* real pointer input for the geometry canvas (pointerdown/move/up
  * synthesized by the input pipeline — synthetic JS events get no
  * valid pointerId for setPointerCapture) */
@@ -389,8 +424,7 @@ const doOp = async (tag, act, verify, tries = 30) => {
   await act();
   let st = await verify(tries);
   if (st) return st;
-  const e = await text('[data-testid="mask-error"]').catch(() => null);
-  LOG.push(`   retry ${tag} — first attempt failed (mask-error=${e})`);
+  await diagPanel(`retry-${tag}`);
   await sleep(2000);
   await act();
   return verify(tries);
@@ -431,7 +465,7 @@ async function main() {
       + `aborting before any counted launch`);
     killPid(viteProc && viteProc.pid); process.exit(2);
   }
-  if (!fs.existsSync(`${FFMPEG_BIN}\ffmpeg.exe`)) {
+  if (!fs.existsSync(path.join(FFMPEG_BIN, "ffmpeg.exe"))) {
     console.log(`REFUSED prelaunch: ffmpeg missing at ${FFMPEG_BIN} — `
       + `aborting before any counted launch`);
     killPid(viteProc && viteProc.pid); process.exit(2);
@@ -514,6 +548,17 @@ async function main() {
     .find((t) => t.name === "w4bind");
   chk("same-source track created for binding", !!trk,
     trk && trk.id.slice(-8));
+  /* The bind's ref_pos defaults from the track's resolved observation
+   * at ref_frame — a fresh track holds only its f0 anchor, so pin
+   * the feature's f12 position as a governed user correction (the
+   * honest flow: author/correct the track, then bind at the frame).
+   * Box center at f12 = boxAt(12) + half-size = (92,48). */
+  if (trk) {
+    const b12 = boxAt(12);
+    await commit(p.id, "track.ops", { track_id: trk.id,
+      operations: [{ op: "trk.correct", frame: 12,
+        geometry: { point: [b12.x + b12.w / 2, b12.y + b12.h / 2] } }] });
+  }
 
   /* ---------- 3. navigate UI -> animation page -> clip -> panel ── */
   step("3) UI — animation workspace + clip selection [obj 1]");
@@ -577,7 +622,7 @@ async function main() {
   step("5) rect numeric editing — cx field commit");
   chk("inspector mounted with geometry fields",
     await waitSel('[data-testid="mask-inspector"]', 40));
-  chk("cx field present for edit", await setInput("cx", "60"));
+  chk("cx field present for edit", await setField("cx", "60"));
   await sleep(2500);
   st = await waitMasks(p.id, clip.id,
     (m) => m[0].doc.shape.rect.cx === 60, 15);
@@ -598,8 +643,8 @@ async function main() {
     (m) => m.length === 2 && m[1].doc.shape.kind === "ellipse");
   chk("ellipse mask created [obj4]", st && st.masks.length === 2);
   /* select the ellipse row then edit rx */
-  await clickSel('[data-testid="mask-row-1"]'); await sleep(800);
-  chk("rx field present for edit", await setInput("rx", "30")); await sleep(2500);
+  await selectRow(1, '[data-testid="mask-handle-rx"]');
+  chk("rx field present for edit", await setField("rx", "30")); await sleep(2500);
   st = await waitMasks(p.id, clip.id,
     (m) => m[1].doc.shape.ellipse.rx === 30, 15);
   chk("ellipse rx edit committed [obj4]",
@@ -618,11 +663,12 @@ async function main() {
   st = await waitMasks(p.id, clip.id,
     (m) => m.length === 3 && m[2].doc.shape.kind === "polygon");
   chk("polygon mask created", st && st.masks.length === 3);
-  await clickSel('[data-testid="mask-row-2"]');
   chk("polygon row selected (polygon handles render)",
-      await waitSel('[data-testid="mask-handle-v0"]', 30));
+      await selectRow(2, '[data-testid="mask-handle-v0"]'));
   const v0before = st && st.masks[2].doc.shape.polygon.vertices
     .find((v) => v.id === "v0") || { x: NaN, y: NaN };
+  await waitEnabled('[data-testid="mask-handle-v0"]', 20).catch(() => {});
+  await sleep(500);
   const dragged = await dragSel('[data-testid="mask-handle-v0"]', -18, -14);
   meas("poly-drag", dragged);
   chk("polygon vertex dragged on the geometry canvas [obj5]",
@@ -649,11 +695,13 @@ async function main() {
   st = await waitMasks(p.id, clip.id,
     (m) => m.length === 4 && m[3].doc.shape.kind === "bezier");
   chk("bezier mask created", st && st.masks.length === 4);
-  await clickSel('[data-testid="mask-row-3"]');
   chk("bezier row selected (bezier handles render)",
-      await waitSel('[data-testid="mask-handle-a-out"]', 30));
+      await selectRow(3, '[data-testid="mask-handle-a-out"]'));
   const aBefore = st && st.masks[3].doc.shape.bezier.anchors
     .find((a) => a.id === "a") || { out: [NaN, NaN] };
+  await waitEnabled('[data-testid="mask-handle-a-out"]', 20)
+    .catch(() => {});
+  await sleep(500);
   const bdragged = await dragSel('[data-testid="mask-handle-a-out"]', 20, 16);
   meas("bez-drag", bdragged);
   chk("bezier out-handle dragged [obj6]",
@@ -672,7 +720,10 @@ async function main() {
 
   /* ---------- 9. stack reordering [obj 9] ── */
   step("9) stack — move top mask down");
-  const order0 = st ? st.masks.map((m) => m.id) : [];
+  /* fresh stack from the backend — the prior `st` may be null after
+   * a failed upstream check */
+  const order0 = (await masksApi(p.id, clip.id)).masks.map((m) => m.id);
+  await waitEnabled('[data-testid="mask-down-0"]', 40);
   await clickSel('[data-testid="mask-down-0"]');
   st = await waitMasks(p.id, clip.id, (m) =>
     m.map((x) => x.id)[0] === order0[1], 40);
@@ -683,24 +734,36 @@ async function main() {
 
   /* ---------- 10. props — feather/expansion/opacity/invert/combine ── */
   step("10) props — feather, expansion, opacity, invert, combine [obj10-14]");
-  await clickSel('[data-testid="mask-row-0"]'); await sleep(800);
-  chk("feather field present", await setInput("Feather", "8")); await sleep(2500);
-  st = await waitMasks(p.id, clip.id, (m) => m[0].doc.feather === 8, 15);
+  await selectRow(0, '[data-testid="mask-handle-rx"]');
+  st = await doOp("feather=8",
+    async () => { chk("feather field present",
+      await setField("Feather", "8")); await sleep(2500); },
+    (t) => waitMasks(p.id, clip.id,
+      (m) => m[0].doc.feather === 8, t), 15);
   chk("feather=8 committed [obj10]", st && st.masks[0].doc.feather === 8);
-  chk("expansion field present", await setInput("Expansion", "4")); await sleep(2500);
-  st = await waitMasks(p.id, clip.id, (m) => m[0].doc.expansion === 4, 15);
-  chk("expansion=4 committed [obj11]", st && st.masks[0].doc.expansion === 4);
-  chk("opacity field present", await setInput("Opacity", "0.7")); await sleep(2500);
-  st = await waitMasks(p.id, clip.id,
-    (m) => Math.abs(m[0].doc.opacity - 0.7) < 0.001, 15);
+  st = await doOp("expansion=4",
+    async () => { chk("expansion field present",
+      await setField("Expansion", "4")); await sleep(2500); },
+    (t) => waitMasks(p.id, clip.id,
+      (m) => m[0].doc.expansion === 4, t), 15);
+  chk("expansion=4 committed [obj11]",
+    st && st.masks[0].doc.expansion === 4);
+  st = await doOp("opacity=0.7",
+    async () => { chk("opacity field present",
+      await setField("Opacity", "0.7")); await sleep(2500); },
+    (t) => waitMasks(p.id, clip.id,
+      (m) => Math.abs(m[0].doc.opacity - 0.7) < 0.001, t), 15);
   chk("opacity=0.7 committed [obj12]",
     st && Math.abs(st.masks[0].doc.opacity - 0.7) < 0.001);
-  await clickSel('[data-testid="mask-invert"]');
-  st = await waitMasks(p.id, clip.id,
-    (m) => m[0].doc.inverted === true, 15);
+  st = await doOp("invert",
+    async () => { await waitEnabled('[data-testid="mask-invert"]', 30);
+      await clickSel('[data-testid="mask-invert"]'); },
+    (t) => waitMasks(p.id, clip.id,
+      (m) => m[0].doc.inverted === true, t), 15);
   chk("inversion toggled on [obj13]", st && st.masks[0].doc.inverted === true);
   st = await doOp("combine=subtract",
-    () => setSelect('[data-testid="mask-combine"]', "subtract"),
+    async () => { await waitEnabled('[data-testid="mask-combine"]', 30);
+      await setSelect('[data-testid="mask-combine"]', "subtract"); },
     (t) => waitMasks(p.id, clip.id,
       (m) => m[0].doc.op === "subtract", t), 15);
   chk("combine=subtract committed [obj14]",
@@ -709,6 +772,7 @@ async function main() {
   /* ---------- 11. geometry keyframe + frame correction [obj 7,8] ── */
   step("11) keyframe at f10 + authored correction at f12");
   await setPlayhead(10); await sleep(900);
+  await waitEnabled('[data-testid="mask-key-add"]', 30);
   await clickSel('[data-testid="mask-key-add"]');
   st = await waitMasks(p.id, clip.id, (m) =>
     ((m[0].doc.animation || {}).geometry || [])
@@ -731,6 +795,7 @@ async function main() {
   }
   chk("live eval + coverage surface present",
     await waitSel('[data-testid="mask-coverage"]', 20));
+  await waitEnabled('[data-testid="mask-correct-btn"]', 30);
   await clickSel('[data-testid="mask-correct-btn"]');
   st = await waitMasks(p.id, clip.id, (m) =>
     ((m[0].doc.animation || {}).geometry || [])
@@ -743,6 +808,7 @@ async function main() {
   /* ---------- 12. tracking binding + lost policy [obj 15,16] ── */
   step("12) bind mask to a same-source track + lost-target policy");
   await sleep(800);
+  await waitEnabled('[data-testid="mask-bind-target"]', 30);
   const bound = await setSelect('[data-testid="mask-bind-target"]', trk.id);
   chk("track selected in binding picker", bound);
   chk("bind button enabled after track selection",
@@ -754,6 +820,8 @@ async function main() {
     st && st.masks[0].doc.binding
       && st.masks[0].doc.binding.track_id === trk.id,
     st && JSON.stringify(st.masks[0].doc.binding));
+  if (!st || !st.masks[0].doc.binding) await diagPanel("bind");
+  await waitEnabled('[data-testid="mask-lost-policy"]', 30);
   await setSelect('[data-testid="mask-lost-policy"]', "refuse");
   st = await waitMasks(p.id, clip.id, (m) =>
     m[0].doc.binding && m[0].doc.binding.lost_policy === "refuse", 15);
@@ -771,6 +839,7 @@ async function main() {
     .then((x) => x && JSON.stringify(x.masks.map((m) => m.doc)));
   const docBefore = await stackDoc0();
   const nBefore = (await masksApi(p.id, clip.id)).masks.length;
+  await waitEnabled('[data-testid="mask-invert"]', 30);
   await clickSel('[data-testid="mask-invert"]');
   st = await waitMasks(p.id, clip.id,
     (m) => JSON.stringify(m.map((x) => x.doc)) !== docBefore, 20);
@@ -869,10 +938,12 @@ async function main() {
 
   /* ---------- 17. stale-proposal refusal [obj 21] ── */
   step("17) stale proposal — preview delete, bump revision, apply");
+  await waitEnabled('[data-testid="mask-del-0"]', 30);
   await clickSel('[data-testid="mask-del-0"]');
   const dl = await waitOrError('[data-testid="mask-delete-proposal"]', 40);
   chk("delete preview produced a proposal card", dl.ok, dl.err || "");
   /* bump the mask's revision so the staged preview is stale */
+  await waitEnabled('[data-testid="mask-enable"]', 30);
   await clickSel('[data-testid="mask-enable"]');
   await waitMasks(p.id, clip.id,
     (m) => m[0].enabled === false, 20);
