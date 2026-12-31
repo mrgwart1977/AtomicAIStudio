@@ -266,24 +266,33 @@ const shapePathD = () => evalJs(`(() => {
   return e ? e.getAttribute("d") : null; })()`);
 const dragSel = async (sel, dx, dy) => {
   const dBefore = await shapePathD();
-  const out = await evalJs(`(() => {
+  /* React 18 auto-batches setDraft — a synchronous dispatch burst
+   * never lets the canvas re-render (d looks unchanged) AND end()'s
+   * closure still sees draft=null at pointerup, so onChange never
+   * fires. Yield after every event so React flushes each frame —
+   * exactly what real pointer input gets naturally. */
+  const out = await evalJs(`(async () => {
     const h = document.querySelector(${JSON.stringify(sel)});
     const svg = document.querySelector(
       '[data-testid="mask-canvas"] svg');
     if (!h || !svg) return { ok: false, why: "handle/svg not found" };
     const r = h.getBoundingClientRect();
     const x0 = r.x + r.width / 2, y0 = r.y + r.height / 2;
+    const tick = (ms) => new Promise((r2) => setTimeout(r2, ms));
     const pe = (type, target, x, y) => target.dispatchEvent(
       new PointerEvent(type, { bubbles: true, clientX: x, clientY: y,
         pointerId: 1, isPrimary: true, button: 0, buttons: 1 }));
     pe("pointerdown", h, x0, y0);
+    await tick(120);
     let d = null;
     for (let i = 1; i <= 6; i++) {
       pe("pointermove", svg, x0 + ${dx} * i / 6, y0 + ${dy} * i / 6);
+      await tick(120);
       const p = svg.querySelector('[data-testid="mask-canvas-shape"]');
       if (p) d = p.getAttribute("d");
     }
     pe("pointerup", svg, x0 + ${dx}, y0 + ${dy});
+    await tick(200);
     return { ok: true, dMid: d };
   })()`);
   return { ...out, dChanged: !!(out && out.dMid)
