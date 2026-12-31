@@ -162,6 +162,54 @@ export async function trackEvalRange(
     `?from=${fromFrame}&to=${toFrame}`);
 }
 
+/** AVEP-4-I2 — a clip's ordered maskstack/v1 (≤64 rows). Mutations
+ * go through the governed mask.* commands only. */
+export async function listClipMasks(
+  projectId: string, clipId: string,
+): Promise<import("./types").MaskStackOut> {
+  return apiFetch(
+    `/api/projects/${projectId}/clips/${clipId}/masks`);
+}
+
+/** Read-only mask evaluation at one SOURCE frame — resolved shape,
+ * binding status and alpha-plane statistics. Refusals carry explicit
+ * status, never a fabricated coverage claim. */
+export async function maskEvalAt(
+  projectId: string, maskId: string, frame: number,
+): Promise<import("./types").MaskEvalOut> {
+  return apiFetch(
+    `/api/projects/${projectId}/masks/${maskId}/eval?frame=${frame}`);
+}
+
+/** AVEP-4-I2-Q1 — the project's recent governed command log (newest
+ * first). Read-only journal surface used by the mask undo/redo
+ * controls to locate the applicable command for this clip. */
+export async function listProjectCommands(
+  projectId: string,
+): Promise<import("./types").CommandJournalEntry[]> {
+  return apiFetch(`/api/projects/${projectId}/commands`);
+}
+
+/** Governed entity-command undo — reverses one committed command
+ * from its bounded before-snapshot. */
+export async function undoCommand(
+  projectId: string, commandId: string,
+): Promise<import("./types").CommandJournalEntry> {
+  return apiFetch(
+    `/api/projects/${projectId}/commands/${commandId}/undo`,
+    { method: "POST" });
+}
+
+/** Governed entity-command redo — re-applies an undone command's
+ * committed after-state (canonical for governed mask operations). */
+export async function redoCommand(
+  projectId: string, commandId: string,
+): Promise<import("./types").CommandJournalEntry> {
+  return apiFetch(
+    `/api/projects/${projectId}/commands/${commandId}/redo`,
+    { method: "POST" });
+}
+
 /** Source→timeline→canvas mapping for one source frame on a
  * clip-bound track — exact Fraction mapping + letterbox fit; null
  * answers for ungoverned cases, never approximate coordinates. */

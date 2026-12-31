@@ -46,6 +46,7 @@ from app.db.models import (
     EntityAssetLink,
     Keyframe,
     Location,
+    Mask,
     MotionClip,
     Project,
     PromptDraft,
@@ -98,8 +99,12 @@ from app.domain.storage import iter_chunks
 # identity remapping of the source asset + clip/timeline bindings;
 # spec-embedded source.asset_id remaps below; job refs in provenance
 # are historical attribution, not live FKs).
+# v15 adds mask_masks (AVEP-4-I2 — clip-scoped ordered mask stacks
+# round-trip with identity remapping of the clip ref (column) and
+# the spec-embedded binding.track_id below; mask data is never
+# silently omitted from packages).
 # Older packages still import — missing sections restore as empty.
-FORMAT_VERSION = 14
+FORMAT_VERSION = 15
 # Iteration order is the restore order — dependencies come first
 # (assets are restored separately BEFORE this loop because
 # shots.thumbnail_asset_id and entity_assets.asset_id point at them).
@@ -168,6 +173,10 @@ ENTITY_TABLES = {
     # timeline/clip, restored above); observations bind their track.
     "tracking_tracks": TrackingTrack,
     "tracking_observations": TrackingObservation,
+    # AVEP-4-I2 — mask rows bind their clip (restored above);
+    # spec-embedded binding.track_id remaps below like every other
+    # document reference.
+    "mask_masks": Mask,
 }
 
 
@@ -708,6 +717,23 @@ def import_package(
                         if (isinstance(src, dict)
                                 and src.get("asset_id") in id_map):
                             src["asset_id"] = id_map[src["asset_id"]]
+                            row["spec_json"] = json.dumps(
+                                spec, sort_keys=True)
+                    if key == "mask_masks":
+                        # AVEP-4-I2 — the spec-embedded tracking
+                        # binding (binding.track_id) remaps like the
+                        # column refs _remap_ids already rewrote; a
+                        # track the package never carried leaves the
+                        # binding declared-but-unresolvable, the same
+                        # honest state a live deletion produces.
+                        try:
+                            spec = json.loads(row.get("spec_json") or "{}")
+                        except (TypeError, ValueError):
+                            spec = {}
+                        bnd = spec.get("binding")
+                        if (isinstance(bnd, dict)
+                                and bnd.get("track_id") in id_map):
+                            bnd["track_id"] = id_map[bnd["track_id"]]
                             row["spec_json"] = json.dumps(
                                 spec, sort_keys=True)
                     if key == "tracking_observations":

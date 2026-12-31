@@ -20,6 +20,14 @@ vi.mock("../../../api/client", () => ({
    * no tracking rows staged in these tests). */
   listTracks: () => Promise.resolve([]),
   listAssetVersions: () => Promise.resolve([]),
+  /* AVEP-4-I2 — the MaskPanel's stack + eval reads (empty: no
+   * mask rows staged in these tests). */
+  listClipMasks: (_p: string, cid: string) => Promise.resolve(
+    { clip_id: cid, masks: [],
+      stack: { contract: "maskstack/v1", masks: [] } }),
+  /* I2-Q1 — the panel's journal read for governed undo/redo
+   * (empty journal: no mask commands staged). */
+  listProjectCommands: () => Promise.resolve([]),
 }));
 vi.mock("../../../api/commands", () => ({
   commitCommand: (...a: unknown[]) => commitCommand(...a),

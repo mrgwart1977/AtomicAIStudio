@@ -1668,6 +1668,32 @@ class TrackingObservation(Base):
                                        name="uq_track_obs"),)
 
 
+class Mask(Base):
+    """AVEP-4-I2 — one ordered mask row on a timeline clip.
+
+    ``spec_json`` holds the full ``maskshape/v1`` member document
+    (geometry + maskanim/v1 keyframes + maskbind/v1 binding); the
+    ordered stack for a clip is its rows by ``position``. Clip-scoped
+    by construction — clip deletion cascades its stack; ``track_id``
+    lives inside the binding spec (a *reference*, not ownership) and
+    is remapped on project duplication like every other document
+    reference. ``revision`` is the per-entity optimistic-concurrency
+    pin, with the same entity_revisions trail as tracks."""
+
+    __tablename__ = "mask_masks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    clip_id: Mapped[str] = mapped_column(ForeignKey("timeline_clips.id", ondelete="CASCADE"), index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    name: Mapped[str] = mapped_column(String(120), default="")
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    spec_json: Mapped[str] = mapped_column(Text, default="{}")
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class DiscoveryRoot(Base):
     """U-3 — a user-approved directory the model scanner may enumerate.
 

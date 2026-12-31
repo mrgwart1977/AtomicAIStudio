@@ -353,6 +353,26 @@ class TimelineExportAdapter:
                     tx.h264_encoder, ffmpeg["path"], supervise.run)
                 clip_paths = {c["clip_id"]: short_src(str(p))
                               for c, p in zip(clips, paths)}
+                # AVEP-4-I2 — mask alpha streams: one lossless ffv1
+                # gray stream per mask-enabled clip, evaluated by the
+                # canonical mask engine against the EDL-pinned track
+                # docs (immutable render authority). Refusals —
+                # lost_policy 'refuse', over-budget workloads — fail
+                # the job at admission, not mid-render.
+                from app.domain import mask_render
+                mask_paths: dict[str, str] = {}
+                for ce in plan["clips"]:
+                    if not mask_render.enabled_masks(
+                            ce.get("masks")):
+                        continue
+                    mp = work / f"{handle.job_id}-mask-{ce['clip_id']}.mkv"
+                    desc = await asyncio.to_thread(
+                        mask_render.generate_stream,
+                        ffmpeg["path"], ce,
+                        plan.get("mask_tracks") or {}, mp,
+                        handle.check_cancel)
+                    if desc is not None:
+                        mask_paths[ce["clip_id"]] = desc["path"]
                 # An active camera's emitted table is bounded per
                 # stage — longer programs segment by frame count so
                 # every expression stays inside CAMERA_EXPR_BUDGET.
@@ -368,7 +388,8 @@ class TimelineExportAdapter:
                     argv, graph = tx.build_composite_argv(
                         ffmpeg["path"], plan, clip_paths, target, crf,
                         str(out_path), encoder=enc,
-                        script_path=str(script_path))
+                        script_path=str(script_path),
+                        mask_paths=mask_paths)
                     argv_len = sum(len(a) + 1 for a in argv)
                     if argv_len > 30000:
                         raise _ordinary(
@@ -396,7 +417,8 @@ class TimelineExportAdapter:
                             gpath = work / f"{handle.job_id}-g{si}.txt"
                             sargv, sgraph = tx.build_stage_argv(
                                 ffmpeg["path"], sub, clip_paths,
-                                target, str(ipath), str(gpath))
+                                target, str(ipath), str(gpath),
+                                mask_paths=mask_paths)
                             gpath.write_text(sgraph, encoding="utf-8")
                             r = await self._run_supervised(
                                 sargv, handle=handle,

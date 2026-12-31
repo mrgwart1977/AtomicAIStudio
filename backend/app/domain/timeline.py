@@ -37,7 +37,7 @@ from sqlalchemy.orm import Session
 from app.db.models import (AnimChannel, Asset, AssetVersion,
                            EntityRevision, Scene, Shot, SpatialPath,
                            Timeline, TimelineClip, TimelineCrossfade,
-                           TimelineTrack, new_id, utcnow)
+                           TimelineTrack, TrackingTrack, new_id, utcnow)
 
 #: Bounded rational timebases — keeps UI inputs honest without
 #: pretending to support arbitrary rates.
@@ -2114,7 +2114,7 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
     (track position, start_frames, id); gaps are computed per lane as
     integer frames between consecutive clip ends."""
     tracks = list_tracks(session, tl.id)
-    from app.domain import anim_store, spatial_store
+    from app.domain import anim_store, mask_store, spatial_store
     tracks_out = [{
         "id": t.id, "kind": t.kind, "position": t.position,
         "name": t.name, "visible": t.visible, "locked": t.locked,
@@ -2189,6 +2189,11 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
                 # is pinned below so the admitted job is immutable.
                 "spatial": spatial_store.clip_spatial_state(
                     session, c.id),
+                # AVEP-4-I2 — resolved maskstack/v1 (null when the
+                # clip owns no masks). Enabled masks render through
+                # the canonical alpha pipeline; bound tracks pin
+                # their resolved docs below.
+                "masks": mask_store.clip_mask_state(session, c.id),
                 # AVEP-3-I3 — resolved persisted camera state (null
                 # camera when unassigned). An ENABLED camera renders
                 # through the I5 post-composite program.
@@ -2260,6 +2265,32 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
             _pin_path(b.get("path_id"))
         _pin_camera_state(c.get("camera"))
     _pin_camera_state(cam_tl)
+    # AVEP-4-I2 — immutable render authority for mask tracking
+    # bindings: the resolved atomic-track/v1 doc (observations
+    # included) for every ENABLED bound track is pinned inside the
+    # document. Editing or deleting a track after the export commit
+    # can no longer silently change the admitted job's output — the
+    # same contract class as pinned spatial paths.
+    mask_tracks_out: dict[str, Any] = {}
+    for c in clips_out:
+        stack = c.get("masks") or {}
+        for m in stack.get("masks") or []:
+            mb = m.get("binding") or {}
+            if not mb.get("enabled") or not mb.get("track_id"):
+                continue
+            tid = mb["track_id"]
+            if tid in mask_tracks_out:
+                continue
+            trow = session.execute(
+                select(TrackingTrack).where(
+                    TrackingTrack.id == tid,
+                    TrackingTrack.project_id == tl.project_id)
+            ).scalar_one_or_none()
+            if trow is None:
+                continue  # unresolvable reference — binding evaluates
+                # as track-unavailable (declared state, not silent)
+            from app.domain import tracking_store as _ts
+            mask_tracks_out[tid] = _ts.track_doc(session, trow)
     return {
         "format": EDL_FORMAT_V2,
         "timeline_id": tl.id,
@@ -2276,6 +2307,7 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
         # needs them is what they describe.
         "camera_timeline": cam_tl,
         "paths": paths_out,
+        "mask_tracks": mask_tracks_out,
         # N2-D — crossfade records, ordered by window start. Each
         # reports read-time feasibility via `satisfied` — a record
         # whose window detached (moves, etc.) stays honest, never

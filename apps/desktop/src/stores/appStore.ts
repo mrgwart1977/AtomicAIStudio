@@ -203,6 +203,31 @@ export interface AssistantSession {
     /** the clip context the plan was pinned to. */
     clipId: string;
   } | null;
+  /** AVEP-4-I2 — resolved masking request: the ORDERED plan of
+   * governed mask.* commands produced by the bounded mask grammar —
+   * create → ops → reorder → duplicate → delete, each step
+   * previewing + committing separately, strictly in order; the
+   * ops/reorder steps' mask id resolves after create commits. */
+  maskRequest: {
+    label: string;
+    /** staged mask.* ops for the mask.ops step. */
+    ops: Record<string, unknown>[];
+    stepLabels: string[];
+    /** governed command per step — parallels stepLabels exactly. */
+    stepCommands: string[];
+    /** mask.create payload when the plan creates (null = existing). */
+    create: Record<string, unknown> | null;
+    /** reordered stack membership for the mask.reorder step. */
+    reorder: string[] | null;
+    /** index of the next uncommitted step (0..stepLabels.length). */
+    stepIndex: number;
+    /** mask id produced by the create step (null = existing row). */
+    createdMaskId: string | null;
+    /** existing mask targeted by the steps (no create step). */
+    targetMaskId: string | null;
+    /** the clip context the plan was pinned to. */
+    clipId: string;
+  } | null;
   /** AVEP-P4 — resolved preview-render request: the bounded
    * preview.preview grammar's plan — a governed
    * timeline.preview.render or timeline.preview.clear command pinned
@@ -232,7 +257,7 @@ export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
   graphRequest: null, presetRequest: null, spatialRequest: null,
   cameraRequest: null, followRequest: null, previewRequest: null,
-  trackRequest: null,
+  trackRequest: null, maskRequest: null,
   note: null,
 };
 
@@ -275,6 +300,9 @@ interface AppState {
   /** I4-Q — selected track (follows the focused clip where the
    * surface has no independent track picker). */
   editTrackId: string | null;
+  /** AVEP-4-I2 — selected mask on the focused clip's stack (the
+   * same shared-selection rule as editTrackId). */
+  editMaskId: string | null;
   /** I4-Q — compatible multi-selection: the full clip selection set
    * (editClipId is the primary/focused member). */
   editClipIds: string[];
@@ -367,6 +395,7 @@ interface AppState {
   setPreviewSegmentProfile: (p: string | null) => void;
   setPreviewMode: (m: "auto" | "original" | "proxy" | "rendered") => void;
   selectEditTrack: (id: string | null) => void;
+  selectEditMask: (id: string | null) => void;
   selectEditClips: (ids: string[]) => void;
   setPendingEdit: (p: PendingEditProposal | null) => void;
   setEditGraphSel: (s: AppState["editGraphSel"]) => void;
@@ -412,6 +441,7 @@ export const useApp = create<AppState>((set, get) => ({
   editClipId: null,
   editFrame: 0,
   editTrackId: null,
+  editMaskId: null,
   editClipIds: [],
   pendingEdit: null,
   editBatchDraft: null,
@@ -523,6 +553,7 @@ export const useApp = create<AppState>((set, get) => ({
       editClipId: null,
       editFrame: 0,
       editTrackId: null,
+      editMaskId: null,
       editClipIds: [],
       pendingEdit: null,
       editBatchDraft: null,
@@ -664,9 +695,10 @@ export const useApp = create<AppState>((set, get) => ({
     set((s) => (s.editTimelineId === editTimelineId
       ? { editTimelineId }
       : { editTimelineId, editClipId: null, editFrame: 0,
-          editTrackId: null, editClipIds: [], editGraphSel: null })),
+          editTrackId: null, editMaskId: null, editClipIds: [],
+          editGraphSel: null })),
   selectEditClip: (editClipId) =>
-    set({ editClipId, editGraphSel: null }),
+    set({ editClipId, editGraphSel: null, editMaskId: null }),
   setEditFrame: (editFrame) =>
     set({ editFrame: Math.max(0, Math.floor(editFrame)) }),
   setPreviewProxyProfile: (previewProxyProfile) =>
@@ -677,6 +709,7 @@ export const useApp = create<AppState>((set, get) => ({
     set({ previewSegmentProfile }),
   setPreviewMode: (previewMode) => set({ previewMode }),
   selectEditTrack: (editTrackId) => set({ editTrackId }),
+  selectEditMask: (editMaskId) => set({ editMaskId }),
   selectEditClips: (editClipIds) =>
     set((s) => {
       const ids = [...new Set(editClipIds)];

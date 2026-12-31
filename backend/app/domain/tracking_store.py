@@ -384,10 +384,12 @@ def copy_project_tracks(session: Session, src_project_id: str,
                         dst_project_id: str,
                         asset_idmap: dict[str, str],
                         timeline_idmap: dict[str, str],
-                        clip_idmap: dict[str, str]) -> None:
+                        clip_idmap: dict[str, str]) -> dict[str, str]:
     """Project duplication — tracks copy under their remapped
     source/clip identities (unmapped refs carry over —
-    deterministic, never dropped)."""
+    deterministic, never dropped). Returns the old→new track id
+    map so dependent documents (mask bindings) remap too."""
+    track_idmap: dict[str, str] = {}
     for r in session.execute(
             select(TrackingTrack).where(
                 TrackingTrack.project_id == src_project_id)
@@ -398,6 +400,7 @@ def copy_project_tracks(session: Session, src_project_id: str,
         nid = new_id()
         meta = _spec_meta(r)
         meta["source"]["asset_id"] = new_asset
+        track_idmap[r.id] = nid
         session.add(TrackingTrack(
             id=nid, project_id=dst_project_id, kind=r.kind,
             name=r.name,
@@ -413,6 +416,7 @@ def copy_project_tracks(session: Session, src_project_id: str,
                 provenance_json=o.provenance_json,
                 correction_id=o.correction_id))
     session.flush()
+    return track_idmap
 
 
 def delete_project_tracks(session: Session, project_id: str) -> None:

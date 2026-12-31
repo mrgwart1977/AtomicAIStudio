@@ -29,6 +29,7 @@ import { PresetLibrary } from "./PresetLibrary";
 import { SpatialPanel } from "./SpatialPanel";
 import { CameraPanel } from "./CameraPanel";
 import { TrackPanel } from "./TrackPanel";
+import { MaskPanel } from "./MaskPanel";
 import { TransformInspector } from "./TransformInspector";
 import { PreviewPlayer } from "../preview/PreviewPlayer";
 
@@ -840,6 +841,14 @@ function ClipAnimator({ clip, detail, clipLocal, evaluated, selKey,
           evaluation shown is authoring evaluation, never rendered
           output. */}
       <TrackPanel clip={clip} detail={detail} clipLocal={clipLocal}
+        busy={busy} onChanged={onChanged} />
+
+      {/* AVEP-4-I2 — canonical governed masking: the clip's ordered
+          maskstack/v1 in source coordinate space — shape/property/
+          keyframe/binding controls + an honest coordinate-space
+          geometry canvas. Enabled members apply to the clip's alpha
+          in export; evaluations shown are authoring evaluation. */}
+      <MaskPanel clip={clip} detail={detail} clipLocal={clipLocal}
         busy={busy} onChanged={onChanged} />
 
       {selChan && selKeyData && (

@@ -860,7 +860,10 @@ def test_migration_downgrade_scope(settings):
              "preview_segments",
              # AVEP-4-I1 — 0039's tracking tables are likewise dropped
              # by a downgrade below head (declared lossy).
-             "tracking_tracks", "tracking_observations"}
+             "tracking_tracks", "tracking_observations",
+             # AVEP-4-I2 — 0040's mask table is likewise dropped
+             # by a downgrade below head (declared lossy).
+             "mask_masks"}
     assert added <= before
     cfg = Config()
     cfg.set_main_option("script_location",
