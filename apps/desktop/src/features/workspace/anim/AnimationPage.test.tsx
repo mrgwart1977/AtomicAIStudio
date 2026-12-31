@@ -25,6 +25,9 @@ vi.mock("../../../api/client", () => ({
   listClipMasks: (_p: string, cid: string) => Promise.resolve(
     { clip_id: cid, masks: [],
       stack: { contract: "maskstack/v1", masks: [] } }),
+  /* I2-Q1 — the panel's journal read for governed undo/redo
+   * (empty journal: no mask commands staged). */
+  listProjectCommands: () => Promise.resolve([]),
 }));
 vi.mock("../../../api/commands", () => ({
   commitCommand: (...a: unknown[]) => commitCommand(...a),
