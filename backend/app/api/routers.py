@@ -2630,6 +2630,16 @@ def undo_command(command_id: str, project: Project = Depends(get_project), db: S
     return command
 
 
+@api_router.post("/api/projects/{project_id}/commands/{command_id}/redo", response_model=CommandOut)
+def redo_command(command_id: str, project: Project = Depends(get_project), db: Session = Depends(get_db)):
+    try:
+        command = cmd.redo(db, project, command_id=command_id)
+    except cmd.CommandError as exc:
+        raise HTTPException(exc.status_code, exc.detail) from exc
+    db.commit()
+    return command
+
+
 # ---------- B-3c — LoRA resolution preview (read-only) ----------
 
 @api_router.post("/api/projects/{project_id}/loras/preview",

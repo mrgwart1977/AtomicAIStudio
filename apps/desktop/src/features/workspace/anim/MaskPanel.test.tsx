@@ -107,10 +107,29 @@ vi.mock("./maskBridge", async (importActual) => {
   };
 });
 
+const journal: { id: string; project_id: string; origin: string;
+  command_type: string; scope: string; status: string;
+  payload_json: Record<string, unknown>; created_at: string }[] = [];
+const undoCommand = vi.fn((_pid: string, cid: string) => {
+  const c = journal.find((x) => x.id === cid);
+  if (c) c.status = "undone";
+  return Promise.resolve(c);
+});
+const redoCommand = vi.fn((_pid: string, cid: string) => {
+  const c = journal.find((x) => x.id === cid);
+  if (c) c.status = "committed";
+  return Promise.resolve(c);
+});
+
 vi.mock("../../../api/client", async (importActual) => {
   const real = await importActual<typeof import("../../../api/client")>();
   return {
     ...real,
+    listProjectCommands: () => Promise.resolve([...journal]),
+    undoCommand: (...a: unknown[]) =>
+      undoCommand(a[0] as string, a[1] as string),
+    redoCommand: (...a: unknown[]) =>
+      redoCommand(a[0] as string, a[1] as string),
     listClipMasks: () =>
       Promise.resolve({ clip_id: "clip-1",
         masks: [...rows].sort((a, b) => a.position - b.position),
@@ -190,6 +209,9 @@ function resetRows() {
 beforeEach(() => {
   commitMask.mockClear();
   previewMask.mockClear();
+  undoCommand.mockClear();
+  redoCommand.mockClear();
+  journal.length = 0;
   editMaskId = null;
   resetRows();
 });
@@ -329,5 +351,37 @@ describe("MaskPanel — stack + governed ops", () => {
     expect(r.cx).not.toBe(320);
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it("mask undo/redo ride the governed command journal", async () => {
+    journal.push({ id: "cmd-1", project_id: "p1", origin: "ui",
+      command_type: "mask.ops", scope: "project",
+      status: "committed",
+      payload_json: { mask_id: "msk-1", operations: [] },
+      created_at: "t" });
+    journal.push({ id: "cmd-0", project_id: "p1", origin: "ui",
+      command_type: "mask.update", scope: "project",
+      status: "undone",
+      payload_json: { mask_id: "msk-1" }, created_at: "t" });
+    panel();
+    await waitFor(() => expect(
+      (screen.getByTestId("mask-undo") as HTMLButtonElement)
+        .disabled).toBe(false));
+    await waitFor(() => expect(
+      (screen.getByTestId("mask-redo") as HTMLButtonElement)
+        .disabled).toBe(false));
+    fireEvent.click(screen.getByTestId("mask-undo"));
+    await waitFor(() => expect(undoCommand).toHaveBeenCalledWith(
+      "p1", "cmd-1"));
+    /* the journal refresh lands after undo — undo disables (no
+     * committed mask op remains) and cmd-1 becomes the newest undone
+     * mask command the redo control targets. */
+    await waitFor(() => expect(
+      (screen.getByTestId("mask-undo") as HTMLButtonElement)
+        .disabled).toBe(true));
+    fireEvent.click(screen.getByTestId("mask-redo"));
+    await waitFor(() => expect(redoCommand).toHaveBeenCalledWith(
+      "p1", "cmd-1"));
+    cleanup();
   });
 });

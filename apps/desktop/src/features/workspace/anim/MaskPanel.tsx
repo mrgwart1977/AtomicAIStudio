@@ -14,11 +14,12 @@
 
 import { useEffect, useState } from "react";
 import {
-  listAssetVersions, listClipMasks, listTracks, maskEvalAt,
+  listAssetVersions, listClipMasks, listProjectCommands,
+  listTracks, maskEvalAt, redoCommand, undoCommand,
 } from "../../../api/client";
 import type {
-  CommandProposal, MaskEvalOut, MaskRow, TimelineClip,
-  TimelineDetail, TrackingTrackRow,
+  CommandJournalEntry, CommandProposal, MaskEvalOut, MaskRow,
+  TimelineClip, TimelineDetail, TrackingTrackRow,
 } from "../../../api/types";
 import { useApp } from "../../../stores/appStore";
 import {
@@ -117,6 +118,8 @@ export function MaskPanel({ clip, clipLocal,
   const [srcDims, setSrcDims] = useState<
     { w: number; h: number; frames: number } | null>(null);
   const [trackLib, setTrackLib] = useState<TrackingTrackRow[]>([]);
+  const [journal, setJournal] =
+    useState<CommandJournalEntry[] | null>(null);
   const [live, setLive] = useState<MaskEvalOut | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [issue, setIssue] = useState<string | null>(null);
@@ -143,23 +146,26 @@ export function MaskPanel({ clip, clipLocal,
       const out = await listClipMasks(projectId, clip.id);
       setStack(out.masks);
     } catch { setStack([]); }
+    listProjectCommands(projectId)
+      .then(setJournal)
+      .catch(() => setJournal(null));
   }
   useEffect(() => { void refresh(); }, [projectId, clip.id]);
 
   /* bindable tracks — same-source targets only (a binding resolves
-   * in the mask's source space; the store refuses cross-source). */
-  useEffect(() => {
+   * in the mask's source space; the store refuses cross-source).
+   * Re-fetched on picker focus — tracks created while this panel is
+   * open must appear without a remount. */
+  async function loadTracks() {
     if (!projectId) { setTrackLib([]); return; }
-    let stale = false;
-    listTracks(projectId)
-      .then((rows) => {
-        if (stale) return;
-        setTrackLib(rows.filter(
-          (t) => t.source_asset_id === clip.source_asset_id));
-      })
-      .catch(() => { if (!stale) setTrackLib([]); });
-    return () => { stale = true; };
-  }, [projectId, clip.source_asset_id]);
+    try {
+      const rows = await listTracks(projectId);
+      setTrackLib(rows.filter(
+        (t) => t.source_asset_id === clip.source_asset_id));
+    } catch { setTrackLib([]); }
+  }
+  useEffect(() => { void loadTracks(); },
+    [projectId, clip.source_asset_id]);
 
   /* source dims for the canvas + create defaults — the pinned
    * version's probe (the same geometry the backend binds). */
@@ -228,6 +234,24 @@ export function MaskPanel({ clip, clipLocal,
         expectedMaskRevision: m.revision })));
   }
 
+  /* Governed mask undo/redo — the entity-command journal path
+   * (POST /commands/{id}/undo|redo), NOT the timeline undo stack:
+   * timeline.undo walks the timeline doc journal (clip.insert etc.)
+   * and cannot reverse mask ops. Journal is newest-first; only the
+   * mask commands scoped to this clip's stack apply. */
+  const clipMaskIds = new Set(masks.map((m) => m.id));
+  const clipMaskCmds = (journal ?? []).filter(
+    (c) => c.command_type.startsWith("mask.") &&
+      (c.payload_json?.clip_id === clip.id ||
+        clipMaskIds.has(String(c.payload_json?.mask_id ?? ""))));
+  const UNDOABLE_TYPES = ["mask.update", "mask.ops", "mask.reorder"];
+  const lastUndo = clipMaskCmds.find(
+    (c) => c.status === "committed" &&
+      UNDOABLE_TYPES.includes(c.command_type)) ?? null;
+  const lastRedo = clipMaskCmds.find(
+    (c) => c.status === "undone" &&
+      UNDOABLE_TYPES.includes(c.command_type)) ?? null;
+
   /** Geometry edit delivered by the canvas — a staged governed
    * keyframe when the playhead sits on a geometry key, else a plain
    * geometry.set on the base shape. */
@@ -276,11 +300,36 @@ export function MaskPanel({ clip, clipLocal,
             rev {mask.revision}
           </span>
         )}
+        <span className="ml-auto flex gap-1">
+          <button disabled={dis || !lastUndo}
+            onClick={() => lastUndo && void run(
+              () => undoCommand(projectId, lastUndo.id))}
+            title={lastUndo
+              ? `Undo ${lastUndo.command_type}`
+              : "No committed mask edit to undo"}
+            className="rounded border border-line px-1.5 py-0.5
+              text-faint disabled:opacity-40"
+            data-testid="mask-undo">
+            undo
+          </button>
+          <button disabled={dis || !lastRedo}
+            onClick={() => lastRedo && void run(
+              () => redoCommand(projectId, lastRedo.id))}
+            title={lastRedo
+              ? `Redo ${lastRedo.command_type}`
+              : "No undone mask edit to redo"}
+            className="rounded border border-line px-1.5 py-0.5
+              text-faint disabled:opacity-40"
+            data-testid="mask-redo">
+            redo
+          </button>
+        </span>
       </div>
       <p className="mt-0.5 text-faint">
         Source-space alpha masks — enabled members render in export;
         a disabled member is committed but inert. Every change is a
-        governed mask.* command (undo from the workspace header).
+        governed mask.* command — undo/redo reverse the last applied
+        mask edit on this clip via the command journal.
       </p>
       {error && (
         <p className="mt-1 text-red-300" data-testid="mask-error">
@@ -681,8 +730,8 @@ export function MaskPanel({ clip, clipLocal,
                 </>
               ) : (
                 <>
-                  <select value={bindTrackId} disabled={dis ||
-                      trackLib.length === 0}
+                  <select value={bindTrackId} disabled={dis}
+                    onFocus={() => void loadTracks()}
                     onChange={(e) => setBindTrackId(e.target.value)}
                     aria-label="Tracking target"
                     data-testid="mask-bind-target"

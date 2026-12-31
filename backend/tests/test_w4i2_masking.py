@@ -727,6 +727,82 @@ def test_mask_undo_reorder(client):
     assert [x["id"] for x in stack["masks"]] == [m1["id"], m2["id"]]
 
 
+# ── redo (G23 — canonical entity-command redo for mask ops) ───────
+
+def _redo(client, pid, cid):
+    r = client.post(f"/api/projects/{pid}/commands/{cid}/redo")
+    return r
+
+
+def _last_cmd(client, pid, ctype):
+    cmds = client.get(f"/api/projects/{pid}/commands").json()
+    return [c for c in cmds if c["command_type"] == ctype][-1]
+
+
+def test_mask_redo_update_roundtrip(client):
+    pid = make_project(client)["id"]
+    clip = _mk_clip(client, pid)
+    m = _mk_mask(client, pid, clip["id"])
+    _commit(client, pid, "mask.update",
+            {"mask_id": m["id"], "feather": 7.0})
+    c = _last_cmd(client, pid, "mask.update")
+    client.post(f"/api/projects/{pid}/commands/{c['id']}/undo")
+    state = client.get(f"/api/projects/{pid}/masks/{m['id']}").json()
+    assert state["doc"]["feather"] == 0.0
+    r = _redo(client, pid, c["id"])
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "committed"
+    state = client.get(f"/api/projects/{pid}/masks/{m['id']}").json()
+    assert state["doc"]["feather"] == 7.0
+    # a second undo of the re-committed command also works
+    client.post(f"/api/projects/{pid}/commands/{c['id']}/undo")
+    state = client.get(f"/api/projects/{pid}/masks/{m['id']}").json()
+    assert state["doc"]["feather"] == 0.0
+
+
+def test_mask_redo_ops_and_reorder(client):
+    pid = make_project(client)["id"]
+    clip = _mk_clip(client, pid)
+    m1 = _mk_mask(client, pid, clip["id"])
+    m2 = _mk_mask(client, pid, clip["id"])
+    _commit(client, pid, "mask.ops",
+            {"mask_id": m1["id"],
+             "operations": [{"op": "props.set", "opacity": 0.5}]})
+    c1 = _last_cmd(client, pid, "mask.ops")
+    _commit(client, pid, "mask.reorder",
+            {"clip_id": clip["id"], "mask_ids": [m2["id"], m1["id"]]})
+    c2 = _last_cmd(client, pid, "mask.reorder")
+    client.post(f"/api/projects/{pid}/commands/{c1['id']}/undo")
+    client.post(f"/api/projects/{pid}/commands/{c2['id']}/undo")
+    assert _redo(client, pid, c2["id"]).status_code == 200
+    stack = client.get(
+        f"/api/projects/{pid}/clips/{clip['id']}/masks").json()
+    assert [x["id"] for x in stack["masks"]] == [m2["id"], m1["id"]]
+    assert _redo(client, pid, c1["id"]).status_code == 200
+    state = client.get(f"/api/projects/{pid}/masks/{m1['id']}").json()
+    assert state["doc"]["opacity"] == 0.5
+
+
+def test_mask_redo_refusals(client):
+    pid = make_project(client)["id"]
+    clip = _mk_clip(client, pid)
+    m = _mk_mask(client, pid, clip["id"])
+    _commit(client, pid, "mask.update",
+            {"mask_id": m["id"], "feather": 3.0})
+    c = _last_cmd(client, pid, "mask.update")
+    # not undone -> cannot redo
+    assert _redo(client, pid, c["id"]).status_code == 409
+    client.post(f"/api/projects/{pid}/commands/{c['id']}/undo")
+    assert _redo(client, pid, c["id"]).status_code == 200
+    # a non-mask committed command has no canonical redo
+    _commit(client, pid, "project.rename", {"name": "renamed"})
+    rc = _last_cmd(client, pid, "project.rename")
+    client.post(f"/api/projects/{pid}/commands/{rc['id']}/undo")
+    r = _redo(client, pid, rc["id"])
+    assert r.status_code == 409
+    assert "no canonical redo" in r.json()["detail"]
+
+
 # ── lifecycle + persistence (G19/G20/G21) ─────────────────────────
 
 def _tl_id(client, pid):

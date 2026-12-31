@@ -2328,6 +2328,19 @@ export interface MaskEvalOut {
                alpha_mean?: number } | null;
 }
 
+/** GET .../commands — one governed command journal row (newest
+ * first). Used by the mask undo/redo controls. */
+export interface CommandJournalEntry {
+  id: string;
+  project_id: string;
+  origin: string;
+  command_type: string;
+  scope: string;
+  status: string;
+  payload_json: Record<string, unknown>;
+  created_at: string;
+}
+
 /** I3 — one staged animation operation's preview effect (resolved_anim
  * .operations[]; also the batch operation element shape). */
 export interface AnimEffect {

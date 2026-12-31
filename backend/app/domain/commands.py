@@ -418,6 +418,13 @@ UNDOABLE = {
     "mask.update", "mask.ops", "mask.reorder",
 }
 
+# Entity commands whose undone state can be canonically re-applied.
+# AVEP-4-I2 — mask doc edits carry both bounded snapshots in the
+# command audit (before/after), so an undone commit restores the
+# after-state exactly. Other entity families have no canonical redo —
+# the established journal transition is committed -> undone only.
+REDOABLE = {"mask.update", "mask.ops", "mask.reorder"}
+
 PROJECT_FORMAT_FIELDS = ("kind", "aspect_ratio", "width", "height", "fps_num", "fps_den", "style")
 # Direct project columns writable via project.update_settings (beyond formats).
 PROJECT_SETTING_FIELDS = PROJECT_FORMAT_FIELDS + ("storage_location_id", "backup_dir")
@@ -9371,6 +9378,82 @@ def undo(session: Session, project: Project, *, command_id: str) -> CreativeComm
         )
     )
     return command
+
+
+def redo(session: Session, project: Project, *, command_id: str) -> CreativeCommand:
+    """AVEP-4-I2 — canonical entity-command redo for governed mask
+    operations: re-applies the committed after-state an undo reversed.
+    The journal transition is undone -> committed; the audit record
+    and command identity are preserved, not rewritten."""
+    command = session.get(CreativeCommand, command_id)
+    if command is None or command.project_id != project.id:
+        raise CommandError(404, "command not found in this project")
+    if command.status != "undone":
+        raise CommandError(
+            409, f"command is {command.status} — only an undone "
+                 "command can be redone")
+    if command.command_type not in REDOABLE:
+        raise CommandError(
+            409, "this command has no canonical redo — governed mask "
+                 "operations are the established redoable entity "
+                 "commands")
+
+    txn = session.execute(
+        select(CommandTransaction).where(CommandTransaction.command_id == command.id)
+    ).scalar_one_or_none()
+    audit_json = (txn.audit_json or {}) if txn else {}
+    before = audit_json.get("before", {})
+    after = audit_json.get("after", {})
+
+    if command.command_type.startswith("mask."):
+        _redo_mask(session, project, command, before, after)
+
+    command.status = "committed"
+    session.add(
+        AuditEvent(
+            id=new_id(), project_id=project.id, event_type="command.redone",
+            payload_json={"command_id": command.id},
+        )
+    )
+    return command
+
+
+def _redo_mask(session: Session, project: Project,
+               command: CreativeCommand, before: dict,
+               after: dict) -> None:
+    """AVEP-4-I2 — re-apply the committed after-state undo reversed:
+    the after-snapshot lands exactly (symmetric to _undo_mask)."""
+    from app.domain import mask_store as ms
+    stack = after.get("mask_stack")
+    if stack is not None:
+        for ent in stack:
+            try:
+                r = ms._mask_row(session, project.id, ent["id"])
+            except KeyError:
+                continue
+            r.position = ent["position"]
+            r.revision += 1
+            r.updated_at = utcnow()
+            session.flush()
+            ms._write_mask_revision(
+                session, r, command_id=command.id,
+                summary="Redo reorder")
+        return
+    mid = (after.get("mask") or {}).get("id")
+    if not mid:
+        return
+    try:
+        row = ms._mask_row(session, project.id, mid)
+    except KeyError:
+        return  # the mask itself is gone — nothing to restore
+    am = after.get("mask") or {}
+    ms.restore_mask_doc(session, row, {
+        "doc": am.get("doc") or {},
+        "name": am.get("name"),
+        "enabled": am.get("enabled"),
+        "position": am.get("position")})
+    ms._write_mask_revision(session, row, command_id=command.id,
+                            summary="Redo")
 
 
 def _undo_track(session: Session, project: Project,
