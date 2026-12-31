@@ -28,6 +28,9 @@ vi.mock("../../../api/client", () => ({
   listClipMasks: (_p: string, cid: string) => Promise.resolve(
     { clip_id: cid, masks: [],
       stack: { contract: "maskstack/v1", masks: [] } }),
+  /* AVEP-4-I3 — the tracking-camera binding library (empty: no
+   * binding rows staged in these tests). */
+  listTrackingCameras: () => Promise.resolve([]),
 }));
 vi.mock("../../../api/commands", () => ({
   commitCommand: (...a: unknown[]) => commitCommand(...a),
