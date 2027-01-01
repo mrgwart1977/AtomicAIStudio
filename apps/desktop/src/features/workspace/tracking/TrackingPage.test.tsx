@@ -144,4 +144,19 @@ describe("TrackingPage — unified workspace regions", () => {
     await waitFor(() =>
       expect(screen.getByText(/governed journal/)).toBeTruthy());
   });
+
+  /* AVEP-4-I4-F06 regression: the eval-at and eval-range effects used
+   * to share one sequence counter — the range effect's later increment
+   * dropped every eval-at result, so evalObs stayed empty and no
+   * canvas overlay/inspector obs ever materialised. The inspector's
+   * track-obs region only renders once evalObs carries a row. */
+  it("per-frame eval lands — inspector shows the evaluated obs",
+    async () => {
+      render(createElement(TrackingPage));
+      await waitFor(() =>
+        expect(screen.getByTestId("track-obs")).toBeTruthy());
+      const el = screen.getByTestId("track-obs");
+      expect(el.textContent).toContain("observed");
+      expect(el.textContent).toContain("(80, 45)");
+    });
 });

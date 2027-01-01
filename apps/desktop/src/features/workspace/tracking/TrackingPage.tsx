@@ -102,7 +102,8 @@ export function TrackingPage() {
   const [lowerOpen, setLowerOpen] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const seq = useRef({ list: 0, detail: 0, tracks: 0, evals: 0 });
+  const seq = useRef({ list: 0, detail: 0, tracks: 0, evals: 0,
+    ranges: 0 });
 
   /* ── data loading (late-response guarded) ── */
   const refreshList = useCallback(async () => {
@@ -255,7 +256,7 @@ export function TrackingPage() {
       setRangeRows(new Map()); return;
     }
     const p = projectId, w = stripWin;
-    const s = ++seq.current.evals;
+    const s = ++seq.current.ranges;
     const want = overlayTracks.slice(0, OVERLAY_CAP);
     void Promise.all(want.map(async (t) => {
       const all: TrackingObservation[] = [];
@@ -268,7 +269,7 @@ export function TrackingPage() {
       }
       return [t.id, all] as const;
     })).then((rows) => {
-      if (s === seq.current.evals) setRangeRows(new Map(rows));
+      if (s === seq.current.ranges) setRangeRows(new Map(rows));
     });
   }, [projectId, overlayTracks, stripWin]);
 

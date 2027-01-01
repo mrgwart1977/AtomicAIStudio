@@ -346,10 +346,20 @@ export function ObsCanvas({
     return null;
   };
 
+  /* event positions arrive in display px; the drawing/hit-test space
+     is the floored `size` — scale display→view before use (identity
+     when the canvas renders at its backing size). */
+  const toViewPt = (e: { clientX: number; clientY: number })
+      : [number, number] => {
+    const r = canvasRef.current!.getBoundingClientRect();
+    const kx = r.width > 0 ? size.w / r.width : 1;
+    const ky = r.height > 0 ? size.h / r.height : 1;
+    return [(e.clientX - r.left) * kx, (e.clientY - r.top) * ky];
+  };
+
   const onDown = (e: React.PointerEvent) => {
     if (busy) return;
-    const r = canvasRef.current!.getBoundingClientRect();
-    const vx = e.clientX - r.left, vy = e.clientY - r.top;
+    const [vx, vy] = toViewPt(e);
     const hit = srcFrame !== null ? pick(vx, vy) : null;
     if (hit) {
       onSelectTrack(hit.trackId);
@@ -374,8 +384,7 @@ export function ObsCanvas({
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
-    const r = canvasRef.current!.getBoundingClientRect();
-    const vx = e.clientX - r.left, vy = e.clientY - r.top;
+    const [vx, vy] = toViewPt(e);
     if (d.mode === "pan") {
       const dx = vx - d.startX, dy = vy - d.startY;
       if (Math.abs(dx) + Math.abs(dy) > 2) d.moved = true;
@@ -429,8 +438,8 @@ export function ObsCanvas({
   };
 
   const onWheel = (e: React.WheelEvent) => {
-    const r = canvasRef.current!.getBoundingClientRect();
-    setView((v) => zoomAt(v, e.clientX - r.left, e.clientY - r.top,
+    const [vx, vy] = toViewPt(e);
+    setView((v) => zoomAt(v, vx, vy,
       size.w, size.h, e.deltaY < 0 ? 1.15 : 1 / 1.15));
   };
 

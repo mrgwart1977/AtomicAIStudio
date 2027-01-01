@@ -314,9 +314,14 @@ const srcToCanvas = (x, y) => evalJs(`(async () => {
   const box = document.querySelector('[data-testid="obs-canvas"]');
   if (!box) return null;
   const r = box.getBoundingClientRect();
+  // the component draws/hit-tests in floored "size" space and scales
+  // pointer coords by size/rect — mirror both so the dispatched point
+  // lands on the view-space position.
+  const sw = Math.max(64, r.width), sh = Math.max(64, r.height);
   const [vx, vy] = m.srcToView(${x}, ${y}, ${FW}, ${FH},
-    r.width, r.height, { zoom: 1, panX: 0, panY: 0 });
-  return [r.left + vx, r.top + vy]; })()`);
+    sw, sh, { zoom: 1, panX: 0, panY: 0 });
+  return [r.left + vx * (r.width / sw),
+          r.top + vy * (r.height / sh)]; })()`);
 /* Read a painted canvas pixel (CSS-px view coords -> RGB). Read
  * failures degrade to {__err} so a check fails honestly instead of
  * aborting the run — the error string is preserved for evidence. */
@@ -372,6 +377,38 @@ const violetScan = () => evalJs(`(() => {
     if (n) out.bbox = [x0, y0, x1, y1];
   } catch (e) { out.err = String(e); }
   return out; })()`);
+/* Generic paint gate: count pixels matching ANY obs-kind colour —
+   gates marker-dependent checks on the async evalObs→paint path
+   (post-F06 the per-frame eval lands ~one fetch round-trip). */
+const markerScan = () => evalJs(`(() => {
+  const c = document.querySelector('[data-testid="obs-canvas"] canvas');
+  if (!c) return { canvas: false };
+  const out = { cw: c.width, ch: c.height, marks: 0 };
+  const HX = [[57,211,187],[139,124,246],[90,169,232],[126,137,155],
+              [232,180,90],[226,109,109],[90,61,74],[237,243,255]];
+  try {
+    const d = c.getContext("2d").getImageData(
+      0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let y = 0; y < c.height; y += 2)
+      for (let x = 0; x < c.width; x += 2) {
+        const i = (y * c.width + x) * 4;
+        if (d[i + 3] < 100) continue;
+        for (const h of HX)
+          if (Math.abs(d[i]-h[0])<40 && Math.abs(d[i+1]-h[1])<40
+              && Math.abs(d[i+2]-h[2])<40) { n++; break; }
+      }
+    out.marks = n;
+  } catch (e) { out.err = String(e); }
+  return out; })()`);
+const waitPaint = async (tries = 30) => {
+  for (let i = 0; i < tries; i++) {
+    const m = await markerScan();
+    if (m && m.marks > 0) return m;
+    await sleep(500);
+  }
+  return markerScan();
+};
 /* src->canvas CSS px relative to the canvas element (for pixel reads). */
 const srcToCanvasRel = (x, y) => evalJs(`(async () => {
   const m = await import(
@@ -379,8 +416,11 @@ const srcToCanvasRel = (x, y) => evalJs(`(async () => {
   const box = document.querySelector('[data-testid="obs-canvas"]');
   if (!box) return null;
   const r = box.getBoundingClientRect();
+  // view space mirrors the component's floored "size", not the
+  // displayed box rect.
   return m.srcToView(${x}, ${y}, ${FW}, ${FH},
-    r.width, r.height, { zoom: 1, panX: 0, panY: 0 }); })()`);
+    Math.max(64, r.width), Math.max(64, r.height),
+    { zoom: 1, panX: 0, panY: 0 }); })()`);
 /* Is a colour close to rgb hex (±48 per channel)? */
 const nearHex = (px, hex) => {
   if (!px) return false;
@@ -924,6 +964,8 @@ async function main() {
     useApp.getState().selectEditTrack(${JSON.stringify(tHero.id)});
     return true; })()`);
   await sleep(2500); /* frame decode + eval fetch */
+  const painted = await waitPaint(30);
+  LOG.push(`   diag07b paint=${JSON.stringify(painted)}`);
   const evHero = await evalAt(p.id, tHero.id, 12);
   const heroOk = evHero && evHero.observation
     && evHero.observation.point
@@ -985,6 +1027,7 @@ async function main() {
   step("10) point editing — drag → staged ghost → proposal → commit");
   await setPlayhead(20); /* interior frame, observed (not a correction) */
   await sleep(1800);
+  LOG.push(`   diag10 paint=${JSON.stringify(await waitPaint(20))}`);
   /* drag the hero marker ~20px right/down in src space */
   const from = await srcToCanvas(...heroAt(20));
   const to = await srcToCanvas(heroAt(20)[0] + 20, heroAt(20)[1] + 10);
@@ -1026,6 +1069,7 @@ async function main() {
     useApp.getState().selectEditTrack(${JSON.stringify(tReg.id)});
     return true; })()`);
   await sleep(1200);
+  LOG.push(`   diag11 paint=${JSON.stringify(await waitPaint(20))}`);
   /* selected rect draws corner handles — grab the BR handle */
   const evReg20 = await evalAt(p.id, tReg.id, 20);
   const rc = evReg20.observation.rect;
@@ -1103,10 +1147,20 @@ async function main() {
   await clickSel('[data-testid="track-retrack-stage"]', 30);
   chk("D16 retrack stages a governed run proposal",
     await waitSel('[data-testid="run-proposal"]', 40));
+  const jobsPre = await api("GET", `/api/projects/${p.id}/jobs`);
+  const rtAfter = jobsPre
+    .filter((j) => j.adapter_id === "ops.track.run")
+    .map((j) => j.created_at).sort().pop() || "";
   await clickText('[data-testid="run-review"]', "queue job");
-  const jobs0 = await api("GET", `/api/projects/${p.id}/jobs`);
-  const rtJob = jobs0.filter((j) => j.adapter_id === "ops.track.run")
-    .sort((a, b2) => b2.created_at.localeCompare(a.created_at))[0];
+  /* the queue commit is async — poll for a NEW job row like D17 */
+  let rtJob = null;
+  for (let i = 0; i < 60 && !rtJob; i++) {
+    const jobs0 = await api("GET", `/api/projects/${p.id}/jobs`);
+    rtJob = jobs0.filter((j) => j.adapter_id === "ops.track.run"
+        && j.created_at > rtAfter)
+      .sort((a, b2) => b2.created_at.localeCompare(a.created_at))[0];
+    if (!rtJob) await sleep(500);
+  }
   chk("D16 retracking job queued through governed commit",
     !!rtJob, rtJob && `${rtJob.id.slice(-6)} ${rtJob.status}`);
   if (rtJob) {
@@ -1171,12 +1225,21 @@ async function main() {
 
   /* ---------- 15. masking region (D20–D22) ---------- */
   step("15) integrated masking — create/keys/bind (D20–D22)");
-  const disc = await evalJs(`(() => {
-    const b = [...document.querySelectorAll("button")]
-      .find(e => /masking & tracking-assisted camera/i.test(
-        e.textContent));
-    if (b) b.click();
-    return { found: !!b, txt: b && b.textContent.trim().slice(0, 60),
+  /* ensure-open: `lowerOpen` defaults true — only click the
+     disclosure when the lower region is not already mounted
+     (blind toggling CLOSED it in boot 4, failing D20–D26). */
+  const disc = await evalJs(`(async () => {
+    const was = !!document.querySelector(
+      '[data-testid="tracking-lower"]');
+    let b = null;
+    if (!was) {
+      b = [...document.querySelectorAll("button")]
+        .find(e => /masking & tracking-assisted camera/i.test(
+          e.textContent));
+      if (b) b.click();
+      await new Promise(r2 => setTimeout(r2, 350));
+    }
+    return { was, clicked: !!b,
       lowerAfter: !!document.querySelector(
         '[data-testid="tracking-lower"]') }; })()`);
   LOG.push(`   diag20 disclosure=${JSON.stringify(disc)}`);
@@ -1266,11 +1329,16 @@ async function main() {
   chk("D24 binding enabled — governed enable op", !!rows);
   const ev = await api("GET",
     `/api/projects/${p.id}/timelines/${tl.id}/trackcamera-eval?frame=12`);
-  const framing = ev && ev.evaluation;
-  const camOk = framing && framing.centre
-    && Math.abs(framing.centre[0] - heroAt(12)[0]) < 40;
+  /* the route returns {frame, resolution, binding, evaluated} —
+     `evaluated` is TC.eval_trackcamera's dict ({status, offset,
+     zoom, params{ cx.. }, targets, flags}). */
+  const framing = ev && ev.evaluated;
+  const camOk = framing
+    && ["resolved", "held", "authored"].includes(framing.status)
+    && (framing.targets || []).length === 2
+    && Number.isFinite((framing.params || {}).cx);
   chk("D24 eval reflects the tracked targets (framing resolves)",
-    !!framing && framing.state !== "empty",
+    !!camOk,
     String(JSON.stringify(framing ?? null)).slice(0, 200));
   /* D25 — pursuit adjustment: adaptive zoom + smoothing field */
   await syncRev(rows, cam.id);
@@ -1354,8 +1422,11 @@ async function main() {
     return t && t.doc.observations.some((o) => o.frame === 14
       && o.kind === "corrected");
   }, 40);
+  /* the doc may carry both the original and the corrected row at f14
+     — select the corrected row the assistant step committed */
   const c14 = heroC14 && heroC14.find((x) => x.id === tHero.id)
-    .doc.observations.find((o) => o.frame === 14);
+    .doc.observations.find((o) => o.frame === 14
+      && o.kind === "corrected");
   chk("D30 committed state corresponds to the approved preview",
     !!c14 && Math.abs(c14.point[0] - 60) <= 1
     && Math.abs(c14.point[1] - 30) <= 1,
@@ -1431,6 +1502,7 @@ async function main() {
     useApp.getState().setEditFrame(10);
     return true; })()`);
   await sleep(1500);
+  LOG.push(`   diag33 paint=${JSON.stringify(await waitPaint(20))}`);
   /* stage a UI correction, then bump the revision out-of-band —
    * the apply must refuse, never silently rebase. */
   const vFrom = await srcToCanvas(...VILLAIN);
@@ -1494,7 +1566,17 @@ async function main() {
    * Sample the badge region. */
   await setPlayhead(12);
   await sleep(2000);
-  const badgeBg = await canvasPx(16, 14);
+  /* badge rect = (6,6,w,18) with 11px text from x≈12, baseline≈19 —
+     sample the left pad at y=8 (pure background, above glyph tops);
+     boot-4's (16,14) hit a glyph antialias pixel (#98a5b9). */
+  let badgeBg = null;
+  for (const pt of [[8, 8], [8, 22], [10, 8]]) {
+    const p2 = await canvasPx(pt[0], pt[1]);
+    if (nearHex(p2, "#16202f") || nearHex(p2, "#3d2430")) {
+      badgeBg = p2; break;
+    }
+    if (!badgeBg && p2 && !p2.__err) badgeBg = p2;
+  }
   const badgeOk = nearHex(badgeBg, "#16202f")
     || nearHex(badgeBg, "#3d2430");
   meas("badge", { bg: badgeBg,
