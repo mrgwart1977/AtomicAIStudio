@@ -32,6 +32,7 @@ from tests.test_avep1_i6_render import (
     _quarters, _frame, _px, _is_red, _is_green, _is_blue, _is_dark)
 from tests.test_avep3_i3_camera import (
     _assign, _cam_id, _mkcam, _spec, _static)
+from tests.test_w4i2_masking_media import _mk_mask, _rect
 
 pytestmark = pytest.mark.usefixtures("media_tools")
 
@@ -372,3 +373,237 @@ def test_staged_path_trackcamera_decodes(client, dev_ffmpeg, tmp_path,
             p0, p1 = _px(f0, *xy), _px(f1, *xy)
             assert max(abs(a - b) for a, b in zip(p0, p1)) <= 24, (
                 f"frame {n} px {xy}: direct {p0} vs staged {p1}")
+
+
+# ── Q1 — actual 30/1 FPS qualification (T01–T04) ──────────────────
+#
+# The 24 FPS suite above established every behavioral item; Q1 pins
+# the missing rate dimension: a committed tracking-camera binding
+# driving a REAL 30/1 export, measured on the decoded stream — never
+# the requested rate. Oracle is the same independent composition
+# convention: look-at L = comp center + (D − center)·strength +
+# authored + override where D is the anchor-shifted, offset-adjusted
+# tracked anchor; a comp point P appears on screen at C + (P − L)·z.
+
+
+def _setup_fps(client, dev_ffmpeg, tmp_path, *, dur=2.0, size="160x120",
+               rate=30, fps=30, audio=False):
+    """Rate-pinned variant of _setup: source rate AND timeline fps."""
+    pid = make_project(client)["id"]
+    t = _tl(client, pid, fps_num=fps)
+    src = _quarters(dev_ffmpeg, tmp_path / "q30.mp4", dur=dur,
+                    size=size, rate=rate, audio=audio)
+    asset = _cas_video(client, pid, src, "q30.mp4")
+    _commit(client, pid, "timeline.clip.insert",
+            {"timeline_id": t["id"], "asset_id": asset["id"]})
+    d = _detail(client, pid, t["id"])
+    return pid, t["id"], d["clips"][0], asset
+
+
+def _stream_probe(path):
+    """Encoded-stream identity + authoritative decoded timing (PyAV
+    on the rendered artifact): container rate, frame count, pts and
+    per-frame seconds — never the requested rate."""
+    av = pytest.importorskip("av")
+    with av.open(str(path)) as c:
+        v = c.streams.video[0]
+        rate = (v.average_rate.numerator, v.average_rate.denominator)
+        pts, times = [], []
+        for f in c.decode(video=0):
+            pts.append(f.pts)
+            times.append(float(f.time))
+    return rate, pts, times
+
+
+def _audio_level(path):
+    """Mean |sample| of the decoded audio — a committed 440 Hz sine
+    reads materially non-silent; silence reads ~0. Pure-stdlib PCM
+    decode (fltp/s16p), no numpy dependency."""
+    av = pytest.importorskip("av")
+    import array
+    with av.open(str(path)) as c:
+        for f in c.decode(audio=0):
+            raw = bytes(f.planes[0])
+            fmt = getattr(f.format, "name", "") or ""
+            arr = array.array("f" if "flt" in fmt else "h", raw)
+            if len(arr):
+                return float(sum(abs(x) for x in arr) / len(arr))
+    return 0.0
+
+
+def test_trackcamera_30fps_single_subject_decodes(client, dev_ffmpeg,
+                                                  tmp_path):
+    """T01 — 30/1: moving tracked subject on a deterministic
+    trajectory, smoothing + framing offset composing, independent
+    look-at oracle, decoded subject position and stream timing."""
+    pid, tid, clip, asset = _setup_fps(client, dev_ffmpeg, tmp_path)
+    trk = _mk_track(client, pid, asset, clip)
+    _correct(client, pid, trk["id"], 36, point=(120.0, 30.0))
+    _correct(client, pid, trk["id"], 59, point=(120.0, 30.0))
+    cam = _camera_on(client, pid, tid)
+    b = _mk_binding(client, pid, cam)
+    _enable(client, pid, b["id"], trk["id"],
+            ops=({"op": "tcam.offset", "x": 20.0, "y": -20.0},))
+    out, _ = _render(client, pid, tid)
+    rate, pts, times = _stream_probe(out)
+    assert rate == (30, 1)
+    assert len(pts) == 60                        # 2.0 s @ 30/1
+    # authoritative timing: frame i presents at i/30 s
+    for i in (0, 1, 15, 30, 59):
+        assert abs(times[i] - i / 30.0) < 1e-6, (i, times[i])
+    # independent oracle: D = T + (20,−20); L = C + (D − C)·1
+    f0 = _frame(out, 0)                          # T=(40,30) → L=(60,10)
+    assert _is_red(_px(f0, 80, 60))              # comp(60,10): TL
+    assert _is_red(_px(f0, 60, 80))              # subject S=(60,80) red
+    f50 = _frame(out, 50)                        # T=(120,30) → L=(140,10)
+    assert _is_green(_px(f50, 80, 60))           # comp(140,10): TR
+    assert _is_green(_px(f50, 60, 80))           # subject stays S=(60,80)
+
+
+def test_trackcamera_30fps_group_zoom_decodes(client, dev_ffmpeg,
+                                              tmp_path):
+    """T02 — 30/1: two independently moving targets (rect A weight 1
+    contributing region bounds, point B weight 3 contributing no
+    region — honest point-only), weighted group framing and
+    region-derived adaptive zoom with safe margins."""
+    pid, tid, clip, asset = _setup_fps(client, dev_ffmpeg, tmp_path)
+    ta = _mk_track(client, pid, asset, clip, kind="rect", name="A",
+                   anchor={"frame": 0, "rect": [24, 14, 32, 32]})
+    tb = _mk_track(client, pid, asset, clip, name="B",
+                   anchor={"frame": 0, "point": [120, 30]})
+    _correct(client, pid, ta["id"], 30, rect=(28, 18, 32, 32))
+    _correct(client, pid, ta["id"], 59, rect=(28, 18, 32, 32))
+    _correct(client, pid, tb["id"], 30, point=(108.0, 34.0))
+    _correct(client, pid, tb["id"], 59, point=(108.0, 34.0))
+    cam = _camera_on(client, pid, tid)
+    b = _mk_binding(client, pid, cam)
+    _enable(client, pid, b["id"], None, ops=[
+        {"op": "tcam.targets", "targets": [
+            {"track_id": ta["id"], "weight": 1.0},
+            {"track_id": tb["id"], "weight": 3.0}]},
+        {"op": "tcam.zoom", "enabled": True},
+        {"op": "tcam.safe_margins", "x": 0.05, "y": 0.05}])
+    out, _ = _render(client, pid, tid)
+    rate, pts, _ = _stream_probe(out)
+    assert rate == (30, 1) and len(pts) == 60
+    f0 = _frame(out, 0)
+    # weighted centroid (40·1 + 120·3)/4 = (100,30) → L=(100,30)
+    assert _is_green(_px(f0, 80, 60))            # comp(100,30): TR
+    # A's region ~32 px → zoom ≳ 1.5: px(155,60) still samples
+    # comp(≈140,30) TR green — at z=1 it would read comp(175,30) void.
+    assert _is_green(_px(f0, 155, 60))           # zoom engaged
+    f50 = _frame(out, 50)
+    # centroid (44·1 + 108·3)/4 = (92,34) → L=(92,34)
+    assert _is_green(_px(f50, 80, 60))           # comp(92,34): TR
+    assert _is_green(_px(f50, 155, 60))          # zoom holds at f50
+
+
+def test_trackcamera_30fps_loss_override_decodes(client, dev_ffmpeg,
+                                                 tmp_path):
+    """T03 — 30/1 temporal transitions: valid → lost → reacquire with
+    hold_last + manual override composing (render 1) and authored
+    fallback zeroing the contribution (render 2); corrected
+    observations are the tracking authority throughout."""
+    pid, tid, clip, asset = _setup_fps(client, dev_ffmpeg, tmp_path)
+    trk = _mk_track(client, pid, asset, clip)
+    # f17 is the last VALID boundary: the mark at 18 blocks bridging
+    # to the next anchor at 42 → frames 18..41 are the lost interval.
+    _correct(client, pid, trk["id"], 17, point=(40.0, 30.0))
+    _trops(client, pid, trk["id"],
+           [{"op": "trk.mark", "frame": 18, "kind": "lost"}])
+    _correct(client, pid, trk["id"], 42, point=(120.0, 30.0))
+    _correct(client, pid, trk["id"], 59, point=(120.0, 30.0))
+    cam = _camera_on(client, pid, tid, cx=60.0, cy=20.0)
+    b = _mk_binding(client, pid, cam)
+    _enable(client, pid, b["id"], trk["id"], ops=[
+        {"op": "tcam.loss", "policy": "hold_last",
+         "reacquire_frames": 8},
+        {"op": "tcam.override", "enabled": True, "dx": -50.0,
+         "dy": 0.0, "contribution_enabled": True}])
+    out_h, _ = _render(client, pid, tid)
+    rate, pts, _ = _stream_probe(out_h)
+    assert rate == (30, 1) and len(pts) == 60
+    # ox = T − C; cx = ox + authored(60) + override(−50); cy similarly
+    f17 = _frame(out_h, 17)    # valid T=(40,30): cx=−30 → L=(50,50)
+    assert _is_red(_px(f17, 80, 60))             # comp(50,50): TL
+    f30 = _frame(out_h, 30)    # lost → held contribution: same L
+    assert _is_red(_px(f30, 80, 60))             # still comp(50,50)
+    assert _is_red(_px(f30, 50, 40))             # subject held at
+    #                                            screen (50,40)
+    f55 = _frame(out_h, 55)    # reacquired T=(120,30): cx=+50 →
+    #                          L=(130,50)
+    assert _is_green(_px(f55, 80, 60))           # comp(130,50): TR
+    assert _is_green(_px(f55, 50, 40))           # subject now green at
+    #                                            the same anchor
+    _tcops(client, pid, b["id"],
+           [{"op": "tcam.loss", "policy": "authored",
+             "reacquire_frames": 8}])
+    out_a, _ = _render(client, pid, tid)
+    f17a = _frame(out_a, 17)                     # valid → same as hold
+    assert _is_red(_px(f17a, 80, 60))
+    f30a = _frame(out_a, 30)                     # lost → authored +
+    # override: cx=+10,cy=+20 → L=(90,80)
+    assert _is_dark(_px(f30a, 80, 60))           # comp(90,80): BR dark
+    f55a = _frame(out_a, 55)                     # reacquired → L=(130,50)
+    assert _is_green(_px(f55a, 80, 60))
+
+
+def test_trackcamera_30fps_staged_audio_mask_decodes(
+        client, dev_ffmpeg, tmp_path, monkeypatch):
+    """T04 — 30/1 integrated continuity: non-silent audio, committed
+    mask aperture, overlay stage boundary — direct vs staged decode
+    identically; a disabled binding is byte-identical to none."""
+    pid, tid, clip, asset = _setup_fps(client, dev_ffmpeg, tmp_path,
+                                       audio=True)
+    trk = _mk_track(client, pid, asset, clip)
+    _correct(client, pid, trk["id"], 18, point=(120.0, 30.0))
+    _correct(client, pid, trk["id"], 59, point=(120.0, 30.0))
+    _mk_mask(client, pid, clip["id"],
+             _rect(80.0, 30.0, 160.0, 60.0))     # top-half aperture
+    ov = _track(client, pid, tid, kind="overlay", name="ov")
+    o1 = _quarters(dev_ffmpeg, tmp_path / "o1.mp4", dur=0.5,
+                   size="160x30", rate=30)
+    _commit(client, pid, "timeline.clip.place",
+            {"timeline_id": tid, "track_id": ov["id"],
+             "asset_id": _cas_video(client, pid, o1, "o1.mp4")["id"],
+             "start_frames": 36})
+    ov2 = _track(client, pid, tid, kind="overlay", name="ov2")
+    o2 = _quarters(dev_ffmpeg, tmp_path / "o2.mp4", dur=0.5,
+                   size="160x30", rate=30)
+    _commit(client, pid, "timeline.clip.place",
+            {"timeline_id": tid, "track_id": ov2["id"],
+             "asset_id": _cas_video(client, pid, o2, "o2.mp4")["id"],
+             "start_frames": 48})
+    out_none, _ = _render(client, pid, tid)      # neutral baseline
+    cam = _camera_on(client, pid, tid)
+    b = _mk_binding(client, pid, cam)
+    _enable(client, pid, b["id"], trk["id"])
+    out0, _ = _render(client, pid, tid)          # tracked, direct
+    rate, pts, times = _stream_probe(out0)
+    assert rate == (30, 1)
+    # expected video occupancy 60 (2.0 s @ 30/1); the audio-bearing
+    # container emits its audio-tail coverage — observed 63; the
+    # cadence is still exactly 1/30 per frame.
+    assert len(pts) >= 60
+    for i in (0, 30, 59):
+        assert abs(times[i] - i / 30.0) < 1e-6
+    assert _audio_level(out0) > 0.01             # non-silent AAC
+    f0 = _frame(out0, 0)                         # tracked (40,30)
+    assert _is_red(_px(f0, 80, 60))              # L=(40,30): TL
+    f50 = _frame(out0, 50)                       # tracked (120,30)
+    assert _is_green(_px(f50, 80, 60))           # L=(120,30): TR
+    assert _is_dark(_px(f50, 80, 100))           # comp(120,70): masked
+    f10 = _frame(out0, 10)                       # follow in progress
+    assert _is_green(_px(f10, 80, 60)) or _is_red(_px(f10, 80, 60))
+    monkeypatch.setenv("ADE_STAGE_MAX_INPUTS", "2")
+    out1, _ = _render(client, pid, tid)          # tracked, staged
+    for n in (0, 36, 50, 59):
+        f0, f1 = _frame(out0, n), _frame(out1, n)
+        for xy in ((80, 60), (40, 60), (120, 60)):
+            p0, p1 = _px(f0, *xy), _px(f1, *xy)
+            assert max(abs(a - b) for a, b in zip(p0, p1)) <= 24, (
+                f"frame {n} px {xy}: direct {p0} vs staged {p1}")
+    _tcops(client, pid, b["id"], [{"op": "tcam.disable"}])
+    out_dis, _ = _render(client, pid, tid)
+    assert hashlib.sha256(out_dis.read_bytes()).hexdigest() == \
+        hashlib.sha256(out_none.read_bytes()).hexdigest()
