@@ -2087,6 +2087,12 @@ export interface ClipCameraState {
    * disabled or when the camera is disabled). */
   follow: { id: string; enabled: boolean; spec: CameraFollowSpec;
             revision: number } | null;
+  /** AVEP-4-I3 — the tracking-camera binding bound to the resolved
+   * camera (inert when disabled or when the camera is disabled;
+   * mutually exclusive with an enabled follow). */
+  trackcamera?: { id: string; enabled: boolean;
+                  timeline_id: string | null;
+                  spec: TrackCameraSpec; revision: number } | null;
 }
 
 /** AVEP-3-I3 — active-camera resolution for one timeline frame
@@ -2132,6 +2138,114 @@ export interface FollowEvalOut {
   follow: { id: string; enabled: boolean; revision: number;
             spec: CameraFollowSpec } | null;
   evaluated: FollowEvalResult | null;
+}
+
+/* ── AVEP-4-I3 — tracking-assisted cameras (trackcamera/v1) ─────────
+ * The authoritative contract is backend/app/domain/track_camera.py;
+ * the shapes below mirror its persisted document + read endpoints.
+ * Mutations ride the governed trackcamera.* commands — never a
+ * direct write. */
+
+/** One declared tracking target: an atomic-track/v1 identity plus an
+ * optional clip override, weight/priority/required flags, the
+ * normalized anchor inside the tracked geometry and an optional
+ * revision pin. */
+export interface TrackCameraTarget {
+  track_id: string;
+  clip_id: string | null;
+  weight: number;
+  priority: number;
+  required: boolean;
+  anchor: { u: number; v: number };
+  track_revision: number | null;
+}
+
+/** trackcamera/v1 spec document. */
+export interface TrackCameraSpec {
+  version: number;
+  targets: TrackCameraTarget[];
+  window: { from_frame: number | null; to_frame: number | null };
+  composition: {
+    /** "center" | "left_third" | "right_third" | "upper_third" |
+     *  "lower_third" | "custom" | "group_center" | "safe" */
+    preset: string;
+    anchor_u: number; anchor_v: number;
+    offset_u: number; offset_v: number;
+    offset_x: number; offset_y: number;
+    headroom: { /** "none" | "fraction" | "anchor" */ mode: string;
+                fraction: number };
+    lead_room: { /** "none" | "auto" | "authored" */ mode: string;
+                 fraction: number;
+                 /** [dx, dy] unit vector when mode='authored' */
+                 direction: [number, number] | null };
+    safe_margin_x: number; safe_margin_y: number;
+    strength: number;
+  };
+  smoothing: { tau_seconds: number;
+               dead_zone_w: number; dead_zone_h: number;
+               damping: number;
+               max_speed: number | null; max_accel: number | null;
+               /** "both" | "x" | "y" */ axes: string };
+  zoom: { enabled: boolean; occupancy: number; padding: number;
+          min_zoom: number | null; max_zoom: number | null;
+          tau_seconds: number; dead_zone: number;
+          max_rate: number | null; max_accel: number | null };
+  confidence: { min: number };
+  loss: { /** "hold_last" | "authored" | "refuse" */ policy: string;
+          hold_max_frames: number | null;
+          reacquire_frames: number;
+          min_valid_targets: number;
+          /** "report" | "strict" */ revision_policy: string };
+  override: { enabled: boolean; dx: number; dy: number;
+              zoom_scale: number; contribution_enabled: boolean };
+}
+
+/** One tracking-camera binding row (GET /tracking-cameras). Bound
+ * 1:1 to a camera; created disabled by convention. */
+export interface TrackCameraBindingRow {
+  id: string;
+  camera_id: string;
+  timeline_id: string | null;
+  contract: string;   // "trackcamera/v1"
+  enabled: boolean;
+  spec: TrackCameraSpec;
+  revision: number;
+  created_at: string;
+  updated_at: string;
+}
+
+/** Deterministic tracking-camera evaluation at one timeline frame —
+ * per-target resolved observation state plus the composed result
+ * (authoring evaluation, never rendered output). */
+export interface TrackCameraEvalResult {
+  status: "resolved" | "held" | "authored" | "unavailable"
+        | "refused" | "stale" | "out_of_scope";
+  reason?: string;
+  offset: [number, number] | null;
+  zoom: number | null;
+  look_at: [number, number] | null;
+  params: Record<string, number> | null;
+  targets: { track_id: string; clip_id: string | null;
+             weight: number; priority: number; required: boolean;
+             valid: boolean; state: string; reason: string | null;
+             x: number | null; y: number | null;
+             bounds: [number, number, number, number] | null;
+             contributes_region: boolean }[];
+  flags: { held: boolean; reacquiring: boolean;
+           authored_fallback: boolean;
+           /** "none" | "constrained" | "unachievable" */
+           constrained: string;
+           point_only: boolean; stale: boolean };
+  diagnostics: { window: number; work: number; truncated: boolean;
+                 residual: number | null; notes: string[] };
+}
+
+export interface TrackCameraEvalOut {
+  frame: number;
+  resolution: ActiveCameraResolution;
+  binding: { id: string; enabled: boolean; timeline_id: string | null;
+             revision: number; spec: TrackCameraSpec } | null;
+  evaluated: TrackCameraEvalResult | null;
 }
 
 /* ── AVEP-4-I1 — canonical tracking foundation (atomic-track/v1) ────

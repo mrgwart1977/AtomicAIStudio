@@ -228,6 +228,33 @@ export interface AssistantSession {
     /** the clip context the plan was pinned to. */
     clipId: string;
   } | null;
+  /** AVEP-4-I3 — resolved tracking-camera request: the ORDERED plan
+   * of governed trackcamera.* commands produced by the bounded
+   * tracking-camera grammar — create → ops, each step previewing +
+   * committing separately, strictly in order; the ops step's binding
+   * id resolves after create commits (1:1 per camera, resolved from
+   * the binding library by camera_id). */
+  trackCamRequest: {
+    label: string;
+    /** staged tcam.* ops for the trackcamera.ops step. */
+    ops: Record<string, unknown>[];
+    stepLabels: string[];
+    /** governed command per step — parallels stepLabels exactly. */
+    stepCommands: string[];
+    /** index of the next uncommitted step (0..stepLabels.length). */
+    stepIndex: number;
+    /** camera the binding targets (resolved at interpret time). */
+    targetCameraId: string;
+    /** binding id produced by the create step (null = existing row,
+     * resolved from the binding library by camera_id). */
+    createdBindingId: string | null;
+    /** track ids the plan targets (interpret-time resolution). */
+    targetTrackIds: string[];
+    /** the timeline the plan scopes to (null = unscoped binding). */
+    timelineId: string | null;
+    /** the clip context the plan was pinned to. */
+    clipId: string;
+  } | null;
   /** AVEP-P4 — resolved preview-render request: the bounded
    * preview.preview grammar's plan — a governed
    * timeline.preview.render or timeline.preview.clear command pinned
@@ -257,7 +284,7 @@ export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   recipeId: null, prompt: "", overrides: {}, stagedOpsJson: null,
   graphRequest: null, presetRequest: null, spatialRequest: null,
   cameraRequest: null, followRequest: null, previewRequest: null,
-  trackRequest: null, maskRequest: null,
+  trackRequest: null, maskRequest: null, trackCamRequest: null,
   note: null,
 };
 

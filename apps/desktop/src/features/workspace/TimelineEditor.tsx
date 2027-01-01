@@ -22,7 +22,8 @@ import type { PreviewState } from "./audioPreview";
 import { buildPreviewPlan } from "./previewPlan";
 import { PreviewPlayer } from "./preview/PreviewPlayer";
 import { SpatialBadge } from "./anim/SpatialPanel";
-import { CameraBadge, FollowBadge } from "./anim/CameraPanel";
+import { CameraBadge, FollowBadge,
+         TrackCamBadge } from "./anim/CameraPanel";
 
 /** N1-B — multitrack timeline editor: lanes with track controls,
  * ruler + playhead, zoom/scroll, and pixel-exact drag placement.
@@ -1847,6 +1848,7 @@ function ClipInspector({ clip, tl, track, lane, active, busy, ripple, onClose, o
         <SpatialBadge clip={clip} />
         {" "}<CameraBadge clip={clip} />
         {" "}<FollowBadge clip={clip} />
+        {" "}<TrackCamBadge clip={clip} />
       </p>
       {!locked && (
         <div className="mt-2 flex flex-wrap items-end gap-2 text-[10px]">

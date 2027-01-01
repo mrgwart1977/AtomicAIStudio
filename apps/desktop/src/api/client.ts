@@ -117,6 +117,34 @@ export async function followEvalAt(
     `/follow-eval?frame=${frame}`);
 }
 
+/** AVEP-4-I3 — the project's tracking-camera binding library
+ * (trackcamera/v1 rows, bounded per project). Mutations go through
+ * the governed trackcamera.* commands only. */
+export async function listTrackingCameras(
+  projectId: string,
+): Promise<import("./types").TrackCameraBindingRow[]> {
+  return apiFetch(`/api/projects/${projectId}/tracking-cameras`);
+}
+
+export async function getTrackingCamera(
+  projectId: string, bindingId: string,
+): Promise<import("./types").TrackCameraBindingRow> {
+  return apiFetch(
+    `/api/projects/${projectId}/tracking-cameras/${bindingId}`);
+}
+
+/** Deterministic tracking-camera evaluation for one timeline frame —
+ * the active camera's bound trackcamera/v1 binding resolves its
+ * atomic-track/v1 observation targets and composes the canonical
+ * result (authoring evaluation, never rendered output). */
+export async function trackcameraEvalAt(
+  projectId: string, timelineId: string, frame: number,
+): Promise<import("./types").TrackCameraEvalOut> {
+  return apiFetch(
+    `/api/projects/${projectId}/timelines/${timelineId}` +
+    `/trackcamera-eval?frame=${frame}`);
+}
+
 /** AVEP-4-I1 — an asset's version rows; the current version's
  * media_json.probe carries source dims/fps tracking binds against. */
 export async function listAssetVersions(

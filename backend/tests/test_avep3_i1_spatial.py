@@ -839,12 +839,12 @@ def test_clip_move_preserves_binding(client):
 def test_migration_downgrade_scope(settings):
     """R04 — alembic downgrade head→0033 drops ONLY the I1/I2 spatial
     tables, the I3 camera tables, the I4 camera_follows table,
-    the P-4 preview_segments table and the AVEP-4-I1 tracking
-    tables (declared lossy: spatial/camera/follow/preview-segment/
-    tracking state cannot be represented in the
-    predecessor schema); pre-existing tables and data survive;
-    re-upgrade restores the spatial + camera + follow + preview-
-    segment schema."""
+    the P-4 preview_segments table, the AVEP-4-I1 tracking
+    tables, the AVEP-4-I2 mask table and the AVEP-4-I3 tracking-
+    camera table (declared lossy: spatial/camera/follow/preview-
+    segment/tracking/mask/trackcamera state cannot be represented
+    in the predecessor schema); pre-existing tables and data
+    survive; re-upgrade restores the schema."""
     import sqlalchemy as sa
     from alembic import command as alembic_command
     from alembic.config import Config
@@ -863,7 +863,10 @@ def test_migration_downgrade_scope(settings):
              "tracking_tracks", "tracking_observations",
              # AVEP-4-I2 — 0040's mask table is likewise dropped
              # by a downgrade below head (declared lossy).
-             "mask_masks"}
+             "mask_masks",
+             # AVEP-4-I3 — 0041's tracking-camera table likewise
+             # drops below head (declared lossy).
+             "tracking_camera_bindings"}
     assert added <= before
     cfg = Config()
     cfg.set_main_option("script_location",

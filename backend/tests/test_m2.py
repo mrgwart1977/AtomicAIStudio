@@ -554,7 +554,7 @@ def test_backup_roundtrip_preserves_storyboard(client, tmp_path):
     # AVEP-3-I3 — v12 adds cameras; AVEP-3-I4 — v13 adds
     # camera_follows; AVEP-4-I1 — v14 adds tracking; older readers
     # ignore unknown sections.
-    assert manifest["format_version"] == 15
+    assert manifest["format_version"] == 16
     assert len(manifest["entities"]["scenes"]) == 1
     assert len(manifest["entities"]["shots"]) == 1
     assert len(manifest["entities"]["shot_characters"]) == 1

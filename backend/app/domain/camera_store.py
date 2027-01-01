@@ -228,6 +228,12 @@ def delete_camera(session: Session, row: Camera) -> None:
     if n_follow:
         _fail(f"camera '{row.id}' has a follow configuration — "
               "delete the follow before deleting the camera")
+    # AVEP-4-I3 — same RESTRICT for a bound tracking-camera
+    # configuration.
+    from app.domain import track_camera_store as tcs
+    if tcs.count_camera_bindings(session, row.id):
+        _fail(f"camera '{row.id}' has a tracking-camera binding — "
+              "delete the binding before deleting the camera")
     session.delete(row)
     session.flush()
 
@@ -1223,6 +1229,10 @@ def delete_project_cameras(session: Session, project_id: str) -> None:
     # AVEP-3-I4 — follow rows drop before their cameras (RESTRICT).
     from app.domain import camera_follow_store as cfs
     cfs.delete_project_follows(session, project_id)
+    # AVEP-4-I3 — tracking-camera bindings drop before their cameras
+    # (RESTRICT — same convention).
+    from app.domain import track_camera_store as tcs
+    tcs.delete_project_bindings(session, project_id)
     for r in session.execute(
             select(Camera).where(Camera.project_id == project_id)
     ).scalars().all():
@@ -1287,12 +1297,20 @@ def clip_camera(session: Session, tl: Timeline, clip: TimelineClip
     from app.domain import camera_follow_store as cfs
     follow = cfs.clip_camera_follow(
         session, cam_state["id"] if cam_state else None)
+    # AVEP-4-I3 — the tracking-camera binding bound to the resolved
+    # camera rides the same serialization (committed state, never
+    # silently omitted; mutually exclusive with an enabled follow —
+    # both stores enforce the exclusion at enable time).
+    from app.domain import track_camera_store as tcs
+    trackcamera = tcs.clip_camera_trackcamera(
+        session, cam_state["id"] if cam_state else None)
     return {"version": PERSIST_VERSION,
             "camera": cam_state,
             "assignment": (assignment_state(row) if row is not None
                            else None),
             "source": source,
-            "follow": follow}
+            "follow": follow,
+            "trackcamera": trackcamera}
 
 
 def timeline_camera_state(session: Session, tl: Timeline) -> dict:
@@ -1312,12 +1330,16 @@ def timeline_camera_state(session: Session, tl: Timeline) -> dict:
     from app.domain import camera_follow_store as cfs
     follow = cfs.clip_camera_follow(
         session, cam_state["id"] if cam_state else None)
+    from app.domain import track_camera_store as tcs
+    trackcamera = tcs.clip_camera_trackcamera(
+        session, cam_state["id"] if cam_state else None)
     return {"version": PERSIST_VERSION,
             "camera": cam_state,
             "assignment": (assignment_state(row) if row is not None
                            else None),
             "source": "timeline" if row is not None else None,
-            "follow": follow}
+            "follow": follow,
+            "trackcamera": trackcamera}
 
 
 def eval_clip_camera(session: Session, tl: Timeline, clip: TimelineClip,

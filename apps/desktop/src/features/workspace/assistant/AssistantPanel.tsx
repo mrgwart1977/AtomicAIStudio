@@ -70,12 +70,19 @@ import {
   duplicateMaskPayload, maskOpsPayload, maskReorderPayload,
   previewMask, type MaskShape,
 } from "../anim/maskBridge";
+import {
+  TRACKCAM_TRIGGER, parseTrackCamIntent, planTrackCamera,
+} from "./trackCameraAssist";
+import {
+  bindingOpsPayload, commitBinding, createBindingPayload,
+  previewBinding,
+} from "../anim/trackCameraBridge";
 import { explainInterval } from "../preview/hybridSelect";
 import { commitCommand, previewCommand } from "../../../api/commands";
 import { visualProgramEnd } from "../preview/frameMap";
 import {
   listAssetVersions, listCameras, listCameraFollows, listClipMasks,
-  listTracks,
+  listTrackingCameras, listTracks,
 } from "../../../api/client";
 
 /** AVEP-1-I5 — persistent contextual creative assistant.
@@ -160,6 +167,13 @@ export function AssistantPanel() {
     useState<CommandProposal | null>(null);
   const [maskLib, setMaskLib] = useState<MaskRow[]>([]);
   const editMaskId = useApp((s) => s.editMaskId);
+  /** AVEP-4-I3 — the current tracking-camera plan step's preview +
+   * the binding library (which cameras already own a binding row —
+   * 1:1 decides create-vs-reconfigure). */
+  const [trackCamStepProposal, setTrackCamStepProposal] =
+    useState<CommandProposal | null>(null);
+  const [trackCamLib, setTrackCamLib] = useState<
+    { id: string; camera_id: string }[]>([]);
 
   const pid = project?.id;
   const seq = useRef(0);
@@ -271,6 +285,17 @@ export function AssistantPanel() {
     return () => { live = false; };
   }, [pid, open, clip?.id]);
 
+  /* AVEP-4-I3 — the binding library decides create-vs-reconfigure
+   * (one tracking-camera binding per camera). */
+  useEffect(() => {
+    if (!pid || !open) { setTrackCamLib([]); return; }
+    let live = true;
+    listTrackingCameras(pid)
+      .then((l) => { if (live) setTrackCamLib(l); })
+      .catch(() => { if (live) setTrackCamLib([]); });
+    return () => { live = false; };
+  }, [pid, open]);
+
   /** I2-QM (R03) — resolve the published curve-graph selection
    * against authoritative committed state. Ops covered by the shared
    * pending proposal mark the key pending — committed values are
@@ -358,7 +383,7 @@ export function AssistantPanel() {
     setParsed(null);
     patchSession({ recipeId: id, graphRequest: null, presetRequest: null,
       spatialRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
       note: discarded, ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
@@ -663,6 +688,107 @@ export function AssistantPanel() {
             ? `; follow '${r.createdFollowId}' remains in the library`
             : "")
         : "follow plan cancelled — nothing was committed" });
+  };
+
+  /** AVEP-4-I3 — ordered tracking-camera plan execution: create →
+   * ops commit as separate governed commands, strictly in order,
+   * each with its own preview → Apply. The binding id resolves after
+   * the create step commits (listTrackCameraBindings by camera_id —
+   * 1:1 per camera). */
+  const trackCamStepPayload = () => {
+    const r = session.trackCamRequest;
+    if (!r || !clip || !detail) return null;
+    if (clip.id !== r.clipId) return null;
+    const command = r.stepCommands[r.stepIndex];
+    const bindId = r.createdBindingId
+      ?? trackCamLib.find((b) => b.camera_id === r.targetCameraId)?.id
+      ?? null;
+    if (command === "trackcamera.create") {
+      return { command: "trackcamera.create" as const,
+        payload: createBindingPayload({
+          cameraId: r.targetCameraId,
+          timelineId: r.timelineId }) };
+    }
+    if (command === "trackcamera.ops") {
+      if (!bindId) return null;
+      return { command: "trackcamera.ops" as const,
+        payload: bindingOpsPayload({ bindingId: bindId,
+          ops: r.ops as Parameters<typeof bindingOpsPayload>[0]["ops"] }) };
+    }
+    return null;
+  };
+
+  const previewTrackCamStep = () => {
+    const r = session.trackCamRequest;
+    const step = trackCamStepPayload();
+    if (!project || !r || !step) return;
+    setError(null); setBusy(true); setTrackCamStepProposal(null);
+    void previewBinding(project.id, step.command, step.payload)
+      .then(setTrackCamStepProposal)
+      .catch((e) =>
+        setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setBusy(false));
+  };
+
+  const applyTrackCamStep = () => {
+    const r = session.trackCamRequest;
+    const step = trackCamStepPayload();
+    if (!project || !r || !step || !trackCamStepProposal) return;
+    void run(() => commitBinding(project.id, step.command, step.payload)
+      .then(async () => {
+        setTrackCamStepProposal(null);
+        let created = r.createdBindingId;
+        if (step.command === "trackcamera.create") {
+          /* CommitResult carries no created-entity id — resolve the
+           * new binding from the library listing by camera_id (the
+           * 1:1 binding makes it unique). */
+          try {
+            const rows = await listTrackingCameras(project.id);
+            const mine = rows.find(
+              (b) => b.camera_id === r.targetCameraId);
+            if (mine) {
+              created = mine.id;
+              setTrackCamLib(rows);
+            }
+          } catch { /* unresolved id surfaces on the next step */ }
+        }
+        patchSession({
+          trackCamRequest: { ...r,
+            stepIndex: r.stepIndex + 1, createdBindingId: created },
+          note: r.stepIndex + 1 >= r.stepLabels.length
+            ? "tracking-camera plan complete — the binding commits " +
+              "DISABLED (inert) unless the plan carried 'enable it'"
+            : `step ${r.stepIndex + 1} committed — ` +
+              `${r.stepLabels[r.stepIndex + 1]} next` });
+      })).then((ok) => {
+        if (!ok && r.stepIndex > 0) {
+          patchSession({ note:
+            `step ${r.stepIndex + 1} failed — ${r.stepIndex} earlier ` +
+            "step(s) already committed; the plan is PARTIAL" +
+            (r.createdBindingId
+              ? ` — binding '${r.createdBindingId}' remains in the ` +
+                "library"
+              : "") +
+            "; undo per step from the workspace header or cancel " +
+            "the plan" });
+        }
+      });
+  };
+
+  const cancelTrackCamPlan = () => {
+    const r = session.trackCamRequest;
+    if (!r) return;
+    setTrackCamStepProposal(null);
+    patchSession({ trackCamRequest: null,
+      note: r.stepIndex > 0
+        ? `tracking-camera plan cancelled — ${r.stepIndex} of ` +
+          `${r.stepLabels.length} steps were already committed ` +
+          "(no automatic rollback)" +
+          (r.createdBindingId
+            ? `; binding '${r.createdBindingId}' remains in the ` +
+              "library"
+            : "")
+        : "tracking-camera plan cancelled — nothing was committed" });
   };
 
   /** AVEP-4-I1 — ordered tracking plan execution: create → ops →
@@ -1037,7 +1163,7 @@ export function AssistantPanel() {
         ops: res.ops as Record<string, unknown>[],
         presetId: preset.id, count: res.ops.length },
       graphRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -1130,7 +1256,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          followRequest: null, trackRequest: null, maskRequest: null,
+          followRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
           previewRequest: {
             label: pPlan.label, command: pPlan.command,
             startFrame: pPlan.startFrame, endFrame: pPlan.endFrame,
@@ -1168,6 +1294,60 @@ export function AssistantPanel() {
       stagePresetRequest(pp.preset, pp.overrides);
       return;
     }
+    /* AVEP-4-I3 — prompts addressing tracking-assisted cameras route
+     * to the bounded tracking-camera grammar: the 12 recipe families
+     * (follow/center/thirds/smooth/group/zoom/conservative/hold/
+     * authored/reacquire/override) + bounded overrides → an ORDERED
+     * governed plan (create → ops). A binding binds to the clip's
+     * resolved camera (or 'on camera NAME') and targets TRACKS —
+     * never fabricated; a prompt with no resolvable tracks issues
+     * honestly. Checked BEFORE the follow grammar — 'follow the
+     * tracked subject' names a track observation, not a clip. */
+    if (TRACKCAM_TRIGGER.test(text) && clip && detail) {
+      const ti = parseTrackCamIntent(text);
+      const resolvedCamId = clip.camera?.camera?.id
+        ?? cameraLib[0]?.id ?? null;
+      const clipTracks = trackLib.filter(
+        (t) => t.clip_id === clip.id ||
+          (t.clip_id == null &&
+           t.source_asset_id === clip.source_asset_id));
+      const tcPlan = planTrackCamera(ti, {
+        existingCameras: cameraLib,
+        boundCameraIds: trackCamLib.map((b) => b.camera_id),
+        resolvedCameraId: resolvedCamId,
+        tracks: clipTracks.map((t) => ({
+          id: t.id, name: t.name, enabled: t.enabled,
+          clip_id: t.clip_id })),
+        clipId: clip.id,
+        timelineId: detail.id,
+        clipTrackIds: clipTracks.map((t) => t.id) });
+      setParsed({ recipe: null, overrides: {},
+        understood: ti.understood,
+        issues: [...ti.issues, ...tcPlan.issues] });
+      if (tcPlan.ok) {
+        const discarded = discardAssistantStaged();
+        setTrackCamStepProposal(null);
+        patchSession({
+          graphRequest: null, presetRequest: null,
+          spatialRequest: null, cameraRequest: null,
+          followRequest: null, previewRequest: null,
+          trackRequest: null, maskRequest: null,
+          trackCamRequest: {
+            label: tcPlan.steps.map((s) => s.label).join(" → "),
+            ops: tcPlan.ops.map((o) => ({ ...o })),
+            stepLabels: tcPlan.steps.map((s) => s.label),
+            stepCommands: tcPlan.steps.map((s) => s.command),
+            stepIndex: 0,
+            targetCameraId: tcPlan.targetCameraId!,
+            createdBindingId: null,
+            targetTrackIds: tcPlan.targetTrackIds,
+            timelineId: tcPlan.timelineId,
+            clipId: clip.id },
+          note: discarded ?? tcPlan.explain[0] ?? null,
+          ...(discarded ? { stagedOpsJson: null } : {}) });
+      }
+      return;
+    }
     /* AVEP-3-I4 — prompts addressing camera follows route to the
      * bounded follow grammar: mode/framing/fallback/axes/zoom/enable
      * → an ORDERED governed plan (create → ops). A follow binds to
@@ -1192,7 +1372,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
           followRequest: {
             label: fPlan.steps.map((s) => s.label).join(" → "),
             ops: fPlan.ops.map((o) => ({ ...o })),
@@ -1260,7 +1440,7 @@ export function AssistantPanel() {
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null,
+          trackRequest: null, trackCamRequest: null,
           maskRequest: {
             label: mPlan.steps.map((s) => s.label).join(" → "),
             ops: mPlan.ops.map((o) => ({ ...o })),
@@ -1388,7 +1568,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, followRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
           cameraRequest: {
             label: cPlan.steps.map((s) => s.label).join(" → "),
             ops: cPlan.ops.map((o) => ({ ...o })),
@@ -1429,7 +1609,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null,
           spatialRequest: {
             label: spPlan.steps.map((s) => s.label).join(" → "),
             geometry: spPlan.geometry as unknown as
@@ -1468,7 +1648,7 @@ export function AssistantPanel() {
         const first = all[0];
         patchSession({ presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null,
           graphRequest: {
             label: res.action.label,
             ops: res.action.ops as Record<string, unknown>[],
@@ -1501,7 +1681,7 @@ export function AssistantPanel() {
       const discarded = discardAssistantStaged();
       patchSession({ presetRequest: null, cameraRequest: null,
         followRequest: null, previewRequest: null,
-        trackRequest: null, maskRequest: null,
+        trackRequest: null, maskRequest: null, trackCamRequest: null,
         graphRequest: {
           label: act.label,
           ops: act.ops as Record<string, unknown>[],
@@ -1530,7 +1710,7 @@ export function AssistantPanel() {
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
       graphRequest: null, presetRequest: null, cameraRequest: null,
-      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null,
+      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -2162,6 +2342,115 @@ export function AssistantPanel() {
                   <p className="mt-1 text-teal"
                     data-testid="assistant-follow-done">
                     plan complete — an enabled follow on an enabled
+                    camera renders in export; preview draws without
+                    applying it
+                  </p>
+                )}
+              </div>
+            )}
+            {/* AVEP-4-I3 — ordered tracking-camera plan: create → ops
+                commit as separate governed commands, strictly in
+                order, each with its own preview → Apply. The binding
+                id resolves after create commits (1:1 per camera). */}
+            {session.trackCamRequest && (
+              <div className="mt-2 rounded border border-line/60 bg-panel/50 p-2"
+                data-testid="assistant-trackcam-plan">
+                <p className="text-muted">
+                  {session.trackCamRequest.label}
+                </p>
+                <ol className="mt-1 space-y-0.5 text-muted">
+                  {session.trackCamRequest.stepLabels.map((l, i) => (
+                    <li key={i}
+                      data-testid={`assistant-trackcam-step-${i}`}
+                      className={i === session.trackCamRequest!.stepIndex
+                        ? "text-fg" : i < session.trackCamRequest!.stepIndex
+                          ? "text-faint line-through" : "text-faint"}>
+                      {i + 1}. {l}
+                      {i < session.trackCamRequest!.stepIndex
+                        ? " — committed" : ""}
+                    </li>
+                  ))}
+                </ol>
+                {session.trackCamRequest.stepIndex <
+                  session.trackCamRequest.stepLabels.length ? (
+                  <>
+                    {clip &&
+                      clip.id !== session.trackCamRequest.clipId ? (
+                      <p className="mt-1 text-amber-300"
+                        data-testid="assistant-trackcam-stale">
+                        this plan was staged for clip{" "}
+                        {session.trackCamRequest.clipId} — the selected
+                        clip changed; it is never retargeted silently.
+                        Reselect that clip to continue, or cancel.
+                      </p>
+                    ) : (
+                    <>
+                    {trackCamStepProposal && (
+                      <div className="mt-1.5 rounded border border-amber/50 bg-amber/5 p-1.5"
+                        data-testid="assistant-trackcam-step-preview">
+                        <p className="text-amber-200">
+                          {trackCamStepProposal.summary}
+                        </p>
+                        {(trackCamStepProposal.warnings ?? [])
+                          .map((w, i) => (
+                            <p key={i} className="mt-0.5 text-amber-300">
+                              {w}</p>
+                          ))}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex gap-1">
+                      {trackCamStepProposal ? (
+                        <button disabled={busy}
+                          onClick={applyTrackCamStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-trackcam-step-apply">
+                          Apply step {session.trackCamRequest.stepIndex + 1}
+                        </button>
+                      ) : (
+                        <button disabled={busy}
+                          onClick={previewTrackCamStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-trackcam-step-preview-btn">
+                          Preview step {
+                            session.trackCamRequest.stepIndex + 1} — {
+                            session.trackCamRequest.stepLabels[
+                              session.trackCamRequest.stepIndex]}
+                        </button>
+                      )}
+                      {trackCamStepProposal && (
+                        <button disabled={busy}
+                          onClick={() => setTrackCamStepProposal(null)}
+                          className="rounded border border-line px-2.5 py-1 text-muted">
+                          Back
+                        </button>
+                      )}
+                    </div>
+                    </>
+                    )}
+                    <div className="mt-1 flex items-center gap-2">
+                      <button disabled={busy}
+                        onClick={cancelTrackCamPlan}
+                        className="rounded border border-line px-2 py-0.5
+                          text-faint hover:text-red-300
+                          disabled:opacity-40"
+                        data-testid="assistant-trackcam-cancel">
+                        Cancel plan
+                      </button>
+                      {session.trackCamRequest.stepIndex > 0 && (
+                        <span className="text-faint"
+                          data-testid="assistant-trackcam-partial">
+                          partial —{" "}
+                          {session.trackCamRequest.stepIndex} of{" "}
+                          {session.trackCamRequest.stepLabels.length}{" "}
+                          steps committed
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1 text-teal"
+                    data-testid="assistant-trackcam-done">
+                    plan complete — an enabled binding on an enabled
                     camera renders in export; preview draws without
                     applying it
                   </p>

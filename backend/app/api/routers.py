@@ -4003,6 +4003,109 @@ def follow_eval(timeline_id: str,
     return out
 
 
+# ---------- tracking-camera bindings (AVEP-4-I3) ----------
+
+@api_router.get("/api/projects/{project_id}/tracking-cameras")
+def list_tracking_cameras(project: Project = Depends(get_project),
+                          db: Session = Depends(get_db)):
+    """The project's tracking-camera binding library
+    (trackcamera/v1 rows, bounded per project). Mutations go through
+    the governed trackcamera.* commands."""
+    from app.domain import track_camera_store
+    return track_camera_store.list_bindings(db, project.id)
+
+
+@api_router.get("/api/projects/{project_id}/tracking-cameras/{binding_id}")
+def get_tracking_camera(binding_id: str,
+                        project: Project = Depends(get_project),
+                        db: Session = Depends(get_db)):
+    from app.domain import track_camera_store
+    try:
+        return track_camera_store.binding_state(
+            track_camera_store._binding_row(db, project.id, binding_id))
+    except KeyError:
+        raise HTTPException(404, "tracking-camera binding not found "
+                                "in this project") from None
+
+
+@api_router.get(
+    "/api/projects/{project_id}/timelines/{timeline_id}/"
+    "trackcamera-eval")
+def trackcamera_eval(timeline_id: str,
+                     project: Project = Depends(get_project),
+                     db: Session = Depends(get_db),
+                     frame: int = Query(0, ge=0)):
+    """Deterministic tracking-camera evaluation at one timeline
+    frame: the active camera's bound trackcamera/v1 binding resolves
+    its atomic-track/v1 observation targets (mapped source→comp
+    through the clip's evaluated transform) and composes the
+    canonical result — deterministic bounded reconstruction identical
+    for any evaluation order. Authoring evaluation only."""
+    from fractions import Fraction
+    from app.domain import camera as C
+    from app.domain import camera_store
+    from app.domain import timeline as tld
+    from app.domain import track_camera as TC
+    from app.domain import track_camera_store as tcs
+    try:
+        tl = tld.get_timeline(db, project.id, timeline_id)
+    except KeyError:
+        raise HTTPException(404, "timeline not found in this "
+                                "project") from None
+    res = camera_store.timeline_camera_at(db, tl, frame)
+    out = {"frame": frame, "resolution": res, "binding": None,
+           "evaluated": None}
+    if not res.get("camera_id"):
+        return out
+    try:
+        cam = camera_store._camera_row(db, project.id,
+                                       res["camera_id"])
+    except KeyError:
+        return out
+    brow = tcs._binding_for_camera(db, cam.id)
+    if brow is None:
+        return out
+    st = tcs.binding_state(brow)
+    out["binding"] = {"id": brow.id, "enabled": bool(brow.enabled),
+                      "timeline_id": brow.timeline_id,
+                      "revision": brow.revision, "spec": st["spec"]}
+    if not (brow.enabled and cam.enabled):
+        return out
+    # A binding scoped to a different timeline is out of scope for
+    # this evaluation — the declared state, not an error.
+    if brow.timeline_id is not None and brow.timeline_id != tl.id:
+        out["evaluated"] = {"status": "out_of_scope",
+                            "reason": "binding scoped to another "
+                                      "timeline"}
+        return out
+    spec = camera_store.camera_state(cam)["spec"]
+    tl_fps = Fraction(tl.fps_num, tl.fps_den)
+    comp_w = float(project.width or 1920)
+    comp_h = float(project.height or 1080)
+    driving = None
+    if res.get("clip_id"):
+        for c in tld.list_clips(db, tl.id):
+            if c.id == res["clip_id"]:
+                driving = c
+                break
+    base = (driving.start_frames if driving is not None else 0)
+    cam_path_doc = camera_store._path_doc_for(
+        db, project.id, (spec.get("path") or {}).get("path_id"))
+
+    def _authored(tl_frame: int) -> dict:
+        return C.eval_camera(spec, tl_frame - base,
+                             path_doc=cam_path_doc)["params"]
+
+    resolver = tcs.make_obs_resolver(
+        db, tl, conf_min=st["spec"]["confidence"]["min"],
+        comp_w=comp_w, comp_h=comp_h, tl_fps=tl_fps)
+    out["evaluated"] = TC.eval_trackcamera(
+        st["spec"], frame, resolve_obs=resolver,
+        eval_authored=_authored, comp_w=comp_w, comp_h=comp_h,
+        fps=float(tl_fps))
+    return out
+
+
 # ---------- tracking (AVEP-4-I1) ----------
 
 @api_router.get("/api/projects/{project_id}/tracks")

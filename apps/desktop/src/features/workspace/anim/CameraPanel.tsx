@@ -36,6 +36,7 @@ import {
 } from "./camera/cameraPresets";
 import { CameraViewport } from "./camera/CameraViewport";
 import { FollowPanel } from "./FollowPanel";
+import { TrackCameraPanel } from "./TrackCameraPanel";
 
 const PARAM_LABEL: Record<string, string> = {
   cx: "cx", cy: "cy", zoom: "zoom", rotation_deg: "rot°",
@@ -84,6 +85,33 @@ export function FollowBadge({ clip }: { clip: TimelineClip }) {
           ? "enabled, camera disabled — inert" : "disabled — inert"})`}
       className={live ? "text-amber-300" : "text-faint"}>
       {live ? "➤ follow·preview-off" : "➤ follow·off"}
+    </span>
+  );
+}
+
+/** Shared tracking-camera status chip — Guided Edit + Professional
+ * render this so the resolved binding state is honest on every
+ * surface that reads the shared timeline model. An enabled binding
+ * on an enabled camera announces that preview draws without
+ * applying it — export renders it — rather than implying rendered
+ * pursuit output. */
+export function TrackCamBadge({ clip }: { clip: TimelineClip }) {
+  const tc = clip.camera?.trackcamera ?? null;
+  const camEnabled = clip.camera?.camera?.enabled ?? false;
+  if (!tc) return null;
+  const live = tc.enabled && camEnabled;
+  return (
+    <span
+      data-testid="trackcamera-badge"
+      title={live
+        ? `Tracking camera '${tc.id.slice(-6)}' enabled on an ` +
+          "enabled camera — preview draws without applying it; " +
+          "export renders the tracked pursuit"
+        : `Tracking-camera binding on the resolved camera (${
+          tc.enabled ? "enabled, camera disabled — inert"
+                     : "disabled — inert"})`}
+      className={live ? "text-amber-300" : "text-faint"}>
+      {live ? "◎ trackcam·preview-off" : "◎ trackcam·off"}
     </span>
   );
 }
@@ -676,6 +704,13 @@ export function CameraPanel({ clip, detail, clipLocal, busy,
 
           {/* ── AVEP-3-I4 camera follow (1:1 with this camera) ── */}
           <FollowPanel cam={cam} detail={detail}
+            tlFrame={clip.start_frames
+              + Math.max(0, Math.round(clipLocal))}
+            busy={dis} onChanged={onChanged} />
+
+          {/* ── AVEP-4-I3 tracking camera (1:1 with this camera —
+               * mutually exclusive with an enabled follow) ── */}
+          <TrackCameraPanel cam={cam} detail={detail}
             tlFrame={clip.start_frames
               + Math.max(0, Math.round(clipLocal))}
             busy={dis} onChanged={onChanged} />
