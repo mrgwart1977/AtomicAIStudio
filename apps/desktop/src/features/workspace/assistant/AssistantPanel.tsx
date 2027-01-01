@@ -77,6 +77,10 @@ import {
   bindingOpsPayload, commitBinding, createBindingPayload,
   previewBinding,
 } from "../anim/trackCameraBridge";
+import {
+  TRACKING_WS_TRIGGER, parseTrackingWsIntent, planTrackingWs,
+} from "./trackingWsAssist";
+import { srcFrameToTl } from "../tracking/trackingMath";
 import { explainInterval } from "../preview/hybridSelect";
 import { commitCommand, previewCommand } from "../../../api/commands";
 import { visualProgramEnd } from "../preview/frameMap";
@@ -98,7 +102,8 @@ import {
 
 const WORKSPACE_LABEL: Record<string, string> = {
   guided_edit: "Guided Edit", timeline: "Professional",
-  animation: "Animation", assistant: "the Assistant",
+  animation: "Animation", tracking: "Tracking",
+  assistant: "the Assistant",
 };
 
 export function AssistantPanel() {
@@ -174,6 +179,10 @@ export function AssistantPanel() {
     useState<CommandProposal | null>(null);
   const [trackCamLib, setTrackCamLib] = useState<
     { id: string; camera_id: string }[]>([]);
+  /** AVEP-4-I4 — the current tracking-workspace plan step's preview
+   * (governed steps only — presentation steps apply directly). */
+  const [trackWsStepProposal, setTrackWsStepProposal] =
+    useState<CommandProposal | null>(null);
 
   const pid = project?.id;
   const seq = useRef(0);
@@ -383,7 +392,7 @@ export function AssistantPanel() {
     setParsed(null);
     patchSession({ recipeId: id, graphRequest: null, presetRequest: null,
       spatialRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
       note: discarded, ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
@@ -779,7 +788,7 @@ export function AssistantPanel() {
     const r = session.trackCamRequest;
     if (!r) return;
     setTrackCamStepProposal(null);
-    patchSession({ trackCamRequest: null,
+    patchSession({ trackCamRequest: null, trackingWsRequest: null,
       note: r.stepIndex > 0
         ? `tracking-camera plan cancelled — ${r.stepIndex} of ` +
           `${r.stepLabels.length} steps were already committed ` +
@@ -789,6 +798,149 @@ export function AssistantPanel() {
               "library"
             : "")
         : "tracking-camera plan cancelled — nothing was committed" });
+  };
+
+  /** AVEP-4-I4 — ordered tracking-workspace plan execution. Governed
+   * steps preview → commit like every domain plan; presentation
+   * steps (command === null) apply directly as disclosed workspace
+   * actions — navigate (shared playhead via the exact src→tl map),
+   * review filter (presentation-only store field), or explain (note)
+   * — never a mutation, never a silent retarget. */
+  const trackWsStepPayload = () => {
+    const r = session.trackingWsRequest;
+    if (!r || !clip || !detail) return null;
+    if (clip.id !== r.clipId) return null;
+    const step = r.steps[r.stepIndex];
+    if (!step || step.command === null) return null;
+    if (step.command === "track.ops") {
+      const tid = r.targetTrackId;
+      const row = tid ? trackLib.find((t) => t.id === tid) : null;
+      if (!tid || !row) return null;
+      return { command: "track.ops" as const,
+        payload: trackOpsPayload({ trackId: tid,
+          ops: (step.ops ?? []) as Parameters<
+            typeof trackOpsPayload>[0]["ops"],
+          expectedTrackRevision: row.revision }) };
+    }
+    if (step.payload) {
+      const payload = { ...step.payload };
+      if ("track_id" in payload || payload.track_id !== undefined) {
+        payload.track_id = r.targetTrackId ?? payload.track_id;
+      }
+      if ("mask_id" in payload && !payload.mask_id) {
+        payload.mask_id = r.createdMaskId;
+      }
+      if ("binding_id" in payload && !payload.binding_id) {
+        payload.binding_id = r.createdBindingId;
+      }
+      return { command: step.command, payload };
+    }
+    return null;
+  };
+
+  const previewTrackWsStep = () => {
+    const r = session.trackingWsRequest;
+    const step = trackWsStepPayload();
+    if (!project || !r || !step) return;
+    setError(null); setBusy(true); setTrackWsStepProposal(null);
+    const cmd = step.command;
+    const pv = cmd.startsWith("mask.")
+      ? previewMask(project.id, cmd as
+          "mask.create" | "mask.ops", step.payload)
+      : cmd.startsWith("trackcamera.")
+        ? previewBinding(project.id, cmd as
+            "trackcamera.create" | "trackcamera.ops", step.payload)
+        : previewTrack(project.id, cmd as
+            Parameters<typeof previewTrack>[1], step.payload);
+    void pv.then(setTrackWsStepProposal)
+      .catch((e) =>
+        setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setBusy(false));
+  };
+
+  /** Execute a presentation step (nav / filter / explain) directly —
+   * these are disclosed workspace actions, not governed commands. */
+  const execTrackWsPresentation = () => {
+    const r = session.trackingWsRequest;
+    if (!r || !clip || !detail) return;
+    const step = r.steps[r.stepIndex];
+    if (!step || step.command !== null) return;
+    const st = useApp.getState();
+    if (step.navSrcFrame !== undefined) {
+      const n = srcFrameToTl(clip, detail, step.navSrcFrame);
+      if (n !== null) st.setEditFrame(n);
+      patchSession({ trackingWsRequest: { ...r,
+        stepIndex: r.stepIndex + 1 },
+        note: n !== null
+          ? `playhead → timeline frame ${n} ` +
+            `(source frame ${step.navSrcFrame})`
+          : `source frame ${step.navSrcFrame} is outside the ` +
+            "focused clip's pinned extent — nothing navigated" +
+            (step.explain?.length ? "; " + step.explain[0] : "") });
+      return;
+    }
+    if (step.filter) {
+      const f = step.filter as {
+        state?: string | null; enabledOnly?: boolean;
+        belowConfidence?: number | null };
+      st.setTrackingWsFilter({
+        state: f.state ?? null,
+        enabledOnly: f.enabledOnly ?? false,
+        belowConfidence: f.belowConfidence ?? null });
+      patchSession({ trackingWsRequest: { ...r,
+        stepIndex: r.stepIndex + 1 },
+        note: f.state
+          ? `review filter: showing ${f.state} observations only`
+          : f.belowConfidence != null
+            ? `review filter: observations below ` +
+              `${f.belowConfidence} confidence highlighted`
+            : "review filter cleared" });
+      return;
+    }
+    patchSession({ trackingWsRequest: { ...r,
+      stepIndex: r.stepIndex + 1 },
+      note: step.explain?.join(" ") ?? "done" });
+  };
+
+  const applyTrackWsStep = () => {
+    const r = session.trackingWsRequest;
+    const step = trackWsStepPayload();
+    if (!project || !r || !step || !trackWsStepProposal) return;
+    const cmd = step.command;
+    void run(async () => {
+      if (cmd.startsWith("mask.")) {
+        return commitMask(project.id, cmd as
+          "mask.create" | "mask.ops", step.payload);
+      }
+      if (cmd.startsWith("trackcamera.")) {
+        return commitBinding(project.id, cmd as
+          "trackcamera.create" | "trackcamera.ops", step.payload);
+      }
+      return commitTrack(project.id, cmd as
+        Parameters<typeof commitTrack>[1], step.payload);
+    }).then((ok) => {
+      if (ok) {
+        setTrackWsStepProposal(null);
+        patchSession({ trackingWsRequest: { ...r,
+          stepIndex: r.stepIndex + 1 },
+          note: r.stepIndex + 1 >= r.steps.length
+            ? "tracking-workspace plan complete"
+            : `step ${r.stepIndex + 1} committed — ` +
+              `${r.steps[r.stepIndex + 1].label} next` });
+      }
+    });
+  };
+
+  const cancelTrackWsPlan = () => {
+    const r = session.trackingWsRequest;
+    if (!r) return;
+    setTrackWsStepProposal(null);
+    patchSession({ trackingWsRequest: null,
+      note: r.stepIndex > 0
+        ? `tracking-workspace plan cancelled — ${r.stepIndex} of ` +
+          `${r.steps.length} steps were already applied ` +
+          "(no automatic rollback)"
+        : "plan cancelled — nothing was committed" });
   };
 
   /** AVEP-4-I1 — ordered tracking plan execution: create → ops →
@@ -1163,7 +1315,7 @@ export function AssistantPanel() {
         ops: res.ops as Record<string, unknown>[],
         presetId: preset.id, count: res.ops.length },
       graphRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -1256,7 +1408,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          followRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+          followRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
           previewRequest: {
             label: pPlan.label, command: pPlan.command,
             startFrame: pPlan.startFrame, endFrame: pPlan.endFrame,
@@ -1372,7 +1524,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
           followRequest: {
             label: fPlan.steps.map((s) => s.label).join(" → "),
             ops: fPlan.ops.map((o) => ({ ...o })),
@@ -1440,7 +1592,7 @@ export function AssistantPanel() {
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, trackCamRequest: null,
+          trackRequest: null, trackCamRequest: null, trackingWsRequest: null,
           maskRequest: {
             label: mPlan.steps.map((s) => s.label).join(" → "),
             ops: mPlan.ops.map((o) => ({ ...o })),
@@ -1536,6 +1688,48 @@ export function AssistantPanel() {
       }
       return;
     }
+    /* AVEP-4-I4 — prompts addressing workspace navigation, review
+     * filters, explicit-coordinate corrections and state
+     * explanations route to the bounded tracking-workspace grammar —
+     * the families the domain grammars intentionally do not cover.
+     * Checked AFTER every governed grammar so 'correct the track at
+     * frame 9', 'bind the mask', 'smooth the camera' keep their
+     * established routing; this grammar only handles nav/filter/
+     * explain plus coordinate-explicit correction. */
+    if (TRACKING_WS_TRIGGER.test(text) && clip && detail) {
+      const ti = parseTrackingWsIntent(text);
+      const selRow = trackLib.find((t) => t.id === trackId)
+        ?? trackLib.find((t) => t.clip_id === clip.id
+          || (t.clip_id == null
+            && t.source_asset_id === clip.source_asset_id))
+        ?? null;
+      const srcFrame = clip.in_frame + clipLocal;
+      const wPlan = planTrackingWs(ti, {
+        clip, detail, track: selRow, srcFrame,
+        srcFrames: clipProbe?.frames ?? clip.src_frames ?? 0 });
+      setParsed({ recipe: null, overrides: {},
+        understood: ti.understood,
+        issues: [...ti.issues, ...wPlan.issues] });
+      if (wPlan.ok) {
+        const discarded = discardAssistantStaged();
+        setTrackWsStepProposal(null);
+        patchSession({
+          graphRequest: null, presetRequest: null,
+          spatialRequest: null, cameraRequest: null,
+          followRequest: null, previewRequest: null,
+          trackRequest: null, maskRequest: null,
+          trackCamRequest: null, trackingWsRequest: {
+            label: wPlan.label,
+            steps: wPlan.steps.map((s) => ({ ...s })),
+            stepIndex: 0,
+            createdMaskId: null, createdBindingId: null,
+            targetTrackId: wPlan.targetTrackId,
+            clipId: clip.id, timelineId: detail.id },
+          note: discarded ?? wPlan.explain[0] ?? null,
+          ...(discarded ? { stagedOpsJson: null } : {}) });
+      }
+      return;
+    }
     if (CAMERA_TRIGGER.test(text) && clip && detail) {
       const ci = parseCameraIntent(text, fps || 24);
       const assigns = detail.camera_assignments ?? [];
@@ -1568,7 +1762,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, followRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
           cameraRequest: {
             label: cPlan.steps.map((s) => s.label).join(" → "),
             ops: cPlan.ops.map((o) => ({ ...o })),
@@ -1609,7 +1803,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null, trackCamRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
           spatialRequest: {
             label: spPlan.steps.map((s) => s.label).join(" → "),
             geometry: spPlan.geometry as unknown as
@@ -1648,7 +1842,7 @@ export function AssistantPanel() {
         const first = all[0];
         patchSession({ presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null, trackCamRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
           graphRequest: {
             label: res.action.label,
             ops: res.action.ops as Record<string, unknown>[],
@@ -1681,7 +1875,7 @@ export function AssistantPanel() {
       const discarded = discardAssistantStaged();
       patchSession({ presetRequest: null, cameraRequest: null,
         followRequest: null, previewRequest: null,
-        trackRequest: null, maskRequest: null, trackCamRequest: null,
+        trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
         graphRequest: {
           label: act.label,
           ops: act.ops as Record<string, unknown>[],
@@ -1710,7 +1904,7 @@ export function AssistantPanel() {
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
       graphRequest: null, presetRequest: null, cameraRequest: null,
-      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null,
+      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -2453,6 +2647,124 @@ export function AssistantPanel() {
                     plan complete — an enabled binding on an enabled
                     camera renders in export; preview draws without
                     applying it
+                  </p>
+                )}
+              </div>
+            )}
+            {/* AVEP-4-I4 — ordered tracking-workspace plan: governed
+                steps preview → commit in order; presentation steps
+                (navigate / review filter / explain) apply directly
+                as disclosed workspace actions. */}
+            {session.trackingWsRequest && (
+              <div className="mt-2 rounded border border-line/60 bg-panel/50 p-2"
+                data-testid="assistant-trackws-plan">
+                <p className="text-muted">
+                  {session.trackingWsRequest.label}
+                </p>
+                <ol className="mt-1 space-y-0.5 text-muted">
+                  {session.trackingWsRequest.steps.map((s, i) => (
+                    <li key={i}
+                      data-testid={`assistant-trackws-step-${i}`}
+                      className={i === session.trackingWsRequest!.stepIndex
+                        ? "text-fg" : i < session.trackingWsRequest!.stepIndex
+                          ? "text-faint line-through" : "text-faint"}>
+                      {i + 1}. {s.label}
+                      {s.command === null ? " (view)" : ""}
+                      {i < session.trackingWsRequest!.stepIndex
+                        ? " — applied" : ""}
+                    </li>
+                  ))}
+                </ol>
+                {session.trackingWsRequest.stepIndex <
+                  session.trackingWsRequest.steps.length ? (
+                  <>
+                    {clip &&
+                      clip.id !== session.trackingWsRequest.clipId ? (
+                      <p className="mt-1 text-amber-300"
+                        data-testid="assistant-trackws-stale">
+                        this plan was staged for clip{" "}
+                        {session.trackingWsRequest.clipId} — the selected
+                        clip changed; it is never retargeted silently.
+                        Reselect that clip to continue, or cancel.
+                      </p>
+                    ) : (
+                    <>
+                    {trackWsStepProposal && (
+                      <div className="mt-1.5 rounded border border-amber/50 bg-amber/5 p-1.5"
+                        data-testid="assistant-trackws-step-preview">
+                        <p className="text-amber-200">
+                          {trackWsStepProposal.summary}
+                        </p>
+                        {(trackWsStepProposal.warnings ?? [])
+                          .map((w, i) => (
+                            <p key={i} className="mt-0.5 text-amber-300">
+                              {w}</p>
+                          ))}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex gap-1">
+                      {session.trackingWsRequest.steps[
+                        session.trackingWsRequest.stepIndex]
+                        .command === null ? (
+                        <button disabled={busy}
+                          onClick={execTrackWsPresentation}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-trackws-step-apply">
+                          Apply step {session.trackingWsRequest.stepIndex + 1}
+                        </button>
+                      ) : trackWsStepProposal ? (
+                        <button disabled={busy}
+                          onClick={applyTrackWsStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-trackws-step-apply">
+                          Apply step {session.trackingWsRequest.stepIndex + 1}
+                        </button>
+                      ) : (
+                        <button disabled={busy}
+                          onClick={previewTrackWsStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-trackws-step-preview-btn">
+                          Preview step {
+                            session.trackingWsRequest.stepIndex + 1} — {
+                            session.trackingWsRequest.steps[
+                              session.trackingWsRequest.stepIndex].label}
+                        </button>
+                      )}
+                      {trackWsStepProposal && (
+                        <button disabled={busy}
+                          onClick={() => setTrackWsStepProposal(null)}
+                          className="rounded border border-line px-2.5 py-1 text-muted">
+                          Back
+                        </button>
+                      )}
+                    </div>
+                    </>
+                    )}
+                    <div className="mt-1 flex items-center gap-2">
+                      <button disabled={busy}
+                        onClick={cancelTrackWsPlan}
+                        className="rounded border border-line px-2 py-0.5
+                          text-faint hover:text-red-300
+                          disabled:opacity-40"
+                        data-testid="assistant-trackws-cancel">
+                        Cancel plan
+                      </button>
+                      {session.trackingWsRequest.stepIndex > 0 && (
+                        <span className="text-faint"
+                          data-testid="assistant-trackws-partial">
+                          partial —{" "}
+                          {session.trackingWsRequest.stepIndex} of{" "}
+                          {session.trackingWsRequest.steps.length}{" "}
+                          steps applied
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1 text-teal"
+                    data-testid="assistant-trackws-done">
+                    plan complete — governed steps committed through
+                    preview; view steps applied as disclosed actions
                   </p>
                 )}
               </div>

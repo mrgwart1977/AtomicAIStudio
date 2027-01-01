@@ -59,7 +59,7 @@ export type Page = "home" | "projects" | "models" | "providers" | "project";
 export type WorkspaceTab =
   | "first_film" | "overview" | "screenplay" | "storyboard" | "timeline" | "cast" | "worlds" | "locations"
   | "generate" | "cloud" | "assets" | "backups" | "settings"
-  | "guided_edit" | "animation";
+  | "guided_edit" | "animation" | "tracking";
 export type WorkspaceMode = "guided" | "standard" | "advanced";
 
 /** I4-Q — a previewed governed animation edit awaiting approval,
@@ -72,6 +72,29 @@ export interface PendingEditProposal {
   proposal: CommandProposal;
   timelineId: string;
   timelineRevision: number;
+}
+
+/** AVEP-4-I4 — a previewed governed tracking-domain mutation
+ * awaiting approval. Separate envelope from pendingEdit: tracking
+ * commands (track, mask, trackcamera families) never flow through
+ * the anim-op apply path, and an anim proposal never applies
+ * here. */
+export interface PendingTrackingProposal {
+  workspace: "tracking";
+  label: string;
+  command: string;
+  payload: Record<string, unknown>;
+  proposal: CommandProposal;
+  timelineId: string;
+  clipId: string;
+}
+
+/** AVEP-4-I4 — presentation-only review filter the workspace and
+ * assistant share (never authoritative, never mutates state). */
+export interface TrackingWsFilter {
+  state: string | null;
+  enabledOnly: boolean;
+  belowConfidence: number | null;
 }
 
 /** I5 — per-timeline assistant session. Kept keyed by timeline so the
@@ -278,6 +301,39 @@ export interface AssistantSession {
     pinnedFrame: number;
     timelineId: string;
   } | null;
+  /** AVEP-4-I4 — resolved tracking-workspace request: the ORDERED
+   * plan produced by the bounded tracking-workspace grammar —
+   * governed steps (track, mask, trackcamera command families)
+   * preview + commit separately in order; presentation steps
+   * (navigate/filter/explain) carry command:null and execute as
+   * workspace actions on approval — never as unreviewed side
+   * effects. */
+  trackingWsRequest: {
+    label: string;
+    /** ordered steps — governed or presentation. */
+    steps: {
+      label: string;
+      /** governed command type, or null = presentation action. */
+      command: string | null;
+      /** staged ops for *.ops commands. */
+      ops?: Record<string, unknown>[];
+      /** full payload for non-ops commands (create/retrack). */
+      payload?: Record<string, unknown>;
+      /** presentation actions. */
+      navSrcFrame?: number;
+      filter?: Record<string, unknown>;
+      explain?: string[];
+    }[];
+    /** index of the next unapplied step. */
+    stepIndex: number;
+    /** ids resolved at step time (created rows + picked target). */
+    createdMaskId: string | null;
+    createdBindingId: string | null;
+    targetTrackId: string | null;
+    /** the clip/timeline context the plan was pinned to. */
+    clipId: string;
+    timelineId: string;
+  } | null;
   note: string | null;
 }
 export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
@@ -285,6 +341,7 @@ export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   graphRequest: null, presetRequest: null, spatialRequest: null,
   cameraRequest: null, followRequest: null, previewRequest: null,
   trackRequest: null, maskRequest: null, trackCamRequest: null,
+  trackingWsRequest: null,
   note: null,
 };
 
@@ -339,6 +396,14 @@ interface AppState {
    * matches. Approval stays bound to the planner's own effects —
    * restoring does not approve anything. */
   pendingEdit: PendingEditProposal | null;
+  /** AVEP-4-I4 — the tracking-domain proposal envelope. Same
+   * switch-preservation rule as pendingEdit; applied only by the
+   * tracking workspace, only when its pinned timeline is selected. */
+  pendingTrackingEdit: PendingTrackingProposal | null;
+  /** AVEP-4-I4 — presentation-only tracking review filter shared by
+   * the workspace surfaces and the assistant's review-filter family.
+   * Timeline-pinned context; cleared on timeline/project switch. */
+  trackingWsFilter: TrackingWsFilter | null;
   /** I4-Q — staged ops queued for one atomic anim.batch (before
    * preview). Same switch-preservation rule as pendingEdit. */
   editBatchDraft: { timelineId: string; ops: Record<string, unknown>[] } | null;
@@ -425,6 +490,8 @@ interface AppState {
   selectEditMask: (id: string | null) => void;
   selectEditClips: (ids: string[]) => void;
   setPendingEdit: (p: PendingEditProposal | null) => void;
+  setPendingTrackingEdit: (p: PendingTrackingProposal | null) => void;
+  setTrackingWsFilter: (f: TrackingWsFilter | null) => void;
   setEditGraphSel: (s: AppState["editGraphSel"]) => void;
   setEditBatchDraft: (
     d: { timelineId: string; ops: Record<string, unknown>[] } | null,
@@ -471,6 +538,8 @@ export const useApp = create<AppState>((set, get) => ({
   editMaskId: null,
   editClipIds: [],
   pendingEdit: null,
+  pendingTrackingEdit: null,
+  trackingWsFilter: null,
   editBatchDraft: null,
   editGraphSel: null,
   previewProxyProfile: null,
@@ -583,6 +652,8 @@ export const useApp = create<AppState>((set, get) => ({
       editMaskId: null,
       editClipIds: [],
       pendingEdit: null,
+      pendingTrackingEdit: null,
+      trackingWsFilter: null,
       editBatchDraft: null,
       editGraphSel: null,
       // I5 — assistant context is project-scoped too: no prompts,
@@ -723,6 +794,7 @@ export const useApp = create<AppState>((set, get) => ({
       ? { editTimelineId }
       : { editTimelineId, editClipId: null, editFrame: 0,
           editTrackId: null, editMaskId: null, editClipIds: [],
+          trackingWsFilter: null,
           editGraphSel: null })),
   selectEditClip: (editClipId) =>
     set({ editClipId, editGraphSel: null, editMaskId: null }),
@@ -746,6 +818,10 @@ export const useApp = create<AppState>((set, get) => ({
         : { ...s, editClipIds: ids };
     }),
   setPendingEdit: (pendingEdit) => set({ pendingEdit }),
+  setPendingTrackingEdit: (pendingTrackingEdit) =>
+    set({ pendingTrackingEdit }),
+  setTrackingWsFilter: (trackingWsFilter) =>
+    set({ trackingWsFilter }),
   setEditGraphSel: (editGraphSel) => set({ editGraphSel }),
   setEditBatchDraft: (editBatchDraft) => set({ editBatchDraft }),
   setAssistantOpen: (assistantOpen) => set({ assistantOpen }),
