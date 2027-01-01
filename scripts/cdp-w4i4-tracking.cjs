@@ -326,7 +326,8 @@ const canvasPx = (vx, vy) => evalJs(`(() => {
   if (!c) return null;
   const r = c.getBoundingClientRect();
   const dpr = Math.max(1, window.devicePixelRatio || 1);
-  const x = Math.round(vx * dpr), y = Math.round(vy * dpr);
+  const x = Math.round(${JSON.stringify(vx)} * dpr),
+    y = Math.round(${JSON.stringify(vy)} * dpr);
   if (!isFinite(x) || !isFinite(y)) return null;
   if (x < 0 || y < 0 || x >= c.width || y >= c.height) return null;
   try {
