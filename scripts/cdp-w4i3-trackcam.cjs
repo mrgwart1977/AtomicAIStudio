@@ -266,13 +266,23 @@ const waitText = async (sel, re, tries = 30) => {
 /* Panel ops pin binding.revision captured from the panel prop — the
  * API row landing (waitBindings) does NOT prove the panel's own
  * refresh flushed. Sync on the panel's `rev N` state text before the
- * next panel-driven commit or it 409s on a stale expected_revision. */
+ * next panel-driven commit or it 409s on a stale expected_revision.
+ * If the panel's post-commit refresh never flushes (its async
+ * refresh() can lag or fail under load), force a remount via camera
+ * re-select — remount re-fetches the binding library, so the next
+ * commit pins the live revision either way. */
 const syncRev = async (rows, camId, tries = 30) => {
   const b = bindingFor(rows, camId);
   if (!b) return false;
-  const t = await waitText('[data-testid="trackcamera-state"]',
-    new RegExp(`rev ${b.revision}[^0-9]`), tries);
-  return !!t && new RegExp(`rev ${b.revision}[^0-9]`).test(t);
+  const re = new RegExp(`rev ${b.revision}[^0-9]`);
+  let t = await waitText('[data-testid="trackcamera-state"]', re, tries);
+  if (t && re.test(t)) return true;
+  await setSelect('select[aria-label="Camera"]', "");
+  await waitOpt('select[aria-label="Camera"]', camId);
+  await setSelect('select[aria-label="Camera"]', camId);
+  await waitSel('[data-testid="trackcamera-panel"]', 40);
+  t = await waitText('[data-testid="trackcamera-state"]', re, tries);
+  return !!t && re.test(t);
 };
 const setField = async (label, value) => {
   await waitEnabled(`input[aria-label="${label}"]`, 40);
@@ -687,6 +697,7 @@ async function main() {
    * right_third so the step-12 canonical eval exercises
    * right-third framing. */
   await syncRev(rows, cam.id);
+  await waitEnabled('select[aria-label="Composition preset"]', 30);
   await setSelect('select[aria-label="Composition preset"]',
     "left_third");
   rows = await waitBindings(p.id, (r) => {
@@ -695,6 +706,7 @@ async function main() {
   chk("composition preset=left_third committed",
     !!rows, rows && bindingFor(rows, cam.id).spec.composition.preset);
   await syncRev(rows, cam.id);
+  await waitEnabled('select[aria-label="Composition preset"]', 30);
   await setSelect('select[aria-label="Composition preset"]',
     "right_third");
   rows = await waitBindings(p.id, (r) => {
@@ -813,6 +825,7 @@ async function main() {
   /* D20 — authored fallback policy exercised too: hold_last,
    * authored and refuse are all actually selected/committed. */
   await syncRev(rows, cam.id);
+  await waitEnabled('select[aria-label="Tracking-loss policy"]', 30);
   await setSelect('select[aria-label="Tracking-loss policy"]',
     "authored");
   rows = await waitBindings(p.id, (r) => {
@@ -821,6 +834,7 @@ async function main() {
   chk("loss policy=authored committed (camera fallback)",
     !!rows, rows && bindingFor(rows, cam.id).spec.loss.policy);
   await syncRev(rows, cam.id);
+  await waitEnabled('select[aria-label="Tracking-loss policy"]', 30);
   await setSelect('select[aria-label="Tracking-loss policy"]',
     "hold_last");
   rows = await waitBindings(p.id, (r) => {
