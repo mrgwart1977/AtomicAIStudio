@@ -487,7 +487,7 @@ export function TrackingPage() {
 
   return (
     <div data-testid="tracking-page"
-         className="flex h-full flex-col gap-2 p-2">
+         className="flex h-full flex-col gap-2 overflow-y-auto p-2">
       {/* header strip */}
       <div className="flex items-center gap-2 text-[11px]">
         <span className="font-semibold uppercase tracking-wide
@@ -638,7 +638,7 @@ export function TrackingPage() {
                     belowConfidence: wsFilter.belowConfidence } : null}
                   onRequestCreate={() => setCreateMode(true)}/>
         <div className="flex min-h-0 flex-col gap-2">
-          <div className="min-h-0 flex-1">
+          <div className="min-h-[180px] flex-1">
             {clip && detail ? (
               <ObsCanvas projectId={projectId} clip={clip}
                          detail={detail} tlFrame={editFrame}
