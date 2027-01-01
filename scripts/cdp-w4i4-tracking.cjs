@@ -1107,8 +1107,11 @@ async function main() {
   await clickSel('[data-testid="tracking-proposal-apply"]', 30);
   const regDoc = await waitTracks(p.id, (r) => {
     const t = r.find((x) => x.id === tReg.id);
+    /* must be the resize commit — a pre-existing corrected row at
+     * f20 (e.g. from an earlier body move) must not satisfy this */
     return t && t.doc.observations.some((o) => o.frame === 20
-      && o.kind === "corrected");
+      && o.kind === "corrected" && o.rect
+      && Math.abs(o.rect[2] - (rc[2] + 8)) <= 2);
   }, 40);
   const rob = regDoc && regDoc.find((x) => x.id === tReg.id)
     .doc.observations.find((o) => o.frame === 20);

@@ -317,8 +317,10 @@ export function ObsCanvas({
   const pick = (vx: number, vy: number):
     { trackId: string; obs: TrackingObservation;
       part: string; corner?: number } | null => {
-    /* corner handles of the selected rect first, then geometry —
-     * later overlays stack above earlier ones. */
+    /* precise targets win over region bodies: selected-rect corner
+     * handles and point markers first (a marker inside a rect stays
+     * grabbable), rect bodies second; later overlays stack above
+     * earlier ones within each pass. */
     const tol = 8;
     const ordered = [...overlays].reverse();
     for (const ov of ordered) {
@@ -339,6 +341,14 @@ export function ObsCanvas({
           }
         }
       }
+      if (ov.obs.point) {
+        const part = hitTestObs(ov.obs, vx, vy,
+          srcW, srcH, size.w, size.h, view, tol);
+        if (part) return { trackId: ov.track.id, obs: ov.obs, part };
+      }
+    }
+    for (const ov of ordered) {
+      if (!overlayOn(ov.track.id) || !ov.obs.rect) continue;
       const part = hitTestObs(ov.obs, vx, vy,
         srcW, srcH, size.w, size.h, view, tol);
       if (part) return { trackId: ov.track.id, obs: ov.obs, part };
