@@ -1017,6 +1017,10 @@ async function main() {
             r.top + r.height - 8]; })()`);
   await dragCanvas([boxRect[0], boxRect[1]], [boxRect[2], boxRect[3]]);
   await sleep(400);
+  /* the pan drag leaves view.panX shifted ~+40px — every later
+   * srcToCanvas assumes FIT view, so restore before continuing */
+  await clickSel('button[aria-label="fit view"]', 10);
+  await sleep(300);
   trks = await tracksApi(p.id);
   chk("D09 zoom/pan are transient — zero committed revision change",
     trks.find((t) => t.id === tHero.id).revision === revBefore,
@@ -1032,8 +1036,29 @@ async function main() {
   const from = await srcToCanvas(...heroAt(20));
   const to = await srcToCanvas(heroAt(20)[0] + 20, heroAt(20)[1] + 10);
   chk("hero marker draggable at f20", !!from && !!to);
+  /* Class-U diag — does the press reach the canvas, and does a pan
+   * result (pick miss) vs a staged drag (pick hit)? */
+  const preDrag = await evalJs(`(() => {
+    const c = document.querySelector(
+      '[data-testid="obs-canvas"] canvas');
+    if (!c) return { canvas: false };
+    window.__dbgPtr = [];
+    for (const t of ["pointerdown", "pointermove", "pointerup"])
+      c.addEventListener(t, (e) => window.__dbgPtr.push(
+        [t, Math.round(e.clientX), Math.round(e.clientY)]));
+    const at = document.elementFromPoint(
+      ${JSON.stringify(from && from[0] || 0)},
+      ${JSON.stringify(from && from[1] || 0)});
+    const r = c.getBoundingClientRect();
+    return { rect: [r.left, r.top, r.width, r.height],
+      atPoint: at ? (at === c ? "canvas"
+        : (at.tagName + "." + (at.dataset && at.dataset.testid || "")))
+        : null }; })()`);
+  LOG.push(`   diag10 preDrag=${JSON.stringify(preDrag)}`);
   await dragCanvas(from, to);
   await sleep(600);
+  LOG.push(`   diag10 ptr=${JSON.stringify(
+    await evalJs("window.__dbgPtr || []"))}`);
   /* staged ghost is dashed violet — proposed pixel near target pos */
   const gView = await srcToCanvasRel(
     heroAt(20)[0] + 20, heroAt(20)[1] + 10);
@@ -1255,7 +1280,13 @@ async function main() {
   chk("D20 mask create stages a governed proposal",
     await waitSel('[data-testid="mask-create-proposal"]', 40));
   await clickSel('[data-testid="mask-create-apply"]', 30);
-  const masks0 = await maskList(p.id, clipA.id);
+  /* the commit is fire-and-forget in the panel — poll until the row
+   * is listed instead of racing it with a single read */
+  let masks0 = { masks: [] };
+  for (let i = 0; i < 40 && !(masks0.masks || []).length; i++) {
+    await sleep(500);
+    masks0 = await maskList(p.id, clipA.id);
+  }
   const m0 = (masks0.masks || [])[0];
   chk("D20 mask committed on the pinned clip", !!m0,
     m0 && m0.id.slice(-6));
