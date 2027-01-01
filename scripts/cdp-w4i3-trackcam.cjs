@@ -465,9 +465,17 @@ async function main() {
   await discoverBackend();
   const health = await api("GET", "/health");
   ok(`backend ${health.version || "?"} @ ${API} — worktree sidecar`);
+  const gitRev = (a) => execFileSync("git",
+    ["-C", WORKTREE, "rev-parse", a], { encoding: "utf-8" }).trim();
+  const selfSha = require("crypto").createHash("sha256")
+    .update(fs.readFileSync(__filename)).digest("hex");
   report.runtime = { api: API, ffmpeg_bin: FFMPEG_BIN, exe: EXE,
     data_dir: DATA_DIR, worktree: WORKTREE, admissions: ADMISSIONS,
     reserve_tokens: RESERVE_TOKENS,
+    frozen_commit: gitRev("HEAD"), frozen_tree: gitRev("HEAD^{tree}"),
+    driver: { path: __filename, sha256: selfSha },
+    exe_sha256: require("crypto").createHash("sha256")
+      .update(fs.readFileSync(EXE)).digest("hex"),
     ffmpeg_version: execFileSync(`${FFMPEG_BIN}\\ffmpeg.exe`,
       ["-version"], { encoding: "utf-8" }).split("\n")[0] };
   chk("runtime — vite + WebView2 + w4i3 sidecar healthy",
