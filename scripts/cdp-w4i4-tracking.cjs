@@ -338,6 +338,40 @@ const canvasPx = (vx, vy) => evalJs(`(() => {
       hasCtx: !!c.getContext("2d") };
   } })()`);
 let LASTPXERR = null;
+/* Diagnostics (Class U): capture the rendered page as PNG. */
+const shot = async (name) => {
+  try {
+    const r = await send("Page.captureScreenshot", { format: "png" });
+    fs.mkdirSync(`${OUT}\\media`, { recursive: true });
+    fs.writeFileSync(`${OUT}\\media\\${name}.png`,
+      Buffer.from(r.data, "base64"));
+    return true;
+  } catch (e) { LOG.push(`   shot ${name} failed: ${e}`); return false; }
+};
+/* Diagnostics (Class U): count violet (#8b7cf6) pixels across the whole
+ * obs canvas + report canvas dims — discriminates "not painted" from
+ * "painted at wrong coordinates". */
+const violetScan = () => evalJs(`(() => {
+  const c = document.querySelector('[data-testid="obs-canvas"] canvas');
+  if (!c) return { canvas: false };
+  const r = c.getBoundingClientRect();
+  const out = { cw: c.width, ch: c.height, css: [r.width, r.height],
+    dpr: window.devicePixelRatio, violet: 0, bbox: null };
+  try {
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, n = 0;
+    for (let y = 0; y < c.height; y += 2)
+      for (let x = 0; x < c.width; x += 2) {
+        const i = (y * c.width + x) * 4;
+        if (Math.abs(d[i] - 139) < 50 && Math.abs(d[i+1] - 124) < 50
+            && Math.abs(d[i+2] - 246) < 50 && d[i+3] > 100) {
+          n++; if (x<x0)x0=x; if (x>x1)x1=x; if (y<y0)y0=y; if (y>y1)y1=y;
+        }
+      }
+    out.violet = n;
+    if (n) out.bbox = [x0, y0, x1, y1];
+  } catch (e) { out.err = String(e); }
+  return out; })()`);
 /* src->canvas CSS px relative to the canvas element (for pixel reads). */
 const srcToCanvasRel = (x, y) => evalJs(`(async () => {
   const m = await import(
@@ -896,7 +930,16 @@ async function main() {
     && Math.abs(evHero.observation.point[0] - heroAt(12)[0]) <= 1
     && Math.abs(evHero.observation.point[1] - heroAt(12)[1]) <= 1;
   chk("D07 eval surface: hero point ≈ declared box centre @f12",
-    heroOk, JSON.stringify(evHero && evHero.observation).slice(0, 160));
+    heroOk,
+    String(JSON.stringify(evHero && evHero.observation)).slice(0, 160));
+  /* Class U diagnostics — canvas/overlay state at the pixel check */
+  const st07 = await getStore(
+    `{fr: s.editFrame, tl: s.editTimelineId, clip: s.editClipId,
+      trk: s.editTrackId}`).catch(() => null);
+  const vscan07 = await violetScan();
+  LOG.push(`   diag07 store=${JSON.stringify(st07)} vscan=${
+    JSON.stringify(vscan07)}`);
+  await shot("d07-canvas");
   const hView = await srcToCanvasRel(...heroAt(12));
   const hPx = hView && await scanPx(hView[0], hView[1], "#8b7cf6", 8);
   chk("D07 point overlay drawn at the eval position (corrected violet)",
@@ -1128,11 +1171,16 @@ async function main() {
 
   /* ---------- 15. masking region (D20–D22) ---------- */
   step("15) integrated masking — create/keys/bind (D20–D22)");
-  await evalJs(`(() => {
+  const disc = await evalJs(`(() => {
     const b = [...document.querySelectorAll("button")]
       .find(e => /masking & tracking-assisted camera/i.test(
         e.textContent));
-    if (b) b.click(); return true; })()`);
+    if (b) b.click();
+    return { found: !!b, txt: b && b.textContent.trim().slice(0, 60),
+      lowerAfter: !!document.querySelector(
+        '[data-testid="tracking-lower"]') }; })()`);
+  LOG.push(`   diag20 disclosure=${JSON.stringify(disc)}`);
+  await shot("d20-lower");
   chk("D20 integrated masking region mounts the shared MaskPanel",
     await waitSel('[data-testid="mask-panel"]', 40));
   /* create a rect mask via the panel's own governed flow */
@@ -1170,7 +1218,7 @@ async function main() {
     chk("D22 mask bound to the hero track via governed bind",
       !!bound && bound.track_id === tHero.id
         && bound.enabled !== false,
-      JSON.stringify(bound).slice(0, 200));
+      String(JSON.stringify(bound ?? null)).slice(0, 200));
   } else {
     chk("D21 mask key committed", false, "no mask row");
     chk("D22 mask bound to track", false, "no mask row");
@@ -1223,7 +1271,7 @@ async function main() {
     && Math.abs(framing.centre[0] - heroAt(12)[0]) < 40;
   chk("D24 eval reflects the tracked targets (framing resolves)",
     !!framing && framing.state !== "empty",
-    JSON.stringify(framing).slice(0, 200));
+    String(JSON.stringify(framing ?? null)).slice(0, 200));
   /* D25 — pursuit adjustment: adaptive zoom + smoothing field */
   await syncRev(rows, cam.id);
   await clickInput("Adaptive zoom");
