@@ -60,6 +60,13 @@ export function TrackNav({
   });
   const visible = tracks.filter((t) => {
     if (reviewFilter?.enabledOnly && !t.enabled) return false;
+    /* "state: X" narrows to targets carrying ≥1 canonical observation
+     * of that kind — the same granularity the observation strips dim
+     * and the health summary counts. */
+    if (stateFilter && !t.doc.observations.some(
+          (o) => o.kind === stateFilter)) {
+      return false;
+    }
     if (q && !t.name.toLowerCase().includes(q.toLowerCase())) {
       return false;
     }
