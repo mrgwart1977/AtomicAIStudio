@@ -6,6 +6,7 @@ import { EntityPage } from "./EntityPage";
 import { WizardPage } from "../wizard/WizardPage";
 import { GuidedEditPage } from "./GuidedEditPage";
 import { AnimationPage } from "./anim/AnimationPage";
+import { TrackingPage } from "./tracking/TrackingPage";
 import { AssistantPanel } from "./assistant/AssistantPanel";
 import { CloudPage } from "./CloudPage";
 import { GeneratePage } from "./GeneratePage";
@@ -27,6 +28,10 @@ const TABS: { id: WorkspaceTab; label: string }[] = [
   { id: "guided_edit", label: "Guided Edit" },
   { id: "timeline", label: "Professional" },
   { id: "animation", label: "Animation" },
+  // W4-I4 — the unified professional tracking workspace: source-
+  // domain observation canvas + timeline + corrections/runs +
+  // integrated masking and tracking-assisted camera regions.
+  { id: "tracking", label: "Tracking" },
   { id: "generate", label: "Generate" },
   { id: "cloud", label: "Cloud" },
   { id: "cast", label: "Cast" },
@@ -41,7 +46,7 @@ const TABS: { id: WorkspaceTab; label: string }[] = [
  * contextual assistant as a shared sibling panel, so its open state
  * and per-timeline session survive workspace switches. */
 const EDITING_TABS: ReadonlySet<WorkspaceTab> = new Set([
-  "guided_edit", "timeline", "animation",
+  "guided_edit", "timeline", "animation", "tracking",
 ]);
 
 export function ProjectWorkspace() {
@@ -106,6 +111,7 @@ export function ProjectWorkspace() {
             {tab === "guided_edit" && <GuidedEditPage />}
             {tab === "timeline" && <TimelinePage />}
             {tab === "animation" && <AnimationPage />}
+            {tab === "tracking" && <TrackingPage />}
           </div>
           <AssistantPanel />
         </div>
