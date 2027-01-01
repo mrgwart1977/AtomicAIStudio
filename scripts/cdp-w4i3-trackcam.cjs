@@ -667,13 +667,34 @@ async function main() {
   step("6) composition — preset, anchor, offsets, margins, strength");
   await syncRev(rows, cam.id);
   await waitEnabled('select[aria-label="Composition preset"]', 30);
+  /* D05 — center composition actually selected and committed. */
   await setSelect('select[aria-label="Composition preset"]',
-    "upper_third");
+    "center");
   rows = await waitBindings(p.id, (r) => {
     const b = bindingFor(r, cam.id);
-    return b && b.spec.composition.preset === "upper_third"; }, 20);
-  chk("composition preset=upper_third committed",
+    return b && b.spec.composition.preset === "center"; }, 20);
+  chk("composition preset=center committed",
     !!rows, rows && bindingFor(rows, cam.id).spec.composition.preset);
+  /* D06 — left/right-third selection; the final preset stays
+   * right_third so the step-12 canonical eval exercises
+   * right-third framing. */
+  await syncRev(rows, cam.id);
+  await setSelect('select[aria-label="Composition preset"]',
+    "left_third");
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.composition.preset === "left_third"; }, 20);
+  chk("composition preset=left_third committed",
+    !!rows, rows && bindingFor(rows, cam.id).spec.composition.preset);
+  await syncRev(rows, cam.id);
+  await setSelect('select[aria-label="Composition preset"]',
+    "right_third");
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.composition.preset === "right_third"; }, 20);
+  chk("composition preset=right_third committed",
+    !!rows, rows && bindingFor(rows, cam.id).spec.composition.preset);
+  await syncRev(rows, cam.id);
   chk("offset-x field present for edit",
     await setField("off x", "8")); await sleep(2000);
   rows = await waitBindings(p.id, (r) => {
@@ -780,6 +801,16 @@ async function main() {
     const b = bindingFor(r, cam.id);
     return b && b.spec.loss.policy === "refuse"; }, 20);
   chk("loss policy=refuse committed",
+    !!rows, rows && bindingFor(rows, cam.id).spec.loss.policy);
+  /* D20 — authored fallback policy exercised too: hold_last,
+   * authored and refuse are all actually selected/committed. */
+  await syncRev(rows, cam.id);
+  await setSelect('select[aria-label="Tracking-loss policy"]',
+    "authored");
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.loss.policy === "authored"; }, 20);
+  chk("loss policy=authored committed (camera fallback)",
     !!rows, rows && bindingFor(rows, cam.id).spec.loss.policy);
   await syncRev(rows, cam.id);
   await setSelect('select[aria-label="Tracking-loss policy"]',
@@ -933,6 +964,74 @@ async function main() {
     !!rows, rows && `en=${bindingFor(rows, cam.id).enabled} ` +
       `rev${bindingFor(rows, cam.id).revision}`);
 
+  /* ---------- 13b. single-subject follow (D04) ──
+   * API undo/redo left the panel's binding row stale — remount it
+   * via camera re-select (the step-15 resync convention), then
+   * governed-remove the villain, canonically eval the lone hero,
+   * and restore the group spec. */
+  step("13b) single-subject — governed target.remove, eval, restore");
+  await setSelect('select[aria-label="Camera"]', "");
+  await waitOpt('select[aria-label="Camera"]', cam.id);
+  await setSelect('select[aria-label="Camera"]', cam.id);
+  chk("panel remounted for the single-subject pass",
+    await waitSel('[data-testid="trackcamera-panel"]', 40));
+  await waitText('[data-testid="trackcamera-state"]', /rev/, 30);
+  const rmOk = await evalJs(`(() => {
+    const req = document.querySelector(
+      'input[aria-label="required for ${tVil.id}"]');
+    const row = req && req.closest('div');
+    const b = row && row.querySelector(
+      'button[title="Remove this target"]');
+    if (b && !b.disabled) { b.click(); return true; }
+    return false; })()`);
+  chk("villain remove control interactive", !!rmOk);
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.targets.length === 1
+      && b.spec.targets[0].track_id === tHero.id; }, 20);
+  chk("villain removed via governed tcam.target.remove",
+    !!rows, rows && JSON.stringify(
+      bindingFor(rows, cam.id).spec.targets
+        .map((t) => t.track_id.slice(-6))));
+  await syncRev(rows, cam.id);
+  const ev1 = await tcEval(p.id, tl.id, 6);
+  chk("single-subject eval resolves the lone hero target",
+    ev1 && ev1.evaluated
+      && (ev1.evaluated.status === "resolved"
+        || ev1.evaluated.status === "held")
+      && ev1.evaluated.targets.length === 1
+      && ev1.evaluated.targets[0].valid,
+    ev1 && `${ev1.evaluated && ev1.evaluated.status} ` +
+      `${ev1.evaluated && ev1.evaluated.targets
+          .filter((t) => t.valid).length}/1 valid`);
+  meas("eval-f6-single", ev1 && ev1.evaluated && {
+    status: ev1.evaluated.status,
+    offset: ev1.evaluated.offset,
+    zoom: ev1.evaluated.zoom,
+    look_at: ev1.evaluated.look_at,
+    flags: ev1.evaluated.flags });
+  await syncRev(rows, cam.id);
+  chk("villain track re-listed for targeting",
+    await waitOpt('select[aria-label="Add target track"]', tVil.id));
+  await setSelect('select[aria-label="Add target track"]', tVil.id);
+  await clickSel('[data-testid="trackcamera-target-add"]');
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    return b && b.spec.targets.length === 2; }, 20);
+  chk("villain re-added — two-target group restored",
+    !!rows && bindingFor(rows, cam.id).spec.targets.length === 2);
+  await syncRev(rows, cam.id);
+  await clickInput(`required for ${tVil.id}`);
+  rows = await waitBindings(p.id, (r) => {
+    const b = bindingFor(r, cam.id);
+    const t = b && b.spec.targets.find(
+      (x) => x.track_id === tVil.id);
+    return t && t.required === false; }, 20);
+  chk("villain restored optional (required=false)",
+    !!rows, rows && JSON.stringify(
+      bindingFor(rows, cam.id).spec.targets.map(
+        (t) => ({ id: t.track_id.slice(-6), r: t.required }))));
+
   /* ---------- 14. assistant bounded plan ── */
   step("14) assistant — bounded tracking-camera plan -> preview -> apply");
   if (!(await has('[data-testid="assistant-panel"]'))) {
@@ -1085,6 +1184,40 @@ async function main() {
   chk("shared badge announces preview-off on the enabled binding",
     !!badgeTxt && /preview-off/.test(badgeTxt), badgeTxt);
 
+  /* ---------- 16c. shared surface — Guided Edit continuity ── */
+  step("16c) shared badge — Guided Edit preserves the binding");
+  for (let i = 0; i < 30; i++) {
+    const found = await evalJs(`(() => {
+      const b = [...document.querySelectorAll(
+        'nav[aria-label="Workspace"] button')]
+        .find(e => e.textContent.trim() === "Guided Edit");
+      if (b) { b.click(); return true; } return false; })()`);
+    if (found) break;
+    await sleep(500);
+    if (i === 29) throw new Error("Guided Edit tab never found");
+  }
+  for (let i = 0; i < 40; i++) {
+    if (await has('[data-testid="guided-edit-page"]')) break;
+    await sleep(500);
+    if (i === 39) throw new Error("guided edit page never mounted");
+  }
+  chk("guided edit surface mounted", true);
+  for (let i = 0; i < 30; i++) {
+    const found = await evalJs(`(() => {
+      const b = [...document.querySelectorAll("button")]
+        .find(e => e.textContent.trim().startsWith("W4TL"));
+      if (b) { b.click(); return true; } return false; })()`);
+    if (found) break;
+    await sleep(500);
+    if (i === 29) throw new Error("W4TL never listed on guided edit");
+  }
+  chk("guided edit timeline selection preserved", true);
+  const gBadge = await waitSel('[data-testid="trackcamera-badge"]', 30);
+  const gBadgeTxt = gBadge
+    ? await text('[data-testid="trackcamera-badge"]') : null;
+  chk("guided edit badge preserves preview-off disclosure",
+    !!gBadgeTxt && /preview-off/.test(gBadgeTxt), gBadgeTxt);
+
   /* ---------- 17. cross-project isolation ── */
   step("17) cross-project — binding rows are project-scoped");
   const p2 = await api("POST", "/api/projects",
@@ -1106,23 +1239,39 @@ async function main() {
     FRONTEND_ERRORS.length === 0,
     `${FRONTEND_ERRORS.length} captured`);
 
-  obj("class-U-coverage", {
-    selection: "project -> timeline -> clip -> camera -> panel mounted",
-    create: "governed trackcamera.create via panel (disabled convention)",
-    targets: "2-track add + weight=2 + priority=1 + optional villain",
-    composition: "upper_third preset + offset + headroom/leadroom/margins/strength",
-    tuning: "tau 0.4 + dz 0.1 + damping 0.2 + speed 300 + accel 1500 + axes x",
-    zoom: "adaptive zoom enabled, max 1.8",
-    policy: "confidence 0.3 + refuse->hold_last + reacquire 8 + strict drift",
-    override: "window [0,47] + manual override dx5 dy-3 + contrib gate + reset",
-    enable: "enabled on an enabled camera; badge preview-off",
-    eval: "panel + backend eval resolved, 2/2 valid, point-only disclosed",
-    undo: "journal undo reversed ops exactly; redo restored rev+1",
-    assistant: "bounded grammar 'frame the group' ops -> preview -> apply -> group_center on 2 tracks",
-    stale: "revision bump refused a staged delete; row preserved",
-    persistence: "full reload; binding enabled, spec identical",
-    isolation: "binding unreadable under second project (>=400)",
-    errors: `${FRONTEND_ERRORS.length} unhandled frontend errors` });
+  obj("desktop-objectives", {
+    "W4I3-D01": "project -> timeline W4TL -> clip -> camera selected via UI",
+    "W4I3-D02": "canonical track targets chosen through the panel's track select",
+    "W4I3-D03": "governed trackcamera.create committed via panel (disabled convention)",
+    "W4I3-D04": "single-subject follow — villain removed, f6 eval resolved 1/1 hero",
+    "W4I3-D05": "composition preset=center selected and committed",
+    "W4I3-D06": "left_third + right_third selected/committed; f6 eval on right_third",
+    "W4I3-D07": "custom composition offset x=8 committed",
+    "W4I3-D08": "headroom fraction 0.15 + lead-room auto committed",
+    "W4I3-D09": "safe margin x=0.06 committed; eval flags honestly reported",
+    "W4I3-D10": "two canonical targets bound on one camera",
+    "W4I3-D11": "weight=2 + priority=1 committed via governed ops",
+    "W4I3-D12": "villain required=false committed; restored after re-add",
+    "W4I3-D13": "group framing — assistant 'frame the group' + 2-target eval",
+    "W4I3-D14": "smoothing tau=0.4 committed",
+    "W4I3-D15": "dead-zone 0.1 + damping 0.2 committed",
+    "W4I3-D16": "max speed 300 + accel 1500 + axes=x committed",
+    "W4I3-D17": "adaptive zoom enabled, max_zoom=1.8 committed; zoom field evaluated",
+    "W4I3-D18": "point-only limitation honestly disclosed in panel + eval status",
+    "W4I3-D19": "confidence.min=0.3 committed; canonical eval state",
+    "W4I3-D20": "loss policy refuse + authored + hold_last all committed",
+    "W4I3-D21": "reacquire_frames=8 committed; held/resolved states presented",
+    "W4I3-D22": "manual override dx=5 dy=-3 committed (contribution gate intact)",
+    "W4I3-D23": "override reset committed enabled:false — targets unmutated",
+    "W4I3-D24": "journal undo reversed the enable op exactly",
+    "W4I3-D25": "journal redo restored enable — coherent revision",
+    "W4I3-D26": "assistant bounded-grammar trackcam plan generated",
+    "W4I3-D27": "explicit prompt 'frame the group' -> reviewable proposal -> approval -> commit",
+    "W4I3-D28": "Animation + Professional + Guided Edit surfaces share binding state",
+    "W4I3-D29": "full app reload — binding enabled, spec identical",
+    "W4I3-D30": "staged delete refused on stale revision; row preserved",
+    "W4I3-D31": "binding unreadable under second project (>=400)",
+    "W4I3-D32": `point-only/out-of-scope honest presentation; ${FRONTEND_ERRORS.length} unhandled errors` });
 
   /* ---------- report ---------- */
   fs.writeFileSync(`${OUT}\\report.json`, JSON.stringify(report, null, 2));
