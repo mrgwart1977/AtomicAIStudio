@@ -104,8 +104,12 @@ const evalJs = async (expr) => {
     try {
       const r = await send("Runtime.evaluate",
         { expression: expr, returnByValue: true, awaitPromise: true });
-      if (r.exceptionDetails)
-        throw new Error("js: " + JSON.stringify(r.exceptionDetails).slice(0, 300));
+      if (r.exceptionDetails) {
+        const e = r.exceptionDetails;
+        throw new Error("js: " + (e.exception && e.exception.description
+          ? e.exception.description
+          : JSON.stringify(e)).slice(0, 400));
+      }
       return r.result && r.result.value;
     } catch (e) {
       last = e;
@@ -313,7 +317,9 @@ const srcToCanvas = (x, y) => evalJs(`(async () => {
   const [vx, vy] = m.srcToView(${x}, ${y}, ${FW}, ${FH},
     r.width, r.height, { zoom: 1, panX: 0, panY: 0 });
   return [r.left + vx, r.top + vy]; })()`);
-/* Read a painted canvas pixel (CSS-px view coords -> RGB). */
+/* Read a painted canvas pixel (CSS-px view coords -> RGB). Read
+ * failures degrade to {__err} so a check fails honestly instead of
+ * aborting the run — the error string is preserved for evidence. */
 const canvasPx = (vx, vy) => evalJs(`(() => {
   const c = document.querySelector(
     '[data-testid="obs-canvas"] canvas');
@@ -321,9 +327,16 @@ const canvasPx = (vx, vy) => evalJs(`(() => {
   const r = c.getBoundingClientRect();
   const dpr = Math.max(1, window.devicePixelRatio || 1);
   const x = Math.round(vx * dpr), y = Math.round(vy * dpr);
+  if (!isFinite(x) || !isFinite(y)) return null;
   if (x < 0 || y < 0 || x >= c.width || y >= c.height) return null;
-  const d = c.getContext("2d").getImageData(x, y, 1, 1).data;
-  return [d[0], d[1], d[2]]; })()`);
+  try {
+    const d = c.getContext("2d").getImageData(x, y, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  } catch (e) {
+    return { __err: String(e), cw: c.width, ch: c.height,
+      hasCtx: !!c.getContext("2d") };
+  } })()`);
+let LASTPXERR = null;
 /* src->canvas CSS px relative to the canvas element (for pixel reads). */
 const srcToCanvasRel = (x, y) => evalJs(`(async () => {
   const m = await import(
@@ -343,9 +356,11 @@ const nearHex = (px, hex) => {
 };
 /* Scan a small window around (vx,vy) for a colour. */
 const scanPx = async (vx, vy, hex, rad = 6) => {
+  LASTPXERR = null;
   for (let dy = -rad; dy <= rad; dy += 2)
     for (let dx = -rad; dx <= rad; dx += 2) {
       const p = await canvasPx(vx + dx, vy + dy);
+      if (p && p.__err) { LASTPXERR = p.__err; return null; }
       if (nearHex(p, hex)) return p;
     }
   return null;
@@ -884,7 +899,8 @@ async function main() {
   const hView = await srcToCanvasRel(...heroAt(12));
   const hPx = hView && await scanPx(hView[0], hView[1], "#8b7cf6", 8);
   chk("D07 point overlay drawn at the eval position (corrected violet)",
-    !!hPx, hPx ? `px=${JSON.stringify(hPx)}` : "no violet marker found");
+    !!hPx, hPx ? `px=${JSON.stringify(hPx)}`
+      : `no violet marker found${LASTPXERR ? " | pxread: " + LASTPXERR : ""}`);
   const evReg = await evalAt(p.id, tReg.id, 12);
   const regOk = evReg && evReg.observation && evReg.observation.rect;
   const rView = regOk && await srcToCanvasRel(
@@ -892,7 +908,8 @@ async function main() {
   const rPx = rView && await scanPx(rView[0] + 2, rView[1], "#8b7cf6", 8);
   chk("D08 region overlay drawn — rect stroke at eval position",
     !!regOk && !!rPx,
-    regOk ? `rect=${JSON.stringify(evReg.observation.rect)}` : "no rect");
+    (regOk ? `rect=${JSON.stringify(evReg.observation.rect)}` : "no rect")
+      + (LASTPXERR ? " | pxread: " + LASTPXERR : ""));
   obj("D07", "point overlay at eval position + API cross-check");
   obj("D08", "region rect overlay at eval position");
 
@@ -935,7 +952,8 @@ async function main() {
     heroAt(20)[0] + 20, heroAt(20)[1] + 10);
   const gPx = gView && await scanPx(gView[0], gView[1], "#8b7cf6", 12);
   chk("D10 staged correction drawn dashed-violet (proposed, not committed)",
-    !!gPx, gPx ? `px=${JSON.stringify(gPx)}` : "no ghost pixel");
+    !!gPx, gPx ? `px=${JSON.stringify(gPx)}`
+      : `no ghost pixel${LASTPXERR ? " | pxread: " + LASTPXERR : ""}`);
   chk("D14 correction proposal card discloses the staged op",
     await waitText('[data-testid="tracking-proposal"]',
       /correction|move/i, 30) !== null);
