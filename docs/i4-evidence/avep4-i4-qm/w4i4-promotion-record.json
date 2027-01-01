@@ -1,0 +1,189 @@
+{
+ "artifact": "w4i4-baseline-promotion",
+ "contract": "w4i4-promotion/v1",
+ "occurrence": "AVEP-4-I4-QM",
+ "created_only_staged": true,
+ "tracked_repo_mutation": false,
+ "owner_authorization": "AVEP-4-I4-QM literal directive — conditional merge of qualified PR301, actual merged-main qualification, conditional backend/frontend baseline promotions, one create-only staged promotion record, one definitive AVEP-4-I4 closeout, consolidated QM report and mandatory owner-review stop",
+ "owner_authorization_identity": {
+  "artifact": "avep4-i4-qm-directive.md",
+  "sha256": "6b24f5f84afbbaded1b3082d4c1aab4274da94e500a07fb6c1d1a0ed459d772c",
+  "bytes": 66633,
+  "lines": 1981,
+  "end_marker": "END-AVEP-4-I4-QM-CONDITIONAL-MERGE-MERGED-MAIN-QUALIFICATION-AND-DEFINITIVE-CLOSEOUT-COMPLETE"
+ },
+ "original_i4b_and_q1a_preservation": {
+  "avep4_i4_directive": {"artifact": "avep4-i4-directive.md", "sha256": "f028ed2cbd49560786e0cf62f062f9c5fe79bf9e91701e9e990b4bb082c71b5f", "bytes": 67726, "lines": 2022, "end_marker": "END-AVEP-4-I4-COMPLETE-PROFESSIONAL-TRACKING-WORKSPACE-IMPLEMENTATION-AND-CONDITIONAL-CLOSEOUT-COMPLETE (truncated marker cite — full marker preserved in directive file)"},
+  "avep4_i4_q1_directive": {"artifact": "avep4-i4-q1-directive.md", "sha256": "51779f42eb880c02a0f0a468912bb1d4feab1596333078528ec1e8ce2a6571bd", "bytes": 59106, "lines": 1699},
+  "preservation": "original I4-B and Q1-A retained unchanged; QM executes conditional authority only — no original dispositions, findings or reports reclassified"
+ },
+ "historical_occurrences": {
+  "avep4_i4": "original I4 occurrence — tracking workspace implemented and qualified; consolidated report docs/i4-evidence/avep4-i4/w4i4-consolidated-report.md (41,587 B, sha256 5b7737c429e59d35b4f41ca1b88465707e92511d9b6053cfbf4e2b34bc4d2cc3)",
+  "avep4_i4_q1": "Q1-A outcome — focused final-source qualification complete; PR301 transitioned to ready-for-review at exact head bdfc502; consolidated report docs/i4-evidence/avep4-i4-q1/w4i4q1-consolidated-report.md (18,725 B, sha256 c29bcad582da23407163ddad93dd9afe5ec14aad5898caa0195a9e174165e6f5); merge/promotions/record/closeout intentionally unexercised pending QM"
+ },
+ "actual_authority": {
+  "repository": "mrgwart1977/AtomicAIStudio",
+  "pr": 301,
+  "branch": "impl/avep4-i4-tracking-workspace",
+  "candidate_commit": "bdfc502a35ae2f681a31da32ece52105189a7ab1",
+  "candidate_tree": "1328afeaf2f0eec7c24a1af0fbe24fce0a6b8512",
+  "candidate_base": "18a3ee8249b671e72885a37ff9e8e00616811b2f (promoted I3 main)",
+  "tested_merge_identity": "26a70870 (tested merge candidate)",
+  "tested_merge_parents": [
+   "18a3ee8249b671e72885a37ff9e8e00616811b2f",
+   "bdfc502a35ae2f681a31da32ece52105189a7ab1"
+  ],
+  "merged_main_commit": "6c01f52121de831b5ffd31b55038c6470a5de4c9",
+  "merge_parents": [
+   "18a3ee8249b671e72885a37ff9e8e00616811b2f",
+   "bdfc502a35ae2f681a31da32ece52105189a7ab1"
+  ],
+  "merge_tree": "1328afeaf2f0eec7c24a1af0fbe24fce0a6b8512",
+  "tree_equivalence": "merged tree == tested-merge tree == candidate head tree (1328afea) — exact equivalence established",
+  "merge_method": "merge commit via gh pr merge 301 --merge --match-head-commit bdfc502a35ae2f681a31da32ece52105189a7ab1 (no squash/rebase/auto-merge/admin/bypass; branch preserved; single authorized merge on admission a856a471867f1)",
+  "merged_at": "2027-01-01T21:12:52Z",
+  "candidate_ci_run": 53185655114,
+  "candidate_ci_attempt": 1,
+  "candidate_ci_conclusion": "success — 12 executed jobs incl. governance-accept PASS; package path-skipped (pull_request event)"
+ },
+ "merged_main_ci": {
+  "run": 53200481843,
+  "attempt": 1,
+  "event": "push",
+  "head_sha": "6c01f52121de831b5ffd31b55038c6470a5de4c9",
+  "conclusion": "success",
+  "jobs_13_all_executed_success": [
+   {"job_id": 164746245963, "name": "changes", "result": "success"},
+   {"job_id": 164746365934, "name": "frontend", "result": "success"},
+   {"job_id": 164746365974, "name": "tauri-check", "result": "success"},
+   {"job_id": 164746365959, "name": "backend (3.12) shard 0", "result": "success"},
+   {"job_id": 164746366154, "name": "backend (3.12) shard 1", "result": "success"},
+   {"job_id": 164746365953, "name": "backend (3.12) shard 2", "result": "success"},
+   {"job_id": 164762337370, "name": "backend (3.12)", "result": "success"},
+   {"job_id": 164746365963, "name": "backend (3.14) shard 0", "result": "success"},
+   {"job_id": 164746366019, "name": "backend (3.14) shard 1", "result": "success"},
+   {"job_id": 164746365979, "name": "backend (3.14) shard 2", "result": "success"},
+   {"job_id": 164758154896, "name": "backend (3.14)", "result": "success"},
+   {"job_id": 164762562872, "name": "package", "result": "success — actual NSIS installer built and uploaded (executed, push event)"},
+   {"job_id": 164765934370, "name": "governance-accept", "result": "success — disposition PASS (ci-accept/v2)"}
+  ]
+ },
+ "canonical_identities": {
+  "backend_canonical_count_per_interpreter": 6190,
+  "canonical_set_sha256": "36c57a73d704792fdbf2c57d097296f16945ef8c3ea3243457dd1d43f6e6a368",
+  "canonical_order_sha256": "bc71653c50d767fe02bd90343455fbedfc1fcc410b9e165a60e0a1c967ebe90f",
+  "plan_sha256": "5ce692ceb00e060efcc387111bf40023655f06647db65ca9e44652c8e10fa888",
+  "shard_partition": [2084, 2034, 2072],
+  "partition_recipe": "partition-sha256-be64modn/v1, n=3",
+  "identical_across_interpreters": true,
+  "identical_to_candidate_tested_merge": true,
+  "membership_delta_vs_promoted_baseline": {
+   "promoted_canonical_count": 6187,
+   "additions": 3,
+   "removals": 0,
+   "added_nodes": [
+    "tests/test_w4i4_tracking_media.py::test_integrated_decode_24fps",
+    "tests/test_w4i4_tracking_media.py::test_integrated_decode_30fps",
+    "tests/test_w4i4_tracking_media.py::test_integrated_decode_fractional_24000_1001"
+   ]
+  },
+  "frontend": {"tests": 1499, "files": 96},
+  "frontend_delta_vs_promoted_baseline": "+54 tests / +5 files vs I3 promoted 1445/91 (merged-main vitest output); added files: trackingWsAssist.test.ts, RunReview.test.tsx, TrackNav.test.tsx, TrackingPage.test.tsx, trackingMath.test.ts",
+  "migration_head": "0041_w4i3",
+  "migration_predecessor": "0040_w4i2",
+  "backup_format_version": 16,
+  "environment_inventory_sha256": "86914429c1fd60e5b6259fdd238f860f7c7e50f47b405f20dbd205dcc73c5673"
+ },
+ "actual_execution_results": {
+  "interpreters": ["3.12", "3.14"],
+  "canonical_nodes_per_interpreter": 6190,
+  "passed_per_interpreter": 6180,
+  "skipped_per_interpreter": 10,
+  "xfailed": 0,
+  "failed": 0,
+  "note": "node-level union evidence from merged-main run 53200481843; identical outcome partition and identical skip identities on both interpreters; all skips are unprotected environment skips",
+  "skip_identities": {
+   "unprotected_env_skips_10": [
+    "tests/test_c15_cli_detect.py::test_symlink_rejected",
+    "tests/test_c15_cli_detect.py::test_symlinked_ancestor_rejected",
+    "tests/test_c2b2a_validation_permit.py::TestArm::test_arm_only_deepseek_no_generic_switch",
+    "tests/test_c2b2a_validation_permit.py::TestApprovalFilesystem::test_group_writable_approval_refused",
+    "tests/test_m3.py::test_release_resolution_real_github",
+    "tests/test_m4_2a.py::TestRealSdServer::test_no_model_startup_and_readiness",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_forced_exit_detected_and_reaped",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_graceful_stop",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_port_collision_fails",
+    "tests/test_m4_2a.py::TestRealSdServer::test_real_stdout_is_drained"
+   ],
+   "all_unprotected": true,
+   "local_conditional_skip_semantics": "preserved verbatim — disposition policy d3b7d962 unchanged (6 ratified local-windows-py3.14 exceptions)"
+  }
+ },
+ "protected_obligations": {
+  "manifest_membership_digest": "5aeb48be8d6078d023d5f4c0020e1519b846997869a50342b44254a83a19198a",
+  "manifest_membership": "2190 nodes / 23 files — byte-preserved on merged main (manifest untouched; all added test files unprotected); per-shard Governance manifest/policy verification (enforce) green",
+  "disposition_policy_digest": "d3b7d962e2e57be3fcbb534754a7463342e19a6de54fa8b05ceb6e91b357509b",
+  "mandatory_inventory": "394 preserved — merged canon is strict superset of promoted canon (+3/-0); all inventory members remain present and executed",
+  "union_verification": "enforce mode, no-structural-failures, session exit 0, zero violations — both interpreters, merged-main run 53200481843",
+  "governance_accept_merged_main": "PASS (push event, run 53200481843 attempt 1)"
+ },
+ "desktop_and_decoded_media": {
+  "disposition": "all 36 original desktop objectives remain applicable to merged main through established source equivalence (merged tree 1328afea == candidate head tree)",
+  "class_v2_admission": "ad18a5c4a45ee — run w4i4-1798830589477, 78/78 checks, all 36 objectives, on exact-final head bdfc502 (freeze freeze-bdfc502; apps 47336ddc, backend 62bc6d2a byte-identical across the Q1 chain)",
+  "three_rate_rendering": "Package M integrated decode at 24/1, 30/1 and 24000/1001 FPS — the three test_w4i4_tracking_media nodes, now executed green in merged-main canonical membership under both interpreters",
+  "class_v_nonconformance": "preserved unremedied — no rerun, no remediation claim"
+ },
+ "installer_provenance": {
+  "artifact_name": "atomic-dream-engine-nsis",
+  "artifact_id": 18427763302,
+  "artifact_bytes": 77469892,
+  "artifact_zip_sha256": "4aca76302db9a363f51114c7d29c518977f718bf24590813119831c56c44c820",
+  "installer_binary": "Atomic Dream Engine_0.1.0_x64-setup.exe (73.88 MiB, makensis)",
+  "source": "merged-main CI run 53200481843 package job (executed on push event); packaging equivalence compare-packaging pass x2 (actual reference + expected-lock diagnostic)",
+  "installer_execution": "not performed — prohibited (hardware/human acceptance out of scope)"
+ },
+ "findings": {
+  "avep4_i4_findings": "all original I4 findings F01-F08 remain formally OPEN — none closed",
+  "avep4_i4_q1_findings": "Q1 findings QM-F01 (provisional MEDIUM) through QM-F06 (LOW) all remain formally OPEN — none closed",
+  "formal_closure": "none — all findings remain formally OPEN by directive; no finding closures in this occurrence"
+ },
+ "limitations": "individually preserved; P6-S stands; PR297 draft preserved (head 35bc098); installer artifact produced, not executed; no human-acceptance claim; held-work restrictions unchanged",
+ "predecessor_promotion_record": {
+  "record": "docs/i4-evidence/avep4-i3-qm/w4i3-promotion-record.json",
+  "occurrence": "AVEP-4-I3-Q1",
+  "merged_main_commit": "18a3ee8249b671e72885a37ff9e8e00616811b2f",
+  "backend_canonical_count": 6187,
+  "frontend": {"tests": 1445, "files": 91},
+  "migration_head": "0041_w4i3",
+  "backup_format_version": 16,
+  "publication": "republished byte-identical on the implementation branch within PR301 (sha256 450262f3 staged<->published); preserved verbatim on merged main"
+ },
+ "promotion": {
+  "backend": {
+   "previous_membership_per_interpreter": 6187,
+   "promoted_membership_per_interpreter": 6190,
+   "canonical_set_sha256": "36c57a73d704792fdbf2c57d097296f16945ef8c3ea3243457dd1d43f6e6a368",
+   "canonical_order_sha256": "bc71653c50d767fe02bd90343455fbedfc1fcc410b9e165a60e0a1c967ebe90f",
+   "plan_sha256": "5ce692ceb00e060efcc387111bf40023655f06647db65ca9e44652c8e10fa888",
+   "shard_partition": [2084, 2034, 2072],
+   "execution": "6180 passed / 10 skipped / 0 failed / 0 xfailed per interpreter on merged-main CI"
+  },
+  "frontend": {
+   "previous": {"tests": 1445, "files": 91},
+   "promoted": {"tests": 1499, "files": 96},
+   "execution": "1499 passed (96 files), tsc + vite build clean — merged-main run 53200481843 frontend job 164746365934"
+  },
+  "promoted_from": "AVEP-4-I3-Q1 promoted baseline (6187 backend / 1445-91 frontend / 0041_w4i3 / v16)",
+  "promotion_basis": "actual merged-main evidence only — merged tree verified byte-identical to tested-merge/candidate tree (1328afea); no promotion on candidate CI alone",
+  "disposition": "both explicit baseline promotions exercised within authorized single-use allocations on admitted ledger tokens (backend af24542c758c0, frontend ac870e05bf294)"
+ },
+ "closeout": {
+  "disposition": "AVEP-4-I4 definitively closed at QM-A pending owner review",
+  "successor": "none — no AVEP-4-I5 commencement, no Wave-4 closeout, no Wave-5 commencement",
+  "eligibility": "all 8.2 prerequisites established: Packages A-D complete; all eight QM-R reservations reconciled; original I4 and applicable Q1 requirements established; PR301 integrated at exact head; actual merged-main qualification successful (13/13 jobs); both promotions exercised; this create-only record retained; historical findings/limitations preserved; current operational compliance; single-use closeout allocation exercised on admission (see custody)",
+  "standing_restrictions": "unchanged — P6-S, PR297 (draft 35bc098), 76 P-6 gates, frozen allocations, protected obligations, holds (C4/DeepSeek/IR-G2/REHP/Wave-5) all preserved"
+ },
+ "custody_and_operational_authority": "QM w4i4qm_guard ledger (budget-counter-w4i4qm.json) — prospective fail-closed enforcement throughout; nonfungible premerge partitions fully consumed within ceilings; single-use merge (a856a471867f1), backend promotion (af24542c758c0), frontend promotion (ac870e05bf294), promotion record (a05bc6cd2c85a) and closeout allocations each consumed exactly once; all refused operations correctly denied",
+ "promotion_record_location": "docs/i4-evidence/avep4-i4-qm/w4i4-promotion-record.json (untracked, create-only staged; future publication requires separate authorized scope)",
+ "publication_authorization_boundary": "staged retention only — no Git-index mutation, commit, push or publication performed or implied by this record"
+}
