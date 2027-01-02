@@ -301,7 +301,8 @@ class PreviewRenderAdapter:
             # costs one -i in the stage argv).
             path_of = {c["clip_id"]: c["sha256"] for c in clips}
             events: list[tuple[int, int, str]] = []
-            for c in plan["clips"]:
+            for c in (plan["clips"]
+                      + (plan.get("matte_clips") or [])):
                 s0, e0 = c["start_frame"], c["occ_end_frame"]
                 if s0 < end and e0 > start:
                     events.append((s0, e0, path_of[c["clip_id"]]))

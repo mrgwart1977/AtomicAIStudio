@@ -3692,6 +3692,7 @@ def get_timeline(timeline_id: str,
     # ({version, binding|null}) so every workspace surface sees the
     # committed state.
     from app.domain import anim_store, camera_store, spatial_store
+    from app.domain import composite_store
     d["clips"] = [{**{c.name: getattr(cl, c.name)
                       for c in cl.__table__.columns},
                    "animation": anim_store.clip_anim_state(db, cl.id),
@@ -3699,7 +3700,11 @@ def get_timeline(timeline_id: str,
                        db, cl.id),
                    # AVEP-3-I3 — resolved persisted camera state
                    # (camera null when unassigned).
-                   "camera": camera_store.clip_camera(db, tl, cl)}
+                   "camera": camera_store.clip_camera(db, tl, cl),
+                   # AVEP-4-I5 — resolved composite/v1 layer state
+                   # (layer null when the clip carries none).
+                   "composite": composite_store.clip_composite_state(
+                       db, cl.id)}
                   for cl in clips]
     # AVEP-3-I3 — shot camera activations for this timeline.
     d["camera_assignments"] = [

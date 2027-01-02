@@ -98,6 +98,13 @@ export interface PreviewPlayerProps {
    * lazy `preview()` factory) — when absent the player owns one for
    * its mount lifetime. */
   engine?: () => AudioPreviewEngine | null;
+  /** AVEP-4-I5 — Compositing workspace inspection pin (one layer's
+   * original/alpha/matte view). Presentation only. */
+  inspect?: { mode: "original" | "alpha" | "matte";
+              clipId: string } | null;
+  /** AVEP-4-I5 — inspection-only solo set (non-empty filters draws;
+   * empty/null = all layers). */
+  solo?: ReadonlySet<string> | null;
 }
 
 const STATE_BADGE: Record<PreviewState, { cls: string; label: string }> = {
@@ -113,7 +120,8 @@ const STATE_BADGE: Record<PreviewState, { cls: string; label: string }> = {
   unavailable: { cls: "text-faint", label: "unavailable" },
 };
 
-export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps) {
+export function PreviewPlayer({ detail, projectId, engine, inspect,
+                                solo }: PreviewPlayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const coordRef = useRef<PreviewCoordinator | null>(null);
   const transportRef = useRef<PreviewTransport | null>(null);
@@ -271,6 +279,17 @@ export function PreviewPlayer({ detail, projectId, engine }: PreviewPlayerProps)
       c.requestFrame(useApp.getState().editFrame));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [segmentProfile]);
+
+  /* AVEP-4-I5 — inspection mode / solo set pushed to the
+   * coordinator, then the current frame re-presents in the new
+   * view. Presentation-only state; no refetch. */
+  useEffect(() => {
+    const c = coord();
+    c.setInspect(inspect ?? undefined);
+    c.setSolo(solo ?? undefined);
+    void c.requestFrame(useApp.getState().editFrame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inspect, solo]);
 
   /* Deletes commit synchronously (no job) — every governed commit
    * bumps the project revision, so it is the honest refresh trigger

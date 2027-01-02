@@ -42,6 +42,7 @@ from app.db.models import (
     CameraAssignment,
     CameraFollow,
     Character,
+    CompositeLayer,
     DialogueSegment,
     EntityAssetLink,
     Keyframe,
@@ -109,8 +110,12 @@ from app.domain.storage import iter_chunks
 # of the camera/timeline column refs and the spec-embedded
 # targets[].track_id / targets[].clip_id refs below; binding data is
 # never silently omitted from packages).
+# v17 adds composite_layers (AVEP-4-I5 — clip-scoped composite/v1
+# layer state round-trips with identity remapping of the clip ref
+# (column) and the embedded matte.source_clip_id below; compositing
+# data is never silently omitted from packages).
 # Older packages still import — missing sections restore as empty.
-FORMAT_VERSION = 16
+FORMAT_VERSION = 17
 # Iteration order is the restore order — dependencies come first
 # (assets are restored separately BEFORE this loop because
 # shots.thumbnail_asset_id and entity_assets.asset_id point at them).
@@ -187,6 +192,10 @@ ENTITY_TABLES = {
     # timeline (restored above); spec-embedded track/clip refs remap
     # below like every other document reference.
     "tracking_camera_bindings": TrackingCameraBinding,
+    # AVEP-4-I5 — composite layer rows bind their clip (restored
+    # above); the matte.source_clip_id ref inside matte_json remaps
+    # below like every other embedded reference.
+    "composite_layers": CompositeLayer,
 }
 
 
@@ -770,6 +779,24 @@ def import_package(
                         if changed:
                             row["spec_json"] = json.dumps(
                                 spec, sort_keys=True)
+                    if key == "composite_layers":
+                        # AVEP-4-I5 — the matte source ref inside
+                        # matte_json remaps like the column refs
+                        # _remap_ids already rewrote; a source clip
+                        # the package never carried leaves the matte
+                        # declared-but-unresolvable, the same honest
+                        # state a live deletion produces.
+                        try:
+                            mt = json.loads(
+                                row.get("matte_json") or "{}")
+                        except (TypeError, ValueError):
+                            mt = {}
+                        if (isinstance(mt, dict)
+                                and mt.get("source_clip_id") in id_map):
+                            mt["source_clip_id"] = id_map[
+                                mt["source_clip_id"]]
+                            row["matte_json"] = json.dumps(
+                                mt, sort_keys=True)
                     if key == "tracking_observations":
                         # Job ids are not packaged (job rows are local
                         # execution records) — strip them from

@@ -59,7 +59,7 @@ export type Page = "home" | "projects" | "models" | "providers" | "project";
 export type WorkspaceTab =
   | "first_film" | "overview" | "screenplay" | "storyboard" | "timeline" | "cast" | "worlds" | "locations"
   | "generate" | "cloud" | "assets" | "backups" | "settings"
-  | "guided_edit" | "animation" | "tracking";
+  | "guided_edit" | "animation" | "tracking" | "compositing";
 export type WorkspaceMode = "guided" | "standard" | "advanced";
 
 /** I4-Q — a previewed governed animation edit awaiting approval,
@@ -81,6 +81,20 @@ export interface PendingEditProposal {
  * here. */
 export interface PendingTrackingProposal {
   workspace: "tracking";
+  label: string;
+  command: string;
+  payload: Record<string, unknown>;
+  proposal: CommandProposal;
+  timelineId: string;
+  clipId: string;
+}
+
+/** AVEP-4-I5 — a previewed governed compositing mutation awaiting
+ * approval. timeline.composite.* commands never flow through the
+ * anim-op apply path; the envelope carries the command + payload so
+ * approval applies exactly what the planner previewed. */
+export interface PendingCompositeProposal {
+  workspace: "compositing";
   label: string;
   command: string;
   payload: Record<string, unknown>;
@@ -334,6 +348,38 @@ export interface AssistantSession {
     clipId: string;
     timelineId: string;
   } | null;
+  /** AVEP-4-I5 — resolved compositing request: the ORDERED plan
+   * produced by the bounded composite grammar (one of the twelve
+   * mandated recipe intents) — governed steps
+   * (timeline.composite.* + supporting timeline commands) preview +
+   * commit separately in order; presentation steps (navigate /
+   * explain) carry command:null and execute as workspace actions on
+   * approval — never as unreviewed side effects. */
+  compositeRequest: {
+    label: string;
+    /** the recipe intent that produced this plan. */
+    recipe: string;
+    steps: {
+      label: string;
+      /** governed command type, or null = presentation action. */
+      command: string | null;
+      /** staged ops for timeline.composite.ops. */
+      ops?: Record<string, unknown>[];
+      /** full payload for non-ops composite commands. */
+      payload?: Record<string, unknown>;
+      /** presentation actions. */
+      navTab?: string;
+      explain?: string[];
+    }[];
+    /** index of the next unapplied step. */
+    stepIndex: number;
+    /** ids the plan resolved at interpret time. */
+    targetClipId: string | null;
+    sourceClipId: string | null;
+    /** the clip/timeline context the plan was pinned to. */
+    clipId: string;
+    timelineId: string;
+  } | null;
   note: string | null;
 }
 export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
@@ -341,7 +387,7 @@ export const EMPTY_ASSISTANT_SESSION: AssistantSession = {
   graphRequest: null, presetRequest: null, spatialRequest: null,
   cameraRequest: null, followRequest: null, previewRequest: null,
   trackRequest: null, maskRequest: null, trackCamRequest: null,
-  trackingWsRequest: null,
+  trackingWsRequest: null, compositeRequest: null,
   note: null,
 };
 
@@ -400,6 +446,11 @@ interface AppState {
    * switch-preservation rule as pendingEdit; applied only by the
    * tracking workspace, only when its pinned timeline is selected. */
   pendingTrackingEdit: PendingTrackingProposal | null;
+  /** AVEP-4-I5 — the compositing-domain proposal envelope. Same
+   * switch-preservation rule as pendingEdit; applied only by the
+   * compositing workspace / assistant steps, only when its pinned
+   * timeline is selected. */
+  pendingCompositeEdit: PendingCompositeProposal | null;
   /** AVEP-4-I4 — presentation-only tracking review filter shared by
    * the workspace surfaces and the assistant's review-filter family.
    * Timeline-pinned context; cleared on timeline/project switch. */
@@ -491,6 +542,7 @@ interface AppState {
   selectEditClips: (ids: string[]) => void;
   setPendingEdit: (p: PendingEditProposal | null) => void;
   setPendingTrackingEdit: (p: PendingTrackingProposal | null) => void;
+  setPendingCompositeEdit: (p: PendingCompositeProposal | null) => void;
   setTrackingWsFilter: (f: TrackingWsFilter | null) => void;
   setEditGraphSel: (s: AppState["editGraphSel"]) => void;
   setEditBatchDraft: (
@@ -539,6 +591,7 @@ export const useApp = create<AppState>((set, get) => ({
   editClipIds: [],
   pendingEdit: null,
   pendingTrackingEdit: null,
+  pendingCompositeEdit: null,
   trackingWsFilter: null,
   editBatchDraft: null,
   editGraphSel: null,
@@ -653,6 +706,7 @@ export const useApp = create<AppState>((set, get) => ({
       editClipIds: [],
       pendingEdit: null,
       pendingTrackingEdit: null,
+  pendingCompositeEdit: null,
       trackingWsFilter: null,
       editBatchDraft: null,
       editGraphSel: null,
@@ -820,6 +874,8 @@ export const useApp = create<AppState>((set, get) => ({
   setPendingEdit: (pendingEdit) => set({ pendingEdit }),
   setPendingTrackingEdit: (pendingTrackingEdit) =>
     set({ pendingTrackingEdit }),
+  setPendingCompositeEdit: (pendingCompositeEdit) =>
+    set({ pendingCompositeEdit }),
   setTrackingWsFilter: (trackingWsFilter) =>
     set({ trackingWsFilter }),
   setEditGraphSel: (editGraphSel) => set({ editGraphSel }),

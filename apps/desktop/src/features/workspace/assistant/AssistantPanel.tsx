@@ -80,6 +80,10 @@ import {
 import {
   TRACKING_WS_TRIGGER, parseTrackingWsIntent, planTrackingWs,
 } from "./trackingWsAssist";
+import {
+  COMPOSITE_TRIGGER, COMPOSITE_MASK_GUARD,
+  parseCompositeIntent, planComposite,
+} from "./compositeAssist";
 import { srcFrameToTl } from "../tracking/trackingMath";
 import { explainInterval } from "../preview/hybridSelect";
 import { commitCommand, previewCommand } from "../../../api/commands";
@@ -182,6 +186,10 @@ export function AssistantPanel() {
   /** AVEP-4-I4 — the current tracking-workspace plan step's preview
    * (governed steps only — presentation steps apply directly). */
   const [trackWsStepProposal, setTrackWsStepProposal] =
+    useState<CommandProposal | null>(null);
+  /** AVEP-4-I5 — the current compositing plan step's preview
+   * (governed steps only — presentation steps apply directly). */
+  const [compositeStepProposal, setCompositeStepProposal] =
     useState<CommandProposal | null>(null);
 
   const pid = project?.id;
@@ -392,7 +400,7 @@ export function AssistantPanel() {
     setParsed(null);
     patchSession({ recipeId: id, graphRequest: null, presetRequest: null,
       spatialRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
       note: discarded, ...(discarded ? { stagedOpsJson: null } : {}) });
   };
 
@@ -788,7 +796,7 @@ export function AssistantPanel() {
     const r = session.trackCamRequest;
     if (!r) return;
     setTrackCamStepProposal(null);
-    patchSession({ trackCamRequest: null, trackingWsRequest: null,
+    patchSession({ trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
       note: r.stepIndex > 0
         ? `tracking-camera plan cancelled — ${r.stepIndex} of ` +
           `${r.stepLabels.length} steps were already committed ` +
@@ -935,9 +943,95 @@ export function AssistantPanel() {
     const r = session.trackingWsRequest;
     if (!r) return;
     setTrackWsStepProposal(null);
-    patchSession({ trackingWsRequest: null,
+    patchSession({ trackingWsRequest: null, compositeRequest: null,
       note: r.stepIndex > 0
         ? `tracking-workspace plan cancelled — ${r.stepIndex} of ` +
+          `${r.steps.length} steps were already applied ` +
+          "(no automatic rollback)"
+        : "plan cancelled — nothing was committed" });
+  };
+
+  /** AVEP-4-I5 — ordered compositing plan execution: the governed
+   * steps (timeline.composite.* / timeline.anim.batch /
+   * timeline.clip.move) preview → commit in order; presentation
+   * steps (navigate / explain) apply directly as disclosed workspace
+   * actions. Payloads carry the interpret-time timeline pin — drift
+   * refuses at commit, never a silent retarget. */
+  const compositeStepPayload = () => {
+    const r = session.compositeRequest;
+    if (!r || !clip || !detail) return null;
+    if (clip.id !== r.clipId) return null;
+    const step = r.steps[r.stepIndex];
+    if (!step || step.command === null) return null;
+    if (step.command === "timeline.composite.ops") {
+      return { command: step.command,
+        payload: { timeline_id: r.timelineId, clip_id: r.clipId,
+          operations: step.ops ?? [],
+          expected_timeline: { id: r.timelineId,
+            revision: detail.revision } } };
+    }
+    if (step.payload) {
+      return { command: step.command, payload: { ...step.payload } };
+    }
+    return null;
+  };
+
+  const previewCompositeStep = () => {
+    const r = session.compositeRequest;
+    const step = compositeStepPayload();
+    if (!project || !r || !step) return;
+    setError(null); setBusy(true); setCompositeStepProposal(null);
+    void previewCommand(project.id, step.command, step.payload)
+      .then(setCompositeStepProposal)
+      .catch((e) =>
+        setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setBusy(false));
+  };
+
+  /** Execute a presentation step (navigate / explain) directly —
+   * these are disclosed workspace actions, not governed commands. */
+  const execCompositePresentation = () => {
+    const r = session.compositeRequest;
+    if (!r) return;
+    const step = r.steps[r.stepIndex];
+    if (!step || step.command !== null) return;
+    const st = useApp.getState();
+    if (step.navTab) {
+      st.setWorkspaceTab(step.navTab as Parameters<
+        typeof st.setWorkspaceTab>[0]);
+    }
+    patchSession({ compositeRequest: { ...r,
+      stepIndex: r.stepIndex + 1 },
+      note: step.explain?.join(" ")
+        ?? (step.navTab ? `opened ${step.navTab}` : "done") });
+  };
+
+  const applyCompositeStep = () => {
+    const r = session.compositeRequest;
+    const step = compositeStepPayload();
+    if (!project || !r || !step || !compositeStepProposal) return;
+    void run(() => commitCommand(project.id,
+      project.revision, step.command, step.payload, "timeline"))
+      .then((ok) => {
+        if (ok) {
+          setCompositeStepProposal(null);
+          patchSession({ compositeRequest: { ...r,
+            stepIndex: r.stepIndex + 1 },
+            note: r.stepIndex + 1 >= r.steps.length
+              ? "compositing plan complete"
+              : `step ${r.stepIndex + 1} committed — ` +
+                `${r.steps[r.stepIndex + 1].label} next` });
+        }
+      });
+  };
+
+  const cancelCompositePlan = () => {
+    const r = session.compositeRequest;
+    if (!r) return;
+    setCompositeStepProposal(null);
+    patchSession({ compositeRequest: null,
+      note: r.stepIndex > 0
+        ? `compositing plan cancelled — ${r.stepIndex} of ` +
           `${r.steps.length} steps were already applied ` +
           "(no automatic rollback)"
         : "plan cancelled — nothing was committed" });
@@ -1315,7 +1409,7 @@ export function AssistantPanel() {
         ops: res.ops as Record<string, unknown>[],
         presetId: preset.id, count: res.ops.length },
       graphRequest: null, cameraRequest: null, followRequest: null,
-      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+      previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -1408,7 +1502,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          followRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          followRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           previewRequest: {
             label: pPlan.label, command: pPlan.command,
             startFrame: pPlan.startFrame, endFrame: pPlan.endFrame,
@@ -1524,7 +1618,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           followRequest: {
             label: fPlan.steps.map((s) => s.label).join(" → "),
             ops: fPlan.ops.map((o) => ({ ...o })),
@@ -1535,6 +1629,109 @@ export function AssistantPanel() {
             createdFollowId: null,
             clipId: clip.id },
           note: discarded ?? fPlan.explain[0] ?? null,
+          ...(discarded ? { stagedOpsJson: null } : {}) });
+      }
+      return;
+    }
+    /* AVEP-4-I5 — prompts addressing compositing route to the
+     * bounded composite grammar: the twelve mandated recipe intents →
+     * an ORDERED governed plan (composite.set/matte/ops/reset +
+     * supporting timeline commands). Checked BEFORE the mask grammar
+     * — 'alpha matte'/'luma matte' is compositing intent, while bare
+     * mask-authoring vocabulary keeps routing there. No step writes
+     * mask or tracking rows. */
+    if (COMPOSITE_TRIGGER.test(text) &&
+        !COMPOSITE_MASK_GUARD.test(text) && clip && detail) {
+      const ci = parseCompositeIntent(text);
+      const layer = clip.composite?.layer ?? null;
+      const visTracks = detail.tracks
+        .filter((t) => t.kind !== "audio")
+        .sort((a, b) => a.position - b.position);
+      /* canonical layer order — track position asc = bottom→top. */
+      const ordered = detail.clips
+        .filter((c) => c.id !== clip.id)
+        .map((c) => ({ c, t: detail.tracks.find(
+            (x) => x.id === c.track_id)! }))
+        .filter((r) => r.t && r.t.kind !== "audio")
+        .sort((a, b) => b.t.position - a.t.position
+          || a.c.start_frames - b.c.start_frames);
+      const myTrack = detail.tracks.find(
+        (t) => t.id === clip.track_id);
+      const edges = new Map<string, string>();
+      for (const c of detail.clips) {
+        const l = c.composite?.layer;
+        if (c.id !== clip.id && l?.enabled && l.matte
+            && l.matte.mode !== "none" && l.matte.source_clip_id) {
+          edges.set(c.id, l.matte.source_clip_id);
+        }
+      }
+      /* candidates exclude cycle-closing edges — the same DAG rule
+       * composite.check_matte_graph enforces server-side. */
+      const reachesMe = (from: string) => {
+        let cur = from; const seen = new Set<string>([from]);
+        while (edges.has(cur)) {
+          cur = edges.get(cur)!;
+          if (cur === clip.id) return true;
+          if (seen.has(cur)) return false;
+          seen.add(cur);
+        }
+        return false;
+      };
+      const candidates = ordered
+        .filter((r) => !reachesMe(r.c.id))
+        .map((r) => ({ id: r.c.id,
+          label: `${r.t.name} · ${r.c.source_asset_id.slice(-6)}` }));
+      const myIdx = myTrack
+        ? visTracks.findIndex((t) => t.id === myTrack.id) : -1;
+      const laneClips = (tid: string | undefined) =>
+        tid ? detail.clips.filter((c) => c.track_id === tid) : [];
+      const belowLane = myIdx >= 0 ? visTracks[myIdx + 1] : undefined;
+      const aboveLane = myIdx >= 0 ? visTracks[myIdx - 1] : undefined;
+      const cPlan = planComposite(ci, {
+        clipId: clip.id,
+        hasLayer: !!layer,
+        layerEnabled: !!layer && layer.enabled !== false,
+        locked: !!layer?.locked,
+        blendMode: layer?.blend_mode ?? "normal",
+        matteMode: layer?.matte?.mode ?? "none",
+        belowId: laneClips(belowLane?.id)[0]?.id
+          ?? candidates[0]?.id ?? null,
+        aboveId: laneClips(aboveLane?.id)[0]?.id ?? null,
+        candidates,
+        timelineId: detail.id,
+        pin: { expected_timeline: { id: detail.id,
+          revision: detail.revision } },
+        rampFrames: Math.max(1,
+          Math.round(detail.fps_num / detail.fps_den)),
+      });
+      setParsed({ recipe: null, overrides: {},
+        understood: ci.understood,
+        issues: [...ci.issues, ...cPlan.issues] });
+      if (cPlan.ok) {
+        const discarded = discardAssistantStaged();
+        setCompositeStepProposal(null);
+        patchSession({
+          graphRequest: null, presetRequest: null,
+          spatialRequest: null, cameraRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null,
+          trackCamRequest: null, trackingWsRequest: null,
+          compositeRequest: {
+            label: cPlan.steps.map((s) => s.label).join(" → "),
+            recipe: cPlan.recipe!,
+            steps: cPlan.steps.map((s) => ({
+              label: s.label, command: s.command,
+              ...(s.ops ? { ops: s.ops.map((o) => ({ ...o })) } : {}),
+              ...(s.payload
+                ? { payload: { ...s.payload } } : {}),
+              ...(s.navTab ? { navTab: s.navTab } : {}),
+              ...(s.explain ? { explain: [...s.explain] } : {}),
+            })),
+            stepIndex: 0,
+            targetClipId: cPlan.targetClipId,
+            sourceClipId: cPlan.sourceClipId,
+            clipId: clip.id,
+            timelineId: detail.id },
+          note: discarded ?? cPlan.explain[0] ?? null,
           ...(discarded ? { stagedOpsJson: null } : {}) });
       }
       return;
@@ -1592,7 +1789,7 @@ export function AssistantPanel() {
           graphRequest: null, presetRequest: null,
           spatialRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          trackRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           maskRequest: {
             label: mPlan.steps.map((s) => s.label).join(" → "),
             ops: mPlan.ops.map((o) => ({ ...o })),
@@ -1762,7 +1959,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null,
           spatialRequest: null, followRequest: null,
-          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           cameraRequest: {
             label: cPlan.steps.map((s) => s.label).join(" → "),
             ops: cPlan.ops.map((o) => ({ ...o })),
@@ -1803,7 +2000,7 @@ export function AssistantPanel() {
         patchSession({
           graphRequest: null, presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           spatialRequest: {
             label: spPlan.steps.map((s) => s.label).join(" → "),
             geometry: spPlan.geometry as unknown as
@@ -1842,7 +2039,7 @@ export function AssistantPanel() {
         const first = all[0];
         patchSession({ presetRequest: null, cameraRequest: null,
           followRequest: null, previewRequest: null,
-          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+          trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
           graphRequest: {
             label: res.action.label,
             ops: res.action.ops as Record<string, unknown>[],
@@ -1875,7 +2072,7 @@ export function AssistantPanel() {
       const discarded = discardAssistantStaged();
       patchSession({ presetRequest: null, cameraRequest: null,
         followRequest: null, previewRequest: null,
-        trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+        trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
         graphRequest: {
           label: act.label,
           ops: act.ops as Record<string, unknown>[],
@@ -1904,7 +2101,7 @@ export function AssistantPanel() {
       recipeId: recipe,
       overrides: overrides as Record<string, unknown>,
       graphRequest: null, presetRequest: null, cameraRequest: null,
-      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null,
+      followRequest: null, previewRequest: null, trackRequest: null, maskRequest: null, trackCamRequest: null, trackingWsRequest: null, compositeRequest: null,
       note: discarded,
       ...(discarded ? { stagedOpsJson: null } : {}) });
   };
@@ -2763,6 +2960,125 @@ export function AssistantPanel() {
                 ) : (
                   <p className="mt-1 text-teal"
                     data-testid="assistant-trackws-done">
+                    plan complete — governed steps committed through
+                    preview; view steps applied as disclosed actions
+                  </p>
+                )}
+              </div>
+            )}
+            {/* AVEP-4-I5 — ordered compositing plan: governed
+                timeline.composite.* / anim.batch steps preview →
+                commit in order; presentation steps (navigate /
+                explain) apply directly as disclosed workspace
+                actions. */}
+            {session.compositeRequest && (
+              <div className="mt-2 rounded border border-line/60 bg-panel/50 p-2"
+                data-testid="assistant-composite-plan">
+                <p className="text-muted">
+                  {session.compositeRequest.label}
+                </p>
+                <ol className="mt-1 space-y-0.5 text-muted">
+                  {session.compositeRequest.steps.map((s, i) => (
+                    <li key={i}
+                      data-testid={`assistant-composite-step-${i}`}
+                      className={i === session.compositeRequest!.stepIndex
+                        ? "text-fg" : i < session.compositeRequest!.stepIndex
+                          ? "text-faint line-through" : "text-faint"}>
+                      {i + 1}. {s.label}
+                      {s.command === null ? " (view)" : ""}
+                      {i < session.compositeRequest!.stepIndex
+                        ? " — applied" : ""}
+                    </li>
+                  ))}
+                </ol>
+                {session.compositeRequest.stepIndex <
+                  session.compositeRequest.steps.length ? (
+                  <>
+                    {clip &&
+                      clip.id !== session.compositeRequest.clipId ? (
+                      <p className="mt-1 text-amber-300"
+                        data-testid="assistant-composite-stale">
+                        this plan was staged for clip{" "}
+                        {session.compositeRequest.clipId} — the selected
+                        clip changed; it is never retargeted silently.
+                        Reselect that clip to continue, or cancel.
+                      </p>
+                    ) : (
+                    <>
+                    {compositeStepProposal && (
+                      <div className="mt-1.5 rounded border border-amber/50 bg-amber/5 p-1.5"
+                        data-testid="assistant-composite-step-preview">
+                        <p className="text-amber-200">
+                          {compositeStepProposal.summary}
+                        </p>
+                        {(compositeStepProposal.warnings ?? [])
+                          .map((w, i) => (
+                            <p key={i} className="mt-0.5 text-amber-300">
+                              {w}</p>
+                          ))}
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex gap-1">
+                      {session.compositeRequest.steps[
+                        session.compositeRequest.stepIndex]
+                        .command === null ? (
+                        <button disabled={busy}
+                          onClick={execCompositePresentation}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-composite-step-apply">
+                          Apply step {session.compositeRequest.stepIndex + 1}
+                        </button>
+                      ) : compositeStepProposal ? (
+                        <button disabled={busy}
+                          onClick={applyCompositeStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-composite-step-apply">
+                          Apply step {session.compositeRequest.stepIndex + 1}
+                        </button>
+                      ) : (
+                        <button disabled={busy}
+                          onClick={previewCompositeStep}
+                          className="rounded bg-action px-2.5 py-1 text-ink disabled:opacity-40"
+                          data-testid="assistant-composite-step-preview-btn">
+                          Preview step {
+                            session.compositeRequest.stepIndex + 1} — {
+                            session.compositeRequest.steps[
+                              session.compositeRequest.stepIndex].label}
+                        </button>
+                      )}
+                      {compositeStepProposal && (
+                        <button disabled={busy}
+                          onClick={() => setCompositeStepProposal(null)}
+                          className="rounded border border-line px-2.5 py-1 text-muted">
+                          Back
+                        </button>
+                      )}
+                    </div>
+                    </>
+                    )}
+                    <div className="mt-1 flex items-center gap-2">
+                      <button disabled={busy}
+                        onClick={cancelCompositePlan}
+                        className="rounded border border-line px-2 py-0.5
+                          text-faint hover:text-red-300
+                          disabled:opacity-40"
+                        data-testid="assistant-composite-cancel">
+                        Cancel plan
+                      </button>
+                      {session.compositeRequest.stepIndex > 0 && (
+                        <span className="text-faint"
+                          data-testid="assistant-composite-partial">
+                          partial —{" "}
+                          {session.compositeRequest.stepIndex} of{" "}
+                          {session.compositeRequest.steps.length}{" "}
+                          steps applied
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1 text-teal"
+                    data-testid="assistant-composite-done">
                     plan complete — governed steps committed through
                     preview; view steps applied as disclosed actions
                   </p>

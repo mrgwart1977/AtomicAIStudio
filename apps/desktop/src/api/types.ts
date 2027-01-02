@@ -322,6 +322,9 @@ export interface CommandProposal {
   resolved_anim?: { operations: AnimEffect[]; clips: string[] } | null;
   /** AVEP-3-I1 — staged spatial binding effects the approval shows. */
   resolved_spatial?: { operations: SpatialEffect[] } | null;
+  /** AVEP-4-I5 — timeline.composite.* commands: the staged composite
+   * effects the approval shows (identical planner commit runs). */
+  resolved_composite?: { operations: CompositeEffect[] } | null;
   /** AVEP-4-I1 — track.* commands: the resolved track admission state
    * pinned via expected_track_revision at commit. create: the
    * resolved kind/source/clip/timeline; ops/update/delete/apply: the
@@ -1835,6 +1838,10 @@ export interface TimelineClip {
    * ({version, camera|null, assignment|null, source}); an enabled
    * committed camera is honest refusal state for preview/export. */
   camera?: ClipCameraState | null;
+  /** AVEP-4-I5 — persisted composite/v1 layer state
+   * ({version, layer|null}); layer=null is the inert neutral state
+   * (byte-identical legacy render path). */
+  composite?: ClipCompositeState | null;
   shot_id: string | null;
   scene_id: string | null;
   created_at: string;
@@ -1951,6 +1958,56 @@ export interface SpatialBindingRow {
 export interface ClipSpatialState {
   version: number;
   binding: SpatialBindingRow | null;
+}
+
+/** AVEP-4-I5 — composite/v1 blend modes (composite.py BLEND_MODES).
+ * `normal` renders through the legacy overlay node; the other seven
+ * render through the blend core. */
+export type CompositeBlendMode =
+  | "normal" | "multiply" | "screen" | "overlay"
+  | "darken" | "lighten" | "add" | "difference";
+
+/** AVEP-4-I5 — composite/v1 track-matte modes; `none` carries no
+ * source. `*_inv` negates the sampled matte. */
+export type CompositeMatteMode =
+  | "none" | "alpha" | "alpha_inv" | "luma" | "luma_inv";
+
+/** AVEP-4-I5 — the layer's committed matte binding
+ * (composite/v1 matte sub-document). */
+export interface CompositeMatte {
+  mode: CompositeMatteMode;
+  source_clip_id: string | null;
+}
+
+/** AVEP-4-I5 — one clip's composite/v1 layer state as persisted on
+ * composite_layers rows. `enabled:false` renders the clip through the
+ * byte-identical legacy path; `locked` is edit protection only —
+ * render-inert by contract. */
+export interface CompositeLayerRow {
+  version: number;
+  enabled: boolean;
+  blend_mode: CompositeBlendMode;
+  locked: boolean;
+  matte: CompositeMatte;
+}
+
+export interface ClipCompositeState {
+  version: number;
+  layer: CompositeLayerRow | null;
+}
+
+/** AVEP-4-I5 — one staged composite effect the approval shows
+ * (resolved_composite.operations[]). */
+export interface CompositeEffect {
+  op: string;
+  clip_id: string;
+  enabled?: boolean;
+  blend_mode?: CompositeBlendMode;
+  locked?: boolean;
+  mode?: CompositeMatteMode;
+  source_clip_id?: string | null;
+  creates?: boolean;
+  before?: unknown;
 }
 
 /** AVEP-3-I3 — a cameraspec/v1 keyframe. Persisted keys carry their

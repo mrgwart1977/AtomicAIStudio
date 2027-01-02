@@ -241,6 +241,56 @@ def _audible(track: dict, solo_set: set[str]) -> bool:
     return not solo_set or track["id"] in solo_set
 
 
+def _video_entry(c: dict, t: dict, start: Fraction, extent: Fraction,
+                 tl_fps: Fraction, src_fps: Fraction,
+                 probes: dict[str, dict]) -> dict:
+    """One video-lane plan entry — the clip's composite instruction:
+    timeline window, source trim window, committed anim/spatial/mask/
+    composite state and pinned source geometry. Used for composited
+    clips and for matte-source-only clips alike."""
+    src = c.get("source") or {}
+    in_f, out_f = int(c["in_frame"]), int(c["out_frame"])
+    in_s = Fraction(in_f) / src_fps
+    dur_s = Fraction(out_f - in_f) / src_fps
+    occ_end = _ceil(start + extent)  # lane occupancy rule (ceil)
+    probe = probes.get(c["clip_id"]) or {}
+    has_audio = bool(probe.get("audio"))
+    return {
+        "clip_id": c["clip_id"], "sha256": c["sha256"],
+        "track_position": int(t["position"]),
+        "muted": bool(t.get("muted")),
+        "start_frame": int(start),
+        "occ_end_frame": occ_end,
+        "tl_start_s": start / tl_fps,
+        "tl_end_s": (start + extent) / tl_fps,
+        "in_s": in_s, "dur_s": dur_s,
+        "has_audio": has_audio,
+        # I6 — committed animation state + the geometry the render
+        # expressions evaluate against. `anim_cf0` is the clip-local
+        # frame at stream position 0 (0 here; staged subplans
+        # rebase it when a clip's stream starts mid-clip).
+        "animation": c.get("animation"),
+        # AVEP-3-I1 — committed spatial binding state. An ENABLED
+        # binding renders through the canonical delta composition
+        # (I5): pinned geometry + evaluated-frame leaves under the
+        # shared evaluation bound; disabled/absent stays inert.
+        "spatial": c.get("spatial"),
+        # AVEP-4-I2 — resolved maskstack/v1 (null without masks);
+        # enabled masks render through the canonical alpha
+        # pipeline via a generated mask stream + alphamerge.
+        "masks": c.get("masks"),
+        # AVEP-4-I5 — resolved composite/v1 layer state (null layer
+        # when the clip carries none → inert neutral path).
+        "composite": c.get("composite"),
+        "in_frame": in_f,
+        "src_fps_num": src_fps.numerator,
+        "src_fps_den": src_fps.denominator,
+        "src_w": int(src.get("width") or 0),
+        "src_h": int(src.get("height") or 0),
+        "anim_cf0": 0,
+    }
+
+
 def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
     """Resolve an `ade-edl/2` document into render instructions.
 
@@ -255,10 +305,17 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
                 if t.get("solo") and t.get("kind") != "overlay"}
     out_clips: list[dict[str, Any]] = []
     audio_clips: dict[str, dict[str, Any]] = {}
+    hidden_clips: dict[str, tuple[dict, dict]] = {}
     end_frames = Fraction(0)
     for c in edl.get("clips") or []:
         t = tracks.get(c.get("track_id"))
         if t is None or not t.get("visible", True):
+            # AVEP-4-I5 — hidden-lane video clips are still admissible
+            # matte sources: their evaluated streams emit but never
+            # composite (and never contribute audio — the hidden-lane
+            # contract is unchanged).
+            if t is not None and t.get("kind") != "audio":
+                hidden_clips[c["clip_id"]] = (c, t)
             continue  # hidden lanes contribute nothing at all
         src = c.get("source") or {}
         src_fps = Fraction(int(src.get("fps_num") or tb["num"]),
@@ -287,51 +344,18 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
                     c, t, start, extent, rate)
             continue
         # video lane — picture composites; embedded audio joins the mix
-        in_s = Fraction(in_f) / src_fps
-        dur_s = Fraction(out_f - in_f) / src_fps
-        occ_end = _ceil(start + extent)  # lane occupancy rule (ceil)
-        probe = probes.get(c["clip_id"]) or {}
-        has_audio = bool(probe.get("audio"))
-        entry = {
-            "clip_id": c["clip_id"], "sha256": c["sha256"],
-            "track_position": int(t["position"]),
-            "muted": bool(t.get("muted")),
-            "start_frame": int(start),
-            "occ_end_frame": occ_end,
-            "tl_start_s": start / tl_fps,
-            "tl_end_s": (start + extent) / tl_fps,
-            "in_s": in_s, "dur_s": dur_s,
-            "has_audio": has_audio,
-            # I6 — committed animation state + the geometry the render
-            # expressions evaluate against. `anim_cf0` is the clip-local
-            # frame at stream position 0 (0 here; staged subplans
-            # rebase it when a clip's stream starts mid-clip).
-            "animation": c.get("animation"),
-            # AVEP-3-I1 — committed spatial binding state. An ENABLED
-            # binding renders through the canonical delta composition
-            # (I5): pinned geometry + evaluated-frame leaves under the
-            # shared evaluation bound; disabled/absent stays inert.
-            "spatial": c.get("spatial"),
-            # AVEP-4-I2 — resolved maskstack/v1 (null without masks);
-            # enabled masks render through the canonical alpha
-            # pipeline via a generated mask stream + alphamerge.
-            "masks": c.get("masks"),
-            "in_frame": in_f,
-            "src_fps_num": src_fps.numerator,
-            "src_fps_den": src_fps.denominator,
-            "src_w": int(src.get("width") or 0),
-            "src_h": int(src.get("height") or 0),
-            "anim_cf0": 0,
-        }
+        entry = _video_entry(c, t, start, extent, tl_fps, src_fps,
+                             probes)
         anim_render.check_clip_renderable(entry, tl_fps,
                                           paths=edl.get("paths"))
         out_clips.append(entry)
+        has_audio = entry["has_audio"]
         if has_audio and audible:
             audio_clips[c["clip_id"]] = {
                 "clip_id": c["clip_id"], "sha256": c["sha256"],
                 "embedded": True,
-                "in_s": in_s, "dur_s": dur_s, "tl_start_s":
-                    start / tl_fps,
+                "in_s": entry["in_s"], "dur_s": entry["dur_s"],
+                "tl_start_s": start / tl_fps,
                 "start_tl": start,
                 "track_db": float(t.get("gain_db") or 0.0),
                 "clip_db": 0.0, "automation": [], "xf": None,
@@ -344,6 +368,42 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
                 "track_auto_interp": str(t.get("automation_interp")
                                          or "linear"),
             }
+    # AVEP-4-I5 — matte-source resolution + admission: every ENABLED
+    # composite layer's matte reference must resolve to a clip on this
+    # timeline and the dependency graph must be acyclic — a committed
+    # invalid matte is a typed refusal, never silently ignored.
+    from app.domain import composite as _comp
+    all_ids = {c["clip_id"] for c in edl.get("clips") or []}
+    _comp.admission_check(out_clips, all_ids)
+    visible_ids = {e["clip_id"] for e in out_clips}
+    matte_clips: list[dict[str, Any]] = []
+    for e in out_clips:
+        layer = (e.get("composite") or {}).get("layer")
+        if not layer or not layer.get("enabled", True):
+            continue
+        sid = _comp.matte_reference(layer)
+        if sid is None or sid in visible_ids:
+            continue
+        hc = hidden_clips.get(sid)
+        if hc is None:
+            continue  # audio-lane or dangling — admission_check
+            # already refused dangling refs; audio kinds never
+            # reach here (bind-time refusal + lane check below).
+        hc_doc, hc_track = hc
+        src = hc_doc.get("source") or {}
+        src_fps = Fraction(int(src.get("fps_num") or tb["num"]),
+                           int(src.get("fps_den") or tb["den"]))
+        mentry = _video_entry(
+            hc_doc, hc_track,
+            Fraction(int(hc_doc["start_frames"])),
+            Fraction(hc_doc["timeline_frames"]["num"],
+                     hc_doc["timeline_frames"]["den"]),
+            tl_fps, src_fps, probes)
+        mentry["matte_only"] = True
+        anim_render.check_clip_renderable(mentry, tl_fps,
+                                          paths=edl.get("paths"))
+        matte_clips.append(mentry)
+        visible_ids.add(sid)
     # Crossfades — only satisfied records on audible lanes extend the
     # pair's streams; an unsatisfied record there fails closed.
     for x in edl.get("crossfades") or []:
@@ -392,6 +452,10 @@ def composite_plan(edl: dict, probes: dict[str, dict]) -> dict:
             # mask bindings (immutable render authority, same class
             # as pinned paths).
             "mask_tracks": edl.get("mask_tracks") or {},
+            # AVEP-4-I5 — evaluated-stream-only matte sources (hidden-
+            # lane clips referenced by enabled mattes): emitted for
+            # matte sampling, never composited, never audible.
+            "matte_clips": matte_clips,
             "tl_frame_origin": 0}
 
 
@@ -501,6 +565,60 @@ def composite_canvas(plan: dict, profile: str,
             "profile": profile}
 
 
+def _blend_core(cur: str, lay: str, i: int, ffmode: str,
+                out: str) -> list[str]:
+    """AVEP-4-I5 — the separable-blend source-over core.
+
+    For source layer ``lay`` (full-canvas RGBA, straight alpha) over
+    accumulated backdrop ``cur``, emits the W3C/PDF separable-blend
+    compositing decomposition in qualified ffmpeg primitives only:
+
+      Co = αb·Cb·(1−αs) + αs·Cs·(1−αb) + αs·αb·B(Cb, Cs)
+      αo = αs + αb·(1−αs)   [= screen(αs, αb)]
+
+    t3/t2/t1 are the three terms; ``blend`` supplies B, the alpha
+    multiplies and the alpha union; ``alphamerge`` rejoins. Straight-
+    alpha throughout — blend functions never see premultiplied color.
+    Both inputs are full-canvas, timeline-anchored streams, so every
+    pair is frame-synchronous; a fully-transparent layer (outside its
+    window) yields identity passthrough by construction.
+    """
+    # NB every label must have exactly ONE consumer: ffmpeg's graph
+    # parser silently rebinds a twice-used label and the shared frame
+    # buffer is then clobbered by in-place filter writes. cbr/csr feed
+    # two blends each, so both go through an explicit split tap.
+    return [
+        f"[{cur}]format=rgba,split=2[cbb{i}][cba{i}]",
+        f"[cba{i}]alphaextract,format=rgb24,split=4"
+        f"[ab1{i}][ab2{i}][ab3{i}][ab4{i}]",
+        f"[cbb{i}]format=rgb24,split=2[cbrB{i}][cbrT{i}]",
+        f"[{lay}]split=2[csb{i}][csa{i}]",
+        f"[csa{i}]alphaextract,format=rgb24,split=4"
+        f"[as1{i}][as2{i}][as3{i}][as4{i}]",
+        f"[csb{i}]format=rgb24,split=2[csrB{i}][csrT{i}]",
+        # ffmpeg blend input0 = TOP, input1 = BOTTOM — B(Cb,Cs) wants
+        # the source layer on top for normal/darken/lighten/difference.
+        # EXCEPTION 'overlay': ffmpeg overlays with the TOP as the
+        # reference while W3C references the BACKDROP — Cb goes on top.
+        f"[{('cbrB' if ffmode == 'overlay' else 'csrB')}{i}]"
+        f"[{('csrB' if ffmode == 'overlay' else 'cbrB')}{i}]"
+        f"blend=all_mode='{ffmode}'[B{i}]",
+        f"[B{i}][as1{i}]blend=all_mode='multiply'[B1{i}]",
+        f"[B1{i}][ab1{i}]blend=all_mode='multiply'[t1{i}]",
+        f"[ab2{i}]negate[abn{i}]",
+        f"[csrT{i}][as2{i}]blend=all_mode='multiply'[c2{i}]",
+        f"[c2{i}][abn{i}]blend=all_mode='multiply'[t2{i}]",
+        f"[as3{i}]negate[asn{i}]",
+        f"[cbrT{i}][ab3{i}]blend=all_mode='multiply'[c3{i}]",
+        f"[c3{i}][asn{i}]blend=all_mode='multiply'[t3{i}]",
+        f"[t1{i}][t2{i}]blend=all_mode='addition'[s12{i}]",
+        f"[s12{i}][t3{i}]blend=all_mode='addition'[rgb{i}]",
+        f"[as4{i}][ab4{i}]blend=all_mode='screen'[ao{i}]",
+        f"[rgb{i}]format=rgba[rgba{i}]",
+        f"[rgba{i}][ao{i}]alphamerge[{out}]",
+    ]
+
+
 def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
                          canvas: dict, crf: int, out_path: str,
                          encoder: str = "libx264",
@@ -535,10 +653,14 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     dur = plan["program_frames"] / tl_fps
     dur_s = _flt(float(dur))
     clips = plan["clips"]
+    # AVEP-4-I5 — matte-source-only clips emit evaluated streams but
+    # never composite; they consume inputs/splits like any other.
+    mclips = plan.get("matte_clips") or []
+    allv = clips + mclips
     a_inputs = plan.get("audio_clips") or []
     # dedupe -i by resolved path; count stream consumers per input
     need: dict[str, dict[str, int]] = {}
-    for c in clips:
+    for c in allv:
         need.setdefault(paths[c["clip_id"]], {"v": 0, "a": 0})["v"] += 1
     for a in a_inputs:
         need.setdefault(paths[a["clip_id"]], {"v": 0, "a": 0})["a"] += 1
@@ -551,7 +673,7 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
     # input per mask-enabled clip (the adapter writes them into the
     # job work dir). Index-ordered after every source input.
     mask_paths = mask_paths or {}
-    masked = [c for c in clips
+    masked = [c for c in allv
               if mask_paths.get(c["clip_id"])
               and any(m.get("enabled", True)
                       for m in ((c.get("masks") or {})
@@ -584,10 +706,51 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
         k = ac[p]; ac[p] += 1
         return f"sa{uidx[p]}_{k}"
 
+    # ── AVEP-4-I5 layer analysis (before emission) ────────────────
+    # matte_src: matted clip_id -> matte-source clip_id (ENABLED
+    # layers only — disabled state is inert). norm_needed: clips whose
+    # evaluated stream must normalize to full-canvas RGBA — core-mode
+    # layers (blend/matte active) and every matte source.
+    from app.domain import composite as _comp
+    layer_of = {c["clip_id"]: (c.get("composite") or {}).get("layer")
+                for c in allv}
+    matte_src: dict[str, str] = {}
+    for c in clips:
+        st = layer_of[c["clip_id"]]
+        if st and st.get("enabled", True):
+            sid = _comp.matte_reference(st)
+            if sid:
+                matte_src[c["clip_id"]] = sid
+    norm_needed = set(matte_src.values()) | {
+        c["clip_id"] for c in clips
+        if _comp.layer_needs_core(layer_of[c["clip_id"]])}
+
     parts.append(
         f"color=c=black:s={W}x{H}:r={fps}:d={dur_s},format=yuv420p[base]")
-    cur = "base"
-    for i, c in enumerate(clips):
+    # ── Phase A: evaluated layer streams ──────────────────────────
+    # Every clip's canonical evaluated stream [cv{i}] emits first —
+    # labels exist before ANY composition consumption regardless of
+    # stack order (matte references can point up or down the stack).
+    #
+    # Link discipline: ffmpeg's graph parser does not error on a label
+    # consumed by two filters — the second consumer silently reads a
+    # clobbered shared buffer (blend/negate write in place when the
+    # frame appears unreferenced). Every fan-out therefore goes
+    # through an explicit split whose taps are queued in eval_taps /
+    # norm_taps and popped in deterministic consumption order:
+    #   eval taps: [0] = canvas normalization (if needed), [1] = the
+    #              plain-overlay composition in phase B.
+    #   norm taps: [0] = the clip's own blend/matte composition,
+    #              [1..] = each matted layer that samples it as a
+    #              matte source (popped at the referencing layer's
+    #              composition turn, in stack order).
+    clip_ids = {c["clip_id"] for c in clips}
+    matte_use: dict[str, int] = {}
+    for s in matte_src.values():
+        matte_use[s] = matte_use.get(s, 0) + 1
+    eval_taps: dict[str, list[str]] = {}
+    norm_taps: dict[str, list[str]] = {}
+    for i, c in enumerate(allv):
         in_s = float(c["in_s"])
         end_s = float(c["in_s"] + c["dur_s"])
         # I6 — committed animation renders through the geq inverse-
@@ -638,18 +801,107 @@ def build_composite_argv(ffmpeg: str, plan: dict, paths: dict[str, str],
                 # origin (eof_action=pass).
                 f"setpts=PTS-STARTPTS+{_flt(c['tl_start_s'])}/TB,"
                 f"fps={fps},{tail}[c{i}]")
+        cid = c["clip_id"]
+        euse = (1 if cid in norm_needed else 0) + (
+            1 if cid in clip_ids
+            and not _comp.layer_needs_core(layer_of[cid]) else 0)
+        if euse > 1:
+            taps = [f"cv{i}_{k}" for k in range(euse)]
+            parts.append(f"[c{i}]split={euse}" + "".join(
+                f"[{t}]" for t in taps))
+            eval_taps[cid] = taps
+        else:
+            eval_taps[cid] = [f"c{i}"]
+        if cid in norm_needed and (
+                matte_use.get(cid, 0) or
+                (cid in clip_ids
+                 and _comp.layer_needs_core(layer_of[cid]))):
+            # Canvas normalization for the blend/matte stage: the
+            # evaluated frame composites onto a transparent canvas at
+            # its qualified placement — a full-program stream whose
+            # alpha is 0 outside the clip's presentation window. This
+            # is the matte-source sample AND the blend-core input.
+            pos = "x=0:y=0" if achain is not None else \
+                "x=(main_w-overlay_w)/2:y=(main_h-overlay_h)/2"
+            parts.append(
+                f"color=c=black@0.0:s={W}x{H}:r={fps}:d={dur_s},"
+                f"format=rgba[tb{i}]")
+            parts.append(
+                f"[tb{i}][{eval_taps[cid].pop(0)}]overlay={pos}:"
+                f"eof_action=pass:"
+                f"enable='gte(n,{c['start_frame']})"
+                f"*lt(n,{c['occ_end_frame']})'[cnn{i}]")
+            nuse = (1 if cid in clip_ids
+                    and _comp.layer_needs_core(layer_of[cid]) else 0) \
+                + matte_use.get(cid, 0)
+            if nuse > 1:
+                taps = [f"cn{i}_{k}" for k in range(nuse)]
+                parts.append(f"[cnn{i}]split={nuse}" + "".join(
+                    f"[{t}]" for t in taps))
+                norm_taps[cid] = taps
+            elif nuse == 1:
+                norm_taps[cid] = [f"cnn{i}"]
+    # ── Phase B: ordered composition ──────────────────────────────
+    cur = "base"
+    for i, c in enumerate(clips):
+        cid = c["clip_id"]
+        st = layer_of[cid]
         nxt = "v" if i == len(clips) - 1 else f"o{i}"
-        # Frame-index window [S, E): n is the output frame number at the
-        # timeline rate — exact, no float-second boundary leak.
-        # Animated clips already sit on a full-canvas RGBA frame — the
-        # overlay position is the canvas origin (the geq remap carries
-        # the whole placement + transform).
-        pos = "x=0:y=0" if achain is not None else \
-            "x=(main_w-overlay_w)/2:y=(main_h-overlay_h)/2"
-        parts.append(
-            f"[{cur}][c{i}]overlay={pos}:eof_action=pass:"
-            f"enable='gte(n,{c['start_frame']})"
-            f"*lt(n,{c['occ_end_frame']})'[{nxt}]")
+        achain = anim_render.clip_chain(c, canvas, tl_fps,
+                                        paths=plan.get("paths"))
+        if not _comp.layer_needs_core(st):
+            pos = "x=0:y=0" if achain is not None else \
+                "x=(main_w-overlay_w)/2:y=(main_h-overlay_h)/2"
+            # Frame-index window [S, E): n is the output frame number
+            # at the timeline rate — exact, no float-second leak.
+            parts.append(
+                f"[{cur}][{eval_taps[cid].pop(0)}]overlay={pos}:"
+                f"eof_action=pass:"
+                f"enable='gte(n,{c['start_frame']})"
+                f"*lt(n,{c['occ_end_frame']})'[{nxt}]")
+            cur = nxt
+            continue
+        lay = norm_taps[cid].pop(0)
+        sid = matte_src.get(cid)
+        if sid:
+            # Per-layer matte evaluation: the source's evaluated
+            # canvas-space stream (pre its own matte application)
+            # multiplies the layer's alpha — alpha uses the source's
+            # alpha channel; luma uses its declared BT.601 gray;
+            # *_inv negates. The matte is fully transparent outside
+            # the source's window — the layer contributes nothing.
+            # A source outside this stage window emits no stream —
+            # the matte is uniformly transparent here (deterministic
+            # "no matte signal" semantics).
+            mm = st["matte"]["mode"]
+            extract = ("alphaextract" if mm.startswith("alpha")
+                       else "format=gray")
+            inv = ",negate" if mm.endswith("_inv") else ""
+            parts.append(f"[{lay}]format=rgba,split=2[cxa{i}][cxb{i}]")
+            parts.append(f"[cxa{i}]alphaextract[al{i}]")
+            if norm_taps.get(sid):
+                parts.append(
+                    f"[{norm_taps[sid].pop(0)}]{extract}{inv}[m{i}]")
+            elif inv:
+                parts.append(
+                    f"color=c=white:s={W}x{H}:r={fps}:d={dur_s},"
+                    f"format=gray[m{i}]")
+            else:
+                parts.append(
+                    f"color=c=black:s={W}x{H}:r={fps}:d={dur_s},"
+                    f"format=gray[m{i}]")
+            parts.append(
+                f"[al{i}][m{i}]blend=all_mode='multiply'[am{i}]")
+            parts.append(f"[cxb{i}][am{i}]alphamerge[cm{i}]")
+            lay = f"cm{i}"
+        # Every core layer — matted or blended — composes through the
+        # separable Porter-Duff core in straight-alpha rgb24: for
+        # 'normal' the terms collapse to exact source-over (B=Cs), and
+        # unlike `overlay` no yuv420p chroma subsampling is applied to
+        # the secondary — the matte edge keeps full fidelity.
+        mode = st.get("blend_mode", "normal")
+        parts += _blend_core(cur, lay, i,
+                             _comp.BLEND_TO_FFMPEG[mode], nxt)
         cur = nxt
     # AVEP-3-I5 — the virtual camera is the POST-composite stage: the
     # composed frame remaps through the per-frame inverse camera
@@ -911,7 +1163,8 @@ def stage_windows(plan: dict, clip_paths: dict[str, str],
         max_inputs = STAGE_MAX_INPUTS
     tl_fps = Fraction(plan["fps_num"], plan["fps_den"])
     events: list[tuple[Fraction, Fraction, str]] = []
-    for c in plan["clips"]:
+    # AVEP-4-I5 — matte-source-only clips consume stage inputs too.
+    for c in plan["clips"] + (plan.get("matte_clips") or []):
         events.append((Fraction(c["start_frame"]),
                        Fraction(c["occ_end_frame"]),
                        clip_paths[c["clip_id"]]))
@@ -977,7 +1230,12 @@ def stage_subplan(plan: dict, F: int, M: int) -> dict:
     tl_fps = Fraction(plan["fps_num"], plan["fps_den"])
     Ff, Mf = Fraction(F), Fraction(M)
     clips: list[dict[str, Any]] = []
-    for c in plan["clips"]:
+    matte_clips: list[dict[str, Any]] = []
+    # AVEP-4-I5 — matte-source-only entries rebase identically: a
+    # layer in the window sampling a source that crosses the boundary
+    # sees the identical evaluated stream (occupancy clipped to the
+    # window, stream anchors shifted by the skip).
+    for c in plan["clips"] + (plan.get("matte_clips") or []):
         s, e = Fraction(c["start_frame"]), Fraction(c["occ_end_frame"])
         if e <= Ff or s >= Mf:
             continue
@@ -995,7 +1253,10 @@ def stage_subplan(plan: dict, F: int, M: int) -> dict:
         # I6 — clip-local animation frame at this stage's stream
         # position 0 = consumed clip-local frames (integer tl frames).
         nc["anim_cf0"] = int(c.get("anim_cf0") or 0) + int(skip)
-        clips.append(nc)
+        if c.get("matte_only"):
+            matte_clips.append(nc)
+        else:
+            clips.append(nc)
     audio: list[dict[str, Any]] = []
     for a in plan.get("audio_clips") or []:
         na = dict(a)
@@ -1053,6 +1314,7 @@ def stage_subplan(plan: dict, F: int, M: int) -> dict:
             "camera_ctx": plan.get("camera_ctx"),
             "camera_eval": plan.get("camera_eval"),
             "mask_tracks": plan.get("mask_tracks"),
+            "matte_clips": matte_clips,
             "tl_frame_origin": F}
 
 

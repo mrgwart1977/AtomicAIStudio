@@ -247,7 +247,7 @@ def track_snapshot(t: TimelineTrack) -> dict[str, Any]:
 
 
 def clip_snapshot(session: Session, c: TimelineClip) -> dict[str, Any]:
-    from app.domain import anim_store, spatial_store
+    from app.domain import anim_store, composite_store, spatial_store
     return {
         "id": c.id,
         # I2 — persisted animation state (channels + origin); empty
@@ -257,6 +257,10 @@ def clip_snapshot(session: Session, c: TimelineClip) -> dict[str, Any]:
         # snapshot stores null when the clip is unbound (inert state).
         "spatial": spatial_store.clip_spatial_state(
             session, c.id)["binding"],
+        # AVEP-4-I5 — persisted composite layer (composite/v1); null
+        # when the clip carries no compositing state (inert neutral).
+        "composite": composite_store.clip_composite_state(
+            session, c.id)["layer"],
         "track_id": c.track_id,
         "position": c.position,
         "start_frames": c.start_frames,
@@ -1004,6 +1008,13 @@ def duplicate_timeline(session: Session, tl: Timeline, *,
         # project → same path rows shared).
         spatial_store.copy_clip_spatial(session, tl.project_id,
                                         old_id, nid)
+    # AVEP-4-I5 — composite layers copy with the clip; matte-source
+    # references remap through the clip map (every clip on the
+    # duplicated timeline is in it).
+    from app.domain import composite_store
+    for old_id, nid in clip_map.items():
+        composite_store.copy_clip_composite(session, tl.project_id,
+                                            old_id, nid, clip_map)
     for x in list_crossfades(session, tl.id):
         session.add(TimelineCrossfade(
             id=new_id(), project_id=tl.project_id, timeline_id=dup.id,
@@ -1159,11 +1170,19 @@ def _restore_snapshot(session: Session, tl: Timeline,
     # unbound state).
     snap_spatial = {c.get("id"): c.get("spatial") for c in snap_clips
                     if c.get("id")}
+    # AVEP-4-I5 — reconcile each restored clip's composite layer the
+    # same way (a snapshot predating compositing restores the absent-
+    # row inert state).
+    snap_composite = {c.get("id"): c.get("composite") for c in snap_clips
+                      if c.get("id")}
+    from app.domain import composite_store
     for c in list_clips(session, tl.id):
         anim_store.restore_clip_animation(
             session, c, snap_anim.get(c.id))
         spatial_store.restore_clip_spatial(
             session, c, snap_spatial.get(c.id))
+        composite_store.restore_clip_composite(
+            session, c, snap_composite.get(c.id))
     _renumber(session, tl.id)
     # N2-D — restore the crossfade set to the snapshot exactly:
     # records absent from the snapshot are dropped, missing ones are
@@ -1519,6 +1538,12 @@ def remove_clip(session: Session, tl: Timeline, clip: TimelineClip, *,
     anim_store.delete_clip_animation(session, clip.id)
     # AVEP-3-I1 — the clip's spatial binding goes with it.
     spatial_store.delete_clip_spatial(session, clip.id)
+    # AVEP-4-I5 — the clip's composite layer goes with it. Other
+    # layers' matte references to this clip intentionally dangle —
+    # a deleted source is a declared unavailable state (typed
+    # admission refusal), never a silent cleanup.
+    from app.domain import composite_store
+    composite_store.delete_clip_composite(session, clip.id)
     if ripple_scope is not None and track is not None:
         scope = _check_ripple_scope(ripple_scope)
         occ_end = _ceil_end(clip, tl)
@@ -1730,6 +1755,11 @@ def duplicate_clip(session: Session, tl: Timeline, clip: TimelineClip,
     # path row is shared — geometry is reusable).
     spatial_store.copy_clip_spatial(session, clip.project_id,
                                     clip.id, nc.id)
+    # AVEP-4-I5 — the composite layer copies too (new row id; the
+    # matte source is untouched — clip duplication does not remap).
+    from app.domain import composite_store
+    composite_store.copy_clip_composite(session, clip.project_id,
+                                        clip.id, nc.id)
     _renumber(session, tl.id)
     _touch(session, tl, command_id=command_id, summary="Duplicated clip")
     return nc
@@ -1899,6 +1929,11 @@ def split_clip(session: Session, tl: Timeline, clip: TimelineClip, *,
     spatial_store.on_split(session, clip, right,
                            Fraction(tl.fps_num, tl.fps_den),
                            at_tl=at, src_at=clip.in_frame + off_i)
+    # AVEP-4-I5 — the composite layer splits the same way: the right
+    # fragment is a new row sharing the same matte reference.
+    from app.domain import composite_store
+    composite_store.on_split(session, clip, right,
+                             tl_fps=Fraction(tl.fps_num, tl.fps_den))
     _renumber(session, tl.id)
     _touch(session, tl, command_id=command_id, summary="Split clip")
     return right
@@ -2114,7 +2149,8 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
     (track position, start_frames, id); gaps are computed per lane as
     integer frames between consecutive clip ends."""
     tracks = list_tracks(session, tl.id)
-    from app.domain import anim_store, mask_store, spatial_store
+    from app.domain import (
+        anim_store, composite_store, mask_store, spatial_store)
     tracks_out = [{
         "id": t.id, "kind": t.kind, "position": t.position,
         "name": t.name, "visible": t.visible, "locked": t.locked,
@@ -2198,6 +2234,13 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
                 # camera when unassigned). An ENABLED camera renders
                 # through the I5 post-composite program.
                 "camera": _clip_camera_state(session, tl, c),
+                # AVEP-4-I5 — resolved composite/v1 layer state (null
+                # layer when the clip carries none). Enabled
+                # compositing renders through the ARCH-B blend/matte
+                # stage; the matte-source identities it references
+                # are pinned below.
+                "composite": composite_store.clip_composite_state(
+                    session, c.id),
                 "source": {
                     "fps_num": c.src_fps_num, "fps_den": c.src_fps_den,
                     "frames": c.src_frames,
@@ -2323,6 +2366,32 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
     for c in clips_out:
         _pin_trackcamera_tracks(c.get("camera"))
     _pin_trackcamera_tracks(cam_tl)
+    # AVEP-4-I5 — pinned matte-source identities: every ENABLED
+    # composite layer's matte reference resolves against this document
+    # at render admission; the source clip's pinned identity (position,
+    # trims, source dims) is what the matte samples. Unresolvable
+    # references stay unpinned — admission refuses them typed, never
+    # silently.
+    clip_by_id = {c["clip_id"]: c for c in clips_out}
+    composite_sources_out: dict[str, Any] = {}
+    for c in clips_out:
+        layer = (c.get("composite") or {}).get("layer")
+        if not layer or not layer.get("enabled", True):
+            continue
+        sid = ((layer.get("matte") or {}).get("source_clip_id"))
+        if not sid or sid in composite_sources_out:
+            continue
+        src = clip_by_id.get(sid)
+        if src is None:
+            continue  # dangling reference — admission fails closed
+        composite_sources_out[sid] = {
+            "clip_id": src["clip_id"], "track_id": src["track_id"],
+            "sha256": src["sha256"], "start_frames": src["start_frames"],
+            "in_frame": src["in_frame"], "out_frame": src["out_frame"],
+            "src_fps_num": src["source"]["fps_num"],
+            "src_fps_den": src["source"]["fps_den"],
+            "width": src["source"].get("width"),
+            "height": src["source"].get("height")}
     return {
         "format": EDL_FORMAT_V2,
         "timeline_id": tl.id,
@@ -2344,6 +2413,10 @@ def edl_json_v2(session: Session, tl: Timeline) -> dict[str, Any]:
         # tracking-camera bindings (immutable render authority, same
         # class as pinned paths/mask_tracks).
         "trackcamera_tracks": trackcamera_tracks_out,
+        # AVEP-4-I5 — pinned matte-source identities for enabled
+        # composite layers (immutable render authority, same class as
+        # pinned paths/mask_tracks).
+        "composite_sources": composite_sources_out,
         # N2-D — crossfade records, ordered by window start. Each
         # reports read-time feasibility via `satisfied` — a record
         # whose window detached (moves, etc.) stays honest, never

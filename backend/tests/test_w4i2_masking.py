@@ -867,7 +867,7 @@ def test_backup_v15_roundtrip(client, tmp_path):
     pkg = _export_pkg(client, pid, tmp_path)
     with zipfile.ZipFile(pkg) as zf:
         manifest = json.loads(zf.read("manifest.json"))
-    assert manifest["format_version"] == 16
+    assert manifest["format_version"] == 17
     assert len(manifest["entities"]["mask_masks"]) == 1
     new_pid = _import_pkg(client, pkg)
     tls = client.get(f"/api/projects/{new_pid}/timelines").json()

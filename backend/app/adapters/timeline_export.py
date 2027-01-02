@@ -361,7 +361,8 @@ class TimelineExportAdapter:
                 # the job at admission, not mid-render.
                 from app.domain import mask_render
                 mask_paths: dict[str, str] = {}
-                for ce in plan["clips"]:
+                for ce in (plan["clips"]
+                           + (plan.get("matte_clips") or [])):
                     if not mask_render.enabled_masks(
                             ce.get("masks")):
                         continue
