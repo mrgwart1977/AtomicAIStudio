@@ -190,6 +190,10 @@ CommandType = Literal[
     "trackcamera.ops",
     # P-4 — rendered-segment interactive preview.
     "timeline.preview.render", "timeline.preview.clear",
+    # AVEP-4-I5 — clip-scoped composite/v1 layer state (timeline
+    # state: pinned by expected_timeline, undoable, transactional).
+    "timeline.composite.set", "timeline.composite.matte",
+    "timeline.composite.ops", "timeline.composite.reset",
 ]
 
 
@@ -1342,6 +1346,10 @@ class TimelineClipOut(BaseModel):
     # enabled committed camera is honest refusal state for
     # preview/export.
     camera: dict | None = None
+    # AVEP-4-I5 — resolved composite/v1 layer state (composite_layers
+    # rows): {version, layer|null}; an enabled committed layer routes
+    # the clip through the ARCH-B blend/matte render stage.
+    composite: dict | None = None
     shot_id: str | None
     scene_id: str | None
     created_at: datetime

@@ -1488,6 +1488,34 @@ class SpatialBinding(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class CompositeLayer(Base):
+    """AVEP-4-I5 — ``composite/v1`` per-clip compositing state.
+
+    One row per clip (unique ``clip_id``): committed enabled flag,
+    blend mode, composite-property lock (committed edit protection —
+    render-inert by contract) and ``matte_json`` — the track-matte
+    binding ``{"mode", "source_clip_id"}``. The matte source is a
+    plain clip identity, no FK — a deleted or absent source is a
+    declared evaluation/admission state (typed refusal), never a
+    referential violation, exactly like trackcamera target
+    identities. Rows are clip-scoped timeline state: they ride the
+    timeline snapshot/undo stack and clip lifecycle exactly like
+    ``spatial_bindings``."""
+
+    __tablename__ = "composite_layers"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    clip_id: Mapped[str] = mapped_column(ForeignKey("timeline_clips.id", ondelete="CASCADE"), unique=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    blend_mode: Mapped[str] = mapped_column(String(20), default="normal")
+    locked: Mapped[bool] = mapped_column(Boolean, default=False)
+    matte_json: Mapped[str] = mapped_column(Text, default="{}")
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class SpatialTemplate(Base):
     """AVEP-3-I2 — durable user spatial path template definition.
 

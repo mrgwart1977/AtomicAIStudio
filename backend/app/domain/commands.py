@@ -201,6 +201,12 @@ SUPPORTED_COMMANDS = {
     # binding edits + bounded atomic batches.
     "mask.create", "mask.update", "mask.duplicate",
     "mask.delete", "mask.reorder", "mask.ops",
+    # AVEP-4-I5 — clip-scoped composite/v1 layer state (timeline
+    # state: pinned by expected_timeline, undoable, transactional) —
+    # blend/lock/enable properties, matte bind/replace/clear,
+    # bounded atomic batch, reset-to-inert.
+    "timeline.composite.set", "timeline.composite.matte",
+    "timeline.composite.ops", "timeline.composite.reset",
     # C5-B — durable FFmpeg render of a pinned EDL
     "timeline.export",
     # P-4 — bounded rendered preview segment (durable job) + governed
@@ -280,6 +286,12 @@ TRACKCAMERA_COMMANDS = {
     "trackcamera.create", "trackcamera.update",
     "trackcamera.duplicate", "trackcamera.delete",
     "trackcamera.ops"}
+# AVEP-4-I5 — clip-scoped compositing commands (timeline state:
+# pinned by expected_timeline, undoable, transactional — the same
+# class as TIMELINE_SPATIAL_COMMANDS).
+TIMELINE_COMPOSITE_COMMANDS = {
+    "timeline.composite.set", "timeline.composite.matte",
+    "timeline.composite.ops", "timeline.composite.reset"}
 GENERATION_COMMANDS = {"generate.image.mock", "generate.image",
                        "generate.image.persistent", "generate.video",
                        "generate.text.cloud", "generate.image.cloud",
@@ -3752,6 +3764,12 @@ def _validate_timeline(session: Session, project: Project,
         if tl.status != "active":
             raise CommandError(422, "timeline is archived")
         _plan_spatial(session, project, command_type, payload)
+    elif command_type in TIMELINE_COMPOSITE_COMMANDS:
+        # AVEP-4-I5 — strict payload fields + the identical layer
+        # planner commit runs (locked/matte/DAG refusals included).
+        if tl.status != "active":
+            raise CommandError(422, "timeline is archived")
+        _plan_composite(session, project, command_type, payload)
     elif command_type in TIMELINE_CAMERA_COMMANDS:
         # AVEP-3-I3 — strict payload fields + the identical scope/
         # camera resolution the commit path runs.
@@ -3889,6 +3907,131 @@ def _plan_spatial(session: Session, project: Project,
         return {"clip": clip, "effects": plan["effects"],
                 "state": plan["state"]}
     except ss.SpatialStoreError as exc:
+        raise CommandError(422, str(exc)) from exc
+    except KeyError as exc:
+        raise CommandError(
+            404, str(exc).strip("'")) from None
+
+
+# AVEP-4-I5 — envelope fields the timeline.composite.* commands may
+# carry. `set` is create-or-update; `matte` binds/replaces/clears;
+# `ops` stages the bounded batch; `reset` removes the row.
+_COMPOSITE_SET_FIELDS = frozenset(
+    {"timeline_id", "expected_timeline", "clip_id",
+     "enabled", "blend_mode", "locked"})
+_COMPOSITE_MATTE_FIELDS = frozenset(
+    {"timeline_id", "expected_timeline", "clip_id",
+     "mode", "source_clip_id"})
+_COMPOSITE_OPS_FIELDS = frozenset(
+    {"timeline_id", "expected_timeline", "clip_id", "operations"})
+_COMPOSITE_RESET_FIELDS = frozenset(
+    {"timeline_id", "expected_timeline", "clip_id"})
+
+
+def _plan_composite(session: Session, project: Project,
+                    command_type: str, payload: dict) -> dict:
+    """Validate payload shape + resolve the target clip/layer —
+    read-only; commit runs the identical staged planner."""
+    from app.domain import composite as COMP
+    from app.domain import composite_store as cs
+    tl = _get_timeline(session, project, payload)
+    allowed = {
+        "timeline.composite.set": _COMPOSITE_SET_FIELDS,
+        "timeline.composite.matte": _COMPOSITE_MATTE_FIELDS,
+        "timeline.composite.ops": _COMPOSITE_OPS_FIELDS,
+        "timeline.composite.reset": _COMPOSITE_RESET_FIELDS,
+    }[command_type]
+    extra = set(payload) - allowed
+    if extra:
+        raise CommandError(
+            422, f"unknown payload field(s) on {command_type}: "
+                 + ", ".join(sorted(extra)))
+    from app.domain import timeline as tld
+    try:
+        clip = tld.get_clip(session, tl, str(payload.get("clip_id") or ""))
+    except KeyError:
+        raise CommandError(
+            404, "clip not found on this timeline") from None
+    try:
+        if command_type == "timeline.composite.set":
+            row = cs._layer_row(session, clip.id)
+            if row is not None and row.locked and \
+                    payload.get("locked") is not False:
+                raise cs.CompositeStoreError(
+                    f"clip '{clip.id}' layer is locked — unlock "
+                    "before mutating composite properties")
+            state = dict(COMP.LAYER_DEFAULTS)
+            state["matte"] = dict(COMP.MATTE_DEFAULTS)
+            if row is not None:
+                state = cs.layer_contract(row)
+            for k in ("enabled", "blend_mode", "locked"):
+                if k in payload:
+                    state[k] = payload[k]
+            try:
+                st = COMP.validate_layer_state(state)
+            except COMP.CompositeError as exc:
+                raise cs.CompositeStoreError(str(exc))
+            return {"clip": clip,
+                    "effects": [{"op": "composite.set",
+                                 "clip_id": clip.id,
+                                 "enabled": st["enabled"],
+                                 "blend_mode": st["blend_mode"],
+                                 "locked": st["locked"],
+                                 "creates": row is None}]}
+        if command_type == "timeline.composite.matte":
+            row = cs._layer_row(session, clip.id)
+            if row is None:
+                raise cs.CompositeStoreError(
+                    f"clip '{clip.id}' has no composite layer — "
+                    "timeline.composite.set first")
+            if row.locked:
+                raise cs.CompositeStoreError(
+                    f"clip '{clip.id}' layer is locked — unlock "
+                    "before mutating composite properties")
+            mode = payload.get("mode")
+            if mode not in COMP.MATTE_MODES:
+                raise cs.CompositeStoreError(
+                    "mode must be one of "
+                    + ", ".join(COMP.MATTE_MODES))
+            m = dict(COMP.MATTE_DEFAULTS)
+            m["mode"] = mode
+            if mode != "none":
+                sid = payload.get("source_clip_id")
+                if not isinstance(sid, str) or not sid:
+                    raise cs.CompositeStoreError(
+                        "source_clip_id is required when mode != none")
+                m["source_clip_id"] = sid
+                cs._validate_matte_op(session, tl, clip.id, m)
+                edges = cs._timeline_edges(
+                    session, tl.id, exclude_clip=clip.id)
+                edges[clip.id] = sid
+                try:
+                    COMP.check_matte_graph(edges)
+                except COMP.CompositeError as exc:
+                    raise cs.CompositeStoreError(str(exc))
+            return {"clip": clip,
+                    "effects": [{"op": "composite.matte",
+                                 "clip_id": clip.id,
+                                 "mode": mode,
+                                 "source_clip_id":
+                                     m.get("source_clip_id"),
+                                 "before": dict(
+                                     cs.layer_contract(row)["matte"])}]}
+        if command_type == "timeline.composite.reset":
+            if cs._layer_row(session, clip.id) is None:
+                raise cs.CompositeStoreError(
+                    f"clip '{clip.id}' has no composite layer")
+            return {"clip": clip,
+                    "effects": [{"op": "composite.reset",
+                                 "clip_id": clip.id}]}
+        ops = payload.get("operations")
+        if not isinstance(ops, list) or not ops:
+            raise CommandError(422, "operations must be a non-empty "
+                                    "list")
+        plan = cs.plan_layer_ops(session, tl, clip.id, ops)
+        return {"clip": clip, "effects": plan["effects"],
+                "state": plan["state"]}
+    except cs.CompositeStoreError as exc:
         raise CommandError(422, str(exc)) from exc
     except KeyError as exc:
         raise CommandError(
@@ -4981,6 +5124,19 @@ def preview(session: Session, project: Project, *, command_type: str, payload: d
             out["affected"] = out["affected"] + [
                 {"type": "clip", "id": plan["clip"].id,
                  "change": "spatial binding edit"}]
+        except CommandError:
+            pass
+    if command_type in TIMELINE_COMPOSITE_COMMANDS:
+        # AVEP-4-I5 — the approval sees the staged layer effects
+        # computed by the identical planner commit runs; nothing here
+        # mutates.
+        try:
+            plan = _plan_composite(session, project, command_type,
+                                   payload)
+            out["resolved_composite"] = {"operations": plan["effects"]}
+            out["affected"] = out["affected"] + [
+                {"type": "clip", "id": plan["clip"].id,
+                 "change": "composite layer edit"}]
         except CommandError:
             pass
     if command_type in TIMELINE_CAMERA_COMMANDS:
@@ -7466,6 +7622,70 @@ def _commit_timeline(session: Session, project: Project, command: CreativeComman
                 {k: e[k] for k in (
                     "op", "clip_id", "path_id", "binding_id", "action",
                     "key_id", "resolved_frame", "displaced_key_id")
+                 if k in e}
+                for e in effects]
+        elif command_type in TIMELINE_COMPOSITE_COMMANDS:
+            # AVEP-4-I5 — one staged plan, one transactional write,
+            # ONE coherent timeline revision per command (the
+            # TIMELINE_SPATIAL_COMMANDS precedent).
+            from app.domain import composite_store as _comps
+            try:
+                _plan = _plan_composite(
+                    session, project, command_type, payload)
+                if command_type == "timeline.composite.set":
+                    row = _comps.set_layer(
+                        session, _plan["clip"],
+                        fields={k: payload[k] for k in (
+                            "enabled", "blend_mode", "locked")
+                            if k in payload})
+                    tld._touch(
+                        session, t, command_id=command.id,
+                        summary=_summary(command_type, payload))
+                    effects = [{"op": "composite.set",
+                                "clip_id": _plan["clip"].id,
+                                "layer_id": row.id,
+                                "enabled": row.enabled,
+                                "blend_mode": row.blend_mode,
+                                "locked": row.locked}]
+                elif command_type == "timeline.composite.matte":
+                    row = _comps.set_matte(
+                        session, _plan["clip"],
+                        {k: payload[k] for k in (
+                            "mode", "source_clip_id") if k in payload})
+                    tld._touch(
+                        session, t, command_id=command.id,
+                        summary=_summary(command_type, payload))
+                    effects = [{"op": "composite.matte",
+                                "clip_id": _plan["clip"].id,
+                                "layer_id": row.id,
+                                "mode": _comps._row_matte(row)
+                                        .get("mode"),
+                                "source_clip_id":
+                                    _comps._row_matte(row)
+                                    .get("source_clip_id")}]
+                elif command_type == "timeline.composite.reset":
+                    _comps.reset_layer(session, _plan["clip"])
+                    tld._touch(
+                        session, t, command_id=command.id,
+                        summary=_summary(command_type, payload))
+                    effects = [{"op": "composite.reset",
+                                "clip_id": _plan["clip"].id}]
+                else:
+                    ops = payload.get("operations")
+                    effects = _comps.commit_layer_ops(
+                        session, t, str(payload.get("clip_id") or ""),
+                        ops, command_id=command.id,
+                        summary=_summary(command_type, payload))
+            except _comps.CompositeStoreError as exc:
+                raise CommandError(422, str(exc)) from exc
+            except KeyError as exc:
+                raise CommandError(
+                    404, str(exc).strip("'")) from None
+            audit["after"]["composite_ops"] = [
+                {k: e[k] for k in (
+                    "op", "clip_id", "layer_id", "action",
+                    "mode", "source_clip_id", "blend_mode",
+                    "enabled", "locked")
                  if k in e}
                 for e in effects]
         elif command_type in TIMELINE_CAMERA_COMMANDS:

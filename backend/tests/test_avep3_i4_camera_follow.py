@@ -782,7 +782,7 @@ def test_backup_v13_roundtrip(client, tmp_path):
     pkg = Path(done["result_json"]["package_path"])
     with zipfile.ZipFile(pkg) as zf:
         manifest = json.loads(zf.read("manifest.json"))
-    assert manifest["format_version"] == 16
+    assert manifest["format_version"] == 17
     assert len(manifest["entities"]["camera_follows"]) == 1
 
     r = client.post("/api/packages/import",

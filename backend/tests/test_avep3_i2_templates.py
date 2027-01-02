@@ -159,13 +159,13 @@ def test_v10_application_refuses_current_package(client):
     done = wait_for_job(client, pid, job["id"], timeout=120)
     assert done["status"] == "succeeded", done.get("error")
     pkg = done["result_json"]["package_path"]
-    assert backup.FORMAT_VERSION == 16
+    assert backup.FORMAT_VERSION == 17
     # a v10 reader refuses the current manifest synchronously
     from unittest.mock import patch
     with patch.object(backup, "FORMAT_VERSION", 10):
         bad = client.post("/api/packages/import",
                           json={"package_path": str(pkg)})
-    assert bad.status_code == 422 and "format_version 16" in bad.text
+    assert bad.status_code == 422 and "format_version 17" in bad.text
 
 
 def test_current_reader_accepts_v10_package(client, tmp_path):
