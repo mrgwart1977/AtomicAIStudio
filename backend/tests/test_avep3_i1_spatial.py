@@ -866,7 +866,10 @@ def test_migration_downgrade_scope(settings):
              "mask_masks",
              # AVEP-4-I3 — 0041's tracking-camera table likewise
              # drops below head (declared lossy).
-             "tracking_camera_bindings"}
+             "tracking_camera_bindings",
+             # AVEP-4-I5 — 0042's composite-layers table likewise
+             # drops below head (declared lossy).
+             "composite_layers"}
     assert added <= before
     cfg = Config()
     cfg.set_main_option("script_location",
