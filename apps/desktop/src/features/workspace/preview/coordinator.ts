@@ -18,8 +18,10 @@ import {
   type TimelineAdmission,
 } from "./mediaCaps";
 import {
-  compositePlan, drawPlan, finalizeOp, previewCanvas,
-  type CanvasSize, type Ctx2d, type DrawOp,
+  compositePlan, drawPlan, finalizeMatte, finalizeOp,
+  previewCanvas,
+  type CanvasSize, type Ctx2d, type DrawOp, type DrawOpts,
+  type PixelCtx,
 } from "./compositor";
 import {
   ImageFrameSource, SegmentFrameSource, SourcePool,
@@ -122,6 +124,13 @@ export class PreviewCoordinator {
   private diagnostics: string[] = [];
   private disposed = false;
   private verifiedMode = true; // flips if any video lacks rVFC verify
+  /** AVEP-4-I5 — inspection-mode selection the Compositing workspace
+   * pins (undefined = the normal composite). Presentation state only;
+   * never mutates draw order or committed data. */
+  private inspect: DrawOpts["inspect"] | undefined;
+  /** AVEP-4-I5 — inspection-only solo set (empty/undefined = all
+   * layers draw). */
+  private solo: ReadonlySet<string> | undefined;
 
   constructor(private hooks: CoordinatorHooks = {}) {}
 
@@ -573,6 +582,36 @@ export class PreviewCoordinator {
     if (this._state !== "idle") this.setState("stale");
   }
 
+  /** AVEP-4-I5 — pin an inspection view (original/alpha/matte on one
+   * clip) or return to the normal composite. Presentation only — the
+   * caller re-requests the current frame. */
+  setInspect(inspect: DrawOpts["inspect"] | undefined): void {
+    this.inspect = inspect ?? undefined;
+  }
+
+  /** AVEP-4-I5 — pin an inspection-only solo set (or clear it).
+   * Presentation only; the caller re-requests the current frame. */
+  setSolo(solo: ReadonlySet<string> | undefined): void {
+    this.solo = solo ?? undefined;
+  }
+
+  /** AVEP-4-I5 — offscreen surface factory for matte evaluation.
+   * A real canvas 2d context in production; null where DOM canvas
+   * is unavailable (jsdom tests) — the matte path then reports the
+   * op pending honestly, never a silently un-matted draw. */
+  private makeScratch = (w: number, h: number): PixelCtx | null => {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    return c.getContext("2d") as unknown as PixelCtx | null;
+  };
+
+  private drawOpts = (): DrawOpts => ({
+    scratch: this.makeScratch,
+    drawableForClip: (clipId) => this.drawables.get(clipId) ?? null,
+    inspect: this.inspect,
+    solo: this.solo,
+  });
+
   /** Render output frame n into the bound canvas. Latest-request-wins:
    * an older generation never paints after a newer request. Returns
    * the painted frame or null when superseded/failed. */
@@ -672,6 +711,32 @@ export class PreviewCoordinator {
           "interactive — approximate (unverified frame mapping)");
       }
       this.drawables.set(op.clipId, res.drawable ?? null);
+      /* AVEP-4-I5 — the matte SOURCE's frame at n: the matte samples
+       * the source's evaluated canvas-space stream, so its decode is
+       * part of the op's own frame work. Hidden-lane sources are
+       * ordinary clips in the pool — the same bounded decode. */
+      const m = op.matte;
+      if (m?.present) {
+        const msrc = this.pool.get(m.sourceClipId);
+        let mres: FrameResult;
+        try {
+          mres = await msrc.frameAt(
+            m.frameIdx, m.winLo, m.winHi, g, this.isCurrent);
+        } catch (e) {
+          mres = { ok: false, verified: false,
+            reason: (e as Error).message };
+        }
+        if (!this.isCurrent(g)) return null;
+        if (!mres.ok) {
+          this.diagnostics.push(
+            `frame ${m.frameIdx} of matte source ` +
+            `${m.sourceClipId}: ${mres.reason}`);
+          this.setState("failed");
+          this.hooks.onDiagnostics?.(this.diagnostics);
+          return null;
+        }
+        this.drawables.set(m.sourceClipId, mres.drawable ?? null);
+      }
     }
     if (!this.isCurrent(g)) return null;
     // Finalize geometry with CANONICAL source dims (a proxy's smaller
@@ -682,13 +747,28 @@ export class PreviewCoordinator {
       const clip = clipById.get(op.clipId)!;
       const geo = this.srcDims.get(op.clipId)
         ?? (d ? { w: d.w, h: d.h } : null);
-      return op.kind === "clip" && d && geo
+      let o = op.kind === "clip" && d && geo
         ? finalizeOp(op, detail, clip, this.canvas, geo.w, geo.h, n)
         : op;
+      /* AVEP-4-I5 — the matte source's canvas-space geometry uses ITS
+       * canonical dims + transform (never the layer's). */
+      const m = o.matte;
+      if (m?.present) {
+        const ms = clipById.get(m.sourceClipId);
+        const md = this.drawables.get(m.sourceClipId);
+        const mgeo = this.srcDims.get(m.sourceClipId)
+          ?? (md ? { w: md.w, h: md.h } : null);
+        if (ms && mgeo) {
+          o = finalizeMatte(o, detail, ms, this.canvas,
+            mgeo.w, mgeo.h, n);
+        }
+      }
+      return o;
     });
     this.ops = finalOps;
     drawPlan(ctx, finalOps,
-      (op) => this.drawables.get(op.clipId) ?? null, this.canvas);
+      (op) => this.drawables.get(op.clipId) ?? null, this.canvas,
+      this.drawOpts());
     this.hooks.onPresented?.(n);
     return n;
   }
@@ -759,8 +839,19 @@ export class PreviewCoordinator {
         : op;
     });
     this.ops = finalOps;
+    /* AVEP-4-I5 — repaint never re-seeks: a matte source's cached
+     * drawable is the last requestFrame's frame (temporally stale for
+     * n), so a live matte evaluation can't be claimed here. Drawing
+     * without the matte would present a silently wrong composite —
+     * the op reports pending instead (transport shows the held paint
+     * + pending state; a qualified matte repaint needs a decoded
+     * requestFrame or rendered segment). */
     const r = drawPlan(ctx, finalOps,
-      (op) => this.drawables.get(op.clipId) ?? null, this.canvas);
+      (op) => this.drawables.get(op.clipId) ?? null, this.canvas,
+      { scratch: this.makeScratch,
+        /* no drawableForClip — matte sources never resolve from a
+         * stale cached frame here */
+        inspect: this.inspect, solo: this.solo });
     this.hooks.onPresented?.(n);
     return r.pending.length ? null : n;
   }
