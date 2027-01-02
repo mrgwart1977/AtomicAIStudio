@@ -67,19 +67,14 @@ def _run(ffmpeg: str, args: list[str], timeout: float = 300) -> None:
     assert r.returncode == 0, r.stderr[-2000:]
 
 
-def _h264(ffmpeg) -> str:
-    from app.domain.media import supervise
-    return tx.h264_encoder(ffmpeg, supervise.run)
-
-
 def _synth_color(ffmpeg, path: Path, color: str, dur=DUR_S,
                  size="320x180", rate=24, audio=False) -> Path:
     args = ["-y", "-v", "error", "-f", "lavfi", "-i",
             f"color=c={color}:s={size}:r={rate}:d={dur}"]
     if audio:
         args += ["-f", "lavfi", "-i", f"sine=frequency=440:"
-                 f"duration={dur}", "-c:a", "aac", "-shortest"]
-    _run(ffmpeg, [*args, "-c:v", _h264(ffmpeg), "-pix_fmt", "yuv420p",
+                 f"duration={dur}", "-c:a", "pcm_s16le", "-shortest"]
+    _run(ffmpeg, [*args, "-c:v", "ffv1", "-pix_fmt", "yuv420p",
                 str(path)])
     return path
 
@@ -94,7 +89,7 @@ def _synth_grad(ffmpeg, path: Path, dur=DUR_S, size="320x180",
                   f"geq=r='X*255/({size.split('x')[0]}-1)':"
                   f"g='X*255/({size.split('x')[0]}-1)':"
                   f"b='X*255/({size.split('x')[0]}-1)'",
-                  "-c:v", _h264(ffmpeg), "-pix_fmt", "yuv420p",
+                  "-c:v", "ffv1", "-pix_fmt", "yuv420p",
                   str(path)])
     return path
 
@@ -105,12 +100,14 @@ def _synth_stripe(ffmpeg, path: Path, dur=DUR_S, size="320x180",
     content: a spatial binding on a UNIFORM source produces no
     observable pixel change, and a periodic pattern aliases under
     cross-correlation; the chirp's position-unique phase makes the
-    path offset exactly measurable."""
+    path offset exactly measurable. The fixture encodes losslessly
+    — a codec-lossy input would make the measured σ(b−r) a
+    function of the runner's encoder, not the compositor."""
     _run(ffmpeg, ["-y", "-v", "error", "-f", "lavfi", "-i",
                   f"nullsrc=s={size}:d={dur}:r={rate},"
                   f"geq=r='40':g='40':"
                   f"b='128+120*sin(X*0.4+X*X*0.005)'",
-                  "-c:v", _h264(ffmpeg), "-pix_fmt", "yuv420p",
+                  "-c:v", "ffv1", "-pix_fmt", "yuv420p",
                   str(path)])
     return path
 
@@ -253,17 +250,17 @@ def _build_integrated(client, pid, ffmpeg, tmp: Path,
         return p
 
     src = {
-        "off": synth("s-off.mp4", "color", color="0x808080"),
-        "red": synth("s-red.mp4", "color", color="0xFF0000",
+        "off": synth("s-off.mkv", "color", color="0x808080"),
+        "red": synth("s-red.mkv", "color", color="0xFF0000",
                      audio=True),
-        "blu": synth("s-blu.mp4", "color", color="0x0000FF"),
-        "grad": synth("s-grad.mp4", "grad"),
-        "wht": synth("s-wht.mp4", "color", color="0xFFFFFF"),
-        "gry": synth("s-gry.mp4", "color", color="0x606060"),
+        "blu": synth("s-blu.mkv", "color", color="0x0000FF"),
+        "grad": synth("s-grad.mkv", "grad"),
+        "wht": synth("s-wht.mkv", "color", color="0xFFFFFF"),
+        "gry": synth("s-gry.mkv", "color", color="0x606060"),
         "tst": synth("s-tst.mp4", "testsrc"),
         "alp": synth("s-alp.mkv", "alpha"),
-        "grn": synth("s-grn.mp4", "color", color="0x008000"),
-        "strp": _synth_stripe(ffmpeg, tmp / "s-strp.mp4"),
+        "grn": synth("s-grn.mkv", "color", color="0x008000"),
+        "strp": _synth_stripe(ffmpeg, tmp / "s-strp.mkv"),
     }
     assets = {k: _cas_video(client, pid, p, p.name)
               for k, p in src.items()}
@@ -980,15 +977,15 @@ def test_sixty_second_composition(client, dev_ffmpeg, tmp_path):
     # the muxed sine (non-silent audio evidence).
     base_src = _synth(dev_ffmpeg, tmp_path / "s62-tst.mp4",
                       dur=62.0, size="320x180", rate=24, audio=True)
-    _synth_color(dev_ffmpeg, tmp_path / "s62-red.mp4", "0xA00000",
+    _synth_color(dev_ffmpeg, tmp_path / "s62-red.mkv", "0xA00000",
                  dur=62.0, size="320x180", rate=24)
-    _synth_grad(dev_ffmpeg, tmp_path / "s62-grad.mp4", dur=62.0,
+    _synth_grad(dev_ffmpeg, tmp_path / "s62-grad.mkv", dur=62.0,
                 size="320x180")
     a_tst = _cas_video(client, pid, base_src, "tst62.mp4")
-    a_red = _cas_video(client, pid, tmp_path / "s62-red.mp4",
-                       "red62.mp4")
-    a_grad = _cas_video(client, pid, tmp_path / "s62-grad.mp4",
-                        "grad62.mp4")
+    a_red = _cas_video(client, pid, tmp_path / "s62-red.mkv",
+                       "red62.mkv")
+    a_grad = _cas_video(client, pid, tmp_path / "s62-grad.mkv",
+                        "grad62.mkv")
 
     trs = [_detail(client, pid, tid)["tracks"][0]]
     trs += [_track_add(client, pid, tid, "video", f"V62-{i}")
