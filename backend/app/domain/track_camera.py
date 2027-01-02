@@ -661,7 +661,7 @@ def eval_trackcamera(spec: dict, tl_frame: int, *,
     dz_active = sm["dead_zone_w"] > 0.0 or sm["dead_zone_h"] > 0.0
     holdable = loss["policy"] == "hold_last" and n_targets > 0
     window = 0
-    if (dz_active or holdable or sm["damping"] > 0.0
+    if (dz_active or sm["damping"] > 0.0
             or sm["max_speed"] is not None or sm["max_accel"] is not None
             or loss["reacquire_frames"] > 0
             or (zm["enabled"] and (zm["dead_zone"] > 0.0
@@ -669,10 +669,16 @@ def eval_trackcamera(spec: dict, tl_frame: int, *,
                                    or zm["max_accel"] is not None))):
         window = HISTORY_MAX_FRAMES
     window = max(window, win_ema, win_zema)
-    if holdable and loss["hold_max_frames"] is not None:
-        # hold still needs a bounded look-back — never unbounded.
-        window = max(window, min(loss["hold_max_frames"] + 1,
-                                 HISTORY_MAX_FRAMES))
+    if holdable:
+        # hold still needs a bounded look-back — never unbounded: an
+        # unbounded hold replays full history; a declared hold bound
+        # caps the look-back at hold_max_frames + 1 (frames older than
+        # the bound can never feed the hold — evaluating them is dead
+        # work against the aggregate budget).
+        window = max(
+            window,
+            HISTORY_MAX_FRAMES if loss["hold_max_frames"] is None
+            else min(loss["hold_max_frames"] + 1, HISTORY_MAX_FRAMES))
     per_frame = max(1, n_targets + 1)
     max_window = TRACK_EVAL_LIMIT // per_frame
     truncated = window > max_window
